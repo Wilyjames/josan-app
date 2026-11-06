@@ -9514,12 +9514,14 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [],
@@ -10439,7 +10441,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "statistiker",
@@ -11044,7 +11047,8 @@
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
      "anker": "unterkunft.haeuser",
-     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:406"
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:406",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -12245,12 +12249,14 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "verwaltung",
@@ -12789,7 +12795,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte.km"
+     "anker": "unterkunft.haeuser.karte.km",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -13333,12 +13340,14 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte"
+     "anker": "unterkunft.haeuser.karte",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -13745,7 +13754,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.kennzahlen"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [

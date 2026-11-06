@@ -4117,7 +4117,7 @@
    "tor": "chatRepository.alsGelesen",
    "torOrt": "src/modules/chat/repository.js:1223",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -4225,7 +4225,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; la seule cloche touchée est celle du lecteur lui-même (chat:b_23-11-29-11-26_b7:<message>:ma:m07), retirée par zurueckziehenAlle (repository.js:576) : c'est un retrait, pas un avis, et les cloches de gf, master, teamleiter, einsatzleiter et material restent inchangées"
+     "erwartung": "N0 : aucun avis ne part ; la seule cloche touchée est celle du lecteur lui-même (chat:b_23-11-29-11-26_b5:<message>:ma:m07), retirée par zurueckziehenAlle (repository.js:576) : c'est un retrait, pas un avis, et les cloches de gf, master, teamleiter, einsatzleiter et material restent inchangées"
     },
     {
      "porte": "chatRepository.alsGelesen",
@@ -4278,7 +4278,7 @@
    "tor": "chatRepository.alsGelesen",
    "torOrt": "src/modules/chat/repository.js:1223",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -4366,7 +4366,7 @@
    "tor": "chatRepository.alsGelesen",
    "torOrt": "src/modules/chat/repository.js:1223",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m14",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle"
@@ -4459,7 +4459,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
     "michId": "m07",
@@ -4612,7 +4612,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
     "michId": "m07",
@@ -4700,7 +4700,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "text": "Zufahrt Ost ist offen (corrigé)",
     "michId": "m07",
@@ -4795,7 +4795,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
@@ -4893,7 +4893,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "un seul message c-lauf4-k4-m07-01 dans chat:konv:b_23-11-29-11-26_b7, une seule ligne nachricht_gesendet et cinq cloches chat (une par profil) : le second appel porte la même sendeSchluessel, kv.senden rend { msg, doppelt: true } et la réémission des cloches est à l'identique, donc sans écriture"
+     "gelesen": "un seul message c-lauf4-k4-m07-01 dans chat:konv:b_23-11-29-11-26_b5, une seule ligne nachricht_gesendet et cinq cloches chat (une par profil) : le second appel porte la même sendeSchluessel, kv.senden rend { msg, doppelt: true } et la réémission des cloches est à l'identique, donc sans écriture"
     },
     {
      "porte": "chatRepository.senden",
@@ -4979,7 +4979,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
@@ -5076,7 +5076,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
@@ -11120,7 +11120,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     },
     {
@@ -11229,10 +11229,10 @@
    "text": "Nils Broder : les Vorschläge d'un jour et d'un chantier (remplacés par le calcul frais, ids déterministes fgv:jour:chantier:conducteur) (fgVorschlagRepository.speichern), passage du geste",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11300,7 +11300,7 @@
     {
      "profil": "qm",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -11334,10 +11334,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fgVorschlagRepository.speichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11420,13 +11420,13 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     },
     {
      "profil": "gf",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -11463,10 +11463,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fgVorschlagRepository.speichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -12615,6 +12615,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
@@ -12769,6 +12770,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Jonas Reuter",
     "rolle": "statistiker",
     "basis": {
@@ -12857,6 +12859,7 @@
    "torOrt": "src/modules/koordination/repository.js:1992",
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "titel": "Tageslage 26.11. Einsatzleitung",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
     "_zweitesOnglet": {
@@ -27202,7 +27205,7 @@
      "art": "dispo",
      "drole": "einsatzleiter"
     },
-    "id": "chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter",
+    "id": "chat:b_23-11-29-11-26_b5:c-lauf4-k4-m07-01:dispo:einsatzleiter",
     "stunden": 3,
     "basis": {
      "art": "rest",
@@ -27364,7 +27367,7 @@
      "art": "dispo",
      "drole": "einsatzleiter"
     },
-    "id": "chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter",
+    "id": "chat:b_23-11-29-11-26_b5:c-lauf4-k4-m07-01:dispo:einsatzleiter",
     "stunden": 3,
     "basis": {
      "art": "rest",
@@ -27453,7 +27456,7 @@
      "art": "dispo",
      "drole": "einsatzleiter"
     },
-    "id": "chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter",
+    "id": "chat:b_23-11-29-11-26_b5:c-lauf4-k4-m07-01:dispo:einsatzleiter",
     "stunden": 24,
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
@@ -42993,7 +42996,7 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -43163,7 +43166,7 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -43251,7 +43254,7 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "michId": "m14",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle"
@@ -43344,7 +43347,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
     "grund": "",
@@ -43420,7 +43423,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
     "grund": "LAUF 4, essai : message posté dans le mauvais fil",
@@ -43586,7 +43589,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
     "grund": "LAUF 4, essai : message posté dans le mauvais fil",
@@ -43674,7 +43677,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-03",
     "michId": "m07",
     "grund": "second onglet, autre message retiré",
@@ -65461,7 +65464,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
     "michId": "m07",
@@ -65527,7 +65530,7 @@
     "RÜCKWEG": {
      "tor": "chatRepository.nachrichtBearbeiten",
      "eingabe": {
-      "konvId": "b_23-11-29-11-26_b7",
+      "konvId": "b_23-11-29-11-26_b5",
       "nachrichtId": "c-lauf4-k4-m07-01",
       "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
       "michId": "m07"
@@ -65548,7 +65551,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:997",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b7",
+    "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
      "vonName": "Kamil Nowak",
@@ -65622,7 +65625,7 @@
     "RÜCKWEG": {
      "tor": "chatRepository.nachrichtZuruecknehmen",
      "eingabe": {
-      "konvId": "b_23-11-29-11-26_b7",
+      "konvId": "b_23-11-29-11-26_b5",
       "nachrichtId": "c-lauf4-k4-m07-01",
       "michId": "m07",
       "grund": "LAUF 4, essai R2 : message envoyé retiré"

@@ -507,3 +507,102 @@ export function ankerGegenBanc(g, schirm, anker, bancAnker) {
   const set = new Set(bekannt);
   return { geprueft: true, fehlend: anker.filter((a) => !set.has(a)) };
 }
+
+/** L'ancre qui écrit, dans des pas déjà résolus (le dernier pas qui agit). */
+export function schreibAnker(schritte) { return ankerAusSchritten(schritte); }
+
+/** L'index du dernier pas qui écrit, ou -1. */
+export function letzterSchreibIndex(schritte) {
+  for (let i = (schritte || []).length - 1; i >= 0; i--) if (schreibt(schritte[i])) return i;
+  return -1;
+}
+
+const LUECKE = "\u0000L\u0000";
+
+/**
+ * LA FAMILLE D'UN SÉLECTEUR À TROU (journal du 26.11, huit essais interdits
+ * k10 #deckung). Un essai interdit ne porte pas toujours les valeurs qui
+ * désignent LA ligne (`[data-testid="fnl-wahl-${eingabe.maId}-…"]`) ; il
+ * n'en a pas besoin pour savoir si l'écran OFFRE l'action à ce profil. On
+ * retire donc du sélecteur ce qui désigne la ligne, et rien d'autre :
+ *   · `[attr="pré${…}…"]`  → `[attr^="pré"]` (préfixe non vide), sinon retiré ;
+ *   · `:has(…${…}…)`, `:has-text(…${…}…)`, `:text(…)` → retirés entiers ;
+ * Rend null quand il reste un trou (un nom d'ancre bâti sur la valeur seule) :
+ * la famille ne se devine pas.
+ */
+export function familienWaehler(sel) {
+  if (typeof sel !== "string") return sel;
+  if (!sel.includes(LUECKE)) return sel;
+  let s = sel;
+  // les pseudo-classes à parenthèses qui contiennent un trou
+  for (let tour = 0; tour < 20 && s.includes(LUECKE); tour++) {
+    const re = /:(?:has-text|has|text|text-is|is|where|not)\(/g;
+    let m, fait = false;
+    while ((m = re.exec(s))) {
+      let tiefe = 1, j = m.index + m[0].length;
+      for (; j < s.length && tiefe; j++) { if (s[j] === "(") tiefe++; else if (s[j] === ")") tiefe--; }
+      const innen = s.slice(m.index, j);
+      if (innen.includes(LUECKE) && !innen.slice(m[0].length).match(/:(?:has-text|has|text|text-is|is|where|not)\(/)) {
+        s = s.slice(0, m.index) + s.slice(j); fait = true; break;
+      }
+    }
+    if (!fait) break;
+  }
+  // les attributs qui contiennent un trou
+  s = s.replace(/\[([\w-]+)\s*([~^$*|]?=)\s*(["'])((?:(?!\3).)*)\3\s*\]/g, (ganz, attr, op, q, wert) => {
+    if (!wert.includes(LUECKE)) return ganz;
+    const vor = wert.slice(0, wert.indexOf(LUECKE));
+    // Relecture E2 : sans préfixe littéral, le filtre se réduit à sa FAMILLE
+    // d'attribut (`[data-fuhrpark-key]`), jamais à rien. L'effacer laissait
+    // l'ancre NUE, dont l'absence passait pour un refus PROUVÉ (« aktion-fehlt »)
+    // sur une scène sans ligne, en contournant le témoin de portée.
+    return (op === "=" || op === "^=") && vor ? `[${attr}^=${q}${vor}${q}]` : `[${attr}]`;
+  });
+  s = s.replace(/\s{2,}/g, " ").trim();
+  if (!s || s.includes(LUECKE)) return null;
+  // Par prudence : un sélecteur à trou n'est jamais une ancre nue. Si la
+  // réduction n'a plus laissé que `[data-anker="x"]` (une pseudo-classe à trou
+  // retirée), le pas tombe plutôt que de juger hors de son filtre.
+  if (/^\[data-anker="[^"]+"\]$/.test(s)) return null;
+  return s;
+}
+
+/**
+ * Les pas d'un essai interdit quand le geste ne porte pas toutes les valeurs
+ * citées : chaque sélecteur se réduit à sa famille (`familienWaehler`), une
+ * valeur manquante devient `undefined`, et le pas qu'on ne sait plus viser
+ * est RETIRÉ. Rend { schritte, luecken } — `luecken` nomme les chemins
+ * manquants : ces pas servent à juger l'OFFRE, jamais à jouer.
+ */
+export function familienAufloesen(schritte, eingabe) {
+  const luecken = new Set();
+  const fuellen = (v) => {
+    if (typeof v !== "string") return v;
+    if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) {
+      try { return pfadLesen(v.slice("$eingabe.".length), eingabe || {}, v); }
+      catch { luecken.add(v.slice("$eingabe.".length)); return LUECKE; }
+    }
+    return v.replace(INTERPOL_ALLE, (_, pfad) => {
+      try { const x = pfadLesen(pfad, eingabe || {}, pfad); if (x === null || x === undefined) throw new Error("vide"); return String(x); }
+      catch { luecken.add(pfad); return LUECKE; }
+    });
+  };
+  const aus = [];
+  for (const s of schritte || []) {
+    const art = artVon(s);
+    const out = { ...s };
+    if (art && typeof s[art] === "string") {
+      const w = familienWaehler(fuellen(s[art]));
+      if (w === null) continue;                       // plus rien à viser : le pas tombe
+      out[art] = w;
+    }
+    for (const k of ["wert", "text", "zustand", "name", "typ", "soll", ...BEDINGUNGEN]) {
+      if (out[k] === undefined) continue;
+      const v = fuellen(out[k]);
+      if (typeof v === "string" && v.includes(LUECKE)) { out[k] = undefined; out.luecke = true; }
+      else out[k] = v;
+    }
+    aus.push(out);
+  }
+  return { schritte: aus, luecken: [...luecken] };
+}

@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { berechne, markdown } from "../../../scripts/v10/lauf4/ecran/couverture-minimale.mjs";
 import { listeIds, gestenFilter } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { ankerTabelleAus, ankerImServi, ankerNamen, aktionsAnkerFehlend, codeServiLesen, codeServiRev } from "../../../scripts/v10/lauf4/ecran/code-servi.mjs";
 
 const T = "2026-11-26";
 const L = (id, uhr, extra = {}) => ({
@@ -83,5 +84,45 @@ describe("LAUF 4 · écran · --liste du joueur", () => {
     expect(gestenFilter({ liste, nur: "|b" })(a)).toBe(false);
     expect(gestenFilter({ liste, profil: "lohn" })(a)).toBe(false);
     expect(gestenFilter({})(b)).toBe(true);
+  });
+});
+
+describe("26.11 · la couverture minimale ne choisit que des gestes dont l'ancre d'action est dans le code SERVI", () => {
+  const tabelle = { ...ankerTabelleAus(`
+    <button data-anker="kondition.aktionen">x</button>
+    <div data-anker={"ma-chat.fil." + f.konvId} />
+    <i data-anker={\`material.verfolgung-tab-\${t}\`} />`), rev: "prod" };
+
+  it("littéral, concaténation et template comptent ; un nom de la seule branche, non", () => {
+    expect(ankerImServi("kondition.aktionen", tabelle)).toBe(true);
+    expect(ankerImServi("ma-chat.fil.b_23-11-29-11-26_b7", tabelle)).toBe(true);
+    expect(ankerImServi("material.verfolgung-tab-artikel", tabelle)).toBe(true);
+    expect(ankerImServi("statistiker-remontees", tabelle)).toBe(false);
+    expect(ankerNamen('.mcard:has-text("B02") [data-anker="bestaetigung.nein"]', {})).toEqual(["bestaetigung.nein"]);
+    expect(ankerNamen(".bst-form button.bst-nein", {})).toEqual([]);
+    expect(ankerNamen("glocke", { glocke: ["schale-glocke"] })).toEqual(["schale-glocke"]);
+  });
+
+  it("un geste dont l'action n'est pas servie est écarté, avec ses dépendants nach ; les autres restent", () => {
+    const r = mitDrehbuch([
+      L("a", "08:00", { tor: "w.schreiben", kontrollen: ["GOOD ACTOR"], deckt: ["funktion:BE|x|f1"], rezept: { schirm: "plan", schritte: [{ klick: "statistiker-remontees" }] } }),
+      L("b", "09:00", { deckt: ["funktion:BE|x|f2"], nach: [`${T}|a`] }),
+      L("c", "10:00", { tor: "w.schreiben", kontrollen: ["GOOD ACTOR"], deckt: ["funktion:BE|x|f3"], rezept: { schirm: "plan", schritte: [{ klick: "kondition.aktionen" }] } }),
+    ], (d) => berechne({ drehbuch: d, gateSweep, seiten, katalog: new Map(), codeServi: tabelle }));
+    expect(r.codeServi.rev).toBe("prod");
+    expect(r.codeServi.ecartes.map((x) => x.id)).toEqual([`${T}|a`]);
+    expect(r.codeServi.ecartes[0].motif).toMatch(/statistiker-remontees/);
+    expect(r.jours[T]).toEqual([`${T}|c`]);
+    expect(aktionsAnkerFehlend(L("z", "08:00", { rezept: { schritte: [{ klick: "kondition.aktionen" }] } }), tabelle)).toEqual([]);
+  });
+
+  it("la révision servie se lit dans CODE-SERVI.json (train 17 = 4fcff129a), et le code y est lu par git", () => {
+    expect(codeServiRev()).toMatch(/^4fcff129a/);
+    expect(codeServiRev("aus")).toBe(null);
+    const t = codeServiLesen(codeServiRev());
+    expect(t.da).toBe(true);
+    expect(ankerImServi("fg.analyse", t)).toBe(true);                // FgVorschlaege.jsx:251
+    expect(ankerImServi("statistiker-remontees", t)).toBe(false);    // posée seulement sur la branche
+    expect(ankerImServi("chefin-fuel-ablehnen", t)).toBe(false);     // posée nulle part
   });
 });

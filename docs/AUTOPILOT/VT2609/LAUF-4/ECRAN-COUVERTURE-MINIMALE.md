@@ -1,32 +1,32 @@
 # LAUF 4 · Écran · couverture minimale
 
-Calculé le 2026-11-05T18:23:20.153Z par `scripts/v10/lauf4/ecran/couverture-minimale.mjs`.
+Calculé le 2026-11-05T20:00:09.832Z par `scripts/v10/lauf4/ecran/couverture-minimale.mjs`.
 
-**2182 gestes** (≈ 2182 min à 1 min le geste) couvrent au moins une fois **3154 cellules** du registre sur 7876 et **490 fonctions** de la Seiten-Abdeckung sur 767 : tout ce qu'un geste jouable à l'écran peut toucher.
+**1984 gestes** (≈ 1984 min à 1 min le geste) couvrent au moins une fois **2971 cellules** du registre sur 7876 et **393 fonctions** de la Seiten-Abdeckung sur 767 : tout ce qu'un geste jouable à l'écran peut toucher.
 
 ## Méthode
 
 Couverture par les fonctions du registre (register-spalten.mjs : kontrollZiele, funktionsAnker) ; jouable = pruefen.mjs (pruefeTag, catalogue des recettes) sans faute, ni ecran.spielbar=false, ni erwartet still, et toute la fermeture nach du même jour jouable ; glouton par unité (geste + dépendances non choisies) sous deux règles — « maximum » (le plus d'éléments non couverts d'abord) et « rapport » (éléments neufs par geste ajouté) — chacune suivie d'un élagage à rebours, la liste la plus courte gardée ; ordre du jour = ordneTag (tagesplan.mjs).
 
-Drehbuch : 7535 gestes, 5297 jouables à l'écran selon pruefen, 4967 utiles (dépendances du jour jouables).
+Drehbuch : 7706 gestes, 4932 jouables à l'écran selon pruefen, 4472 utiles (dépendances du jour jouables).
 
 ## Les comptes
 
 | | total | couvrables | couverts par la liste | non couvrables |
 |---|---:|---:|---:|---:|
-| cellules (porte × contrôle) | 7876 | 3154 | 3154 | 4722 |
-| fonctions | 767 | 490 | 490 | 277 |
+| cellules (porte × contrôle) | 7876 | 2971 | 2971 | 4905 |
+| fonctions | 767 | 393 | 393 | 374 |
 
 ### Pourquoi des cellules ne se couvrent pas
 
 | cause | nombre |
 |---|---:|
-| aucun geste jouable à l'écran (pruefen : aucune recette d'écran) | 1891 |
-| aucun geste du Drehbuch ne touche cette porte de lecture | 1694 |
-| aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false) | 478 |
-| aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) | 311 |
-| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 267 |
-| aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent) | 54 |
+| aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false) | 2197 |
+| aucun geste jouable à l'écran (pruefen : aucune recette d'écran) | 1915 |
+| aucun geste jouable à l'écran (pruefen : essai interdit sans ancre d'action) | 312 |
+| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 305 |
+| aucun geste jouable à l'écran (ancre d'action absente du code servi) | 94 |
+| aucun geste jouable à l'écran (pruefen : essai par la base, eingabe.basis fautif ou absent) | 55 |
 | aucun geste jouable à l'écran (pruefen : la recette exige des valeurs absentes) | 11 |
 | aucun geste jouable à l'écran (pruefen : autre faute) | 11 |
 | aucun geste jouable à l'écran (porte silencieuse) | 5 |
@@ -37,9 +37,10 @@ La liste nominative est dans le JSON (`nonCouvrables.liste`).
 
 | cause | nombre |
 |---|---:|
-| aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false) | 261 |
+| aucun geste jouable à l'écran (écarté par le Drehbuch, ecran.spielbar=false) | 281 |
+| aucun geste jouable à l'écran (ancre d'action absente du code servi) | 54 |
+| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 28 |
 | aucun geste du Drehbuch ne nomme cette ancre de fonction | 11 |
-| des gestes jouables le nomment, mais chacun dépend le même jour d'un geste non jouable | 5 |
 
 La liste nominative est dans le JSON (`nonCouvrables.liste`).
 
@@ -47,36 +48,36 @@ La liste nominative est dans le JSON (`nonCouvrables.liste`).
 
 | jour | gestes |
 |---|---:|
-| 2026-11-26 | 358 |
-| 2026-11-27 | 140 |
-| 2026-11-28 | 209 |
-| 2026-11-29 | 245 |
-| 2026-11-30 | 258 |
-| 2026-12-01 | 22 |
-| 2026-12-02 | 19 |
-| 2026-12-03 | 219 |
+| 2026-11-26 | 333 |
+| 2026-11-27 | 130 |
+| 2026-11-28 | 187 |
+| 2026-11-29 | 218 |
+| 2026-11-30 | 241 |
+| 2026-12-01 | 23 |
+| 2026-12-02 | 18 |
+| 2026-12-03 | 212 |
 | 2026-12-04 | 233 |
-| 2026-12-05 | 59 |
-| 2026-12-06 | 62 |
+| 2026-12-05 | 57 |
+| 2026-12-06 | 64 |
 | 2026-12-07 | 86 |
-| 2026-12-08 | 51 |
-| 2026-12-09 | 32 |
-| 2026-12-10 | 33 |
-| 2026-12-11 | 46 |
-| 2026-12-12 | 25 |
-| 2026-12-13 | 14 |
-| 2026-12-14 | 26 |
-| 2026-12-15 | 33 |
-| 2026-12-16 | 10 |
+| 2026-12-08 | 46 |
+| 2026-12-09 | 30 |
+| 2026-12-10 | 18 |
+| 2026-12-11 | 20 |
+| 2026-12-12 | 6 |
+| 2026-12-13 | 8 |
+| 2026-12-14 | 22 |
+| 2026-12-15 | 15 |
+| 2026-12-16 | 15 |
 | 2027-01-04 | 1 |
 | 2027-01-06 | 1 |
-| **total** | **2182** |
+| **total** | **1984** |
 
 ## Monde de la veille
 
 les dépendances nach des jours d'avant sont incluses quand elles sont jouables ; celles qui ne le sont pas sont nommées ici (le joueur ne les bloque pas, mais l'objet y naît).
 
-35 geste(s) choisi(s) dépendent d'un geste d'un jour d'avant non jouable à l'écran (liste dans le JSON) : leur objet doit exister par le banc ou la base.
+60 geste(s) choisi(s) dépendent d'un geste d'un jour d'avant non jouable à l'écran (liste dans le JSON) : leur objet doit exister par le banc ou la base.
 
 ## Jouer la liste
 
@@ -89,45 +90,31 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 ## Les ids, jour par jour
 
-<details><summary>2026-11-26 — 358 gestes</summary>
+<details><summary>2026-11-26 — 333 gestes</summary>
 
-- `2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung`
-- `2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung`
-- `2026-11-26|einsatzleiter|glocke-ablehnung|M10-B02#stoerung`
-- `2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung`
+- `2026-11-26|mitarbeiter|vorschuss-antrag|M01#v3`
 - `2026-11-26|k10-einsatzleiter-refus-verwaltung#deckung`
-- `2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung`
 - `2026-11-26|k10-mitarbeiter-refus-plan-zeitbefundrepository-melden#deckung`
-- `2026-11-26|k10-projektmanager-refus-kraftstoff#deckung`
 - `2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung`
 - `2026-11-26|k10-verwaltung-refus-tankbeleg-zuordnung#deckung`
 - `2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung`
-- `2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung`
 - `2026-11-26|k10-statistiker-refus-nichtkonformitaet-abschluss#deckung`
 - `2026-11-26|k10-unterkunft-refus-fahrgemeinschaft#deckung`
 - `2026-11-26|unterkunft|funktion|uh-r1#v3`
-- `2026-11-26|material|funktion|material-kaskade-storno#v3`
 - `2026-11-26|material|funktion|material-engpass-avant-einsatz#v3`
 - `2026-11-26|material|funktion|material-lage-reutilisation#v3`
-- `2026-11-26|statistiker|funktion|statistiker-remontees#v3`
-- `2026-11-26|material|funktion|material-lage-cout-pour-rien#v3`
 - `2026-11-26|statistiker|funktion|statistiker-alarme#v3`
-- `2026-11-26|statistiker|funktion|statistiker-pilotage#v3`
 - `2026-11-26|k10-qm-refus-sakra#deckung`
-- `2026-11-26|lohn|funktion|lohn-suche-globale#v3`
 - `2026-11-26|k10-lnb-refus-audit-mappe#deckung`
 - `2026-11-26|lohn|buero-eintragen|M01#v3`
 - `2026-11-26|gf|buero-pruefen|M01#v3`
 - `2026-11-26|k10-unterkunft-refus-kosten#deckung`
-- `2026-11-26|k10-einsatzleiter-refus-lohn-export#deckung`
 - `2026-11-26|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollanlegen#deckung`
 - `2026-11-26|k10-lnb-refus-qm-freigabe#deckung`
 - `2026-11-26|k10-fahrgemeinschaft-refus-dokument-archivieren#deckung`
 - `2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle`
 - `2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle`
-- `2026-11-26|projektmanager|ohne-grund|anschlaegeRepository.aendern#kontrolle`
 - `2026-11-26|gf|veraltet|anschlaegeRepository.erstellen#kontrolle`
-- `2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle`
 - `2026-11-26|mitarbeiter|ohne-g0|sonstigeAntraegeRepository.antragStellen#kontrolle`
 - `2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle`
 - `2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.antragStellen#kontrolle`
@@ -196,7 +183,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|gf|passage|koordinationRepository.zielSpeichern#kontrolle`
 - `2026-11-26|qm|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle`
 - `2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle`
-- `2026-11-26|mitarbeiter|ohne-grund|kraftstoffRepository.einreichen#kontrolle`
 - `2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle`
 - `2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle`
 - `2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle`
@@ -210,6 +196,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|qm|falscher-akteur|rechnungRepository.bestaetigen#kontrolle`
 - `2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle`
 - `2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle`
+- `2026-11-26|qm|falscher-akteur|rechnungRepository.zeitraumZuordnen#kontrolle`
 - `2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle`
 - `2026-11-26|lohn|ohne-grund|azkKorrekturRepository.korrigieren#kontrolle`
 - `2026-11-26|lohn|passage|azkKorrekturRepository.korrigieren#kontrolle`
@@ -279,7 +266,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle`
 - `2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungLiefern#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|menue-r2#v3`
 - `2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungSpeichern#kontrolle`
 - `2026-11-26|mitarbeiter|funktion|menue-r3#v3`
@@ -293,13 +279,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle`
 - `2026-11-26|mitarbeiter|veraltet|zeitbefundRepository.melden#kontrolle`
 - `2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3`
-- `2026-11-26|mitarbeiter|funktion|hoch474-monat#v3`
 - `2026-11-26|verwaltung|ohne-v1|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle`
 - `2026-11-26|verwaltung|ohne-v1|verwaltungRepository.standardTypenSicherstellen#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3`
 - `2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle`
-- `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle`
 - `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle`
 - `2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle`
 - `2026-11-26|master|rechte-entzug|buero|lohn#kontrolle`
@@ -307,14 +289,11 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.eintragen#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.konditionSetzen#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle`
-- `2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3`
 - `2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle`
 - `2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3`
 - `2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle`
-- `2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle`
 - `2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle`
 - `2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle`
 - `2026-11-26|lohn|recht-entzogen|lohnExportRepository.hinterlegen#kontrolle`
@@ -378,8 +357,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle`
 - `2026-11-26|lohn|falscher-akteur|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle`
 - `2026-11-26|einsatzleiter|veraltet|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle`
-- `2026-11-26|statistiker|ohne-grund|entscheidungRepository.korrigieren#kontrolle`
-- `2026-11-26|statistiker|ohne-grund|statistikRepository.eigeneKostenLoeschen#kontrolle`
 - `2026-11-26|statistiker|ohne-grund|wirtschaftRegelnRepository.zuruecksetzen#kontrolle`
 - `2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle`
 - `2026-11-26|projektmanager|falscher-akteur|wirtschaftRegelnRepository.zuruecksetzen#kontrolle`
@@ -408,7 +385,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-26|qm|falscher-akteur|rechnungRepository.vorschlagWiederherstellen#kontrolle`
 - `2026-11-26|gf|veraltet|rechnungRepository.vorschlagWiederherstellen#kontrolle`
 - `2026-11-26|material|passage|materialRepository.stornoAufheben#kontrolle`
-- `2026-11-26|statistiker|ohne-grund|statistikRepository.eigeneKostenWiederherstellen#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle`
 - `2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle`
 - `2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle`
@@ -452,24 +428,21 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-11-27 — 140 gestes</summary>
+<details><summary>2026-11-27 — 130 gestes</summary>
 
 - `2026-11-27|k10-verwaltung-refus-abschluss#deckung`
 - `2026-11-27|k10-mitarbeiter-refus-plan-zeitbefundrepository-istsetzen#deckung`
+- `2026-11-27|lohn|stundenloehne-lesen|M13#stoerung`
 - `2026-11-27|k10-projektmanager-refus-lohn-abzuege#deckung`
 - `2026-11-27|k10-fahrgemeinschaft-refus-zeitbefund#deckung`
-- `2026-11-27|k10-verwaltung-refus-buero#deckung`
 - `2026-11-27|k10-mitarbeiter-refus-antr-kraftstoffrepository-belegeinreichen#deckung`
 - `2026-11-27|k10-projektmanager-refus-abwesenheit#deckung`
-- `2026-11-27|k10-lohn-refus-unbest-rueckrepository-erfassen#deckung`
 - `2026-11-27|k10-unterkunft-refus-fuhrpark#deckung`
-- `2026-11-27|master|funktion|master-lupe-datei#v3`
-- `2026-11-27|master|funktion|master-lupe-warteschlange#v3`
 - `2026-11-27|unterkunft|funktion|uu-r3#v3`
+- `2026-11-27|statistiker|funktion|statistiker-mitteilungen#v3`
 - `2026-11-27|statistiker|funktion|statistiker-bilanz#v3`
 - `2026-11-27|k10-qm-refus-ln#deckung`
 - `2026-11-27|k10-material-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung`
-- `2026-11-27|k10-unterkunft-refus-entscheidung-vorschlag#deckung`
 - `2026-11-27|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-fahrzeugdokumentanleg#deckung`
 - `2026-11-27|k10-fahrgemeinschaft-refus-kette#deckung`
 - `2026-11-27|mitarbeiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle`
@@ -526,7 +499,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-27|master|rechte-entzug|urlaubkonto|verwaltung#kontrolle`
 - `2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle`
 - `2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle`
-- `2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle`
 - `2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle`
 - `2026-11-27|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle`
 - `2026-11-27|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle`
@@ -534,23 +506,17 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle`
 - `2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle`
 - `2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle`
-- `2026-11-27|mitarbeiter|funktion|kfa-r2#v3`
 - `2026-11-27|mitarbeiter|ohne-grund|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle`
 - `2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle`
 - `2026-11-27|mitarbeiter|funktion|mobbar-r2#v3`
 - `2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle`
 - `2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle`
-- `2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle`
-- `2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle`
-- `2026-11-27|mitarbeiter|funktion|hoch474-quartal#v3`
 - `2026-11-27|mitarbeiter|funktion|hoch474-bilanz#v3`
 - `2026-11-27|projektmanager|ohne-grund|projekteRepository.loeschen#kontrolle`
-- `2026-11-27|mitarbeiter|funktion|hoch474-fuel#v3`
 - `2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle`
 - `2026-11-27|gf|veraltet|projekteRepository.loeschen#kontrolle`
 - `2026-11-27|master|ohne-grund|woerterbuchRepository.ablehnen#kontrolle`
 - `2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle`
-- `2026-11-27|mitarbeiter|funktion|hoch474-stamm#v3`
 - `2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.ablehnen#kontrolle`
 - `2026-11-27|mitarbeiter|funktion|hoch474-projekte#v3`
 - `2026-11-27|master|veraltet|woerterbuchRepository.ablehnen#kontrolle`
@@ -597,7 +563,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-11-28 — 209 gestes</summary>
+<details><summary>2026-11-28 — 187 gestes</summary>
 
 - `2026-11-28|einsatzleiter|nicht-durchgefuehrt-ohne-grund|B05-M01#stoerung`
 - `2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung`
@@ -610,38 +576,24 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|k10-mitarbeiter-refus-antr-lnrepository-einreichen#deckung`
 - `2026-11-28|k10-lohn-refus-unbest-rueckrepository-erinnern#deckung`
 - `2026-11-28|teamleiter|funktion|teamleiter-postfach#v3`
-- `2026-11-28|lnb|funktion|lnb-liste-travail#v3`
 - `2026-11-28|master|funktion|tiroir-r1#v3`
 - `2026-11-28|verwaltung|funktion|kunden-r1#v3`
 - `2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3`
+- `2026-11-28|lnb|funktion|lnb-ouvrir-avant-decider#v3`
 - `2026-11-28|projektmanager|funktion|mb-r2#v3`
-- `2026-11-28|master|funktion|tiroir-r2#v3`
-- `2026-11-28|lohn|funktion|U-BK-03#v3`
 - `2026-11-28|verwaltung|funktion|kunden-r2#v3`
-- `2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3`
 - `2026-11-28|master|funktion|master-personalakte-trennen#v3`
-- `2026-11-28|einsatzleiter|funktion|fav-r2#v3`
 - `2026-11-28|verwaltung|funktion|kunden-r3#v3`
 - `2026-11-28|einsatzleiter|funktion|tasten-r1#v3`
-- `2026-11-28|einsatzleiter|funktion|tasten-r2#v3`
 - `2026-11-28|verwaltung|funktion|kunden-r5#v3`
 - `2026-11-28|fuhrpark|funktion|fuhrpark-postfach-oeffnen#v3`
 - `2026-11-28|verwaltung|funktion|kunden-r7#v3`
 - `2026-11-28|einsatzleiter|funktion|sd-r3#v3`
 - `2026-11-28|einsatzleiter|funktion|sd-r4#v3`
-- `2026-11-28|lnb|funktion|lnp-r5#v3`
 - `2026-11-28|gf|funktion|chefin-kacheln#v3`
-- `2026-11-28|lnb|funktion|lnp-r6#v3`
-- `2026-11-28|lnb|funktion|lnw-vorbereitung-r1#v3`
-- `2026-11-28|lnb|funktion|lnw-vorbereitung-r2#v3`
-- `2026-11-28|lnb|funktion|lnw-vorbereitung-r3#v3`
-- `2026-11-28|einsatzleiter|funktion|U-ZE-09#v3`
-- `2026-11-28|lnb|funktion|lnw-vorbereitung-r5#v3`
 - `2026-11-28|einsatzleiter|funktion|U-ZE-11#v3`
-- `2026-11-28|einsatzleiter|funktion|U-ZE-12#v3`
 - `2026-11-28|k10-fuhrpark-refus-assistent-planungrepository-writeweekzusammengefue#deckung`
 - `2026-11-28|k10-unterkunft-refus-entscheidung#deckung`
-- `2026-11-28|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollwiderrufen#deckung`
 - `2026-11-28|k10-fahrgemeinschaft-refus-erfahrung#deckung`
 - `2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle`
 - `2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisSpeichern#kontrolle`
@@ -656,7 +608,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|gf|veraltet|koordinationRepository.entscheidungVertagen#kontrolle`
 - `2026-11-28|einsatzleiter|ohne-grund|koordinationRepository.todoStatus#kontrolle`
 - `2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle`
-- `2026-11-28|lohn|falscher-akteur|koordinationRepository.todoStatus#kontrolle`
 - `2026-11-28|einsatzleiter|veraltet|koordinationRepository.todoStatus#kontrolle`
 - `2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.doppelbelegFreigeben#kontrolle`
 - `2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle`
@@ -689,7 +640,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle`
 - `2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle`
 - `2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle`
-- `2026-11-28|mitarbeiter|ohne-grund|materialRepository.uebergabeBestaetigen#kontrolle`
 - `2026-11-28|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle`
 - `2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle`
 - `2026-11-28|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle`
@@ -731,9 +681,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|kfm-r1#v3`
 - `2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle`
-- `2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3`
 - `2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.zeileEntfernt#kontrolle`
 - `2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle`
+- `2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zuruecknehmen#kontrolle`
 - `2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|sm-r2#v3`
 - `2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle`
@@ -741,7 +691,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|mitarbeiter|funktion|sm-r4#v3`
 - `2026-11-28|fahrgemeinschaft|ohne-grund|fgProblemRepository.wiederOeffnen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|hoch474-notation#v3`
-- `2026-11-28|mitarbeiter|funktion|hoch474-wa#v3`
 - `2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle`
 - `2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle`
 - `2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle`
@@ -751,14 +700,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle`
-- `2026-11-28|gf|ohne-grund|koordinationRepository.berichtWiederherstellen#kontrolle`
 - `2026-11-28|mitarbeiter|funktion|hoch474-konto#v3`
-- `2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3`
 - `2026-11-28|master|ohne-grund|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle`
 - `2026-11-28|master|ohne-grund|koordinationRepository.entscheidungZuruecknehmen#kontrolle`
-- `2026-11-28|gf|ohne-grund|koordinationRepository.todoOrganisationZurueckziehen#kontrolle`
-- `2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoOrganisationZurueckziehen#kontrolle`
-- `2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle`
 - `2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle`
 - `2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle`
 - `2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle`
@@ -811,23 +755,20 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-11-29 — 245 gestes</summary>
+<details><summary>2026-11-29 — 218 gestes</summary>
 
 - `2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung`
 - `2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung`
-- `2026-11-29|k10-statistiker-refus-anschlaege#deckung`
 - `2026-11-29|k10-verwaltung-refus-material#deckung`
 - `2026-11-29|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-bewerten#deckung`
 - `2026-11-29|k10-statistiker-refus-ln-anforderung#deckung`
-- `2026-11-29|projektmanager|funktion|pm-pdf-export#v3`
-- `2026-11-29|kraftstoff|funktion|kraftstoff-whatsapp-bericht#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r1#v3`
 - `2026-11-29|fuhrpark|funktion|fuhrpark-fahrten#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r2#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r3#v3`
-- `2026-11-29|statistiker|funktion|statistiker-rentab-export#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r4#v3`
 - `2026-11-29|gf|funktion|chefin-ueberwachung#v3`
+- `2026-11-29|teamleiter|funktion|bl-r1#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r5#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r6#v3`
 - `2026-11-29|einsatzleiter|funktion|akte-r7#v3`
@@ -841,7 +782,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3`
 - `2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-urlaub-voir#v3`
 - `2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r1#v3`
-- `2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r4#v3`
 - `2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r6#v3`
 - `2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r8#v3`
 - `2026-11-29|einsatzleiter|funktion|einsatzleiter-cockpit-accueil#v3`
@@ -864,27 +804,17 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|einsatzleiter|funktion|iv-r1#v3`
 - `2026-11-29|einsatzleiter|funktion|iv-r2#v3`
 - `2026-11-29|einsatzleiter|funktion|iv-r3#v3`
-- `2026-11-29|einsatzleiter|funktion|einsatzleiter-lohn-suivi-lecture#v3`
-- `2026-11-29|einsatzleiter|funktion|nw-r1#v3`
-- `2026-11-29|einsatzleiter|funktion|nw-r2#v3`
-- `2026-11-29|einsatzleiter|funktion|nw-r3#v3`
-- `2026-11-29|einsatzleiter|funktion|nw-r4#v3`
 - `2026-11-29|einsatzleiter|funktion|lupe-r1#v3`
-- `2026-11-29|einsatzleiter|funktion|lupe-r2#v3`
 - `2026-11-29|einsatzleiter|funktion|lupe-r3#v3`
-- `2026-11-29|einsatzleiter|funktion|nav-r1#v3`
-- `2026-11-29|einsatzleiter|funktion|nav-r2#v3`
 - `2026-11-29|einsatzleiter|funktion|nav-r3#v3`
 - `2026-11-29|einsatzleiter|funktion|faden-r1#v3`
 - `2026-11-29|einsatzleiter|funktion|faden-r2#v3`
 - `2026-11-29|einsatzleiter|funktion|faden-r3#v3`
 - `2026-11-29|einsatzleiter|funktion|einsatzleiter-uk-vertraege#v3`
 - `2026-11-29|einsatzleiter|funktion|einsatzleiter-quartal-bilanz-lecture#v3`
-- `2026-11-29|einsatzleiter|funktion|einsatzleiter-plan-stellungnahme-banner#v3`
 - `2026-11-29|einsatzleiter|funktion|wp-r1#v3`
 - `2026-11-29|k10-unterkunft-refus-verlauf#deckung`
 - `2026-11-29|k10-kraftstoff-refus-fzprotokoll-fuhrparkrepository-fahrzeuganfrageerledi#deckung`
-- `2026-11-29|einsatzleiter|ohne-grund|rueckRepository.erfassen#kontrolle`
 - `2026-11-29|einsatzleiter|passage|rueckRepository.erinnern#kontrolle`
 - `2026-11-29|gf|veraltet|rueckRepository.erinnern#kontrolle`
 - `2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle`
@@ -960,7 +890,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.wocheBestaetigen#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.zeileEntfernt#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.zuruecknehmen#kontrolle`
-- `2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.erfassen#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.erinnern#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.fallErledigt#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.validieren#kontrolle`
@@ -973,7 +902,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle`
-- `2026-11-29|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle`
 - `2026-11-29|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle`
 - `2026-11-29|master|rechte-entzug|einsatz_freigabe|einsatzleiter#kontrolle`
@@ -1001,9 +929,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|gf|veraltet|fuhrparkRepository.kfzKostenLoeschen#kontrolle`
 - `2026-11-29|fuhrpark|passage|fuhrparkRepository.loeschen#kontrolle`
 - `2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.versicherungLoeschen#kontrolle`
-- `2026-11-29|teamleiter|ohne-grund|koordinationRepository.todoLoeschen#kontrolle`
-- `2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle`
-- `2026-11-29|gf|veraltet|koordinationRepository.todoLoeschen#kontrolle`
 - `2026-11-29|kraftstoff|ohne-grund|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle`
 - `2026-11-29|qm|falscher-akteur|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle`
 - `2026-11-29|gf|veraltet|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle`
@@ -1028,23 +953,15 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-29|gf|veraltet|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle`
 - `2026-11-29|mitarbeiter|ohne-grund|lnRepository.entfernen#kontrolle`
 - `2026-11-29|mitarbeiter|funktion|mad-r4#v3`
-- `2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle`
 - `2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle`
-- `2026-11-29|statistiker|ohne-grund|statistikRepository.kostenmodellZuruecksetzen#kontrolle`
 - `2026-11-29|statistiker|ohne-grund|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle`
 - `2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle`
-- `2026-11-29|mitarbeiter|funktion|hoch474-antr#v3`
 - `2026-11-29|statistiker|ohne-s3|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle`
 - `2026-11-29|mitarbeiter|funktion|hoch474-abwesenheiten#v3`
-- `2026-11-29|mitarbeiter|funktion|hoch474-todos#v3`
 - `2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle`
 - `2026-11-29|einsatzleiter|ohne-grund|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle`
-- `2026-11-29|mitarbeiter|funktion|hoch474-unterkunft#v3`
-- `2026-11-29|mitarbeiter|funktion|hoch474-fahrgemeinschaft#v3`
 - `2026-11-29|lnb|passage|lnManagementRepository.dateiWiederherstellen#kontrolle`
 - `2026-11-29|mitarbeiter|funktion|hoch474-ma-chat#v3`
-- `2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle`
-- `2026-11-29|mitarbeiter|funktion|hoch474-ma-material#v3`
 - `2026-11-29|einsatzleiter|ohne-r2|rueckRepository.fallErledigt#kontrolle`
 - `2026-11-29|mitarbeiter|funktion|hoch474-ma-profil#v3`
 - `2026-11-29|mitarbeiter|ohne-r2|durchfuehrungRepository.sakraMeldung#kontrolle`
@@ -1061,28 +978,28 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-11-30 — 258 gestes</summary>
+<details><summary>2026-11-30 — 241 gestes</summary>
 
 - `2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung`
 - `2026-11-30|k10-statistiker-refus-antraege#deckung`
+- `2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung`
+- `2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung`
+- `2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung`
+- `2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung`
 - `2026-11-30|k10-verwaltung-refus-notation#deckung`
+- `2026-11-30|fahrgemeinschaft|fahrer-wieder-lesen|B04#stoerung`
 - `2026-11-30|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-massnahmeh#deckung`
 - `2026-11-30|k10-einsatzleiter-nichtgetragen-einsatzleiter-cockpit-ist-zeiten#deckung`
+- `2026-11-30|teamleiter|funktion|teamleiter-unbest-board#v3`
 - `2026-11-30|einsatzleiter|funktion|U-ZE-01#v3`
 - `2026-11-30|unterkunft|funktion|ue-r1#v3`
-- `2026-11-30|master|funktion|bilanz-r2#v3`
+- `2026-11-30|projektmanager|funktion|pm-postfach-lecture#v3`
 - `2026-11-30|verwaltung|funktion|verwaltung-radare-dokumente#v3`
-- `2026-11-30|material|funktion|material-bedarf-historie#v3`
-- `2026-11-30|projektmanager|funktion|pm-rentabilitaet#v3`
 - `2026-11-30|lnb|funktion|lnb-sakra-qualitaet#v3`
 - `2026-11-30|teamleiter|funktion|teamleiter-verlauf-lire#v3`
 - `2026-11-30|verwaltung|funktion|pfl-r2#v3`
-- `2026-11-30|material|funktion|material-verlauf-filtrable#v3`
 - `2026-11-30|fuhrpark|funktion|fuhrpark-unnoetige-kosten#v3`
 - `2026-11-30|verwaltung|funktion|pfl-r3#v3`
-- `2026-11-30|lnb|funktion|lnwb-r2#v3`
-- `2026-11-30|einsatzleiter|funktion|U-ZE-07#v3`
-- `2026-11-30|gf|funktion|chefin-rentab-defizit#v3`
 - `2026-11-30|fuhrpark|funktion|fuhrpark-welches-fahrzeug#v3`
 - `2026-11-30|k10-fuhrpark-refus-quartal-planungrepository-writeweek#deckung`
 - `2026-11-30|k10-kraftstoff-refus-fzpostfach-fuhrparkrepository-fahrzeugdokumentloesc#deckung`
@@ -1102,9 +1019,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|kraftstoff|passage|kraftstoffRepository.wegToleranzSpeichern#kontrolle`
 - `2026-11-30|qm|falscher-akteur|kraftstoffRepository.wegToleranzSpeichern#kontrolle`
 - `2026-11-30|gf|veraltet|kraftstoffRepository.wegToleranzSpeichern#kontrolle`
-- `2026-11-30|lohn|passage|lohnRepository.konfigSetzen#kontrolle`
-- `2026-11-30|qm|falscher-akteur|lohnRepository.konfigSetzen#kontrolle`
-- `2026-11-30|gf|veraltet|lohnRepository.konfigSetzen#kontrolle`
 - `2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle`
 - `2026-11-30|lohn|passage|lohnRepository.vmaRegelSetzen#kontrolle`
 - `2026-11-30|qm|falscher-akteur|lohnRepository.vmaRegelSetzen#kontrolle`
@@ -1138,7 +1052,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubVerbuchen#kontrolle`
 - `2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle`
 - `2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.abzugStornieren#kontrolle`
-- `2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragBearbeiten#kontrolle`
 - `2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragStellen#kontrolle`
 - `2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinBuchen#kontrolle`
 - `2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle`
@@ -1190,14 +1103,9 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle`
-- `2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenLoeschen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenSpeichern#kontrolle`
-- `2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenWiederherstellen#kontrolle`
-- `2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellZuruecksetzen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumSetzen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle`
-- `2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenZuruecksetzen#kontrolle`
-- `2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungSetzen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.setzen#kontrolle`
 - `2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.zuruecksetzen#kontrolle`
 - `2026-11-30|master|rechte-entzug|ln|lnb#kontrolle`
@@ -1242,12 +1150,10 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|material|recht-entzogen|materialRepository.inventarSpeichern#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenMelden#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.qrEinzelKategorieSetzen#kontrolle`
-- `2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEinreichen#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEntscheiden#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.rueckgabeNeuEntscheiden#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.stornoAufheben#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.transferBuchen#kontrolle`
-- `2026-11-30|material|recht-entzogen|materialRepository.uebergabeBestaetigen#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.verbrauchsartSetzen#kontrolle`
 - `2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle`
@@ -1277,6 +1183,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle`
 - `2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle`
 - `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3`
+- `2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r5#v3`
 - `2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle`
 - `2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle`
 - `2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle`
@@ -1289,17 +1196,11 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle`
 - `2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-woche#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-lage#v3`
-- `2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle`
 - `2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-fzpostfach#v3`
-- `2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzwartung#v3`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzereignis#v3`
 - `2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle`
-- `2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3`
 - `2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle`
 - `2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3`
 - `2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle`
@@ -1316,7 +1217,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.einstellungenSpeichern#kontrolle`
 - `2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle`
 - `2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wegToleranzSpeichern#kontrolle`
-- `2026-11-30|lohn|ohne-r2|lohnRepository.konfigSetzen#kontrolle`
 - `2026-11-30|lohn|ohne-r2|lohnRepository.nachweisErzeugt#kontrolle`
 - `2026-11-30|lohn|ohne-r2|lohnRepository.vmaRegelSetzen#kontrolle`
 - `2026-11-30|unterkunft|ohne-r2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle`
@@ -1324,7 +1224,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-01 — 22 gestes</summary>
+<details><summary>2026-12-01 — 23 gestes</summary>
 
 - `2026-12-01|verwaltung|dokument-anfordern|M06#v3`
 - `2026-12-01|k10-verwaltung-refus-projekte#deckung`
@@ -1343,6 +1243,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle`
 - `2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle`
 - `2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle`
+- `2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3`
 - `2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3`
 - `2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3`
 - `2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3`
@@ -1351,9 +1252,8 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-02 — 19 gestes</summary>
+<details><summary>2026-12-02 — 18 gestes</summary>
 
-- `2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung`
 - `2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle`
 - `2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle`
 - `2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle`
@@ -1375,7 +1275,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-03 — 219 gestes</summary>
+<details><summary>2026-12-03 — 212 gestes</summary>
 
 - `2026-12-03|einsatzleiter|schicht-planen|M01#v3`
 - `2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3`
@@ -1383,11 +1283,14 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|mitarbeiter|schicht-bestaetigen|M01#v3`
 - `2026-12-03|mitarbeiter|kraftstoff-anfrage|nr19#v3`
 - `2026-12-03|mitarbeiter|schicht-bestaetigen|M13#v3`
+- `2026-12-03|master|diagnose-offline-cas|synchro#v3`
 - `2026-12-03|mitarbeiter|kraftstoff-anfrage|nr29#v3`
 - `2026-12-03|lohn|lohnmonat-lesen|2026-11#v3`
 - `2026-12-03|kraftstoff|beleg-pruefen|nr7#v3`
 - `2026-12-03|lohn|klaerungen-lesen|2026-11#v3`
 - `2026-12-03|lohn|klaerung-fragen|2026-11#v3`
+- `2026-12-03|lohn|nachweise-erzeugen|2026-11#v3`
+- `2026-12-03|lohn|azk-lesen|2026-11#v3`
 - `2026-12-03|k10-mitarbeiter-refus-chat-anschlaegerepository-alsgelesen#deckung`
 - `2026-12-03|kraftstoff|lohnabzug-vorschlagen|M02#v3`
 - `2026-12-03|kraftstoff|anfrage-freigeben|nr19#v3`
@@ -1401,12 +1304,15 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|lohn|buero-erfassen|M01#v3`
 - `2026-12-03|gf|buero-pruefen|M01#v3`
 - `2026-12-03|statistiker|umlage-aufteilen|kostenmodell#v3`
+- `2026-12-03|statistiker|t1-13-statistik-lohn|fenster#v3`
+- `2026-12-03|mitarbeiter|chat-gruppe-schreiben|M04#v3`
 - `2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3`
+- `2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3`
 - `2026-12-03|statistiker|t8-5-kosten-november|lohn#v3`
-- `2026-12-03|unterkunft|t8-6-zahlung-november|U01#v3`
 - `2026-12-03|k10-teamleiter-nichtgetragen-organisation#deckung`
 - `2026-12-03|k10-kraftstoff-refus-fzereignis-fuhrparkrepository-pannestatussetzen#deckung`
 - `2026-12-03|mitarbeiter|material-rueckgabe|M06-be-set#v3`
+- `2026-12-03|material|rueckgabe-annehmen|M06-be-set#v3`
 - `2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle`
 - `2026-12-03|qm|falscher-akteur|abschlussRepository.schliessen#kontrolle`
 - `2026-12-03|gf|veraltet|abschlussRepository.schliessen#kontrolle`
@@ -1435,7 +1341,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|fuhrpark|kfzkosten-loeschen-refus|SB-VT2604-steuer#stoerung`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelbelegFreigeben#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle`
-- `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.pruefungWiederOeffnen#kontrolle`
 - `2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungAnfordern#kontrolle`
@@ -1447,16 +1352,11 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.korrigieren#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.zuruecknehmen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.anlegen#kontrolle`
-- `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fallVerwerfen#kontrolle`
-- `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle`
-- `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle`
-- `2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle`
-- `2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle`
 - `2026-12-03|lohn|recht-entzogen|lohnSammelRepository.sammelFreigeben#kontrolle`
@@ -1464,7 +1364,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|lohn|recht-entzogen|sonderfallRepository.setzen#kontrolle`
 - `2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle`
 - `2026-12-03|einsatzleiter|monat-zu|durchfuehrungRepository.alleDurchgefuehrt#kontrolle`
-- `2026-12-03|teamleiter|monat-zu|kontrolleRepository.setzen#kontrolle`
 - `2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle`
 - `2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle`
 - `2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle`
@@ -1478,7 +1377,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.versicherungSpeichern#kontrolle`
 - `2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegEinreichen#kontrolle`
 - `2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegErgaenzen#kontrolle`
-- `2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.einreichen#kontrolle`
 - `2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugBestaetigen#kontrolle`
 - `2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.lohnabzugVorschlagen#kontrolle`
 - `2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungAnfordern#kontrolle`
@@ -1489,6 +1387,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.boxAkzeptieren#kontrolle`
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.boxManuellZuordnen#kontrolle`
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle`
+- `2026-12-03|lnb|monat-zu|lnManagementRepository.neuZuordnen#kontrolle`
 - `2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle`
 - `2026-12-03|lohn|monat-zu|azkKorrekturRepository.korrigieren#kontrolle`
 - `2026-12-03|lohn|monat-zu|bueroRepository.bearbeiten#kontrolle`
@@ -1507,7 +1406,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|statistiker|monat-zu|befundRepository.aufgabeVerknuepfen#kontrolle`
 - `2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle`
 - `2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle`
-- `2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungSetzen#kontrolle`
 - `2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle`
 - `2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.schrittSetzen#kontrolle`
 - `2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.anlegen#kontrolle`
@@ -1543,13 +1441,13 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.ablehnen#kontrolle`
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle`
 - `2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle`
+- `2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle`
 - `2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle`
 - `2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle`
 - `2026-12-03|lohn|monat-zu|azkKorrekturRepository.zuruecknehmen#kontrolle`
 - `2026-12-03|lohn|monat-zu|bueroRepository.konditionEntfernen#kontrolle`
 - `2026-12-03|lohn|monat-zu|bueroRepository.monatOeffnen#kontrolle`
 - `2026-12-03|lohn|monat-zu|bueroRepository.pruefungAufheben#kontrolle`
-- `2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle`
 - `2026-12-03|lohn|monat-zu|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle`
 - `2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle`
 - `2026-12-03|lohn|monat-zu|sonderfallRepository.aufheben#kontrolle`
@@ -1561,10 +1459,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|material|monat-zu|materialRepository.inventarLoeschen#kontrolle`
 - `2026-12-03|gf|monat-zu|notationRepository.bewertungLoeschen#kontrolle`
 - `2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle`
-- `2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle`
-- `2026-12-03|statistiker|monat-zu|statistikRepository.kostenmodellZuruecksetzen#kontrolle`
 - `2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle`
-- `2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungenZuruecksetzen#kontrolle`
 - `2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle`
 - `2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.wiederOeffnen#kontrolle`
 - `2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle`
@@ -1580,9 +1475,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle`
 - `2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegWiederherstellen#kontrolle`
 - `2026-12-03|lnb|monat-zu|rechnungRepository.vorschlagWiederherstellen#kontrolle`
-- `2026-12-03|lohn|monat-zu|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle`
 - `2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle`
-- `2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenWiederherstellen#kontrolle`
 - `2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle`
 - `2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentWiederherstellen#kontrolle`
 - `2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle`
@@ -1601,6 +1494,8 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 <details><summary>2026-12-04 — 233 gestes</summary>
 
+- `2026-12-04|mitarbeiter|antrag-krank|M01#v3`
+- `2026-12-04|gf|antrag-entscheiden|M01-krank#v3`
 - `2026-12-04|mitarbeiter|tankbeleg-hochladen|nr19#v3`
 - `2026-12-04|lohn|klaerung-geklaert|2026-11#v3`
 - `2026-12-04|fuhrpark|kfz-kosten|N-VT2606#v3`
@@ -1670,8 +1565,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwOeffnen#kontrolle`
 - `2026-12-04|lnb|recht-entzogen|rechnungRepository.aufheben#kontrolle`
 - `2026-12-04|lnb|recht-entzogen|rechnungRepository.zeitraumZuordnen#kontrolle`
-- `2026-12-04|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle`
-- `2026-12-04|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle`
 - `2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle`
 - `2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erfassen#kontrolle`
 - `2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle`
@@ -1759,7 +1652,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeSetzen#kontrolle`
 - `2026-12-04|lnb|ohne-m2|lnPostfachRepository.erwartungBestaetigen#kontrolle`
 - `2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle`
-- `2026-12-04|lohn|ohne-m2|lohnRepository.konfigSetzen#kontrolle`
+- `2026-12-04|lohn|ohne-m2|lohnRepository.nachweisErzeugt#kontrolle`
 - `2026-12-04|material|ohne-m2|materialRepository.bewegungBuchen#kontrolle`
 - `2026-12-04|material|ohne-m2|materialRepository.fehlschlagVerbuchen#kontrolle`
 - `2026-12-04|material|ohne-m2|materialRepository.inventarSpeichern#kontrolle`
@@ -1837,7 +1730,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-05 — 59 gestes</summary>
+<details><summary>2026-12-05 — 57 gestes</summary>
 
 - `2026-12-05|einsatzleiter|schicht-planen|M13#v3`
 - `2026-12-05|mitarbeiter|schicht-bestaetigen|M13#v3`
@@ -1846,11 +1739,10 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung`
 - `2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung`
 - `2026-12-05|kraftstoff|chat-refus|nr15-M12#stoerung`
-- `2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung`
-- `2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung`
 - `2026-12-05|verwaltung|au-relance-lesen|M02#v3`
-- `2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung`
+- `2026-12-05|k10-einsatzleiter-nichtgetragen-nav-r2#deckung`
 - `2026-12-05|k10-material-refus-postfach-lnpostfachrepository-prioritaetsetzen#deckung`
+- `2026-12-05|mitarbeiter|t13-8-service-schreiben|M10#v3`
 - `2026-12-05|mitarbeiter|ln-unterwegs|uw-r1#v3`
 - `2026-12-05|mitarbeiter|ln-unterwegs|uw-r2#v3`
 - `2026-12-05|mitarbeiter|ln-unterwegs|uw-r3#v3`
@@ -1873,7 +1765,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.alsGelesen#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.archivieren#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle`
-- `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle`
 - `2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle`
@@ -1901,7 +1792,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-06 — 62 gestes</summary>
+<details><summary>2026-12-06 — 64 gestes</summary>
 
 - `2026-12-06|einsatzleiter|korrektur-ist-november|M01#v3`
 - `2026-12-06|unterkunft|korrektur-zahlung-november|U02#v3`
@@ -1916,6 +1807,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|k10-material-refus-postfach-lnpostfachrepository-kwschliessen#deckung`
 - `2026-12-06|qm|t7-8-qm-uebersicht|akt3#v3`
 - `2026-12-06|projektmanager|nachtrag-erfassen|B03#v3`
+- `2026-12-06|kraftstoff|erfahrung-375|kraftstoff#v3`
 - `2026-12-06|master|erfahrung-375|master#v3`
 - `2026-12-06|lohn|erfahrung-375|lohn#v3`
 - `2026-12-06|lnb|erfahrung-375|lnb#v3`
@@ -1959,6 +1851,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle`
 - `2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
 - `2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
+- `2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
 - `2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeZurueckziehen#kontrolle`
 - `2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle`
 - `2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle`
@@ -1977,7 +1870,6 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-07|verwaltung|austritt-vorschau|M15#v3`
 - `2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung`
 - `2026-12-07|verwaltung|personalakte-medizinisch|M15#v3`
-- `2026-12-07|k10-mitarbeiter-refus-material-materialrepository-rueckgabeeinreichen#deckung`
 - `2026-12-07|master|diagnose-dead-refs|austritt#v3`
 - `2026-12-07|unterkunft|t9-8-auszug|M14#v3`
 - `2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3`
@@ -1989,6 +1881,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3`
 - `2026-12-07|gf|erfahrung-375|gf#v3`
 - `2026-12-07|verwaltung|erfahrung-375|verwaltung#v3`
+- `2026-12-07|unterkunft|erfahrung-375|unterkunft#v3`
 - `2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle`
 - `2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle`
 - `2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle`
@@ -2059,13 +1952,12 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-08 — 51 gestes</summary>
+<details><summary>2026-12-08 — 46 gestes</summary>
 
 - `2026-12-08|teamleiter|aufgabe-frist|aufgabe#v3`
 - `2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3`
 - `2026-12-08|gf|nachtrag-genehmigen|B03#v3`
 - `2026-12-08|verwaltung|psa-liefern|bestellung#v3`
-- `2026-12-08|k10-mitarbeiter-refus-material-materialrepository-uebergabebestaetigen#deckung`
 - `2026-12-08|teamleiter|bericht-archivieren|KW49#v3`
 - `2026-12-08|teamleiter|bericht-wiederherstellen|KW49#v3`
 - `2026-12-08|unterkunft|t9-9-teilzahlung|U02#v3`
@@ -2080,6 +1972,7 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-08|lnb|erfahrung-karte|erf-r5#v3`
 - `2026-12-08|teamleiter|erfahrung-375|teamleiter#v3`
 - `2026-12-08|material|erfahrung-375|material#v3`
+- `2026-12-08|fahrgemeinschaft|erfahrung-375|fahrgemeinschaft#v3`
 - `2026-12-08|qm|erfahrung-375|qm#v3`
 - `2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle`
 - `2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle`
@@ -2090,21 +1983,16 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 - `2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle`
 - `2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle`
-- `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle`
-- `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle`
-- `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle`
-- `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle`
-- `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle`
 - `2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle`
@@ -2115,21 +2003,19 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-09 — 32 gestes</summary>
+<details><summary>2026-12-09 — 30 gestes</summary>
 
 - `2026-12-09|lohn|vorschuss-abziehen|M01#v3`
-- `2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung`
 - `2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung`
-- `2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung`
-- `2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung`
-- `2026-12-09|lohn|t8-11-azk-decembre|2026-12#v3`
 - `2026-12-09|qm|audit-mappe|amp-r1#v3`
+- `2026-12-09|lnb|abschnitt3-fin|KW50#v3`
 - `2026-12-09|qm|audit-mappe|amp-r2#v3`
 - `2026-12-09|einsatzleiter|erfahrung-375|einsatzleiter#v3`
 - `2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3`
 - `2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3`
 - `2026-12-09|statistiker|erfahrung-375|statistiker#v3`
 - `2026-12-09|mitarbeiter|glocke-lesen|T1-1#v3`
+- `2026-12-09|master|datencenter-nachweis-paket|dcnp-r1#v3`
 - `2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3`
 - `2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle`
 - `2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle`
@@ -2152,225 +2038,142 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --liste docs/AUTOPILOT
 
 </details>
 
-<details><summary>2026-12-10 — 33 gestes</summary>
+<details><summary>2026-12-10 — 18 gestes</summary>
 
-- `2026-12-10|gf|digest-lesen|woche3#woche3`
-- `2026-12-10|gf|ziele-dezember|2026-12#woche3`
+- `2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung`
 - `2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3`
 - `2026-12-10|lohn|buero-kalender-lesen|2026-12#woche3`
 - `2026-12-10|lnb|ln-postfach-lesen|B03#woche3`
-- `2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3`
-- `2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3`
 - `2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3`
 - `2026-12-10|projektmanager|katalog-preis|IGO-150#woche3`
 - `2026-12-10|projektmanager|katalog-preis|IGO-175#woche3`
 - `2026-12-10|projektmanager|katalog-preis|IGO-200#woche3`
 - `2026-12-10|projektmanager|projekt-anlegen|B08#woche3`
 - `2026-12-10|projektmanager|machbarkeit-variante|B08#woche3`
-- `2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3`
 - `2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung`
 - `2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3`
 - `2026-12-10|projektmanager|variante-annehmen-refus|B08#woche3`
 - `2026-12-10|gf|variante-annehmen|B08#woche3`
 - `2026-12-10|lohn|nachtrag-lesen|M14-2026-11#woche3`
 - `2026-12-10|kraftstoff|kfz-kosten-versuch|KA-VT2603#woche3`
-- `2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3`
-- `2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3`
-- `2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3`
-- `2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3`
-- `2026-12-10|material|bestand-radar|dezember#woche3`
-- `2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3`
-- `2026-12-10|lohn|konditionen-setzen|M16#woche3`
 - `2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3`
-- `2026-12-10|unterkunft|auszug|U02-M08-M11#woche3`
-- `2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3`
-- `2026-12-10|unterkunft|leerstand|U01-U03-U04#woche3`
-- `2026-12-10|mitarbeiter|unterkunft-lesen|M08#woche3`
-- `2026-12-10|master|konto-lesen|M16#woche3`
+- `2026-12-10|kraftstoff|verbrauch-woche|KW50#woche3`
 
 </details>
 
-<details><summary>2026-12-11 — 46 gestes</summary>
+<details><summary>2026-12-11 — 20 gestes</summary>
 
 - `2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3`
 - `2026-12-11|lnb|lnw-nachfuehren|B03-dezember#woche3`
 - `2026-12-11|lnb|lnw-versenden|B03-dezember-M11#woche3`
 - `2026-12-11|einsatzleiter|baustelle-anlegen|B08#woche3`
 - `2026-12-11|projektmanager|baustelle-uebernehmen|B08#woche3`
-- `2026-12-11|lohn|vorschuss-entscheiden-refus|M09#woche3`
-- `2026-12-11|gf|vorschuss-entscheiden|M09#woche3`
 - `2026-12-11|verwaltung|dokumente-erfassen|M16#woche3`
 - `2026-12-11|einsatzleiter|woche-vorschlagen|KW01-2027-B08#woche3`
 - `2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3`
 - `2026-12-11|verwaltung|pflichten-deckung|M16#woche3`
 - `2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3`
 - `2026-12-11|lnb|klaerung-fragen|B03-2026-12-09#woche3`
-- `2026-12-11|verwaltung|konto-einladen|M16#woche3`
 - `2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-09#woche3`
 - `2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3`
-- `2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3`
-- `2026-12-11|lnb|box-akzeptieren|B03-KW50#woche3`
-- `2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung`
-- `2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung`
-- `2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung`
-- `2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung`
 - `2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3`
 - `2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3`
-- `2026-12-11|master|nachweis-paket|B03#woche3`
 - `2026-12-11|mitarbeiter|fahrzeug-lesen|MA-VT2602-M09#woche3`
 - `2026-12-11|einsatzleiter|material-planen|B08#woche3`
 - `2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3`
-- `2026-12-11|material|team-mitteilung|B08-2027-01-04#woche3`
-- `2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3`
-- `2026-12-11|einsatzleiter|kontrollbogen-vorbereiten|B03#woche3`
-- `2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3`
 - `2026-12-11|einsatzleiter|checkliste|B08#woche3`
-- `2026-12-11|qm|abnahme-kontrolle|B03#woche3`
-- `2026-12-11|fahrgemeinschaft|analyse|B08-2027-01-04#woche3`
-- `2026-12-11|fahrgemeinschaft|fahrzeug-refus|MA-VT2602#woche3`
-- `2026-12-11|statistiker|wirkung-refus|B04#woche3`
-- `2026-12-11|statistiker|defizit-lesen|B04#woche3`
-- `2026-12-11|qm|qm-freigabe|B03-abnahme#woche3`
-- `2026-12-11|einsatzleiter|qm-freigabe-refus|kontrollbogen#woche3`
-- `2026-12-11|einsatzleiter|bericht|B03-abschluss#woche3`
-- `2026-12-11|unterkunft|zahlung|U03-2026-12#woche3`
-- `2026-12-11|teamleiter|bericht-lesen|B03-abschluss#woche3`
-- `2026-12-11|teamleiter|wirkung-erfassen|B04#woche3`
-- `2026-12-11|fahrgemeinschaft|nicht-optimiert|KW01-2027#woche3`
 - `2026-12-11|mitarbeiter|nachweise-lesen|dokumente-M06#woche3`
 
 </details>
 
-<details><summary>2026-12-12 — 25 gestes</summary>
+<details><summary>2026-12-12 — 6 gestes</summary>
 
 - `2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung`
 - `2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3`
 - `2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3`
-- `2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3`
-- `2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3`
-- `2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3`
-- `2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3`
-- `2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3`
-- `2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3`
-- `2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3`
-- `2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3`
-- `2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3`
-- `2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3`
-- `2026-12-12|fuhrpark|zuordnung|KA-VT2603-frei#woche3`
-- `2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3`
-- `2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung`
-- `2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung`
-- `2026-12-12|mitarbeiter|chat|B08-M09#woche3`
-- `2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung`
-- `2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung`
-- `2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung`
-- `2026-12-12|mitarbeiter|woche-lesen|M06-KW01-2027#woche3`
+- `2026-12-12|fuhrpark|tuev-radar|flotte#woche3`
 - `2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung`
-- `2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3`
 - `2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3`
 
 </details>
 
-<details><summary>2026-12-13 — 14 gestes</summary>
+<details><summary>2026-12-13 — 8 gestes</summary>
 
 - `2026-12-13|master|diagnose-sonntag|KW01-2027#woche3`
-- `2026-12-13|master|backup-woche|KW50#woche3`
 - `2026-12-13|gf|lage-kompass|KW01-2027#woche3`
 - `2026-12-13|gf|bilanz-woche|KW50#woche3`
 - `2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M04#woche3`
 - `2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3`
-- `2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung`
 - `2026-12-13|k10-unterkunft-nichtgetragen-ue-r2#deckung`
-- `2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung`
-- `2026-12-13|verwaltung|pflichten-lesen|M16#stoerung`
-- `2026-12-13|verwaltung|akte-lesen|M16#stoerung`
-- `2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung`
-- `2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung`
-- `2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung`
+- `2026-12-13|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnungperiodespeic#deckung`
+- `2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3`
 
 </details>
 
-<details><summary>2026-12-14 — 26 gestes</summary>
+<details><summary>2026-12-14 — 22 gestes</summary>
 
+- `2026-12-14|fuhrpark|panne-erledigt|KA-VT2603#stoerung`
 - `2026-12-14|einsatzleiter|unbest-board|B08#woche3`
 - `2026-12-14|fuhrpark|ereignisse-lesen|KA-VT2603#woche3`
-- `2026-12-14|kraftstoff|anfrage-offen-lesen|B08-M10#woche3`
-- `2026-12-14|kraftstoff|verbrauch-woche|KW01-2027-B08#woche3`
+- `2026-12-14|material|materiallage|B08#woche3`
 - `2026-12-14|verwaltung|unterweisung|M16#woche3`
-- `2026-12-14|mitarbeiter|chat-einsatzleitung|M02#woche3`
 - `2026-12-14|master|assistent|woche51#woche3`
 - `2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3`
 - `2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3`
 - `2026-12-14|mitarbeiter|menue-mobbar|M16#woche3`
-- `2026-12-14|mitarbeiter|push-aktivieren|M16#woche3`
-- `2026-12-14|einsatzleiter|chat-antwort|M02#woche3`
 - `2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3`
 - `2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung`
 - `2026-12-14|statistiker|erloes-lesen|B03#stoerung`
-- `2026-12-14|projektmanager|rechnung-zuordnen-refus|B03#woche3`
+- `2026-12-14|unterkunft|uebersicht|U01-B08#woche3`
 - `2026-12-14|verwaltung|austritt|U310-B#woche3`
 - `2026-12-14|k10-mitarbeiter-refus-antr-lnrepository-entfernen#deckung`
-- `2026-12-14|lohn|letzte-lohn|U310-B#woche3`
+- `2026-12-14|gf|rentabilitaet|B03#woche3`
+- `2026-12-14|unterkunft|zahlung-november-refus|U01#woche3`
 - `2026-12-14|k10-unterkunft-nichtgetragen-uh-r4#deckung`
+- `2026-12-14|statistiker|kostenzuordnung|B08#woche3`
 - `2026-12-14|k10-material-refus-datencenter-datencenterrepository-unterlageanfordern#deckung`
-- `2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3`
-- `2026-12-14|gf|aushang|jahresende#woche3`
 - `2026-12-14|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnungperiodebearb#deckung`
-- `2026-12-14|einsatzleiter|erinnern|B08-KW01-2027#woche3`
-- `2026-12-14|teamleiter|unbest-board|B08#woche3`
+- `2026-12-14|mitarbeiter|unterkunft-lesen|M16#woche3`
 
 </details>
 
-<details><summary>2026-12-15 — 33 gestes</summary>
+<details><summary>2026-12-15 — 15 gestes</summary>
 
-- `2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung`
-- `2026-12-15|einsatzleiter|glocke-lesen|krank-M02#stoerung`
-- `2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung`
-- `2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung`
-- `2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3`
+- `2026-12-15|mitarbeiter|fg-lesen|B08-M06#woche3`
+- `2026-12-15|fahrgemeinschaft|fahrten-lesen|B08#woche3`
 - `2026-12-15|verwaltung|unterweisung-team|B08#woche3`
-- `2026-12-15|material|materiallage|B08#woche3`
-- `2026-12-15|material|position-status|B08-2027-01-05#woche3`
-- `2026-12-15|unterkunft|uebersicht|U01-U04#woche3`
 - `2026-12-15|kraftstoff|leitstand|KW51#woche3`
-- `2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3`
 - `2026-12-15|fuhrpark|postfach-rechnung|KA-VT2603#woche3`
 - `2026-12-15|verwaltung|akte-lesen|U310-B#woche3`
-- `2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3`
-- `2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3`
-- `2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3`
-- `2026-12-15|statistiker|statistik-final|B03#woche3`
-- `2026-12-15|statistiker|aushang-refus|statistiker#woche3`
+- `2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3`
 - `2026-12-15|k10-mitarbeiter-refus-antr-abwesenheittor-erfassen#deckung`
 - `2026-12-15|projektmanager|aushang|B08#woche3`
 - `2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3`
-- `2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3`
-- `2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3`
+- `2026-12-15|k10-lnb-nichtgetragen-lnw-vorbereitung-r2#deckung`
 - `2026-12-15|k10-material-refus-datencenter-dokumentregisterzeigerrepository-vorschl#deckung`
-- `2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3`
-- `2026-12-15|qm|nk-register|B03#woche3`
-- `2026-12-15|qm|nk-bewerten|B03#woche3`
-- `2026-12-15|lohn|klaerung-geklaert|M09-2026-12-14#woche3`
-- `2026-12-15|lohn|klaerung-freigeben|M09-2026-12-14#woche3`
-- `2026-12-15|unterkunft|nachricht|U01-M16#woche3`
 - `2026-12-15|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnungperiodeloesc#deckung`
-- `2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3`
 - `2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3`
+- `2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3`
 
 </details>
 
-<details><summary>2026-12-16 — 10 gestes</summary>
+<details><summary>2026-12-16 — 15 gestes</summary>
 
 - `2026-12-16|gf|cockpit|gleiche-fakten#woche3`
 - `2026-12-16|fahrgemeinschaft|fahrten|B08-B03#woche3`
+- `2026-12-16|material|lage|B08-B03#woche3`
 - `2026-12-16|projektmanager|soll-ist|B08-KW01-2027#woche3`
+- `2026-12-16|qm|nk-register|B03-matin#woche3`
 - `2026-12-16|statistiker|befund|B08#woche3`
 - `2026-12-16|lohn|closed-month|2026-11#woche3`
-- `2026-12-16|lohn|stundenzettel-november|M14#woche3`
+- `2026-12-16|qm|massnahme|B03#woche3`
 - `2026-12-16|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-antragstellen#deckung`
 - `2026-12-16|teamleiter|nachfass-refus|U01-M16#woche3`
 - `2026-12-16|unterkunft|nachfass|U01-M16#woche3`
+- `2026-12-16|statistiker|statistik-b03|B03#woche3`
+- `2026-12-16|statistiker|material-dezember|B03-B08#woche3`
 - `2026-12-16|lnb|sakra-kanal|B08-M09#woche3`
+- `2026-12-16|statistiker|rentab-final|B03-B08#woche3`
 
 </details>
 

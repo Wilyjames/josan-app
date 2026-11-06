@@ -138,3 +138,29 @@ describe("LAUF 4 · K9 · la vue hôte nommée par le lecteur, et les excuses lu
     expect(r.anzahl.lesungen).toBeGreaterThan(1400);
   });
 });
+
+// ============================================================
+//  06.11.2026 · ÉCRAN LAUF 4 · `lesen[].voletAnker` EST UNE CHAÎNE.
+//
+//  Le défaut de 2cf0791dc : 49 lecteurs Unterkunft avaient reçu un TABLEAU
+//  [carte du Bereich, onglet]. Tout le code le lit comme UNE ancre :
+//  p5Lesungen l'emboîte ([[a, b], …], leseplan.mjs:94) et la sonde pose une
+//  ancre « a,b » (probe.mjs:138). La carte du Bereich ouvre son premier
+//  onglet ; l'onglet arrive par la porte de l'écran (adr.voletAnker). Le
+//  schéma refuse donc toute autre forme, et le Drehbuch n'en porte aucune.
+// ============================================================
+import { pruefeGeste, liesDrehbuch } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+
+describe("LAUF 4 · écran · lesen[].voletAnker est une chaîne", () => {
+  const avec = (voletAnker) => g("v", "06:00", { lesen: [leser("unterkunft-haeuser", "unterkunft.haeuser.karte", { voletAnker })] });
+  it("⑨ le schéma refuse un voletAnker qui n'est pas une chaîne non vide, et le Drehbuch n'en porte aucun", () => {
+    expect(pruefeGeste(avec("unterkunft.bereich-bestand"))).toEqual([]);
+    for (const faux of [["unterkunft.bereich-bestand", "unterkunft.seg-haeuser"], "", 3, { a: 1 }])
+      expect(pruefeGeste(avec(faux)).join(" "), JSON.stringify(faux)).toMatch(/voletAnker/);
+    const krumm = liesDrehbuch().gesten.flatMap((x) => (x.lesen || []).filter((l) => l && l.voletAnker !== undefined && typeof l.voletAnker !== "string").map((l) => `${x.id} ${l.schirm}`));
+    expect(krumm).toEqual([]);
+    // la carte du Bereich passe en premier, l'onglet de la porte ensuite, à plat
+    const l = p5Lesungen(avec("unterkunft.bereich-bestand"), inv)[0];
+    expect(l.voletAnker).toEqual(["unterkunft.bereich-bestand", "unterkunft.seg-haeuser"]);
+  });
+});

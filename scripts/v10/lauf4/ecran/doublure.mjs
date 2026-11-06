@@ -59,10 +59,35 @@ export class Elt {
   sichtbarIm() { let e = this; while (e) { if (!e.sichtbar) return false; e = e.parentElement; } return true; }
   contains(x) { while (x) { if (x === this) return true; x = x.parentElement; } return false; }
   alle() { return this.children.flatMap((c) => [c, ...c.alle()]); }
-  matches(sel) { return passt(this, sel); }
-  querySelectorAll(sel) { return this.alle().filter((e) => passt(e, sel)); }
+  // L'API DU DOM (ce que le code évalué DANS la page appelle) : un vrai
+  // navigateur ne connaît que le CSS. `:has-text`, `:text`, `:visible`,
+  // `>>`… y lèvent une SyntaxError (relecture adverse de 435cd262e : la
+  // doublure les apprenait ici et masquait un faux « archive repliée »).
+  matches(sel) { return passt(this, domSelektor(sel)); }
+  querySelectorAll(sel) { domSelektor(sel); return this.alle().filter((e) => passt(e, sel)); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
-  closest(sel) { let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  closest(sel) { domSelektor(sel); let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  /** Ce que voit un LOCALISATEUR Playwright (moteur élargi : `:has-text`). */
+  pwAlle(sel) { return this.alle().filter((e) => passt(e, sel)); }
+}
+
+/**
+ * Le garde du DOM : un sélecteur qui porte une syntaxe propre à Playwright
+ * (pseudo-classes `:has-text`, `:text`, `:text-is`, `:text-matches`,
+ * `:visible`, `:nth-match`, `:left-of`… ou la chaîne `>>`, ou un moteur
+ * préfixé `text=`/`css=`/`xpath=`/`internal:`) lève comme `document.querySelectorAll`
+ * le ferait. Rend le sélecteur sinon.
+ */
+const PW_PSEUDO = /:(?:has-text|text|text-is|text-matches|visible|nth-match|left-of|right-of|above|below|near)(?![-\w])/;
+export function domSelektor(sel) {
+  const s = String(sel);
+  // hors guillemets seulement
+  const nackt = s.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+  if (PW_PSEUDO.test(nackt) || nackt.includes(">>") || /^\s*(?:text|css|xpath|id|data-testid|internal:[\w-]+)=/.test(nackt) || /^\s*\/\//.test(nackt)) {
+    const e = new SyntaxError(`Failed to execute 'querySelectorAll' on 'Document': '${s}' is not a valid selector.`);
+    throw e;
+  }
+  return s;
 }
 
 /** Sépare `:not(…)` / `:has(…)` du reste d'un sélecteur simple. */
@@ -75,7 +100,7 @@ function pseudosAbtrennen(s) {
     if (ch === '"' || ch === "'") { q = ch; rest += ch; continue; }
     if (ch === "[") eckig++;
     if (ch === "]") eckig--;
-    const m = eckig === 0 ? /^:(not|has)\(/.exec(s.slice(i)) : null;
+    const m = eckig === 0 ? /^:(not|has-text|has)\(/.exec(s.slice(i)) : null;
     if (m) {
       let tiefe = 1, j = i + m[0].length, iq = null;
       for (; j < s.length && tiefe; j++) {
@@ -100,6 +125,8 @@ function einfachPasst(el, roh) {
   for (const p of pseudos) {
     if (p.art === "not" && passt(el, p.innen)) return false;
     if (p.art === "has" && !el.alle().some((d) => passt(d, p.innen))) return false;
+    // `:has-text("…")` de Playwright : le texte de l'élément CONTIENT la chaîne
+    if (p.art === "has-text" && !String(el.textContent || "").includes(p.innen.trim().replace(/^["']|["']$/g, ""))) return false;
   }
   if (!s.trim()) { if (pseudos.length) return true; throw new Error(`sélecteur vide : « ${roh} »`); }
   const re = /^([a-zA-Z][a-zA-Z0-9-]*)?((?:[.#][A-Za-z0-9_\\.:-]+|\[[^\]]+\])*)$/;
@@ -272,6 +299,7 @@ function dokumentBauen(szene, page) {
     documentElement: html, body,
     querySelectorAll: (sel) => html.querySelectorAll(sel),
     querySelector: (sel) => html.querySelector(sel),
+    pwAlle: (sel) => html.pwAlle(sel),
     addEventListener: () => {},
     createElement: (t) => new Elt(t),
   };
@@ -346,7 +374,16 @@ export class FakePage {
 
   praesenz() { this.journal.push({ konto: this.context_.konto, tat: "praesenz" }); }
 
+  // LE PLANTAGE (journal du 26.11) : une scène `absturz: true` fait planter la
+  // page au chargement, comme Chrome sous ERR_INSUFFICIENT_RESOURCES ; la page
+  // morte lève « Target crashed » à chaque évaluation, et l'événement « crash »
+  // part une fois.
+  on(ev, f) { (this.hoerer = this.hoerer || {})[ev] = ((this.hoerer || {})[ev] || []).concat(f); }
+  isClosed() { return !!this.tot; }
+  abstuerzen() { if (this.tot) return; this.tot = true; for (const f of ((this.hoerer || {}).crash || [])) f(this); }
+
   async goto(url) {
+    if (this.szene.absturz) { this.abstuerzen(); throw new Error("page.goto: Page crashed"); }
     this.pfad = new URL(url).pathname;
     // Une adresse n'est pas un droit : l'app rabat sur l'écran courant et
     // montre un toast (App.jsx, `go`). La doublure fait de même.
@@ -360,6 +397,7 @@ export class FakePage {
   }
 
   async evaluate(fn, arg) {
+    if (this.tot) throw new Error("page.evaluate: Target crashed");
     if (!this.vmCtx) this.neuesDokument();
     if (typeof fn === "string") return vm.runInContext(fn, this.vmCtx);
     this.vorher = this.pfad;
@@ -372,15 +410,19 @@ export class FakePage {
 }
 
 export class FakeLocator {
-  constructor(page, sel, index = null, wurzel = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; }
+  constructor(page, sel, index = null, wurzel = null, hatText = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; this.hatText = hatText; }
   elemente() {
     if (!this.page.vmCtx) this.page.neuesDokument();
     const doc = vm.runInContext("document", this.page.vmCtx);
-    const basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.querySelectorAll(this.sel)) : doc.querySelectorAll(this.sel);
+    // le moteur élargi de Playwright (`:has-text`), pas l'API du DOM
+    let basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.pwAlle(this.sel)) : doc.pwAlle(this.sel);
+    if (this.hatText) basis = basis.filter((e) => String(e.textContent || "").includes(this.hatText));
     return this.index === null ? basis : basis.slice(this.index, this.index + 1);
   }
-  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel); }
-  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel); }
+  /** `locator.filter({ hasText })` de Playwright, pour une chaîne. */
+  filter({ hasText = null } = {}) { return new FakeLocator(this.page, this.sel, null, this.wurzel, hasText); }
+  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel, this.hatText); }
+  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel, this.hatText); }
   locator(sub) { return new FakeLocator(this.page, sub, null, this); }
   async count() { return this.elemente().length; }
   async waitFor({ state = "visible" } = {}) {
@@ -396,9 +438,10 @@ export class FakeLocator {
     this.page.vmCtx.__el = e;
     return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__el)`, this.page.vmCtx) ?? null));
   }
-  async evaluateAll(fn) {
+  async evaluateAll(fn, arg) {
     this.page.vmCtx.__els = this.elemente();
-    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els)`, this.page.vmCtx) ?? null));
+    this.page.vmCtx.__arg = arg;
+    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els, __arg)`, this.page.vmCtx) ?? null));
   }
   tat(art, extra = {}) {
     const e = this.elemente()[0];
