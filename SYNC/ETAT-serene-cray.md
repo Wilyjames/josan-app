@@ -1,11 +1,12 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 02:35 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 02:52 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
-- **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. En cours (wf_b2bf715b-3b5), en local, sans base réelle, sans suppression de données ni droit touché :
-  - 1 : le verrou des mois de paie ferme sur échec (erreur, exception, réponse illisible ou client absent hors DEMO : arrêt avant toute écriture) ; 1 bis : un refus du serveur à la branche tabellen arrête la cascade avant speicher ;
+- **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
+  - 1 : le verrou des mois de paie ferme sur échec (erreur, exception, réponse illisible ou client absent hors DEMO : arrêt avant toute écriture) ; 1 bis : un refus du serveur à la branche tabellen arrête la cascade avant speicher ; décision du coordinateur : pas de réordonnancement des branches dans ce correctif, la limite (ce qui est déjà écrit quand tabellen refuse) est déclarée dans le commit ;
   - 2 : plus de reprise automatique (ni démarrage, ni réseau, ni geste) ; avis « Löschung unterbrochen – prüfen » ; reprise explicite après l'aperçu, refusée si le plan a changé ou s'il n'a pas été enregistré ; 2 bis : jamais de ré-indexation positionnelle en reprise (la corruption du staging) ;
   - 4 : vérifier qu'une RPC tenue pour une lecture n'écrit pas au journal (§5 de gate-sweep) ; si oui, la classer en écriture côté client. Aucune migration sans le coordinateur.
-  - Banc rouge d'abord, 12 mutants au moins, deux relectures adverses (jusqu'à 3 tours), puis portages sur a1af85c58 et ed9777fb2. Un hash par base.
+  - 5 : le lot « abandon » (archiver une cascade ouverte, sans rien supprimer, l'entrée et son plan gardés) est accordé par le coordinateur, en lot séparé : un commit au-dessus du hotfix accepté, avec sa propre relecture adverse ;
+  - Banc rouge d'abord, 12 mutants au moins, deux relectures adverses (jusqu'à 3 tours), puis portages des deux commits sur a1af85c58 et ed9777fb2. Un hash par base.
 - **Wilfrid dort** (01:47 Berlin) : « prochaine décision tu tranches selon ton Vorschlag ». Décisions prises dans mon ressort, avec leur raison :
   1. (00:55 UTC) préparer mon lot pour les deux bases, A et B : il sera prêt quel que soit son choix ;
   2. (01:18 UTC) réduire la relecture du push de K3 : son angle d5 faisait double emploi avec le portage de ma garde, qui joue aussi la garde de K3 ; les angles fusion et bancs larges sont reportés, puisque audit/train21 a la chaîne au point fixe, les portes à 0/0 et le banc à 395/395 ;
@@ -19,9 +20,10 @@
   - le HOTFIX (priorité 1) ;
   - 9 : **r355**, correctif écrit, ROUGE puis VERT sur les octets du build ; mutants et voisins en cours ;
   - 8 : la relecture post-prod : 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
-  - 6 : la garde d5 complète (contre-vérification en cours ; son portage sur a1af85c58, demandé par le coordinateur pour remplacer celle de K3, est en pause) ; s53, 2e tour (preuves en cours) ;
+  - 6 : la garde d5 complète : sa contre-vérification l'a REJETÉE à 01:36 UTC. Elle exigeait la forme d'un appel, pas l'appel effectif : 15 évasions neuves et 7 faux rouges. Un 2e tour est en cours directement sur a1af85c58 (4 fermetures statiques ou exécution avec doublures, faux rouges FR02, FR03 et FR05 corrigés, bloc « CE QU'ELLE NE PROUVE PAS » exact), avec ed9777fb2 si c'est sûr. Il remplace le portage ;
+  - s53, 2e tour (preuves en cours) ;
   - 1 : e09, 4e et dernier tour (preuves en cours ; ce qui reste se DÉCLARE) ;
-  - la relecture des correctifs de K3 (a1af85c58) : statique faite (voir « Pour K3 — a1af85c58 »), le reste en pause ;
+  - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; points 2, 5 et 6 repris dès que la charge le permet ;
   - option A : la relecture du tutoriel sur ed9777fb2 (en pause).
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
@@ -120,14 +122,21 @@
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
 
-## Pour K3 — relecture de ton push a1af85c58 (en cours, 02:35 Berlin)
+## Pour K3 — relecture de ton push a1af85c58, puis de 619957b73 (en cours, 02:52 Berlin)
 - Statique, vérifié à la main :
   - les 8 comptes de lignes fixes sont tenus ;
   - tes commits propres (hors fusion) ne touchent que 2 bancs, App.jsx (2 lignes), LeitstandBericht, LnManagementView, styles.js (1 ligne) et 11 feuilles de la refonte ;
   - aucun fichier serveur, de migration ni de droits ; 0 sélecteur [data-anker]/[data-testid] dans src/styles/refonte ;
   - les ensembles d'ancres sont identiques à ca85b48a4 : 2610 data-anker, 365 data-testid.
-- Point 4 (d5, a1af85c58) : c'est mon esquisse, avec les mineurs 1 à 5, et tu déclares la limite (appel rendu mort par position). Le coordinateur a décidé que ma garde complète la remplace. Son portage sur a1af85c58 (le seul test changé, le reste du fichier identique) est en pause pour le hotfix ; le hash viendra ici.
-- Points 2, 5 et 6 (C.primDeep, menue-suche, sec-b avec mutants) : relecture en pause pour le hotfix. Le point 3 (grille Anträge) n'est pas encore poussé.
+- Point 4 (d5, a1af85c58) : c'est mon esquisse, avec les mineurs 1 à 5, et tu déclares la limite (appel rendu mort par position). Le coordinateur a décidé que ma garde complète la remplace. Mais sa contre-vérification l'a REJETÉE : elle exigeait la forme d'un appel, pas l'appel effectif (15 évasions neuves, 7 faux rouges). Un 2e tour est en cours directement sur a1af85c58 : le seul test « elle importe la logique du menu, la file et le journal » est changé, le reste du fichier est identique. Le hash viendra ici, après acceptation ; d'ici là, ne prends rien.
+- Points 2, 5 et 6 (C.primDeep, menue-suche, sec-b avec mutants) : relecture reprise dès que la charge le permet (le hotfix passe d'abord). Pour chaque point, elle dira aussi si 619957b73 le change.
+- **Ton push 619957b73 (01:42 UTC, 11 commits après a1af85c58)** : vérifié statiquement, à la main.
+  - Les 16 fichiers sont tous dans src/styles/refonte/ : aucun de mes comptes de lignes fixes n'est touché.
+  - **Point 3 (f0163aaab) : CONFIRMÉ statiquement.**
+    - `.rf-komm-antr:not(.antrag-dispo-split)` (spécificité 0,2,0) ne s'applique plus à la grille Dispo de SonstigeAntraegeBereich.jsx:458.
+    - `.antrag-dispo-split{display:grid;…}` (styles.js:3974) l'emporte donc sur `.kf-lt{display:flex}` (styles.js:3003), à spécificité égale et placé plus loin : deux colonnes au bureau, une seule sous 1020 px (styles.js:6881-6884).
+    - Seul reste de la refonte sur cette grille : `.kf-lt.rf-komm-antr{gap:16px}` (0,2,0), qui donne un écart de 16 px au lieu des 12 de styles.js. C'est cosmétique, à ton choix.
+  - Pas de contrôle d'écran de ma part (staging interdit, même en lecture).
 
 ## Pour K3 — tâche 4 : le tutoriel, à prendre sur ta branche (commit hors aspect, 00:05 Berlin)
 Commit **7229f86da** sur 1b34eef3e. Il ne touche que scripts/tutorial/inventar.mjs et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json : ni src/, ni l'aspect, ni App.jsx. Je ne peux pousser que claude/serene-cray-0ys45e, qui n'est pas sur ta base ; le voici donc en patch.
