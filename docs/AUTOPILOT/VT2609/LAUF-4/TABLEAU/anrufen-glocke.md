@@ -12,3 +12,11 @@ Migration (NON posée — la coordination pose, staging d'abord) :
 | 06.11.2026 | 7700228ac | ESLint 0 sur les 39 fichiers JS touchés depuis 78c7a3e0d : variables inutilisées (notfall-sakra-tour4/5), `\-` inutile (kontakt.js), istMaMeldung déplacée dans maMeldung.js (react-refresh) ; 117 fichiers de bancs verts ; portes 0/0 ; build. |
 | 06.11.2026 | 03af31c40 | TOUR 2 (PREUVE-B, REJETÉ sur 8aa6d3aea) — M1 structuralSharing:false sur glockeAbfrage seule, banc par la vraie requête (QueryObserver + useQuery) ; m1 glocke_uebernehmen ne recopie plus anrufen/anrufen_ma et garde le Melder serveur (S12) ; m2 en-tête : pose AVANT le client, rollback seulement avec le client ; m3 « 📞 Melder <Name> anrufen » sous un Sakra-Hinweis ; m4/m5 parenthèses par paires, 0 redondant retiré ; m6 glocke_meldungen sans Melder pour une session MA ; search_path '' sur les 3 fonctions ; MS6/MS7. Rouges 15 sur 8aa6d3aea ; mutants 11 serveur + 8 client tués (1 équivalent attendu) ; 123 fichiers voisins verts ; ESLint 0 ; portes 0/0 ; build. |
 | 06.11.2026 | (ce commit) | TOUR 3 (PREUVE-B2 : 03af31c40 ACCEPTÉ, n1–n5 non bloquants) — n1 glockeTeilen (partage structurel + Symbol) à la place de structuralSharing:false : 0 notification sur 50 relectures identiques ; n2 posé en défaut de la racine ["notifications"] (autre lecteur) ; 7 scénarios a–g au banc ; n3 bancs K3, S1, S2, S5, S8, K9 ; n4 paire vide en tête refusée ; n5 commentaire stichtag et lignes TABLEAU. Rouges sur 03af31c40 : abfrage 3, knoepfe 2 ; mutants 12 tués ; 123+32 fichiers voisins verts ; ESLint 0 ; portes 0/0 ; build. |
+
+## 06.11.2026 · b3-1 (relecture du tour 3), au-dessus de 935734250
+
+- Garde du Symbol : `src/__tests__/anrufen/anrufen-glocke-teilen-garde.test.js`.
+  - Tout objet de src/ (hors bancs) qui lit `["notifications", …]` avec une option `structuralSharing` doit la régler sur `glockeTeilen`. Une option explicite l'emporte sur `setQueryDefaults`, et ferait perdre le Melder sans bruit.
+  - Un seul `setQueryDefaults(["notifications"])` est admis, celui de hooks.js.
+  - Le détecteur est éprouvé sur des cas fabriqués, commentaires compris.
+- Mutants 4/4 tués : un lecteur `structuralSharing: true`, un lecteur à fonction maison, le défaut ôté, la cloche à `true`. Aucune source de l'app n'a changé.
