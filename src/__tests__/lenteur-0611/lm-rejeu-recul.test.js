@@ -3,7 +3,7 @@
 //  La file hors ligne repartait toutes les 10 s par onglet, même quand le
 //  serveur ne répondait plus (5xx, délai) : N onglets × 6/min sur un serveur
 //  qui rame. Maintenant : après un rejeu qui n'a rien envoyé alors qu'il restait
-//  des saisies, l'attente double (20 s, 40 s, 80 s, 160 s, puis 5 min au plus,
+//  des saisies, l'attente double (20 s, 40 s, puis 60 s au plus,
 //  ±20 % pour désynchroniser les onglets) ; un envoi réussi ou une file vide
 //  remet à zéro. Le geste de la personne (« Erneut versuchen », online) n'est
 //  pas freiné : seul le rejeu AUTOMATIQUE passe par ce recul.
@@ -22,12 +22,18 @@ describe("lenteur · rejeu automatique avec recul", () => {
     const u = uhr(); const r = rejeuRecul({ jetztMs: u.jetzt, zufall: () => 0.5 });
     for (let i = 0; i < 5; i++) { expect(r.darf()).toBe(true); r.ergebnis({ gesendet: 1, offen: 0 }); u.t += 10_000; }
   });
-  it("échecs répétés : 20 s, 40 s, 80 s, 160 s, puis plafond 5 min", () => {
+  it("échecs répétés : 20 s, 40 s, puis plafond 60 s (relecture T2 : le serveur peut revenir sans événement online)", () => {
     const u = uhr(); const r = rejeuRecul({ jetztMs: u.jetzt, zufall: () => 0.5 });
     const attentes = [];
     for (let i = 0; i < 7; i++) { r.ergebnis({ gesendet: 0, offen: 3 }); attentes.push(r.naechsteAb() - u.t); u.t = r.naechsteAb(); }
-    expect(attentes).toEqual([20_000, 40_000, 80_000, 160_000, 300_000, 300_000, 300_000]);
-    expect(REJEU_BASIS_MS).toBe(10_000); expect(REJEU_MAX_MS).toBe(300_000);
+    expect(attentes).toEqual([20_000, 40_000, 60_000, 60_000, 60_000, 60_000, 60_000]);
+    expect(REJEU_BASIS_MS).toBe(10_000); expect(REJEU_MAX_MS).toBe(60_000);
+  });
+  it("serveur revenu SANS événement online (fin de 5xx, navigator.onLine resté vrai) : le rejeu repart sous 72 s, même après une longue panne", () => {
+    const u = uhr(); const r = rejeuRecul({ jetztMs: u.jetzt, zufall: () => 1 });   // pire tirage : +20 %
+    for (let i = 0; i < 30; i++) { r.ergebnis(new Error("503")); u.t = r.naechsteAb(); }   // longue panne
+    const depuis = u.t; r.ergebnis(new Error("503"));          // dernier échec, le serveur revient juste après
+    expect(r.naechsteAb() - depuis).toBeLessThanOrEqual(72_000);
   });
   it("pendant l'attente : darf() = false ; après : true", () => {
     const u = uhr(); const r = rejeuRecul({ jetztMs: u.jetzt, zufall: () => 0.5 });

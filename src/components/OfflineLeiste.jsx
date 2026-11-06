@@ -186,7 +186,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // quand quelque chose est réellement parti (`gesendet > 0`) — un tunnel
     // qui dure ou un rejeu déjà en route (`schonUnterwegs`) ne touchent pas
     // à ce qu'un geste précédent a établi.
-    const recul = rejeuRecul();   // LENTEUR 06.11 : 20 s, 40 s… 5 min après un rejeu sans envoi (lib/rejeuRecul.js)
+    const recul = rejeuRecul();   // LENTEUR 06.11 : 20 s, 40 s, puis 60 s au plus après un rejeu sans envoi (lib/rejeuRecul.js)
     const automatischSenden = async () => {
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
       const liste = ausstehendeSchreibungen();
