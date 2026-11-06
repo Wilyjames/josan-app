@@ -31,6 +31,6 @@
 - Nouveau : kv_paritaet_lesen → B.trig ; S1 corrigé → B.hotfix ; B.ps01 recyclé (nouvelle session …LJj3xb783fAyEHPC5u).
 - Acceptés : h2-mineurs-reprise bb938cdec, (lohn-buero : À REPRENDRE, arbitrage A), paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
 - J'attends de A : RIEN (point A 4gru, 23:00Z).
-- Prod : ccb09a89f (dcccbfb32 + hotfix accueil 230b15964 + RPC cb6f608ac, 150600 posée).
+- Prod : f05ae3cac (coord/hotfix-accueil = ccb09a89f + accueil e485f97c9 + Zwilling fertig, App.jsx:8905) ; 150600 posée.
 - Wilfrid a dit OUI (23:27Z) : droits-fuites-t23 0d8efe9cf (ACCEPTÉ), glocke, admin-a5 et kv-droits partent en prod avec le train 24. ANCIENNE condition : droits-fuites, glocke, admin-a5, kv-droits et L-D8/9 vont en prod seulement après sa liste par profil ; le staging est autorisé.
 - Le train 24 attend B.df (droits-fuites-t23), lohn-buero repris, paie-reelle sur t23 et kv-droits.
