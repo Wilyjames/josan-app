@@ -2347,8 +2347,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
+     "anker": "bestaetigung.zeile",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     }
    ],
    "kontrollen": [
@@ -2461,8 +2462,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
+     "anker": "bestaetigung.zeile",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "master",
@@ -2756,14 +2758,16 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
+     "anker": "bestaetigung.zeile",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
+     "anker": "bestaetigung.zeile",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     }
    ],
    "kontrollen": [
@@ -69260,9 +69264,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
+     "anker": "bestaetigung.zeile",
      "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "zustand": "l'état d'avant le passage"
+     "zustand": "l'état d'avant le passage",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     }
    ],
    "kontrollen": [

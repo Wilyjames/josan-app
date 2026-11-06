@@ -3731,8 +3731,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "projektmanager",
@@ -4120,8 +4121,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     }
    ],
    "kontrollen": [],
@@ -4355,8 +4357,9 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
-     "ankerArt": "be"
+     "anker": "fzfahrten",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [
@@ -5437,14 +5440,16 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
      "schirm": "schulungen",
-     "anker": "hoch474-schulungen",
-     "ankerArt": "be"
+     "anker": "schulungen",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1561"
     },
     {
      "profil": "verwaltung",
@@ -5455,8 +5460,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5721,14 +5727,16 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
      "schirm": "schulungen",
-     "anker": "hoch474-schulungen",
-     "ankerArt": "be"
+     "anker": "schulungen",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1561"
     },
     {
      "profil": "verwaltung",
@@ -5739,8 +5747,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5989,14 +5998,16 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
      "schirm": "schulungen",
-     "anker": "hoch474-schulungen",
-     "ankerArt": "be"
+     "anker": "schulungen",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1561"
     },
     {
      "profil": "verwaltung",
@@ -6007,8 +6018,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -6552,9 +6564,10 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
+     "anker": "fzfahrten",
      "ankerArt": "be",
-     "was": "Effizienz Fahrzeug"
+     "was": "Effizienz Fahrzeug",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [

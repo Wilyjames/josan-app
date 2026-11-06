@@ -1930,8 +1930,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "zustand": "la ligne de B05 porte la Rechnung"
+     "anker": "pm-rentabilitaet",
+     "zustand": "la ligne de B05 porte la Rechnung",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "lnb",
@@ -4454,8 +4455,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "wert": "41,30 €"
+     "anker": "pm-rentabilitaet",
+     "wert": "41,30 €",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     }
    ],
    "kontrollen": [],
@@ -4526,8 +4528,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "wert": "0 €"
+     "anker": "pm-rentabilitaet",
+     "wert": "0 €",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     }
    ],
    "kontrollen": [],

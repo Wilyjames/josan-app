@@ -3006,8 +3006,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "wert": "30 600 €"
+     "anker": "pm-rentabilitaet",
+     "wert": "30 600 €",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "gf",

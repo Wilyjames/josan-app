@@ -7406,8 +7406,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "statistiker",
@@ -7519,8 +7520,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "statistiker",
@@ -9078,8 +9080,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9149,14 +9152,16 @@
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9251,14 +9256,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9269,8 +9276,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9338,8 +9346,9 @@
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],
@@ -9396,8 +9405,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9463,14 +9473,16 @@
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9527,14 +9539,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9545,8 +9559,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9607,8 +9622,9 @@
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],
@@ -9660,8 +9676,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9727,14 +9744,16 @@
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9791,14 +9810,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9809,8 +9830,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9871,8 +9893,9 @@
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],

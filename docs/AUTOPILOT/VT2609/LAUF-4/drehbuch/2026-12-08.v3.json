@@ -4560,8 +4560,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "statistiker",
@@ -4881,8 +4882,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "projektmanager",
@@ -5376,8 +5378,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     }
    ],
    "kontrollen": [],
@@ -7443,20 +7446,23 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "hoch474-koord",
-     "ankerArt": "be"
+     "anker": "koord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "hoch474-todosall",
-     "ankerArt": "be"
+     "anker": "todosall",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "hoch474-ziele",
-     "ankerArt": "be"
+     "anker": "ziele",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
     },
     {
      "profil": "teamleiter",
@@ -7525,14 +7531,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7590,8 +7598,9 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "hoch474-fahrgemeinschaft",
-     "ankerArt": "be"
+     "anker": "fahrgemeinschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
     }
    ],
    "kontrollen": [],
@@ -7649,8 +7658,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
@@ -7725,20 +7735,23 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "hoch474-koord",
-     "ankerArt": "be"
+     "anker": "koord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "hoch474-todosall",
-     "ankerArt": "be"
+     "anker": "todosall",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "hoch474-ziele",
-     "ankerArt": "be"
+     "anker": "ziele",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
     },
     {
      "profil": "teamleiter",
@@ -7800,14 +7813,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7860,8 +7875,9 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "hoch474-fahrgemeinschaft",
-     "ankerArt": "be"
+     "anker": "fahrgemeinschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
     }
    ],
    "kontrollen": [],
@@ -7915,8 +7931,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
@@ -7985,20 +8002,23 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "hoch474-koord",
-     "ankerArt": "be"
+     "anker": "koord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:402"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "hoch474-todosall",
-     "ankerArt": "be"
+     "anker": "todosall",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1005"
     },
     {
      "profil": "teamleiter",
      "schirm": "ziele",
-     "anker": "hoch474-ziele",
-     "ankerArt": "be"
+     "anker": "ziele",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/koordination/components/TeamleiterBereich.jsx:1370"
     },
     {
      "profil": "teamleiter",
@@ -8060,14 +8080,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -8120,8 +8142,9 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "hoch474-fahrgemeinschaft",
-     "ankerArt": "be"
+     "anker": "fahrgemeinschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:286"
     }
    ],
    "kontrollen": [],
@@ -8175,8 +8198,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",

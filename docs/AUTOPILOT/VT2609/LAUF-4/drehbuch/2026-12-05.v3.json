@@ -7985,8 +7985,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r6",
-     "ankerArt": "be"
+     "anker": "ln-unterwegs-papierkorb",
+     "ankerArt": "be",
+     "ankerQuelle": "src/components/UnterwegsLeiste.jsx:324"
     }
    ],
    "kontrollen": [],
@@ -8062,8 +8063,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     }
    ],
    "kontrollen": [],

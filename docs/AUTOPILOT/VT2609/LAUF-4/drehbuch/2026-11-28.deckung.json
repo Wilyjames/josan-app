@@ -240,7 +240,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma/antr",
-     "anker": "ma/antr"
+     "anker": "ma-antr",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "deckt": [

@@ -4535,8 +4535,9 @@
     {
      "profil": "gf",
      "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "ankerArt": "be"
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:1367"
     },
     {
      "profil": "projektmanager",
@@ -5668,8 +5669,9 @@
     {
      "profil": "master",
      "schirm": "datencenter › zu-klaeren",
-     "anker": "dcz-r2",
-     "ankerArt": "be"
+     "anker": "datencenter.suche.volltext",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:518"
     }
    ],
    "kontrollen": [],
