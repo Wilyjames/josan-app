@@ -37,7 +37,6 @@ import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { schichtDeckung } from "../../lib/dokument/schichtDeckung.js";
 import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
 import { nachweisPaketErstellen } from "../../lib/dokument/nachweisPaket.js";
-import { dokumentAblage } from "../../lib/dokument/ablage.js";
 import { lnPostfachRepository } from "../ln/postfachRepository.js";
 import { postfachRechnen } from "../ln/postfachLage.js";
 
@@ -70,7 +69,7 @@ export async function kastenDeckungLesen({ kaesten = [], zeitraum = null, weeks 
     registerRepository.liste(),
     registerRepository.zeiger(),
     // Une source qui ne répond pas rend `null`, et la couverture le dira.
-    dokumentAblage.liste().then((x) => x, () => null),
+    import("../../lib/dokument/listenLeser.js").then((m) => m.dokumenteListeAbfrage().queryFn()).then((x) => x, () => null),   // DOKUMENTE-TETES : les têtes (postfachRechnen ne lit que la tête)
     lnPostfachRepository.stand().then((x) => x, () => null),
   ]);
   const { eintraege, stand } = leseDatencenter({ quellen, weeks: weeks || [], register, zeiger });
