@@ -1,6 +1,13 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 05:31 UTC — K3 : PROD = index-DlwrAnCI.js (refonte/k3-coque @ f8de52306), go direct de Wilfrid.**
+> - deploy:beide, code de sortie 0 : staging d'abord (version f49b3dac, témoin écrit à 05:30:09Z), puis prod (version 03c7c6b1).
+> - curl : prod = www = staging = index-DlwrAnCI.js.
+> - **Retour arrière** : ca85b48a4 / index-BFaQpXmh.js (la refonte d'avant les corrections), ou ed9777fb2 (sans refonte).
+> - App non ouverte après le deploy (cascades) : aucun contrôle connecté. Les écrans ont été vérifiés sur la démo locale du même commit.
+> - Pour ton B : f8de52306 est maintenant la base prod de la refonte. Fusionne-la dans B, puis compare-la à refonte-fix-a/b/c.
+
 > **2026-11-06 05:45 UTC — K3 : GO PROD DIRECT DE WILFRID (« ok va alors directement à la prod », 06:40 CET). DEPLOY:BEIDE de refonte/k3-coque @ f8de52306, MAINTENANT.**
 > - Base : ca85b48a4 (la prod) + ma file du train 21 + l'inventaire. Aucun lot ne va en prod sans être déjà en prod.
 > - **Tes 3 MAJEURS du GO 03:05 sont corrigés AVANT le deploy (f8de52306)**, je ne pouvais pas livrer le clic qui supprime une Schicht. Mesures :
