@@ -1,0 +1,142 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/b2e26a6c-cc9f-5f53-ac85-b3818b829bc0/scratchpad/base
+
+ ❯ |baenke| src/__tests__/k4/k4-plus-inventar.test.js (3 tests | 1 failed) 44ms
+     × jede gefundene Geste steht im Inventar, mit ihrem Schutz 17ms
+ ❯ |baenke| src/__tests__/wortlaut-459-keine-nativen-listen.test.js (4 tests | 2 failed) 15ms
+     × le nombre de <select natifs restants ne depasse pas le plafond, et ne peut que baisser 9ms
+     × chaque <select natif restant est une exception nommee, avec sa raison 2ms
+ ❯ |baenke| src/__tests__/audit-knopf-ohne-grund.test.js (3 tests | 1 failed) 28ms
+     × aucun bouton ne refuse pour une règle ou un état sans le dire 13ms
+ ❯ |baenke| src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js (2 tests | 1 failed) 10750ms
+     × aucun écart hors ceux nommés dans manifest-abweichungen.json 10747ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/audit-knopf-ohne-grund.test.js > Audit — un bouton qui refuse doit dire pourquoi (S38) > aucun bouton ne refuse pour une règle ou un état sans le dire
+AssertionError: 
+1 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} :
+  src/modules/datencenter/components/ZielWahl.jsx:45  disabled={!zielKey || !rolle}
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/__tests__/audit-knopf-ohne-grund.test.js:234:8
+    232|     expect(fautifs.length, fautifs.length === 0 ? "" :
+    233|       `\n${fautifs.length} bouton(s) refusent sans motif — ajouter tit…
+    234|       .toBe(0);
+       |        ^
+    235|   });
+    236|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |baenke| src/__tests__/wortlaut-459-keine-nativen-listen.test.js > Wortlaut 459 : plus de liste deroulante native dans l'app > le nombre de <select natifs restants ne depasse pas le plafond, et ne peut que baisser
+AssertionError: {"modules/datencenter/components/ZielWahl.jsx":2,"modules/ln/components/RechnungAbgleich.jsx":1,"modules/material/components/MaterialVerfolgung.jsx":2}: expected 5 to be less than or equal to 4
+ ❯ src/__tests__/wortlaut-459-keine-nativen-listen.test.js:69:45
+     67|   it("le nombre de <select natifs restants ne depasse pas le plafond, …
+     68|     const total = Object.values(trouvees).reduce((a, b) => a + b, 0);
+     69|     expect(total, JSON.stringify(trouvees)).toBeLessThanOrEqual(PLAFON…
+       |                                             ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |baenke| src/__tests__/wortlaut-459-keine-nativen-listen.test.js > Wortlaut 459 : plus de liste deroulante native dans l'app > chaque <select natif restant est une exception nommee, avec sa raison
+AssertionError: modules/datencenter/components/ZielWahl.jsx : <select natif sans exception nommee: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/__tests__/wortlaut-459-keine-nativen-listen.test.js:75:66
+     73|     for (const [rel, n] of Object.entries(trouvees)) {
+     74|       const ex = EXCEPTIONS[rel];
+     75|       expect(ex, rel + " : <select natif sans exception nommee").toBeT…
+       |                                                                  ^
+     76|       expect(n, rel).toBeLessThanOrEqual(ex.nombre);
+     77|       expect(ex.raison.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |baenke| src/__tests__/k4/k4-plus-inventar.test.js > K4-PLUS · Inventar der « + … »-Gesten > jede gefundene Geste steht im Inventar, mit ihrem Schutz
+AssertionError: neue « + »-Geste ohne Schutz-Eintrag — Schutz prüfen (Bank) und hier eintragen: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "modules/datencenter/components/DatencenterSituationen.jsx | Ziel zuordnen",
++   "modules/datencenter/components/DokumentFiche.jsx | Ziel zuordnen",
++ ]
+
+ ❯ src/__tests__/k4/k4-plus-inventar.test.js:107:102
+    105|   it("jede gefundene Geste steht im Inventar, mit ihrem Schutz", () =>…
+    106|     const fehlen = [...gefunden].filter((k) => !INVENTAR[k]);
+    107|     expect(fehlen, "neue « + »-Geste ohne Schutz-Eintrag — Schutz prüf…
+       |                                                                                                      ^
+    108|   });
+    109|   it("jeder Eintrag des Inventars hat noch seine Geste (das Inventar b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |baenke| src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js > M02 — manifeste reconstruit = manifeste Production > aucun écart hors ceux nommés dans manifest-abweichungen.json
+AssertionError: expected [ …(26) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_anomalie_id_check",
++   "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_pkey",
++   "constraint:datencenter_zurueckstellungen.datencenter_zurueckstellungen_zustand_check",
++   "funktion:datencenter_zurueckstellung_stempel()",
++   "funktion:glocke_meldungen(p_typen text[])",
++   "funktion:glocke_senden(p_liste jsonb)",
++   "funktion:glocke_uebernehmen(p_anwenden boolean, p_rest_zurueckziehen boolean)",
++   "index:datencenter_zurueckstellungen_pkey",
++   "koerper:datencenter_zurueckstellung_stempel()",
++   "koerper:glocke_meldungen(p_typen text[])",
++   "koerper:glocke_senden(p_liste jsonb)",
++   "koerper:glocke_uebernehmen(p_anwenden boolean, p_rest_zurueckziehen boolean)",
++   "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
++   "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
++   "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
++   "recht:datencenter_zurueckstellungen anon",
++   "recht:datencenter_zurueckstellungen authenticated",
++   "recht:datencenter_zurueckstellungen service_role",
++   "spalte:datencenter_zurueckstellungen.anomalie_id",
++   "spalte:datencenter_zurueckstellungen.bis",
++   "spalte:datencenter_zurueckstellungen.fakt",
++   "spalte:datencenter_zurueckstellungen.gesetzt_am",
++   "spalte:datencenter_zurueckstellungen.von",
++   "spalte:datencenter_zurueckstellungen.zustand",
++   "tabelle:datencenter_zurueckstellungen",
++   "trigger:datencenter_zurueckstellungen.datencenter_zurueckstellung_stempel",
++ ]
+
+ ❯ src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js:20:35
+     18|   it("aucun écart hors ceux nommés dans manifest-abweichungen.json", a…
+     19|     const { diff } = await rekonstruktionPruefen();
+     20|     expect(diff.map((d) => d.id)).toEqual([]);
+       |                                   ^
+     21|   }, 240_000);
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  4 failed | 4 passed (8)
+      Tests  5 failed | 348 passed (353)
+   Start at  22:54:39
+   Duration  25.71s (transform 22.15s, setup 421ms, import 23.78s, tests 29.30s, environment 1ms)
+

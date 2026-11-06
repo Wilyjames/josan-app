@@ -1,0 +1,7 @@
+src/__tests__/audit-schirm-rendu.test.js
+src/__tests__/beiseite/beiseite-verweigert-ui-angebot.test.js
+src/__tests__/bugs947/l01/S029-1.test.js
+src/__tests__/k4/k4-plus-inventar.test.js
+src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js
+src/__tests__/wortlaut-459-keine-nativen-listen.test.js
+src/modules/datencenter/__tests__/fn-ziel-zuordnen-am-schirm.test.jsx
