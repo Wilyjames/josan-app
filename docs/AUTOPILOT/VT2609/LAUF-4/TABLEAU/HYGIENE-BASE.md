@@ -33,3 +33,20 @@ Aucune connexion prod ni staging : les mesures sont des requêtes en lecture seu
   - M10 : restrictive audit_b_nur_dispo active, e22_14 scharf = true, ansicht_rechte « diagnose » = 0 ligne. DÉCISION DU COORDINATEUR : A, ne rien ajouter. POINT 10 CLOS SANS MIGRATION (150330 non utilisé).
   - M11 : « pg_stat_statements_info n'existe pas ». Probablement un artefact de ma requête non qualifiée (l'extension vit dans `extensions` ; Q2.05 a bien lu un top 20). M11 réécrite, et audit-9-geste.sql qualifie désormais `extensions.` avec une étape 0 de contrôle. cron : 10 tâches actives, et c'est le compte attendu. Les 3 dormantes (event-log-partitionen, erinnerungen-verarbeiten, dokumente-ablauf) le sont EXPRÈS depuis 20260925090100 ; les partitions viennent de g6-event-log-pflege.
 - 06.11 · DÉCISIONS DU COORDINATEUR : 155000 pris ici (pose avec `--include-all`) ; 150300, 150310 et 150320 acceptés tels quels (copie et marquage, rien ne sort d'app_state).
+- 06.11 · POINT 5 CLOS SANS MIGRATION. M5 en SQL brut jouée en prod (coordinateur, lecture seule, comptes) :
+
+  | Domaine | v KV | kv | table | fehlt | überzählig | abweichend | erreurs 7 j |
+  |---|---|---|---|---|---|---|---|
+  | hinweise | 120 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | ln | 106 | 9 | 9 | 0 | 0 | 0 | 0 |
+  | qualis | 64 | 5 | 5 | 0 | 0 | 0 | 0 |
+  | unterkunft | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | material (inventar) | 440 | 25 | 25 | 0 | 0 | 0 | 0 |
+  | fuhrpark (fahrzeuge) | 553 | 48 | 48 | 0 | 0 | 0 | 0 |
+
+  Lecture : les quatre « à vérifier » de 8-analyse §3.8 étaient des artefacts de la mesure.
+  - hinweise : la clé est à v120, mais elle ne porte AUCUNE entrée aujourd'hui. Une table vide est donc juste (le miroir est différentiel : une entrée supprimée disparaît de la table). hinweise_quellen = 0 ligne.
+  - ln et qualis : « en retard de 1 » = une écriture qui n'a changé aucune entrée.
+  - unterkunft : la racine est un objet de clé `unterkuenfte`, une liste vide aujourd'hui, avec 0 ligne en table. Les 22 lignes de unterkunft_kv_eintraege viennent d'autres clés : state:unterkunft_entscheidung_regeln (1) et state:unterkunft:elmarke (21), d'où le « 25 ≠ 40 » de Q3.13.
+  - material et fuhrpark : identiques.
+  Seul reste un défaut de MESURE, déjà noté en 8-analyse §3.8 : Q3.13 doit lire kv_spiegel_quellen et non tabellen_klassen.quelle_key. Ce n'est pas un défaut de prod.
