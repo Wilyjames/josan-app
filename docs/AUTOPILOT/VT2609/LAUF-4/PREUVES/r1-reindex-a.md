@@ -18,3 +18,11 @@
 Mineur m1 : le repli sur le nom (casse ignorée) vient de la case elle-même quand le miroir est éteint ; deux homonymes
   sont confondus. Ce n'est pas un élargissement par rapport à 137500.
 Ordre de pose : 137500 PUIS 137600 ensemble ; jamais 137500 seule.
+
+## Tête 3db0f0162 (sur la prod du train 23 dcccbfb32) — ZF-02 tranché
+- 137500, 137600, zeileEinsatzNachziehen.js et r1-zf06-garde-server : identiques à 4147bfb76 (acceptée).
+- storage.js identique à dcccbfb32 : le correctif ZF-02 ea1e03eda est retiré, parce que le chemin 42501 n'est plus
+  atteignable sur t23 (H2 gare state:ist « positionell », la corbeille reste vide).
+- r1-ist-gleitet + r1-ist-spiegel-folgt + r1-zf06-garde-server + zf02 : EXIT=0, 24 verts + 1 it.fails (constat nommé).
+Mineur m2 : le constat it.fails (le miroir garde le nom de l'ancien occupant si la case n'a pas d'identité) touche v3,
+qui lit d'abord ist_zeiten. Effet possible : une réindexation légitime refusée (fail-closed), jamais un élargissement.
