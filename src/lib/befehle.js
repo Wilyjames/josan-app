@@ -101,13 +101,14 @@ export function befehlDefinieren(name, def) {
   return async function ausfuehren(eingabe = {}) {
     const ctx = { ...eingabe, befehl: name, bereich: d.bereich };
 
-    // ① DROITS — avant tout. Un refus ne doit rien laisser derrière lui.
+    // ① DROITS — avant tout. Un refus ne doit rien laisser derrière lui
+    //    (dans les magasins : la seule trace permise est celle du refus, ci-dessous).
     const rechteFehler = await wert(d.rechte, ctx, rechteDienst);
-    if (rechteFehler) throw new BefehlFehler(name, "rechte", rechteFehler);
+    if (rechteFehler) { await ablehnungProtokollieren(d, ctx, "rechte", rechteFehler); throw new BefehlFehler(name, "rechte", rechteFehler); }
 
     // ② VALIDATIONS métier
     const pruefFehler = await wert(d.pruefen, ctx);
-    if (pruefFehler) throw new BefehlFehler(name, "pruefen", pruefFehler);
+    if (pruefFehler) { await ablehnungProtokollieren(d, ctx, "pruefen", pruefFehler); throw new BefehlFehler(name, "pruefen", pruefFehler); }
 
     // ③ ÉCRITURE — la seule étape autorisée à toucher un magasin
     const ergebnis = await wert(d.schreiben, ctx);
@@ -141,6 +142,22 @@ export function befehlDefinieren(name, def) {
 
     return { ergebnis, auswirkungen, invalidiert, fehlerNachher };
   };
+}
+
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE REFUS SE JOURNALISE.
+//  Un refus ne se disait qu'en toast : personne ne savait que des Mitarbeiter
+//  butaient sur un geste. Une commande peut déclarer `ablehnung(ctx, schritt,
+//  text)` (facultatif, hors SCHRITTE) qui rend l'entrée de Verlauf du refus ;
+//  c'est à elle d'en exclure toute donnée personnelle. Best-effort : une trace
+//  qui échoue ne change jamais le refus.
+// ------------------------------------------------------------
+async function ablehnungProtokollieren(d, ctx, schritt, text) {
+  if (typeof d.ablehnung !== "function") return;
+  try {
+    const eintrag = await d.ablehnung(ctx, schritt, text);
+    if (eintrag) await verlaufDienst.schreibe(eintrag);
+  } catch (e) { console.warn("[befehl] refus non journalisé", ctx && ctx.befehl, e); }
 }
 
 /** Remise à zéro du registre — pour les bancs, qui rechargent les modules. */

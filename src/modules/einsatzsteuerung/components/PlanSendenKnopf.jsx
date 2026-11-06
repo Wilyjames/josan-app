@@ -21,7 +21,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
-import { planAnAlleSenden, planSendenLage } from "../planSenden.js";
+import { planAnAlleSenden, planSendenLage, versandUnvollstaendig } from "../planSenden.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
@@ -70,6 +70,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  la puce `veraltet` juste en dessous, et la phrase absolue est réservée au
   //  cas où il n'en reste aucun.
   const ohneAkte = lage.alle.filter((x) => !lage.mitFiche.includes(x));
+  //  LAUF 4 · ma-erreichbarkeit · D1/D2 (06.11.2026) — LE RENVOI DIT À QUI IL VA.
+  //  Une fois la semaine envoyée (une personne au moins dans state:wa), le
+  //  bouton ne renvoie qu'à ceux qui n'ont rien reçu ou dont une Schicht a
+  //  changé depuis : il le dit dans son libellé. Et un envoi dont l'heure n'a
+  //  pas été écrite (D2) reste nommé « unvollständig » jusqu'au renvoi réussi.
+  const schonGesendet = lage.mitFiche.length > lage.offen.length;
+  const unvollstaendig = versandUnvollstaendig(week && week.tag);
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
@@ -82,11 +89,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
+        {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
+          title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
-          {tt("Plan an alle senden")} ({n})</button>}
+          {schonGesendet ? tt("An nicht Gesendete senden") : tt("Plan an alle senden")} ({n})</button>}
       </div>
     </DispoFalte>);
 }

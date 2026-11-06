@@ -58,6 +58,36 @@ import { tt } from "../../i18n.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE MOTIF D'UN REFUS, EN CODE.
+//  Le texte du refus est traduit (tt) et peut nommer des personnes ; le
+//  journal ne garde que le code, reconnu sur la phrase-clé allemande ET sur sa
+//  traduction courante.
+// ------------------------------------------------------------
+const MOTIVE = [
+  ["schicht_vorbei", "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."],
+  ["schicht_vorbei", RUECKWIRKEND_TEXT],
+  ["andere_person", "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden"],
+  ["grund_fehlt", "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen"],
+  ["schicht_fehlt", "Schicht oder Woche fehlt"],
+  ["unbekannte_antwort", "Unbekannte Antwort"],
+  ["vertretung_ohne_name", "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung"],
+];
+export function ablehnungsMotiv(schritt, text) {
+  const t = String(text || "");
+  for (const [code, satz] of MOTIVE) if (t === satz || t === tt(satz)) return code;
+  if (schritt === "rechte") return "keine_berechtigung";
+  return "sonstiges";
+}
+const ablehnungsEintrag = ({ befehl, week, status, stellvertretend, drole }, schritt, text) => {
+  const motiv = ablehnungsMotiv(schritt, text);
+  return { aktion: "bestaetigung_verweigert", domaene: "bestaetigung",
+    rolle: drole ? String(drole) : null, grund: motiv,
+    ref: { tag: (week && week.tag) || null },
+    details: { befehl, schritt, motiv, status: STATI.includes(status) ? status : null,
+      stellvertretend: !!stellvertretend } };
+};
+
 /** ⑦ — les deux clés que TOUTE réponse fait bouger. Ciblées (§14.4) : la
  *  semaine concernée, jamais l'application entière. */
 const clefs = (tag) => [["bestaetigung", tag || "?"], ["unbestaetigt", tag || "?"]];
@@ -167,6 +197,11 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
     return null;
   },
 
+  //  LAUF 4 · D6 — le refus, journalisé sans donnée personnelle : un CODE de
+  //  motif, l'étape, le statut demandé, la semaine. Ni nom, ni maId, ni le
+  //  texte libre que la personne a tapé.
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),
+
   schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
     bestaetigungRepository.antwort({
       tag: week.tag, name: einsatz.name, monday: week.monday,
@@ -220,6 +255,8 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
     if (rueckwirkendeFaellige(faellige).length) return tt(RUECKWIRKEND_TEXT);
     return null;
   },
+
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),   // LAUF 4 · D6
 
   schreiben: ({ week, name, faellige }) =>
     bestaetigungRepository.wocheBestaetigen({

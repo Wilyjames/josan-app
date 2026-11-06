@@ -1,0 +1,22 @@
+# Lot ma-erreichbarkeit (LAUF 4) — joindre chaque Mitarbeiter, et lui faire confirmer facilement
+
+Base : `d61b5c158` (prod). Branche : `coord/ma-erreichbarkeit` (avance rapide seulement).
+Coordination : `session_01UVC4SriU6tuHvoUfahvcHa`.
+
+## Les défauts, chacun banc ROUGE → correction → banc VERT → mutant tué
+
+| | défaut (mesure prod 06.11) | correction | banc (avant → après) | mutant |
+|---|---|---|---|---|
+| D1 | 6/29 MA avec des Schichten posées après « Plan senden », rien ne le signale | `nichtGesendeteSchichten` (planSenden.js) ; « 📨 nicht gesendet » sur la cellule du Kasten ET la carte de la grille ; bouton « An nicht Gesendete senden (n) » | `d1-nicht-gesendet` 4✗/9 → 9/9 | 1✗ |
+| D2 | échec de `state:wa` après la Mitteilung muet | verdict lu ; toast d'erreur « Versand unvollständig » ; marque `versandUnvollstaendig` + puce rouge | `d2-wa-schreiben-fehlt` 2✗/3 → 3/3 | 1✗ |
+| D3 | MaPlan filtre par le nom seul | `istMeineSchicht` (lib/meineSchicht.js) : maId d'abord ; garde du magasin reconnaît le maId de la session | `d3-ma-schicht-nach-maid` 4✗/8 → 8/8 | 2✗ |
+| D4 | rappel sur `zuweisungen` (0 ligne) | migration `20261106120000` : `bestaetigung_erinnern` (state:wa + conf2 + tables du plan), 5e bloc de `ma_fristen_glocken` (cron 23 6 * * *), paliers 24 h / +12 h, jamais 21–07 h | `d4-…-pglite` 9✗/10 → 10/10 | 1✗ |
+| D5 | 5/81 comptes MA abonnés ; l'invite (03.11) n'est que sur « Heute », la MA ouvre sur « Plan » ; « Später » = 14 j | invite montée dans MaPlan ; au plus une fois par jour (jour de Berlin) | `d5-push-einladung` 4✗/5 → 5/5 | 2✗ |
+| D6 | refus du geste Bestätigen en toast seul | crochet `ablehnung` du moteur de commandes ; Verlauf `bestaetigung_verweigert`, motif en code, sans nom/maId/texte libre | `d6-…-journal` 3✗/3 → 3/3 | 2✗ |
+
+## À poser par la coordination
+- La migration `20261106120000_lauf4_bestaetigung_erinnerung.sql` (pas de SQL posé ici).
+- Deux bancs E6 mis à jour : la liste des blocs de `ma_fristen_glocken` gagne `bestaetigung`.
+
+## État
+- 06.11 · RENDU — chaîne au point fixe (kontrollen 1 passage après ERZEUGEN), portes 0/0, ERZEUGEN gate-sweep 40/40, banc du train + lot 26 fichiers / 315 essais à 0. App.jsx : 22520 lignes, remplacements purs (12+/12−). Artefacts fabriqués NON posés.

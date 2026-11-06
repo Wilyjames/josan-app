@@ -170,6 +170,34 @@ export function planSendenLage({ week, waState, stammdaten, eins = null }) {
 }
 
 /**
+ *  LAUF 4 · ma-erreichbarkeit · D1 (06.11.2026) — « NICHT GESENDET », SCHICHT
+ *  PAR SCHICHT. Mesuré en prod : 6 MA sur 29 de la semaine 02.11-08.11.26
+ *  avaient des Schichten posées APRÈS le « Plan senden » du 01.11 ; la Lage les
+ *  comptait dans une ligne repliée, et la grille ne disait rien. Rend l'ensemble
+ *  des ids d'Einsatz (`${tag}_${bi}_${d}_${pi}`, l'identité de la couleur de
+ *  Bestätigung) dont la personne (avec fiche) n'a PAS d'heure d'envoi, ou dont
+ *  la Schicht a changé APRÈS cette heure (`stand.am`, Wortlaut 410 ①).
+ *  Une semaine jamais envoyée ne marque rien case par case : elle est
+ *  entièrement à envoyer, et la ligne « Plan senden » le dit déjà.
+ */
+export function nichtGesendeteSchichten({ week, waState, stammdaten }) {
+  const out = new Set();
+  if (!week || !week.tag) return out;
+  const ws = waState || {};
+  const praefix = `${week.tag}_`;
+  if (!Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k])) return out;
+  for (const e of planSendenEinsaetze(week)) {
+    if (!e || !e.name || !maByName(stammdaten, e.name)) continue;
+    const gesendet = ws[wKey(week.tag, e.name)];
+    const b = (week.blocks || [])[e.block];
+    const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
+    const am = D && D.stand && D.stand.am;
+    if (!gesendet || (am && am > gesendet)) out.add(`${week.tag}_${e.block}_${e.tag}_${e.pi}`);
+  }
+  return out;
+}
+
+/**
  *  L'envoi lui-même : la boîte NOMME les destinataires (un envoi ne se
  *  reprend pas), puis une Mitteilung par homme, dans sa langue, et l'heure
  *  d'envoi posée pour l'horloge des Bestätigungen.
@@ -228,10 +256,25 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       ts: now, rd: true, rm: false }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   const r = await rueckmeldung(setMsgs((p) => [...(p || []), ...add]), "state:msgs"); if (!r.ok) return false;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
-  setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+  //  LAUF 4 · ma-erreichbarkeit · D2 (06.11.2026) — LE VERDICT DE state:wa SE LIT.
+  //  Il ne se lisait pas : une heure d'envoi refusée (droit, réseau) laissait
+  //  la Bestätigung d'une semaine à venir verrouillée chez l'homme qui vient de
+  //  recevoir son plan (schichtFreigegeben), et l'écran disait « gesendet ».
+  //  Le refus (false ou exception) se dit en erreur, et l'envoi est marqué
+  //  « unvollständig » pour ces personnes : elles restent dans le compteur
+  //  (state:wa ne les porte pas) et le prochain clic les reprend.
+  let waOk = true;
+  try {
+    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+    const rw = await rueckmeldung(waZusage, "state:wa");
+    waOk = !!(rw && rw.ok);
+  } catch (e) { console.warn("[plan] state:wa", e); waOk = false; }
+  if (waOk) UNVOLLSTAENDIG.delete(sperre);
+  else UNVOLLSTAENDIG.set(sperre, add.map((a) => a.name));
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
-  toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
+  if (!waOk) toast(`${tt("Versand unvollständig")}: ${add.length} ${tt("Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.")}`, "err");
+  else toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
     + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
@@ -276,3 +319,7 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();
+/** LAUF 4 · D2 — semaine → noms dont la Mitteilung est partie sans heure d'envoi
+ *  (state:wa refusé). Vidée par le prochain envoi réussi de la semaine. */
+const UNVOLLSTAENDIG = new Map();
+export const versandUnvollstaendig = (weekTag) => [...(UNVOLLSTAENDIG.get(String(weekTag || "")) || [])];
