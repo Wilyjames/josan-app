@@ -175,9 +175,10 @@ ${alle(".kf-item", "padding:12px 14px")}
    ni à l'impression (toujours retirés). */
 @media screen and (hover:hover){
  .shell .wm-card .wm-dup,.shell .wm-card .wm-del{opacity:1}
- /* vue Linien : la maison les fait flotter PAR-DESSUS le pied de la carte (wochenplan.js:271), donc sur
-    « 2/3 bestätigt » et ⚠. Visibles en permanence, ils y auraient pris le clic (relecture du coordinateur,
-    GO 03:05). Ils restent donc DANS la rangée, comme au toucher (wochenplan.js:285), à 24 px. */
- .shell .wm .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm .wm-linien .wm-card .wm-k1 .wm-del,.shell .wm .wm-linien .wm-card .wm-k1 .wm-ztag{display:inline-flex;position:static;box-shadow:none;flex:none}
+ /* vue Linien (cases de 150 px de haut) : il n'y a pas la place de les montrer en permanence. Dans la rangée,
+    ils écrasaient l'heure de la Schicht à 1-2 px ; sur une ligne à eux, ils prenaient la place des noms ; par-dessus
+    le pied, ils prenaient le clic de « 2/3 bestätigt ». Ils gardent donc le comportement de l'original : ils
+    apparaissent au survol ou au focus de la carte. Les règles de la maison (wochenplan.js:271, styles.js:15061)
+    s'appliquent telles quelles. */
 }
 `;
