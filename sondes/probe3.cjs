@@ -1,0 +1,10 @@
+const { chromium } = require("playwright"); const PORT=process.argv[2];
+(async()=>{ const b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:390,height:760}}); await ctx.route("**/*",r=>r.request().url().startsWith("http://localhost:"+PORT)?r.continue():r.abort());
+ const p=await ctx.newPage(); await p.goto("http://localhost:"+PORT+"/"); await p.waitForSelector(".jg-desktop-credit");
+ await p.evaluate(async()=>{await navigator.serviceWorker.ready;}); await p.waitForTimeout(3000);
+ await p.reload(); await p.waitForSelector(".jg-desktop-credit"); await p.waitForTimeout(3000); const ctl=await p.evaluate(()=>!!navigator.serviceWorker.controller); console.log("controlled",ctl);
+ await ctx.setOffline(true); const fails=[]; p.on("requestfailed",r=>fails.push(r.url().replace(/.*\//,"")));
+ await p.reload({waitUntil:"domcontentloaded"}); await p.waitForTimeout(8000);
+ const st=await p.evaluate(()=>({boot0:!!document.querySelector("#boot0"),svg:!!document.querySelector("#boot0 svg, .boot-logo svg"),bootImg:!!document.querySelector("#boot0 img"),gate:!!document.querySelector(".jg-desktop-credit"),txt:document.body.innerText.slice(0,200).replace(/\n/g," | ")}));
+ console.log(PORT,JSON.stringify(st),"fails",fails.slice(0,6)); await p.screenshot({path:process.argv[3]}); await b.close();})();
