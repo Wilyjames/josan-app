@@ -75,6 +75,13 @@ const MAKONTO = "00000000-0000-4000-8000-0000000000a5";
 const MA = "00000000-0000-4000-8000-0000000000b1";
 const TYP = "00000000-0000-4000-8000-0000000000c1";
 const DOK = "00000000-0000-4000-8000-0000000000d1";
+//  (d) a SON document : la clé d'unicité de log_event (dokument_warnung:<id>:<palier>) survit à
+//  aufraeumen (journal append-only), et (c) a déjà fait parler DOK — (d) passerait sans rien mesurer.
+const DOK_D = "00000000-0000-4000-8000-0000000000d2";
+//  L'id du KV n'est PAS l'uuid de la table (miroir : ma_dokumente.source_key = id du KV) : la clé
+//  du bureau doit porter celle du navigateur.
+const DOK_D_KV = "dok-kv-d2";
+const MA_KV = "m-anna-muster";   //  l'id du KV : dok_ablauf_ma_soll retrouve la fiche par mitarbeiter.source_key
 
 const BROWSER_FAMILIEN = ["ks-beleg-mahnung:", "uk-bedarf:", "uk-leerstand:", "uk-freigabe:"];
 
@@ -108,14 +115,14 @@ beforeAll(async () => {
     insert into auth.users (id, email) values
       ('${VERW}', 'verwaltung@beispiel.de'), ('${EL}', 'el@beispiel.de'), ('${PLAN}', 'plan@beispiel.de'),
       ('${TL}', 'tl@beispiel.de'), ('${MAKONTO}', 'ma@beispiel.de');
-    insert into public.mitarbeiter (id, name) values ('${MA}', 'Anna Muster');
+    insert into public.mitarbeiter (id, name, source_key) values ('${MA}', 'Anna Muster', '${MA_KV}');
     insert into public.profiles (id, email, role, drole, aktiv) values
       ('${VERW}', 'verwaltung@beispiel.de', 'verwaltung', 'verwaltung', true),
       ('${EL}', 'el@beispiel.de', 'einsatzleiter', 'einsatzleiter', true),
       ('${PLAN}', 'plan@beispiel.de', 'einsatzplaner', 'einsatzplaner', true),
       ('${TL}', 'tl@beispiel.de', 'teamleiter', 'teamleiter', true);
     insert into public.profiles (id, email, role, drole, aktiv, mitarbeiter_id) values
-      ('${MAKONTO}', 'ma@beispiel.de', 'mitarbeiter', 'mitarbeiter', true, '${MA}');
+      ('${MAKONTO}', 'ma@beispiel.de', 'mitarbeiter', 'mitarbeiter', true, '${MA_KV}');
     insert into public.dokument_typen (id, name, warnung_tage) values ('${TYP}', 'Sachkunde §34a', '{30,7}');
   `);
 }, 600000);
@@ -178,27 +185,53 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
     await db.query(`insert into public.app_state (key, value) values ('state:verwaltung', $1)
       on conflict (key) do update set value = excluded.value`, [JSON.stringify({
       dokumentTypen: [{ id: TYP, name: "Sachkunde §34a", warnungTage: [30, 7] }],
-      maDokumente: [{ id: DOK, mitarbeiterId: MA, typId: TYP, ablaufAm: ablauf, createdAt: "2026-01-01T00:00:00.000Z" }],
+      maDokumente: [{ id: DOK_D_KV, mitarbeiterId: MA_KV, typId: TYP, ablaufAm: ablauf, createdAt: "2026-01-01T00:00:00.000Z" }],
     })]);
-    await db.exec(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ('${DOK}', '${MA}', '${TYP}', '${ablauf}')
-      on conflict (id) do update set ablauf_am = excluded.ablauf_am, deleted_at = null`);
+    //  La ligne de table telle que le miroir la pose (kvs_verwaltung_dokumente) : source_key = l'id du KV, daten = l'entrée.
+    await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten) values ($1::uuid, $2, $3, $4::date, $6::text, $5)
+      on conflict (id) do update set ablauf_am = excluded.ablauf_am, deleted_at = null, source_key = excluded.source_key, daten = excluded.daten`,
+      [DOK_D, MA, TYP, ablauf, JSON.stringify({ id: DOK_D_KV, mitarbeiterId: MA_KV, typId: TYP, ablaufAm: ablauf }), DOK_D_KV]);
     //  Le porteur : la vraie tâche serveur du 05.11.
     await un("select public.ma_fristen_glocken($1::date) r", [heute]);
     //  Le bureau : la cloche que le navigateur pose (verwaltung/repository.js, dok-ablauf:<id>:<date>:<stufe>).
     await un(`select public.notification_upsert($1, 'dokument_ablauf', 'wichtig', 'Dokument läuft ab',
       $2, '{"view":"dokumente"}'::jsonb, $3, null, false) as id`,
-      [VERW, `Anna Muster · Sachkunde §34a — bis ${ablauf}`, `dok-ablauf:${DOK}:${ablauf}:30`]);
+      [VERW, `Anna Muster · Sachkunde §34a — bis ${ablauf}`, `dok-ablauf:${DOK_D_KV}:${ablauf}:30`]);
     const vorher = (await glocken()).filter((g) => g.typ === "dokument_ablauf");
+    const buero = async () => un(`select text, created_at::text c, gelesen_am from public.notifications where empfaenger_id = $1 and quelle_id = $2`,
+      [VERW, `dok-ablauf:${DOK_D_KV}:${ablauf}:30`]);
+    await db.query("update public.notifications set gelesen_am = now() - interval '1 minute' where empfaenger_id = $1", [VERW]);
+    const bueroVorher = await buero();
     expect(vorher.some((g) => String(g.quelle_id).startsWith("dok-ablauf-ma:")), "le porteur a sa cloche (ma_fristen_glocken)").toBe(true);
     expect(await ticken()).toBe("gelaufen");
     const nachher = (await glocken()).filter((g) => g.typ === "dokument_ablauf");
     //  Par destinataire : au plus UNE cloche « Dokument läuft ab » pour ce document.
     const proEmpf = {};
     for (const g of nachher) proEmpf[g.e] = (proEmpf[g.e] || 0) + 1;
-    expect(proEmpf, "une cloche par destinataire et par document").toEqual(Object.fromEntries(
-      [...new Set(vorher.map((g) => g.e))].map((e) => [e, 1])));
+    //  (l'Einsatzleiter reçoit une cloche NEUVE et neutre — décision droits-fuites 120510 ① — ce n'est pas un jumeau)
+    for (const [e, n] of Object.entries(proEmpf)) expect(n, `une seule cloche chez ${e}`).toBe(1);
+    for (const g of vorher) expect(proEmpf[g.e], "chacune des cloches d'avant est encore là, seule").toBe(1);
+    //  Le bureau : UNE cloche, celle de la clé du navigateur.
+    expect(nachher.filter((g) => g.e === VERW).map((g) => g.quelle_id)).toEqual([`dok-ablauf:${DOK_D_KV}:${ablauf}:30`]);
+    expect(await buero(), "la cloche du navigateur n'est ni réécrite, ni rajeunie, ni remise à non lue").toEqual(bueroVorher);
     //  L'escalade, elle, est bien posée (c'est le rôle de la tâche serveur).
-    expect(Number((await un("select count(*) n from public.erinnerungen where typ = 'dokument_ablauf' and ref_id = $1", [DOK])).n)).toBe(1);
+    expect(Number((await un("select count(*) n from public.erinnerungen where typ = 'dokument_ablauf' and ref_id = $1", [DOK_D])).n)).toBe(1);
+  }, 120000);
+
+  it("(d') ordre inverse : le serveur d'abord, puis la cloche du navigateur — toujours une seule au bureau", async () => {
+    await aufraeumen();
+    const DOK_E = "00000000-0000-4000-8000-0000000000d3";
+    const ablauf = (await un("select ((now() at time zone 'Europe/Berlin')::date + 7)::text d")).d;
+    await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten) values ($1::uuid, $2, $3, $4::date, $6::text, $5)`,
+      [DOK_E, MA, TYP, ablauf, JSON.stringify({ id: "dok-kv-d3", mitarbeiterId: MA_KV, typId: TYP, ablaufAm: ablauf }), "dok-kv-d3"]);
+    expect(await ticken()).toBe("gelaufen");
+    const id = `dok-ablauf:dok-kv-d3:${ablauf}:7`;
+    const vomServer = (await glocken()).filter((g) => g.e === VERW && g.typ === "dokument_ablauf");
+    expect(vomServer.map((g) => g.quelle_id), "le serveur prévient le bureau sans navigateur (Q-143)").toEqual([id]);
+    //  Le navigateur passe ensuite, avec SA clé (glocke_senden → notification_upsert, même quelle_id).
+    await un(`select public.notification_upsert($1, 'dokument_ablauf', 'wichtig', 'Dokument läuft ab',
+      $2, '{"view":"dokumente"}'::jsonb, $3, null, false) as id`, [VERW, `Anna Muster · Sachkunde §34a — bis ${ablauf}`, id]);
+    expect((await glocken()).filter((g) => g.e === VERW && g.typ === "dokument_ablauf").length).toBe(1);
   }, 120000);
 
   it("(e) une tâche qui jette : les autres tournent, letzte_zahlen la nomme", async () => {
