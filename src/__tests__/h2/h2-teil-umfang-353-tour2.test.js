@@ -42,4 +42,24 @@ describe("H2 · supabase.js:353 tour 2 — teil_umfang ne s'applique qu'à une p
     const e = (datei(ls, "ausstand:schreiben") || {})[K];
     expect(e && e.grund).toBe(grund);
   });
+  it("⑤ une part garée « teil_umfang » redéposée TELLE QUELLE (pagehide) reste garée : les lignes des autres ne sont pas écrasées", async () => {
+    const VOLL3 = { eintraege: [{ id: "m1", ma: "konto-1" }, { id: "o1", ma: "andere" }, { id: "o2", ma: "andere" }] };
+    DB.rows.set(K, { value: JSON.stringify(VOLL3), version: 7, updated_at: uhrAm() });
+    DB.verborgen.add(K); DB.teile.set(K, JSON.stringify({ eintraege: [{ id: "m1", ma: "konto-1" }] }));
+    let { S } = await laden();
+    const gelesen = await S.sGet(K, { eintraege: [] });
+    DB.schreibenFaellt = true;
+    try { await S.sSet(K, { eintraege: [...gelesen.eintraege, { id: "m1b", ma: "konto-1" }] }); } catch { /* en file */ }
+    DB.schreibenFaellt = false;
+    vi.resetModules(); weltAufbauen(vi, ls); DB.verborgen.delete(K);   // rechargement, lecture complète accordée
+    ({ S } = await laden());
+    await S.ausstandSenden();
+    const e = (datei(ls, "ausstand:schreiben") || {})[K];
+    expect(e && e.grund, "point de départ : garée").toBe("teil_umfang");
+    S.schreibungVormerken(K, JSON.parse(e.json));                     // pagehide : la MÊME part redéposée
+    await S.ausstandSenden();
+    expect(zeile(K).wert.eintraege.map((x) => x.id), "les lignes o1 et o2 des collègues restent").toEqual(["m1", "o1", "o2"]);
+    const nach = (datei(ls, "ausstand:schreiben") || {})[K];
+    expect(nach && nach.grund, "toujours garée").toBe("teil_umfang");
+  });
 });
