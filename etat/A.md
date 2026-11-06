@@ -1,14 +1,22 @@
-# ÉTAT A (coordinateur en chef) — 06.11.2026 20:18Z
-- Prod : a1f95e4a4 (train 22). Train 23 en cours d'assemblage par K3 ; déploiement visé à 21:30Z. Il emporte K3 t4b, wortlaut-559, hygiène, rappels A, H2-bis, h2-mineurs, lenteur ad4ddf8e8, design 8cc93745a et le hotfix client 3d9565d99.
-- ACCEPTÉ, au train 24 : ist-maid A 9a569fb18, R7 B cf78989ec, n5 02ac8ab35, retour def294170 (mineurs en cours chez okt).
-- J'attends :
-  - le RENDU du train 23 (K3) ;
-  - le complément RPC du hotfix ;
-  - les verdicts dispoteam, droits-fuites (contre-relecture), tagline et profil ;
-  - les RENDU de mae T10 et de rappels B.
-- B : faul-hors-ligne, TRANSFERT envoyé (matériel : coord/lenteur-suite fb54d39f1).
-- C : en service.
-- 20:23Z, ordre de Wilfrid (« transfère-leur le boulot, parallélise au maximum ») :
-  - B prend faul-hors-ligne, rouges-toleres (prio haute) et serveur-chantiers ;
-  - C prend toutes les relectures : mae T10, rappels B, serene-H3 et les lots de B. Les relecteurs de A pour mae et rappels sont archivés.
-  - A garde jusqu'au verdict : train 23, hotfix RPC, droits-fuites, dispoteam, design-profil et les poses.
+# ÉTAT A (coordinateur en chef) — 06.11.2026 20:30Z
+Partage approuvé par Wilfrid à 20:29Z :
+- A : trains, prod, poses en base, jetons.
+- B : toutes les rondes de code.
+- C : toutes les relectures.
+
+Prod : a1f95e4a4. Train 23 en cours d'assemblage par K3, déploiement vers 21:30Z. Il emporte :
+- K3 t4b, wortlaut-559, hygiène, rappels A, H2-bis, h2-mineurs, lenteur ;
+- design, tagline et profil ;
+- le hotfix client 3d9565d99 ;
+- okt 02ac8ab35, ist-maid a56afccce, R7 note b1faa1877 et rueck 101a084b6.
+Il y a des trains demain ; aucun temps perdu.
+
+Lots encore chez A : chacun finit son RENDU en cours et écrit lots/<lot>.md, puis je l'archive. La relecture va à C et la ronde suivante à B.
+- hotfix RPC ;
+- droits-fuites (Ma-4/5/6) ;
+- mae T10 ;
+- rappels B ;
+- serene-H3.
+
+Relectures encore chez A : dispoteam reprise 2, jusqu'au verdict. Ensuite, pose 140000→150400 par A.
+Relecteurs de A archivés : hotfix, droits-fuites, mae, rappels, design.
