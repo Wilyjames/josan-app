@@ -51,7 +51,7 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 
 ## Point 6 — plan de bascule D2 avec les chiffres prod (06.11 ~18:27 UTC)
 - Parité : kv_n 527 = miroir_n 527 ; kv_sans_miroir 0 ; miroir_sans_kv 0 ; contenu_different 0. `read_from["kvs:dokumente"]` = null (kv), `kv_spiegel.dokumente` = an (le miroir est alimenté à chaque écriture).
-- Critère rempli : la bascule directe `kvs:dokumente = tables` est possible ; `dual` n'est pas nécessaire. Retour arrière : remettre `kv` (le serveur lit le même interrupteur ; un client en retard sur la carte, 5 min, reçoit au pire la fiche du KV).
+- Critère de parité rempli. Le geste et ses contrôles sont dans LENTEUR-KIT-D2.md : ni `konfig` ni `scripts/w4/lese-schalter.mjs` n'acceptent ce domaine (liste blanche, verrou), donc le geste est une écriture SQL ; les contrôles du miroir (§1 b et c du kit) restent à jouer. Retour arrière : remettre `kv` (le serveur lit le même interrupteur ; un client en retard sur la carte, 5 min, reçoit au pire la fiche du KV).
 - Effet attendu : l'ouverture d'UNE fiche (DokumentAnsicht, MaDokument) ne lit plus `state:dokumente` (1,45 Mo en prod, pas 3,25). Les 12 lecteurs du catalogue entier ne changent pas (voir plus haut) : c'est le chantier des TÊTES, à cadrer.
 - Geste : coordinateur (konfig), staging d'abord.
 
@@ -66,4 +66,4 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - m-2 (préchargement d'App pour un rôle non-MA sans merker) : non modifié, coût chiffré. En prod, `vorladenZiel` rend `null` sans merker : App ne part qu'avec le profil (`AuthGate.jsx:610`) au lieu de partir dès le masque. Le surcoût est le temps de frappe du formulaire pendant lequel App (1,57 Mo br) aurait pu descendre : environ 0,8 s à 2 Mo/s, plus l'analyse. Il ne se paie qu'UNE fois par appareil (le merker est posé au premier profil). Précharger App sans merker ralentirait en échange le premier démarrage de chaque MA (85 comptes sur environ 100) : c'est donc gardé ainsi.
 - m-3 : un écrivain dont l'horloge retarde de plus de ~8 min échappe au premier relevé ; la passe complète des 30 min le rattrape, comme pour les tics suivants (commenté dans `versionsTout.js`).
 - m-4 : le SECOURS du point 2 est un interrupteur de BUILD (`VITE_MA_SCHLANK=aus`, rebâtir et redéployer), pas un geste à chaud ; il éteint aussi staging (un seul build). Staging est AN par défaut depuis le 28.10 (merker `v2:ma_schlank` lisible là seulement). La seule ligne neuve (prod → `istProdHost`) ne s'évalue que sur l'hôte réel : couverte par l2, pas par un déploiement staging.
-
+- Décisions du coordinateur (06.11) : 348 et 570 restent statiques, jetons rendus ; bascule D2 validée sur le principe, jouée par lui après le train 22 → kit `LENTEUR-KIT-D2.md`.
