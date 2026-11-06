@@ -16,7 +16,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
-import { schichtBestaetigen, wocheNachZellenBestaetigen, projektionAus } from "./befehle.js";
+import { schichtBestaetigen, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js";
 import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
@@ -104,9 +104,9 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
         throw err;
       }
       // La projection v1 vient des IMPACTS de la commande — plus de seconde
-      // lecture du magasin pour recalculer ce qu'elle vient de calculer.
-      const gruen = projektionAus(auswirkungen);
-      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen, e.name);
+      // lecture du magasin. Tour 3 (R6) : sous le nom de la CELLULE (befehle.js).
+      const projektion = antwortProjektion(auswirkungen, e);
+      if (onLegacyRef.current && projektion) onLegacyRef.current(...projektion);
       refresh();
     };
 

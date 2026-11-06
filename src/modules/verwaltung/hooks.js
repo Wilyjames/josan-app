@@ -40,6 +40,10 @@ export function useVerwaltung() {
       schulungen: daten.schulungen,
       kostenPositionen: daten.kostenPositionen,
       urlaubKonto: daten.urlaubKonto,
+      // LAUF 4 · ma-erreichbarkeit R1 (06.11) — la saisine de l'Einsatzleitung sur
+      // un Urlaub (« offen », « abgelehnt », « freigegeben »). `undefined` tant que
+      // la lecture n'a pas eu lieu : le plan ne sait pas encore, il n'écarte personne.
+      urlaubFreigaben: q.data ? (daten.urlaubFreigaben || {}) : undefined,
       maFunktionen: daten.maFunktionen,
       medizinischZugriffe: daten.medizinischZugriffe,
       psaArtikel: daten.psaArtikel,

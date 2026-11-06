@@ -132,11 +132,16 @@ export function weltFuerMa(data, name, waState, heute) {
 export function planSendenLage({ week, waState, stammdaten, eins = null, ausser = null }) {
   //  LAUF 4 · tour 2 (M2) : `ausser` = le même filtre que l'envoi (refus,
   //  absence accordée) — le compteur ne promet plus ce que le clic n'enverra pas.
-  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !(ausser && ausser(e)));
+  //  Tour 3 (R2) : une personne par maId (personenKanon) — un seul destinataire.
+  const { eins: einsaetze, namenVon } = personenKanon(
+    (eins || planSendenEinsaetze(week)).filter((e) => !(ausser && ausser(zellSicht(e)))), stammdaten);
   const alle = planEmpfaenger(einsaetze);
   const mitFiche = alle.filter((n) => ficheFuer(stammdaten, n, einsaetze));
   const ws = waState || {};
-  const offen = mitFiche.filter((n) => !ws[wKey(week && week.tag, n)]);
+  //  l'heure d'envoi d'une personne : la PLUS ANCIENNE de ses noms de cellule
+  //  (un nom jamais envoyé n'en a pas ; aucun → jamais reçu).
+  const gesendetVon = (n) => namenVon(n).map((x) => ws[wKey(week && week.tag, x)]).filter(Boolean).sort()[0] || null;
+  const offen = mitFiche.filter((n) => !gesendetVon(n));
   // ------------------------------------------------------------
   //  24.10.2026, troisième ordre de Wilfrid sur le même geste : « il doit
   //  avoir un système d'assistance qui lui rappelle qu'une modification
@@ -164,8 +169,8 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, ausser 
     });
   }
   const veraltet = mitFiche.filter((n) => {
-    const gesendet = ws[wKey(week && week.tag, n)];
-    const stand = neuester.get(namensSchluessel(n));
+    const gesendet = gesendetVon(n);
+    const stand = namenVon(n).map((x) => neuester.get(namensSchluessel(x))).filter(Boolean).sort().pop();
     return !!gesendet && !!stand && stand > gesendet;
   });
   return { einsaetze, alle, mitFiche, offen, veraltet, zuSenden: [...offen, ...veraltet] };
@@ -207,11 +212,56 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
 
 /** Tour 2 (M2) — le filtre de l'envoi, en prédicat synchrone : une Schicht
  *  refusée (conf2 « abgelehnt ») ou couverte par une absence accordée. */
-export function planAusschluss({ statusMap = null, antraege = [], freigaben = null, monday = null } = {}) {
-  const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], freigaben, monday });
+//  Tour 3 (R1) — `freigaben` sont les VRAIES urlaubFreigaben (state:verwaltung) :
+//  un Urlaub genehmigt dont l'Einsatzfreigabe est « offen » ou « abgelehnt »
+//  n'écarte pas la personne (elle travaille). `freigaben` inconnues (undefined :
+//  pas encore lues) : un Urlaub n'écarte personne — le doute n'enlève pas un
+//  homme de son plan ; la porte de l'envoi relit, elle, les deux magasins.
+export function planAusschluss({ statusMap = null, antraege = [], freigaben, monday = null } = {}) {
+  const liste = Array.isArray(antraege) ? antraege : [];
+  const abw = abwesenheitsPruefer({ monday, freigaben: freigaben || null,
+    antraege: freigaben === undefined ? liste.filter((a) => a && a.typ !== "urlaub") : liste });
   return (e) => !!e && (!!abw(e)
     || !!(statusMap && typeof statusMap.get === "function" && (statusMap.get(e.id) || {}).st === "abgelehnt"));
 }
+
+/** Tour 3 (R2) — UNE PERSONNE, UN MESSAGE. Un même maId porté par deux noms
+ *  de cellule (« Jon Doe », « John Doe ») faisait deux destinataires, donc deux
+ *  Mitteilungen au total partiel. Les cellules d'un maId prennent un nom
+ *  CANONIQUE (le nom de la fiche s'il figure parmi elles, sinon le premier vu) ;
+ *  le nom écrit au plan reste dans `zellName` (absences par nom, clés state:wa
+ *  de chaque cellule). Sans maId : rien ne change. */
+export function personenKanon(einsaetze, stammdaten = null) {
+  const liste = (stammdaten && stammdaten.mitarbeiter) || [];
+  const gruppen = new Map();   //  maId → noms de cellule (ordre du plan)
+  for (const e of einsaetze || []) {
+    const id = e && e.maId ? String(e.maId).trim() : "";
+    if (!id || !e.name) continue;
+    const g = gruppen.get(id) || [];
+    const roh = e.zellName || e.name;
+    if (!g.some((n) => namensSchluessel(n) === namensSchluessel(roh))) g.push(roh);
+    gruppen.set(id, g);
+  }
+  const kanon = new Map();
+  gruppen.forEach((namen, id) => {
+    const f = liste.find((m) => m && String(m.id || "").trim() === id);
+    const ficheN = f && namen.find((n) => namensSchluessel(n) === namensSchluessel(f.name));
+    kanon.set(id, { name: ficheN || namen[0], namen });
+  });
+  const eins = (einsaetze || []).map((e) => {
+    const k = e && e.maId ? kanon.get(String(e.maId).trim()) : null;
+    if (!k || k.namen.length < 2) return e;
+    const roh = e.zellName || e.name;
+    return { ...e, name: k.name, zellName: roh };
+  });
+  //  tous les noms de cellule d'une personne, par son nom canonique
+  const namenVon = (n) => {
+    for (const k of kanon.values()) if (namensSchluessel(k.name) === namensSchluessel(n)) return k.namen;
+    return [n];
+  };
+  return { eins, namenVon };
+}
+const zellSicht = (e) => (e && e.zellName ? { ...e, name: e.zellName } : e);
 
 /** Tour 2 (M3) — la fiche d'un destinataire : par le maId que ses Schichten
  *  portent d'abord (une cellule « Jon Doe » + ma-7 est la fiche ma-7), par le
@@ -271,7 +321,8 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday });
   const abgelehnt = await abgelehntLeser({ week, statusMap });
-  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e));
+  const { eins: einsaetze, namenVon } = personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
+    (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e)), stammdaten);
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
@@ -283,6 +334,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
   names.forEach((n) => { const m = ficheFuer(stammdaten, n, einsaetze); if (!m) { ohneStamm.push(n); return; }
     if (m.name && namensSchluessel(m.name) !== namensSchluessel(n)) ficheName.set(n, m.name);
+    namenVon(n).forEach((x) => { if (namensSchluessel(x) !== namensSchluessel(n)) ficheName.set(x, x); });   //  R2 : chaque nom de cellule de la personne reçoit son heure d'envoi
     add.push({ id: uid(), maId: m.id, name: n, from: "dispo", topic: "allgemein",
       //  Le plan part dans la langue de la FICHE, comme la relance du board.
       text: planNachricht(n, week, einsaetze, wi, hinweise, stammdaten, { sprache: m.sprache || "", wochen }),

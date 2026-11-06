@@ -7234,7 +7234,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
-  const best=useBestaetigung(week);const planAusser=useMemo(()=>planAusschluss({statusMap:best.statusMap,antraege,freigaben:null,monday:week&&week.monday}),[best.statusMap,antraege,week]);const nichtGesendet=useMemo(()=>nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[week,waState,data,planAusser]);   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht
+  const best=useBestaetigung(week);const planAusser=useMemo(()=>planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}),[best.statusMap,antraege,vw.urlaubFreigaben,week]);const nichtGesendet=useMemo(()=>nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[week,waState,data,planAusser]);   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht
   // Wortlaut 23.07 (11) : le planner voit le FUHRPARK en planifiant —
   // Führerschein, voiture privée/de firme, véhicules encore verfügbar.
   const fpk=useFuhrpark();

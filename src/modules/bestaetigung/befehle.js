@@ -414,6 +414,14 @@ export { wKey };
 //  fällig de la personne, { name (cellule), schichtKey, snap, maId }. `beiProjektion(gruen, zelle)` :
 //  la projection v1 de chaque clé, pour l'hôte legacy.
 // ------------------------------------------------------------
+//  Tour 3 (R6) — la réponse UNITAIRE : la projection v1 (state:conf) se pose
+//  sous le nom de la CELLULE répondue (einsatz.name), jamais sous celui de la
+//  session. Rend [gruen, nom de cellule] pour l'hôte, ou null.
+export function antwortProjektion(auswirkungen, einsatz) {
+  const gruen = projektionAus(auswirkungen);
+  return gruen == null ? null : [gruen, einsatz && einsatz.name];
+}
+
 export async function wocheNachZellenBestaetigen({ week, eigene, maId = null, beiProjektion = null }) {
   let n = 0;
   for (const { name: zelle, faellige } of wochenAuftraege(eigene || [])) {

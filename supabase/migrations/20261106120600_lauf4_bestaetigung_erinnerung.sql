@@ -46,7 +46,13 @@
 --  event_log-Eintrag « bestaetigung_erinnerung.quelle_unlesbar » und Zähler
 --  der letzten 7 Tage. state:conf (alt) fehlt → '{}' (er kann nur entlasten).
 --  \u0000 in einem freien Text (z. B. Ablehnungsgrund) : vor dem Cast entfernt
---  (jsonb trägt kein \u0000 und würfe den ganzen Lauf um, vgl. 20261031124000).
+--  (jsonb trägt kein \u0000 und würfe den ganzen Lauf um, vgl. 20261031124000) —
+--  Tour 3 (R5) : NUR die echte Escape-Sequenz (vor ihr eine GERADE Zahl von
+--  Backslashes) ; ein getipptes « C:\u0000 » (im JSON « C:\\u0000 ») bleibt Text.
+-- PERSON (Tour 3, R3/R4) : eine Glocke je (Woche, maId) — zwei Homonyme mit
+--  demselben wk bekommen je ihre ; ein maId unter zwei Zellnamen bekommt EINE,
+--  ihre Stufe zählt ab dem ERSTEN Senden unter allen ihren Zellnamen ; ohne
+--  maId : je wk (wie bisher, ohne Glocke).
 -- Notschalter ohne DDL : read_from["bestaetigung:erinnerung_server"] = "aus".
 --
 -- NICHT GEÄNDERT : erinnerungen_verarbeiten, die Tabelle zuweisungen, der
@@ -63,8 +69,9 @@
 -- ---------------------------------------------------------------------------
 -- ① EINE Regel für « offen » : Erinnern UND Zurückziehen lesen dieselbe.
 -- ---------------------------------------------------------------------------
-create or replace function public.bestaetigung_offen(p_jetzt timestamptz, p_wa jsonb, p_conf2 jsonb, p_conf jsonb)
-returns table (tag text, wk text, name text, ma_id text, beginn timestamp)
+drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb);   -- Tour 3 : neue Spalte erst_gesendet
+create function public.bestaetigung_offen(p_jetzt timestamptz, p_wa jsonb, p_conf2 jsonb, p_conf jsonb)
+returns table (tag text, wk text, name text, ma_id text, beginn timestamp, erst_gesendet timestamptz)
 language sql stable security definer set search_path = public, pg_temp as $$
   with zellen as (
     select pw.tag, pb.block_index bi, s.wochentag d, z.zeilen_index pi,
@@ -88,13 +95,20 @@ language sql stable security definer set search_path = public, pg_temp as $$
            zl.tag || '_' || public.namens_schluessel(coalesce(zl.ab, zl.gm)) as wk
       from zellen zl where coalesce(zl.ab, zl.gm) is not null and zl.beginn is not null
   )
-  select e.tag, e.wk, e.name,
-         coalesce(e.ma_zelle,
-           (select m.source_key from public.mitarbeiter m
-             where m.deleted_at is null and coalesce(m.source_key, '') <> ''
-               and public.namens_schluessel(m.name) = public.namens_schluessel(e.name) limit 1)) as ma_id,
-         e.beginn
-    from eff e
+  , pers as (
+    select e.*,
+           coalesce(e.ma_zelle,
+             (select m.source_key from public.mitarbeiter m
+               where m.deleted_at is null and coalesce(m.source_key, '') <> ''
+                 and public.namens_schluessel(m.name) = public.namens_schluessel(e.name) limit 1)) as ma_id
+      from eff e
+  ), mit_erst as (
+    -- R4 : das ERSTE Senden der Person (maId) unter ALLEN ihren Zellnamen der Woche
+    select p.*, min(public.kv_ts(p_wa ->> p.wk)) over (partition by p.tag, coalesce(p.ma_id, 'wk:' || p.wk)) as erst_gesendet
+      from pers p
+  )
+  select e.tag, e.wk, e.name, e.ma_id, e.beginn, e.erst_gesendet
+    from mit_erst e
    where e.beginn > (p_jetzt at time zone 'Europe/Berlin')                       -- nie nach Schichtbeginn
      and public.kv_ts(p_wa ->> e.wk) is not null                                 -- gesendet
      and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
@@ -126,10 +140,11 @@ begin
   end if;
   begin
     -- \u0000 (die sechs Zeichen im JSON-Text) vor dem Cast entfernt : jsonb trägt es nicht.
-    select replace(a.value, '\u0000', '') into strict v_text from public.app_state a where a.key = 'state:wa';
+    -- R5 : nur wenn davor eine GERADE Zahl von Backslashes steht (sonst ist es getippter Text).
+    select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g') into strict v_text from public.app_state a where a.key = 'state:wa';
     v_wa := v_text::jsonb;
     if jsonb_typeof(v_wa) <> 'object' then raise exception 'state:wa ist kein Objekt'; end if;
-    select replace(a.value, '\u0000', '') into strict v_text from public.app_state a where a.key = 'state:conf2';
+    select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g') into strict v_text from public.app_state a where a.key = 'state:conf2';
     v_conf2 := v_text::jsonb;
     if jsonb_typeof(v_conf2) <> 'object' then raise exception 'state:conf2 ist kein Objekt'; end if;
   exception when others then
@@ -142,16 +157,17 @@ begin
                            where e.typ = 'bestaetigung_erinnerung.quelle_unlesbar' and e.am >= now() - interval '7 days'));
   end;
   begin
-    select coalesce((select replace(a.value, '\u0000', '')::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
+    select coalesce((select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g')::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
     if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
   exception when others then v_conf := '{}'::jsonb;
   end;
 
   perform set_config('josan.intern', 'on', true);
   for x in
-    select o.tag, o.wk, max(o.ma_id) as ma_id, public.kv_ts(v_wa ->> o.wk) as gesendet
+    -- R3/R4 : je (Woche, maId) — ohne maId je wk ; Stufe ab dem ERSTEN Senden der Person
+    select o.tag, o.ma_id, min(o.erst_gesendet) as gesendet
       from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf) o
-     group by o.tag, o.wk
+     group by o.tag, o.ma_id, case when o.ma_id is null then o.wk end
   loop
     v_personen := v_personen + 1;
     if x.ma_id is null then v_ohne_ma := v_ohne_ma + 1; continue; end if;
