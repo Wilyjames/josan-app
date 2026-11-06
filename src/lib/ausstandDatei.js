@@ -3,8 +3,8 @@
 //   · « Meine Version als Datei sichern » : MES valeurs dans un fichier JSON sur l'appareil
 //     (storage.ausstandAlsDatei) ; la saisie ne va au Papierkorb QUE si le fichier est parti.
 //   · « Version des Kollegen behalten » : une boîte au même libellé, motif obligatoire, puis ausstandVerwerfen.
-//  Chargé UNIQUEMENT à la demande (import dynamique), depuis le tiroir du bureau (App.jsx) comme depuis
-//  OfflineLeiste : un seul mode, pas d'INEFFECTIVE_DYNAMIC_IMPORT.
+//  Tour 8 · MA-1 : chargé STATIQUEMENT, depuis le tiroir du bureau (App.jsx:116) comme depuis OfflineLeiste :
+//  un seul mode, pas d'INEFFECTIVE_DYNAMIC_IMPORT, et présent hors ligne (le chunk à part ne l'était pas).
 //  Bancs : src/__tests__/h2bis/h2bis-tour6.test.js, h2bis-tour7.test.js
 // ============================================================
 import { tt } from "../i18n.js";
@@ -28,9 +28,9 @@ export function dateiSichern(key) {
 
 /** « Version des Kollegen behalten » : la boîte dit ce geste-là, puis la saisie va au Papierkorb.
  *  `frage` (lib/frage.js) et `wer` (le nom de l'acteur) viennent de l'écran. */
-export async function kollegenVersionBehalten(key, { frage, wer } = {}) {
+export async function kollegenVersionBehalten(key, { frage, wer, dateiGesichert = false } = {}) {
   const a = await frage({ titel: tt("Version des Kollegen behalten?"), gefahr: true, text: schluesselText(key).text,
-    details: tt("Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."),
+    details: (dateiGesichert ? tt("Deine Version ist als Datei gesichert.") + " " : "") + tt("Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."),   // tour 8 · mi-c : la boîte qui suit « Datei » rappelle que le fichier est parti
     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
     okLabel: tt("Version des Kollegen behalten") });
   if (!a || !a.ok) return { ok: false, abgebrochen: true };
@@ -40,7 +40,7 @@ export async function kollegenVersionBehalten(key, { frage, wer } = {}) {
 /** « Meine Version als Datei sichern » : le fichier d'abord ; sans fichier, RIEN n'est mis au Papierkorb. */
 export async function dateiSichernUndBehalten(key, umgebung = {}) {
   if (!dateiSichern(key)) return { ok: false, fehler: DATEI_FEHLER };
-  return kollegenVersionBehalten(key, umgebung);
+  return kollegenVersionBehalten(key, { ...umgebung, dateiGesichert: true });
 }
 
 /** La phrase à montrer après l'un des deux gestes (rien si la personne a refermé la boîte). */

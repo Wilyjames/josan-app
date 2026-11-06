@@ -113,7 +113,7 @@ import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js";
-import OfflineLeiste from "../components/OfflineLeiste.jsx";
+import OfflineLeiste from "../components/OfflineLeiste.jsx"; import * as ausstandDatei from "../lib/ausstandDatei.js";   // H2-bis tour 8 · MA-1 : statique, un seul mode (hors ligne, les gestes spur_zu_gross doivent être là)
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
 // un geste, un avertissement la derniere minute, puis la sortie.
 //
@@ -3942,7 +3942,7 @@ function WarteschlangeFuss({onHome,toast}){
         pas, on cesse d'en faire la seule chose lisible. */}
     {halt.map(x=>{const z=haltZeile(x);return(<div key={x.key} className="fuss-halt no-print">
       <span className="fuss-konto" title={z.roh}>{z.was}</span>
-      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>{tt("Meine Version als Datei sichern")}</button><button className="fuss-verwerfen fuss-behalten" onClick={g("kollege")}>{tt("Version des Kollegen behalten")}</button></>)((art)=>()=>{import("../lib/ausstandDatei.js").then(m=>(art==="datei"?m.dateiSichernUndBehalten:m.kollegenVersionBehalten)(x.key,{frage,wer}).then(r=>{neuZaehlen();const t=m.gestenMeldung(r);if(t)sagen(t,r&&r.ok?undefined:"err");})).catch(()=>sagen(tt("Datei konnte nicht gesichert werden — nichts wurde verworfen"),"err"));}):
+      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>{tt("Meine Version als Datei sichern")}</button><button className="fuss-verwerfen fuss-behalten" onClick={g("kollege")}>{tt("Version des Kollegen behalten")}</button></>)((art)=>()=>{const m=ausstandDatei;(art==="datei"?m.dateiSichernUndBehalten:m.kollegenVersionBehalten)(x.key,{frage,wer}).then(r=>{neuZaehlen();const t=m.gestenMeldung(r);if(t)sagen(t,r&&r.ok?undefined:"err");}).catch(()=>sagen(tt(art==="datei"?m.DATEI_FEHLER:"Nichts wurde verworfen"),"err"));}):
       <button className="fuss-verwerfen" onClick={()=>{verwerfen(x.key).catch(e=>console.warn("[warteschlange] verwerfen",e));}}
         title={tt("Diese Eingabe verwerfen")}>✕ {tt("Verwerfen")}</button>}
     </div>);})}

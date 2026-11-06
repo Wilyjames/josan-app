@@ -125,7 +125,7 @@ describe("mi-1 · « Verwerfen » attend le fichier", () => {
     expect(APP[3944]).toContain('(art==="datei"?m.dateiSichernUndBehalten:m.kollegenVersionBehalten)(x.key,{frage,wer})');
     expect(APP[3944]).toContain('onClick={g("datei")}>{tt("Meine Version als Datei sichern")}');
     const LEISTE = lies("src/components/OfflineLeiste.jsx");
-    expect(LEISTE).toContain('art === "datei" ? await m.dateiSichernUndBehalten(key, { frage, wer }) : await m.kollegenVersionBehalten(key, { frage, wer })');
+    expect(LEISTE).toContain('art === "datei" ? await dateiSichernUndBehalten(key, { frage, wer }) : await kollegenVersionBehalten(key, { frage, wer })');   // tour 8 : import statique
     expect(LEISTE).toContain('zuGrossGeste(x.key, "datei")');
   });
 });
@@ -133,14 +133,12 @@ describe("mi-1 · « Verwerfen » attend le fichier", () => {
 // ------------------------------------------------------------
 //  mi-2 · un seul mode : import dynamique partout
 // ------------------------------------------------------------
-describe("mi-2 · ausstandDatei.js, dynamique partout", () => {
-  it("aucun import statique dans l'application", () => {
-    const statisch = [];
-    const gehe = (d) => { for (const n of readdirSync(d)) { const p = path.join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__") gehe(p); } else if (/\.(jsx?|mjs)$/.test(n) && /(?:^|[;}])\s*import\s+(?:[^;()'"]*\sfrom\s*)?["'][^"']*ausstandDatei\.js["']/m.test(readFileSync(p, "utf8"))) statisch.push(p); } };
-    gehe(path.resolve(process.cwd(), "src"));
-    expect(statisch).toEqual([]);
-    expect(lies("src/legacy/App.jsx")).toContain('import("../lib/ausstandDatei.js")');
-    expect(lies("src/components/OfflineLeiste.jsx")).toContain('await import("../lib/ausstandDatei.js")');
+// Tour 8 · MA-1 (PREUVE-T7) : le mode UNIQUE devient STATIQUE — hors ligne, un chunk chargé au clic était
+// inatteignable. Banc réseau coupé : h2bis-tour8-sw.test.js ; un seul mode : h2bis-tour8.test.js.
+describe("mi-2 (renversé au tour 8) · ausstandDatei.js, un seul mode : statique", () => {
+  it("aucun import() de ausstandDatei dans l'application", () => {
+    expect(lies("src/legacy/App.jsx")).not.toContain('import("../lib/ausstandDatei.js")');
+    expect(lies("src/components/OfflineLeiste.jsx")).not.toContain('import("../lib/ausstandDatei.js")');
   });
 });
 
@@ -155,7 +153,7 @@ describe("mi-3 et mi-5", () => {
     expect(D.gestenMeldung({ ok: true })).toBe("Eingabe verworfen — sie liegt im Papierkorb.");
     const APP = lies("src/legacy/App.jsx").split("\n");
     expect(APP[3944]).toContain('const t=m.gestenMeldung(r);if(t)sagen(t,r&&r.ok?undefined:"err");');
-    expect(lies("src/components/OfflineLeiste.jsx")).toContain("const t = m.gestenMeldung(r); if (t) setMeldung(t);");
+    expect(lies("src/components/OfflineLeiste.jsx")).toContain("const t = gestenMeldung(r); if (t) setMeldung(t);");   // tour 8 : import statique
   });
   it("mi-5 · « Version des Kollegen behalten? », sans « Verwerfen » ni ✕", async () => {
     const { D, K, gefragt, frage } = await laden();

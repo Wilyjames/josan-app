@@ -45,7 +45,7 @@ describe("1 · le tiroir du bureau", () => {
     // tour 7 : les deux gestes passent par ausstandDatei.js (import dynamique) ; « ✕ Verwerfen » ne reste qu'aux autres motifs
     expect(bloc).toContain('{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>');
     expect(bloc).toContain('tt("Meine Version als Datei sichern")');
-    expect(bloc).toContain('import("../lib/ausstandDatei.js")');
+    expect(bloc).toContain("const m=ausstandDatei;");   // tour 8 · MA-1 : module statique (App.jsx:116)
     expect(bloc).toContain('{tt("Version des Kollegen behalten")}</button>');
     expect(bloc).toContain('>✕ {tt("Verwerfen")}</button>}');
     expect(APP.split("\n").length - 1).toBe(22520);
