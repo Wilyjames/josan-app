@@ -101,7 +101,10 @@ Les lots en vol AJOUTENT des déclencheurs sur app_state :
 - droits-fuites : `trg_13_notifv2_ohne_stueck`, avec une WHEN : correct.
 - dispoteam 150400 : **`trg_00_dispomsgs_garde` BEFORE I/U/D SANS WHEN**. Sa fonction sort sauf pour `state:dispomsgs`.
   - C'est le même défaut que ce lot corrige. Je ne touche pas ce fichier.
-  - Pour dispoteam : deux déclencheurs. Le premier sur I/U `WHEN (new.key = 'state:dispomsgs' or old.key = 'state:dispomsgs')` : old est nul en INSERT, donc le test reste vrai sur new. Le second sur D `WHEN (old.key = 'state:dispomsgs')`.
+  - Pour dispoteam (CORRIGÉ après la remarque R-b de C.rel-trig) : PostgreSQL REFUSE `old` dans la WHEN d'un déclencheur INSERT. Il faut donc TROIS déclencheurs (vérifié en pglite, renommage compris) :
+    - INSERT : `WHEN (new.key = 'state:dispomsgs')` ;
+    - UPDATE : `WHEN (new.key = 'state:dispomsgs' or old.key = 'state:dispomsgs')` ;
+    - DELETE : `WHEN (old.key = 'state:dispomsgs')`.
 
 ## Effet sur le contrôle du 07.11 (`coord/hygiene-controle`, K1)
 K1 attend `avec_when 46`. Après ce lot, total 53 et `avec_when` passe à 50 (8, 12, 14, 48).
@@ -181,3 +184,8 @@ B.ps01, B.ln, B.lohndroits, B.notation et B.doku touchent des gardes d'app_state
 - Les B (ma_eigene, teilrecht, feldprojektion) ne filtrent aucune clé : seules les écritures sans JWT ou en service_role sont sautées, exactement comme la 1re ligne de ces fonctions.
 - merge-tree sur les branches coord/* poussées : aucune ne touche ces fonctions ou ces déclencheurs.
   - Les conflits de serene-h3-t6b, mae-*, ma-erreichbarkeit et h2-* existent déjà avec a1f95e4a4. Ils ne concernent aucun fichier de ce lot.
+
+## Verdict C.rel-trig (21:46Z) : ACCEPTÉ d181fd797
+- M1, corrigé : `import process from "node:process"` dans les 2 fichiers du banc. `eslint` sur le dossier sort à 0.
+- R-b, corrigé : WHEN de dispomsgs en 3 déclencheurs (voir plus haut), renvoyée à B.dispo.
+- R-a, pour A à la pose : comparer en staging les 10 `pg_get_triggerdef` avant et après (K1 : avec_when 50).
