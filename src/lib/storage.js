@@ -2234,7 +2234,7 @@ async function ausstandAutomatischSpur(aktion,key,eintrag,details){
     const{logEreignis}=await import("./verlauf.js");
     await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
       vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":"beiseitegelegt",
-      details:{key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details}});
+      details:spurDetailsKappen({key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details})});   // H2-bis · 4 : coupée sous 60 Kio (la table refuse au-delà de 64)
     return true;
   }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
   finally{spurOhneWarteschlange-=1;}
@@ -3122,3 +3122,24 @@ function fileRetenues(){try{const o=ausstandLesen();return Object.keys(o).filter
 function fileJournalAbbruch(abbruch){try{const o=ausstandLesen();for(const k of Object.keys(o))if(o[k]&&HALTEGRUENDE.has(o[k].grund))fileJournal("abgebrochen",k,o[k],abbruch&&abbruch.grund);}catch{/* témoin */}}
 /** Le journal des mouvements de la file (sans valeur), le plus récent en dernier. */
 export function ausstandJournal(){return fileJournalRoh().map((z)=>({...z}));}
+// ============================================================
+//  H2-bis · 4 (06.11.2026) — UNE TRACE DE FUSION TIENT DANS LA TABLE.
+//  verlauf_anhaengen refuse `details` au-delà de 65 536 octets : la ligne
+//  restait dans `ausstand:spur-offen`, rejouée et refusée à chaque tour.
+//  Au-delà de SPUR_DETAILS_GRENZE (60 Kio), on garde les chemins (`pfad`,
+//  chacun coupé à 512 signes) et le nombre de champs écrasés, et on retire
+//  les valeurs (`vorher`/`nachher`) ; ce qui reste trop lourd est remplacé
+//  par sa taille. La coupe est DITE (`gekappt`). Les valeurs, elles, restent
+//  sur l'appareil (`ausstand:ueberschrieben`).
+//  Banc : src/__tests__/h2bis/h2bis-4-spur-gross.test.js
+// ============================================================
+const SPUR_DETAILS_GRENZE=60*1024;
+function spurBytes(x){try{return new TextEncoder().encode(JSON.stringify(x===undefined?null:x)).length;}catch{return Infinity;}}
+function spurDetailsKappen(d){
+  const roh=spurBytes(d);if(roh<=SPUR_DETAILS_GRENZE||!d||typeof d!=="object")return d;
+  const u=Array.isArray(d.ueberschrieben)?d.ueberschrieben:[];
+  const out={...d,ueberschrieben:u.map((k)=>({pfad:String(k&&k.pfad!=null?k.pfad:"").slice(0,512)})),gekappt:{bytes:roh,ueberschriebenAnzahl:u.length}};
+  for(const f of Object.keys(out))if(f!=="ueberschrieben"&&f!=="gekappt"&&spurBytes(out[f])>4096)out[f]={gekappt:true,bytes:spurBytes(out[f])};
+  while(spurBytes(out)>SPUR_DETAILS_GRENZE&&out.ueberschrieben.length){out.ueberschrieben=out.ueberschrieben.slice(0,Math.floor(out.ueberschrieben.length/2));out.gekappt.pfadeGezeigt=out.ueberschrieben.length;}
+  return out;
+}
