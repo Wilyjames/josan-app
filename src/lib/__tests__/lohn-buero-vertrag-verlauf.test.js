@@ -1,6 +1,6 @@
 // 06.11.2026 · lot lohn-buero (L-B4 / L-M9) — la Vertragsart datée : lecteur `vertragAm`, écrivain `vertragWechsel`.
 import { describe, it, expect } from "vitest";
-import { vertragAm, maVertragAm, vertragWechsel, absenzBezahlt, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../vertrag.js";
+import { vertragAm, maVertragAm, vertragWechsel, absenzBezahlt, zuschlagVertragGesperrt, vmaVertragErlaubt, zuschlaegeErlaubt } from "../vertrag.js";
 
 const MA = { id: "x", name: "P-X", vertrag: "vollzeit_168", vertragVerlauf: [{ bis: "2026-10-31", vertrag: "werkstudent_80" }, { bis: "2026-06-30", vertrag: "teilzeit_80" }] };
 
@@ -47,5 +47,10 @@ describe("les lecteurs du jour suivent le contrat du jour", () => {
     expect(zuschlagVertragGesperrt(m, SD, "2026-11-05")).toBe(false);
     expect(zuschlagVertragGesperrt(m, SD, "2026-11-20")).toBe(zuschlagVertragGesperrt({ vertrag: "teilzeit_80" }, SD, "2026-11-20"));
     expect(vmaVertragErlaubt(m, SD, "2026-11-05")).toBe(true);
+  });
+  it("contrat « ohne Zuschläge » à partir du 15 : le 05 (Vollzeit) garde ses Zuschläge", () => {
+    const m = { vertrag: "teilzeit_80_oz", vertragVerlauf: [{ bis: "2026-11-14", vertrag: "vollzeit_168" }] };
+    expect(zuschlaegeErlaubt(m, SD, "2026-11-05")).toBe(true);
+    expect(zuschlaegeErlaubt(m, SD, "2026-11-20")).toBe(false);
   });
 });

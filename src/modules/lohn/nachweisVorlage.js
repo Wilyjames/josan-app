@@ -171,7 +171,12 @@ export function nachweisVorlageDaten(n) {
 
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
-  lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
+  // 06.11.2026 · AUDIT m11 (AS-4) : taux changé dans le mois → une ligne PAR TAUX (heures × taux se refait à la
+  // main), la première garde le libellé « Grundlohn », les suivantes disent leur jour d'effet ; Σ = la ligne de Lohnart.
+  const gSaetze = Array.isArray(n.lohnkosten.grundlohn.saetze) && n.lohnkosten.grundlohn.saetze.length > 1 ? n.lohnkosten.grundlohn.saetze : null;
+  if (gSaetze) gSaetze.forEach((x, i) => lz.push({ label: i === 0 ? "Grundlohn" : `Grundlohn ab ${x.ab ? `${x.ab.slice(8, 10)}.${x.ab.slice(5, 7)}.` : "…"}`,
+    total: x.stunden, menge: x.satz, summe: x.summe, farbe: VORLAGE_FARBEN.grundlohn }));
+  else lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
     menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
     farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
