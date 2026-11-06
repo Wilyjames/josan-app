@@ -42,6 +42,9 @@ vi.mock("../../supabase.js", () => ({
       if (nom === "baustelle_tabellen_loeschen") return { data: { zeilen: 3 }, error: null };
       if (nom === "baustelle_lohnmonate_gesperrt") return { data: reihe.zuMonate, error: null };
       if (nom === "baustelle_loeschen_vorschau") return { data: { simulation: true, gesperrt: reihe.zuMonate, details: { "id:schichten.baustelle_id": 4, "kasten:ln_kv_anfragen.kasten_key": 1 } }, error: null };
+      // HOTFIX 06.11.2026 : la sonde rend un TEXTE, comme le vrai serveur — un `null` y est
+      //  désormais une réponse illisible, qui arrête la cascade avant l'intention (audit prod H1.2).
+      if (nom === "app_state_probe") return { data: "ok", error: null };
       return { data: null, error: null };
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -50,6 +53,7 @@ vi.mock("../../supabase.js", () => ({
 
 const { MEM, sGet, sSet, setDemo, setGlobalDemo } = await import("../storage.js");
 const { baustellenLoeschplanAlle, baustellenLoeschplan, baustelleSidecarsLoeschen, KASKADE_WOCHEN_UNLESBAR, KASKADE_LOHNMONAT_ZU } = await import("../baustelleCascade.js");
+const { setVerlaufAkteur } = await import("../verlauf.js");
 
 const W1 = "05.10-11.10.26";   // am Schirm
 const W2 = "12.10-18.10.26";   // außerhalb des Fensters
@@ -74,6 +78,9 @@ beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); setGlobalDemo(false);
   reihe.log = []; reihe.geschrieben = []; reihe.unlesbar = new Set(); reihe.zuMonate = [];
+  // HOTFIX 06.11.2026 (audit prod H1.1) : le chemin SaatPanel ne déclare aucun rôle — la cascade
+  //  juge celui de la SESSION, et un rôle inconnu est un refus. La session du banc porte le sien.
+  setVerlaufAkteur({ name: "Bank", drole: "master" });
   reihe.wochen = { [W1]: fenster()[0], [W2]: woche(W2, "2026-10-12T00:00:00.000Z", [block(ZIEL, "Kunde Z"), C]) };
   await sSet("state:ln", LN);
   await sSet("state:dokumente", DOKS);

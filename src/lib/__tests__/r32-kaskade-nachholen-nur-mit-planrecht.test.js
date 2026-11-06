@@ -38,10 +38,16 @@ describe("R3.2 · Kaskaden-Journal nur mit Plan-Recht nachspielen", () => {
     expect(kaskadenNachholenErlaubt()).toBe(true);
   });
 
-  it("OfflineLeiste demande la porte AVANT le rejeu, et relance à l'arrivée de l'acteur", () => {
+  // HOTFIX 06.11.2026 (incident staging) : la barre ne REJOUE plus rien — elle lit l'avis
+  //  « Löschung unterbrochen – prüfen » ; la porte est demandée AVANT cette lecture, dans
+  //  `offeneKaskadenHinweise`, et la reprise n'est plus qu'un clic après l'aperçu.
+  it("OfflineLeiste demande la porte AVANT de lire l'avis, et relit à l'arrivée de l'acteur", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/components/OfflineLeiste.jsx"), "utf8");
-    expect(src).toMatch(/kaskadenNachholenErlaubt\(\)\s*\?\s*baustelleKaskadenWiederaufnehmen\(\)/);
-    expect(src).toMatch(/aufAkteur\(\(\) => \{ kaskadenNachholen\(\); \}\)/);
-    expect(src.match(/baustelleKaskadenWiederaufnehmen\(/g)).toHaveLength(1);
+    const kern = fs.readFileSync(path.join(process.cwd(), "src/lib/baustelleCascade.js"), "utf8");
+    const hinweise = kern.slice(kern.indexOf("export async function offeneKaskadenHinweise("));
+    expect(hinweise.slice(0, hinweise.indexOf("return (await offeneKaskaden("))).toMatch(/kaskadenNachholenErlaubt\(akteur\)/);
+    expect(src).toMatch(/aufAkteur\(\(\) => \{ kaskadenLesen\(\); \}\)/);
+    expect(src).not.toMatch(/baustelleKaskadenWiederaufnehmen\(/);
+    expect(src.match(/baustelleKaskadeWiederaufnehmen\(/g)).toHaveLength(1);
   });
 });
