@@ -15,6 +15,7 @@ import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";im
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
+import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
@@ -178,7 +179,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     // onEntscheidung ab, das kritische Avis blieb ewig im Zähler.
     if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung && aktion.key !== "ack"
         && (n.typ === "schicht_zuweisung" || n.typ === "schicht_aenderung")) {
-      const ok = await onEntscheidung(n, aktion.kind);
+      const ok = await gruppeEntscheiden(n, aktion.kind, onEntscheidung);   /* A12 (paie) : toutes les Schichten de l'avis, pas la 1re seule */
       if (!ok) return;
     }
     if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
