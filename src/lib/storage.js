@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){ 
   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part)
+  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(o[key].grund==="verweigert")o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
@@ -1129,7 +1129,8 @@ function ausstandErwartungMerken(key,erwartung){
 function ausstandGrundSetzen(key,grund){
   const o=ausstandLesen();
   if(!o[key])return;
-  ausstandSchreiben({...o,[key]:{...o[key],grund}});
+  const n={...o[key],grund};if(grund==="verweigert"){n.rf=rechteFp();delete n.rfFrei;}   // H2 · 888
+  ausstandSchreiben({...o,[key]:n});
 }
 /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
  *  une entrée retenue pour session morte se libère, et c'est l'appelant
@@ -1306,7 +1307,7 @@ export async function ausstandWiederherstellen(key,akteur){
   // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
   // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
   const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
-  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;
+  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;ohneKorb.rfFrei=true;   // H2 · 888 : le geste de la personne relâche l'empreinte
   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
   const n={...korb};delete n[key];
@@ -1497,7 +1498,8 @@ async function ausstandSendenIntern(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
+    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
@@ -2594,12 +2596,13 @@ async function teilVorlesen(key){
   if(s&&typeof s.teilVorlesen==="function"&&teilSchluessel(key))await s.teilVorlesen(key);
 }
 function teilWartet(eintrag){
-  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
+  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilRechteGewechselt(eintrag)||teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
 }
 function teilVerweigertMerken(key,e){
   const o=ausstandLesen();
   if(!o[key])return;
-  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1}});
+  const n={...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1,rf:rechteFp()};delete n.rfFrei;   // H2 · 888 : l'empreinte des droits du refus
+  ausstandSchreiben({...o,[key]:n});
   console.warn("[storage] Teil-Schreibung abgelehnt — bleibt in der Warteschlange:",key);
 }
 /** Les saisies d'une clé « à part » que le serveur a refusées : elles restent
@@ -2610,7 +2613,7 @@ export function teilAbgelehnteSchreibungen(){
 /** « Erneut versuchen » : la pause tombe, la file repart maintenant. */
 export async function teilErneutSenden(){
   const o=ausstandLesen();let n=false;
-  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0};n=true;}
+  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0,rfFrei:true};n=true;}
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
 }
@@ -2982,4 +2985,48 @@ function zurEntscheidungParken(key,eintrag,ursache){
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
+}
+// ============================================================
+//  LOT H2 · storage.js:888 (06.11.2026) — UN REFUS DE DROIT NE PASSE PAS
+//  TOUT SEUL QUAND LES DROITS CHANGENT.
+//  Une écriture refusée (RLS, 403 : « verweigert », « teil_verweigert »)
+//  était retentée automatiquement, et passait dès qu'un admin donnait le
+//  droit — sous des droits que la saisie n'avait pas. L'entrée porte
+//  maintenant l'empreinte des droits du refus (`rf` : la table vivante
+//  `role_permissions` + catalogue + le rôle de l'appareil). Le rejeu
+//  automatique ne la retente que si l'empreinte est CONNUE et INCHANGÉE (le
+//  comportement d'avant) ; sinon elle reste garée dans la file, visible, et
+//  seul un geste la relâche : `ausstandBestaetigen`, `teilErneutSenden`,
+//  `ausstandWiederherstellen` (`rfFrei`). Empreinte inconnue = doute = garée.
+// ============================================================
+import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { letzteRolleLesen } from "./letzteRolle.js";
+let rfCache=null;
+function rechteFp(){
+  try{
+    if(!rechteGeladen())return null;
+    const stand=rechteStand(),rolle=letzteRolleLesen()||"";
+    if(rfCache&&rfCache.stand===stand&&rfCache.rolle===rolle)return rfCache.fp;
+    const roh=rechteRoh()||{};
+    const z=(Array.isArray(roh.zeilen)?roh.zeilen:[]).map((x)=>String(x&&x.rolle)+"|"+String(x&&x.permission)).sort();
+    const kat=(Array.isArray(roh.katalog)?roh.katalog:[]).map(String).sort();
+    const text=rolle+"#"+z.join(",")+"#"+kat.join(",");
+    let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+    const fp=rolle+":"+z.length+":"+h.toString(36);
+    rfCache={stand,rolle,fp};return fp;
+  }catch{return null;}
+}
+/** « teil_verweigert » (jamais à la corbeille, relance bornée) : retenue dès que
+ *  l'empreinte du refus est connue et que celle d'aujourd'hui diffère ou manque,
+ *  ou que le refus est sans empreinte et qu'une table est lue maintenant. Seul
+ *  cas laissé au comportement d'avant : aucune table, ni au refus ni maintenant. */
+function teilRechteGewechselt(e){
+  if(!e||e.rfFrei)return false;
+  const jetzt=rechteFp(),rf=e.rf==null?null:e.rf;
+  return rf!==jetzt;
+}
+function rechteUnveraendert(e){
+  if(!e)return false;
+  if(e.rfFrei)return true;
+  const jetzt=rechteFp();
+  return jetzt!=null&&e.rf===jetzt;
 }
