@@ -295,6 +295,9 @@ export const AKTION_LABEL = {
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
+  // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
+  // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
+  kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
