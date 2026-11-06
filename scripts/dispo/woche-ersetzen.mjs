@@ -39,6 +39,14 @@
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=12.10 --klassor="<xlsx>"
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=12.10 --klassor="<xlsx>" --anwenden
 //    node scripts/dispo/woche-ersetzen.mjs --welt=prod --wiederherstellen=<ts> [--anwenden]
+//    … --lesen-aus=<fichier.json>   ESSAI À BLANC : toute lecture vient du fichier
+//                       (app_state : { "<clé>": { value, version } } ; RPC :
+//                       { "rpc:plan_woche_lesen:<tag>": <réponse> }). Aucune
+//                       base n'est touchée ; --anwenden et --wiederherstellen
+//                       sont REFUSÉS en dur.
+//    node scripts/dispo/woche-ersetzen.mjs --schluessel-liste --tag=<JJ.MM-JJ.MM.AA> [--tage=…]
+//                       imprime les clés app_state et les appels RPC que le plan
+//                       lirait, sans rien lire.
 //    … --tage=3,4,5,6   seuls ces jours (0 = lundi) viennent du classeur ; les
 //                       autres restent ceux de la base, Schicht pour Schicht.
 //
@@ -61,6 +69,7 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
@@ -80,21 +89,57 @@ const REF_NAME = { prod: "production", staging: "staging" };
 
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const jsonOderNull = (v) => { if (v == null) return null; if (typeof v === "object") return v; try { return JSON.parse(v); } catch { return null; } };
-const argOf = (nom) => { const a = process.argv.slice(2).find((x) => x.startsWith(`--${nom}=`)); return a ? a.slice(nom.length + 3) : ""; };
-const hatFlag = (nom) => process.argv.slice(2).includes(`--${nom}`);
+//  LA PORTE DE LA BASE. Une seule variable : la vraie (`sql`), ou le fichier
+//  de l'essai à blanc (`dateiSql`), ou le bouchon d'un banc. `ARGV` est posé
+//  par `main` pour que le banc joue l'outil sans toucher à process.argv.
+let SQL = sql;
+let ARGV = process.argv.slice(2);
+const argOf = (nom) => { const a = ARGV.find((x) => x.startsWith(`--${nom}=`)); return a ? a.slice(nom.length + 3) : ""; };
+const hatFlag = (nom) => ARGV.includes(`--${nom}`);
+
+/** ESSAI À BLANC : une porte qui sert les lectures depuis un objet déjà lu
+ *  du fichier, et REFUSE toute autre requête (écriture comprise). Les seules
+ *  formes reconnues sont celles que l'outil émet : la lecture d'une clé
+ *  d'app_state, et `plan_woche_lesen(<tag>)`. */
+export function dateiSql(daten) {
+  const d = daten && typeof daten === "object" ? daten : {};
+  const literal = (x) => x.replace(/''/g, "'");
+  return async (_welt, query) => {
+    const q = String(query);
+    const k = new RegExp(`^select value, version from ${APP_STATE.replace(".", "\\.")} where key = '((?:[^']|'')*)'$`).exec(q.trim());
+    if (k) {
+      const e = d[literal(k[1])];
+      return e && typeof e === "object" && "value" in e ? [{ value: e.value, version: e.version }] : [];
+    }
+    const r = /select public\.plan_woche_lesen\('((?:[^']|'')*)'\) as r/.exec(q);
+    if (r && !/\b(update|insert|delete)\b/i.test(q.replace(/'(?:[^']|'')*'/g, "''")) && !/plan_woche_schreiben/.test(q)) {
+      const key = `rpc:plan_woche_lesen:${literal(r[1])}`;
+      return key in d ? [{ r: d[key] }] : [];
+    }
+    throw new Error(`essai à blanc : requête refusée, le fichier ne sert que des lectures (${q.slice(0, 40)}…)`);
+  };
+}
+
+/** Les clés que le plan à blanc LIT, dans l'ordre, pour une semaine. */
+export function schluesselListe(tag) {
+  return { appState: [...new Set(["plan:index", "app:stammdaten", `plan:week:${tag}`, ...umschluesselnZuLesen(tag)])],
+    //  Le plan à blanc n'appelle aucune RPC : plan_woche_lesen n'est appelée
+    //  que par l'écriture des tables (--anwenden), refusée avec --lesen-aus.
+    rpc: [] };
+}
 
 async function lesen(welt, key) {
-  const l = await sql(welt, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
+  const l = await SQL(welt, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
   if (!Array.isArray(l)) throw new Error(`lecture de ${key} illisible`);
   return l.length ? { value: l[0].value, version: l[0].version } : null;
 }
 async function schreiben(welt, key, value, version) {
-  const l = await sql(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
+  const l = await SQL(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
      where key = ${sqlText(key)} and version = ${Number(version)} returning key`);
   if (!Array.isArray(l) || l.length !== 1) throw new Error(`COLLISION sur ${key} : la version ${version} n'est plus celle de la base. Rien n'est écrasé.`);
 }
 async function anlegen(welt, key, value) {
-  const l = await sql(welt, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(value)}, 1, now()) returning key`);
+  const l = await SQL(welt, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(value)}, 1, now()) returning key`);
   if (!Array.isArray(l) || l.length !== 1) throw new Error(`la clé ${key} n'a pas pu être créée`);
 }
 
@@ -128,12 +173,34 @@ async function wiederherstellen(welt, weltKurz, ts) {
   process.exit(0);
 }
 
-async function main() {
-  console.log(`argv : ${process.argv.slice(2).join(" ")}`);
+export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}) {
+  ARGV = argv;
+  console.log(`argv : ${ARGV.join(" ")}`);
+  if (hatFlag("schluessel-liste")) {
+    const tag = argOf("tag");
+    if (!/^\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}$/.test(tag)) { console.error("REFUS : --schluessel-liste demande --tag=JJ.MM-JJ.MM.AA (l'étiquette telle que plan:index la porte)."); process.exit(2); }
+    if (argOf("tage")) { try { tageLesen(argOf("tage")); } catch (e) { console.error(`REFUS : --tage : ${e.message}`); process.exit(2); } }
+    const l = schluesselListe(tag);
+    console.log(`CLÉS app_state LUES par le plan à blanc de ${tag}${argOf("tage") ? ` (--tage=${argOf("tage")} : la liste ne change pas)` : ""} (${l.appState.length}) :`);
+    for (const k of l.appState) console.log(k);
+    console.log(`APPELS RPC (${l.rpc.length}) : aucun en plan à blanc ; plan_woche_lesen n'est appelée que par --anwenden.`);
+    console.log(`GABARIT : ${JSON.stringify(Object.fromEntries(l.appState.map((k) => [k, { value: null, version: null }])))}`);
+    process.exit(0);
+  }
+  const lesenAus = argOf("lesen-aus");
+  //  L'ESSAI À BLANC NE PEUT PAS ÉCRIRE : refusé avant toute lecture.
+  if (lesenAus && (hatFlag("anwenden") || argOf("wiederherstellen"))) { console.error("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --wiederherstellen y sont interdits. Rien n'est lu ni écrit."); process.exit(2); }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) { console.error("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut."); process.exit(2); }
   const welt = REF_NAME[weltKurz];
-  if (!refs[welt]) { console.error(`REFUS : aucune référence pour « ${welt} » dans le .env du dépôt.`); process.exit(2); }
+  if (lesenAus) {
+    let daten;
+    try { daten = JSON.parse(readFileSync(lesenAus, "utf8")); }
+    catch (e) { console.error(`REFUS : --lesen-aus ne se lit pas : ${lesenAus}\n  ${e && e.message ? e.message : e}`); process.exit(2); }
+    SQL = dateiSql(daten);
+    console.log(`ESSAI À BLANC : toute lecture vient de ${lesenAus} ; aucune base n'est touchée.`);
+  } else if (sqlTuer) SQL = sqlTuer;
+  else { SQL = sql; if (!refs[welt]) { console.error(`REFUS : aucune référence pour « ${welt} » dans le .env du dépôt.`); process.exit(2); } }
 
   const zurueck = argOf("wiederherstellen");
   if (zurueck) return wiederherstellen(welt, weltKurz, zurueck);
@@ -359,7 +426,7 @@ async function main() {
  *  Un échec ne défait pas le KV : il est DIT, avec la commande qui le rattrape. */
 async function tabellenNachziehen(welt, tag, gepackt) {
   try {
-    const r = await planTabellenSchreiben(sql, welt, tag, gepackt);
+    const r = await planTabellenSchreiben(SQL, welt, tag, gepackt);
     if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
     else console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${r.code}). Le KV l'est. Divergence lisible : node scripts/r34/plan-divergenz.mjs --welt=…`);
   } catch (e) { console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${e && e.message ? e.message : e}). Le KV l'est.`); }
@@ -367,4 +434,6 @@ async function tabellenNachziehen(welt, tag, gepackt) {
 
 function fiches(namen, art) { return namen.filter((n) => n.art === art).length; }
 
-main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });
+//  Lancé comme outil : `main` part seul. Importé par un banc : rien ne part.
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
+  main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });
