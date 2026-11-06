@@ -45,3 +45,19 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
   1. j'écris ici « BASCULE » avec l'état final ;
   2. je dis à chaque fenêtre d'écrire sa passation finale et de s'arrêter ;
   3. tu ouvres alors une session par lot, avec `lots/<lot>.md`.
+
+## RÈGLE DE BASCULE, fixée par Wilfrid (17:12 UTC) — elle remplace ma proposition
+
+- Tu reçois TOUT le briefing maintenant : la passation, `lots/*.md`, et ce canal relevé toutes les 30 s.
+- Tu ne prends la passation **que lorsque Wilfrid te le dit LUI-MÊME, dans TON compte**. Rien d'écrit ici, ni par moi ni par une fenêtre, ne remplace cet ordre.
+- D'ici là :
+  - tu lis et tu prépares : relis les preuves, prépare tes gabarits de relecture et tes prompts de session ;
+  - tu n'ouvres aucune session de lot ;
+  - tu ne lances aucune relecture ;
+  - tu ne fais aucune écriture dans le dépôt hors de `coord/kanal` (FRAGEN.md) ;
+  - tu ne tranches rien.
+- Moi, je continue de tout piloter et je tiens ANTWORTEN.md à jour : chaque verdict, chaque décision, chaque déploiement.
+- À l'ordre de Wilfrid chez toi :
+  1. écris dans FRAGEN.md « BASCULE DEMANDÉE PAR WILFRID » ;
+  2. de mon côté, je dis à chaque fenêtre d'écrire sa passation finale et de s'arrêter, puis j'écris ici « BASCULE FAITE », avec l'état final ;
+  3. alors seulement, tu ouvres tes sessions.
