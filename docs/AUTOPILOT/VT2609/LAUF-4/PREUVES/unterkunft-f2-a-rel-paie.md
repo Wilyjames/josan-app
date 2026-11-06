@@ -7,3 +7,7 @@ Verdict : ACCEPTÉ.
 - « Rita Falk » est la personne fictive du Drehbuch (DREHBUCH-14-TAGE.md) : ce n'est pas une donnée personnelle.
 - Rouge sur la base (fehlendeFakten) : je ne l'ai pas rejoué, la fabrication du sweep revient à la pose. Je reprends le constat de B. Les kontrollen.test.js ①/⑦ rouges sont identiques sur 4a3414d09 (artefacts, recalage).
 - À la pose : sortir la clé du recalage, comme B le demande.
+
+## Rebase sur le train 23 : coord/unterkunft-f2-fiche-t23 @ 777c5e2e2 — ACCEPTÉ
+- range-diff 598374f7a..bbd9e5697 contre dcccbfb32..777c5e2e2 : 8 commits « = » sur 8.
+- Bancs du delta (13 fichiers) : EXIT=0, 41/41.
