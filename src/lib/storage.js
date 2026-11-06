@@ -2969,6 +2969,7 @@ function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
   if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
   if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
+  if(basis===undefined&&zeilenListe(meins)&&zeilenListe(server)&&!istEventlogFamilie(key))return"ohne_ausgangsstand";   // 2374 : l'union sans lecture de départ ressuscite ce que l'autre a supprimé — réservée aux clés à lignes ajoutées (state:eventlog*)
   return null;
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
