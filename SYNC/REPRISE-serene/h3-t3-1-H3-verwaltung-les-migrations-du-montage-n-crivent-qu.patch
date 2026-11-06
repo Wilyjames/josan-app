@@ -1,0 +1,1217 @@
+From 04d7193efdc6310550ac478b7e7bba476be43f0a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 15:32:12 +0100
+Subject: [PATCH 1/4] =?UTF-8?q?H3=20verwaltung=20:=20les=20migrations=20du?=
+ =?UTF-8?q?=20montage=20n'=C3=A9crivent=20qu'apr=C3=A8s=20une=20lecture=20?=
+ =?UTF-8?q?s=C3=BBre?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Audit prod (06.11.2026), lot H3, défauts verwaltung/repository.js:1745 et :544.
+standardTypenSicherstellen, dokumentTypenDublettenZusammenfuehren et
+personalakteTrennen tournent au montage de VerwaltungBereich, sans geste. Une
+lecture tombée rendait un registre vide (ou la copie ancienne de l'onglet), qui
+était réécrit en entier ; une Personalakte lue en échec était réécrite avec les
+seules pièces du déménagement.
+- Les trois n'écrivent plus qu'après une lecture confirmée par le serveur
+  (frischGelesen, et aucun leseFehlerFuer) ; la Personalakte vide ne sert que
+  si le serveur dit qu'elle n'existe pas.
+- Dubletten n'écrit plus rien sans fusion (la marque seule réécrivait le
+  registre) : gs0-d3 ② suit cette décision.
+Aucune ligne décalée et longueur inchangée (verwaltung/repository.js est cité par
+ligne et sa longueur épinglée, sim5-schulung ⑪ ⑫) : les aides sont dans un
+fichier neuf, verwaltung/sichereLesung.js.
+Banc h3-verwaltung : 6 rouges sur la base (cfb9bb5b4 ; ces fichiers sont identiques dans d61b5c158), 10/10 verts ; 5 mutants tués.
+
+Tour 2 (relecture adverse) : les GESTES sur la Personalakte aussi.
+dokumentSpeichern, dokumentEndgueltigLoeschen, pruefungSetzen et
+medizinischOeffnen (l.826, 982, 1287, 1768) prenaient une Akte lue en échec
+pour une Akte vide, et l'écrivaient par-dessus les dossiers des autres et le
+journal médical. Le geste est refusé (PERSONALAKTE_UNLESBAR, message allemand),
+rien n'est écrit ; une Akte absente au serveur reste vide comme avant.
+Banc : +4 cas (503, 401, deux témoins), 2 rouges sur le tour 1, 14/14 verts ;
+7 mutants tués. La moitié leseFehlerFuer de la garde est une ceinture : sGet
+efface le leseFehler à chaque lecture réussie, aucun banc ne l'isole.
+
+konf2-S41 suit, décision (a) du coordinateur. Ses cas ⑤⑦⑧⑨⑩ gardent ce qu'ils
+mesuraient : la panne y frappe désormais l'ÉCRITURE, la Personalakte ayant été
+lue (la session meurt entre les deux). Un bloc neuf ⑪ fait tomber la LECTURE
+(401, RLS, hors ligne) : refus nommé, aucune clef écrite ni mise en file ; une
+fois en ligne, la même saisie repart, et les dossiers des autres et le journal
+médical restent. Un dernier cas vérifie que l'écran garde la saisie : le
+formulaire n'est vidé qu'après un enregistrement réussi.
+La doctrine n°404 (« rien n'est perdu ») est respectée : la saisie n'est pas
+perdue en silence ; le geste est refusé avec un message clair, rien ne change,
+et la saisie reste dans le formulaire pour être renvoyée.
+konf2-S41 : 3 rouges sur le tour 1, 13/13 verts.
+
+Tour 3 (relecture adverse, et les mineurs sur l'ordre de Wilfrid) :
+- LE REGISTRE AUSSI. 36 gestes du module lisaient state:verwaltung ENTIER,
+  le modifiaient et le réécrivaient ENTIER : une lecture tombée (repli vide,
+  copie ancienne de l'onglet) effaçait catalogue, pièces, congés, fonctions,
+  EPI et corbeilles en un clic (défaut 1 de l'audit, par un geste ;
+  préexistant). h3RegisterFuerGeste refuse (VERWALTUNG_UNLESBAR), rien n'est
+  écrit. La lecture reste visible dans chaque geste (`sGet(VERWALTUNG_KEY…);
+  h3RegisterGeprueft();`) : le Gate Sweep y lit la garde du second clic.
+  freigabenEntfallen, au milieu de la cascade du départ, passe son tour
+  sans écrire. Même décision (a) que la Personalakte.
+- einsatzsteuerung/saat.js : personalaktePurgieren lit les deux clefs d'abord
+  et refuse une lecture pas sûre ; personalakteSaen ne sème pas sur un repli.
+- Le montage le DIT : standardTypenSicherstellen, Dubletten et
+  personalakteTrennen rendent `abgebrochen` ; VerwaltungBereich lit leur
+  résultat (montageMeldung.js) et le dit une fois par page, en allemand, sans
+  alarme. q310 ⑦ et gs0-d3 ④ suivent (le déclencheur reste, sans attendre),
+  et n403 ⑥ aussi.
+- sichereLesung : le commentaire dit sa portée (mode équipe).
+konf2-S41 ⑥ suit (la panne frappe l'écriture) ; ⑪ accepte le refus du registre,
+lu en premier. Banc h3-verwaltung : 27 cas, 7 rouges sur le tour 2.
+Mesuré pour la marque Dubletten (décision du coordinateur) : 1 lecture
+serveur de state:verwaltung par montage, sur la base comme sur la tête ; la
+base écrivait la marque au 1er montage, la tête n'écrit rien. Aucune requête
+de plus.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...-schreibt-nur-nach-sicherer-lesung.test.js | 294 ++++++++++++++++++
+ ...me-ne-signent-pas-du-nom-dun-homme.test.js |  18 +-
+ ...alakte-hat-wieder-etwas-zu-trennen.test.js |   3 +-
+ src/modules/einsatzsteuerung/saat.js          |  10 +-
+ ...-konf2-S41-das-wort-der-verwaltung.test.js |  99 +++++-
+ ...-personalakte-hat-ihre-eigene-tuer.test.js |   3 +-
+ .../components/VerwaltungBereich.jsx          |   8 +-
+ src/modules/verwaltung/montageMeldung.js      |  23 ++
+ src/modules/verwaltung/repository.js          |  94 +++---
+ src/modules/verwaltung/sichereLesung.js       |  73 +++++
+ 10 files changed, 559 insertions(+), 66 deletions(-)
+ create mode 100644 src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+ create mode 100644 src/modules/verwaltung/montageMeldung.js
+ create mode 100644 src/modules/verwaltung/sichereLesung.js
+
+diff --git a/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js b/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+new file mode 100644
+index 000000000..fd861a087
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+@@ -0,0 +1,294 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — verwaltung/repository.js : LES MIGRATIONS DU MONTAGE N'ÉCRIVENT QU'APRÈS
++//  UNE LECTURE SÛRE.
++//
++//  Déclencheur : VerwaltungBereich.jsx, au montage, pour tout rôle qui
++//  entretient le registre — `standardTypenSicherstellen()`, puis
++//  `dokumentTypenDublettenZusammenfuehren()`, et `personalakteTrennen()`.
++//  Aucun geste de l'utilisateur.
++//  Avant : `norm(await sGet(VERWALTUNG_KEY, null))` lisait un repli VIDE quand
++//  la lecture tombait (poste neuf, fenêtre privée, délai dépassé) ;
++//   ① Dubletten écrivait TOUJOURS state:verwaltung (même sans fusion), donc
++//     un registre vide par-dessus le vrai ;
++//   ② standardTypenSicherstellen semait le catalogue sur ce vide et l'écrivait ;
++//   ③ personalakteTrennen prenait une Personalakte lue en échec pour VIDE et
++//     la réécrivait avec les seules pièces du déménagement.
++//  Ce banc ne parle à aucun serveur : un faux `window.storage` (mode équipe),
++//  `supabase` simulé. Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: () => ({ then: (ok) => ok({ data: null, error: null }) }),
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { verwaltungRepository, VERWALTUNG_KEY, PERSONALAKTE_KEY } = await import("../../modules/verwaltung/repository.js");
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++const { sitzungWiederDa } = await import("../../lib/sitzung-tot.js");
++
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT_LESEN = new Set();
++let ABGELAUFEN = new Set();
++let echterWindow;
++const lies = (k) => { const r = SERVER.get(k); return r ? JSON.parse(r.value) : undefined; };
++const setz = (k, v) => SERVER.set(k, { value: JSON.stringify(v), version: 1 });
++
++// Un registre réel : un type, une pièce, et (pour ③) une part sensible restée dans state:verwaltung.
++const TYP = { id: "t-ausweis", name: "Personalausweis", pflicht: true };
++const REGISTER = (extra = {}) => ({ dokumentTypen: [TYP, { id: "t-ausweis-2", name: "Personalausweis" }],
++  maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis" }], urlaubKonto: { m1: { rest: 12 } }, ...extra });
++const AKTE = { dokumente: { d0: { dateiId: "f-alt", notiz: "Akte von m0" } },
++  medizinischZugriffe: [{ id: "z0", wer: "Büro", am: "2026-10-01" }] };
++
++beforeEach(() => {
++  setDemo(false); setGlobalDemo(false);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT_LESEN = new Set(); ABGELAUFEN = new Set();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: "Sarah Kim", drole: "master" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT_LESEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        if (ABGELAUFEN.has(key)) throw Object.assign(new Error("JWT expired (Bank): " + key), { status: 401 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++});
++afterEach(() => {
++  globalThis.window = echterWindow; setVerlaufAkteur(null); sitzungWiederDa();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++});
++
++describe("H3 verwaltung · le montage n'écrit qu'après une lecture sûre", () => {
++  it("① Dubletten : lecture tombée → state:verwaltung n'est PAS écrit", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.dokumentTypenDublettenZusammenfuehren().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture du registre").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY), "le registre réel est intact").toEqual(REGISTER());
++  });
++  it("① Dubletten : lecture sûre SANS doublon → aucune écriture (pas de registre réécrit pour une seule marque)", async () => {
++    setz(VERWALTUNG_KEY, { dokumentTypen: [TYP], maDokumente: [], urlaubKonto: { m1: { rest: 12 } } });
++    const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
++    expect(r.zusammengefuehrt).toBe(0);
++    expect(GESCHRIEBEN, "rien à fusionner, rien d'écrit").not.toContain(VERWALTUNG_KEY);
++  });
++  it("① témoin : lecture sûre AVEC doublon → la fusion s'écrit, rien n'est perdu", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
++    expect(r.zusammengefuehrt).toBe(1);
++    const S = lies(VERWALTUNG_KEY);
++    expect(S.urlaubKonto).toEqual({ m1: { rest: 12 } });
++    expect(S.dokumentTypen.map((t) => t.id)).toEqual(["t-ausweis"]);
++    expect(S.dokumentTypenDublettenVersion).toBeGreaterThan(0);
++  });
++  it("① Dubletten : lecture tombée, l'onglet garde une copie ANCIENNE avec doublon → cette copie n'est PAS réécrite par-dessus le serveur", async () => {
++    MEM[VERWALTUNG_KEY] = REGISTER({ urlaubKonto: { m1: { rest: 30 } } });   // la copie de l'onglet, d'avant
++    setz(VERWALTUNG_KEY, REGISTER());                                          // le serveur, à jour
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.dokumentTypenDublettenZusammenfuehren().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture depuis le repli").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("② standardTypenSicherstellen : lecture tombée → pas de semis sur un registre vide", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.standardTypenSicherstellen().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture du registre").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("② témoin : registre que le serveur dit ABSENT → le semis s'écrit", async () => {
++    const r = await verwaltungRepository.standardTypenSicherstellen();
++    expect(r.angelegt).toBeGreaterThan(0);
++    expect(GESCHRIEBEN).toContain(VERWALTUNG_KEY);
++  });
++  it("③ personalakteTrennen : Personalakte lue en échec → elle n'est PAS réécrite, la part sensible reste où elle est", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu", notiz: "neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(PERSONALAKTE_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN, "la Personalakte n'est pas touchée").not.toContain(PERSONALAKTE_KEY);
++    expect(lies(PERSONALAKTE_KEY), "les dossiers des autres et le journal médical restent").toEqual(AKTE);
++    expect(GESCHRIEBEN, "et la part sensible n'est pas retirée de state:verwaltung").not.toContain(VERWALTUNG_KEY);
++  });
++  it("③ personalakteTrennen : state:verwaltung lu en échec → rien ne bouge", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN).toEqual([]);
++  });
++  it("③ personalakteTrennen : state:verwaltung lu en échec, l'onglet garde une copie ANCIENNE avec une part sensible → rien ne bouge", async () => {
++    MEM[VERWALTUNG_KEY] = REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-alt" }] });
++    setz(VERWALTUNG_KEY, REGISTER());
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN, "ni la Personalakte ni le registre").toEqual([]);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("③ témoin : tout est lisible — la pièce rejoint la Personalakte SANS effacer celles des autres", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu", notiz: "neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    const r = await verwaltungRepository.personalakteTrennen();
++    expect(r.verschoben).toBe(1);
++    const A = lies(PERSONALAKTE_KEY);
++    expect(A.dokumente.d0).toEqual(AKTE.dokumente.d0);
++    expect(A.dokumente.d1).toEqual({ dateiId: "f-neu", notiz: "neu" });
++    expect(A.medizinischZugriffe).toEqual(AKTE.medizinischZugriffe);
++  });
++});
++
++describe("H3 verwaltung · tour 2 — les GESTES sur la Personalakte refusent une lecture tombée", () => {
++  const MED = { id: "t-med", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: true };
++  const REG_MED = () => ({ dokumentTypen: [MED], maDokumente: [{ id: "dm", mitarbeiterId: "m1", typId: "t-med" }], urlaubKonto: {} });
++  const oeffnen = () => verwaltungRepository.medizinischOeffnen({ dokumentId: "dm", akteur: "Sarah Kim" });
++  it("④ medizinischOeffnen : Personalakte lue en échec (503) → refusé avec un message, la Personalakte n'est PAS réécrite", async () => {
++    setz(VERWALTUNG_KEY, REG_MED()); setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(PERSONALAKTE_KEY);
++    const e = await oeffnen().then(() => null, (x) => x);
++    expect(e && e.personalakteUnlesbar, "refus dit").toBe(true);
++    expect(String(e.message)).toMatch(/nicht sicher gelesen/);
++    expect(GESCHRIEBEN).not.toContain(PERSONALAKTE_KEY);
++    expect(lies(PERSONALAKTE_KEY)).toEqual(AKTE);
++  });
++  it("④ medizinischOeffnen : session expirée (401) à la lecture de la Personalakte → refusé, rien n'est écrit", async () => {
++    setz(VERWALTUNG_KEY, REG_MED()); setz(PERSONALAKTE_KEY, AKTE);
++    ABGELAUFEN.add(PERSONALAKTE_KEY);
++    const e = await oeffnen().then(() => null, (x) => x);
++    expect(e && e.personalakteUnlesbar).toBe(true);
++    expect(GESCHRIEBEN).not.toContain(PERSONALAKTE_KEY);
++  });
++  it("④ témoin : Personalakte lisible → l'ouverture est journalisée, les dossiers des autres restent", async () => {
++    setz(VERWALTUNG_KEY, REG_MED()); setz(PERSONALAKTE_KEY, AKTE);
++    await oeffnen();
++    const A = lies(PERSONALAKTE_KEY);
++    expect(A.dokumente.d0).toEqual(AKTE.dokumente.d0);
++    expect(A.medizinischZugriffe.length).toBe(2);
++  });
++  it("④ témoin : Personalakte que le serveur dit ABSENTE → l'ouverture passe (Akte vide, comme avant)", async () => {
++    setz(VERWALTUNG_KEY, REG_MED());
++    await oeffnen();
++    expect(lies(PERSONALAKTE_KEY).medizinischZugriffe.length).toBe(1);
++  });
++});
++
++describe("H3 verwaltung · l'abandon du montage se DIT (mineur de la relecture)", () => {
++  it("⑤ lecture pas sûre → les trois migrations rendent `abgebrochen`, et rien n'est écrit", async () => {
++    setz(VERWALTUNG_KEY, REGISTER()); KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    expect((await verwaltungRepository.standardTypenSicherstellen()).abgebrochen).toBe("verwaltung_unlesbar");
++    expect((await verwaltungRepository.dokumentTypenDublettenZusammenfuehren()).abgebrochen).toBe("verwaltung_unlesbar");
++    expect((await verwaltungRepository.personalakteTrennen()).abgebrochen).toBe("verwaltung_unlesbar");
++    expect(GESCHRIEBEN).not.toContain(VERWALTUNG_KEY);
++  });
++  it("⑤ le message part UNE fois par page, en allemand, et dit que rien n'a changé ; un montage sans abandon se tait", async () => {
++    const { montageMelden, MONTAGE_UNLESBAR, _montageMeldungVergessen } = await import("../../modules/verwaltung/montageMeldung.js");
++    _montageMeldungVergessen();
++    const toasts = []; const toast = (t, art) => toasts.push([t, art]);
++    montageMelden(toast)({ angelegt: 2 });
++    montageMelden(toast)({ verschoben: 0 });
++    expect(toasts, "rien à dire").toEqual([]);
++    montageMelden(toast)({ angelegt: 0, abgebrochen: "verwaltung_unlesbar" });
++    montageMelden(toast)({ verschoben: 0, abgebrochen: "personalakte_unlesbar" });
++    expect(toasts).toEqual([[MONTAGE_UNLESBAR, "warn"]]);
++    expect(MONTAGE_UNLESBAR).toMatch(/nicht sicher gelesen.*nichts geändert/);
++    _montageMeldungVergessen();
++  });
++  it("⑤ l'écran lit le résultat des TROIS migrations (plus de `.catch(() => {})` muet)", async () => {
++    const { readFileSync } = await import("node:fs");
++    const src = readFileSync(new URL("../../modules/verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
++    expect(src).toContain("vw.standardTypenSicherstellen().then(montageMelden(toast, tt), () => {})");
++    expect(src).toContain(".then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())\n      .then(montageMelden(toast, tt), () => {});");
++    expect(src).toContain("vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
++    expect(src).not.toMatch(/standardTypenSicherstellen\(\)\.catch\(\(\) => \{\}\)|personalakteTrennen\(\)\.catch\(\(\) => \{\}\)/);
++  });
++});
++
++describe("H3 verwaltung · tour 3 — un registre lu en échec n'est jamais réécrit par un GESTE", () => {
++  const DOK = { mitarbeiterId: "m1", typId: "t-ausweis", ausgestelltAm: "2026-09-01", ablaufAm: "2027-09-01", fname: "p-h3.pdf" };
++  const GESTEN = [
++    ["dokumentSpeichern", () => verwaltungRepository.dokumentSpeichern({ ...DOK })],
++    ["funktionenSetzen", () => verwaltungRepository.funktionenSetzen("m1", ["150 SA"], "Sarah Kim")],
++    ["urlaubSpeichern", () => verwaltungRepository.urlaubSpeichern("m1", { jahr: 2026, anspruch: 30 }, "Sarah Kim")],
++    ["dokumentTypSpeichern", () => verwaltungRepository.dokumentTypSpeichern({ name: "P-Neuer Typ", kategorie: "sonstiges", akteur: "Sarah Kim" })],
++    ["dokumentLoeschen", () => verwaltungRepository.dokumentLoeschen("d1", { akteur: "Sarah Kim", grund: "erfunden" })],
++  ];
++  for (const [name, geste] of GESTEN) {
++    it(`⑥ ${name} : state:verwaltung lu en échec (503), Personalakte lisible → refus nommé, le registre n'est PAS réécrit`, async () => {
++      setz(VERWALTUNG_KEY, REGISTER()); setz(PERSONALAKTE_KEY, AKTE);
++      KAPUTT_LESEN.add(VERWALTUNG_KEY);
++      const e = await geste().then(() => null, (x) => x);
++      expect(e && e.verwaltungUnlesbar, "refusé, et le refus dit pourquoi").toBe(true);
++      expect(String(e.message)).toMatch(/Verwaltungsdaten konnten nicht sicher gelesen werden — es wurde nichts geändert/);
++      expect(GESCHRIEBEN, "ni le registre ni la Personalakte").toEqual([]);
++      expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++    });
++  }
++  it("⑥ session expirée (401) sur le registre → refus nommé, rien n'est écrit", async () => {
++    setz(VERWALTUNG_KEY, REGISTER()); setz(PERSONALAKTE_KEY, AKTE);
++    ABGELAUFEN.add(VERWALTUNG_KEY);
++    const e = await verwaltungRepository.dokumentSpeichern({ ...DOK }).then(() => null, (x) => x);
++    expect(e && e.verwaltungUnlesbar).toBe(true);
++    expect(GESCHRIEBEN).toEqual([]);
++  });
++  it("⑥ témoin : registre et Personalakte lisibles → la pièce s'enregistre, rien n'est perdu", async () => {
++    setz(VERWALTUNG_KEY, REGISTER()); setz(PERSONALAKTE_KEY, AKTE);
++    await verwaltungRepository.dokumentSpeichern({ ...DOK });
++    const S = lies(VERWALTUNG_KEY);
++    expect(S.urlaubKonto).toEqual({ m1: { rest: 12 } });
++    expect(S.maDokumente.length).toBe(2);
++    expect(lies(PERSONALAKTE_KEY).dokumente.d0).toEqual(AKTE.dokumente.d0);
++  });
++  it("⑦ dokumentEndgueltigLoeschen et dokumentPruefen : Personalakte lue en échec → refus nommé, la Personalakte n'est pas réécrite", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", mitarbeiterId: "m1", typId: "t-ausweis", deletedAt: "2026-11-01T10:00:00.000Z" },
++      { id: "d2", maId: "m1", mitarbeiterId: "m1", typId: "t-ausweis" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(PERSONALAKTE_KEY);
++    const a = await verwaltungRepository.dokumentEndgueltigLoeschen({ id: "d1", grund: "erfunden", akteur: "Sarah Kim", drole: "master" }).then(() => null, (x) => x);
++    const b = await verwaltungRepository.dokumentPruefen({ id: "d2", status: "geprueft", akteur: "Sarah Kim", notiz: "ok" }).then(() => null, (x) => x);
++    expect(a && a.personalakteUnlesbar, "endgültig löschen : refusé, nommé").toBe(true);
++    expect(b && b.personalakteUnlesbar, "prüfen : refusé, nommé").toBe(true);
++    expect(GESCHRIEBEN).not.toContain(PERSONALAKTE_KEY);
++    expect(lies(PERSONALAKTE_KEY)).toEqual(AKTE);
++  });
++});
++
++describe("H3 verwaltung · tour 3 — la semence de contrôle (einsatzsteuerung/saat.js) ne réécrit rien depuis un repli", () => {
++  it("⑧ personalaktePurgieren : Personalakte lue en échec, l'onglet garde une copie ANCIENNE → refus nommé, rien n'est écrit", async () => {
++    const { personalaktePurgieren } = await import("../../modules/einsatzsteuerung/saat.js");
++    setz(VERWALTUNG_KEY, REGISTER()); setz(PERSONALAKTE_KEY, AKTE);
++    MEM[PERSONALAKTE_KEY] = { dokumente: {}, medizinischZugriffe: [] };   // la copie de l'onglet, d'avant
++    KAPUTT_LESEN.add(PERSONALAKTE_KEY);
++    const e = await personalaktePurgieren().then(() => null, (x) => x);
++    expect(String(e && e.message)).toMatch(/Personalakte konnte nicht sicher gelesen werden/);
++    expect(GESCHRIEBEN).toEqual([]);
++    expect(lies(PERSONALAKTE_KEY)).toEqual(AKTE);
++  });
++  it("⑧ personalakteSaen : registre lu en échec → rien n'est semé, le registre reste", async () => {
++    const { personalakteSaen } = await import("../../modules/einsatzsteuerung/saat.js");
++    setz(VERWALTUNG_KEY, REGISTER());
++    MEM[VERWALTUNG_KEY] = REGISTER({ urlaubKonto: {} });
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    const r = await personalakteSaen();
++    expect(r.gesaet).toBe(false);
++    expect(GESCHRIEBEN).toEqual([]);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++});
++
+diff --git a/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js b/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
+index ce2d575f0..71836a209 100644
+--- a/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
++++ b/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
+@@ -83,15 +83,22 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
+     expect(ligne.akteur).not.toBe(PERSONNE.name);
+   });
+ 
+-  it("② aucun doublon : la porte ÉCRIT (le marqueur de version) et ne trace RIEN", async () => {
++  // H3 · audit prod (06.11.2026) : la question laissée à D3 ci-dessus est
++  // tranchée par le coordinateur — SANS FUSION, PAS D'ÉCRITURE. Le marqueur
++  // seul réécrivait TOUT state:verwaltung à chaque premier montage, y compris
++  // par-dessus un registre lu en échec (le défaut de l'audit). Il n'y a donc
++  // plus d'« écriture sans trace » : il n'y a plus d'écriture.
++  it("② aucun doublon : la porte n'ÉCRIT RIEN (ni marqueur ni registre) et ne trace RIEN", async () => {
+     await S.sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "t1", name: "Führerschein", pflicht: false }], maDokumente: [] });
+     const avant = await journal();
++    const vorher = await S.sGet(VERWALTUNG_KEY, {});
+     const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
+     expect(r.zusammengefuehrt).toBe(0);
+-    // l'écriture a bien eu lieu : le marqueur est posé
++    // rien n'est écrit : le registre est celui d'avant, sans marqueur
+     const S2 = await S.sGet(VERWALTUNG_KEY, {});
+-    expect(+S2.dokumentTypenDublettenVersion).toBeGreaterThanOrEqual(1);
+-    // et le journal n'a pas bougé — « il a écrit, il n'a rien tracé »
++    expect(S2).toEqual(vorher);
++    expect(+S2.dokumentTypenDublettenVersion || 0).toBe(0);
++    // et le journal n'a pas bougé
+     expect(await journal()).toEqual(avant);
+   });
+ 
+@@ -115,6 +122,7 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
+     // l'appelant : au chargement de l'écran, fire-and-forget
+     const schirm = readFileSync("src/modules/verwaltung/components/VerwaltungBereich.jsx", "utf8");
+     const j = schirm.indexOf("vw.standardTypenSicherstellen()");
+-    expect(schirm.slice(j, j + 260)).toMatch(/catch\(\(\) => \{\}\)|catch\(\) => \{\}/);
++    // H3 (06.11.2026) : toujours sans attendre ni lever — le résultat est lu (un abandon se dit, montageMeldung.js), l'erreur reste avalée.
++    expect(schirm.slice(j, j + 260)).toMatch(/catch\(\(\) => \{\}\)|catch\(\) => \{\}|, \(\) => \{\}\)/);
+   });
+ });
+diff --git a/src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js b/src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
+index 1ee7b45b8..38e55909d 100644
+--- a/src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
++++ b/src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
+@@ -172,6 +172,7 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
+ 
+   it("⑦ l ecran Verwaltung lance la migration a son montage (le declencheur existe)", () => {
+     const JSX = readFileSync(new URL("../../verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
+-    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {});");
++    // H3 (06.11.2026) : le déclencheur reste ; son résultat est lu (un abandon pour lecture pas sûre se dit, montageMeldung.js).
++    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
+   });
+ });
+diff --git a/src/modules/einsatzsteuerung/saat.js b/src/modules/einsatzsteuerung/saat.js
+index 21879741f..42a650a23 100644
+--- a/src/modules/einsatzsteuerung/saat.js
++++ b/src/modules/einsatzsteuerung/saat.js
+@@ -36,7 +36,7 @@ import { leereZelle } from "./logic.js";
+ // et non des morceaux de texte.
+ import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE, schluesselTeil } from "./logic.js";
+ import { distanzRepository } from "./repository.js";
+-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
++import { sGet, sSet, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, VERWALTUNG_UNLESBAR, PERSONALAKTE_UNLESBAR } from "../verwaltung/sichereLesung.js";   // H3 · tour 3 : la purge ne réécrit rien depuis un repli
+ import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+ 
+ /** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
+@@ -625,7 +625,7 @@ const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  *  purge : semer de nouveau la redeplacerait et doublerait la trace). */
+ export async function personalakteSaen() {
+   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
+-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
++    const S = await sGet(SAAT_VERWALTUNG_KEY, null); if (!h3SicherGelesen(SAAT_VERWALTUNG_KEY)) return { gesaet: false, grund: VERWALTUNG_UNLESBAR };   // H3 · tour 3 : semer sur un repli réécrirait le registre
+     if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung ne se relit pas comme un registre : rien n est ecrit" };
+     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+     if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "la piece de la semence est deja dans state:verwaltung" };
+@@ -643,12 +643,12 @@ export async function personalakteSaen() {
+  *  est NOMME (`istSaatAkteId`), rien d autre. Rend les deux comptes. */
+ export async function personalaktePurgieren() {
+   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
+-    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
+-    if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
++    const S = await sGet(SAAT_VERWALTUNG_KEY, null); const A = await sGet(SAAT_PERSONALAKTE_KEY, null);   // H3 · tour 3 : les DEUX clefs lues d'abord ; une lecture tombée (repli, copie ancienne de l'onglet) arrête tout avant la première écriture
++    for (const k of [SAAT_VERWALTUNG_KEY, SAAT_PERSONALAKTE_KEY]) if (!h3SicherGelesen(k)) throw new Error(k === SAAT_VERWALTUNG_KEY ? VERWALTUNG_UNLESBAR : PERSONALAKTE_UNLESBAR); if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
+     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+     const weg = docs.filter((d) => d && istSaatAkteId(d.id)).length;
+     if (weg) await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: docs.filter((d) => !(d && istSaatAkteId(d.id))) });
+-    const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
++    // H3 · tour 3 : la Personalakte est lue plus haut, avec le registre.
+     let akte = 0;
+     if (istObjekt(A) && istObjekt(A.dokumente)) {
+       const ids = Object.keys(A.dokumente).filter(istSaatAkteId);
+diff --git a/src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js b/src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js
+index eec31389a..8a00a54aa 100644
+--- a/src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js
++++ b/src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js
+@@ -144,12 +144,98 @@ describe("S41/KONF2-2 REGEL — une saisie garée AVANT n'est pas l'échec de ce
+ // ============================================================
+ //  KETTE — le vrai storage.js, le vrai dépôt : la séquence complète
+ // ============================================================
++describe("S41/KONF2-2 KETTE · H3 — la LECTURE de la Personalakte tombe : refus nommé, la saisie reste, elle repart en ligne", () => {
++  let lager, wirft, nurSchreiben, S, VW, setKeys;
++  beforeEach(async () => {
++    lager = new Map(); wirft = null; nurSchreiben = false; setKeys = [];
++    const teamSpeicher = {
++      async get(k) { if (wirft && !nurSchreiben) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
++      async set(k, v) { setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
++      sitzungBeenden() {}, subscribe() { return () => {}; },
++    };
++    const m = new Map();
++    vi.stubGlobal("window", {});
++    vi.stubGlobal("localStorage", {
++      getItem: (k) => (m.has(k) ? m.get(k) : null),
++      setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k),
++    });
++    vi.resetModules();
++    S = await import("../../../lib/storage.js");
++    S.setDemo(false);
++    window.storage = teamSpeicher;
++    VW = (await import("../repository.js"));
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  /** Ce que `speichernDok` fait, dans son ordre exact : instantané, écriture,
++   *  lecture du mot. Rendu : la phrase montrée, ou "" (donc « gespeichert »). */
++  const gesteSpeichern = async (dok) => {
++    const vorher = ausstandStempel(S.ausstehendeSchreibungen(), KEYS);
++    let fehler = null;
++    try { await VW.verwaltungRepository.dokumentSpeichern(dok); }
++    catch (e) { fehler = e; }
++    const e = neuZurueckgehalten(S.ausstehendeSchreibungen(), KEYS, vorher);
++    return { fehler, wort: e ? (e.grund === "sitzung" ? MOT_SITZUNG : haltGrundSatz(e.grund)) : "" };
++  };
++  const DOK = (id) => ({ id, mitarbeiterId: "P-KETTE-S41-MA", typId: "P-KETTE-S41-TYP",
++    ausgestelltAm: "2026-09-01", ablaufAm: "2027-09-01", fname: "p-kette-s41.pdf" });
++
++  // ============================================================
++  //  H3 · tour 2 de la relecture (06.11.2026), décision (a) du coordinateur.
++  //  Quand la LECTURE de la Personalakte tombe (session morte, refus RLS, hors
++  //  ligne), `dokumentSpeichern` ne met plus en file « Akte vide + pièce » :
++  //  rejouée sans version lue, cette écriture écrasait les dossiers des autres
++  //  et le journal des accès médicaux. Le geste est REFUSÉ, avec un message
++  //  qui dit pourquoi, et rien ne change. La doctrine n°404 (« rien n'est
++  //  perdu ») tient : la saisie n'est pas perdue en silence — l'écran la garde
++  //  dans son formulaire, et la même saisie repart une fois en ligne.
++  // ============================================================
++  const AKTE_ANDERER = { dokumente: { "P-KETTE-S41-ALT": { fname: "p-kette-alt.pdf" } },
++    medizinischZugriffe: [{ id: "P-KETTE-S41-Z0", akteur: "Büro" }] };
++  for (const [name, err] of [["session morte (401)", () => ERR_ABGELAUFEN], ["refus RLS (403)", () => ERR_RLS], ["hors ligne", () => new TypeError("Failed to fetch")]]) {
++    it(`⑪ ${name} à la LECTURE : refus nommé, rien ne change, et la même saisie repart une fois en ligne`, async () => {
++      lager.set("state:personalakte", JSON.stringify(AKTE_ANDERER));
++      wirft = err();
++      const dok = DOK("P-KETTE-S41-D7");
++      const fileVorher = ausstandStempel(S.ausstehendeSchreibungen(), KEYS);   // la file d'un cas précédent n'est pas celle de ce geste
++      const a = await gesteSpeichern(dok);
++      // Tour 3 : le registre (state:verwaltung) est lu d'abord — c'est lui qui refuse ; la Personalakte refuserait de même (h3 verwaltung ④).
++      expect(a.fehler && a.fehler.verweigert && (a.fehler.verwaltungUnlesbar || a.fehler.personalakteUnlesbar), "le geste est refusé, et le refus est nommé").toBe(true);
++      expect(String(a.fehler.message)).toMatch(/konnten? nicht sicher gelesen werden — es wurde nichts geändert/);
++      expect(setKeys.filter((k) => KEYS.includes(k)), "aucune clef de cet écran n'est écrite").toEqual([]);
++      expect(ausstandStempel(S.ausstehendeSchreibungen(), KEYS), "rien n'est mis en file par ce geste").toEqual(fileVorher);
++      expect(a.wort, "pas de second mot : le refus parle").toBe("");
++      // Une fois en ligne, l'écran renvoie le MÊME formulaire (il ne l'a pas vidé).
++      wirft = null;
++      const b = await gesteSpeichern(dok);
++      expect(b.fehler, "la saisie passe").toBe(null);
++      const A = JSON.parse(lager.get("state:personalakte"));
++      expect(A.dokumente["P-KETTE-S41-ALT"], "les dossiers des autres restent").toEqual(AKTE_ANDERER.dokumente["P-KETTE-S41-ALT"]);
++      expect(A.medizinischZugriffe, "le journal médical reste").toEqual(AKTE_ANDERER.medizinischZugriffe);
++      expect(Object.keys(A.dokumente), "et la pièce est là").toContain("P-KETTE-S41-D7");
++    });
++  }
++  it("⑪ l'écran garde la saisie après un refus : le formulaire n'est vidé qu'après un enregistrement réussi", async () => {
++    const { readFileSync } = await import("node:fs");
++    const src = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
++    const a = src.indexOf("const speichernDok = async () => {");
++    const corps = src.slice(a, src.indexOf("\n  };", a));
++    const versuch = corps.slice(corps.indexOf("try {"), corps.indexOf("} catch (e)"));
++    const fang = corps.slice(corps.indexOf("} catch (e)"));
++    expect(versuch.indexOf("setForm(null)"), "vidé seulement dans le try…").toBeGreaterThan(versuch.indexOf("await vw.dokumentSpeichern("));
++    expect(fang, "…jamais dans le catch : le refus laisse la saisie à l'écran").not.toMatch(/setForm\(null\)|dokRufRef\.current = null/);
++    expect(fang, "et le refus est montré").toMatch(/toast\(tt\(e\.message\), "err"\)/);
++  });
++});
++
+ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistrement qui PASSE", () => {
+-  let lager, wirft, S, VW, setKeys;
++  let lager, wirft, nurSchreiben, S, VW, setKeys;
+   beforeEach(async () => {
+-    lager = new Map(); wirft = null; setKeys = [];
++    lager = new Map(); wirft = null; nurSchreiben = false; setKeys = [];
+     const teamSpeicher = {
+-      async get(k) { if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
++      async get(k) { if (wirft && !nurSchreiben) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
+       async set(k, v) { setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
+       sitzungBeenden() {}, subscribe() { return () => {}; },
+     };
+@@ -183,6 +269,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+     ausgestelltAm: "2026-09-01", ablaufAm: "2027-09-01", fname: "p-kette-s41.pdf" });
+ 
+   it("⑤ MA PREMIÈRE HYPOTHÈSE, ET LA MESURE QUI L'A DÉFAITE : la garée est balayée", async () => {
++    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
+     // 20 h 41 — la Personalakte refuse (RLS). La saisie est garée « verweigert »,
+     // et le dépôt remonte l'erreur : l'écran l'affiche, c'est juste.
+     wirft = ERR_RLS;
+@@ -210,6 +297,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+   });
+ 
+   it("⑥ LE DÉFAUT RÉEL : « ✓ Funktionen gespeichert » pour une écriture restée en file", async () => {
++    nurSchreiben = true;   // H3 · tour 3 : la session meurt APRÈS la lecture du registre (lecture tombée : refus nommé, ⑪).
+     // `funktionenSetzen` n'écrit QUE `state:verwaltung`, et `sSet` NE JETTE PAS
+     // sur une session morte : elle gare et rend la main. L'écran affichait donc
+     // le ✓ — alors que les Funktionen pilotent le blocage `planbar`.
+@@ -230,6 +318,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+   });
+ 
+   it("⑦ ET C'EST CE CORRECTIF QUI REND L'INSTANTANÉ NÉCESSAIRE", async () => {
++    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
+     // La session meurt pendant l'enregistrement d'un document : les DEUX clefs
+     // sont garées, et le ⛔ est juste.
+     wirft = ERR_ABGELAUFEN;
+@@ -265,6 +354,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+   });
+ 
+   it("⑧ la VRAIE session morte, elle, parle toujours — et avec SA phrase", async () => {
++    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
+     wirft = ERR_ABGELAUFEN;
+     const a = await gesteSpeichern(DOK("P-KETTE-S41-D3"));
+     expect(a.fehler, "une session morte ne jette pas : rien n'est perdu (n°404)").toBe(null);
+@@ -283,6 +373,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+   });
+ 
+   it("⑨ un refus de DROITS ne renvoie plus se reconnecter", async () => {
++    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
+     // Le geste est retenu par un « verweigert » de CE tour-ci : le mot change.
+     wirft = ERR_RLS;
+     const a = await gesteSpeichern(DOK("P-KETTE-S41-D4"));
+@@ -291,10 +382,12 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
+   });
+ 
+   it("⑩ hors ligne, l’écran ne crie pas : ce que le tunnel retient repart seul", async () => {
++    nurSchreiben = true;   // H3 · tour 2 (06.11.2026) : la panne frappe l'ÉCRITURE, la Personalakte a été lue (la session meurt entre les deux). Lecture tombée : ⑪.
+     wirft = new TypeError("Failed to fetch");
+     const a = await gesteSpeichern(DOK("P-KETTE-S41-D5"));
+     expect(a.fehler, "le tunnel ne jette pas non plus").toBe(null);
+     expect(S.ausstehendeSchreibungen().length, "la saisie attend, entière").toBeGreaterThan(0);
+     expect(a.wort, "le bandeau dit déjà « Kein Netz » — pas d'alarme en plus").toBe("");
+   });
++
+ });
+diff --git a/src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js b/src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js
+index 65754529b..6c0a93be0 100644
+--- a/src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js
++++ b/src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js
+@@ -132,7 +132,8 @@ describe("n°403 — la Personalakte a sa propre porte", () => {
+     expect(SQL).toContain("insert into public.app_state (key, value)");
+     expect(SQL, "le déménagement retire le sensible de la clé ouverte").toContain("(d - 'dateiId' - 'fname' - 'notiz')");
+     expect(HOOK).toContain("personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen())");
+-    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {});");
++    // H3 (06.11.2026) : le déclencheur du montage reste, sans attendre ni lever ; son résultat est lu (un abandon pour lecture pas sûre se dit, montageMeldung.js).
++    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
+     expect(BACKUP).toContain('"state:personalakte": { dokumente: {}, medizinischZugriffe: [] }');
+   });
+ });
+diff --git a/src/modules/verwaltung/components/VerwaltungBereich.jsx b/src/modules/verwaltung/components/VerwaltungBereich.jsx
+index 0fe2bcbc1..ee1324389 100644
+--- a/src/modules/verwaltung/components/VerwaltungBereich.jsx
++++ b/src/modules/verwaltung/components/VerwaltungBereich.jsx
+@@ -12,7 +12,7 @@
+ // ============================================================
+ import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
+-import { tt, activeLocale } from "../../../i18n.js";
++import { tt, activeLocale } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js";   // H3 : un abandon du montage se dit
+ import { frage } from "../../../lib/frage.js";
+ import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
+ import { clean, euro, prozent } from "../../../lib/format.js";
+@@ -243,13 +243,13 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
+   // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
+   useEffect(() => {
+     if (!vw.standardTypenSicherstellen || !pflegeErlaubt(rolle)) return;   // EXT-03 (28.10.2026) : ranger est écrire — seulement pour qui tient `verwaltung` (oeffnenPflege.js)
+-    vw.standardTypenSicherstellen().catch(() => {})
++    vw.standardTypenSicherstellen().then(montageMelden(toast, tt), () => {})   // H3 : l'abandon (lecture pas sûre) se dit, une fois (montageMeldung.js)
+       .then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())
+-      .catch(() => {});
++      .then(montageMelden(toast, tt), () => {});
+   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+   // n°403 : ce que state:verwaltung porte encore de sensible part dans la
+   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
+-  useEffect(() => { if (!pflegeErlaubt(rolle)) return; vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- EXT-03 : le QM et les autres lecteurs ouvrent sans écrire
++  useEffect(() => { if (!pflegeErlaubt(rolle)) return; vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- EXT-03 : le QM et les autres lecteurs ouvrent sans écrire
+   // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
+   // (id déterministe par document + échéance + palier) vers le canal
+   // Verwaltung dès qu'un document franchit un palier de `warnungTage`.
+diff --git a/src/modules/verwaltung/montageMeldung.js b/src/modules/verwaltung/montageMeldung.js
+new file mode 100644
+index 000000000..62031c61b
+--- /dev/null
++++ b/src/modules/verwaltung/montageMeldung.js
+@@ -0,0 +1,23 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026) — L'ABANDON DU MONTAGE SE DIT.
++//  Mineur de la relecture adverse : VerwaltungBereich lançait au montage
++//  `standardTypenSicherstellen`, `dokumentTypenDublettenZusammenfuehren` et
++//  `personalakteTrennen` avec `.catch(() => {})` et jetait leur résultat. Depuis
++//  H3, une lecture qui n'est pas sûre les fait renoncer (`abgebrochen`) : rien
++//  n'est écrit — juste — mais personne ne le savait. Le premier abandon d'une
++//  page le dit, une fois, en allemand, sans alarme : rien n'a été perdu.
++//  Fichier neuf : VerwaltungBereich est cité par ligne.
++// ============================================================
++export const MONTAGE_UNLESBAR = "Verwaltung: Die Daten konnten beim Öffnen nicht sicher gelesen werden — das automatische Aufräumen wurde ausgelassen, es wurde nichts geändert.";
++let gemeldet = false;
++/** Rend le gestionnaire du résultat d'une migration du montage. */
++export function montageMelden(toast, tt = (x) => x) {
++  return (r) => {
++    if (!r || !r.abgebrochen || gemeldet) return r;
++    gemeldet = true;
++    try { toast && toast(tt(MONTAGE_UNLESBAR), "warn"); } catch { /* écran parti */ }
++    return r;
++  };
++}
++/** Bancs seulement. */
++export function _montageMeldungVergessen() { gemeldet = false; }
+diff --git a/src/modules/verwaltung/repository.js b/src/modules/verwaltung/repository.js
+index 84e48fdef..90921b97e 100644
+--- a/src/modules/verwaltung/repository.js
++++ b/src/modules/verwaltung/repository.js
+@@ -20,7 +20,7 @@
+ //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
+ //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
+ // ============================================================
+-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
++import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft } from "./sichereLesung.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
+ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
+ import { queryClient } from "../../data/queryClient.js";
+ // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
+@@ -113,7 +113,7 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
+  *  et elles ne se déguisent pas en refus. Trace n°158 : une ligne par demande,
+  *  avec son avant → après et son motif. Rend le nombre de demandes fermées. */
+ async function freigabenEntfallen(mitarbeiterId, akteur, jetzt) {
+-  const S = norm(await sGet(VERWALTUNG_KEY, null));
++  const S = norm(await sGet(VERWALTUNG_KEY, null));   if (!h3SicherGelesen(VERWALTUNG_KEY)) return 0;   // H3 · tour 3 : au milieu de la cascade du départ, une lecture pas sûre ne réécrit rien (la demande reste « offen », visible)
+   const alle = S.urlaubFreigaben || {};
+   const betroffen = Object.values(alle)
+     .filter((f) => f && f.maId === mitarbeiterId && f.status === "offen");
+@@ -537,11 +537,11 @@ const kv = {
+    *  montage de l'écran Verwaltung (rôles habilités) ; la migration SQL fait le
+    *  même geste côté serveur pour ce qui dormait déjà en production. */
+   async personalakteTrennen() {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { verschoben: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 (fin du fichier) : rien ne se déménage depuis un repli
+     const sensibleDocs = (S.maDokumente || []).filter((d) => d && (SENSIBEL.some((k) => d[k] != null) || (d.pruefung && d.pruefung.notiz != null)));
+     const zugriffe = Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [];
+     if (!sensibleDocs.length && !zugriffe.length) return { verschoben: 0 };
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteZumTrennen(); if (!A) return { verschoben: 0, abgebrochen: "personalakte_unlesbar" };   // H3 : la Personalakte VIDE seulement si le serveur dit qu'elle n'existe pas ; lue en échec → rien n'est écrit
+     const dokumente = { ...A.dokumente };
+     for (const d of sensibleDocs) {
+       const teil = {};
+@@ -561,7 +561,7 @@ const kv = {
+ 
+   // ---------- Dokumenttypen (catalogue) ----------
+   async dokumentTypSpeichern(typ) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     // DÉFAUT 21.08, deuxième moitié. Une catégorie déjà ENREGISTRÉE et
+     // inconnue du catalogue condamnait sa fiche : toute réécriture repassait
+     // par la validation, qui la refusait, et l'écran n'offre aucun moyen de
+@@ -674,7 +674,7 @@ const kv = {
+    *  encore porté par des Dokumente ne part pas en silence : on refuse,
+    *  l'humain retire d'abord les documents (rien ne s'orphelinise). */
+   async dokumentTypLoeschen(id, akteur, grund) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const typ = S.dokumentTypen.find((t) => t.id === id);
+     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
+     const traeger = (S.maDokumente || []).filter((d) => d.typId === id && !d.deletedAt).length;
+@@ -718,7 +718,7 @@ const kv = {
+   async dokumentTypWiederherstellen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
+@@ -751,7 +751,7 @@ const kv = {
+   async dokumentTypEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
+@@ -772,7 +772,7 @@ const kv = {
+ 
+   // ---------- Documents d'un MA (status dérivé par la logic) ----------
+   async dokumentSpeichern(dok) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const fehler = dokumentFehler(dok);
+     if (fehler) throw new Error(fehler);
+     // n°403 : ce qui sert à planifier reste ici ; le fichier, son nom et la
+@@ -823,7 +823,7 @@ const kv = {
+     const gleicherRuf = clientRequestId
+       && S.maDokumente.find((x) => x && x.clientRequestId === clientRequestId);
+     if (gleicherRuf) return gleicherRuf;
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
+     // BUGS-947 · S205-2 — LE VIEUX « GEPRÜFT » SURVIVAIT AU DOCUMENT QU'IL
+     // AVAIT CONTRÔLÉ. `ohneSensibles(alt)` reporte TOUT ce qui n'est pas
+     // sensible, `pruefung` comprise : remplacer le fichier (nouveau `dateiId`)
+@@ -900,7 +900,7 @@ const kv = {
+   //  qu'elle sait sans inventer un nom.
+   // ------------------------------------------------------------
+   async dokumentLoeschen(id, { akteur = null, grund = "" } = {}) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const altD = S.maDokumente.find((d) => d.id === id) || null;
+     // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un document déjà
+     // archivé ne s'archive pas une seconde fois (ni sa cloche, ni sa ligne).
+@@ -968,7 +968,7 @@ const kv = {
+   async dokumentEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.maDokumente.find((d) => d.id === id) || null;
+     if (!alt) throw new Error("Dokument nicht gefunden");
+     if (!alt.deletedAt)
+@@ -979,7 +979,7 @@ const kv = {
+     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
+     // Le sensible part AVEC la pièce : fichier, nom de fichier, note de
+     // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
+     const dokumente = { ...(A.dokumente || {}) };
+     const sensibelWeg = !!dokumente[id];
+     const dateiId = clean((dokumente[id] || {}).dateiId) || null;
+@@ -1048,7 +1048,7 @@ const kv = {
+     rueckwegRolleWache(drole);
+     void schreibRechte;      // la Verwaltung n'a pas (encore) son domaine SCHREIB_BEREICHE
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.maDokumente.find((d) => d.id === id) || null;
+     if (!alt) throw new Error("Dokument nicht gefunden");
+     if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");   if (d5SchreibZeile("verwaltung") && !S.dokumentTypen.some((t) => t && t.id === alt.typId)) throw new Error("Der Dokumenttyp dieses Dokuments ist nicht aktiv — erst den Dokumenttyp wiederherstellen, dann das Dokument");   // K1-UMZUG-D5 (Regel R-V2 des Servers bei schreib_zeile.verwaltung = ein) : même ligne
+@@ -1096,7 +1096,7 @@ const kv = {
+     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
+     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
+     if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const jetzt = new Date().toISOString();
+     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
+     if (betroffen.length) {
+@@ -1278,13 +1278,13 @@ const kv = {
+       throw new Error("Unbekannter Prüf-Status");
+     if (status !== "geprueft" && !clean(notiz))
+       throw new Error("Motiv fehlt — warum ist das Dokument " + status + "?");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.maDokumente.find((d) => d.id === id && !d.deletedAt);
+     if (!alt) throw new Error("Dokument nicht gefunden");
+     const pruefung = { status, wer: clean(akteur) || null, am: new Date().toISOString() };
+     // n°403 : le motif du contrôle est une note — il suit le fichier, dans la Personalakte.
+     const pruefungNotiz = clean(notiz) || null;
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
+     // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT RE-SIGNE N'EST
+     // PAS UNE DECISION (la regle de checkinKorrigieren) : meme statut, meme
+     // note, et le second clic rend le verdict deja pose — pas de nouvelle
+@@ -1399,7 +1399,7 @@ const kv = {
+    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
+    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
+   async standardTypenSicherstellen() {
+-    let S = norm(await sGet(VERWALTUNG_KEY, null));
++    let S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { angelegt: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 : un registre tombé n'est pas un registre neuf — pas de semis par-dessus
+     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
+     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
+     const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
+@@ -1704,7 +1704,7 @@ const kv = {
+   //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
+   //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
+   async dokumentTypenDublettenZusammenfuehren() {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { zusammengefuehrt: 0, fusionen: [], abgebrochen: "verwaltung_unlesbar" };   // H3 : lecture tombée → rien n'est écrit
+     if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
+     const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
+     const maDoks = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+@@ -1742,7 +1742,7 @@ const kv = {
+           geloeschtGrund: `Dublette — zusammengeführt mit ${neu.id}` }))];
+       fusionen.push({ name: neu.name, behalten: neu.id, entfernt: andere.map((t) => t.id), pflicht, dokumenteUmgehaengt: umgehaengt });
+     }
+-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
++    if (!fusionen.length) return { zusammengefuehrt: 0, fusionen }; await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,   // H3 : sans fusion, RIEN n'est écrit (la marque seule réécrivait tout le registre)
+       dokumentTypenDublettenVersion: DOKUMENT_TYPEN_DUBLETTEN_VERSION });
+     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+     if (fusionen.length) await spure({ aktion: "dokumenttypen_dubletten_zusammengefuehrt", akteur: "Systemmigration", details: { fusionen } });
+@@ -1765,7 +1765,7 @@ const kv = {
+     };
+     // n°403 : le journal des accès médicaux vit dans la Personalakte, et le
+     // fichier qu'on ouvre aussi — un rôle qui ne la lit pas n'ouvre rien.
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
+     const s = A.dokumente[dokumentId] || {};
+     await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
+     // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
+@@ -1788,7 +1788,7 @@ const kv = {
+ 
+   // ---------- Schulungen ----------
+   async schulungSpeichern(s) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const fehler = schulungFehler(s, s.id && S.schulungen.find((x) => x && x.id === s.id)); // 23.10 (lot C ⑤) : `S` est deja lu a la ligne du dessus, donc l'ancien se trouve ICI sans rien deplacer. Le `alt` de la l.1833 reste le sien (verrou du mois, fusion) : deux lectures du meme tableau, aucune seconde autorite.
+     if (fehler) throw new Error(fehler);
+     // 17.09.2026 (Gate Sweep ④) — une Schulung porte son coût (`kosten`) : il
+@@ -1932,7 +1932,7 @@ const kv = {
+   //  Il est demandé par l'écran, et le RETOUR, lui, l'exige (règle du 04.09).
+   // ------------------------------------------------------------
+   async schulungLoeschen(id, { grund = "", akteur = null } = {}) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.schulungen.find((x) => x.id === id) || null;
+     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — le motif est dû ; une Schulung déjà
+     // partie ne repart pas ; et son coût appartient à un mois : clos, il ne
+@@ -1967,7 +1967,7 @@ const kv = {
+   async schulungWiederherstellen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.schulungenPapierkorb) ? S.schulungenPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("Schulung nicht im Papierkorb");
+@@ -2001,7 +2001,7 @@ const kv = {
+     if (!maId) throw new Error("Mitarbeiter wählen");
+     const fehler = urlaubFehler(konto);
+     if (fehler) throw new Error(fehler);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     // AUDIT 06.08 (JOSAN-P1-026) — ce bloc reconstruisait le compte À NEUF avec
+     // quatre champs, et EFFAÇAIT donc `gebuchteAntraege` : le registre de quels
+     // Anträge ont déjà été décomptés, et de combien de jours chacun.
+@@ -2144,7 +2144,7 @@ const kv = {
+   async urlaubJahrUebernehmen(maId, jahr, akteur) {
+     if (!maId) throw new Error("Mitarbeiter wählen");
+     const ziel = +jahr || new Date().getFullYear();
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const bisher = (S.urlaubKonto || {})[maId] || null;
+     if (!bisher) return { uebernommen: 0, konto: null };
+     const ueb = jahresUebergang(bisher, ziel);
+@@ -2190,7 +2190,7 @@ const kv = {
+   async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [] }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
+     if (!maId) throw new Error("Mitarbeiter fehlt");
+     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
+     const gebucht = { ...(konto.gebuchteAntraege || {}) };
+     if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
+@@ -2262,7 +2262,7 @@ const kv = {
+   /** Le congé approuvé demande sa libération à l'Einsatzleitung. */
+   async einsatzFreigabeAnfordern({ antragId, maId, maName, von, bis, schichten = [] }) {
+     if (!antragId) throw new Error("Antrag fehlt");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const offen = { ...(S.urlaubFreigaben || {}) };
+     if (offen[antragId] && offen[antragId].status !== "offen") return offen[antragId];
+     // 03.09.2026 — REJEU n°158 : on retient l'état d'AVANT pour ne pas
+@@ -2335,7 +2335,7 @@ const kv = {
+     if (status !== "freigegeben" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+     if (drole != null && !darfEinsatzFreigabe(drole, schreibRechte))
+       throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = (S.urlaubFreigaben || {})[antragId];
+     if (!alt) throw new Error("Freigabe nicht gefunden");
+     if (alt.status !== "offen") throw new Error("Bereits entschieden");
+@@ -2400,7 +2400,7 @@ const kv = {
+     if (!darfEinsatzFreigabe(drole, schreibRechte))
+       throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
+     if (!clean(grund)) throw new Error("Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = (S.urlaubFreigaben || {})[antragId];
+     if (!alt) throw new Error("Freigabe nicht gefunden");
+     if (alt.status === "offen") throw new Error("Noch nicht entschieden — nichts zurückzunehmen");
+@@ -2450,7 +2450,7 @@ const kv = {
+    *  télécharge, remplit et re-téléverse avec sa demande. Tracé. */
+   async urlaubVorlageSetzen({ fileId, fname, akteur }) {
+     if (!fileId) throw new Error("Datei fehlt");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.urlaubVorlage || null;
+     // 17.09.2026 (Gate Sweep ⑦) — le même fichier redéposé n'est pas un
+     // nouveau modèle : on rend celui qui est en place.
+@@ -2485,7 +2485,7 @@ const kv = {
+   async urlaubVorlageEntfernen({ grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.urlaubVorlage || null;
+     // 17.10.2026 (BUGS-947 · train 4, D1) — le retrait d'un singleton se
+     // garde par CE QUE le premier clic a change : le champ lui-meme. La
+@@ -2509,7 +2509,7 @@ const kv = {
+    *  anti-double dans le magasin. */
+   async uebertragVerfallBuchen({ jahr, betroffene = [], akteur } = {}) {
+     const j = +jahr || new Date().getFullYear();
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const marken = S.uebertragVerfallGebucht || {};
+     if (marken[j]) return { schonGebucht: true, jahr: j };
+     await sSet(VERWALTUNG_KEY, { ...S, uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } });
+@@ -2537,7 +2537,7 @@ const kv = {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+     const j = +jahr || new Date().getFullYear();
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const marken = S.uebertragVerfallGebucht || {};
+     if (!marken[j]) throw new Error("Für dieses Jahr ist kein Verfall gebucht");
+     await monatsWache(`${j + 1}-03-30`);
+@@ -2727,7 +2727,7 @@ const kv = {
+     // des jours et remettre un homme dans ses Schichten : le journal dit
+     // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
+     if (!clean(grund)) throw new Error("Grund ist Pflicht");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
+     const gebucht = { ...(konto.gebuchteAntraege || {}) };
+     const eintrag = antragId && gebucht[antragId];
+@@ -2872,7 +2872,7 @@ const kv = {
+   },
+ 
+   async kostenSpeichern(k) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const fehler = kostenFehler(k);
+     if (fehler) throw new Error(fehler);
+     // 17.09.2026 (Gate Sweep ④) — un coût s'inscrit dans un mois ; clos, il
+@@ -2936,7 +2936,7 @@ const kv = {
+   //  ses `kostenPositionen` : deux corbeilles, deux clés, aucun recouvrement.)
+   // ------------------------------------------------------------
+   async kostenLoeschen(id, { grund = "", akteur = null } = {}) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const altK = S.kostenPositionen.find((x) => x.id === id) || null;
+     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — une position de coût est de
+     // l'argent : elle ne part pas sans motif, ni deux fois, ni d'un mois clos
+@@ -2987,7 +2987,7 @@ const kv = {
+   async kostenWiederherstellen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.kostenPapierkorb) ? S.kostenPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("Kostenposition nicht im Papierkorb");
+@@ -3026,7 +3026,7 @@ const kv = {
+   // ---------- Funktionen d'un MA (pilotent le blocage planbar) ----------
+   async funktionenSetzen(maId, funktionen, akteur) {
+     if (!maId) throw new Error("Mitarbeiter wählen");
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
+     // n°473 (constat VT2609 n°56) — LA ZUORDNUNG PART AU MIROIR, ELLE SE
+     // NORMALISE DONC ICI. `normCodes` ramène « HIBA » sur « 375 HIB », la
+@@ -3067,7 +3067,7 @@ const kv = {
+ 
+   // ---------- PSA & Kleidung : stock EPI ----------
+   async psaArtikelSpeichern(a) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const fehler = psaArtikelFehler(a);
+     if (fehler) throw new Error(fehler);
+     const felder = {
+@@ -3123,7 +3123,7 @@ const kv = {
+    *  quantité en magasin disparaissait des comptes sans qu'une seule ligne
+    *  d'inventaire ne le dise. La pièce déménage, motif à l'appui. */
+   async psaArtikelLoeschen(id, { grund = "", akteur = null } = {}) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const alt = S.psaArtikel.find((x) => x.id === id) || null;
+     // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un article déjà
+     // retiré ne se retire pas une seconde fois.
+@@ -3149,7 +3149,7 @@ const kv = {
+   async psaArtikelWiederherstellen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.psaArtikelPapierkorb) ? S.psaArtikelPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("PSA-Artikel nicht im Papierkorb");
+@@ -3178,7 +3178,7 @@ const kv = {
+ 
+   // ---------- PSA & Kleidung : Bestellungen (commandes) ----------
+   async psaBestellungSpeichern(b) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const fehler = psaBestellungFehler(b);
+     if (fehler) throw new Error(fehler);
+     await monatsWache(b && b.datum);
+@@ -3219,7 +3219,7 @@ const kv = {
+    *  défini) ET crée une kosten_position « psa_kleidung » (→ Statistiker).
+    *  Idempotent : sans effet si déjà livrée. */
+   async psaBestellungLiefern(id) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const b = S.psaBestellungen.find((x) => x.id === id);
+     if (!b) throw new Error("Bestellung nicht gefunden");
+     if (b.status === "geliefert") return b;
+@@ -3263,7 +3263,7 @@ const kv = {
+   async psaLieferungStornieren({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const b = S.psaBestellungen.find((x) => x.id === id);
+     if (!b) throw new Error("Bestellung nicht gefunden");
+     if (b.status !== "geliefert") throw new Error("Nicht geliefert — nichts zurückzunehmen");
+@@ -3297,7 +3297,7 @@ const kv = {
+   },
+ 
+   async psaBestellungLoeschen(id, { grund = "", akteur = null } = {}) {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const b = S.psaBestellungen.find((x) => x.id === id);
+     // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — la commande porte un montant et une
+     // livraison : motif dû, pas deux fois, et pas dans un mois clos.
+@@ -3361,7 +3361,7 @@ const kv = {
+   async psaBestellungWiederherstellen({ id, grund, akteur, drole } = {}) {
+     rueckwegRolleWache(drole);
+     const g = rueckwegGrundWache(grund);
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+     const korb = Array.isArray(S.psaBestellungenPapierkorb) ? S.psaBestellungenPapierkorb : [];
+     const alt = korb.find((x) => x && x.id === id) || null;
+     if (!alt) throw new Error("Bestellung nicht im Papierkorb");
+diff --git a/src/modules/verwaltung/sichereLesung.js b/src/modules/verwaltung/sichereLesung.js
+new file mode 100644
+index 000000000..e7185cb0a
+--- /dev/null
++++ b/src/modules/verwaltung/sichereLesung.js
+@@ -0,0 +1,73 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — LES MIGRATIONS DU MONTAGE N'ÉCRIVENT QU'APRÈS UNE LECTURE SÛRE.
++//  Fichier NEUF : verwaltung/repository.js est cité par numéro de ligne et
++//  sa longueur est épinglée (sim5-schulung ⑪ ⑫) ; rien n'y est ajouté.
++//  `standardTypenSicherstellen`, `dokumentTypenDublettenZusammenfuehren` et
++//  `personalakteTrennen` tournent au montage de VerwaltungBereich, sans geste.
++//  `sGet` ne jette jamais : une lecture tombée rendait le repli (`null`, puis
++//  `norm(null)` = un registre VIDE, ou la copie ancienne de l'onglet), et ces
++//  migrations réécrivaient state:verwaltung en entier, ou la Personalakte
++//  avec les seules pièces du déménagement (les dossiers des autres et le
++//  journal des accès médicaux perdus). Elles n'écrivent plus qu'après une
++//  lecture que le serveur a confirmée, présente ou absente (`frischGelesen`),
++//  jamais après une lecture tombée (`leseFehlerFuer`). Même motif que H1.3
++//  PORTÉE : le mode équipe (la prod). Hors équipe et en démo, la mémoire
++//  locale fait foi : `frischGelesen` rend vrai, et un `localStorage.getItem`
++//  qui jette (fenêtre privée) rend le repli sans aucun signal — il n'y a
++//  alors pas de serveur à écraser, mais la garde ne le voit pas.
++//  du hotfix des cascades. Et Dubletten n'écrit plus rien sans fusion.
++// ============================================================
++import { sGet, frischGelesen } from "../../lib/storage.js";
++import { leseFehlerFuer } from "../../lib/leseFehler.js";
++
++const PERSONALAKTE_SCHLUESSEL = "state:personalakte";   // = PERSONALAKTE_KEY (./repository.js), sans cycle d'import
++
++/** Vrai quand la dernière lecture de `key` a abouti au serveur (présente ou absente). */
++export function h3SicherGelesen(key) { return frischGelesen(key) && !leseFehlerFuer(key); }
++
++/** La Personalakte pour le déménagement : `null` si sa lecture n'est pas sûre
++ *  (rien ne doit alors être écrit), une Akte VIDE seulement si le serveur dit
++ *  qu'elle n'existe pas. */
++export async function h3AkteZumTrennen() {
++  let roh;
++  try { roh = await sGet(PERSONALAKTE_SCHLUESSEL, null); } catch { return null; }
++  if (!h3SicherGelesen(PERSONALAKTE_SCHLUESSEL)) return null;
++  if (!roh || typeof roh !== "object") return { dokumente: {}, medizinischZugriffe: [] };
++  return { dokumente: roh.dokumente && typeof roh.dokumente === "object" ? roh.dokumente : {},
++    medizinischZugriffe: Array.isArray(roh.medizinischZugriffe) ? roh.medizinischZugriffe : [] };
++}
++
++/** Tour 2 de la relecture H3 — LES GESTES AUSSI. `dokumentSpeichern`,
++ *  `dokumentEndgueltigLoeschen`, `pruefungSetzen` et `medizinischOeffnen`
++ *  prenaient `(await akteLesen()) || LEERE_AKTE()` : une Personalakte lue en
++ *  échec devenait une Akte VIDE, et leur `sSet(PERSONALAKTE_KEY, { ...A, … })`
++ *  effaçait les dossiers de tous les autres et le journal des accès médicaux
++ *  (l'audit les nomme : l.826, 982, 1287, 1768). La personne avait demandé
++ *  une pièce, ou seulement OUVERT un document médical. Le geste est donc
++ *  REFUSÉ, avec un message allemand qui dit pourquoi ; rien n'est écrit. Une
++ *  Akte que le serveur dit absente reste une Akte vide, comme avant. */
++export const PERSONALAKTE_UNLESBAR = "Die Personalakte konnte nicht sicher gelesen werden — es wurde nichts geändert. Bitte erneut versuchen.";
++export async function h3AkteFuerGeste() {
++  const A = await h3AkteZumTrennen();
++  if (!A) { const e = new Error(PERSONALAKTE_UNLESBAR); e.verweigert = true; e.personalakteUnlesbar = true; throw e; }
++  return A;
++}
++
++/** Tour 3 de la relecture H3 — LE REGISTRE AUSSI. Chaque geste de ce module
++ *  lit `state:verwaltung` ENTIER, le modifie, et le réécrit ENTIER (sans
++ *  version attendue, et le serveur ne refuse pas un registre qui rétrécit).
++ *  Une lecture tombée rendait `norm(null)` — un registre vide — ou la copie
++ *  ancienne de l'onglet : un seul enregistrement de pièce effaçait alors
++ *  catalogue, pièces, comptes de congés, fonctions, EPI et corbeilles (le
++ *  défaut 1 de l'audit, par le chemin d'un geste). Même décision (a) que pour
++ *  la Personalakte : le geste est REFUSÉ, avec un message allemand, rien
++ *  n'est écrit ; l'écran garde la saisie. Hors mode équipe, rien ne change. */
++const VERWALTUNG_SCHLUESSEL = "state:verwaltung";   // = VERWALTUNG_KEY (./repository.js), sans cycle d'import
++export const VERWALTUNG_UNLESBAR = "Die Verwaltungsdaten konnten nicht sicher gelesen werden — es wurde nichts geändert. Bitte erneut versuchen.";
++/** Appelée juste APRÈS `sGet(VERWALTUNG_KEY, …)` du geste (la lecture reste
++ *  visible là où elle est : le Gate Sweep y lit la garde du second clic). */
++export function h3RegisterGeprueft() {
++  if (!h3SicherGelesen(VERWALTUNG_SCHLUESSEL)) { const e = new Error(VERWALTUNG_UNLESBAR); e.verweigert = true; e.verwaltungUnlesbar = true; throw e; }
++}
++
+-- 
+2.43.0
+
