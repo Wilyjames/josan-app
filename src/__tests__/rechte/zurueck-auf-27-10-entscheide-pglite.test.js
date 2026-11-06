@@ -39,7 +39,19 @@ const W = welt();
 // K1-RECHTE-27b : die Erwartung gilt GENAU ; dieses Fixture hat 1 Zeile ohne Code (Menü QM am Schirm, vor behaltenAb), sonst die Zahlen von ERWARTET
 const ERW = erwartungLesen("journalSchirm=1");
 const MA = "00000000-0000-4000-8000-0000027c1b01";
-const ohneDispo = (v) => { if (!v || !v.spec) return v; const s = { ...v.spec }; delete s.dispo; return { ...v, spec: s }; };
+const ohneDispo = (v) => { if (!v || !v.spec) return ohneLD1(v); const s = { ...v.spec }; delete s.dispo; return ohneLD1({ ...v, spec: s }); };
+// LAUF4 lohn-droits L-D1 (07.11.2026, 20261107152500) : la projection de state:monatsabschluss retire, APRÈS le Stichtag,
+// les EUR par personne de LN-ABGLEICH (décision postérieure, comme QCM C3 b). On retire ici EXACTEMENT ces ajouts :
+// le reste doit être le Stichtag à l'identique (le Rückweg ne touche pas cette spec).
+const LD1_NOTIZ = "W4 27.10.2026 + LAUF4 lohn-droits L-D1 07.11.2026 : ";
+const LD1_PFADE = [["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "azkEinbehalten"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "ausgleich"],
+  ["*", "schnappschuss", "bereitsAusgezahlt", "jeMitarbeiter"], ["*", "schnappschuss", "bereitsAusgezahlt", "brutto"]];
+function ohneLD1(v) {
+  if (!v || typeof v.notiz !== "string" || !v.notiz.startsWith(LD1_NOTIZ) || !v.spec || !Array.isArray(v.spec.ohne)) return v;
+  const weg = new Set(LD1_PFADE.map((x) => JSON.stringify(x)));
+  return { ...v, notiz: "W4 27.10.2026 : statut du mois pour tous ; le brut par personne pour lohn.betraege_lesen, les totaux pour abschluss.summen_lesen. Ecrite par abschluss.write (qui lit la ligne).",
+    spec: { ...v.spec, ohne: v.spec.ohne.map((o) => ({ ...o, pfade: o.pfade.filter((x) => !weg.has(JSON.stringify(x))) })) } };
+}
 const alsMa = async (sql, p = []) => {
   await W.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MA, role: "authenticated" })]);
   try { return (await W.db.query(sql, p)).rows; } finally { await W.db.query("select set_config('request.jwt.claims', '', false)"); }
@@ -148,18 +160,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
     expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) {
-      if (k === "state:monatsabschluss") {   // LAUF4 lohn-droits L-D1 (07.11) : la projection retire PLUS de chemins qu'au Stichtag (EUR par personne de LN-ABGLEICH) — chaque chemin du 27.10 reste, sous le même droit
-        const jetzt = ohneDispo(sch["C1.b"][k]).spec.ohne;
-        for (const o of v.spec.ohne) {
-          const g = jetzt.find((x) => x.recht === o.recht);
-          expect(g, `${k} ${o.recht}`).toBeTruthy();
-          for (const pf of o.pfade) expect(g.pfade, `${k} ${o.recht}`).toContainEqual(pf);
-        }
-        continue;
-      }
-      expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
-    }
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
