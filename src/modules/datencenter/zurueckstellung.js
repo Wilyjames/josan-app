@@ -9,8 +9,17 @@
 //  rangée. Le stockage du navigateur peut manquer : alors rien n'est rangé.
 // ============================================================
 import { wiedervorlage } from "../../lib/dokument/aktionsplan.js";
+import { verlaufAkteur } from "../../lib/verlauf.js";
 
 export const ZURUECK_KEY = "josan.datencenter.zurueckgestellt";
+/** K3 t4 (relecture K3-t3) : la clé est SUIVIE DU PROFIL de la session —
+ *  deux profils sur le même appareil ne se masquent pas leurs Auffälligkeiten.
+ *  Le préfixe `josan.datencenter.` (sammler) couvre cette forme. */
+export function zurueckKey() {
+  const a = verlaufAkteur();
+  const p = a && a.drole ? String(a.drole).trim().replace(/[^\w-]/g, "_") : "";
+  return `${ZURUECK_KEY}.${p || "ohne-profil"}`;
+}
 
 /** L'empreinte du fait au moment du report : la même anomalie avec les mêmes
  *  pièces et les mêmes valeurs. Un fait nouveau la change. */
@@ -26,10 +35,10 @@ export function ausgeblendet(report, a, heute) {
 
 export function zurueckLesen() {
   try {
-    const o = JSON.parse(localStorage.getItem(ZURUECK_KEY) || "{}");
+    const o = JSON.parse(localStorage.getItem(zurueckKey()) || "{}");
     return o && typeof o === "object" && !Array.isArray(o) ? o : {};
   } catch { return {}; }
 }
 export function zurueckSchreiben(o) {
-  try { localStorage.setItem(ZURUECK_KEY, JSON.stringify(o)); return true; } catch { return false; }
+  try { localStorage.setItem(zurueckKey(), JSON.stringify(o)); return true; } catch { return false; }
 }
