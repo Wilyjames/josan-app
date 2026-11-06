@@ -16,3 +16,6 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 31, 3036, 5263, 19791, 3532-3576 → design (A)
 - 13 lignes d'import → lenteur (A) ; r355-ma-schlank-weiche.test.js:43 → lenteur-suite (A)
 - 4434, 915 → K3 (A)
+
+## 06.11 21:15Z — plage de migrations B étendue
+- B : 20261108100000-20261108999999 (en plus de 20261107100000-199999). B la redécoupe entre ses fenêtres et la note dans etat/B.md.
