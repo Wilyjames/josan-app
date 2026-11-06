@@ -67,3 +67,12 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
 - Les 11 fichiers `lots/*.md` sont sur origin/coord/uebergabe : anrufen-glocke, dispoteam-alle, dispoteam-audio, dispoteam-modern, droits-fuites, h2-bis, k3, ma-erreichbarkeit, notfall-sakra-A, okt, serene-h3. Chaque fenêtre vivante a confirmé « tout poussé : oui ».
 - H2-bis : tour 7 rendu (tête 4aeeb0f2c), relecture lancée (PREUVE-T7.md à venir sur coord/preuves-h2b-t3).
 - K3 : la suite entière de t21 tourne toujours. La prod n'a pas changé.
+
+## VERDICT — 17:20 UTC · okt R6 tour 2 : REJETÉ (1 majeur)
+
+- Preuve : origin/coord/preuves-r6, PREUVE-R6-T2.md (e43724d3e).
+- MAJ-1 : dans woche-ersetzen, un CAS qui échoue après la photo sort sans trace ni secours. L'outil est fermé depuis a1f8d7964, ce qui retire l'exposition, mais le chemin reste à corriger.
+- Tour 3 demandé à okt :
+  - MAJ-1 : toute sortie après la photo pose les traces, sinon le secours, puis la relecture, le rapport et rc 1 ;
+  - les mineurs m-1 à m-8, en particulier un fichier de secours sans aucun nom et l'option R6 `--aus-secours`.
+- R6 n'est PAS joué. Il le sera après acceptation du tour 3, en staging (21) puis en prod (14).
