@@ -46,5 +46,14 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 - `src/modules/schale`, `src/modules/navigation` : aucune lecture ni écriture de données (sGet/sSet/rpc/from absents). Interface seule, sans objet pour les droits.
 - `src/modules/stammdaten` / `verwaltung` → `stammdaten_fiche_schreiben` et `stammdaten_fichen_lesen` exigent `mitarbeiter.write` ; le PIN n'est rendu qu'avec `config.write` (il n'est utilisé que par la connexion locale héritée, pas en prod).
 
+## Relectures des correctifs (règle de C : vraie fusion avec droits-fuites ce17d6730 + rejeu de ses bancs)
+
+| Lot | Commit | Verdict | Preuve |
+|---|---|---|---|
+| admin-a1 (B.admin) | d6da2a335 | **ACCEPTÉ** | banc a1 d'origine + voisins : 46 verts. Remarque : la garde lit `drole`/`droles`, pas `rolle` (reprise dans 208d30380 par `hat_recht_fuer`). |
+| admin-a5 (B.admin) | 208d30380 | **À REPRENDRE** | Bancs A1/A5/A6 d'origine 10/10 verts, mais `20261107135000` redéfinit `app_state_eigene_ids`/`app_state_eigener_name` après droits-fuites B1 et rouvre la résolution par le nom en session MA. Preuve : `bancs/r-a5-kollision-droits-fuites-pglite.test.js` (vert avec droits-fuites seul, rouge avec droits-fuites + B). C a arbitré : repartir du texte de droits-fuites. |
+| notation-brett (B.notation, copie ; verdict : C.aud-doku) | dbe607a4f | mesure seulement | Sur prod + droits-fuites + ce lot, la lecture entière MA passe de 20 à 16 clés : `brett`, `brettack`, `anschlaege` et `anschlag_lesungen` sortent, donc **m-1 fermé**. La projection est greffée : pas de collision (`mesures/ma-lesbar-df-plus-notation-brett.json`). |
+| kv-droits (B.kvdroits) | d1ee9cf33 | **ACCEPTÉ** | Fusion git avec droits-fuites, 7 conflits résolus par union : droits-fuites 183/183 et lot avec voisins 210/210 ; la lecture entière MA passe de 20 à 18 clés (`unterkunft`, `hinweise`). Consignes pour le train : ① **20261106140300 (`coord/glocke-zwei-masken`) est indispensable** quand droits-fuites est posé sur le train 22. Sans elle, 28 rouges droits-fuites, parce que 20261106140200 (prod) redéfinit `glocke_meldungen` et `glocke_senden` après 120500 ; le témoin `ce17d6730 + a1f95e4a4` sans le lot donne les mêmes 28 rouges, et avec 140300, 183 verts. ② `w4-kv-eigen-adapter` : l'exemple « hors liste » de droits-fuites (`state:hinweise`) devient une part, il faut prendre une clé neutre au rebase (essai avec `state:lnklaerung` : 8/8). |
+
 ## État
 Domaine lu en entier sur a1f95e4a4. Reste : le rejeu de `bancs/` sur le sha du train 23 (C le donnera), la relecture des correctifs A5, A6 et A10 (RENDU de B par le bus), et, pour la piste « garde client plus stricte que la base » : 6 des 26 clés larges sont testées (A11) ; les 20 autres sont des préférences d'écran, des caches, du chat ou des index (`app:modulnav:*`, `geo:*`, `chat:konv:*`…), jugées sans enjeu de droit.
