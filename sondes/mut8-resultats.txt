@@ -1,0 +1,29 @@
+T1 | lot:       Tests  10 failed | 144 passed (154) | sondes:       Tests  21 passed (21)
+T2 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  1 failed | 20 passed (21)
+T3 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  21 passed (21)
+T4 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  1 failed | 20 passed (21)
+T5 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  21 passed (21)
+T6 | lot:       Tests  154 passed (154) | sondes:       Tests  21 passed (21)
+T7 | lot:       Tests  36 passed (36) | sondes:       Tests  no tests
+T8 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  21 passed (21)
+T9 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  1 failed | 20 passed (21)
+T10 | lot:       Tests  2 failed | 152 passed (154) | sondes:       Tests  21 passed (21)
+T11 | lot:       Tests  8 failed | 146 passed (154) | sondes:       Tests  21 passed (21)
+T12 | lot:       Tests  154 passed (154) | sondes:       Tests  21 passed (21)
+T13 | lot:       Tests  17 failed | 137 passed (154) | sondes:       Tests  3 failed | 18 passed (21)
+NONE | lot:       Tests  154 passed (154) | sondes: PROBE8 H6 {"c1":["John Doe->ma-7","Jon Doe->ma-9"],"ecrit":[],"zuSenden":["John Doe","Jon Doe"],"ng":[["09.11-15.11.26_0_0_0","geaendert"]]}
+      Tests  22 passed (22)
+T6 | lot:       Tests  154 passed (154) | sondes: PROBE8 H6 {"c1":["John Doe->ma-7","Jon Doe->ma-9"],"ecrit":["09.11-15.11.26_jon doe","ohne:09.11-15.11.26_jon doe"],"zuSenden":[],"ng":[]}
+ × |baenke| src/__tests__/ma-erreichbarkeit/zz-probe-t8.test.jsx > T8 adverses > H6 · m1/aktuell : la Schicht déjà reçue puis CHANGÉE ne laisse pas un wa.me voisin réécrire la clé partagée 8ms
+      Tests  1 failed | 21 passed (22)
+T7 | lot:       Tests  2 failed | 152 passed (154) | sondes: PROBE8 H6 {"c1":["John Doe->ma-7","Jon Doe->ma-9"],"ecrit":[],"zuSenden":["John Doe","Jon Doe"],"ng":[["09.11-15.11.26_0_0_0","geaendert"]]}
+      Tests  22 passed (22)
+NONE | lot:       Tests  62 passed (62) | sondes:       Tests  4 passed (4)
+Q1 | lot:       Tests  1 failed | 61 passed (62) | sondes:       Tests  1 failed | 3 passed (4)
+Q2 | lot:       Tests  62 passed (62) | sondes:       Tests  4 passed (4)
+Q3 | lot:       Tests  62 passed (62) | sondes:       Tests  4 passed (4)
+Q4 | lot:       Tests  62 passed (62) | sondes:       Tests  1 failed | 3 passed (4)
+Q5 | lot:       Tests  1 failed | 61 passed (62) | sondes:       Tests  4 passed (4)
+Q6 | lot:       Tests  1 failed | 61 passed (62) | sondes:       Tests  4 passed (4)
+NONE       Tests  3 passed (3)
+Q3       Tests  1 failed | 2 passed (3)
