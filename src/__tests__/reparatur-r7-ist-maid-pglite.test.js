@@ -20,7 +20,7 @@ import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
-import { main } from "../../scripts/reparatur/r7-ist-maid.mjs";
+import { main, r7RueckPlan } from "../../scripts/reparatur/r7-ist-maid.mjs";
 import { emptyBlock, packWeek } from "../lib/woche.js";
 
 //  ⑥ Les empreintes des fichiers de la règle, telles que coord/ist-maid (dernière synchronisation : relecture ist-maid, tour 2) les porte.
@@ -305,11 +305,10 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     const r = await inTx(async () => {
       const eins = await jouer(["--welt=staging", "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true });
       const ts = /--pruefen=(\S+)/.exec(eins.text)[1];
-      //  l'app, après R7 : 0_0_0 (posée) change d'heure, garde son maId ; 0_0_1 (posée) change de maId ;
-      //  0_0_2 (non posée) change d'heure ; une case neuve arrive.
+      //  l'app, après R7 : 0_0_0 (posée) reste telle quelle ; 0_0_1 (posée) est RÉÉCRITE par l'app (heure neuve,
+      //  MÊME maId : B-1, le lien est désormais celui de l'app) ; 0_0_2 (non posée) change d'heure ; une case neuve arrive.
       const v = JSON.parse((await ist()).value);
-      v[`${TAG}_0_0_0`].bis = "16:00";
-      v[`${TAG}_0_0_1`].maId = "ma-r7-neu";
+      v[`${TAG}_0_0_1`].bis = "16:00";
       v[`${TAG}_0_0_2`].bis = "16:30";
       v[`${TAG}_0_1_0`] = { von: "08:00", bis: "12:00", ts: "2026-11-03T12:00:00.000Z", maId: ID_A };
       await roh("update public.app_state set value = $1, version = version + 1 where key = 'state:ist'", [JSON.stringify(v)]);
@@ -336,8 +335,8 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     expect(r.zu.text).toMatch(/verrouillé dans le code/);
     expect(r.journal, "le verrou tombe AVANT toute requête").toEqual([]);
     expect(r.plan.code, r.plan.text).toBe(0);
-    expect(r.plan.text).toMatch(/- à retirer \(maId posé encore là\) : 1/);
-    expect(r.plan.text).toMatch(/= maId changé depuis \(laissée\) : 1/);
+    expect(r.plan.text).toMatch(/- à retirer \(telle que R7 l'a laissée\) : 1/);
+    expect(r.plan.text).toMatch(/= réécrite ou maId changé depuis \(laissée\) : 1/);
     expect(r.plan.text).toMatch(/Rien n'a été écrit \(essai à blanc\)\. Ajouter --erwartet=1/);
     for (const n of ["Anna", "Carl", "Rsieben"]) expect(r.plan.text).not.toContain(n);
     expect(r.ohne.code).toBe(2);
@@ -349,7 +348,8 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     const a = JSON.parse(r.vor.value), b = JSON.parse(r.nach.value);
     const { maId: _x, ...ohneMaId } = a[`${TAG}_0_0_0`]; void _x;
     expect(b[`${TAG}_0_0_0`]).toEqual(ohneMaId);
-    expect(b[`${TAG}_0_0_0`].bis).toBe("16:00");
+    expect(ohneMaId).toEqual(IST[`${TAG}_0_0_0`]);
+    expect(b[`${TAG}_0_0_1`]).toMatchObject({ bis: "16:00", maId: ID_C });
     for (const k of [`${TAG}_0_0_1`, `${TAG}_0_0_2`, `${TAG}_0_0_3`, `${TAG}_0_1_0`]) expect(b[k], k).toEqual(a[k]);
     expect(Object.keys(b).sort()).toEqual(Object.keys(a).sort());
     expect(Number(r.nach.version)).toBe(Number(r.vor.version) + 1);
@@ -357,7 +357,7 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     expect(r.zeile.akteur).toBe(MASTER);
     expect(r.rphotos).toBe(1);
     expect(r.zurueck.text).toMatch(/essai à blanc du retour \(CAS \+ déclencheurs, annulé\) : accepté/);
-    expect(r.zweiPlan.text).toMatch(/- à retirer \(maId posé encore là\) : 0/);
+    expect(r.zweiPlan.text).toMatch(/- à retirer \(telle que R7 l'a laissée\) : 0/);
     expect(r.zwei.code, r.zwei.text).toBe(0);
     expect(r.zwei.text).toMatch(/Rien à retirer\./);
     expect(r.danach).toEqual(r.nach);
@@ -417,6 +417,40 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     expect(relu.text).toMatch(/ÉCHEC : le CAS a répondu « écrit », mais 2 case\(s\) relue\(s\) avec le maId encore là/);
     expect(relu.ev.length).toBe(1);
     expect(JSON.stringify(relu.ev[0].payload)).toMatch(/avec le maId encore là/);
+  });
+
+  //  Contre-relecture T2 (B-2) : --testkonto-erlaubt jamais en prod — refus avant toute requête.
+  it("⑮ --testkonto-erlaubt en prod : REFUS rc 2, aucune requête (aller, retour, plan)", async () => {
+    for (const argv of [["--welt=prod", "--erwartet=2", "--anwenden", AK, "--testkonto-erlaubt"],
+      ["--welt=prod", "--zuruecknehmen=20261106-000000", "--erwartet=1", "--anwenden", AK, "--testkonto-erlaubt"],
+      ["--welt=prod", "--testkonto-erlaubt"]]) {
+      const journal = [];
+      const x = await jouer(argv, { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); }, freigabe: true });
+      expect(x.code, argv.join(" ")).toBe(2);
+      expect(x.text).toMatch(/REFUS : --testkonto-erlaubt est interdit en prod \(staging seulement\)\. Rien n'est lu ni écrit\./);
+      expect(journal).toEqual([]);
+    }
+  });
+
+  //  Contre-relecture T2 (B-1, sonde-rueck) : ne retirer que la case restée TELLE QUE R7 l'a laissée.
+  it("⑭ r7RueckPlan : retirée seulement si la case, maId ôté, égale la photo ; réécrite (même maId), maId changé, retirée, photo absente : laissées", () => {
+    const vorher = { K0: { von: "07:00", bis: "15:00", ts: "t0" }, K1: { von: "07:00", bis: "15:00", ts: "t0" },
+      K2: { von: "07:00", bis: "15:00", ts: "t0" }, K3: { von: "07:00", bis: "15:00", ts: "t0" }, K4: { ts: "t0", bis: "15:00", von: "07:00" } };
+    const faelle = ["K0", "K1", "K2", "K3", "K4", "K5"].map((key) => ({ key, maId: "id-a" }));
+    const ist = {
+      K0: { von: "07:00", bis: "15:00", ts: "t0", maId: "id-a" },                     // telle que posée → retirée
+      K1: { von: "07:00", bis: "16:45", ts: "2026-11-20T10:00:00Z", maId: "id-a" },   // sonde-rueck : réécrite, MÊME maId → laissée
+      K2: { von: "07:00", bis: "15:00", ts: "t0", maId: "id-b" },                     // maId changé → laissée
+      K4: { maId: "id-a", von: "07:00", bis: "15:00", ts: "t0" },                     // ordre des clés différent, même contenu → retirée
+      K5: { von: "07:00", bis: "15:00", ts: "t0", maId: "id-a" },                     // absente de la photo → laissée
+    };
+    const p = r7RueckPlan(ist, faelle, vorher);
+    expect(p.zurueck.map((z) => z.key)).toEqual(["K0", "K4"]);
+    expect(p.anders).toEqual(["K1", "K2", "K5"]);
+    expect(p.weg).toEqual(["K3"]);
+    //  la sonde du relecteur, telle quelle (sans photo) : rien n'est retiré.
+    expect(r7RueckPlan({ W_0_0_0: { von: "07:00", bis: "16:45", ts: "2026-11-20T10:00:00Z", maId: "id-a" } },
+      [{ key: "W_0_0_0", maId: "id-a" }]).zurueck).toEqual([]);
   });
 
   it("⑥ la règle pure est la copie IDENTIQUE de celle de coord/ist-maid (dernière synchronisation : relecture ist-maid, tour 2)", () => {

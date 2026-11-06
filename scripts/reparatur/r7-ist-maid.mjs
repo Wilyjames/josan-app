@@ -31,8 +31,10 @@
 //
 //  RETOUR (--zuruecknehmen=<ts>, 06.11, feu du coordinateur) : retire le champ
 //  maId des SEULES cases de la photo r7:<ts> (faelle) qui portent ENCORE le
-//  maId posé. Une case dont le maId a changé depuis, une case retirée, une
-//  case neuve, tout autre champ : intacts. La valeur entière de la photo n'est
+//  maId posé ET qui, maId ôté, sont égales à leur valeur d'avant R7 (photo.value).
+//  Une case réécrite depuis par l'app (même avec le même maId), un maId changé,
+//  une case retirée, une case neuve, tout autre champ : intacts. --testkonto-erlaubt
+//  est refusé en prod (aller comme retour). La valeur entière de la photo n'est
 //  JAMAIS réécrite (elle effacerait ce que l'app a posé depuis). Même chemin
 //  que l'aller : verrou, --erwartet, --akteur, essai à blanc écriture + trace,
 //  photo de la valeur d'avant le retour, CAS, relecture, trace.
@@ -90,6 +92,8 @@ async function r7(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (hatFlag("anwenden")) { const fehlt = sicherungsOrdnerFehlt(); if (fehlt) refus(fehlt); }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
+  //  Contre-relecture T2 (B-2) : un compte de test ne porte jamais une écriture en prod.
+  if (weltKurz === "prod" && hatFlag("testkonto-erlaubt")) refus("REFUS : --testkonto-erlaubt est interdit en prod (staging seulement). Rien n'est lu ni écrit.");
   const porte = porteOeffnen({ weltKurz, lesenAus: null, sqlTuer });
   if (pruefen) return r7Pruefen(porte, pruefen);
   if (zurueck) return r7Zuruecknehmen(porte, zurueck, { weltKurz, akteurId, hatFlag, argOf, freigabe });
@@ -177,13 +181,27 @@ async function r7Pruefen(porte, ts) {
   if (ecarts.length) refus("", 1);
 }
 
-/** Pur : les cases de la photo qui portent ENCORE le maId posé (à retirer), et les autres, dites. */
-export function r7RueckPlan(ist, faelle) {
+//  Égalité de contenu, l'ordre des clés n'y entre pas.
+const stabil = (x) => (x && typeof x === "object"
+  ? (Array.isArray(x) ? `[${x.map(stabil).join(",")}]` : `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${stabil(x[k])}`).join(",")}}`)
+  : JSON.stringify(x));
+/** Pur : les cases de la photo restées TELLES QUE R7 les a laissées — maId posé encore là ET, maId ôté,
+ *  égales à leur valeur d'avant R7 (`vorher` = photo.value). Une case réécrite depuis par l'app (même
+ *  avec le même maId : le lien est alors celui de l'app), un maId changé, une case absente de la photo :
+ *  laissées et dites (anders) ; une case retirée : dite (weg). */
+export function r7RueckPlan(ist, faelle, vorher) {
   const zurueck = [], anders = [], weg = [];
+  const V = vorher && typeof vorher === "object" && !Array.isArray(vorher) ? vorher : {};
   for (const f of Array.isArray(faelle) ? faelle : []) {
     const v = f && ist ? ist[f.key] : null;
     if (!v || typeof v !== "object") { weg.push(f && f.key); continue; }
-    if (f.maId && v.maId === f.maId) zurueck.push({ key: f.key, maId: f.maId });
+    const alt = V[f.key];
+    let unberuehrt = false;
+    if (f.maId && v.maId === f.maId && alt && typeof alt === "object") {
+      const ohne = { ...v }; delete ohne.maId;
+      unberuehrt = stabil(ohne) === stabil(alt);
+    }
+    if (unberuehrt) zurueck.push({ key: f.key, maId: f.maId });
     else anders.push(f.key);
   }
   return { zurueck, anders, weg };
@@ -209,10 +227,12 @@ async function r7Zuruecknehmen(porte, ts, { weltKurz, akteurId, hatFlag, argOf, 
   const ist = jsonOderNull(i[0].value);
   if (!ist || typeof ist !== "object" || Array.isArray(ist)) refus(`REFUS : ${KEY} n'est pas un objet. Rien n'est écrit.`);
   const version = Number(i[0].version);
-  const plan = r7RueckPlan(ist, p.faelle);
+  const vorher = jsonOderNull(p.value);
+  if (!vorher || typeof vorher !== "object" || Array.isArray(vorher)) refus(`REFUS : ${quelle} ne porte pas la valeur d'avant R7. Rien n'est écrit.`);
+  const plan = r7RueckPlan(ist, p.faelle, vorher);
   console.log(`\nR7 · RETOUR de ${quelle} · monde « ${weltKurz} » · ${KEY} version ${version} · ${p.faelle.length} case(s) posée(s) alors`);
-  console.log(`  - à retirer (maId posé encore là) : ${plan.zurueck.length}`);
-  if (plan.anders.length) console.log(`  = maId changé depuis (laissée) : ${plan.anders.length}`);
+  console.log(`  - à retirer (telle que R7 l'a laissée) : ${plan.zurueck.length}`);
+  if (plan.anders.length) console.log(`  = réécrite ou maId changé depuis (laissée) : ${plan.anders.length}`);
   if (plan.weg.length) console.log(`  = case retirée depuis (laissée) : ${plan.weg.length}`);
   for (const z of plan.zurueck) console.log(`  - ${z.key} : maId ${kurzId(z.maId)}… retiré`);
   const erwartet = argOf("erwartet");
