@@ -9,6 +9,7 @@
 | # | Gravité | Fichier:ligne | Constat | Banc |
 |---|---|---|---|---|
 | ZF-01 | **Majeur (paie)** | `src/lib/lohn.js:826` (`istEinsatz`), `:664-700` (`zuschlaegeFuer`), `:1053` (`netMinutes`) | Une Ist-Zeit qui commence de l'autre côté de minuit par rapport au plan est datée du jour du PLAN : les minutes vécues glissent d'un jour, le Sonntags-/Feiertagszuschlag tombe (ou se pose sur le mauvais jour). | `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` (2 rouges, 1 témoin vert) |
+| ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 
@@ -31,8 +32,30 @@ majorations datées (SZ, FZ, et le changement d'heure) qui glissent.
 **Banc rouge.** `zf01-…` : témoin plan vert ; « Ist 00:15–07:00 garde son SZ » rouge (0 au lieu
 de >6) ; « Ist 23:30(sa)–08:00 » rouge (0,5 au lieu de >7).
 
+## ZF-02 — l'Ist hors ligne du MA part à la corbeille (Majeur)
+
+**Scénario.** Chantier sans réseau. Anna (MA) saisit son Ist 06:00–14:30 dans l'app : l'écriture
+entre en file (`ausstand:schreiben`, version attendue v2). Pendant la coupure, l'Einsatzleitung
+saisit au bureau l'Ist de Bert (autre case de `state:ist`, v3). Anna retrouve le réseau ; au
+démarrage, `ausstandBeimStart` → `gesendet: 0`, la saisie est au Papierkorb avec
+`verworfenGrund: « Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt »`,
+et l'OfflineLeiste lui dit « keine Berechtigung. Nicht gespeichert ». Le serveur ne porte que
+la case de Bert. Anna a pourtant le droit d'écrire sa case (témoin ⓪ en ligne : vert ; même
+rejeu SANS écriture concurrente : envoyé, vert). La paie retombe sur le plan.
+
+**Cause (lecture).** `serverStandHolen` rejoue d'abord le blob ENTIER en conditionnel sur la
+version lue. Ce blob (vu à v2) ne contient pas la case de Bert : le déclencheur MA
+(`app_state_ma_eigene_garde`) le lit comme « le MA supprime la case d'un autre » et lève 42501
+avant que la collision de version ne soit constatée. `ausstandSelbstErledigenRoh` prend ce 42501
+pour un refus de droit définitif (`verweigertBeiseitelegen`) : `zusammenfuehrenUndSenden`
+n'atteint jamais `dreiWegeZusammenfuehren`. Toute clé « karte » écrite par plusieurs mains
+(state:ist, et sans doute les autres clés MA à cases) a la même pente.
+
+**Banc.** `zf02-…` : ⓪ témoin en ligne vert ; ① rouge (Papierkorb non vide, case d'Anna
+absente) ; ② vert : une case geprüft pendant la coupure n'est pas écrasée (le refus protège bien
+la Prüfung — mais pour une mauvaise raison).
+
 ## Reste à lire (état au premier push)
-- file hors ligne des saisies MA (doublon/perte au rejeu de `state:ist`) ;
 - absences qui chevauchent une Schicht (paie double Krank+heures connue, à re-mesurer) ;
 - correction après validation / mois clos (`abschlussWache`) ;
 - pause réelle (`ist.pause`) jamais saisie ni lue par la paie (clause 24) ;
