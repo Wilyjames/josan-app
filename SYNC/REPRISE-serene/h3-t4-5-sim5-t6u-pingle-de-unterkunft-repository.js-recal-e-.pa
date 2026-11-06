@@ -1,0 +1,42 @@
+From 0ea37c4cf94267d1f22c3357fc520ee4a1928859 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 15:55:08 +0100
+Subject: [PATCH 5/5] =?UTF-8?q?sim5-t6u=20=E2=91=A8=20:=20=C3=A9pingle=20d?=
+ =?UTF-8?q?e=20unterkunft/repository.js=20recal=C3=A9e=20sur=202422=20(rou?=
+ =?UTF-8?q?ge=20sur=20la=20base)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Le seul rouge des voisins de H3, identique sur d61b5c158 : 7aed5e9b6 (05.11, W6)
+a posé à unterkunft/repository.js l.1277-1278 la garde du rejeu de « Zuordnung
+beenden », +2 lignes au même endroit, et l'épingle de longueur de ce banc n'a
+pas suivi (2420). Mesure 2422. Le compte reste exact, aucune borne n'est
+relâchée ; les autres bancs ne citent les lignes d'unterkunft que dans des
+libellés, aucun ne lit leur contenu. sim5-t6u : 9/9.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ .../sim5-t6u-cascade-16-le-refus-se-propage.test.js          | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js b/src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js
+index ae8d4645a..05d9214d2 100644
+--- a/src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js
++++ b/src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js
+@@ -238,7 +238,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
+     // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
+     // R33 (27.10.2026, Koordinator-Entscheid c) : +27 lignes, la porte « stornieren » des contrats avant leur début
+     // et ses deux gardes (beenden, planErzeugen refusent un contrat storniert) ; mesure 2420.
+-    expect(lignes("../../unterkunft/repository.js").length).toBe(2420);
++    // 06.11.2026 (H3, recalage) : +2 lignes, toutes au même endroit — 7aed5e9b6 (05.11, W6) pose à l.1277-1278 la garde du
++    // rejeu de « Zuordnung beenden » (une Zuordnung déjà close à cette date est rendue telle quelle) ; l'épingle
++    // n'avait pas suivi et rougissait sur la base d61b5c158. Mesure 2422. Le compte reste exact, rien n'est relâché.
++    expect(lignes("../../unterkunft/repository.js").length).toBe(2422);
+     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
+       .toBe(true);
+     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+-- 
+2.43.0
+
