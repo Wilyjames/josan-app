@@ -1,4 +1,4 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 20:49Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 20:53Z
 - Session coordinateur B : session_013TyqLHg7pupmaGcFQaNCwD. Bus relevé toutes les 10 min (chaîne « Bus B 10 min ») + veille horaire en filet.
 ## Fenêtres (toutes depuis a1f95e4a4, rebase prévu sur la prod du train 23)
 | Lot | Session | Branche | Migrations | État |
@@ -7,7 +7,7 @@
 | rouges-toleres (HAUTE) | session_013TyqLG9ts4Yybkt8RMasnN | coord/rouges-toleres | 130000-139999 | brief envoyé 20:46Z |
 | notif-bout-en-bout (HAUTE) | session_013TyqLEcibT1La4K6dmJpAb | coord/notif-bout-en-bout | 120000-129999 | brief envoyé 20:46Z ; inventaire d'abord |
 | srv-app-state-declencheurs | session_013TyqLHxDhRdkgKtfviJAhF | coord/srv-app-state-declencheurs | 100000-109999 | brief envoyé 20:46Z ; inventaire d'abord |
-| dokumente-tetes | session_013TyqLGJ9Te2LM3bvqR5DaP | coord/dokumente-tetes | 110000-119999 | brief envoyé 20:46Z ; plan d'abord |
+| dokumente-tetes | session_013TyqLGJ9Te2LM3bvqR5DaP | coord/dokumente-tetes | 110000-119999 | plan 3f6f19423 reçu (aucune migration ; 9 vues + PhaseC relisent 1,45 Mo par écriture) ; porte serveur en kv acceptée sous conditions a/b/c ; code en cours |
 | dispoteam-modern R3 (HAUTE) | session_013TyqLJXnYzqUWADdz2UZMz | branche du lot (d4ed6f18b) | lot + 140000-149999 | brief envoyé 20:48Z ; MJ-C/D/E, puis MJ-F après le train 23 |
 | paie-reelle (HAUTE) | session_013TyqLHGbDdoe4MAxvei7pk | coord/paie-reelle | 150000-159999 | brief envoyé 20:48Z ; attend les fichiers de Wilfrid, déposés dans CETTE session |
 ## En attente de déclencheur
