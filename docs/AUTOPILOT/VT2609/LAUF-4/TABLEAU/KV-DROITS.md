@@ -42,3 +42,5 @@ Bancs voisins ajustés (ils figeaient l'ancienne lecture) : s1 ×2, w4 rls-schre
   - Rouges hérités, pas du lot (rouges aussi sur la branche parente seule) : droits-fuites b2 (2), b3 (13), b4 (13) sur b4fca09ab ; rechte/rollen-inventar-wache (r8Testkonten.js) sur b4fca09ab et 946ebad28.
 - 07.11.2026 — base prod **ccb09a89f** (remplace dcccbfb32) fusionnée sans conflit ; 20261106150600 (hotfix Schicht) ne touche aucun objet greffé. Bancs identiques (rouges hérités df b2/b3/b4 seuls) ; hotfix-0611-rpc-woche 26/26.
   - Condition du propriétaire : prod seulement après validation profil par profil ; staging autorisé.
+- 07.11.2026 — fusion de **0d8efe9cf** (tête définitive de droits-fuites-t23, remplace b4fca09ab), sans conflit. w4-reihenfolge : NACH_32 + `20261107192` (ln) + `20261108100` (KV-DROITS) — leurs greffes de app_state_ma_projektion suivent 130400 et 120520, comme en Production.
+  - Avec 140300 (d772bf88e, en surcouche de banc, non commité) : droits-fuites 183/183, anrufen 134/134 (glocke-zwei-masken 7/7), w4-reihenfolge 3/3, kv-droits 31/31. Les rouges b2/b3/b4 de b4fca09ab venaient de l'absence de 140300.
