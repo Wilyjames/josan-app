@@ -271,7 +271,12 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // Le magasin refuse LA CLÉ DU FILET, et rien d'autre : la restauration
     // elle-même aboutit. C'est le cas mesuré, et le plus traître.
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
+    // H3 (06.11.2026) : sans filet, le geste est REFUSE par defaut — rien
+    // n'est ecrit ; seul `ohneRueckweg: true` (seconde confirmation) passe.
+    const refus = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" }).then(() => null, (e) => e);
+    expect(refus && refus.code, "par defaut : refus avant tout plan").toBe("RUECKWEG_NICHT_GESICHERT");
+    await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);   // la lecture leve la garde de collision
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });
 
     expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
     expect(await vorWiederherstellungBackup(), "et le filet n'est pas là").toBe(null);
@@ -365,7 +370,10 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     // Sans elle, le `sSet` juste dessous serait refuse et le banc mentirait
     // sur l ordre dans lequel il tourne.
     await sGet("state:statistik", null);
-    await sSet("state:statistik", { eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
+    // H3 : idem pour le morceau du filet qu un `it` refuse exprès — un filet
+    // qui tombe arrete desormais la restauration, la garde ne doit pas fuir.
+    await sGet("backup:vor_wiederherstellung:t:state:statistik", null);
+    await sSet("state:statistik",{ eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
   });
 
   afterEach(() => {
@@ -439,7 +447,8 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     // quand meme et nommerait une cle qui n existe pas — une reference morte.
     REFUS = "backup:vor_wiederherstellung:t:state:statistik"; REFUS_RESTE = 99;
 
-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
+    // H3 (06.11.2026) : sans filet, refus par defaut ; `ohneRueckweg` pour passer.
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });
     expect(r.rueckwegVerloren, "la perte est nommee").toBeTruthy();
     expect(await vorWiederherstellungBackup(), "aucun index : le filet se lit ABSENT").toBe(null);
     expect(await vorWiederherstellungVoll(), "et le tout ne rend rien non plus").toBe(null);

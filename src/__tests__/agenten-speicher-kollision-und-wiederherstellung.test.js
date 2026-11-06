@@ -125,6 +125,16 @@ function welt() {
         const r = tisch.get(key);
         return r ? { value: r.value, version: r.version, da: true } : null;
       },
+      // H3 (06.11.2026) : la lecture par prefixe du vrai backend (supabase.js,
+      // clause 480). Sans elle, l instantane d avant la restauration ne peut
+      // pas lire le journal en tranches : il tombe, et un filet qui tombe
+      // arrete desormais la restauration avant toute ecriture. Meme forme que
+      // le banc S94.
+      async getPraefix(p) {
+        const zeilen = [...tisch].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1))
+          .map(([key, r]) => ({ key, value: r.value }));
+        return { zeilen, abgeschnitten: false };
+      },
       async set(key, value, erwartung) {
         gesehen.push({ key, erwartung });
         pruefen(key);

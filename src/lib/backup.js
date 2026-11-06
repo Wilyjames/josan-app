@@ -1298,7 +1298,19 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
   // (`RUECKWEG_VERLOREN_KEY`) et pour les marques de divergence ; appele sans
   // lui, ces trois traces portaient `null` ou le repli « Wiederherstellung »,
   // alors que l appelant connait la personne.
-  const r = await backupWiederherstellen(backup, { wer, rolle });
+  let r;
+  try { r = await backupWiederherstellen(backup, { wer, rolle }); }
+  catch (e) {
+    // H3 — le re-photographiage a pu tomber APRÈS avoir retiré l'index du
+    // filet (`vorWiederherstellungAblegen` l'efface en premier) : le filet
+    // qu'on allait rendre ne vivrait plus qu'en mémoire. On le repose avant
+    // de rendre le refus — best effort, le refus tient sans lui.
+    if (e && e.code === "RUECKWEG_NICHT_GESICHERT") {
+      try { if (!(await vorWiederherstellungBackup())) await vorWiederherstellungAblegen(backup); }
+      catch { /* best effort */ }
+    }
+    throw e;
+  }
   try {
     await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
       akteur: String(wer || "").trim() || null, grund: g,
@@ -1651,7 +1663,7 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
 const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null } = {}) {
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
   nurMaster(rolle);
@@ -1706,6 +1718,19 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // elle-même s'écrit APRÈS les clés. Celle-ci suit la même règle : elle
       // part avec `backup_wiederhergestellt`, plus bas. La MÉMOIRE, elle, vit
       // hors de la photo et n'a pas ce souci.
+      // H3 (06.11.2026) — UN FILET QUI TOMBE ARRÊTE LE GESTE. On continuait :
+      // toutes les clés écrites, les semaines absentes mises à `null`, les
+      // tranches du journal vidées — un geste présenté comme réversible
+      // devenait irréversible sans que personne l'ait choisi. Désormais on
+      // REFUSE avant de bâtir le plan ; rien de la maison n'est écrit. Seul
+      // `ohneRueckweg: true` (seconde confirmation, côté appelant) passe outre.
+      // Aucune photo ne sera écrite : la ligne du refus peut partir tout de suite.
+      if (!ohneRueckweg) {
+        const err = new Error("Wiederherstellung abgelehnt: der Stand vor der Wiederherstellung konnte nicht gesichert werden — es wurde nichts überschrieben. Grund: " + grund);
+        err.code = "RUECKWEG_NICHT_GESICHERT"; err.rueckwegVerloren = grund;
+        try { await backupAbgelehnt({ grund: err.message, wer, obj }); } catch { /* best effort */ }
+        throw err;
+      }
     }
   }
   const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
