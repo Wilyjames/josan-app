@@ -14,3 +14,5 @@ Bancs anciens réécrits sur la règle F1-2/F1-4 (l'argent reste) : 6 bancs fuhr
 | K13 mineur | `kostenAusEreignissen` : `vorlaeufig: true` tant que `panneStatus` est posé et ≠ « erledigt » ; Ereignis hors cycle = définitif ; la somme ne change pas. | k13-panne-schaetzung-als-ist + garde |
 
 État 06.11.2026 (2) : vert, 1638/1638 fuhrpark+statistik+f1+k13, mutants 18/18 tués, eslint 0, 22520/21440/1901.
+
+État 06.11.2026 21:25Z : VERDICT C.aud-kosten ACCEPTÉ @ d6dea9bd6 (F1-1..F1-4 + K13). merge-tree 0 avec stat-kosten bdddd65d4, unterkunft-f2 a47c3d221, kosten-k02 8131f4e77. Reste : rebase sur la prod du train 23 quand A la pose.
