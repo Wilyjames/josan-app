@@ -1,0 +1,34 @@
+# DROITS-FUITES après T3 (06.11.2026) : mutants de Ma-2, mi-1, mi-2, garde waechter, MV16 (relecture T3).
+# Depuis la racine du dépôt : python3 <ce fichier> [nom…]. Chaque mutant remplace un texte EXACT, lance le banc, restaure.
+import subprocess, shutil, sys, re
+MA2='supabase/migrations/20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.sql'
+B2='supabase/migrations/20261106120500_droits_fuites_b2_verwaltung_medizin.sql'
+ME='supabase/migrations/20261106120300_droits_fuites_ma_dokumente_meta.sql'
+T4='src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js'
+MUT={
+ 'Ma2-texte': (MA2, "case when r.typ_frei then r.typ_name else 'Ein Nachweis' end || ' läuft in '", "r.typ_name || ' läuft in '"),
+ 'Ma2-frei-toujours': (MA2, "(nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null and t.kategorie::text <> 'medizinisch') as typ_frei", "true as typ_frei"),
+# Ma2-sans-categorie (kategorie nulle ou vide → frei) : ÉQUIVALENT par le schéma — dokument_typen.kategorie est
+#   l'enum dokument_kategorie NOT NULL (20260718400000:108) : ni nulle ni vide. La garde reste (même règle qu'audit_med_verdeckt).
+ 'garde-muette': (MA2, "     and position('DROITS-FUITES Ma-2' in", "     and 1 + position('DROITS-FUITES Ma-2' in"),
+ 'mi2-policy': (MA2, "  using ((select public.authorize('erinnerungen.select')) and not public.erinnerung_med_verdeckt(ref_tabelle, ref_id));", "  using ((select public.authorize('erinnerungen.select')));"),
+ 'mi2-purge-ouverte': (MA2, "  return public.audit_med_verdeckt(coalesce(v, '{}'::jsonb));", "  return v is not null and public.audit_med_verdeckt(v);"),
+# mi2-medical-aveugle (sans le raccourci 'V') : ÉQUIVALENT — audit_med_verdeckt commence par le même
+#   « if med_maske() = 'V' then return false » ; le raccourci ne fait qu'éviter la lecture de ma_dokumente.
+ 'mi2-medical-aveugle': (MA2, "  if public.med_maske() = 'V' then return false; end if;\n  select jsonb_build_object", "  select jsonb_build_object"),
+ 'mi1-ist-stueck': (B2, ", 'dokument_angefordert', 'dokument_wiederhergestellt')\n      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):' or coalesce(p_quelle_id, '') like 'dokument-zurueck-%'   -- T3 mi-1", ", 'dokument_angefordert')\n      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):'"),
+ 'mi1-extraction': (B2, ", (regexp_match(coalesce(p_quelle_id, ''), '^dokument-zurueck-(.+)$'))[1]);", ", null);"),
+ 'MV16': (ME, "or d.mitarbeiter_id = public.eigene_mitarbeiter_id()", ""),
+}
+nur = sys.argv[1:] or list(MUT)
+for name in nur:
+    f, a, b = MUT[name]
+    src=open(f).read(); assert src.count(a)==1, (name, src.count(a))
+    shutil.copy(f, f+'.bak'); open(f,'w').write(src.replace(a,b))
+    try:
+        r=subprocess.run(f"TZ=Europe/Berlin npx vitest run {T4} 2>&1", shell=True, capture_output=True, text=True, timeout=1500)
+        out=r.stdout; m=re.search(r"Tests\s+(.*)", out)
+        failed=[l.strip()[:100] for l in out.splitlines() if l.strip().startswith('×')]
+        print(name, '→', 'TUÉ' if r.returncode else 'SURVIT', '|', m.group(1) if m else '?', '|', ' ;; '.join(failed[:2]), flush=True)
+    finally:
+        shutil.move(f+'.bak', f)

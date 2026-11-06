@@ -20,6 +20,7 @@ export const DF = {
   META: "20261106120300_droits_fuites_ma_dokumente_meta.sql",
   TEAM: "20261106120400_droits_fuites_team_kontakte.sql",
   B2: "20261106120500_droits_fuites_b2_verwaltung_medizin.sql",
+  MA2: "20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.sql",
 };
 /** Les migrations du lot (pour le banc rouge : DF_ROT=1 → la base sans elles). */
 export const DF_ALLE = Object.values(DF);
