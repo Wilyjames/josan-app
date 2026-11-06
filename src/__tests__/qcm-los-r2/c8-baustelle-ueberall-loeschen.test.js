@@ -35,7 +35,9 @@ describe("C8 · Baustelle überall löschen = eigenes Recht", () => {
     expect(istAdmin("chefin")).toBe(true);
     expect(darfKaskade("chefin").ok).toBe(false);
   });
-  it("ein nicht erklärtes Profil bleibt wie vorher (benannt)", () => {
-    expect(darfKaskade(null)).toEqual({ ok: true, geprueft: false, grund: "rolle_nicht_erklaert" });
+  // HOTFIX 06.11.2026 (audit prod, H1.1) : un rôle inconnu n'est plus un passe-droit — refus, nommé.
+  //  La cascade juge l'appelant muet sur le rôle de la SESSION (lib/baustelleCascade.js, `kaskadeRolle`).
+  it("ein nicht erklärtes Profil wird abgelehnt (benannt) — Hotfix 06.11.2026, H1.1", () => {
+    expect(darfKaskade(null)).toEqual({ ok: false, geprueft: false, grund: "rolle_nicht_erklaert" });
   });
 });

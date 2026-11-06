@@ -3,7 +3,7 @@
 // ses occurrences hebdomadaires. Les index de Kasten restants sont reindexes,
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, frischGelesen } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
 import { FILEINDEX_KEY } from "./fileindex.js"; import { positionsUmbau } from "./umzug/d6Ziele.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
@@ -29,7 +29,7 @@ import { lnUmnummerierung, lnUmnummerierungText, hatStand as dokumentHatStand } 
 import { zustandSetzen, Z_ARCHIVIERT } from "./dokument/objekt.js";
 // 05.09.2026 · S33 bord (2) / S77 bord (3) — L'ATOMICITE DE LA CASCADE.
 import { kaskadeId, absichtSchreiben, zweigErledigt, zweigGescheitert,
-  absichtSchliessen, kaskadeLaeuftHier, kaskadenWiederaufnahme } from "./kaskade-journal.js";
+  absichtSchliessen, kaskadeLaeuftHier, offeneKaskaden, kaskadeLesen, offeneZweige } from "./kaskade-journal.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
 
@@ -98,23 +98,57 @@ export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glo
  *  declare (l'etat d'avant, nomme au lieu d'etre tu). */
 export function darfKaskade(drole) {   // QCM C8 · Inhaber 30.10.2026 (QCM-2026-10-30.md) : « Droit séparé, donné aux mêmes profils qu'aujourd'hui, puis vous ajustez » — le juge n'est plus `istAdmin` (sonder.vollzugriff) mais SON droit, semé par 20261031137000 depuis les porteurs actuels de sonder.vollzugriff ; le code `grund` reste celui d'avant
   if (drole === null || drole === undefined || drole === "")
-    return { ok: true, geprueft: false, grund: "rolle_nicht_erklaert" };
+    return { ok: false, geprueft: false, grund: "rolle_nicht_erklaert" };   // H1.1 · hotfix 06.11.2026 (audit prod) : aucun rôle connu = REFUS ; l'appelant muet est jugé sur le rôle de la SESSION (`kaskadeRolle`, juste dessous)
   return istProfil(drole) && hatRecht("sonder.baustelle_ueberall_loeschen", drole)   // FEHLER 43 : le droit en LITTÉRAL, et l'en-tête de darfKaskade en tête de ligne (:99) — gate-sweep (hilfsFunktionen, rechtePrueferVon) ne lit une fonction qu'en début de ligne
     ? { ok: true, geprueft: true, grund: null }
     : { ok: false, geprueft: true, grund: "keine_verwaltungsrolle" };
 } export const KASKADE_RECHT = "sonder.baustelle_ueberall_loeschen";   // le nom du droit pour les bancs et l'écran — le même littéral qu'à :102 (banc c8-kaskade-im-gate-sweep)
 /** Le mot que l'ecran montre — un seul, pour qu'il ne vieillisse pas ailleurs. */
 export const KASKADE_SPERRWORT = "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.";
+// ============================================================
+//  H1.1 · HOTFIX 06.11.2026 (audit prod, lot H1) — LE RÔLE INCONNU EST UN
+//  REFUS, ET L'APPELANT MUET EST JUGÉ SUR LA SESSION.
+//  Les trois appelants (App.jsx, SaatPanel.jsx, DiagnoseView.jsx) ne passent
+//  aucun `drole` : `darfKaskade(null)` rendait `ok:true` et la plus grosse
+//  suppression de la maison partait sans juge (② de l'en-tête ci-dessus).
+//  Sans toucher ces appelants (fichiers fixes), la cascade lit ici le rôle de
+//  la session (`verlaufAkteur().drole`). Aucun droit n'est créé, retiré ni
+//  changé : « Baustelle überall löschen » reste où l'Inhaber l'a semé
+//  (20261031137000 : master, chefin, administrator) — mais il est désormais
+//  DEMANDÉ. Conséquence dite, pas tue : l'Einsatzleitung, qui supprimait de
+//  fait une Baustelle entière parce que personne ne déclarait son rôle, reçoit
+//  `KASKADE_SPERRWORT` ; lui rendre ce geste est un Haken de l'écran des
+//  droits (décision de Wilfrid, l.88-94), pas une ligne de code.
+//  Une LIGNE de la semaine (`bis`, sans nom — Wortlaut 435) ne supprime pas
+//  « überall » : elle se juge au droit d'écrire la planification, celui-là
+//  même qui arme le bouton (`DISPO_PLAN_SCHREIBT`) — rien n'est retiré.
+//  DEMO (DEMO, istGlobalDemo()) sans aucun rôle : comme avant, `geprueft:false`
+//  dit à l'audit (même règle « DEMO inchangé » que le verrou et la Vorprüfung).
+// ============================================================
+export const KASKADE_OHNE_ROLLE = "Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts gelöscht.";
+export const KASKADE_ZEILE_SPERRWORT = "Zum Löschen dieser Zeile fehlt das Schreibrecht für die Einsatzplanung.";
+const kaskadeRolle = (drole) => clean(drole) || clean((verlaufAkteur() || {}).drole) || null;
+function kaskadeRechtFuer(plan, drole) {
+  const nurZeile = !!plan && !plan.alles && !planNamen(plan).length;
+  if (!nurZeile) return darfKaskade(drole);
+  if (!drole) return { ok: false, geprueft: false, grund: "rolle_nicht_erklaert", nurZeile };
+  return istProfil(drole) && darfSchreiben("plan", drole, schreibRechteAktuell())
+    ? { ok: true, geprueft: true, grund: null, nurZeile }
+    : { ok: false, geprueft: true, grund: "kein_planrecht", nurZeile };
+}
+const kaskadeSperrwort = (recht) => (recht && recht.grund === "rolle_nicht_erklaert" ? KASKADE_OHNE_ROLLE
+  : recht && recht.nurZeile ? KASKADE_ZEILE_SPERRWORT : KASKADE_SPERRWORT);
 /** Le refus, trace puis jete. La trace passe AVANT le jet : un refus qu'on
- *  n'a pas pu dire reste un refus, mais il ne disparait pas du journal. */
-async function kaskadeVerweigern(aktion, { wer, drole, ziel, grund }) {
-  try {
+ *  n'a pas pu dire reste un refus, mais il ne disparait pas du journal.
+ *  `stumm` : l'aperçu d'une reprise (une LECTURE) refuse sans écrire. */
+async function kaskadeVerweigern(aktion, { wer, drole, ziel, grund, wort = KASKADE_SPERRWORT, stumm = false }) {
+  if (!stumm) try {
     await logEreignis({ domaene: "planung", aktion, akteur: wer, rolle: drole || null,
-      grund: grund || KASKADE_SPERRWORT,
+      grund: grund || wort,
       vorher: "steht", nachher: "steht",
       details: { drole: drole || null, ziel: ziel || null, verweigert: true } });
   } catch { /* la cloche ne rend pas le refus moins vrai */ }
-  const e = new Error(KASKADE_SPERRWORT);
+  const e = new Error(wort);
   e.verweigert = true; e.drole = drole || null;
   throw e;
 }
@@ -199,6 +233,13 @@ export async function baustellenLoeschplanAlle(weeks = [], optionen = {}) {
   // P2 + P4 : le mois clos et le refus du serveur se disent AVANT la question,
   //  et le dialogue montre ce que les tables perdraient (`zaehlung`).
   if (nachName) {
+    // HOTFIX 06.11.2026 (incident staging, point 1) — LE VERROU SE LIT ICI, PAR SA
+    //  PORTE, ET SON ILLISIBILITÉ ARRÊTE. La vue (`kaskadeVorschau`) n'est qu'un
+    //  appui : une vue tombée se taisait, et le dialogue partait sans verrou lu.
+    try {
+      const zu = await kaskadeLohnmonateGesperrt(plan);
+      if (zu.length) { plan.lohnmonate = zu; plan.stopp = lohnmonatSatz(zu); return plan; }
+    } catch (e) { plan.lohnmonateUnlesbar = true; plan.stopp = clean(e && e.message) || KASKADE_LOHNMONAT_UNLESBAR; return plan; }
     const v = await kaskadeVorschau(plan);
     plan.vorschau = v;
     if (v.gesperrt.length) { plan.lohnmonate = v.gesperrt; plan.stopp = lohnmonatSatz(v.gesperrt); }
@@ -835,10 +876,22 @@ const geaenderteEintraege = (alt, neu) => {
     ? geaenderteEintraege(alt[k], (neu || {})[k])
     : (Array.isArray(alt[k]) ? 0 : (JSON.stringify(alt[k]) === JSON.stringify((neu || {})[k]) ? 0 : 1))), 0);
 };
+// H1.2 · HOTFIX 06.11.2026 (audit prod, lot H1) — LA SONDE QUI NE RÉPOND PAS
+//  ARRÊTE TOUT. « On ne sait pas, on ne bloque pas » (ci-dessus) laissait partir
+//  une cascade que le serveur aurait refusée à moitié : une erreur, une
+//  exception, une réponse qui n'est pas un texte, ou pas de client hors DEMO
+//  jettent désormais `KASKADE_VORPRUEFUNG_UNMOEGLICH`, AVANT l'intention et
+//  toute écriture. DEMO : inchangé (aucun serveur, rien à sonder).
+export const KASKADE_VORPRUEFUNG_UNMOEGLICH = "Vorprüfung nicht möglich, nichts gelöscht";
+const vorpruefungUnmoeglich = (key, grund) => {
+  const e = new Error(KASKADE_VORPRUEFUNG_UNMOEGLICH);
+  e.verweigert = true; e.vorpruefung = { key: key || null, grund: clean(grund) || null };
+  return e;
+};
 export async function kaskadeVorpruefung(plan) {
   if (DEMO || istGlobalDemo()) return [];
   const { supabase } = await import("../supabase.js").catch(() => ({}));
-  if (!supabase || typeof supabase.rpc !== "function") return [];
+  if (!supabase || typeof supabase.rpc !== "function") throw vorpruefungUnmoeglich(null, "kein Server");
   const alt = Object.fromEntries(await Promise.all(Object.keys(KASKADE_GEPRUEFT).map(async (k) => [k, await sGet(k, null)])));
   const neu = {};
   for (const k of ["state:ln", "state:rechnungzuordnung"]) if (alt[k]) neu[k] = remapMap(alt[k], plan);
@@ -865,12 +918,14 @@ export async function kaskadeVorpruefung(plan) {
   const fremd = [];
   for (const [k, wert] of Object.entries(neu)) {
     if (JSON.stringify(wert) === JSON.stringify(alt[k])) continue;
-    let urteil;
+    let antwort;
     try {
-      const weg = listenFormen(k) ? fehlendeEintraege(k, alt[k], wert) : []; const { data, error } = await supabase.rpc("app_state_probe", weg.length ? { p_key: k, p_wert: JSON.stringify(wert), p_entfernen: weg } : { p_key: k, p_wert: JSON.stringify(wert) });   // 3.5.4 (Listen-Wache) : la sonde juge avec les retraits que la cascade annoncera
-      urteil = error ? null : data;
-    } catch { urteil = null; }
-    if (typeof urteil === "string" && urteil !== "ok")
+      const weg = listenFormen(k) ? fehlendeEintraege(k, alt[k], wert) : []; antwort = await supabase.rpc("app_state_probe", weg.length ? { p_key: k, p_wert: JSON.stringify(wert), p_entfernen: weg } : { p_key: k, p_wert: JSON.stringify(wert) });   // 3.5.4 (Listen-Wache) : la sonde juge avec les retraits que la cascade annoncera
+    } catch (e) { throw vorpruefungUnmoeglich(k, (e && e.message) || "Ausnahme"); }   // H1.2 : une sonde tombée n'est pas un « ok »
+    const { data: urteil, error } = antwort || {};
+    if (error) throw vorpruefungUnmoeglich(k, error.message || error.code || "Fehler");
+    if (typeof urteil !== "string") throw vorpruefungUnmoeglich(k, "keine lesbare Antwort");
+    if (urteil !== "ok")
       fremd.push({ key: k, anzahl: geaenderteEintraege(alt[k], wert), urteil, wer: KASKADE_GEPRUEFT[k] || KASKADE_TIEF_WER });
   }
   return fremd;
@@ -887,18 +942,38 @@ export async function kaskadeVorpruefung(plan) {
 //  fonction serveur reste entière.
 // ============================================================
 export const KASKADE_LOHNMONAT_ZU = "Löschen abgebrochen: abgeschlossener Lohnmonat";
+// ============================================================
+//  HOTFIX 06.11.2026 — INCIDENT STAGING, DÉFAUT ①. « Porte absente ou refus de
+//  lecture : rien ne se lit ici » (ci-dessus) rendait `[]`, et `[]` se lit
+//  « aucun mois clos » : une erreur rendue, une exception, une réponse qui
+//  n'est pas une liste, l'absence de client hors DEMO — pour UN SEUL des noms —
+//  laissaient partir la cascade sur un mois que personne n'avait pu lire.
+//  FAIL-CLOSED : chacune de ces formes JETTE `KASKADE_LOHNMONAT_UNLESBAR`, et
+//  les trois appelants s'arrêtent avant leur première écriture (intention de
+//  journal comprise) : `baustellenLoeschplanAlle` → `plan.stopp`, la
+//  suppression directe et la reprise → refus. DEMO : inchangé.
+// ============================================================
+export const KASKADE_LOHNMONAT_UNLESBAR = "Löschen abgebrochen: Die abgeschlossenen Lohnmonate konnten nicht gelesen werden";
+const lohnmonateUnlesbar = (nom, grund) => {
+  const e = new Error(`${KASKADE_LOHNMONAT_UNLESBAR} (${nom}). Es wurde nichts gelöscht.`);
+  e.verweigert = true; e.lohnmonateUnlesbar = nom; e.grund = clean(grund) || null;
+  return e;
+};
 export async function kaskadeLohnmonateGesperrt(plan) {
   if (DEMO || istGlobalDemo()) return [];
   const namen = [...new Set([...((plan && plan.baustellen) || []), plan && plan.baustelle].map(clean).filter(Boolean))];
   if (!namen.length) return [];
   const { supabase } = await import("../supabase.js").catch(() => ({}));
-  if (!supabase || typeof supabase.rpc !== "function") return [];
+  if (!supabase || typeof supabase.rpc !== "function") throw lohnmonateUnlesbar(namen.join(", "), "kein Server");
   const monate = new Set();
   for (const nom of namen) {
-    try {
-      const { data, error } = await supabase.rpc("baustelle_lohnmonate_gesperrt", { p_baustelle: nom });
-      if (!error && Array.isArray(data)) data.forEach((m) => clean(m) && monate.add(clean(m)));
-    } catch { /* la garde du serveur reste */ }
+    let antwort;
+    try { antwort = await supabase.rpc("baustelle_lohnmonate_gesperrt", { p_baustelle: nom }); }
+    catch (e) { throw lohnmonateUnlesbar(nom, (e && e.message) || "Ausnahme"); }
+    const { data, error } = antwort || {};
+    if (error) throw lohnmonateUnlesbar(nom, error.message || error.code || "Fehler");
+    if (!Array.isArray(data)) throw lohnmonateUnlesbar(nom, "keine Liste");
+    data.forEach((m) => clean(m) && monate.add(clean(m)));
   }
   return [...monate].sort();
 }
@@ -941,6 +1016,36 @@ export function vorschauText(v) {
 }
 export const lohnmonatSatz = (monate) =>
   `${KASKADE_LOHNMONAT_ZU} (${monate.join(", ")}). Diese Baustelle hat Einsätze in einem abgeschlossenen Monat; es wurde nichts gelöscht.`;
+// HOTFIX 06.11.2026 — les deux arrêts nommés du corps (1 bis, H1.3).
+export const KASKADE_TABELLEN_ABGEBROCHEN = "Löschen abgebrochen: Der Server hat die Tabellen nicht gelöscht";
+export const KASKADE_CHAT_UNSICHER = "Löschen abgebrochen: Chat-Verläufe konnten nicht sicher gelesen werden";
+// ============================================================
+//  HOTFIX 06.11.2026 (point 2) — L'EMPREINTE DU PLAN. Ce que la suppression
+//  allait faire, réduit à ce qui décide de la renumérotation : les noms, la
+//  portée (`alles`), chaque Kasten visé (semaine, position, titre) et, pour
+//  chaque semaine touchée, la suite de ses titres. Deux plans qui renumérotent
+//  pareil ont la même empreinte ; une semaine qui a bougé n'a plus la même.
+//  Rien de la Baustelle n'est copié au journal : une empreinte, pas le plan.
+// ============================================================
+const abdruckHash = (s) => {   // cyrb53 : stable, sans dépendance, 53 bits suffisent à comparer deux plans
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+};
+export function kaskadePlanAbdruck(plan) {
+  if (!plan) return null;
+  const refs = (plan.refs || []).map((r) => [String((r && r.weekTag) || ""), Number(r && r.bi), norm(r && r.titel)])
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]));
+  const quelle = new Map((plan.quellWochen || []).filter(Boolean).map((w) => [String(w.tag || ""), w]));
+  const wochen = [...new Set(refs.map((r) => r[0]))].sort()
+    .map((t) => [t, ((quelle.get(t) || {}).blocks || []).map((b) => norm(blockTitel(b)))]);
+  return "v1:" + abdruckHash(JSON.stringify({ alles: !!plan.alles, namen: planNamen(plan).sort(), refs, wochen }));
+}
 
 // R3.4 — LE GESTE EN COURS SE DÉCLARE À LA REPRISE DE CETTE PAGE, ET SE
 //  RETIRE QUOI QU'IL ARRIVE : une cascade qui jette au milieu (coupure) n'est
@@ -952,18 +1057,29 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     try { return await baustelleSidecarsLoeschen(plan, optionen, eigene); }
     finally { if (eigene.id) kaskadeLaeuftHier(eigene.id, false); }
   }
-  const { wer = "Disposition", grund = "Baustelle geloescht", drole = null, wiederaufnahme = false } = optionen || {};
+  const { wer = "Disposition", grund = "Baustelle geloescht", drole: erklaerteRolle = null, wiederaufnahme = false,
+    nurZweige = null, trocken = false } = optionen || {};
+  // HOTFIX 06.11.2026 — `nurZweige` : la reprise EXPLICITE ne rejoue que les
+  //  branches que `kaskadeWiederaufnahmeEntscheid` dit sûres (2 bis) ;
+  //  `trocken` : son APERÇU — tout se calcule, rien ne s'écrit (ni intention,
+  //  ni marque, ni magasin, ni table), et le corps rend ce qui partirait.
+  const an = (zweig) => !trocken && (!Array.isArray(nurZweige) || nurZweige.includes(zweig));
   // Ronde ABC — LE DROIT AVANT LE GESTE. Le refus part AVANT la moindre
   // lecture : on ne commence pas une suppression qu'on n'a pas le droit de
-  // finir. Un role non declare passe comme avant, et l'audit le dit.
-  const recht = darfKaskade(drole);
-  if (!recht.ok)
+  // finir. H1.1 : un rôle non déclaré est celui de la session ; aucun rôle
+  // connu = refus (hors DEMO, voir `kaskadeRechtFuer`).
+  const drole = kaskadeRolle(erklaerteRolle);
+  const recht = kaskadeRechtFuer(plan, drole);
+  if (!recht.ok && !(recht.grund === "rolle_nicht_erklaert" && (DEMO || istGlobalDemo())))
     await kaskadeVerweigern("baustelle_loeschen_verweigert",
-      { wer, drole, ziel: (plan && (plan.baustelle || (plan.baustellen || []).join(" · "))) || null });
+      { wer, drole, ziel: (plan && (plan.baustelle || (plan.baustellen || []).join(" · "))) || null,
+        wort: kaskadeSperrwort(recht), stumm: trocken });
   if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0, indexzeilen: 0 };
   // R3.2 (28.10.2026) — tout ou rien : ce que le serveur refuserait arrête la
   // cascade ICI, avant l'intention et la première écriture (en-tête plus haut).
-  const fremd = await kaskadeVorpruefung(plan);
+  // H1.2 : elle JETTE quand elle ne peut pas juger. Elle juge les écritures du
+  //  LOT : une reprise qui ne le rejoue pas (2 bis) et l'aperçu n'en ont pas.
+  const fremd = !trocken && an("speicher") ? await kaskadeVorpruefung(plan) : [];
   if (fremd.length) {
     const was = fremd.map((f) => `${f.anzahl || "einige"} ${f.wer}`).join("; ");
     try {
@@ -1040,12 +1156,18 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   const ziele = zielNamen.length ? zielNamen : absichtRefTitel;
   const idNamen = planNamen(plan);
   const kaskade = kaskadeId(KASKADE_ART_BAUSTELLE, idNamen.length ? idNamen : absichtRefTitel);
-  let journalGefuehrt = true;
-  if (!wiederaufnahme) { kaskadeLaeuftHier(kaskade, true); sperre.id = kaskade; }   // R3.4 : la reprise ne rejoue pas le geste en cours
-  try {
+  let journalGefuehrt = !trocken;
+  if (!wiederaufnahme && !trocken) { kaskadeLaeuftHier(kaskade, true); sperre.id = kaskade; }   // R3.4 : la reprise ne rejoue pas le geste en cours
+  // HOTFIX 06.11.2026 (point 2) — L'INTENTION GARDE L'EMPREINTE DE SON PLAN
+  //  (`planAbdruck`, un champ AJOUTÉ) : la reprise explicite refuse un plan
+  //  recalculé qui ne lui ressemble plus. Le geste humain la (re)pose ; la
+  //  reprise ne la touche jamais (`null` garde celle qui est là). La reprise
+  //  n'ÉLARGIT pas non plus l'intention : elle ne déclare que les branches
+  //  qu'elle rejoue (`nurZweige`), l'entrée garde les siennes.
+  if (!trocken) try {
     await absichtSchreiben({ id: kaskade, art: KASKADE_ART_BAUSTELLE, wer, drole, grund,
       ziele,
-      zweige: KASKADE_ZWEIGE });
+      zweige: Array.isArray(nurZweige) ? nurZweige : KASKADE_ZWEIGE, planAbdruck: wiederaufnahme ? null : kaskadePlanAbdruck(plan) });
   } catch (e) { journalGefuehrt = false; console.warn("[cascade] Kaskade-Journal", e); }
   // Les deux marques sont best-effort par DESIGN : une marque perdue laisse
   // la branche ouverte, donc rejouee une fois de trop — jamais une de moins.
@@ -1451,7 +1573,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // (b_<slug(tag)>_b<bi>[, s_…_t<d>, d_<basis>_<paar>]) — même réindexation que
   // conf2, sinon les fils GLISSENT vers une autre équipe après une suppression.
   // Fil d'une Baustelle supprimée → purgé (cascade documentée).
-  let chatIndexImLot = false;
+  let chatIndexImLot = false; const chatZuege = [];
   const chatIndex = lese("state:chatindex", []);
   if (Array.isArray(chatIndex) && chatIndex.length) {
     const parseKonv = (id) => {
@@ -1477,15 +1599,44 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
       zuege.push({ von: id, nach });
       indexNeu.push(nach);
     }
-    const aktionen = await Promise.all(zuege.map(async (z) => ({
-      ...z, store: z.nach ? await sGet("chat:konv:" + z.von, null) : null })));
-    // 2) écrire sans collision : d'abord vider les anciennes clés qui ne sont
-    //    la CIBLE d'aucun déplacement (chaîne b3→b2→b1 : ne pas écraser b1/b2
-    //    fraîchement écrits), puis poser les cibles — chaque phase en parallèle.
-    const ziele = new Set(aktionen.map((a) => a.nach).filter(Boolean));
-    await Promise.all(aktionen.filter((a) => !ziele.has(a.von)).map((a) => sSet("chat:konv:" + a.von, null)));
-    await Promise.all(aktionen.filter((a) => a.nach && a.store != null).map((a) => sSet("chat:konv:" + a.nach, a.store)));
-    if (aktionen.length) { await schreibe("state:chatindex", indexNeu); chatIndexImLot = true; }
+    chatZuege.push(...zuege);
+    // ------------------------------------------------------------
+    //  H1.3 · HOTFIX 06.11.2026 (audit prod, lot H1) — « ABSENT » N'EST PAS
+    //  « LECTURE TOMBÉE ». `sGet` ne jette jamais : une lecture tombée rend le
+    //  repli (`null`), et le fil déplacé était VIDÉ à sa source sans que sa
+    //  cible l'ait jamais reçu. La certitude se lit à la porte du magasin, sans
+    //  la toucher : `frischGelesen` (le serveur a répondu, présent ou absent)
+    //  et `leseFehlerFuer` (la lecture est tombée). UN fil incertain arrête la
+    //  branche AVANT sa première écriture : aucun fil touché, l'index intact,
+    //  la branche marquée tombée — jamais faite.
+    //  Puis l'ordre des deux phases s'inverse : la CIBLE d'abord, la source
+    //  ensuite seulement. Une cible qui ne prend pas jette avant qu'aucune
+    //  source ne soit vidée. (Vider une clé qui n'est la cible de personne
+    //  après avoir posé les cibles ne peut pas écraser une cible : l'ordre ne
+    //  change rien aux collisions b3→b2→b1.) Une source que le serveur dit
+    //  ABSENTE ne touche pas sa cible, comme avant : la vider détruirait le fil
+    //  qu'une cascade arrêtée avant son lot (1 bis : `tabellen` refusée, l'index
+    //  de chat est dans le lot) a déjà déplacé là, au geste suivant.
+    // ------------------------------------------------------------
+    if (an("chat") && zuege.length) {
+      const aktionen = await Promise.all(zuege.map(async (z) => {
+        if (!z.nach) return { ...z, store: null, sicher: true };
+        const quelle = "chat:konv:" + z.von;
+        const store = await sGet(quelle, null);
+        return { ...z, store, sicher: frischGelesen(quelle) && !leseFehlerFuer(quelle) };
+      }));
+      const unsicher = aktionen.filter((a) => !a.sicher).map((a) => a.von);
+      if (unsicher.length) {
+        const e = new Error(`${KASKADE_CHAT_UNSICHER} (${unsicher.length}). Es wurde nichts gelöscht.`);
+        e.verweigert = true; e.chatUnsicher = unsicher;
+        await zweigFiel("chat", e);
+        throw e;
+      }
+      const ziele = new Set(aktionen.map((a) => a.nach).filter(Boolean));
+      await Promise.all(aktionen.filter((a) => a.nach && a.store != null).map((a) => sSet("chat:konv:" + a.nach, a.store)));
+      await Promise.all(aktionen.filter((a) => !ziele.has(a.von)).map((a) => sSet("chat:konv:" + a.von, null)));
+      await schreibe("state:chatindex", indexNeu); chatIndexImLot = true;
+    }
   }
   // BRANCHE ① — les fils sont deplaces ou vides. Un index vide est une branche
   // FAITE : « rien a faire » n'est pas « pas fait ». (`state:chatindex` lui-meme
@@ -1498,7 +1649,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // si le lot tombait sur cette clef, l'index continuait de nommer les fils
   // qu'on vient de vider, et la reprise SAUTAIT la branche puisqu'elle etait
   // marquee. Elle attend donc son lot (plus bas, apres `lotSchreiben`).
-  if (!chatIndexImLot) await zweigFertig("chat");
+  if (an("chat") && !chatIndexImLot) await zweigFertig("chat");
 
   // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
   // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
@@ -1725,15 +1876,17 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // l'audit, qui comptent ce qui a REELLEMENT ete detruit — jamais une
   // destruction qui n'a pas eu lieu.
   const fileIds = new Set([...collectFileIds(removed)].filter((id) => !bewahrteDateien.has(id)));
-  await Promise.all([...fileIds].map((id) => sSet("file:" + id, null)));
-  // BRANCHE ② — les binaires sont detruits. Rejouable : mettre a null ce qui
-  // est deja null ne detruit rien de plus.
-  await zweigFertig("dateien", fileIds.size);
+  if (an("dateien")) {
+    await Promise.all([...fileIds].map((id) => sSet("file:" + id, null)));
+    // BRANCHE ② — les binaires sont detruits. Rejouable : mettre a null ce qui
+    // est deja null ne detruit rien de plus.
+    await zweigFertig("dateien", fileIds.size);
+  }
   // R21 (03.09.2026) : le binaire ET sa ligne — voir l'en-tête ci-dessus.
-  const indexZeilen = await fileindexZeilenEntfernen(fileIds);
+  const indexZeilen = an("dateiindex") ? await fileindexZeilenEntfernen(fileIds) : [];
   // BRANCHE ③ — les lignes d'index sont parties avec eux. Rejouable :
   // `fileindexZeilenEntfernen` ne retire que ce qui est encore la.
-  await zweigFertig("dateiindex", indexZeilen.length);
+  if (an("dateiindex")) await zweigFertig("dateiindex", indexZeilen.length);
 
   // ============================================================
   //  K-1727 (03.09.2026) — L'OVERLAY DE SUIVI SURVIVAIT À SON FICHIER.
@@ -1828,8 +1981,21 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   //  cascade se rejouera ; et la marque de divergence s'ouvre, pour que
   //  personne ne bascule un domaine sur des tables qui gardent un chantier que
   //  l'écran dit supprimé.
-  let tabellenZeilen = 0;
-  try {
+  // HOTFIX 06.11.2026 — L'APERÇU DE LA REPRISE s'arrête ICI : tout ce qui
+  //  partirait est calculé, rien n'est parti. Il ne rend que des comptes (et
+  //  la vue du serveur, une LECTURE : `baustelle_loeschen_vorschau`).
+  if (trocken) {
+    const index = fileIds.size ? await sGet(FILEINDEX_KEY, []) : [];
+    return { trocken: true, kaskade, kaesten: (plan.refs || []).length, zweige: {
+      chat: { verschieben: chatZuege.filter((z) => z.nach).length, leeren: chatZuege.filter((z) => !z.nach).length },
+      dateien: fileIds.size,
+      dateiindex: Array.isArray(index) ? index.filter((z) => fileIds.has(indexZeileId(z))).length : 0,
+      speicher: zuSchreiben.map(([k]) => k),
+      glocke: { zurueckziehen: notifRemoved.length, material: draussenJeBaustelle.size },
+      tabellen: await kaskadeVorschau(plan) } };
+  }
+  let tabellenZeilen = 0, tabellenAbbruch = null;
+  if (an("tabellen")) try {
     // PAS DE SERVEUR N'EST PAS UN SERVEUR QUI REFUSE, et confondre les deux
     //  coûte cher dans les deux sens. Sans second étage — le monde de
     //  démonstration, un banc, un poste hors ligne — la branche est SAUTÉE et
@@ -1975,17 +2141,30 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         p_quelle: kaskade,
       });
     } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
+    // ------------------------------------------------------------
+    //  1 bis · HOTFIX 06.11.2026 (incident staging) — LE REFUS DU SERVEUR ICI
+    //  ARRÊTE LA CASCADE AVANT `speicher`. Elle continuait : le lot renumérotait
+    //  ~50 magasins, l'écran réécrivait la semaine, et le chantier restait dans
+    //  les tables — une suppression « faite » d'un côté, debout de l'autre, et
+    //  une intention qu'aucune reprise sûre ne pouvait plus finir. La marque de
+    //  divergence (ci-dessus) reste. CE QUI EST DÉJÀ ÉCRIT, et cela se dit
+    //  (banc hotfix-kaskade ⑨) : `chat`, `dateien` et `dateiindex` passent AVANT
+    //  cette branche — les fils déplacés, les binaires détruits, leurs lignes
+    //  d'index. Les réordonner est le train 22 ; ici on ne réordonne rien.
+    // ------------------------------------------------------------
+    tabellenAbbruch = e;
   }
 
   // n°77 : tout part d'un coup — mais un lot qui tombe à moitié se DIT
   // désormais, se rejoue une fois, et laisse sa trace (R08, 03.09.2026).
-  const gescheitert = await positionsUmbau(() => lotSchreiben(zuSchreiben));   // UMZUG U6 R8 : die Verschiebung positionsindizierter Schlüssel (ist/anwesen/psaq/hinweise/elkontrolle) nimmt den heutigen Weg, nie die Tür je Zeile
+  const lotAn = an("speicher") && !tabellenAbbruch;
+  const gescheitert = lotAn ? await positionsUmbau(() => lotSchreiben(zuSchreiben)) : [];   // UMZUG U6 R8 : die Verschiebung positionsindizierter Schlüssel (ist/anwesen/psaq/hinweise/elkontrolle) nimmt den heutigen Weg, nie die Tür je Zeile
   // R3.4 · P1 — LES SEMAINES HORS ÉCRAN suivent leurs magasins, comme l'écran
   //  écrit les siennes après la cascade (`baustellenLoeschplanAlle`). Seulement
   //  si le lot est passé : sinon la semaine garde ses Kästen ET ses magasins
   //  leur numérotation, et la reprise repart d'un état cohérent.
   let wochenAusserhalb = 0;
-  if (!gescheitert.length && !wiederaufnahme) {
+  if (lotAn && !gescheitert.length && !wiederaufnahme) {
     for (const tag of plan.ausserhalb || []) {
       const m = plan.maps.get(tag);
       if (!m || !m.entfernen.size) continue;
@@ -1998,12 +2177,13 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // propre appel : une clef tombee laisse la branche OUVERTE, et la reprise
   // rejouera le lot entier — reecrire un magasin deja purge le laisse tel
   // quel, c'est ce qui rend la branche rejouable.
-  if (gescheitert.length) await zweigFiel("speicher", new Error(gescheitert.map((g) => g.key).join(", ")));
-  else await zweigFertig("speicher", zuSchreiben.length);
+  if (lotAn && gescheitert.length) await zweigFiel("speicher", new Error(gescheitert.map((g) => g.key).join(", ")));
+  else if (lotAn) await zweigFertig("speicher", zuSchreiben.length);
   // S043-7, suite — la branche chat se prononce ICI quand son index etait dans
   // le lot : faite si l'index est parti, TOMBEE sinon, pour que la reprise la
   // rejoue au lieu de la sauter.
-  if (chatIndexImLot) {
+  if (chatIndexImLot && !lotAn) await zweigFiel("chat", new Error("Chat-Verläufe verschoben, Index nicht geschrieben (Abbruch vor dem Lot)"));
+  else if (chatIndexImLot) {
     const indexFiel = gescheitert.some((g) => g.key === "state:chatindex");
     if (indexFiel) await zweigFiel("chat", new Error("state:chatindex"));
     else await zweigFertig("chat");
@@ -2021,7 +2201,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   //  cinq cloches, aucune doublee.
   // ------------------------------------------------------------
   let glocken = 0;
-  try {
+  if (an("glocke") && !tabellenAbbruch) try {   // HOTFIX 06.11.2026 : rien après une `tabellen` refusée (1 bis), ni hors de la reprise choisie (2 bis)
     // 26.10.2026 · audit W2 (plan KV, constat) — LES AVIS DU CHANTIER QUITTENT
     // AUSSI LA TABLE. La purge ci-dessus ne retire que la copie `state:notifv2` ;
     // en Production la cloche lit la table `notifications` (read_from = tables),
@@ -2063,7 +2243,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // ------------------------------------------------------------
   let archiviert = 0;
   try {
-    if (stuecke.length) {
+    if (lotAn && stuecke.length) {   // HOTFIX 06.11.2026 : l'archive suit le lot — sans lot, rien ne s'archive
       const archiv = await dateienRepository.baustelleArchivieren(stuecke,
         { wer, grund, drole: drole || "" });
       archiviert = archiv ? stuecke.filter((s) => archiv[s.id]).length : 0;
@@ -2084,6 +2264,10 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     kaskadeGeschlossen = !!(zu && zu.geschlossen);
   } catch (e) { console.warn("[cascade] Kaskade-Journal schliessen", e); }
   if (!wiederaufnahme) { kaskadeLaeuftHier(kaskade, false); sperre.id = null; }
+  // HOTFIX 06.11.2026 : une reprise qui n'a rejoué qu'une partie (2 bis) et
+  //  laisse l'intention ouverte n'a rien supprimé « en entier » — l'audit et le
+  //  Verlauf le disent comme pour un lot tombé.
+  const teilReprise = Array.isArray(nurZweige) && !kaskadeGeschlossen;
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const altListe = Array.isArray(altAudit) ? altAudit : [];
   // ============================================================
@@ -2142,7 +2326,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     // le nom d'une branche ferait lire « state:tabellen » a qui la relit.
     unvollstaendig: gescheitert.map((g) => g.key),
     tabellenOffen: tabellenZeilen === null,
-    vollstaendig: gescheitert.length === 0 && tabellenZeilen !== null,
+    vollstaendig: gescheitert.length === 0 && tabellenZeilen !== null && !teilReprise,
     // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
     // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
     unveraendert, geschrieben: zuSchreiben.length,
@@ -2188,7 +2372,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
       //  mot plein, et l'écran affichait « vollständig gelöscht » à un homme
       //  dont le chantier survivait dans quarante-quatre lignes. Le second
       //  étage compte maintenant dans le mot.
-      aktion: (gescheitert.length || tabellenZeilen === null)
+      aktion: (gescheitert.length || tabellenZeilen === null || teilReprise)
         ? "baustelle_teilweise_geloescht" : "baustelle_geloescht",
       akteur: wer, rolle: drole || null, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
@@ -2230,9 +2414,19 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     // remettrait le faux nom sur l'écran que cette réparation vient d'enlever.
     // La nature de chaque cause reste lisible dans `e.ursachen[].kollision`.
     e.audit = eintrag;
+    e.nachDemLot = true;   // HOTFIX 06.11.2026 : le lot est (en partie) parti — l'appelant qui suit ses semaines les écrit (S042-5)
     throw e;
   }
-  if (auditFehler) throw auditFehler;
+  // 1 bis — le refus des tables se DIT, nommé, après sa trace (audit, Verlauf).
+  if (tabellenAbbruch) {
+    const schon = [chatZuege.length ? `${chatZuege.length} Chat-Verläufe verschoben` : null,
+      fileIds.size ? `${fileIds.size} Datei(en) gelöscht` : null].filter(Boolean);
+    const e = new Error(`${KASKADE_TABELLEN_ABGEBROCHEN} (${clean(tabellenAbbruch && tabellenAbbruch.message) || "unbekannt"}). `
+      + `Planwochen und Speicher blieben unverändert${schon.length ? "; bereits ausgeführt: " + schon.join(", ") : ""}. Die Löschung bleibt offen.`);
+    e.tabellenAbgebrochen = true; e.ursache = tabellenAbbruch; e.audit = eintrag;
+    throw e;
+  }
+  if (auditFehler) { auditFehler.nachDemLot = lotAn; throw auditFehler; }
   return eintrag;
 }
 
@@ -2283,42 +2477,182 @@ export function kaskadenNachholenErlaubt(akteur = verlaufAkteur()) {
   return !!drole && istProfil(drole) && darfSchreiben("plan", drole, schreibRechteAktuell());
 }
 
-export async function baustelleKaskadenWiederaufnehmen(weeks = null,
-  { wer = null, jetzt, abklingzeit } = {}) {
-  // Les semaines ne se lisent QUE s'il y a quelque chose a reprendre. Cette
-  // porte est appelee a CHAQUE demarrage : quand le journal est vide (le cas
-  // normal), elle coute UNE lecture, jamais le plan entier.
-  let geladeneWochen = Array.isArray(weeks) ? weeks : null;
-  const wochen = async () => {
-    if (geladeneWochen) return geladeneWochen;
-    const tags = (await planungRepository.listWeeks()) || [];
-    const alle = await Promise.all(tags.map((t) => planungRepository.readWeek(t, { basis: false })));
-    geladeneWochen = alle.filter(Boolean);
-    return geladeneWochen;
-  };
-  return kaskadenWiederaufnahme(KASKADE_ART_BAUSTELLE, async (eintrag) => {
-    const namen = (eintrag.ziele || []).map(clean).filter(Boolean);
-    if (!namen.length) return { uebersprungen: "ohne Ziel" };
-    const plan = baustellenLoeschplan(await wochen(), { baustellen: namen });
-    const ergebnis = await baustelleSidecarsLoeschen(plan, {
-      wer: clean(wer) || clean(eintrag.wer) || "System",
-      grund: clean(eintrag.grund) || "Baustelle geloescht",
-      drole: eintrag.drole || null,
-      wiederaufnahme: true });
-    // n°158 — une reprise est un ACTE : elle a un auteur, une cause et un
-    // resultat. Sans cette ligne, la maison verrait une suppression finir
-    // toute seule, une heure apres que personne n'a rien fait.
-    try {
-      await logEreignis({ domaene: "planung", aktion: "kaskade_wiederaufgenommen",
-        akteur: clean(wer) || clean(eintrag.wer) || "System", rolle: eintrag.drole || null,
-        ref: eintrag.id, vorher: "unterbrochen",
-        nachher: ergebnis && ergebnis.kaskadeGeschlossen ? "vollstaendig" : "weiter offen",
-        grund: clean(eintrag.grund) || null,
-        details: { kaskade: eintrag.id, ziele: namen, versuche: eintrag.versuche || 1,
-          zweige: eintrag.zweige || [], nachgeholt: offeneZweigeVor(eintrag) } });
-    } catch { /* la trace ne fait jamais echouer la reprise */ }
-    return ergebnis;
-  }, { jetzt, abklingzeit });
+// ============================================================
+//  HOTFIX 06.11.2026 — INCIDENT STAGING, DÉFAUT ② : LA REPRISE NE PART PLUS
+//  JAMAIS D'ELLE-MÊME. Ce qui est écrit ci-dessus était juste pour les purges
+//  par nom et faux pour la renumérotation, et c'est elle qui a mordu :
+//  « le Kasten est encore là → la réindexation se fait, une fois » supposait
+//  que quelqu'un réécrirait ensuite la semaine. Personne ne le faisait
+//  (`wiederaufnahme:true` n'écrit aucune semaine) : sur une semaine qui porte
+//  encore les Kästen de la Baustelle, chaque reprise renumérotait ist/anwesen
+//  et vidait conf du Kasten suivant — et elle repartait au premier geste de
+//  chaque session (lib/kaskadeNachholen.js), écritures bloquées ou non.
+//  LA RÈGLE, et elle n'a pas d'exception :
+//   · ouvrir, relire l'acteur, retrouver le réseau, le premier geste : RIEN
+//     ne se rejoue. La barre ne fait que LIRE `offeneKaskadenHinweise` et
+//     montrer « Löschung unterbrochen – prüfen » à la session qui pourrait
+//     reprendre (droit plan ET « Baustelle überall löschen ») ;
+//   · la reprise est un GESTE : `kaskadeWiederaufnahmeVorschau` d'abord (ce
+//     qui partirait, branche par branche, et rien n'est écrit), puis
+//     `baustelleKaskadeWiederaufnehmen` avec CET aperçu (`marke`) — un aperçu
+//     périmé (le journal ou les semaines ont bougé) est refusé ;
+//   · le droit est celui de l'acteur COURANT (H1.1), jamais `eintrag.drole` ;
+//   · le plan recalculé doit avoir l'empreinte notée à l'ouverture
+//     (`planAbdruck`) ; une entrée sans empreinte — toutes celles d'avant ce
+//     correctif — est refusée : on ne sait plus ce qu'elle allait faire ;
+//   · 2 bis — tant que les semaines portent encore des Kästen de la Baustelle,
+//     rien de POSITIONNEL ne se rejoue (`chat`, `speicher`, et ce qui ne vaut
+//     qu'après eux : `dateien`, `dateiindex`, `glocke`) ; seule `tabellen` (le
+//     serveur, avant le lot comme dans le geste) peut l'être, et seulement si
+//     `speicher` n'a pas déjà écrit. Le reste se refait par la planification,
+//     par le geste humain. Sinon : refus nommé.
+//  L'intention reste OUVERTE au journal dans tous les cas : rien n'est fermé
+//  de force (l'outil d'abandon est un lot séparé).
+// ============================================================
+export const KASKADE_UNTERBROCHEN = "Löschung unterbrochen – prüfen";
+export const KASKADE_WIEDERAUFNAHME_ZU = "Wiederaufnahme abgelehnt: Diese Löschung ist nicht mehr offen";
+export const KASKADE_WIEDERAUFNAHME_OHNE_ZIEL = "Wiederaufnahme abgelehnt: Die Löschung nennt keine Baustelle";
+export const KASKADE_WIEDERAUFNAHME_OHNE_PLAN = "Wiederaufnahme abgelehnt: Für diese Löschung ist kein Plan gespeichert";
+export const KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT = "Wiederaufnahme abgelehnt: Der Plan hat sich seit dem Abbruch geändert";
+export const KASKADE_WIEDERAUFNAHME_POSITIONEN = "Wiederaufnahme ohne Neuindizierung der Positionen nicht möglich";
+export const KASKADE_WIEDERAUFNAHME_OHNE_VORSCHAU = "Wiederaufnahme abgelehnt: zuerst die Vorschau prüfen";
+export const KASKADE_WIEDERAUFNAHME_VORSCHAU_ALT = "Wiederaufnahme abgelehnt: Die Vorschau ist nicht mehr aktuell";
+const NEU_LOESCHEN = "Steht die Baustelle noch in der Einsatzplanung, bitte dort neu löschen. Es wurde nichts gelöscht.";   // un plan changé dont les Kästen sont déjà partis ne se reprend pas (l'outil d'abandon est un lot séparé)
+// Le lot a déjà renuméroté sous des semaines qui portent encore les Kästen : un nouveau geste de
+//  suppression renuméroterait une SECONDE fois (le dégât de l'incident) — on ne le conseille pas.
+const NICHT_NEU_LOESCHEN = "Neu löschen würde schon verschobene Positionen ein zweites Mal verschieben. Es wurde nichts gelöscht.";
+// Le conseil d'un refus suit l'état du LOT, lu au journal : `speicher` passé, ou tombé à moitié,
+//  et un nouveau geste renumérote une seconde fois. Une entrée d'avant ce correctif (sans
+//  empreinte) peut être dans ce cas : son refus ne conseille pas de supprimer à nouveau.
+const neuLoeschenRat = (eintrag) => ((eintrag.erledigt || {}).speicher || (eintrag.fehler || {}).speicher ? NICHT_NEU_LOESCHEN : NEU_LOESCHEN);
+const NACH_DEM_LOT = Object.freeze(["chat", "dateien", "dateiindex", "speicher", "glocke"]);
+
+/** La décision, PURE : que peut rejouer une reprise de `eintrag`, sur le plan
+ *  `plan` recalculé à partir des semaines d'aujourd'hui ? Rend
+ *  `{ erlaubt, grund, nurZweige, gesperrt, kaesten }`. */
+export function kaskadeWiederaufnahmeEntscheid(eintrag, plan) {
+  const nein = (grund, extra = {}) => ({ erlaubt: false, grund, nurZweige: [], gesperrt: [], kaesten: 0, ...extra });
+  if (!eintrag || !eintrag.offen) return nein(KASKADE_WIEDERAUFNAHME_ZU);
+  if (!(eintrag.ziele || []).map(clean).filter(Boolean).length) return nein(KASKADE_WIEDERAUFNAHME_OHNE_ZIEL);
+  if (!clean(eintrag.planAbdruck)) return nein(`${KASKADE_WIEDERAUFNAHME_OHNE_PLAN}. ${neuLoeschenRat(eintrag)}`);
+  if (!plan || kaskadePlanAbdruck(plan) !== eintrag.planAbdruck) return nein(`${KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT}. ${neuLoeschenRat(eintrag)}`);
+  const offen = offeneZweige(eintrag);
+  if (!offen.length) return nein(KASKADE_WIEDERAUFNAHME_ZU);
+  const kaesten = (plan.refs || []).length;
+  if (!kaesten) return { erlaubt: true, grund: null, nurZweige: offen, gesperrt: [], kaesten };
+  const erledigt = eintrag.erledigt || {}, fehler = eintrag.fehler || {};
+  if (erledigt.speicher || fehler.speicher)
+    return nein(`${KASKADE_WIEDERAUFNAHME_POSITIONEN}: ${erledigt.speicher ? "Der Speicher wurde schon umgeschrieben" : "Der Speicher wurde vielleicht schon zum Teil umgeschrieben"}, die Planung trägt noch ${kaesten} Kasten. ${NICHT_NEU_LOESCHEN}`, { kaesten });
+  const nurZweige = offen.filter((z) => !NACH_DEM_LOT.includes(z));
+  if (!nurZweige.length)
+    return nein(`${KASKADE_WIEDERAUFNAHME_POSITIONEN}: Die Baustelle steht noch in ${kaesten} Kasten der Planung. ${NEU_LOESCHEN}`, { kaesten });
+  return { erlaubt: true, grund: null, nurZweige, gesperrt: offen.filter((z) => NACH_DEM_LOT.includes(z)), kaesten };
+}
+
+/** Toutes les semaines, ou aucune : une semaine illisible renumérote faux. */
+async function wiederaufnahmeWochen(weeks) {
+  if (Array.isArray(weeks)) return weeks.filter(Boolean);
+  const tags = (await planungRepository.listWeeks()) || [];
+  const alle = await Promise.all(tags.map((t) => planungRepository.readWeek(t, { basis: false })));
+  const fehlt = tags.filter((_, i) => !alle[i]);
+  if (fehlt.length) {
+    const e = new Error(`${KASKADE_WOCHEN_UNLESBAR} (${fehlt.join(", ")}). Es wurde nichts gelöscht.`);
+    e.verweigert = true; e.unlesbar = fehlt;
+    throw e;
+  }
+  return alle.map((w, i) => ({ ...w, tag: w.tag || tags[i] }));
+}
+async function wiederaufnahmeLage(eintrag, weeks) {
+  const vorab = kaskadeWiederaufnahmeEntscheid(eintrag, null);
+  if (!eintrag || !eintrag.offen || !clean(eintrag.planAbdruck) || vorab.grund === KASKADE_WIEDERAUFNAHME_OHNE_ZIEL)
+    return { plan: null, entscheid: vorab };
+  const plan = baustellenLoeschplan(await wiederaufnahmeWochen(weeks), { baustellen: (eintrag.ziele || []).map(clean).filter(Boolean) });
+  return { plan, entscheid: kaskadeWiederaufnahmeEntscheid(eintrag, plan) };
+}
+/** La marque d'un aperçu : l'entrée telle qu'elle était, le plan, et ce qui serait rejoué. */
+const vorschauMarke = (eintrag, plan, nurZweige) => "m1:" + abdruckHash(JSON.stringify([eintrag.id, eintrag.versuche || 0,
+  eintrag.letzterVersuchAm || null, Object.keys(eintrag.erledigt || {}).sort(), Object.keys(eintrag.fehler || {}).sort(),
+  +eintrag.wiederaufnahmen || 0, kaskadePlanAbdruck(plan), nurZweige]));
+const ZWEIG_TEXT = {
+  chat: (t) => `${t.verschieben} Verlauf/Verläufe verschieben, ${t.leeren} leeren`,
+  dateien: (t) => `${t} Datei(en) löschen`,
+  dateiindex: (t) => `${t} Indexzeile(n) entfernen`,
+  speicher: (t) => `${t.length} Speicher schreiben${t.length ? " (" + t.join(", ") + ")" : ""}`,
+  glocke: (t) => `${t.zurueckziehen} Benachrichtigung(en) zurückziehen, ${t.material} Material-Glocke(n)`,
+  tabellen: (t) => (t && t.gelesen ? `Server: ${t.zeilen} Einträge in ${Object.keys(t.je || {}).length} Tabellen`
+    : t && t.verweigert ? `Server verweigert: ${t.verweigert}` : "Server: keine Vorschau"),
+};
+
+/** L'avis de la barre : LECTURE seule, et seulement pour la session qui pourrait reprendre. */
+export async function offeneKaskadenHinweise(akteur = verlaufAkteur()) {
+  const drole = clean(akteur && akteur.drole);
+  if (!drole || !kaskadenNachholenErlaubt(akteur) || !darfKaskade(drole).ok) return [];
+  return (await offeneKaskaden(KASKADE_ART_BAUSTELLE)).map((e) => ({ id: e.id, ziele: [...(e.ziele || [])],
+    offeneZweige: offeneZweige(e), begonnenAm: e.begonnenAm || null, wer: e.wer || null, text: KASKADE_UNTERBROCHEN }));
+}
+
+/** L'APERÇU : ce que la reprise rejouerait, branche par branche. N'écrit RIEN
+ *  (le corps tourne `trocken`) ; ne rend un refus que nommé. */
+export async function kaskadeWiederaufnahmeVorschau(id, { weeks = null, akteur = verlaufAkteur() } = {}) {
+  const drole = clean(akteur && akteur.drole) || null;
+  const nein = (grund) => ({ id: clean(id) || null, erlaubt: false, grund, nurZweige: [], zweige: null, text: grund, marke: null });
+  if (!drole) return nein(KASKADE_OHNE_ROLLE);
+  if (!kaskadenNachholenErlaubt(akteur) || !darfKaskade(drole).ok) return nein(KASKADE_SPERRWORT);
+  try {
+    const eintrag = await kaskadeLesen(id);
+    const { plan, entscheid } = await wiederaufnahmeLage(eintrag, weeks);
+    if (!entscheid.erlaubt) return nein(entscheid.grund);
+    const t = await baustelleSidecarsLoeschen(plan, { wer: clean(akteur && akteur.name) || "System",
+      grund: clean(eintrag.grund) || "Baustelle geloescht", drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige, trocken: true });
+    const zeilen = [`${KASKADE_UNTERBROCHEN}: ${(eintrag.ziele || []).join(", ")}`];
+    for (const z of eintrag.zweige || []) {
+      if ((eintrag.erledigt || {})[z]) zeilen.push(`· ${z}: erledigt`);
+      else if (!entscheid.nurZweige.includes(z)) zeilen.push(`· ${z}: nicht nachgeholt — ${KASKADE_WIEDERAUFNAHME_POSITIONEN}`);
+      else zeilen.push(`· ${z}: ${ZWEIG_TEXT[z] ? ZWEIG_TEXT[z](t.zweige[z]) : "nachholen"}`);
+    }
+    return { id: eintrag.id, erlaubt: true, grund: null, nurZweige: [...entscheid.nurZweige], gesperrt: [...entscheid.gesperrt],
+      kaesten: entscheid.kaesten, zweige: t.zweige, text: zeilen.join("\n"), marke: vorschauMarke(eintrag, plan, entscheid.nurZweige) };
+  } catch (e) { return nein(clean(e && e.message) || "Vorschau nicht möglich"); }
+}
+
+/** LA REPRISE, sur demande, avec l'aperçu qu'on vient de lire. Une reprise EN
+ *  VOL est partagée, jamais doublée (deux clics, deux appels de la même page :
+ *  une seule course — la règle de `kaskadenWiederaufnahme`, S33 ③ bis). */
+const REPRISE_IM_FLUG = new Map();
+export function baustelleKaskadeWiederaufnehmen(id, optionen = {}) {
+  const kid = clean(id);
+  if (REPRISE_IM_FLUG.has(kid)) return REPRISE_IM_FLUG.get(kid);
+  const lauf = kaskadeEinmalWiederaufnehmen(kid, optionen).finally(() => REPRISE_IM_FLUG.delete(kid));
+  REPRISE_IM_FLUG.set(kid, lauf);
+  return lauf;
+}
+async function kaskadeEinmalWiederaufnehmen(id, { vorschau = null, weeks = null, akteur = verlaufAkteur(), wer = null } = {}) {
+  const drole = clean(akteur && akteur.drole) || null;
+  const nein = (grund) => { const e = new Error(grund); e.verweigert = true; return e; };
+  const wer2 = clean(wer) || clean(akteur && akteur.name) || "System";
+  if (!drole) throw nein(KASKADE_OHNE_ROLLE);
+  if (!kaskadenNachholenErlaubt(akteur) || !darfKaskade(drole).ok)
+    await kaskadeVerweigern("kaskade_wiederaufnahme_verweigert", { wer: wer2, drole, ziel: clean(id) || null });
+  const eintrag = await kaskadeLesen(id);
+  const { plan, entscheid } = await wiederaufnahmeLage(eintrag, weeks);
+  if (!entscheid.erlaubt) throw nein(entscheid.grund);
+  if (!vorschau || !vorschau.marke) throw nein(KASKADE_WIEDERAUFNAHME_OHNE_VORSCHAU);
+  if (vorschau.marke !== vorschauMarke(eintrag, plan, entscheid.nurZweige)) throw nein(KASKADE_WIEDERAUFNAHME_VORSCHAU_ALT);
+  const ergebnis = await baustelleSidecarsLoeschen(plan, { wer: wer2, grund: clean(eintrag.grund) || "Baustelle geloescht",
+    drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige });
+  // n°158 — une reprise est un ACTE : elle a un auteur, une cause et un
+  // resultat. Sans cette ligne, la maison verrait une suppression finir
+  // toute seule, une heure apres que personne n'a rien fait.
+  try {
+    await logEreignis({ domaene: "planung", aktion: "kaskade_wiederaufgenommen",
+      akteur: wer2, rolle: drole, ref: eintrag.id, vorher: "unterbrochen",
+      nachher: ergebnis && ergebnis.kaskadeGeschlossen ? "vollstaendig" : "weiter offen",
+      grund: clean(eintrag.grund) || null,
+      details: { kaskade: eintrag.id, ziele: [...(eintrag.ziele || [])], versuche: eintrag.versuche || 1,
+        zweige: eintrag.zweige || [], nachgeholt: entscheid.nurZweige, gesperrt: entscheid.gesperrt,
+        offenVorher: offeneZweigeVor(eintrag) } });
+  } catch { /* la trace ne fait jamais echouer la reprise */ }
+  return ergebnis;
 }
 /** Les branches qui manquaient AVANT la reprise — lues sur l'entree telle
  *  qu'elle etait, pour que la trace dise ce qui a ete rattrape. */
@@ -2449,11 +2783,13 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   // Ronde ABC — C'EST ICI QUE LE GARDE COMPTE LE PLUS. L'en-tete ci-dessus le
   // mesure : ce geste aurait efface les donnees de 215 chantiers REELS d'une
   // seule pression. Le refus part avant le balayage, avant le backup, avant
-  // la moindre lecture.
+  // la moindre lecture. H1.1 (hotfix 06.11.2026) : DiagnoseView ne déclare
+  // rien — c'est le rôle de la SESSION qui est jugé ; aucun rôle : refus.
+  drole = kaskadeRolle(drole);
   const recht = darfKaskade(drole);
-  if (!recht.ok)
+  if (!recht.ok && !(recht.grund === "rolle_nicht_erklaert" && (DEMO || istGlobalDemo())))
     await kaskadeVerweigern("verwaiste_baustellen_bereinigen_verweigert",
-      { wer, drole, ziel: "verwaiste Baustellendaten" });
+      { wer, drole, ziel: "verwaiste Baustellendaten", wort: kaskadeSperrwort(recht) });
   const aktiv = new Set(aktiveBaustellenNamen(weeks).map(norm));
   const kandidaten = new Set();
   for (const w of weeks || []) for (const b of w.blocks || []) {
@@ -2480,9 +2816,15 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   const namen = waisenEindeutig([...kandidaten].filter(Boolean)).sort((a,b)=>a.localeCompare(b));
   if (!namen.length) return { namen: [], kaesten: 0, bereiche: 0, dateien: 0 };
 
+  const plan = baustellenLoeschplan(weeks, { baustellen: namen });
+  // HOTFIX 06.11.2026 (point 1, H1.2) — le verrou et la sonde se lisent AVANT
+  //  le backup, la première écriture de ce geste : illisibles, ils jettent ; un
+  //  mois clos refuse. La cascade les relit (elle est seule juge de son lot).
+  const zuMonate = await kaskadeLohnmonateGesperrt(plan);
+  if (zuMonate.length) { const e = new Error(lohnmonatSatz(zuMonate)); e.verweigert = true; e.lohnmonate = zuMonate; throw e; }
+  await kaskadeVorpruefung(plan);
   const backup = await sammleBackup();
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
-  const plan = baustellenLoeschplan(weeks, { baustellen: namen });
   // S042-5 — LE PLAN RESTAIT SALE QUAND LE MENAGE TOMBAIT. `writeWeek` ne
   // partait qu'APRES `baustelleSidecarsLoeschen` : si celui-ci jetait, les
   // Kaesten vides restaient dans le plan, et le geste n'avait servi a rien
@@ -2494,6 +2836,11 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
     ergebnis = await baustelleSidecarsLoeschen(plan,
       { wer, drole, grund: "Verwaiste Baustellendaten manuell bereinigt" });
   } catch (e) { fehler = e; }
+  // HOTFIX 06.11.2026 : la semaine ne suit que si le lot est parti (même en
+  //  partie, S042-5). Une cascade arrêtée AVANT son lot (droit, verrou, sonde,
+  //  chat illisible, tables refusées) a laissé les magasins à leur numérotation :
+  //  retirer les Kästen de la semaine maintenant les décalerait tous.
+  if (fehler && !fehler.nachDemLot) throw fehler;
   await Promise.all(plan.weeks
     .filter((w) => (plan.maps.get(w.tag) || { entfernen: new Set() }).entfernen.size)
     .map((w) => planungRepository.writeWeek(w.tag, w)));

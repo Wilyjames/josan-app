@@ -20,7 +20,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 let PANNE_SUR_CLEF = null;
 vi.mock("../../../lib/storage.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, sSet: async (key, val) => {
+  // HOTFIX 06.11.2026 : `{ ...echt }` FIGEAIT `DEMO` à false pour les modules qui l'importent —
+  //  ce banc, qui dit `setDemo(true)`, jouait la cascade HORS démo et sans client, et ne passait
+  //  que parce que le verrou des mois clos rendait `[]` sans client. Ce verrou est désormais
+  //  fail-closed hors DEMO (incident staging, point 1) : le getter rend au banc le monde qu'il déclare.
+  return { ...echt, get DEMO() { return echt.DEMO; }, sSet: async (key, val) => {
     if (PANNE_SUR_CLEF && String(key) === PANNE_SUR_CLEF) {
       const e = new Error("Kollision: " + key); e.kollision = true; throw e;
     }

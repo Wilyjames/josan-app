@@ -69,6 +69,11 @@ vi.mock("../../supabase.js", () => ({
         return konstrukteur({ data: "11111111-2222-3333-4444-555555555555", error: null });
       }
       if (nom === "baustelle_tabellen_loeschen") return konstrukteur({ data: { zeilen: 7 }, error: null });
+      // HOTFIX 06.11.2026 : le verrou des mois clos rend une LISTE, la sonde un TEXTE, comme le
+      //  vrai serveur — un `null` y est désormais une lecture tombée, qui arrête la cascade
+      //  avant l'intention (incident staging, point 1 ; audit prod H1.2).
+      if (nom === "baustelle_lohnmonate_gesperrt") return konstrukteur({ data: [], error: null });
+      if (nom === "app_state_probe") return konstrukteur({ data: "ok", error: null });
       return konstrukteur({ data: null, error: null });
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -98,10 +103,12 @@ describe("n°447 ① — la branche des tables survit à un constructeur sans ca
   });
 
   it("elle referme le passage, et n'appelle AUCUNE marque de divergence", async () => {
-    // Sans `drole` : la garde rend « rôle non déclaré », le chemin passe, et
-    //  ce banc mesure la branche des tables, pas la matrice des droits (elle a
-    //  ses propres bancs). Même choix que le n°446.
-    await baustelleSidecarsLoeschen(plan(), { wer: "Banc", grund: "n447" });
+    // HOTFIX 06.11.2026 (audit prod H1.1) : « sans `drole`, la garde rend
+    //  rôle non déclaré et le chemin passe » était le passe-droit — un rôle
+    //  inconnu est désormais un refus. Le banc déclare donc un rôle qui a le
+    //  droit (comme le n°446) : il mesure toujours la branche des tables, pas
+    //  la matrice des droits (elle a ses propres bancs).
+    await baustelleSidecarsLoeschen(plan(), { wer: "Banc", grund: "n447", drole: "master" });
     const noms = globalThis.__n447Appels.map((a) => a.nom);
 
     // Le chemin nominal est allé jusqu'au bout : ouvrir, supprimer, refermer.

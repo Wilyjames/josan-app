@@ -181,7 +181,7 @@ const beschneiden = (liste) => {
  *  marques d'achèvement — les branches déjà faites le restent tant qu'aucune
  *  ne se déclare tombée. */
 export async function absichtSchreiben({ id = null, art = null, wer = null, drole = null,
-  grund = null, ziele = [], zweige = [], details = null } = {}) {
+  grund = null, ziele = [], zweige = [], details = null, planAbdruck = null } = {}) {
   const kid = clean(id) || kaskadeId(art, ziele);
   const zw = [...new Set((Array.isArray(zweige) ? zweige : []).map(clean).filter(Boolean))];
   const zl = [...new Set((Array.isArray(ziele) ? ziele : [ziele]).map(clean).filter(Boolean))];
@@ -194,6 +194,9 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
         ziele: [...new Set([...(vorhanden.ziele || []), ...zl])],
         wer: wer ?? vorhanden.wer, drole: drole ?? vorhanden.drole,
         grund: grund ?? vorhanden.grund,
+        // HOTFIX 06.11.2026 : un nouveau geste humain pose l'empreinte de SON plan ;
+        //  une reprise (`null`) garde celle qui est là (lib/baustelleCascade.js).
+        planAbdruck: planAbdruck ?? vorhanden.planAbdruck ?? null,
         versuche: (vorhanden.versuche || 1) + 1, letzterVersuchAm: jetzt }
       : { id: kid, art: clean(art) || null, wer: wer ?? null, drole: drole ?? null,
         grund: grund ?? null, ziele: zl, zweige: zw, erledigt: {}, fehler: {},
@@ -205,7 +208,11 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
         // reprise le monte (`wiederaufnahmeVermerken`) et seule une branche
         // nouvellement faite le remet à zéro (`zweigErledigt`).
         wiederaufnahmen: 0, letzteWiederaufnahmeAm: null,
-        details: details ?? null };
+        details: details ?? null,
+        // HOTFIX 06.11.2026 (incident staging) — UN CHAMP AJOUTÉ, rien de retiré :
+        //  l'empreinte du plan à l'ouverture. La reprise explicite refuse un plan
+        //  recalculé qui ne la porte plus, et une entrée qui n'en a pas.
+        planAbdruck: planAbdruck ?? null };
     return [beschneiden([...archivEindeutig(alt.filter((e) => !(e && e.id === kid && e.offen)), kid), eintrag]), eintrag];
   });
 }
