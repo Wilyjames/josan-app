@@ -18,3 +18,11 @@ select jobname, schedule, active from cron.job
 -- Q5 échecs des 24 dernières heures
 select status, count(*) from cron.job_run_details d join cron.job j using (jobid)
  where j.jobname = 'push-uhr' and d.start_time > now() - interval '24 hours' group by 1;
+-- Q6 (tour 3) : qui tient le rôle de « dokumente-ablauf » ? Comptages et horodatages seulement.
+select aktiv, letzter_tick, (letzte_zahlen ? 'dokumente_ablauf') as dok_lauf_vu,
+       jsonb_typeof(letzte_zahlen->'dokumente_ablauf') as dok_lauf_typ
+  from public.waechter_uhr where id = 1;
+select count(*) filter (where quelle_id like 'dok-ablauf-ma:%' and created_at > now() - interval '7 days') as dok_ablauf_ma_7j,
+       count(*) filter (where typ = 'dokument_ablauf' and created_at > now() - interval '7 days') as dokument_ablauf_7j
+  from public.notifications;
+select count(*) as ma_dokumente_zeilen from public.ma_dokumente;
