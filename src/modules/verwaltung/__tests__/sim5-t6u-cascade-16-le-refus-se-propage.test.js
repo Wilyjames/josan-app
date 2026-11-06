@@ -241,7 +241,8 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // 05.11.2026 (7aed5e9b6, hotfix W6) : +2 lignes, toutes dans `_zuordnungen.beenden` (l.1277-1278) — le commentaire et la garde du rejeu « Zuordnung beenden » à la même date. Mesure 2422. Changement voulu, rien ne glisse que le compte : les ancres de ce banc sont dans verwaltung/repository.js, que ce hotfix n'a pas touché.
     // 06.11.2026 (lot unterkunft-f2, AUDIT-KOSTEN F2-2/3/4) : +45 lignes, toutes dans `_vertraege.aendern`/`beenden` (1 appel chacun) et `_zahlungenNeu` (planAbgleichen neuf, son appel dans planErzeugen, la branche « mois corrigé » de korrigieren). Mesure 2467 ; les ancres de ce banc sont dans verwaltung/repository.js, non touché.
     // Même lot, AUDIT-KOSTEN K10/K10b : +11 lignes — la cloche de l'homme dans `belegungAendern` (2), dans `tagSetzen` (4 : la liste `mitKonto`, 2 poussées, son envoi ; la 3e poussée est sur la ligne `neuOhneKonto`, modifiée) et la fabrique `meldeBelegungMa` après `melde` (5). Mesure 2478.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2478);
+    // Même lot, AUDIT-KOSTEN K14 : +1 ligne — `kuenftig` dans `mitarbeiterEntfernt` (le séjour futur d'un homme retiré se retire) ; la signature citée l.839 ne bouge pas. Mesure 2479.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2479);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
