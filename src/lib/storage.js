@@ -359,7 +359,7 @@ function ausstandWert(key){
   if(HALTEGRUENDE.has(e.grund))return null;
   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
   return e.json;
-}
+}function wartendBasisVerloren(key,stand){if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé
 
 // ============================================================
 //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
@@ -467,12 +467,12 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
     try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
-      if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
-      if(stand)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+      if(stand&&!basisWeg)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
       // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
       // elle porte l'état d'avant notre propre écriture.
-      if(frisch)nachKollision.delete(key);
+      if(frisch&&!basisWeg)nachKollision.delete(key);
       // 05.09.2026 (soir) · S10 — CE QUI ATTEND ENCORE DE PARTIR EST CE QUE
       // LA PERSONNE DOIT REVOIR. Sans cette ligne, la moitié de la promesse
       // P8 restait due : la frappe n'était plus PERDUE (elle est en file), et
@@ -480,7 +480,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // porte encore l'état d'AVANT, et il le sert avec l'aplomb du frais.
       // Le rejeu la remettrait quelques secondes plus tard ; entre les deux,
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
-      const wartend=ausstandWert(key);
+      const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);
       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
       if(r&&r.value!=null){abwesend.delete(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant · LOT H : retenue absente (abwesendGilt)
@@ -539,9 +539,9 @@ export async function sGetViele(rohKeys,fb){
     catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
     teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
       const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);
-      if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
-      if(frisch)nachKollision.delete(key);
-      const wartend=ausstandWert(key);
+      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
+      if(frisch&&!basisWeg)nachKollision.delete(key);
+      const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
       if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});
