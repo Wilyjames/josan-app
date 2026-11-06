@@ -816,7 +816,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -1096,7 +1096,7 @@ let spurOhneWarteschlange=0;
  *  de ce fichier ; `echteKey` peut la prefixer (monde demo), d'ou `endsWith`. */
 const VERLAUF_KEY="state:eventlog";
 const istVerlaufKey=(key)=>String(key||"").endsWith(VERLAUF_KEY);
-function ausstandMerken(key,json,grund="netz",erwartung=undefined){
+function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){   // H2 · 819 : `vorab` = dépôt pré-réseau / pagehide, sans lecture de départ
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
   if(SPIEGEL_AUS(key))return true;if(CACHE_WARTET_NICHT(key))return true;
@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
-  o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
+  const vor=o[key];o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide)
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
@@ -1381,7 +1381,7 @@ export function schreibungVormerken(rohKey,val){
   // repart pas toute seule : elle attend un geste (`ausstandBestaetigen`),
   // exactement comme dans `sSet`. On la GARDE, on ne l'arme pas.
   const grund=(nachKollision.has(key)&&!versionen.has(key))?"kollision":"netz";
-  const gemerkt=ausstandMerken(key,json,grund,versionen.get(key)||spiegelStandLesen(key));
+  const gemerkt=ausstandMerken(key,json,grund,versionen.get(key)||spiegelStandLesen(key),true);   // H2 · 819 : dépôt sans lecture de départ, marqué
   // W2 P06 (26.10.2026) : la version lue entre dans le dépôt ci-dessus, en une seule écriture de la file.
   spiegel(key,json);   // l'écran retrouve au retour ce qui vient d'être tapé
   return gemerkt;
@@ -2376,7 +2376,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte});if(parken)return zurEntscheidungParken(key,eintrag,parken);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag});if(parken)return zurEntscheidungParken(key,eintrag,parken);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2965,10 +2965,11 @@ const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,"
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
 /** La cause qui interdit la fusion automatique, ou null. */
-function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
+function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
   if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
+  if(basis===undefined&&eintrag&&eintrag.vorab&&!istEventlogFamilie(key))return"vorab_ohne_ausgangsstand";   // 819 : dépôt pré-réseau / pagehide mort avant la réponse — copie peut-être périmée, aucune base : jamais la clé entière
   if(basis===undefined&&zeilenListe(meins)&&zeilenListe(server)&&!istEventlogFamilie(key))return"ohne_ausgangsstand";   // 2374 : l'union sans lecture de départ ressuscite ce que l'autre a supprimé — réservée aux clés à lignes ajoutées (state:eventlog*)
   return null;
 }
