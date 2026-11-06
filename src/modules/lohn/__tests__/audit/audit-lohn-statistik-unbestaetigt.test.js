@@ -75,9 +75,9 @@ describe("L-M7 · buildGeld applique la porte de la paie", () => {
 describe("L-M7 · les écrans de coût passent la porte", () => {
   const lies = (p) => readFileSync(p, "utf8");
   it("Statistik, GF-Cockpit et les périodes du Cockpit passent `lohnZaehlt` (useLohnZaehlt) à buildGeld", () => {
-    expect(lies("src/modules/statistik/components/StatistikBereich.jsx")).toMatch(/useLohnZaehlt\(data\)[\s\S]*buildGeld\(data, fin, \{[^}]*lohnZaehlt \}\)/);
+    expect(lies("src/modules/statistik/components/StatistikBereich.jsx")).toMatch(/useLohnZaehlt\(data\)[\s\S]*buildGeld\(data, fin, \{[^}]*lohnZaehlt(, befund)? \}\)/);
     expect(lies("src/modules/statistik/useFirmenErgebnisse.js")).toMatch(/useLohnZaehlt\(data\)[\s\S]*lohnZaehlt \}\)\)/);
     expect(lies("src/modules/koordination/components/GfCockpit.jsx")).toMatch(/useLohnZaehlt\(data\)[\s\S]*firmenErgebnis\(\{[^}]*lohnZaehlt \}\)/);
-    expect(lies("src/modules/statistik/firmenkosten.js").match(/buildGeld\(data, fin, \{[^}]*lohnZaehlt \}\)/g)).toHaveLength(2);
+    expect(lies("src/modules/statistik/firmenkosten.js").match(/buildGeld\(data, fin, \{[^}]*lohnZaehlt(, befund)? \}\)/g)).toHaveLength(2);
   });
 });

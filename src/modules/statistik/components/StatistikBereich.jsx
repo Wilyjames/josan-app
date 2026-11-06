@@ -265,7 +265,7 @@ const SEAU_WORT = {
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null }) {
   const lohnZaehlt = useLohnZaehlt(data);   // 06.11.2026 · AUDIT L-M7 : une Schicht que la paie ne compte pas (non bestätigt) ne coûte rien au chantier
   const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data), lohnZaehlt });
+    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data), lohnZaehlt, befund });   // L-M12 : le décompte du Lohn-Manager, comme la paie
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -335,7 +335,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy, lohnZaehlt]);
+  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy, lohnZaehlt, befund]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).

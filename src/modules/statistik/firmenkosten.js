@@ -220,7 +220,7 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
 export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt });   // L-M7 : la porte de la paie   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt, befund });   // L-M7 : la porte de la paie · L-M12 : le décompte du Lohn-Manager   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
@@ -289,7 +289,7 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
 export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt });   // L-M7   // QCM A1 (K1-ERLOES)
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt, befund });   // L-M7 · L-M12   // QCM A1 (K1-ERLOES)
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 
