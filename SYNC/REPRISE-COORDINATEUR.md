@@ -12,6 +12,17 @@
        - Le commit doit aussi s'appliquer sur f8de52306 : c'est un défaut d'aspect probable en PROD.
      - b3 : les cherry-picks sont faits, sur **coord/refonte-fix-b3 @ 1414aae2f** (poussé). Il reste à remplacer `overflow-wrap:anywhere` par `break-word` dans le bloc téléphone de szene.js (.mod-bereich .ln-card-t), puis la garde v10.ein-wort-bricht-nicht-in-der-mitte.
      - Un relecteur adverse pour chacun.
+   - **RÉSULTAT DU TOUR 3 (06:20 UTC), les branches sont poussées :**
+     - **b3 : ACCEPTÉ, coord/refonte-fix-b3 @ 73471023e.** Fusionne-le dans B tel quel.
+     - **a3 : REFUSÉ, coord/refonte-fix-a3 @ f136d7c01.**
+       - Ce qui marche : les 2 régressions collantes (Wochenplan .wm-kopfzeile et LN .lnd-file) sont réglées. Le commit s'applique aussi sur f8de52306. Mesure : 506 PASS, contre 248 sur f8de52306.
+       - Régression nouvelle en mode démo à 1300 px et plus : `.schirm-kopf`, `.ze-filter` et `.lnp-vorschau` reçoivent un top non nul, alors qu'ils sont à l'intérieur d'une `.sec` (overflow:hidden). Ils sont donc poussés vers le bas et recouvrent leur contenu : Funktionsliste de 4 à 40 px, LN-Postfach de 16 à 35 px.
+       - Tour 4 : garde seulement les décalages de .wm-kopfzeile et de .lnd-file, et retire ceux de .schirm-kopf, .ze-filter et .lnp-vorschau (ou limite-les aux cas hors d'une .sec).
+       - Garde aussi :
+         - la remise des ⧉⟳× dans une ligne réservée : l'approche de K3, en ligne, écrase l'heure à 0 px ;
+         - le retrait des 2 règles de compensation : .amp dans qm.js, .wis dans controlling.js.
+       - Mesures et détail : ancien scratchpad /rf-a3-mesures, et la sortie wstx03m59.
+       - 2 choix de design à soumettre à Wilfrid : l'en-tête du LN-Dossier n'est plus collant ; la barre démo est fixée à 52 px.
 3. **Décisions de Wilfrid du 06.11 vers 06:45 UTC (« décide selon ton Vorschlag ») :**
    - **40 chats du staging : PERDUS, pas de PITR.** Les 3 documents reviennent du Papierkorb et les 5 photos de la graine (sinon marquées perdues), APRÈS le hotfix au staging.
    - **Lecture de la prod de state:kaskade_journal : autorisée par Wilfrid, mais bloquée par le classifieur.** Ne la retente pas par l'API de gestion. Wilfrid peut regarder dans Supabase lui-même. On ne sait toujours pas s'il y a des cascades ouvertes en prod.
