@@ -61,6 +61,8 @@ select count(*) filter (where created_at > now() - interval '14 days') n14 from 
 ```
 Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le plan a bien été envoyé (`state:wa` récent).
 
+**Résultat prod (A, 06.11 21:11Z)** : `z14 = 0` (`z_last` null), `e14 = 0`, `n14 = 0`. **Constat confirmé en prod.** Transmis à B.
+
 **Piste.** Un veilleur sur le KV : `waechter_uhr_ticken` lit `state:wa` + `state:conf2` (ou le miroir `schicht_bestaetigungen`), et pour chaque `<tag>_<nom>` envoyé depuis plus de 24 h et encore offen, `glocke_senden` « bestaetigung_offen » vers l'Einsatzplanung (dédup par clé). Ou bien alimenter `zuweisungen` depuis `plan_woche_schreiben`.
 
 ## Pistes lues, sans banc (à prouver ou écartées)
