@@ -44,6 +44,16 @@
 //    se chevauchaient de 4 px : un doigt entre deux cases cochait la voisine.
 //    Ici la rangée garde ses 44 px par case, sans marge négative.
 //
+//  ⑧ PORTAIL MITARBEITER (la sonde ne l'atteignait pas : `?demo=ma` sans
+//    `mid` montre « Kein Mitarbeiter-Datensatz » ; corrigé, 7 onglets) :
+//    · le nom « Dorian He… » était tronqué par 4 gestes de 44 px (le portail
+//      n'a pas de tiroir où les replier) : ≤ 430 px, la salutation (« Schöne
+//      Nacht », répétée en tête de « Heute ») cède sa ligne et le nom passe
+//      sur deux lignes au besoin, sans « … » ;
+//    · la pastille de la cloche se pose dans le bouton, comme côté Dispo ;
+//    · ce qu'on amène en haut reste sous l'en-tête collant (scroll-padding) ;
+//    · « Stunden » ne se tronque plus dans la barre d'onglets à 360 px.
+//
 //  Fichier séparé, chargé en DERNIER par qualitaet.js : styles.js (21440),
 //  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
 //  seuls, aucune couleur en dur, aucun !important.
@@ -61,7 +71,14 @@ export const MOBIL_FEIN_CSS = `
  .uke-beduerfnisse{row-gap:var(--sp-1)}
  .uke-beduerfnisse>.chk{margin-block:0}
 }
+@media screen and (max-width:620px){
+ .maapp .mahead .nbell-badge{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ html:has(.maapp .mahead){scroll-padding-top:calc(64px + env(safe-area-inset-top,0px) + var(--sp-2))}
+}
 @media screen and (max-width:430px){
+ .maapp .mahead .ma-gruss{display:none}
+ .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+ .maapp .tabbar button>span{letter-spacing:0}
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
  .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
 }
