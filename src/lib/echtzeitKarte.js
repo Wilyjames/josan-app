@@ -10,7 +10,7 @@ export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["nichtkonformitaeten"]],
   "app:stammdaten": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["fuhrpark"],["ketten"],["lohn"],["statistik"],["verwaltung"]],
-  "chat:bilanz": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["eventlog"],["kraftstoff"],["ln"],["material"],["notifications"],["postfach"],["verwaltung"]],
+  "chat:bilanz": [["akten"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["material"],["notifications"],["postfach"],["verwaltung"]],
   "chat:schreiben": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "file:demo-mat-rueckgabe-foto": [["material"],["verwaltung"]],
   "file:kfd-demo-5": [["dateien"],["datencenter"],["kraftstoff"],["ln"],["sonstige_antraege"],["unterkunft"]],

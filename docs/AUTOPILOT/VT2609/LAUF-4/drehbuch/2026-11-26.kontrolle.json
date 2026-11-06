@@ -23165,9 +23165,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:145)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:145",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23242,7 +23242,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:314",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:324",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -23250,7 +23250,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:118",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:128",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -23260,7 +23260,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:176",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:186",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même mois, la porte relit la carte, voit chaque homme déjà freigegeben (« schon ») et n'écrit rien : aucun sSet, aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -23270,7 +23270,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:180",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:190",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigegeben",
@@ -23280,7 +23280,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:184",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:194",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -23333,9 +23333,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:145)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:145",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23384,7 +23384,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:314",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:324",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -23434,9 +23434,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:145)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:145",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23458,7 +23458,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:179"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:189"
      },
      {
       "was": "état final",
@@ -23488,14 +23488,14 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:179",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:189",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:179"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:189"
      },
      "endzustand": "chaque homme est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision (même file que lohnRepository), voit les lignes déjà freigegeben et n'écrit rien"
     }
@@ -70378,9 +70378,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:145)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:145",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
