@@ -1,0 +1,88 @@
+// ============================================================
+//  FAUL-HORS-LIGNE 06.11 (LAUF 4) — LE VORRAT DU MA : LES ÉCRANS FAUL QU'UN MA OUVRE,
+//  PRÉCACHÉS PAR LE SERVICE WORKER À L'INSTALLATION.
+//
+//  LE TROU. App.jsx charge treize écrans du MA (Antrag, Chat, Material,
+//  Kraftstoff …) par `faul(() => import(…))`. Le SW ne les met en cache qu'au
+//  premier affichage EN LIGNE : un MA qui ouvre l'écran pour la première fois
+//  au sous-sol du chantier voit une erreur (point 8 de LENTEUR.md).
+//
+//  LE REMÈDE, CÔTÉ SW. Ce plugin cherche, dans le bundle, le chunk qui CONTIENT
+//  chaque écran (un écran aussi importé statiquement ailleurs vit dans un chunk
+//  qui ne porte pas son nom), la fermeture de ses imports statiques et ses CSS,
+//  et inscrit la liste dans `dist/sw.js` à la place du marqueur. Le SW la pose
+//  au cache pendant `install` — réseau présent par construction (il vient de
+//  télécharger sw.js), et jamais si `onLine === false` ou `saveData`.
+//
+//  POURQUOI PAS `import()` DANS LA PAGE (B-1bis, PREUVE-T3) : un import tombé
+//  émet `vite:preloadError` → hartNeuLaden efface les caches josan-cockpit-*.
+//  Un `fetch` dans le SW ne touche ni la carte des modules ni la page.
+//
+//  Le build ÉCHOUE si un écran n'a pas de chunk ou si le marqueur manque :
+//  une liste vide ne doit pas passer en silence.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+
+/** Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat. */
+export const MA_FAUL = [
+  "src/modules/audit/components/MaNkErklaerungen.jsx",
+  "src/modules/notation/components/MaStellungnahme.jsx",
+  "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+  "src/modules/ln/components/SakraLnBereich.jsx",
+  "src/components/MaDokument.jsx",
+  "src/components/SakraMappe.jsx",
+  "src/modules/chat/components/MaChatSchichten.jsx",
+  "src/modules/audit/components/MaAbweichungMelden.jsx",
+  "src/modules/assistent/components/AssistentFrage.jsx",
+  "src/modules/ma/MeineUnterschriften.jsx",
+  "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+  "src/modules/anschlaege/components/MaAnschlaege.jsx",
+  "src/modules/material/components/MaterialMaBereich.jsx",
+];
+
+export const MARKE = "[] /*__MA_VORRAT__*/";
+
+const norm = (id) => String(id).split("\\").join("/").split("?")[0];
+
+/**
+ * Pur : à partir des chunks du bundle (forme Rollup), la liste des fichiers
+ * (« /assets/… ») à précacher, et les écrans sans chunk.
+ */
+export function maVorratListe(chunks, ziele = MA_FAUL) {
+  const nachDatei = new Map(chunks.map((c) => [c.fileName, c]));
+  const dateien = new Set(); const ohne = [];
+  for (const quelle of ziele) {
+    const c = chunks.find((k) => (k.moduleIds || Object.keys(k.modules || {})).some((id) => norm(id).endsWith("/" + quelle)));
+    if (!c) { ohne.push(quelle); continue; }
+    const weg = [c.fileName]; const gesehen = new Set();
+    while (weg.length) {
+      const f = weg.pop(); if (gesehen.has(f)) continue; gesehen.add(f); dateien.add(f);
+      const k = nachDatei.get(f); if (!k) continue;
+      for (const s of (k.viteMetadata && k.viteMetadata.importedCss) || []) dateien.add(s);
+      for (const i of k.imports || []) weg.push(i);
+    }
+  }
+  return { liste: [...dateien].sort().map((f) => "/" + f), ohne };
+}
+
+/** Plugin Vite : calcule la liste à generateBundle, l'écrit dans dist/sw.js à writeBundle. */
+export function maVorrat(ziele = MA_FAUL) {
+  let liste = null;
+  return {
+    name: "faul-hors-ligne-ma-vorrat",
+    apply: "build",
+    generateBundle(_o, bundle) {
+      const r = maVorratListe(Object.values(bundle).filter((c) => c.type === "chunk"), ziele);
+      if (r.ohne.length) this.error("ma-vorrat : écran sans chunk : " + r.ohne.join(", "));
+      liste = r.liste;
+    },
+    writeBundle(o) {
+      const sw = path.join(o.dir || "dist", "sw.js");
+      if (!fs.existsSync(sw)) this.error("ma-vorrat : " + sw + " introuvable");
+      const text = fs.readFileSync(sw, "utf8");
+      if (!text.includes(MARKE)) this.error("ma-vorrat : marqueur " + MARKE + " absent de sw.js — le MA perdrait ses écrans hors ligne sans que rien n'échoue");
+      fs.writeFileSync(sw, text.replace(MARKE, JSON.stringify(liste)));
+    },
+  };
+}

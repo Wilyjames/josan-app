@@ -127,6 +127,46 @@ async function kernVorladen() {
   return fehlt;
 }
 
+// 06.11.2026 · FAUL-HORS-LIGNE (LAUF 4) — LES ÉCRANS DU MA, HORS LIGNE SANS VISITE PRÉALABLE.
+// Treize écrans du MA arrivent par `faul(() => import(…))` : sans ce vorrat, un écran jamais ouvert
+// en ligne ne s'ouvrait pas au sous-sol. `scripts/lib/ma-vorrat.mjs` remplace le marqueur par la liste
+// des chunks (fermeture d'imports + CSS) au build. Posée ici, dans le SW, pendant `install` :
+//  · jamais hors ligne (`onLine === false`) ni en données économisées (`saveData`) ;
+//  · `fetch` seulement — aucun `import()`, donc jamais de `vite:preloadError` ni de hartNeuLaden (B-1bis) ;
+//  · un échec est NOMMÉ en console et ne retire rien du cache ; un fichier déjà là n'est pas retéléchargé.
+const MA_VORRAT = [] /*__MA_VORRAT__*/;
+const VORRAT_FRIST_MS = 15000;
+
+/** Décision pure — le vorrat peut-il partir ? */
+function vorratErlaubt(nav) {
+  if (!nav) return true;
+  if (nav.onLine === false) return false;
+  if (nav.connection && nav.connection.saveData) return false;
+  return true;
+}
+
+async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator) {
+  if (!liste.length || !vorratErlaubt(nav)) return { geholt: 0, fehlt: [] };
+  const fehlt = []; let geholt = 0;
+  try {
+    const c = await caches.open(CACHE);
+    for (const u of liste) {
+      if (!vorratErlaubt(nav)) { fehlt.push(u + " (offline)"); continue; }   // le réseau tombe en route : on s'arrête de demander
+      try {
+        if (await c.match(u)) continue;
+        const ab = typeof AbortController === "function" ? new AbortController() : null;
+        const t = ab ? setTimeout(() => ab.abort(), VORRAT_FRIST_MS) : null;
+        let res;
+        try { res = await fetch(u, ab ? { signal: ab.signal } : undefined); } finally { if (t) clearTimeout(t); }
+        if (res && res.ok) { await c.put(u, await sauber(res)); geholt++; }
+        else fehlt.push(u + " (" + (res && res.status) + ")");
+      } catch { fehlt.push(u + " (Netz)"); }
+    }
+  } catch { return { geholt, fehlt }; }
+  if (fehlt.length) console.warn("[sw] MA-Vorrat unvollstaendig:", fehlt.join(", "));
+  return { geholt, fehlt };
+}
+
 // Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
 // Le marqueur distingue une vraie mise à jour de la toute première
 // installation, afin de ne recharger automatiquement que les fenêtres qui
@@ -137,6 +177,7 @@ self.addEventListener("install", (e) => {
   const istUpdate = !!self.registration.active;
   e.waitUntil((async () => {
     await kernVorladen();
+    await maVorratLaden();   // 06.11 FAUL-HORS-LIGNE : les écrans du MA, réseau présent seulement
     try {
       const c = await caches.open(UPDATE_CACHE);
       await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
