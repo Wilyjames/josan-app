@@ -804,7 +804,7 @@ const kv = {
     if (gleicherRuf) return gleicherRuf; if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
     const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
-      ...S,
+      ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
     });
     // 05.09.2026 · KONF2 · S43 — LA DERNIÈRE PORTE QUI JUGEAIT SUR LE
@@ -841,7 +841,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum };
-    await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
+    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
     // C'est ici que se règle le Mindestbestand : la relever est justement le
@@ -3096,4 +3096,29 @@ async function qrNeuErzeugen(alt, artikel, S, rolle) {
     vorher: `${alt.name} · ${matArtikelCode(alt)}`, nachher: `${neu.name} · ${matArtikelCode(neu)}`,
     details: { name: alt.name, codeVorher: matArtikelCode(alt), codeNachher: matArtikelCode(neu), art: wunsch ? "gewaehlt" : "gezogen" } });
   return neu;
+}
+
+// ============================================================
+//  06.11.2026 · AUDIT-KOSTEN K05 — UN PRIX SAISI EN NOVEMBRE NE RÉÉCRIT PAS
+//  LE COÛT DE MARS. La sortie ne portait aucun prix : la Statistik
+//  (`kostenAusMaterial`) la valorisait au prix ACTUEL de l'article, et une
+//  hausse faisait bouger chaque mois passé, mois clos compris (décision 33 :
+//  « un mois clos ne bouge jamais »).
+//  Le point unique : le CHANGEMENT de prix (`inventarSpeichern`,
+//  `inventarFeld` — les deux seules portes qui l'écrivent). Juste avant, l'ANCIEN
+//  prix se fige sur chaque mouvement de l'article qui n'en porte pas encore
+//  (sorties, retours, Rückgaben refusées) : c'est exactement le prix en vigueur
+//  quand ils ont été écrits, puisqu'il n'avait pas changé depuis.
+//  Un ancien prix nul ou absent ne se fige pas : le premier prix saisi d'un
+//  article qui n'en avait pas COMPLÈTE l'historique, il ne le corrige pas
+//  (hypothèse la plus sûre, notée au RENDU). Rend les listes à réécrire, ou {}.
+// ============================================================
+function preisEinfrieren(S, alt, neuPreis) {
+  const p = Number(alt && alt.preis);
+  if (!(p > 0) || Number(neuPreis) === p) return {};
+  const stempeln = (x) => (x && x.artikelId === alt.id && x.preis == null ? { ...x, preis: p } : x);
+  return {
+    bewegungen: (S.bewegungen || []).map((b) => (b && (b.typ === "ausgabe" || b.typ === "rueckgabe") ? stempeln(b) : b)),
+    rueckgaben: (S.rueckgaben || []).map(stempeln),
+  };
 }

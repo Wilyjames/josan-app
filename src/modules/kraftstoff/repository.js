@@ -3192,7 +3192,7 @@ function vorschussAlsSchuld(S, anfrageId) {
 //  06.11.2026 · AUDIT-KOSTEN K02 / K03 — UN BELEG TARDIF NE DOUBLE PAS LA
 //  DETTE. Quand le Kraftstoff-Manager a déjà TRANCHÉ l'avance — « fehlendes
 //  Geld » (`storno_vorschuss` non contre-passé sur la transaction) ou
-//  Rückzahlung `erledigt` sur l'Anfrage —, la dette du salarié est fixée. Un
+//  Rückzahlung `offen` (réclamée en entier, K03b) ou `erledigt` sur l'Anfrage —, la dette du salarié est fixée. Un
 //  Tankbeleg déposé ENSUITE (écran ouvert avant la décision, envoi rejoué par
 //  la file hors ligne) ajoutait sa `tankbeleg_differenz` par-dessus : 50 €
 //  reçus, 60 € proposés sur la paie. Décision de A (06.11) : AUCUNE
@@ -3207,8 +3207,9 @@ function vorschussAbgeschlossen(S, tx) {
   const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
   if (bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id)))
     return "fehlendes_geld";
-  if ((S.rueckzahlungen || []).some((r) => r && r.anfrageId === tx.anfrageId && r.status === "erledigt"))
-    return "rueckzahlung_erledigt";
+  const rz = (S.rueckzahlungen || []).filter((r) => r && r.anfrageId === tx.anfrageId);
+  if (rz.some((r) => r.status === "erledigt")) return "rueckzahlung_erledigt";
+  if (rz.some((r) => r.status === "offen")) return "rueckzahlung_offen";   // K03b (verdict de C.aud-kosten) : réclamée en entier = déjà tranchée
   return null;
 }
 
