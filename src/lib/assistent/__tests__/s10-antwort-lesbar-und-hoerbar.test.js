@@ -202,7 +202,7 @@ describe("S10 · unité — l'anatomie d'une réponse (Wortlaut 324)", () => {
   it("un refus garde sa phrase et sa sortie ; rien à dire ne fabrique pas de tête", () => {
     const g = gliedern(formulieren(frageStellen("Wie wird das Wetter?", EINSATZLEITUNG, welt()), "de"));
     expect(g.kopf.text).toBe("Diese Frage kenne ich nicht.");
-    expect(g.hinweise[0].text).toMatch(/fünf Fragen/);
+    expect(g.hinweise[0].text).toMatch(/neun Fragen/);
     expect(gliedern(null).kopf).toBeNull();
     expect(gliedern({ art: "refus", saetze: [] }).kopf).toBeNull();
   });

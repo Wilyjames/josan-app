@@ -24,6 +24,8 @@ import { ansichtenVon } from "../roles.js";
 import { dayDate, isoDay, berlinTag } from "../dates.js";
 import { nkSichtbarFuer } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
+import { wasFehlt } from "../../modules/zeitbefund/logic.js";
+import { geschlosseneMonate } from "../../modules/abschluss/logic.js";
 import * as wochenLots from "../planung/wochenLots.js";
 import { vergleichen, MASS } from "./vergleichen.js";
 import { simulieren, ART as SIM_ART } from "./simulieren.js";
@@ -289,6 +291,52 @@ function anomalieFrage(n, kontext, welt) {
   return { ...kopf, parameter: { mass }, antwort: anomalien({ mass, punkte, darf: true }) };
 }
 
+
+// ------------------------------------------------------------
+//  LES FAITS DES PROCÉDURES, lus dans le monde, jamais devinés.
+//  Un fait n'est posé que si sa source est LUE ET qu'elle dit quelque chose
+//  du sujet ; sinon il reste ABSENT (= « nicht geprüft », avec sa source).
+//   · lohn.ist_stunden_vollstaendig : `welt.zeitbefunde` (Zeitbefunde) du mois,
+//     par `wasFehlt` ; aucun Zeitbefund ce mois-là = rien lu, donc absent.
+//   · lohn.monat_geschlossen        : `welt.abschluesse` (carte du dépôt des
+//     clôtures) par `geschlosseneMonate` ; carte absente = absent.
+//  Tous les autres faits restent ABSENTS : les Abweichungen du Zeiterfassung et les
+//  Nachweise du mois n'ont pas de source dans `welt` ; les faits « lnw.* » portent
+//  sur UN dossier choisi (un dossier a toujours l'état « angefordert » : le lire
+//  comme « vorbereitung angelegt » serait un faux vrai) ; « ma.* » sur UNE personne.
+// ------------------------------------------------------------
+/** Le mois d'une clôture : celui que la phrase nomme, sinon le mois d'AVANT « jetzt ». */
+function monatDerProzedur(n, welt) {
+  const s = seiteAus(n, welt);
+  if (s && s.art === "monat") return s.von.slice(0, 7);
+  const j = welt && welt.jetzt ? new Date(welt.jetzt) : new Date();
+  const d = Number.isNaN(j.getTime()) ? new Date() : j;
+  const v = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+  return `${v.getFullYear()}-${zwei(v.getMonth() + 1)}`;
+}
+
+export function prozedurFaktenLesen(id, welt, monat) {
+  const f = {};
+  if (id === "lohn_monatsabschluss" && monat) {
+    if (welt && Array.isArray(welt.zeitbefunde)) {
+      const imMonat = welt.zeitbefunde.filter((z) => z && txt(z.tag).slice(0, 7) === monat);
+      if (imMonat.length) f["lohn.ist_stunden_vollstaendig"] = !imMonat.some((z) => wasFehlt(z).includes("ist"));
+    }
+    if (welt && welt.abschluesse && typeof welt.abschluesse === "object") {
+      f["lohn.monat_geschlossen"] = geschlosseneMonate(welt.abschluesse).includes(monat);
+    }
+  }
+  return f;
+}
+
+/** Le profil a-t-il une procédure à mener ? (droit de la puce d'exemple) */
+export const prozedurDarf = (k) => {
+  const d = txt(k && k.drole);
+  return d && prozedurenFuer(PROFIL_DER_PROZEDUR[d] || d).length > 0
+    ? null : KEIN_RECHT("Diese Schrittfolge gehört zu einem anderen Profil.");
+};
+export const fachDarfPlan = (k) => darfAnsicht(k, "plan", RECHT_AUSGANG.plan);
+
 const PROZEDUR_WAHL = Object.freeze([
   [/monatsabschluss|lohn/, "lohn_monatsabschluss"],
   [/mitarbeiter|aufnehm/, "mitarbeiter_aufnehmen"],
@@ -311,7 +359,11 @@ function prozedurFrage(n, kontext, welt) {
     return { ...kopf, refus: KEIN_RECHT("Diese Schrittfolge gehört zu einem anderen Profil.") };
   }
   if (!id) return { ...kopf, parameter: { prozedur: null }, antwort: { frage: FACH.PROZEDUR, gemessen: false, grund: "keine_prozedur", gesten: [] } };
-  const fakten = welt && welt.prozedurFakten && typeof welt.prozedurFakten === "object" ? welt.prozedurFakten : null;
+  // Les faits se LISENT dans le monde déjà tenu (voir `prozedurFaktenLesen`) ;
+  // ceux que l'hôte pose lui-même dans `welt.prozedurFakten` l'emportent.
+  const monat = id === "lohn_monatsabschluss" ? monatDerProzedur(n, welt) : null;
+  const fakten = { ...prozedurFaktenLesen(id, welt, monat),
+    ...(welt && welt.prozedurFakten && typeof welt.prozedurFakten === "object" ? welt.prozedurFakten : {}) };
   const stand = prozedurStand(id, fakten);
   const g = prozedurGeste(stand);
   const erlaubt = ansichtenVon(drole);
@@ -319,7 +371,7 @@ function prozedurFrage(n, kontext, welt) {
   const gesten = g && erlaubt.includes(g.ziel)
     ? [{ id: "prozedur_oeffnen", art: "navigation", label: "Schritt öffnen", ziel: { view: g.ziel } }] : [];
   return { ...kopf, parameter: { prozedur: id },
-    antwort: { frage: FACH.PROZEDUR, gemessen: true, stand, titel: prozedurVon(id).titel, gesten } };
+    antwort: { frage: FACH.PROZEDUR, gemessen: true, stand, titel: prozedurVon(id).titel, monat, gesten } };
 }
 
 /**

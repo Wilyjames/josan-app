@@ -163,8 +163,9 @@ describe("VERT · « Auffälligkeiten ? »", () => {
 
 describe("VERT · « Monatsabschluss Schritt für Schritt »", () => {
   const LOHN = { drole: "lohn", person: { name: "Lo Hn" } };
-  it("montre l'état ; les faits non lus sont dits non lus, aucune écriture", () => {
-    const e = frage("Monatsabschluss Schritt für Schritt", LOHN);
+  it("montre l'état ; sans aucune source lue, tout est dit non lu, aucune écriture", () => {
+    const w = welt9(); w.zeitbefunde = null;
+    const e = frage("Monatsabschluss Schritt für Schritt", LOHN, w);
     expect(e.frage).toBe("prozedur");
     expect(e.antwort.stand.fertig).toBe(false);
     expect(e.antwort.stand.nichtGeprueft).toHaveLength(4);
