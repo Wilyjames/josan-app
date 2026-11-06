@@ -1,5 +1,14 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 05:55 Berlin — coordinateur
+- **A poussé : coord/train-A @ 737444c87.** C'est ed9777fb2 plus les 8 correctifs H3, repris par cherry-pick -x. ca85b48a4 n'y est pas, ni le dossier refonte. App.jsx fait 22520 lignes.
+  - Banc ciblé : 1428 fichiers verts sur 1431 (17434 essais), 1 sauté et 2 rouges.
+  - Le 1er rouge est sim5 ⑨, déjà présent avant.
+  - Le 2e est p2.phasec-rendu « cible PEINTE 44 px », un délai dû à la charge : rejoué seul, il passe 23/23.
+  - Rien n'est déployé, le staging reste gelé.
+- **B (t19 @ 58a20d623)** : il porte les 4 lots, plus la suite e09 (e09a1ad6e, 8026b4780, 49cd96fea), qui va dans B seulement. Chaîne et banc en cours (375 fichiers, dont 63 nouveaux).
+- serene : décisions de 05:35 Berlin. Elle finit hotfix+H1 (avec un 2e relecteur) et d5, puis recycle. gate-sweep : H2.
+
 ## 2026-11-06 05:30 Berlin — coordinateur
 - **A** (coord/train-A, depuis ed9777fb2, local) : les 8 correctifs H3 ont été repris par cherry-pick -x. ca85b48a4 n'y est pas, ni le dossier refonte. Banc ciblé en cours ; seul rouge vu : sim5 ⑨, déjà présent avant. Je pousse quand le banc est fini.
 - **B** (t19, local) : coord/h3, r355, juge-harmonie et epic-hamilton 3c3577d6a sont fusionnés. Les seuls conflits portaient sur les tables générées LAUF-4 ; la chaîne les refait. Chaîne + banc après le banc de A, puis push.
