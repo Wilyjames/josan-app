@@ -182,6 +182,15 @@ describe("R-m1 · la clé du KV fait foi", () => {
       [TAG, MA, ENVOI]);
     expect(await urteil(db, 0)).toBe(true);
   }, T);
+  //  m-1 (relecture C.rel-rpc, mutant M8, 150600:114) : une clé KV PRÉSENTE mais VIDE fait foi
+  //  (« jamais envoyée »), même si la table porte un envoi — comme le client (`""` est faux).
+  it("clé KV présente mais vide : jamais envoyée, la table ne la rattrape pas", async () => {
+    const db = await welt();
+    await setzeWa(db, { [wKey(TAG, "Anna Muster")]: "" });
+    await db.query("insert into public.wochenplan_versand (woche_tag, mitarbeiter_id, name_schluessel, gesendet_am) values ($1, $2, 'anna muster', $3)",
+      [TAG, MA, ENVOI]);
+    for (const d of [0, 3, 6]) expect(await urteil(db, d)).toBe(false);
+  }, T);
 });
 
 describe("R-m3 · espaces Unicode : parité avec le client", () => {
