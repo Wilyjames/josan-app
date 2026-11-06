@@ -1,0 +1,78 @@
+# Passation — lot dispoteam-modern (LAUF 4, josan-app)
+
+Tu reprends ce lot sans contexte. Lis ce fichier en entier, charge le skill `lauf4-lot`, puis fais « le prochain geste » (§10). Réponds en français, court. Coordination = session `session_01UVC4SriU6tuHvoUfahvcHa` (send_message : RENDU / BLOQUÉ, ≤ 12 lignes, pas d'accusé de réception). N'attends jamais : continue la file.
+
+## 1. Identité
+- Lot : **dispoteam-modern** (reprise de dispoteam-alle). Branche : `coord/dispoteam-modern` — tu ne pousses QUE là.
+- Tête au 06.11 17:00 : **b7f5e90fb** (TABLEAU) ; dernier commit de code c0c1337e9.
+- Parent réel du lot : **073e02c4c** (passation dispoteam-alle, sur 6e4e87ca9). Toujours l'annoncer ainsi.
+- Dernier RENDU : b7f5e90fb, groupe client c0c1337e9, patch-id `d7290412a726`.
+- Commits au-dessus de 073e02c4c, dans l'ordre : 2cf3a1ca2 (partie 4) · b867ea09c (fusion audio 633da5622) · bc55ec545 (branchement audio) · d8731a556 (cloche ON, jeton 5577, aperçu) · e4b6ac099 (comptes test) · adec798f7 (P2C) · 628c58eef (groupe SQL 150100) · c0c1337e9 (groupe client) · b7f5e90fb (TABLEAU).
+
+## 2. Mandat et décisions du coordinateur (06.11, dans l'ordre)
+1. Partie 4 : coches 1 grise (envoyé) / 2 grises (zugestellt, écrit par le destinataire dans `zugestellt:{konto:ts}`, une écriture groupée) / 2 bleues (lu) ; horloge = file locale, « ! erneut senden » ; info « Zugestellt 15:42 · Gelesen 15:44 ». Présence aktiv/abwesend/offline sur le canal existant `dispo-praesenz` (un champ, track au changement). Statut (80 car., emoji, 1 Stunde/heute/bis ich es ändere ; rapides Im Termin, Auf Baustelle, Pause, Krank, Urlaub ; expiré = invisible sans écriture). Emoji picker (groupes, recherche allemande, récents), réactions `reaktionen:{emoji:[konto]}` par diff, gros emoji 1–3. schreibt… (≤ 1/3 s, éteint 6 s), Antworten (citation), séparateurs de jours, « ↓ neue Nachrichten », PAS de modifier/supprimer. Perf : 1000 msgs/40 profils, < 16 ms par frappe. Toute écriture passe par `uebernehmen` (diff).
+2. Jeton App.jsx **5577** accordé (setDispoProfiles, remplacement pur).
+3. Cloche de réaction **ON avec push** : une par (message, réacteur), changement d'emoji = upsert même id, retrait = retract, jamais vers soi. Aperçu liste « 👍 auf deine Nachricht » tant que le fil n'est pas ouvert, pas compté non-lu.
+4. Audio : fusion 633da5622 + 7 points de `audio/BRANCHEMENT.md`, AUDIO_AN=true à 8/8. **Ne jamais écrire dans `src/modules/dispoteam/audio/`** — exception unique autorisée : la ligne « Sprachnachricht von Tom » → « Sprachnachricht von Tom Leiter » de `audio/__tests__/dispoteam-audio-branche.test.jsx` (à déclarer au RENDU).
+   Puis audio tour 3 accepté (11057c4c2), puis **tour 4 accepté, tête finale 7f46fd4a0, lot audio clos** → fusionner 7f46fd4a0 ; `nimmtAuf` doit inclure « stoppt » (BRANCHEMENT.md:25) ; `vertrag.js` exporte maintenant audioZuGross et dateiSpielbar (adapter les imports si besoin) ; banc de branchement 8/8, ESLint 0.
+5. Comptes test (@josan-test.invalid) exclus partout : SQL `public.ist_testkonto` + client `istTestkonto`.
+6. Corrections relecture P2C (dispoteam-alle) : B1, MJ1–MJ4, mn1–mn11 → faites dans adec798f7 (MJ1 = nom complet via `personName`).
+7. **Relecture P4 de 2cf3a1ca2 : REJETÉE** (preuve `origin/coord/preuves-dt-p4`, PREUVE-P4.md, 0ecea4c43). Pas de bloquant sécurité, 4 majeurs. À faire (§5) : M1, M2, M3, M4 + mineurs.
+8. Groupe « Dispo » : migration 20261106150100 ; membres = comptes Dispo actifs (hors test) ; épinglé avec pastille ; tous écrivent ; coches de groupe ; « Gelesen von / Zugestellt an » ; nom au-dessus des bulles (jamais e-mail) ; « X schreibt… » ; push à tous sauf l'auteur titré « Dispo · <Prénom> » ; « Gruppe stummschalten » coupe le push pas la pastille ; cloche de réaction à l'auteur seul ; droits DB membres seulement (SECURITY DEFINER/RLS), MA ne lit rien, pas de DELETE.
+   **Arts admis (décision finale)** : Nachricht, Sprachnachricht, **Empfehlung et Verweis** ; PAS Aufgabe, Frage, Erinnerung — non proposés au composer, refusés côté serveur avec banc.
+9. Limite déclarée, hors lot : pas de garde serveur sur `state:dispomsgs` (hérité) — à écrire dans le RENDU.
+10. RENDU final UNIQUE : liste des commits + migrations dans l'ordre de pose 140000, 140100, 150050, 150100. La relecture complète (2cf3a1ca2 → tête) ne part qu'après.
+
+## 3. Fait et accepté (preuves)
+- Partie 1 dispoteam-alle : `origin/coord/preuves-dt-p1`.
+- Audio (lot audio) : `origin/coord/dispoteam-audio` @ 7f46fd4a0, accepté.
+- Partie 4 : relue, REJETÉE — `origin/coord/preuves-dt-p4` (0ecea4c43). Rien d'autre de ce lot n'est accepté.
+
+## 4. Fait, pas encore relu
+bc55ec545 (branchement audio 633da5622), d8731a556, e4b6ac099, adec798f7, 628c58eef (SQL groupe, banc pglite 8/8, mutants 7/7), c0c1337e9 (client groupe, banc 7/7, mutants 6/7 + 1 équivalent, captures 390 clair/sombre `docs/AUTOPILOT/VT2609/LAUF-4/dispoteam-alle/mobil-390-gruppe-*`).
+⚠ Le groupe a été fait AVANT les corrections P4 (ordre demandé : P4 puis groupe). Le dire au RENDU.
+
+## 5. Reste à faire, dans l'ordre (commits au-dessus de la tête ; rouge → vert → mutants pour chaque)
+1. Ligne « Tom Leiter » dans audio-branche (seule ligne autorisée dans audio/).
+2. Fusion `origin/coord/dispoteam-audio` 7f46fd4a0 ; `nimmtAuf` inclut « stoppt » (DispoTeamPanel.jsx ET DispoGruppe.jsx) ; banc branchement 8/8.
+3. **M1** (Panel ~280-286) : « gelesen » seulement si fil ouvert ET `document.visibilityState==='visible'` ; au retour visible, marquer lu. Rouge : onglet caché + message reçu ⇒ au plus 2 coches grises. Idem fil de groupe (DispoGruppe marque lu à l'ouverture).
+4. **M2** (Panel ~559→224) : `kollege` stable (mémo par id + champs utiles), le fil ne dépend pas de la présence. Rouge navigateur : 1000 msgs, 5 changements de présence ⇒ 0 rendu du fil (`window.__bank.faden`).
+5. **M3** : ESLint 0 nouvelle erreur sur TOUS les fichiers touchés depuis 073e02c4c.
+6. **M4** : migration **20261106150050** : `public.dispo_status_setzen(text)` SECURITY DEFINER, `search_path=''`, écrit UNIQUEMENT l'entrée dispoprofile de l'appelant, tronque à 80 ; ouverte aux comptes de `dispo_team_konten`, refusée aux comptes test. Le client n'écrit plus `state:dispoprofiles` en entier pour le statut (statusSpeichern → rpc en mode serveur). Banc pglite : moi oui, l'autre non, MA non, test non.
+7. Mineurs P4 : emojiTabelle.js (💧 en double, clé React unique, en-tête juste) ; citation : nom par la fonction de nom unique (Moderne.jsx ~134), modern.js ~266 ne stocke jamais l'e-mail (sans fromId ⇒ envoi refusé), citer son propre message affiche MON nom (Panel ~487) ; `jetzt` avance par minuterie à la minute (statut expiré, Erinnerung échue) ; logic.js ~574 fusion ne perd pas les réactions des autres (sonde U2) ; « schreibt… » : `von` vérifié contre la clé de présence de l'émetteur ; la Schnellwahl montre « abwesend » ; captures en sombre aussi (partie 4) ; tuer les mutants M4, M9, M14, M16 de la preuve P4.
+8. Groupe : ajouter **Empfehlung et Verweis** (gruppe.js `GRUPPE_ARTEN`, composer, SQL 150100 corrigé sur place car non posé) ; Aufgabe/Frage/Erinnerung refusés serveur + banc pglite.
+9. RENDU final unique (sha, patch-id avec parent réel 073e02c4c, ahead/behind, fichiers, bancs rouge→vert, mutants, codes, captures, limite dispomsgs, ordre de pose des migrations).
+
+## 6. Jetons App.jsx et migrations
+- Lignes d'App.jsx tenues par la lignée dispoteam (alle + modern) : **1350, 5577, 17783, 17864, 17874, 18180, 18191, 18254**. Celle de ce lot : 5577 seulement (`setDispoProfiles={props.setDispoProfiles}`). Invariants : App.jsx 22520 lignes, roles.js 1901, styles.js 21440.
+- Migrations, ordre de pose : **20261106140000** (erinnerung sichtbar_ab + `ist_testkonto`) → **20261106140100** (dispo_team_konten actifs, hors test) → **20261106150050** (statut, À ÉCRIRE) → **20261106150100** (groupe). **Aucune n'est posée.** 140000 doit être posée AVANT le client (glockeZeilen lit `sichtbar_ab`).
+
+## 7. Pièges, limites, rouges attendus
+- Pas de garde serveur sur `state:dispomsgs` (hérité, déclaré).
+- Tests SSR (renderToStaticMarkup), pas de jsdom ; perf navigateur mesurée en p90 (bruit en parallèle).
+- `aufgabeGueltig` : avec konten serveur, appariement par fromId seulement.
+- Le banc de captures régénère TOUTES les images : ne commiter que les nouvelles, remettre les autres (`git checkout -- <fichier>`).
+- Rouge attendu tant que §5.1 n'est pas fait : `dispoteam-audio-branche` « Sprachnachricht von Tom ».
+- Mutant survivant déclaré équivalent (groupe) : garde `m.fromId` dans `dispoGruppeRepository.reagieren` (reaktionGlocke rend déjà null sur son propre message).
+- Interdits : PR, git stash, force-push, main, v2-socle, vraie base, déploiement, ouvrir staging/prod, secrets, vraies données (seulement @example.test), commentaires GitHub, sous-agents, boucles d'attente, fichier d'un autre lot, artefacts fabriqués (LIENS-*.json, gate-sweep.json, *.kontrolle.json…), identifiant de modèle dans les commits.
+- Pied de commit : `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` puis `Claude-Session: https://claude.ai/code/session_01UVC4SriU6tuHvoUfahvcHa`.
+
+## 8. Commandes
+```
+npx vitest run src/modules/dispoteam src/modules/notifications src/__tests__/audit-schirm-rendu.test.js > /tmp/r.log 2>&1; echo EXIT=$?
+npx vitest run src/__tests__/dispoteam-erinnerung-sichtbar-ab-pglite.test.js src/__tests__/dispoteam-gruppe-pglite.test.js > /tmp/p.log 2>&1; echo EXIT=$?
+npx vitest run src/modules/dispoteam/audio > /tmp/a.log 2>&1; echo EXIT=$?          # dont branchement 8/8
+npx vitest run src/modules/dispoteam/__tests__/dispoteam-modern-browser.test.js > /tmp/b.log 2>&1; echo EXIT=$?   # navigateur (perf, audio) ; DT_FOTOS=1 pour les captures
+npx eslint <fichiers touchés depuis 073e02c4c>
+node scripts/v10/lauf4/liens.mjs --plan --controle; echo $?
+node scripts/v10/lauf4/refus-motif-leer.mjs; echo $?
+npm run build > /tmp/bd.log 2>&1; echo $?
+wc -l src/legacy/App.jsx src/lib/roles.js src/styles.js   # 22520 / 1901 / 21440
+```
+Patch-id : `git show <sha> | git patch-id --stable`.
+
+## 9. État
+Arbre propre, tout est poussé (code : tête b7f5e90fb ; ce fichier : commit suivant sur origin/coord/dispoteam-modern).
+
+## 10. Le prochain geste
+§5.1 puis §5.2 : changer la ligne « Tom Leiter », `git merge origin/coord/dispoteam-audio` (7f46fd4a0), ajouter « stoppt » à `nimmtAuf` dans DispoTeamPanel.jsx et DispoGruppe.jsx, jouer `npx vitest run src/modules/dispoteam/audio`, commit, push. Puis M1.
