@@ -1,0 +1,32 @@
+diff --git a/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js b/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
+index 947182137..d859f3059 100644
+--- a/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
++++ b/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
+@@ -28,7 +28,7 @@ const istW4 = (f) => W4_32.includes(f.split("_")[0]);
+ // après les W4-3.2, comme le Deploy-Agent ; tout le reste de B est inchangé, la zusicherung aussi.
+ // 03.11.2026 (PERF RLS) : 20261103120000 ersetzt app_state_ma_sitzung nur, wenn die EXT-13-Fassung
+ // (20261030130300) schon liegt — sie folgt ihr also, in B wie in der Production.
+-const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177600", "20261103180000", "20261106120500", "20261106120520", "20261106140300"];   // droits-fuites B2 : greffe sur verlauf_seite / verlauf_zu_refs après H2 177600   // ZUG5 (04.11) : H2 177600 (verlauf_lesbare_domaenen) et S1 180000 (app_state_lesbar/schreibbar) redéfinissent après 120000, gardés sur sa forme   // 03.11 : 120200 (lese_form_cache) redéfinit kvl_quelle_sql/kvl_gemerkt_domaenen après 130300
++const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177600", "20261103180000", "20261106120500", "20261106120520", "20261106140300", "20261107192", "20261108100"];   // droits-fuites B2 : greffe sur verlauf_seite / verlauf_zu_refs après H2 177600   // ZUG5 (04.11) : H2 177600 (verlauf_lesbare_domaenen) et S1 180000 (app_state_lesbar/schreibbar) redéfinissent après 120000, gardés sur sa forme   // 03.11 : 120200 (lese_form_cache) redéfinit kvl_quelle_sql/kvl_gemerkt_domaenen après 130300
+ const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
+ 
+ async function bauen(reihe) {
+diff --git a/supabase/migrations/20261107192700_ln_l123_probe_lotb_angleichen.sql b/supabase/migrations/20261107192700_ln_l123_probe_lotb_angleichen.sql
+new file mode 100644
+index 000000000..894c159ec
+--- /dev/null
++++ b/supabase/migrations/20261107192700_ln_l123_probe_lotb_angleichen.sql
+@@ -0,0 +1,13 @@
++-- =============================================================================
++-- LN-L123 · probe LOT B (07.11.2026, relecture A.rel-droits) — 20261107192500 pose sur app_state
++-- le déclencheur trg_15w_app_state_ln_ma_inhalt sans réaligner la probe du chemin direct des
++-- documents (dokumente_wache_probe) : dokumente_probe_paritaet() → fehlt = [trg_15w…].
++-- GESTE : rejouer dokumente_probe_wachen_angleichen(), gardé (comme 20261107100000). Rejouable.
++-- =============================================================================
++do $probe$
++begin
++  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
++    perform public.dokumente_probe_wachen_angleichen();
++  end if;
++end
++$probe$;

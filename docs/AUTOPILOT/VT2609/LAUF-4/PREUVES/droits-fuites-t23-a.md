@@ -45,3 +45,19 @@ Hors lot : rechte/rollen-inventar-wache est aussi rouge sur la prod t23 nue (mes
   59 verts, 2 ROUGES : h2/verlauf-lese-index-perf et h2/verlauf-tueren-domaenen-perf (zeitbaenke). Cause : le harnais
   h2/_h2-welt.js saute 120500 et rejoue 140300 (« 140300 exige 120500 »). Avec la ligne de
   droits-fuites-t23-h2-welt.patch : 10/10.
+
+## droits-fuites-t23 0d8efe9cf (= b4fca09ab + correctif 1dcdf56b0, patch-id d93f2193fa61) : ACCEPTÉ
+Il manque l'entrée « ausstehend » "20261106120520": ["trigger:dokumente_wache_probe.probe_trg_13_notifv2_ohne_stueck"].
+
+## Arbre du train 24 : kv-droits-t24 ce171167d (prod ccb09a89f + df b4fca09ab + ln 946ebad28 + kv-droits) + 0d8efe9cf + d772bf88e
+Les deux fusions se font sans conflit. Trois rouges :
+- lot-b/lotb-wachen-probe et lotb-nachzug : VRAI écart de garde dans ln-l123. 20261107192500 pose trg_15w_app_state_ln_ma_inhalt
+  sur app_state sans réaligner la probe. Il est DÉJÀ rouge sur ln-l123 seul (946ebad28 : 2 rouges sur 17). Mon verdict
+  « rebase pur » ne jouait pas lot-b : je le corrige ici. Correctif : migration neuve 20261107192700 (rappel gardé de
+  dokumente_probe_wachen_angleichen) + son entrée « ausstehend » (trigger:dokumente_wache_probe.probe_trg_15w_app_state_ln_ma_inhalt).
+- w4/w4-reihenfolge « même catalogue » : HARNAIS. Dans le monde B, les greffes de ln (192xxx) et de kv-droits (108100xxx) sur
+  app_state_ma_projektion passent avant celle de 120500 : le texte diffère, le comportement non. Correctif : les préfixes
+  "20261107192" et "20261108100" rejoignent NACH_32.
+Patch : train24-ln-probe-w4.patch (sur l'arbre fusionné). Avec le patch : droits-fuites + anrufen + kv-droits + w4-adapter + s1 +
+lot-c + rechte/zurueck + r35 + w4-reihenfolge + lot-b + audit-ln + h2 = 79 fichiers, 775/775, EXIT=0.
+Décision t24 de B.kvdroits (rechte/zurueck garde aussi la part LN_L123) : retenue, même règle que B1 et KV-DROITS.
