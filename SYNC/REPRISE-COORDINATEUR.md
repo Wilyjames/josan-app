@@ -97,6 +97,10 @@ On les joint par send_message (MCP claude-code-remote), avec leur session_id. K3
 - En pause : générateur du tutoriel (train 22), s53.
 
 ### gate-sweep — session_01CJuqpp7RJVYKuXR4UygvFn — ÉTAT : SYNC/ETAT-gate-sweep.md
+- **RECYCLÉE (quota) à 05:40 UTC.** Son prompt de reprise : SYNC/REPRISE-gate-sweep/PROMPT-DE-REPRISE.md (coord/sync-fenetres 4c80bbc94).
+  - H2 h2-ca85 @ 184beff2d est sauvé en patches, mais **ni la suite complète ni les relectures ne sont faites : ne le prends pas encore**.
+  - E3 (a)…(e) sont sauvés en patches. Ils ne sont pas dans 3c3577d6a, et (d)(e) ne sont pas relus.
+  - Les 98 ancres sont sauvées en bundle.
 - **H2 assemblé** : h2-ca85 @ 184beff2d (worktree /root/h2), 22 commits sur ca85b48a4, sans fusion. La suite complète et les relectures par grappe tournent.
 - À la remise : elle fusionne dans claude/epic-hamilton-bfiuy1, pousse, et t'envoie la liste exacte des commits.
   - Toi : B par fusion ; A par cherry-pick -x des seuls commits de correctif.
