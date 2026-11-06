@@ -45,7 +45,7 @@ import { unpackWeek } from "../../src/lib/woche.js";
 import { ohneStand } from "../../src/lib/planStand.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { tageLesen, EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN, WERT_FAMILIEN } from "../../src/lib/dispo/wocheUmschluesseln.js";
-import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich } from "../../src/lib/dispo/wocheLeeren.js";
+import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied } from "../../src/lib/dispo/wocheLeeren.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
 import { appStateCas, appStateAnlegen, probeLaufen, sichtLesen, abweichungen } from "./woche-ersetzen.mjs";
 
@@ -116,8 +116,13 @@ async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
     console.log(`  CE QUE PORTE LE DIMANCHE (vidé) : ${so.length ? "" : "rien"}`);
     for (const x of so) console.log(`    · Kasten ${x.bi} « ${x.titel || "—"} » ${x.uhrzeit || "sans heure"} · ${x.personen} affectation(s)${x.aktiv ? "" : " (sans Schicht)"}`);
   }
+  //  Deux gardes : la forme stockée identique À L'OCTET hors des jours vidés
+  //  (premier chemin JSON imprimé), et la lecture case par case.
+  const roh = rohAbweichungen(altGepackt, neu, tage);
+  if (roh.length) halt(2, `REFUS : la forme vidée change la forme stockée hors des jours vidés ; premier écart : ${roh[0]}${roh.length > 1 ? ` (+${roh.length - 1} : ${roh.slice(1, 6).join(", ")}${roh.length > 6 ? ", …" : ""})` : ""}. Rien n'est écrit.`);
   const fehler = ausserhalbGleich(altGepackt, neu, tage);
   if (fehler.length) halt(2, `REFUS : la forme vidée change des jours hors --tage (${fehler.join(" ; ")}). Rien n'est écrit.`);
+  console.log(`  hors des jours vidés : forme stockée identique à l'octet (${T.size === 7 ? "semaine entière" : "t, d, p, m gardé, a, rn"})`);
   //  Les clés dépendantes : relues pour être DITES, jamais écrites.
   const abh = {};
   const motif = new RegExp(`^${tag.replace(/\./g, "\\.")}_\\d+_(\\d)_`);
@@ -199,6 +204,8 @@ async function pruefen({ SQL, welt, lesen, ts }) {
   const kv = wk ? jsonOderNull(wk.value) : null;
   diff(`${key} (KV)`, woche(soll), kv ? woche(kv) : null);
   for (const f of ausserhalbGleich(vorher, kv, tage)) ecarts.push(`${key} (KV) hors --tage : ${f}`);
+  const brut = ersterUnterschied(soll, kv);
+  if (brut) ecarts.push(`${key} (KV, forme stockée) : premier écart à ${brut}`);
   const ak = (await SQL(welt, planTabellenSaetze(tag, soll, "-").akteur))[0];
   if (!ak || !ak.id) ecarts.push(`${key} (plan_woche_lesen) : aucun profil master actif pour lire les tables`);
   else {

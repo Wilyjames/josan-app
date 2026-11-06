@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { packWeek, unpackWeek } from "../../woche.js";
-import { wocheLeeren, ausserhalbGleich } from "../wocheLeeren.js";
+import { wocheLeeren, ausserhalbGleich, rohAbweichungen, ersterUnterschied } from "../wocheLeeren.js";
 
 const TAG = "28.09-04.10.26";
 const leer = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "" });
@@ -29,9 +29,11 @@ describe("wocheLeeren : la forme vidée", () => {
     expect(b.pers[0].perDay[5].gemeldet).toBe("Zora Erfunden");
   });
 
-  it("les jours vidés n'ont plus de titre propre ; la semaine entière n'a plus de Kasten", () => {
+  it("les jours vidés perdent leur titre, sauf le titre de repli d'un jour gardé ; la semaine entière n'a plus de Kasten", () => {
     const alt = woche(kasten(["Nord", "Nord", "", "", "", "", ""], [0, 1, 3], [0]));
-    expect(unpackWeek(wocheLeeren(alt, [0, 1])).blocks[0].titles.slice(0, 2)).toEqual(["", ""]);
+    //  Le jeudi gardé n'a pas de titre propre : le premier titre (lundi) reste, le mardi part.
+    expect(wocheLeeren(alt, [0, 1]).blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
+    expect(wocheLeeren(woche(kasten(["Nord", "Nord", "", "Nord", "", "", ""], [0, 1, 3], [0])), [0, 1]).blocks[0].t).toEqual(["", "", "", "Nord", "", "", ""]);
     expect(unpackWeek(wocheLeeren(alt)).blocks).toEqual([]);
   });
 
@@ -52,10 +54,58 @@ describe("wocheLeeren : la forme vidée", () => {
     const alt = woche(kasten(["Nord", "", "", "", "", "", ""], [0], [0, 5]));
     const neu = wocheLeeren(alt, [0]);
     expect(ausserhalbGleich(alt, neu, [0])).toEqual([]);
-    expect(unpackWeek(neu).blocks[0].titles[5]).toBe("Nord");
+    expect(neu.blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
     const faux = unpackWeek(neu); faux.blocks[0].pers[0].perDay[5].gemeldet = "Yann Probe";
     expect(ausserhalbGleich(alt, packWeek(faux), [0])).toEqual(["Kasten 0 jour 5 a changé"]);
     const titre = unpackWeek(neu); titre.blocks[0].titles[5] = "Sued";
     expect(ausserhalbGleich(alt, packWeek(titre), [0])).toEqual(["Kasten 0 jour 5 a changé"]);
+  });
+
+  //  La FORME RÉELLE du 28.09 (coordinateur, 06.11) : des Kästen à cheval sur
+  //  septembre et octobre, un titre porté par un seul jour de septembre, du
+  //  matériel daté des deux côtés et sans jour, un Zusatz, des sids stockés.
+  const reel = () => {
+    const a = kasten(["Ost", "", "", "", "", "", ""], [1, 4], [1, 4, 6]);
+    a.days[4].z = "Nachtarbeit";
+    a.mat = [{ tag: "5", name: "Schild", menge: "2", status: "", standort: "" }, { tag: "0", name: "Bauzaun", menge: "1", status: "", standort: "" }, { tag: "", name: "Kehrmaschine", menge: "1", status: "", standort: "" }, { tag: "3", name: "Absperrung", menge: "4", status: "", standort: "" }];
+    a.pers.push({ perDay: Array.from({ length: 7 }, (_, d) => zelle(d === 2 || d === 3 ? "Yann Probe" : "")) });
+    const b = kasten(["Nur Sept", "Nur Sept", "Nur Sept", "", "", "", ""], [0, 1, 2], [0]);
+    const c = kasten(["", "", "", "Nur Okt", "", "", ""], [3, 5], [3, 5]);
+    return woche(a, b, c);
+  };
+  it("forme réelle du 28.09 (--tage=0,1,2) : les jours 3-6 identiques À L'OCTET (t, d, p, m gardé, a, rn), titres effectifs gardés", () => {
+    const alt = reel(), neu = wocheLeeren(alt, [0, 1, 2]);
+    expect(rohAbweichungen(alt, neu, [0, 1, 2])).toEqual([]);
+    expect(neu.blocks).toHaveLength(3);
+    alt.blocks.forEach((b, bi) => {
+      const c = neu.blocks[bi];
+      expect([c.a, c.rn]).toEqual([b.a, b.rn]);
+      for (const d of [3, 4, 5, 6]) {
+        expect(c.t[d]).toBe(b.t[d]);
+        expect(JSON.stringify(c.d[d])).toBe(JSON.stringify(b.d[d]));
+        b.p.forEach((row, i) => expect(JSON.stringify(c.p[i][d])).toBe(JSON.stringify(row[d])));
+      }
+      expect(c.m.map((m) => JSON.stringify(m))).toEqual(b.m.filter((m) => !["0", "1", "2"].includes(String(m[0]))).map((m) => JSON.stringify(m)));
+      for (const d of [0, 1, 2]) {
+        expect(c.d[d].every((x) => x === "")).toBe(true);
+        c.p.forEach((row) => expect(row[d]).toEqual(["", "", "", ""]));
+      }
+    });
+    //  « Ost » ne portait son titre qu'au mardi (vidé) : le jeudi gardé l'affiche encore.
+    expect(neu.blocks[0].t[0]).toBe("Ost");
+    expect(neu.blocks[1].t).toEqual(["", "", "", "", "", "", ""]);
+    expect(ausserhalbGleich(alt, neu, [0, 1, 2])).toEqual([]);
+  });
+
+  it("le garde brut nomme le PREMIER chemin JSON qui diffère", () => {
+    const alt = reel(), neu = wocheLeeren(alt, [0, 1, 2]);
+    const faux = JSON.parse(JSON.stringify(neu)); faux.blocks[2].p[0][4][1] = "Yann Probe";
+    expect(rohAbweichungen(alt, faux, [0, 1, 2])[0]).toBe("blocks[2].p[0][4][1]");
+    const faux2 = JSON.parse(JSON.stringify(neu)); faux2.blocks[0].m.reverse();
+    expect(rohAbweichungen(alt, faux2, [0, 1, 2])[0]).toMatch(/^blocks\[0\]\.m/);
+    const faux3 = JSON.parse(JSON.stringify(neu)); faux3.blocks[0].d[4][0] = "08:00-16:00";
+    expect(rohAbweichungen(alt, faux3, [0, 1, 2])).toEqual(["blocks[0].d[4][0]"]);
+    expect(ersterUnterschied({ a: [1, { b: 2 }] }, { a: [1, { b: 3 }] })).toBe("a[1].b");
+    expect(ersterUnterschied({ a: 1 }, { a: 1 })).toBe(null);
   });
 });

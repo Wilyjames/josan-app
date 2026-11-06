@@ -19,7 +19,7 @@
 //     corruption que le recalage d'octobre a dû réparer.
 // ============================================================
 import { packWeek, unpackWeek } from "../woche.js";
-import { tageLesen, kastenTeil } from "./wocheUmschluesseln.js";
+import { tageLesen } from "./wocheUmschluesseln.js";
 
 const t = (v) => (v == null ? "" : String(v).trim());
 const aktiv = (D) => !!(D && (t(D.uhrzeit) || t(D.kunde) || t(D.anr)));
@@ -30,19 +30,82 @@ const zelleVoll = (x) => !!(x && (t(x.gemeldet) || t(x.abgerechnet) || t(x.funkt
 const traegt = (b, d) => aktiv(b && b.days && b.days[d]) || ((b && b.pers) || []).some((p) => zelleVoll(p && p.perDay && p.perDay[d]));
 const ALLE = [0, 1, 2, 3, 4, 5, 6];
 
-/** La semaine (forme stockée, packWeek) vidée sur `tage` ; rend la forme stockée. */
+//  Les formes vides que packWeek écrit : un jour (13 champs), une case de
+//  personne (4 champs).
+const LEER_TAG_ROH = () => Array(13).fill("");
+const LEER_ZELLE_ROH = () => ["", "", "", ""];
+const tagRoh = (m) => (Array.isArray(m) && /^\d$/.test(t(m[0])) ? Number(t(m[0])) : null);
+
+/**
+ * La semaine (forme STOCKÉE, packWeek) vidée sur `tage` ; rend la forme stockée.
+ * 06.11 (coordinateur, plan prod du 28.09) : les jours hors `tage` sortent
+ * IDENTIQUES À L'OCTET — ils viennent d'être écrits depuis Excel et contrôlés.
+ * Le travail se fait donc SUR LA FORME STOCKÉE, sans la redéplier : seuls
+ * t[d], d[d] et p[i][d] des jours vidés, et le matériel daté de ces jours,
+ * changent. Le titre : celui d'un jour vidé part, SAUF s'il est le titre de
+ * repli (le premier non vide) d'un jour gardé qui porte quelque chose sans
+ * titre propre ; il reste alors, pour que ce jour garde son nom.
+ */
 export function wocheLeeren(gepackt, tage = ALLE) {
   const T = tageLesen(tage);
-  const alt = unpackWeek(gepackt || {});
-  const blocks = T.size === 7 ? [] : (alt.blocks || []).map((b) => {
-    const k = kastenTeil(b, (d) => d < 0 || !T.has(d));
-    //  06.11 (plan prod du 28.09) : kastenTeil ne fige le titre effectif que
-    //  sur un jour gardé AVEC Schicht ; un jour gardé qui ne porte qu'une
-    //  personne le garde aussi (sinon elle resterait sous un Kasten sans nom).
-    for (let d = 0; d < 7; d++) if (!T.has(d) && !t(k.titles[d]) && traegt(b, d)) k.titles[d] = titelAm(b, d);
-    return k;
+  const roh = JSON.parse(JSON.stringify(gepackt || {}));
+  if (T.size === 7) { const alt = unpackWeek(gepackt || {}); return packWeek(unpackWeek(packWeek({ tag: alt.tag, monday: alt.monday, blocks: [] }))); }
+  const entpackt = unpackWeek(gepackt || {});
+  (roh.blocks || []).forEach((b, bi) => {
+    if (!b) return;
+    const eb = entpackt.blocks[bi];
+    if (Array.isArray(b.t)) {
+      const f = b.t.findIndex((x) => !!t(x));
+      const braucht = f >= 0 && T.has(f) && ALLE.some((d) => !T.has(d) && !t(b.t[d]) && traegt(eb, d));
+      for (const d of T) if (d < b.t.length && !(braucht && d === f)) b.t[d] = "";
+    }
+    if (Array.isArray(b.d)) for (const d of T) if (d < b.d.length) b.d[d] = LEER_TAG_ROH();
+    if (Array.isArray(b.p)) b.p.forEach((row) => { if (Array.isArray(row)) for (const d of T) if (d < row.length) row[d] = LEER_ZELLE_ROH(); });
+    if (Array.isArray(b.m)) b.m = b.m.filter((m) => { const d = tagRoh(m); return d == null || !T.has(d); });
   });
-  return packWeek(unpackWeek(packWeek({ tag: alt.tag, monday: alt.monday, blocks })));
+  return roh;
+}
+
+/** Le premier chemin JSON où `a` et `b` diffèrent, ou null. */
+export function ersterUnterschied(a, b, pfad = "") {
+  if (JSON.stringify(a) === JSON.stringify(b)) return null;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) { const u = ersterUnterschied(a[i], b[i], `${pfad}[${i}]`); if (u) return u; }
+    return pfad || "(racine)";
+  }
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+    for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])]) { const u = ersterUnterschied(a[k], b[k], pfad ? `${pfad}.${k}` : k); if (u) return u; }
+  }
+  return pfad || "(racine)";
+}
+
+/**
+ * LE GARDE BRUT : tout ce qui n'appartient pas aux jours vidés doit être
+ * identique à l'octet dans la forme stockée. Rend la liste des chemins JSON
+ * qui diffèrent (le premier en tête) ; [] = identique.
+ */
+export function rohAbweichungen(vorher, nachher, tage) {
+  const T = tageLesen(tage);
+  if (T.size === 7) return [];
+  const A = vorher || {}, N = nachher || {};
+  const out = [];
+  const pruef = (pfad, x, y) => { const u = ersterUnterschied(x, y, pfad); if (u) out.push(u); };
+  for (const k of [...new Set([...Object.keys(A), ...Object.keys(N)])]) if (k !== "blocks") pruef(k, A[k], N[k]);
+  const ab = A.blocks || [], nb = N.blocks || [];
+  if (ab.length !== nb.length) out.push(`blocks (${ab.length} → ${nb.length} Kästen)`);
+  ab.forEach((b, bi) => {
+    const c = nb[bi] || {}, P = `blocks[${bi}]`;
+    for (const k of [...new Set([...Object.keys(b || {}), ...Object.keys(c)])]) {
+      if (["t", "d", "p", "m"].includes(k)) continue;
+      pruef(`${P}.${k}`, b[k], c[k]);
+    }
+    for (const k of ["t", "d"]) for (const d of ALLE) if (!T.has(d)) pruef(`${P}.${k}[${d}]`, (b[k] || [])[d], (c[k] || [])[d]);
+    if ((b.p || []).length !== (c.p || []).length) out.push(`${P}.p (${(b.p || []).length} → ${(c.p || []).length} lignes)`);
+    (b.p || []).forEach((row, i) => { for (const d of ALLE) if (!T.has(d)) pruef(`${P}.p[${i}][${d}]`, (row || [])[d], ((c.p || [])[i] || [])[d]); });
+    const gardé = (l) => (l || []).filter((m) => { const d = tagRoh(m); return d == null || !T.has(d); });
+    pruef(`${P}.m (gardé)`, gardé(b.m), gardé(c.m));
+  });
+  return out;
 }
 
 /** Par jour : Kästen actifs (Schichten), affectations, matériel daté. Forme stockée. */
