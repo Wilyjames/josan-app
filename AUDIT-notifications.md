@@ -126,3 +126,11 @@ Abonnement push : un appareil partagé change de propriétaire proprement (`push
 - `NotificationCenter.jsx` (actions inline Bestätigen/Ablehnen côté MA, Wortlaut 122) : lu en surface.
 - Banc `notif-bout-en-bout` de B : à relire quand annoncé.
 - Rejouer A1–A11 sur le sha du train 23.
+
+## Relecture du RENDU de B — coord/notif-bout-en-bout e1982b6f3 (base a1f95e4a4)
+
+Verdict : **ACCEPTÉ, 2 réserves non bloquantes** (bus 20261106T210737Z → B.notif, A).
+- Rejeu : `bancs/a2-sw-frisch-durchlassen.test.js` + p3/p6/p7 de B → 4 fichiers, 17/17 verts.
+- P7 = A2 : clos.
+- P6 = A4 : code juste ; **réserve 1** — le banc p6 vérifie l'ouverture par regex sur la source, pas par comportement ; demandé un test jsdom (`?notif=schicht:2` → `onOpen(avis schicht:2)` + `markGelesen`).
+- P3 = A10 (1re moitié) : juste pour info/wichtig ; **réserve 2** — pour un `kritisch`, `gelesen_am` ne vaut pas accusé : « Alle gelesen » au bureau éteint le push d'un kritisch non accusé. 2e moitié de A10 (retrait non propagé au téléphone) ouverte.
