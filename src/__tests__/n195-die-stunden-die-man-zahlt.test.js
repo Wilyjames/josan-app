@@ -289,7 +289,8 @@ describe("n°195 · KETTE — la fiche de paie et le DATEV se refont à la main"
       // mieux tenue qu'avant, pas moins : deux sommes des mêmes minutes
       // peuvent s'écarter dès que l'une change de filtre, et c'était le
       // fichier du Lohnbüro qui aurait arbitré.
-      ["DATEV", "hSum=v.net;"],
+      // 06.11.2026 · AUDIT L-B3 : le DATEV Grundlage lit l'agrégat du module (`einheit.res` → datevZeilen, `A.netMin`).
+      ["DATEV", "datevGrundlageCsv(einheit.res,sd,{vermerk:vm})"],
       // Même raison qu'au cas ⑪ : la table ne compose plus son agrégat, elle
       // lit celui que le module a fait, et c'est la valeur payée qui y est.
       ["table · agrégat lu, plus composé", "const rows=einheit.karte;"],

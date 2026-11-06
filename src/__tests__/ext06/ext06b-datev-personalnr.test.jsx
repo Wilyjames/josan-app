@@ -64,9 +64,13 @@ describe("(a) gültige Nummern → die Datei trägt genau diese", () => {
     expect(datevPnrPrueflisteBuero(lohn, sdMit)).toEqual([]);
     expect(pnrSpalte(bueroCsvDatev(lohn, sdMit, "2026-10")).sort()).toEqual([m0.datevPersonalnr, m1.datevPersonalnr].sort());
   });
-  it("Grundlage (App.jsx) : la colonne lit datevPnrVon, sans repli", () => {
+  it("Grundlage (App.jsx) : la colonne lit le numéro DATEV, sans repli", () => {
+    // 06.11.2026 · AUDIT L-B3 : la porte Grundlage n'écrit plus ses lignes — elle appelle `datevGrundlageCsv`, qui sort les
+    // lignes de `datevZeilen` (personalnr = `datevPnr(ma)`, sans repli, même autorité que le module).
     const app = src("../../legacy/App.jsx");
-    expect(app).toMatch(/const pnr=datevPnrVon\(sd,n\);/);
+    expect(app).toMatch(/const out=datevGrundlageCsv\(einheit\.res,sd,\{vermerk:vm\}\);/);
+    expect(src("../../modules/lohn/datevGrundlage.js")).toMatch(/datevZeilen\(res, sd\)/);
+    expect(src("../../modules/lohn/logic.js")).toMatch(/const pnr = datevPnr\(ma\);/);
     expect(app).not.toMatch(/ma\.personalnr\|\|ma\.id\)\)\|\|n/);
   });
   it("un homme parti garde son numéro DATEV (registre des départs)", () => {

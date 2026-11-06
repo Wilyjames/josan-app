@@ -141,7 +141,10 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     //     C'est exactement ce que la phrase du banc promettait (« importee et
     //     non recopiee ») et que la chaîne exacte ne vérifiait pas.
     const importLigne = /import\s*\{[^}]*\bKATEGORIE_LOHNART\b[^}]*\}\s*from\s*"\.\.\/modules\/lohn\/logic\.js"/;
-    expect(app).toMatch(importLigne);
+    // 06.11.2026 · AUDIT L-B3 : App.jsx n'écrit plus aucune ligne de Lohnart (le DATEV Grundlage naît du module) ;
+    // la table, si elle y revient, doit être importée — et le module qui écrit les lignes l'importe.
+    if (/\bKATEGORIE_LOHNART\b/.test(app)) expect(app).toMatch(importLigne);
+    expect(readFileSync(new URL("../logic.js", import.meta.url), "utf8")).toMatch(/KATEGORIE_LOHNART\[id\]/);
     // ② la table n'est pas réécrite à la main dans l'écran legacy.
     for (const [kat, la] of Object.entries(KATEGORIE_LOHNART)) {
       expect(app).not.toMatch(new RegExp(`${kat}\\s*:\\s*${la}\\b`));
