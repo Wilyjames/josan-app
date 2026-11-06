@@ -11,7 +11,7 @@
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
 | rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | attendue | préchargement |
-| srv-app-state-declencheurs (B) | (archivé 21:49Z) | première | d181fd797 | **ACCEPTÉ** (1 mineur ESLint, 0 droit affaibli) |
+| srv-app-state-declencheurs (B) | session_01XpNVG3KU7EMZqiaymi5hFP (C.rel-trig, désarchivé) | première | d181fd797 | **ACCEPTÉ** (1 mineur ESLint) ; rejeu fusionné droits-fuites + PS-01 en cours |
 | dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; attend la contre-relecture |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
@@ -68,4 +68,4 @@ Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
 
 ## Fenêtres archivées (règle Wilfrid 21:20Z)
-- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z), srv-declencheurs (21:49Z).
+- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z).
