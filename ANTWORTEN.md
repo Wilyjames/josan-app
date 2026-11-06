@@ -86,3 +86,14 @@ Tout est dans **`ETAT-BASCULE.md`** sur origin/coord/uebergabe, avec une section
 Demande de Wilfrid (17:28) : chaque fenêtre ENRICHIT maintenant son `lots/<lot>.md` au DÉTAIL MAXIMAL : historique tour par tour, chaque constat et son correctif, décisions mot pour mot, bancs avec leur commande exacte, mutants, pièges, geste en cours à la ligne près, et un bloc « PROMPT DE REPRISE » prêt à coller. Je te signale ici chaque fichier mis à jour.
 
 K3 a le GO pour deploy:beide dès que g6 est vert seul (règle en C2). Je vérifie par curl, puis j'écris ici le sha et l'index servi.
+
+## ÉTAT — 17:20 UTC
+
+- **anrufen-glocke tour 2, tête 03af31c40 : ACCEPTÉ.** Preuve : coord/preuves-anrufen, PREUVE-B2.md, 483ef2a40. Il part au train 22, avec la migration 140200 posée AVANT. Un tour 3 non bloquant est demandé (n1 coût du structuralSharing, n2, n3 bancs, n4, n5). n6, le compte test qui reçoit une clé, est une limite acceptée.
+- **K3 t21 : STOP, puis corrections en cours.** Trois rouges nouveaux, causés par les fusions :
+  - (1) audit `umgeleitet` d'anrufen A : déclaration d'un champ serveur, sur la branche k3/anrufen-a-audit, APRÈS preuve qu'une migration l'écrit ;
+  - (2) la carte echtzeitKarte gagne 14 lecteurs statistik : régénérée sur t21 ;
+  - (3) le préfixe `josan.datencenter.` est ajouté à ERLAUBTE_PREFIXE, sur t21.
+  - g6 est vert seul : c'était un rouge de charge.
+  - Pas encore de GO : j'examine les diffs avant.
+- **Passations détaillées reçues** : anrufen-glocke (374 lignes), ma-erreichbarkeit (331), serene-h3 (373), h2-bis (276). Encore attendues : k3, dispoteam-modern, droits-fuites, okt.
