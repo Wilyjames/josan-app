@@ -43,6 +43,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // J-LOHN-BLOCK — les entrées RETENUES elles-mêmes, pour leur offrir la sortie
   // (voir `verwerfen` plus bas), et ce que le dernier geste a donné.
   const [halt, setHalt] = useState([]); const [meldung, setMeldung] = useState("");
+  // H2-bis tour 7 · B-1 : TOUS les hooks avant le premier retour anticipé (l'ancien `useRef` vivait après
+  // `if (online) return null;` et faisait planter l'app au passage hors ligne). Banc : h2bis-tour7.
+  const einzeln = useRef(null);   // la clé que « Prüfen & senden » de SA ligne décide (tour 5)
   // Le mot du geste ne survit pas au fait (même règle que S41) : il se retire
   // de lui-même, et le bandeau redevient muet s'il n'a plus rien à dire.
   useEffect(() => {
@@ -70,9 +73,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [busy, setBusy] = useState(false);
   // HOTFIX 06.11.2026 (incident staging) : les cascades ouvertes que CETTE session pourrait reprendre (lecture seule).
   const [kaskaden, setKaskaden] = useState([]);
-  // H2-bis tour 7 · B-1 : TOUS les hooks avant le premier retour anticipé (l'ancien `useRef` vivait après
-  // `if (online) return null;` et faisait planter l'app au passage hors ligne). Banc : h2bis-tour7.
-  const einzeln = useRef(null);   // la clé que « Prüfen & senden » de SA ligne décide (tour 5)
   // ============================================================
   //  05.09.2026 · S41 — LE GESTE PARTAIT, ET PERSONNE NE DISAIT QU'IL AVAIT
   //  ÉCHOUÉ.
