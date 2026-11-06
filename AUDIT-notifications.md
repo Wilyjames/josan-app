@@ -12,6 +12,8 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 | A1 | **Majeur (droits)** | supabase/migrations/20261106140200_anrufen_glocke_melder_vom_server.sql:135-145 | Un salarié écrit une cloche **de sa plume** (typ, titre, texte, `kritisch`, `ziel` libres) à n'importe quel collègue `ma:<clé>`, poussée sur son téléphone — seuls `mitteilung`/`anschlag` sont refusés. | `bancs/a1-glocke-ma-an-kollegen-pglite.test.js` ROUGE |
 | A3 | **Majeur** | src/modules/einsatzsteuerung/planSenden.js:241-247 | « Plan senden » : si l'envoi des cloches d'affectation échoue, la semaine est déjà marquée reçue (waState), le toast a dit « gesendet », la perte ne laisse que `console.warn` — ni Verlauf, ni toast d'erreur, ni reprise. | `bancs/a3-plan-senden-glocke-verloren.test.js` ROUGE (placer sous `src/modules/einsatzsteuerung/__tests__/audit-notif/`) |
 | A2 | **Majeur (pwa)** | public/sw.js:325 | Le laissez-passer `?frisch=` de la Versionswache est tombé DANS le commentaire de la ligne : le worker intercepte la requête « à côté de tout cache ». | `bancs/a2-sw-frisch-durchlassen.test.js` ROUGE |
+| A5 | **Majeur (systémique)** | src/modules/bestaetigung/repository.js:57-60 (+ ~34 sites `catch → console.warn`) | Aucune file de reprise pour les cloches : le magasin met une saisie hors ligne en Warteschlange, la cloche qui l'accompagne meurt dans la console. Cas réel : l'Absage d'un salarié arrive au plan, l'Einsatzleitung n'est jamais sonnée. | `bancs/a5-absage-glocke-verloren.test.js` ROUGE (sous `src/modules/bestaetigung/__tests__/audit-notif/`) |
+| A4 | **Majeur** | src/modules/notifications/components/NotificationBell.jsx:47-49, 128-134 | Le clic sur un push ouvre la cloche, pas « la partie correspondante » : l'id de `?notif=<id>` est lu puis jeté, l'avis visé n'est ni ouvert ni désigné. | recette ci-dessous |
 
 ## A1 — glocke_senden : salarié → collègue, contenu libre
 
@@ -35,3 +37,18 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 - **Code** : public/sw.js:325 `if (url.origin !== self.location.origin) return; // laisse passer Supabase & co. if (url.searchParams.has("frisch")) return;` — le second `if` est du commentaire. La requête suit la voie « page » (sw.js:432-452) : course réseau vs cache de 1,5 s → réseau lent = l'ancienne `index.html` revient à la Wache, qui ne voit pas la nouvelle version ; chaque réponse est aussi rangée sous une clé `?frisch=<ts>` neuve (toutes les 5 min et à chaque retour d'onglet), que `beschneideCache` (qui ne taille que `/assets/`) ne retire pas avant l'activation suivante.
 - **Scénario** : un salarié sur chantier (réseau > 1,5 s) garde le build d'avant le hotfix ; la Wache, censée le forcer, lit la copie.
 - **Banc** : `bancs/a2-sw-frisch-durchlassen.test.js` (charge le vrai sw.js en VM) — `respondWith` appelé (attendu : non).
+
+## A5 — pas de file de reprise pour les cloches (systémique)
+
+- **Wortlaut** : 169 « la notif quand quelqu'un absagt / accepte … reçue EN PRIORITÉ par l'Einsatzplanung » ; 484-492 « bonnes personnes, bon moment » ; 1210 « aucune action sans suite ».
+- **Code** : `storage.js` met en file (Warteschlange) toute écriture KV coupée du réseau ; `notificationsRepository.sende/sendeAlle` n'a pas de file (`senden`, repository.js:1800-1806, relance l'erreur ; `fehlversuche` ne sert qu'à suspendre). Les appelants avalent : bestaetigung/repository.js:57-60 `melde` → `console.warn`. ~34 sites suivent le même motif (`grep -E 'catch \(e\) \{ console.warn\("\[[a-z-]+\] (notification|glocke|notif)'`), 159 appels à `sende(Alle)`.
+- **Scénario** : un Sakra dans un tunnel tape « Ablehnen — krank » ; conf2 part en file et arrive au serveur 20 min plus tard ; la cloche `zuweisung_status` « wichtig » vers `dispo:einsatzleiter` est morte à la première tentative. L'Einsatzleiter n'est jamais sonné ; il découvre le rouge à l'œil, ou pas.
+- **Banc** : `bancs/a5-absage-glocke-verloren.test.js` — Absage écrite, cloche tentée, `nurConsole: true`.
+- **Piste** : une file persistante côté repository (même mécanique que la Warteschlange) rejouée au retour réseau, idempotente par `quelle_id` (le serveur dédoublonne déjà sur `(empfaenger_id, quelle_id)`).
+
+## A4 — clic push : la cloche s'ouvre, l'avis visé non
+
+- **Wortlaut** : 58 « chaque notification doit ouvrir la partie correspondante pour le bearbeitung du fall » ; 169 (D) « au clic, elle montre SPÉCIFIQUEMENT la chose concernée, EN GRAND ».
+- **Code** : sw.js:263-293 ouvre `/?notif=<id>`. `tieflinkLesen` (logic.js:597) rend `{id, adresse}` ; NotificationBell.jsx n'en garde que l'existence (`open` initial, l.47-49) puis efface le paramètre (l.128-134). `lien.id` n'est lu nulle part (grep `tieflinkLesen` : 2 usages, tous deux sans `.id`). L'avis n'est ni marqué lu, ni ouvert via `onOpen(n)` (qui, lui, sait naviguer vers `n.ziel`).
+- **Scénario** : un salarié reçoit « Neue Schicht zugewiesen — bitte bestätigen », tape la notification : l'app s'ouvre sur la liste de la cloche, il doit retrouver la ligne et retaper. Le push « Ihr Antrag wurde entschieden » idem.
+- **Recette rouge** : rendre `<NotificationBell>` avec `window.location = '/?notif=<quelle_id>'` et une liste contenant cet avis avec `ziel:{view:'plan'}` → attendu `onOpen` appelé avec cet avis ; reçu : jamais. (Banc composant à écrire par B avec les mocks de `useNotifications`.)
