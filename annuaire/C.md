@@ -7,7 +7,6 @@
 | C.rel-faul | session_01XpNVG3FUkPg92KUmMrb9Kf | relecture faul-hors-ligne (B) | coord/preuves-faul-hors-ligne |
 | C.rel-dt | session_01XpNVG5bKAJ9LwaogRntaQd | relecture dispoteam-modern | coord/preuves-dt-final |
 | C.rel-rouges | session_01XpNVG4nW5R64mmY88JBPKB | relecture rouges-toleres (B.rouges) | coord/preuves-rouges-toleres |
-| C.rel-trig | session_01XpNVG3KU7EMZqiaymi5hFP | relecture srv-app-state-declencheurs (B.trig) | coord/preuves-srv-declencheurs |
 | C.rel-doktet | session_01XpNVG3zX7Dc2rxq8KVnm45 | relecture dokumente-tetes (B.doktet) | coord/preuves-dokumente-tetes |
 | C.aud-plan | session_01XpNVG5cHh3QpNF64E8WcEJ | audit Plan / Schicht / Bestätigung | coord/audit-plan-schicht |
 | C.aud-zeit | session_01XpNVG4UizfV4sph4JGeKnA | audit Zeiterfassung / Zeitbefund / Abwesenheit | coord/audit-zeiterfassung |
@@ -18,4 +17,4 @@
 | C.aud-notif | session_01XpNVG2vhdyvX3vTQ3hw4Gk | audit Dispoteam / Chat / Notifications | coord/audit-notifications |
 | C.aud-droits | session_01XpNVG6xpF3p7Fopa6VfPCV | audit Rôles / droits / Verwaltung / Stammdaten | coord/audit-droits |
 | C.aud-remontee | session_01XpNVG7NDut1yujis5TqfNX | audit remontée paie / stats / Kosten + JSON réconciliation | coord/audit-remontee |
-Archivés : relecture serene-H3 (t6b 472d66bba ACCEPTÉ avec mineurs) ; relecture rappels-push (ACCEPTÉ ×2, 39456eb7c) ; relecture mae T10 (ACCEPTÉ avec mineurs + kit 939ca47df).
+Archivés : relecture srv-app-state-declencheurs (d181fd797 ACCEPTÉ, 1 mineur ESLint) ; relecture serene-H3 (t6b 472d66bba ACCEPTÉ avec mineurs) ; relecture rappels-push (ACCEPTÉ ×2, 39456eb7c) ; relecture mae T10 (ACCEPTÉ avec mineurs + kit 939ca47df).
