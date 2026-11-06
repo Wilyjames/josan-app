@@ -1,3 +1,5 @@
+# ÉTAT gate-sweep — 2026-11-06 11:20 UTC : RECYCLE (contexte > 300 000). H2 LIVRÉ (57734cf9b). H2-bis PAS COMMENCÉ → SYNC/REPRISE-gate-sweep/H2-BIS.md
+
 # ÉTAT gate-sweep — 2026-11-06 11:05 UTC : H2 LIVRÉ — claude/epic-hamilton-bfiuy1 @ 57734cf9b (avance rapide depuis 3c3577d6a, sans force)
 - Fusion SANS rebase de h2-t2 (778f66ef5, base ca85b48a4) dans epic-hamilton. On y trouve aussi CLAUSE 541 (a0cc2762b). App.jsx : 22520 lignes.
 - **Relectures adverses avec mutants, sur le diff seul** :
