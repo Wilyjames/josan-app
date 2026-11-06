@@ -1,0 +1,178 @@
+hotfix(kaskade) : une cascade ouverte ne repart jamais d'elle-même ; verrou des mois clos et Vorprüfung fermés sur échec ; lot H1
+
+Incident du staging, nuit du 05 au 06.11.2026 : pendant une passe
+« --nur-lesen », des écritures sont arrivées au journal des cascades
+(state:kaskade_journal, et son miroir kaskaden à 00:58:49) ; sur une semaine
+qui portait encore les Kästen de la Baustelle, ist/anwesen ont été
+renumérotés et conf vidé au Kasten suivant. Le lot H1 de l'audit de la prod
+(ca85b48a4) entre dans le même correctif.
+
+CAUSE
+1. Le verrou des mois clos était OUVERT sur échec : kaskadeLohnmonateGesperrt
+   rendait [] (« aucun mois clos ») pour une erreur rendue, une exception, une
+   réponse qui n'est pas une liste, un client absent hors DEMO, et pour un
+   seul nom en échec sur plusieurs.
+   1 bis : un refus du serveur à la branche tabellen n'arrêtait rien ; le lot
+   speicher renumérotait quand même et l'écran réécrivait la semaine.
+2. La reprise des cascades ouvertes partait seule : au démarrage, au retour
+   du réseau, à la relecture de l'acteur, puis (R3.5.1) au premier geste de
+   chaque session (lib/kaskadeNachholen.js). wiederaufnahme:true n'écrit
+   aucune semaine : sur des semaines qui portent encore les Kästen, chaque
+   reprise rejouait la renumérotation positionnelle (2 bis).
+H1.1 darfKaskade(null) rendait ok:true. Aucun des trois appelants (App.jsx,
+     SaatPanel.jsx, DiagnoseView.jsx) ne déclare de rôle, et la reprise
+     jugeait eintrag.drole, pas l'acteur courant.
+H1.2 kaskadeVorpruefung était ouverte sur échec d'app_state_probe (catch et
+     error valaient « pas d'objection »).
+H1.3 la ré-indexation des chats vidait la source chat:konv:* même quand sa
+     lecture était tombée (sGet rend null) : le fil était détruit au lieu
+     d'être déplacé.
+
+CE QUI CHANGE
+(src/lib/baustelleCascade.js, src/lib/kaskade-journal.js,
+src/lib/kaskadeNachholen.js, src/components/OfflineLeiste.jsx)
+- 1 : kaskadeLohnmonateGesperrt jette KASKADE_LOHNMONAT_UNLESBAR, nommé par
+  Baustelle, pour chacune de ces formes. Les trois appelants s'arrêtent avant
+  leur première écriture, intention du journal comprise : baustellen-
+  LoeschplanAlle (plan.stopp, la question n'est pas posée), la suppression
+  et la reprise (refus), la Diagnose (verwaisteBaustellendatenBereinigen,
+  avant sa sauvegarde). DEMO inchangé.
+- 1 bis : un refus de tabellen arrête la cascade avant speicher (lot,
+  semaines hors écran, glocke, archive ; la Diagnose n'écrit pas ses
+  semaines). divergenz_setzen reste. Le refus est nommé
+  (KASKADE_TABELLEN_ABGEBROCHEN) et dit ce qui est déjà fait. Aucune branche
+  réordonnée (train 22) : chat, dateien et dateiindex passent avant tabellen
+  et restent écrits (fils déplacés, binaires détruits, lignes d'index
+  retirées) ; la branche chat est marquée tombée, son index est dans le lot.
+- 2 : plus aucune reprise sans geste. kaskadeNachholen.js reste, inerte. La
+  barre ne fait que LIRE offeneKaskadenHinweise et montre « Löschung
+  unterbrochen – prüfen » à la session qui peut reprendre
+  (kaskadenNachholenErlaubt et darfKaskade). Son bouton « Prüfen » ouvre
+  l'aperçu (kaskadeWiederaufnahmeVorschau : le corps tourne à blanc, rien
+  n'est écrit), demande, puis reprend (baustelleKaskadeWiederaufnehmen, avec
+  la marque de cet aperçu). Classes existantes seulement (off-leiste,
+  off-punkt, off-btn, off-wartend), aucun CSS, App.jsx intouché.
+  L'intention garde l'empreinte de son plan (planAbdruck, champ ajouté, posé
+  par le geste humain). La reprise refuse une entrée sans empreinte (toutes
+  celles d'avant ce correctif), un plan recalculé différent, un aperçu
+  absent ou périmé ; elle n'élargit pas l'intention ; deux appels en vol
+  n'en font qu'un.
+- 2 bis : tant que les semaines portent des Kästen de la Baustelle, rien de
+  positionnel ne se rejoue (chat, dateien, dateiindex, speicher, glocke) ;
+  seule tabellen peut l'être, et seulement si speicher n'a pas écrit. Sinon
+  refus nommé (KASKADE_WIEDERAUFNAHME_POSITIONEN). Un refus ne conseille de
+  supprimer à nouveau que si speicher n'est pas passé : sinon ce serait une
+  seconde renumérotation.
+- H1.1 : darfKaskade refuse un rôle inconnu. Sans rôle déclaré, la cascade
+  lit verlaufAkteur().drole ; la reprise juge l'acteur COURANT. Une ligne de
+  semaine (bis, sans nom) se juge au droit d'écrire la planification. DEMO
+  sans rôle : comme avant. Aucun droit créé, retiré ni changé. Conséquence,
+  dite : l'Einsatzleitung, qui supprimait de fait une Baustelle entière faute
+  de rôle déclaré, reçoit KASKADE_SPERRWORT ; « Baustelle überall löschen »
+  reste à master, chefin et administrator.
+- H1.2 : kaskadeVorpruefung jette « Vorprüfung nicht möglich, nichts
+  gelöscht » (KASKADE_VORPRUEFUNG_UNMOEGLICH) sur erreur, exception, réponse
+  qui n'est pas un texte, client absent hors DEMO, avant l'intention. DEMO
+  inchangé.
+- H1.3 : la certitude d'un fil se lit sans toucher storage.js (frischGelesen,
+  leseFehlerFuer). Un fil incertain arrête la branche avant sa phase 1
+  (KASKADE_CHAT_UNSICHER) : chatindex intact, zweigFertig("chat") non posé.
+  La cible s'écrit avant que la source ne se vide. Une source confirmée
+  absente ne touche pas sa cible, comme avant : la vider détruirait le fil
+  qu'une cascade arrêtée avant son lot (1 bis) a déjà déplacé là.
+  chat/repository.js, storage.js, supabase.js et planung.js intouchés.
+- Point 4 (une « lecture » qui écrit) : NON CONFIRMÉ. Mesuré en mémoire
+  (pglite, les 578 migrations) : chaque lecture du chemin ouvrir → geste →
+  reprise laisse app_state(state:kaskade_journal) et kaskaden inchangés
+  (xmin, updated_at) — GET PostgREST de la clé, kv_tabellen_lesen,
+  baustelle_lohnmonate_gesperrt, baustelle_loeschen_vorschau,
+  plan_wochen_lesen ; app_state_probe (classée écriture) aussi. La seule
+  écriture du chemin est la marque de reprise (kaskade-journal.js:390,
+  wiederaufnahmeVermerken → sSet, classée ÉCRITURE), donc la reprise
+  automatique que ce correctif retire. Aucune classification changée,
+  aucun fichier serveur touché.
+
+PREUVE
+- Banc neuf src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-
+  jamais-seule.test.js : 60 tests ; sur ca85b48a4, 52 ROUGES et 8 témoins
+  verts ; après le correctif, 60 verts.
+- 40 mutants appliqués sur le disque puis remis (sha256 vérifié) : 40
+  rouges. 27 sur 1, 1 bis, 2 et 2 bis (catch → [], error ignoré, client
+  absent → [], réponse non-liste, un seul nom lu, plan.stopp non posé,
+  refus ravalé à l'appel, verrou après l'intention, Diagnose après la
+  sauvegarde ; tabellen refusée qui continue, qui laisse partir speicher ;
+  reprise rebranchée au montage, au réseau et à l'acteur ensemble, puis au
+  démarrage seul, au retour du réseau seul, au premier geste de la barre,
+  au geste de kaskadeNachholen ; comparaison de plans neutralisée, entrée
+  sans plan acceptée, aperçu sauté, aperçu périmé accepté, ré-indexation
+  positionnelle permise, speicher passé rejoué, empreinte non notée,
+  intention élargie, conseil de supprimer après un lot passé, avis montré
+  sans droit, bouton sans aperçu) ; H1.1 : 4 ; H1.2 : 4 ; H1.3 : 5.
+- {{VOISINS}}
+- Bancs adaptés, chacun daté dans le banc, parce que ce correctif contredit
+  ce qu'ils épinglaient :
+  · n454, réécrit : il mesurait la reprise à chaque chargement ; il mesure
+    désormais AUCUNE écriture au chargement, l'avis, et la reprise demandée
+    après l'aperçu (③ : speicher, glocke et tabellen manquent, le refus de
+    tabellen arrête avant le lot) ;
+  · s33 : « tabellen refusée, la cascade continue » devient l'arrêt avant
+    speicher ; la reprise explicite ne rejoue que tabellen, le geste humain
+    finit et ferme l'intention ; ③ bis, deux reprises simultanées n'en font
+    qu'une ; ④ et ⑥ refusent par leur nom ;
+  · r351 (le premier geste ne lance plus rien), r32-nachholen (la porte est
+    demandée avant la lecture de l'avis), v10.ladewache (l'écouteur
+    pointerdown de la barre retiré de l'inventaire) ;
+  · c8 et bauB : darfKaskade(null) rend ok:false (H1.1) ;
+  · n455, n457, n446, n447, r32-fragt, r34-alle-wochen : le faux serveur
+    répond comme le vrai (une liste pour le verrou, un texte pour la sonde),
+    la session porte son rôle ; r32-fragt : une réponse illisible ARRÊTE
+    (H1.2) ; n455 ⑤ : la reprise demandée ferme l'intention ;
+  · S042-5, S043-7, r08-c77, r08-k1690, s77-fuenfte-glocke (et s33) : leur
+    bouchon de storage ({ ...echt }) figeait DEMO à false alors qu'ils
+    disent setDemo(true) ; un getter leur rend le monde qu'ils déclarent.
+- Registre des invariants (docs/AUTOPILOT/VT2609/LAUF-4/INVARIANTEN-LAUF-4.json,
+  tenu à la main) : KASKADE-NICHT-HALB citait comme lecteur l'import de
+  kaskadenWiederaufnahme dans baustelleCascade.js, que ce correctif retire
+  (invarianten-register rouge ; recale-invarianten --controle : « introuvable »,
+  un refus de plus que la base). L'ancre suit le lecteur d'aujourd'hui
+  (offeneKaskaden / offeneZweige, :32) et dit que la reprise ne part plus
+  d'elle-même. Phrase et épreuve de l'invariant inchangées ; --controle rend
+  de nouveau les comptes de la base (92 ancres jugées, 26 intactes, 40 à
+  déplacer, 26 refus — la base sort déjà 1).
+- {{CHAINE}}
+- Fichiers à compte fixe inchangés : App.jsx 22520, styles.js 21440,
+  roles.js 1901, LohnBereich.jsx 2807, NachweisTab.jsx 644, nachweis.js
+  1373, lohn.js 1441.
+
+NON COUVERT
+- Les entrées ouvertes d'avant ce correctif n'ont pas d'empreinte : ce code
+  ne les reprend jamais (refus nommé, rien n'est écrit) et l'avis reste
+  affiché tant qu'elles sont ouvertes. Les fermer est l'outil d'abandon,
+  lot séparé (point 5), non construit ici.
+- Une semaine réécrite après le lot change l'empreinte : la reprise refuse
+  (plan changé), même pour une branche sans position (glocke).
+- 1 bis : après un refus de tabellen, les fils de chat déjà déplacés
+  s'affichent aux positions d'après la suppression alors que la semaine ne
+  l'est pas, jusqu'à la nouvelle suppression ; binaires et lignes d'index
+  sont partis. Le réordonnancement est le train 22.
+- 2 bis : tant que les Kästen sont planifiés, une reprise ne rejoue que
+  tabellen ; chat, speicher et glocke se refont par une nouvelle
+  suppression depuis la planification.
+- H1.3 : une source confirmée absente ne vide pas sa cible ; si l'index et
+  le magasin divergent, le fil du Kasten supprimé reste sous le suivant,
+  comme avant.
+- La barre n'est pas montée en DOM (ni jsdom ni testing-library dans le
+  dépôt) : son câblage est épinglé par lecture de source. Rien n'a été
+  ouvert dans un navigateur, ni le staging.
+- Un plan de ligne (bis, sans nom) ne lit pas le verrou des mois clos (aucun
+  nom à demander) : comme avant.
+- src/lib/leseAufrufe.js garde l'exception nommée kaskade_wiederaufnahme et
+  kaskade-journal.js garde kaskadenWiederaufnahme : sans appelant désormais,
+  non retirées (hors périmètre).
+- Point 4 : le harnais de la passe --nur-lesen (rueckgabe.mjs) n'est pas sur
+  cette machine ; pourquoi une écriture qu'il dit avortée est arrivée n'est
+  pas établi ici.
+- {{ROUGES_ENV}}
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg

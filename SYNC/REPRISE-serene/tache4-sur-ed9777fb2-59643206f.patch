@@ -1,0 +1,249 @@
+From 59643206f68487e9999ab185335cbbb97ff15f28 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 02:12:17 +0100
+Subject: [PATCH] =?UTF-8?q?tutoriel=20:=20l'inventaire=20relit=20o=C3=B9?=
+ =?UTF-8?q?=20se=20tient=20l'entr=C3=A9e=20=C2=AB=20Tutorial=20=C2=BB,=20r?=
+ =?UTF-8?q?epos=C3=A9=20sur=20la=20base=20de=20retour=20(sans=20la=20refon?=
+ =?UTF-8?q?te)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Cause : 70b1affa7 (pris au train 20) retire de scripts/tutorial/inventar.mjs
+la phrase « wo » écrite à la main (« en tête du menu latéral ») et la relit
+à chaque course (tutorialImMenue : l'ordre du DOM dans App.jsx, l'ordre
+affiché dans src/styles/refonte/side.js s'il existe). La base de retour
+ed9777fb2 (audit/train20-ohne-refonte : le front 6fe37fbd0 et douze lots
+du gate-sweep, sans src/styles/refonte/) ne le porte pas : si le retour
+est choisi, le correctif serait perdu. Il est reposé ici d'avance.
+
+Ce qui change :
+- scripts/tutorial/inventar.mjs : celui de 70b1affa7, octet pour octet
+  (blob 4c93feb0c ; cherry-pick sans conflit, la base porte le même
+  parent feab39bfb) ;
+- docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json : PAS recopié de
+  70b1affa7 ; remis à la version de ed9777fb2, puis régénéré sur cette
+  base par « node scripts/tutorial/inventar.mjs » (basis ed9777fb2 ; le
+  préfixe « origin/v2-socle » est celui que le générateur écrit).
+
+La phrase sur cette base : « l'onglet « Tutorial » en tête du menu latéral
+de chaque profil du bureau : premier bouton du <nav class="side-nav"> ».
+D'où elle découle : App.jsx:5265 ouvre <nav className="side-nav"> ;
+App.jsx:5266 n'est qu'un commentaire, que le générateur ôte ; App.jsx:5267
+est le bouton tut-tor data-anker="menue-tutorial", premier enfant du nav,
+avant FAVORITEN (5282), les groupes NAVS (5293) et la surcharge locale
+menue-ordnung (5369). Pas de side.js, donc pas de règle order : la
+branche « en tête du menu » ; et aucune règle order ni column-reverse ne
+range le nav dans src/styles.js ni src/styles/. menue-suche n'existe pas
+sur cette base (0 occurrence) : pas de mention de la recherche.
+
+Le reste du diff du JSON est ce que le générateur relit, périmé depuis le
+12.10 : numéros de ligne (montage 3, entrées 2, promesses 2), une promesse
+de plus (« Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen. » est
+écrite deux fois dans TutorialHost.jsx), 9 lecteurs de clés en plus,
+basis, date. Rien d'autre : _, signatur, summe, i18n, bancs, profile,
+sichten, module, kapitel identiques. Témoin : l'ancien générateur sur le
+même arbre ne diffère que par la phrase. Contre le JSON de 70b1affa7
+(base 1b34eef3e) : seules basis, date et phrase diffèrent.
+
+Preuve :
+- deux courses du générateur : JSON identique ;
+- bancs un par un (TZ=Europe/Berlin, --maxWorkers=1), tous verts :
+  lauf4-k16-tutorial-integriert 13/13, kapitel-chaque-phrase-affichee-a-
+  ses-cinq-langues 5/5 (il lit scripts/tutorial/texte.mjs),
+  tutorial-moteur-monde-chapitres 30/30, tutorial-seiten-auf-jedem-schirm
+  18/18, tutorial-seiten-front-end-drift 14/14, et les bancs gardiens que
+  l'inventaire nomme : n301 11/11, v10.ladewache-echter-geste 21/21,
+  praefixliste-faellt-nicht-hinter-dem-code-zurueck 6/6, n337 4/4,
+  lauf4/woche3 16/16, p2.phasec-premium 60/60 ;
+- 5 mutants, chacun lu dans le JSON régénéré puis annulé ; après chacun,
+  JSON revenu octet pour octet, App.jsx = HEAD, statut propre :
+  · side.js minimal .side-nav>.tut-tor{order:1} → « l'entrée « Tutorial »
+    … dans le DOM et au clavier, premier bouton du <nav …> ; à l'écran, au
+    bas de la liste, sous les groupes, par order:1 (…side.js:1) » ;
+  · avec .side-nav>.side-ordnung{order:2} → « … et au-dessus de la
+    surcharge locale (menue-ordnung) … » ;
+  · bouton Tutorial déplacé dans le nav, sous les groupes → zeile 5358,
+    « … : dans le <nav class="side-nav"> » ;
+  · data-anker="menue-tutorial" retiré → zeile null, « … : dans le <nav …> » ;
+  · menue-suche : absente de la base, rien à retirer ; posée avant le nav
+    (App.jsx:5263) → « …, juste après le bouton de recherche (menue-suche,
+    App.jsx:5263) » ;
+- chaîne LAUF 4 rejouée avec ce correctif (echtzeit-karte,
+  leser-anker-poser, liens, liens --plan, wortlaut-abdeckung, kontrollen :
+  point fixe au premier passage, 0 fichier réécrit), codes 0 : seuls trois
+  horodatages bougent (« Compile le » de WORTLAUT-ABDECKUNG.md, « erzeugtAm »
+  de LIENS-LAUF-4.json et de LIENS-PLAN.json), remis ; les deux portes à 0
+  (liens --plan --controle : « Rien à relancer » ; refus-motif-leer :
+  0 violation sur 7487 gestes) ;
+- App.jsx 22520, styles.js 21440, roles.js 1901 lignes : inchangés. Ni
+  src/styles ni App.jsx ne sont touchés.
+
+Reste à dire, hors de ce commit et le même au train 20 : sans side.js, la
+tête « en tête du menu latéral » n'est pas dérivée du DOM (inventar.mjs:61).
+Le bouton déplacé sous les groupes, ou son ancre retirée, laisse « en tête »
+à côté de « dans le <nav> ». Inerte ici : le Tutorial est le premier bouton
+du nav. De même, zeileVon prend la première occurrence : la seconde
+promesse « Der Übungsmodus … » est notée 113, elle est à 129.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ .../VT2609/LAUF-4/TUTORIAL-INVENTAR.json      | 34 +++++++++++++------
+ scripts/tutorial/inventar.mjs                 | 24 ++++++++++++-
+ 2 files changed, 47 insertions(+), 11 deletions(-)
+
+diff --git a/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json b/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
+index 70962a755..944ab7c17 100644
+--- a/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
++++ b/docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json
+@@ -1,7 +1,7 @@
+ {
+  "_": "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
+- "erzeugt": "2026-10-12",
+- "basis": "origin/v2-socle d817a97a1",
++ "erzeugt": "2026-11-06",
++ "basis": "origin/v2-socle ed9777fb2",
+  "lot": "K16",
+  "signatur": {
+   "lot": "K16",
+@@ -48,30 +48,30 @@
+   "montage": [
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3211,
++    "zeile": 3237,
+     "was": "l'hôte, à la racine, pour les seize profils"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3210,
++    "zeile": 3236,
+     "was": "le bandeau du monde d'exercice, à la place de la barre de démonstration"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 3019,
++    "zeile": 3048,
+     "was": "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)"
+    }
+   ],
+   "eingaenge": [
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 5227,
++    "zeile": 5267,
+     "anker": "menue-tutorial",
+-    "wo": "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau"
++    "wo": "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau : premier bouton du <nav class=\"side-nav\">"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+-    "zeile": 19331,
++    "zeile": 19798,
+     "anker": "ma-tutorial",
+     "wo": "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter"
+    }
+@@ -93,12 +93,17 @@
+    },
+    {
+     "datei": "src/modules/tutorial/TutorialHost.jsx",
+-    "zeile": 35,
++    "zeile": 49,
+     "satz": "Übungsmodus: Beispieldaten, nichts wird gespeichert."
+    },
+    {
+     "datei": "src/modules/tutorial/TutorialHost.jsx",
+-    "zeile": 106,
++    "zeile": 113,
++    "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
++   },
++   {
++    "datei": "src/modules/tutorial/TutorialHost.jsx",
++    "zeile": 113,
+     "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
+    }
+   ],
+@@ -112,6 +117,8 @@
+    "was": "l'ordre de mission (profil, chapitre, d'où l'on venait), lu après le rechargement",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/AuthGate.jsx",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
+     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+     "src/lib/tutorial/welt.js",
+     "src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js",
+@@ -135,7 +142,10 @@
+     "scripts/v10/schirm/proben/m8-k1541-n429-stammdaten-verwaltung.schirm.mjs",
+     "scripts/v10/schirm/proben/m9-k0336-convergence-ecriture-echouee.schirm.mjs",
+     "scripts/v10/schirm/proben/rz-demo-blick.schirm.mjs",
++    "src/AuthGate.jsx",
+     "src/__tests__/agenten-widerlegt-r25-r26-reset.test.js",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
++    "src/__tests__/bugs947/l16/l16-vivants.test.js",
+     "src/__tests__/szenario.27c-globale-demo.test.js",
+     "src/__tests__/v10.be-recettes-310.test.js",
+     "src/legacy/App.jsx",
+@@ -157,6 +167,7 @@
+    "was": "la progression par appareil : { [kapitelId]: { gesehen, zuletzt } } ; à CONSERVER par profil dans la forme intégrée",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/lib/tutorial/__tests__/lauf4-k16-tutorial-integriert.test.js",
+     "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+     "src/lib/tutorial/lauf.js"
+    ]
+@@ -167,6 +178,9 @@
+    "was": "l'invitation de la première fois, une fois par appareil",
+    "leserUndSchreiber": [
+     "scripts/tutorial/inventar.mjs",
++    "src/AuthGate.jsx",
++    "src/__tests__/bugs947/l02/L16-37-46-X9.test.js",
++    "src/lib/tutorial/seiten.js",
+     "src/lib/tutorial/welt.js",
+     "src/modules/diagnose/sammler.js"
+    ]
+diff --git a/scripts/tutorial/inventar.mjs b/scripts/tutorial/inventar.mjs
+index feab39bfb..4c93feb0c 100644
+--- a/scripts/tutorial/inventar.mjs
++++ b/scripts/tutorial/inventar.mjs
+@@ -44,6 +44,28 @@ function zeileVon(quelle, muster) {
+   return i < 0 ? null : quelle.slice(0, i).split("\n").length;
+ }
+ 
++/** Où se tient l'entrée « Tutorial » du menu du bureau, relu à chaque course :
++ *  l'ordre du DOM (celui du clavier et des lecteurs d'écran) et l'ordre
++ *  affiché, que la coque de la refonte change par `order`. Sans la règle
++ *  d'ordre (la prod d'avant la refonte), la phrase redit « en tête du menu ». */
++function tutorialImMenue(app) {
++  const tut = app.lastIndexOf("<button", app.indexOf('data-anker="menue-tutorial"'));
++  const nav = app.indexOf('<nav className="side-nav"');
++  const suche = app.indexOf('data-anker="menue-suche"');
++  const davor = nav < 0 || nav > tut ? null : app.slice(app.indexOf(">", nav) + 1, tut).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").trim();
++  const dom = (davor === "" ? "premier bouton du <nav class=\"side-nav\">" : "dans le <nav class=\"side-nav\">")
++    + (suche >= 0 && nav >= 0 && suche < nav ? ", juste après le bouton de recherche (menue-suche, App.jsx:" + zeileVon(app, 'data-anker="menue-suche"') + ")" : "");
++  const datei = "src/styles/refonte/side.js";
++  const seite = fs.existsSync(path.join(WURZEL, datei)) ? lesen(datei) : "";
++  const regel = seite.match(/\.side-nav>\.tut-tor\{order:(\d+)\}/);
++  if (!regel) return "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau : " + dom;
++  const ordnung = seite.match(/\.side-nav>\.side-ordnung[^{]*\{order:(\d+)\}/);
++  return "l'entrée « Tutorial » du menu latéral de chaque profil du bureau : dans le DOM et au clavier, " + dom
++    + " ; à l'écran, au bas de la liste, sous les groupes"
++    + (ordnung && Number(ordnung[1]) > Number(regel[1]) ? " et au-dessus de la surcharge locale (menue-ordnung)" : "")
++    + ", par order:" + regel[1] + " (" + datei + ":" + zeileVon(seite, regel[0]) + ")";
++}
++
+ /** Tous les fichiers de src/ et scripts/ qui portent un des motifs donnés. */
+ function lesern(muster) {
+   const out = new Set();
+@@ -174,7 +196,7 @@ async function main() {
+         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, "tutAuftrag&&demoOn&&!session?<TutorialLeiste"), was: "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)" },
+       ],
+       eingaenge: [
+-        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau" },
++        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: tutorialImMenue(app) },
+         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="ma-tutorial"'), anker: "ma-tutorial", wo: "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter" },
+       ],
+       oeffnungGeraete: "l'invitation de la première fois (TutorialHost, erstesMalHier) : une seule fois par appareil, seulement sur josan-cockpit.de ou ?tutorial=auto",
+-- 
+2.43.0
+

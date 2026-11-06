@@ -1,0 +1,1780 @@
+diff --git a/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js b/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
+index 5be74ba07..a4f1fe9c2 100644
+--- a/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
++++ b/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
+@@ -46,6 +46,12 @@ import { describe, it, expect } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
++import { parse } from "@babel/parser";
++import traverseModule from "@babel/traverse";
++import typenModule from "@babel/types";
++
++const traverse = traverseModule.default || traverseModule;
++const TYPEN = typenModule.default || typenModule;
+ 
+ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const APP = fs.readFileSync(path.resolve(SRC, "legacy", "App.jsx"), "utf8");
+@@ -59,6 +65,1386 @@ const addBQuelle = (() => {
+   return APP.slice(a, b);
+ })();
+ 
++// ------------------------------------------------------------
++//  05.11.2026 — L'INSTRUMENT DE ③ (relecture de 28b61cb73). Son épingle
++//  lisait le TEXTE d'App.jsx : une copie du gabarit laissée dans un
++//  commentaire, {/* … */} ou //, la satisfaisait quand le vrai bouton avait
++//  perdu sa garde ; un second bouton onClick={addB} sans garde ne la gênait
++//  pas ; un bouton enfermé dans du code mort ({false&&<>…</>}) non plus.
++//  ③ lit maintenant le code sans ses commentaires et l'arbre syntaxique
++//  d'App.jsx (@babel/parser, comme le n°464), avec les fonctions ci-dessous ;
++//  ③ bis les essaie sur des sources écrites ici.
++//
++//  06.11.2026 — RELECTURE DE 37c04f2f8. La garde « que le texte suffit à
++//  fermer » ne l'était que pour une liste de cas (0n, -0, 1>2, ![]… restaient
++//  verts) ; la valeur du bouton pouvait être jetée sans garde ({<>…</>&&false},
++//  {void <>…</>}), sa garde lire un autre nurLesen que le refus d'addB, son
++//  ancêtre le cacher (<div hidden>, <fieldset disabled>).
++//
++//  06.11.2026 — RELECTURE DE c46fea429. Le suivi de la valeur, par une liste
++//  de champs, laissait encore ③ vert sur un bouton que le rendu ne montre
++//  jamais : rendu comme une FONCTION, que React ne rend pas ({x||(()=>K)},
++//  {[()=>K]}, children={()=>K} — la flèche n'était vue que seule dans le
++//  {…}) ; rendu par un return qu'un finally écrase (return, break, break l) ;
++//  par un générateur appelé sur place ; lu à côté de sa place par une
++//  méthode, un accesseur, un objet imbriqué ; étalé dans les attributs d'un
++//  élément du DOM ; enfermé dans un catch où l'exécution n'entre pas, ou
++//  derrière une levée fixée ; caché par un hidden avec children={…}. Et les
++//  commentaires disaient complète une liste « non couvert » qui ne l'était
++//  pas ({[x]==[x]&&K}, {!("a" in {a:x})&&K}, {(()=>1)==(()=>1)&&K} y
++//  manquaient). L'instrument est refait en LISTE BLANCHE : la valeur du
++//  bouton ne passe d'un ancêtre au suivant que par un pas que la table de
++//  `schritt` nomme ; tout autre pas rend ③ ROUGE (`fremd`), à dessein.
++//  Six pièces, chacune bornée par son en-tête, qui dit ce qu'elle fixe ou
++//  relève, et rien d'autre :
++//   1. `bewerte` — ce que le texte fixe d'une expression (valeur ; ou vérité,
++//      nullité, type), chaque opérateur étant l'opération du moteur ;
++//   2. `immerWirft`, `kannWerfen`, `endetNormal` — ce qui lève toujours, ce
++//      qui ne peut pas lever, ce qui ne se termine jamais normalement ;
++//   3. `toteWachen` — les gardes et les passages que 1 et 2 ferment, sur
++//      tous les ancêtres du bouton ;
++//   4. `fluss` — la valeur du bouton, d'ancêtre en ancêtre, sous sa forme
++//      (un nœud, un tableau, un objet, une fonction qui le portent), jusqu'à
++//      un PUITS : rouge si un pas la jette (`weg`) ou si la table ne connaît
++//      pas le pas (`fremd`) ;
++//   5. `verborgen` — les éléments du DOM où `fluss` la rend, et leur
++//      balisage qui la cache ou l'éteint ;
++//   6. `riegel` — la garde du bouton et le refus d'addB, liés par la portée.
++//  ③ bis compare 1 et 2 au moteur (valeurs, vérités, levées, fins), vérifie
++//  sur les listes de @babel/types que chaque opérateur, hors ceux que 1
++//  déclare, est essayé, et essaie 3 à 6 sur des sources écrites ici.
++//
++//  ③ VERT DIT DONC, ET RIEN DE PLUS : le gabarit est dans le code, seul de
++//  son espèce ; aucune garde ni aucun passage entre lui et la racine que le
++//  texte ferme, chacun jugé seul ; sa valeur atteint, par des pas que la table
++//  connaît, un puits (aujourd'hui : l'initialiseur de planBloecke) ; aucun
++//  élément du DOM sur ce chemin ne la cache ou ne l'éteint par son balisage ;
++//  la garde et le refus d'addB lisent le même nurLesen.
++//
++//  NON COUVERT, À DESSEIN — ③ peut y rester vert sur un bouton que l'écran
++//  n'offre pas, ou pas actif. Chaque alinéa est le complément d'une pièce
++//  (ce que son en-tête n'énumère pas) ; les exemples ne l'épuisent pas, et
++//  ③ bis en essaie au moins une forme, qu'il laisse passer :
++//   (1) une garde que `bewerte` ne fixe pas : un appel, quel qu'il soit
++//       (méthode, accesseur, gabarit étiqueté ; hors ?.() court-circuité),
++//       new, await, yield, this, super, import.meta, new.target, x++,
++//       delete, instanceof, #x in o, une affectation composée (x+=1, x??=0 ;
++//       x&&=y et x||=y n'y valent que par y) ; un nom sans liaison (hors
++//       undefined, NaN, Infinity), un paramètre, un import, une var, une
++//       const ou un let réaffectés (même par un &&= que la valeur
++//       court-circuite), déstructurés, sans initialiseur ; une propriété qui
++//       n'est pas propre ({}.x, [][0], [x][1], "b" in {a:x}, 0 in [,x] : le
++//       prototype est celui de l'environnement), ou lue sur un tableau ou un
++//       objet nommés (O.x, for(…of A)), (class{}).name, la propriété d'un
++//       élément JSX ; une place que le texte ne fixe plus après un étalement
++//       ou une clé non fixés ; tout raisonnement entre gardes ou sur x
++//       lui-même (x&&!x, !!x===!x, x!==x) : chaque garde est jugée seule ;
++//   (2) un flot de contrôle que 2 n'exclut pas : une levée à l'exécution (un
++//       appel qui lève : f(); return K;), un appel qui ne rend jamais la
++//       main, une boucle sans fin au test non fixé (while(x){}), la zone
++//       morte d'un let ou d'une const lus avant leur déclaration ({Z&&K}
++//       avant const Z=1), un catch dont le bloc ne lève jamais à l'exécution
++//       (try{return f();}catch{}) ; et, hors du chemin, une autre partie de
++//       PlanEdit qui lève à l'exécution, les enfants du bouton compris
++//       ({I.plus}, tt("Baustelle")) ;
++//   (3) la valeur au-delà d'un PUITS, que `fluss` ne suit pas : une variable
++//       lue (planBloecke, rendu par planBloecke[k] dans
++//       blockReihenfolge(telefon).map(…) : que "werkzeug" en soit n'est pas
++//       vu), même réaffectée ensuite ; une déstructuration ; une affectation ;
++//       un argument d'appel, de new, d'un gabarit étiqueté ; un tableau dont
++//       on appelle une méthode, quelle qu'elle soit ([K].filter(Boolean),
++//       [K].slice(1)) ; l'enfant, l'attribut (ref compris) ou l'étalement
++//       d'un composant (<Sec actions={K}/>, <Panel hidden>,
++//       <Consumer>{()=>K}</Consumer>), React.Fragment non importé de "react"
++//       compris ; le return d'une déclaration de fonction lue ailleurs ;
++//       export default ; la valeur par défaut d'un motif ;
++//   (4) une place qui dépend de ce que le texte ne fixe pas : une clé ou un
++//       index ([K][x], ({a:K})[x]) ; un étalement ou une clé non fixés avant
++//       la valeur ([...y,K][0]) ou après elle, qui peuvent l'écraser
++//       ({a:K,...x}.a, {a:K,[x]:null}.a), écraser children
++//       (<div children={K} {...x}/>), poser ou défaire hidden ou open
++//       (<div hidden {...x}>, <div hidden {...{hidden:f()}}>,
++//       <details {...x}>) ; dangerouslySetInnerHTML non fixé ; et, hors
++//       du chemin, un frère que React refuse (<div>{K}{{}}</div>), PlanEdit
++//       jamais monté (une garde autour de <PlanEdit/>, hors de son texte) ;
++//   (5) un élément qui cache ou éteint autrement que hidden, inert,
++//       <fieldset disabled>, <details> ou <dialog> fermés, posés comme React
++//       19 les pose sur un élément de DOM_RENDU entre le bouton et le puits :
++//       le style, une classe et la CSS de l'app, aria-hidden, popover, un
++//       attribut écrit autrement (Hidden="x"), un gestionnaire en capture
++//       (onClickCapture), un ref ou showModal()/close(), une <legend> ou une
++//       <summary> autres que la première ; un ancêtre au-delà du puits (le
++//       <div className="dispo-plan" data-anker="plan"> qui rend
++//       planBloecke[k] ; <div hidden><Sec>{K}</Sec></div>,
++//       <div hidden>{f(K)}</div>) ;
++//   (6) nurLesen faussé pour la garde et le refus à la fois : forcé à false à
++//       sa définition (V06), ou réaffecté ;
++//   (7) addB passé par un alias ({[addB].map(f=>…)}, o.addB) ou hors d'un
++//       attribut JSX ;
++//   (8) ce que fait addB autour du refus : `riegel` veut
++//       « if(nurLesen)return; » parmi les instructions directes de son corps,
++//       ①–③ en lisent l'ordre sur le texte (le refus avant le verrou, le
++//       verrou avant l'écriture, l'écriture avant l'ouverture) ; qu'une
++//       instruction avant l'écriture l'en empêche (un return) n'est pas vu.
++//
++//  ROUGE À DESSEIN — ③ rougit sur un bouton bien rendu quand l'instrument ne
++//  sait pas suivre : chaque pas `fremd` de la table (la barre posée dans un
++//  <form>, un <a>, un <button>, un <textarea>, un <svg>, un élément
++//  personnalisé ; {...x} en enfant ; bind, call ; async, await, new, yield,
++//  throw ; for…of ; une classe ; __proto__: ; la propriété d'un élément
++//  React…) ; et `verborgen` lit le balisage, pas la CSS : <div
++//  className="plan-toolbar" hidden> rougit, même si .plan-toolbar{display:flex}
++//  (styles.js) l'affiche. Une constante nommée fixe, voulu : const X=false
++//  ferme {X&&…}.
++// ------------------------------------------------------------
++const PARSER = { sourceType: "module", plugins: ["jsx"], attachComment: false };
++
++// `quelle` où chaque commentaire relevé par @babel/parser (`kommentare` = `ast.comments` : les `// …`,
++// en tête ou en fin de ligne, et les `/* … */`, y compris celui d'un `{/* … */}` JSX, dont les accolades
++// restent) est remplacé par des espaces, ses retours à la ligne gardés : même longueur, et chaque position
++// de l'arbre vaut dans le résultat. Le reste, chaînes comprises, ne change pas.
++function ohneKommentare(quelle, kommentare) {
++  let code = "";
++  let bis = 0;
++  for (const k of kommentare) {
++    code += quelle.slice(bis, k.start) + quelle.slice(k.start, k.end).replace(/[^\n]/g, " ");
++    bis = k.end;
++  }
++  return code + quelle.slice(bis);
++}
++
++// Les clés d'un nœud que le parcours ne suit pas : positions, détails du parseur, commentaires.
++const KEIN_KIND = new Set(["loc", "start", "end", "range", "extra",
++  "leadingComments", "trailingComments", "innerComments"]);
++
++// Chaque identifiant `addB` qui se trouve dans un attribut JSX, nommé (`onClick={…}`) ou étalé
++// (`{...{…}}`), quelle qu'en soit l'écriture (`{addB}`, `{ addB }`, `{()=>addB()}`…), sauf un nom de
++// propriété non calculé, qui n'est pas la variable (`x.addB`, `x?.addB`, la clé de `{addB: …}`). Pour
++// chacun : l'attribut le plus proche qui l'enferme, l'élément JSX qui porte cet attribut, et le chemin
++// `weg` de la racine à cet élément, [{ knoten, ueber }], où `ueber` est la clé par laquelle on est
++// descendu dans `knoten` (expression, right, consequent…).
++function addBInAttributen(programm) {
++  const funde = [];
++  const weg = [];
++  const gehe = (knoten, ueber) => {
++    if (!knoten || typeof knoten.type !== "string") return;
++    weg.push({ knoten, ueber });
++    if (knoten.type === "Identifier" && knoten.name === "addB") {
++      const eltern = weg[weg.length - 2].knoten;
++      const nurName = !eltern.computed
++        && (ueber === "key" || (ueber === "property" && /MemberExpression$/.test(eltern.type)));
++      for (let i = weg.length - 2; !nurName && i >= 2; i--) {
++        const typ = weg[i].knoten.type;
++        if (typ !== "JSXAttribute" && typ !== "JSXSpreadAttribute") continue;
++        // weg[i - 1] est la balise ouvrante, weg[i - 2] l'élément.
++        funde.push({ attribut: weg[i].knoten, element: weg[i - 2].knoten, weg: weg.slice(0, i - 1) });
++        break;
++      }
++    }
++    for (const k of Object.keys(knoten)) {
++      if (KEIN_KIND.has(k)) continue;
++      const v = knoten[k];
++      if (Array.isArray(v)) for (const x of v) gehe(x, k);
++      else if (v && typeof v === "object") gehe(v, k);
++    }
++    weg.pop();
++  };
++  gehe(programm, null);
++  return funde;
++}
++
++// La racine de l'arbre en NodePath de @babel/traverse : y entrer dresse les portées de tout le fichier
++// (liaisons, lectures, réaffectations).
++function programmPfad(ast) {
++  let programm = null;
++  traverse(ast, { Program(p) { programm = p; p.stop(); } });
++  return programm;
++}
++
++// Le NodePath au bout d'un chemin `weg` de `addBInAttributen`, pris depuis la racine `programm`.
++function pfadAus(programm, weg) {
++  let p = programm;
++  for (const { knoten, ueber } of weg.slice(1)) {
++    const feld = p.node[ueber];
++    p = Array.isArray(feld) ? p.get(`${ueber}.${feld.indexOf(knoten)}`) : p.get(ueber);
++  }
++  return p;
++}
++
++// Les ancêtres de `pfad`, du plus proche à la racine : le parent `p`, l'enfant `c` sur le chemin, le
++// champ `feld` du parent qui le porte (right, consequent, body…) et son `index` si ce champ est une liste.
++function* aufwaerts(pfad) {
++  for (let c = pfad; c.parentPath; c = c.parentPath)
++    yield { c, p: c.parentPath, feld: c.listKey || c.key, index: c.listKey ? c.key : null };
++}
++
++const zeile = (p) => `l.${p.node.loc.start.line} ${p.node.type}${p.node.operator ? ` ${p.node.operator}` : ""}`;
++
++// ============================================================
++// 1. `bewerte` — CE QUE LE TEXTE FIXE D'UNE EXPRESSION.
++// ============================================================
++// Pour une expression `p` (un NodePath) : { fest: true, wert } quand le texte fixe sa valeur ; sinon
++// { fest: false } avec, quand il les fixe sans fixer la valeur, sa vérité `wahr`, son caractère
++// nul-ou-indéfini `nullisch` et son `typ` (celui de typeof). Chaque opérateur y est l'opération du moteur
++// lui-même (UNAER, BINAER) ; ③ bis compare les valeurs, et la vérité des formes ouvertes, à celles du
++// moteur. Une opération qui lève ne fixe rien (c'est `immerWirft` qui le dit). FIXÉS, ET RIEN D'AUTRE :
++//  · les littéraux (BigInt et expressions régulières compris) ; un gabarit dont chaque ${…} l'est ;
++//    undefined, NaN, Infinity sans liaison ; une constante nommée (`liesung`) ;
++//  · ! - + ~ typeof void ; tous les binaires sauf instanceof et #x in o ; && || ?? ; ?: ; la séquence ;
++//    l'affectation = (x=y vaut y), sur ce qui l'est ;
++//  · un tableau dont chaque élément l'est (un étalement : d'un tableau ou d'une chaîne fixés), un objet
++//    écrit là dont chaque clé, chaque valeur et chaque étalement le sont (ni méthode, ni accesseur, ni
++//    __proto__: non calculé) ; la propriété propre d'une valeur fixée ; la propriété propre d'un tableau ou
++//    d'un objet écrits là, quand la clé et la place sont fixées (`eigeneQuelle` : la dernière écriture de la
++//    clé, sans étalement ni clé non fixés après elle ; l'index d'un tableau sans étalement jusqu'à lui ; la
++//    longueur d'un tableau sans étalement) ; une chaîne ?. court-circuitée sur null ou undefined (null?.x.y,
++//    null?.()) ;
++//  · sans valeur, la vérité, la nullité ou le type : un tableau, un objet, une fonction, une classe, un
++//    élément JSX écrits là sont vrais, non nuls, de type object ou function (`objekt`) ; x&&<faux> et
++//    x&&=<faux> sont faux, x||<vrai> et x||=<vrai> vrais, x??y faux quand x et y le sont, non nul quand y ne
++//    l'est pas ; x?a:b, ce que a et b ont en commun ; typeof x est une chaîne, et le type quand le texte le
++//    fixe ; un gabarit au texte non vide est vrai ; un objet neuf (`neu`) n'est === à rien, et == ne le rapproche que d'une valeur primitive
++//    (contre un objet ou null/undefined, == est faux) ; k in <objet ou tableau écrits là> est vrai quand k est
++//    une de leurs clés propres sûres (`eigeneSchluessel`).
++// Une partie dont la valeur ne compte pas n'est pas évaluée : l'opérande de void, un membre non final d'une
++// séquence, le contenu d'un objet neuf jugé vrai ou comparé.
++// (path.evaluate() de @babel/traverse n'est pas pris : il ne lit pas BigInt, ne fixe ni ![x] ni x&&false, et
++// donne à `const [b]=[false]` la valeur [false], vraie, quand b est false. Il fixe, lui aussi, les
++// constantes nommées : `const X=false` y vaut false.)
++const UNBEKANNT = Object.freeze({ fest: false });
++const fest = (wert) => ({ fest: true, wert, wahr: !!wert, nullisch: wert == null, typ: typeof wert });
++const objekt = (typ) => ({ fest: false, wahr: true, nullisch: false, typ });
++// Le bout d'une chaîne ?. court-circuitée : undefined, et `kurz` pour les maillons qui suivent dans la chaîne.
++const KURZ = Object.freeze({ ...fest(undefined), kurz: true });
++// Chaque opérateur par l'opération du moteur ; `void` vaut undefined sans lire son opérande. Hors table,
++// à dessein : delete (sa valeur dépend de l'objet), instanceof (sa droite doit être une fonction, que le
++// texte ne fixe jamais ici), |> et throw (propositions que le parseur de ce banc ne lit pas).
++const UNAER = { "!": (a) => !a, "-": (a) => -a, "+": (a) => +a, "~": (a) => ~a, typeof: (a) => typeof a };
++const BINAER = {
++  "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / b, "%": (a, b) => a % b,
++  "**": (a, b) => a ** b, "&": (a, b) => a & b, "|": (a, b) => a | b, "^": (a, b) => a ^ b,
++  "<<": (a, b) => a << b, ">>": (a, b) => a >> b, ">>>": (a, b) => a >>> b,
++  "==": (a, b) => a == b, "!=": (a, b) => a != b, "===": (a, b) => a === b, "!==": (a, b) => a !== b,
++  "<": (a, b) => a < b, "<=": (a, b) => a <= b, ">": (a, b) => a > b, ">=": (a, b) => a >= b,
++  in: (a, b) => a in b,
++};
++// Les expressions qui créent un objet neuf chaque fois : vraies, jamais nulles, identiques à rien d'autre.
++const NEU = new Set(["ArrayExpression", "ObjectExpression", "ArrowFunctionExpression", "FunctionExpression",
++  "ClassExpression", "RegExpLiteral", "JSXElement", "JSXFragment"]);
++const eigen = (o, k) => Object.prototype.hasOwnProperty.call(Object(o), k);
++// Ce qu'un étalement {...o} copie : les propriétés propres ÉNUMÉRABLES (ni la longueur d'un tableau ni
++// celle d'une chaîne).
++const kopiert = (o, k) => Object.prototype.propertyIsEnumerable.call(Object(o), k);
++const datum = (o, k, value) => Object.defineProperty(o, k, { value, enumerable: true, writable: true, configurable: true });
++const istIndex = (k) => /^(0|[1-9]\d*)$/.test(k) && Number(k) < 2 ** 32 - 1;
++const alsSchluessel = (w) => (typeof w === "symbol" ? w : String(w));
++const BEWERTET = new WeakMap();
++
++function bewerte(p) {
++  const n = p.node;
++  if (!n) return UNBEKANNT;
++  if (BEWERTET.has(n)) return BEWERTET.get(n);
++  BEWERTET.set(n, UNBEKANNT);              // en cours : un nom qui se lit lui-même ne fixe rien
++  let r;
++  try { r = bewerteNeu(p, n); } catch { r = UNBEKANNT; }   // une opération qui lève ne fixe rien
++  BEWERTET.set(n, r);
++  return r;
++}
++
++function bewerteNeu(p, n) {
++  switch (n.type) {
++    case "StringLiteral": case "NumericLiteral": case "BooleanLiteral": return fest(n.value);
++    case "NullLiteral": return fest(null);
++    case "BigIntLiteral": return fest(BigInt(n.value));
++    case "RegExpLiteral": return fest(new RegExp(n.pattern, n.flags));
++    case "TemplateLiteral": {
++      const teile = p.get("expressions").map(bewerte);
++      if (teile.every((t) => t.fest))
++        return fest(n.quasis.map((q, i) => q.value.cooked + (i < teile.length ? `${teile[i].wert}` : "")).join(""));
++      // Un texte non vide autour des ${…} : vrai, quoi qu'ils vaillent.
++      return { fest: false, typ: "string", nullisch: false, wahr: n.quasis.some((q) => q.value.cooked !== "") || undefined };
++    }
++    case "Identifier": return liesung(p, n);
++    case "UnaryExpression": {
++      if (n.operator === "void") return fest(undefined);
++      const a = bewerte(p.get("argument"));
++      if (a.fest && UNAER[n.operator]) return fest(UNAER[n.operator](a.wert));
++      if (n.operator === "!" && a.wahr !== undefined) return fest(!a.wahr);
++      if (n.operator === "typeof") return a.typ ? fest(a.typ) : { fest: false, wahr: true, nullisch: false, typ: "string" };
++      return UNBEKANNT;
++    }
++    case "BinaryExpression": {
++      if (n.left.type === "PrivateName") return UNBEKANNT;
++      const l = bewerte(p.get("left"));
++      const r = bewerte(p.get("right"));
++      if (l.fest && r.fest && BINAER[n.operator]) return fest(BINAER[n.operator](l.wert, r.wert));
++      if (["==", "!=", "===", "!=="].includes(n.operator) && verschieden(p, l, r, n.operator.length === 3))
++        return fest(n.operator[0] === "!");
++      if (n.operator === "in" && l.fest) {
++        const k = eigeneSchluessel(p.get("right"));
++        if (k && k.has(alsSchluessel(l.wert))) return fest(true);
++      }
++      return UNBEKANNT;
++    }
++    case "LogicalExpression": {
++      const l = bewerte(p.get("left"));
++      const und = n.operator === "&&";
++      const oder = n.operator === "||";
++      if (und ? l.wahr === false : oder ? l.wahr === true : l.nullisch === false) return l;
++      const r = bewerte(p.get("right"));
++      if (und ? l.wahr === true : oder ? l.wahr === false : l.nullisch === true) return r;
++      // Gauche inconnue : x&&<faux> est faux, x||<vrai> vrai, x??y faux quand x et y le sont.
++      if (und && r.wahr === false) return { fest: false, wahr: false };
++      if (oder && r.wahr === true) return { fest: false, wahr: true, nullisch: false };
++      if (!und && !oder && l.wahr === false && r.wahr === false) return { fest: false, wahr: false };
++      // x??y vaut x non nul, ou y : non nul quand y ne l'est pas.
++      if (!und && !oder && r.nullisch === false) return { fest: false, nullisch: false, wahr: l.wahr === r.wahr ? l.wahr : undefined };
++      return UNBEKANNT;
++    }
++    case "ConditionalExpression": {
++      const t = bewerte(p.get("test")).wahr;
++      if (t !== undefined) return bewerte(p.get(t ? "consequent" : "alternate"));
++      const a = bewerte(p.get("consequent"));
++      const b = bewerte(p.get("alternate"));
++      if (a.fest && b.fest && Object.is(a.wert, b.wert) && (a.wert === null || typeof a.wert !== "object")) return fest(a.wert);
++      const gleich = (k) => (a[k] === b[k] ? a[k] : undefined);
++      return { fest: false, wahr: gleich("wahr"), nullisch: gleich("nullisch"), typ: gleich("typ") };
++    }
++    case "SequenceExpression": return bewerte(p.get(`expressions.${n.expressions.length - 1}`));
++    case "ParenthesizedExpression": return bewerte(p.get("expression"));
++    case "AssignmentExpression": {
++      // x=y vaut y ; x&&=y et x||=y valent x&&y et x||y, où x, la cible, n'est pas fixé.
++      if (n.operator === "=") return bewerte(p.get("right"));
++      const r = n.operator === "&&=" || n.operator === "||=" ? bewerte(p.get("right")) : UNBEKANNT;
++      if (n.operator === "&&=" && r.wahr === false) return { fest: false, wahr: false };
++      if (n.operator === "||=" && r.wahr === true) return { fest: false, wahr: true, nullisch: false };
++      return UNBEKANNT;
++    }
++    case "ArrayExpression": {
++      const werte = [];
++      for (const e of p.get("elements")) {
++        if (!e.node) { werte.length += 1; continue; }
++        const w = bewerte(e.isSpreadElement() ? e.get("argument") : e);
++        if (!w.fest || (e.isSpreadElement() && !Array.isArray(w.wert) && typeof w.wert !== "string")) return objekt("object");
++        if (e.isSpreadElement()) werte.push(...w.wert);
++        else werte.push(w.wert);
++      }
++      return fest(werte);
++    }
++    case "ObjectExpression": {
++      const o = {};
++      for (const e of p.get("properties")) {
++        if (e.isSpreadElement()) {
++          const s = bewerte(e.get("argument"));
++          if (!s.fest) return objekt("object");
++          if (s.wert != null) for (const k of Object.keys(Object(s.wert))) datum(o, k, Object(s.wert)[k]);
++          continue;
++        }
++        if (!e.isObjectProperty()) return objekt("object");            // une méthode, un accesseur
++        const k = schluessel(e);
++        const w = bewerte(e.get("value"));
++        if (k === null || (!e.node.computed && k === "__proto__") || !w.fest) return objekt("object");
++        datum(o, k, w.wert);
++      }
++      return fest(o);
++    }
++    case "ArrowFunctionExpression": case "FunctionExpression": case "ClassExpression": return objekt("function");
++    case "JSXElement": case "JSXFragment": return objekt("object");
++    case "MemberExpression": case "OptionalMemberExpression": {
++      // Sur une valeur fixée, et seulement une propriété propre : ce qu'un prototype prête dépend de
++      // l'environnement. Dans une chaîne (Optional…), un maillon court-circuité plus tôt l'emporte ; des
++      // parenthèses closent la chaîne : (null?.x).y lève, et n'est pas fixé.
++      if (n.property.type === "PrivateName") return UNBEKANNT;
++      const o = bewerte(p.get("object"));
++      if (o.kurz && n.type === "OptionalMemberExpression") return KURZ;
++      const k = n.computed ? bewerte(p.get("property")) : fest(n.property.name);
++      if (!o.fest) {
++        // Un tableau ou un objet écrits là, dont le contenu n'est pas fixé : la propriété propre que la
++        // clé fixée désigne, quand le texte fixe aussi sa place (`eigeneQuelle`).
++        const q = k.fest ? eigeneQuelle(p.get("object"), alsSchluessel(k.wert)) : null;
++        return q || UNBEKANNT;
++      }
++      if (o.wert == null) return n.optional ? KURZ : UNBEKANNT;
++      return k.fest && eigen(o.wert, k.wert) ? fest(o.wert[k.wert]) : UNBEKANNT;
++    }
++    case "OptionalCallExpression": {
++      // f?.() sur null ou undefined, ou au bout d'une chaîne déjà court-circuitée, n'appelle rien.
++      const f = bewerte(p.get("callee"));
++      return f.kurz || (n.optional && f.fest && f.wert == null) ? KURZ : UNBEKANNT;
++    }
++    default: return UNBEKANNT;      // un appel, new, await, yield, this, super, import.meta, x++…
++  }
++}
++
++// La clé d'une propriété d'objet écrite là, en chaîne ; null si le texte ne la fixe pas.
++function schluessel(eig) {
++  const n = eig.node;
++  if (n.computed) { const k = bewerte(eig.get("key")); return k.fest ? String(alsSchluessel(k.wert)) : null; }
++  return n.key.type === "Identifier" ? n.key.name : n.key.type === "PrivateName" ? null : String(n.key.value);
++}
++
++// Un objet créé par l'évaluation de `p` même, que rien d'autre ne tient : un tableau, un objet, une
++// fonction, une classe, une expression régulière, un élément JSX écrits là ; à travers le dernier membre
++// d'une séquence, les deux branches d'un ?: (celle que le test fixe), la gauche d'un || ou d'un ?? (un
++// objet neuf est vrai et non nul : il est la valeur), la droite d'un && dont la gauche est vraie ou neuve.
++function neu(p) {
++  const n = p.node;
++  if (NEU.has(n.type)) return true;
++  switch (n.type) {
++    case "ParenthesizedExpression": return neu(p.get("expression"));
++    case "SequenceExpression": return neu(p.get(`expressions.${n.expressions.length - 1}`));
++    case "ConditionalExpression": {
++      const t = bewerte(p.get("test")).wahr;
++      return t === true ? neu(p.get("consequent")) : t === false ? neu(p.get("alternate"))
++        : neu(p.get("consequent")) && neu(p.get("alternate"));
++    }
++    case "LogicalExpression": {
++      if (n.operator !== "&&" && neu(p.get("left"))) return true;
++      const l = bewerte(p.get("left"));
++      const rechts = n.operator === "&&" ? l.wahr === true : n.operator === "||" ? l.wahr === false : l.nullisch === true;
++      return rechts && neu(p.get("right"));
++    }
++    default: return false;
++  }
++}
++
++// Deux valeurs que le texte fixe différentes, au sens de === (`streng`) ou de == : un objet neuf n'est
++// identique à rien ; entre deux objets, == compare l'identité ; un objet n'est jamais == null ni undefined.
++function verschieden(p, l, r, streng) {
++  const nl = neu(p.get("left"));
++  const nr = neu(p.get("right"));
++  if (streng) return nl || nr;
++  const objektig = (w) => w.nullisch === false && (w.typ === "object" || w.typ === "function");
++  return (nl && (nr || objektig(r) || r.nullisch === true)) || (nr && (objektig(l) || l.nullisch === true));
++}
++
++// Les clés propres SÛRES d'un tableau ou d'un objet écrits là (une liste qui ne fait que s'allonger : un
++// étalement ou une clé non fixée n'en retirent aucune) ; null pour toute autre expression. Un tableau : ses
++// index pleins avant le premier étalement, et length ; un objet : chaque clé fixée (méthodes et
++// accesseurs compris, hors __proto__: non calculé, qui pose le prototype), et les clés d'un étalement fixé.
++function eigeneSchluessel(o) {
++  const n = o.node;
++  if (n.type === "ArrayExpression") {
++    const s = new Set(["length"]);
++    for (let i = 0; i < n.elements.length; i++) {
++      const e = n.elements[i];
++      if (e && e.type === "SpreadElement") break;
++      if (e) s.add(String(i));
++    }
++    return s;
++  }
++  if (n.type !== "ObjectExpression") return null;
++  const s = new Set();
++  for (const e of o.get("properties")) {
++    if (e.isSpreadElement()) {
++      const w = bewerte(e.get("argument"));
++      if (w.fest && w.wert != null) for (const k of Object.keys(Object(w.wert))) s.add(k);
++      continue;
++    }
++    const k = schluessel(e);
++    if (k !== null && !(e.isObjectProperty() && !e.node.computed && k === "__proto__")) s.add(k);
++  }
++  return s;
++}
++
++// Sur un tableau ou un objet écrits là, ce que `bewerte` sait de leur propriété propre `k` quand le texte
++// fixe sa place : la dernière écriture de k (sans étalement non fixé ni clé non fixée après elle) ; une
++// méthode y est une fonction ; un accesseur, un appel : rien. L'index d'un tableau sans étalement avant
++// lui, et la longueur d'un tableau sans étalement. Ailleurs : null (une propriété qui n'est pas propre est
++// celle du prototype, que l'environnement fixe).
++function eigeneQuelle(o, k) {
++  const n = o.node;
++  if (n.type === "ArrayExpression") {
++    if (n.elements.some((e) => e && e.type === "SpreadElement")
++      && (k === "length" || !istIndex(k) || n.elements.slice(0, Number(k) + 1).some((e) => e && e.type === "SpreadElement"))) return null;
++    if (k === "length") return fest(n.elements.length);
++    if (!istIndex(k) || Number(k) >= n.elements.length || !n.elements[Number(k)]) return null;
++    return bewerte(o.get(`elements.${k}`));
++  }
++  if (n.type !== "ObjectExpression") return null;
++  const props = o.get("properties");
++  for (let i = props.length - 1; i >= 0; i--) {
++    const e = props[i];
++    if (e.isSpreadElement()) {
++      const s = bewerte(e.get("argument"));
++      if (!s.fest) return null;
++      if (s.wert != null && kopiert(s.wert, k)) return fest(Object(s.wert)[k]);
++      continue;
++    }
++    const key = schluessel(e);
++    if (key === null) return null;
++    if (key !== k || (e.isObjectProperty() && !e.node.computed && key === "__proto__")) continue;
++    if (e.isObjectMethod()) return e.node.kind === "method" ? objekt("function") : null;
++    return bewerte(e.get("value"));
++  }
++  return null;
++}
++
++// Ce qu'un étalement {...o} pose sûrement, ou sûrement pas, à la clé `k` (les propriétés propres
++// énumérables : celles d'un objet écrit là le sont toutes, méthodes et accesseurs compris). `setztSicher` : une
++// valeur fixée qui la copie, ou un objet écrit là qui l'écrit à une clé fixée (hors __proto__: non calculé) ou
++// l'étale sûrement. `ohneSchluessel` : une valeur fixée qui ne la copie pas, ou un objet écrit là dont chaque
++// clé est fixée et autre, chaque étalement sûrement sans elle.
++function setztSicher(o, k) {
++  const s = bewerte(o);
++  if (s.fest) return s.wert != null && kopiert(s.wert, k);
++  return o.isObjectExpression() && o.get("properties").some((e) => (e.isSpreadElement() ? setztSicher(e.get("argument"), k)
++    : schluessel(e) === k && !(e.isObjectProperty() && !e.node.computed && k === "__proto__")));
++}
++function ohneSchluessel(o, k) {
++  const s = bewerte(o);
++  if (s.fest) return !(s.wert != null && kopiert(s.wert, k));
++  return o.isObjectExpression() && o.get("properties").every((e) => {
++    if (e.isSpreadElement()) return ohneSchluessel(e.get("argument"), k);
++    const key = schluessel(e);
++    return key !== null && (key !== k || (e.isObjectProperty() && !e.node.computed && key === "__proto__"));
++  });
++}
++
++// Un nom. Sans liaison : undefined, NaN et Infinity sont fixés, les autres globales non. Avec une liaison
++// (portée @babel/traverse), CONSTANTE NOMMÉE : une `const` ou un `let` à un seul nom (`const X = …`),
++// jamais réaffectés, valent leur initialiseur — `const X=false` ferme donc {X&&…}, voulu : le texte seul
++// fixe X ; un tableau ou un objet n'y garde que sa vérité et son type, son contenu pouvant changer ; une
++// fonction ou une classe déclarées sont vraies. Le reste n'est pas fixé (paramètre, import, var,
++// déstructuration, sans initialiseur, réaffecté).
++function liesung(p, n) {
++  const b = p.scope.getBinding(n.name);
++  if (!b) return n.name === "undefined" ? fest(undefined) : n.name === "NaN" ? fest(NaN)
++    : n.name === "Infinity" ? fest(Infinity) : UNBEKANNT;
++  if (b.constantViolations.length) return UNBEKANNT;
++  if ((b.kind === "const" || b.kind === "let") && b.path.isVariableDeclarator()
++    && b.path.node.id === b.identifier && b.path.node.init) {
++    const w = bewerte(b.path.get("init"));
++    return w.fest && w.wert !== null && (typeof w.wert === "object" || typeof w.wert === "function") ? objekt(typeof w.wert) : w;
++  }
++  if (b.path.isFunctionDeclaration() || b.path.isClassDeclaration()) return objekt("function");
++  return UNBEKANNT;
++}
++
++// ============================================================
++// 2. LEVÉES ET FINS D'INSTRUCTION — `immerWirft`, `kannWerfen`, `endetNormal`.
++// ============================================================
++// `immerWirft(p)` : le texte fixe que l'évaluation de l'expression `p` lève, chaque fois qu'elle a lieu. Une
++// partie toujours évaluée qui lève toujours : un opérande ; la gauche d'un &&, || ou ?? (et la droite, quand
++// la gauche fixée la fait évaluer) ; le test d'un ?: (et la branche que le test fixe, ou les deux) ; un
++// membre d'une séquence ; un ${…} ; l'étiquette d'un gabarit étiqueté ; un élément ou un étalement d'un
++// tableau ; une clé calculée, une valeur ou un étalement d'un objet ; l'objet ou la clé calculée d'un accès ;
++// l'appelé ou un argument d'un appel ou d'un new ; la droite d'une affectation, l'objet ou la clé calculée
++// de sa cible ; l'argument d'un x++ ou d'un await ; la valeur ou l'étalement d'un attribut, un enfant d'un
++// élément JSX ou d'un fragment. Et, sur ce que `bewerte` fixe : un accès non optionnel (ou une cible
++// d'affectation) sur null ou undefined (null.x, (null?.x).y), un appel, un new ou une étiquette de ce qui
++// n'est pas une fonction (null(), new (()=>1)()), un unaire ou un binaire que le moteur refuse (+1n, 1n+1,
++// 1 in "a", x instanceof 1), l'étalement de ce qui n'est pas itérable ([...null]), l'affectation = ou ++/--
++// d'une const (c=1, c++). Rien d'autre (un appel qui lève à l'exécution, un nom sans liaison, la zone morte
++// d'un let…).
++const IMMER = new WeakMap();
++const wirftBei = (f) => { try { f(); return false; } catch { return true; } };
++const nichtAufrufbar = (w) => (w.fest ? typeof w.wert !== "function" : w.typ !== undefined && w.typ !== "function");
++const nichtIterierbar = (w) => w.fest && (w.wert == null || (typeof w.wert !== "string" && typeof Object(w.wert)[Symbol.iterator] !== "function"));
++function immerWirft(p) {
++  const n = p.node;
++  if (!n) return false;
++  if (IMMER.has(n)) return IMMER.get(n);
++  IMMER.set(n, false);
++  let r;
++  try { r = immerWirftNeu(p, n); } catch { r = false; }
++  IMMER.set(n, r);
++  return r;
++}
++function immerWirftNeu(p, n) {
++  const w = (feld) => !!n[feld] && immerWirft(p.get(feld));
++  const einer = (feld) => p.get(feld).some((q) => q.node && immerWirft(q));
++  const constZiel = (z) => { const b = z.isIdentifier() && p.scope.getBinding(z.node.name); return !!b && b.kind === "const"; };
++  switch (n.type) {
++    case "ParenthesizedExpression": return w("expression");
++    case "JSXExpressionContainer": return n.expression.type !== "JSXEmptyExpression" && w("expression");
++    case "AwaitExpression": return w("argument");
++    case "UnaryExpression": {
++      if (w("argument")) return true;
++      if (!["+", "-", "~"].includes(n.operator)) return false;
++      const a = bewerte(p.get("argument"));
++      return a.fest && wirftBei(() => UNAER[n.operator](a.wert));
++    }
++    case "BinaryExpression": {
++      if ((n.left.type !== "PrivateName" && w("left")) || w("right")) return true;
++      const l = n.left.type === "PrivateName" ? UNBEKANNT : bewerte(p.get("left"));
++      const r = bewerte(p.get("right"));
++      if (n.operator === "instanceof") return r.fest && wirftBei(() => (l.fest ? l.wert : {}) instanceof r.wert);
++      if (n.operator === "in" && r.fest && (r.wert === null || (typeof r.wert !== "object" && typeof r.wert !== "function"))) return true;
++      return l.fest && r.fest && !!BINAER[n.operator] && wirftBei(() => BINAER[n.operator](l.wert, r.wert));
++    }
++    case "LogicalExpression": {
++      if (w("left")) return true;
++      const l = bewerte(p.get("left"));
++      const rechts = n.operator === "&&" ? l.wahr === true : n.operator === "||" ? l.wahr === false : l.nullisch === true;
++      return rechts && w("right");
++    }
++    case "ConditionalExpression": {
++      if (w("test")) return true;
++      const t = bewerte(p.get("test")).wahr;
++      return t === true ? w("consequent") : t === false ? w("alternate") : w("consequent") && w("alternate");
++    }
++    case "SequenceExpression": return einer("expressions");
++    case "TemplateLiteral": return einer("expressions");
++    case "TaggedTemplateExpression": return w("tag") || einer("quasi.expressions") || nichtAufrufbar(bewerte(p.get("tag")));
++    case "ArrayExpression": return p.get("elements").some((e) => e.node
++      && (e.isSpreadElement() ? immerWirft(e.get("argument")) || nichtIterierbar(bewerte(e.get("argument"))) : immerWirft(e)));
++    case "ObjectExpression": return p.get("properties").some((e) => (e.node.computed && immerWirft(e.get("key")))
++      || (e.isObjectProperty() && immerWirft(e.get("value"))) || (e.isSpreadElement() && immerWirft(e.get("argument"))));
++    case "MemberExpression": case "OptionalMemberExpression": {
++      if (w("object") || (n.computed && w("property"))) return true;
++      if (n.optional) return false;
++      const o = bewerte(p.get("object"));
++      if (o.kurz && n.type === "OptionalMemberExpression") return false;
++      return o.nullisch === true;
++    }
++    case "CallExpression": case "OptionalCallExpression": case "NewExpression": {
++      if (n.callee.type !== "Super" && n.callee.type !== "Import" && w("callee")) return true;
++      if (p.get("arguments").some((a) => (a.isSpreadElement()
++        ? immerWirft(a.get("argument")) || nichtIterierbar(bewerte(a.get("argument"))) : immerWirft(a)))) return true;
++      if (n.callee.type === "Super" || n.callee.type === "Import") return false;
++      if (n.type === "OptionalCallExpression" && n.optional) return false;
++      const f = bewerte(p.get("callee"));
++      if (f.kurz) return false;
++      return nichtAufrufbar(f) || (n.type === "NewExpression" && p.get("callee").isArrowFunctionExpression());
++    }
++    case "AssignmentExpression": {
++      if (w("right")) return true;
++      const z = p.get("left");
++      if (z.isMemberExpression()) return immerWirft(z.get("object")) || (z.node.computed && immerWirft(z.get("property")))
++        || bewerte(z.get("object")).nullisch === true;
++      return n.operator === "=" && constZiel(z);
++    }
++    case "UpdateExpression": return constZiel(p.get("argument")) || w("argument");
++    case "JSXElement": return p.get("openingElement.attributes").some((a) => (a.isJSXSpreadAttribute()
++      ? immerWirft(a.get("argument")) : !!a.node.value && immerWirft(a.get("value")))) || einer("children");
++    case "JSXFragment": return einer("children");
++    default: return false;
++  }
++}
++
++// `kannWerfen(p)` : le texte n'exclut pas qu'une exception sorte de l'instruction ou de l'expression `p`.
++// Faux, et rien d'autre : une instruction vide, debugger, break, continue, une déclaration de fonction ;
++// return, une instruction-expression, une déclaration var, let ou const (sans motif) dont les expressions
++// ne le peuvent pas ; un bloc dont les instructions, jusqu'à la première qui ne se termine jamais
++// normalement (`endetNormal`), ne le peuvent pas ; un if dont le test et les branches que le test laisse
++// ouvertes ne le peuvent pas ; un label, une boucle while, do…while ou for, un switch dont les parties ne le
++// peuvent pas (le corps d'un while ou d'un for au test fixé faux ne compte pas) ; un try dont le finally ne
++// le peut pas, et dont le bloc ne le peut pas ou a un catch (au paramètre sans motif) qui ne le peut pas.
++// Une expression ne le peut pas quand c'est un littéral, une fonction ou une flèche écrites là,
++// undefined/NaN/Infinity sans liaison, un nom lié par var, un paramètre, une déclaration de fonction ou le
++// nom propre d'une expression de fonction, typeof d'un tel nom ou d'un nom sans liaison ; un tableau (sans
++// étalement), un objet (sans étalement, aux clés calculées fixées à une valeur primitive), un gabarit (aux
++// ${…} fixés à une valeur primitive), un !, un void, un typeof, un &&, un ||, un ??, un ?:, une séquence, un
++// === ou un !== dont les parties ne le peuvent pas ; un -, +, ~ ou un autre binaire que `bewerte` fixe, aux
++// parties qui ne le peuvent pas ; un élément JSX à balise en minuscules (sans étalement) ou un fragment
++// dont les attributs et les enfants ne le peuvent pas. Tout le reste peut lever : un appel, un accès, new,
++// une affectation, delete, un nom lié par const, let, class ou import (zone morte), un composant JSX…
++const WERFEN = new WeakMap();
++const OHNE_ZONE = new Set(["var", "param", "hoisted", "local"]);
++const primitivFest = (q) => { const w = bewerte(q); return w.fest && (w.wert === null || (typeof w.wert !== "object" && typeof w.wert !== "function")); };
++function kannWerfen(p) {
++  const n = p.node;
++  if (!n) return false;
++  if (WERFEN.has(n)) return WERFEN.get(n);
++  WERFEN.set(n, true);
++  let r;
++  try { r = kannWerfenNeu(p, n); } catch { r = true; }
++  WERFEN.set(n, r);
++  return r;
++}
++function kannWerfenNeu(p, n) {
++  const k = (feld) => !!n[feld] && kannWerfen(p.get(feld));
++  const einer = (feld) => p.get(feld).some((q) => q.node && kannWerfen(q));
++  const nameOhneZone = (name) => {
++    const b = p.scope.getBinding(name);
++    return b ? OHNE_ZONE.has(b.kind) && (b.kind !== "local" || b.path.isFunctionExpression()) : null;
++  };
++  switch (n.type) {
++    case "EmptyStatement": case "DebuggerStatement": case "BreakStatement": case "ContinueStatement": case "FunctionDeclaration": return false;
++    case "ExpressionStatement": return k("expression");
++    case "ReturnStatement": return k("argument");
++    case "VariableDeclaration": return n.kind !== "var" && n.kind !== "let" && n.kind !== "const"
++      || p.get("declarations").some((d) => d.node.id.type !== "Identifier" || (!!d.node.init && kannWerfen(d.get("init"))));
++    case "BlockStatement": case "StaticBlock": return folgeKannWerfen(p.get("body"));
++    case "IfStatement": {
++      if (k("test")) return true;
++      const t = bewerte(p.get("test")).wahr;
++      return (t !== false && k("consequent")) || (t !== true && k("alternate"));
++    }
++    case "LabeledStatement": return k("body");
++    case "WhileStatement": return k("test") || (bewerte(p.get("test")).wahr !== false && k("body"));
++    case "DoWhileStatement": return k("test") || k("body");
++    case "ForStatement": return k("init") || k("test") || ((!n.test || bewerte(p.get("test")).wahr !== false) && (k("update") || k("body")));
++    case "SwitchStatement": return k("discriminant") || p.get("cases").some((f) => (!!f.node.test && kannWerfen(f.get("test"))) || f.get("consequent").some(kannWerfen));
++    case "TryStatement": return (k("block") && (!n.handler || kannWerfen(p.get("handler.body")) || (!!n.handler.param && n.handler.param.type !== "Identifier"))) || k("finalizer");
++    case "StringLiteral": case "NumericLiteral": case "BooleanLiteral": case "NullLiteral": case "BigIntLiteral": case "RegExpLiteral":
++    case "ArrowFunctionExpression": case "FunctionExpression": return false;
++    case "Identifier": { const o = nameOhneZone(n.name); return o === null ? !["undefined", "NaN", "Infinity"].includes(n.name) : !o; }
++    case "TemplateLiteral": return p.get("expressions").some((e) => kannWerfen(e) || !primitivFest(e));
++    case "ParenthesizedExpression": return k("expression");
++    case "ArrayExpression": return p.get("elements").some((e) => e.node && (e.isSpreadElement() || kannWerfen(e)));
++    case "ObjectExpression": return p.get("properties").some((e) => e.isSpreadElement()
++      || (e.node.computed && (kannWerfen(e.get("key")) || !primitivFest(e.get("key")))) || (e.isObjectProperty() && kannWerfen(e.get("value"))));
++    case "UnaryExpression":
++      if (n.operator === "delete") return true;
++      if (n.operator === "typeof" && n.argument.type === "Identifier") return nameOhneZone(n.argument.name) === false;
++      if (k("argument")) return true;
++      return ["-", "+", "~"].includes(n.operator) && !bewerte(p).fest;
++    case "BinaryExpression":
++      if (n.left.type === "PrivateName" || k("left") || k("right")) return true;
++      return n.operator !== "===" && n.operator !== "!==" && !bewerte(p).fest;
++    case "LogicalExpression": return k("left") || k("right");
++    case "ConditionalExpression": return k("test") || k("consequent") || k("alternate");
++    case "SequenceExpression": return einer("expressions");
++    case "JSXElement": {
++      const name = n.openingElement.name;
++      if (!(name.type === "JSXIdentifier" && /^[a-z]/.test(name.name))) return true;   // un composant : un nom lu
++      return p.get("openingElement.attributes").some((a) => a.isJSXSpreadAttribute() || (!!a.node.value && kannWerfen(a.get("value"))))
++        || einer("children");
++    }
++    case "JSXFragment": return einer("children");
++    case "JSXExpressionContainer": return n.expression.type !== "JSXEmptyExpression" && k("expression");
++    case "JSXText": return false;
++    default: return true;
++  }
++}
++
++// Une suite d'instructions : celles qu'on atteint, jusqu'à la première qui ne se termine jamais normalement.
++function folgeKannWerfen(saetze) {
++  for (const s of saetze) {
++    if (kannWerfen(s)) return true;
++    if (!endetNormal(s)) return false;
++  }
++  return false;
++}
++
++// `endetNormal(s)` : le texte n'exclut pas que l'instruction `s` se termine normalement (sans return, throw,
++// break ni continue qui la quittent, sans levée). Faux, et rien d'autre : return, throw, break, continue ;
++// une instruction-expression ou une déclaration dont une expression lève toujours (`immerWirft`) ; un bloc
++// dont une instruction ne se termine jamais normalement ; un if dont le test lève toujours, ou dont chaque
++// branche que le test laisse ouverte ne se termine jamais normalement ; une boucle while ou for dont l'init
++// ou le test lèvent toujours ; une boucle while ou for au test fixé vrai, ou sans test, et un do…while au
++// test fixé vrai, sans break qui la vise (`springtAuf`) ; un do…while sans break qui le vise, dont le test
++// lève toujours, ou dont le corps ne se termine jamais normalement sans continue qui le vise ; un for…in ou
++// un for…of dont ce qu'on parcourt lève toujours, ou (for…of) n'est sûrement pas itérable ; un switch dont
++// le discriminant lève toujours, ou sans break qui le vise dont chaque entrée possible (`eingaenge`) mène,
++// de case en case, à un case qui ne se termine pas ; un try dont le finally ne se termine pas, ou dont le
++// bloc ne se termine pas sans catch qui puisse s'y substituer (un catch ne compte que si le bloc peut lever,
++// `kannWerfen`) ; un label dont le corps ne se termine pas, sans break qui le vise ; un export de ce qui ne
++// se termine pas.
++const ENDET = new WeakMap();
++function endetNormal(s) {
++  const n = s.node;
++  if (ENDET.has(n)) return ENDET.get(n);
++  ENDET.set(n, true);
++  const r = endetNormalNeu(s, n);
++  ENDET.set(n, r);
++  return r;
++}
++function endetNormalNeu(s, n) {
++  switch (n.type) {
++    case "ReturnStatement": case "ThrowStatement": case "BreakStatement": case "ContinueStatement": return false;
++    case "ExpressionStatement": return !immerWirft(s.get("expression"));
++    case "VariableDeclaration": return !s.get("declarations").some((d) => !!d.node.init && immerWirft(d.get("init")));
++    case "BlockStatement": case "StaticBlock": return s.get("body").every(endetNormal);
++    case "IfStatement": {
++      if (immerWirft(s.get("test"))) return false;
++      const t = bewerte(s.get("test")).wahr;
++      return (t !== false && endetNormal(s.get("consequent"))) || (t !== true && (!n.alternate || endetNormal(s.get("alternate"))));
++    }
++    case "LabeledStatement": return endetNormal(s.get("body")) || springtAuf(s, "BreakStatement");
++    case "WhileStatement": case "ForStatement": {
++      if (n.type === "ForStatement" && n.init && (s.get("init").isVariableDeclaration() ? !endetNormal(s.get("init")) : immerWirft(s.get("init")))) return false;
++      if (n.test && immerWirft(s.get("test"))) return false;
++      return (n.test ? bewerte(s.get("test")).wahr !== true : false) || springtAuf(s, "BreakStatement");
++    }
++    case "DoWhileStatement": {
++      if (springtAuf(s, "BreakStatement")) return true;
++      if (!endetNormal(s.get("body")) && !springtAuf(s, "ContinueStatement")) return false;
++      return !immerWirft(s.get("test")) && bewerte(s.get("test")).wahr !== true;
++    }
++    case "ForInStatement": return !immerWirft(s.get("right"));
++    case "ForOfStatement": return !immerWirft(s.get("right")) && !nichtIterierbar(bewerte(s.get("right")));
++    case "SwitchStatement": {
++      if (immerWirft(s.get("discriminant"))) return false;
++      if (springtAuf(s, "BreakStatement")) return true;
++      const { liste, keiner } = eingaenge(s);
++      if (keiner) return true;
++      const faelle = s.get("cases");
++      return liste.some((e) => faelle.slice(e).every((f) => f.get("consequent").every(endetNormal)));
++    }
++    case "TryStatement": {
++      if (n.finalizer && !endetNormal(s.get("finalizer"))) return false;
++      if (endetNormal(s.get("block"))) return true;
++      return !!n.handler && kannWerfen(s.get("block")) && endetNormal(s.get("handler.body"));
++    }
++    case "ExportNamedDeclaration": return !n.declaration || endetNormal(s.get("declaration"));
++    case "ExportDefaultDeclaration": return !s.get("declaration").isExpression() || !immerWirft(s.get("declaration"));
++    default: return true;     // vide, debugger, déclaration de fonction ou de classe, import…
++  }
++}
++
++// Un break (ou un continue, `art`) qui vise `ziel` et qu'on atteint (`toteWachen` entre lui et `ziel` ne dit
++// rien) : sans étiquette, depuis l'intérieur de `ziel` quand il est la boucle (ou, pour break, le switch) la
++// plus proche ; avec étiquette, celle de `ziel` ou d'un label qui l'enveloppe directement. Une fonction ou une
++// classe écrites dedans n'en font pas partie.
++function springtAuf(ziel, art) {
++  const marken = new Set();
++  if (ziel.isLabeledStatement()) marken.add(ziel.node.label.name);
++  for (let q = ziel; q.parentPath && q.parentPath.isLabeledStatement(); q = q.parentPath) marken.add(q.parentPath.node.label.name);
++  const kreis = (q) => q.isLoop() || (art === "BreakStatement" && q.isSwitchStatement());
++  let gefunden = false;
++  ziel.traverse({
++    Function(q) { q.skip(); },
++    Class(q) { q.skip(); },
++    [art](q) {
++      if (q.node.label) gefunden = marken.has(q.node.label.name);
++      else if (kreis(ziel)) gefunden = q.findParent((x) => kreis(x) || x === ziel) === ziel;
++      // …et qu'on atteint : aucune garde fixée, aucune instruction qui ne se termine pas, entre lui et `ziel`.
++      if (gefunden) gefunden = !toteWachen(q, ziel).length;
++      if (gefunden) q.stop();
++    },
++  });
++  return gefunden;
++}
++
++// Les entrées possibles d'un switch : { liste : les index des case où l'exécution peut entrer, keiner :
++// elle peut n'entrer dans aucun }. Discriminant non fixé : chacun. Fixé : chaque case dont le test n'est pas
++// fixé ou vaut (===) le discriminant, jusqu'au premier qui le vaut sûrement ; le default quand aucun ne le
++// vaut sûrement ; aucun, sans default ni case sûr.
++function eingaenge(s) {
++  const faelle = s.node.cases;
++  const def = faelle.findIndex((f) => !f.test);
++  const d = bewerte(s.get("discriminant"));
++  if (!d.fest) return { liste: faelle.map((_, i) => i), keiner: def < 0 };
++  const liste = [];
++  let sicher = false;
++  faelle.forEach((f, i) => {
++    if (sicher || !f.test) return;
++    const t = bewerte(s.get(`cases.${i}.test`));
++    if (!t.fest || t.wert === d.wert) liste.push(i);
++    if (t.fest && t.wert === d.wert) sicher = true;
++  });
++  if (!sicher && def >= 0) liste.push(def);
++  return { liste, keiner: !sicher && def < 0 };
++}
++
++// Un case où l'exécution n'entre jamais : aucune entrée possible avant lui ou à sa place dont l'exécution
++// le rejoigne, de case en case, chaque case traversé se terminant normalement.
++function caseTot(fall) {
++  const s = fall.parentPath;
++  const faelle = s.get("cases");
++  return !eingaenge(s).liste.some((e) => e <= fall.key
++    && faelle.slice(e, fall.key).every((f) => f.get("consequent").every(endetNormal)));
++}
++
++// ============================================================
++// 3. `toteWachen` — LES GARDES ET LES PASSAGES QUE LE TEXTE FERME CONTRE L'ÉLÉMENT.
++// ============================================================
++// Sur toute la chaîne de ses ancêtres, jusqu'à la racine (fonctions comprises), ce que `bewerte`,
++// `immerWirft`, `kannWerfen` et `endetNormal` fixent, et rien d'autre : x&&…, x||…, x??… (et x&&=…, x||=…,
++// x??=…) quand l'élément est à droite et que x est faux, vrai, ni null ni undefined ; x?…:… et if(x)…else…
++// quand x écarte sa branche ; un if dont le test lève toujours ; while(x) et for(…;x;…) quand x est faux, ou
++// que le test (ou l'init du for) lève toujours ; for…of sur un tableau ou une chaîne fixés vides, for…in sur
++// null, undefined ou une valeur fixée sans clé propre énumérable (le prototype standard n'en prête aucune) ;
++// for…of ou for…in dont ce qu'on parcourt lève toujours, ou (for…of) n'est sûrement pas itérable ; un case
++// où l'exécution n'entre jamais (`caseTot`), ou dont le switch a un discriminant qui lève toujours ; un catch
++// dont le bloc try ne peut pas lever (`kannWerfen`) ; un déclarateur après un déclarateur qui lève toujours ;
++// une instruction qui suit, dans son bloc, son programme ou son case, une instruction qui ne se termine jamais
++// normalement (`endetNormal`) — une déclaration de fonction exceptée, hissée. `bis` arrête la remontée à cet
++// ancêtre (`springtAuf`).
++const keineRunde = (art, w) => (art === "ForOfStatement"
++  ? (Array.isArray(w) || typeof w === "string") && w.length === 0
++  : w == null || Object.keys(Object(w)).length === 0);
++function toteWachen(knopf, bis = null) {
++  const tot = [];
++  for (const { c, p, feld, index } of aufwaerts(knopf)) {
++    if (bis && p.node === bis.node) break;
++    const n = p.node;
++    let zu = null;
++    const testWirft = (k) => !!n[k] && feld !== k && immerWirft(p.get(k));
++    switch (n.type) {
++      case "LogicalExpression": case "AssignmentExpression": {
++        // x&&=y, x||=y et x??=y n'évaluent y que comme x&&y, x||y et x??y.
++        const op = n.type === "LogicalExpression" ? n.operator : { "&&=": "&&", "||=": "||", "??=": "??" }[n.operator];
++        if (feld !== "right" || !op) break;
++        const l = bewerte(p.get("left"));
++        if (op === "&&" ? l.wahr === false : op === "||" ? l.wahr === true : l.nullisch === false) zu = "la gauche, fixée, rend sa valeur";
++        break;
++      }
++      case "ConditionalExpression": case "IfStatement": {
++        if (feld !== "consequent" && feld !== "alternate") break;
++        const t = bewerte(p.get("test")).wahr;
++        if (t !== undefined && t !== (feld === "consequent")) zu = "le test, fixé, écarte cette branche";
++        else if (n.type === "IfStatement" && testWirft("test")) zu = "le test lève toujours";
++        break;
++      }
++      case "WhileStatement": case "ForStatement": case "DoWhileStatement":
++        if (feld !== "body" && feld !== "update") break;
++        if (n.type !== "DoWhileStatement" && n.test && bewerte(p.get("test")).wahr === false) zu = "le test, fixé faux, n'entre pas";
++        else if (n.type === "ForStatement" && n.init && feld !== "init"
++          && (p.get("init").isVariableDeclaration() ? !endetNormal(p.get("init")) : immerWirft(p.get("init")))) zu = "l'init lève toujours";
++        else if (n.type !== "DoWhileStatement" && testWirft("test")) zu = "le test lève toujours";
++        break;
++      case "ForOfStatement": case "ForInStatement": {
++        if (feld !== "body") break;
++        const r = bewerte(p.get("right"));
++        if (!n.await && r.fest && keineRunde(n.type, r.wert)) zu = "rien à parcourir";
++        else if (immerWirft(p.get("right")) || (n.type === "ForOfStatement" && nichtIterierbar(r))) zu = "ce qu'on parcourt lève toujours, ou n'est pas itérable";
++        break;
++      }
++      case "SwitchCase":
++        if (feld === "consequent" && (immerWirft(p.parentPath.get("discriminant")) || caseTot(p))) zu = "un case où l'exécution n'entre jamais";
++        break;
++      case "CatchClause":
++        if (feld === "body" && !kannWerfen(p.parentPath.get("block"))) zu = "un catch où l'exécution n'entre jamais : le bloc try ne peut pas lever";
++        break;
++      case "VariableDeclaration": {
++        if (feld !== "declarations") break;
++        const vor = p.get("declarations").slice(0, index).find((d) => !!d.node.init && immerWirft(d.get("init")));
++        if (vor) zu = `après le déclarateur l.${vor.node.loc.start.line}, qui lève toujours`;
++        break;
++      }
++      default: break;
++    }
++    if (zu) tot.push(`${zeile(p)} : ${zu}`);
++    if (index !== null && (feld === "body" || feld === "consequent") && !c.isFunctionDeclaration()
++      && ["BlockStatement", "Program", "StaticBlock", "SwitchCase"].includes(n.type)) {
++      const vor = p.get(feld).slice(0, index).find((s) => !endetNormal(s));
++      if (vor) tot.push(`${zeile(p)} : après ${vor.node.type} l.${vor.node.loc.start.line}, qui ne se termine jamais normalement`);
++    }
++  }
++  return tot;
++}
++
++// ============================================================
++// 4. `fluss` — LA VALEUR DE L'ÉLÉMENT, D'ANCÊTRE EN ANCÊTRE, JUSQU'À UN PUITS (LISTE BLANCHE).
++// ============================================================
++// `form` dit sous quelle forme la valeur de l'ancêtre courant porte l'élément : `knoten` (un nœud React qui
++// le rend : l'élément, ou un élément du DOM, un fragment qui le rendent), `liste` (un tableau qui porte
++// `innen` à l'index `platz`, null s'il n'est pas fixé), `objekt` (un objet ordinaire qui porte `innen` à la
++// clé `platz`), `funktion` (une fonction qui rend `innen` quand on l'appelle ; async, génératrice). Chaque pas
++// (`schritt`, la table ci-dessous) donne `weiter` (la forme de la valeur du parent), `weg` (le parent la
++// jette, ou la change en ce qui ne porte plus l'élément : ROUGE), `ende` (la valeur est rangée ou passée à
++// ce que l'instrument ne suit pas : un PUITS, la chaîne s'arrête, vert) ou `fremd` (un passage que la table
++// ne connaît pas : ROUGE, à dessein — l'instrument ne déclare vert que ce qu'il sait suivre). `dom` relève
++// les éléments du DOM dans les enfants desquels la valeur est rendue (pour `verborgen`).
++const KNOTEN = Object.freeze({ art: "knoten" });
++const alsListe = (platz, innen) => ({ art: "liste", platz, innen });
++const alsObjekt = (platz, innen) => ({ art: "objekt", platz, innen });
++const alsFunktion = (innen, f) => ({ art: "funktion", innen, async: !!f.async, generator: !!f.generator });
++const gerendert = (f) => f.art === "knoten" || (f.art === "liste" && gerendert(f.innen));
++function beschreibe(f) {
++  switch (f.art) {
++    case "knoten": return "le bouton";
++    case "liste": return `un tableau qui porte ${beschreibe(f.innen)} en [${f.platz ?? "?"}]`;
++    case "objekt": return `un objet qui porte ${beschreibe(f.innen)} en .${f.platz ?? "?"}`;
++    case "funktion": return `une fonction${f.generator ? " génératrice" : f.async ? " async" : ""} qui rend ${beschreibe(f.innen)}`;
++    default: return f.art;
++  }
++}
++const weg = (p, grund) => ({ weg: `${zeile(p)} : ${grund}` });
++const fremd = (p, grund) => ({ fremd: `${zeile(p)} : ${grund}` });
++const ende = (p, grund) => ({ ende: `${zeile(p)} : ${grund}` });
++
++// Les éléments HTML dont React rend les enfants en enfants du DOM, sans rien de propre à un bouton qu'on y
++// pose (ni contenu de repli, ni texte seul, ni contenu interactif, ni formulaire) — fieldset, details et
++// dialog, qui peuvent éteindre ou cacher ce qu'ils contiennent, sont lus par `verborgen`. Une autre balise en
++// minuscules (textarea, template, noscript, select, option, svg, img, a, button, form…) n'en fait pas
++// partie : la valeur rendue dans ses enfants est `fremd`.
++const DOM_RENDU = new Set(("div span p section article aside header footer main nav search hgroup address figure "
++  + "figcaption blockquote ul ol li menu dl dt dd table caption thead tbody tfoot tr th td h1 h2 h3 h4 h5 h6 strong em "
++  + "b i u s small mark abbr cite q dfn time data code kbd samp var sub sup bdi bdo ins del pre label fieldset legend "
++  + "output details summary dialog").split(" "));
++const tagName = (el) => (el.isJSXFragment() ? "" : (() => {
++  const x = el.node.openingElement.name;
++  return x.type === "JSXIdentifier" ? x.name : x.type === "JSXMemberExpression" ? `${x.object.name || "…"}.${x.property.name}` : `${x.namespace.name}:${x.name.name}`;
++})());
++// Ce qu'est un élément JSX : `fragment` (<>…</>, <React.Fragment> avec React importé de "react", <Fragment>
++// importé de "react"), `dom` (une balise de DOM_RENDU), `html` (une autre balise en minuscules, sans tiret),
++// `perso` (un élément personnalisé, à tiret), `fremd` (un nom à espace de noms), `komponente` (le reste).
++function elementArt(el) {
++  if (el.isJSXFragment()) return "fragment";
++  const name = el.node.openingElement.name;
++  if (name.type === "JSXNamespacedName") return "fremd";
++  if (name.type === "JSXIdentifier" && /^[a-z]/.test(name.name))
++    return name.name.includes("-") ? "perso" : DOM_RENDU.has(name.name) ? "dom" : "html";
++  const namePfad = el.get("openingElement.name");
++  const ausReact = (b, passt) => !!b && b.kind === "module" && b.path.parentPath.isImportDeclaration()
++    && b.path.parent.source.value === "react" && passt(b.path);
++  if (name.type === "JSXMemberExpression" && name.object.type === "JSXIdentifier" && name.property.name === "Fragment"
++    && ausReact(namePfad.scope.getBinding(name.object.name), (s) => s.isImportDefaultSpecifier() || s.isImportNamespaceSpecifier()))
++    return "fragment";
++  if (name.type === "JSXIdentifier" && ausReact(namePfad.scope.getBinding(name.name),
++    (s) => s.isImportSpecifier() && (s.node.imported.name || s.node.imported.value) === "Fragment")) return "fragment";
++  return "komponente";
++}
++// dangerouslySetInnerHTML posé (une valeur que le texte fixe non nulle) : React lève s'il y a aussi des enfants.
++const innerHtml = (el) => el.get("openingElement.attributes").some((a) => a.isJSXAttribute() && a.node.name.name === "dangerouslySetInnerHTML"
++  && a.node.value && a.node.value.type === "JSXExpressionContainer" && bewerte(a.get("value.expression")).nullisch === false);
++
++// Une liaison lue hors de `innerhalb` (sa propre déclaration : une fonction qui ne s'appelle qu'elle-même,
++// une variable lue dans son seul initialiseur ne comptent pas), ou exportée.
++function gelesen(b, innerhalb) {
++  if (!b) return true;
++  return b.referencePaths.some((r) => !innerhalb || !r.findParent((q) => q.node === innerhalb.node));
++}
++
++const FLUSS_MEMO = new WeakMap();
++function fluss(knopf) {
++  if (FLUSS_MEMO.has(knopf.node)) return FLUSS_MEMO.get(knopf.node);
++  let form = KNOTEN;
++  const dom = [];
++  let r = immerWirft(knopf) ? weg(knopf, "l'élément lui-même lève toujours (un attribut, un enfant)") : null;
++  for (const { c, p, feld, index } of r ? [] : aufwaerts(knopf)) {
++    const s = schritt(c, p, feld, index, form);
++    if (s.dom) dom.push(s.dom);
++    if (s.weiter) { form = s.weiter; continue; }
++    r = s;
++    break;
++  }
++  const ergebnis = { ...(r || { fremd: "la valeur atteint la racine du fichier" }), dom };
++  FLUSS_MEMO.set(knopf.node, ergebnis);
++  return ergebnis;
++}
++
++// LA TABLE. Un pas du fils `c` (champ `feld`, `index`) au parent `p`, la valeur de `c` portant l'élément
++// sous la forme `form`. D'abord : un parent-expression, ou un {…}, qui lève toujours (`immerWirft`) jette la
++// valeur. Puis, et rien d'autre :
++//  WEITER (la valeur passe) — (…) et {…} ; enfant d'un fragment ou d'un élément de DOM_RENDU, ou leur
++//    attribut children (nommé, ou étalé d'un objet à la clé children), non écrasé (ni enfants JSX, ni
++//    children plus loin, ni étalement plus loin qui le pose sûrement : `setztSicher`), quand la valeur se
++//    rend (`gerendert` : un nœud, un tableau de nœuds) ; branche d'un ?: ; droite de &&, || ou ?? ; gauche de || ou ?? (vraie, non nulle) ;
++//    dernier membre d'une séquence ; droite d'une affectation =, &&=, ||= ou ??= à une variable que rien ne
++//    lit (l'affectation vaut sa droite) ; élément d'un tableau (sa place : l'index, sans étalement avant lui) ;
++//    étalement d'un tableau dans un tableau ; valeur d'une propriété, d'une méthode ou d'un accesseur get d'un
++//    objet écrit là, sauf une clé fixée posée de nouveau plus loin (propriété, méthode, accesseur, étalement
++//    qui la pose sûrement) ; étalement d'un objet ou d'un tableau dans un objet ; lecture d'un objet ou d'un
++//    tableau à la place de la valeur, ou à une clé que le texte ne fixe pas (de même quand la place n'est pas
++//    fixée) ; appel d'une fonction (ni génératrice ni async) écrite là, lue à sa clé, ou lue dans un tableau à
++//    son index ; corps d'une flèche ; return d'une flèche, d'une fonction écrite là, d'une méthode ou d'un
++//    accesseur get, à travers bloc, if, label, boucle, switch, case, catch et try (sauf un finally qui ne se
++//    termine jamais normalement).
++//  ENDE (puits, vert : la suite n'est pas suivie) — l'initialiseur d'une variable lue hors de lui, d'une
++//    déstructuration ; la droite d'une affectation =, &&=, ||= ou ??= à une propriété ou à une variable lue ;
++//    un argument d'appel, de new, d'un gabarit étiqueté (un étalement compris) ; un tableau dont on appelle
++//    une méthode, quelle qu'elle soit (filter, map, join…) ; l'enfant, l'attribut ou l'étalement d'un composant
++//    (React.Fragment non importé de "react" compris) ; le return d'une déclaration de fonction lue hors
++//    d'elle-même ou exportée ; export default ; la valeur par défaut d'un motif.
++//  WEG (rouge) — test d'un ?: ; gauche d'un && ; membre non final d'une séquence ; opérande d'un unaire ou
++//    d'un binaire ; droite d'une affectation composée autre que &&=, ||=, ??= ; ${…} d'un gabarit non
++//    étiqueté ; clé calculée d'un objet, d'une méthode ou d'un accès ; une clé posée de nouveau plus loin ;
++//    lecture d'un objet ou d'un tableau à une autre place fixée, d'un tableau à une clé qui n'est pas un index
++//    (length…), d'une propriété d'une fonction ; appel de ce qui n'est pas une fonction, d'un générateur ;
++//    return d'un accesseur set, d'une déclaration de fonction génératrice, d'une déclaration de fonction que
++//    rien ne lit hors d'elle-même ; un finally qui ne se termine jamais normalement, sur le return ;
++//    instruction-expression ; test, discriminant, init ou update d'un if, d'une boucle ou d'un switch, test
++//    d'un case ; initialiseur d'une variable que rien ne lit hors de lui ; attribut key, ou key étalé ; un
++//    autre attribut que children d'un élément du DOM, d'une autre balise en minuscules sans tiret ou d'un
++//    fragment ; ce qui n'est pas un objet (un élément, un tableau, une fonction) étalé dans les attributs d'une
++//    balise en minuscules sans tiret ; ce qui ne se rend pas (une fonction, un objet, un tableau qui en
++//    porte) en enfant ou en children ; enfants avec dangerouslySetInnerHTML ; children écrasé.
++//  FREMD (rouge, à dessein) — tout le reste, dont : l'enfant, ou l'attribut children (nommé ou étalé), d'une
++//    balise en minuscules sans tiret hors de DOM_RENDU (textarea, template, a, button, svg…) ; l'enfant d'un
++//    élément personnalisé (à tiret) ou à espace de noms, son attribut nommé (sauf key) ou étalé ; {...x} en
++//    enfant JSX ; un étalement dans les attributs d'un fragment, ou à une clé que le texte ne fixe pas ; un
++//    élément, une fonction ou un objet étalés dans un tableau, un élément ou une fonction étalés dans un
++//    objet ; __proto__: ; propriété d'un élément React ; méthode héritée ou absente (toString, bind, call…) ;
++//    fonction async ; await ; new ; yield ; throw ; for…of et for…in ; classe ; champ privé ; cible
++//    d'affectation, motif ; la racine du fichier.
++function schritt(c, p, feld, index, form) {
++  const n = p.node;
++  if (form.art === "rueckgabe") return rueckgabe(p, feld, form);
++  if ((p.isExpression() || p.isJSXExpressionContainer()) && immerWirft(p))
++    return weg(p, "lève toujours (le texte le fixe) : sa valeur n'en sort jamais");
++  switch (n.type) {
++    case "ParenthesizedExpression": case "JSXExpressionContainer": return { weiter: form };
++    case "AwaitExpression": return fremd(p, "③ ne suit pas await : ce qu'on attend peut être un thenable");
++    case "JSXElement": case "JSXFragment":
++      if (feld === "children") return kind(p, c, form);
++      return feld === "openingElement" ? { weiter: form } : fremd(p, `③ ne suit pas ${n.type}.${feld}`);
++    case "JSXOpeningElement": return feld === "attributes" ? { weiter: form } : fremd(p, `③ ne suit pas ${n.type}.${feld}`);
++    case "JSXAttribute": return attribut(p, form);
++    case "JSXSpreadAttribute": return gespreizt(p, form);
++    case "ConditionalExpression": return feld === "test" ? weg(p, "test d'un ?: : seule sa vérité compte") : { weiter: form };
++    case "LogicalExpression":
++      if (feld === "right" || n.operator !== "&&") return { weiter: form };
++      return weg(p, "à gauche d'un && : vraie, la valeur cède la place à la droite");
++    case "SequenceExpression":
++      return index === n.expressions.length - 1 ? { weiter: form } : weg(p, "membre non final d'une séquence");
++    case "UnaryExpression": case "BinaryExpression": return weg(p, `opérande de ${n.operator}`);
++    case "AssignmentExpression": {
++      if (feld !== "right") return fremd(p, "③ ne suit pas une cible d'affectation");
++      if (!["=", "&&=", "||=", "??="].includes(n.operator)) return weg(p, `droite de ${n.operator} : la valeur est calculée`);
++      // Rangée dans une variable que rien ne lit, la valeur ne vaut plus que comme celle de l'affectation.
++      if (n.left.type === "Identifier" && !gelesen(p.scope.getBinding(n.left.name), null)) return { weiter: form };
++      return ende(p, `rangé par une affectation (${n.left.type === "Identifier" ? n.left.name : "une propriété"})`);
++    }
++    case "AssignmentPattern": return feld === "right" ? ende(p, "valeur par défaut d'un motif") : fremd(p, "③ ne suit pas un motif");
++    case "ArrayExpression": {
++      const offen = n.elements.slice(0, index).some((e) => e && e.type === "SpreadElement");
++      if (form.art !== "gespreizt") return { weiter: alsListe(offen ? null : index, form) };
++      const f = form.innen;
++      if (f.art !== "liste") return fremd(p, `${beschreibe(f)}, étalé dans un tableau : ③ ne suit que l'étalement d'un tableau`);
++      return { weiter: alsListe(offen || f.platz === null ? null : index + f.platz, f.innen) };
++    }
++    case "SpreadElement": return { weiter: { art: "gespreizt", innen: form } };
++    case "ObjectProperty":
++      if (feld === "key") return weg(p, "clé calculée d'un objet : convertie en clé");
++      if (!p.parentPath.isObjectExpression()) return fremd(p, "③ ne suit pas une propriété de motif");
++      if (!n.computed && schluessel(p) === "__proto__") return fremd(p, "__proto__: pose le prototype : ③ ne le suit pas");
++      return { weiter: { art: "eigenschaft", platz: schluessel(p), innen: form } };
++    case "ObjectMethod": return weg(p, "clé calculée d'une méthode : convertie en clé");
++    case "ObjectExpression": return objektSchritt(p, index, form);
++    case "MemberExpression": case "OptionalMemberExpression": return zugriff(p, feld, form);
++    case "CallExpression": case "OptionalCallExpression":
++      if (feld !== "callee") return ende(p, "passé à un appel");
++      return aufrufen(p, form.art === "aufruf" ? form.innen : form);
++    case "NewExpression": return feld === "callee" ? fremd(p, "③ ne suit pas new") : ende(p, "passé à new");
++    case "TemplateLiteral":
++      return p.parentPath.isTaggedTemplateExpression() ? ende(p, "passé à un gabarit étiqueté") : weg(p, "${…} d'un gabarit : converti en texte");
++    case "ArrowFunctionExpression": return feld === "body" ? { weiter: alsFunktion(form, n) } : fremd(p, `③ ne suit pas ${n.type}.${feld}`);
++    case "VariableDeclarator": {
++      if (feld !== "init") return fremd(p, "③ ne suit pas un motif");
++      if (n.id.type !== "Identifier") return ende(p, "rangé par une déstructuration");
++      if (!gelesen(p.scope.getBinding(n.id.name), p)) return weg(p, `${n.id.name}, que rien ne lit`);
++      return ende(p, `rangé dans ${n.id.name}`);
++    }
++    case "ExpressionStatement": return weg(p, "instruction-expression : sa valeur est jetée");
++    case "ReturnStatement": return { weiter: { art: "rueckgabe", innen: form } };
++    case "ExportDefaultDeclaration": return ende(p, "exporté par défaut");
++    case "IfStatement": case "WhileStatement": case "DoWhileStatement": case "ForStatement": case "SwitchStatement": case "SwitchCase":
++      return weg(p, `${feld} d'un ${n.type} : seule sa vérité, ou sa valeur comparée, compte`);
++    default: return fremd(p, `③ ne suit pas la valeur à travers ${n.type}.${feld}`);
++  }
++}
++
++// Le return, des instructions qui l'enferment jusqu'à sa fonction.
++function rueckgabe(p, feld, form) {
++  const n = p.node;
++  switch (n.type) {
++    case "BlockStatement": case "IfStatement": case "LabeledStatement": case "SwitchCase": case "SwitchStatement": case "CatchClause":
++    case "WhileStatement": case "DoWhileStatement": case "ForStatement": case "ForInStatement": case "ForOfStatement":
++      return { weiter: form };
++    case "TryStatement":
++      if (feld !== "finalizer" && n.finalizer && !endetNormal(p.get("finalizer")))
++        return weg(p, "le finally ne se termine jamais normalement : il écrase le return");
++      return { weiter: form };
++    case "ArrowFunctionExpression": case "FunctionExpression": return { weiter: alsFunktion(form.innen, n) };
++    case "ObjectMethod": {
++      if (n.kind === "set") return weg(p, "return d'un setter : jeté");
++      if (n.computed && schluessel(p) === null && immerWirft(p.get("key"))) return weg(p, "clé qui lève");
++      const innen = n.kind === "get" ? form.innen : alsFunktion(form.innen, n);
++      return { weiter: { art: "eigenschaft", platz: schluessel(p), innen } };
++    }
++    case "FunctionDeclaration": {
++      if (n.generator) return weg(p, "une fonction génératrice : son return n'est pas rendu");
++      if (n.async) return fremd(p, "une fonction async rend une promesse : ③ ne la suit pas");
++      const b = n.id && p.parentPath.scope.getBinding(n.id.name);
++      if (b && !gelesen(b, p)) return weg(p, `${n.id.name}, que rien n'appelle hors d'elle-même`);
++      return ende(p, `rendu par ${n.id ? n.id.name : "une fonction déclarée"}, appelée ailleurs`);
++    }
++    default: return fremd(p, `③ ne suit pas le return à travers ${n.type}`);
++  }
++}
++
++// Enfant `c` d'un élément ou d'un fragment `el`.
++function kind(el, c, form) {
++  if (c.isJSXSpreadChild()) return fremd(el, "{...…} en enfant JSX : ③ ne le suit pas");
++  const art = elementArt(el);
++  const name = `<${tagName(el)}>`;
++  if (art === "komponente") return ende(el, `enfant de ${name}, un composant : il décide de le rendre`);
++  if (art !== "dom" && art !== "fragment") return fremd(el, `③ ne sait pas si ${name} rend ses enfants (hors de DOM_RENDU)`);
++  return rendu(el, el, form);
++}
++// La valeur rendue dans les enfants de `el` (un fragment ou un élément de DOM_RENDU).
++function rendu(el, bei, form) {
++  if (!gerendert(form)) return weg(bei, `${beschreibe(form)}, en enfant de <${tagName(el)}> : React ne le rend pas`);
++  if (el.isJSXFragment() || elementArt(el) === "fragment") return { weiter: KNOTEN };
++  if (innerHtml(el)) return weg(bei, "des enfants avec dangerouslySetInnerHTML : React lève");
++  return { dom: el, weiter: KNOTEN };
++}
++// children={…}, ou {...{children: …}} : rendu comme enfant, sauf écrasé.
++function kinderAttribut(el, von, form) {
++  if (TYPEN.react.buildChildren(el.node).length) return weg(von, "children écrasé par les enfants JSX de l'élément");
++  const attrs = el.get("openingElement.attributes");
++  for (const b of attrs.slice(attrs.findIndex((a) => a.node === von.node) + 1)) {
++    if (b.isJSXAttribute() && b.node.name.name === "children") return weg(von, "children posé de nouveau plus loin");
++    if (b.isJSXSpreadAttribute() && setztSicher(b.get("argument"), "children")) return weg(von, "children écrasé par un étalement plus loin");
++  }
++  const art = elementArt(el);
++  if (art !== "dom" && art !== "fragment") return fremd(von, `③ ne sait pas si <${tagName(el)}> rend ses enfants (hors de DOM_RENDU)`);
++  return rendu(el, von, form);
++}
++function attribut(a, form) {
++  const el = a.parentPath.parentPath;
++  const x = a.node.name;
++  const name = x.type === "JSXNamespacedName" ? `${x.namespace.name}:${x.name.name}` : x.name;
++  const art = elementArt(el);
++  if (name === "key") return weg(a, "attribut key : React en fait une clé");
++  if (art === "komponente") return ende(a, `attribut ${name} de <${tagName(el)}>, un composant`);
++  if (art === "perso" || art === "fremd") return fremd(a, `attribut ${name} de <${tagName(el)}> : ③ ne le suit pas`);
++  if (name !== "children") return weg(a, art === "fragment" ? `attribut ${name} d'un fragment : React n'en lit que key et children`
++    : `attribut ${name} d'un élément du DOM`);
++  return kinderAttribut(el, a, form);
++}
++function gespreizt(sp, form) {
++  const el = sp.parentPath.parentPath;
++  const art = elementArt(el);
++  if (art === "komponente") return ende(sp, `étalé dans les attributs de <${tagName(el)}>, un composant`);
++  if (art !== "dom" && art !== "html") return fremd(sp, `étalé dans les attributs de <${tagName(el)}> : ③ ne le suit pas`);
++  if (form.art !== "objekt") return weg(sp, `${beschreibe(form)}, étalé dans les attributs d'un élément du DOM : ses champs propres en deviennent les attributs`);
++  if (form.platz === null) return fremd(sp, "étalé sous une clé que le texte ne fixe pas : ③ ne le suit pas");
++  if (form.platz === "key") return weg(sp, "key étalé : React en fait une clé");
++  if (form.platz !== "children") return weg(sp, `attribut ${form.platz} (étalé) d'un élément du DOM`);
++  return kinderAttribut(el, sp, form.innen);
++}
++function objektSchritt(p, index, form) {
++  let platz;
++  let innen;
++  if (form.art === "eigenschaft") ({ platz, innen } = form);
++  else if (form.art === "gespreizt" && form.innen.art === "objekt") ({ platz, innen } = form.innen);
++  else if (form.art === "gespreizt" && form.innen.art === "liste") {
++    platz = form.innen.platz === null ? null : String(form.innen.platz);
++    innen = form.innen.innen;
++  } else return fremd(p, `${beschreibe(form.innen || form)}, étalé dans un objet : ③ ne suit que l'étalement d'un objet ou d'un tableau`);
++  if (platz !== null) for (const e of p.get("properties").slice(index + 1)) {
++    if (e.isSpreadElement()) {
++      if (setztSicher(e.get("argument"), platz)) return weg(p, `la clé ${platz} est posée de nouveau plus loin (étalement)`);
++      continue;
++    }
++    if (e.isObjectProperty() && !e.node.computed && schluessel(e) === "__proto__") continue;
++    if (schluessel(e) === platz) return weg(p, `la clé ${platz} est posée de nouveau plus loin`);
++  }
++  return { weiter: alsObjekt(platz, innen) };
++}
++function zugriff(p, feld, form) {
++  const n = p.node;
++  if (feld === "property") return weg(p, "clé calculée d'un accès : convertie en clé");
++  if (n.property.type === "PrivateName") return fremd(p, "③ ne suit pas un champ privé");
++  const k = n.computed ? bewerte(p.get("property")) : fest(n.property.name);
++  const key = k.fest && typeof k.wert !== "symbol" ? String(k.wert) : null;
++  const e = p.parentPath;
++  if ((e.isCallExpression() || e.isOptionalCallExpression()) && e.node.callee === n) return methode(p, form, key);
++  if (e.isTaggedTemplateExpression() && e.node.tag === n) return fremd(p, "③ ne suit pas une méthode appelée par un gabarit");
++  if (form.art === "objekt")
++    return key === null || form.platz === null || key === form.platz ? { weiter: form.innen } : weg(p, `lu en .${key}, la valeur est en .${form.platz}`);
++  if (form.art === "liste") {
++    if (key === null) return { weiter: form.innen };
++    if (!istIndex(key)) return weg(p, `lu en .${key} : ce n'est pas un élément du tableau`);
++    return form.platz === null || String(form.platz) === key ? { weiter: form.innen } : weg(p, `lu en [${key}], la valeur est en [${form.platz}]`);
++  }
++  if (form.art === "knoten") return fremd(p, `propriété .${key ?? "?"} d'un élément React : ③ ne la suit pas`);
++  return weg(p, `propriété .${key ?? "?"} lue sur ${beschreibe(form)} : ce n'en est pas la valeur`);
++}
++function methode(p, form, key) {
++  const aufruf = (f) => (f.art === "funktion" ? { weiter: { art: "aufruf", innen: f } } : weg(p, `${beschreibe(f)}, appelé : ce n'est pas une fonction`));
++  if (form.art === "objekt") {
++    if (key !== null && form.platz !== null && key !== form.platz) return fremd(p, `méthode .${key}, héritée, appelée sur ${beschreibe(form)} : ③ ne la suit pas`);
++    return aufruf(form.innen);
++  }
++  if (form.art === "liste") {
++    if (key === null || !istIndex(key)) return ende(p, `méthode .${key ?? "?"} d'un tableau : son résultat n'est pas suivi`);
++    if (form.platz !== null && String(form.platz) !== key) return weg(p, `lu en [${key}], la valeur est en [${form.platz}]`);
++    return aufruf(form.innen);
++  }
++  return fremd(p, `méthode .${key ?? "?"} appelée sur ${beschreibe(form)} : ③ ne la suit pas`);
++}
++function aufrufen(p, f) {
++  if (f.art !== "funktion") return weg(p, `${beschreibe(f)}, appelé : ce n'est pas une fonction`);
++  if (f.generator) return weg(p, "un générateur appelé rend un itérateur : son return n'est pas rendu");
++  if (f.async) return fremd(p, "une fonction async appelée rend une promesse : ③ ne la suit pas");
++  return { weiter: f.innen };
++}
++
++// ============================================================
++// 5. `verborgen` — UN ÉLÉMENT DU DOM QUI REND LE BOUTON ET LE CACHE OU L'ÉTEINT.
++// ============================================================
++// Un attribut booléen (hidden, inert, disabled, open) est posé, pour React 19, par une valeur vraie qui
++// n'est ni une fonction ni un symbole. Sur ce que `bewerte` en sait : true, false, ou undefined (inconnu).
++const gesetzt = (x) => (x.fest ? !!x.wert && typeof x.wert !== "function" && typeof x.wert !== "symbol"
++  : x.wahr === false ? false : x.wahr === true && x.typ !== undefined && x.typ !== "function" && x.typ !== "symbol" ? true : undefined);
++
++// Ce que le texte fixe de l'attribut booléen `name` de l'élément (`gesetzt`) : true (posé : `name` sans
++// valeur, une chaîne non vide, une expression vraie, un étalement qui le pose sûrement à une valeur vraie —
++// fixé, ou objet écrit là dont `eigeneQuelle` fixe la place), false (absent, ou fixé faux), undefined
++// (inconnu) ; le dernier qui le pose l'emporte ; un étalement sûrement sans lui (`ohneSchluessel`) ne change
++// rien, tout autre étalement rend la réponse inconnue.
++function attributStand(element, name) {
++  let w = false;
++  for (const a of element.get("openingElement.attributes")) {
++    if (a.isJSXSpreadAttribute()) {
++      const o = a.get("argument");
++      const s = bewerte(o);
++      if (s.fest) { if (s.wert != null && kopiert(s.wert, name)) w = gesetzt(fest(Object(s.wert)[name])); continue; }
++      if (ohneSchluessel(o, name)) continue;
++      const q = setztSicher(o, name) ? eigeneQuelle(o, name) : null;
++      w = q ? gesetzt(q) : undefined;
++      continue;
++    }
++    if (a.node.name.type !== "JSXIdentifier" || a.node.name.name !== name) continue;
++    const v = a.node.value;
++    w = !v || (v.type === "StringLiteral" ? v.value !== "" : v.type === "JSXExpressionContainer" ? gesetzt(bewerte(a.get("value.expression"))) : true);
++  }
++  return w;
++}
++
++// Chaque élément du DOM dans les enfants (ou le children) duquel `fluss` rend la valeur de l'élément,
++// jusqu'au puits : hidden ou inert posé (`attributStand` vrai) ; un <fieldset> disabled posé, sauf quand
++// l'élément du DOM qui, juste au-dessous de lui sur cette chaîne, porte la valeur est une <legend> (la règle
++// HTML laisse actifs les contrôles de la première) ; un <details> dont open est sûrement absent, sauf sous
++// une <summary> (la première reste affichée) ; un <dialog> dont open est sûrement absent. Le BALISAGE, tel que
++// React 19 le pose ; pas ce que la CSS de l'app (une règle display qui l'emporte sur [hidden]), un ref ou
++// showModal() en font ensuite.
++function verborgen(knopf) {
++  const { dom } = fluss(knopf);
++  const v = [];
++  dom.forEach((el, i) => {
++    const tag = tagName(el);
++    const unten = i > 0 ? tagName(dom[i - 1]) : "";
++    for (const a of ["hidden", "inert"]) if (attributStand(el, a) === true) v.push(`${zeile(el)} <${tag} ${a}>`);
++    if (tag === "fieldset" && attributStand(el, "disabled") === true && unten !== "legend") v.push(`${zeile(el)} <fieldset disabled>`);
++    if (tag === "details" && attributStand(el, "open") === false && unten !== "summary") v.push(`${zeile(el)} <details> fermé`);
++    if (tag === "dialog" && attributStand(el, "open") === false) v.push(`${zeile(el)} <dialog> fermé`);
++  });
++  return v;
++}
++
++// ============================================================
++// 6. `riegel` — LA GARDE DU BOUTON ET LE REFUS D'addB, LIÉS PAR LA PORTÉE.
++// ============================================================
++// L'addB de son onClick={addB} est une `const addB = () => {…}` (ou `function`) jamais réaffectée ; une
++// instruction directe de son corps est `if(nurLesen)return;` ; et le nurLesen de ce refus est la MÊME
++// liaison que celui de la garde `!nurLesen` du bouton — un nurLesen masqué entre les deux (paramètre, const
++// locale) en est une autre. Rend { fehler, addB (le déclarateur), refus (l'instruction) }.
++function riegel(knopf) {
++  const fehler = [];
++  const links = knopf.parentPath.get("left");
++  const garde = links.isUnaryExpression({ operator: "!" }) && links.get("argument").isIdentifier({ name: "nurLesen" })
++    ? links.get("argument") : null;
++  if (!garde) fehler.push("la garde du bouton n'est pas !nurLesen");
++  const klick = knopf.get("openingElement.attributes").find((a) => a.isJSXAttribute() && a.node.name.name === "onClick");
++  const ruf = klick && klick.node.value && klick.node.value.type === "JSXExpressionContainer" ? klick.get("value.expression") : null;
++  if (!ruf || !ruf.isIdentifier({ name: "addB" })) return { fehler: [...fehler, "onClick n'est pas {addB}"] };
++  const b = ruf.scope.getBinding("addB");
++  const addB = b && b.kind === "const" && b.path.isVariableDeclarator() && b.path.node.id === b.identifier ? b.path : null;
++  if (!addB) return { fehler: [...fehler, `l'addB du bouton n'est pas une const addB=… (${b ? `${b.kind} l.${b.identifier.loc.start.line}` : "sans liaison"})`] };
++  if (b.constantViolations.length) fehler.push(`addB est réaffecté l.${b.constantViolations[0].node.loc.start.line}`);
++  const f = addB.get("init");
++  const saetze = (f.isArrowFunctionExpression() || f.isFunctionExpression()) && f.get("body").isBlockStatement() ? f.get("body.body") : [];
++  const refus = saetze.find((s) => s.isIfStatement() && !s.node.alternate && s.get("test").isIdentifier({ name: "nurLesen" })
++    && s.get("consequent").isReturnStatement() && !s.node.consequent.argument);
++  if (!refus) return { fehler: [...fehler, "aucune instruction directe d'addB n'est if(nurLesen)return;"], addB };
++  if (garde) {
++    const lage = (x) => (x ? `${x.kind} l.${x.identifier.loc.start.line}` : "sans liaison");
++    const g = garde.scope.getBinding("nurLesen");
++    const r = refus.get("test").scope.getBinding("nurLesen");
++    if (!g || g !== r) fehler.push(`le nurLesen de la garde (${lage(g)}) n'est pas celui du refus d'addB (${lage(r)})`);
++  }
++  return { fehler, addB, refus };
++}
++
+ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit", () => {
+   it("① le verrou de création est un useRef — pas un état de rendu (n°118)", () => {
+     expect(APP).toContain("const addLaeuft=useRef(false);");
+@@ -87,7 +1473,374 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
+     // 05.11.2026 — avec l'ancre data-anker="einsatzleiter-plan-kasten-poser" que le train 17 (a8813351a) y a posée :
+     // le gabarit, toujours au caractère près, l'inclut ; l'ancre est un contrat (la recette gate-sweep
+     // rz-el-schicht la clique en premier pas).
+-    expect(APP).toContain("{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>");
++    // 05.11.2026, relecture de 28b61cb73 — le gabarit se lit sur le CODE : App.jsx sans ses commentaires
++    // (`ohneKommentare`). Et dans ce code et son arbre :
++    //  · le gabarit, au caractère près ;
++    //  · « onClick={addB} » une seule fois ;
++    //  · un seul addB dans les attributs JSX (`addBInAttributen`) ; l'élément qui porte cet attribut
++    //    commence au « <button » du gabarit, et il est la droite d'un &&, lui-même toute l'expression
++    //    du {…} qui ouvre le gabarit.
++    // 06.11.2026, relectures de 37c04f2f8 et de c46fea429 — puis, sur cet élément en NodePath (portées de tout
++    // le fichier), ce que l'en-tête de l'instrument borne pièce par pièce, et rien de plus :
++    //  · aucune garde ni aucun passage que le texte ferme contre lui, jusqu'à la racine (`toteWachen`) ;
++    //  · sa valeur suivie jusqu'à un puits, sans place qui la jette (`fluss` : `weg`) ni passage hors de la
++    //    table (`fluss` : `fremd`, rouge à dessein) ;
++    //  · aucun élément du DOM où cette valeur est rendue qui la cache ou l'éteint par son balisage (`verborgen`) ;
++    //  · l'addB de son onClick est la const dont ①, ② et ③ lisent le corps, jamais réaffectée, et le refus
++    //    « if(nurLesen)return; » que ③ y lit lit le même nurLesen que la garde (`riegel`).
++    //  Ce que ces pièces ne voient pas est dit au-dessus d'elles (NON COUVERT, À DESSEIN) : ③ peut y rester
++    //  vert sur un bouton que le rendu n'offre pas.
++    const GABARIT = "{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>";
++    const ast = parse(APP, PARSER);
++    const code = ohneKommentare(APP, ast.comments);
++    expect(code, "le gabarit, au caractère près, dans le code sans ses commentaires").toContain(GABARIT);
++    expect(code.split("onClick={addB}").length - 1, "« onClick={addB} » une seule fois dans le code").toBe(1);
++    const funde = addBInAttributen(ast.program);
++    expect(funde.map((f) => `l.${f.attribut.loc.start.line} ${code.slice(f.attribut.start, f.attribut.end)}`),
++      "un seul addB dans les attributs JSX").toHaveLength(1);
++    const [{ element, weg: pfad }] = funde;
++    const ab = code.indexOf(GABARIT);
++    expect(element.start, "l'élément qui porte cet addB commence au « <button » du gabarit")
++      .toBe(ab + GABARIT.indexOf("<button"));
++    const [behaelter, garde, knopfWeg] = pfad.slice(-3);
++    expect(`${behaelter.knoten.type}@${behaelter.knoten.start} .${garde.ueber} ${garde.knoten.type} ${garde.knoten.operator} .${knopfWeg.ueber}`,
++      "l'élément est la droite d'un &&, lui-même toute l'expression du {…} qui ouvre le gabarit")
++      .toBe(`JSXExpressionContainer@${ab} .expression LogicalExpression && .right`);
++    const knopf = pfadAus(programmPfad(ast), pfad);
++    const tot = toteWachen(knopf);
++    expect(tot, `une garde ou un passage que le texte ferme contre le bouton : ${tot.join(" ; ")}`).toEqual([]);
++    const f = fluss(knopf);
++    expect(f.weg ? [f.weg] : [], `une place jette la valeur du bouton : ${f.weg}`).toEqual([]);
++    expect(f.fremd ? [f.fremd] : [], `③ ne sait pas suivre la valeur du bouton jusqu'à un puits (rouge, à dessein) : ${f.fremd}`).toEqual([]);
++    const versteckt = verborgen(knopf);
++    expect(versteckt, `un élément du DOM cache ou éteint le bouton : ${versteckt.join(" ; ")}`).toEqual([]);
++    const { fehler, addB, refus } = riegel(knopf);
++    expect(fehler, `la garde et le refus d'addB ne sont pas liés : ${fehler.join(" ; ")}`).toEqual([]);
++    const a = APP.indexOf("const addB=()=>{");
++    expect(addB.node.start, "l'addB du bouton est la const dont ①, ② et ③ lisent le corps").toBe(a + "const ".length);
++    expect(refus.node.start, "le refus lié est celui que ③ lit en tête d'addB").toBe(a + addBQuelle.indexOf("if(nurLesen)return;"));
++  });
++
++  // L'instrument de ③, essayé sur des sources écrites ici : sans ce cas, « aucune garde fermée » sur
++  // App.jsx ne prouverait rien — un instrument aveugle rend zéro aussi (n°464).
++  it("③ bis — l'instrument de ③ voit les commentaires, les addB, les gardes, les places et les ancêtres qu'on lui montre", () => {
++    // Les commentaires deviennent des espaces, longueur et lignes gardées ; la chaîne qui contient « // » reste.
++    const q = "// K1 en tête de ligne\nconst s = \"// K2 dans une chaîne\"; // K3 en fin de ligne\n"
++      + "/* K4 un bloc\n   K5 sur deux lignes */\nconst T = () => <div>{/* K6 en JSX */}{s}</div>;";
++    const c = ohneKommentare(q, parse(q, PARSER).comments);
++    expect(c).toHaveLength(q.length);
++    expect(c.split("\n")).toHaveLength(q.split("\n").length);
++    expect(c.match(/K\d/g)).toEqual(["K2"]);
++    // Les addB relevés, un par élément ici : attribut nommé ou étalé ; addB nu, espacé ou dans une
++    // flèche. Ni x.addB, ni x?.addB, ni la clé {addB: …}.
++    const a = "const T = () => <p onKeyDown={x.addB} title={x?.addB}><button onClick={addB}/>"
++      + "<b onPointerUp={ addB }/><i onClick={()=>addB()}/><s {...{onClick:addB}}/><u data-k={{addB:1}}/></p>;";
++    expect(addBInAttributen(parse(a, PARSER).program).map((f) => f.element.openingElement.name.name))
++      .toEqual(["button", "b", "i", "s"]);
++
++    // 1. L'évaluateur contre le moteur. Les expressions closes : chacune fixée, à la valeur que le moteur
++    // lui donne.
++    const ausdruck = (quelle) => programmPfad(parse(`(${quelle});`, PARSER)).get("body.0.expression");
++    const ORAKEL = [
++      "0n", "-0n", "1n-1n", "0x10n*2n", "-0", "+0", "~-1", "typeof 0", "typeof 0n", "typeof null", "typeof []",
++      "typeof (()=>1)", "void 1", "!0", "![]", "!{}", "1>2", "1<2", "2>=2", "1<=0", "\"a\"===\"b\"", "\"b\"<\"a\"",
++      "1==\"1\"", "null==undefined", "null==false", "NaN!==NaN", "0!=0", "1-1", "2*3", "7%2", "1/0", "2**10", "6&3",
++      "6|3", "6^3", "1<<3", "-16>>2", "-16>>>28", "\"length\" in []", "1 in [9]", "[]+[]", "+[]", "[]==false", "[0]==0",
++      "`a${1}b`", "`${\"\"}`", "``", "1&&0", "0||\"\"", "null??0", "undefined??1", "0??1", "(0,1)", "true?0:1", "[1,[2]]",
++      "({a:1,...{b:2}})", "[...\"ab\"]", "\"abc\".length", "[1,2][1]", "({a:0}).a", "null?.x", "undefined", "NaN",
++      "Infinity", "-Infinity", "[,1]", "({[\"k\"+1]:2})", "1e21+\"\"", "0.1+0.2", "\"5\"*\"2\"", "[]==![]", "[1]==1",
++      "null?.x.y", "null?.x[0]", "undefined?.a.b.c", "null?.()", "null?.x()", "null?.a?.b", "(void 0)?.()??1",
++      "({length:0,...[1]}).length", "[...\"ab\"].length", "[1]==[1]", "\"a\" in {a:1}", "/a/.lastIndex",
++    ];
++    const gesehen = new Set();
++    for (const quelle of ORAKEL) {
++      const p = ausdruck(quelle);
++      for (const x of [p, ...(() => { const d = []; p.traverse({ enter(y) { d.push(y); } }); return d; })()])
++        if (x.node.operator) gesehen.add(`${x.node.type} ${x.node.operator}`);
++      const r = bewerte(p);
++      const soll = new Function(`return (${quelle});`)();
++      expect(r.fest, `${quelle} est fixé`).toBe(true);
++      if (soll !== null && typeof soll === "object") expect(r.wert, quelle).toEqual(soll);
++      else expect(Object.is(r.wert, soll), `${quelle} : ${String(r.wert)} pour ${String(soll)}`).toBe(true);
++    }
++    // Aucun opérateur de la grammaire (listes de @babel/types) n'échappe à l'oracle, hors ceux que
++    // l'évaluateur déclare (UNAER, BINAER) : delete, throw, instanceof, |>.
++    const HORS = ["UnaryExpression delete", "UnaryExpression throw", "BinaryExpression instanceof", "BinaryExpression |>"];
++    for (const [typ, liste] of [["UnaryExpression", TYPEN.UNARY_OPERATORS], ["BinaryExpression", TYPEN.BINARY_OPERATORS],
++      ["LogicalExpression", TYPEN.LOGICAL_OPERATORS]])
++      expect(liste.map((o) => `${typ} ${o}`).filter((o) => !HORS.includes(o) && !gesehen.has(o)), `${typ} : hors de l'oracle`).toEqual([]);
++    // Les expressions ouvertes (x n'y est pas fixé) : ce que l'évaluateur en fixe — la valeur, ou la vérité,
++    // la nullité, le type — puis le moteur, pour quinze valeurs de x : chaque fois qu'il ne lève pas, il
++    // donne cela.
++    const XE = [undefined, null, false, true, 0, -0, 1, NaN, "", "a", [], {}, () => 1, 0n, Symbol("s")];
++    const OFFEN = [
++      ["![x]", { wahr: false }], ["x&&false", { wahr: false }], ["x||true", { wahr: true }], ["`a${x}`", { wahr: true, typ: "string" }],
++      ["typeof x", { wahr: true, typ: "string" }], ["(x,0)", { wert: 0 }], ["x?0:false", { wahr: false }], ["!(x||1)", { wert: false }],
++      ["[x]===x", { wert: false }], ["x!==[]", { wert: true }], ["(x=0)", { wert: 0 }], ["(x&&=0)", { wahr: false }],
++      ["(x||=1)", { wahr: true }], ["(x??0)&&false", { wahr: false }], ["!function(){}", { wert: false }], ["!class{}", { wert: false }],
++      ["[x]==[x]", { wert: false }], ["[x]!=[x]", { wert: true }], ["(()=>x)==(()=>x)", { wert: false }], ["[x]==null", { wert: false }],
++      ["({a:x})!=undefined", { wert: true }], ["[x]===[x]", { wert: false }], ["(x?[1]:[2])===(x?[1]:[2])", { wert: false }],
++      ["\"a\" in {a:x}", { wert: true }], ["!(\"a\" in {a:x})", { wert: false }], ["\"length\" in [x]", { wert: true }],
++      ["0 in [x]", { wert: true }], ["\"a\" in {...x,a:1}", { wert: true }], ["\"m\" in {m(){}}", { wert: true }],
++      ["({a:false,b:x}).a", { wert: false }], ["[x,false][1]", { wert: false }], ["[x].length", { wert: 1 }],
++      ["[x,,x].length", { wert: 3 }], ["({...{a:0},b:x}).a", { wert: 0 }], ["({a:x,a:null}).a", { wert: null }],
++      ["({a:x,...{a:0}}).a", { wert: 0 }], ["({a(){},b:x}).a", { wahr: true, typ: "function" }], ["typeof [x]", { wert: "object" }],
++      ["typeof (()=>x)", { wert: "function" }], ["[x]||x", { wahr: true }], ["x??[x]", { nullisch: false }],
++    ];
++    for (const [quelle, soll] of OFFEN) {
++      const r = bewerte(ausdruck(quelle));
++      if ("wert" in soll) expect([r.fest, r.wert], `${quelle} est fixé`).toEqual([true, soll.wert]);
++      for (const k of ["wahr", "typ", "nullisch"]) if (k in soll) expect(r[k], `${quelle} : ${k}`).toBe(soll[k]);
++      const f = new Function("x", `return (${quelle});`);
++      for (const v of XE) {
++        let w;
++        try { w = f(v); } catch { continue; }
++        if ("wert" in soll) expect(Object.is(w, soll.wert), `${quelle} pour x=${String(v)} : ${String(w)}`).toBe(true);
++        if ("wahr" in soll) expect(!!w, `${quelle} pour x=${String(v)}`).toBe(soll.wahr);
++        if ("typ" in soll) expect(typeof w, `${quelle} pour x=${String(v)}`).toBe(soll.typ);
++        if ("nullisch" in soll) expect(w == null, `${quelle} pour x=${String(v)}`).toBe(soll.nullisch);
++      }
++    }
++    // …et ce qu'il ne fixe pas, à dessein (NON COUVERT) : ni la valeur, ni la vérité.
++    for (const quelle of ["x", "-x", "x+1", "f()", "[x]+\"\"", "(()=>false)()", "String(\"\")", "\"a\".endsWith(\"b\")",
++      "new Date()", "x instanceof Object", "delete x.a", "x+=1", "(x??=1)", "`${x}`", "({}).x", "[].map", "this", "x++",
++      "x??false", "window", "import.meta", "arguments", "[][0]", "\"\".at", "(class{}).name", "(<a/>).type",
++      "x?.y", "f?.()", "(()=>1)?.()", "null.x", "(null?.x).y", "1n+1", "+1n", "1 in \"a\"", "\"b\" in {a:x}", "[x][1]",
++      "0 in [,x]", "!!x===!x", "x!==x", "({get a(){return 1;}}).a", "({...x}).a", "({a:1,[x]:2}).a", "[...x,1][0]"])
++      expect([bewerte(ausdruck(quelle))].map((b) => [b.fest, b.wahr])[0], quelle).toEqual([false, undefined]);
++
++    // 2. Ce qui lève toujours, ce qui ne peut pas lever, ce qui ne se termine jamais normalement — contre le
++    // moteur. Chaque corps, dans une fonction de x et f (f ne lève pas), dit `endetNormal` et `kannWerfen` de
++    // son bloc ; puis, pour chaque x, le moteur : quand le bloc ne se termine jamais normalement, l'instruction
++    // qui le suit n'est jamais atteinte ; quand il ne peut pas lever, il ne lève pas (`ohneLauf` : une boucle
++    // sans fin, ou dont la fin dépend de x, que l'oracle ne joue pas).
++    const block = (rumpf) => programmPfad(parse(`function L(x,f){ ${rumpf} }`, PARSER)).get("body.0.body");
++    const ABLAEUFE = [
++      ["", true, false], ["x;", true, false], ["const c=1; let d=x; var e;", true, false], ["return 1;", false, false],
++      ["throw 1;", false, true], ["null.x;", false, true], ["(void 0)();", false, true], ["const c=1; c=2;", false, true],
++      ["const a=null.x, b=1;", false, true], ["if(x){return 1;}else{return 2;}", false, false], ["if(x){return 1;}", true, false],
++      ["if(0){return 1;}", true, false], ["if(1){return 1;}", false, false], ["{return 1;}", false, false],
++      ["try{return 1;}finally{}", false, false], ["try{throw 1;}catch{}", true, false], ["try{throw 1;}finally{}", false, true],
++      ["try{f();}catch{return 1;}", true, false], ["try{return f();}catch{}", true, false], ["try{}finally{return 1;}", false, false],
++      ["try{return 1;}catch{}", false, false], ["l:{break l;}", true, false], ["l:{return 1;}", false, false],
++      ["do{return 1;}while(x);", false, false], ["do{continue;}while(x);", true, false, "ohneLauf"], ["switch(x){case 1:return 1;}", true, false],
++      ["switch(x){case 1:return 1;default:return 2;}", false, false], ["switch(0){case 0:return 1;default:}", false, false],
++      ["switch(1){case 0:return 1;default:}", true, false], ["switch(0){case 0:break;}", true, false], ["for(const v of null);", false, true],
++      ["for(const v of x);", true, true], ["for(const k in null);", true, true], ["if(null.x){}", false, true],
++      ["return 1; f();", false, false], ["try{return 1; f();}catch{return 2;}", false, false],
++      ["while(true){}", false, false, "ohneLauf"], ["for(;;){}", false, false, "ohneLauf"], ["while(true){if(x)break;}", true, false, "ohneLauf"],
++      ["while(true){if(false)break;}", false, false, "ohneLauf"], ["l:for(;;){for(;;){break l;}}", true, false],
++      ["l:for(;;){for(;;){break;}}", false, false, "ohneLauf"], ["do{continue;}while(true);", false, false, "ohneLauf"],
++      ["for(;;){continue;}", false, false, "ohneLauf"], ["while(x){}", true, false, "ohneLauf"],
++    ];
++    const MARKE = Symbol("ende");
++    for (const [rumpf, endet, kann, ohneLauf] of ABLAEUFE) {
++      const b = block(rumpf);
++      expect([endetNormal(b), kannWerfen(b)], `${rumpf} : endetNormal, kannWerfen`).toEqual([endet, kann]);
++      if (ohneLauf) continue;
++      const g = new Function("x", "f", "MARKE", `${rumpf}\n;return MARKE;`);
++      for (const v of XE) {
++        let ergebnis;
++        let wirft = false;
++        try { ergebnis = g(v, (y) => y, MARKE); } catch { wirft = true; }
++        if (!endet) expect(ergebnis === MARKE && !wirft, `${rumpf} pour x=${String(v)} : la suite est atteinte`).toBe(false);
++        if (!kann) expect(wirft, `${rumpf} pour x=${String(v)} : lève`).toBe(false);
++      }
++    }
++    for (const quelle of ["null.x", "undefined[0]", "(void 0)()", "null()", "new (()=>1)()", "1n+1", "+1n", "1 in \"a\"",
++      "x instanceof 1", "[...null]", "f(null.x)", "(x,null.x)", "x?null.x:undefined.y", "`${null.x}`", "({a:null.x})", "[0,null.x]",
++      "(null?.x).y", "null.x&&x", "!null.x"]) {
++      expect(immerWirft(ausdruck(quelle)), `${quelle} lève toujours`).toBe(true);
++      const g = new Function("x", "f", `return (${quelle});`);
++      for (const v of XE) expect(() => g(v, (y) => y), `${quelle} pour x=${String(v)}`).toThrow();
++    }
++    for (const quelle of ["null?.x", "null?.x.y", "x.y", "f(x)", "x&&null.x", "false&&null.x", "x?.()", "void 0", "[...x]"])
++      expect(immerWirft(ausdruck(quelle)), `${quelle} : pas fixé`).toBe(false);
++
++    // 3. Les gardes, les places, les passages et les ancêtres. Chaque source n'a qu'un addB relevé, dans
++    // l'attribut du bouton K, au corps d'une fonction exportée T(x) (x n'y est pas fixé), après un
++    // `vorspann` éventuel. Le bilan compte ce que chaque pièce relève.
++    const K = "<button onClick={addB}>K</button>";
++    const knopfIn = (quelle) => {
++      const ast = parse(quelle, PARSER);
++      const f = addBInAttributen(ast.program);
++      expect(f, quelle).toHaveLength(1);
++      return pfadAus(programmPfad(ast), f[0].weg);
++    };
++    const befund = (rumpf, vorspann = "") => {
++      const k = knopfIn(`${vorspann}\nexport function T(x){ ${rumpf} }`);
++      const fl = fluss(k);
++      return { tot: toteWachen(k).length, weg: fl.weg ? 1 : 0, fremd: fl.fremd ? 1 : 0, verborgen: verborgen(k).length };
++    };
++    const r = (ausdr) => `return <>{${ausdr}}</>;`;
++    const fall = (x) => (Array.isArray(x) ? x : [x, ""]);
++    const pruefe = (liste, soll) => {
++      for (const [rumpf, vorspann] of liste.map(fall)) expect(befund(rumpf, vorspann), `${vorspann} ${rumpf}`).toEqual(soll);
++    };
++    // Le texte ferme exactement une garde ou un passage sur K, et rien d'autre ne l'arrête.
++    pruefe([
++      r(`false&&${K}`), r(`0&&${K}`), r(`null&&${K}`), r(`""&&${K}`), r(`\`\`&&${K}`), r(`!true&&${K}`), r(`undefined&&${K}`),
++      r(`NaN&&${K}`), r(`void 0&&${K}`), r(`x&&false&&${K}`), r(`(x?0:false)&&${K}`), r(`true||${K}`), r(`x||true||${K}`),
++      r(`false?${K}:null`), r(`true?null:${K}`), `return <>{false&&<>{!x&&${K}}</>}</>;`, `if(false){return ${K};} return null;`,
++      `if(1){return null;}else{return ${K};}`, r(`0n&&${K}`), r(`-0&&${K}`), r(`+0&&${K}`), r(`1>2&&${K}`), r(`"a"==="b"&&${K}`),
++      r(`![]&&${K}`), r(`!{}&&${K}`), r(`0n?${K}:null`), r(`-1<0?null:${K}`), `if(1>2)return ${K}; return null;`, r(`1-1&&${K}`),
++      r(`typeof 0==="string"&&${K}`), r(`-0n&&${K}`), r(`~-1&&${K}`), r(`(x,0)&&${K}`), r(`\`\${""}\`&&${K}`), r(`0??${K}`),
++      r(`(false??true)&&${K}`), r(`[x]||${K}`), r(`!(()=>1)&&${K}`), r(`1 in []&&${K}`), r(`"".length&&${K}`), r(`[]===[]&&${K}`),
++      r(`[x]===x&&${K}`), r(`\`a\${x}\`||${K}`), r(`typeof x||${K}`), r(`(x=false)&&${K}`), r(`(x&&=0)&&${K}`), r(`null==false&&${K}`),
++      r(`1/0<0&&${K}`), [r(`AUS&&${K}`), "const AUS=false;"], [r(`L&&${K}`), "let L=0;"], [r(`!F&&${K}`), "function F(){}"],
++      [r(`!A&&${K}`), "const A=[x];"], r(`null?.x.y&&${K}`), r(`null?.()&&${K}`), r(`(undefined?.a.b??0)&&${K}`),
++      `if(null?.x())return ${K}; return null;`, r(`(({a:false}).a&&=${K})`), r(`(({a:1}).a||=${K})`), r(`(({a:0}).a??=${K})`),
++      r(`[x]==[x]&&${K}`), r(`[x]!=[x]||${K}`), r(`!("a" in {a:x})&&${K}`),
++      r(`(()=>1)==(()=>1)&&${K}`), r(`[x].length>1&&${K}`), r(`({a:false,b:x}).a&&${K}`), r(`typeof [x]==="object"?null:${K}`),
++      `switch(0){case 1:return ${K};} return null;`, `switch(2){case 1:return ${K}; case 2:return null;} return null;`,
++      `switch(0){default:return null; case 1:return ${K};}`, `switch(0){case 0:break; case 1:return ${K};} return null;`,
++      `switch(0){case 1:return null; default:break; case 2:return ${K};} return null;`, `switch(0){case 0:{return null;} case 1:return ${K};}`,
++      `for(;false;)return ${K}; return null;`, `while(0)return ${K}; return null;`, `for(const v of [])return ${K}; return null;`,
++      `for(const k in {})return ${K}; return null;`, `for(const c of "")return ${K}; return null;`, `for(const v of null)return ${K};`,
++      `if(null.x)return ${K}; return null;`, `switch(null.x){default:return ${K};}`, `while(null.x)return ${K};`,
++      `return null; return ${K};`, `throw x; return ${K};`, `l:{break l; return ${K};} return null;`, `x=null.x; return ${K};`,
++      `if(x){return null;}else{return null;} return ${K};`, `{return null;} return ${K};`, `try{return null;}finally{x=1;} return ${K};`,
++      `try{return null;}catch{} return ${K};`, `do{return null;}while(x); return ${K};`, `while(true){} return ${K};`,
++      `while(true){if(false)break;} return ${K};`, `l:for(;;){for(;;){break;}} return ${K};`, `const c=1; c=2; return ${K};`,
++      `switch(x){case 1:return null;default:return null;} return ${K};`, `const a=null.x, b=${K}; return b;`,
++      r(`(()=>{try{}catch{return ${K};}return null;})()`), r(`(()=>{try{const s53=1;}catch{return ${K};}return null;})()`),
++      r(`(()=>{try{null.x;return ${K};}catch{return null;}})()`), r(`(()=>{try{return null;x();}catch{return ${K};}})()`),
++    ], { tot: 1, weg: 0, fremd: 0, verborgen: 0 });
++    // Une place jette la valeur de K, une seule.
++    pruefe([
++      r(`${K}&&false`), r(`${K}&&x`), r(`(${K},null)`), r(`void ${K}`), r(`!${K}`), r(`${K}?null:null`), r(`${K}+""`), r(`-${K}`),
++      r(`[${K}][1]`), r(`[${K}].length`), r(`[${K}]["00"]`), r(`[x,...[${K}]][0]`), r(`[,${K}][0]`), r(`({a:${K}}).b`),
++      r(`({...[${K}]})[1]`), r(`\`\${${K}}\``), `if(${K}){} return null;`, `while(${K}){} return null;`, `switch(${K}){} return null;`,
++      `for(${K};;){} return null;`, `${K}; return null;`, `x=${K}; return null;`, r(`(()=>{!x&&${K}})()`), r(`x+=${K}`),
++      r(`x[${K}]`), r(`({[${K}]:1})`), r(`({a:${K},a:null}).a`), r(`({a:${K},...{a:0}}).a`), r(`({a:${K},get a(){return null;}}).a`),
++      r(`({a:${K},set a(v){}}).a`), r(`({a:${K}}).a()`), r(`[()=>${K}][1]()`), r(`({a(){return ${K};}}).b`),
++      r(`({get a(){return ${K};}}).b`), r(`[[${K}]][0][1]`), r(`({a:{b:${K}}}).a.c`), r(`({set a(v){return ${K};}}).a`),
++      `const tot=${K}; return null;`, `let v; v=${K}; return null;`, `function Tot(){ return ${K}; } return null;`,
++      r(`(()=>{function F(){if(0)F();return ${K};}return null;})()`), r(`(function*(){return ${K};})()`), r(`({*g(){return ${K};}}).g()`),
++      r(`(()=>{try{return ${K};}finally{return null;}})()`), r(`(()=>{for(;;){try{return ${K};}finally{break;}}return null;})()`),
++      r(`(()=>{l:{try{return ${K};}finally{break l;}}return null;})()`), r(`null.x&&${K}`), r(`(1n+1)&&${K}`), r(`[null.x,${K}]`),
++      r(`f(${K},null.x)`), `return <div title={null.x}>{${K}}</div>;`, `return <div>{${K}}</div>;`.replace("<div>", "<div>{null.x}"),
++      `return <div data-x={${K}}/>;`, `return <Sec key={${K}}/>;`, `return <div onClick={()=>${K}}/>;`, `return <div {...{title:${K}}}/>;`,
++      `return <span {...${K}}/>;`, `return <span {...[${K}]}/>;`, `return <span {...(x?{title:${K}}:{})}/>;`, `return <span {...(0,{title:${K}})}/>;`,
++      `return <span {...({title:${K}}).title}/>;`, `return <p {...{children:null,["ti"+"tle"]:${K}}}/>;`, `return <div {...{key:${K}}}/>;`,
++      `return <div children={${K}}>x</div>;`, `return <div children={${K}} children={null}/>;`, `return <div children={${K}} {...{children:null}}/>;`,
++      `return <div children={${K}} {...{children:f()}}/>;`, r(`({a:${K},...{a:f()}}).a`), r(`({a:${K},...{...{a:f()}}}).a`),
++      `return <div dangerouslySetInnerHTML={{__html:""}}>{${K}}</div>;`, `return <React.Fragment title={${K}}/>;`,
++      ...[`()=>${K}`, `[()=>${K}]`, `x||(()=>${K})`, `x?()=>${K}:null`, `x&&(()=>${K})`, `[()=>${K}][0]`, `({a(){return ${K};}}).a`,
++        `(0,()=>${K})`, `({a:${K}})`, `[{a:${K}}]`].flatMap((w) => [r(w), `return <div>{${w}}</div>;`, `return <div children={${w}}/>;`]),
++      `return <div {...{children:()=>${K}}}/>;`, `return <><>{x||(()=>${K})}</></>;`,
++    ].map((x) => (Array.isArray(x) ? x : [x, "import React from 'react';"])), { tot: 0, weg: 1, fremd: 0, verborgen: 0 });
++    // Un passage que la table ne suit pas : rouge, à dessein.
++    pruefe([
++      r(`[...${K}]`), r(`[...{a:${K}}]`), r(`({...${K}})`), r(`(()=>${K}).bind(null)`), r(`(()=>${K}).call(null)`), r(`({a:${K}}).toString()`),
++      r(`(async()=>${K})()`), r(`(async function(){return ${K};})()`), r(`new (function(){return ${K};})()`), r(`({__proto__:${K}})`),
++      r(`(function*(){yield ${K};})()`), `try{ throw ${K}; }catch(e){ return e; }`, `for(const v of [${K}]) return v; return null;`,
++      r(`(()=>{class C{ m(){ return ${K}; } } return new C().m();})()`), `return <div {...{[x]:${K}}}/>;`, `return <my-el title={${K}}/>;`,
++      `return <my-el>{${K}}</my-el>;`, `return <textarea>{${K}}</textarea>;`, `return <template>{${K}}</template>;`,
++      `return <noscript>{${K}}</noscript>;`, `return <svg><foreignObject>{${K}}</foreignObject></svg>;`, `return <a href="#">{${K}}</a>;`,
++      `return <form>{${K}}</form>;`, `return <button>{${K}}</button>;`, `return <option>{${K}}</option>;`, `return <div>{...[${K}]}</div>;`,
++      `return <textarea children={${K}}/>;`, `return <x:y>{${K}}</x:y>;`, `async function A(){ return ${K}; } return <A/>;`,
++      r(`<>{${K}}</>.type`), r(`(<div>{${K}}</div>).props.children`), r(`({a:${K}}).a.b`), ["return null;", `const W1=await ${K}; export {W1};`],
++    ], { tot: 0, weg: 0, fremd: 1, verborgen: 0 });
++    // Un élément du DOM, sur le chemin de la valeur, cache ou éteint K, un seul.
++    pruefe([
++      `return <div hidden>{${K}}</div>;`, `return <div hidden={true}>{${K}}</div>;`, `return <div hidden="x">{${K}}</div>;`,
++      `return <div hidden={"0"}>{${K}}</div>;`, `return <div hidden={[]}>{${K}}</div>;`, `return <div inert>{${K}}</div>;`,
++      `return <fieldset disabled>{${K}}</fieldset>;`, `return <fieldset disabled={1}><div>{${K}}</div></fieldset>;`,
++      `return <div {...{hidden:true}}>{${K}}</div>;`, `return <div {...{hidden:false}} hidden>{${K}}</div>;`,
++      `return <section><div hidden>{x&&<p>{${K}}</p>}</div></section>;`, `return <div hidden>{x?<>{${K}}</>:null}</div>;`,
++      `return <div hidden>{[${K}]}</div>;`, `return <div hidden children={${K}}/>;`, `return <fieldset disabled children={${K}}/>;`,
++      `return <div hidden>{[${K}][0]}</div>;`, `return <div inert>{({a:${K}}).a}</div>;`, `return <div hidden>{(()=>${K})()}</div>;`,
++      `return <div hidden {...{children:${K}}}/>;`, `return <div {...{hidden:true,title:f()}}>{${K}}</div>;`,
++      `return <fieldset disabled><div><legend>{${K}}</legend></div></fieldset>;`,
++      `return <fieldset disabled><legend><fieldset disabled>{${K}}</fieldset></legend></fieldset>;`, `return <details><div>{${K}}</div></details>;`,
++      `return <dialog>{${K}}</dialog>;`, `return <dialog open={false}>{${K}}</dialog>;`, `return <div className="plan-toolbar" hidden>{${K}}</div>;`,
++      [`return <div hidden><React.Fragment>{${K}}</React.Fragment></div>;`, "import React from 'react';"],
++      [`return <div hidden><Fragment>{${K}}</Fragment></div>;`, "import {Fragment} from 'react';"],
++      [`return <div hidden><R.Fragment>{${K}}</R.Fragment></div>;`, "import * as R from 'react';"],
++    ], { tot: 0, weg: 0, fremd: 0, verborgen: 1 });
++    // Rien n'arrête K : des formes où le bouton est rendu et actif, puis au moins une forme de chaque alinéa
++    // NON COUVERT (1)–(5) de l'en-tête de l'instrument ; (6)–(8) sont essayés avec `riegel`, plus bas.
++    pruefe([
++      r(`!x&&${K}`), r(`true&&${K}`), r(`"a"&&${K}`), r(`x&&true&&${K}`), r(`false||${K}`), r(`x||${K}`), r(`x?${K}:null`),
++      r(`true?${K}:null`), `return <>{false&&<span/>}{${K}}</>;`, `if(x){return ${K};} return null;`, `return ${K};`, r(`[]&&${K}`),
++      r(`(()=>${K})()`), r(`[${K}][0]`), r(`[${K}][-0]`), r(`[x,...[${K}]][1]`), r(`[,${K}][1]`), r(`({...[${K}]})[0]`), r(`null??${K}`),
++      r(`(x,${K})`), r(`${K}||null`), r(`${K}??null`), r(`x??${K}`), r(`0||${K}`), r(`({a:${K}}).a`), r(`({["a"]:${K}}).a`),
++      r(`({a(){return ${K};}}).a()`), r(`({get a(){return ${K};}}).a`), r(`({a:()=>${K}}).a()`), r(`[()=>${K}][0]()`),
++      r(`({...{a:${K}}}).a`), r(`({["__proto__"]:${K}}).__proto__`), r(`(x=${K})`), r(`(x||=${K})`), [r(`(v=${K})`), "let v;"],
++      `do{return ${K};}while(false);`, `switch(1){case 1:return ${K};} return null;`, `switch(x){case 1:return ${K};} return null;`,
++      `switch(0){case 0: default:return ${K};}`, `switch(0){default:return ${K}; case 1:return null;}`,
++      `switch(0){case 0:break; default:return null; case 1:return null;} return ${K};`, `switch(1){case 0:return null;default:} return ${K};`,
++      `for(const v of [1])return ${K}; return null;`, `for(;;)return ${K};`, `for(const v of x)return ${K}; return null;`,
++      `while(true){if(x)break;} return ${K};`, `l:for(;;){for(;;){break l;}} return ${K};`, `do{continue;}while(x); return ${K};`,
++      `try{throw 1;}catch{} return ${K};`, `try{return ${K};}catch(e){return null;}`, `try{f();}catch{return ${K};}`,
++      `try{return ${K};}finally{if(x)return null;}`, `return F(); function F(){ return ${K}; }`, `function F(){ return ${K}; } return <F/>;`,
++      `return <div hidden={x}>{${K}}</div>;`, `return <div hidden={false}>{${K}}</div>;`, `return <div hidden={0}>{${K}}</div>;`,
++      `return <div hidden="">{${K}}</div>;`, `return <div hidden {...{hidden:false}}>{${K}}</div>;`, `return <div hidden={()=>1}>{${K}}</div>;`,
++      `return <fieldset disabled><legend>{${K}}</legend></fieldset>;`, `return <fieldset disabled><><legend>{${K}}</legend></></fieldset>;`,
++      `return <fieldset disabled={x}>{${K}}</fieldset>;`, `return <fieldset disabled>{x&&<legend>{${K}}</legend>}</fieldset>;`,
++      `return <details open>{${K}}</details>;`, `return <details open={x}>{${K}}</details>;`, `return <details><summary>{${K}}</summary></details>;`,
++      `return <dialog open>{${K}}</dialog>;`, `return <div children={${K}}/>;`, `return <div {...{children:${K}}}/>;`, `return <div>{[${K}]}</div>;`,
++      `return <ul><li>{${K}}</li></ul>;`, `return <table><tbody><tr><td>{${K}}</td></tr></tbody></table>;`, `return <label>{${K}}</label>;`,
++      [`return <React.Fragment key="k">{${K}}</React.Fragment>;`, "import React from 'react';"],
++      [`return <React.Fragment children={${K}}/>;`, "import React from 'react';"],
++      [r(`AN&&${K}`), "const AN=true;"],
++      // NON COUVERT (1) : une garde que `bewerte` ne fixe pas.
++      [r(`L&&${K}`), "let L=false; L=true;"], [r(`(C&&=${K})`), "const C=false;"], [r(`V&&${K}`), "var V=false;"],
++      [r(`O.x&&${K}`), "const O={x:false};"], [r(`E&&${K}`), "const {E}={E:false};"], [r(`N&&${K}`), "let N;"],
++      [r(`I&&${K}`), "import {I} from 'i';"], [`for(const v of A)return ${K}; return null;`, "const A=[];"], r(`(()=>false)()&&${K}`),
++      r(`String("")&&${K}`), r(`window&&${K}`), r(`!import.meta&&${K}`), r(`(class{}).name&&${K}`), r(`[][0]&&${K}`), r(`[x][1]&&${K}`),
++      r(`"b" in {a:x}&&${K}`), r(`0 in [,x]&&${K}`), r(`!!x===!x&&${K}`), r(`x&&!x&&${K}`), r(`({get a(){return 0;}}).a&&${K}`),
++      r(`(x??=0)&&${K}`), r(`f\`\`&&${K}`),
++      // (2) un flot de contrôle que `endetNormal`, `kannWerfen` et `immerWirft` n'excluent pas.
++      `try{return f();}catch{} return ${K};`, `while(x){} return ${K};`, `f(); return ${K};`, `return <>{Z&&${K}}</>; const Z=1;`,
++      // (3) la valeur au-delà d'un puits.
++      `const v=${K}; return v;`, `let v=${K}; v=null; return v;`, `let v; v=${K}; return v;`, `const {v}={v:${K}}; return v;`,
++      r(`f(${K})`), r(`new F(${K})`), r(`f\`\${${K}}\``), r(`[${K}].filter(Boolean)`), r(`[${K}].slice(1)`), `x(()=>{ f(${K}); }); return null;`,
++      `return <div onClick={()=>f(${K})}/>;`, `return <Sec actions={${K}}/>;`, `return <Sec ref={${K}}/>;`, `return <Sec {...{a:${K}}}/>;`,
++      `return <Panel hidden>{${K}}</Panel>;`, `return <Consumer>{()=>${K}}</Consumer>;`, `return <div hidden><Sec>{${K}}</Sec></div>;`,
++      `return <div hidden>{f(${K})}</div>;`, `return <div hidden><React.Fragment>{${K}}</React.Fragment></div>;`,
++      `(()=>{ function F(){ return ${K}; } x.F=F; })(); return null;`, ["return null;", `export default ${K};`], `const [v=${K}]=x; return v;`,
++      // (4) une place qui dépend de ce que le texte ne fixe pas ; ce qui empêche le rendu hors du chemin.
++      r(`[${K}][x]`), r(`({a:${K}})[x]`), r(`[...y,${K}][0]`), r(`({a:${K},...x}).a`), r(`({a:${K},[x]:null}).a`),
++      `return <div children={${K}} {...x}/>;`, `return <div hidden {...x}>{${K}}</div>;`, `return <details {...x}>{${K}}</details>;`,
++      `return <div hidden {...{hidden:f()}}>{${K}}</div>;`,
++      `return <div dangerouslySetInnerHTML={x}>{${K}}</div>;`, `return <div>{${K}}{{}}</div>;`,
++      // (5) un élément qui cache ou éteint autrement, ou au-delà du puits.
++      `return <div style={{display:"none"}}>{${K}}</div>;`, `return <div className="hidden">{${K}}</div>;`,
++      `return <div aria-hidden>{${K}}</div>;`, `return <div Hidden="x">{${K}}</div>;`, `return <div popover="">{${K}}</div>;`,
++      `return <div onClickCapture={(e)=>e.stopPropagation()}>{${K}}</div>;`, `return <dialog open ref={x}>{${K}}</dialog>;`,
++      `return <fieldset disabled><legend>a</legend><legend>{${K}}</legend></fieldset>;`,
++      `return <details><summary>a</summary><summary>{${K}}</summary></details>;`,
++    ], { tot: 0, weg: 0, fremd: 0, verborgen: 0 });
++
++    // 4. La garde et le refus liés : le même nurLesen, sauf quand un autre le masque d'un côté ou de l'autre ;
++    // l'addB du bouton, une const jamais réaffectée qui porte le refus.
++    const P = (addB, um) => `export function P(){ const nurLesen=f(); ${addB} return <div>${um}</div>; }`;
++    const ADDB = "const addB=()=>{if(nurLesen)return;g();};";
++    const KNOPF = "{!nurLesen&&<button onClick={addB}>+</button>}";
++    const fehlerVon = (quelle) => riegel(knopfIn(quelle)).fehler;
++    expect(fehlerVon(P(ADDB, KNOPF))).toEqual([]);
++    expect(fehlerVon(P(ADDB, `<p>{x&&<i>${KNOPF}</i>}</p>`))).toEqual([]);
++    // NON COUVERT (6) et (7) : nurLesen faussé pour les deux à la fois ; un alias d'addB à côté du bouton.
++    expect(fehlerVon(P(ADDB, KNOPF).replace("const nurLesen=f();", "const nurLesen=false;"))).toEqual([]);
++    expect(fehlerVon(P(ADDB, KNOPF).replace("const nurLesen=f();", "let nurLesen=f(); nurLesen=false;"))).toEqual([]);
++    expect(fehlerVon(P(ADDB, `${KNOPF}{[addB].map(f=><button key="k" onClick={f}>2</button>)}`))).toEqual([]);
++    expect(fehlerVon(P(`${ADDB} const o={addB};`, `${KNOPF}<button onClick={o.addB}>2</button>`))).toEqual([]);
++    // …(8) : ce que fait addB autour du refus — un return avant l'écriture, le refus après une écriture.
++    expect(fehlerVon(P("const addB=()=>{if(nurLesen)return;return;g();};", KNOPF))).toEqual([]);
++    expect(fehlerVon(P("const addB=()=>{g();if(nurLesen)return;};", KNOPF))).toEqual([]);
++    for (const quelle of [
++      P(ADDB, `{[false].map(nurLesen=><b key="k">${KNOPF}</b>)}`),
++      P(ADDB, `{((nurLesen)=><>${KNOPF}</>)(false)}`),
++      P("const addB=()=>{const nurLesen=false;if(nurLesen)return;g();};", KNOPF),
++      P("const addB=(nurLesen)=>{if(nurLesen)return;g();};", KNOPF),
++      P(ADDB, `{((addB)=><>${KNOPF}</>)(()=>{})}`),
++      P("const addB=()=>{g();};", KNOPF),
++      P("const addB=()=>{if(x){if(nurLesen)return;}g();};", KNOPF),
++      P(`${ADDB} addB=null;`, KNOPF),
++      P(`${ADDB} const lesen=1;`, "{!lesen&&<button onClick={addB}>+</button>}"),
++    ]) expect(fehlerVon(quelle), quelle).toHaveLength(1);
+   });
+ 
+   // Wortlaut 374 (07.10.2026) : la mosaïque est devenue la grille en lignes ;

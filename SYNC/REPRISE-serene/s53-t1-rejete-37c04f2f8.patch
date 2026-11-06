@@ -1,0 +1,336 @@
+From 37c04f2f875f656085ed6864de42a2d4f8d78657 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 5 Nov 2026 23:49:20 +0100
+Subject: [PATCH] =?UTF-8?q?test=20:=20S53=20=E2=91=A2=20=C3=A9pingle=20le?=
+ =?UTF-8?q?=20gabarit=20sur=20le=20code=20sans=20commentaires,=20un=20seul?=
+ =?UTF-8?q?=20addB=20c=C3=A2bl=C3=A9,=20aucune=20garde=20morte=20au-dessus?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Suite de 28b61cb73 (poussé sous ca26d741d, même patch), après sa
+relecture adverse, qui l'a accepté en signalant des trous antérieurs :
+③ restait vert quand le vrai bouton « + Baustelle » perdait sa garde
+alors qu'une copie du gabarit restait dans un commentaire JSX {/* … */}
+(V02) ou une ligne // (V03), quand un second bouton onClick={addB} sans
+garde s'ajoutait (V04, le T2 de l'auteur), ou quand le bouton était
+enfermé dans du code mort {false&&<>…</>} (V05). Cause : l'épingle,
+expect(APP).toContain(gabarit), lit le TEXTE d'App.jsx, commentaires et
+branches mortes compris, et ne compte pas les boutons. Même famille que
+le trou de JOSAN-V2-F01 fermé par 38e64804d.
+
+Ce qui change, dans ce banc seul. Les deux premières lignes de ③ (le
+refus en tête d'addB) ne bougent pas. L'épingle se lit sur App.jsx parsé
+par @babel/parser (comme le n°464) :
+ 1. le gabarit, au caractère près, dans le CODE : App.jsx dont chaque
+    commentaire relevé par le parseur devient des espaces, positions
+    gardées. Le parseur et non les regex de F01 : appliquées en mémoire
+    à X01 et X02 (ci-dessous), elles laissent la copie d'un // en fin de
+    ligne et celle d'un bloc /* … */ JS ;
+ 2. « onClick={addB} » une seule fois dans ce code ;
+ 3. dans l'arbre, un seul addB dans les attributs JSX, quelle qu'en soit
+    l'écriture ({ addB }, {()=>addB()}, {...{onClick:addB}}, un autre
+    événement ; ni x.addB, ni x?.addB, ni une clé), porté par l'élément
+    qui commence au « <button » du gabarit ; cet élément est la droite
+    d'un && qui est toute l'expression du {…} ouvrant le gabarit ;
+ 4. aucune garde que le texte suffit à fermer au-dessus de cet élément :
+    x&&… où x est faux, x||… où x est vrai, x?…:… et if(x)…else… quand x
+    écarte la branche du bouton ; x est fixé pour false, true, nombre,
+    chaîne, null, undefined, NaN, `…` sans ${…}, void …, et pour leurs
+    compositions par !, &&, || et ?:.
+③ bis, nouveau, essaie cet instrument sur des sources écrites dans le
+banc : commentaires blanchis (tête et fin de ligne, bloc, JSX ; la chaîne
+qui contient // reste), longueur et lignes gardées ; addB relevés
+(attribut nommé, espacé, flèche, étalé ; ni x.addB, ni x?.addB, ni la
+clé {addB:1}) ; 19 sources où le texte ferme une garde sur le bouton,
+11 où il n'en ferme aucune.
+
+Preuve. 76 mutants d'App.jsx, chacun parsé par @babel/parser, appliqués
+un à un et annulés chaque fois par git checkout -- src/legacy/App.jsx
+(git diff --quiet vérifié) ; le fichier joué avec le banc de 28b61cb73
+(avant) puis avec celui-ci (après), ③ relevé, aucun autre test du
+fichier rouge, ③ bis vert à chaque fois après :
+ - rouges avant et après (31) : M1–M8 et T1 de l'auteur, R01–R22 du
+   relecteur ;
+ - verts avant, rouges après (31) : T2 de l'auteur ; V02–V05 du
+   relecteur ; les miens : garde retirée et copie du gabarit dans un //
+   en fin de ligne (X01), un bloc /* … */ JS (X02), une chaîne '…'
+   (X03) ; second bouton sans garde en onClick={ addB } (X04),
+   onClick={()=>addB()} (X05), {...{onClick:addB}} (X06), « Plan als
+   PDF » passé en onPointerUp={addB} (X07) ; vrai bouton sans garde en
+   onClick={ addB }, gabarit intact dans une chaîne (X08) ; bouton dans
+   une flèche à corps {…} qui ne le rend pas, {(()=>{!nurLesen&&…})()}
+   (X09) ; bouton enfermé dans {0&&…} (X10), {null&&…} (X11), {""&&…}
+   (X12), {!true&&…} (X13), {undefined&&…} (X14), {void 0&&…} (X15),
+   {NaN&&…} (X16), {``&&…} (X17), {!1&&…} (X18), {nurLesen&&false&&…}
+   (X19), {true||…} (X20), {false?…:null} (X21), {true?null:…} (X22),
+   {(false)&&…} (X23), toute la barre sous werkzeug:(false&&<>…) (X24),
+   {(()=>{if(false)return <>…</>;return null;})()} (X25),
+   {(()=>{if(1)return null;else return <>…</>;})()} (X26) ;
+ - verts avant et après (14) : V1–V3 de l'auteur (autre ancre sur
+   « Woche kopieren », bouton déplacé dans la barre, libellé changé), V01
+   et V06 du relecteur, et mes témoins G01–G09 : {true&&…}, {1?…:null},
+   {false||…}, {nurLesen?null:…}, copie du gabarit en commentaire JSX à
+   côté du vrai bouton intact, onClick={addB} dans un // de fin de ligne,
+   x.addB et {addB:1} dans les attributs d'un autre bouton, addB lu hors
+   JSX, {false&&<span/>} à côté du bouton.
+Après, la garde qui rougit la première : le gabarit sur le code (M1–M7,
+R01–R20, V02, V03, X01, X02) ; le compte d'onClick={addB} (T2, V04,
+X03) ; le seul addB des attributs JSX (X04–X07) ; la place de l'élément
+(X08) ; sa forme sous le {…} (X09) ; les gardes fermées (V05, X10–X26).
+M8, T1, R21, R22 rougissent aux lignes du refus d'addB, inchangées ;
+T1, parce que l'indexOf y trouve alors le refus d'uebOeffnen (l. 8186),
+plus loin dans la tranche addB…addForDay — hors de cette tâche.
+L'instrument rendu aveugle pièce par pièce dans le banc, App.jsx intact
+(I1 blanchiment retiré, I2 wahrheit muette, I3 toteWachen muette, I4
+attributs étalés ignorés, I5 x.addB et clés comptés, I6 ?: et if
+ignorés, I7 || ignoré, I8 x&&false non fixé, I9 ! ignoré) : ③ bis rouge
+les neuf fois, ③ resté vert — d'où ③ bis.
+Durée : ③ entre 0,52 et 0,79 s quand il va jusqu'à l'arbre (pendant les
+mutants) ; le fichier, 8/8, en 1,2 s. eslint du banc : propre.
+Bancs voisins verts, un fichier à la fois : s53 8/8, design-blanc-addb
+10/10, s01 4/4, r35-w1 9/9, k4-plus-doppelklick 21/21, k4-plus-inventar
+3/3, offener-kasten-pglite 4/4, k4-plus-zwei-geraete-pglite 4/4,
+aud-d04-g2-002 2/2, flex-zeilen.sweep 14/14, n400 14/14, smart-s6 4/4,
+wortlaut-435 6/6, e25 9/9, sentinelle-s1 7/7, s02-s03 7/7, s63 6/6, s77
+5/5, responsive-legacy-dispo 11/11, JOSAN-V2-F01 4/4, s37 23/23, S07
+13/13, n464 5/5.
+Chaîne LAUF 4 (echtzeit-karte, leser-anker-poser, liens, liens --plan,
+wortlaut-abdeckung, kontrollen) jouée sans (28b61cb73 propre) et avec ce
+banc : six étapes à rc=0 des deux côtés, mêmes journaux, mêmes trois
+fichiers réécrits (WORTLAUT-ABDECKUNG.md, LIENS-LAUF-4.json,
+LIENS-PLAN.json : dérive préexistante, « Compile le » et deux erzeugtAm,
+rien d'autre), patchs identiques une fois les horodatages neutralisés,
+aucun fichier non suivi.
+Non couvert, à dessein : ?? ; une garde que le texte seul ne fixe pas
+(une constante nommée, un appel) ; le code après un return, while(false) ;
+addB passé par un alias ou hors d'un attribut JSX ; un ancêtre jamais
+rendu ; V06 (nurLesen forcé à false à sa définition, hors du bouton :
+vert avant et après). Aucun fichier de l'app ; App.jsx 22520 lignes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ ...3-die-baustelle-die-nicht-erschien.test.js | 192 +++++++++++++++++-
+ 1 file changed, 191 insertions(+), 1 deletion(-)
+
+diff --git a/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js b/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
+index 5be74ba07..bd5b9b154 100644
+--- a/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
++++ b/src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js
+@@ -46,6 +46,7 @@ import { describe, it, expect } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
++import { parse } from "@babel/parser";
+ 
+ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const APP = fs.readFileSync(path.resolve(SRC, "legacy", "App.jsx"), "utf8");
+@@ -59,6 +60,128 @@ const addBQuelle = (() => {
+   return APP.slice(a, b);
+ })();
+ 
++// ------------------------------------------------------------
++//  05.11.2026 — L'INSTRUMENT DE ③ (relecture de 28b61cb73). Son épingle
++//  lisait le TEXTE d'App.jsx : une copie du gabarit laissée dans un
++//  commentaire, {/* … */} ou //, la satisfaisait quand le vrai bouton avait
++//  perdu sa garde ; un second bouton onClick={addB} sans garde ne la gênait
++//  pas ; un bouton enfermé dans du code mort ({false&&<>…</>}) non plus.
++//  ③ lit maintenant le code sans ses commentaires et l'arbre syntaxique
++//  d'App.jsx (@babel/parser, comme le n°464), avec les fonctions ci-dessous ;
++//  ③ bis les essaie sur des sources écrites ici.
++// ------------------------------------------------------------
++const PARSER = { sourceType: "module", plugins: ["jsx"], attachComment: false };
++
++// `quelle` où chaque commentaire relevé par @babel/parser (`kommentare` = `ast.comments` : les `// …`,
++// en tête ou en fin de ligne, et les `/* … */`, y compris celui d'un `{/* … */}` JSX, dont les accolades
++// restent) est remplacé par des espaces, ses retours à la ligne gardés : même longueur, et chaque position
++// de l'arbre vaut dans le résultat. Le reste, chaînes comprises, ne change pas.
++function ohneKommentare(quelle, kommentare) {
++  let code = "";
++  let bis = 0;
++  for (const k of kommentare) {
++    code += quelle.slice(bis, k.start) + quelle.slice(k.start, k.end).replace(/[^\n]/g, " ");
++    bis = k.end;
++  }
++  return code + quelle.slice(bis);
++}
++
++// Les clés d'un nœud que le parcours ne suit pas : positions, détails du parseur, commentaires.
++const KEIN_KIND = new Set(["loc", "start", "end", "range", "extra",
++  "leadingComments", "trailingComments", "innerComments"]);
++
++// Chaque identifiant `addB` qui se trouve dans un attribut JSX, nommé (`onClick={…}`) ou étalé
++// (`{...{…}}`), quelle qu'en soit l'écriture (`{addB}`, `{ addB }`, `{()=>addB()}`…), sauf un nom de
++// propriété non calculé, qui n'est pas la variable (`x.addB`, `x?.addB`, la clé de `{addB: …}`). Pour
++// chacun : l'attribut le plus proche qui l'enferme, l'élément JSX qui porte cet attribut, et le chemin
++// `weg` de la racine à cet élément, [{ knoten, ueber }], où `ueber` est la clé par laquelle on est
++// descendu dans `knoten` (expression, right, consequent…).
++function addBInAttributen(programm) {
++  const funde = [];
++  const weg = [];
++  const gehe = (knoten, ueber) => {
++    if (!knoten || typeof knoten.type !== "string") return;
++    weg.push({ knoten, ueber });
++    if (knoten.type === "Identifier" && knoten.name === "addB") {
++      const eltern = weg[weg.length - 2].knoten;
++      const nurName = !eltern.computed
++        && (ueber === "key" || (ueber === "property" && /MemberExpression$/.test(eltern.type)));
++      for (let i = weg.length - 2; !nurName && i >= 2; i--) {
++        const typ = weg[i].knoten.type;
++        if (typ !== "JSXAttribute" && typ !== "JSXSpreadAttribute") continue;
++        // weg[i - 1] est la balise ouvrante, weg[i - 2] l'élément.
++        funde.push({ attribut: weg[i].knoten, element: weg[i - 2].knoten, weg: weg.slice(0, i - 1) });
++        break;
++      }
++    }
++    for (const k of Object.keys(knoten)) {
++      if (KEIN_KIND.has(k)) continue;
++      const v = knoten[k];
++      if (Array.isArray(v)) for (const x of v) gehe(x, k);
++      else if (v && typeof v === "object") gehe(v, k);
++    }
++    weg.pop();
++  };
++  gehe(programm, null);
++  return funde;
++}
++
++// La vérité d'une expression quand son texte la fixe par les règles qui suivent : true ou false ;
++// undefined sinon. Fixées : les littéraux false, true, nombre, chaîne et null ; `undefined` et `NaN` ;
++// une chaîne `…` sans ${…} ; `void …` ; puis `!x`, `x&&y`, `x||y` et `x?y:z` dès que ce qui est fixé
++// suffit (`x&&false` est faux et `x||true` vrai quel que soit x).
++function wahrheit(n) {
++  switch (n.type) {
++    case "BooleanLiteral": return n.value;
++    case "NumericLiteral": return n.value !== 0;
++    case "StringLiteral": return n.value !== "";
++    case "NullLiteral": return false;
++    case "Identifier": return n.name === "undefined" || n.name === "NaN" ? false : undefined;
++    case "TemplateLiteral": return n.expressions.length ? undefined : n.quasis[0].value.cooked !== "";
++    case "UnaryExpression": {
++      if (n.operator === "void") return false;
++      const w = n.operator === "!" ? wahrheit(n.argument) : undefined;
++      return w === undefined ? undefined : !w;
++    }
++    case "LogicalExpression": {
++      const l = wahrheit(n.left);
++      const r = wahrheit(n.right);
++      if (n.operator === "&&") return l === false || r === false ? false : l === true ? r : undefined;
++      if (n.operator === "||") return l === true || r === true ? true : l === false ? r : undefined;
++      return undefined;
++    }
++    case "ConditionalExpression": {
++      const t = wahrheit(n.test);
++      if (t !== undefined) return wahrheit(t ? n.consequent : n.alternate);
++      const a = wahrheit(n.consequent);
++      return a === wahrheit(n.alternate) ? a : undefined;
++    }
++    default: return undefined;
++  }
++}
++
++// Sur un chemin `weg` de `addBInAttributen`, les gardes que le texte suffit à fermer (au sens de
++// `wahrheit`) sur l'élément du bout du chemin : `x&&…` où x est faux et `x||…` où x est vrai, quand
++// l'élément est dans la partie droite ; `x?…:…` et `if(x)…else…` quand x écarte la branche où est
++// l'élément. Chacune rendue « l.<ligne> <type du nœud> », suivi de son opérateur s'il en a un.
++function toteWachen(weg) {
++  const tot = [];
++  for (let i = 0; i + 1 < weg.length; i++) {
++    const p = weg[i].knoten;
++    const zweig = weg[i + 1].ueber;
++    let zu = false;
++    if (p.type === "LogicalExpression" && zweig === "right") {
++      const w = wahrheit(p.left);
++      zu = (p.operator === "&&" && w === false) || (p.operator === "||" && w === true);
++    } else if (p.type === "ConditionalExpression" || p.type === "IfStatement") {
++      const w = wahrheit(p.test);
++      zu = (zweig === "consequent" && w === false) || (zweig === "alternate" && w === true);
++    }
++    if (zu) tot.push(`l.${p.loc.start.line} ${p.type} ${p.operator || ""}`.trim());
++  }
++  return tot;
++}
++
+ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit", () => {
+   it("① le verrou de création est un useRef — pas un état de rendu (n°118)", () => {
+     expect(APP).toContain("const addLaeuft=useRef(false);");
+@@ -87,7 +210,74 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
+     // 05.11.2026 — avec l'ancre data-anker="einsatzleiter-plan-kasten-poser" que le train 17 (a8813351a) y a posée :
+     // le gabarit, toujours au caractère près, l'inclut ; l'ancre est un contrat (la recette gate-sweep
+     // rz-el-schicht la clique en premier pas).
+-    expect(APP).toContain("{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>");
++    // 05.11.2026, relecture de 28b61cb73 — le gabarit se lit sur le CODE : App.jsx sans ses commentaires
++    // (`ohneKommentare`). Et dans ce code et son arbre :
++    //  · le gabarit, au caractère près ;
++    //  · « onClick={addB} » une seule fois ;
++    //  · un seul addB dans les attributs JSX (`addBInAttributen`) ; l'élément qui porte cet attribut
++    //    commence au « <button » du gabarit, et il est la droite d'un &&, lui-même toute l'expression
++    //    du {…} qui ouvre le gabarit ;
++    //  · aucune garde que le texte suffit à fermer (`toteWachen`) n'enferme cet élément.
++    const GABARIT = "{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>";
++    const ast = parse(APP, PARSER);
++    const code = ohneKommentare(APP, ast.comments);
++    expect(code, "le gabarit, au caractère près, dans le code sans ses commentaires").toContain(GABARIT);
++    expect(code.split("onClick={addB}").length - 1, "« onClick={addB} » une seule fois dans le code").toBe(1);
++    const funde = addBInAttributen(ast.program);
++    expect(funde.map((f) => `l.${f.attribut.loc.start.line} ${code.slice(f.attribut.start, f.attribut.end)}`),
++      "un seul addB dans les attributs JSX").toHaveLength(1);
++    const [{ element, weg }] = funde;
++    const ab = code.indexOf(GABARIT);
++    expect(element.start, "l'élément qui porte cet addB commence au « <button » du gabarit")
++      .toBe(ab + GABARIT.indexOf("<button"));
++    const [behaelter, garde, knopf] = weg.slice(-3);
++    expect(`${behaelter.knoten.type}@${behaelter.knoten.start} .${garde.ueber} ${garde.knoten.type} ${garde.knoten.operator} .${knopf.ueber}`,
++      "l'élément est la droite d'un &&, lui-même toute l'expression du {…} qui ouvre le gabarit")
++      .toBe(`JSXExpressionContainer@${ab} .expression LogicalExpression && .right`);
++    const tot = toteWachen(weg);
++    expect(tot, `une garde que le texte suffit à fermer enferme le bouton : ${tot.join(" ; ")}`).toEqual([]);
++  });
++
++  // L'instrument de ③, essayé sur des sources écrites ici : sans ce cas, « aucune garde fermée » sur
++  // App.jsx ne prouverait rien — un instrument aveugle rend zéro aussi (n°464).
++  it("③ bis — l'instrument de ③ voit les commentaires, les addB et les gardes qu'on lui montre", () => {
++    // Les commentaires deviennent des espaces, longueur et lignes gardées ; la chaîne qui contient « // » reste.
++    const q = "// K1 en tête de ligne\nconst s = \"// K2 dans une chaîne\"; // K3 en fin de ligne\n"
++      + "/* K4 un bloc\n   K5 sur deux lignes */\nconst T = () => <div>{/* K6 en JSX */}{s}</div>;";
++    const c = ohneKommentare(q, parse(q, PARSER).comments);
++    expect(c).toHaveLength(q.length);
++    expect(c.split("\n")).toHaveLength(q.split("\n").length);
++    expect(c.match(/K\d/g)).toEqual(["K2"]);
++    // Les addB relevés, un par élément ici : attribut nommé ou étalé ; addB nu, espacé ou dans une
++    // flèche. Ni x.addB, ni x?.addB, ni la clé {addB: …}.
++    const a = "const T = () => <p onKeyDown={x.addB} title={x?.addB}><button onClick={addB}/>"
++      + "<b onPointerUp={ addB }/><i onClick={()=>addB()}/><s {...{onClick:addB}}/><u data-k={{addB:1}}/></p>;";
++    expect(addBInAttributen(parse(a, PARSER).program).map((f) => f.element.openingElement.name.name))
++      .toEqual(["button", "b", "i", "s"]);
++    // Les gardes. Chaque source n'a qu'un addB relevé, dans l'attribut du bouton K ; dans chacune des
++    // premières, le texte ferme exactement une garde sur K ; dans les secondes, aucune.
++    const K = "<button onClick={addB}>K</button>";
++    const wachen = (rumpf) => {
++      const f = addBInAttributen(parse(`function T(x){ ${rumpf} }`, PARSER).program);
++      expect(f, rumpf).toHaveLength(1);
++      return toteWachen(f[0].weg);
++    };
++    for (const rumpf of [
++      `return <>{false&&${K}}</>;`, `return <>{0&&${K}}</>;`, `return <>{null&&${K}}</>;`,
++      `return <>{""&&${K}}</>;`, `return <>{\`\`&&${K}}</>;`, `return <>{!true&&${K}}</>;`,
++      `return <>{!1&&${K}}</>;`, `return <>{undefined&&${K}}</>;`, `return <>{NaN&&${K}}</>;`,
++      `return <>{void 0&&${K}}</>;`, `return <>{x&&false&&${K}}</>;`, `return <>{(x?0:false)&&${K}}</>;`,
++      `return <>{true||${K}}</>;`, `return <>{x||true||${K}}</>;`,
++      `return <>{false?${K}:null}</>;`, `return <>{true?null:${K}}</>;`,
++      `return <>{false&&<>{!x&&${K}}</>}</>;`,
++      `if(false){return ${K};} return null;`, `if(1){return null;}else{return ${K};}`,
++    ]) expect(wachen(rumpf), rumpf).toHaveLength(1);
++    for (const rumpf of [
++      `return <>{!x&&${K}}</>;`, `return <>{true&&${K}}</>;`, `return <>{"a"&&${K}}</>;`,
++      `return <>{x&&true&&${K}}</>;`, `return <>{false||${K}}</>;`, `return <>{x||${K}}</>;`,
++      `return <>{x?${K}:null}</>;`, `return <>{true?${K}:null}</>;`, `return <>{false&&<span/>}{${K}}</>;`,
++      `if(x){return ${K};} return null;`, `return ${K};`,
++    ]) expect(wachen(rumpf), rumpf).toEqual([]);
+   });
+ 
+   // Wortlaut 374 (07.10.2026) : la mosaïque est devenue la grille en lignes ;
+-- 
+2.43.0
+
