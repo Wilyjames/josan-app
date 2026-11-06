@@ -69,7 +69,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
   const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // 04.11.2026 · AUD-D17-004
 
-  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker), sd }).summe) : 0;
+  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
 
   // les absences payées — par homme et par mois, la porte de la paie
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
@@ -219,8 +219,8 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt });   // L-M7 : la porte de la paie   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
@@ -288,8 +288,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES)
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung, lohnZaehlt });   // L-M7   // QCM A1 (K1-ERLOES)
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 

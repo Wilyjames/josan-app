@@ -14,6 +14,7 @@ import { useMemo, useState, useEffect, useRef } from "react"; import { secIkone 
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
+import { useLohnZaehlt } from "../../lohn/lohnMonatQuelle.js";   // AUDIT L-M7
 import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -262,8 +263,9 @@ const SEAU_WORT = {
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null }) {
+  const lohnZaehlt = useLohnZaehlt(data);   // 06.11.2026 · AUDIT L-M7 : une Schicht que la paie ne compte pas (non bestätigt) ne coûte rien au chantier
   const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data) });
+    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data), lohnZaehlt });
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -333,7 +335,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy, lohnZaehlt]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
