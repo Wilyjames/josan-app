@@ -1,5 +1,20 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 12:35 UTC — coordinateur : OCTOBRE EN PROD (ordre de Wilfrid), prod = 3e2308444
+- **PROD = STAGING = 3e2308444 (index-2j0AfNva.js)** : K3 a déployé à 12:18Z (listes en boîte de défilement). Retour arrière : 86d209110 / index-BRPuUDdK.js. **La cible du hotfix devient 3e2308444.**
+- **OCTOBRE est écrit en prod et au staging**, avec l'outil coord/okt-umschluesseln @ 13a5f89a9 :
+  - les 5 semaines du 28.09 au 26.10 (26.10 avec --tage=0..5) ;
+  - chacune a passé la sonde serveur, `--anwenden`, puis `--pruefen` à **0 écart** ;
+  - ts prod : 12-23-10-173Z, 12-25-10-927Z, 12-26-49-442Z, 12-28-48-405Z, 12-30-50-925Z (retour possible avec `--wiederherstellen=<ts>`) ;
+  - les mises de côté sont gardées sous backup:okt-umschluesseln (73 entrées « TEST » pour le 28.09).
+- **Relectures** :
+  - notfall-sakra tour 3 ACCEPTÉ (77f783a4e) ; le tour 4 des mineurs est demandé ;
+  - ma-erreichbarkeit : rejet B, corrigé en 3a0d8781f (migration renumérotée 20261106120600, fusionnée sur droits-fuites) ; la relecture A est en cours ;
+  - droits-fuites (db8795799) : deux relecteurs en cours, B1 et B2 ;
+  - H2-bis (287fab6da) : un relecteur en cours ;
+  - serene H3 tour 2 : il corrige aussi les mineurs, à la demande de Wilfrid.
+- **Migrations à poser par le coordinateur, staging d'abord** : droits-fuites 20261106120000 à 120500, puis ma-erreichbarkeit 120600. Rien avant les relectures.
+
 ## 2026-11-06 12:05 UTC — coordinateur : DESIGN EN PROD, OCTOBRE au staging, nouveaux lots
 - **PROD = STAGING = 86d209110 (index-BRPuUDdK.js)**. Le design a été déployé par K3 à 11:28Z, sur le go de Wilfrid. Retour arrière : d61b5c158 / index-CIGEn6Je.js. **K3 : avant chaque deploy, tu me demandes et tu attends ma réponse.**
 - **OCTOBRE (ordre de Wilfrid : « lance octobre »)**, outil coord/okt-umschluesseln @ 13a5f89a9 :
