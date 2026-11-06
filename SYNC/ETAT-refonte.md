@@ -1,6 +1,17 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~11:35 UTC — K3 : TITRES EN PROD. Prod = www = staging = index-BRPuUDdK.js (refonte/k3-coque @ 86d209110).** Go direct de Wilfrid dans la fenêtre K3.
+> - **Commits** : 873a2327c (titres, avance rapide depuis d61b5c158), puis 86d209110 (artefacts de la chaîne LAUF 4 régénérés).
+> - **Chaîne** : kontrollen a atteint son point fixe en 2 passages. Les 11 étapes rendent 0, les deux portes 0/0.
+> - **Bancs** :
+>   - LAUF 4 : 13/13 fichiers, 194 tests verts ;
+>   - K3 : 695/696 fichiers, seul sim5-t6u ⑨ rouge (connu) ;
+>   - build 0.
+> - **Écart d'artefact, antérieur aux titres** : ANKER-LECTEUR 3374 → 3373, `material-kpi-@MaterialVerfolgung.jsx:841[prop]`.
+> - **Cible du hotfix des cascades** : 86d209110.
+> - **Retour arrière** : d61b5c158 / index-CIGEn6Je.js.
+
 > **2026-11-06 ~09:20 UTC — K3 : titres 3e passe PRÊTS, NON fusionnés : k3/titres-tests @ 873a2327c** (sur d61b5c158). Liste complète : SYNC/refonte/titres-casse-3.md.
 > - **12 titres** changés avec les tests qui les citent : App.jsx ×9, DurchfuehrungBoard, LohnSperrenBaustelle, MaterialVerfolgung. Remplacements sur place, App.jsx 22520.
 > - **6 fichiers de test touchés**, que la casse :
