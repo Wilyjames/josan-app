@@ -65,6 +65,13 @@ const einfuegenAls = (rolle, sub, key, wert) => als(rolle, sub, () =>
 const geschrieben = (zeilen) => Array.isArray(zeilen) && zeilen.length > 0;
 
 const vorher = {};
+/** La matrice derivee du code. 06.11.2026 (lot rouges-charge) : elle est
+ *  CALCULEE UNE FOIS, dans le beforeAll, et lue par les trois bancs qui
+ *  l'interrogent. Avant, chacun la recalculait (≈ 7 s seul : lecture et
+ *  balayage de src/), et sous la charge de la suite entiere chacun depassait
+ *  les 20 s du testTimeout par defaut. La fonction est pure sur un depot fige :
+ *  la calculer trois fois ne verifiait rien de plus. Aucune borne n'a bouge. */
+let AUS;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -105,6 +112,7 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
+  AUS = matrixAusDemCode(ROOT);
   // 04.11.2026 (train 5) : le décor rejoue TOUTES les migrations (≈ 40 s seul,
   // davantage sous la suite) — le délai de 20 s de vite.config ne suffit plus.
   // Même délai que les autres décors PGlite de la maison ; aucune clause changée.
@@ -214,7 +222,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
   });
 
   it("⑥ le semis du SQL ne peut pas deriver du code : il est recalcule et compare", async () => {
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
 
     const semeeM = await q("select grundschluessel, bereich from public.app_state_schreibmatrix");
     const istM = semeeM.map((r) => `${r.grundschluessel}|${r.bereich}`).sort();
@@ -238,7 +246,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     // L'invariant de construction : le serveur ne refuse JAMAIS plus que la
     // porte. S'il se casse, une cle gardee est ecrite par un chemin que la
     // matrice ne connait pas, et cet ecran se met a echouer en production.
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.offen.entries()].filter(([k]) => gardee.has(k));
     expect(verletzt.map(([k, f]) => `${k} <- ${[...f].join(" ")}`)).toEqual([]);
@@ -265,7 +273,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
   //  fermeture demande d'abord que `uebersicht` cesse d'ecrire.
   // ============================================================
   it("une cle dont une methode HORS PORTE ecrit reste hors matrice, et la base le montre", async () => {
-    const aus = matrixAusDemCode(ROOT);
+    const aus = AUS;
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.ausnahmen.keys()].filter((k) => gardee.has(k));
     expect(verletzt, `cles gardees malgre une methode hors porte : ${verletzt.join(", ")}`).toEqual([]);
