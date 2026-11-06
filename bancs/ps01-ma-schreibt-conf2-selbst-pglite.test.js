@@ -112,6 +112,24 @@ describe("PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA éc
   });
 });
 
+describe("PS-01 · relecture : attaques supplémentaires (doivent être refusées)", () => {
+  it("R1 clé inventée hors plan (b9), sans snap, semaine passée → refusée", async () => {
+    const neu = await conf2Lesen();
+    neu[K].schichten["b9:t1:p0"] = { st: "bestaetigt", ts: new Date().toISOString(), quelle: "app" };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+  it("R2 procuration posée sur une entrée existante sans changer st → refusée", async () => {
+    const neu = await conf2Lesen();
+    neu[`${WOCHE}_hans probe`].schichten["b0:t1:p0"] = { ...neu[K].schichten["b0:t1:p0"], stellvertretend: true, erfasst_von: "X" };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+  it("R3 effacement de l'entrée passée (offen → retirée) → refusée", async () => {
+    const neu = await conf2Lesen();
+    delete neu[K].schichten["b0:t1:p0"];
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+});
+
 describe("PS-01 · preuve que l'écriture a bien eu lieu (pas un UPDATE filtré à 0 ligne)", () => {
   it("les entrées forgées sont en base", async () => {
     const c = await conf2Lesen();
