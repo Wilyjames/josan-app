@@ -14,9 +14,24 @@ import { planFuerZuordnung } from "../../lib/dokument/aktionsplan.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
+/** Les mois (AAAA-MM) qu'une semaine du plan touche : celui du lundi et celui
+ *  du dimanche (une semaine à cheval en a deux). Sans lundi lisible : aucun. */
+export function kastenMonate(w) {
+  const mo = new Date(w && w.monday);
+  if (!w || !w.monday || Number.isNaN(mo.getTime())) return [];
+  const so = new Date(mo.getTime() + 6 * 864e5);
+  const mk = (d) => d.toISOString().slice(0, 7);
+  return [...new Set([mk(mo), mk(so)])];
+}
+
 /** Les cibles connues : `[{ art, id, label, key }]`. Une source absente n'en
- *  fabrique aucune. */
-export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null } = {}) {
+ *  fabrique aucune.
+ *  K3 t4 (relecture K3-t3) : `monatZu(AAAA-MM)` dit si un mois est clos. Une
+ *  Baustelle d'un mois clos reste proposée — le Zeiger va au registre, aucun
+ *  chiffre du mois n'est écrit — mais elle porte `monatZu: true` et la mention
+ *  « Monat abgeschlossen » : la couverture d'un mois clos change, l'humain le
+ *  voit avant de choisir. Sans `monatZu` : `monatZu: null`, aucune mention. */
+export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null, monatZu = null } = {}) {
   const out = [];
   for (const p of Array.isArray(personen) ? personen : []) {
     if (p && txt(p.id) && txt(p.name)) out.push({ art: "person", id: txt(p.id), label: txt(p.name) });
@@ -31,7 +46,9 @@ export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null
       const titel = b && Array.isArray(b.titles) ? txt(b.titles.find(Boolean)) : "";
       if (!titel) return;
       const anr = (b && Array.isArray(b.days) ? b.days : []).map((d) => txt(d && d.anr)).find(Boolean) || "";
-      out.push({ art: "kasten", id: `${txt(w.tag)}|${bi}`, label: `${titel}${anr ? " · " + anr : ""} (${txt(w.tag)})` });
+      const zu = typeof monatZu === "function" ? kastenMonate(w).some((m) => !!monatZu(m)) : null;
+      out.push({ art: "kasten", id: `${txt(w.tag)}|${bi}`, monatZu: zu,
+        label: `${titel}${anr ? " · " + anr : ""} (${txt(w.tag)})${zu ? " — Monat abgeschlossen" : ""}` });
     });
   }
   return out.map((k) => ({ ...k, key: `${k.art}:${k.id}` }));

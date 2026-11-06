@@ -43,6 +43,7 @@ import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
 import { veilleAusLesung } from "../veilleQuelle.js";
 import { zielKandidaten } from "../zielWahl.js";
+import { abschlussRepository } from "../../abschluss/repository.js";   // t4 : l état des mois (lecture seule)
 import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
 import { zeigerWiederOeffnenAusfuehren } from "../planSchritt.js";
 import DokumentFiche from "./DokumentFiche.jsx";
@@ -138,10 +139,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const veilleErgebnis = useMemo(() => veilleAusLesung({ eintraege, stand: lz.lesung ? lz.lesung.stand : null,
     quellen: dz.quellen }), [eintraege, lz.lesung, dz.quellen]);
   // K3/fn-datencenter : les cibles que le Datencenter sait nommer, pour « Ziel zuordnen ».
+  // t4 : l'état des mois, LU (jamais écrit), pour dire une Baustelle d'un mois clos.
+  const [abschluesse, setAbschluesse] = useState(null);
+  useEffect(() => { let lebt = true; abschlussRepository.list().then((a) => { if (lebt) setAbschluesse(a || {}); }, () => {}); return () => { lebt = false; }; }, []);
   const kandidaten = useMemo(() => zielKandidaten({
+    monatZu: abschluesse ? ((m) => !!(abschluesse[m] && abschluesse[m].status === "geschlossen")) : null,
     personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || null),
     fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : null,
-    weeks }), [stammdaten, dz.quellen, weeks]);
+    weeks }), [stammdaten, dz.quellen, weeks, abschluesse]);
   const dokNameVonWurzel = (w) => { const e = eintraege.find((x) => x.wurzel === w); return e ? e.name : null; };
   const [ficheZuordnen, setFicheZuordnen] = useState(null);
   // Rouvrir un Zeiger clos : un clic, une question avec motif, la porte du registre (droit « dateien »).
