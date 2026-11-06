@@ -97,3 +97,11 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 ## Reste à lire
 
 Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du domaine terminé sur a1f95e4a4 ; à rejouer sur le sha du train 23.
+
+## VERDICT — correctif B.stat coord/stat-kosten bdddd65d4 (ST-01..05) : VALIDÉ
+
+- Bancs d'audit d'origine (identiques sur la branche) : ST-01..05 ROUGE → VERT (7/7). ST-06, ST-07 restent ROUGES (hors lot, attendu).
+- Voisins directs (statistik/__tests__, kraftstoff/__tests__, lohn/__tests__/buero) : 217/219 fichiers, 2175/2178 tests verts ; les 3 rouges sont ST-06/ST-07.
+- Code relu : chaque correction vise la ligne du constat ; hypothèses acceptées (ST-01 parts égales, ST-04 Erlös de la période, ST-05 eintritt).
+- Réserves (non bloquantes) : (1) le commit embarque aussi un lot « R2 » (geld.js, lohnPforte.js, useFirmenErgebnisse.js, StatistikBereich.jsx) hors de ma demande — non audité ici ;
+  (2) ST-05 : le fixe compté depuis `eintritt` surestime les mois où le MA était à l'heure avant de passer au fixe (konfig non versionnée) — limite connue, même formule que la paie.
