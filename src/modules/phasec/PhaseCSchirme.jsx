@@ -37,7 +37,8 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 // nulle part — lire une clé inconnue rendait « aucun numéro » comme un fait
 // (gardes R25 et backup-portee).
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
+import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";   // DOKUMENTE-TETES : le geste « Checkliste mit Akte » lit les têtes
 import { useVolleVersionsKette } from "../../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { baustelleAusKey } from "../dateien/logic.js";
 import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt, gemerkteKettenAus } from "../../lib/dokument/zeitraumKette.js";

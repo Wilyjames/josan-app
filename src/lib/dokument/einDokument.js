@@ -24,6 +24,8 @@
 //  Banc : src/__tests__/ext28/d2-ein-dokument-modul.test.js.
 // ============================================================
 import { normDokument, versionsKette } from "./objekt.js";
+import { ausstehendeSchreibungen } from "../storage.js";
+const DOKUMENTE_KEY = "state:dokumente";   // = ablage.js#DOKUMENTE_KEY (pas d'import : ablage.js se charge paresseusement ici)
 
 /** Le domaine de lecture dans app_config.read_from (kvLeseQuellen.js, LESE_PRAEFIX). */
 export const D2_DOMAENE = "kvs:dokumente";
@@ -41,7 +43,7 @@ export const gleich = (a, b) => JSON.stringify(stabil(a)) === JSON.stringify(sta
  * @param {() => Promise<any[]>} o.katalog  la liste du magasin (dokumentAblage.liste)
  * @param {() => (string|Promise<string>)} o.modus
  */
-export function einDokumentAnbinden({ lesenRpc, ketteRpc, katalog, modus, warn = () => {} }) {
+export function einDokumentAnbinden({ lesenRpc, ketteRpc, katalog, modus, warn = () => {}, dokumenteInFile = () => false }) {
   const zaehler = { katalog: 0, server: 0, abweichend: 0, rueckfall: 0 };
   const modusLesen = async () => { let m; try { m = await modus(); } catch { m = "kv"; } return MODI.includes(m) ? m : "kv"; };
   const liste = async () => { zaehler.katalog += 1; const l = await katalog(); return Array.isArray(l) ? l : []; };
@@ -85,7 +87,12 @@ export function einDokumentAnbinden({ lesenRpc, ketteRpc, katalog, modus, warn =
   // (le serveur y lit le KV, sous le même droit), avec le repli de `tables` sur
   // le catalogue si elle tombe. Pour les vues de liste qui lisent les TÊTES
   // (listenLeser.js) : la fiche complète sans tirer le catalogue. dual inchangé.
-  const mitServer = (m, server) => (server && m === "kv" ? "tables" : m);
+  // SAUF si une écriture de state:dokumente de CE poste attend encore en file
+  // (VERDICT C.rel-doktet, Majeur) : la porte rendrait la fiche d'AVANT la saisie,
+  // et un geste qui range la fiche entière (quittance) l'écraserait sans bruit.
+  // Le catalogue rend alors la valeur en file (sGet), comme koepfe.js le fait.
+  const inFile = () => { try { return !!dokumenteInFile(); } catch { return true; } };   // au moindre doute : le catalogue
+  const mitServer = (m, server) => (server && m === "kv" && !inFile() ? "tables" : m);
 
   return {
     /** Une fiche par id (normalisée), ou `{ da: false }`. */
@@ -133,4 +140,5 @@ export const einDokument = einDokumentAnbinden({
   katalog: async () => (await import("./ablage.js")).dokumentAblage.liste(),
   modus: async () => (await import("../../data/backendFlag.js")).modusFuer(D2_DOMAENE),
   warn: (t, e) => console.warn(t, e),
+  dokumenteInFile: () => ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY),
 });

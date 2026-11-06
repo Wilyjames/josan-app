@@ -26,8 +26,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import { Buffer } from "node:buffer";
 
-const h = vi.hoisted(() => ({ modus: "kv", karte: {}, team: true, erfasst: [], katalog: [], koepfe: [],
-  zaehler: { katalog: 0, koepfe: 0, sGetZeile: 0, schreiben: 0 } }));
+const h = vi.hoisted(() => ({ modus: "kv", karte: {}, team: true, inFile: [], erfasst: [], katalog: [], koepfe: [],
+  zaehler: { katalog: 0, koepfe: 0, sGetZeile: 0, schreiben: 0, tuer: 0 } }));
+
+// La porte serveur (dokument_lesen / dokument_kette_lesen) : comptée ; elle rend la fiche d'AVANT (ALT).
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, a) => {
+  h.zaehler.tuer += 1;
+  if (name === "dokument_lesen") return { data: { da: true, dokument: { id: a.p_id, zustand: "ALT" }, version: 1, quelle: "kv" }, error: null };
+  if (name === "dokument_kette_lesen") return { data: { kette: [{ id: a.p_wurzel, wurzel: a.p_wurzel, zustand: "ALT" }], version: 1, quelle: "kv" }, error: null };
+  return { data: null, error: { message: "nein" } };
+} } }));
 
 vi.mock("@tanstack/react-query", async (orig) => {
   const m = await orig();
@@ -53,6 +61,7 @@ vi.mock("../../lib/storage.js", async (orig) => {
     ...m,
     DEMO: false,
     istTeamModus: () => h.team,
+    ausstehendeSchreibungen: () => h.inFile,
     sGet: async (k, d) => { if (k === "state:dokumente") { h.zaehler.sGetZeile += 1; return h.katalog; } return d === undefined ? null : d; },
     sSet: async () => { h.zaehler.schreiben += 1; return true; },
   };
@@ -82,7 +91,7 @@ h.katalog = Array.from({ length: 40 }, (_, i) => fiche(i));
 h.koepfe = h.katalog.map((d) => normDokument(dokumentKopf(d)));
 const ZEILE_OCTETS = Buffer.byteLength(JSON.stringify(h.katalog));
 
-beforeEach(() => { for (const k of Object.keys(h.zaehler)) h.zaehler[k] = 0; h.modus = "kv"; h.karte = {}; h.team = true; });
+beforeEach(() => { for (const k of Object.keys(h.zaehler)) h.zaehler[k] = 0; h.modus = "kv"; h.karte = {}; h.team = true; h.inFile = []; });
 const zeileGelesen = () => h.zaehler.katalog + h.zaehler.sGetZeile;
 const istDok = (o) => o && Array.isArray(o.queryKey) && o.queryKey[0] === "dokumente";
 function LnM() { useLnManagement({ weeks: [], stammdaten: { mitarbeiter: [] } }, null, 0, {}); return null; }
@@ -176,6 +185,48 @@ describe("③ le contenu d'une fiche : la porte serveur, repli catalogue, aucune
     expect(appels).toEqual([["dok-2", { server: true }], ["dok-5", { server: true }]]);
     expect(zeileGelesen()).toBe(0);
     expect(h.zaehler.schreiben).toBe(0);
+  });
+});
+
+describe("③bis une écriture de documents de CE poste encore en file : le catalogue, jamais la porte (VERDICT C.rel-doktet, Majeur)", () => {
+  // Sans cela : la porte rend la fiche d'AVANT la saisie en file, LnwTab la prend pour
+  // complète, quittierenGeste la range par ablage.speichern → la saisie est perdue sans bruit.
+  it("kv, server:true, state:dokumente en file : einDokument lit le catalogue (la valeur en file), pas la porte", async () => {
+    h.inFile = [{ key: "state:dokumente" }];
+    const r = await einDokument.lesen("dok-6", { server: true });
+    expect(r).toMatchObject({ da: true, quelle: "katalog" });
+    expect(r.dokument).toEqual(h.katalog[6]);
+    expect(h.zaehler.katalog).toBe(1);
+    const k = await einDokument.kette("dok-6", { server: true });
+    expect(k).toMatchObject({ da: true, quelle: "katalog" });
+    expect(h.zaehler.katalog).toBe(2);
+    expect(h.zaehler.tuer, "la porte ne doit pas être lue").toBe(0);
+    expect(h.zaehler.schreiben).toBe(0);
+  });
+  it("rien en file : la porte (témoin du compteur)", async () => {
+    const r = await einDokument.lesen("dok-6", { server: true });
+    expect(h.zaehler.tuer).toBe(1);
+    expect(r.quelle).toBe("kv");   // la réponse de la porte, pas le catalogue
+    expect(h.zaehler.katalog).toBe(0);
+  });
+  it("une autre clé en file ne change rien : la porte (anbinden, compté)", async () => {
+    let rpc = 0, kat = 0;
+    const e = einDokumentAnbinden({
+      lesenRpc: async (id) => { rpc += 1; return { da: true, dokument: h.katalog.find((d) => d.id === id), version: 1 }; },
+      ketteRpc: async () => { rpc += 1; return { kette: [] }; },
+      katalog: async () => { kat += 1; return h.katalog; },
+      modus: () => "kv",
+      dokumenteInFile: () => false,
+    });
+    await e.lesen("dok-6", { server: true });
+    expect({ rpc, kat }).toEqual({ rpc: 1, kat: 0 });
+    const f = einDokumentAnbinden({
+      lesenRpc: async () => { rpc += 1; return { da: false }; }, ketteRpc: async () => { rpc += 1; return { kette: [] }; },
+      katalog: async () => { kat += 1; return h.katalog; }, modus: () => "kv", dokumenteInFile: () => true,
+    });
+    await f.lesen("dok-6", { server: true });
+    await f.kette("dok-6", { server: true });
+    expect({ rpc, kat }).toEqual({ rpc: 1, kat: 2 });
   });
 });
 
