@@ -355,7 +355,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
       gemischt: effektiv.length > 1,
       istStandard: modellWirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
       anzahl: pos.length,
-      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, satzBasis), 0)),
+      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, (kp && kp.satzAb && satzBasis.jeSatz && satzBasis.jeSatz[kp.id]) || satzBasis), 0)),   // ST-06 : la base bornée du moteur
       // Celles qui échappent au modèle : il faut le dire, sinon on croit régler
       // quelque chose qui ne bougera pas.
       eigeneRegel: pos.filter((kp) => wirkungFuer(kp, modell) !== modellWirkung).length,
@@ -640,9 +640,27 @@ function positionTageBuchen(row, kp, betragCt) {
   tagBuchen(row, tagIsoVon(clean(kp && kp.datum)) || (ISO_RE.test(von) ? von : ""), betragCt);
 }
 
+/** LAUF 4 · R3 (audit remontée) — les MOIS où le carburant RÉEL de chaque Baustelle existe :
+ *  Map Baustelle → Set(« AAAA-MM »), lue sur les positions Kraftstoff réelles (Anfrage,
+ *  Postfach, ou catégorie « kraftstoff » rattachée) des chantiers de `echterKraftstoff`.
+ *  Un chantier de l'ensemble SANS position datée ici garde l'ancienne règle (silence
+ *  partout). `null` sans ensemble. */
+export function echteKraftstoffMonate(positionen = [], echterKraftstoff = null) {
+  if (!(echterKraftstoff instanceof Set)) return null;
+  const out = new Map();
+  for (const p of positionen || []) {
+    if (!p || !(p.quelle === "kraftstoff_anfrage" || p.quelle === "kraftstoff_postfach" || (!p.quelle && p.kategorie === "kraftstoff"))) continue;
+    const b = clean(p.baustelle), m = String(p.datum || "").slice(0, 7);
+    if (!b || !/^\d{4}-\d{2}$/.test(m) || !echterKraftstoff.has(b)) continue;
+    if (!out.has(b)) out.set(b, new Set());
+    out.get(b).add(m);
+  }
+  return out;
+}
+
 export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erloes = {},
   lohnTeile = {},
-  periode = "jahr", ankerIso = new Date(), echterKraftstoff = null } = {}) {
+  periode = "jahr", ankerIso = new Date(), echterKraftstoff = null, echtMonate = null } = {}) {
   // ANTI-DOUBLE-COMPTE (25.07). `fuelBy` est une ESTIMATION : km × consommation
   // × prix, calculée depuis les adresses, et seulement si quelqu'un a lancé le
   // calcul de la semaine. Depuis que le carburant RÉEL (demandes acceptées,
@@ -768,7 +786,9 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     } else {
       lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id], eTag);
     }
-    if (!(echt && echt.has(row.baustelle))) {
+    // LAUF 4 · R3 : le réel ne remplace l'estimation que dans le MOIS où il existe (`echtMonate`,
+    // Baustelle → mois) — un ticket d'octobre n'efface plus septembre. Sans carte : comme avant.
+    if (!(echt && echt.has(row.baustelle) && (!(echtMonate instanceof Map) || !echtMonate.has(row.baustelle) || echtMonate.get(row.baustelle).has(lohnMonat)))) {
       row.kraftstoffCt += ct(fuelBy[e.id]);
       tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
@@ -875,6 +895,21 @@ export function positionenDerPeriode(positionen = [], periode, ankerIso) {
   const pf = periodenFenster(periode, ankerIso);
   const out = [];
   for (const kp of positionen || []) {
+    // LAUF 4 · ST-06 : un TAUX (€/Einsatztag, €/Einsatz) sans rythme vaut à partir du mois de sa date
+    // (∩ von/bis, guelltigBis) dans CHAQUE période qui le croise — plus seulement celle de sa date.
+    // Période entamée : `satzAb`/`satzBis` bornent la base (satzBasisImFenster). Σ mois = Jahr.
+    if (pf && kp && kp.satzModus === "satz" && (!kp.rhythmus || kp.rhythmus === "einmalig") && ISO_RE.test(clean(kp.datum))) {
+      // Au MOIS près (décision B.stat, Wortlaut muet) : la date d'un taux ancre son mois entier,
+      // comme l'ont toujours lu Monat/Jahr (n°85, kosten-chemins ③) ; le début et la fin se
+      // posent au 1er du mois de la date et au dernier jour du mois de guelltigBis/bis.
+      const abTag = [clean(kp.datum), clean(kp.von)].filter((x) => ISO_RE.test(x)).sort().pop();
+      const endeTag = [clean(kp.guelltigBis), clean(kp.bis)].filter((x) => ISO_RE.test(x)).sort()[0] || null;
+      const ab = monatsFenster(abTag).von, ende = endeTag ? monatsFenster(endeTag).bis : null;
+      if (ab > pf.bis || (ende && ende < pf.von)) continue;
+      const teilAb = ab > pf.von ? ab : null, teilBis = ende && ende < pf.bis ? ende : null;
+      out.push(teilAb || teilBis ? { ...kp, satzAb: teilAb || pf.von, satzBis: teilBis || pf.bis } : kp);
+      continue;
+    }
     const f = pf && anteilsFenster(kp);
     if (!f) {
       if (!kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)) out.push(kp);
@@ -891,6 +926,21 @@ export function positionenDerPeriode(positionen = [], periode, ankerIso) {
     out.push(teil);
   }
   return satzEinmalJePeriode(out);
+}
+
+/** ST-06 : la base d'un taux sur une fenêtre [von, bis] (AAAA-MM-JJ) — mêmes règles que
+ *  `baustellenBasis` : Einsatztage = (Baustelle, semaine, jour) distincts qui comptent, avec heures. */
+export function satzBasisImFenster(einsaetze = [], von, bis) {
+  const tage = new Set(); let einsatz = 0;
+  for (const e of einsaetze || []) {
+    if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0))) continue;
+    const d = e.date instanceof Date ? e.date : (e.date ? new Date(e.date) : null);
+    if (!d || isNaN(d)) continue;
+    const t = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    if (t < von || t > bis) continue;
+    einsatz += 1; tage.add(`${clean(e.baustelle) || "—"}|${e.wi}|${e.tag}`);
+  }
+  return { einsatztag: tage.size, einsatz };
 }
 
 export function positionBetragCt(kp, satzBasis = {}) {
@@ -1062,13 +1112,15 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   const modell = kostenmodell(einstellungen);
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
-  let nichtUmgelegtCt = 0;
+  let nichtUmgelegtCt = 0; const satzJe = {};
   for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
-    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, satzBasis); continue; }
-    const betragCt = positionBetragCt(kp, satzBasis);
+    const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis) : satzBasis;   // ST-06
+    if (kp && kp.satzAb && kp.id != null) satzJe[kp.id] = basisKp;   // ST-06 : l'Inventar relit la même base (res.basis.jeSatz)
+    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, basisKp); continue; }
+    const betragCt = positionBetragCt(kp, basisKp);
     // §C.4 / Regel 8 : une affectation directe SANS cible fiable ne se
     // répartit pas en douce — elle attend, visible, dans la file de contrôle.
     if (eff.offen && !eff.baustelle) {
@@ -1190,7 +1242,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   // pauschalCt : total (compat) ; détail par clé pour la répartition.
   return { pauschalCt: pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt,
     pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt };
+    pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
 }
 
 export function kostenPositionLabel(kp) {
@@ -1314,7 +1366,8 @@ export function rentabilitaetJeBaustelle({
   periode = "jahr", ankerIso = new Date(), sortBy = "gewinn",
   einstellungen = null, echterKraftstoff = null,
 } = {}) {
-  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, lohnTeile, periode, ankerIso, echterKraftstoff });
+  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, lohnTeile, periode, ankerIso, echterKraftstoff,
+    echtMonate: echteKraftstoffMonate(kostenPositionen, echterKraftstoff) });   // LAUF 4 · R3
 
   // Material (optionnel — priced par le module Material s'il existe).
   // 02.09.2026, agents — « Le matériel d'un chantier sans Einsatz de la période
@@ -1339,7 +1392,7 @@ export function rentabilitaetJeBaustelle({
 
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
   const { pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt } =
+    pauschalItems, nichtUmgelegtCt, offenCt, satzJe } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
       satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen });
 
@@ -1564,7 +1617,7 @@ export function rentabilitaetJeBaustelle({
     sortBy,
     // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour
     // que l'inventaire vaille ses positions comme lui — et pas à zéro.
-    basis: { einsatztag: basisTage, einsatz: basisEinsatz },
+    basis: { einsatztag: basisTage, einsatz: basisEinsatz, jeSatz: satzJe || {} },   // ST-06 : jeSatz = base bornée d'un taux entamé
   };
 }
 

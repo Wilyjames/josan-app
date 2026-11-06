@@ -121,7 +121,7 @@ function verteileCt(total,gewichte){
 export function gutschriftenMindern(reg){
   const rows=(reg||[]).filter(Boolean);
   const rechnungen=rows.filter(r=>clean(r.nr)&&!isRegStorno(r.status)&&!istGutschrift(r));
-  const restFehl=new Map(),restEing=new Map(),jeZeile=new Map();
+  const restFehl=new Map(),restEing=new Map(),jeZeile=new Map(),abJeZeile=new Map();   // ST-07 : abJeZeile = ce qui est « schon abgezogen » sur chaque facture (cents)
   rechnungen.forEach(r=>{const eing=Math.max(0,inCt(r.eingNetto));const n=zahlOderNull(r.netto);
     restEing.set(r,eing);restFehl.set(r,n==null?0:Math.max(0,inCt(n)-eing));});
   const liste=[],ohneBezug=[];
@@ -135,13 +135,13 @@ export function gutschriftenMindern(reg){
     if(!B.length){eintrag.minderung=betrag/100;ohneBezug.push({row:g,ct:betrag,eintrag});return;}
     // (1) le manque de la facture d'origine explique l'avoir d'abord : « schon abgezogen »
     let ab=0;
-    for(const r of B){const t=Math.min(restFehl.get(r),betrag-ab);if(t>0){restFehl.set(r,restFehl.get(r)-t);ab+=t;}}
+    for(const r of B){const t=Math.min(restFehl.get(r),betrag-ab);if(t>0){restFehl.set(r,restFehl.get(r)-t);ab+=t;abJeZeile.set(r,(abJeZeile.get(r)||0)+t);}}
     // (2) le reste mindert l'argent encaisse, au prorata, jamais sous zero
     const offen=betrag-ab;const m=Math.min(offen,B.reduce((s,r)=>s+restEing.get(r),0));
     const teile=verteileCt(m,B.map(r=>restEing.get(r)));
     B.forEach((r,i)=>{if(!teile[i])return;restEing.set(r,restEing.get(r)-teile[i]);jeZeile.set(r,(jeZeile.get(r)||0)+teile[i]);});
     Object.assign(eintrag,{schonAbgezogen:ab/100,minderung:m/100,ohneWirkung:(offen-m)/100});});
-  return {jeZeile,ohneBezug,liste};}
+  return {jeZeile,abJeZeile,ohneBezug,liste};}
 /** Kaesten portant EXPLICITEMENT une Rechnungs-Nr. : nr → [{wi,bi,key,titel,tag}]. */
 export function kaestenJeRechnungsNr(data){
   const m={};
@@ -351,9 +351,13 @@ export function buildGeld(data,fin,opts){
     if(istGutschrift(r))return;
     const base=basisVon(r);
     const anteile=anteileVon(base);
-    if(r.offen>0.005)forderungen.push({...r,quelle:"register",anteile});
+    // LAUF 4 · ST-07 : l'avoir « schon abgezogen » baisse la créance ouverte de sa facture,
+    // et l'avoir entier (abgezogen + mindernd) baisse le facturé — le client ne doit que le net.
+    const abCt=gut.abJeZeile.get(r)||0,gutCt=abCt+(gut.jeZeile.get(r)||0);
+    const offenNetto=Math.round(((+r.offen||0)-abCt/100)*100)/100;
+    if(offenNetto>0.005)forderungen.push({...r,offen:offenNetto,quelle:"register",anteile});
     {const n=zahlOderNull(r.netto);rechnungen.push({nr:r.nr,datum:r.datum||null,von:r.von||null,bis:r.bis||null,
-      netto:n!=null?n:Math.round(((+r.eingNetto||0)+(+r.offen||0))*100)/100,eingNetto:+r.eingNetto||0,offen:+r.offen||0,
+      netto:Math.round(((n!=null?n:((+r.eingNetto||0)+(+r.offen||0)))-gutCt/100)*100)/100,eingNetto:+r.eingNetto||0,offen:Math.max(0,offenNetto),
       baustelle:r.baustelle||"",anteile,quelle:"register"});}
     const eff=r.eingNetto-(gut.jeZeile.get(r)||0)/100;
     if(r.eingNetto>0&&!alloc(eff,base,r.nr))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
