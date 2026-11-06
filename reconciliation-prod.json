@@ -70,5 +70,11 @@
     "but": "R4 · un tag de semaine présent deux fois dans plan:index fait charger la semaine deux fois (ladeplan.js wochenFenster/ordneNachIndex, planung.js wochenLesen rend tags.map) → heures et paie doublées. Comptages seulement.",
     "sql": "select count(*) as tags, count(distinct t) as tags_distinct, count(*) - count(distinct t) as doublons from public.app_state a cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.value::jsonb) = 'array' then a.value::jsonb else '[]'::jsonb end) as t where a.key = 'plan:index'",
     "attendu": "doublons = 0 (sinon R4 devient Bloquant paie)"
+  },
+  {
+    "id": "R5-12-kasten-dupliziert-mitte-je-monat",
+    "but": "R5 · exposition : combien de « Kasten duplizieren » AU MILIEU de la semaine (ansEnde = false) par mois, dans les deux journaux du Verlauf. Chaque cas décale les Ist-Zeiten des Kästen suivants (paie sur le plan ou sur l'Ist d'un autre).",
+    "sql": "with t as (select to_char(e.am at time zone 'Europe/Berlin', 'YYYY-MM') as monat, coalesce(to_jsonb(e) #>> '{payload,details,ansEnde}', to_jsonb(e) #>> '{details,ansEnde}', to_jsonb(e) #>> '{payload,ansEnde}') as ende from public.event_log e where coalesce(to_jsonb(e) ->> 'aktion', to_jsonb(e) #>> '{payload,aktion}') = 'kasten_dupliziert'), k as (select distinct coalesce(x ->> 'id', md5(x::text)) as eid, x ->> 'ts' as ts, x #>> '{details,ansEnde}' as ende from public.app_state a cross join lateral jsonb_path_query(a.value::jsonb, 'strict $.**') as x where a.key like 'state:eventlog%' and left(ltrim(a.value), 1) in ('[', '{') and jsonb_typeof(x) = 'object' and x ->> 'aktion' = 'kasten_dupliziert') select monat, quelle, count(*) filter (where ende is distinct from 'true') as mitte, count(*) as gesamt from (select monat, 'event_log' as quelle, ende from t union all select case when (k.ts) ~ '^\\d{4}-\\d{2}-\\d{2}' then to_char(((k.ts)::timestamptz) at time zone 'Europe/Berlin', 'YYYY-MM') else 'ohne_datum' end, 'kv_eventlog', ende from k) u group by 1, 2 order by 1, 2",
+    "attendu": "mitte = 0 pour chaque mois (sinon semaines à revoir pour R5) ; ne pas additionner les deux sources"
   }
 ]
