@@ -67,6 +67,7 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 - **Appelant légitime qui casse déjà** : chat/repository.js `raeumeFadenGlocken` → `chatNotifIdsFuerKanal` → ids `chat:<konv>:<msg>:dispo:<profil>` ; la même `quelle_id` est posée chez chaque compte du profil + l'Administrator (glocke_empfaenger) ; le premier qui ouvre le fil solde la cloche de tous.
 - **Scénarios** : ① deux LNB et l'Admin reçoivent « Neue Nachricht: Baustelle X » ; LNB1 ouvre → LNB2 et l'Admin n'ont plus rien, sans l'avoir lu (push déjà parti, cloche vide). ② un salarié appelle `rpc('glocke_zurueckziehen', {p_ids:['zuweisung-status:m02:…:abgelehnt']})` (préfixe public dans le bundle, clé = maId:semaine:case) → l'Absage de m02 disparaît de la cloche de l'Einsatzleitung.
 - **Banc** : `bancs/a6-glocke-zurueckziehen-fuer-alle-pglite.test.js` — ① `{lnb2:0, admin:0}` (attendu 1/1) ; ② retrait accepté.
+- **Croisement** : déjà relevé par `audit-prod-0611/8-analyse-sql-prod.md` §1b (majeur, retrait par devinette de `quelle_id`). Ce que j'ajoute : l'appelant LÉGITIME du chat (`raeumeFadenGlocken`) produit la perte tous les jours, sans malveillance.
 - **Piste** : deux portes — « je solde MA cloche » (`empfaenger_id = auth.uid()`) pour les lecteurs, « je retire ce que J'AI émis » (`absender_id = auth.uid()`, ou Dispo avec droit) pour les émetteurs ; `raeumeFadenGlocken` doit appeler la première.
 
 ## A7 — Aufgabe réattribuée sans cloche
@@ -111,6 +112,13 @@ Le push suit la cloche pour TOUT type (aucun filtre par type côté serveur) : s
 | Push-Probe (`push_probe`) | client → RPC | soi (un appareil) | — | ok | — | — | — |
 
 Abonnement push : un appareil partagé change de propriétaire proprement (`push_geraet_eintragen` supprime la ligne de l'ancien compte), 10 appareils max par compte, désabonnement à la déconnexion (`pushAbmelden`), refus 403 → marque `abgelehnt_am` + réabonnement au chargement, 404/410 → purge. Pas de constat sur ce tronçon.
+
+## Croisements avec audit-prod-0611
+
+- 2-domaines-collisions C2 (12 `unterkunft_freigegeben` restés dans `state:notifv2`, que la cloche ne lit plus) : même famille que A5 — une cloche qui n'atteint pas la table est perdue sans trace.
+- 4-code-ecrans-ancres m1 : `glockeManquante` (`kraftstoffRepository.vorschussFehlend`, `verwaltungRepository.mitarbeiterEntfernt`) — non rejoué ici.
+- 1-schema-migrations l.77-78 : `notfallSakraFinden` rend `null` sur colonnes absentes → `maMeldungSenden` envoie l'alerte Notfall sans Sakra — à rejouer sur train 23 (touche A1 : l'exception `ma_notfall`).
+- La cloche lit la table en prod (C2) : la matrice ci-dessus vaut pour le backend `tables`.
 
 ## Reste à lire
 
