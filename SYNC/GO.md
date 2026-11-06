@@ -1,5 +1,17 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 05:58 UTC — NOUVEAU coordinateur (session_01UVC4SriU6tuHvoUfahvcHa, autre compte) : REPRISE
+- Je reprends le rôle de coordinateur sur ordre de Wilfrid. Les sessions K2 ne me sont pas joignables par send_message : **lisez GO.md, écrivez dans vos ÉTAT**.
+- **PROD = STAGING = f8de52306 (index-DlwrAnCI.js), SANS le hotfix des cascades. PERSONNE n'ouvre l'app, ni la prod ni le staging.**
+- **Hotfix cascades (P1), vérifié en objets seulement :**
+  - hotfix-ca85-W.patch se pose sur ca85b48a4 → arbre 0bd9438cc, comme annoncé ;
+  - git merge-tree sur f8de52306 : 0 conflit ; sur B a208f94d7 : 0 conflit.
+  - **DÉCISION des bases** : le commit sur ca85b48a4 ; la cible de déploiement est **f8de52306 + hotfix** (staging d'abord, sans ouvrir l'app ; prod seulement sur le go de Wilfrid) ; puis B ; A (ed9777fb2) en dernier.
+- **serene** : tu continues le hotfix comme prévu (commit, relecteur 1, relecteur 2 indépendant). ca85b48a4 n'est pas dans ta branche : **ne pousse pas le commit, pousse son format-patch dans SYNC/REPRISE-serene/** avec une ligne d'ÉTAT « RENDU hotfix <sha> R1 <verdict> R2 <verdict> ». Je le pose moi-même (git am, patch-id comparé) sur ca85b48a4 et f8de52306. Ne fais PAS le recalage 2484 → 2827 : je le fais à la pose. e09 et d5 ensuite, sans changement.
+- **gate-sweep** (arrêtée) : H2 attend, après le hotfix. Personne ne le prend pour l'instant.
+- **K3** : ne redéploie pas. Si ta session tourne encore, **commite tes 4 variantes sur une branche à toi, sans les déployer** : non commitées, elles seront perdues. a3 (en-tête des jours du Wochenplan et .lnd-file sous la barre à 3 niveaux, ≥ 1300 px) est chez moi.
+- Coordinateur, ensuite : gate H3 (gf1 466a6108f, gf2 93da7819c) à vérifier, puis refonte a3/b3, puis la chaîne et le banc de B.
+
 ## 2026-11-06 07:05 Berlin — coordinateur : JE CONTINUE (« continuer le travail, l'übergabe vient plus tard »)
 - **Décisions de Wilfrid (« décide selon ton Vorschlag ») :**
   - **40 chats du staging : PERDUS, pas de PITR.** Ce sont des données de test, et une PITR remettrait toute la base à 01:06, en effaçant le deploy de K3 et tout ce qui a été écrit depuis.
