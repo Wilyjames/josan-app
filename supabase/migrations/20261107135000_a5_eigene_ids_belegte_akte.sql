@@ -23,8 +23,18 @@
 --  qui exige déjà une fiche libre).
 --  Indépendant de C12 : quand A la met scharf, rien ne change ici.
 --
+-- BASE DES DÉFINITIONS (verdict C.aud-droits 20261106T213435Z, règle de B) :
+--  droits-fuites B1 (20261106120000), qui fait foi. Ses deux gardes
+--  « case when not public.app_state_ma_sitzung() then … end » sont GARDÉES :
+--  une session Mitarbeiter ne se résout jamais par le nom (fail-closed T2 « a »).
+--  La seule différence avec 120000 est « and not app_state_profil_akte_belegt ».
+--  La même garde s'applique à ma_von_name dans app_state_profil_akte_belegt.
+--  Tient sans le lot droits-fuites (app_state_ma_sitzung existe depuis
+--  20261027035900) et avec lui. Pose : dans l'ordre des numéros (120000
+--  AVANT 135000) — reposer 120000 après effacerait la garde « belegt ».
 -- NICHT GEÄNDERT : signature, droits d'exécution, policies.
--- ROLLBACK : réappliquer §1 de 20261027040100_app_state_eigen.sql (les deux
+-- ROLLBACK : réappliquer les deux fonctions de 20261106120000 (droits-fuites B1),
+--  ou, sans ce lot, §1 de 20261027040100_app_state_eigen.sql (les deux
 --  create or replace function app_state_eigene_ids / app_state_eigener_name).
 -- Bank : src/__tests__/audit-droits/a5-zweitkonto-auf-fremder-akte-pglite.test.js
 -- =============================================================================
@@ -42,7 +52,8 @@ as $$
       join public.profiles o
         on o.id <> p.id and coalesce(o.aktiv, true)
       left join public.mitarbeiter m
-        on m.id = coalesce(public.ma_von_source(p.mitarbeiter_id), public.ma_von_name(p.name))
+        on m.id = coalesce(public.ma_von_source(p.mitarbeiter_id),
+                           case when not public.app_state_ma_sitzung() then public.ma_von_name(p.name) end)
      where p.id = p_profil
        and p.mitarbeiter_uuid is null
        and ((m.id is not null and o.mitarbeiter_uuid = m.id)
@@ -64,7 +75,8 @@ as $$
   select coalesce(array_agg(distinct i) filter (where i is not null and i <> ''), '{}')
     from public.profiles p
     left join public.mitarbeiter m
-      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id), public.ma_von_name(p.name))
+      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id),
+                         case when not public.app_state_ma_sitzung() then public.ma_von_name(p.name) end)
     cross join lateral unnest(array[p.mitarbeiter_id, m.source_key,
                                     regexp_replace(coalesce(m.source_key, ''), '^ma:', ''), m.id::text]) as t(i)
    where p.id = auth.uid() and coalesce(p.aktiv, true)
@@ -78,10 +90,11 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-  select nullif(lower(btrim(coalesce(m.name, p.name, ''))), '')
+  select nullif(lower(btrim(coalesce(m.name, case when not public.app_state_ma_sitzung() then p.name end, ''))), '')
     from public.profiles p
     left join public.mitarbeiter m
-      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id), public.ma_von_name(p.name))
+      on m.id = coalesce(p.mitarbeiter_uuid, public.ma_von_source(p.mitarbeiter_id),
+                         case when not public.app_state_ma_sitzung() then public.ma_von_name(p.name) end)
    where p.id = auth.uid() and coalesce(p.aktiv, true)
      and not public.app_state_profil_akte_belegt(p.id)
    limit 1;
