@@ -107,6 +107,6 @@ describe("n°471 · le contrôle d'un document porte un nom entier, ou aucun", (
     const montage = app.slice(i, app.indexOf("/>", i));
     expect(montage).toContain("unterzeichner={unterzeichnerName(props.account?.email,props.dispoProfiles)}");
     // Wortlaut 260 : la ligne de l'acteur de session garde le prénom.
-    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||\"\"");
+    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null)");
   });
 });

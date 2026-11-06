@@ -8,6 +8,8 @@
 //   ③ abgesagt (zurueckgezogen_am, der bestehende Rückzug) : nie genommen ;
 //   ④ notification_upsert_geplant (Weg notify) : geplant ; notification_upsert unverändert ;
 //   ⑤ die Migration zweimal : derselbe Zustand.
+//  Und 20261106140100 (Relecture M3) : dispo_team_konten liest (id, email,
+//  drole, aktiv) der Dispo-Konten — nur für ein AKTIVES Dispo-Konto.
 //  Rot ohne die Migration (keine Spalte sichtbar_ab).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -152,5 +154,32 @@ describe("Dispo-Team · Erinnerung : sichtbar_ab", () => {
     await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
     expect(Number((await un("select count(*) as c from pg_proc where proname in ('notification_upsert', 'notification_upsert_geplant')")).c)).toBe(2);
     expect(Number((await un("select count(*) as c from pg_trigger where tgname = 'trg_10_sichtbar_ab'")).c)).toBe(1);
+  });
+});
+
+describe("Dispo-Team · dispo_team_konten (20261106140100)", () => {
+  const MA = "00000000-0000-4000-8000-0000000000e3";
+  it("ein aktives Dispo-Konto liest die Dispo-Konten mit aktiv ; ein Mitarbeiter und ein deaktiviertes Konto lesen nichts", async () => {
+    await alsServer();
+    await db.exec(`insert into auth.users (id, email) values ('${MA}', 'max.ma@example.test');
+      insert into public.profiles (id, email, role, aktiv) values ('${MA}', 'max.ma@example.test', 'mitarbeiter', true);`);
+    await db.exec("set role authenticated");
+    try {
+      await als(TOM);
+      const r = await q("select email, aktiv from public.dispo_team_konten() order by email");
+      expect(r).toEqual([{ email: "eva.einsatz@example.test", aktiv: true }, { email: "tom.leiter@example.test", aktiv: true }]);
+      await als(MA);
+      expect(await q("select * from public.dispo_team_konten()")).toEqual([]);
+    } finally { await db.exec("reset role"); }
+    await alsServer();
+    await db.exec(`update public.profiles set aktiv = false where id = '${EVA}'`);
+    await db.exec("set role authenticated");
+    try {
+      await als(TOM);
+      expect((await q("select email, aktiv from public.dispo_team_konten() where email like 'eva%'"))[0].aktiv).toBe(false);
+      await als(EVA);
+      expect(await q("select * from public.dispo_team_konten()")).toEqual([]);
+    } finally { await db.exec("reset role"); }
+    expect((await un("select has_function_privilege('anon', 'public.dispo_team_konten()', 'EXECUTE') as x")).x).toBe(false);
   });
 });

@@ -16,10 +16,11 @@ import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 import PushEinladung from "../../notifications/components/PushEinladung.jsx";
 import { queryClient } from "../../../data/queryClient.js";
+import { dispoKontenLesen } from "../kontenLeser.js";
 import {
   teamListe, teamGruppen, anzeigeName, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
   gelesenVom, istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
-  anzeigeArt, aufgabeGueltig, nachrichtAlsAufgabe, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
+  gruppenFiltern, anzeigeArt, aufgabeGueltig, nachrichtAlsAufgabe, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
 
@@ -31,11 +32,14 @@ const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art)
 
 function KollegeZeile({ k, an, onWahl }) {
   const v = k.letzte;
+  // 06.11 (Relecture m9) : die gewählte Zeile rollt in den Blick.
+  const ref = useRef(null);
+  useEffect(() => { if (an && ref.current && ref.current.scrollIntoView) ref.current.scrollIntoView({ block: "nearest" }); }, [an]);
   const zeit = v ? zeitLabel(v.ts)
     : k.online ? tt("seit") + " " + uhrzeit(k.seit)
     : (k.zuletzt ? tt("zuletzt") + " " + zeitLabel(k.zuletzt) : tt("noch nie online"));
   return (
-    <button type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus") + (k.dringend ? " dt-zeile-dringend" : "")} onClick={() => k.email && onWahl(k.email)}
+    <button ref={ref} type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus") + (k.dringend ? " dt-zeile-dringend" : "") + (k.ehemalig ? " dt-ehemalig" : "")} onClick={() => k.email && onWahl(k.email)}
       disabled={!k.email} title={k.email ? undefined : tt("Online, aber nicht im Dispo-Verzeichnis — keine Nachricht möglich")}
       aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + (k.email || k.kennung)}>
       <TeamAvatar email={k.email || k.kennung} name={wer(k)} online={k.online} grau={!k.online} />
@@ -71,7 +75,7 @@ function Gruppe({ name, titel, zahl, live, children }) {
 // Baustelle, nie die ganze Kartei ; ich selbst nie. Ohne Adresse : sichtbar,
 // nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
 // sind schon geladen (logic.js teamGruppen).
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {} }) {
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null }) {
   const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl} />;
   const sucht = !!suche.trim();
   let profil = null;
@@ -98,6 +102,11 @@ export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () 
           return [kopf, zeile(k)];
         })}
       </Gruppe>}
+      {(gruppen.ehemalige || []).length > 0 && <details className="dt-gruppe dt-ehemalige" data-anker="dispoteam.gruppe.ehemalige" open={sucht || undefined}>
+        <summary className="dt-gruppe-t">{tt("Ehemalige")} · {gruppen.ehemalige.length}</summary>
+        {gruppen.ehemalige.map(zeile)}
+      </details>}
+      {kontenGrund === "fehler" && <p className="dt-keine" data-anker="dispoteam.konten.ungeprueft">{tt("Aktiv-Stand der Zugänge gerade nicht geprüft — es gilt das Verzeichnis.")}</p>}
       <p className="dt-hinweis"><DtIcon name="schloss" groesse={14} />{tt("Nur die Disposition. Jedes Gespräch bleibt zwischen euch beiden.")}</p>
     </div>
   );
@@ -205,7 +214,9 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const dateiRef = useRef(null);
   const endeRef = useRef(null);
   const taRef = useRef(null);
-  const arten = useMemo(() => composerArten(ich.drole), [ich.drole]);
+  // 06.11 (Koordination) : ohne geladene Quelle (data, Cache) gibt es keinen Verweis — der Knopf fehlt.
+  const verweisMoeglich = !!(quellen && (quellen.data || (quellen.fahrzeuge && quellen.fahrzeuge.length) || (quellen.dokumente && quellen.dokumente.length)));
+  const arten = useMemo(() => composerArten(ich.drole).filter((a) => a !== "verweis" || verweisMoeglich), [ich.drole, verweisMoeglich]);
   // Das Feld wächst mit dem Text (eine Zeile bis höchstens sechs) — nie ein Rollbalken für drei Wörter.
   useEffect(() => { const ta = taRef.current; if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 144) + "px"; }, [text]);
   const markiert = useRef(new Set());
@@ -270,6 +281,17 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         dringend, kontext: art === "erinnerung" && fuerMich ? kollege.email : "",
       });
       if (r && r.liste) onListe(r.liste);
+      // 06.11 (Koordination) : die Aufgabe entsteht BEIM SENDEN, durch den Geber, für den Empfänger
+      // (besitzerRolle + besitzerName, quelle « zugewiesen ») — derselbe koordinationRepository-Weg.
+      // Scheitert es, legt sie der Empfänger beim Öffnen an (Rückfall unten).
+      if (art === "aufgabe" && r && r.nachricht) {
+        try {
+          const t = await koordinationRepository.todoSpeichern(nachrichtAlsAufgabe(r.nachricht, { drole: kollege.drole, name: wer(kollege),
+            vonDrole: ich.drole || null, dispoProfiles }));
+          const v = await dispoNachrichtenRepository.aufgabeVermerken(r.nachricht.id, t && t.id);
+          if (v && v.liste) onListe(v.liste);
+        } catch (e) { console.warn("[dispoteam] Aufgabe beim Senden", e); }
+      }
       zuruecksetzen();
     } catch (e) {
       toast && toast(tt((e && e.message) || "Nicht gesendet"), "err");
@@ -325,7 +347,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           onVerweis={onVerweis} quellen={quellen} busy={busy} />)}
         <div ref={endeRef} />
       </div>
-      <div className="dt-composer">
+      {kollege.ehemalig ? <p className="dt-composer dt-nur-lesen" data-anker="dispoteam.nur-lesen">{tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.")}</p> : <div className="dt-composer">
         <div className="dt-arten" role="tablist" aria-label={tt("Art")} data-anker="dispoteam.arten">
           {arten.map((a) => <button key={a} type="button" role="tab" aria-selected={art === a} className={"dt-art" + (art === a ? " an" : "")}
             onClick={() => setArt(a)} data-anker={"dispoteam.art." + a}><DtIcon name={ART_ICON[a]} groesse={15} />{tt(ART_WORT[a])}</button>)}
@@ -350,7 +372,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         {datei && DATEI_ARTEN.includes(art) && <div className="dt-datei-chip"><DtIcon name="datei" groesse={16} /><span className="dt-datei-name">{datei.name}</span><button type="button" className="dt-datei-weg" aria-label={tt("Anhang entfernen")} onClick={() => { setDatei(null); if (dateiRef.current) dateiRef.current.value = ""; }}>×</button></div>}
         <div className="dt-optionen">
           <label className="dt-dringend-wahl" data-anker="dispoteam.dringend"><input type="checkbox" checked={dringend} onChange={(e) => setDringend(e.target.checked)} /><span>{tt("Dringend")}</span></label>
-          {VERWEIS_DAZU.includes(art) && !mitVerweis && <button type="button" className="dt-verweis-dazu" onClick={() => setMitVerweis(true)}><DtIcon name="verweis" groesse={14} />{tt("Verweis anfügen")}</button>}
+          {verweisMoeglich && VERWEIS_DAZU.includes(art) && !mitVerweis && <button type="button" className="dt-verweis-dazu" onClick={() => setMitVerweis(true)}><DtIcon name="verweis" groesse={14} />{tt("Verweis anfügen")}</button>}
         </div>
         {offlineHinweis(kollege) && !(art === "erinnerung" && fuerMich) && <p className="dt-offline" data-anker="dispoteam.offline"><span className="dt-punkt-aus" aria-hidden="true" />{tt(offlineHinweis(kollege))}</p>}
         <div className="dt-eingabe">
@@ -359,7 +381,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={tasten} placeholder={platzhalter} />
           <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>
         </div>
-      </div>
+      </div>}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </section>
   );
@@ -372,14 +394,25 @@ const nichts = () => {};
 // 06.11.2026 · Die Quellen eines Verweises : `data` (App, schon geladen) und der
 // Cache von Fuhrpark und Dokumentregister — gelesen, nie abgefragt.
 const ausCache = (key, feld) => { try { const d = queryClient.getQueryData(key); return feld ? (d && Array.isArray(d[feld]) ? d[feld] : null) : (Array.isArray(d) ? d : null); } catch { return null; } };
-export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null }) {
-  const quellen = useMemo(() => ({ data, fahrzeuge: ausCache(["fuhrpark", "uebersicht"], "fahrzeuge"), dokumente: ausCache(["dokumentregister"]) }), [data]);
+export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined }) {
+  // Nur die Tranchen, die ein Verweis liest — kein Memo auf `data` im Ganzen (Koordination 06.11).
+  const weeks = data && data.weeks, mitarbeiter = data && data.stammdaten && data.stammdaten.mitarbeiter;
+  const quellen = useMemo(() => ({ data: weeks || mitarbeiter ? { weeks, stammdaten: { mitarbeiter } } : null,
+    fahrzeuge: ausCache(["fuhrpark", "uebersicht"], "fahrzeuge"), dokumente: ausCache(["dokumentregister"]) }), [weeks, mitarbeiter]);
+  // 06.11 (Relecture M3) : wer ist noch aktiv — EINE Lesung je Öffnen ; ohne sie gilt das Verzeichnis.
+  const [kontenStand, setKontenStand] = useState(() => (kontenVorgabe !== undefined ? { konten: kontenVorgabe, grund: null } : { konten: null, grund: null }));
+  useEffect(() => {
+    if (kontenVorgabe !== undefined) return undefined;
+    let lebt = true;
+    dispoKontenLesen().then((r) => { if (lebt) setKontenStand(r); }, () => { if (lebt) setKontenStand({ konten: null, grund: "fehler" }); });
+    return () => { lebt = false; };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const onVerweis = (ziel) => { if (ziel && verweisOeffnen(ziel)) onClose(); };
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const [suche, setSuche] = useState("");
-  const alle = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: profilLabel }), [team, dispoMsgs, ich]);
-  const gruppen = useMemo(() => (suche.trim() ? teamGruppen({ team, msgs: dispoMsgs, ich, suche, profilName: profilLabel }) : alle), [alle, team, dispoMsgs, ich, suche]);
+  const alle = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: profilLabel, konten: kontenStand.konten }), [team, dispoMsgs, ich, kontenStand.konten]);
+  const gruppen = useMemo(() => gruppenFiltern(alle, suche, profilLabel), [alle, suche]);
   const [gewaehlt, setGewaehlt] = useState(em(start));
   useEffect(() => { if (start) setGewaehlt(em(start)); }, [start]);
   useEffect(() => {
@@ -387,7 +420,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
-  const kollege = gewaehlt ? [...team.online, ...team.offline].find((k) => k.email === gewaehlt) || null : null;
+  const kollege = gewaehlt ? [...alle.gespraeche, ...alle.online, ...alle.team, ...alle.ehemalige].find((k) => k.email === gewaehlt) || null : null;
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={"modal dt-panel" + (kollege ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
@@ -399,7 +432,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
         </div>
         <div className="dt-panel-b">
           <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
-            titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" /><TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} /></aside>
+            titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" /><TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} /></aside>
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
                 quellen={quellen} onVerweis={onVerweis}

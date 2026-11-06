@@ -1,5 +1,5 @@
 import { vorStichtag } from "../notifications/stichtag.js";
-import { nameAusEmail } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
+import { nameAusEmail, nameSauber } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
 import { adresseBauen } from "../../lib/navigation/adresse.js";   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
@@ -82,10 +82,10 @@ export function initialen(name, email = "") {
 
 /** Der Vorname — für die Glocke : « Neue Nachricht von Annie ». Nie die Adresse. */
 export function vorname(name, email = "") {
-  const n = clean(name);
-  if (n && !n.includes("@")) return n.split(/\s+/)[0];
-  const v = nameAusEmail(n.includes("@") ? n : email).split(" ")[0] || "";
-  return v && !v.endsWith(".") ? v : "Kollege";
+  // 06.11 (relecture M4) : ein Vorname, der eine Initiale ist, ist keiner — dann der ganze Anzeigename.
+  const voll = nameSauber(name) || nameAusEmail(email) || nameAusEmail(clean(name)) || "Kollege";
+  const v = voll.split(/\s+/)[0];
+  return v.endsWith(".") ? voll : v;
 }
 
 /** 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails ; tous ceux de la
@@ -93,7 +93,7 @@ export function vorname(name, email = "") {
  *  Name → aus der Adresse (nameAusEmail) → Profil → « Kollege ». NIE die Adresse. */
 export function anzeigeName(k, profilName = () => "") {
   const n = clean(k && k.name);
-  return (n && !n.includes("@") ? n : "") || nameAusEmail(k && k.email) || nameAusEmail(n) || clean(profilName(k && k.drole)) || "Kollege";
+  return nameSauber(n) || nameAusEmail(k && k.email) || nameAusEmail(n) || clean(profilName(k && k.drole)) || "Kollege";
 }
 
 // ------------------------------------------------------------
@@ -106,7 +106,7 @@ export function praesenzNutzlast(ich, ansicht = "", seit = "") {
   return { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit) };
 }
 
-const namensForm = (n) => clean(n).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+const namensForm = (n) => clean(n).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ");   // 06.11 (m2) : ß = ss
 
 /** `channel.presenceState()` ({ konto: [meta…] }) → je Person EIN Eintrag
  *  { email, name, kontoId, ansicht, seit, sitzungen }. Die E-Mail kommt aus
@@ -173,7 +173,8 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
     if (k.email === me) continue;
     const l = lebend.get(k.email);
     const z = zahl(merk[k.email]) || null;
-    const zeile = { ...k, name: anzeigeName({ name: k.name || (l && l.name) || "", email: k.email }), drole: k.drole || "",
+    // 06.11 (relecture m1) : kein « Kollege » hier — der Schirm fällt dann auf das Profil zurück.
+    const zeile = { ...k, name: nameSauber(k.name) || nameSauber(l && l.name) || nameAusEmail(k.email), drole: k.drole || "",
       online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) + (k.id ? zahl(ungelesen[k.id]) : 0) };
     (l ? online : offline).push(zeile);
   }
@@ -240,13 +241,31 @@ export function nachrichtVorschau(m, ich) {
 }
 
 /** Die drei Gruppen der linken Liste. `team` = teamListe(...). */
-export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", profilName = (d) => d, jetzt = Date.now() } = {}) {
-  const on = liste(team.online), off = liste(team.offline);
+/** 06.11 (Relecture M3) : die aktiven Adressen aus der Konten-Lesung, oder
+ *  null, wenn sie nicht vorliegt (dann gilt das Register wie bisher). */
+export function aktiveAdressen(konten) {
+  if (!Array.isArray(konten)) return null;
+  return new Set(konten.filter((k) => k && k.aktiv).map((k) => em(k.email)).filter(Boolean));
+}
+
+export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", profilName = (d) => d, jetzt = Date.now(), konten = null } = {}) {
+  const aktiv = aktiveAdressen(konten);
+  const weg = (k) => !!aktiv && !!k.email && !aktiv.has(k.email);
+  const on = liste(team.online).filter((k) => !weg(k)), off = liste(team.offline);
   const alle = [...on, ...off];
   const dringend = new Set();
-  const letzte = letzteNachrichten(msgs, ich, alle, jetzt, dringend);
-  const gespraeche = [], online = [], rest = [];
+  const letzte = letzteNachrichten(msgs, ich, [...liste(team.online), ...off], jetzt, dringend);
+  const gespraeche = [], online = [], rest = [], ehemalige = [];
+  let zahlTeam = 0;
   for (const k of alle) {
+    // Gelöscht oder deaktiviert : nicht mehr im Team, nicht mehr anschreibbar ;
+    // ein Faden mit ihm bleibt lesbar (« Ehemalige », nur lesen).
+    if (weg(k)) {
+      const m = letzte.get(k.email);
+      if (m && suchePasst(k, suche, profilName)) ehemalige.push({ ...k, online: false, ehemalig: true, letzte: nachrichtVorschau(m, ich) });
+      continue;
+    }
+    zahlTeam += 1;
     if (!suchePasst(k, suche, profilName)) continue;
     const m = k.email ? letzte.get(k.email) : null;
     if (m) gespraeche.push({ ...k, letzte: nachrichtVorschau(m, ich), dringend: dringend.has(k.email) });
@@ -255,12 +274,23 @@ export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", prof
   }
   gespraeche.sort((a, b) => (Number(!!b.dringend) - Number(!!a.dringend)) || String(b.letzte.ts || "").localeCompare(String(a.letzte.ts || "")) || nachName(a, b));
   rest.sort((a, b) => String(profilName(a.drole) || "").localeCompare(String(profilName(b.drole) || ""), "de") || nachName(a, b));
-  return { gespraeche, online, team: rest, zahlOnline: on.length, zahlTeam: alle.length,
-    treffer: gespraeche.length + online.length + rest.length };
+  ehemalige.sort((a, b) => String(b.letzte.ts || "").localeCompare(String(a.letzte.ts || "")));
+  return { gespraeche, online, team: rest, ehemalige, zahlOnline: on.length, zahlTeam,
+    treffer: gespraeche.length + online.length + rest.length + ehemalige.length };
+}
+
+/** 06.11 (Relecture m6) : die Suche filtert die schon berechneten Gruppen —
+ *  keine zweite Runde über alle Nachrichten je Tastendruck. */
+export function gruppenFiltern(g, suche, profilName = (d) => d) {
+  if (!suchForm(suche)) return g;
+  const f = (l) => liste(l).filter((k) => suchePasst(k, suche, profilName));
+  const aus = { ...g, gespraeche: f(g.gespraeche), online: f(g.online), team: f(g.team), ehemalige: f(g.ehemalige) };
+  aus.treffer = aus.gespraeche.length + aus.online.length + aus.team.length + aus.ehemalige.length;
+  return aus;
 }
 
 /** Das leere Gespräch rechts : bis zu `n` Abkürzungen — Fäden, Online, dann der Rest. */
-export function schnellwahl(gruppen, n = 4) {
+export function schnellwahl(gruppen, n = 4) {   // nie ein Ehemaliger
   const g = gruppen || {};
   return [...liste(g.gespraeche), ...liste(g.online), ...liste(g.team)].filter((k) => k && k.email).slice(0, n);
 }
@@ -529,6 +559,10 @@ export function nachrichtenZusammenfuehren(server, alt, neu) {
 // ------------------------------------------------------------
 //  ④ EMPFEHLUNG → AUFGABE (koordinationRepository.todoSpeichern)
 // ------------------------------------------------------------
+/** 06.11 (relecture M1) : der Name des Absenders — nie seine Adresse, auch nicht
+ *  aus einem alten fromName, der eine Adresse war. */
+export const absenderName = (m) => nameSauber(m && m.fromName) || nameAusEmail(m && m.from) || "Kollege";
+
 /** Die Aufgabe, die der EMPFÄNGER aus einer Empfehlung übernimmt. Eine
  *  Aufgabe je Empfehlung (`clientRequestId` = Id der Nachricht). */
 export function empfehlungAlsAufgabe(m, { drole, name = "", vonDrole = null } = {}) {
@@ -536,12 +570,12 @@ export function empfehlungAlsAufgabe(m, { drole, name = "", vonDrole = null } = 
   if (!clean(drole)) throw new Error("Kein Profil");
   const beschreibung = [clean(m.text),
     m.bezug && m.bezug.titel ? "Bezug: " + clean(m.bezug.titel) : "",
-    "Empfehlung von " + (clean(m.fromName) || em(m.from))].filter(Boolean).join("\n\n");
+    "Empfehlung von " + absenderName(m)].filter(Boolean).join("\n\n");
   return {
     titel: clean(m.titel) || clean(m.text).slice(0, 80) || "Empfehlung",
     beschreibung, besitzerRolle: clean(drole), besitzerName: clean(name) || null,
     prioritaet: "wichtig", status: "offen", quelle: "zugewiesen",
-    zugewiesenVon: clean(vonDrole) || null, gesetztVon: clean(m.fromName) || em(m.from) || null,
+    zugewiesenVon: clean(vonDrole) || null, gesetztVon: absenderName(m),
     clientRequestId: "dm-empf-" + m.id,
     dateien: m.dateiId ? [{ dateiId: m.dateiId, name: m.dateiName || "Datei" }] : [],
   };
@@ -550,17 +584,17 @@ export function empfehlungAlsAufgabe(m, { drole, name = "", vonDrole = null } = 
 /** 06.11.2026 · Die direkte Aufgabe (art « aufgabe ») — DERSELBE Weg wie die
  *  Empfehlung : der EMPFÄNGER legt sie über koordinationRepository an, und nur,
  *  wenn der Absender sie geben darf (aufgabeGueltig). Eine je Nachricht. */
-export function nachrichtAlsAufgabe(m, { drole, name = "", vonDrole = null, dispoProfiles = {} } = {}) {
+export function nachrichtAlsAufgabe(m, { drole, name = "", vonDrole = null, dispoProfiles = {}, besitzerId = null } = {}) {
   if (!m || m.art !== "aufgabe") return empfehlungAlsAufgabe(m, { drole, name, vonDrole });
   if (!aufgabeGueltig(m, dispoProfiles)) throw new Error("Keine Aufgabe : der Absender darf keine Aufgaben geben");
   if (!clean(drole)) throw new Error("Kein Profil");
   const notiz = clean(m.text) !== clean(m.titel) ? clean(m.text) : "";
   return {
     titel: clean(m.titel) || "Aufgabe",
-    beschreibung: [notiz, "Aufgabe von " + (clean(m.fromName) || vorname("", m.from))].filter(Boolean).join("\n\n"),
-    besitzerRolle: clean(drole), besitzerName: clean(name) || null,
+    beschreibung: [notiz, "Aufgabe von " + absenderName(m)].filter(Boolean).join("\n\n"),
+    besitzerRolle: clean(drole), besitzerName: clean(name) || null, ...(clean(besitzerId) ? { besitzerId: clean(besitzerId) } : {}),
     prioritaet: m.dringend ? "kritisch" : "wichtig", status: "offen", quelle: "zugewiesen",
-    zugewiesenVon: clean(vonDrole) || null, gesetztVon: clean(m.fromName) || null,
+    zugewiesenVon: clean(vonDrole) || null, gesetztVon: absenderName(m),
     deadline: m.faellig ? new Date(m.faellig).toISOString() : null,
     clientRequestId: "dm-aufg-" + m.id,
     dateien: m.dateiId ? [{ dateiId: m.dateiId, name: m.dateiName || "Datei" }] : [],
