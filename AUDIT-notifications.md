@@ -175,3 +175,15 @@ Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.*
 ## Rectificatif 21:40Z — b5dd804c5 REJETÉ en attente
 
 `20261107170100` réécrit `glocke_zurueckziehen` depuis 120100 et perd la ligne de `20261106120500` (droits-fuites B2) : `and not (glocke_ist_stueck(n.typ, n.quelle_id) and glocke_med_verdeckt(n.quelle_id, n.an))`. Leçon de méthode : toute relecture SQL se rejoue désormais sur l'arbre FUSIONNÉ avec les lots qui redéfinissent la même fonction (droits-fuites ce17d6730 compris), bancs des deux lots ensemble.
+
+## Rejeu sur arbre FUSIONNÉ (21:47Z) — droits-fuites × prod × glocke-droits
+
+Script : `bancs/fusion-rejeu.sh <ref-lot>` (git merge réel sur `origin/coord/droits-fuites`, puis bancs droits-fuites + A1/A6 + bancs du lot). Bancs b2-verwaltung-medizin, b3-tour3, b4-nach-t3 (110 tests) :
+
+| Arbre | Rouges |
+|---|---|
+| droits-fuites ce17d6730 seul | 0 / 110 |
+| ce17d6730 + prod a1f95e4a4 | **28** — `glocke_meldungen` rend les cloches de pièces médicales (texte « Diabetes-Attest… ») au MA et aux 10 profils non médicaux |
+| ce17d6730 + glocke-droits b5dd804c5 | 30 = les 28 + 2 de `glocke_zurueckziehen` (170100 perd la clause médicale de 120500) |
+
+Cause probable des 28 : droits-fuites n'est pas rebasé sur a1f95e4a4 ; `20261106140300_glocke_meldungen_zwei_masken` (prod) redéfinit `glocke_meldungen` après 120500, sans le masque médical des pièces (T3/T4). URGENT posé à A, C, C.rel-df.
