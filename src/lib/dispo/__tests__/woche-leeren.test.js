@@ -7,7 +7,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { packWeek, unpackWeek } from "../../woche.js";
-import { wocheLeeren, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../wocheLeeren.js";
+import { wocheLeeren, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant, adresseTausch } from "../wocheLeeren.js";
+import { unbesetzteSchichten } from "../../../modules/durchfuehrung/kontrolle.js";
+import { schichtenAusWochen } from "../../../modules/ln/postfachRadar.js";
 
 const TAG = "28.09-04.10.26";
 const leer = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "" });
@@ -34,10 +36,12 @@ describe("wocheLeeren : la forme vidée", () => {
     //  Le jeudi gardé n'a pas de titre propre : le premier titre (lundi) reste, le mardi part.
     expect(wocheLeeren(alt, [0, 1]).blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
     expect(wocheLeeren(woche(kasten(["Nord", "Nord", "", "Nord", "", "", ""], [0, 1, 3], [0])), [0, 1]).blocks[0].t).toEqual(["", "", "", "Nord", "", "", ""]);
-    //  06.11 (relecture adverse) : la semaine entière GARDE ses Kästen, vidés sur place ; le premier titre reste (Baustelle).
+    //  06.11 (relecture adverse) : la semaine entière GARDE ses Kästen, vidés sur place.
+    //  Option B : plus aucun jour gardé, pas d'adresse — le premier titre passe dans `a` (même Baustelle).
     const ganz = wocheLeeren(alt);
     expect(ganz.blocks).toHaveLength(1);
-    expect(ganz.blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
+    expect(ganz.blocks[0].t).toEqual(["", "", "", "", "", "", ""]);
+    expect(ganz.blocks[0].a).toBe("Nord");
     expect(ganz.blocks[0].d.every((x) => x.every((y) => y === ""))).toBe(true);
     expect(ganz.blocks[0].p.every((row) => row.every((c) => c.every((y) => y === "")))).toBe(true);
   });
@@ -84,7 +88,8 @@ describe("wocheLeeren : la forme vidée", () => {
     expect(neu.blocks).toHaveLength(3);
     alt.blocks.forEach((b, bi) => {
       const c = neu.blocks[bi];
-      expect([c.a, c.rn]).toEqual([b.a, b.rn]);
+      expect(c.rn).toBe(b.rn);
+      expect(c.a).toBe(bi === 1 ? "Nur Sept" : b.a);
       for (const d of [3, 4, 5, 6]) {
         expect(c.t[d]).toBe(b.t[d]);
         expect(JSON.stringify(c.d[d])).toBe(JSON.stringify(b.d[d]));
@@ -98,8 +103,9 @@ describe("wocheLeeren : la forme vidée", () => {
     });
     //  « Ost » ne portait son titre qu'au mardi (vidé) : le jeudi gardé l'affiche encore.
     expect(neu.blocks[0].t[0]).toBe("Ost");
-    //  « Nur Sept » n'existe que lun-mer : vidé, il garde son premier titre (sa Baustelle).
-    expect(neu.blocks[1].t).toEqual(["Nur Sept", "", "", "", "", "", ""]);
+    //  « Nur Sept » n'existe que lun-mer, sans adresse : option B, son titre passe dans `a` (sa Baustelle), plus aucun titre.
+    expect(neu.blocks[1].t).toEqual(["", "", "", "", "", "", ""]);
+    expect(neu.blocks[1].a).toBe("Nur Sept");
     expect(ausserhalbGleich(alt, neu, [0, 1, 2])).toEqual([]);
   });
 
@@ -152,5 +158,56 @@ describe("wocheLeeren : la forme vidée", () => {
     expect(tagGeplant(alt.blocks[0].d[0])).toBe(false);
     expect(tagGeplant(["", "", "", "", "", "", "", "", "", "", "", "", "", "x", "", { geplant: true }])).toBe(true);
     expect(tagGeplant(["", "", "", "", "", "", "", "", "", "", "", "", "", "x", "", { geplant: "false" }])).toBe(false);
+  });
+
+  //  06.11 (coordinateur, option B) : le Kasten fantôme — premier titre sur un
+  //  jour vidé, aucun jour gardé porteur, aucun titre gardé, aucune adresse.
+  describe("option B : le titre du Kasten fantôme passe dans l'adresse", () => {
+    const fantome = () => {
+      const p = kasten(["Phantom", "Phantom", "", "", "", "", ""], [], [0]);
+      p.days = p.days.map((D, d) => ({ ...D, sid: `f-${d}` }));
+      const g = kasten(["Weg", "", "", "", "", "", ""], [0, 4], [0, 4]);   // porte le vendredi : pas fantôme
+      const adr = kasten(["Mit Adresse", "", "", "", "", "", ""], [], [1]); adr.addr = "Hauptstr. 1";
+      const kept = kasten(["Erst", "", "", "", "", "Spaet", ""], [], [0]);   // titre gardé : pas fantôme
+      return woche(p, g, adr, kept);
+    };
+    it("seul le fantôme sans adresse change d'adresse ; les autres gardent leur règle", () => {
+      const alt = fantome(), neu = wocheLeeren(alt, [0, 1, 2]);
+      expect([0, 1, 2, 3].map((bi) => adresseTausch(alt, bi, [0, 1, 2]))).toEqual(["Phantom", null, null, null]);
+      expect(neu.blocks[0].a).toBe("Phantom");
+      expect(neu.blocks[0].t).toEqual(["", "", "", "", "", "", ""]);
+      expect(neu.blocks[1].a).toBe("");
+      expect(neu.blocks[1].t[0]).toBe("Weg");
+      expect(neu.blocks[2].a).toBe("Hauptstr. 1");
+      expect(neu.blocks[2].t[0]).toBe("Mit Adresse");
+      expect(neu.blocks[3].t).toEqual(["Erst", "", "", "", "", "Spaet", ""]);
+      expect(rohAbweichungen(alt, neu, [0, 1, 2])).toEqual([]);
+      expect(ausserhalbGleich(alt, neu, [0, 1, 2])).toEqual([]);
+      //  Les sids des jours vidés non planifiés restent (aucun dépôt Papierkorb).
+      expect(neu.blocks[0].d.map((x) => x[13])).toEqual(["f-0", "f-1", "f-2", "f-3", "f-4", "f-5", "f-6"]);
+    });
+    it("Präsenz-Kontrolle et LN-Postfach ne voient plus rien du fantôme les jours vidés", () => {
+      const alt = fantome(), neu = wocheLeeren(alt, [0, 1, 2]);
+      const ist = (w) => unbesetzteSchichten(unpackWeek(w)).filter((x) => x.bi === 0).map((x) => x.tag);
+      const post = (w) => schichtenAusWochen([unpackWeek(w)]).filter((x) => x.baustelleKey === `${TAG}|0`).map((x) => x.schluessel);
+      //  Témoins rouges : avant, le titre faisait une Schicht pour les deux.
+      expect(ist(alt).length).toBeGreaterThan(0);
+      expect(post(alt)).toEqual([`${TAG}|0|0`, `${TAG}|0|1`]);
+      expect(ist(neu)).toEqual([]);
+      expect(post(neu)).toEqual([]);
+    });
+    it("le garde brut n'admet QUE ce changement de `a`", () => {
+      const alt = fantome(), neu = wocheLeeren(alt, [0, 1, 2]);
+      const autre = JSON.parse(JSON.stringify(neu)); autre.blocks[0].a = "Phantom 2";
+      expect(rohAbweichungen(alt, autre, [0, 1, 2])).toEqual(["blocks[0].a"]);
+      const nonFantome = JSON.parse(JSON.stringify(neu)); nonFantome.blocks[1].a = "Weg";
+      expect(rohAbweichungen(alt, nonFantome, [0, 1, 2])).toEqual(["blocks[1].a"]);
+      const adr = JSON.parse(JSON.stringify(neu)); adr.blocks[2].a = "Mit Adresse";
+      expect(rohAbweichungen(alt, adr, [0, 1, 2])).toEqual(["blocks[2].a"]);
+      const titre = JSON.parse(JSON.stringify(neu)); titre.blocks[3].a = "Erst";
+      expect(rohAbweichungen(alt, titre, [0, 1, 2])).toEqual(["blocks[3].a"]);
+      //  Hors du cas (le jour du titre gardé) : pas d'échange, l'ancienne règle.
+      expect(adresseTausch(alt, 0, [1, 2])).toBe(null);
+    });
   });
 });

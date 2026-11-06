@@ -12,7 +12,8 @@
 //  supprimer plan_bloecke et tout ce qui en descend) : AUCUN Kasten ne change
 //  de rang ni ne disparaît. Chaque Kasten reste à sa place, ses jours vidés
 //  deviennent des cases vides (Schicht, personnes, matériel daté de ce jour,
-//  titre — sauf le premier titre, qui fait la Baustelle) ; ses autres jours
+//  titre — sauf le premier titre, qui fait la Baustelle ; option B : sur un
+//  Kasten fantôme, il passe dans l'adresse) ; ses autres jours
 //  restent identiques à l'octet. Retirer un Kasten décalerait les clés
 //  `tag_bi_d_pi` des jours gardés, et ferait supprimer ses lignes en base.
 // ============================================================
@@ -53,17 +54,44 @@ const tagRoh = (m) => (Array.isArray(m) && /^\d$/.test(t(m[0])) ? Number(t(m[0])
  * repli (le premier non vide) d'un jour gardé qui porte quelque chose sans
  * titre propre ; il reste alors, pour que ce jour garde son nom.
  */
+/**
+ * 06.11 (coordinateur, option B) : le Kasten « fantôme » — un Kasten dont le
+ * premier titre vit sur un jour vidé, qu'aucun jour gardé ne porte (ni Schicht
+ * ni personne), sans titre gardé et SANS adresse. Garder son titre sur le jour
+ * vidé en faisait une Schicht pour la Präsenz-Kontrolle et le LN-Postfach.
+ * Le titre passe donc dans `a` (l'adresse) : même clé de Baustelle
+ * (baustelle_schluessel(titre, a) = slug du titre, sinon de `a`), même
+ * baustelle_id, et tous les titres des jours vidés partent. Rend ce titre, ou
+ * null si le Kasten n'est pas dans ce cas. Calculé sur la semaine AVANT.
+ */
+export function adresseTausch(gepackt, bi, tage) {
+  const T = tage instanceof Set ? tage : tageLesen(tage);
+  const roh = ((gepackt && gepackt.blocks) || [])[bi];
+  if (!roh || !Array.isArray(roh.t) || t(roh.a)) return null;
+  const f = roh.t.findIndex((x) => !!t(x));
+  if (f < 0 || !T.has(f)) return null;
+  if (roh.t.some((x, d) => !T.has(d) && !!t(x))) return null;
+  const b = (unpackWeek(gepackt).blocks || [])[bi];
+  if (ALLE.some((d) => !T.has(d) && traegt(b, d))) return null;
+  return t(roh.t[f]);
+}
+
 export function wocheLeeren(gepackt, tage = ALLE) {
   const T = tageLesen(tage);
   const roh = JSON.parse(JSON.stringify(gepackt || {}));
+  const tausch = (roh.blocks || []).map((_, bi) => adresseTausch(gepackt, bi, T));
   //  06.11 (relecture adverse, BLOQUANT) : la semaine ENTIÈRE prend le même
   //  chemin. Une semaine sans Kasten faisait faire à plan_woche_schreiben_kern
   //  `delete from plan_bloecke where block_index >= 0` (cascade : Schichten,
   //  Zuweisungen, Bestätigungen, LN… ; ids neufs au retour). Ici chaque Kasten
   //  reste, ses jours deviennent vides : le noyau les met à jour SUR PLACE.
-  (roh.blocks || []).forEach((b) => {
+  (roh.blocks || []).forEach((b, bi) => {
     if (!b) return;
-    if (Array.isArray(b.t)) {
+    if (tausch[bi] != null) {
+      //  Option B : le titre devient l'adresse, tous les titres des jours vidés partent.
+      b.a = tausch[bi];
+      for (const d of T) if (d < b.t.length) b.t[d] = "";
+    } else if (Array.isArray(b.t)) {
       //  Le PREMIER titre non vide fait la clé de la Baustelle du Kasten
       //  (baustelle_schluessel) et le titre de repli des jours gardés. S'il
       //  vit sur un jour vidé et que le premier titre restant n'est pas le
@@ -118,8 +146,12 @@ export function rohAbweichungen(vorher, nachher, tage) {
   if (ab.length !== nb.length) out.push(`blocks (${ab.length} → ${nb.length} Kästen)`);
   ab.forEach((b, bi) => {
     const c = nb[bi] || {}, P = `blocks[${bi}]`;
+    //  Option B : le SEUL écart admis hors jours — `a` vide devenu le premier
+    //  titre, sur un Kasten fantôme (adresseTausch, calculé sur l'AVANT).
+    const tausch = adresseTausch(A, bi, T);
     for (const k of [...new Set([...Object.keys(b || {}), ...Object.keys(c)])]) {
       if (["t", "d", "p", "m"].includes(k)) continue;
+      if (k === "a" && tausch != null && c.a === tausch) continue;
       pruef(`${P}.${k}`, b[k], c[k]);
     }
     for (const k of ["t", "d"]) for (const d of ALLE) if (!T.has(d)) pruef(`${P}.${k}[${d}]`, (b[k] || [])[d], (c[k] || [])[d]);

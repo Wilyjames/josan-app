@@ -84,7 +84,14 @@ export function strukturFakten(alt, neu) {
   const erster = (b) => { const x = ((b && b.t) || []).find((y) => String(y == null ? "" : y).trim()); return String(x == null ? "" : x).trim(); };
   const weniger = ab.filter((b, i) => nb[i] && (((nb[i].d || []).length < (b.d || []).length) || ((nb[i].p || []).length < (b.p || []).length)
     || (b.p || []).some((row, pi) => (row || []).some((c, d) => Array.isArray(c) && !Array.isArray(((nb[i].p || [])[pi] || [])[d]))))).length;
-  const neueBaustellen = ab.filter((b, i) => nb[i] && (erster(b) !== erster(nb[i]) || String(b.a || "").trim() !== String(nb[i].a || "").trim())).length;
+  //  La clé baustelle_schluessel(titre, a) vient du premier titre, sinon de
+  //  `a`. Option B (06.11) : un Kasten fantôme passe son titre dans `a` (titres
+  //  vidés) — même source de clé, même Baustelle. Tout autre changement de `a`
+  //  sous un titre reste compté (prudence ; le garde brut le refuse déjà).
+  const quelle = (b) => erster(b) || String((b && b.a) || "").trim();
+  const aAnders = (b, c) => String(b.a || "").trim() !== String(c.a || "").trim();
+  const neueBaustellen = ab.filter((b, i) => nb[i] && (quelle(b) !== quelle(nb[i]) || (aAnders(b, nb[i]) && !!erster(nb[i])))).length;
+  const adressen = ab.filter((b, i) => nb[i] && aAnders(b, nb[i]) && !erster(nb[i]) && quelle(b) === quelle(nb[i])).length;
   //  Le Papierkorb (enveloppe plan_woche_schreiben, ext21) : un ancien Kasten
   //  dont AUCUNE sid ne revient est déposé (copie récupérable, pas une
   //  suppression) ; un jour vidé n'a plus de sid, donc pas de dépôt « tag ».
@@ -95,7 +102,7 @@ export function strukturFakten(alt, neu) {
   //  Un jour planifié dont la sid revient non planifié : un dépôt « tag ».
   const tage = ab.flatMap((b) => ((b && b.d) || []).filter((x) => Array.isArray(x) && tagGeplant(x) && neuTag.has(String(x[13] == null ? "" : x[13]).trim()) && !tagGeplant(neuTag.get(String(x[13]).trim())))).length;
   const papierkorb = kaesten + tage;
-  return { kaestenVorher: ab.length, kaestenNachher: nb.length, geloescht: (ab.length > nb.length ? ab.length - nb.length : 0) + weniger, neueBaustellen, papierkorb };
+  return { kaestenVorher: ab.length, kaestenNachher: nb.length, geloescht: (ab.length > nb.length ? ab.length - nb.length : 0) + weniger, neueBaustellen, adressen, papierkorb };
 }
 
 // ------------------------------------------------------------
@@ -220,9 +227,9 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   if (roh.length) halt(2, `REFUS : la forme vidée change la forme stockée hors des jours vidés ; premier écart : ${roh[0]}${roh.length > 1 ? ` (+${roh.length - 1} : ${roh.slice(1, 6).join(", ")}${roh.length > 6 ? ", …" : ""})` : ""}. Rien n'est écrit.`);
   const fehler = ausserhalbGleich(altGepackt, neu, tage);
   if (fehler.length) halt(2, `REFUS : la forme vidée change des jours hors --tage (${fehler.join(" ; ")}). Rien n'est écrit.`);
-  console.log(`  hors des jours vidés : forme stockée identique à l'octet (${T.size === 7 ? "semaine entière : tag, monday, a, rn, Kästen" : "t, d, p, m gardé, a, rn"})`);
+  console.log(`  hors des jours vidés : forme stockée identique à l'octet (${T.size === 7 ? "semaine entière : tag, monday, a, rn, Kästen" : "t, d, p, m gardé, a, rn"} ; seul écart admis : \`a\` vide → premier titre, sur les Kästen fantômes)`);
   const fakt = strukturFakten(altGepackt, neu);
-  console.log(`  tables : ${fakt.geloescht} ligne(s) supprimée(s) (Kästen ${fakt.kaestenVorher} → ${fakt.kaestenNachher}, jours et lignes mis à jour sur place) · ${fakt.neueBaustellen} Baustelle(s) créée(s) (premier titre et adresse de chaque Kasten inchangés)`);
+  console.log(`  tables : ${fakt.geloescht} ligne(s) supprimée(s) (Kästen ${fakt.kaestenVorher} → ${fakt.kaestenNachher}, jours et lignes mis à jour sur place) · ${fakt.neueBaustellen} Baustelle(s) créée(s) (source de la clé de chaque Kasten inchangée) · ${fakt.adressen} Kasten(s) fantôme(s) dont le titre passe dans l'adresse (même Baustelle ; la matrice des distances, bouton Start, peut géocoder ce nom ; le retour remet l'adresse vide)`);
   console.log(`  Papierkorb : ${fakt.papierkorb} dépôt(s) prévu(s) par le serveur (Kasten dont aucune sid ne revient, jour planifié revenu non planifié ; copie récupérable, le retour ne les retire pas)`);
   if (fakt.papierkorb) halt(2, `REFUS : le serveur déposerait ${fakt.papierkorb} élément(s) au Papierkorb (la forme de cette semaine n'est pas celle de la prod mesurée). Rien n'est écrit.`);
   if (fakt.geloescht || fakt.neueBaustellen) halt(2, `REFUS : la forme vidée ferait supprimer ${fakt.geloescht} ligne(s) ou créer ${fakt.neueBaustellen} Baustelle(s). Rien n'est écrit.`);

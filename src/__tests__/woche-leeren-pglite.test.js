@@ -23,6 +23,8 @@ import { planTabellenSchreiben } from "../../scripts/dispo/plan-tabellen.mjs";
 import { main, LEEREN_FREIGEGEBEN, sicherungSchreiben, strukturFakten } from "../../scripts/dispo/woche-leeren.mjs";
 import { wocheLeeren } from "../lib/dispo/wocheLeeren.js";
 import { main as ersetzenMain } from "../../scripts/dispo/woche-ersetzen.mjs";
+import { unbesetzteSchichten } from "../modules/durchfuehrung/kontrolle.js";
+import { schichtenAusWochen } from "../modules/ln/postfachRadar.js";
 
 const MASTER = "00000000-0000-4000-8000-00000000c801";
 const A = "31.08-06.09.26", B = "07.09-13.09.26", C = "21.09-27.09.26";
@@ -333,7 +335,8 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   });
 
   it("les faits du plan : lignes supprimées, Baustelles créées, dépôts au Papierkorb", () => {
-    expect(strukturFakten(WB, wocheLeeren(WB))).toEqual({ kaestenVorher: 2, kaestenNachher: 2, geloescht: 0, neueBaustellen: 0, papierkorb: 0 });
+    //  Option B : la semaine entière, ses 2 Kästen sans adresse ni jour gardé — leur titre passe dans `a`, même Baustelle.
+    expect(strukturFakten(WB, wocheLeeren(WB))).toEqual({ kaestenVorher: 2, kaestenNachher: 2, geloescht: 0, neueBaustellen: 0, adressen: 2, papierkorb: 0 });
     expect(strukturFakten(WB, { ...WB, blocks: [WB.blocks[0]] }).geloescht).toBe(1);
     const k = JSON.parse(JSON.stringify(WB)); k.blocks[1].p.pop();
     expect(strukturFakten(WB, k).geloescht).toBe(1);
@@ -433,7 +436,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("R5 · une forme qui changerait la Baustelle d'un Kasten (premier titre retiré) : REFUS par les faits", async () => {
     await inTx(async () => {
       const vorher = await stand();
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].t[0] = ""; return n; } });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].t[0] = ""; n.blocks[0].a = ""; return n; } });
       expect(r.code).toBe(2);
       expect(r.text).toMatch(/REFUS : la forme vidée ferait supprimer 0 ligne\(s\) ou créer 1 Baustelle\(s\)/);
       expect(await stand()).toEqual(vorher);
@@ -450,6 +453,55 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : plan:week:07\.09-13\.09\.26 ne se relit pas comme écrite \(version \d+, attendue \d+\)/);
+    });
+  });
+
+  //  06.11 (coordinateur, option B) : le Kasten fantôme (premier titre sur un
+  //  jour vidé, aucun jour gardé porteur, aucun titre gardé, aucune adresse)
+  //  passe son titre dans `a`. « Nur Montag » (31.08, --tage=0) en est un ;
+  //  « Probe Nord » (porte le dimanche) et « Probe Sued » (porte mar-mer) non.
+  it("option B · le fantôme passe son titre dans l'adresse : baustellen inchangé (lignes et ids), Präsenz-Kontrolle et LN-Postfach ne voient plus rien, retour remet `a` et les titres, mêmes ids", async () => {
+    await inTx(async () => {
+      const bst = async () => roh("select to_jsonb(b) - 'created_at' - 'updated_at' as b from public.baustellen b order by b.id");
+      const vorher = await stand(), tabVorher = await tabellen(A), idsVorher = await ids(A), nVorher = await zaehlen(), bstVorher = await bst();
+      const plan = await leeren(["--welt=staging", "--montag=31.08", "--tage=0"]);
+      expect(plan.text).toMatch(/0 Baustelle\(s\) créée\(s\).*· 1 Kasten\(s\) fantôme\(s\) dont le titre passe dans l'adresse/);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=0", "--anwenden"]);
+      expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
+      expect(r.code).toBe(0);
+      const neu = await wert(`plan:week:${A}`);
+      expect(neu.blocks.map((b) => b.a)).toEqual(["", "", "Nur Montag"]);
+      expect(neu.blocks[2].t).toEqual(["", "", "", "", "", "", ""]);
+      expect(neu.blocks[0].t[0]).toBe("Probe Nord");
+      expect(neu.blocks[1].t[0]).toBe("Probe Sued");
+      //  Même Baustelle : la table baustellen est identique (lignes, ids, noms, adresses).
+      expect(await bst()).toEqual(bstVorher);
+      const tab = await tabellen(A);
+      expect(tab.map((x) => x.b.baustelle_id)).toEqual(tabVorher.map((x) => x.b.baustelle_id));
+      expect(tab.map((x) => x.b.adresse)).toEqual([null, null, "Nur Montag"]);
+      expect(await ids(A)).toEqual(idsVorher);
+      expect(keineWeniger(nVorher, await zaehlen())).toEqual([]);
+      expect((await zaehlen()).papierkorb).toBe(nVorher.papierkorb);
+      //  Les lecteurs du titre comme Schicht : plus rien au lundi pour le fantôme.
+      const ist = (w) => unbesetzteSchichten(unpackWeek(w)).filter((x) => x.bi === 2).map((x) => x.tag);
+      const post = (w) => schichtenAusWochen([unpackWeek(w)]).filter((x) => x.baustelleKey === `${A}|2`).map((x) => x.schluessel);
+      expect(post(WA)).toEqual([`${A}|2|0`]);
+      expect(post(neu)).toEqual([]);
+      expect(ist(neu)).toEqual([]);
+      const ts = photoTs(r.text);
+      const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
+      expect(p.text).toMatch(/0 écart/);
+      expect(p.code).toBe(0);
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"]);
+      expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
+      expect(z.code).toBe(0);
+      const zurueck = await wert(`plan:week:${A}`);
+      expect(zurueck.blocks[2].a).toBe("");
+      expect(zurueck.blocks[2].t).toEqual(WA.blocks[2].t);
+      expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
+      expect(await tabellen(A)).toEqual(tabVorher);
+      expect(await ids(A)).toEqual(idsVorher);
+      expect(await bst()).toEqual(bstVorher);
     });
   });
 });
