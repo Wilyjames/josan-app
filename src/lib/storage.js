@@ -929,11 +929,11 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
 //  l'historique, qu'on veut rétablir. Rejouer les dix serait plus lent et
 //  donnerait exactement le même résultat.
 const AUSSTAND_KEY="ausstand:schreiben";
-let ausstandCache=null;
+let ausstandCache=null;let ausstandRoh;   // H2 · 934 : le texte du disque derrière la copie mémoire
 
 function ausstandLesen(){
-  if(ausstandCache)return ausstandCache;
-  try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandCache=v?JSON.parse(v):{};}
+  if(ausstandCache&&!plattePruefen(AUSSTAND_KEY,ausstandRoh,ausstandAufPlatte))return ausstandCache;   // H2 · 934 : un autre onglet a changé la file → relue (fin du fichier)
+  try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandRoh=v;ausstandCache=v?JSON.parse(v):{};}
   catch{ausstandCache={};}
   outboxAnstossen();
   return ausstandCache;
@@ -943,7 +943,7 @@ function ausstandLesen(){
 let outboxGestartet=false;
 function outboxAnstossen(){if(outboxGestartet)return;outboxGestartet=true;
   outboxStarten({key:AUSSTAND_KEY,lesen:()=>ausstandLesen(),setzen:(o)=>{ausstandCache=o;},
-    lsSchreiben:(o)=>{try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}catch{ausstandAufPlatte=false;return false;}}});}
+    lsSchreiben:(o)=>{try{const t=JSON.stringify(o);localStorage.setItem(AUSSTAND_KEY,t);ausstandRoh=t;ausstandAufPlatte=true;return true;}catch{ausstandAufPlatte=false;return false;}}});}
 // 03.09.2026, agents — LE DISQUE A-T-IL PRIS LA FILE ? Le quota plein etait
 // avale ici en silence, et `ausstehendeSchreibungen()` annoncait quand meme
 // « en attente » : la copie memoire ne survit ni au rechargement ni a la
@@ -952,7 +952,7 @@ let ausstandAufPlatte=true;
 function ausstandSchreiben(o){
   ausstandCache=o;
   if(outboxSchreiben()){ausstandAufPlatte=true;return true;}   // EXT-31 P06 : Schalter allumé, IndexedDB prend la file
-  try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
+  try{const t=JSON.stringify(o);localStorage.setItem(AUSSTAND_KEY,t);ausstandRoh=t;ausstandAufPlatte=true;return true;}
   catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
 }
 // ============================================================
@@ -978,7 +978,7 @@ function ausstandSchreiben(o){
 //  ce module n'importe JAMAIS le client Supabase (défaut n°98).
 // ============================================================
 const AUSSTAND_FREMD_KEY="ausstand:fremd";
-let fremdCache=null;
+let fremdCache=null;let fremdRoh;   // H2 · 934
 let letztesKonto=null;
 /** Le compte connecté MAINTENANT, ou null si personne / si l'hôte ne sait pas. */
 function kontoJetzt(){
@@ -996,8 +996,8 @@ function kontoJetzt(){
  *  seconde lecture de l'identité finirait par dire un autre compte. */
 export function kontoAktuell(){return kontoJetzt();}
 function fremdLesen(){
-  if(fremdCache)return fremdCache;
-  try{const v=localStorage.getItem(AUSSTAND_FREMD_KEY);fremdCache=v?JSON.parse(v):{};}
+  if(fremdCache&&!plattePruefen(AUSSTAND_FREMD_KEY,fremdRoh,true))return fremdCache;   // H2 · 934
+  try{const v=localStorage.getItem(AUSSTAND_FREMD_KEY);fremdRoh=v;fremdCache=v?JSON.parse(v):{};}
   catch{fremdCache={};}
   return fremdCache;
 }
@@ -1005,7 +1005,7 @@ function fremdLesen(){
 // l'écriture acceptée. Sinon l'entrée serait comptée deux fois — garée ici et
 // toujours dans la file active, qu'on n'a alors pas le droit de vider.
 function fremdSchreiben(o){
-  try{localStorage.setItem(AUSSTAND_FREMD_KEY,JSON.stringify(o));fremdCache=o;return true;}
+  try{const t=JSON.stringify(o);localStorage.setItem(AUSSTAND_FREMD_KEY,t);fremdRoh=t;fremdCache=o;return true;}
   catch{return false;/* quota : on ne GARE rien, donc on ne retire rien */}
 }
 /** Remet la file active en face du compte connecté : ce qui est à un autre
@@ -1181,16 +1181,16 @@ export function ausstandBestaetigen(key){
 //  le graphe est déjà monté : le module ne dépend de rien, la porte trace.
 // ============================================================
 const AUSSTAND_KORB_KEY="ausstand:papierkorb";
-let korbCache=null;let korbListenCache=null;
+let korbCache=null;let korbListenCache=null;let korbRoh;   // H2 · 934
 // K1-BAU-MAT3 · 31.10.2026 (Auflage M1, Deploy) — LE PAPIERKORB EN LISTE PAR CLÉ, comme `ueberschriebeneWerte`.
 // Avant : `korb[key] = eintrag` — une deuxième mise de côté de la même clé écrasait la première (Prod 30.10 : 3 × state:material,
 // seule la dernière restait). Désormais chaque clé porte la LISTE de ses entrées, la plus récente en dernier ; une ancienne
 // valeur unique se lit comme une liste d'un seul élément. Sur le disque, une liste d'UN élément reste écrite comme avant
 // (l'objet seul : rien ne change tant qu'il n'y a qu'une entrée). Rien n'est jamais retiré d'autre que l'entrée qu'on règle.
 function korbListenLesen(){
-  if(korbListenCache)return korbListenCache;
-  let o;
-  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);const x=v?JSON.parse(v):{};o=x&&typeof x==="object"&&!Array.isArray(x)?x:{};}
+  if(korbListenCache&&!plattePruefen(AUSSTAND_KORB_KEY,korbRoh,true))return korbListenCache;   // H2 · 934
+  korbCache=null;let o;
+  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);korbRoh=v;const x=v?JSON.parse(v):{};o=x&&typeof x==="object"&&!Array.isArray(x)?x:{};}
   catch{o={};}
   const l={};
   for(const k of Object.keys(o)){const x=o[k];const a=(Array.isArray(x)?x:[x]).filter((e)=>e&&typeof e==="object");if(a.length)l[k]=a;}
@@ -1198,14 +1198,14 @@ function korbListenLesen(){
 }
 /** La vue d'avant : clé → l'entrée la PLUS RÉCENTE (tous les lecteurs d'avant restent tels quels). */
 function korbLesen(){
-  if(korbCache)return korbCache;
-  const l=korbListenLesen();const o={};
+  const l=korbListenLesen();   // H2 · 934 : d'abord la fraîcheur du disque (remet korbCache à null s'il a changé)
+  if(korbCache)return korbCache;const o={};
   for(const k of Object.keys(l))o[k]=l[k][l[k].length-1];
   korbCache=o;return o;
 }
 function korbListenSchreiben(l){
   const roh={};for(const k of Object.keys(l))if(l[k]&&l[k].length)roh[k]=l[k].length===1?l[k][0]:l[k];
-  try{localStorage.setItem(AUSSTAND_KORB_KEY,JSON.stringify(roh));korbListenCache=l;korbCache=null;return true;}
+  try{const t=JSON.stringify(roh);localStorage.setItem(AUSSTAND_KORB_KEY,t);korbRoh=t;korbListenCache=l;korbCache=null;return true;}
   catch{return false;/* quota : on ne DÉPOSE rien, donc on ne retire rien */}
 }
 /** Écrit la vue « la plus récente par clé » : une clé présente remplace SA dernière entrée, une clé absente perd SA dernière
@@ -1499,6 +1499,7 @@ async function ausstandSendenIntern(){
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+    if(o[key]&&haltWegGeraeumt(key,o[key]))continue;   /* H2 · 934 : retenue écartée ou remplacée ailleurs entre-temps → pas rejouée (fin du fichier) */
     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
@@ -3030,3 +3031,27 @@ function rechteUnveraendert(e){
   const jetzt=rechteFp();
   return jetzt!=null&&e.rf===jetzt;
 }
+// ============================================================
+//  LOT H2 · storage.js:934 (06.11.2026) — UN ONGLET PÉRIMÉ NE RAMÈNE NI NE
+//  REJOUE CE QU'UN AUTRE A ÉCARTÉ.
+//  La file (`ausstand:schreiben`), le dépôt des autres comptes
+//  (`ausstand:fremd`) et le Papierkorb étaient lus UNE fois par onglet, puis
+//  réécrits en entier depuis cette copie : un second onglet rejouait une
+//  saisie écartée ailleurs, la remettait sur le disque, et effaçait du
+//  Papierkorb ce qu'un autre venait d'y déposer. Chaque lecture compare
+//  maintenant le texte du disque à celui que cet onglet a lu ou écrit en
+//  dernier ; s'il a changé, la copie est relue avant toute décision. Le rejeu
+//  d'une entrée retenue revérifie qu'elle est toujours là, inchangée.
+//  Exceptions fermées : file en IndexedDB (le disque localStorage n'y fait pas
+//  foi) et copie mémoire que le disque a refusée (quota) — on garde alors la
+//  copie de l'onglet plutôt que de perdre ce qu'elle seule porte.
+// ============================================================
+function plattePruefen(k,roh,aufPlatte){
+  try{
+    if(!aufPlatte||roh===undefined)return false;   // jamais lu par cet onglet : la copie vient d'ailleurs (IndexedDB), on ne la remplace pas
+    if(k===AUSSTAND_KEY&&outboxIdbAn())return false;
+    const jetzt=localStorage.getItem(k);
+    return jetzt!=null&&jetzt!==roh;   // un disque qui ne rend RIEN ne vide pas la copie de l'onglet (aucun onglet n'efface ces clés : il y écrit « {} »)
+  }catch{return false;}
+}
+function haltWegGeraeumt(key,e){if(!HALTEGRUENDE.has(e.grund))return false;const jetzt=ausstandLesen()[key];return !jetzt||jetzt.json!==e.json;}
