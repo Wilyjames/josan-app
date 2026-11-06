@@ -39,10 +39,9 @@ export const maIdAusDocs = (docs) => {
   return d ? String(d.mitarbeiterId) : null;
 };
 
-/** Le droit qui ouvre les pièces médicales (role_permissions) et ses
- *  titulaires dans le code (repli quand la table n'est pas lue). */
+/** Le droit qui ouvre les pièces médicales (role_permissions) ; ses titulaires dans le code (repli
+ *  quand la table n'est pas lue) sont la liste passée à rechtOderStandard dans medizinVerdeckt. */
 export const MEDIZIN_RECHT = "dokumente.medizinisch.select";
-export const MEDIZIN_RECHT_STANDARD = Object.freeze(["master", "chefin", "verwaltung"]);
 
 /** Le nom générique d'un motif rendu par le serveur — pas de type de visite. */
 export const MEDIZIN_NACHWEIS_TEXT = "Pflichtnachweis";
@@ -92,7 +91,7 @@ export const medizinProfil = () => PROFIL;
  *  (Mitarbeiter, banc sans profil) : le calcul reste local, comme avant. */
 export function medizinVerdeckt() {
   if (!PROFIL) return false;
-  return !rechtOderStandard(MEDIZIN_RECHT, PROFIL, MEDIZIN_RECHT_STANDARD);
+  return !rechtOderStandard(MEDIZIN_RECHT, PROFIL, ["master", "chefin", "verwaltung"]);
 }
 
 /** Le banc (ou un hôte) remplace l'appel réseau ; `null` rétablit Supabase. */

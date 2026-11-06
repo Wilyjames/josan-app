@@ -93,7 +93,8 @@ begin
   select w.t, w.montag, z.bi, z.d, z.pi, z.name, z.maid, z.funktion, z.zweit,
          case when nullif(btrim(coalesce(z.maid, '')), '') is not null
               then p_id is not null and btrim(z.maid) = p_id
-              else p_name is not null and public.app_state_ma_namensschluessel(z.name) = p_name end
+              -- sans maId : l'expression d'avant, à l'identique (même null à trois valeurs que 20261031144500)
+              else (p_id is not null and z.maid = p_id) or (p_name is not null and public.app_state_ma_namensschluessel(z.name) = p_name) end
     from w
    cross join lateral public.app_state_ma_woche_zellen(w.j) z;
 end;
@@ -108,7 +109,7 @@ declare
                      then pg_get_functiondef('public.app_state_ma_schichten_sicht(text, text[], text, text)'::regprocedure) end;
   v_alt text := '((p_id is not null and z.maid = p_id) or (p_name is not null and n.nk = p_name)) as eigen';
   v_neu text := 'case when z.maid is not null then p_id is not null and z.maid = p_id'
-             || ' else p_name is not null and n.nk = p_name end as eigen  /* DROITS-FUITES B1 tour 2 ① */';
+             || ' else (p_id is not null and z.maid = p_id) or (p_name is not null and n.nk = p_name) end as eigen  /* DROITS-FUITES B1 tour 2 ① */';
 begin
   if v_def is null or position('DROITS-FUITES B1 tour 2' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
@@ -197,7 +198,7 @@ begin
            select c.tag, c.bi, c.d, c.pi, c.name, c.funktion, c.zweit,
                   case when nullif(btrim(coalesce(c.maid, '')), '') is not null
                        then p_id is not null and btrim(c.maid) = p_id
-                       else p_name is not null and public.app_state_ma_namensschluessel(c.name) = p_name end as eigen
+                       else (p_id is not null and c.maid = p_id) or (p_name is not null and public.app_state_ma_namensschluessel(c.name) = p_name) end as eigen
              from c),
          sk as materialized (select distinct z.tag, z.bi, z.d from z
                               where z.eigen and (public.app_state_ma_ist_sakra(z.funktion) or public.app_state_ma_ist_sakra(z.zweit))),

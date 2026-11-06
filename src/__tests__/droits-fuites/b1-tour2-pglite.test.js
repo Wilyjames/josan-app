@@ -82,6 +82,12 @@ describe("B1 tour 2 · ① homonymes : la cellule qui porte un maId est à cette
     expect(await eigen("bert-b")).toEqual(["0_1_1", "0_2_1", "2_3_0"]);
     expect(await eigen("bert-x")).toEqual(["1_1_1"]);
   });
+  it("la même règle dans app_state_ma_wochen_zellen (lue directement)", async () => {
+    const eigen = async (id) => (await q("select bi || '_' || d || '_' || pi as z from public.app_state_ma_wochen_zellen('', $1::text[], $2, 'bert brandt') where eigen order by 1",
+      [[W], id])).map((r) => r.z);
+    expect(await eigen("bert-b")).toEqual(["0_1_1", "0_2_1", "2_3_0"]);
+    expect(await eigen("bert-x")).toEqual(["1_1_1"]);
+  });
 });
 
 describe("B1 tour 2 · ② les mutants qui survivaient", () => {

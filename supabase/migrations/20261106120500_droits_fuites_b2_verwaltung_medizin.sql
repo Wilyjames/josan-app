@@ -324,7 +324,7 @@ begin
   if s ~ '^\d{4}-\d{2}-\d{2}$' then return s::date; end if;
   if s ~ '^\d{4}-\d{2}-\d{2}T' then
     if s ~ '(Z|[+-]\d{2}:?\d{2})$' then return (s::timestamptz at time zone 'Europe/Berlin')::date; end if;
-    return s::timestamp::date;
+    return left(s, 10)::date;   -- sans fuseau : la date écrite (K14 : pas de « ::timestamp::date »)
   end if;
   return null;
 exception when others then return null;

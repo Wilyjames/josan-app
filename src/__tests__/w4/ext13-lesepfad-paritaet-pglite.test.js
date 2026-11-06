@@ -84,7 +84,8 @@ describe("EXT-13 · ① ② même texte que le KV, pour chaque domaine et chaque
     // material et conf2/conf lisibles par les trois ; fuelreq, fuhrpark, notation : la part du Mitarbeiter
     // 28.10.2026 · train-r35 : depuis 20261029180000 (fix/r34-lesen-a4-a8, A4/A8, gewollt) material est aussi une part
     // du MA — une paire passe de « lisible » à « part », toujours comparée octet pour octet.
-    expect(await weltPruefen("VT2609", VT)).toEqual({ lesbar: 14, eigen: 4 });
+    // 06.11.2026 · droits-fuites B1 (20261106120000) : conf et conf2 sont des parts du MA — deux paires de plus.
+    expect(await weltPruefen("VT2609", VT)).toEqual({ lesbar: 12, eigen: 6 });
   }, 300000);
 
   it("monde à la taille de la Production (86 MA ; material ≥ 300 entrées / 250 Ko)", async () => {
@@ -93,7 +94,7 @@ describe("EXT-13 · ① ② même texte que le KV, pour chaque domaine et chaque
       .toBeGreaterThanOrEqual(300);
     expect(PROD.fuelreq.anfragen.length + PROD.fuelreq.transaktionen.length + PROD.fuelreq.belege.length).toBeGreaterThanOrEqual(200);
     expect(PROD.fuhrpark.fahrzeuge.length + PROD.fuhrpark.zuordnungen.length + PROD.fuhrpark.kfzKosten.length).toBeGreaterThanOrEqual(150);
-    expect(await weltPruefen("Prod", PROD)).toEqual({ lesbar: 14, eigen: 4 });
+    expect(await weltPruefen("Prod", PROD)).toEqual({ lesbar: 12, eigen: 6 });   // droits-fuites B1 : conf, conf2
   }, 300000);
 });
 

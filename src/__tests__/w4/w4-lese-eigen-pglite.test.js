@@ -82,6 +82,7 @@ describe("W4 R3.2 · la porte et la part du Mitarbeiter", () => {
   it("plusieurs clés, une requête : la part, la valeur entière et le refus côte à côte", async () => {
     const r = await tuer(MA1, [FAELLE.fuelreq.key, "state:personalakte", FAELLE.qualis.key]);
     expect(r.map((z) => [z.key, z.quelle, z.da])).toEqual([[FAELLE.fuelreq.key, "eigen", true], ["state:personalakte", "verweigert", false],
-      [FAELLE.qualis.key, "kv", false]]);   // qualis absente du KV ici : lisible, da faux
+      [FAELLE.qualis.key, "verweigert", false]]);   // qualis absente du KV ici : da faux — depuis droits-fuites B1
+    // (20261106120000) qualis est une part du MA : absente, la porte la dit « verweigert » (aucune valeur), plus « kv »
   });
 });
