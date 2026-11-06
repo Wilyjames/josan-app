@@ -31,8 +31,8 @@ const SCHATTEN = "0 1px 2px color-mix(in srgb,var(--tinte) 4%,transparent),0 14p
 
 export const REFONTE_KOMMUNIKATION_CSS = `
 /* == jetons locaux du canvas (planches 31-37), bornés au ressort == */
-${ROOT},.seg.rf-komm-volet{--rf-k-nacht:#1B2537;--rf-k-nacht-tx:#FFFFFF;--rf-k-papier:#FAF8F3;--rf-k-hell:#FFFBF0;--rf-k-goldrand:#E9D9AE;--rf-k-rand:#D9D3C6;--rf-k-feld:#878071;--rf-k-leise:#8A919C;--rf-k-neu-tx:#4B5563;--rf-k-ok-rand:#CFE3D6;--rf-k-seg-schatten:0 1px 2px rgba(28,32,39,.08)}
-[data-theme=dark] ${ROOT},[data-theme=dark] .seg.rf-komm-volet{--rf-k-nacht:#2F3C57;--rf-k-nacht-tx:#FFFFFF;--rf-k-papier:#171D27;--rf-k-hell:#26221A;--rf-k-goldrand:#5A4A26;--rf-k-rand:#3A4656;--rf-k-feld:#717C8E;--rf-k-leise:#9AA4B2;--rf-k-neu-tx:#A4AFBE;--rf-k-ok-rand:#2A4A34;--rf-k-seg-schatten:0 1px 2px rgba(0,0,0,.4)}
+${ROOT},.seg.rf-komm-volet{--rf-k-nacht:#1B2537;--rf-k-nacht-tx:#FFFFFF;--rf-k-papier:#FAF8F3;--rf-k-hell:#FFFBF0;--rf-k-goldrand:#E9D9AE;--rf-k-rand:#D9D3C6;--rf-k-feld:color-mix(in srgb,var(--rf-k-neu-tx) 65%,var(--rf-k-rand));--rf-k-leise:#8A919C;--rf-k-neu-tx:#4B5563;--rf-k-ok-rand:#CFE3D6;--rf-k-seg-schatten:0 1px 2px rgba(28,32,39,.08)}
+[data-theme=dark] ${ROOT},[data-theme=dark] .seg.rf-komm-volet{--rf-k-nacht:#2F3C57;--rf-k-nacht-tx:#FFFFFF;--rf-k-papier:#171D27;--rf-k-hell:#26221A;--rf-k-goldrand:#5A4A26;--rf-k-rand:#3A4656;--rf-k-feld:color-mix(in srgb,var(--rf-k-neu-tx) 55%,var(--rf-k-rand));--rf-k-leise:#9AA4B2;--rf-k-neu-tx:#A4AFBE;--rf-k-ok-rand:#2A4A34;--rf-k-seg-schatten:0 1px 2px rgba(0,0,0,.4)}
 
 /* == le jeu commun : cartes, en-têtes, tuiles, tableaux, pastilles, boutons, champs == */
 ${SEC()}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
@@ -79,6 +79,7 @@ ${k(".bst-ok")}{min-height:32px;padding:0 12px;border-radius:10px;border:0;backg
 ${k(".bst-nein")}{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600;box-shadow:none}
 /* les champs (canvas : filet D9D3C6, rayon 10, fond papier) — préfixés .shell pour passer devant .shell .inp:not(.jw) de la maison, thème sombre compris */
 .shell ${ROOT} .inp:not(.jw),.shell ${ROOT} select,.shell ${ROOT} textarea,.shell ${ROOT} .jw-knopf{border:1px solid var(--rf-k-feld);border-radius:10px;background:var(--rf-k-papier);color:var(--tinte)}
+.shell ${ROOT} .inp:not(.jw):hover:not(:disabled):not(:focus),.shell ${ROOT} select:hover:not(:disabled):not(:focus),.shell ${ROOT} textarea:hover:not(:disabled):not(:focus){border-color:var(--rf-k-neu-tx)}
 @media screen and (min-width:1021px){.shell ${ROOT} .jw-knopf{min-height:38px;font-size:13.5px}}
 /* le libellé d'un champ : le sourcil de la planche (.ey, comme « Mitarbeiter suchen »), au-dessus du champ, pas un texte gras collé au champ */
 .shell ${ROOT} .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);line-height:1.3}
