@@ -10,7 +10,7 @@ import { queryClient } from "../../../../data/queryClient.js";
 import { css } from "../../../../styles.js";
 import DispoTeamPanel from "../../components/DispoTeamPanel.jsx";
 import { schreibtEmpfangen } from "../../praesenzSpeicher.js";
-import { setDemo, sSet } from "../../../../lib/storage.js";
+import { setDemo, sSet, sGet } from "../../../../lib/storage.js";
 import { NACHRICHTEN_KEY } from "../../logic.js";
 import { gruppeLaden } from "../../gruppeSpeicher.js";
 import { GRUPPE_ID } from "../../gruppe.js";
@@ -76,6 +76,7 @@ function Buehne() {
   // Neue Nachricht « vom Server » : in den Speicher (MEM) UND in die Anzeige.
   window.__bank.neu = async (n) => { const l = [...window.__bank.liste, n]; window.__bank.liste = l; await sSet(NACHRICHTEN_KEY, l); setListe(l); };
   window.__bank.liste = liste;
+  window.__bank.lesen = () => sGet(NACHRICHTEN_KEY, []);
   return (
     <Profiler id="fenster" onRender={onRender}>
       <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={praesenz} start={szene === "liste" || szene === "status" ? "" : szene === "gruppe" || szene === "gruppe-info" ? GRUPPE_ID : BEN.email}

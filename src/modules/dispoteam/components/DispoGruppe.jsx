@@ -16,7 +16,7 @@ import { audioNachricht } from "../audio/vertrag.js";
 import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE_NAME } from "../gruppe.js";
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt } from "../hooks.js";
+import { useSchreibt, useSichtbar } from "../hooks.js";
 import { mitTagen, zitatBauen } from "../modern.js";
 import { istVon, TEXT_MAX } from "../logic.js";
 
@@ -40,7 +40,10 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const schreiben = gruppeSchreibt(signale, gruppe.mitglieder, meinIch, Date.now());
 
   // Offen : alles gilt als gelesen — EINE Schreibung.
-  const zuLesen = useMemo(() => gruppeZuLesen(gruppe.nachrichten, meinIch).join(","), [gruppe.nachrichten, meinIch]);
+  // M1 : onglet caché → rien n'est lu ; au retour visible, lu à ce moment.
+  const sichtbar = useSichtbar();
+  const zuLesenAlle = useMemo(() => gruppeZuLesen(gruppe.nachrichten, meinIch).join(","), [gruppe.nachrichten, meinIch]);
+  const zuLesen = sichtbar ? zuLesenAlle : "";
   useEffect(() => {
     if (!zuLesen) return;
     dispoGruppeRepository.vermerken(meinIch, zuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[dispoteam] Gruppe gelesen", e));

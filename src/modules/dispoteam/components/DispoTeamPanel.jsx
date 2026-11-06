@@ -25,7 +25,7 @@ import {
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt } from "../hooks.js";
+import { useSchreibt, useSichtbar } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
@@ -313,9 +313,11 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const offenAlle = useMemo(() => zuMarkieren(dispoMsgs, ich, kollege), [dispoMsgs, ich, kollege]);
   const offen = offenAlle.filter((id) => !markiert.current.has(id));
   const antwortNeu = useMemo(() => msgs.some((m) => antwortOffen(m, ich)), [msgs, ich]);
-  const offenSchluessel = offen.join(",") + (antwortNeu ? "|a" : "");
+  // M1 (relecture P4) : onglet caché → rien n'est lu (au plus 2 coches grises) ; au retour visible, lu à ce moment.
+  const sichtbar = useSichtbar();
+  const offenSchluessel = sichtbar ? offen.join(",") + (antwortNeu ? "|a" : "") : "";
   useEffect(() => {
-    if (!offen.length && !antwortNeu) return;
+    if (!sichtbar || (!offen.length && !antwortNeu)) return;
     offen.forEach((id) => markiert.current.add(id));
     dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, offen, kollege)
       .then((r) => { if (r && r.liste) onListe(r.liste); })

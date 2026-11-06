@@ -37,6 +37,14 @@ export function useSchreibt() {
   return useSyncExternalStore(schreibtAbonnieren, schreibtJetzt, schreibtJetzt);
 }
 
+/** 06.11 · relecture P4 (M1) : l'onglet est-il visible ? « gelesen » ne s'écrit que s'il l'est.
+ *  Au serveur (SSR) : visible. */
+const sichtAbo = (f) => { if (typeof document === "undefined") return () => {}; document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f); };
+const sichtJetzt = () => typeof document === "undefined" || document.visibilityState !== "hidden";
+export function useSichtbar() {
+  return useSyncExternalStore(sichtAbo, sichtJetzt, () => true);
+}
+
 /** 06.11 · Teil 4.2 : « aktiv » (Tab sichtbar, eine Geste vor < 5 min) oder
  *  « abwesend » (seit …). Der Zustand wechselt NUR bei einem Übergang — keine
  *  Uhr, die jede Minute sendet : eine einzige Frist, bei jeder Geste neu gestellt

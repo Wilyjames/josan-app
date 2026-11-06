@@ -92,6 +92,20 @@ describe("Teil 4 · im Browser", () => {
     await page.close();
   }, 60000);
 
+  it("④ M1 (relecture P4) : onglet caché → jamais bleu ; retour visible → lu à ce moment", async () => {
+    const page = await oeffnen("szene=haken");
+    const sicht = (z) => page.evaluate((z) => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => z }); document.dispatchEvent(new Event("visibilitychange")); }, z);
+    await sicht("hidden");
+    await page.evaluate(() => window.__bank.neu({ id: "versteckt1", from: "ben.bauer@example.test", fromId: "k-0", to: ["ida@example.test"], toIds: ["k-ida"], text: "Bist du da?", ts: new Date().toISOString(), readBy: ["k-0"] }));
+    await page.waitForTimeout(600);
+    const gelesen = () => page.evaluate(async () => { const l = (await window.__bank.lesen()) || []; const m = l.find((x) => x.id === "versteckt1"); return !!(m && m.gelesenAm && m.gelesenAm["k-ida"]); });
+    expect(await gelesen(), "caché : au plus 2 coches grises").toBe(false);
+    await sicht("visible");
+    await page.waitForTimeout(600);
+    expect(await gelesen(), "visible : lu maintenant").toBe(true);
+    await page.close();
+  }, 60000);
+
   it("kein Netz außer localhost", () => { expect(fremd).toEqual([]); });
 
   it.runIf(process.env.DT_FOTOS === "1")("Aufnahmen 1440 / 390", async () => {
