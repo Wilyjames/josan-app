@@ -1,15 +1,16 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 00:45 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 01:15 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4. J'ai rebâti ca85b48a4 ici : index.html et les 121 fichiers d'assets servis sont identiques octet pour octet. Le train 21 part de cette base.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
   - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS par l'angle preuve-b. Le 4e tour les remplacera.
   - Refs locales de sauvegarde : 37c04f2f8 (suivi s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7).
 - Il me reste, pour le train 21 :
-  - 8 : la relecture post-prod de la refonte ; 2 angles sur 5 acceptés ;
-  - 6 : la garde d5 complète, dont l'épreuve tourne, puis la relecture des correctifs de K3 (d5, contraste C.prim, grille Anträge, menue-suche, sec-b) dès qu'il les pousse ; et le suivi de s53, 2e tour ;
-  - 1 : e09, 4e et dernier tour à venir.
+  - 9 (neuf, accord du coordinateur à 00:08 UTC) : **r355**, le nettoyage des commentaires CSS ne couvre pas src/styles/refonte/ (correctif en cours) ;
+  - 8 : la relecture post-prod de la refonte. 3 angles sur 5 ont rendu : fusions et hors-aspect ACCEPTÉS, bancs-adaptés REJETÉ (r355) ;
+  - 6 : la garde d5 complète (épreuve en cours), puis la relecture des correctifs de K3 dès qu'il les pousse ; et le suivi de s53, 2e tour ;
+  - 1 : e09, 4e et dernier tour, sous la décision du coordinateur (ce qui reste se DÉCLARE).
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
-## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 00:45 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
+## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
 - 1 EN COURS : e09a1ad6e, **3e tour**.
   - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
     - E3 : un import() à gabarit du registre, hors recensement.
@@ -18,8 +19,10 @@
   - Correctif du 3e tour : c47a979b6 et 013dc5c21 (23:55 Berlin, locaux). **REJETÉ par l'angle preuve-b** (00:39 Berlin).
     - Bloquant : le nouveau ② épingle des comptes du registre ([715, 11, 12*16, 33], 33*16, 33*11, HAELFTE = 358…). Il rougirait sans rien comparer dès que la chaîne change le nombre de portes.
     - Mineur : « sous 30 s » ne tient, chez le coordinateur, que test par test ; le ② entier et le fichier dépassent.
-    - Les angles mutants-a et régression du 3e tour finissent ; le 4e tour, le DERNIER, suivra. Rien de poussé.
-  - S'il est accepté : rebase sur ca85b48a4, cherry-pick à blanc, 7 bancs diagnose, push en avance rapide, hash pour le train 21.
+    - L'angle mutants-a REJETTE aussi. Bloquant : une clé formée à l'exécution et passée à funktionZustand(zeile, spalte) échappe au banc (H01). Mineurs : homonyme réaffecté (H03), <z.schirm/> (H05), vue combinée jamais rendue par ①, faux rouges.
+    - **Décision du coordinateur (23:46 UTC, par délégation de Wilfrid)** : le 4e tour est le DERNIER. S'il est encore rejeté, on DÉCLARE les limites : bloc « Non couvert, à dessein » exact, et un it.skip « connu-limité » avec sa raison. Il le prend au train 21 sous cette forme.
+    - Appliquée dans le workflow à 00:47 Berlin (reprise depuis le cache). Le correctif du 4e tour corrige ce qui est sûr, d'abord les comptes épinglés, et déclare le reste. Ses 3 angles savent que les limites déclarées sont acceptées. S'il reste des bloquants : déclaration finale automatique, puis contrôle de conformité. Rien de poussé.
+  - À la fin : rebase sur ca85b48a4, 7 bancs diagnose, push en avance rapide, hash pour le train 21.
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
   - Laissé à dessein : « l.131 », périmé, dans un commentaire d'App.jsx:3635. Partagé avec K3 (GO 21:42, point 4).
@@ -69,8 +72,28 @@
     - 99 hunks dans 35 fichiers : 76 classes, 14 couleurs, 2 textes, 4 logiques, 3 structures, tous couverts par GO ou par l'UEBERGABE §3.
     - Ancres : 3627 → 3628, seule menue-suche s'ajoute.
     - 5 mineurs. Le coordinateur en a passé deux à K3 (GO 00:40 : aria-label de menue-suche, garde sec-b de design.sektionen-koerper). Les trois autres : --fokus pas listé dans « À voir par Wilfrid », MIT_PALETTE_JETONS, noms de modèle préexistants dans un fichier du diff.
-  - Encore en cours : bancs-adaptés, bancs-larges (Lohn/LN, règle des 696), build-identité, puis la contre-vérification de chaque angle qui a des trouvailles.
+  - **Angle bancs-adaptés : REJETÉ**, un bloquant confirmé dans ce qui est servi (pas un bloquant de retour arrière).
+    - r355 ③ est vert sur une prémisse fausse. Le banc (l. 97-118) dit que le build retire aussi les commentaires de src/styles/refonte/. Or le filtre du plugin, /\/src\/styles(\.js|\/[^/]+\.js)$/ (scripts/lib/css-kommentare.mjs:98), ne prend pas les sous-dossiers.
+    - Vérifié par moi sur la prod : stil-DMY4Xo0K.js (1,35 Mo) porte 188 commentaires CSS de la refonte, 14,1 Ko. Ils citent 3 fois Wilfrid, sans donnée de paie, adresse, secret ni nom de modèle.
+    - Le correctif est pris ici (point 9).
+    - 6 mineurs, en contre-vérification :
+      - design.kontrast-kopfzeile : toContain élargi à un jeton non résolu ; le blanc en en-tête passe de trois façons ;
+      - wortlaut-444 : plafonds relevés, et la digue ne voit plus les couleurs en dur des feuilles de la refonte ;
+      - ui-bilanz-qm-breite : « BREITE_FEIN_CSS en dernier » ne protège plus les ordres du propriétaire contre REFONTE_CSS (mutant O2 vert) ;
+      - design.schrift-einheitlich adapté sans réponse de Wilfrid dans GO (procédure) ;
+      - annonce incomplète : 8 bancs annoncés pour 21 fichiers de banc changés, dont _harmonie.js, qui change la comparaison de 16 bancs ;
+      - styles-zitate-verankert : jetons regelés sans re-mesurer les lecteurs (citations périmées).
+    - Ce qui tient : 49 mutants du produit ; les anciennes versions des bancs rougissent sur le nouveau produit, 18/18, chacune sur l'assertion adaptée.
+  - Encore en cours : bancs-larges (Lohn/LN, règle des 696), build-identité, puis les contre-vérifications.
   - Les deux défauts d'aspect du coordinateur (contraste C.prim, grille Anträge) ne sont pas refaits ici : je relirai les correctifs de K3.
+- 9 EN COURS (accord du coordinateur à 00:08 UTC) : **r355**, sur ca85b48a4, pour le train 21. Hors aspect : build et banc.
+  - Les 5 conditions du coordinateur :
+    1. le filtre couvre src/styles/**/*.js ;
+    2. r355 lit le VRAI filtre du plugin ;
+    3. le banc est ROUGE d'abord sur les octets du build, puis VERT ;
+    4. la CSS servie, commentaires retirés, est identique octet pour octet avant et après (prouvé au niveau des modules et du bundle) ;
+    5. AUCUNE ligne de src/styles/refonte/ n'est touchée.
+  - Correctif lancé à 01:07 Berlin, relecture adverse ensuite (2 tours au plus), puis le hash.
 - 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
