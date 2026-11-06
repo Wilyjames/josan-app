@@ -705,7 +705,6 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
-    const abgeschlossen = vorschussAbgeschlossen(S, tx); if (abgeschlossen) throw new Error(abgeschlossen);   // 06.11.2026 (AUDIT-KOSTEN K02/K03) : l'avance est déjà tranchée — un Beleg tardif (écran resté ouvert, envoi rejoué hors ligne) n'ajoute plus de dette
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
@@ -713,7 +712,7 @@ const kv = {
     const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
     await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
     const jetzt = new Date().toISOString(); const dateienSha256 = await belegShasLesen([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])]); const doppel = await doppelTor(S, { id: alt ? alt.id : null, dateiId, dateien: [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])], dateienSha256, ocrTickets, kmStand, belegBetrag, createdAt: jetzt }, { transaktionId, maId, weg: "app" });   // 27.10.2026 (R3.2) : un même Tankbeleg ne s'envoie pas deux fois
-    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const diff = belegDifferenz(belegBetrag, basis);   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
+    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const gesperrt = vorschussAbgeschlossen(S, tx); const diff = gesperrt ? 0 : belegDifferenz(belegBetrag, basis);   // 06.11.2026 (AUDIT-KOSTEN K02/K03, décision A) : avance déjà tranchée → le Beleg est GARDÉ, aucune différence n'est posée   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
       dateiId: dateiId || null,
@@ -736,6 +735,7 @@ const kv = {
         .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) })),
       status: "eingereicht", createdAt: jetzt, dateienSha256, clientRequestId: clean(clientRequestId) || null, doppelFreigabeId: doppel.freigabe ? doppel.freigabe.id : null,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
+      ...(gesperrt ? { differenzGesperrt: gesperrt } : {}),   // K02/K03 : la raison, lue par l'écran de Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.
       baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
       // km au compteur au moment du plein (Wortlaut).
@@ -1387,7 +1387,7 @@ const kv = {
     // ② rebooking : seul le DELTA par rapport à ce qui est déjà au compte.
     const verbucht = alt.verbuchtDifferenz != null ? alt.verbuchtDifferenz
       : Math.min(belegDifferenz(alt.belegBetrag, belegBasis(alt)), 0);
-    const neuDiff = Math.min(belegDifferenz(summe, belegBasis(alt)), 0);
+    const neuDiff = vorschussAbgeschlossen(S, tx) ? verbucht : Math.min(belegDifferenz(summe, belegBasis(alt)), 0);   // 06.11.2026 (K02/K03) : avance tranchée → rien ne bouge au compte
     const delta = rund2(neuDiff - verbucht);
 
     const jetzt = new Date().toISOString(); const frischeDateien = neueDateien.filter((d) => !(alt.dateien || [alt.dateiId]).includes(d)); const neuSha = await belegShasLesen(frischeDateien); const doppel = await doppelTor(S, { id: null, dateiId: frischeDateien[0] || null, dateien: frischeDateien, dateienSha256: neuSha, ocrTickets, belegBetrag: zusatz, createdAt: jetzt }, { transaktionId, maId, akteur, weg: "nachreichen" });   // 27.10.2026 (R3.2) : le Nachreichen n'ajoute pas un Beleg déjà envoyé — ni un autre, ni une page déjà jointe à celui-ci
@@ -1759,7 +1759,7 @@ const kv = {
       : b.belegBetrag;
     const verbucht = b.verbuchtDifferenz != null ? b.verbuchtDifferenz
       : Math.min(belegDifferenz(b.belegBetrag, belegBasis(b)), 0);
-    const neu = Math.min(rund2(final - belegBasis(b)), 0);
+    const neu = vorschussAbgeschlossen(S, tx) ? verbucht : Math.min(rund2(final - belegBasis(b)), 0);   // 06.11.2026 (K02/K03) : avance tranchée → la Prüfung ne rebooke rien
     const delta = rund2(neu - verbucht);
 
     const jetzt = new Date().toISOString();
@@ -3191,23 +3191,24 @@ function vorschussAlsSchuld(S, anfrageId) {
 // ------------------------------------------------------------
 //  06.11.2026 · AUDIT-KOSTEN K02 / K03 — UN BELEG TARDIF NE DOUBLE PAS LA
 //  DETTE. Quand le Kraftstoff-Manager a déjà TRANCHÉ l'avance — « fehlendes
-//  Geld » (`storno_vorschuss` non contre-passé) ou Rückzahlung soldée —, la
-//  dette du salarié est fixée. Un Tankbeleg déposé ENSUITE (écran ouvert
-//  avant la décision, envoi rejoué par la file hors ligne) ajoutait sa
-//  `tankbeleg_differenz` par-dessus : 50 € reçus, 60 € proposés sur la paie.
-//  La porte refuse, avec le motif et le chemin de retour : contre-passer
-//  l'argent manquant (`bewegungStornieren`) ou rouvrir la Rückzahlung
-//  (`rueckzahlungWiederOeffnen`) rend le dépôt possible. Garde au point de
-//  passage unique (convention n°239/n°245), pas seulement dans l'écran.
-//  Rend le motif du refus, ou null.
+//  Geld » (`storno_vorschuss` non contre-passé sur la transaction) ou
+//  Rückzahlung `erledigt` sur l'Anfrage —, la dette du salarié est fixée. Un
+//  Tankbeleg déposé ENSUITE (écran ouvert avant la décision, envoi rejoué par
+//  la file hors ligne) ajoutait sa `tankbeleg_differenz` par-dessus : 50 €
+//  reçus, 60 € proposés sur la paie. Décision de A (06.11) : AUCUNE
+//  différence n'est posée — le Beleg est gardé (pièce justificative), ni le
+//  dépôt, ni le nachreichen, ni la Prüfung ne bougent le compte. Jugé à
+//  chaque porte sur l'état du moment : la contre-passation de l'argent
+//  manquant (`bewegungStornieren`) ou la réouverture de la Rückzahlung rend
+//  à la Prüfung son rebooking normal. Rend la raison, ou null.
 // ------------------------------------------------------------
 function vorschussAbgeschlossen(S, tx) {
   if (!tx) return null;
   const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
   if (bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id)))
-    return "Fehlendes Geld ist für diese Transaktion bereits gebucht — Tankbeleg nicht mehr möglich. Bitte im Chat beim Kraftstoff-Manager melden.";
+    return "fehlendes_geld";
   if ((S.rueckzahlungen || []).some((r) => r && r.anfrageId === tx.anfrageId && r.status === "erledigt"))
-    return "Rückzahlung für diese Anfrage bereits erledigt — Tankbeleg nicht mehr möglich. Bitte im Chat beim Kraftstoff-Manager melden.";
+    return "rueckzahlung_erledigt";
   return null;
 }
 
