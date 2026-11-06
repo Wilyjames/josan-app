@@ -1,3 +1,8 @@
+# ÉTAT gate-sweep — 2026-11-06 ~15:00 UTC : H2-bis D9 fail-closed — coord/h2-bis @ c5a76011a
+- D9 (décision coordinateur, fail-closed) : banc h2bis-7 ④ vert, mutant (garde 492 coupée) rouge, sim5-conf2 ④ vert. Aucun changement de code : la garde H2 · 492 le tient.
+- POUR LE TRAIN 22 : portee() (scripts/v10/lauf4/leser-anker.mjs:154) borne le parcours à 500 composants et TRONQUE SANS LE DIRE (écrans P5 menue/mobbar enracinés dans App.jsx : tout composant ajouté fait tomber une ancre, ici lohn-nachweis-azk-korrektur 9→4 en V3, 2→1 en K7). Elle doit au minimum signaler la troncature. Pas le fichier de ce lot.
+- Rien porté vers A ni B.
+
 # ÉTAT gate-sweep — 2026-11-06 ~14:30 UTC : H2-bis TOUR 2 RENDU — coord/h2-bis @ 8628e16cd (avance rapide depuis 29dbdaecd)
 - Rejet de 29dbdaecd par la relecture du coordinateur : M1 (coupe à 60 Kio dans imVerlauf), M2 (exemption définitive de la borne) et 6 mineurs. Tous corrigés, chacun rouge → vert → mutant (67f0af664). Essais du coordinateur dans src/__tests__/h2bis/zz-*.test.js.
 - Tables ANKER-LECTEUR-V3/K7 NON posées (remises à 57734cf9b) : portee() borne le parcours à 500 composants, la Tafel en ajoute → lohn-nachweis-azk-korrektur passe sous la borne pour menue/mobbar. La chaîne les refait au train (8628e16cd).
