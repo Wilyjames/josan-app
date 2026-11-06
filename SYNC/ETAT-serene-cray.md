@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 03:34 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 03:42 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
@@ -33,12 +33,19 @@
     - Le bloquant : le point (4) du coordinateur n'est pas tenu. La CSS servie n'est pas identique octet pour octet, commentaires mis à part, parce que les 19 feuilles de src/styles/refonte/ passent aussi par l'étape des blancs (cssLeerraumKuerzen). L'auteur l'avait décidé seul.
     - S'y ajoutent 4 mineurs : ④ trop étroit, la neutralité des blancs non gardée par le banc, le point (3) tenu au niveau des modules et pas des octets de dist, le motif « .+ » trop large.
     - Le tour 2 est en cours. Une fois le correctif accepté, je vérifie aussi, cueilli sur la tête de K3, que les commentaires de la refonte qui citent Wilfrid (GO 03:05 : basis.js:44, dispo.js:172, verwaltung.js:102) ne partent plus dans le paquet ;
-  - 8 : la relecture post-prod : 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
+  - 8 : la relecture post-prod. Depuis 02:35 UTC, les 5 angles sont rendus ; bancs-larges est ACCEPTÉ : 1174 fichiers verts sur 1175, 15 759 tests. Le seul rouge, sim5-t6u-cascade-16:241, est déjà rouge en prod et déclenché par 7aed5e9b6 (train 19) ; le périmètre de K3, 387 fichiers, est tout vert. Contre-vérification de bancs-larges en cours. Avant, il y avait 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
   - 6 : la garde d5 complète : sa contre-vérification l'a REJETÉE à 01:36 UTC. Elle exigeait la forme d'un appel, pas l'appel effectif : 15 évasions neuves et 7 faux rouges. Un 2e tour est en cours directement sur a1af85c58 (4 fermetures statiques ou exécution avec doublures, faux rouges FR02, FR03 et FR05 corrigés, bloc « CE QU'ELLE NE PROUVE PAS » exact), avec ed9777fb2 si c'est sûr. Il remplace le portage ;
-  - s53, 2e tour : commit c46fea429 sur 1b34eef3e, en relecture adverse ;
-  - 1 : e09, 4e et dernier tour : commits refaits (d177ec706, 0bdfb7a8d), en vérification adverse. Ce qui reste se DÉCLARE ;
+  - s53, 2e tour : la relecture #1 (02:36 UTC) a REJETÉ c46fea429, qui ne change que le banc. Trois bloquants :
+    - 31 évasions neuves non déclarées laissent ③ vert alors que « + Baustelle » n'est pas offert ou est caché ;
+    - FLUSS a tort dans deux cas (un finally qui écrase le return) ;
+    - l'en-tête et le message promettent plus que le banc ne vérifie, et la liste NON COUVERT n'est pas exhaustive.
+    Il y a aussi 5 mineurs. Le tour 2 est en cours ;
+  - 1 : e09, 4e et dernier tour : commits refaits (d177ec706, 0bdfb7a8d), en vérification adverse. preuve-b ACCEPTE (2 mineurs) ; mutants-a et regression sont en cours. Ce qui reste se DÉCLARE ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; points 2, 5 et 6 repris dès que la charge le permet ;
-  - option A : la relecture du tutoriel sur ed9777fb2 (en pause pour le disque, reprise après les vérificateurs d'e09).
+  - option A : la relecture du tutoriel sur ed9777fb2 (en pause pour le disque, reprise après les vérificateurs d'e09) ;
+  - train 22, priorité basse, après le hotfix, d5 et r355 (coordinateur, 03:37 Berlin) : sim5-t6u-cascade-16:241. Il faut prouver, rouge d'abord, si 7aed5e9b6 a changé unterkunft/repository.js à tort ou si seule l'épingle de longueur est à mettre à jour.
+    - Première lecture : 7aed5e9b6 n'ajoute que 2 lignes, la garde d'idempotence de _zuordnungen.beenden, avec son banc w6. Le banc sim5 n'épingle que la longueur, 2420 attendus pour 2422 à présent.
+    - C'est très probablement l'épingle seule, mais ce n'est pas encore prouvé.
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
