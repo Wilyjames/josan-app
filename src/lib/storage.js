@@ -2339,7 +2339,7 @@ async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serv
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
   if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
-  try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
+  if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);schleifeZaehlen(key,eintrag);return r;}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
 }
 const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
@@ -3142,4 +3142,26 @@ function spurDetailsKappen(d){
   for(const f of Object.keys(out))if(f!=="ueberschrieben"&&f!=="gekappt"&&spurBytes(out[f])>4096)out[f]={gekappt:true,bytes:spurBytes(out[f])};
   while(spurBytes(out)>SPUR_DETAILS_GRENZE&&out.ueberschrieben.length){out.ueberschrieben=out.ueberschrieben.slice(0,Math.floor(out.ueberschrieben.length/2));out.gekappt.pfadeGezeigt=out.ueberschrieben.length;}
   return out;
+}
+// ============================================================
+//  H2-bis · 5 (06.11.2026) — UNE BORNE CONTRE LA BOUCLE DE FUSION.
+//  Observé : state:dokumente refusionnée 283 fois en 76 min, kaskade_journal
+//  90 fois (« ganz, ohne Ausgangsstand »). Chaque fusion ABOUTIE d'une même
+//  (clé, ts) est comptée sur le disque (`ausstand:fusionen`, survit au
+//  rechargement) ; à SCHLEIFE_MAX, l'entrée n'est plus fusionnée : elle est
+//  garée (`geparkt.ursache = "schleife"`), visible, et attend un geste
+//  (ausstandBestaetigen / ausstandVerwerfen). Un tour tombé au réseau ne
+//  compte pas. Un autre ts (nouvelle saisie) remet le compte à zéro.
+//  Banc : src/__tests__/h2bis/h2bis-5-schleife.test.js
+// ============================================================
+const SCHLEIFE_KEY="ausstand:fusionen";const SCHLEIFE_MAX=5;
+function schleifeLesen(){try{const v=localStorage.getItem(SCHLEIFE_KEY);const o=v?JSON.parse(v):{};return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch{return{};}}
+function schleifeErreicht(key,e){const z=schleifeLesen()[key];return !!(z&&e&&z.ts===e.ts&&z.n>=SCHLEIFE_MAX);}
+function schleifeZaehlen(key,e){
+  try{
+    const o=schleifeLesen();const z=o[key];
+    o[key]=z&&e&&z.ts===e.ts?{ts:z.ts,n:z.n+1}:{ts:e?e.ts:null,n:1};
+    const ks=Object.keys(o);if(ks.length>200)for(const k of ks.slice(0,ks.length-200))delete o[k];
+    localStorage.setItem(SCHLEIFE_KEY,JSON.stringify(o));
+  }catch{/* quota : pas de borne, comme avant */}
 }
