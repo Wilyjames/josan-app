@@ -60,3 +60,11 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 - K05 : Majeur confirmé. Raison : décision 33 (« un mois clos ne bouge jamais ») et en-tête de kostenAusMaterial (« l'argent réellement sorti ») — un coût passé ne peut pas dépendre d'un prix saisi après. Hypothèse la plus sûre pour B : figer le prix sur la sortie à l'écriture, prix actuel seulement pour les sorties anciennes sans prix (et le dire).
 - K11 : règle de partage non écrite au Wortlaut. Hypothèse la plus sûre retenue pour B : parts égales par cible distincte de chantier (au centime, reste au premier), ou par jours du `zr_von..zr_bis` si le rec les porte ; jamais 100 % à la première cible.
 - K12 : Majeur et non mineur — le point clé de l'ordre est « chaque saisie arrive une seule fois » ; deux sorties identiques légitimes restent possibles avec deux clefs d'envoi différentes, la garde de 10 s ne distingue pas un rejeu d'un second geste.
+
+## Contre-relectures (VERDICT)
+### kosten-k02 @ 3a1d0ba60 (B.kosten) — ACCEPTÉ POUR K01/K02, À COMPLÉTER POUR K03
+- Diff lu : garde `vorschussAbgeschlossen` dans `belegEinreichen` après l'idempotence ; werksReset vide `doppelVersuche`/`doppelFreigaben`. Bancs k01/k02/k03 du lot = octet pour octet les miens. Rejoués sur 3a1d0ba60 : VERTS.
+- Cas adverses ajoutés (`bancs/k03b-rueckzahlung-offen-dann-beleg.test.js`) :
+  - K02b (Beleg 40 €, fehlendes Geld, puis Nachreichen +5 €) : VERT (dette ≤ 50 €).
+  - **K03b ROUGE** : Rückzahlung de 50 € encore OFFEN → Beleg tardif 40 € accepté (−10 au konto) → Rückzahlung soldée « zurückgezahlt » 50 € → saldo −10 €. L'homme a rendu tout ce qu'il a reçu et doit encore 10 €, qui partent au Lohnabzug. La garde ne regarde que `status === "erledigt"`.
+- Attendu (décision de l'auditeur, même analogie (24)/W34 que B) : refuser aussi le dépôt quand une Rückzahlung `offen` existe sur l'Anfrage (le manager rouvre/annule d'abord), ou ramener la Rückzahlung ouverte au reste (`rueckforderungBetrag`). Refuser est le plus sûr.
