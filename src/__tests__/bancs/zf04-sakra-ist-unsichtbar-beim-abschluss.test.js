@@ -22,9 +22,12 @@ const offeneIstZeiten = (ist, imMonat) => Object.entries(ist || {})
   .filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;
 
 describe("ZF-04 · Ist du Sakra : ni décidé, ni compté ouvert", () => {
-  it("témoin : le prédicat cité est bien celui de LohnBereich", () => {
+  // B.zf01, 06.11.2026 : témoin mis à jour — la contre-épreuve de C (06b860a06) demande que LohnBereich
+  // quitte ce prédicat pour la règle unique `istUnentschieden` ; le prédicat recopié ci-dessous reste la
+  // mesure de la marque « offen » qu'il suffit à compter.
+  it("témoin : LohnBereich compte avec la règle unique des deux clôtures", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
-    expect(src).toContain('.filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;');
+    expect(src).toContain("istUnentschieden({ ist: r, plan:");
   });
   it("la paie reste au plan (non décidé) …", () => {
     const r = istEinsatz({ von: "07:00", bis: "15:00", net: 450 }, fall, "2026-11-03");
