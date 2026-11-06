@@ -124,7 +124,7 @@ const MONAT = `
 .co-monat .drow{padding:8px 0;font-size:13.5px}
 .co-monat .drow+.drow{border-top:1px solid var(--linie-weich)}
 @media(min-width:561px){
-.co-monat .bl{width:auto;flex:0 1 110px;min-width:0;overflow-wrap:anywhere}
+.co-monat .bl{width:auto;flex:0 1 110px;min-width:0;overflow-wrap:break-word}
 .co-monat .bv{width:auto;flex:0 0 auto;min-width:44px;text-align:right}
 }
 `;
@@ -149,7 +149,7 @@ const WIRTSCHAFT = `
 .wis .wis-titel{font-weight:700;letter-spacing:-.01em}
 .wis .wis-h3{font-size:16px;font-weight:650}
 .wis .wis-tabelle-halt+.wis-h3{margin-top:16px}
-.wis .wis-rang-t{font-size:13.5px;overflow-wrap:anywhere}
+.wis .wis-rang-t{font-size:13.5px;overflow-wrap:break-word}
 .wis .field>span{font-size:13px;font-weight:600;color:var(--tinte)}
 .wis .wis-form{align-items:start}
 .wis .datum-feld.leer{padding:0 12px;border-style:solid;background:var(--flaeche);text-align:left;font-size:13px}

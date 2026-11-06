@@ -104,6 +104,11 @@ export const REFONTE_KOPF_CSS = `
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-stern{grid-column:2;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-link{grid-column:3;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{grid-column:1/-1;grid-row:2;padding-left:24px;top:36px}
+ /* ce qui colle SOUS l'en-tête suit ses 36 px de plus : la file du LN-Dossier (styles.js:13418, collée à 56 px)
+    et la barre des jours du Wochenplan (--wm-kopf-oben = hauteur de la seule barre, App.jsx:6512) */
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px);max-height:calc(100vh - 8rem - 36px)}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-tage-leiste{top:calc(var(--wm-kopf-oben,0px) + 36px)}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px)}
  .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 }
 @media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:30px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:30px}}

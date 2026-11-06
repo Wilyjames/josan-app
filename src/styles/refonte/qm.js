@@ -271,7 +271,7 @@ ${k(".vlf-e:hover", V)}{background:var(--rf-qm-hell);box-shadow:none;border-colo
 ${k(".vlf-dom", V)}{display:inline-flex;align-items:center;padding:2px 6px;border:0;border-radius:5px;background:var(--st-neutral-fl);color:var(--rf-qm-neu);font-size:var(--fs-xxs);font-weight:700;text-transform:uppercase}
 ${k(".vlf-akt", V)}{font-weight:600;color:var(--tinte)}
 ${k(".vlf-e-m", V)}{color:var(--tx-muted)}
-${k(".vlf-e-m .kf-chip", V)}{min-height:22px;font-size:var(--fs-xs);white-space:normal;max-width:100%;overflow-wrap:anywhere}
+${k(".vlf-e-m .kf-chip", V)}{min-height:22px;font-size:var(--fs-xs);white-space:normal;max-width:100%;overflow-wrap:break-word}
 ${k(".vlf-korr-akt .linkbtn", V)}{color:var(--rf-qm-gold-tx);font-size:var(--fs-sm);font-weight:600}
 @media(max-width:640px){
  ${k(".dayname", V)}{padding:10px 14px}
