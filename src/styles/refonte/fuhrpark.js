@@ -43,7 +43,7 @@ ${k(".kf-lt")},.shell .kf-lt${R},[data-theme=dark] .shell .kf-lt${R}{gap:16px}
 ${k(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:var(--rf-fp-ombre)}
 ${k(".sec>.sec-h")}{background:var(--flaeche);background-image:none;border-bottom:1px solid var(--linie-weich);border-radius:20px 20px 0 0;column-gap:10px}
 ${k(".sec>.sec-h:after")}{display:none}
-${k(".sec-h>.sec-t")}{color:var(--tinte);font-size:16px;font-weight:650;letter-spacing:.02em;text-shadow:none}
+${k(".sec-h>.sec-t")}{color:var(--tinte);text-shadow:none}
 ${k(".sec>.sec-b")}{padding:16px 18px}
 ${k(".sec-h>.kf-chip,.sec-h .sec-act>.kf-chip")}{background:var(--st-neutral-fl);color:var(--rf-fp-neu)}
 
@@ -64,7 +64,7 @@ ${k(".kf-item-g.kf-effizienz,.kf-effizienz .kf-chip")}{font-style:normal}
 ${k(".kf-item+.kf-lt-akt")}{padding:10px 18px 12px 18px;margin:0;border-bottom:1px solid var(--linie-weich)}
 ${k(".drow")}{border-top:1px solid var(--linie-weich);padding:12px 18px;color:var(--tinte)}
 
-/* == formulaire de saisie : la carte « bearbeiten » (filet chaud, tête #FFFBF0) == */
+/* == formulaire de saisie : la carte « bearbeiten » (filet chaud, tête FFFBF0) == */
 ${k(".kf-item.rf-fuhrpark-form")}{background:var(--flaeche);border:1px solid var(--rf-fp-offen-rand);border-radius:16px;box-shadow:none;padding:14px 18px}
 ${k(".kf-item.rf-fuhrpark-form>.kf-item-h")}{background:var(--rf-fp-offen);margin:-14px -18px 4px;padding:12px 18px;border-bottom:1px solid var(--linie-weich);border-radius:15px 15px 0 0}
 
@@ -76,7 +76,7 @@ ${k(".kf-chip.rot,.wchip.red")}{background:var(--st-gefahr-fl);color:var(--st-ge
 ${k(".kf-chip.blau,.wchip.blue")}{background:var(--st-info-fl);color:var(--st-info)}
 ${k(".kf-chip.grau")}{background:var(--st-neutral-fl);color:var(--rf-fp-neu)}
 
-/* == boutons : .ghost / .mini (blanc, filet #D9D3C6) et .prim (or, texte nuit) == */
+/* == boutons : .ghost / .mini (blanc, filet D9D3C6) et .prim (or, texte nuit) == */
 ${k(".btn-ghost")}{background:var(--flaeche);border:1px solid var(--rf-fp-filet);color:var(--tinte);border-radius:10px;font-weight:600;box-shadow:none}
 ${k(".btn-ghost:hover:not(:disabled)")}{background:var(--rf-fp-papier);border-color:var(--rf-fp-filet)}
 ${k(".btn-prim")}{background:var(--akzent);background-image:none;border:1px solid var(--akzent);color:var(--rf-fp-nacht);border-radius:10px;font-weight:650;letter-spacing:0;box-shadow:none;text-shadow:none}
@@ -92,7 +92,10 @@ ${k(".seg2 button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 [data-theme=dark] .shell ${R} .seg2 button.on{background:var(--flaeche-hoch)}
 
 /* == tuiles chiffrées (.kpi) == */
-${k(".kf-lt-betraege")}{gap:12px}
+${k(".kf-lt-betraege")}{gap:12px;flex-wrap:wrap}
+/* une tuile ne descend pas sous la largeur de son montant (28 px) : à 1024 px, les quatre tuiles de Kfz-Kosten
+   rognaient « 5.850,00 € » (scrollWidth 144 > 117) ; elles passent à la ligne deux par deux au lieu de rogner. */
+${k(".kf-lt-betraege>.kf-lt-b")}{flex:1 1 180px;min-width:0}
 ${k(".kf-lt-betraege>.kf-lt-b")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none;font-style:normal}
 ${k(".kf-lt-betraege>.kf-lt-b .lbl")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);font-style:normal}
 ${k(".kf-lt-betraege>.kf-lt-b>b")}{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--tinte);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
