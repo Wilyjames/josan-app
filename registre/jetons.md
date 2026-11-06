@@ -20,3 +20,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 ## 06.11 21:15Z — plage de migrations B étendue
 - B : 20261108100000-20261108999999 (en plus de 20261107100000-199999). B la redécoupe entre ses fenêtres et la note dans etat/B.md.
 - 420, 14891-14892, 14914 → doku-d123 (B.doku), accordé 06.11 21:18Z
+- 607, 6934, 9482, 9488 → r1-reindex (B.r1), accordé 06.11 21:26Z
