@@ -27,5 +27,10 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 ## Ordre proposé
 2 → 3 → 7 (si accord sur la sémantique de repli) → 5a (après ma-erreichbarkeit) → mineur rejeu → 1 → 6 → 4 (après h2-bis) → 8/9/10.
 
+## Point 7 — reporté à serene-H3 (ordre du coordinateur) : mesure et piste
+- Mesure (code 0da52d588) : `setLoaded(true)` (`App.jsx:1636`) attend, dans l'ordre, l'index (`flaggeUndIndex`), la fenêtre des semaines (`wochenLesen`, délai `PLAN_LESE_FRIST_MS` 30 s, `planung.js:1241`), `vorab.sd`, `vorab.zust` (25 clés groupées, `mitLeseFrist` 30 s, `storage.js:2519`), `vorab.mig`, `vorab.lohn`, `vorab.ui`. Toutes partent ensemble (`bootVorab`, `ladeplan.js:223`) ; la plus lente fixe l'écran : une seule à 30 s = 30 s d'écran « wird geladen ».
+- Piste : un délai de DÉMARRAGE (≈ 8 s) dans `bootVorab`, qui rend pour la lecture en retard ce qu'une lecture tombée rend aujourd'hui (repli miroir + bandeau « Lesefehler »), la lecture continuant en fond et posant sa valeur à l'arrivée. Condition : la valeur de repli ne doit jamais repartir au serveur comme une écriture (c'est exactement la sémantique « lecture tombée » de H3). 0 jeton App.jsx si fait dans `ladeplan.js`.
+
 ## État
-- 06.11 : plan envoyé au coordinateur, en attente de l'ordre.
+- 06.11 : plan envoyé ; ordre reçu : 2 → 3 → recul du rejeu → 1 → 6 ; 7 à H3 ; 5a après ma-erreichbarkeit T8 ; 5b archivage des lus > 90 j derrière interrupteur éteint ; 4 après h2-bis.
+- 06.11 : point 2 `22fa17d13` (MA schlank prod AN), point 3 `dd59e031d` (premier tic ciblé). Premier RENDU.
