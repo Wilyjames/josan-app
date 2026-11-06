@@ -11,7 +11,7 @@
 | B.stat | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
 | B.notation | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
 | B.admin | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
-| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) ; puis R4 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
+| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
 | B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
 | B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6, L-D8, L-D9 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
