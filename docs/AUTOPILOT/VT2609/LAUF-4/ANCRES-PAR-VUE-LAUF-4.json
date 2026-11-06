@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T21:52:01.027Z",
+ "erzeugtAm": "2026-11-06T22:02:13.745Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3014,
+  "ancresDansLeCode": 3016,
   "vues": 77,
   "ancresIntrouvables": 223,
   "avecCandidate": 55,
   "sansCandidate": 168,
   "lecturesConcernees": 539,
-  "lecturesTotales": 13783
+  "lecturesTotales": 13779
  },
  "parVue": {
   "*dispo": [
@@ -3619,24 +3619,34 @@
     "zeile": 217
    },
    {
+    "anker": "start.push-blockiert",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "start.push-blockiert.ok",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 95
+   },
+   {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
+    "zeile": 162
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
+    "zeile": 170
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
+    "zeile": 131
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
+    "zeile": 138
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -5771,24 +5781,34 @@
     "zeile": 217
    },
    {
+    "anker": "start.push-blockiert",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "start.push-blockiert.ok",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 95
+   },
+   {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
+    "zeile": 162
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
+    "zeile": 170
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
+    "zeile": 131
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
+    "zeile": 138
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -9175,22 +9195,22 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1367
+    "zeile": 1368
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1414
+    "zeile": 1415
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 982
+    "zeile": 983
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2125
+    "zeile": 2126
    },
    {
     "anker": "statistiker-alarme",
@@ -9200,22 +9220,22 @@
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1716
+    "zeile": 1717
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1777
+    "zeile": 1778
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1814
+    "zeile": 1815
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
@@ -9235,17 +9255,17 @@
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 900
+    "zeile": 901
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 598
+    "zeile": 599
    },
    {
     "anker": "statistiker-periode",
@@ -9260,17 +9280,17 @@
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 589
+    "zeile": 590
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1245
+    "zeile": 1246
    },
    {
     "anker": "statistiker-simulation",
@@ -9280,7 +9300,7 @@
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 703
+    "zeile": 704
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -9295,12 +9315,12 @@
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1579
+    "zeile": 1580
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2096
+    "zeile": 2097
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -17301,34 +17321,44 @@
     "zeile": 309
    },
    {
+    "anker": "start.push-blockiert",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "start.push-blockiert.ok",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 95
+   },
+   {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
+    "zeile": 162
    },
    {
     "anker": "start.push-einladung.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
+    "zeile": 170
    },
    {
     "anker": "start.push-handy",
     "datei": "src/modules/notifications/components/PushAufsHandy.jsx",
-    "zeile": 32
+    "zeile": 35
    },
    {
     "anker": "start.push-handy.spaeter",
     "datei": "src/modules/notifications/components/PushAufsHandy.jsx",
-    "zeile": 40
+    "zeile": 43
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
+    "zeile": 131
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
+    "zeile": 138
    },
    {
     "anker": "start.satz",
@@ -23809,7 +23839,7 @@
    {
     "anker": "material.ausgabe-buchen",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 346
+    "zeile": 354
    },
    {
     "anker": "material.ausgabe-rueckgabe",
@@ -23819,27 +23849,27 @@
    {
     "anker": "material.ausgabe-starten",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 262
+    "zeile": 270
    },
    {
     "anker": "material.ausgabe.baustelle",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 276
+    "zeile": 284
    },
    {
     "anker": "material.ausgabe.empfaenger",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 297
+    "zeile": 305
    },
    {
     "anker": "material.ausgabe.menge",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 282
+    "zeile": 290
    },
    {
     "anker": "material.draussen",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 233
+    "zeile": 241
    },
    {
     "anker": "material.journal.liste",
@@ -24471,7 +24501,7 @@
    {
     "anker": "material.ausgabe-buchen",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 346
+    "zeile": 354
    },
    {
     "anker": "material.ausgabe-rueckgabe",
@@ -24481,27 +24511,27 @@
    {
     "anker": "material.ausgabe-starten",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 262
+    "zeile": 270
    },
    {
     "anker": "material.ausgabe.baustelle",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 276
+    "zeile": 284
    },
    {
     "anker": "material.ausgabe.empfaenger",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 297
+    "zeile": 305
    },
    {
     "anker": "material.ausgabe.menge",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 282
+    "zeile": 290
    },
    {
     "anker": "material.draussen",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-    "zeile": 233
+    "zeile": 241
    },
    {
     "anker": "material.journal.liste",
@@ -30018,22 +30048,22 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1367
+    "zeile": 1368
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1414
+    "zeile": 1415
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 982
+    "zeile": 983
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2125
+    "zeile": 2126
    },
    {
     "anker": "statistiker-alarme",
@@ -30043,22 +30073,22 @@
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1716
+    "zeile": 1717
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1777
+    "zeile": 1778
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1814
+    "zeile": 1815
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
@@ -30078,17 +30108,17 @@
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 900
+    "zeile": 901
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 598
+    "zeile": 599
    },
    {
     "anker": "statistiker-periode",
@@ -30103,17 +30133,17 @@
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 589
+    "zeile": 590
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1245
+    "zeile": 1246
    },
    {
     "anker": "statistiker-simulation",
@@ -30123,7 +30153,7 @@
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 703
+    "zeile": 704
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -30138,12 +30168,12 @@
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1579
+    "zeile": 1580
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2096
+    "zeile": 2097
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -31708,22 +31738,22 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1367
+    "zeile": 1368
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1414
+    "zeile": 1415
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 982
+    "zeile": 983
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2125
+    "zeile": 2126
    },
    {
     "anker": "statistiker-alarme",
@@ -31733,22 +31763,22 @@
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1716
+    "zeile": 1717
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1777
+    "zeile": 1778
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1814
+    "zeile": 1815
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
@@ -31768,17 +31798,17 @@
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 900
+    "zeile": 901
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 598
+    "zeile": 599
    },
    {
     "anker": "statistiker-periode",
@@ -31793,17 +31823,17 @@
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 589
+    "zeile": 590
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1245
+    "zeile": 1246
    },
    {
     "anker": "statistiker-simulation",
@@ -31813,7 +31843,7 @@
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 703
+    "zeile": 704
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -31828,12 +31858,12 @@
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1579
+    "zeile": 1580
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2096
+    "zeile": 2097
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -32260,22 +32290,22 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1367
+    "zeile": 1368
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1414
+    "zeile": 1415
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 982
+    "zeile": 983
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2125
+    "zeile": 2126
    },
    {
     "anker": "statistiker-alarme",
@@ -32285,22 +32315,22 @@
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1716
+    "zeile": 1717
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1777
+    "zeile": 1778
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1814
+    "zeile": 1815
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
@@ -32320,17 +32350,17 @@
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 900
+    "zeile": 901
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 598
+    "zeile": 599
    },
    {
     "anker": "statistiker-periode",
@@ -32345,17 +32375,17 @@
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 589
+    "zeile": 590
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1245
+    "zeile": 1246
    },
    {
     "anker": "statistiker-simulation",
@@ -32365,7 +32395,7 @@
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 703
+    "zeile": 704
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -32380,12 +32410,12 @@
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1579
+    "zeile": 1580
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2096
+    "zeile": 2097
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -36997,27 +37027,27 @@
      {
       "anker": "pm-rentabilitaet",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1367
+      "zeile": 1368
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
+      "zeile": 1415
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
+      "zeile": 983
      },
      {
       "anker": "statistiker-rentab-analysieren",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1245
+      "zeile": 1246
      }
     ]
    }
@@ -37913,27 +37943,27 @@
      {
       "anker": "pm-rentabilitaet",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1367
+      "zeile": 1368
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
+      "zeile": 1415
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
+      "zeile": 983
      },
      {
       "anker": "statistiker-rentab-analysieren",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1245
+      "zeile": 1246
      }
     ]
    },
@@ -38033,7 +38063,7 @@
      {
       "anker": "statzuord",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2096
+      "zeile": 2097
      }
     ]
    },
@@ -39182,27 +39212,27 @@
      {
       "anker": "pm-rentabilitaet",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1367
+      "zeile": 1368
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
+      "zeile": 1415
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
+      "zeile": 983
      },
      {
       "anker": "statistiker-rentab-analysieren",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1245
+      "zeile": 1246
      }
     ]
    }
@@ -39238,17 +39268,17 @@
      {
       "anker": "statistiker-eigene-kosten-erfassen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1716
+      "zeile": 1717
      },
      {
       "anker": "statistiker-eigene-kosten-loeschen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1777
+      "zeile": 1778
      },
      {
       "anker": "statistiker-eigene-kosten-wiederherstellen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1814
+      "zeile": 1815
      },
      {
       "anker": "statistiker-kostenmodell-standard",
@@ -39263,17 +39293,17 @@
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
+      "zeile": 1415
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
+      "zeile": 983
      },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2125
+      "zeile": 2126
      }
     ]
    },
@@ -39289,17 +39319,17 @@
      {
       "anker": "statistiker-eigene-kosten-erfassen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1716
+      "zeile": 1717
      },
      {
       "anker": "statistiker-eigene-kosten-loeschen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1777
+      "zeile": 1778
      },
      {
       "anker": "statistiker-eigene-kosten-wiederherstellen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1814
+      "zeile": 1815
      },
      {
       "anker": "statistiker-kostenmodell-standard",
@@ -39314,17 +39344,17 @@
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
+      "zeile": 1415
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
+      "zeile": 983
      },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2125
+      "zeile": 2126
      }
     ]
    }

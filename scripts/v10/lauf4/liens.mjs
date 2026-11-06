@@ -843,7 +843,7 @@ export class Relevé {
     if (stapel.includes(key) || stapel.length > 6) return [];
     const e = (this.karte.einheiten.get(datei) || []).find((u) => u.name === name);
     if (!e) return [];
-    const d = this.q.get(datei);
+    const d = this.q.get(datei); if (!d) return [];   // train 24 : un fichier hors source (.test.js hors __tests__, ex. src/audit-kosten) ne porte aucun fait (règle l.68)
     const raus = [];
     const lauf = [...stapel, key];
     for (let z = e.von; z <= e.bis; z++) {
