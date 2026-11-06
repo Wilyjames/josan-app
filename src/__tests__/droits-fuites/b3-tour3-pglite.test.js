@@ -24,7 +24,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { basisAufbauen, als, KONTEN, DF, DF_ALLE } from "./_basis.js";
+import { basisAufbauen, als, KONTEN, DF, DF_OHNE } from "./_basis.js";
 
 const ROT = process.env.DF_ROT === "1";
 const VK = "state:verwaltung";
@@ -69,7 +69,7 @@ const teil = async (sub, key) => { const r = (await alsSub(sub, () => q("select 
   return r && r.value ? JSON.parse(r.value) : null; };
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ROT ? DF_ALLE : [] });
+  db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
   await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
   await setzen(VK, { dokumentTypen: TYPEN, maDokumente: DOKS });
@@ -81,7 +81,9 @@ beforeAll(async () => {
   // la fiche « Bert Brandt » de la table : ma_von_name(profiles.name) la trouverait (le chemin d'avant)
   await db.exec("set session_replication_role = replica");
   await q("insert into public.mitarbeiter (id, name, source_key) values ($1, 'Bert Brandt', 'ma:bert-b')", [UUID.bert]);
-  await q("insert into public.dokument_typen (id, name, kategorie) values ($1, 'G25 (T3)', 'medizinisch'), ($2, 'Erste Hilfe (T3)', 'sonstiges')", [UUID.tmed, UUID.tfrei]);
+  //  T4 (Ma-4) : comme le miroir, le type porte son id KV (source_key) et sa catégorie KV (daten) ; l'enum seul ne fait plus foi.
+  await q(`insert into public.dokument_typen (id, name, kategorie, source_key, daten) values ($1, 'G25 (T3)', 'medizinisch', 'df3-g25', '{"kategorie":"medizinisch"}'),
+    ($2, 'Erste Hilfe (T3)', 'sonstiges', 'df3-eh', '{"kategorie":"sonstiges"}')`, [UUID.tmed, UUID.tfrei]);
   await db.exec("set session_replication_role = origin");
 }, 1800000);
 afterAll(async () => { if (db) await db.close(); });

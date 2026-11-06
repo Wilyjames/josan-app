@@ -17,7 +17,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { basisAufbauen, als, KONTEN, DF, DF_ALLE } from "./_basis.js";
+import { basisAufbauen, als, KONTEN, DF, DF_OHNE } from "./_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const ROT = process.env.DF_ROT === "1";
@@ -35,12 +35,14 @@ const setzen = (k, v) => q("insert into public.app_state (key, value, version) v
 const sub = (n) => KONTEN[n].sub;
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ROT ? DF_ALLE : [] });
+  db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
   await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
   await setzen("state:verwaltung", { dokumentTypen: TYPEN, maDokumente: DOKS });
   await db.exec("set session_replication_role = replica");
   await q("insert into public.mitarbeiter (id, name, source_key) values ($1, 'Bert Brandt', 'ma:bert-b')", [UUID.bert]);
-  await q("insert into public.dokument_typen (id, name, kategorie, warnung_tage) values ($1, 'G25 (DF4)', 'medizinisch', '{30}'), ($2, 'Erste Hilfe (DF4)', 'sonstiges', '{30}')", [UUID.tmed, UUID.tfrei]);
+  //  T4 (Ma-4) : comme le miroir, le type porte son id KV (source_key) et sa catégorie KV (daten) ; l'enum seul ne fait plus foi.
+  await q(`insert into public.dokument_typen (id, name, kategorie, warnung_tage, source_key, daten) values ($1, 'G25 (DF4)', 'medizinisch', '{30}', 'df4-g25', '{"kategorie":"medizinisch"}'),
+    ($2, 'Erste Hilfe (DF4)', 'sonstiges', '{30}', 'df4-eh', '{"kategorie":"sonstiges"}')`, [UUID.tmed, UUID.tfrei]);
   await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $3, $4, current_date + 30), ($2, $3, $5, current_date + 30)",
     [UUID.dmed, UUID.dfrei, UUID.bert, UUID.tmed, UUID.tfrei]);
   // les destinataires de benachrichtige_rolle (profiles.rolle)
@@ -58,12 +60,11 @@ describe("Ma-2 · la cloche serveur J−30 : l'Einsatzleiter lit notifications e
     expect(v).toContain("G25 (DF4) läuft in 30 Tagen ab.");
     expect(v).toContain("Erste Hilfe (DF4) läuft in 30 Tagen ab.");
   });
-  it("l'Einsatzleiter : deux cloches, le type ordinaire nommé, le type médical jamais", async () => {
+  it("l'Einsatzleiter : deux cloches, un texte unique, aucun nom de type (T4, Ma-6)", async () => {
     const e = await direkt("einsatzleiter");
     expect(e).toHaveLength(2);
-    expect(e.join(" | ")).toContain("Erste Hilfe (DF4) läuft in 30 Tagen ab.");
-    expect(e.join(" | ")).toContain("Ein Nachweis läuft in 30 Tagen ab.");
-    expect(e.join(" | ")).not.toMatch(/G25/);
+    expect(e.join(" | ")).toBe("Ein Nachweis läuft in 30 Tagen ab. | Ein Nachweis läuft in 30 Tagen ab.");
+    expect(e.join(" | ")).not.toMatch(/G25|Erste Hilfe/);
   });
 });
 
