@@ -182,3 +182,26 @@ La main est à toi. Bonne reprise.
 
 ## 2026-11-06 19:50 · PS ma-erreichbarkeit, à faire EN PREMIER
 Tête e1ce6a5f8. Le dernier changement de la migration 20261106150200 (motifs regexp du trim SQL écrits en échappements \u) n’ PAS été rejoué. Avant tout le reste : relancer le banc pglite du lot (35/35 attendus) et le banc de coût seul (200 à 220 ms avant ce changement). Ensuite seulement : la suite, la chaîne, les portes, le build et le RENDU (lots/ma-erreichbarkeit.md §10–§11, 902e68bc7).
+
+## 2026-11-06 19:55 · INVENTAIRE pour Wilfrid : ce qui attend la prod et ce qui reste à faire
+PROD = 0da52d588 / index-CQvIsAM2.js (t21, 18:33). Aucune migration posée le 06.11.
+
+### Ce qui attend la prod
+| Quoi | État | Avant la prod |
+|---|---|---|
+| anrufen-glocke (bouton Anrufen, cloche) | tour 2 03af31c40 ACCEPTÉ ; tour 3 935734250 rendu | poser 140200 AVANT ; train 22 ; relecture du tour 3 si on veut le prendre |
+| Correctifs K3 : rouges (sim5-t6u, flex-zeilen), datencenter, écrans-2, fin-telefon, assistant, retours, wiedervorlage | écrits | relecture K3-t3 À RELANCER ; migration 150000 pour wiedervorlage |
+| Interrupteurs abwesenheit:selbstrueckzug et lohn:sammelruecknahme | prêts | seulement APRÈS le déploiement de fn-retours (staging puis prod) |
+| dispoteam-modern : messagerie moderne et groupe Dispo pour tous, sans comptes test | presque fini (bdadb5e5a) | composer du groupe (Empfehlung, Verweis), RENDU final, relecture 2cf3a1ca2→tête, migrations 140000 → 140100 → 150050 → 150100 (140000 AVANT le client) |
+| okt R6, recalage des heures | T3 rendu a0420205c (24/24 mutants) | relecture, puis R6 : staging --erwartet 21, puis prod 14 |
+
+### Ce qui reste à faire
+| Lot | Reste |
+|---|---|
+| ma-erreichbarkeit | EN PREMIER, rejouer le point 5 (migration 150200, \u) ; puis suite, chaîne, portes, build, RENDU T8, relecture ; migrations 120600 et 150200 |
+| droits-fuites | finir T3 (voisins, mutants B2, manifeste, db-test, chaîne, portes), RENDU, relecture ; 6 migrations 120000–120500 AVANT le client |
+| H2-bis | relecture T7 (4aeeb0f2c) À RELANCER ; puis cherry-pick -x vers A |
+| serene-H3 | tour 5 (un 401 pendant la photo d'avant fait perdre une semaine) ; 3 relectures à relancer (verwaltung, FG, portes) |
+| Rouges tolérés (ordre de Wilfrid) | lots/rouges-toleres.md : g6 ② et josan-v2-001 (charge) à corriger SANS monter de borne ; n486 vert sur la prod (à rejouer dans la composition de droits-fuites) ; oeil-sol sans dist à rendre explicite |
+| Gate-sweep / serveur | §13.8 : storage.js 1024, 1113/1114 et 1021/1022, supabase.js:353, portee() qui tronque à 500, mineurs, report vers A, patchs non poussés (ag-E3, anc64, h2-ca85) ; paire state:dispomsgs = DÉCISION DE WILFRID |
+| À cadrer | lenteur (g6) ; maId dans ist (106 entrées) ; 1 MA réelle sans fiche ; cloche médicale notifv2 ; 16 comptes test à archiver (jamais DELETE) |
