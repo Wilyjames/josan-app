@@ -1,5 +1,13 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:45 UTC — coordinateur : HOTFIX COMMITÉ, relectures lancées
+- **coord/hotfix-kaskade-ca85 @ 89f18bce2** (sur ca85b48a4, 25 fichiers) et **coord/hotfix-kaskade-prod @ ba372c1ba** (cherry-pick -x sur la prod cfb9bb5b4 ; 0 conflit ; même patch-id). PAS déployés.
+- Voisins : la liste de 352 bancs est finie. Tous verts, sauf sim5-t6u ⑨ (2420/2422), rouge identique sur ca85 nu : c'est l'épingle déjà corrigée par 3c3577d6a. Les autres rouges venaient du worktree clairsemé (supabase/, docs/).
+- Chaîne au point fixe en 2 passages ; portes 0/0 ; banc neuf 60/60 ; invarianten-register 9/9 ; motor 47/47 ; d2 4/4.
+- **Trouvé à la fin : heritage ⑧ rouge** sur le commit seul (DEF:n454, kaskadenNachholen retiré), et un faux vert (baustelleKaskadenWiederaufnehmen retiré, encore cité dans des commentaires). 3 symboles de HERITAGE-LAUF-4.json suivent le code (n454, n455), +3/−3, même geste que 587ca3615. heritage 12/12.
+- **Drehbuch 27.11 : la chaîne fait elle-même 2484 → 2827** (4 citations), et c'est vérifié texte contre texte. Le fichier n'est pas dans le commit : le train le refait. gate-sweep n'a rien à faire à la main.
+- Relecteur 1 puis relecteur 2 indépendant, puis le lot « abandon » et sa relecture : workflow wf_1eed1da9-700. Ensuite : staging, avec prod et staging au MÊME commit (ordre de Wilfrid), puis prod sur son go.
+
 ## 2026-11-06 06:20 UTC — coordinateur : PROD = STAGING = cfb9bb5b4 ; cible du hotfix ; gate H3 accepté
 - **PROD = STAGING = index-odfgNwxK.js @ refonte/k3-coque cfb9bb5b4** (deploy:beide de K3 sur l'ordre explicite de Wilfrid ; curl vérifié par moi à 06:18 UTC). Retour arrière : f8de52306 / index-DlwrAnCI.js. Personne n'ouvre l'app.
 - **Cible du hotfix = cfb9bb5b4.** Merge-tree : 0 conflit. À la livraison, prod et staging iront EXACTEMENT au même commit (ordre de Wilfrid).
