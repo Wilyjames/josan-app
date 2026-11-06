@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-05T23:12:01.694Z",
+ "erzeugtAm": "2026-11-06T11:14:15.437Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7487,
- "releve": 3374,
+ "releve": 3373,
  "noms": 49,
  "citations": 229,
  "dossier": [
@@ -13707,7 +13707,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -15283,7 +15284,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",

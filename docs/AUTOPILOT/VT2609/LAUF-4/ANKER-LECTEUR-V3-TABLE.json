@@ -6970,9 +6970,9 @@
    "vocabulaire": "nom-du-code"
   }
  },
- "erzeugtAm": "2026-11-05T23:12:05.862Z",
+ "erzeugtAm": "2026-11-06T11:14:19.372Z",
  "gesten": 7487,
- "releve": 3374,
+ "releve": 3373,
  "noms": 481,
  "citations": 2557,
  "parProposition": {
@@ -19440,7 +19440,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -50691,7 +50690,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -62037,7 +62035,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -62274,7 +62271,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -69864,7 +69860,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -81855,7 +81850,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -83431,7 +83427,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -92142,7 +92137,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -92313,7 +92307,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -94125,7 +94118,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -94305,7 +94297,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -94863,7 +94854,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -96439,7 +96431,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -99490,7 +99481,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -101066,7 +101058,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -102480,7 +102471,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -104056,7 +104048,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -124088,7 +124079,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -125664,7 +125656,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -127071,7 +127062,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -128647,7 +128639,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -133897,7 +133888,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -135473,7 +135465,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -143815,7 +143806,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -145391,7 +145383,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -149631,7 +149622,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -150615,7 +150605,6 @@
       "material-baustelle-nur-plan@src/modules/material/components/MaterialBaustellen.jsx:279",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
       "material-offene-rueckgaben-zaehler@src/modules/material/components/MaterialBaustellen.jsx:246",
       "material-qr-scannen@src/modules/material/components/MaterialVerfolgung.jsx:831",
@@ -151877,7 +151866,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -153453,7 +153443,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -154869,7 +154858,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -156445,7 +156435,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -160281,7 +160270,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -161857,7 +161847,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
