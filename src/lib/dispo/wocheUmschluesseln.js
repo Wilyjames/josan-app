@@ -731,8 +731,13 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   //  LA CLÉ DE SAUVEGARDE : ce qui va beiseite s'AJOUTE à ce qu'elle porte.
   const beiseiteKey = beiseiteSchluessel(M.tag);
   const vorher = istObjekt(werte[beiseiteKey]) && Array.isArray(werte[beiseiteKey].eintraege) ? werte[beiseiteKey] : null;
-  const beiseiteNeu = beiseiteAlle.length
-    ? { tag: M.tag, eintraege: [...(vorher ? vorher.eintraege : []), ...beiseiteAlle.map((b) => ({ key: b.key, von: b.von, wert: b.wert, grund: b.grund }))] }
+  //  06.11 (relance après un retour) : une entrée déjà gardée À L'IDENTIQUE
+  //  (même clé, même place, même valeur) n'est pas ajoutée une seconde fois ;
+  //  rien de neuf, rien à écrire.
+  const schonDa = new Set((vorher ? vorher.eintraege : []).map((e) => JSON.stringify([e && e.key, e && e.von, e && e.wert])));
+  const neuBeiseite = beiseiteAlle.filter((b) => !schonDa.has(JSON.stringify([b.key, b.von, b.wert])));
+  const beiseiteNeu = neuBeiseite.length
+    ? { tag: M.tag, eintraege: [...(vorher ? vorher.eintraege : []), ...neuBeiseite.map((b) => ({ key: b.key, von: b.von, wert: b.wert, grund: b.grund }))] }
     : undefined;
 
   return { merkmale: M, woche: fin, herkunft, materialVerworfen, familien, beiseiteKey, beiseiteNeu, unbehandelt, chatZuLesen };
@@ -744,6 +749,22 @@ export function umschluesselnZuSchreiben(plan) {
   //  Les magasins des fils de chat déplacés, réunis ou mis de côté.
   for (const f of (plan && plan.familien) || []) for (const [key, neu] of Object.entries(f.chatNeu || {})) l.push({ key, neu });
   if (plan && plan.beiseiteNeu) l.push({ key: plan.beiseiteKey, neu: plan.beiseiteNeu, beiseite: true });
+  return l;
+}
+
+/**
+ * 06.11.2026 (échec partiel au staging, semaine 28.09) — L'ORDRE D'ÉCRITURE.
+ * trg_10_tankbeleg_freigabe juge chaque rattachement « tag|bi » de
+ * state:tankbelegzuordnung contre la valeur EN PLACE de state:fuelreq
+ * (freigegebenFuer). Recalée avant fuelreq, la nouvelle cible est refusée
+ * (23514). Règle, dans les deux sens (écriture et retour) : la sauvegarde
+ * « beiseite » d'abord, puis state:fuelreq AVANT state:tankbelegzuordnung ;
+ * le reste garde son ordre.
+ */
+export function schreibReihenfolge(liste) {
+  const l = [...(liste || [])].sort((a, b) => Number(!!b.beiseite) - Number(!!a.beiseite));
+  const fi = l.findIndex((z) => z.key === "state:fuelreq"), ti = l.findIndex((z) => z.key === "state:tankbelegzuordnung");
+  if (fi > -1 && ti > -1 && fi > ti) { const [f] = l.splice(fi, 1); l.splice(ti, 0, f); }
   return l;
 }
 

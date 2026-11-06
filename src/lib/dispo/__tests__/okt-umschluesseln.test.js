@@ -107,6 +107,19 @@ describe("② seitenUmschluesseln", () => {
     expect(p.beiseiteNeu.eintraege[0]).toMatchObject({ key: "state:ist", von: k(0, 0, 0), wert: { von: "07:00" } });
   });
 
+  it("06.11 (relance après un retour) : une entrée déjà gardée à l'identique dans la sauvegarde n'y est pas ajoutée deux fois", () => {
+    const alt = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]), kasten("Sued", S(0, "s", "08:00-16:00", "A-2"), [{ 0: BERT }]));
+    const neu = woche(kasten("Nord", S(0, "n"), [{ 0: CORA }]), kasten("Sued", S(0, "s", "08:00-16:00", "A-2"), [{ 0: BERT }, { 0: ANNA }]));
+    const werte = { "state:ist": { [k(0, 0, 0)]: { von: "07:00" } } };
+    const erst = seitenUmschluesseln({ tag: TAG, alt, neu, werte });
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { ...werte, [erst.beiseiteKey]: erst.beiseiteNeu } });
+    expect(fam(p, "state:ist").beiseite).toHaveLength(1);
+    expect(p.beiseiteNeu).toBeUndefined();
+    //  Une valeur DIFFÉRENTE à la même place, elle, s'ajoute.
+    const q = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:ist": { [k(0, 0, 0)]: { von: "09:00" } }, [erst.beiseiteKey]: erst.beiseiteNeu } });
+    expect(q.beiseiteNeu.eintraege.map((e) => e.wert.von)).toEqual(["07:00", "09:00"]);
+  });
+
   it("deux candidats : beiseite, rien n'est deviné", () => {
     const alt = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
     const neu = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }, { 0: ANNA }]));

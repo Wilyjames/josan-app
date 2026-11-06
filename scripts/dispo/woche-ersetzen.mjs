@@ -92,7 +92,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
-import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
+import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen, schreibReihenfolge } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
@@ -192,32 +192,84 @@ async function anlegen(welt, key, value) {
   return appStateAnlegen(SQL, welt, key, value);
 }
 
+// ------------------------------------------------------------
+//  06.11.2026 (échec partiel au staging) — L'ESSAI À BLANC CÔTÉ SERVEUR.
+//  Avant la photo et avant la première écriture, TOUTES les écritures du KV,
+//  dans l'ordre réel, sont jouées dans UN bloc qui se termine par une
+//  exception : la base les juge (déclencheurs, contraintes, compare-and-swap)
+//  puis annule tout. Seule l'exception OKT_PROBE_OK dit « accepté » ; toute
+//  autre est le refus que l'écriture aurait rencontré, et rien n'est écrit.
+//  (Les tables plan_wochen/plan_bloecke passent par plan_woche_schreiben,
+//  hors de l'essai : leur échec ne défait rien et est dit, comme avant.)
+// ------------------------------------------------------------
+export const PROBE_OK = "OKT_PROBE_OK";
+const PROBE_TAG = "$okt_probe$";
+/** schritte : [{ key, value (texte), version (null = création) }] dans l'ordre d'écriture. */
+export function probeSql(schritte) {
+  const teile = schritte.map((z) => z.version == null
+    ? `  insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(z.key)}, ${sqlText(z.value)}, 1, now());`
+    : `  update ${APP_STATE} set value = ${sqlText(z.value)}, version = ${Number(z.version) + 1}, updated_at = now() where key = ${sqlText(z.key)} and version = ${Number(z.version)};
+  get diagnostics n = row_count;
+  if n <> 1 then raise exception 'OKT_PROBE_KOLLISION %', ${sqlText(z.key)}; end if;`);
+  const body = `declare n int;\nbegin\n${teile.join("\n")}\n  raise exception '${PROBE_OK}';\nend`;
+  if (body.includes(PROBE_TAG)) throw new Error("une valeur contient le délimiteur de l'essai à blanc");
+  return `do ${PROBE_TAG}\n${body}\n${PROBE_TAG}`;
+}
+export async function probeLaufen(sqlFn, welt, schritte) {
+  if (!schritte.length) return { ok: true };
+  let q;
+  try { q = probeSql(schritte); } catch (e) { return { ok: false, fehler: e.message }; }
+  try { await sqlFn(welt, q); }
+  catch (e) {
+    const m = e && e.message ? e.message : String(e);
+    return m.includes(PROBE_OK) ? { ok: true } : { ok: false, fehler: m };
+  }
+  //  Un bloc qui se termine sans exception n'a pas été annulé : impossible
+  //  par construction ; dit, jamais pris pour un succès.
+  return { ok: false, fehler: "l'essai à blanc s'est terminé sans son exception d'annulation" };
+}
+
 async function wiederherstellen(welt, weltKurz, ts) {
   const key = `${PHOTO_PREFIX}${ts}`;
   const photo = await lesen(welt, key);
   if (!photo) { console.error(`REFUS : la photo ${key} n'est pas dans le monde « ${weltKurz} ».`); process.exit(2); }
   const p = jsonOderNull(photo.value);
   if (!p || !p.schluessel) { console.error(`REFUS : ${key} ne porte pas de table \`schluessel\`.`); process.exit(2); }
-  if (!hatFlag("anwenden")) {
-    console.log(`PLAN DE RETOUR depuis ${key} (rien n'est écrit, ajouter --anwenden) :`);
-    for (const [k, v] of Object.entries(p.schluessel)) console.log(v && v.neuAngelegt ? `  · ${k} créée par l'écriture : gardée` : `  · ${k} reviendrait au contenu de la version ${v.version}${v.nurWoche ? ` pour la semaine ${v.nurWoche} seulement` : ""}`);
-    process.exit(0);
-  }
-  for (const [k, v] of Object.entries(p.schluessel)) {
+  //  06.11.2026 (échec partiel au staging) : le retour CALCULE d'abord chaque
+  //  valeur, dans l'ordre que les déclencheurs acceptent (state:fuelreq avant
+  //  state:tankbelegzuordnung : schreibReihenfolge), la fait juger par la
+  //  base dans un essai à blanc, et seulement ensuite écrit.
+  console.log(`PLAN DE RETOUR depuis ${key} :`);
+  const schritte = [];
+  for (const { key: k } of schreibReihenfolge(Object.keys(p.schluessel).map((k2) => ({ key: k2 })))) {
+    const v = p.schluessel[k];
     //  Une clé que l'écriture a CRÉÉE (la sauvegarde « beiseite ») n'a pas
     //  d'avant : elle reste, c'est une sauvegarde, et on le dit.
     if (v && v.neuAngelegt) { console.log(`  · ${k} créée par l'écriture : gardée telle quelle (sauvegarde)`); continue; }
     const jetzt = await lesen(welt, k);
-    if (!jetzt) { console.error(`REFUS : ${k} n'existe plus.`); process.exit(1); }
+    if (!jetzt) { console.error(`REFUS : ${k} n'existe plus. Rien n'est écrit.`); process.exit(1); }
     let wert = typeof v.value === "string" ? v.value : JSON.stringify(v.value);
     //  OKT-UMSCHLÜSSELN : un magasin recalé porte TOUTES les semaines ; le
     //  retour n'y remet que la semaine de la photo, et garde ce que l'app a
     //  écrit depuis pour les autres.
     if (Array.isArray(v.ersetzungen)) wert = JSON.stringify(wertZurueckspielen(jsonOderNull(jetzt.value), v.ersetzungen));
     else if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
-    await schreiben(welt, k, wert, jetzt.version);
-    console.log(`  · ${k} remis`);
-    if (k.startsWith("plan:week:")) await tabellenNachziehen(welt, k.slice(10), jsonOderNull(wert));
+    const gleich = JSON.stringify(jsonOderNull(wert)) === JSON.stringify(jsonOderNull(jetzt.value));
+    console.log(`  · ${k} (version ${jetzt.version}) ${gleich ? "déjà au contenu d'avant : réécrite à l'identique" : `reviendrait au contenu de la version ${v.version}${v.nurWoche ? ` pour la semaine ${v.nurWoche} seulement` : ""}`}${k.startsWith("plan:week:") ? ", et plan_wochen/plan_bloecke avec elle" : ""}`);
+    schritte.push({ key: k, value: wert, version: jetzt.version });
+  }
+  if (!hatFlag("anwenden") && !hatFlag("probe")) { console.log("Rien n'est écrit. Ajouter --probe pour l'essai à blanc côté serveur, --anwenden pour appliquer."); process.exit(0); }
+  const pr = await probeLaufen(SQL, welt, schritte);
+  if (!pr.ok) { console.error(`REFUS : l'essai à blanc du retour est refusé par la base : ${pr.fehler}\n  Rien n'est écrit.`); process.exit(2); }
+  console.log(`  essai à blanc du retour : le serveur accepte les ${schritte.length} écriture(s) (annulées)`);
+  if (!hatFlag("anwenden")) { console.log("Rien n'est écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
+  const fertig = [];
+  for (const z of schritte) {
+    try { await schreiben(welt, z.key, z.value, z.version); }
+    catch (e) { console.error(`ÉCHEC du retour sur ${z.key} : ${e && e.message ? e.message : e}\n  Remises : ${fertig.join(", ") || "aucune"}. La photo ${key} reste ; relancer le même retour.`); process.exit(1); }
+    fertig.push(z.key);
+    console.log(`  · ${z.key} remis`);
+    if (z.key.startsWith("plan:week:")) await tabellenNachziehen(welt, z.key.slice(10), jsonOderNull(z.value));
   }
   console.log(`Retour fait depuis ${key}.`);
   process.exit(0);
@@ -453,6 +505,17 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   const sicht = await sichtLesen(SQL, welt);
   console.log(`  visibilité : rôle ${sicht.rolle} ${sicht.beweis ? "voit toute la table app_state (RLS contournée ou absente, droit de lecture)" : `ne prouve PAS qu'il voit toute la table${sicht.fehler ? ` (${sicht.fehler})` : ""}`}`);
   if (leerGelesen.length && !sicht.beweis) { console.error(`REFUS : clés lues absentes ou vides : ${leerGelesen.join(", ")} ; le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la table (une ligne cachée se lit comme absente). Rien n'est écrit.`); process.exit(2); }
+  //  06.11.2026 (échec partiel au staging) : l'essai à blanc côté serveur,
+  //  AVANT la photo — toutes les écritures du KV, dans l'ordre réel.
+  const reihenfolge = schreibReihenfolge(zuSchreiben);
+  const probeSchritte = [
+    ...(neueFiches.length ? [{ key: "app:stammdaten", value: JSON.stringify({ ...sd, mitarbeiter: mitarbeiterAlphabetisch([...mitarbeiter, ...neueFiches]) }), version: sdRoh.version }] : []),
+    { key, value: JSON.stringify(kompakt), version: jetzt.version },
+    ...reihenfolge.map((z) => ({ key: z.key, value: JSON.stringify(z.neu), version: lesVersion[z.key] ? lesVersion[z.key].version : null })),
+  ];
+  const pr = await probeLaufen(SQL, welt, probeSchritte);
+  if (!pr.ok) { console.error(`REFUS : l'essai à blanc est refusé par la base (${probeSchritte.length} écriture(s) jouées puis annulées) : ${pr.fehler}\n  Rien n'est écrit, aucune photo n'est posée.`); process.exit(2); }
+  console.log(`  essai à blanc : le serveur accepte les ${probeSchritte.length} écriture(s) du KV (annulées), dans l'ordre : ${probeSchritte.map((z) => z.key).join(" → ")}`);
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
     grund: "Wortlaut 527 : la semaine remplacée par l'onglet du classeur de la Dispo", tags: [tag],
@@ -486,7 +549,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   //  OKT-UMSCHLÜSSELN : la sauvegarde « beiseite » d'abord (rien ne quitte sa
   //  clé avant d'être gardé ailleurs), puis chaque magasin, en compare-and-swap.
   const recalGeschrieben = [];
-  for (const z of [...zuSchreiben].sort((a, b) => Number(!!b.beiseite) - Number(!!a.beiseite))) {
+  for (const z of reihenfolge) {
     try {
       if (lesVersion[z.key]) await schreiben(welt, z.key, JSON.stringify(z.neu), lesVersion[z.key].version);
       else await anlegen(welt, z.key, JSON.stringify(z.neu));

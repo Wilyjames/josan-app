@@ -170,6 +170,8 @@ describe("étape 5 : les lectures ne devinent pas", () => {
     const geschrieben = [];
     const tuer = async (_w, q) => {
       if (/^update public\.app_state/.test(q)) { geschrieben.push(q); return [{ key: "x" }]; }
+      //  06.11 : l'essai à blanc du retour ; le serveur répond par l'exception d'annulation.
+      if (/^do \$okt_probe\$/.test(q)) throw new Error("staging 400: ERROR: P0001: OKT_PROBE_OK");
       if (/backup:woche-ersetzen:T1/.test(q)) return [{ value: photo, version: 1 }];
       if (/state:koordination/.test(q)) return [{ value: jetzt, version: 5 }];
       return [];
