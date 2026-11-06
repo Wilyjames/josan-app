@@ -134,6 +134,7 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     expect(r.code, r.text).toBe(0);
     expect(r.text).toMatch(/! de côté probe-t7-0007 \(woche_geleert, state:eventlog\) : appel de plus de 512 Kio/);
     expect(r.text).toMatch(/! de côté dans state:eventlog : 1 entrée\(s\) qui ne sont pas des objets/);
+    expect(r.text).toMatch(/! déjà présentes, contenu différent : 1 entrée\(s\), 1 id\(s\) — non recopiées/);
     expect(r.text).toMatch(/! déjà présente, contenu différent probe-t1-0001 \(notifications_gesendet, state:eventlog\) : contenu — non recopiée/);
     expect(r.ev).toEqual([T1.id, T2.id, T3.id, T4.id, T6.id]);
     for (const k of KLAR) expect(r.text).not.toContain(k);

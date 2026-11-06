@@ -315,6 +315,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const ohne = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: sqlSp, freigabe: true });
       expect(ohne.code).toBe(2);
       expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire/);
+      expect(await stand()).toEqual(vorher);
       await roh("update public.profiles set email = 'x@josan-test.invalid' where id = $1", [MASTER]);
       const vorher2 = await stand();   //  (le changement d'e-mail du banc suit dans state:dispoprofiles, par déclencheur)
       const test = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: sqlSp, freigabe: true });
