@@ -58,7 +58,7 @@ export const REFONTE_SZENE_CSS = `
 @media (max-width:560px){.shell .content{--sz-x:10px;--sz-o:10px}}
 
 /* ① le bandeau : bleu nuit, de bord a bord, sans carte */
-/* les valeurs EXACTES de Szene.dc.html (canvas v32 valide par Wilfrid le 05.11.2026), memes jetons que la barre laterale */
+/* les valeurs EXACTES de Szene.dc.html (canvas v32 valide le 05.11.2026), memes jetons que la barre laterale */
 ${ZB},${ZK},${MK},${MB}{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-hover:#2B3A57;--rf-nacht-linie:#2F3C57;--rf-gold:#C9A44C;--rf-nacht-text:#C9D1DC;--rf-creme:#EDE6D3;--rf-zahl-an:#F2E6C8;--rf-weiss:#FFFFFF;
  box-sizing:border-box;margin-left:calc(-1 * var(--sz-x));margin-right:calc(-1 * var(--sz-x));width:auto;max-width:none;border-radius:0;border:0;background:var(--rf-nacht);color:var(--rf-weiss);box-shadow:none}
 ${ZB},${MK}{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:20px 32px 18px}

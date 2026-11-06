@@ -143,7 +143,7 @@ export const HAUT_DE_GAMME_CSS = `
    devient une invitation centrée, pas une absence. ── */
 .shell .okrow{background:color-mix(in srgb,var(--st-ok) 8%,var(--flaeche));color:var(--st-ok);border-left:3px solid color-mix(in srgb,var(--st-ok) 70%,transparent);border-radius:var(--hg-r-feld);font-weight:600;padding:12px 14px}
 .shell .okrow.warte{background:color-mix(in srgb,var(--st-warn) 9%,var(--flaeche));color:var(--st-warn);border-left-color:color-mix(in srgb,var(--st-warn) 70%,transparent)}
-.shell .leer{color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.6;text-align:center;padding:28px 16px;border:1px dashed var(--hg-rand-feld);border-radius:var(--hg-r-kachel);background:color-mix(in srgb,var(--akzent) 3%,transparent)}
+.shell .leer:not(.datum-feld){color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.6;text-align:center;padding:28px 16px;border:1px dashed var(--hg-rand-feld);border-radius:var(--hg-r-kachel);background:color-mix(in srgb,var(--akzent) 3%,transparent)}
 
 /* ── 9 · LES TOASTS. Rayon et graisse de la maison ; la couleur de statut
    reste celle de l écran qui l appelle. ── */
