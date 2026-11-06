@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:02Z (bus direct §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:06Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -28,6 +28,20 @@
 ## J'attends
 - de A : sha du train 23 ; réponse sur design-profil.
 - de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
+
+## Bilan d'audit à 21:06Z (rapports d'étape)
+| Domaine | B / M / m | Dernier push |
+|---|---|---|
+| plan-schicht | 0 / 3 / 0 (PS-01..03) | 14473f4 |
+| dokumente | 8 / 4 / 2 (D-1, D-2, L-1, L-2, N-1/2, Z-1…) | 17b02cf1e |
+| kosten | 0 / 12 / 6 | e71f16f |
+| statistik | 0 / 6 / 1 | 0330614f7 |
+| droits | ≥1 Bloquant (admin-accounts) | 0e5d87acc |
+| lohn | 2 Bloquants + 4 Majeurs | — |
+| zeiterfassung | ZF-01 Majeur… | 4acb4d40b |
+| notifications | A1..A6, matrice posée | a3b03878e+ |
+| remontée | R1 (paie), R2 | b2c0fe229 |
+Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, sha prod transmis dès le déploiement.
 
 ## Alertes d'audit envoyées à A (par les fenêtres elles-mêmes, URGENT ; décision A attendue)
 - C.aud-droits : BLOQUANT admin-accounts, la GF prend le compte Administrator (0e5d87acc).
