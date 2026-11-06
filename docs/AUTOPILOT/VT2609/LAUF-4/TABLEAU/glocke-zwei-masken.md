@@ -13,3 +13,9 @@ Branche `coord/glocke-zwei-masken`, partie de `935734250`. Migration `2026110614
 - **Mutants : 5/5 tués.** ⑩ ôté, m6 ôté, bureau partout, rollback sans m6, garde ôtée.
 - **ATTENTION :** la branche ne part QU'AVEC droits-fuites. Seule, la garde fait tomber toute base PGlite jouée sur toutes les migrations (voulu : échec bruyant plutôt que cloche cassée).
 - **Voisins (arbre fusionné) :** 16 fichiers, 306/308. Les 2 rouges (`k4/fit-bereinigen-glocke` ④⑤) le sont AUSSI sans 140300 dans le même arbre : ils ne viennent pas de cette migration.
+
+## 06.11.2026, push 2 : cas (ii) rejoué sur droits-fuites 082aefc7d
+
+- Le retour de 120500 défait d'abord 140300 (⑩ de 120500 rejoué), puis rejoue glocke_meldungen de 140200 : m6 RESTE, ⑩ part. Ce texte est EXACTEMENT celui de rollback-140300.sql (banc).
+- En-têtes corrigés : la migration et rollback-140300.sql ne demandent plus de geste « après » ; défaire 140300 seul = ⑩ de 120500 (m6 perdu, mineur) ; rollback-140300.sql joué trop tôt efface ⑩ (banc).
+- Banc (ii) réécrit : trop tôt → ⑩ effacé ; 140300 seul défait → ⑩ reste, m6 perdu ; retour de droits-fuites → m6 reste, ⑩ part, texte identique à rollback-140300.sql.

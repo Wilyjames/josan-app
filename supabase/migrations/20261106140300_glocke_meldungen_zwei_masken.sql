@@ -24,13 +24,14 @@
 --  de 140200 et 120500). Rejouable.
 --
 --  RETOUR ARRIÈRE.
---   · Retour de droits-fuites (son en-tête : « rejouer glocke_meldungen de
---     20261026230400 ») : il efface ⑩ (voulu) ET m6. Jouer ENSUITE
---     docs/AUTOPILOT/VT2609/LAUF-4/POSE-GLOCKE-140300/rollback-140300.sql, qui
---     remet la fonction de 140200 (m6).
 --   · Retour de CE fichier seul, droits-fuites restant posé : rejouer ⑩ de
---     20261106120500 (m6 perdu, mineur : une clé, pas un numéro). JAMAIS
---     rollback-140300.sql dans ce cas : il effacerait le masque médical.
+--     20261106120500 (lignes 897-930) ; m6 se perd (mineur : une clé, pas un
+--     numéro). JAMAIS rollback-140300.sql dans ce cas : il effacerait ⑩.
+--   · Retour de droits-fuites (082aefc7d, en-tête de 120500) : il défait
+--     d'abord ce fichier (ci-dessus), puis rejoue glocke_meldungen de 140200
+--     — m6 RESTE, ⑩ part. Ce texte est celui de
+--     docs/AUTOPILOT/VT2609/LAUF-4/POSE-GLOCKE-140300/rollback-140300.sql : le
+--     même geste, rien à jouer en plus.
 --
 --  Banc : src/__tests__/anrufen/glocke-zwei-masken-pglite.test.js (sur un arbre
 --  qui porte droits-fuites ; ordre réel 140200 → 120500 → 140300).

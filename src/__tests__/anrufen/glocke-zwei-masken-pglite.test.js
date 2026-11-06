@@ -8,9 +8,10 @@
 //  l'ORDRE RÉEL DE LA PROD : 140200 (train 22), puis 120000…120500, puis 140300.
 //   (i)  après 120500 seul, m6 a disparu (le constat) ; après 140300, les deux
 //        masques sont là ; rejeu ×2 sans effet ;
-//   (ii) le retour arrière de droits-fuites (glocke_meldungen de
-//        20261026230400) efface ⑩ ET m6 ; rollback-140300.sql remet m6 ;
-//        joué TROP TÔT (120500 encore posé), il effacerait ⑩ — d'où sa règle.
+//   (ii) le retour arrière de droits-fuites (082aefc7d : défaire 140300, puis
+//        glocke_meldungen de 140200) retire ⑩ et GARDE m6 ; c'est le texte de
+//        rollback-140300.sql ; joué TROP TÔT (120500 encore posé), ce texte
+//        effacerait ⑩ — d'où sa règle.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -26,8 +27,11 @@ const MIG = path.join(RACINE, "supabase", "migrations");
 const A140200 = "20261106140200_anrufen_glocke_melder_vom_server.sql";
 const Z140300 = "20261106140300_glocke_meldungen_zwei_masken.sql";
 const ROLLBACK_140300 = fs.readFileSync(path.join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "POSE-GLOCKE-140300", "rollback-140300.sql"), "utf8");
-//  Le retour arrière de droits-fuites pour CETTE fonction (en-tête de 120500, l.100) : glocke_meldungen de 20261026230400.
-const DF_ZURUECK = fs.readFileSync(path.join(MIG, "20261026230400_glocke_ohne_kv.sql"), "utf8").split("\n").slice(27, 58).join("\n");
+//  Le retour arrière de droits-fuites pour CETTE fonction (082aefc7d, en-tête de 120500 l.100) :
+//  « 140300 posée ? la défaire d'abord » (⑩ de 120500 rejoué), puis glocke_meldungen de 20261106140200.
+const ligne = (f, von, bis) => fs.readFileSync(path.join(MIG, f), "utf8").split("\n").slice(von - 1, bis).join("\n");
+const DF_ZEHN = ligne("20261106120500_droits_fuites_b2_verwaltung_medizin.sql", 897, 930);
+const DF_ZURUECK_140200 = ligne(A140200, 414, 450);
 
 const VK = "state:verwaltung";
 const ID = { med: "dok-ablauf:med-bert-g25:2026-10-01:abgelaufen", frei: "dok-ablauf:frei-anna-sipo:2027-03-01:30", notfall: "ma-meldung:zm-1:notfall" };
@@ -128,8 +132,8 @@ describe("140300 · la garde", () => {
   });
 });
 
-describe("140300 · (ii) les retours arrière", () => {
-  it("rollback-140300.sql joué TROP TÔT (120500 posé) efface ⑩ : d'où sa règle « après le retour de droits-fuites »", async () => {
+describe("140300 · (ii) les retours arrière (droits-fuites 082aefc7d)", () => {
+  it("rollback-140300.sql joué TROP TÔT (120500 posé) efface ⑩ : il n'est pas le retour de 140300 seul", async () => {
     await db.exec("begin");
     try {
       await db.exec(ROLLBACK_140300.replace(/^begin;$/m, "").replace(/^commit;$/m, ""));
@@ -138,15 +142,24 @@ describe("140300 · (ii) les retours arrière", () => {
     expect((await masken()).medVerdeckt).toBe(true);
   });
 
-  it("le retour de droits-fuites (glocke_meldungen de 20261026230400) efface ⑩ ET m6 ; rollback-140300.sql remet m6", async () => {
-    await db.exec(DF_ZURUECK);
-    const nachDf = await masken();
-    expect(nachDf.medVerdeckt, "⑩ effacé (voulu par le retour de droits-fuites)").toBe(false);
-    expect(nachDf.maOhneMelder, "m6 effacé aussi").toBe(false);
-    await db.exec(ROLLBACK_140300);
+  it("défaire 140300 SEUL (⑩ de 120500 rejoué) : ⑩ reste, m6 se perd (mineur, déclaré)", async () => {
+    await db.exec("begin");
+    try {
+      await db.exec(DF_ZEHN);
+      const m = await masken();
+      expect(m.medVerdeckt).toBe(true);
+      expect(m.maOhneMelder).toBe(false);
+    } finally { await db.exec("rollback"); }
+  });
+
+  it("le retour de droits-fuites (082aefc7d : défaire 140300, puis glocke_meldungen de 140200) : ⑩ part, m6 RESTE ; c'est le texte de rollback-140300.sql", async () => {
+    expect(DF_ZURUECK_140200.trim(), "le retour de droits-fuites rejoue exactement la fonction de rollback-140300.sql")
+      .toBe(ROLLBACK_140300.split("\n").filter((l) => !/^--|^begin;$|^commit;$/.test(l)).join("\n").trim());
+    await db.exec(DF_ZEHN);                 // défaire 140300 d'abord
+    await db.exec(DF_ZURUECK_140200);       // puis le retour de 120500 pour cette fonction
     const nach = await masken();
-    expect(nach.maOhneMelder, "m6 revenu").toBe(true);
+    expect(nach.medVerdeckt, "⑩ retiré (voulu par le retour de droits-fuites)").toBe(false);
+    expect(nach.maOhneMelder, "m6 reste").toBe(true);
     expect(nach.buero).toBe(true);
-    expect(nach.medVerdeckt).toBe(false);
   });
 });

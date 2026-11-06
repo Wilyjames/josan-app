@@ -2,9 +2,10 @@
 --  rollback-140300.sql — remet public.glocke_meldungen de 20261106140200
 --  (anrufen-glocke, m6), lignes 414-450, mot pour mot (140200 ne répète pas
 --  les droits : `create or replace` les garde).
---  À JOUER SEULEMENT APRÈS le retour arrière de droits-fuites, qui rejoue la
---  version de 20261026230400 (sans m6). JAMAIS tant que 20261106120500 est
---  posé : ce fichier effacerait le masque médical ⑩.
+--  C'EST le pas « glocke_meldungen de 20261106140200 » du retour arrière de
+--  droits-fuites (082aefc7d, en-tête de 120500) : à jouer DANS ce retour, après
+--  avoir défait 140300 (⑩ de 120500 rejoué). JAMAIS tant que 20261106120500
+--  reste posé : ce fichier effacerait le masque médical ⑩.
 --  Banc : src/__tests__/anrufen/glocke-zwei-masken-pglite.test.js (ii).
 -- =============================================================================
 begin;
