@@ -19,7 +19,7 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const zelle = (name, id) => ["Monteur", name, "", "", id, ""];
 const leer = () => ["", "", "", ""];
 const WOCHE = {
-  tag: "KW43", monday: "2026-10-19T00:00:00.000Z",
+  tag: "KW43", monday: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + 8 - (new Date().getUTCDay() || 7))).toISOString() /* PS-01 (07.11.2026) : une semaine À VENIR — la garde lit la fin de la Schicht au plan */,
   blocks: [
     { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [[1, "Kabel", 5, "", ""]],
       p: [[leer(), zelle("Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()],
@@ -162,6 +162,9 @@ describe("écran MA historique", () => {
   it("state:conf / conf2 : sa clé de semaine ; le rattrapage des clés au démarrage passe", async () => {
     await setzen(db, "state:conf", { "KW43_bert brandt": "2026-10-20", "KW42_Anna  Arndt": "2026-10-13" });
     ok(await aendern(db, "anna", "state:conf", (c) => ({ "KW43_bert brandt": c["KW43_bert brandt"], "KW42_anna arndt": "2026-10-13" })));
+    // PS-01 (07.11.2026) : la v1 « semaine entière » suit conf2 — admise quand toutes ses Schichten sont vertes.
+    nein(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
+    await setzen(db, "state:conf2", { ...((await lesen(db, "state:conf2")) || {}).value, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "bestaetigt" } } } });
     ok(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
     nein(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
     nein(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_bert brandt": { schichten: {} } }), {}));
