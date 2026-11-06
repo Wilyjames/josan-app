@@ -15,7 +15,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const FAELLE = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/w4/lese-faelle.json"), "utf8"));
+const FAELLE = JSON.parse(fs.readFileSync(path.join(globalThis.process.cwd(), "src/__tests__/w4/lese-faelle.json"), "utf8"));
 const MA1 = "00000000-0000-4000-8000-0000000a7001";
 const MASTER = "00000000-0000-4000-8000-0000000a7101";
 const DOM = ["fuelreq", "notation", "fuhrpark"];

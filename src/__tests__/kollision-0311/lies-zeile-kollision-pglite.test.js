@@ -57,7 +57,7 @@ const tuerVon = (sub, key, zl) => alsKonto(sub, async () => {
   try { return (await roh(tuerSql[key], [key, JSON.stringify(alsText(zl))]))[0].r; }
   catch (e) { return { fehler: String(e.message || e) }; }
 });
-const lesungen = (key) => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
+const lesungen = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
 const blobLesungen = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op === "select" && (!key || p.key === key))
   || ["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen"].includes(p.rpc));
 const ganzVomClient = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op !== "select" && (!p.key || p.key === key))
