@@ -1025,6 +1025,10 @@ const _kettenRoh = {
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return kRefus("schon_abgebrochen");
     const { person, rolle } = handelnde(von, drole);
+    // K3/fn-kette : interrompre une chaîne est un geste de la Disposition — le
+    // domaine « plan », comme l'écran (`darfKetteSteuern`), jugé comme les
+    // autres portes du fichier (`darfBereichFuer`). Sans profil : on laisse.
+    if (!darfBereichFuer(rolle)("plan")) return schrittRefus("falsche_rolle", { bereich: "plan" });
     const am = txt(jetzt) || new Date().toISOString();
     const neu = { ...k, geaendertAm: am,
       abgebrochen: { am, von: person || null, rolle: rolle || null, grund: txt(grund),

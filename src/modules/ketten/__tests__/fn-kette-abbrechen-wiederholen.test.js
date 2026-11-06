@@ -61,6 +61,7 @@ import {
 } from "../steuerung.js";
 import { KetteAbbrechen, SchrittWiederholen, FehlgeschlageneSchritte } from "../components/KetteSteuerung.jsx";
 import { STEUER_WORT } from "../wortlaut.js";
+import ErsatzVorbereitenListe from "../components/ErsatzVorbereiten.jsx";
 import { KETTEN_STEUER_ANKER } from "../anker.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 
@@ -258,5 +259,42 @@ describe("fn-kette · ⑤ l'hôte câble le tout", () => {
   it("les nouveaux boutons n'introduisent aucune couleur hex", () => {
     for (const f of ["components/KetteSteuerung.jsx", "steuerung.js"])
       expect(readFileSync(join(SRC, "modules/ketten", f), "utf8")).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+});
+
+describe("fn-kette · ⑥ la liste des étapes se peint enfin, et un seul « Wiederholen »", () => {
+  const host = readFileSync(join(SRC, "modules/ketten/components/ErsatzKetteHost.jsx"), "utf8");
+  it("l'hôte déballe { vorschau, sammelJaErlaubt } : la liste des étapes est peinte avec ce que la porte rend", async () => {
+    expect(host).toMatch(/setVorschau\(v && !v\.refus \? \(v\.vorschau \|\| v\) : null\)/);
+    const v = await K.vorschau({ kette: KETTE_ABWESENHEIT, drole: DROLE });
+    const entpackt = v.vorschau || v;
+    const html = renderToStaticMarkup(createElement(ErsatzVorbereitenListe, { vorschau: entpackt, onJa: () => {} }));
+    expect(html).toContain('data-anker="kette.schritte"');
+    expect(html).toContain('data-anker="kette.schritt-plan_ersetzen"');
+    // et nourrie avec l'objet NON déballé (l'ancien défaut), elle reste vide
+    expect(renderToStaticMarkup(createElement(ErsatzVorbereitenListe, { vorschau: v, onJa: () => {} }))).not.toContain('data-anker="kette.schritte"');
+  });
+  it("une étape en échec n'a plus le vieux bouton de la liste (celui qui appelait schrittAusfuehren)", async () => {
+    const { k } = await ketteMitFehlschlag();
+    const v = (await K.vorschau({ kette: KETTE_ABWESENHEIT, drole: DROLE })).vorschau;
+    const html = renderToStaticMarkup(createElement(ErsatzVorbereitenListe, { vorschau: v, kette: k, onSchrittAusfuehren: () => {}, onJa: () => {} }));
+    expect(html).not.toContain("Wiederholen");
+    const seul = renderToStaticMarkup(createElement(FehlgeschlageneSchritte, { kette: k, drole: DROLE, onWiederholen: () => {} }));
+    expect((seul.match(/Schritt wiederholen/g) || []).length).toBe(1);
+  });
+});
+
+describe("fn-kette · ⑦ le droit est dans la porte abbrechen", () => {
+  it("un profil sans le domaine « plan » reçoit falsche_rolle, rien n'est écrit ni journalisé", async () => {
+    await ketteMitFehlschlag();
+    const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
+    const nLog = (await sGet("state:eventlog", [])).length;
+    const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Max", drole: "lohn" });
+    expect(r.refus.code).toBe("falsche_rolle");
+    expect(r.refus.text).toMatch(/\S/);
+    expect(JSON.stringify(await sGet(KETTEN_KEY, null))).toBe(avant);
+    expect((await sGet("state:eventlog", [])).length).toBe(nLog);
+    const ok = await K.abbrechen({ ketteId: ID, grund: "Absage", von: VON, drole: "chefin" });
+    expect(ok.art).toBe("abgebrochen");
   });
 });

@@ -111,7 +111,7 @@ export default function ErsatzKetteHost({
     let lebt = true;
     (async () => {
       const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
-      if (lebt) setVorschau(v && !v.refus ? v : null);
+      if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;

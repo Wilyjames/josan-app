@@ -246,7 +246,8 @@ export default function ErsatzVorbereiten({
                     <button className="btn-ghost sm" onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
-                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && (
+                  {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
+                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
                     <button className="btn-ghost sm" onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
