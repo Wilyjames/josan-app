@@ -216,3 +216,25 @@ Toutes les passations sont poussées ; index complet en §13 de UEBERGABE-KOORDI
 
 ## MISE À JOUR 18:55 — B3 « Rouges admis » n'est PLUS admis
 Ordre de Wilfrid : tous les rouges tolérés doivent être corrigés. Voir lots/rouges-toleres.md et §13.7 de UEBERGABE-KOORDINATOR.md. Un train futur ne déploie plus avec ces rouges ; seule exception, une décision explicite du coordinateur, motivée et datée.
+
+## BASCULE FAITE — 06.11 ~18:45 UTC (19:45 UTC+1)
+- PROD = 0da52d588 / index-CQvIsAM2.js : staging, josan-cockpit.de et www revérifiés par curl à la bascule. Retour arrière : 78c7a3e0d / index-BColqOPm.js. Aucune migration posée le 06.11. Interrupteurs éteints.
+- Toutes les fenêtres sont ARRÊTÉES, tout est poussé. Aucun deploy, aucun --anwenden, aucune pose en cours.
+- Tâche horaire trig_01JRXAUtkNFrk5uvij2vk4eQ DÉSACTIVÉE, boucle de 30 s arrêtée. Relectures K3-t3 et H2-bis T7 ARRÊTÉES sans verdict.
+- Sha de passation (lots/) : k3 a594568a4 · rouges-toleres a594568a4 · droits-fuites 8fa111f66 · ma-erreichbarkeit 902e68bc7 · h2-bis d1272a9a5 · anrufen-glocke 45f5e5803 · okt 2c3b9c5c3 · dispoteam-modern ee9b93434 · serene-h3 da257b33e · dispoteam-alle, dispoteam-audio et notfall-sakra-A 8b4ff5513 (clos).
+- Têtes finales :
+  - k3/deploy-t21 0da52d588 (en prod) ;
+  - coord/droits-fuites bd3a9f153 (T3 non rendu) ;
+  - coord/ma-erreichbarkeit e1ce6a5f8 (tour 8 : points 1 à 4 faits, point 5 en WIP non rejoué, point 6 sans code) ;
+  - coord/h2-bis 4aeeb0f2c ;
+  - coord/anrufen-glocke 935734250 (tour 3 ; le tour 2 03af31c40 est accepté) ;
+  - coord/okt-umschluesseln a0420205c (T3 RENDU : patch-id f09965ccdcb3 depuis a1f8d7964, mutants 24 sur 24) ;
+  - coord/dispoteam-modern bdadb5e5a (WIP groupe).
+- RELECTURES À RELANCER PAR TOI, dans cet ordre conseillé :
+  1. K3-t3 : k3/rouges 974376f61, fn-datencenter e40076eb6, ecrans-2 42a4ac82d, fin-telefon aab9a5d7f, fn-retours ae59b7248, wiedervorlage-geteilt ed751c4b7, fn-assistent bdd7212be ;
+  2. H2-bis T7 (4aeeb0f2c) ;
+  3. okt R6 T3 (a1f8d7964..a0420205c ; preuve T2 e43724d3e) ;
+  4. anrufen T3 (03af31c40..935734250, 830cecf23a5d) ;
+  5. serene-H3 : verwaltung, FG, portes ;
+  6. puis, une fois rendus : mae T8, droits-fuites T3, dispoteam-modern final (2cf3a1ca2 → tête).
+- À lire aussi : §13.7 (rouges tolérés, ordre de Wilfrid) et §13.8 (problèmes serveur et gate-sweep ouverts) de UEBERGABE-KOORDINATOR.md.
