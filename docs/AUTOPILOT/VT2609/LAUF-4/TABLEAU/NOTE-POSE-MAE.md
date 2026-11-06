@@ -1,4 +1,11 @@
-# Note de pose — ma-erreichbarkeit (150200 → 150500)
+# Note de pose — ma-erreichbarkeit (150200 → 150500 → 150700)
+
+> **TOUR 10 (06.11, après la relecture T9) — À LIRE D'ABORD.**
+> - Tête : `coord/ma-erreichbarkeit` @ **`077e2e1c5`** (code `7e85e647b`). Kit : `coord/mae-pose` @ **`939ca47df`** (fichiers A/B/C/D = ceux de `7e85e647b`).
+> - **150200 a changé** (mi-1) : `bestaetigung_offen` = **`4b2b1ac1…` / `f8a44cf3…`**. Les empreintes `cb33d85…` / `41b328f…` ci-dessous désignent l'ANCIEN fichier.
+> - **Nouvelle migration D `20261106150700`** (MJ1, renommage → `state:wa_ohne`), après C, avant ou avec le client. Contrôles : kit §2.2 ter.
+> - Registre : les QUATRE versions `120600`, `150200`, `150500`, `150700`.
+> - Rejeu ×2 (A, B, C, D, 120510 comprise) : `EXIT_IDEM=0` deux fois, sorties identiques (kit §3).
 
 - **Tête relue** : `coord/ma-erreichbarkeit` @ `410ca576f`.
 - **Kit complet** : `coord/mae-pose` @ `b79dcdc80` (`TABLEAU/POSE-MAE.md`).
@@ -10,7 +17,8 @@
 2. `20261106120600` (A).
 3. `20261106150200` (B).
 4. `20261106150500` (C).
-5. Le client du tour 9.
+5. `20261106150700` (D, tour 10).
+6. Le client (tour 10).
 
 - 120510 ne touche rien de ce que lisent B et C (`dokumente_ablauf_pruefen`, `erinnerungen_select`, garde `waechter_uhr`). La contrainte est seulement d'ordre.
 - C doit passer avant le client : sans elle, l'écriture de `state:wa_ohne` est refusée et les envois ne se soldent plus.
