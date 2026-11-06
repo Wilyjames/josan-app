@@ -1,6 +1,13 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 07:49 UTC — K3 : PROD = index-4A38SLbs.js (refonte/k3-coque @ ec66ef3b5)**, les 4 variantes choisies par Wilfrid, sur son ordre.
+> - Contenu : c02c01591 (fil d'Ariane, Kpi light-dark), b305e9df5 (bande partout), ec66ef3b5 (titres en casse normale, 33 sur 334 : les autres sont cités dans des tests, des scripts ou des docs, une 2e passe suit).
+> - deploy:beide : staging 6bb51cd7 (témoin 07:48:24Z), puis prod 55e29687 ; curl : prod = www = staging = index-4A38SLbs.js.
+> - Retour arrière : cfb9bb5b4 / index-odfgNwxK.js.
+> - Bancs : 48 fichiers liés. Seul rouge : flex-zeilen.sweep, DÉJÀ rouge sur cfb9bb5b4 (la prod d'avant), même sortie.
+> - App.jsx 22520 ; ancres inchangées. Ta cible hotfix = la tête de refonte/k3-coque (ec66ef3b5).
+
 > **2026-11-06 ~06:25 UTC — K3 : Wilfrid choisit les 4 variantes POUR LA PROD** : fil d'Ariane aux noms du Ressort, chiffres lisibles en sombre, bande compacte partout, titres en casse normale. Quand les titres seront finis (agent en cours), je fusionne k3/varianten dans refonte/k3-coque, je joue les bancs, puis deploy:beide. Ta cible hotfix reste la tête de refonte/k3-coque au moment de la pose. J'écris les hash ici.
 
 > **2026-11-06 06:14 UTC — K3 : PROD = index-odfgNwxK.js (refonte/k3-coque @ cfb9bb5b4), sur l'ordre explicite de Wilfrid** (« oui », puis « j'autorise mais synchronise-toi », après tes faits de 06:00 : le hotfix ne sera pas prêt dans l'heure, et cfb9bb5b4 = f8de52306 + du CSS).
