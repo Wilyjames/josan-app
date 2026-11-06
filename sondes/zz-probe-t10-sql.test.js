@@ -1,0 +1,33 @@
+import { it, expect } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import fs from "node:fs"; import path from "node:path";
+const D = "20261106150700_lauf4_wa_ohne_umbenennen.sql";
+const KAT = "select p.oid::regprocedure::text sig, md5(p.prosrc) src, md5(pg_get_functiondef(p.oid)) fd, p.prosecdef sd, coalesce(p.proacl::text,'') acl from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('mitarbeiter_umbenennen','wa_ohne_umbenennen_karte','r33_umbenennen_karte') order by 1";
+const KASK = "select position('state:wa_ohne' in prosrc) > 0 k from pg_proc where proname='mitarbeiter_umbenennen' and pronamespace='public'::regnamespace";
+it("T10 SQL : rejeu ×2, empreintes du kit, rollback de D, repose", async () => {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  const q = async (s) => (await db.query(s)).rows;
+  await db.exec(DECOR);
+  const liste = migrationsListe();
+  for (const f of liste.filter((x) => x < "20261106150700")) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8")); await supabaseTischrechte(db);
+  const avantD = await q(KAT);
+  for (const f of liste.filter((x) => x >= "20261106150700")) await spielen(db, f);
+  const apres1 = await q(KAT);
+  await spielen(db, D); await spielen(db, D);
+  const apres3 = await q(KAT);
+  const regle = (await q(`select public.wa_ohne_umbenennen_karte('{"t_jon doe":"b0:t2:p1@,b0:t0:p0@ma-7"}'::jsonb, public.namens_schluessel('Jon Doe'), 'Jonathan Doe', 'ma-9') r`))[0].r;
+  // rollback du kit §5
+  const r33 = fs.readFileSync(path.resolve("supabase/migrations/20261029110100_r33_mitarbeiter_umbenennen.sql"), "utf8");
+  const i = r33.indexOf("create or replace function public.mitarbeiter_umbenennen");
+  await db.exec(r33.slice(i)); await db.exec("drop function if exists public.wa_ohne_umbenennen_karte(jsonb, text, text, text);");
+  const rb = await q(KAT); const rbK = (await q(KASK))[0].k;
+  await db.exec(r33.slice(i)); const rb2 = await q(KAT);
+  await spielen(db, D); const repose = await q(KAT);
+  fs.writeFileSync(process.env.PROBE_OUT, JSON.stringify({ avantD, apres1, egal13: JSON.stringify(apres1) === JSON.stringify(apres3), regle, rb, rbK, rbEgalAvantD: JSON.stringify(rb) === JSON.stringify(avantD), rb2Egal: JSON.stringify(rb2) === JSON.stringify(rb), reposeEgal: JSON.stringify(repose) === JSON.stringify(apres1) }));
+  expect(JSON.stringify(apres1)).toBe(JSON.stringify(apres3));
+  expect(rbK).toBe(false);
+  await db.close();
+}, 600000);
