@@ -73,3 +73,31 @@ Tête : coord/ps01-conf2-t23 (base origin/k3/deploy-t23 @ 4c2e0cfca). coord/ps01
 - RESTE homonymes (C.aud-droits, BALAYAGE-REGLES-KV §3) : conf/conf2 clés <tag>_<nom> sans maId. Non couvert par le juge
   PS-01 : la clé EST le nom, le serveur ne peut pas séparer deux homonymes sans changer la forme de la clé (lot dédié,
   tous les lecteurs : torBestaetigt, wochenStatus, D4…). D4 de A sépare déjà les cloches par maId. À écrire au RENDU final.
+
+## PS-03 — rappel à la planification « tel MA n'a pas bestätigt » (07.11, reprise)
+- Décision : PAS de règle « offen » à moi — public.bestaetigung_einsatzplanung_erinnern(p_jetzt) relit les mêmes sources que
+  bestaetigung_erinnern (D4 de A) et boucle sur bestaetigung_offen_anwesend (absence accordée comprise). Une cloche par
+  (semaine, personne) — le Wortlaut nomme « tel mitarbeiter » — à « dispo:einsatzleiter » (comme abwesenheitNotif),
+  typ « bestaetigung_offen » (type Dispo que le client connaît : « Erinnerung senden » → view unbest). Clé
+  bestaetigung-ep:<tag>:<maId>:<stufe> ; SANS maId : bestaetigung-ep:<tag>:n:<namens_schluessel>:<stufe> (c'est là que
+  le MA n'a aucune cloche). Paliers J+1 / J+3 comme D4, palier 2 retire le 1 ; bestätigt/abgelehnt/Schicht commencée/absent
+  → retirée ; nuit et interrupteur read_from["bestaetigung:erinnerung_ep_server"]. Titre/texte fixes + nom du plan :
+  pas de re-sonnerie d'un passage à l'autre.
+- Branchement : job pg_cron PROPRE « bestaetigung-ep-erinnern » 06:41 UTC ; ma_fristen_glocken (objet de A) INCHANGÉ.
+  DEMANDE envoyée à A (bus 20261106T222233Z-B_ps01-A-zdzt), sans réponse → option 1 + (b) de la demande.
+- Base : bestaetigung_offen n'est pas dans t23 → commit 727583264 « BASE A (non à moi) » : 20261106120600 + 20261106150200 +
+  2 lignes de test e6 (5e bloc de A), copiés tels quels de coord/ma-erreichbarkeit@077e2e1c5. À RETIRER au rebase quand A
+  les a au train. Sur ma base, leurs bancs d4 : 57/58 — le 1 rouge exige droits-fuites 120000…120500 joué AVANT (pas dans t23).
+- Migration 20261107180100. Banc src/__tests__/ps03/ps03-einsatzplanung-erinnerung-pglite.test.js : base EXIT=1 (8 rouges),
+  après EXIT=0 (8/8). Voisins (44 fichiers glocke/ma_fristen/e6 + ps01/02/05) : seuls rouges = rappels-push-integration 9/9,
+  DÉJÀ rouges sur la base 0c1f0e6ba.
+- Banc de C (bancs/ps03-kein-automatischer-rappel) : reste rouge par décision — ① veut un écrivain de `zuweisungen` (le support
+  retenu est plan + state:wa/conf2, comme D4) ; ② cherche un producteur dans src/ (le producteur est serveur, sans quoi la
+  cloche ne part pas quand personne n'ouvre l'app).
+
+## Homonymes (note, C.aud-droits / BALAYAGE-REGLES-KV §3) — NON corrigé dans ce lot
+- conf/conf2/wa sont indexés par <tag>_<namens_schluessel(nom)>, sans maId : deux homonymes d'une même semaine partagent la
+  clé ; le juge PS-01 ne peut pas les séparer (la clé EST le nom). Corriger = changer la forme de la clé pour tous les
+  lecteurs (torBestaetigt, wochenStatus, D4, statusFuer, planSenden…) : lot dédié, avec migration de données.
+- Déjà séparé : les cloches MA de D4 (par maId), et PS-03 (par maId ; le nom seulement sans maId). Résiduel PS-03 : deux
+  homonymes SANS maId la même semaine → une seule cloche planification (même clé n:<nom>).
