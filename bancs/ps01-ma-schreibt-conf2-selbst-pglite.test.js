@@ -52,6 +52,9 @@ beforeAll(async () => {
     [K]: { ts: "2026-09-27T08:00:00.000Z", schichten: { "b0:t1:p0": { st: "offen", ts: "2026-09-27T08:00:00.000Z" } } },
     [`${WOCHE}_udo probe`]: { ts: "2026-09-27T08:00:00.000Z", schichten: { "b0:t1:p1": { st: "bestaetigt", ts: "2026-09-27T08:00:00.000Z" } } },
   })]);
+  // Septembre 2026 est CLOS (la paie de septembre est partie).
+  await q(`insert into public.app_state (key, value) values ('state:monatsabschluss', $1)
+    on conflict (key) do update set value = excluded.value`, [JSON.stringify({ "2026-09": { status: "geschlossen" } })]);
   await q(`insert into public.app_state (key, value) values ('state:conf', '{}')
     on conflict (key) do update set value = excluded.value`);
 }, 300000);
@@ -82,6 +85,12 @@ describe("PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA éc
     const neu = await conf2Lesen();
     neu[K].schichten["b0:t1:p0"] = { st: "bestaetigt", ts: "2026-09-28T05:00:00.000Z", quelle: "app", v: "fp", snap: SNAP };
     expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+
+  it("①c mois CLOS (2026-09) : une réponse du MA sur une Schicht de septembre → doit être refusée", async () => {
+    const neu = await conf2Lesen();
+    neu[K].schichten["b0:t1:p0"] = { st: "abgelehnt", grund: "nachträglich", ts: "2026-09-28T05:00:00.000Z", quelle: "app", snap: SNAP };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/abgeschlossen|vorbei|Keine Berechtigung/);
   });
 
   it("② fausse procuration (stellvertretend, erfasst_von) écrite par le MA → doit être refusée", async () => {
