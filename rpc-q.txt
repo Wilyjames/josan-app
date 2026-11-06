@@ -1,0 +1,8 @@
+Q1 {"sql":[false,false,false,false,false,false,false],"js":[false,false,false,false,false,false,false]}
+Q2 {"sql":[false,false,false,false,false,false,false],"js":[true,false,true,true,true,true,true]}
+Q3 {"sql":[true,false,true,true,true,true,true],"js":[true,false,true,true,true,true,true]} { l: 'öş', c: 'C.UTF-8' }
+Q4 "2026-11-06T18:00:00.000Z|app" {"sql":[false,false,false,false,false,false,false],"js":[true,true,true,true,true,true,true]}
+Q4 true {"sql":[false,false,false,false,false,false,false],"js":[true,true,true,true,true,true,true]}
+Q4 {"am":"2026-11-06T18:00:00.000Z"} {"sql":[false,false,false,false,false,false,false],"js":[true,true,true,true,true,true,true]}
+Q6 {"sql":[true,true,true,true,true,true,true],"js":[true,false,true,true,true,true,true]}
+Q8 {"planWeekOctets":12356,"waKeys":2001,"ms105Einzeln":156,"ms105EineAbfrage":93}

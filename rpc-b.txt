@@ -1,0 +1,3 @@
+B1 42501 Schicht noch nicht gesendet — Bestätigung nicht möglich offen
+B2 affected=1 bestaetigt
+B3 ["ok:abgelehnt","ok:pendeln"]
