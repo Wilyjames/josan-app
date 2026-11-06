@@ -11,6 +11,7 @@
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
 import { gleicherName } from "../../lib/format.js";
+import { maByName } from "../../lib/lohn.js";
 
 const sb = async () => (await import("../../supabase.js")).supabase;
 
@@ -38,11 +39,19 @@ export function useErinnerungenWoche(tag) {
   return q.data || null;
 }
 
-/** La dernière cloche d'un destinataire de la liste : par les maId de SES cellules. */
-export function erinnerungFuer(karte, eins, name) {
+/** La dernière cloche d'un destinataire de la liste : par les maId de SES cellules,
+ *  et — tour 7 (m10), comme le SQL (bestaetigung_offen : mitarbeiter par
+ *  namens_schluessel) — par la fiche au NOM d'une cellule sans maId. */
+export function erinnerungFuer(karte, eins, name, stammdaten = null) {
   if (!karte || !karte.size) return null;
   let best = null;
-  const ids = new Set((eins || []).filter((e) => e && e.maId && gleicherName(e.name, name)).map((e) => String(e.maId).trim()));
+  const ihre = (eins || []).filter((e) => e && gleicherName(e.name, name));
+  const ids = new Set(ihre.filter((e) => e.maId).map((e) => String(e.maId).trim()));
+  for (const e of ihre) {
+    if (e.maId) continue;
+    const f = maByName(stammdaten, e.zellName || e.name);
+    if (f && f.id) ids.add(String(f.id).trim());
+  }
   for (const id of ids) { const x = karte.get(id); if (x && (!best || x.am > best.am)) best = x; }
   return best;
 }

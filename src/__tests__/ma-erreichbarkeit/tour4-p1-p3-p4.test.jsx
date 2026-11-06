@@ -14,6 +14,7 @@
 //      d'absence), M7 (veraltet sur le seul nom canonique).
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
@@ -99,7 +100,7 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
     // ma-1 porte aussi « Maxi Muster » — le texte de « Max Muster » porte les trois cellules
     const kanon = PS.personenKanon(roh, STAMM).eins;
     expect(schreib(W2, kanon, "Max Muster").sort()).toEqual([wKey(TAG, "Max Muster"), wKey(TAG, "Maxi Muster")].sort());
-    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur).map(k=>[k,t]))});};");
+    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur,data.stammdaten).map(k=>[k,t]))});};");
   });
 });
 

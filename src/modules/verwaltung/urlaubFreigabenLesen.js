@@ -17,25 +17,37 @@
 // ============================================================
 import { sGet } from "../../lib/storage.js";
 import { leseFehlerFuer, leseFehlerMelden } from "../../lib/leseFehler.js";
-import { sitzungTotSchonGemeldet } from "../../lib/sitzung-tot.js";
+import { sitzungTotSchonGemeldet, sitzungTotMeldungen } from "../../lib/sitzung-tot.js";
 
 export const VERWALTUNG_SCHLUESSEL = "state:verwaltung";
 
 //  Tour 6 (m-401) : sur une session morte (401, JWT expiré), `sGet` appelle
 //  `sitzungTotMelden` et PAS `leseFehlerMelden` (storage.js) — l'écran disait
-//  « gelesen » sur une lecture qui n'a pas eu lieu. Une lecture réussie remet le
-//  garde à zéro (`sitzungWiederDa`) : s'il est encore levé APRÈS notre lecture,
-//  elle n'a pas eu lieu. On l'inscrit alors au registre leseFehler pour CETTE
-//  clé seulement, ici — `sGet` et ses autres appelants ne changent pas.
+//  « gelesen » sur une lecture qui n'a pas eu lieu.
+//  Tour 7 (m2) : le garde ne suffit pas — pendant la fenêtre de grâce de 5 s
+//  (sitzung-tot.js, `sperreBis`), `sitzungTotMelden` ne le lève pas. On compte
+//  donc aussi les SIGNALEMENTS (`sitzungTotMeldungen`, qui avance à chaque 401,
+//  grâce comprise) : un signalement pendant notre lecture = lecture tombée.
+//  La lecture tombée s'inscrit au registre leseFehler pour CETTE clé seulement,
+//  ici — `sGet` et ses autres appelants ne changent pas.
+async function lesungMitStand(key, fn, { sitzungTot = sitzungTotSchonGemeldet,
+  zaehler = sitzungTotMeldungen, melden = leseFehlerMelden } = {}) {
+  const vorher = zaehler();
+  const v = await fn();
+  const tot = sitzungTot() || zaehler() !== vorher;
+  if (tot) { try { melden(key, { status: 401, message: "Sitzung abgelaufen" }); } catch { /* le registre ne casse pas la lecture */ } }
+  return { tot, v };
+}
+/** Lit par `fn` ; rend la valeur telle quelle (aucun appelant ne change), et inscrit `key`
+ *  à leseFehler si la session est morte pendant la lecture (m3 : state:antraege, state:conf2). */
+export async function sitzungsLesung(key, fn, opts = {}) { return (await lesungMitStand(key, fn, opts)).v; }
 export async function urlaubFreigabenLesen({ lesen = sGet, fehler = leseFehlerFuer,
-  sitzungTot = sitzungTotSchonGemeldet, melden = leseFehlerMelden } = {}) {
-  let roh;
-  try { roh = await lesen(VERWALTUNG_SCHLUESSEL, null); }
+  sitzungTot = sitzungTotSchonGemeldet, zaehler = sitzungTotMeldungen, melden = leseFehlerMelden } = {}) {
+  let r;
+  try { r = await lesungMitStand(VERWALTUNG_SCHLUESSEL, () => lesen(VERWALTUNG_SCHLUESSEL, null), { sitzungTot, zaehler, melden }); }
   catch { return { stand: "fehler", freigaben: null }; }
-  if (sitzungTot()) {
-    try { melden(VERWALTUNG_SCHLUESSEL, { status: 401, message: "Sitzung abgelaufen" }); } catch { /* le registre ne casse pas la lecture */ }
-    return { stand: "fehler", freigaben: null };
-  }
+  if (r.tot) return { stand: "fehler", freigaben: null };
+  const roh = r.v;
   if (fehler(VERWALTUNG_SCHLUESSEL)) return { stand: "fehler", freigaben: null };
   const f = roh && typeof roh === "object" ? roh.urlaubFreigaben : null;
   return { stand: "gelesen", freigaben: f && typeof f === "object" ? f : {} };

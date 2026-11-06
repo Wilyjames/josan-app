@@ -5,6 +5,7 @@
 //  (20261106150200, banc pglite lot-d4-abwesenheit-letzte).
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
@@ -54,6 +55,6 @@ describe("Letzte Erinnerung · rendu", () => {
   });
   it("la liste de l'écran WhatsApp porte le vermerk, sous le nom", () => {
     expect(APP).toContain("const erinnerungen=useErinnerungenWoche(week&&week.tag);");
-    expect(APP).toContain('<span className="wax-rn">{n}<ErinnerungVermerk eintrag={erinnerungFuer(erinnerungen,eins,n)}/></span>');
+    expect(APP).toContain('<span className="wax-rn">{n}<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/></span>');
   });
 });

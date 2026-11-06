@@ -17,6 +17,7 @@
 //  MC-P3 : tué par un banc de COMPORTEMENT (rendu), plus seulement une épingle.
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";   // m6 : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
@@ -85,10 +86,10 @@ for (const [TAG, MON, mo, di] of [
 describe("B1 · l'écran WhatsApp branche CES règles (lignes remplacées)", () => {
   it("Einsätze canonisés ; « gesendet » écrit les clés du TEXTE ; « gesendet » s'affiche quand CHAQUE nom l'est", () => {
     expect(APP).toContain("const eins=useMemo(()=>personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins,[week,data.stammdaten]);");
-    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur).map(k=>[k,t]))});};");
-    expect(APP).toContain("const curSent=!!cur&&waSchluesselImText(week,eins,cur).every(k=>!!waState[k]);");
-    expect(APP).toContain("const nSent=names.filter(n=>waSchluesselImText(week,eins,n).every(k=>!!waState[k])).length;");
-    expect(APP).toContain("const sent=waSchluesselImText(week,eins,n).every(k=>!!waState[k]);");
+    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur,data.stammdaten).map(k=>[k,t]))});};");
+    expect(APP).toContain("const curSent=waPersonGesendet(week,eins,cur,waState,data.stammdaten);");
+    expect(APP).toContain("const nSent=names.filter(n=>waPersonGesendet(week,eins,n,waState,data.stammdaten)).length;");
+    expect(APP).toContain("const sent=waPersonGesendet(week,eins,n,waState,data.stammdaten);");
     expect(APP).not.toContain("waSchluesselDerPerson");
   });
   it("les reprises restent sous la clé de la CELLULE (jour) et de CHAQUE nom (semaine)", () => {

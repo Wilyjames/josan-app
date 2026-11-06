@@ -8,7 +8,13 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 
+//  Tour 7 (MJ1) · « ohneAkte » — la cellule ne peut partir vers personne (sans maId
+//  ni fiche) : elle ne bloque plus l'envoi des autres, elle se DIT ici.
 export default function NichtGesendetMarke({ grund }) {
+  if (grund === "ohneAkte") return (
+    <span className="wchip red" data-nicht-gesendet="ohneAkte"
+      title={tt("Keine Mitarbeiter-Akte: diese Schicht kann an niemanden gesendet werden.")}>
+      📵 {tt("nicht zustellbar (ohne Akte)")}</span>);
   if (grund !== "neu" && grund !== "geaendert") return null;
   const neu = grund === "neu";
   return (

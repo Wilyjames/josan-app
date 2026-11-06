@@ -8,12 +8,14 @@
 //  (2) bestaetigung_erinnerungen_woche : {ma_id, stufe, am}, Dispo seulement.
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { deckendeAbwesenheit } from "../../modules/abwesenheit/deckung.js";
 
 let db; let ver = 9900;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -173,12 +175,12 @@ describe("(1) l'absence accordée, règle de deckung.js", () => {
 });
 
 describe("(1) dates invalides et lectures tombées", () => {
-  it("2026-02-30 : l'antrag est ignoré, noté (résultat + event_log), le lauf passe", async () => {
+  it("2026-02-30 : comparé en TEXTE comme deckung.js (le malade est couvert), et quand même noté (résultat + event_log)", async () => {
     await kv("state:antraege", [krank({ von: "2026-02-30", bis: "2026-11-10" }), krank({ id: "k9", von: "kaputt" })]);
     const r = await lauf();
     expect(r.lauf).toBe("gelaufen");
     expect(r.abwesenheit_ungueltig).toBe(2);
-    expect(await m7()).toEqual([Q("m7", 1)]);
+    expect(await m7()).toEqual([]);                       // tour 7 (e) : pas de « Schicht bestätigen » chez un malade
     const ev = await eins(`select payload as daten from public.event_log where typ = 'bestaetigung_erinnerung.antrag_ungueltig' order by am desc limit 1`);
     expect(ev.daten.anzahl).toBe(2);
     expect(ev.daten.ids.sort()).toEqual(["k1", "k9"]);
@@ -188,12 +190,12 @@ describe("(1) dates invalides et lectures tombées", () => {
   it("state:verwaltung illisible : un Urlaub ne couvre plus personne, Krank couvre toujours", async () => {
     await kv("state:verwaltung", "{kaputt");
     await kv("state:antraege", [urlaub()]);
-    let r = await lauf();
+    const r = await lauf();
     expect(r.freigaben_unlesbar).toBe(true);
     expect(await m7()).toEqual([Q("m7", 1)]);
     await db.exec(`delete from public.notifications where quelle_id like 'bestaetigung-erinnerung:%'`);
     await kv("state:antraege", [krank()]);
-    r = await lauf();
+    await lauf();
     expect(await m7()).toEqual([]);
   });
   it("state:verwaltung lisible mais pas un objet ([]) : lu, vide → l'Urlaub couvre (comme urlaubFreigabenLesen)", async () => {
@@ -216,6 +218,38 @@ describe("(1) dates invalides et lectures tombées", () => {
     expect(r.lauf).toBe("gelaufen");
     expect(r.antraege_unlesbar).toBe(true);
     expect(await lebend()).toEqual([Q("h1", 1), Q("m7", 1)]);
+  });
+});
+
+//  Tour 7 (e, f, S5) — L'ÉQUIVALENCE, cas par cas : ce que deckung.js couvre, le SQL le couvre.
+const ZELLEN = [{ name: "Max Muster", maId: "h1", iso: "2026-11-09" }, { name: "Jon Doe", maId: "m7", iso: "2026-11-09" },
+  { name: "John Doe", maId: "m7", iso: "2026-11-10" }];
+async function vergleich(antraege, freigaben = {}) {
+  const js = ZELLEN.filter((z) => !!deckendeAbwesenheit({ antraege, freigaben, maId: z.maId, name: z.name, iso: z.iso })).map((z) => z.name).sort();
+  const rest = (await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, $3::jsonb) o
+    where o.tag = '${TAG}'`, [JSON.stringify(WA), JSON.stringify(antraege), JSON.stringify(freigaben)])).map((x) => x.name);
+  const sql = ZELLEN.map((z) => z.name).filter((n) => !rest.includes(n)).sort();
+  return { js, sql };
+}
+describe("(1) équivalence SQL ↔ deckung.js (tour 7)", () => {
+  for (const [titel, antraege, erwartet] of [
+    ["von impossible (2026-02-30)", [krank({ von: "2026-02-30", bis: "2026-11-10" })], ["John Doe", "Jon Doe"]],
+    ["bis impossible (2026-11-31)", [krank({ bis: "2026-11-31" })], ["John Doe", "Jon Doe"]],
+    ["von illisible (« kaputt »)", [krank({ von: "kaputt" })], []],
+    ["nom à NBSP, sans mitarbeiterId", [krank({ mitarbeiterId: "", name: "JON\u00a0 DOE" })], ["Jon Doe"]],
+    ["nom à espace fine (U+202F)", [krank({ mitarbeiterId: "", name: "Jon\u202fDoe" })], ["Jon Doe"]],
+    ["S5 · mitarbeiterId d'un autre au nom de la cellule", [krank({ mitarbeiterId: "mX", name: "Jon Doe" })], []],
+    ["mitarbeiterId à espaces", [krank({ mitarbeiterId: " m7 " })], ["John Doe", "Jon Doe"]],
+  ]) {
+    it(titel, async () => {
+      const r = await vergleich(antraege);
+      expect(r.js).toEqual(erwartet);
+      expect(r.sql).toEqual(r.js);
+    });
+  }
+  it("namens_schluessel lui-même n'est pas changé", async () => {
+    const src = (await eins(`select prosrc from pg_proc where proname = 'namens_schluessel' limit 1`)).prosrc;
+    expect(src).not.toMatch(/chr\(160\)/);
   });
 });
 

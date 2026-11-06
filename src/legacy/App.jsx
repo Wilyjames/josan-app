@@ -71,7 +71,7 @@ import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { istMeineSchicht, meineFiche } from "../lib/meineSchicht.js"; import { verdiktSetter } from "../lib/verdiktSetter.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx";   /* R35 Cockpit : l heure se lit d une seule graphie */
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waSchluesselImText, waSchluesselZuSchreiben, zellNamenImText, personenKanon } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche, erinnerungFuer } from "../modules/bestaetigung/erinnerungenWoche.js"; import ErinnerungVermerk from "../modules/bestaetigung/components/ErinnerungVermerk.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waSchluesselZuSchreiben, waPersonGesendet, zellNamenImText, personenKanon } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
@@ -12871,7 +12871,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // même texte que le lien wa.me emporte, pas une traduction d'écran.
   const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur),wochen:data.weeks}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
-  const curSent=!!cur&&waSchluesselImText(week,eins,cur).every(k=>!!waState[k]);   // tour 5 (B1) : « gesendet » = chaque nom de cellule de la personne
+  const curSent=waPersonGesendet(week,eins,cur,waState,data.stammdaten);   // tour 5 (B1) / tour 7 (MJ1) : « gesendet » = chaque nom de cellule de la personne
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
   // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
   // au-dessus d un texte qui en annonce 1 et un Ausfall.
@@ -12970,7 +12970,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       if(st==="bestaetigt")ok++;else if(st==="abgelehnt")ab++;else offen++;});
     return{offen,ok,ab,alle:offen+ok+ab};};
   const istGruen=(n)=>{const z=zustandVon(n);return z.alle>0&&z.offen===0&&z.ab===0;};
-  const nSent=names.filter(n=>waSchluesselImText(week,eins,n).every(k=>!!waState[k])).length;
+  const nSent=names.filter(n=>waPersonGesendet(week,eins,n,waState,data.stammdaten)).length;
   const nOk=names.filter(istGruen).length;
   // Ceux dont on attend encore une réponse — le MÊME compte que le bouton
   // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
@@ -13021,7 +13021,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
-  const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur).map(k=>[k,t]))});};   // LAUF 4 · tour 6 (B1') : une clé seulement si TOUTES les cellules de ce nom sont dans le texte envoyé
+  const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur,data.stammdaten).map(k=>[k,t]))});};   // LAUF 4 · tour 6 (B1') : une clé seulement si TOUTES les cellules de ce nom sont dans le texte envoyé
   const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
   // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
   const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
@@ -13080,11 +13080,11 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     </div>
     {names.length?<div className="wax-grid">
       <div className="wax-list">
-        {names.map(n=>{const sent=waSchluesselImText(week,eins,n).every(k=>!!waState[k]);const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
+        {names.map(n=>{const sent=waPersonGesendet(week,eins,n,waState,data.stammdaten);const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
           const cnt=eins.filter(e=>gleicherName(e.name,n)&&findetStatt(e)).length;
           return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
             <span className={"wax-dot"+(ok?" ok":z.ab?" ab":sent?" sent":"")}/>
-            <span className="wax-rn">{n}<ErinnerungVermerk eintrag={erinnerungFuer(erinnerungen,eins,n)}/></span>
+            <span className="wax-rn">{n}<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/></span>
             <span className="wax-rc">{cnt}</span>
             {/* Le jeton dit l'ÉTAT DES RÉPONSES, pas celui de l'envoi : un
                 refus est le cas le plus urgent du board, il ne doit pas se

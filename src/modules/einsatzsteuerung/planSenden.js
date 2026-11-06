@@ -38,7 +38,7 @@ import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { sGet } from "../../lib/storage.js"; import { urlaubFreigabenLesen } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
+import { sGet } from "../../lib/storage.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -202,7 +202,10 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
   if (!Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k])) return out;
   const einsaetze = planSendenEinsaetze(week).filter((e) => !(ausser && ausser(e)));
   for (const e of einsaetze) {
-    if (!e || !e.name || !ficheFuer(stammdaten, e.name, einsaetze)) continue;
+    if (!e || !e.name) continue;
+    //  Tour 7 (MJ1) : la cellule qui ne peut partir vers personne se DIT, au lieu de se taire
+    if (stammdaten && !zelleHatEmpfaenger(e, stammdaten)) { out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, "ohneAkte"); continue; }
+    if (!ficheFuer(stammdaten, e.name, einsaetze)) continue;
     const gesendet = ws[wKey(week.tag, e.name)];
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
@@ -294,20 +297,62 @@ export function waSchluesselImText(week, eins, name) {
  *  cellules restent « à envoyer » : le cas se voit, il ne disparaît pas. Au tour
  *  5, wa.me vers « Maxi Muster » (ma-1, cellule « Max Muster » le mercredi)
  *  écrivait `max muster` : le vendredi de l'homonyme ma-2 passait pour reçu. */
-export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten) {
+//  Tour 7 (MJ1, décision de la coordination) — une cellule qui ne peut partir vers
+//  PERSONNE (sans maId ET sans fiche à son nom, « ohne Akte ») ne bloque plus la
+//  clé : elle n'entrera dans aucun texte, et la bloquer faisait renvoyer le plan
+//  sans fin à la personne qui avait tout reçu (3 clics, 3 envois). La règle :
+//  une clé s'écrit si TOUTES les cellules ouvertes de ce nom QUI ONT UN
+//  DESTINATAIRE sont dans le texte. La cellule « ohne Akte » reste visible
+//  (« nicht zustellbar (ohne Akte) », nichtGesendeteSchichten). Sans
+//  `stammdaten` (inconnues), toute cellule compte : on ne devine pas.
+export function zelleHatEmpfaenger(e, stammdaten) {
+  if (!e) return false;
+  if (e.maId && String(e.maId).trim()) return true;
+  return !!(maByName(stammdaten, e.zellName || e.name) || (e.zellName && maByName(stammdaten, e.name)));
+}
+export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stammdaten = null) {
   const tag = week && week.tag;
   const an = (empfaenger || []).filter(Boolean);
   const draussen = new Set();
   for (const e of eins || []) {
     const roh = e && (e.zellName || e.name);
     if (!roh) continue;
+    if (stammdaten && !zelleHatEmpfaenger(e, stammdaten)) continue;   //  MJ1 : « ohne Akte » ne bloque rien
     if (!an.some((n) => gleicherName(e.name, n))) draussen.add(wKey(tag, roh));
   }
   return [...new Set(kandidaten || [])].filter((k) => !draussen.has(k));
 }
-/** Les clés que le lien wa.me d'UN destinataire écrit. */
-export function waSchluesselZuSchreiben(week, eins, name) {
-  return waSchluesselSchreibbar(week, eins, [name], waSchluesselImText(week, eins, name));
+/** Les clés que le lien wa.me d'UN destinataire écrit.
+ *  Tour 7 (m1) — LIMITE DÉCLARÉE : deux personnes dont l'une porte, sous un autre
+ *  maId, le nom de fiche de l'autre (ma-1 « Maxi Muster » avec une cellule « Max
+ *  Muster », ma-2 « Max Muster ») partagent la clé `max muster`. Un wa.me ne
+ *  porte que le texte d'UNE personne : il ne peut jamais écrire cette clé (B1').
+ *  L'envoi in-app, qui sert les deux dans un même lot, la solde. L'écran le dit
+ *  (`waSendeHinweis` → « per In-App senden »). Un rattachement par maId
+ *  demanderait une clé state:wa par personne, que lisent aussi D4 (SQL) et la
+ *  Bestätigung : hors de ce tour. */
+export function waSchluesselZuSchreiben(week, eins, name, stammdaten = null) {
+  return waSchluesselSchreibbar(week, eins, [name], waSchluesselImText(week, eins, name), stammdaten);
+}
+/** La personne (nom de la liste WhatsApp) a-t-elle un destinataire ? */
+export function personHatEmpfaenger(eins, name, stammdaten) {
+  const ihre = (eins || []).filter((e) => e && gleicherName(e.name, name));
+  if (!stammdaten) return true;
+  return ihre.length ? ihre.some((e) => zelleHatEmpfaenger(e, stammdaten)) : !!maByName(stammdaten, name);
+}
+/** « gesendet » à l'écran WhatsApp : chaque nom de cellule de la personne a son heure,
+ *  et la personne a un destinataire (une cellule « ohne Akte » n'est jamais « gesendet »). */
+export function waPersonGesendet(week, eins, name, waState, stammdaten = null) {
+  const ws = waState || {};
+  return !!name && personHatEmpfaenger(eins, name, stammdaten) && waSchluesselImText(week, eins, name).every((k) => !!ws[k]);
+}
+/** Ce que la ligne de la personne doit dire en plus : « ohneAkte » (nicht zustellbar),
+ *  « inApp » (le wa.me ne peut pas solder une clé partagée — limite m1), ou null. */
+export function waSendeHinweis(week, eins, name, stammdaten = null) {
+  if (!personHatEmpfaenger(eins, name, stammdaten)) return "ohneAkte";
+  const alle = waSchluesselImText(week, eins, name);
+  const gehen = new Set(waSchluesselZuSchreiben(week, eins, name, stammdaten));
+  return alle.some((k) => !gehen.has(k)) ? "inApp" : null;
 }
 const zellSicht = (e) => (e && e.zellName ? { ...e, name: e.zellName } : e);
 
@@ -400,7 +445,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (state:wa ne les porte pas) et le prochain clic les reprend.
   let waOk = true;
   try {
-    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))]));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
+    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))], stammdaten || {}));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
     const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
     const rw = await rueckmeldung(waZusage, "state:wa");
     waOk = !!(rw && rw.ok);
@@ -441,7 +486,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
 export async function abwesenheitsLeser({ antraege = undefined, freigaben = undefined, monday = null,
   freigabenStand = undefined, freigabenLesen = urlaubFreigabenLesen } = {}) {
   let a = antraege, f = freigaben;
-  if (a === undefined) { try { a = await sGet("state:antraege", []); } catch { a = []; } }
+  if (a === undefined) { try { a = await sitzungsLesung("state:antraege", () => sGet("state:antraege", [])); } catch { a = []; } }   //  tour 7 (m3) : un 401 s'inscrit à leseFehler
   if (f === undefined && freigabenStand !== "fehler") {
     try { const r = await freigabenLesen(); f = r && r.stand === "gelesen" ? (r.freigaben || {}) : undefined; } catch { f = undefined; }
   }
@@ -454,7 +499,7 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
   if (m === undefined) {
     try {
       const l = lesen || (async (tag) => (await import("../bestaetigung/repository.js")).bestaetigungRepository.list(tag));
-      const d = week && week.tag ? await l(week.tag) : null;
+      const d = week && week.tag ? await (lesen ? l(week.tag) : sitzungsLesung("state:conf2", () => l(week.tag))) : null;   //  tour 7 (m3)
       m = d ? wochenStatus(week, d.conf || {}, d.conf2 || {}) : null;
     } catch { m = null; }
   }

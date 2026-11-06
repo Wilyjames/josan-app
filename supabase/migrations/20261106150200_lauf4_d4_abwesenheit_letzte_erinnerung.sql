@@ -16,9 +16,15 @@
 --   · Urlaub : urlaubFreigaben[id] vorhanden (truthy) und status ≠
 --     « freigegeben » → deckt NICHT ; urlaubFreigaben[id] fehlt oder null →
 --     deckt.
---  DATUM SICHER : von oder bis kein echtes Datum (z. B. 2026-02-30) → dieser
---   Antrag wird übergangen und GEZÄHLT (Ergebnis abwesenheit_ungueltig,
+--  DATUM : kein Cast im Vergleich — Text gegen Text, wie der Client (Tour 7, e) :
+--   ein von/bis, das kein echtes Datum ist (2026-02-30, 2026-11-31), deckt, WENN
+--   der Client es deckt ; GEZÄHLT bleibt es trotzdem (abwesenheit_ungueltig,
 --   event_log « bestaetigung_erinnerung.antrag_ungueltig ») — nie eine Ausnahme.
+--   Ein Kranker bekommt kein « Schicht bestätigen ».
+--  NAME (Tour 7, f) : Leerzeichen-Varianten (NBSP U+00A0, U+2000–U+200A, U+202F,
+--   U+3000 …), die der Client mit /\s+/ faltet, werden HIER vor
+--   namens_schluessel zu ' ' (bestaetigung_name_norm) — namens_schluessel selbst
+--   bleibt unverändert (anderswo benutzt).
 --  LESUNG FÄLLT → Lehre des Clients (planAusschluss / urlaubFreigabenLesen) :
 --   state:antraege fehlt oder unlesbar → '[]' (niemand ausgenommen) ;
 --   state:verwaltung fehlt oder kein Objekt → '{}' (gelesen : Urlaub deckt) ;
@@ -42,6 +48,7 @@
 --   drop function if exists public.bestaetigung_offen_anwesend(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb);
 --   drop function if exists public.bestaetigung_abwesenheiten(jsonb, jsonb);
 --   drop function if exists public.bestaetigung_iso_tag(text);
+--   drop function if exists public.bestaetigung_name_norm(text);
 -- Bank : src/__tests__/ma-erreichbarkeit/lot-d4-abwesenheit-letzte-pglite.test.js
 -- =============================================================================
 
@@ -58,6 +65,15 @@ begin
 exception when others then return null;
 end $$;
 revoke all on function public.bestaetigung_iso_tag(text) from public, anon, authenticated;
+
+create or replace function public.bestaetigung_name_norm(p text)
+returns text
+language sql immutable set search_path = public, pg_temp as $$
+  select public.namens_schluessel(regexp_replace(coalesce(p, ''),
+    '[' || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202) || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']',
+    ' ', 'g'))
+$$;
+revoke all on function public.bestaetigung_name_norm(text) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- ② Die gewährten, deckenden Abwesenheiten — einmal normalisiert
@@ -84,7 +100,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
       from roh r
   )
   select f.von_t, f.bis_t, btrim(coalesce(f.v ->> 'mitarbeiterId', '')),
-         public.namens_schluessel(coalesce(f.v ->> 'name', '')),
+         public.bestaetigung_name_norm(f.v ->> 'name'),
          public.bestaetigung_iso_tag(f.von_t) is not null and public.bestaetigung_iso_tag(f.bis_t) is not null,
          f.id_t
     from frei f
@@ -157,10 +173,11 @@ create or replace function public.bestaetigung_offen_anwesend(p_jetzt timestampt
 returns table (tag text, wk text, name text, ma_id text, beginn timestamp, gesendet timestamptz)
 language sql stable security definer set search_path = public, pg_temp as $$
   with abw as materialized (
-    select a.von, a.bis, a.aid, a.nk from public.bestaetigung_abwesenheiten(p_antraege, p_freigaben) a where a.gueltig
+    -- Tour 7 (e) : auch ungültige Daten — Text gegen Text, wie deckung.js (gezählt im Lauf)
+    select a.von, a.bis, a.aid, a.nk from public.bestaetigung_abwesenheiten(p_antraege, p_freigaben) a
   ), o as (
     select x.*, to_char(x.beginn, 'YYYY-MM-DD') as iso, coalesce(btrim(x.ma_zelle), '') as zid,
-           public.namens_schluessel(x.name) as zk
+           public.bestaetigung_name_norm(x.name) as zk
       from public.bestaetigung_offen(p_jetzt, p_wa, p_conf2, p_conf) x
   )
   select o.tag, o.wk, o.name, o.ma_id, o.beginn, public.kv_ts(p_wa ->> o.wk)
