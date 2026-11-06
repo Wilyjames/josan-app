@@ -87,9 +87,11 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 - Schichten stornierte / non confirmées / Ausfall (wirk.zaehlt, lohnVoll w.lohn) : ni Lohn ni jour comptés.
 - MA sortis (lohnStamm), dédoublonnage Ereignis ↔ kfzKosten, Schulung datée de son `von`, Belegungen Unterkunft par Schichten confirmées.
 - Lohn-Agregat (mitLohnkosten) pour les profils sans taux : pas de double compte des seaux.
+- Unterkunft `aufteilungJeBaustelle` (méthode « naechte » du collecteur) : résidu au plus gros, Leerstand nicht_umlegen — RAS (« Nächte » compte en fait des jours d'occupation, cohérent num./dénom.).
+- diagnose : contrôles de stockage, pas de chiffres de gestion.
 - Verlauf : bornes élargies d'un jour puis filtrées ; masque Fixgehalt (décision QCM).
 - Noté sans banc (Mineur) : « Kosten/Erlös je Mitarbeiterstunde » (WirtschaftCockpit.jsx:536) divise un Lohn calculé sur les minutes POINTÉES (istEinsatz) par les minutes du PLAN (wirtschaft.js:1467 `e.net`).
 
 ## Reste à lire
 
-Droits SQL des chiffres (couverts par C.aud-droits ?), Datencenter, modules audit/diagnose côté chiffres, aufteilungJeBaustelle (Unterkunft) en détail, Gutschriften ↔ créances ouvertes.
+Droits SQL des chiffres (laissés à C.aud-droits), Datencenter (registre documentaire, pas d'agrégat chiffré), module audit (QM).
