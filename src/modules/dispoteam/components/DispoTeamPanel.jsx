@@ -25,7 +25,7 @@ import {
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar } from "../hooks.js";
+import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
@@ -33,7 +33,7 @@ import { audioNachricht } from "../audio/vertrag.js";
 import { GRUPPE_ID, gruppeHaken, gruppeInfo, gruppeUngelesen } from "../gruppe.js";
 import { useDispoGruppe } from "../gruppeSpeicher.js";
 import DispoGruppe from "./DispoGruppe.jsx";
-import { Haken, Reaktionen, ReaktionsLeiste, EmojiWahl, StatusWahl, StatusText, ZitatKarte, useLangDruck } from "./Moderne.jsx";
+import { Haken, Reaktionen, ReaktionsLeiste, EmojiWahl, StatusWahl, StatusText, ZitatKarte } from "./Moderne.jsx";
 
 /** 06.11 · Teil 4 : das Mikrofon in der Eingabe — die Sprachnachricht (Los
  *  dispoteam-audio, src/modules/dispoteam/audio/, relu au tour 2). AN. */
@@ -111,12 +111,11 @@ function GruppeZeile({ an, onWahl, info }) {
   );
 }
 
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now(), reaktionen = {}, gruppeInfo: gInfo = null }) {
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt, reaktionen = {}, gruppeInfo: gInfo = null }) {
   const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl}
     status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null}
     reaktion={reaktionen[(k.id || "").toLowerCase()] || reaktionen[(k.email || "").toLowerCase()] || null} />;
   const sucht = !!suche.trim();
-  let profil = null;
   return (
     <div className="dt-liste" role="list">
       <div className="dt-suche">
@@ -134,10 +133,9 @@ export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () 
         {gruppen.online.map(zeile)}
       </Gruppe>}
       {gruppen.team.length > 0 && <Gruppe name="team" titel={tt("Team")} zahl={gruppen.team.length}>
-        {gruppen.team.map((k) => {
+        {gruppen.team.map((k, i) => {
           const p = profilLabel(k.drole);
-          const kopf = p !== profil ? <div key={"p:" + p} className="dt-profil-t">{p}</div> : null;
-          profil = p;
+          const kopf = i === 0 || p !== profilLabel(gruppen.team[i - 1].drole) ? <div key={"p:" + p} className="dt-profil-t">{p}</div> : null;
           return [kopf, zeile(k)];
         })}
       </Gruppe>}
@@ -253,6 +251,10 @@ const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undef
 
 /** 06.11 · Teil 4 : der Faden, MEMOISIERT — eine Taste in der Eingabe malt ihn nicht neu
  *  (Banc : 1000 Nachrichten, 40 Profile, < 16 ms je Taste). */
+// Stabile Griffe : jede Funktion ruft die AKTUELLE aus der Ref — gelesen beim Ereignis, nie beim Rendern.
+const GRIFFE = ["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal"];
+const griffeBauen = (ref) => Object.fromEntries(GRIFFE.map((k) => [k, (...a) => ref.current[k](...a)]));
+
 const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) {
   return <Profiler id="dispoteam.faden" onRender={fadenGemessen}>
     {eintraege.map(({ tag, m }) => [
@@ -264,8 +266,7 @@ const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kolleg
 });
 
 function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis, onReaktionenGesehen = () => {}, konten = null }) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const jetzt = useMemo(() => Date.now(), [dispoMsgs]);
+  const jetzt = useMinute();   // mineur P4 : avance à la minute
   // M2 (relecture P4) : le fil ne dépend PAS de la présence — un « kollege » stable, par ses champs d'identité.
   const kf = useMemo(() => ({ email: kollege.email, id: kollege.id, kontoId: kollege.kontoId, name: kollege.name, drole: kollege.drole, kennung: kollege.kennung, ehemalig: !!kollege.ehemalig }),
     [kollege.email, kollege.id, kollege.kontoId, kollege.name, kollege.drole, kollege.kennung, kollege.ehemalig]);
@@ -314,12 +315,12 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
   // 06.11 · Teil 4 (perf) : nur, wenn die Liste sich bewegt — nie je Taste.
   const offenAlle = useMemo(() => zuMarkieren(dispoMsgs, ich, kf), [dispoMsgs, ich, kf]);
-  const offen = offenAlle.filter((id) => !markiert.current.has(id));
   const antwortNeu = useMemo(() => msgs.some((m) => antwortOffen(m, ich)), [msgs, ich]);
   // M1 (relecture P4) : onglet caché → rien n'est lu (au plus 2 coches grises) ; au retour visible, lu à ce moment.
   const sichtbar = useSichtbar();
-  const offenSchluessel = sichtbar ? offen.join(",") + (antwortNeu ? "|a" : "") : "";
+  const offenSchluessel = sichtbar ? offenAlle.join(",") + (antwortNeu ? "|a" : "") : "";
   useEffect(() => {
+    const offen = offenAlle.filter((id) => !markiert.current.has(id));   // M3 : la ref se lit dans l'effet
     if (!sichtbar || (!offen.length && !antwortNeu)) return;
     offen.forEach((id) => markiert.current.add(id));
     dispoNachrichtenRepository.gelesen({ email: ich.email, kontoId: ich.kontoId }, offen, kf)
@@ -443,9 +444,9 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   };
   // Stabile Griffe für den memoisierten Faden : die Funktionen dahinter wechseln, der Griff nicht.
   const griffe = useRef({});
-  Object.assign(griffe.current, { onVorschau: setVorschau, onAufgabe: aufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, onReagieren, onAntworten, onZitat, onNochmal: nochmal });
-  const h = useMemo(() => Object.fromEntries(["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal"]
-    .map((k) => [k, (...a) => griffe.current[k](...a)])), []);
+  useEffect(() => { griffe.current = { onVorschau: (v) => setVorschau(v), onAufgabe: aufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, onReagieren, onAntworten, onZitat, onNochmal: nochmal }; });
+  // eslint-disable-next-line react-hooks/refs -- motif « ref à jour » : griffeBauen ne lit la ref qu’à l’événement, jamais au rendu
+  const h = useMemo(() => griffeBauen(griffe), []);
   const tippen = (e) => {
     setText(e.target.value);
     if (kollege.id) schreibtMelden(kollege.id);   // 4.5 : höchstens einmal je 3 s
@@ -593,13 +594,15 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
   const alle = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: profilLabel, konten: kontenStand.konten }), [team, dispoMsgs, ich, kontenStand.konten]);
   const gruppen = useMemo(() => gruppenFiltern(alle, suche, profilLabel), [alle, suche]);
   const [gewaehlt, setGewaehlt] = useState(em(start));
-  useEffect(() => { if (start) setGewaehlt(em(start)); }, [start]);
+  const [startAlt, setStartAlt] = useState(start);   // M3 : état dérivé pendant le rendu, pas d'effet
+  if (start !== startAlt) { setStartAlt(start); if (start) setGewaehlt(em(start)); }
   useEffect(() => {
     const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
   // 06.11 · Gruppe « Dispo »
+  const jetzt = useMinute();   // mineur P4 : statut expiré, sans attendre
   const gruppe = useDispoGruppe();
   const gInfo = useMemo(() => (gruppe.bereit ? { ungelesen: gruppeUngelesen(gruppe.nachrichten, { email: ich.email, id: ich.kontoId }),
     letzte: gruppe.nachrichten[gruppe.nachrichten.length - 1] || null, stumm: gruppe.stumm } : null), [gruppe, ich.email, ich.kontoId]);
@@ -618,7 +621,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
           <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
             titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" />
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
-            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} /></aside>
+            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} /></aside>
           {inGruppe
             ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} onZurueck={() => setGewaehlt("")} />
             : kollege

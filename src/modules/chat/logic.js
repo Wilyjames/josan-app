@@ -29,7 +29,7 @@ import { maByName } from "../../lib/lohn.js";
 // 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, nameAusEmail, nameSauber, dispoName, personName } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, dispoName, personName } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------

@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 //  06.11.2026 · DISPO-TEAM TEIL 4 — DER BROWSER-BANC (Chromium, Vite).
 //  Das echte Fenster (browser/bank.jsx), erfundene Daten, KEIN Netz außer
@@ -30,8 +31,9 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function oeffnen(param, breite = 1440, hoehe = 900) {
+async function oeffnen(param, breite = 1440, hoehe = 900, vorher = null) {
   const page = await browser.newPage({ viewport: { width: breite, height: hoehe } });
+  if (vorher) await vorher(page);
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + SEITE + "?" + param);
   await page.waitForSelector('[data-anker="dispoteam.fenster"]', { timeout: 90000 });
@@ -118,6 +120,17 @@ describe("Teil 4 · im Browser", () => {
     expect(await page.evaluate(() => window.__bank.faden)).toBe(0);
     await page.close();
   }, 90000);
+
+  it("⑥ mineur P4 : l'heure avance à la minute — un statut expiré disparaît sans autre événement", async () => {
+    const page = await oeffnen("szene=liste&kurz=1", 1440, 900, (p) => p.clock.install());
+    const clara = page.locator('[data-anker="dispoteam.kollege.clara.conrad@example.test"]');
+    await clara.waitFor();
+    expect(await clara.textContent()).toContain("Im Termin");
+    await page.clock.runFor(95000);
+    await page.waitForTimeout(100);
+    expect(await clara.textContent(), "expiré : plus de « Im Termin »").not.toContain("Im Termin");
+    await page.close();
+  }, 60000);
 
   it("kein Netz außer localhost", () => { expect(fremd).toEqual([]); });
 

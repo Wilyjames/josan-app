@@ -11,7 +11,6 @@ import { todoFehler } from "../../koordination/logic.js";
 
 const T0 = Date.parse("2026-11-03T09:00:00Z");
 const annie = { email: "Annie@Josan.app", name: "Annie Kunz", drole: "chefin", kontoId: "k-annie" };
-const thierry = { email: "thierry@josan.app", name: "Thierry", drole: "einsatzleiter", kontoId: "k-thierry" };
 const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie Kunz" },
   "thierry@josan.app": { email: "thierry@josan.app", drole: "einsatzleiter", name: "Thierry" },
   "medard@josan.app": { email: "medard@josan.app", drole: "lohn", name: "Medard" },

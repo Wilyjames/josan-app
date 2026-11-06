@@ -60,7 +60,7 @@ export function schreibtEmpfangen(p, jetzt = Date.now()) {
   if (uhren.has(von)) clearTimeout(uhren.get(von));
   uhren.set(von, setTimeout(() => {
     uhren.delete(von);
-    const { [von]: _w, ...rest } = signale;
+    const rest = { ...signale }; delete rest[von];
     signale = Object.freeze(rest);
     melden();
   }, SCHREIBT_AUS_MS));

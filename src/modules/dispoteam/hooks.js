@@ -83,15 +83,14 @@ export const neuVersuchMs = (n) => Math.min(20000 * 2 ** Math.max(0, n), 300000)
 export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } = {}) {
   const kontoId = (ich && ich.kontoId) || "";
   const email = (ich && ich.email) || "";
-  const seit = useRef(new Date().toISOString());
+  const [seit] = useState(() => new Date().toISOString());
   const aktiv = useAktivitaet();
-  const nutzlast = praesenzNutzlast(ich, ansicht, seit.current, aktiv);
+  const nutzlast = praesenzNutzlast(ich, ansicht, seit, aktiv);
   const nutzlastRef = useRef(nutzlast);
-  nutzlastRef.current = nutzlast;
   const profileRef = useRef(dispoProfiles);
-  profileRef.current = dispoProfiles;
   const ichRef = useRef(ich);
-  ichRef.current = ich;
+  // M3 : les refs suivent le rendu dans un effet (premier effet du hook → avant les autres).
+  useEffect(() => { nutzlastRef.current = nutzlast; profileRef.current = dispoProfiles; ichRef.current = ich; });
   const kanalRef = useRef(null);   // { kanal, bereit, sync, supabase }
 
   useEffect(() => {
@@ -167,4 +166,33 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
     const k = kanalRef.current;
     if (k && k.sync) k.sync();
   }, [dispoProfiles]);
+}
+/** Ein Appui long (500 ms) oder ein Rechtsklick. */
+export function useLangDruck(f, ms = 500) {
+  const uhr = useRef(null);
+  const weg = () => { if (uhr.current) clearTimeout(uhr.current); uhr.current = null; };
+  return {
+    onPointerDown: () => { weg(); uhr.current = setTimeout(() => { uhr.current = null; f(); }, ms); },
+    onPointerUp: weg, onPointerLeave: weg, onPointerCancel: weg,
+    onContextMenu: (e) => { e.preventDefault(); weg(); f(); },
+  };
+}
+
+
+/** 06.11 · relecture P4 (mineur) : l'heure avance par une minuterie à la minute —
+ *  statut expiré et Erinnerung échue apparaissent sans attendre un autre événement.
+ *  Une seule minuterie pour tous les abonnés ; aucune au serveur. */
+let minute = Date.now(), minUhr = null;
+const minHoerer = new Set();
+function minStellen() {
+  minUhr = setTimeout(() => { minute = Date.now(); minHoerer.forEach((f) => f()); minStellen(); }, 60000 - (Date.now() % 60000) + 50);
+}
+function minAbo(f) {
+  minHoerer.add(f);
+  if (!minUhr && typeof window !== "undefined") { minute = Date.now(); minStellen(); }
+  return () => { minHoerer.delete(f); if (!minHoerer.size && minUhr) { clearTimeout(minUhr); minUhr = null; } };
+}
+const minJetzt = () => minute;
+export function useMinute() {
+  return useSyncExternalStore(minAbo, minJetzt, minJetzt);
 }

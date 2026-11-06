@@ -16,16 +16,15 @@ import { audioNachricht } from "../audio/vertrag.js";
 import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE_NAME } from "../gruppe.js";
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar } from "../hooks.js";
+import { useSchreibt, useSichtbar, useMinute } from "../hooks.js";
 import { mitTagen, zitatBauen } from "../modern.js";
 import { istVon, TEXT_MAX } from "../logic.js";
 
 const neueId = () => "dg-" + (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 
-export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe = { nachrichten: [], mitglieder: [], stumm: false }, dispoProfiles = {}, onZurueck = () => {}, toast, Blase = null, audioAn = false }) {
+export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe = { nachrichten: [], mitglieder: [], stumm: false }, onZurueck = () => {}, toast, Blase = null, audioAn = false }) {
   const meinIch = useMemo(() => ({ email: ich.email, id: ich.kontoId, name: ich.name }), [ich.email, ich.kontoId, ich.name]);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const jetzt = useMemo(() => Date.now(), [gruppe.nachrichten]);
+  const jetzt = useMinute();
   const eintraege = useMemo(() => mitTagen(gruppe.nachrichten || [], jetzt), [gruppe.nachrichten, jetzt]);
   const [text, setText] = useState("");
   const [zitat, setZitat] = useState(null);
@@ -37,7 +36,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const fadenRef = useRef(null);
   const taRef = useRef(null);
   const signale = useSchreibt();
-  const schreiben = gruppeSchreibt(signale, gruppe.mitglieder, meinIch, Date.now());
+  const schreiben = gruppeSchreibt(signale, gruppe.mitglieder, meinIch);
 
   // Offen : alles gilt als gelesen — EINE Schreibung.
   // M1 : onglet caché → rien n'est lu ; au retour visible, lu à ce moment.
@@ -48,7 +47,8 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
     if (!zuLesen) return;
     dispoGruppeRepository.vermerken(meinIch, zuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[dispoteam] Gruppe gelesen", e));
   }, [zuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); }, [(gruppe.nachrichten || []).length]);
+  const anzahl = (gruppe.nachrichten || []).length;
+  useEffect(() => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); }, [anzahl]);
 
   const nachSenden = async () => { gruppeAnkuendigen(); await gruppeLaden(); };
   const senden = async () => {

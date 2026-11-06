@@ -2,24 +2,14 @@
 //  06.11.2026 · DISPO-TEAM — die Bausteine der modernen Nachricht (Teil 4) :
 //  Haken mit Quittung, Reaktionen, Emoji-Wähler, Status-Wähler, Zitat.
 // ============================================================
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useMemo, useState } from "react";
+import { useLangDruck } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import DtIcon from "./DtIcon.jsx";
 import { EMOJI_GRUPPEN, emojiSuche, emojisDerGruppe, zuletztLesen, zuletztMerken } from "../emojiTabelle.js";
 import { hakenStand, quittungText, reaktionenListe, REAKTIONEN_SCHNELL, STATUS_SCHNELL, STATUS_DAUER, STATUS_MAX, statusZeile } from "../modern.js";
 
 const HAKEN_WORT = { wartet: "Wird gesendet", fehler: "Nicht gesendet", gesendet: "Gesendet", zugestellt: "Zugestellt", gelesen: "Gelesen" };
-
-/** Ein Appui long (500 ms) oder ein Rechtsklick. */
-export function useLangDruck(f, ms = 500) {
-  const uhr = useRef(null);
-  const weg = () => { if (uhr.current) clearTimeout(uhr.current); uhr.current = null; };
-  return {
-    onPointerDown: () => { weg(); uhr.current = setTimeout(() => { uhr.current = null; f(); }, ms); },
-    onPointerUp: weg, onPointerLeave: weg, onPointerCancel: weg,
-    onContextMenu: (e) => { e.preventDefault(); weg(); f(); },
-  };
-}
 
 /** 4.1 · Der Haken einer MEINER Nachrichten ; Hover oder Appui long : die Quittung. */
 export function Haken({ m, kollege, lokal = null, onNochmal, stand: standVorgabe = null, info: infoVorgabe = null }) {

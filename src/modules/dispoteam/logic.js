@@ -577,7 +577,8 @@ export function gelesenVom(m, kollege) {
 const vereinigt = (a, b) => [...new Set([...liste(a), ...liste(b)].map(em).filter(Boolean))];
 // 06.11 · Teil 4 : Vermerke (gelesen, zugestellt) und Reaktionen werden FELD FÜR FELD
 // zusammengeführt — nie das Feld eines anderen Geräts mit einem alten Bild überschrieben.
-const ohneReadBy = (m) => { const { readBy: _r, zugestellt: _z, gelesenAm: _g, reaktionen: _x, ...rest } = m || {}; return JSON.stringify(rest); };
+const OHNE = ["readBy", "zugestellt", "gelesenAm", "reaktionen"];
+const ohneReadBy = (m) => { const rest = { ...(m || {}) }; for (const k of OHNE) delete rest[k]; return JSON.stringify(rest); };
 const vermerkeSetzen = (aus, felder) => { for (const [k, v] of Object.entries(felder)) { if (v === undefined) delete aus[k]; else aus[k] = v; } return aus; };
 
 export function nachrichtenZusammenfuehren(server, alt, neu) {

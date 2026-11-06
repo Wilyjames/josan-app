@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- scène de banc, jamais servie en HMR */
 // ============================================================
 //  06.11.2026 · DISPO-TEAM TEIL 4 — die Bühne des Browser-Bancs
 //  (dispoteam-modern-browser.test.js) : das ECHTE Fenster, mit ERFUNDENEN
@@ -35,7 +36,7 @@ for (let i = 0; i < Math.max(P, 3); i++) {
 }
 const BEN = profile.p0, CLARA = profile.p1;
 profile.p0.status = { text: "Auf Baustelle", emoji: "🏗️", bis: null };
-profile.p1.status = { text: "Im Termin", emoji: "📅", bis: new Date(jetzt + 3600000).toISOString() };
+profile.p1.status = { text: "Im Termin", emoji: "📅", bis: new Date(jetzt + (q.get("kurz") ? 30000 : 3600000)).toISOString() };
 profile.p2.status = { text: "Pause", emoji: "☕", bis: null };
 const ICH = { email: "ida@example.test", name: "Ida Ich", drole: "teamleiter", kontoId: "k-ida" };
 const m = (id, von, an, text, ts, extra = {}) => ({ id, from: von.email, fromId: von.id, fromName: von.name, to: [an.email], toIds: [an.id], text, ts, readBy: [von.id, von.email], ...extra });

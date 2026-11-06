@@ -154,7 +154,7 @@ export function statusSetzen(dispoProfiles, ich, status) {
   const alle = objekt(dispoProfiles), mail = em(ich && ich.email);
   const schluessel = Object.keys(alle).find((k) => em(alle[k] && alle[k].email) === mail || em(k) === mail);
   if (!mail || !schluessel) return alle;
-  const { status: _alt, ...rest } = objekt(alle[schluessel]);
+  const rest = { ...objekt(alle[schluessel]) }; delete rest.status;
   return { ...alle, [schluessel]: status ? { ...rest, status } : rest };
 }
 
@@ -178,9 +178,9 @@ export function reaktionUmschalten(msgs, id, emoji, ich) {
     if (!m || m.id !== id) return m;
     const r = objekt(m.reaktionen), da = liste(r[e]).map(em);
     const neu = da.some((x) => me.includes(x)) ? da.filter((x) => !me.includes(x)) : [...da, k];
-    const { [e]: _w, ...rest } = r;
+    const rest = { ...r }; delete rest[e];
     const reaktionen = neu.length ? { ...rest, [e]: neu } : rest;
-    const { reaktionen: _r, ...ohne } = m;
+    const ohne = { ...m }; delete ohne.reaktionen;
     return Object.keys(reaktionen).length ? { ...ohne, reaktionen } : ohne;
   });
 }
