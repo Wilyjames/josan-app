@@ -3276,9 +3276,18 @@ export function ausstandAlsDatei(key){
   const id=kontoAngleichen();
   const e=ausstandLesen()[key];
   if(!e||typeof e.json!=="string")return{ok:false,fehler:"Dieser Eintrag wartet nicht mehr"};
-  if(e.konto&&id&&e.konto!==id)return{ok:false,fehler:"Dieser Eintrag gehört einem anderen Konto"};
+  if(!id||(e.konto&&e.konto!==id))return{ok:false,fehler:"Dieser Eintrag gehört einem anderen Konto"};   // tour 6 · 4 : compte inconnu = refusé
   let wert;try{wert=JSON.parse(e.json);}catch{wert=e.json;}
-  const sicher=String(key).replace(/[^A-Za-z0-9_-]+/g,"_");
+  const sicher=h2bisHash("josan-datei:"+String(key)).slice(0,8);   // tour 6 · 3 : jamais la clé en clair dans un nom de fichier (elle reste DANS le fichier)
   return{ok:true,dateiname:"meine-version-"+sicher+"-"+(Number.isFinite(e.ts)?e.ts:Date.now())+".json",
     inhalt:JSON.stringify({key,ts:Number.isFinite(e.ts)?e.ts:null,gesichertAm:new Date().toISOString(),wert},null,2)};
 }
+// ============================================================
+//  H2-bis · TOUR 6 (06.11.2026) — LIMITE DÉCLARÉE (tour 6 · 6), sans changement de comportement.
+//  La borne de boucle (storage.js:2342, `schleifeErreicht` → zurEntscheidungParken(…,"schleife")) gare SANS
+//  lire le serveur : le parcage « schleife » ne porte pas `geparkt.sv`, et sa décision (ausstandBestaetigen)
+//  ne porte donc pas `entschiedenAuf`. Le point (3) du tour 5 ne la couvre pas : une décision sur une entrée
+//  garée « schleife » survit à un changement du serveur. Aucune perte : la fusion qui suit reste tracée
+//  entière (copie locale ou Verlauf), ou elle est garée `spur_zu_gross`.
+//  Banc : src/__tests__/h2bis/h2bis-tour6.test.js (6)
+// ============================================================

@@ -53,6 +53,7 @@ describe("B-1 · (1) une entrée spur_zu_gross décidée n'écrase rien", () => 
   it("N2 · 5 × 15 000 : Bestaetigen rend false, rien ne part ; les deux gestes ne perdent rien", async () => {
     const W = welt(), P = platte(), tab = []; const K = "state:n2";
     setup(W, P, K, F(5, "KOLLEGE-", 15000), F(5, "MEINS-", 15000), F(5, "ALT-", 15000));
+    W.teamSpeicher.kontoId = () => "konto-a";   // tour 6 · 4 : l'export exige un compte connu
     const S = await laden(W, P, tab);
     await S.ausstandSenden();
     expect(S.ausstandBestaetigen(K)).toBe(false);
