@@ -329,7 +329,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
         && vmaRegelAm(sd, d).modus === "auszahlung",
       aufIst, ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
     });
-  }
+  } { const jeTag = new Map(); for (const z of zeilen) if (z.art === "einsatz") { const l = jeTag.get(z.datum) || []; l.push(z); jeTag.set(z.datum, l); } for (const [tag, l] of jeTag) { if (l.length < 2) continue; const satz = vmaVertragErlaubt(ma, sd, tag) ? vmaTagesSatz(l.reduce((s, z) => s + (+z.netMin || 0), 0), vma) : 0; l.forEach((z, i) => { z.vma = i === 0 ? satz : 0; z.vmaZahlt = i === 0 && satz > 0 && vmaRegelAm(sd, tag).modus === "auszahlung"; }); } }   // 06.11.2026 · AUDIT L-M4 (C2) : un VMA par JOUR CIVIL (§ 9 Abs. 4a EStG) — les minutes nettes des Einsätze du même jour s'additionnent avant le seuil, un seul VMA, porté par la première ligne du jour (comme berechneLohnMonat) ; un jour à une ligne ne change pas
   // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------
   for (const k of kategorien) {
     const z = zeitKategorie(k.kuerzel);
