@@ -913,7 +913,15 @@ const _rueckRepositoryRoh = {
     const [conf, conf2, bestand] = await Promise.all([
       sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
     const statusMap = wochenStatus(week, conf, conf2);
-    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId);
+    // PS-05 (07.11.2026) : jamais une Schicht d'un mois clos. Les mois clos se
+    // lisent dans state:monatsabschluss (abschluss/repository.js ABSCHLUSS_KEY) ;
+    // illisible → tout est réputé clos (fail-closed : un écrivain automatique
+    // ne fabrique pas un changement de paie dans le doute).
+    let abschluss = null;
+    try { abschluss = await sGet("state:monatsabschluss", {}); } catch { abschluss = null; }
+    const geschlossen = (monat) => !abschluss || typeof abschluss !== "object"
+      || ((abschluss[monat] || {}).status === "geschlossen");
+    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen });
     if (!konflikte.length) return { faelle: [], notifs: [] };
     // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
     // après clôture peut légitimement re-remonter).

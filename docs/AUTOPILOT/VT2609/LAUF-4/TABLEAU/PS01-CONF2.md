@@ -46,3 +46,13 @@ Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-pla
   reste rouge par décision (cas ④).
 - Non-régression : 123 fichiers (statusFuer, wochenStatus, repository, planSenden…) EXIT=0 (2635) ; 447 fichiers
   « abgelehnt/pendeln » : 2 rouges dans sim5-t6s-refus-ist-kein-konflikt (state:lohnsaetze), DÉJÀ rouges sur la base.
+
+## PS-05 — l'Abgleich d'absence défait une Schicht d'un mois clos
+- Décision : l'écrivain automatique (abwesenheitAbgleichen) ne touche JAMAIS une Schicht d'un mois clos
+  (state:monatsabschluss ; illisible → tout réputé clos, fail-closed). Une Schicht passée d'un mois OUVERT bascule
+  toujours : Wortlaut A2 (« une promesse ne survit pas à une absence ») et 15 scénarios en vigueur (S039, S052, S053,
+  S067, 2A, 14A, C8, G1…) l'exigent ; la paie de ce mois n'est pas encore faite. Le critère « Schicht terminée » de
+  la piste de C est donc ÉCARTÉ (il cassait ces 15 cas).
+- Côté serveur : pas de garde « mois clos » sur conf2 dans ce lot (la Sperre de mois clos est le lot B.lohndroits, L-D6).
+- Bancs : ps05 de C (copié src/__tests__/ps05/) base EXIT=1 → EXIT=0 ; ps05-mois-clos-grenze 3/3 ;
+  18 fichiers Abgleich/absenz EXIT=0 (420).
