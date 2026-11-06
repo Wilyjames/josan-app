@@ -13,7 +13,8 @@ import process from "node:process";
 import { frageStellen } from "../faktenraum.js";
 import { fachFrageStellen, fachDarfPlan, FACH } from "../fachfragen.js";
 import { FRAGEN } from "../faktenraum.js";
-import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
+import { ansichtenVon, DROLE_LABEL, istProfil } from "../../roles.js";
+import { setRechteZeilen } from "../../rechteSpeicher.js";
 import { welt as basisWelt } from "./s8-welt.js";
 
 const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
@@ -78,4 +79,46 @@ describe("MA2 · la garde « plan » et le droit de famille : un seul prédicat"
     expect(profile.length).toBeGreaterThan(10);
     for (const d of profile) expect(!fachDarfPlan({ drole: d }), String(d)).toBe(ansichtenVon(String(d || "")).includes("plan"));
   });
+});
+
+// Relecture K3-t4 : le second cas MA2 était dégénéré (la vue « plan » est dans
+// le socle des 15 profils : il ne séparait que « profil » de « sans profil »).
+// Ici la matrice (role_permissions) RETIRE « plan » à des profils réels :
+// l'équivalence doit tenir aussi pour eux, et un profil HORS socle est refusé
+// avant toute lecture du monde.
+describe("MA2 · un profil réel SANS la vue « plan » (matrice role_permissions)", () => {
+  const MATRIX = [
+    { rolle: "geschaeftsfuehrung", permission: "ansicht.plan" },
+    { rolle: "administrator", permission: "ansicht.plan" },
+  ];
+  // Une AUTRE vue du socle commun (sans matrice) : l'Einsatzleiter la garde sous la matrice.
+  const socle = () => Object.keys(DROLE_LABEL).filter((d) => istProfil(d)).map((d) => ansichtenVon(d))
+    .reduce((a, v) => a.filter((x) => v.includes(x)));
+  const mitMatrix = (fn) => { setRechteZeilen(MATRIX); try { return fn(); } finally { setRechteZeilen([]); } };
+  it("non dégénéré : des profils réels avec ET sans la vue « plan »", () => mitMatrix(() => {
+    const profile = Object.keys(DROLE_LABEL).filter((d) => istProfil(d));
+    const mit = profile.filter((d) => ansichtenVon(d).includes("plan"));
+    const ohne = profile.filter((d) => !ansichtenVon(d).includes("plan"));
+    expect(mit).toContain("chefin");
+    expect(ohne).toContain("einsatzleiter");
+    expect(ohne.length).toBeGreaterThan(3);
+  }));
+  it("pour chaque profil, fachDarfPlan suit la vue « plan » de la matrice (pas une autre vue du socle)", () => {
+    const andereVue = socle().filter((v) => v !== "plan")[0];
+    mitMatrix(() => {
+    expect(ansichtenVon("einsatzleiter"), "l'Einsatzleiter garde une autre vue du socle").toContain(andereVue);
+    for (const d of Object.keys(DROLE_LABEL)) expect(!fachDarfPlan({ drole: d }), d).toBe(ansichtenVon(d).includes("plan"));
+    const andere = socle().filter((v) => v !== "plan");
+    expect(andere.length, "le socle a d'autres vues que plan").toBeGreaterThan(0);
+    expect(fachDarfPlan({ drole: "einsatzleiter" })).toMatchObject({ code: "kein_recht" });
+    });
+  });
+  for (const [q, art] of FRAGEN4) {
+    it(`« ${art} » par un Einsatzleiter privé de « plan » : refus nommé, le monde n'est PAS lu`, () => mitMatrix(() => {
+      const lesen = new Proxy({}, { get(_, k) { if (typeof k === "symbol") return undefined; throw new Error("monde lu : " + String(k)); } });
+      const e = frageStellen(q, { drole: "einsatzleiter", person: { name: "Erika Muster" } }, lesen);
+      expect(e.refus).toMatchObject({ code: "kein_recht" });
+      expect(e.antwort).toBeNull();
+    }));
+  }
 });
