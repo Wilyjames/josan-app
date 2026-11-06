@@ -6,9 +6,11 @@
 //  Tour 8 · MA-1 : chargé STATIQUEMENT, depuis le tiroir du bureau (App.jsx:116) comme depuis OfflineLeiste :
 //  un seul mode, pas d'INEFFECTIVE_DYNAMIC_IMPORT, et présent hors ligne (le chunk à part ne l'était pas).
 //  Bancs : src/__tests__/h2bis/h2bis-tour6.test.js, h2bis-tour7.test.js
+//  H2-ter · 8a : « Prüfen & senden » EN LIGNE, depuis le tiroir du bureau (`pruefenUndSenden`, module statique) — OfflineLeiste
+//  ne s'affiche jamais en ligne. Banc : src/__tests__/h2ter/h2ter-8-pruefen-online.test.js
 // ============================================================
 import { tt } from "../i18n.js";
-import { ausstandAlsDatei, ausstandVerwerfen } from "./storage.js";
+import { ausstandAlsDatei, ausstandVerwerfen, ausstandBestaetigen, ausstandSenden, ausstehendeSchreibungen } from "./storage.js";
 import { schluesselText } from "./kollisionsText.js";
 
 export const DATEI_FEHLER = "Datei konnte nicht gesichert werden — nichts wurde verworfen";
@@ -48,4 +50,15 @@ export function gestenMeldung(r) {
   if (r && r.ok) return tt("Eingabe verworfen — sie liegt im Papierkorb.");
   if (r && r.abgebrochen) return null;
   return tt((r && r.fehler) || "Nichts wurde verworfen");
+}
+
+/** H2-ter · 8a — « Prüfen & senden » d'UNE ligne retenue, en ligne (même geste que OfflineLeiste) :
+ *  la personne a relu, elle dit oui ; jamais pour une entrée sans envoi (`spur_zu_gross`). */
+export async function pruefenUndSenden(key) {
+  if (!ausstandBestaetigen(key)) return { ok: false, meldung: tt("nicht gesendet") };   // refuse spur_zu_gross et toute entrée non retenue
+  try {
+    await ausstandSenden();
+  } catch (e) { console.warn("[warteschlange] senden", e); }
+  const bleibt = ausstehendeSchreibungen().some((e) => e.key === key);
+  return bleibt ? { ok: false, meldung: tt("nicht gesendet") } : { ok: true, meldung: tt("Gesendet") };
 }
