@@ -1,0 +1,16 @@
+# DISPOTEAM-MODERN — partie 4 : « une messagerie moderne »
+
+Demande du propriétaire (06.11) : coches reçu / lu, actif / inactif, statut texte, audios, émoticônes.
+Branche `coord/dispoteam-modern`, depuis `coord/dispoteam-alle` @ 6e4e87ca9 (+ passation 073e02c4c fusionnée).
+
+| date | état |
+|---|---|
+| 06.11.2026 | livré 4.1–4.5 (sources : `modern.js`, `emojiTabelle.js`, `components/Moderne.jsx`, panneau, Kopf, canal). Bancs `dispoteam-modern.test.jsx` (22) + `dispoteam-modern-browser.test.js` (4 + captures) : rouges sur 6e4e87ca9 (modules absents), verts ; 12 mutants tués / 12. Captures `dispoteam-alle/{desktop-1440,mobil-390}-{haken,status,reaktionen,emojis,schreibt}.png`. En attente : jeton App.jsx l. 5577 (statut → setDispoProfiles), décision « cloche de réaction sans push » (drapeau `REAKTION_GLOCKE` éteint), fusion audio (drapeau `AUDIO_AN` éteint). |
+
+## Ce qui est écrit, et où
+- **4.1 coches** : `zugestellt:{konto:ts}` écrit par le DESTINATAIRE (`DispoTeamKopf` → `dispoNachrichtenRepository.zustellen`, une écriture groupée par arrivée, rien si rien) ; `gelesenAm:{konto:ts}` posé par `gelesenSetzen`. Fusion champ par champ dans `nachrichtenZusammenfuehren` (date la plus ancienne gagne). Horloge / « ! erneut senden » : file locale du fil. Infobulle, clic ou appui long : « Zugestellt 15:42 · Gelesen 15:44 ».
+- **4.2 aktiv/abwesend** : `useAktivitaet` (5 min, onglet caché) → champ `zustand`/`abwesendSeit` dans la charge EXISTANTE du canal `dispo-praesenz` ; `track` seulement au changement.
+- **4.3 statut** : `status:{text,emoji,bis}` dans MON entrée de `state:dispoprofiles` via `setDispoProfiles` (prop) — `statusSetzen` ne change que mon entrée ; expiré = invisible, sans écriture.
+- **4.4 réactions** : `reaktionen:{emoji:[konto]}` via `uebernehmen` (delta alt→neu appliqué au serveur). Table locale 300+ emojis, 8 groupes, recherche allemande, « Zuletzt » en localStorage. Aucune dépendance.
+- **4.5** : « schreibt… » = broadcast `schreibt` sur le MÊME canal (≤ 1 / 3 s, éteint à 6 s) ; `zitat` dans la nachricht ; séparateurs « Heute / Gestern / Mo., 2. Nov. » ; « ↓ neue Nachrichten ». Ni modification ni suppression.
+- **Perf** : `FadenListe` mémoïsée + calculs mémoïsés ; banc navigateur : 1000 messages / 40 profils, 0 rendu du fil par frappe, commit < 16 ms.

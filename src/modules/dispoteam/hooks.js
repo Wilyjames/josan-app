@@ -19,15 +19,51 @@
 //  nie eine Mitarbeiter-Sitzung. Demo und lokaler Modus : KEIN Netz, die Demo
 //  sät ihre Kolleginnen in den Speicher des Tabs (lib/demo/hostMagazine.demodata.js).
 // ============================================================
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
-import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren } from "./praesenzSpeicher.js";
+import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen } from "./praesenzSpeicher.js";
+import { AKTIV_GRENZE_MS } from "./modern.js";
 import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast } from "./logic.js";
 
 /** Die Präsenz lesen (alle Schirme teilen denselben Speicher des Tabs). */
 export function useDispoPraesenz() {
   return useSyncExternalStore(praesenzAbonnieren, praesenzJetzt, praesenzJetzt);
+}
+
+/** 06.11 · Teil 4.5 : die « schreibt »-Signale des Tabs. */
+export function useSchreibt() {
+  return useSyncExternalStore(schreibtAbonnieren, schreibtJetzt, schreibtJetzt);
+}
+
+/** 06.11 · Teil 4.2 : « aktiv » (Tab sichtbar, eine Geste vor < 5 min) oder
+ *  « abwesend » (seit …). Der Zustand wechselt NUR bei einem Übergang — keine
+ *  Uhr, die jede Minute sendet : eine einzige Frist, bei jeder Geste neu gestellt
+ *  (höchstens alle 10 s). */
+export function useAktivitaet(grenze = AKTIV_GRENZE_MS) {
+  const [stand, setStand] = useState({ zustand: "aktiv", abwesendSeit: "" });
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof window === "undefined") return undefined;
+    let frist = null, zuletztGestellt = 0;
+    const weg = () => setStand((s) => (s.zustand === "abwesend" ? s : { zustand: "abwesend", abwesendSeit: new Date().toISOString() }));
+    const stellen = () => { if (frist) clearTimeout(frist); frist = setTimeout(weg, grenze); zuletztGestellt = Date.now(); };
+    const geste = () => {
+      if (document.visibilityState === "hidden") return;
+      setStand((s) => (s.zustand === "aktiv" ? s : { zustand: "aktiv", abwesendSeit: "" }));
+      if (Date.now() - zuletztGestellt > 10000 || !frist) stellen();
+    };
+    const sicht = () => { if (document.visibilityState === "hidden") { if (frist) clearTimeout(frist); frist = null; weg(); } else geste(); };
+    const arten = ["pointerdown", "keydown", "wheel", "touchstart"];
+    for (const a of arten) window.addEventListener(a, geste, { passive: true });
+    document.addEventListener("visibilitychange", sicht);
+    stellen();
+    return () => {
+      if (frist) clearTimeout(frist);
+      for (const a of arten) window.removeEventListener(a, geste);
+      document.removeEventListener("visibilitychange", sicht);
+    };
+  }, [grenze]);
+  return stand;
 }
 
 /** Wartezeit vor dem n-ten neuen Versuch nach einer Abweisung (n ab 0). */
@@ -39,7 +75,8 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   const kontoId = (ich && ich.kontoId) || "";
   const email = (ich && ich.email) || "";
   const seit = useRef(new Date().toISOString());
-  const nutzlast = praesenzNutzlast(ich, ansicht, seit.current);
+  const aktiv = useAktivitaet();
+  const nutzlast = praesenzNutzlast(ich, ansicht, seit.current, aktiv);
   const nutzlastRef = useRef(nutzlast);
   nutzlastRef.current = nutzlast;
   const profileRef = useRef(dispoProfiles);
@@ -67,7 +104,9 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
         k.sync = () => praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current, ichRef.current));
         kanal.on("presence", { event: "sync" }, k.sync)
           .on("presence", { event: "join" }, k.sync)
-          .on("presence", { event: "leave" }, k.sync);
+          .on("presence", { event: "leave" }, k.sync)
+          // 06.11 · Teil 4.5 : « schreibt… » — Broadcast im selben Kanal, kein neuer.
+          .on("broadcast", { event: "schreibt" }, (e) => schreibtEmpfangen(e && e.payload));
         const status = kanalStatusLeser(PRAESENZ_KANAL);
         kanal.subscribe((s, err) => {
           status(s, err);
@@ -75,12 +114,14 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
           if (s === "SUBSCRIBED") {
             versuche = 0;
             k.bereit = true;
+            schreibtSenderSetzen((an) => kanal.send({ type: "broadcast", event: "schreibt", payload: { von: kontoId, an } }));
             Promise.resolve(kanal.track(nutzlastRef.current)).catch((e) => console.warn("[dispoteam] Präsenz", e));
             return;
           }
           if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") {
             // Abgewiesen : leerer Stapel, Kanal zu, eigener langsamer Neuversuch.
             kanalRef.current = null;
+            schreibtSenderSetzen(null);
             praesenzSetzen([]);
             schliessen(k);
             uhr = setTimeout(oeffnen, neuVersuchMs(versuche++));
@@ -95,6 +136,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
       if (uhr) clearTimeout(uhr);
       const k = kanalRef.current;
       kanalRef.current = null;
+      schreibtSenderSetzen(null);
       praesenzLeeren();
       schliessen(k);
     };
@@ -103,7 +145,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   useEffect(() => {
     const k = kanalRef.current;
     if (k && k.bereit) Promise.resolve(k.kanal.track(nutzlastRef.current)).catch(() => {});
-  }, [nutzlast.name, nutzlast.ansicht]);
+  }, [nutzlast.name, nutzlast.ansicht, nutzlast.zustand]);   // 06.11 · Teil 4.2 : nur bei einem Wechsel
 
   // Das Register (Konto/Name → E-Mail) hat sich bewegt : neu zuordnen, ohne Netz.
   useEffect(() => {

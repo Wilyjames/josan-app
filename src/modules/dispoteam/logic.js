@@ -1,6 +1,7 @@
 import { vorStichtag } from "../notifications/stichtag.js";
 import { nameAusEmail, nameSauber } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
-import { adresseBauen } from "../../lib/navigation/adresse.js";   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
+import { adresseBauen } from "../../lib/navigation/adresse.js";
+import { zeitKartenVereinigen, reaktionenZusammenfuehren, zustandVereinigen, zitatNorm } from "./modern.js";   // 06.11.2026 · Teil 4   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
 //
@@ -101,9 +102,12 @@ export function anzeigeName(k, profilName = () => "") {
 // ------------------------------------------------------------
 
 /** Was ich in den Kanal lege : Name (nie eine Adresse), Schirm, seit wann. */
-export function praesenzNutzlast(ich, ansicht = "", seit = "") {
+export function praesenzNutzlast(ich, ansicht = "", seit = "", { zustand = "aktiv", abwesendSeit = "" } = {}) {
   const name = clean(ich && ich.name);
-  return { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit) };
+  const aus = { name: name.includes("@") ? "" : name, ansicht: clean(ansicht), seit: clean(seit) };
+  // 06.11 · Teil 4.2 : ein Feld mehr im SELBEN Kanal — « abwesend » (keine Geste seit 5 min, oder Tab verborgen).
+  if (zustand === "abwesend") { aus.zustand = "abwesend"; if (clean(abwesendSeit)) aus.abwesendSeit = clean(abwesendSeit); }
+  return aus;
 }
 
 const namensForm = (n) => clean(n).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ");   // 06.11 (m2) : ß = ss
@@ -132,8 +136,10 @@ export function praesenzAusKanal(state, dispoProfiles = {}, ich = null) {
       const schluessel = email || "konto:" + kid;
       const seit = clean(meta && meta.seit) || null;
       const a = je.get(schluessel);
-      if (!a) { je.set(schluessel, { email, name, kontoId: kid || null, ansicht: clean(meta && meta.ansicht), seit, sitzungen: 1 }); continue; }
+      const z = { zustand: meta && meta.zustand === "abwesend" ? "abwesend" : "aktiv", abwesendSeit: clean(meta && meta.abwesendSeit) || null };
+      if (!a) { je.set(schluessel, { email, name, kontoId: kid || null, ansicht: clean(meta && meta.ansicht), seit, sitzungen: 1, ...z }); continue; }
       a.sitzungen += 1;
+      Object.assign(a, zustandVereinigen(a, z));
       if (seit && (!a.seit || seit < a.seit)) a.seit = seit;
       if (!a.name && name) a.name = name;
     }
@@ -175,7 +181,8 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
     const z = zahl(merk[k.email]) || null;
     // 06.11 (relecture m1) : kein « Kollege » hier — der Schirm fällt dann auf das Profil zurück.
     const zeile = { ...k, name: nameSauber(k.name) || nameSauber(l && l.name) || nameAusEmail(k.email), drole: k.drole || "",
-      online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) + (k.id ? zahl(ungelesen[k.id]) : 0) };
+      online: !!l, seit: l ? l.seit : null, zuletzt: z,
+      ...(l ? { zustand: l.zustand || "aktiv", abwesendSeit: l.abwesendSeit || null } : {}), ungelesen: zahl(ungelesen[k.email]) + (k.id ? zahl(ungelesen[k.id]) : 0) };
     (l ? online : offline).push(zeile);
   }
   online.push(...ohneAdresse);
@@ -371,7 +378,7 @@ export function nachrichtFehler(n) {
  *  adressiert (fromId, toIds), die Adresse bleibt daneben (alte Leser). */
 export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "nachricht", titel = "",
   dateiId = null, dateiName = null, bezug = null, ts = null,
-  antworten = null, faellig = "", verweis = null, sichtbarAb = "", dringend = false, kontext = "" } = {}) {
+  antworten = null, faellig = "", verweis = null, sichtbarAb = "", dringend = false, kontext = "", zitat = null } = {}) {
   const ich = von && typeof von === "object" ? von : { email: von };
   const { to, toIds } = adressieren(an);
   const roh = {
@@ -396,6 +403,9 @@ export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "na
   // Eine Erinnerung ist für den Empfänger noch nicht gelesen — auch, wenn ich es selbst bin.
   if (art === "erinnerung") roh.readBy = [];
   if (em(kontext)) roh.kontext = em(kontext);
+  // 06.11 · Teil 4.5 : « Antworten » — das Zitat der Nachricht, auf die geantwortet wird.
+  const z = zitatNorm(zitat);
+  if (z) roh.zitat = z;
   // Ein älterer Client zeigt nur `text` : nie leer, wenn es etwas zu sagen gibt.
   if (!roh.text && art === "aufgabe") roh.text = clean(titel);
   if (!roh.text && v) roh.text = "Verweis: " + v.label;
@@ -516,14 +526,19 @@ export function zuMarkieren(msgs, ich, kollege) {
 
 /** Mein Vermerk auf genau diesen Ids — die anderen bleiben dieselben Objekte.
  *  Vermerkt werden Adresse UND Konto (der Showroom liest die Adresse). */
-export function gelesenSetzen(msgs, ich, ids) {
+export function gelesenSetzen(msgs, ich, ids, jetzt = new Date().toISOString()) {
   const me = kennungen(ich).reverse();
   const set = new Set(liste(ids));
+  const k = kennungen(ich)[0];
   return liste(msgs).map((m) => {
     if (!m || !set.has(m.id)) return m;
     const da = liste(m.readBy).map(em);
-    const fehlt = me.filter((k) => !da.includes(k));
-    return fehlt.length ? { ...m, readBy: [...liste(m.readBy), ...fehlt] } : m;
+    const fehlt = me.filter((x) => !da.includes(x));
+    if (!fehlt.length) return m;
+    // 06.11 · Teil 4.1 : wann gelesen (für « Gelesen 15:44 ») — gelesen heißt auch zugestellt.
+    const am = { [k]: jetzt };
+    return { ...m, readBy: [...liste(m.readBy), ...fehlt], gelesenAm: zeitKartenVereinigen(m.gelesenAm, am),
+      zugestellt: zeitKartenVereinigen(m.zugestellt, am) };
   });
 }
 
@@ -536,7 +551,10 @@ export function gelesenVom(m, kollege) {
 //  ③ ZUSAMMENFÜHREN — der Unterschied alt → neu, auf die Serverliste.
 // ------------------------------------------------------------
 const vereinigt = (a, b) => [...new Set([...liste(a), ...liste(b)].map(em).filter(Boolean))];
-const ohneReadBy = (m) => { const { readBy: _r, ...rest } = m || {}; return JSON.stringify(rest); };
+// 06.11 · Teil 4 : Vermerke (gelesen, zugestellt) und Reaktionen werden FELD FÜR FELD
+// zusammengeführt — nie das Feld eines anderen Geräts mit einem alten Bild überschrieben.
+const ohneReadBy = (m) => { const { readBy: _r, zugestellt: _z, gelesenAm: _g, reaktionen: _x, ...rest } = m || {}; return JSON.stringify(rest); };
+const vermerkeSetzen = (aus, felder) => { for (const [k, v] of Object.entries(felder)) { if (v === undefined) delete aus[k]; else aus[k] = v; } return aus; };
 
 export function nachrichtenZusammenfuehren(server, alt, neu) {
   const s = liste(server).filter((m) => m && m.id);
@@ -550,7 +568,11 @@ export function nachrichtenZusammenfuehren(server, alt, neu) {
     const mn = n.get(m.id), ma = a.get(m.id);
     if (!mn || mn === ma) { aus.push(m); continue; }
     const felder = ma && ohneReadBy(ma) === ohneReadBy(mn) ? m : { ...m, ...mn };
-    aus.push({ ...felder, readBy: vereinigt(m.readBy, mn.readBy) });
+    aus.push(vermerkeSetzen({ ...felder, readBy: vereinigt(m.readBy, mn.readBy) }, {
+      zugestellt: zeitKartenVereinigen(m.zugestellt, mn.zugestellt),
+      gelesenAm: zeitKartenVereinigen(m.gelesenAm, mn.gelesenAm),
+      reaktionen: reaktionenZusammenfuehren(m.reaktionen, ma ? ma.reaktionen : m.reaktionen, mn.reaktionen),
+    }));
   }
   for (const m of n.values()) if (!a.has(m.id) && !sIds.has(m.id)) aus.push(m);   // neu
   return aus;

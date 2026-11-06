@@ -4,7 +4,7 @@
 //  Anhang, Empfehlung (mit Bezug auf den aktuellen Bildschirm), Lesebestätigung.
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -19,10 +19,19 @@ import { queryClient } from "../../../data/queryClient.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import {
   teamListe, teamGruppen, anzeigeName, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
-  gelesenVom, istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
+  istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
   gruppenFiltern, anzeigeArt, aufgabeGueltig, nachrichtAlsAufgabe, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
+import { anwesenheit, statusVon, statusBauen, statusSetzen, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
+import { schreibtMelden } from "../praesenzSpeicher.js";
+import { useSchreibt } from "../hooks.js";
+import { Haken, Reaktionen, ReaktionsLeiste, EmojiWahl, StatusWahl, StatusText, ZitatKarte, useLangDruck } from "./Moderne.jsx";
+
+/** 06.11 · Teil 4 : der Platz des Mikrofons in der Eingabe — die Sprachnachricht
+ *  (Los dispoteam-audio, src/modules/dispoteam/audio/) kommt erst nach ihrer
+ *  Relecture. Bis dahin AUS. */
+export const AUDIO_AN = false;
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
@@ -30,7 +39,7 @@ const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));   
 
 const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
 
-function KollegeZeile({ k, an, onWahl }) {
+function KollegeZeile({ k, an, onWahl, status = null }) {
   const v = k.letzte;
   // 06.11 (Relecture m9) : die gewählte Zeile rollt in den Blick.
   const ref = useRef(null);
@@ -42,9 +51,10 @@ function KollegeZeile({ k, an, onWahl }) {
     <button ref={ref} type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus") + (k.dringend ? " dt-zeile-dringend" : "") + (k.ehemalig ? " dt-ehemalig" : "")} onClick={() => k.email && onWahl(k.email)}
       disabled={!k.email} title={k.email ? undefined : tt("Online, aber nicht im Dispo-Verzeichnis — keine Nachricht möglich")}
       aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + (k.email || k.kennung)}>
-      <TeamAvatar email={k.email || k.kennung} name={wer(k)} online={k.online} grau={!k.online} />
+      <TeamAvatar email={k.email || k.kennung} name={wer(k)} online={k.online} grau={!k.online} zustand={k.zustand} />
       <span className="dt-zeile-text">
         <b className="dt-zeile-name">{wer(k)}</b>
+        <StatusText status={status} klasse="dt-zeile-status" />
         {v ? <span className={"dt-zeile-profil dt-vorschau" + (k.ungelesen > 0 ? " dt-neu" : "")}>{vorschauText(v)}</span>
           : <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>}
       </span>
@@ -75,8 +85,9 @@ function Gruppe({ name, titel, zahl, live, children }) {
 // Baustelle, nie die ganze Kartei ; ich selbst nie. Ohne Adresse : sichtbar,
 // nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
 // sind schon geladen (logic.js teamGruppen).
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null }) {
-  const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl} />;
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now() }) {
+  const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl}
+    status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null} />;
   const sucht = !!suche.trim();
   let profil = null;
   return (
@@ -132,20 +143,31 @@ function VerweisKarte({ v, quellen, onOeffnen }) {
 }
 const VERWEIS_WORT = { baustelle: "Baustelle", schicht: "Schicht", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", dokument: "Dokument" };
 
-function Blase({ m, mein, kollege, art, onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, quellen, busy, jetzt }) {
+const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt }) {
+  const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
-  const gelesen = mein && gelesenVom(m, kollege);
   const plan = geplant(m, jetzt);
+  const gross = art === "nachricht" && !m.dateiId && !m.zitat && nurEmojis(m.text);
+  // 06.11 · Teil 4.4 : Hover (Desktop) oder Appui long (Telefon) → die Schnellwahl der Reaktionen.
+  const [leiste, setLeiste] = useState(false);
+  const [mehr, setMehr] = useState(false);
+  const druck = useLangDruck(() => setLeiste(true));
+  const reagierbar = !lokal && !plan;
+  const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
   return (
-    <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id}>
-      <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "")} data-art={art}>
+    <div className={"dt-msg" + (mein ? " dt-mein" : "") + (leiste ? " dt-leiste-an" : "")} data-anker={"dispoteam.nachricht." + m.id} data-msg-id={m.id}>
+      {reagierbar && <ReaktionsLeiste onWahl={reagieren} onMehr={() => setMehr((x) => !x)} onAntworten={() => { setLeiste(false); h.onAntworten(m); }} />}
+      {mehr && <EmojiWahl onWahl={reagieren} onZu={() => setMehr(false)} anker="dispoteam.reagieren.emojis" />}
+      <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "") + (gross ? " dt-gross" : "")} data-art={art}
+        {...(reagierbar ? druck : {})}>
+        {m.zitat && <ZitatKarte z={m.zitat} onZiel={h.onZitat} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
         {art !== "nachricht" && art !== "empfehlung" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
           {art === "erinnerung" && m.sichtbarAb && <span className="dt-art-zeit">{plan ? tt("geplant für") + " " : ""}{datumZeit(m.sichtbarAb)}</span>}</div>}
         {empf && <div className="dt-empf-kopf"><span className="dt-empf-marke"><DtIcon name="empfehlung" groesse={13} />{tt("Empfehlung")}</span>{m.titel && <b className="dt-empf-t">{m.titel}</b>}</div>}
         {art === "aufgabe" && <div className="dt-aufgabe-karte"><b className="dt-empf-t">{m.titel}</b>
           {m.faellig && <span className="dt-faellig">{tt("fällig")} {datumZeit(m.faellig)}</span>}</div>}
-        {m.text && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className="dt-text">{m.text}</div>}
+        {m.text && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{m.text}</div>}
         {art === "frage" && <div className="dt-frage" role="group" aria-label={tt("Antworten")}>
           {mein
             ? (m.antwort ? <span className="dt-antwort-ok"><DtIcon name="haken" groesse={14} />{m.antwort.wert} · {uhrzeit(Date.parse(m.antwort.am))}</span>
@@ -168,10 +190,11 @@ function Blase({ m, mein, kollege, art, onVorschau, onAufgabe, onBezug, onAntwor
         {empf && mein && m.aufgabe && m.aufgabe.id && <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>}
         {plan && mein && <button type="button" className="dt-absagen" disabled={busy} onClick={() => onAbsagen(m)}>{tt("Erinnerung absagen")}</button>}
       </div>
-      <div className="dt-meta">{zeitLabel(m.ts)}{mein && !plan && <span className={"dt-quittung" + (gelesen ? " ok" : "")}>{gelesen ? tt("gelesen") : tt("gesendet")}</span>}</div>
+      <Reaktionen m={m} ich={ich} onReagieren={h.onReagieren} />
+      <div className="dt-meta">{uhrzeit(m.ts)}{mein && !plan && <Haken m={m} kollege={kollege} lokal={lokal} onNochmal={() => h.onNochmal(m.id)} />}</div>
     </div>
   );
-}
+});
 
 /** Der Wähler eines Verweises : Suche über die geladenen Objekte. */
 function VerweisWahl({ quellen, wert, onWahl }) {
@@ -192,9 +215,35 @@ function VerweisWahl({ quellen, wert, onWahl }) {
   );
 }
 
+/** Der Browser-Banc (__tests__/browser) zählt, wie oft der Faden gemalt wird. In der
+ *  App fehlt `window.__dtProfil` : nichts geschieht (und ohne Profiling-Build ruft React das nie). */
+const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undefined" && typeof window.__dtProfil === "function") window.__dtProfil(id, phase, dauer); } catch { /* nie den Schirm brechen */ } };
+
+/** 06.11 · Teil 4 : der Faden, MEMOISIERT — eine Taste in der Eingabe malt ihn nicht neu
+ *  (Banc : 1000 Nachrichten, 40 Profile, < 16 ms je Taste). */
+const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h }) {
+  return <Profiler id="dispoteam.faden" onRender={fadenGemessen}>
+    {eintraege.map(({ tag, m }) => [
+      tag && <div key={"t:" + m.id} className="dt-tag" role="separator" data-anker="dispoteam.tag"><span>{tt(tag)}</span></div>,
+      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} />,
+    ])}
+    {ausstehend.map((a) => <Blase key={a.m.id} m={a.m} mein kollege={kollege} art="nachricht" jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} lokal={a.zustand} />)}
+  </Profiler>;
+});
+
 function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis }) {
-  const jetzt = Date.now();
-  const msgs = useMemo(() => faden(dispoMsgs, ich, kollege), [dispoMsgs, ich, kollege]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const jetzt = useMemo(() => Date.now(), [dispoMsgs]);
+  const msgs = useMemo(() => faden(dispoMsgs, ich, kollege, jetzt), [dispoMsgs, ich, kollege, jetzt]);
+  const eintraege = useMemo(() => mitTagen(msgs, jetzt), [msgs, jetzt]);
+  const [zitat, setZitat] = useState(null);
+  const [emojiOffen, setEmojiOffen] = useState(false);
+  const [ausstehend, setAusstehend] = useState([]);   // 4.1 : die lokale Warteschlange { m, zustand, eingabe }
+  const [neuUnten, setNeuUnten] = useState(false);
+  const fadenRef = useRef(null);
+  const untenRef = useRef(true);
+  const signale = useSchreibt();
+  const schreibt = schreibtGerade(signale, kollege, { email: ich.email, id: ich.kontoId });
   const [art, setArt] = useState("nachricht");
   const [text, setText] = useState("");
   const [titel, setTitel] = useState("");
@@ -223,8 +272,10 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const angelegt = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
-  const offen = zuMarkieren(dispoMsgs, ich, kollege).filter((id) => !markiert.current.has(id));
-  const antwortNeu = msgs.some((m) => antwortOffen(m, ich));
+  // 06.11 · Teil 4 (perf) : nur, wenn die Liste sich bewegt — nie je Taste.
+  const offenAlle = useMemo(() => zuMarkieren(dispoMsgs, ich, kollege), [dispoMsgs, ich, kollege]);
+  const offen = offenAlle.filter((id) => !markiert.current.has(id));
+  const antwortNeu = useMemo(() => msgs.some((m) => antwortOffen(m, ich)), [msgs, ich]);
   const offenSchluessel = offen.join(",") + (antwortNeu ? "|a" : "");
   useEffect(() => {
     if (!offen.length && !antwortNeu) return;
@@ -235,7 +286,8 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   }, [offenSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps
   // 06.11 : eine Aufgabe an mich — derselbe Weg wie die Empfehlung (koordinationRepository),
   // und NUR, wenn der Absender sie geben darf ; sonst vermerkt (aufgabe_abgelehnt), nichts angelegt.
-  const aufgabenNeu = msgs.filter((m) => m.art === "aufgabe" && !istVon(m, ich) && !(m.aufgabe && m.aufgabe.id) && !angelegt.current.has(m.id));
+  const aufgabenAlle = useMemo(() => msgs.filter((m) => m.art === "aufgabe" && !istVon(m, ich) && !(m.aufgabe && m.aufgabe.id)), [msgs, ich]);
+  const aufgabenNeu = aufgabenAlle.filter((m) => !angelegt.current.has(m.id));
   useEffect(() => {
     for (const m of aufgabenNeu) {
       angelegt.current.add(m.id);
@@ -246,13 +298,44 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         .catch((e) => { angelegt.current.delete(m.id); console.warn("[dispoteam] Aufgabe", e); });
     }
   }, [aufgabenNeu.map((m) => m.id).join(",")]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); }, [msgs.length]);
+  // 4.5 : unten bleiben, wenn ich unten war (oder selbst schrieb) — sonst « ↓ neue Nachrichten ».
+  const zumEnde = () => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); untenRef.current = true; setNeuUnten(false); };
+  const letzteVonMir = msgs.length > 0 && istVon(msgs[msgs.length - 1], ich);
+  useEffect(() => { if (untenRef.current || letzteVonMir) zumEnde(); else setNeuUnten(true); }, [msgs.length + ausstehend.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const onScroll = (e) => {
+    const f = e.currentTarget;
+    untenRef.current = f.scrollHeight - f.scrollTop - f.clientHeight < 80;
+    if (untenRef.current && neuUnten) setNeuUnten(false);
+  };
 
   const zuruecksetzen = () => {
     setText(""); setTitel(""); setDatei(null); setArt("nachricht"); setAntworten([...FRAGE_STANDARD]); setFaelligTag(""); setFaelligZeit("");
-    setErinTag(""); setErinZeit(""); setFuerMich(false); setVerweis(null); setMitVerweis(false); setDringend(false);
+    setErinTag(""); setErinZeit(""); setFuerMich(false); setVerweis(null); setMitVerweis(false); setDringend(false); setZitat(null); setEmojiOffen(false);
     if (dateiRef.current) dateiRef.current.value = "";
   };
+  // 4.1 : die Nachricht geht SOFORT in die lokale Warteschlange (Uhr) ; scheitert sie, « ! » und « erneut senden ».
+  const abschicken = async (eingabe, datei) => {
+    const id = eingabe.id;
+    setAusstehend((l) => l.map((a) => (a.m.id === id ? { ...a, zustand: "wartet" } : a)));
+    try {
+      let dateiId = null, dateiName = null;
+      if (datei && DATEI_ARTEN.includes(eingabe.art)) {
+        const pf = await prepFile(datei, 1600);
+        dateiId = eingabe.dateiIdVorab || neueId();
+        await saveFile(dateiId, pf);
+        dateiName = pf.name || datei.name;
+      }
+      const r = await dispoNachrichtenRepository.senden({ ...eingabe, dateiId, dateiName });
+      if (r && r.liste) onListe(r.liste);
+      setAusstehend((l) => l.filter((a) => a.m.id !== id));
+      return r;
+    } catch (e) {
+      setAusstehend((l) => l.map((a) => (a.m.id === id ? { ...a, zustand: "fehler" } : a)));
+      toast && toast(tt((e && e.message) || "Nicht gesendet"), "err");
+      return null;
+    }
+  };
+  const nochmal = (id) => { const a = ausstehend.find((x) => x.m.id === id); if (a) abschicken(a.eingabe, a.datei); };
   const senden = async () => {
     if (busy) return;
     const t = text.trim();
@@ -262,25 +345,23 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     if (art === "erinnerung" && !erinTag) { toast && toast(tt("Zeitpunkt der Erinnerung fehlt"), "warn"); return; }
     setBusy(true);
     try {
-      let dateiId = null, dateiName = null;
-      if (datei && DATEI_ARTEN.includes(art)) {
-        const pf = await prepFile(datei, 1600);
-        dateiId = neueId();
-        await saveFile(dateiId, pf);
-        dateiName = pf.name || datei.name;
-      }
       const an = art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }];
-      const r = await dispoNachrichtenRepository.senden({
+      const eingabe = {
         id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an, text: t, art,
-        titel: art === "empfehlung" || art === "aufgabe" ? titel : "", dateiId, dateiName,
+        titel: art === "empfehlung" || art === "aufgabe" ? titel : "", zitat,
         bezug: art === "empfehlung" && mitBezug && bezug && bezug.view ? bezug : null,
         antworten: art === "frage" ? antworten : null,
         faellig: art === "aufgabe" && faelligTag ? faelligTag + (faelligZeit ? "T" + faelligZeit : "T23:59") : "",
         verweis: art === "verweis" || mitVerweis ? verweis : null,
         sichtbarAb: art === "erinnerung" ? erinTag + "T" + (erinZeit || "08:00") : "",
         dringend, kontext: art === "erinnerung" && fuerMich ? kollege.email : "",
-      });
-      if (r && r.liste) onListe(r.liste);
+      };
+      const d = datei;
+      setAusstehend((l) => [...l, { m: { id: eingabe.id, from: ich.email, fromId: ich.kontoId, text: t || (d ? "📎 " + d.name : titel), ts: new Date().toISOString(), art: art === "nachricht" ? undefined : art }, zustand: "wartet", eingabe, datei: d }]);
+      zuruecksetzen();
+      untenRef.current = true;
+      const r = await abschicken(eingabe, d);
+      if (!r) return;
       // 06.11 (Koordination) : die Aufgabe entsteht BEIM SENDEN, durch den Geber, für den Empfänger
       // (besitzerRolle + besitzerName, quelle « zugewiesen ») — derselbe koordinationRepository-Weg.
       // Scheitert es, legt sie der Empfänger beim Öffnen an (Rückfall unten).
@@ -292,7 +373,6 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           if (v && v.liste) onListe(v.liste);
         } catch (e) { console.warn("[dispoteam] Aufgabe beim Senden", e); }
       }
-      zuruecksetzen();
     } catch (e) {
       toast && toast(tt((e && e.message) || "Nicht gesendet"), "err");
     } finally { setBusy(false); }
@@ -318,6 +398,34 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const onAbsagen = (m) => mit(() => dispoNachrichtenRepository.erinnerungAbsagen(m.id, { email: ich.email, id: ich.kontoId }), "Nicht abgesagt");
 
   const onBezug = (view) => { if (typeof go === "function") go(view); };
+  const onReagieren = (m, emoji) => mit(() => dispoNachrichtenRepository.reagieren(m.id, emoji, { email: ich.email, id: ich.kontoId, name: ich.name }), "Reaktion nicht gespeichert");
+  const onAntworten = (m) => { setZitat(zitatBauen(m)); if (taRef.current) taRef.current.focus(); };
+  const onZitat = (id) => {
+    const el = fadenRef.current && fadenRef.current.querySelector("[data-msg-id=\"" + String(id).replace(/"/g, "") + "\"]");
+    if (!el) { toast && toast(tt("Die Nachricht ist nicht mehr im Gespräch"), "warn"); return; }
+    if (el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.classList.add("dt-blitz");
+    setTimeout(() => el.classList.remove("dt-blitz"), 1600);
+  };
+  // Stabile Griffe für den memoisierten Faden : die Funktionen dahinter wechseln, der Griff nicht.
+  const griffe = useRef({});
+  Object.assign(griffe.current, { onVorschau: setVorschau, onAufgabe: aufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, onReagieren, onAntworten, onZitat, onNochmal: nochmal });
+  const h = useMemo(() => Object.fromEntries(["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal"]
+    .map((k) => [k, (...a) => griffe.current[k](...a)])), []);
+  const tippen = (e) => {
+    setText(e.target.value);
+    if (kollege.id) schreibtMelden(kollege.id);   // 4.5 : höchstens einmal je 3 s
+  };
+  const emojiEinfuegen = (e) => {
+    const ta = taRef.current;
+    const a = ta && Number.isInteger(ta.selectionStart) ? ta.selectionStart : text.length;
+    const b = ta && Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : text.length;
+    setText(text.slice(0, a) + e + text.slice(b));
+    setEmojiOffen(false);
+    setTimeout(() => { if (ta) { ta.focus(); try { ta.setSelectionRange(a + e.length, a + e.length); } catch { /* jsdom */ } } }, 0);
+  };
+  const anw = anwesenheit(kollege, jetzt);
+  const kStatus = statusVon(dispoProfiles, kollege, jetzt);
   const tasten = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); senden(); } };
   const name = wer(kollege);
   const platzhalter = { nachricht: tt("Nachricht an") + " " + name + " …", frage: tt("Deine Frage an") + " " + name + " …",
@@ -328,25 +436,25 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     <section className="dt-gespraech" aria-label={tt("Gespräch mit") + " " + name}>
       <header className="dt-g-kopf">
         <button type="button" className="dt-zurueck" onClick={onZurueck} aria-label={tt("Zurück zum Team")}><DtIcon name="zurueck" groesse={20} /></button>
-        <TeamAvatar email={kollege.email} name={name} online={kollege.online} groesse="l" />
+        <TeamAvatar email={kollege.email} name={name} online={kollege.online} groesse="l" zustand={kollege.zustand} />
         <div className="dt-g-wer">
           <b className="dt-g-name">{name}</b>
-          <span className="dt-g-status">{profilLabel(kollege.drole)} · {kollege.online
-            ? <span className="dt-an-text">{tt("online seit")} {uhrzeit(kollege.seit)}</span>
-            : (kollege.zuletzt ? tt("zuletzt") + " " + zeitLabel(kollege.zuletzt) : tt("nicht verbunden"))}</span>
+          <span className="dt-g-status" data-anker="dispoteam.anwesenheit" data-stufe={schreibt ? "schreibt" : anw.stufe}>{profilLabel(kollege.drole)} · {schreibt
+            ? <span className="dt-schreibt" data-anker="dispoteam.schreibt">{tt("schreibt")}<span className="dt-punkte" aria-hidden="true"><i /><i /><i /></span></span>
+            : <span className={"dt-anw dt-anw-" + anw.stufe}>{tt(anw.text)}</span>}</span>
+          <StatusText status={kStatus} klasse="dt-g-statustext" />
         </div>
       </header>
-      <div className="dt-faden" aria-live="polite">
+      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={onScroll}>
         {msgs.length === 0 && <div className="dt-faden-leer">
           <TeamAvatar email={kollege.email} name={name} online={kollege.online} groesse="xl" />
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
           <p>{tt("Schreib das erste Wort, stell eine Frage, verweise auf eine Baustelle oder setz eine Erinnerung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
-        {msgs.map((m) => <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles)} jetzt={jetzt}
-          onVorschau={setVorschau} onAufgabe={aufgabe} onBezug={onBezug} onAntwort={onAntwort} onErledigt={onErledigt} onAbsagen={onAbsagen}
-          onVerweis={onVerweis} quellen={quellen} busy={busy} />)}
+        <FadenListe eintraege={eintraege} ausstehend={ausstehend} ich={ich} kollege={kollege} dispoProfiles={dispoProfiles} quellen={quellen} busy={busy} jetzt={jetzt} h={h} />
         <div ref={endeRef} />
       </div>
+      {neuUnten && <button type="button" className="dt-neu-unten" onClick={zumEnde} data-anker="dispoteam.neu-unten"><DtIcon name="runter" groesse={14} />{tt("neue Nachrichten")}</button>}
       {kollege.ehemalig ? <p className="dt-composer dt-nur-lesen" data-anker="dispoteam.nur-lesen">{tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.")}</p> : <div className="dt-composer">
         <div className="dt-arten" role="tablist" aria-label={tt("Art")} data-anker="dispoteam.arten">
           {arten.map((a) => <button key={a} type="button" role="tab" aria-selected={art === a} className={"dt-art" + (art === a ? " an" : "")}
@@ -375,10 +483,16 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           {verweisMoeglich && VERWEIS_DAZU.includes(art) && !mitVerweis && <button type="button" className="dt-verweis-dazu" onClick={() => setMitVerweis(true)}><DtIcon name="verweis" groesse={14} />{tt("Verweis anfügen")}</button>}
         </div>
         {offlineHinweis(kollege) && !(art === "erinnerung" && fuerMich) && <p className="dt-offline" data-anker="dispoteam.offline"><span className="dt-punkt-aus" aria-hidden="true" />{tt(offlineHinweis(kollege))}</p>}
+        {zitat && <div className="dt-zitat-band" data-anker="dispoteam.zitat.band"><DtIcon name="antworten" groesse={16} />
+          <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitat.name || name}</b><span>{zitat.text}</span></span>
+          <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
+        {emojiOffen && <EmojiWahl onWahl={emojiEinfuegen} onZu={() => setEmojiOffen(false)} />}
         <div className="dt-eingabe">
+          <button type="button" className="dt-klammer" title={tt("Emoji")} aria-label={tt("Emoji")} aria-expanded={emojiOffen} data-anker="dispoteam.emoji" onClick={() => setEmojiOffen((x) => !x)}><DtIcon name="smiley" groesse={20} /></button>
           {DATEI_ARTEN.includes(art) && <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>}
           <input ref={dateiRef} type="file" className="dt-datei-feld" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
-          <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={tasten} placeholder={platzhalter} />
+          <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={tippen} onKeyDown={tasten} placeholder={platzhalter} />
+          {AUDIO_AN && art === "nachricht" && !text.trim() && <button type="button" className="dt-klammer dt-mikro" title={tt("Sprachnachricht")} aria-label={tt("Sprachnachricht")} data-anker="dispoteam.mikro" disabled><DtIcon name="mikro" groesse={20} /></button>}
           <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>
         </div>
       </div>}
@@ -394,7 +508,29 @@ const nichts = () => {};
 // 06.11.2026 · Die Quellen eines Verweises : `data` (App, schon geladen) und der
 // Cache von Fuhrpark und Dokumentregister — gelesen, nie abgefragt.
 const ausCache = (key, feld) => { try { const d = queryClient.getQueryData(key); return feld ? (d && Array.isArray(d[feld]) ? d[feld] : null) : (Array.isArray(d) ? d : null); } catch { return null; } };
-export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined }) {
+/** 06.11 · Teil 4.3 : mein Status — NUR mein Eintrag in state:dispoprofiles (setDispoProfiles). */
+function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
+  const [offen, setOffen] = useState(false);
+  const jetzig = statusVon(dispoProfiles, { email: ich.email, id: ich.kontoId });
+  const speichern = async (wahl) => {
+    const status = wahl ? statusBauen(wahl) : null;
+    const neu = statusSetzen(dispoProfiles, ich, status);
+    if (neu === dispoProfiles || neu === (dispoProfiles || {})) { toast && toast(tt("Kein eigener Eintrag im Dispo-Verzeichnis"), "warn"); return; }
+    setOffen(false);
+    try { const ok = await setDispoProfiles(neu); if (ok === false) return; toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht")); }
+    catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
+  };
+  return (
+    <div className="dt-mein-status">
+      <button type="button" className="dt-mein-status-k" onClick={() => setOffen((x) => !x)} aria-expanded={offen} data-anker="dispoteam.status.mein">
+        {jetzig ? <StatusText status={jetzig} /> : <span className="dt-status-leer"><DtIcon name="smiley" groesse={16} />{tt("Status setzen")}</span>}
+      </button>
+      {offen && <StatusWahl jetzig={jetzig} onSpeichern={speichern} onZu={() => setOffen(false)} />}
+    </div>
+  );
+}
+
+export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined, setDispoProfiles = null }) {
   // Nur die Tranchen, die ein Verweis liest — kein Memo auf `data` im Ganzen (Koordination 06.11).
   const weeks = data && data.weeks, mitarbeiter = data && data.stammdaten && data.stammdaten.mitarbeiter;
   const quellen = useMemo(() => ({ data: weeks || mitarbeiter ? { weeks, stammdaten: { mitarbeiter } } : null,
@@ -432,7 +568,9 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
         </div>
         <div className="dt-panel-b">
           <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
-            titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" /><TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} /></aside>
+            titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" />
+            {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
+            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} /></aside>
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
                 quellen={quellen} onVerweis={onVerweis}

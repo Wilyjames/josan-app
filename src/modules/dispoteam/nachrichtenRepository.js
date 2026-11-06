@@ -12,6 +12,12 @@ import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
   aufgabeVermerkt, dmGlocke, geplant, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, istVon, vorname,
 } from "./logic.js";
+import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke } from "./modern.js";
+
+/** 06.11 · Teil 4.4 : die Glocke einer Reaktion (« Reaktion von <Name>: 👍 ») soll
+ *  OHNE Push gehen — das kann nur der Server (push_faellige_beanspruchen schiebt
+ *  jede Zeile). Bis die Koordination entscheidet : AUS. */
+export const REAKTION_GLOCKE = false;
 
 /** 06.11.2026 · Der Verlauf : WER hat WELCHE Art gesendet, beantwortet,
  *  abgehakt — nie der Text, nie die Antwort selbst. Best-effort. */
@@ -69,6 +75,34 @@ const _nachrichtenRoh = {
     const zus = nachrichtenZusammenfuehren(server, alt, neu);
     if (JSON.stringify(zus) !== JSON.stringify(server)) await sSet(NACHRICHTEN_KEY, zus);
     return zus;
+  },
+  /** 06.11 · Teil 4.1 : « zugestellt » — der EMPFÄNGER vermerkt, dass ein Gerät
+   *  sie bekommen hat. EINE gebündelte Schreibung je Öffnen oder Empfang, über
+   *  den Unterschied ; nichts zuzustellen → keine Schreibung. */
+  async zustellen(ich, jetzt = new Date().toISOString()) {
+    const alt = await lies();
+    const ids = zuzustellen(alt, ich);
+    if (!ids.length) return { gesetzt: false, liste: alt };
+    const zus = await _nachrichtenRoh.uebernehmen(alt, zugestelltSetzen(alt, ich, ids, jetzt));
+    return { gesetzt: true, liste: zus, zahl: ids.length };
+  },
+  /** 06.11 · Teil 4.4 : meine Reaktion umschalten (ein zweiter Klick nimmt sie). */
+  async reagieren(id, emoji, ich) {
+    const alt = await lies();
+    const neu = reaktionUmschalten(alt, id, emoji, ich);
+    const m = neu.find((x) => x && x.id === id);
+    if (!m || m === alt.find((x) => x && x.id === id)) return { gesetzt: false, liste: alt };
+    const zus = await _nachrichtenRoh.uebernehmen(alt, neu);
+    const vorher = ((alt.find((x) => x && x.id === id) || {}).reaktionen || {})[emoji] || [];
+    const dazu = ((m.reaktionen || {})[emoji] || []).length > vorher.length;
+    if (REAKTION_GLOCKE && dazu && !istVon(m, ich)) {
+      try {
+        const n = reaktionGlocke(m, emoji, m.fromId || kontoIdVon(praesenzJetzt(), m.from), vorname(ich && ich.name, ich && ich.email));
+        if (n) await notificationsRepository.sende(n);
+      } catch (e) { console.warn("[dispoteam] Glocke Reaktion", e); }
+    }
+    await spur("dispo_reaktion", id, { art: "reaktion" });
+    return { gesetzt: true, liste: zus };
   },
   /** 06.11 · Der Empfänger beantwortet eine Frage — eine Antwort, änderbar,
    *  bis der Fragende sie gesehen hat. Die Glocke geht an den Fragenden. */

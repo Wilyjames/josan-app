@@ -23,6 +23,13 @@ const PFADE = {
   "v-fahrzeug": <><path d="M4 15.5V12l2-4.5h12l2 4.5v3.5H4Z" /><circle cx="7.5" cy="16.5" r="1.75" /><circle cx="16.5" cy="16.5" r="1.75" /></>,
   "v-dokument": <><path d="M7 3.5h6.5L18 8v11.25a1.25 1.25 0 0 1-1.25 1.25H7.25A1.25 1.25 0 0 1 6 19.25V4.75" /><path d="M9 13h6M9 16.5h4" /></>,
   suche: <><circle cx="10.75" cy="10.75" r="5.75" /><path d="m15 15 4.5 4.5" /></>,
+  // 06.11.2026 · Teil 4 : Haken, Smiley, Antworten, Mikro, Warnung
+  haken2: <><path d="m2.5 12.5 4 4 9-9" /><path d="m11 16.5 9-9" /></>,
+  smiley: <><circle cx="12" cy="12" r="8.25" /><path d="M8.75 14.25a4 4 0 0 0 6.5 0" /><path d="M9.25 9.75v.01M14.75 9.75v.01" /></>,
+  antworten: <><path d="M9.5 7 4.5 12l5 5" /><path d="M4.5 12h9a6 6 0 0 1 6 6v.5" /></>,
+  mikro: <><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.75 11.5a6.25 6.25 0 0 0 12.5 0" /><path d="M12 17.75v2.75" /></>,
+  warn: <><circle cx="12" cy="12" r="8.25" /><path d="M12 7.75v5" /><path d="M12 16.25v.01" /></>,
+  runter: <><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></>,
   datei: <><path d="M7 3.5h6.5L18 8v11.25a1.25 1.25 0 0 1-1.25 1.25H7.25A1.25 1.25 0 0 1 6 19.25V4.75" /><path d="M13.5 3.5V8H18" /></>,
 };
 

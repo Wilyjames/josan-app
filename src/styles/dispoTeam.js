@@ -268,4 +268,61 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 [data-theme=dark] .dt-zeile:hover,[data-theme=dark] .dt-zeile.an{background:var(--flaeche-hoch)}
 [data-theme=dark] .dt-hinweis .dt-ic{color:var(--akzent-tx)}
 [data-theme=dark] .dt-leer-ring{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche-hoch))}
+/* 06.11.2026 · Teil 4 — die moderne Nachricht : Haken, aktiv/abwesend, Status, Reaktionen, Emojis, Zitat, Tage. */
+.dt-punkt.dt-punkt-weg{background:var(--st-warn)}
+.dt-anw-aktiv{color:var(--st-ok);font-weight:650}
+.dt-anw-abwesend{color:var(--st-warn);font-weight:650}
+.dt-schreibt{color:var(--akzent-tx);font-weight:650;font-style:italic;display:inline-flex;align-items:baseline;gap:2px}
+.dt-punkte{display:inline-flex;gap:2px}
+.dt-punkte i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:dt-tipp 1.2s infinite ease-in-out}
+.dt-punkte i:nth-child(2){animation-delay:.2s}.dt-punkte i:nth-child(3){animation-delay:.4s}
+@keyframes dt-tipp{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dt-punkte i{animation:none;opacity:.7}}
+.dt-status{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-3xs);line-height:1.4;color:var(--tx-body)}
+.dt-g-statustext{font-size:var(--fs-xs)}
+.dt-mein-status{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px}
+.dt-mein-status-k{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--tinte) 22%,transparent);background:transparent;color:var(--tx-body);font:inherit;font-size:var(--fs-xs);text-align:left;cursor:pointer}
+.dt-mein-status-k:hover{background:var(--flaeche-tief)}
+.dt-status-leer{display:inline-flex;align-items:center;gap:8px;color:var(--tx-muted)}
+.dt-status-wahl,.dt-emoji-wahl{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:0 16px 32px -20px color-mix(in srgb,var(--tinte) 45%,transparent)}
+.dt-status-t{font-size:var(--fs-sm)}
+.dt-status-schnell,.dt-status-knoepfe{display:flex;flex-wrap:wrap;gap:4px}
+.dt-status-knoepfe{justify-content:flex-end}
+.dt-status-zeile{display:flex;align-items:center;gap:8px}
+.dt-status-zeile .inp{flex:1 1 auto;min-width:0}
+.dt-status-emoji{width:40px;height:40px;flex:0 0 auto;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche-tief);font-size:var(--fs-lg);cursor:pointer;color:var(--tx-muted)}
+.dt-status-zahl{font-size:var(--fs-3xs);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.dt-emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.dt-emoji-wahl{max-width:360px}
+.dt-msg .dt-emoji-wahl{align-self:stretch}
+.dt-emoji-gruppen{display:flex;gap:2px;overflow-x:auto}
+.dt-emoji-tab{flex:0 0 auto;width:36px;height:36px;display:inline-grid;place-items:center;border-radius:8px;border:none;background:transparent;font-size:var(--fs-md);cursor:pointer;color:var(--tx-muted)}
+.dt-emoji-tab.an{background:color-mix(in srgb,var(--akzent) 16%,var(--flaeche))}
+.dt-emoji-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:2px;max-height:216px;overflow-y:auto}
+.dt-emoji,.dt-reakt-k{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:8px;border:none;background:transparent;font-size:var(--fs-lg);line-height:1;cursor:pointer;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:var(--tx-muted)}
+.dt-emoji:hover,.dt-reakt-k:hover,.dt-emoji:focus-visible,.dt-reakt-k:focus-visible{background:var(--flaeche-tief)}
+.dt-msg{position:relative}
+.dt-reakt-leiste{display:flex;opacity:0;pointer-events:none;position:absolute;top:-40px;left:0;gap:2px;padding:2px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:0 8px 20px -14px color-mix(in srgb,var(--tinte) 50%,transparent)}
+.dt-mein .dt-reakt-leiste{left:auto;right:0}
+.dt-msg:has(>.dt-blase:hover)>.dt-reakt-leiste,.dt-reakt-leiste:hover,.dt-reakt-leiste:focus-within,.dt-msg.dt-leiste-an>.dt-reakt-leiste{opacity:1;pointer-events:auto}
+.dt-reakt-k{width:32px;height:32px;border-radius:50%}
+.dt-reaktionen{display:flex;flex-wrap:wrap;gap:4px;margin-top:-8px;padding:0 8px}
+.dt-reaktion{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 8px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);font:inherit;font-size:var(--fs-xs);color:var(--tx-body);cursor:pointer}
+.dt-reaktion.an{border-color:color-mix(in srgb,var(--st-info) 55%,transparent);background:color-mix(in srgb,var(--st-info) 12%,var(--flaeche))}
+.dt-blase.dt-gross{background:transparent;border-color:transparent;box-shadow:none;padding:4px}
+.dt-text-gross{font-size:var(--fs-xl);line-height:1.15;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.dt-haken{display:inline-flex;align-items:center;gap:4px;color:var(--tx-muted);cursor:default;border-radius:4px}
+.dt-haken-gelesen{color:var(--st-info)}
+.dt-haken-fehler{color:var(--st-gefahr);font-weight:650}
+.dt-nochmal{border:none;background:transparent;padding:0;font:inherit;font-weight:650;color:var(--st-gefahr);text-decoration:underline;cursor:pointer}
+.dt-quittung-info{font-weight:600;color:var(--tx-body)}
+.dt-tag{align-self:center;display:flex;justify-content:center}
+.dt-tag span{padding:4px 12px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie);font-size:var(--fs-3xs);font-weight:650;color:var(--tx-muted)}
+.dt-zitat{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-radius:10px;border:none;border-left:3px solid var(--akzent);background:color-mix(in srgb,var(--tinte) 6%,transparent);font:inherit;font-size:var(--fs-xs);text-align:left;color:var(--tx-body);cursor:pointer;max-width:100%}
+.dt-zitat span,.dt-zitat-band-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-muted)}
+.dt-zitat-band{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border-left:3px solid var(--akzent);background:var(--flaeche-tief);color:var(--akzent-tx)}
+.dt-zitat-band-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;font-size:var(--fs-xs);color:var(--tx-body)}
+.dt-msg.dt-blitz .dt-blase{outline:2px solid var(--akzent);outline-offset:2px}
+.dt-neu-unten{position:relative;align-self:center;display:inline-flex;align-items:center;gap:6px;margin:-48px 0 8px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--akzent-tx);font:inherit;font-size:var(--fs-xs);font-weight:650;cursor:pointer;box-shadow:0 8px 20px -14px color-mix(in srgb,var(--tinte) 50%,transparent)}
+[data-theme=dark] .dt-status-wahl,[data-theme=dark] .dt-emoji-wahl,[data-theme=dark] .dt-reakt-leiste,[data-theme=dark] .dt-reaktion,[data-theme=dark] .dt-tag span,[data-theme=dark] .dt-neu-unten{background:var(--flaeche-hoch)}
 `;

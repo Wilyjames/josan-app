@@ -15,7 +15,9 @@ const r = vi.hoisted(() => ({ effekte: [], aufraeumen: [] }));
 vi.mock("react", async (orig) => {
   const echt = await orig();
   return { ...echt, useEffect: (f) => { r.effekte.push(f); }, useRef: (v) => ({ current: v }),
-    useSyncExternalStore: (_sub, get) => get() };
+    useSyncExternalStore: (_sub, get) => get(),
+    // 06.11 · Teil 4.2 : der Kanal trägt jetzt den Zustand « aktiv / abwesend » (useAktivitaet).
+    useState: (v) => [typeof v === "function" ? v() : v, () => {}] };
 });
 const k = vi.hoisted(() => ({ kanaele: [], entfernt: [] }));
 vi.mock("../../../supabase.js", () => ({
