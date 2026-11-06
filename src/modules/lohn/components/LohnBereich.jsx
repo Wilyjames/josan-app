@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js";   // EXT-15 · B-13 (K1E-17)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js";   // EXT-15 · B-13 (K1E-17) import { istUnentschieden } from "../../zeitbefund/logic.js";   // ZF-04
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -460,11 +460,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // point « Ist-Zeiten entschieden » affichait donc toujours ✓ — un feu
   // vert qui ne regardait rien. Une Ist-Zeit non tranchée porte `st:"offen"` ;
   // on ne compte que celles du mois affiché.
-  const offeneIstZeiten = useMemo(() => {
-    const imMonat = new Set(einsaetze
-      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => e.id));
+  const offeneIstZeiten = useMemo(() => {   // 06.11.2026 · ZF-04 : UNE règle pour les deux clôtures, `istUnentschieden` (zeitbefund/logic.js) — « offen », ou des heures sans « ok » ≠ plan (Präsenz-Kontrolle, anciennes cases) ; `st === "offen"` seul les laissait hors du point
+    const imMonat = new Map(einsaetze
+      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => [e.id, e]));
     return Object.entries(ist || {})
-      .filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;
+      .filter(([id, r]) => r && imMonat.has(id) && istUnentschieden({ ist: r, plan: { von: imMonat.get(id).von, bis: imMonat.get(id).bis } })).length;
   }, [ist, einsaetze, mk]);
   // CORRECTION 08.08 (S001) : `lnState` n'était PAS transmis. Il valait donc
   // `{}` et aucun Leistungsnachweis n'était jamais retrouvé : le point
