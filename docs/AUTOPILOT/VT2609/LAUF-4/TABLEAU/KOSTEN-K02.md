@@ -69,3 +69,7 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   1067 sur 1067. Sur une copie de k3/deploy-t24 0d22f5f10, sans la garde l.846 et avec les bancs déplacés :
   `liens.mjs && liens.mjs --plan`, puis `--plan --controle` → EXIT 0 (avant le déplacement : TypeError).
 
+- 06.11 22:40 : prod du train 23 (dcccbfb32) FUSIONNÉE par un merge, sans conflit, sans rien réécrire. B.stat est prévenue.
+  Non-régression de 346 fichiers : 5270 sur 5274. wortlaut-459 est rouge aussi sur dcccbfb32 ; kontrollen ① et ⑦ viennent
+  des lignes de source citées par les fichiers du Gate Sweep, qui se refabriquent à la pose. merge-tree à 0 avec
+  stat-kosten, fuhrpark-f1 et ln-l123.
