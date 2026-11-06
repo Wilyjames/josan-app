@@ -248,6 +248,8 @@ export const AKTION_LABEL = {
   // K3 : les propositions de rattachement, une ligne par passage avec son
   // compte (même règle que le semis).
   dokumentregister_vorschlaege: "Zuordnungsvorschläge erzeugt",
+  datencenter_zurueckgestellt: "Auffälligkeit zurückgestellt (für alle Geräte)",
+  datencenter_zurueckgeholt: "Zurückgestellte Auffälligkeit zurückgeholt",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
   // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la
