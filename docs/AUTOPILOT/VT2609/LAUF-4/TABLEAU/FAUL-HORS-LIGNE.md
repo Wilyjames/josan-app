@@ -11,7 +11,7 @@ Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat s'ouvrent hor
 - `vite.config.js` : branche le plugin.
 
 ## Coût
-Liste : 20 fichiers, 1 473 745 o br, dont 4 chunks de démarrage déjà téléchargés par le MA (geteilt, stil, vendor, vendor-start, index ; HTTP immutable → pas de double téléchargement). Ajouté au repos pour un MA : 10 écrans ≈ 42,3 Ko br + `geteilt-spaet` 176,4 Ko br (importé par 7 des écrans : sans lui, pas d'ouverture hors ligne) ≈ 219 Ko br. /assets en cache après repos : 25 (borne 140).
+Liste : 20 fichiers, 1 473 745 o br, dont les chunks de démarrage que le MA télécharge déjà (geteilt, stil, vendor, vendor-start, index… ; HTTP immutable → pas de double téléchargement). Ajouté au repos pour un MA : 10 écrans ≈ 42,3 Ko br + `geteilt-spaet` 176,4 Ko br (importé par 7 des écrans : sans lui, pas d'ouverture hors ligne) ≈ 219 Ko br. /assets en cache après repos : 25 (borne 140).
 
 ## Bancs
 - `scripts/faul-hors-ligne/ma-offline.mjs` (navigateur, build prod réel) : `--modus offline` (13/13 hors ligne, nouvel onglet) ; `--modus coupure` (dérivé de sonde-coupure : coupure aussitôt après connexion, 25 s, aucune navigation, 0 `vite:preloadError`, aucune entrée perdue, nouvel onglet hors ligne ouvre l'app).
