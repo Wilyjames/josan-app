@@ -70,3 +70,22 @@ Correctif le plus petit : l'ombre déjà portée par le crédit, `textShadow: "0
 3. `src/styles/refonte/side.js:34-35`, et `CSS_DESIGN` dans `src/AuthGate.jsx:1204-1225` : couleurs en dur hors du périmètre du plafond. `#D9B36A` pourrait être un jeton (`--nacht-gold` vaut `#C9A55C`, ce n'est pas la même teinte). Le plafond 1741 est juste, mais il ne voit pas ces fichiers (M5).
 4. `src/components/LinienLogo.jsx:43-50` : `ZEICHNEN_CSS` injecte une règle **globale** `.linien-zeichnen path`. Si un logo « schleife » et un logo « einmal » sont montés en même temps, la dernière `<style>` impose son animation aux deux. Ce n'est pas atteignable aujourd'hui (le boot d'App et la porte ne coexistent pas). Correctif : `.linien-zeichnen.schleife path`.
 - Remarque : le plan cite sw.cache-borne et schale-und-twa pour le KERN. En réalité, c'est r24-die-schale-die-offline-luegt qui garde /logo.png (M6).
+
+---
+# Ajout : coord/design-tagline 7fb06424d (au-dessus de 8cc93745a)
+
+## VERDICT : ACCEPTÉ, et le mineur 2 (contraste de la tagline) est réglé
+
+- Diff : une seule ligne ajoutée à la fin de `CSS_DESIGN` (`src/AuthGate.jsx:1226`). Patch-id --stable 194ae3b773ce2747fbc0830735a7a877b34feaa6.
+- Le build passe (index.js 356,11 ko, gzip 111,69 ko, soit +0,33 ko et +0,10 ko gzip), ESLint est propre, et les deux portes liens rendent 0. Les tests linien-logo, k1827, k1828, r23-anmeldung, p0 et p2 passent : 6 fichiers, 156/156 tests.
+- Mesure du contraste : texte rendu transparent, **ombre conservée**, pire pixel du fond peint (`sondes/probe-shadow.cjs`, `sondes/probe-tagline.json`).
+
+| px | 8cc93745a (pire pixel) | 7fb06424d (pire / moyenne) |
+|---|---|---|
+| 320 | 4,29 | **7,02** / 8,6 |
+| 390 | 3,76-4,05 | **6,96-7,04** / 8,6 |
+| 1440 | 8,03-8,12 | 8,03-8,22 (la règle s'arrête à 1023 px, rien ne change) |
+
+Je ne reproduis pas le 5,29 annoncé, qui vient d'un autre instrument. Mon instrument, plus sévère car il prend le pire pixel, mesure 7,0 : la ligne passe le seuil de 4,5 avec de la marge.
+- Rien n'est enlevé : dans les 12 passages, les liens et le crédit sont cliquables, il n'y a aucun défilement horizontal, aucune requête logo et aucune requête externe. Le voile garde `pointer-events:none`.
+- Remarque : l'ombre s'applique aussi à « Willkommen zurück. » (`.jg-held p`), ce qui ne gêne pas. Les rgba de cette ligne sont hors du périmètre du plafond (même remarque que le mineur 3).

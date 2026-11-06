@@ -1,0 +1,395 @@
+{
+ "tag": "tagline",
+ "runs": [
+  {
+   "w": 320,
+   "theme": "light",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 19,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 101,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 192,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 19,
+    "w": 282,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": false,
+    "why": "invisible"
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 25,
+    "w": 270,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 25,
+    "w": 270,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 4,
+   "contrast": {
+    "worst": 7.02,
+    "mean": 8.59,
+    "color": "rgb(174, 186, 200)",
+    "y": 261
+   },
+   "logoReq": [],
+   "ext": 0
+  },
+  {
+   "w": 320,
+   "theme": "dark",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 19,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 101,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 192,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 19,
+    "w": 282,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": false,
+    "why": "invisible"
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 25,
+    "w": 270,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 25,
+    "w": 270,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 4,
+   "contrast": {
+    "worst": 7.02,
+    "mean": 8.6,
+    "color": "rgb(174, 186, 200)",
+    "y": 261
+   },
+   "logoReq": [],
+   "ext": 0
+  },
+  {
+   "w": 390,
+   "theme": "light",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 54,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 136,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 227,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 54,
+    "w": 282,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": false,
+    "why": "invisible"
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 42,
+    "w": 306,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 42,
+    "w": 306,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 5,
+   "contrast": {
+    "worst": 7.04,
+    "mean": 8.61,
+    "color": "rgb(174, 186, 200)",
+    "y": 270
+   },
+   "logoReq": [],
+   "ext": 0
+  },
+  {
+   "w": 390,
+   "theme": "dark",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 54,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 136,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 227,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 54,
+    "w": 282,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": false,
+    "why": "invisible"
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 42,
+    "w": 306,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 42,
+    "w": 306,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 5,
+   "contrast": {
+    "worst": 6.96,
+    "mean": 8.61,
+    "color": "rgb(174, 186, 200)",
+    "y": 270
+   },
+   "logoReq": [],
+   "ext": 0
+  },
+  {
+   "w": 1440,
+   "theme": "light",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 1003,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 1085,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 1176,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 934,
+    "w": 420,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": true,
+    "hit": "jg-hinweis",
+    "x": 959,
+    "w": 370,
+    "h": 18
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 959,
+    "w": 370,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 959,
+    "w": 370,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 12,
+   "contrast": {
+    "worst": 8.22,
+    "mean": 8.96,
+    "color": "rgb(174, 186, 200)",
+    "y": 556
+   },
+   "logoReq": [],
+   "ext": 0
+  },
+  {
+   "w": 1440,
+   "theme": "dark",
+   "impressum": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 1003,
+    "w": 82,
+    "h": 30
+   },
+   "datenschutz": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 1085,
+    "w": 91,
+    "h": 30
+   },
+   "app": {
+    "ok": true,
+    "hit": "jg-recht jg-app",
+    "x": 1176,
+    "w": 109,
+    "h": 30
+   },
+   "credit": {
+    "ok": true,
+    "hit": "jg-recht",
+    "x": 934,
+    "w": 420,
+    "h": 46
+   },
+   "creditTxt": true,
+   "hinweis": {
+    "ok": true,
+    "hit": "jg-hinweis",
+    "x": 959,
+    "w": 370,
+    "h": 18
+   },
+   "anmelden": {
+    "ok": true,
+    "hit": "jg-btn",
+    "x": 959,
+    "w": 370,
+    "h": 45
+   },
+   "vergessen": {
+    "ok": true,
+    "hit": "jg-link",
+    "x": 959,
+    "w": 370,
+    "h": 44
+   },
+   "video": true,
+   "logo": true,
+   "img": 0,
+   "hscroll": 0,
+   "rootScroll": 12,
+   "contrast": {
+    "worst": 8.03,
+    "mean": 9.01,
+    "color": "rgb(174, 186, 200)",
+    "y": 556
+   },
+   "logoReq": [],
+   "ext": 0
+  }
+ ]
+}
