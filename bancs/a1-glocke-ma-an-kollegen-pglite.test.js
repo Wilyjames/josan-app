@@ -18,7 +18,10 @@ const blockEnd = (src, name) => { // corps plpgsql "end $$;"
   return src.slice(i, src.indexOf("end $$;", i) + 7);
 };
 const R35 = lies("20261029180800_r35_ma_konto_ohne_dispo_marke.sql");
-const SENDEN = blockEnd(lies("20261106140200_anrufen_glocke_melder_vom_server.sql"), "glocke_senden");
+// la DERNIÈRE migration qui définit glocke_senden (rejeu sur tout train)
+const LETZTE = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
+  .filter((f) => lies(f).includes("create or replace function public.glocke_senden(")).pop();
+const SENDEN = blockEnd(lies(LETZTE), "glocke_senden");
 
 const MA_A = "11111111-1111-4111-8111-111111111111";
 const MA_B = "22222222-2222-4222-8222-222222222222";

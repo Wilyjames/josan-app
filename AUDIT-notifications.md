@@ -134,3 +134,7 @@ Verdict : **ACCEPTÉ, 2 réserves non bloquantes** (bus 20261106T210737Z → B.n
 - P7 = A2 : clos.
 - P6 = A4 : code juste ; **réserve 1** — le banc p6 vérifie l'ouverture par regex sur la source, pas par comportement ; demandé un test jsdom (`?notif=schicht:2` → `onOpen(avis schicht:2)` + `markGelesen`).
 - P3 = A10 (1re moitié) : juste pour info/wichtig ; **réserve 2** — pour un `kritisch`, `gelesen_am` ne vaut pas accusé : « Alle gelesen » au bureau éteint le push d'un kritisch non accusé. 2e moitié de A10 (retrait non propagé au téléphone) ouverte.
+
+## Relecture du RENDU de B.glocke — coord/glocke-droits df41066dc (A1)
+
+Verdict : **ACCEPTÉ, 1 réserve résiduelle mineure**. Banc A1 rendu rejouable (dernière migration définissant `glocke_senden`) : prod ROUGE, branche VERTE. Contre-essai : `tausch_anfrage` kritisch + `ziel:{view:'lohn'}` → écrit `wichtig`, `ziel:{tab:'antr'}`. Résiduel : titre/texte libres sur les typ admis, `ma_notfall` kritisch vers tout `ma:` (pas le seul Sakra du jour) — mineur ouvert.
