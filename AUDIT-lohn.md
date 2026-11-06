@@ -81,3 +81,14 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
 - Un appelant oublié : **src/legacy/App.jsx:17014 (FinanzenView, « Kosten & Erlöse »)** → `G.lohnBy` alimente le Lohn par jour/mois (l.17179, 17190, 17194) et le CSV (l.17235) : la Schicht non bestätigt y coûte encore 100 %, et l'Ist n'y suit pas le Zeitbefund. `befund` est déjà reçu en prop mais n'est pas passé.
 - Banc : rejeu/audit-lohn-rejeu-buildgeld-appelants.test.js — sur a1f95e4a4 ROUGE (5 appelants), sur f71a6e5f5 ROUGE (1 : App.jsx:17014). Doit être VERT.
 - Note : mes deux bancs d'origine (statistik-unbestaetigt, reste-statistik-ohne-abrechnung) recopiaient buildGeld à la main ; B les a réécrits avec un vrai appel à buildGeld — réécriture acceptée (la preuve est meilleure), le banc d'appelants ci-dessus ferme le trou.
+
+### coord/paie-reelle @ 78ac6c3a5 (B.paie) — VERDICT : ACCEPTÉ (L-B3, L-M3, L-M4, L-M8, m5, m7) ; L-M5 non retenu par B (arbitrage B, noté)
+- Rejoué sur l'arbre FUSIONNÉ paie-reelle 78ac6c3a5 + stat-kosten f71a6e5f5 + lohn-buero f624d86e3 (merge local, nachweis.js fusionné sans conflit) : tous les bancs portés par B sous `src/modules/lohn/__tests__/audit/` VERTS (89 verts sur 104 au total avec mes bancs d'origine) ; aucun témoin rougi.
+- Réécritures de mes bancs par B, examinées une à une et ACCEPTÉES (aucune borne relâchée sur l'intention) :
+  - L-B3 : mon banc greppait la boucle legacy (ne pouvait verdir que par elle) ; nouveau : la porte appelle `datevGrundlageCsv` du module + Σ lignes = Brutto 160 € chiffré.
+  - L-M8 : mon assertion {150, signalé} contredisait mon propre texte (« la ligne ne sort pas OU le fichier le dit ») ; nouveau : 300 € ne sortent jamais « freigegeben », ligne retenue (0), en-tête « OhneFreigabe », la ligne à 150 € recalculée sort.
+  - m7 : `mindestAusGeld` reçoit `sd` + test du seau réel `firmenSeaue` (80 €), vert sur la fusion seulement (dépend de `geld.sd` de stat-kosten) → les deux lots doivent partir ENSEMBLE.
+  - m5 : décision B (07:00–07:00 = 0 €, anomalie Prüfassistent « hoch ») acceptée ; reste Mineur.
+- L-M5 (ÜZ 25 % > 8 h/jour) : B le garde (ordres du 30.10 et du 04.11 postérieurs au n°154, fiches réelles). Autorité B > C : j'accepte l'arbitrage ; à ACTER AU WORTLAUT par A (sinon le n°154 reste contredit par le code).
+- m4 retiré (grille de prod = règle, n°153), m9 sans changement (deux Lohnarten, part steuerfrei = Steuerberater) : acceptés.
+- Toujours ouvert sur la fusion : L-M7/L-M12 (App.jsx:17014 FinanzenView, verdict REFUSÉ à B.stat), L-B4, L-B5, L-M9, L-M10, L-M11, L-M16, droits L-D1..D9.
