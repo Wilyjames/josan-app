@@ -72,7 +72,7 @@ export const REFONTE_KOORDINATION_CSS = `
 
 /* ---- 6 · LES TUILES DE CHIFFRES (canvas .kpi) ---- */
 .ko-schirm .koo-betraege,.aufg ~ .kf-lt .kf-lt-betraege{display:flex;flex-wrap:wrap;gap:14px}
-.ko-schirm .koo-betraege>.kf-lt-b,.aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex:1 1 220px;min-width:0;margin:0;
+.ko-schirm .koo-betraege>.kf-lt-b,.aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex:1 1 220px;min-width:min(100%,140px);margin:0;
  background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;
  padding:16px 18px;gap:6px;font-style:normal}
 .ko-schirm .koo-betraege .lbl,.aufg ~ .kf-lt .kf-lt-betraege .lbl{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.09em;
