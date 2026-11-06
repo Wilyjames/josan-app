@@ -449,27 +449,70 @@ export async function waOhneSchreiben(fn, { lesen = null, schreiben = null } = {
   return false;
 }
 const zellId = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
-/** La liste des orphelines de chaque clé écrite : { <clé>: « b…,… » } (« » = aucune). */
+//  Tour 9 (mi-1, relecture T8) — une entrée de la liste est « <position>@<maId de la cellule> ».
+//  La position seule ne suffit pas : une ligne insérée ou déplacée après l'envoi la décale, et
+//  l'orpheline passait pour reçue (H3b : ma-9 ne recevait jamais son mercredi). L'orpheline se
+//  retrouve donc par son CONTENU : à sa position si la même cellule (clé, maId) y est encore ;
+//  sinon, dans le même bloc et le même jour, parmi les cellules de même clé et même maId qui ne
+//  sont pas déjà retrouvées — s'il y en a EXACTEMENT autant que d'entrées à replacer. Sinon
+//  (ambigu, introuvable : maId posée, cellule supprimée) la liste est PÉRIMÉE : sous cette clé,
+//  rien ne vaut plus « reçu » (un renvoi, bénin, puis la liste se réécrit). Même règle en SQL
+//  (20261106150200, CTE `liste` … `veraltet`).
+const zellMaId = (e) => String((e && e.maId) || "").trim();
+const zellEintrag = (e) => `${zellId(e)}@${zellMaId(e)}`;
+const eintraege = (o) => String(o || "").split(",").filter(Boolean);
+const aufloesCache = new WeakMap();   //  eins → Map(« tag|clé|liste » → { veraltet, gelistet })
+function listeAufloesen(o, k, tag, eins) {
+  const liste = eintraege(o);
+  if (!liste.length) return { veraltet: false, gelistet: new Set() };
+  const m = (eins && aufloesCache.get(eins)) || new Map();
+  if (eins && !aufloesCache.has(eins)) aufloesCache.set(eins, m);
+  const id = `${tag}|${k}|${o}`;
+  if (m.has(id)) return m.get(id);
+  const zellen = (eins || []).filter((e) => e && (e.zellName || e.name) && wKey(tag, e.zellName || e.name) === k);
+  const hier = new Map(zellen.map((e) => [zellEintrag(e), zellId(e)]));
+  const gelistet = new Set(); const rest = new Map();   //  « b:t@maId » → entrées à replacer
+  for (const x of liste) {
+    if (hier.has(x)) { gelistet.add(hier.get(x)); continue; }
+    const at = x.indexOf("@");
+    const pos = at < 0 ? x : x.slice(0, at); const mid = at < 0 ? "" : x.slice(at + 1);
+    const g = `${pos.replace(/:p[^:]*$/, "")}@${mid}`;   //  « b<bi>:t<d>@<maId> »
+    rest.set(g, (rest.get(g) || 0) + 1);
+  }
+  let veraltet = false;
+  for (const [g, n] of rest) {
+    const kand = zellen.filter((e) => `b${e.block}:t${e.tag}@${zellMaId(e)}` === g && !gelistet.has(zellId(e)));
+    if (kand.length !== n) { veraltet = true; break; }
+    kand.forEach((e) => gelistet.add(zellId(e)));
+  }
+  const r = { veraltet, gelistet };
+  m.set(id, r);
+  return r;
+}
+/** La liste des orphelines de chaque clé écrite : { <clé>: « b…@…,… » } (« » = aucune). */
 export function waVerwaist(week, eins, keys, stammdaten) {
   const out = {};
   if (!stammdaten) return out;
   const tag = week && week.tag;
   for (const k of keys || []) {
     const ids = (eins || []).filter((e) => e && (e.zellName || e.name) && wKey(tag, e.zellName || e.name) === k
-      && !zelleHatEmpfaenger(e, stammdaten, eins)).map(zellId);
+      && !zelleHatEmpfaenger(e, stammdaten, eins)).map(zellEintrag);
     out[k] = ids.join(",");
   }
   return out;
 }
-/** L'heure d'envoi qui vaut pour CETTE cellule, ou null (m1 : orpheline devenue livrable). */
+/** L'heure d'envoi qui vaut pour CETTE cellule, ou null (m1 : orpheline devenue livrable ;
+ *  mi-1 : liste périmée → la cellule à destinataire n'a rien de sûr). */
 export function waZelleGesendet(ws, week, e, stammdaten, eins) {
   const v = sicht(ws);
-  const k = wKey(week && week.tag, e && (e.zellName || e.name));
+  const tag = week && week.tag;
+  const k = wKey(tag, e && (e.zellName || e.name));
   const t = v[k];
   if (!t) return null;
   const o = v[waOhneSchluessel(k)];
-  if (o && stammdaten && String(o).split(",").includes(zellId(e)) && zelleHatEmpfaenger(e, stammdaten, eins)) return null;
-  return t;
+  if (!o || !stammdaten || !zelleHatEmpfaenger(e, stammdaten, eins)) return t;
+  const r = listeAufloesen(o, k, tag, eins);
+  return r.veraltet || r.gelistet.has(zellId(e)) ? null : t;
 }
 /** Ce que le lien wa.me écrit dans state:wa : les clés seules (règle B1'/MJ1'). */
 export function waEintraege(week, eins, name, stammdaten, t, ws = null) {

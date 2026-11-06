@@ -99,7 +99,7 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
       const W = wJ();
       const c1 = await klick(W, {}, STAMM);
       expect(c1.envoyes).toEqual(["John Doe"]);
-      expect(c1.ws[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("b0:t2:p1");
+      expect(c1.ws[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("b0:t2:p1@");
       const lage = PS.planSendenLage({ week: W, waState: c1.ws, stammdaten: S9 });
       expect(lage.zuSenden).toEqual(["Jon Doe"]);
       expect(PS.nichtGesendeteSchichten({ week: W, waState: c1.ws, stammdaten: S9 }).get(`${TAG}_0_2_1`)).toBe("neu");
@@ -117,7 +117,7 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
       expect(e[wKey(TAG, "Jon Doe")]).toBe("T");
       expect(Object.keys(e).filter((k) => k.startsWith("ohne:"))).toEqual([]);
       const o = PS.waOhneEintraege(W, eins, "John Doe", STAMM);
-      expect(o[wKey(TAG, "Jon Doe")]).toBe("b0:t2:p1");
+      expect(o[wKey(TAG, "Jon Doe")]).toBe("b0:t2:p1@");
       expect(o[wKey(TAG, "John Doe")]).toBe("");
     });
   });

@@ -123,6 +123,15 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
     });
   });
 
+  //  L'oracle INDÉPENDANT (mi-4) : une cellule a un destinataire ssi une fiche existe pour elle —
+  //  par la maId d'une cellule du MÊME nom (elle-même ou une sœur) qui pointe une fiche vivante,
+  //  sinon par une fiche au même nom (règle MJ1' du coordinateur). Écrit ici, sans planSenden.js.
+  const mitEmpfaenger = (e, S, eins) => {
+    const fiches = (S && S.mitarbeiter) || [];
+    const ids = new Set(fiches.map((m) => String(m.id || "").trim()));
+    const parMaId = eins.some((x) => x && gleicherName(x.name, e.name) && String(x.maId || "").trim() && ids.has(String(x.maId).trim()));
+    return parMaId || fiches.some((m) => m && gleicherName(m.name, e.name));
+  };
   describe(`B1' reste fermé : mini-fuzz (${TAG})`, () => {
     it("aucune clé écrite pour un nom dont une cellule À DESTINATAIRE est hors du texte (wa.me)", () => {
       const NAMEN = ["Ali", "Alina", "ali", "Max Muster", "Maxi Muster", "Jon Doe", "John Doe"];
@@ -138,7 +147,9 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
           const text = planNachricht(n, W, eins, 0, {}, S, {});
           for (const k of PS.waSchluesselZuSchreiben(W, eins, n, S)) {
             //  une cellule est dans le texte de n ssi gleicherName(e.name, n) (planNachricht)
-            const draussen = eins.filter((e) => wKey(TAG, e.zellName || e.name) === k && PS.zelleHatEmpfaenger(e, S, eins) && !gleicherName(e.name, n));
+            //  Tour 9 (relecture T8, mi-4) : l'oracle ne passe plus par PS.zelleHatEmpfaenger (la fonction
+            //  jugée) ; il écrit la règle du coordinateur lui-même (`mitEmpfaenger`, plus haut).
+            const draussen = eins.filter((e) => wKey(TAG, e.zellName || e.name) === k && mitEmpfaenger(e, S, eins) && !gleicherName(e.name, n));
             if (draussen.length) fp++;
           }
           expect(text.length).toBeGreaterThan(0);

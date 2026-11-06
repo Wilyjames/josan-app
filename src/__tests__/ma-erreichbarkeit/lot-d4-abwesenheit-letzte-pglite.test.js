@@ -177,7 +177,7 @@ describe("(1) l'absence accordée, règle de deckung.js", () => {
 
 describe("tour 8 (m1) · la liste « ohne:<wk> » du client", () => {
   it("une cellule listée orpheline à l'envoi n'est pas « gesendet » pour D4 (pas de rappel pour elle)", async () => {
-    const wa = { ...WA, [`ohne:${TAG}_jon doe`]: "b0:t0:p2" };   // le lundi « Jon Doe » de m7
+    const wa = { ...WA, [`ohne:${TAG}_jon doe`]: "b0:t0:p2@m7" };   // le lundi « Jon Doe » de m7 (tour 9 : « position@maId »)
     const rest = (await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, '[]'::jsonb, '{}'::jsonb) o
       where o.ma_id = 'm7'`, [JSON.stringify(wa)])).map((x) => x.name);
     expect(rest).toEqual(["John Doe"]);
@@ -190,7 +190,7 @@ describe("tour 8 (m1) · la liste « ohne:<wk> » du client", () => {
 describe("tour 9 · la liste des orphelines vit dans state:wa_ohne (kv_spiegel.wa = « an »)", () => {
   //  m7 n'a que deux cellules ouvertes : lundi « Jon Doe » (b0:t0:p2) et mardi « John Doe » (b0:t1:p2).
   //  Listées orphelines à l'envoi sous LEURS clés, elles n'ont rien reçu : aucune cloche pour m7.
-  const LISTE = { [`${TAG}_jon doe`]: "b0:t0:p2", [`${TAG}_john doe`]: "b0:t1:p2" };
+  const LISTE = { [`${TAG}_jon doe`]: "b0:t0:p2@m7", [`${TAG}_john doe`]: "b0:t1:p2@m7" };
   it("le rappel lit state:wa_ohne : les cellules listées ne sont pas « gesendet »", async () => {
     await kv("state:antraege", []);
     await kv("state:wa_ohne", LISTE);
@@ -218,6 +218,52 @@ describe("tour 9 · la liste des orphelines vit dans state:wa_ohne (kv_spiegel.w
     await db.exec(`delete from public.app_state where key = 'state:wa_ohne'`);
     const r = await lauf();
     expect(r.ohne_liste_unlesbar).toBe(false);
+  });
+});
+
+describe("tour 9 · relecture T8 : mi-1 (liste périmée) et mi-3 (Q2, Q3, Q4)", () => {
+  const offenM = async (wa, antr = []) => (await q(`select o.tag, o.name, o.ma_id from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z',
+    $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, '{}'::jsonb) o order by 1, 2, 3`, [JSON.stringify(wa), JSON.stringify(antr)]));
+  const T2 = "07.12-13.12.26"; const T3 = "14.12-20.12.26"; const T4 = "21.12-27.12.26";
+  const AM = "2026-11-03T09:00:00.000Z";
+  beforeAll(async () => {
+    //  T2 (Q3) : lundi, « Jon Doe » m7 en p2 et une orpheline « Jon Doe » sans maId en p20
+    await woche(T2, "2026-12-07", [[0, tagRoh(), [[2, zelle("Jon Doe", "m7")], [20, zelle("Jon Doe")]]]]);
+    //  T3 (Q2) : la maId de la CELLULE entourée de NBSP / U+FEFF
+    await woche(T3, "2026-12-14", [[0, tagRoh(), [[2, zelle("Jon Doe", "\u00a0m7\ufeff")]]]]);
+    //  T4 (mi-1) : John Doe m7 lundi en p0, orpheline « Jon Doe » mercredi en p1 (la liste à l'envoi)
+    await woche(T4, "2026-12-21", [[0, tagRoh(), [[0, zelle("John Doe", "m7")]]], [2, tagRoh(), [[1, zelle("Jon Doe", "m7")]]]]);
+  });
+  it("Q3 : « p2 » n'est pas « p20 » — la liste est délimitée (virgule, @)", async () => {
+    const wa = { [`${T2}_jon doe`]: AM, [`ohne:${T2}_jon doe`]: "b0:t0:p20@" };
+    const r = (await offenM(wa)).filter((x) => x.tag === T2);
+    expect(r).toEqual([{ tag: T2, name: "Jon Doe", ma_id: "m7" }]);
+  });
+  it("mi-1 : une liste qui pointe une position où ne se trouve plus la même cellule est PÉRIMÉE → rien n'y vaut « gesendet »", async () => {
+    //  à l'envoi, l'orpheline était en b0:t2:p0 ; une ligne insérée la décale : à b0:t2:p0 il n'y a plus rien
+    const wa = { [`${T4}_john doe`]: AM, [`${T4}_jon doe`]: AM, [`ohne:${T4}_jon doe`]: "b0:t2:p0@" };
+    const r = (await offenM(wa)).filter((x) => x.tag === T4).map((x) => x.name);
+    expect(r).toEqual(["John Doe"]);   //  le mercredi « Jon Doe » (m7, en p1) n'est pas rappelé : la clé jon doe n'est plus sûre
+    //  témoin : la liste juste (la cellule de p1 telle qu'à l'envoi, maId m7) ne retire QUE cette cellule
+    const juste = { ...wa, [`ohne:${T4}_jon doe`]: "b0:t2:p1@x" };
+    expect((await offenM(juste)).filter((x) => x.tag === T4).map((x) => x.name)).toEqual(["John Doe"]);
+    const leer = { ...wa, [`ohne:${T4}_jon doe`]: "" };
+    expect((await offenM(leer)).filter((x) => x.tag === T4).map((x) => x.name)).toEqual(["John Doe", "Jon Doe"]);
+    //  la même position, mais une AUTRE maId qu'à l'envoi (maId posée depuis) : périmée aussi
+    const autre = { ...wa, [`ohne:${T4}_jon doe`]: "b0:t2:p1@" };
+    expect((await offenM(autre)).filter((x) => x.tag === T4).map((x) => x.name)).toEqual(["John Doe"]);
+  });
+  it("Q2 : la maId de la cellule passe par bestaetigung_trim (NBSP, U+FEFF) — l'absence de m7 la couvre", async () => {
+    const wa = { [`${T3}_jon doe`]: AM };
+    expect((await offenM(wa)).filter((x) => x.tag === T3).length).toBe(1);
+    const krankT3 = { id: "k3", typ: "krank", status: "genehmigt", mitarbeiterId: "m7", name: "Anders", von: "2026-12-14", bis: "2026-12-14" };
+    expect((await offenM(wa, [krankT3])).filter((x) => x.tag === T3)).toEqual([]);
+  });
+  it("Q4 : une tabulation FINALE se retire (String.trim)", async () => {
+    expect((await eins(`select public.bestaetigung_trim(E'm7\\t') a, public.bestaetigung_trim(E'\\tm7\\t\\n') b`))).toEqual({ a: "m7", b: "m7" });
+    const wa = { [`${T3}_jon doe`]: AM };
+    const krankTab = { id: "k4", typ: "krank", status: "genehmigt", mitarbeiterId: "m7\t", name: "Anders", von: "2026-12-14", bis: "2026-12-14" };
+    expect((await offenM(wa, [krankTab])).filter((x) => x.tag === T3)).toEqual([]);
   });
 });
 
