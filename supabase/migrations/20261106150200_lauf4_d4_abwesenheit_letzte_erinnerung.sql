@@ -49,6 +49,7 @@
 --   drop function if exists public.bestaetigung_abwesenheiten(jsonb, jsonb);
 --   drop function if exists public.bestaetigung_iso_tag(text);
 --   drop function if exists public.bestaetigung_name_norm(text);
+--   drop function if exists public.bestaetigung_trim(text);
 -- Bank : src/__tests__/ma-erreichbarkeit/lot-d4-abwesenheit-letzte-pglite.test.js
 -- =============================================================================
 
@@ -65,6 +66,20 @@ begin
 exception when others then return null;
 end $$;
 revoke all on function public.bestaetigung_iso_tag(text) from public, anon, authenticated;
+
+-- Tour 8 (m3) : String.prototype.trim — ALLE Leerzeichen und Zeilenenden (ECMAScript : TAB, LF, VT,
+--  FF, CR, SP, NBSP, U+1680, U+2000–U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF), nicht nur
+--  die ASCII-Leerzeichen von btrim.
+create or replace function public.bestaetigung_trim(p text)
+returns text
+language sql immutable set search_path = public, pg_temp as $$
+  select regexp_replace(coalesce(p, ''),
+    '^[' || chr(9) || chr(10) || chr(11) || chr(12) || chr(13) || chr(32) || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202)
+         || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']+|['
+         || chr(9) || chr(10) || chr(11) || chr(12) || chr(13) || chr(32) || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202)
+         || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']+$', '', 'g')
+$$;
+revoke all on function public.bestaetigung_trim(text) from public, anon, authenticated;
 
 create or replace function public.bestaetigung_name_norm(p text)
 returns text
@@ -84,8 +99,8 @@ returns table (von text, bis text, aid text, nk text, gueltig boolean, antrag_id
 language sql stable security definer set search_path = public, pg_temp as $$
   with roh as (
     select a.v,
-           left(btrim(coalesce(a.v ->> 'von', '')), 10) as von_t,
-           left(btrim(case when a.v -> 'bis' is null or a.v -> 'bis' in ('null'::jsonb, 'false'::jsonb, '""'::jsonb, '0'::jsonb)
+           left(public.bestaetigung_trim(a.v ->> 'von'), 10) as von_t,
+           left(public.bestaetigung_trim(case when a.v -> 'bis' is null or a.v -> 'bis' in ('null'::jsonb, 'false'::jsonb, '""'::jsonb, '0'::jsonb)
                            then coalesce(a.v ->> 'von', '') else a.v ->> 'bis' end), 10) as bis_t,
            case when a.v -> 'id' is null or a.v -> 'id' in ('null'::jsonb, 'false'::jsonb, '""'::jsonb, '0'::jsonb)
                 then null else a.v ->> 'id' end as id_t
@@ -99,7 +114,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
                      else p_freigaben -> r.id_t end as f
       from roh r
   )
-  select f.von_t, f.bis_t, btrim(coalesce(f.v ->> 'mitarbeiterId', '')),
+  select f.von_t, f.bis_t, public.bestaetigung_trim(f.v ->> 'mitarbeiterId'),
          public.bestaetigung_name_norm(f.v ->> 'name'),
          public.bestaetigung_iso_tag(f.von_t) is not null and public.bestaetigung_iso_tag(f.bis_t) is not null,
          f.id_t
@@ -179,14 +194,17 @@ language sql stable security definer set search_path = public, pg_temp as $$
     -- Tour 7 (e) : auch ungültige Daten — Text gegen Text, wie deckung.js (gezählt im Lauf)
     select a.von, a.bis, a.aid, a.nk from public.bestaetigung_abwesenheiten(p_antraege, p_freigaben) a
   ), o as (
-    select x.*, to_char(x.beginn, 'YYYY-MM-DD') as iso, coalesce(btrim(x.ma_zelle), '') as zid,
+    select x.*, to_char(x.beginn, 'YYYY-MM-DD') as iso, public.bestaetigung_trim(x.ma_zelle) as zid,
            public.bestaetigung_name_norm(x.name) as zk
       from public.bestaetigung_offen(p_jetzt, p_wa, p_conf2, p_conf) x
   )
   select o.tag, o.wk, o.name, o.ma_id, o.beginn, public.kv_ts(p_wa ->> o.wk)
     from o
-   where not exists (select 1 from abw a where a.aid <> '' and a.aid = o.zid and o.iso between a.von and a.bis)
-     and not exists (select 1 from abw a where a.aid = '' and a.nk <> '' and a.nk = o.zk and o.iso between a.von and a.bis)
+   -- Tour 8 (m3) : Text gegen Text in Code-Einheiten wie JS (`<`, `>`), unabhängig von der Datenbank-Kollation
+   where not exists (select 1 from abw a where a.aid <> '' and a.aid = o.zid
+                       and o.iso collate "C" >= a.von collate "C" and o.iso collate "C" <= a.bis collate "C")
+     and not exists (select 1 from abw a where a.aid = '' and a.nk <> '' and a.nk = o.zk
+                       and o.iso collate "C" >= a.von collate "C" and o.iso collate "C" <= a.bis collate "C")
 $$;
 revoke all on function public.bestaetigung_offen_anwesend(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 

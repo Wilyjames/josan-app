@@ -252,6 +252,10 @@ describe("(1) équivalence SQL ↔ deckung.js (tour 7)", () => {
     ["nom à espace fine (U+202F)", [krank({ mitarbeiterId: "", name: "Jon\u202fDoe" })], ["Jon Doe"]],
     ["S5 · mitarbeiterId d'un autre au nom de la cellule", [krank({ mitarbeiterId: "mX", name: "Jon Doe" })], []],
     ["mitarbeiterId à espaces", [krank({ mitarbeiterId: " m7 " })], ["John Doe", "Jon Doe"]],
+    ["tour 8 (m3) · mitarbeiterId « \\tm7 » (String.trim)", [krank({ mitarbeiterId: "\tm7" })], ["John Doe", "Jon Doe"]],
+    ["tour 8 (m3) · NBSP avant von", [krank({ von: "\u00a02026-11-09" })], ["John Doe", "Jon Doe"]],
+    ["tour 8 (m3) · U+FEFF et LF autour de bis", [krank({ bis: "\ufeff2026-11-09\n" })], ["Jon Doe"]],
+    ["tour 8 (m3) · date non ISO, ordre des unités de code", [krank({ von: "2026/11/09", bis: "2026-11-10" })], []],
   ]) {
     it(titel, async () => {
       const r = await vergleich(antraege);
