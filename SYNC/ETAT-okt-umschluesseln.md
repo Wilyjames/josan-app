@@ -1,5 +1,6 @@
 # ÉTAT okt-umschluesseln
 
+- 2026-11-06 · okt-umschluesseln · OCTOBRE ÉCRIT EN PROD par le coordinateur avec 13a5f89a9 : 28.09, 05.10, 12.10, 19.10, 26.10 (--tage=0..5), sondes acceptées, --pruefen 0 écart ; staging au même niveau ; mises de côté gardées sous backup:okt-umschluesseln · REPARATUR_FREIGEGEBEN = false ; R3 attend le hotfix et le signal du coordinateur
 - 2026-11-06 · okt-umschluesseln · 2e essai staging (sonde : même 23514) corrigé (13a5f89a9) : un Tankbeleg dont la Freigabe est coupée est mis de côté au lieu de suivre son chantier · banc PGlite 8/8, mutants tués · en attente de la relance staging par le coordinateur
 - 2026-11-06 · okt-umschluesseln · échec staging 28.09 corrigé (7e13b4aa0) : fuelreq avant tankbelegzuordnung, essai à blanc serveur avant toute écriture, retour remet KV + plan_wochen/plan_bloecke dans le bon ordre · banc PGlite 7/7 rouge→vert, mutants tués · sortie staging proposée : retour complet puis relance · en attente du coordinateur
 - 2026-11-06 · okt-umschluesseln · réparation : essai prod lu (4202e617b) · R1 sans objet, R2 aucune écriture (10 colonnes hors fiche notées pour un futur lot), R3 2 fiches à reposer, R4 décisions humaines · en attente du hotfix prod et du signal
