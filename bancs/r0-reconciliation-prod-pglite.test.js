@@ -147,7 +147,10 @@ describe("R0 · fautes injectées → l'écart se voit", () => {
     await q(`insert into public.event_log (am, typ, aktion, domaene, ref_text) values ('2026-09-09T10:00:00Z', 'kv', 'personenzeile_geloescht', 'plan', $1)`, [TAG]);
     const r = await lauf("R1-02-ist-ohne-person");
     expect(Number(r[0].ohne_zeile)).toBe(1);
-    expect(await lauf("R1-01-zeilen-geloescht-je-monat")).toEqual([{ monat: "2026-09", zeilen_geloescht: expect.anything() }]);
+    await setze("state:eventlog", [{ id: "ev-aud-1", ts: "2026-10-05T09:00:00Z", domaene: "plan", aktion: "personenzeile_geloescht", ref: TAG }, { id: "ev-aud-2", ts: "2026-10-05T09:01:00Z", domaene: "plan", aktion: "anderes" }]);
+    await setze("state:eventlog_archiv_tag_2026-10-05", [{ id: "ev-aud-1", ts: "2026-10-05T09:00:00Z", aktion: "personenzeile_geloescht" }]);
+    const r1 = (await lauf("R1-01-zeilen-geloescht-je-monat")).map((z) => ({ ...z, zeilen_geloescht: Number(z.zeilen_geloescht) }));
+    expect(r1).toEqual([{ monat: "2026-09", quelle: "event_log", zeilen_geloescht: 1 }, { monat: "2026-10", quelle: "kv_eventlog", zeilen_geloescht: 1 }]);
   });
   it("miroir Ist amputé d'une ligne → M-03 fehlt_einseitig = 1", async () => {
     await q(`delete from public.ist_zeiten where source_key = $1`, [`state:ist|${TAG}_0_0_1`]);

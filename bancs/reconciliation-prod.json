@@ -7,9 +7,9 @@
   },
   {
     "id": "R1-01-zeilen-geloescht-je-monat",
-    "but": "R1 · exposition : combien de « Zeile löschen » (Personenzeile) par mois. Chaque mois listé peut porter des Ist-Zeiten décalées sur le voisin (paie).",
-    "sql": "select to_char(am at time zone 'Europe/Berlin', 'YYYY-MM') as monat, count(*) as zeilen_geloescht from public.event_log where aktion = 'personenzeile_geloescht' group by 1 order by 1",
-    "attendu": "0 ligne ; sinon les mois listés sont à revoir (R1)"
+    "but": "R1 · exposition : combien de « Zeile löschen » (Personenzeile) par mois, dans les DEUX journaux du Verlauf (table event_log ET KV state:eventlog / state:eventlog_archiv*, selon le mode de verlauf.js). Indépendante des noms de colonnes (to_jsonb). Chaque mois listé peut porter des Ist-Zeiten décalées sur le voisin (paie).",
+    "sql": "with t as (select to_char(e.am at time zone 'Europe/Berlin', 'YYYY-MM') as monat from public.event_log e where coalesce(to_jsonb(e) ->> 'aktion', to_jsonb(e) #>> '{payload,aktion}', to_jsonb(e) #>> '{payload,details,aktion}') = 'personenzeile_geloescht'), k as (select distinct coalesce(x ->> 'id', md5(x::text)) as eid, x ->> 'ts' as ts from public.app_state a cross join lateral jsonb_path_query(a.value::jsonb, 'strict $.**') as x where a.key like 'state:eventlog%' and left(ltrim(a.value), 1) in ('[', '{') and jsonb_typeof(x) = 'object' and x ->> 'aktion' = 'personenzeile_geloescht') select monat, quelle, count(*) as zeilen_geloescht from (select monat, 'event_log' as quelle from t union all select case when (k.ts) ~ '^\\d{4}-\\d{2}-\\d{2}' then to_char(((k.ts)::timestamptz) at time zone 'Europe/Berlin', 'YYYY-MM') else 'ohne_datum' end, 'kv_eventlog' from k) u group by 1, 2 order by 1, 2",
+    "attendu": "0 ligne ; sinon les mois listés sont à revoir (R1). Une même suppression peut apparaître dans les deux sources (copie KV → table) : lire par source, ne pas additionner."
   },
   {
     "id": "R1-02-ist-ohne-person",
