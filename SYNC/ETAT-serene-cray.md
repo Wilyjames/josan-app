@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 05:10 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 05:22 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -55,11 +55,11 @@
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
-  - En local, non poussés : d177ec706 et 0bdfb7a8d (e09, 4e tour, refaits à 01:49 UTC, en vérification adverse). Ils remplacent c47a979b6 et 013dc5c21 (3e tour, rejetés). Rien ne sera poussé avant leur acceptation.
+  - En local, non poussés : **44cedde81 et 7f3e3dd7d**. C'est la DÉCLARATION d'e09, refaite à 04:16 UTC sur 0da0cce40 ; elle ne touche que les deux bancs de src/__tests__/perf-0511/. Les mutants de preuve (plugin, GateSweepTafel) sont revenus à HEAD. Ces commits remplacent d177ec706 et 0bdfb7a8d. Rien ne sera poussé avant « declare-accepte ».
   - Refs locales : 37c04f2f8 (s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7), **59643206f (tâche 4 sur ed9777fb2, option A, refs/serene/tache4-retour)**.
 - Il me reste :
   - le HOTFIX (priorité 1) ;
-  - 9 : **r355 ACCEPTÉ** (relecture #2, 04:03 UTC) : **f5c64bac644590e0136e08d5aa522cfab0000288**, sur ca85b48a4. Voir « LIVRAISON r355 » en bas, avec le patch. Historique : la relecture #1 (02:00 UTC) avait REJETÉ le premier correctif, 984f9621e.
+  - 9 : **r355 ACCEPTÉ** (relecture #2, 04:03 UTC) : **f5c64bac644590e0136e08d5aa522cfab0000288**, sur ca85b48a4. Voir « LIVRAISON r355 » en bas, avec le patch. Historique : la relecture #1 (02:00 UTC) avait REJETÉ le premier correctif, 984f9621e. **Intégré par le coordinateur** : coord/r355 @ a9320827b (git am sur ca85b48a4, même arbre f30ff09ec ; GO 05:15). Il ira dans B, pas dans A.
     - Le bloquant : le point (4) du coordinateur n'est pas tenu. La CSS servie n'est pas identique octet pour octet, commentaires mis à part, parce que les 19 feuilles de src/styles/refonte/ passent aussi par l'étape des blancs (cssLeerraumKuerzen). L'auteur l'avait décidé seul.
     - S'y ajoutent 4 mineurs : ④ trop étroit, la neutralité des blancs non gardée par le banc, le point (3) tenu au niveau des modules et pas des octets de dist, le motif « .+ » trop large.
     - Le tour 2 est en cours. Une fois le correctif accepté, je vérifie aussi, cueilli sur la tête de K3, que les commentaires de la refonte qui citent Wilfrid (GO 03:05 : basis.js:44, dispo.js:172, verwaltung.js:102) ne partent plus dans le paquet ;
@@ -77,7 +77,9 @@
       - l'évasion E3 : une écriture dans le registre depuis un gestionnaire ;
       - la fausse promesse « une ligne du plugin changée rougit ici ».
     - regression ACCEPTE (03:31 UTC), avec 4 mineurs, dont la clause 548 (voir « Pour Wilfrid »).
-    - fix:declaration a démarré à 03:32 UTC, encore en 5.5 : il finit sa tâche. verif:declaration tournera en Opus 5 (décision 9).
+    - fix:declaration est FINI (04:16 UTC), avec les commits 44cedde81 et 7f3e3dd7d. **Première bascule 548 faite** : verif:declaration tourne en claude-opus-5, vérifié dans les réponses de l'API.
+      - C'est un contrôle de conformité ÉTROIT (diffs, les deux bancs changés, sans mutants, sans chaîne ni copie complète du dépôt), selon le GO 04:42.
+      - Les 15 agents finis ont été servis par le cache.
     - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; reprise à 02:42 UTC (4e reprise), les points 2 et 5 sont faits et le 6 est en cours ;
   - option A : la relecture du tutoriel sur ed9777fb2 est FINIE (03:15 UTC). Elle REJETTE 59643206f pour sa ROBUSTESSE, pas pour son exactitude.
