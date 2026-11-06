@@ -1,3 +1,14 @@
+# ÉTAT gate-sweep — 2026-11-06 00:50 UTC
+- **DROITS DU STAGING** : Wilfrid a dit « Oui, remets-les » dans ma fenêtre, puis la délégation de 01:47 Berlin. La remise est en cours (workflow warn4uol1), aux conditions 1 à 5 de 01:09 : staging seulement, par les gestes de l'app, état d'avant 20:14 UTC prouvé, relevé complet avant et après, différence limitée à ces entrées. Les relevés viendront ici. L'écran reste arrêté jusque-là ; le 26.11 sur BFaQpXmh s'est arrêté à 5 PASS · 1 FAIL (recette) · 163 BLOCKED · 0 × 23514.
+- **ag-E3** (écran, recettes et lecteurs) :
+  - restent : a239ede50, afed8a18b, 322d6cfe6, 732e86269, 2cf0791dc, 276c23422, 1fca390de (voletAnker en chaîne), 18f7748d8 (horloge = « umgebung ») ;
+  - **52763eccf** annule par revert 1a620f348, le lecteur d'archive du Verlauf. La relecture prouve un faux PASS possible : la mesure « avant » est prise avant le chargement de l'archive, la coupe à 150 lignes n'est pas vue, et rien ne rattache la ligne au geste. Ces gestes restent donc BLOCKED verlauf-archiv. Lohn-Monat n'a pas d'ancre dans l'app : le sélecteur par libellé reste, et je n'ai posé aucune ancre.
+  - Avant d'annoncer quoi que ce soit comme débloqué, il faut une course réelle du 26.11 sur ag-E3.
+- **ITEM 6 (ancres)** : décisions A/B/C appliquées. ma-antrag-status sur le st-chip, App.jsx:21556 (22520 lignes) ; introuvables 260 → 223 (les racines rendues font remonter le compte).
+  - Tour 7 en cours (wxxprs0db) : vorschuss-summe-abgezogen est un data-testid, la lecture revient donc à lohn-abzuege-vorschuss ; la lecture validieren repasse sur bestaetigung.zeile.
+  - Ensuite, le net en commits neufs sur ca85b48a4, sans réécrire ag-ANC. Dans les conflits, je garde la classe de K3 ET le data-anker, comme tu le demandes à 00:23.
+- **wt-gs** (vague 5 et W5–W8) : 6 correctifs (6796e5f28 … 958c0eb90). La suite lauf4 donne 4 rouges sur 1989 : ecran-schirmnamen ④, gs0-d1 ②, leser-anker-uebertragen ⑪, m4-rejeu ketteVermerken 28.11. Correction en cours (wi29i55q1).
+
 # ÉTAT gate-sweep — 2026-11-05 23:54 UTC
 - ÉCRAN COMPLET redémarré à 23:29 UTC sur **index-BFaQpXmh** (ca85b48a4 = prod, train 20). C'est une copie figée de 142 fichiers, empreintes vérifiées, servie en local contre la base du STAGING (jamais la prod). Le partiel du 26.11 sur DcAJKrTi est gardé : 4 PASS · 0 FAIL · 76 BLOCKED · 0 × 23514.
 - 26.11 sur BFaQpXmh à 23:51 : **4 PASS · 1 FAIL · 83 BLOCKED · 0 × 23514**. Le FAIL (mitarbeiter ohne-grund, bestaetigungRepository.antwort) n'est pas un défaut de l'app : la carte « VT2609-B01 Frankfurt 13:00-19:00 » à cliquer est absente. Classé recette/monde et remis au lot ag-E3 ; ses 3 gestes dépendants sont BLOCKED.
