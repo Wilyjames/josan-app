@@ -28,7 +28,7 @@
 // ============================================================
 import { sakraOf, weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, berlinTeile, montagVonWeekTag } from "../../lib/dates.js";
-import { mitFrist } from "./maMeldung.js";
+import { mitFrist, SAKRA_FRIST_MS } from "./maMeldung.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 
@@ -71,6 +71,12 @@ export const WOCHE_FRIST_MS = 3000;
 /** Le lundi, la nuit du dimanche n'est cherchée qu'AVANT midi (minute 720,
  *  exclue) : une Nachtschicht est finie à midi. */
 export const VORWOCHE_BIS_MINUTE = 720;
+/** Tour 5 (m-b) : le BUDGET de la recherche entière, une échéance unique.
+ *  Chaque lecture (annuaire, semaine, Vorwoche, Stammdaten) reçoit
+ *  min(son délai, le temps restant) : la somme ne dépasse jamais le budget,
+ *  qui reste sous le délai global de `maMeldungSenden` (marge 500 ms) — la
+ *  recherche rend sa réponse au lieu d'être coupée. */
+export const SUCH_BUDGET_MS = SAKRA_FRIST_MS - 500;
 
 /** Le jour de semaine (0 = lundi … 6 = dimanche) d'un jour berlinois nu. */
 function wochentag(tagX) {
@@ -199,21 +205,23 @@ const echteTore = {
  *
  *  Ohne Sitzung wird keine Tür angefasst: ohne Akteur gibt es keinen Melder,
  *  also auch keine Schicht, in der man suchen könnte. */
-export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null, sdFrist = STAMMDATEN_FRIST_MS, wocheFrist = WOCHE_FRIST_MS } = {}) {
+export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null, sdFrist = STAMMDATEN_FRIST_MS, wocheFrist = WOCHE_FRIST_MS, budget = SUCH_BUDGET_MS } = {}) {
   const wer = akteur === undefined ? verlaufAkteur() : akteur;
   if (!wer || (!clean(wer.maId) && !clean(wer.name))) return null;
   const t = tore || echteTore;
+  const ende = Date.now() + budget;
+  const frist = (p, max, was) => mitFrist(p, Math.max(0, Math.min(max, ende - Date.now())), was);
   try {
     const heute = berlinTag(jetzt);
     if (!heute) return null;
     // Erst den Wochen-Tag von heute aus dem Verzeichnis suchen, dann EINE
     // Woche lesen: der Notfall wartet nicht auf einen Rundgang durch alle.
-    const verzeichnis = (await t.listWeeks()) || [];
+    const verzeichnis = (await frist(t.listWeeks(), wocheFrist, "Notfall-Verzeichnis")) || [];
     const wocheVon = (tagX) => verzeichnis.find((x) => {
       const mo = berlinTag(montagVonWeekTag(x));
       return mo && tagX >= mo && tagX <= berlinTagPlus(mo, 6);
     });
-    const lies = (tagX) => mitFrist(t.readWeek(tagX), wocheFrist, "Notfall-Woche");
+    const lies = (tagX) => frist(t.readWeek(tagX), wocheFrist, "Notfall-Woche");
     // Tour 4 (m1, m2) : la semaine en cours peut manquer — on ne sort plus :
     // la nuit de la veille peut encore être en cours. Chaque lecture a son délai.
     const tag = wocheVon(heute);
@@ -237,6 +245,8 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
         catch (e) { console.warn("[ma] Notfall-Sakra Vorwoche", e); }
       }
     }
+    // Redondant avec la garde d'`aufloesen` (même condition), gardé exprès :
+    // sans semaine ni veille, inutile d'aller plus loin.
     if (!week && !vortag) return null;
     const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt, vortag });
     if (!r || !r.braucheSd) return r;
@@ -245,7 +255,7 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     // ohne Adresse, niemand wird geraten. (Kein innerer `try` : nur dieser
     // Weg liest die Stammdaten, ein Sakra aus der Zelle ist dann schon
     // zurückgegeben — Mutant M2 « Fiche vor der Zelle » hält das fest.)
-    const sd = await mitFrist(t.sdLesen(), sdFrist, "Notfall-Stammdaten");
+    const sd = await frist(t.sdLesen(), sdFrist, "Notfall-Stammdaten");
     return aufloesen({ week, tag: d, wer, sd, jetzt, vortag });
   } catch (e) {
     console.warn("[ma] Notfall-Sakra", e);

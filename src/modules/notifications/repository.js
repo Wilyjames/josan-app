@@ -1709,7 +1709,7 @@ function schonGesendet(n) {
 function merkeGesendet(n, r) {
   if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
 }
-function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
+function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
 /** Pour les bancs. */
 export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
 // ============================================================
@@ -1750,24 +1750,43 @@ function merkeFehlversuch(liste) {
 // nommée (`umgeleitet` / `ohne_empfaenger`) et on la rend aussi pour un avis
 // court-circuité. `gefragt` : les ids que le serveur a vus dans CETTE réponse ;
 // ceux qu'il n'a pas nommés sont remis, leur ancienne déviation s'efface.
+//
+// Tour 5 (m-c1) : une entrée vit comme le mémo d'envoi (GESENDET_NACHLAUF_MS),
+// depuis la dernière fois qu'elle a servi ; `vergiss` l'efface aussi. La
+// table ne grossit donc plus sans fin.
+// Tour 5 (m-c2) : `nennt` = les sortes que CETTE réponse sait nommer. La porte
+// à blanc ne sait jamais nommer `umgeleitet` : son silence n'efface donc pas
+// une déviation connue (seulement `ohne_empfaenger`). L'envoi réel nomme les deux.
 const ZUSTELL_ARTEN = ["umgeleitet", "ohne_empfaenger"];
-const ZUSTELLUNG = new Map();   // id → "umgeleitet" | "ohne_empfaenger"
-function mitServerBericht(arr, srv, lot = [], gefragt = []) {
+const ZUSTELLUNG = new Map();   // id → { k: "umgeleitet" | "ohne_empfaenger", am }
+function zustellungAufraeumen(jetzt = Date.now()) {
+  for (const [id, e] of ZUSTELLUNG) if (jetzt - e.am >= GESENDET_NACHLAUF_MS) ZUSTELLUNG.delete(id);
+}
+/** Pour les bancs. */
+export function _zustellungAnzahl() { return ZUSTELLUNG.size; }
+function mitServerBericht(arr, srv, lot = [], gefragt = [], nennt = ZUSTELL_ARTEN) {
   if (!Array.isArray(arr)) return arr;
+  const jetzt = Date.now();
+  zustellungAufraeumen(jetzt);
   const hat = srv && typeof srv === "object";
   const b = hat ? { ...srv } : {};
   if (hat) {
     const genannt = new Set();
-    for (const k of ZUSTELL_ARTEN) for (const id of Array.isArray(b[k]) ? b[k] : []) { ZUSTELLUNG.set(String(id), k); genannt.add(String(id)); }
-    for (const n of gefragt) if (n && n.id && !genannt.has(String(n.id))) ZUSTELLUNG.delete(String(n.id));
+    for (const k of ZUSTELL_ARTEN) for (const id of Array.isArray(b[k]) ? b[k] : []) { ZUSTELLUNG.set(String(id), { k, am: jetzt }); genannt.add(String(id)); }
+    for (const n of gefragt) {
+      const id = n && n.id ? String(n.id) : "";
+      const e = id && ZUSTELLUNG.get(id);
+      if (e && !genannt.has(id) && nennt.includes(e.k)) ZUSTELLUNG.delete(id);
+    }
   }
   let ergaenzt = false;
   for (const n of lot) {
     const id = n && n.id ? String(n.id) : "";
-    const k = id && ZUSTELLUNG.get(id);
-    if (!k) continue;
-    const liste = Array.isArray(b[k]) ? b[k].map(String) : [];
-    if (!liste.includes(id)) { b[k] = [...liste, id]; ergaenzt = true; }
+    const e = id && ZUSTELLUNG.get(id);
+    if (!e) continue;
+    e.am = jetzt;   // elle a servi : elle vit encore une fenêtre
+    const liste = Array.isArray(b[e.k]) ? b[e.k].map(String) : [];
+    if (!liste.includes(id)) { b[e.k] = [...liste, id]; ergaenzt = true; }
   }
   if (hat || ergaenzt) Object.defineProperty(arr, "serverBericht", { value: b, enumerable: false });
   return arr;
@@ -2079,7 +2098,7 @@ const _notificationsRepositoryRoh = {
       const vorab = {};
       const gefragt = offen;
       if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
-      if (!offen.length) return mitServerBericht(schon, vorab.bericht, lot, vorab.bericht ? gefragt : []);
+      if (!offen.length) return mitServerBericht(schon, vorab.bericht, lot, vorab.bericht ? gefragt : [], ["ohne_empfaenger"]);
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
         const srvOhne = await senden(offen, () => tables.tabelleSenden(ms));
