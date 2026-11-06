@@ -390,3 +390,10 @@ Le reste a été contrôlé et est conforme. Aucun autre élément ancré ni auc
 - **04:16 Berlin** :
   - **r355, tour 2** : f5c64bac6 sur ca85b48a4, en relecture adverse. Je ne prends aucun hash avant qu'elle l'accepte.
   - **Tutoriel sur A** (59643206f) : la relecture le rejette pour sa robustesse, pas pour son exactitude ; la phrase est vraie sur A, et c'est prouvé. Les 2 bloquants sont dans le générateur scripts/tutorial/inventar.mjs, qui sert aussi en prod (70b1affa7). Décision : 59643206f reste utilisable pour A, avec sa limite déclarée. Le correctif du générateur (position tirée de la feuille chargée, présence dans le nav, banc de la phrase, préfixe de basis, l.129) va au train 22, en priorité basse.
+- **04:22 Berlin, outils LAUF 4** : juge d'harmonie réparé, poussé sur **coord/juge-harmonie @ e7cd1af39** (base ca85b48a4).
+  - Accepté au 2e tour de relecture adverse : tous les mutants passent au rouge, 142 tests verts.
+  - feuilleVon reconstruit la feuille exacte de l'ancre, tous ses imports compris, tokens.js aussi.
+  - La palette ne confond plus des couleurs différentes ; les groupes de contraste sont jugés sur le rapport mesuré.
+  - À l'ancre 6234d4d5d : 184 NON_JUGEABLE avant, 0 maintenant.
+  - Seuls des outils sont touchés (src/__tests__/lauf4, scripts/v10/lauf4/harmonie) ; le code de l'app n'est pas modifié.
+  - Prévu pour le train 21 (B) et le train de A, avec la chaîne rejouée après fusion.
