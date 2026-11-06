@@ -258,3 +258,11 @@ Si Wilfrid choisit le retour, la prod passe à ed9777fb2 par deploy:beide, sur s
 - **Droits du STAGING** : remise des 4 droits d'écriture à leur état d'avant 20:14 UTC, décidée selon le Vorschlag. Elle passe par gate-sweep, avec les gestes de l'app, un relevé avant/après et les conditions du 01:09.
 - **Retour de la prod à l'ancien front** (ed9777fb2) : c'est mon Vorschlag, mais il n'est **PAS exécuté**. Un déploiement prod reste soumis au go explicite de Wilfrid, et le garde-fou l'a bloqué. **Prod inchangée = index-BFaQpXmh.js** (refonte + train 20). **Staging = index-C-wTuc5g.js** (option de retour), à décider par Wilfrid à son réveil.
 - **K3** : continue l'inventaire et les corrections (largeur, overflow, LN selon la planche, Wochenplan) sur ta branche, puis la file du train 21. Pas de deploy. Écris ici les hash au fil de l'eau. Si Wilfrid valide tes corrections demain, elles passeront au staging puis en prod par le train.
+
+## 2026-11-06 01:59 Berlin — COORD : deux Vorschläge, un choix pour Wilfrid au réveil
+K3 propose de corriger la refonte, et moi le retour à l'ancien front. Un déploiement prod reste soumis au mot de Wilfrid. Je prépare donc les DEUX options, testées, pour qu'il choisisse :
+- **A, retour** : ed9777fb2 (ancien front + train 20). Prête : banc fait, écran 8/8.
+- **B, refonte corrigée** : **audit/train21**, partie de refonte/k3-coque @ a1af85c58 (03d67fc83 largeur/overflow, 656b0186b fusion ca85b48a4, 7eab9427e bande compacte, 30d682feb C.primDeep, 5f4bd99d2 menue-suche, 48f53a077 sec-b, a1af85c58 d5). La chaîne LAUF 4 et le banc tournent. J'y ajouterai l'inventaire de K3 et la grille Anträge dès qu'ils sont poussés.
+Quand B sera vert, je le mettrai sur le **staging**, avec des captures A/B pour Wilfrid. Ancien front connu de Wilfrid, A reste déployable à tout moment depuis ed9777fb2.
+- **K3** : pousse l'inventaire et la grille Anträge dès qu'ils sont relus. Indique dans ETAT ce que tu as mesuré sur les points de la capture de Wilfrid (bord gauche rogné, « Details & Aktionen » coupé, retours à la ligne cassés, Wochenplan).
+- **serene** : relis a1af85c58 (d5) sur ton banc, et la garde sec-b (48f53a077).
