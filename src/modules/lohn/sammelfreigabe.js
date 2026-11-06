@@ -41,6 +41,7 @@ import { lohnRolleFehler } from "./rechte.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon } from "../verwaltung/logic.js";
+import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 /** Dieselbe Frische wie der Schirm (Q_VERWALTUNG, 30 s) — nur für die Vorschau. */
@@ -63,8 +64,8 @@ function dokumentGrund({ ma, name, vw, sd, lohnRes, jetzt }) {
   const docs = (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
   const typen = vw.dokumentTypen || [];
   const p = lohnRes
-    ? maPlanbarFuerEinsaetze(docs, typen, gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt)
-    : maPlanbar(docs, typen, funktionenVon(ma, vw.maFunktionen), jetzt, sd);
+    ? maPlanbarFuerEinsaetze(docs, typen, gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt, { maId: ma.id })
+    : maPlanbar(docs, typen, funktionenVon(ma, vw.maFunktionen), jetzt, sd, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
   if (!p || p.planbar) return null;
   return lohnDokumentSperrText(ma.name || ma.id, p.gruende);
 }
@@ -109,6 +110,15 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const t = jetzt || new Date();
   const frei = []; const draussen = []; const schon = []; const gesehen = new Set();
+  // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la porte pose d'abord ses questions au
+  // serveur (planbar_medizinisch) et attend les réponses ; une réponse qui manque ferme (« Prüfung nicht möglich »).
+  if (medizinVerdeckt()) {
+    for (const k of kandidaten || []) {
+      const id = clean(k && k.mitarbeiterId);
+      dokumentGrund({ ma: mitarbeiter.find((x) => x && (x.id === id || x.maId === id)), name: clean(k && k.name), vw, sd, lohnRes, jetzt: t });
+    }
+    await medizinAbwarten();
+  }
   for (const k of kandidaten || []) {
     const name = clean(k && k.name);
     const id = clean(k && k.mitarbeiterId);

@@ -54,10 +54,15 @@ describe("S1 · parcours MA avec les interrupteurs EIN", () => {
     expect(s).toEqual({ l: true, w: true });
   });
   it("boot : ses clés publiques et sa part ; plus le journal ni les clés Dispo", async () => {
-    for (const k of ["plan:index", "app:ui", "state:conf2", "state:qualis"]) expect(await restLesen(k), k).toBe(true);
+    for (const k of ["plan:index", "app:ui"]) expect(await restLesen(k), k).toBe(true);
     // KV-DROITS (06.11.2026, 20261108100000) : state:hinweise se lit par sa part (les Kästen où il travaille).
     expect(await restLesen("state:hinweise"), "state:hinweise").toBe(false);
     expect((await eigenLesen(db, "anna", "state:hinweise")).value, "state:hinweise").toEqual({});
+    // DROITS-FUITES B1 (06.11.2026, 20261106120000) : conf2 et qualis se lisent par sa part, plus en entier.
+    for (const k of ["state:conf2", "state:qualis"]) {
+      expect(await restLesen(k), k).toBe(false);
+      expect((await eigenLesen(db, "anna", k)).value, k).toEqual(k === "state:conf2" ? {} : []);
+    }
     for (const k of ["state:eventlog", "state:kaskade_journal", "state:admin_reset_audit", "state:rechnreg", "state:statistik",
       "state:smart-bilanz", "state:dossiers", "state:akten", "state:showroom", "state:unterkunft_entscheidungen"]) expect(await restLesen(k), k).toBe(false);
     const sd = await eigenLesen(db, "anna", "app:stammdaten");
@@ -68,7 +73,7 @@ describe("S1 · parcours MA avec les interrupteurs EIN", () => {
     expect(w && w.value && Array.isArray(w.value.blocks)).toBe(true);
   });
   it("Bestätigung : il lit conf2 et confirme sa schicht", async () => {
-    expect(await restLesen("state:conf2")).toBe(true);
+    expect(await restLesen("state:conf2")).toBe(false);   // DROITS-FUITES B1 : sa part (aendern passe par app_state_eigen_schreiben)
     ok(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "ok" } } } }), {}));
   });
   it("Antrag : par sa part", async () => {

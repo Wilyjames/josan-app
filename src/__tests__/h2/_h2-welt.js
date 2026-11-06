@@ -20,7 +20,9 @@ export const LANG = "Lang " + "n".repeat(245);
 export const N = 9000;
 
 export async function h2Welt(ohne) {
-  const db = await r32Base({ ohne });
+  // droits-fuites B2 (20261106120500) greffe le masquage médical sur verlauf_seite / verlauf_zu_refs APRÈS H2 :
+  // dans ce monde, H2 se rejoue sur la fassung d'avant elle — sans B2, que H2 ne connaît pas (sa garde md5).
+  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql"] });
   const q = async (sql, p) => (await db.query(sql, p)).rows;
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";

@@ -206,6 +206,7 @@ export const WEISSLISTE_FZ = Object.freeze(["id", "kennzeichen", "name", "typ", 
 const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest.fremd_felder; return { ...rest, fremd: "voll", fremd_ohne: ["mitarbeiterId"] }; };
 
 export const KV_DROITS = Object.freeze(["state:unterkunft", "state:hinweise"]);
+export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
 export function specOhneMa(k, v) {
@@ -215,6 +216,10 @@ export function specOhneMa(k, v) {
   // 06.11.2026 (KV-DROITS, 20261108100000, décision 20261103180000) : la part MA de ces deux clés ferme
   // une lecture entière des séjours et des Hinweise d'autrui — pas une projection 20261029180600/180700.
   if (KV_DROITS.includes(k)) return v;
+  // 06.11.2026 (DROITS-FUITES B1, 20261106120000, décision du propriétaire) : la part MA de ces sept clés
+  // ferme une fuite mesurée en prod (le MA lisait les blobs entiers de ses collègues) — pas une projection
+  // 20261029180600/180700 : C1.b ne la reprend pas.
+  if (DROITS_FUITES_B1.includes(k)) return v;
   const s0 = v && v.spec;
   if (!s0 || typeof s0 !== "object" || Array.isArray(s0)) return v;
   const s = { ...s0 };
