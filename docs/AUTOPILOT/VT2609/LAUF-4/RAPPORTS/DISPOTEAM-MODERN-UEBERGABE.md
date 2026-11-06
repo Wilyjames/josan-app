@@ -106,3 +106,35 @@ RENDU final unique à la coordinatrice : liste des commits depuis 073e02c4c, pat
 
 ### PROMPT DE REPRISE (à coller tel quel)
 > Tu reprends le lot dispoteam-modern du LAUF 4 (josan-app), branche `coord/dispoteam-modern`, tête `ba5ed8abe` (parent réel du lot 073e02c4c). Charge le skill `lauf4-lot`. Lis en entier `docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/DISPOTEAM-MODERN-UEBERGABE.md` ; la section « MISE À JOUR 06.11 ~18:30 » prime. Réponds en français, court. Coordination : session `session_01UVC4SriU6tuHvoUfahvcHa` via send_message (RENDU/BLOQUÉ ≤ 12 lignes). Pousse seulement sur ta branche ; jamais PR, stash, force-push, main, v2-socle, base réelle, déploiement ; jamais `src/modules/dispoteam/audio/`. Prochain geste : finir le composer de `src/modules/dispoteam/components/DispoGruppe.jsx` (sélecteur Nachricht/Empfehlung/Verweis, `VerweisWahl`+`quellen`+`onVerweis` passés depuis `DispoTeamPanel.jsx` ~l.628), banc client, régression `npx vitest run src/modules/dispoteam src/modules/notifications src/__tests__/dispoteam-status-setzen-pglite.test.js src/__tests__/dispoteam-gruppe-pglite.test.js src/__tests__/dispoteam-erinnerung-sichtbar-ab-pglite.test.js`, ESLint 0 sur les fichiers touchés depuis 073e02c4c (hors audio/), portes `node scripts/v10/lauf4/liens.mjs --plan --controle`, `node scripts/v10/lauf4/refus-motif-leer.mjs`, `npm run build`, invariants App.jsx 22520 / roles.js 1901 / styles.js 21440, commit (pied : Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> + Claude-Session: https://claude.ai/code/session_01UVC4SriU6tuHvoUfahvcHa), push, puis RENDU final unique (commits, patch-ids, migrations 140000→140100→150050→150100 non posées, limite dispomsgs, écart d'ordre groupe/P4).
+
+---
+## MISE À JOUR 06.11 ~19:45 (prime sur tout ce qui précède) — RECYCLE
+
+### Où en est-on
+- Relecture finale de cf745b585 : **REJETÉE** (preuve `origin/coord/preuves-dt-final` @ 24ace66a4, PREUVE-FINAL.md + sondes/). Corrections EN COURS au-dessus de cf745b585, sur `coord/dispoteam-modern`.
+- Coordination = session **`session_016ocQJaH35WqXWHrxctauHm`** (send_message ; RENDU / BLOQUÉ / RECYCLE ≤ 12 lignes, pas d'accusé).
+- Clause 548 levée par Wilfrid (via coordination) : opus-5-5 admis.
+
+### Fait au-dessus de cf745b585 (poussé)
+- f37071660 **MJ-A** : 150100 sur place — `dispo_anzeige_vorname(name, email)` = LA règle des noms du client (personName) pour le titre du push du groupe ; jamais un e-mail. Banc pglite groupe (rouge d'abord), mutants 2/2.
+- 1ac452522 **MJ-B + m3 (présence)** : 150100 sur place — policies `dispo_praesenz_broadcast_lesen/_senden` (topic dispo-praesenz, broadcast, Dispo actif, jamais test ni MA) ; `dispo_praesenz_kanal_darf` exclut les comptes test. Banc sur les VRAIES policies `src/__tests__/dispoteam-praesenz-broadcast-pglite.test.js` 5/5 ; `w4/dispo-praesenz-kanal-pglite` aligné (lignée Dispo-Team, à DÉCLARER au RENDU) ; mutants 3/3.
+- a5f5f591c **m1** : `notifications/repository.js` `_zeilenLesen` lit `sichtbar_ab` + repli 42703 ; banc `dispoteam-p2c-glocke-vor-der-zeit` rendu réel (mock aux colonnes, mémoire vidée) rouge → vert 4/4 ; mutants 2/2.
+- c54da0ae7 **m2** : bancs qui tuent C5 (navigateur ⑦ groupe caché), S3, S8 (pglite), C10 (client) — mutants du relecteur 4/4.
+- 77b34a089 **m4** : `stabileId` (gruppe.js) + DispoGruppe (texte et audio) ; banc 11/11 ; mutant tué.
+
+### RESTE, dans l'ordre (rouge → vert → mutants pour chacun)
+1. **m5** : liste blanche des clés du contenu du groupe — serveur `150100` (~l.125 `values (p_id, ich, p_inhalt - 'from' - 'fromId' - 'von')` → ne garder que text, art, titel, verweis, zitat, audio) et client `gruppe.js` (~l.59 `...i` étalé d'abord). Banc pglite : `reaktionen`/`zugestellt` factices dans p_inhalt → absents.
+2. **m7** : `DispoTeamPanel.jsx` ~l.560 : après `statusSpeichern` en mode serveur (rpc), rafraîchir le statut local (setDispoProfiles avec MON entrée, ou relire) ; banc client.
+3. **m6** : corriger la passation/kit de pose : client avant 140000 = **repli** (glockeZeilen voit 42703 → lecture complète), pas une erreur ; et maintenant la lecture complète aussi se replie (m1). Fichiers : ce rapport + `TABLEAU/POSE-DISPOTEAM.md` sur `coord/dispoteam-pose` (§4).
+4. **m3 (reste)** : compte test exclu de la LECTURE et de l'ÉCRITURE de state:dispomsgs, aucun fromId forgeable → se fait dans la garde 150400 (`coord/dispomsgs-garde`) : l'écriture test est déjà refusée (RPC) ; AJOUTER le refus de LECTURE pour un compte test (la lesematrix ouvre par droit : un compte test Dispo a le droit). Puis **rebaser `coord/dispomsgs-garde` sur la nouvelle tête** de coord/dispoteam-modern (consigne coordination).
+5. **7 portes Gate Sweep** à déclarer au registre : `dispoGruppeRepository.reagieren` ; `dispoNachrichtenRepository.antworten`, `.aufgabeAbgelehnt`, `.aufgabeErledigt`, `.erinnerungAbsagen`, `.reagieren`, `.zustellen`. Sans ça `liens.mjs` = 1 et `liens.test` ④/⑩ rouges (essai à blanc du train 22). Chercher le registre : `grep -rn "aufgabeVermerken" scripts/v10 src/diagnose docs/AUTOPILOT/VT2609/LAUF-4/*.md | head` (registre SOURCE, pas un artefact fabriqué).
+6. **kontrollen ⑦ « nichtMeins »** : mes 11 lignes dans `chat/logic.js` décalent l'ancre de :975 à :986 → livrer le recalage (source de l'ancre dans scripts/v10/lauf4/kontrollen.mjs ou son registre) ou le dire au RENDU.
+7. **Ne pas toucher** : PushEinladung.jsx (conflit ma-erreichbarkeit réglé au train) ; `src/modules/dispoteam/audio/` ; App.jsx (jeton 5577 seul) ; le rouge hérité K-1676 ② `kaskade_wiederaufnahme_verweigert`.
+8. Puis régression (`npx vitest run src/modules/dispoteam src/modules/notifications src/__tests__/audit-schirm-rendu.test.js src/__tests__/dispoteam-*-pglite.test.js src/__tests__/w4/dispo-praesenz-kanal-pglite.test.js`), navigateur (`dispoteam-modern-browser`), ESLint 0 sur les fichiers touchés, `liens.mjs --plan --controle`, `refus-motif-leer.mjs`, build, invariants 22520/1901/21440 ; **RENDU** sha + patch-ids + codes bruts ; migrations : 140000 → 140100 → 150050 → 150100 (corrigée sur place : MJ-A, MJ-B) → 150400 (garde, autre branche).
+
+### Branches annexes (à jour)
+- `coord/dispomsgs-garde` @ f2ec0d567 : garde 150400 + client RPC + port h2-bis — RENDU fait, accepté en principe ; à rebaser (point 4).
+- `coord/dispoteam-pose` @ 220e823a4 : kit de pose (corriger §4, point 3 ; et ajouter les objets MJ-B : 2 policies + `dispo_praesenz_broadcast_darf` + `dispo_anzeige_vorname` aux vérifications).
+
+### Pied de commit
+`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` puis `Claude-Session: <URL de TA session>`.
