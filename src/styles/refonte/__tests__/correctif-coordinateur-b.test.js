@@ -88,6 +88,10 @@ describe("refonte · correctif coordinateur b", () => {
     expect(wert(regel(telefon, `${MB} .mod-bereich`), "max-width")).toBe("100%");
     expect(wert(regel(telefon, `${MB} .mod-bereich`), "flex")).toBe("0 1 auto");
     expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "white-space")).toBe("normal");
+    // un libelle de Bereich est fait de MOTS : coupure de secours « break-word », jamais « anywhere »
+    // (garde maison src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js)
+    expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "overflow-wrap")).toBe("break-word");
+    expect(telefon).not.toMatch(/overflow-wrap\s*:\s*anywhere/);
   });
 
   it("7 · a l impression, les encres claires de la tete du module reprennent l encre du papier", () => {
