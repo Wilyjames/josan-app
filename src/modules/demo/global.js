@@ -835,7 +835,7 @@ export async function werksReset(akteur, rolle, grund) {
   const fuelreq = await sGet("state:fuelreq", {});
   await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
     belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] });
+    lohnabzuege: [], belegverluste: [], doppelVersuche: [], doppelFreigaben: [] });   // 06.11.2026 (AUDIT-KOSTEN K01) : tentatives de doublon et Freigaben portent maId/belegId — des SAISIES, elles partent ; verbrauchRegeln RESTE
   const unterkunft = await sGet("state:unterkunft", {});
   await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
     .map((u) => ({ ...u, belegungen: [], zahlungen: [] })) });    // les logements RESTENT

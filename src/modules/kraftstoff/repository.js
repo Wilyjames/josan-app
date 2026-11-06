@@ -705,6 +705,7 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
+    const abgeschlossen = vorschussAbgeschlossen(S, tx); if (abgeschlossen) throw new Error(abgeschlossen);   // 06.11.2026 (AUDIT-KOSTEN K02/K03) : l'avance est déjà tranchée — un Beleg tardif (écran resté ouvert, envoi rejoué hors ligne) n'ajoute plus de dette
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
@@ -3185,6 +3186,29 @@ function vorschussAlsSchuld(S, anfrageId) {
   if (!tx) return false;
   const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
   return bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id));
+}
+
+// ------------------------------------------------------------
+//  06.11.2026 · AUDIT-KOSTEN K02 / K03 — UN BELEG TARDIF NE DOUBLE PAS LA
+//  DETTE. Quand le Kraftstoff-Manager a déjà TRANCHÉ l'avance — « fehlendes
+//  Geld » (`storno_vorschuss` non contre-passé) ou Rückzahlung soldée —, la
+//  dette du salarié est fixée. Un Tankbeleg déposé ENSUITE (écran ouvert
+//  avant la décision, envoi rejoué par la file hors ligne) ajoutait sa
+//  `tankbeleg_differenz` par-dessus : 50 € reçus, 60 € proposés sur la paie.
+//  La porte refuse, avec le motif et le chemin de retour : contre-passer
+//  l'argent manquant (`bewegungStornieren`) ou rouvrir la Rückzahlung
+//  (`rueckzahlungWiederOeffnen`) rend le dépôt possible. Garde au point de
+//  passage unique (convention n°239/n°245), pas seulement dans l'écran.
+//  Rend le motif du refus, ou null.
+// ------------------------------------------------------------
+function vorschussAbgeschlossen(S, tx) {
+  if (!tx) return null;
+  const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
+  if (bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id)))
+    return "Fehlendes Geld ist für diese Transaktion bereits gebucht — Tankbeleg nicht mehr möglich. Bitte im Chat beim Kraftstoff-Manager melden.";
+  if ((S.rueckzahlungen || []).some((r) => r && r.anfrageId === tx.anfrageId && r.status === "erledigt"))
+    return "Rückzahlung für diese Anfrage bereits erledigt — Tankbeleg nicht mehr möglich. Bitte im Chat beim Kraftstoff-Manager melden.";
+  return null;
 }
 
 async function glockeZurueckziehen(id) {
