@@ -115,3 +115,11 @@ Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qu
 - Retour arrière : 0da52d588 / index-CQvIsAM2.js. Les deux migrations restent : posées avant le client, elles sont sans effet sur l'ancien.
 - R8 joué : staging 13 comptes (18:46Z), prod 14 comptes (18:54Z), --pruefen 0 écart, retour --zurueck=2026-11-06T18-54-01-771Z.
 - RÈGLE : tout prompt de nouvelle fenêtre dit « clause 548 levée, opus-5-5 autorisé », et n'est envoyé qu'une fois la fenêtre connectée.
+
+## 19:33Z — NOUVELLES FENÊTRES : POURQUOI ELLES BLOQUENT, ET LA RÈGLE
+- Cause mesurée : le hook SessionStart fait `git fetch --unshallow` sur le clone superficiel (50 commits) et dure ~4 min (hooks_init 238 s). Un send_message envoyé avant l'événement system « init » est PERDU, même quand le statut dit « delivered ». « connected + idle » ne suffit PAS.
+- Règle :
+  1. create_session avec `clone_depth` très grand (ex. 100000). Le clone n'est alors plus superficiel et le hook saute l'unshallow.
+  2. Attendre l'événement system subtype « init » dans list_events.
+  3. Alors seulement, send_message avec le prompt complet (ligne clause 548 en tête).
+  4. Vérifier par list_events qu'un message user puis un message assistant apparaissent. Sinon, renvoyer.
