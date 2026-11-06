@@ -25,16 +25,17 @@
 import { TABELLEN_WURZELN } from "../data/realtimeTabellenKarte.js";
 import { kanalZustand } from "./kanalstatus.js";
 import { gelesenVersion } from "./storage.js";
-import { leseFehlerListe } from "./leseFehler.js";
-import { sitzungTotSchonGemeldet } from "./sitzung-tot.js";
+import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";
 import { BOOT_ZUSTAND } from "./ladeplan.js";
 
 // LENTEUR 06.11 · relecture (PREUVE-LENTEUR-1, M-1) : les clés que le démarrage lit (App.jsx:1501-1636).
 // Une clé de cette liste sans version connue au premier tic est relue (lecture tombée, ou lue sans version).
 export const BOOT_SCHLUESSEL = Object.freeze([...BOOT_ZUSTAND.map(([k]) => k),
   "app:demoglobal", "plan:index", "app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:lohnkonditionen", "app:ui"]);
-/** Une lecture est-elle tombée depuis le chargement de la page (bandeau Lesefehler, session morte) ? */
-const lesungGefallen = () => { try { return leseFehlerListe().length > 0 || !!sitzungTotSchonGemeldet(); } catch { return true; } };
+/** Une lecture est-elle tombée depuis le chargement de la page ? Relecture T2 (M-1bis) : le compteur COLLANT
+ *  (lib/lesungGefallen.js), posé par leseFehlerMelden, sitzungTotMelden (même si la session revit ensuite) et
+ *  planAusGeraetMelden. Seule source : le registre Lesefehler se vide et le drapeau de session retombe. */
+const lesungGefallen = () => { try { return lesungenGefallenSeitLaden() > 0; } catch { return true; } };
 
 export const VERSIONS_TOUT_MAX_ZEILEN = 1000;
 export const VERSIONS_TOUT_VOLL_MS = 30 * 60 * 1000;

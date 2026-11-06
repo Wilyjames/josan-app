@@ -1429,7 +1429,8 @@ function tabellenLesenOderGeraet(tag) {
 const _ausGeraet = new Set();
 const _ausGeraetHoerer = new Set();
 function ausGeraetSagen() { const l = [..._ausGeraet]; for (const f of [..._ausGeraetHoerer]) { try { f(l); } catch (e) { console.warn("[planung] ausGeraet", e); } } }
-function planAusGeraetMelden(tag) { if (_ausGeraet.has(tag)) return; _ausGeraet.add(tag); ausGeraetSagen(); }
+import { lesungGefallenMerken } from "../../lib/lesungGefallen.js";   // LENTEUR T2 (m-2) : une semaine servie par la copie de l'appareil compte comme lecture tombée
+function planAusGeraetMelden(tag) { lesungGefallenMerken(); if (_ausGeraet.has(tag)) return; _ausGeraet.add(tag); ausGeraetSagen(); }
 function planAusGeraetVorbei(tag) { if (!_ausGeraet.delete(tag)) return; ausGeraetSagen(); }
 /** Les semaines que CET écran montre depuis la copie de l'appareil. */
 export function planAusGeraet() { return [..._ausGeraet]; }

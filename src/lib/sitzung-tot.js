@@ -36,6 +36,7 @@
 //  client Supabase et un DOM est une règle que personne ne relit.
 // ------------------------------------------------------------
 
+import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis)
 /** La forme exacte rendue par le serveur, relevée le 22.08 sur la vraie
  *  production (`GET /rest/v1/app_state` avec un jeton refusé) :
  *      { code: "PGRST301", details: null, hint: null,
@@ -124,6 +125,7 @@ let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
 
 /** Rendu : `true` si c'est CE signalement qui a mis fin à la session. */
 export function sitzungTotMelden(jetzt = Date.now()) {
+  lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant, même si la session revit ensuite
   if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
   try {

@@ -19,6 +19,7 @@
 //  über `leseFehlerLeserSetzen` herein.
 // ============================================================
 import { quelleFehltMelden, quelleWiederDa } from "./kvEigen.js";
+import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
 
 const FEHLER = new Map();          // key → { key, am, status, roh }
 const HOERER = new Set();
@@ -33,6 +34,7 @@ const online = () => { try { return typeof navigator === "undefined" || navigato
 export function leseFehlerMelden(key, e) {
   const k = grund(key);
   if (!k) return;
+  lesungGefallenMerken();
   const neu = !FEHLER.has(k);
   FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
   if (online() && !VON_UNS_IM_BAND.has(k)) { VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } }

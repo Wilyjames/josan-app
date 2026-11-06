@@ -15,8 +15,9 @@ import { versionsTout, BOOT_SCHLUESSEL } from "../../lib/versionsTout.js";
 import { aenderungsAbgleich } from "../../lib/echtzeitAbgleich.js";
 import { BOOT_ZUSTAND } from "../../lib/ladeplan.js";
 import { leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js";
+import { _lesungGefallenVergessen } from "../../lib/lesungGefallen.js";
 
-afterEach(() => { try { _leseFehlerVergessen(); } catch { /* rien */ } });
+afterEach(() => { try { _leseFehlerVergessen(); } catch { /* rien */ } _lesungGefallenVergessen(); });   // T2 : le signal collant aussi
 
 const ALLE_BEKANNT = (extra = {}) => (k) => (k in extra ? extra[k] : { da: true, v: 1 });
 
