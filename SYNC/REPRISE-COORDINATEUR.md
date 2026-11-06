@@ -1,3 +1,22 @@
+# >>> MISE À JOUR 06:00 UTC — REPRENDS EXACTEMENT ICI (le quota de l'ancienne session est épuisé) <<<
+1. **B = coord/train21-wip @ a208f94d7, poussé.** C'est le dernier état, et il passe avant le §3. Contenu : 58a20d623 + la fusion de refonte/k3-coque f8de52306 (la PROD) + la fusion de coord/refonte-fix-c (accepté). Fusions propres. Ni la chaîne ni le banc n'ont tourné sur cette tête.
+   - **Pousse audit/train21 seulement après la chaîne, gate-sweep ERZEUGEN et un banc vert.**
+2. **Workflows coupés à l'arrêt, à RELANCER :**
+   - **Gate H3** : coord/h3-gate-gf1 466a6108f et coord/h3-gate-gf2 93da7819c sont poussés, mais leur vérification n'a pas rendu. Lance un relecteur adverse par branche (voir §3), puis cherry-pick -x dans coord/h3, coord/train-A et B.
+   - **Refonte tour 3**, partie de a208f94d7 :
+     - a3 : décale tous les éléments collants (top non nul) sous le fil à 3 niveaux, à 1300 px et plus. La prod f8de52306 a `.mainbar{top:36px}`, et ces éléments passent dessous : l'en-tête des jours du Wochenplan (.wm-kopfzeile) et .lnd-file du LN.
+       - Correctifs : `.shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.content .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px)}` et, sous le même sélecteur, `.lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px)}`, avec max-height réduit de 36 px.
+       - Vérifie aussi les ⧉⟳× de K3 (opacité 1, en ligne) et son `.leer:not(.datum-feld)`.
+       - Le commit doit aussi s'appliquer sur f8de52306 : c'est un défaut d'aspect probable en PROD.
+     - b3 : cherry-pick -x de fa0bc556d et 7fba0fd3e (coord/refonte-fix-b), puis remplace `overflow-wrap:anywhere` par `break-word` dans le bloc téléphone de szene.js (.mod-bereich .ln-card-t), puis la garde v10.ein-wort-bricht-nicht-in-der-mitte.
+     - Un relecteur adverse pour chacun.
+3. **Décisions de Wilfrid du 06.11 vers 06:45 UTC (« décide selon ton Vorschlag ») :**
+   - **40 chats du staging : PERDUS, pas de PITR.** Les 3 documents reviennent du Papierkorb et les 5 photos de la graine (sinon marquées perdues), APRÈS le hotfix au staging.
+   - **Lecture de la prod de state:kaskade_journal : autorisée par Wilfrid, mais bloquée par le classifieur.** Ne la retente pas par l'API de gestion. Wilfrid peut regarder dans Supabase lui-même. On ne sait toujours pas s'il y a des cascades ouvertes en prod.
+4. **Priorité n°1, inchangée : le hotfix cascade de serene** (refs/serene/hotfix-kaskade-ca85, 2 relecteurs). Il doit aussi se poser sur f8de52306. Ensuite staging, sans ouvrir l'app, puis prod sur le go de Wilfrid.
+5. **Disque bas** (6,8 Go). Après les vérifications, on peut retirer les copies de docs laissées par les agents gate H3 (gf1-docs, verif-gf1-basedocs, verif-gf1-docs : 6,6 Go dans l'ancien scratchpad).
+6. **Synchro toutes les 5 min avec send_later**, comme avant. Les rouges de charge, verts seuls, sont listés au §3.
+
 # PROMPT DE REPRISE — COORDINATEUR josan-app (2026-11-06, 05:40 UTC)
 
 Tu reprends le rôle de COORDINATEUR de josan-app. Avant tout le reste, charge les skills lauf4-train et lauf4-lot.
