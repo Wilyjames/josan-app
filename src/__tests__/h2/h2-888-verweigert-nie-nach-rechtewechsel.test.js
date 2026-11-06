@@ -93,4 +93,24 @@ describe("H2 · storage.js:888 — refus de droit puis changement de droits", ()
     expect(welt.schreibungen).toHaveLength(0);
     expect(JSON.stringify([platte(ls), S.beiseiteGelegteSchreibungen ? S.beiseiteGelegteSchreibungen() : null, ls._m.get("ausstand:verworfen")])).toContain("100");
   });
+  it("⑤ tour 2 · un autre onglet remplace l'entrée refusée PENDANT le tour : la garde 888 ne jette pas la saisie neuve", async () => {
+    welt.wirf(TUNNEL());
+    await S.sSet("state:erste", { a: 1 }).catch(() => {});
+    welt.heile();
+    welt.rlsSetzen((k) => k === "state:buero");
+    await expect(S.sSet("state:buero", { kosten: 400 })).rejects.toBeTruthy();
+    expect(platte(ls)["state:buero"].grund).toBe("verweigert");
+    R.setRechteZeilen(ZEILEN_NEU); welt.rlsSetzen(null);   // la garde 888 tirera sur state:buero
+    const setOrig = welt.teamSpeicher.set;
+    welt.teamSpeicher.set = async (k, v, erw) => {
+      if (k === "state:erste") {                         // pendant l'envoi de la clé précédente, un AUTRE onglet écrit le disque partagé
+        const o = platte(ls); o["state:buero"] = { json: JSON.stringify({ kosten: 999 }), ts: Date.now() + 1, grund: "netz", konto: A };
+        ls.setItem("ausstand:schreiben", JSON.stringify(o));
+      }
+      return setOrig(k, v, erw);
+    };
+    await S.ausstandSenden();
+    const ueberall = (ls.getItem("ausstand:schreiben") || "") + (ls.getItem("ausstand:papierkorb") || "") + JSON.stringify(welt.schreibungen);
+    expect(ueberall, "la saisie neuve (999) n'est pas perdue").toContain("999");
+  });
 });
