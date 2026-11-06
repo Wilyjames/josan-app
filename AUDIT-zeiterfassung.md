@@ -181,6 +181,7 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
   Condition : la garde ne reconnaît un déplacement que si la personne de la source (ligne `ist_zeiten`
   source : `mitarbeiter_id`/`ma_name`) est celle que le plan porte MAINTENANT à la cible
   (`kvs_ist_person(cible)`) — donc le plan doit être écrit avant la renumérotation ; sinon contrôles normaux.
+- **Tête finale 0ad5b46ab** (extension App.jsx, garde inchangée) : rejouée — même contre-épreuve ROUGE. REFUS MAINTENU.
 
 ### ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
 - Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
