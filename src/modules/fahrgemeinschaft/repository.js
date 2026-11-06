@@ -56,7 +56,7 @@ async function monatStand(datum) {   // H3 (06.11.2026) — TROIS états : true 
   if (!/^\d{4}-\d{2}$/.test(m)) return false;
   let zu; try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch (e) { console.warn("[fahrgemeinschaft] Monatsabschluss unlesbar", m, e); return null; }
   return zu ? true : (leseFehlerFuer(ABSCHLUSS_KEY) ? null : false); }
-async function monatGeschlossen(datum) { return (await monatStand(datum)) === true; }   /* les GESTES : l'inconnu ne refuse pas (inchangé) */ async function monatFuerHintergrundZu(datum) { return (await monatStand(datum)) !== false; }   /* H3 : les écrivains de FOND (aktualitaetPruefen, stornoKaskade) — personne n'a demandé l'écriture, l'inconnu vaut CLOS */
+async function monatGeschlossen(datum) { return (await monatStand(datum)) === true; }   /* les GESTES : l'inconnu ne refuse pas (inchangé). Les écrivains de FOND (aktualitaetPruefen, stornoKaskade) appellent `monatStand` eux-mêmes et sautent tout ce qui n'est pas « ouvert, lu sainement » (`!== false`) : personne n'a demandé l'écriture, l'inconnu vaut CLOS — et le verrou (`istGeschlossen`) reste dans le corps de la fonction que la porte appelle, là où le Gate Sweep le lit */
 
 async function monatSperrePruefen(datum, was) {
   const m = String(datum || "").slice(0, 7);
@@ -1393,7 +1393,7 @@ const _fahrgemeinschaften = {
     // ferme. Ce qu il contient reste tel qu il a ete arrete.
     const betroffen = [];
     for (const b of roh) {
-      if (await monatFuerHintergrundZu(b.fg && b.fg.datum)) continue;   // H3 : mois inconnu = clos
+      if ((await monatStand(b.fg && b.fg.datum)) !== false) continue;   // H3 : clos (true) ou INCONNU (null) → on saute
       betroffen.push(b);
     }
     if (!betroffen.length) return [];
@@ -1444,7 +1444,7 @@ const _fahrgemeinschaften = {
       // exception emporterait les autres Fahrten avec elle) : il SAUTE la
       // pièce d'un mois payé, exactement comme les portes de ce module
       // refusent de la toucher.
-      if (await monatFuerHintergrundZu(fg.datum)) { neu.push(fg); continue; }   // H3 : mois inconnu = clos
+      if ((await monatStand(fg.datum)) !== false) { neu.push(fg); continue; }   // H3 : clos (true) ou INCONNU (null) → la pièce reste telle quelle
       const probleme = fgAktualitaet(fg, { eintraege, fahrzeuge, sperreFn, fuehrerscheine });
       if (!probleme.length) { neu.push(fg); continue; }
       geaendert = true;
