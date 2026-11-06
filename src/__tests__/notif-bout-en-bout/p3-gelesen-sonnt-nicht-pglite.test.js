@@ -1,0 +1,119 @@
+// ============================================================
+//  notif-bout-en-bout · P3 — UN AVIS DÉJÀ LU DANS L'APP NE SONNE PLUS.
+//  `push_faellige_beanspruchen` (20261022223000) prenait tout avis non encore
+//  poussé, sans regarder s'il avait été lu, accusé ou refusé entre-temps :
+//  le salarié lisait l'avis dans l'app ouverte, et le téléphone vibrait
+//  quand même une minute plus tard — ou jusqu'à six heures plus tard, sur
+//  reprise d'un appareil injoignable. Correctif :
+//  20261107120000_notif_gelesen_sonnt_nicht.sql (écrite, jamais posée).
+//  Chaîne réelle : glocke_senden → notifications → (lecture) → la prise.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+
+const MIG = path.join(process.cwd(), "supabase", "migrations");
+const DECOR = `
+  create schema if not exists extensions;
+  create extension if not exists pgcrypto schema extensions;
+  create schema if not exists vault;
+  create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
+    description text, secret text not null, created_at timestamptz default now());
+  create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
+  create function vault.create_secret(new_secret text, new_name text default null,
+    new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
+    insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
+  create schema if not exists cron;
+  create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
+  create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
+  create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+    insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
+    on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
+    returning jobid $$;
+  create schema if not exists net;
+  create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
+  create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
+  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
+    headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
+    insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
+  create schema if not exists supabase_migrations;
+  create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
+`;
+const ohneExt = (sql) => sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc)");
+const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const un = async (sql, p) => (await q(sql, p))[0];
+const DISPO = "00000000-0000-4000-8000-0000000000c1";
+const MA = "00000000-0000-4000-8000-0000000000c3";
+const MAUUID = "00000000-0000-4000-8000-0000000000d3";
+const als = (sub) => db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
+const senden = async (liste) => (await un("select public.glocke_senden($1::jsonb) as r", [JSON.stringify(liste)])).r;
+const genommen = async () => (await q("select quelle_id from public.push_faellige_beanspruchen(200)")).map((r) => r.quelle_id).sort();
+const zeile = (quelle) => un("select id, push_ergebnis, push_gesendet_am from public.notifications where quelle_id = $1", [quelle]);
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const dateien = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
+    .filter((f) => !Object.values(VORHER).includes(f))
+    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  for (const f of dateien) {
+    try { await db.exec(ohneExt(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+  }
+  await db.exec("set timezone to 'UTC'");
+  await db.exec(`
+    insert into auth.users (id, email) values ('${DISPO}', 'd@beispiel.de'), ('${MA}', 'ma@beispiel.de');
+    insert into public.mitarbeiter (id, source_key, name) values ('${MAUUID}', 'MA-777', 'Siebenmann');
+    insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
+      ('${DISPO}', 'd@beispiel.de', 'disposition', 'plan', '{}', true, null, null),
+      ('${MA}', 'ma@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-777', '${MAUUID}');
+    insert into public.push_subscriptions (profile_id, endpoint, keys) values
+      ('${MA}', 'https://fcm.example/ma-777', '{"p256dh":"x","auth":"y"}');
+  `);
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé", () => {
+  it("quatre avis Schicht au salarié ; trois réglés dans l'app → un seul part au téléphone", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    await senden(["offen", "gelesen", "bestaetigt", "abgelehnt"].map((k) => (
+      { id: "p3-" + k, an: "ma:MA-777", typ: "schicht_zuweisung", prioritaet: "wichtig", titel: "Schicht " + k })));
+    await db.exec(`
+      update public.notifications set gelesen_am = now() where quelle_id = 'p3-gelesen';
+      update public.notifications set bestaetigt_am = now() where quelle_id = 'p3-bestaetigt';
+      update public.notifications set abgelehnt_am = now() where quelle_id = 'p3-abgelehnt';`);
+    expect(await genommen()).toEqual(["p3-offen"]);
+  });
+
+  it("l'avis réglé n'est pas « à pousser pour toujours » : il porte son motif, sans se dire envoyé", async () => {
+    for (const k of ["gelesen", "bestaetigt", "abgelehnt"]) {
+      const z = await zeile("p3-" + k);
+      expect(z.push_ergebnis, k).toBe("erledigt_vor_push");
+      expect(z.push_gesendet_am, k).toBeNull();
+    }
+    expect((await zeile("p3-offen")).push_ergebnis).toBeNull();
+  });
+
+  it("le même avis RÉÉMIS (changé) redevient non lu et repart", async () => {
+    await als(DISPO);
+    await senden([{ id: "p3-gelesen", an: "ma:MA-777", typ: "schicht_aenderung", prioritaet: "wichtig", titel: "Schicht geändert" }]);
+    await db.exec("update public.notifications set push_beansprucht_bis = null");
+    expect(await genommen()).toContain("p3-gelesen");
+  });
+
+  it("un avis lu PENDANT une reprise (appareil injoignable) ne repart pas", async () => {
+    await als(DISPO);
+    await senden([{ id: "p3-reprise", an: "ma:MA-777", typ: "schicht_problem", prioritaet: "wichtig", titel: "Reprise" }]);
+    await db.exec(`update public.notifications set push_beansprucht_bis = null, push_versuche = 1,
+      push_naechster_versuch = now() - interval '1 minute' where quelle_id = 'p3-reprise'`);
+    await db.exec("update public.notifications set gelesen_am = now() where quelle_id = 'p3-reprise'");
+    expect(await genommen()).not.toContain("p3-reprise");
+  });
+});
