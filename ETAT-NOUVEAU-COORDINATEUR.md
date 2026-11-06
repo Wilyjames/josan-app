@@ -81,3 +81,30 @@ Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qu
 - Mesures prod (lecture seule) : M5 parité kv/tables 0 écart sur 6 domaines ; D2 527/527, 0 écart, kv_spiegel.dokumente=an ; abonnés push : dispo 2/14, ma 5/81, invite du 03.11 ≈ sans effet.
 - Relecture hygiène base lancée : session_016ocQJZhKZ9zhhPmE2ELhWT → coord/preuves-hygiene.
 - Prochain n° de migration libre : 20261106150600.
+
+## Veille 06.11 18:45Z
+- Prod/www/staging : index-CQvIsAM2.js (0da52d588), inchangé.
+- Verdicts depuis 18:28Z :
+  - ACCEPTÉS : anrufen T3 935734250 ; mae T8 1b37d2c48 ; hygiène 5b3d92f69 (Majeur 150320 taille à corriger avant pose) ; portee-troncature a4f8dd779.
+  - REJETÉS : dispoteam final cf745b585 (MJ-A nom brut push, MJ-B broadcast canal privé) ; k3/mineurs 98b4c7048 (B-1 s3-kette, M-1) ; H2-bis T7 4aeeb0f2c (MA-1 chunk hors ligne, MA-2 conflit OfflineLeiste) ; lenteur d27525c96 (M-1, corrigé depuis).
+- Train 22 = 0da52d588 + glocke 935734250 (140200 avant) + fn-datencenter e40076eb6 + rouges 974376f61 + fin-telefon aab9a5d7f + wiedervorlage-geteilt ed751c4b7 (150000 avant). K3 prépare k3/deploy-t22, et je pose et déploie.
+- Migration 140300 réservée à anrufen (glocke deux masques), à poser juste après 120500, dans la même session, au train droits-fuites.
+- Relectures en vol :
+  - droits-fuites T3 + kit + 140300 (016ocQJYLUebx8BsuPDvKh4f) ;
+  - R8 (016ocQJZQkA7831GPFTce4ZP) ;
+  - okt R6 T4 (016ocQJapM1BQB8QL2KQccHT) ;
+  - lenteur T2 jusqu'à ce033e354 (016ocQJbdhZshvNt4tD5Soz8) ;
+  - rappels P3/P4 (016ocQJanZ6XFGghqFNB6gjB) ;
+  - kit hygiène (016ocQJZhKZ9zhhPmE2ELhWT).
+- Mesures prod (lecture seule) :
+  - R8 : 16 comptes test actifs, --erwartet=14 ;
+  - ist-maid : 106/106 sûres ;
+  - state:msgs 483 Ko, 229 doublons (67 Ko) ;
+  - 3 déclencheurs eventlog de niveau instruction ;
+  - 474 avis sur 1347 vont à des comptes test.
+- Décisions :
+  - jetons App.jsx 490/2050 (okt), 4434 (K3), 13 lignes d'import (lenteur) ;
+  - 150400 OHNE_ENV c15-e16 ;
+  - 5a lenteur avec state:msgs_archiv ; A-a retiré à hygiène ; 5b et A-b reportés.
+- RÈGLE : après chaque create_session, envoyer un send_message « démarre maintenant ».
+- Prochain numéro de migration libre : 20261106150600.
