@@ -33,7 +33,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const W = resolve(fileURLToPath(import.meta.url), "../../../../..");
 const H = pathToFileURL(join(W, "src/__tests__/lauf4/_harmonie.js")).href;
-const { avantApres, el, pile, BREITEN } = await import(H);
+const { avantApres, el, pile, BREITEN, fondDepuisMesure, verdictDuGroupe } = await import(H);
 
 const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const ANCRE = arg("--ancre");
@@ -79,15 +79,25 @@ for (const g of cibles) {
   // Le thème où le défaut a été mesuré : juger le sombre en clair ne dit rien.
   const themes = (g.themes && g.themes.length ? g.themes : ["dark", "light"]).map((t) => (t === "dark" ? "dunkel" : "hell"));
   const parTheme = [];
+  // 06.11.2026 — UN CONTRASTE SE JUGE AU RAPPORT, PAS À LA PALETTE. Le fond
+  // est déduit de MA mesure du J0 (couleur + rapport de l'exemple) ; il n'est
+  // jugé au rapport que là où la feuille d'avant rend la couleur mesurée. Un
+  // groupe mesuré dans LES DEUX thèmes n'a qu'un exemple, dont le thème n'est
+  // pas écrit : lui prêter un fond serait inventer — il garde l'ancienne règle.
+  const d = g.detail_exemple || {};
+  const unSeulTheme = themes.length === 1;
   for (const thema of themes) {
     try {
-      const lignes = await avantApres({ pile: pile(thema, ...els), props: [PROP], ctx: { thema, breite: (g.largeurs && g.largeurs[0]) || 1366 }, ref: ANCRE });
+      const fond = PROP === "color" && unSeulTheme ? fondDepuisMesure({ couleur: d.couleur, ratio: d.ratio ?? g.ratio_pire, fond: d.fond, thema }) : null;
+      const kontrast = fond ? { fond, seuil: Number(d.seuil) || 4.5, couleurMesuree: d.couleur || null } : null;
+      const lignes = await avantApres({ pile: pile(thema, ...els), props: [PROP], ctx: { thema, breite: (g.largeurs && g.largeurs[0]) || 1366 }, ref: ANCRE, kontrast });
       const l = lignes[0];
       parTheme.push({
         thema,
         avant: l.vorher.wert, avant_par: l.vorher.durch,
         apres: l.nachher.wert, apres_par: l.nachher.durch,
         change: l.geaendert, recouvrement: l.recouvrung,
+        kontrast: l.kontrast || null,
       });
     } catch (e) {
       parTheme.push({ thema, erreur: String(e.message).slice(0, 120) });
@@ -98,13 +108,11 @@ for (const g of cibles) {
   // depuis mon chemin DOM ne matche aucune règle : la propriété est héritée, ou
   // mon chemin est trop court. Le compter « toujours présent » renverrait du
   // faux travail à l'écrivain. Cela se dit NON_JUGEABLE.
+  // La règle du verdict vit dans l'instrument (`verdictDuGroupe`) pour être
+  // éprouvée par un banc : NON_JUGEABLE, RECOUVERT, puis le RAPPORT pour les
+  // thèmes où le contraste est jugeable, la valeur bougée pour les autres.
   const lisibles = parTheme.filter((x) => !x.erreur);
-  const avecValeur = lisibles.filter((x) => x.avant != null || x.apres != null);
-  const verdict = !lisibles.length ? "NON_JUGEABLE"
-    : !avecValeur.length ? "NON_JUGEABLE"
-    : avecValeur.some((x) => x.recouvrement) ? "RECOUVERT"
-    : avecValeur.some((x) => x.change) ? "CORRIGE"
-    : "TOUJOURS_PRESENT";
+  const verdict = verdictDuGroupe(parTheme);
   const ligne = {
     lot: "M3-JUGE", ancre: ANCRE, prop: PROP,
     sel: g.sel, chemin: g.chemin, art: g.art,
@@ -119,7 +127,7 @@ for (const g of cibles) {
   };
   sortie.push(ligne);
   const marque = { CORRIGE: "✔", RECOUVERT: "~", TOUJOURS_PRESENT: "✗", NON_JUGEABLE: "?" }[verdict];
-  console.log(`  ${marque} ${verdict.padEnd(16)} ${(g.sel || "?").padEnd(26)} J0 ratio ${String(g.ratio_mesure_au_J0 ?? g.ratio_pire ?? "-").padEnd(5)} ${lisibles.map((x) => `${x.thema}: ${x.avant} → ${x.apres}`).join(" · ").slice(0, 90)}`);
+  console.log(`  ${marque} ${verdict.padEnd(16)} ${(g.sel || "?").padEnd(26)} J0 ratio ${String(g.ratio_mesure_au_J0 ?? g.ratio_pire ?? "-").padEnd(5)} ${lisibles.map((x) => `${x.thema}: ${x.avant} → ${x.apres}${x.kontrast && x.kontrast.reproduit ? ` (${x.kontrast.vorher}→${x.kontrast.nachher}:1)` : ""}`).join(" · ").slice(0, 110)}`);
 }
 
 const compte = {};

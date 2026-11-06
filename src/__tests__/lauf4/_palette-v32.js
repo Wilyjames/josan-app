@@ -24,7 +24,16 @@ export function nachPalette(wert) {
   return wert.replace(/#[0-9A-Fa-f]{6}\b/g, (h) => PALETTE_V32[h.toUpperCase()] || h);
 }
 
-/** Vrai si a (d'avant) et b (d'après) sont la même couleur une fois la palette validée appliquée. */
+/** Vrai si a (d'avant) et b (d'après) sont la même couleur une fois la palette validée appliquée.
+ *
+ *  06.11.2026 — SYMÉTRIQUE. La palette n'était portée que du côté d'avant :
+ *  une valeur INCHANGÉE écrite dans l'ancienne palette (« #0C1826 » des deux
+ *  côtés) devenait « #1B2537 » contre « #0C1826 », donc « changée » — un faux
+ *  CORRIGE pour toute règle restée immobile qui garde une ancienne couleur
+ *  (#B0893C, #1A2738… vivent encore dans la feuille). Les deux côtés sont donc
+ *  portés dans la palette avant d'être comparés. Aucune sœur validée n'est
+ *  elle-même une couleur d'avant, donc porter une valeur déjà neuve la laisse
+ *  telle quelle. */
 export function gleichNachPalette(a, b) {
-  return String(nachPalette(a)).toUpperCase() === String(b).toUpperCase();
+  return String(nachPalette(a)).toUpperCase() === String(nachPalette(b)).toUpperCase();
 }
