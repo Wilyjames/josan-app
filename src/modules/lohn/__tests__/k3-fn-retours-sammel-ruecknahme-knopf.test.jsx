@@ -75,6 +75,7 @@ describe("② l'interrupteur `lohn:sammelruecknahme` (défaut éteint)", () => {
     const p = knopfVon(baum());
     expect(p["data-anker"]).toBe("lohn.sammelruecknahme");
     expect(p.children.join("")).toContain("(2)");
+    expect(baum()).not.toBeNull();   // il PEINT : interrupteur allumé + des Freigaben
   });
 });
 
