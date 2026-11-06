@@ -1,6 +1,8 @@
 // SONDE contre-relecture T4 (jetable). DONNÉES INVENTÉES.
 import { it } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { basisAufbauen, als, DF_ALLE } from "./_basis.js";
 const R = {}; let db; const q = async (t, p) => (await db.query(t, p)).rows;
 it("t4", async () => {
@@ -41,6 +43,6 @@ it("t4", async () => {
   R.garde_sans = await g();
   await db.exec(def.replace("case when r.typ_frei then r.typ_name else 'Ein Nachweis' end", "r.typ_name").replace("'Ein Nachweis läuft in '", "r.typ_name || ' läuft in '"));
   R.garde_repere_garde_texte_revenu = await g();
-  fs.writeFileSync("/tmp/claude-0/-home-user-josan-app/7ae269cc-4a2e-5125-bc8f-d93c363a2989/scratchpad/t5/t5-" + (process.env.TAG||"x") + "" + (process.env.DF_ROT === "1" ? "-rot" : "") + ".json", JSON.stringify(R, null, 1));
+  fs.writeFileSync(path.join(process.env.RV_OUT || os.tmpdir(), "t5-" + (process.env.TAG||"x")) + (process.env.DF_ROT === "1" ? "-rot" : "") + ".json", JSON.stringify(R, null, 1));
   await db.close();
 }, 1800000);
