@@ -5,7 +5,10 @@
 //  qu'un banc exige « 0 réponse >= 400 » sur un geste réel.
 //  Usage : vi.mock("@supabase/supabase-js", async () => (await import("./_pglite-rest.js")).supabaseModul());
 // ============================================================
-export const G = { db: null, sub: null, protokoll: [] };
+export const G = { db: null, sub: null, protokoll: [], authHoerer: [],
+  /** H2-ter (06.11.2026) : connecter un compte AUSSI pour l'app — `sub` (la base) et la session annoncée comme
+   *  Supabase le fait (SIGNED_IN), pour que `kontoId()` le connaisse. Additif : sans appel, rien ne change. */
+  anmelden(id) { G.sub = id; for (const cb of G.authHoerer) cb("SIGNED_IN", id ? { user: { id } } : null); } };
 // ------------------------------------------------------------
 //  PostgREST, ce que supabase.js et les repositories en demandent, joué en SQL
 // ------------------------------------------------------------
@@ -104,7 +107,7 @@ export const supabaseModul = () => ({
     rpc: (n, a) => rpc(n, a),
     storage: { from: () => ({ upload: async () => ({ error: null }), download: async () => ({ data: null, error: null }) }) },
     auth: {
-      onAuthStateChange: (cb) => { setTimeout(() => cb("INITIAL_SESSION", G.sub ? { user: { id: G.sub } } : null), 0); return { data: { subscription: { unsubscribe() {} } } }; },
+      onAuthStateChange: (cb) => { G.authHoerer.push(cb); setTimeout(() => cb("INITIAL_SESSION", G.sub ? { user: { id: G.sub } } : null), 0); return { data: { subscription: { unsubscribe() {} } } }; },
       getSession: async () => ({ data: { session: G.sub ? { user: { id: G.sub } } : null } }),
       getUser: async () => ({ data: { user: G.sub ? { id: G.sub } : null } }),
       refreshSession: async () => ({ data: { session: null }, error: null }),

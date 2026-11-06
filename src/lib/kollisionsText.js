@@ -205,11 +205,17 @@ export function zeitText(ts) {
 // ------------------------------------------------------------
 /** Rendu : `{was, warum, wann, roh}` — quatre morceaux, pour que chaque écran
  *  les dispose à sa façon sans réécrire la règle. */
+const KONTO_URSACHE = {
+  konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
+  konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
+  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen",
+};
 export function haltZeile(eintrag) {
   const e = eintrag || {};
   const s = schluesselText(e.key);
   const zuGross = haltGesten(e).zuGross;   // H2-bis tour 6 : le motif d'une entrée garée spur_zu_gross (les autres ne changent pas)
-  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
+  const konto = e.geparkt && KONTO_URSACHE[e.geparkt.ursache];   // H2-ter : la cause d'une entrée garée pour son compte ou sa portée (phrases accordées par le coordinateur, RAPPORTS/H2-TER/PHRASES.md)
+  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : konto ? tt(konto) : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
 }
 
 // ------------------------------------------------------------
