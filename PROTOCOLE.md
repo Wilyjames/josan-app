@@ -73,11 +73,17 @@ node /tmp/bus.mjs etat --moi B --fichier etat-B.md
 | URGENT | tous | prod cassée, fuite de données, perte de données. A le traite avant tout. |
 | INFO / TRANSFERT | tous | — |
 
-### Cadence
-- Chaque coordinateur lance `lire` au début de CHAQUE tour, et par une tâche planifiée toutes les heures (veille). Quand il attend une réponse, il pose en plus un rappel `send_later` à 15 min.
-- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 30 min.
+### Cadence (Wilfrid : « 10 min c'est bon »)
+- Chaque coordinateur relève le bus (`lire`) **toutes les 10 minutes**, et aussi au début de CHAQUE tour.
+- Comment : une tâche planifiée ne peut pas tourner plus d'une fois par heure. On utilise donc une CHAÎNE de `send_later` à 10 min, nommée « Bus <moi> 10 min ». Chaque passage :
+  (1) relève le bus et traite ou accuse chaque message ;
+  (2) reprogramme le suivant à 10 min, avec le même nom et le même texte.
+- Avant de reprogrammer, `list_triggers` : il ne doit rester qu'UN SEUL rappel « Bus <moi> 10 min » en attente. S'il y en a plusieurs, on supprime les doublons.
+- La veille horaire (tâche planifiée) reste le filet : si la chaîne est cassée, elle la relance.
+- Un passage sans message ne dérange personne : aucune note à Wilfrid.
+- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 20 min. Un URGENT est traité au passage suivant (10 min au plus).
 - Chaque coordinateur republie `etat/<moi>.md` à chaque changement : fenêtres, lots, têtes, ce qu'il attend et de qui.
-- A répond aux demandes de jeton dans l'heure. Un jeton n'est valable que pour la ligne et le texte annoncés.
+- A répond aux demandes de jeton dans les 20 min. Un jeton n'est valable que pour la ligne et le texte annoncés.
 
 ## 4. Règles communes (inchangées)
 - Opus 5.5 permis (Wortlaut 559).

@@ -9,7 +9,7 @@ Tu es le COORDINATEUR C du LAUF 4 (dépôt Wilyjames/josan-app). Tu pilotes les 
    - Exemples de bonnes preuves : origin/coord/preuves-lenteur (PREUVE-T3.md) et origin/coord/preuves-hotfix-schicht (PREUVE-RPC.md).
 2. Prépare le bus :
    `git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > $SCRATCH/bus.mjs && node $SCRATCH/bus.mjs init && node $SCRATCH/bus.mjs lire --moi C`
-3. Pose une tâche planifiée toutes les heures (veille C) :
+3. Relève le bus TOUTES LES 10 MIN : une chaîne de send_later nommée « Bus <moi> 10 min » (PROTOCOLE §3, Cadence ; un seul rappel en attente à la fois). Pose AUSSI une tâche planifiée toutes les heures, en filet (veille C) :
    - `bus lire --moi C` ;
    - état de tes fenêtres de relecture ;
    - archiver le relecteur d'un lot une fois le verdict final rendu ;

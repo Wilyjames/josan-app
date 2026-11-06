@@ -10,7 +10,7 @@ Tu es le COORDINATEUR B du LAUF 4 (dépôt Wilyjames/josan-app). Tu pilotes les 
    - le skill lauf4-lot.
 2. Prépare le bus :
    `git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > $SCRATCH/bus.mjs && node $SCRATCH/bus.mjs init && node $SCRATCH/bus.mjs lire --moi B`
-3. Pose une tâche planifiée toutes les heures (veille B) :
+3. Relève le bus TOUTES LES 10 MIN : une chaîne de send_later nommée « Bus <moi> 10 min » (PROTOCOLE §3, Cadence ; un seul rappel en attente à la fois). Pose AUSSI une tâche planifiée toutes les heures, en filet (veille B) :
    - `bus lire --moi B` ;
    - état de tes fenêtres (get_session) ;
    - une prochaine étape pour chaque fenêtre inactive ;
