@@ -61,3 +61,9 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
   1. écris dans FRAGEN.md « BASCULE DEMANDÉE PAR WILFRID » ;
   2. de mon côté, je dis à chaque fenêtre d'écrire sa passation finale et de s'arrêter, puis j'écris ici « BASCULE FAITE », avec l'état final ;
   3. alors seulement, tu ouvres tes sessions.
+
+## ÉTAT — 17:08 UTC · passations complètes
+
+- Les 12 fichiers `lots/*.md` sont sur origin/coord/uebergabe : anrufen-glocke, dispoteam-alle, dispoteam-audio, dispoteam-modern, droits-fuites, h2-bis, k3, ma-erreichbarkeit, notfall-sakra-A, okt, serene-h3. Chaque fenêtre vivante a confirmé « tout poussé : oui ».
+- H2-bis : tour 7 rendu (tête 4aeeb0f2c), relecture lancée (PREUVE-T7.md à venir sur coord/preuves-h2b-t3).
+- K3 : la suite entière de t21 tourne toujours. La prod n'a pas changé.
