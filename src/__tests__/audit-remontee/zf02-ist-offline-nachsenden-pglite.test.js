@@ -1,4 +1,10 @@
 // Repris de C.aud-zeit (coord/audit-zeiterfassung 0cb38f22f, bancs/zf02-ist-offline-nachsenden.test.js) par B.r1, 06.11.2026.
+// DÉCISION B.r1 (06.11.2026, base prod train 23 dcccbfb32) : le défaut ZF-02 (« rejeu 42501 → Papierkorb sans
+// fusion ») n'existe plus sur cette base. Le rejeu tombe sur une COLLISION de version, et H2 (train 23) GARE
+// la clé positionnelle state:ist pour une décision explicite (`geparkt.ursache = "positionell"`) : rien n'est
+// perdu, rien ne va à la corbeille, la case de l'autre homme survit. Fusionner AUTOMATIQUEMENT une clé
+// positionnelle est ce que H2 (et R6 : chaque enregistrement Ist est un atome) refusent à dessein — une
+// rangée réindexée entre la coupure et le rejeu se fondrait sur le mauvais homme. ① mesure donc cette doctrine.
 // AUDIT ZEITERFASSUNG · ZF-02 — la saisie Ist d'un MA HORS LIGNE, puis le rejeu.
 // Harnais : celui de r35 (PGlite + migrations + REST simulé). DONNÉES INVENTÉES.
 //  ① pendant la coupure, l'Einsatzleitung écrit la case d'un AUTRE homme :
@@ -94,9 +100,14 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
     await serverSetzen({});
     const { r, S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
     const wert = await serverWert();
-    expect(S2x.papierkorbListen()[KEY] || []).toEqual([]);   // prod : la saisie du MA part au Papierkorb, « keine Berechtigung »
+    expect(S2x.papierkorbListen()[KEY] || []).toEqual([]);   // avant le train 23 : la saisie du MA partait au Papierkorb, « keine Berechtigung »
     expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");
-    expect(wert[K_MA] && wert[K_MA].von).toBe("06:00");
+    // H2 : la saisie du MA n'est PAS perdue — elle attend en file, garée pour une décision explicite.
+    const file = S2x.ausstehendeSchreibungen().filter((x) => x.key === KEY);
+    expect(file).toHaveLength(1);
+    expect(file[0].geparkt && file[0].geparkt.ursache).toBe("positionell");
+    expect(file[0].wartetAufBestaetigung).toBe(true);
+    expect(wert[K_MA], "aucune fusion automatique d'une clé positionnelle").toBeUndefined();
   }, 180000);
 
   it("② une case geprüft pendant la coupure n'est pas écrasée par le rejeu du MA", async () => {
