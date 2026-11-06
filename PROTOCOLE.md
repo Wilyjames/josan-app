@@ -127,6 +127,7 @@ Wilfrid : « les fenêtres ne doivent écrire que quand c'est nécessaire… pas
 - **Relever n'est pas écrire :** seuls les coordinateurs relèvent, toutes les 8 minutes.
 
 ## 4. Règles communes (inchangées)
+- MODÈLE SELON LA TÂCHE (Wilfrid, 22:08Z) : Opus 5.5 pour un SQL de droits, la paie, les migrations, les trains et les arbitrages ; Sonnet 5.5 pour le code et les relectures courantes (UI, Dispo, notifications, CSS, bancs) ; Haiku 5.5 pour les tâches mécaniques (relevés, comptages, renumérotation, courrier). Le paramètre `model` se donne à create_session.
 - Opus 5.5 permis (Wortlaut 559).
 - Règle VITESSE (origin/coord/uebergabe:ETAT-NOUVEAU-COORDINATEUR.md).
 - Invariants App.jsx 22520 / roles.js 1901 / styles.js 21440.
