@@ -470,6 +470,8 @@ const _roh = {
       vorher: `${b.von}→${b.bis || "offen"}${b.bett ? " · " + b.bett : ""}`,
       nachher: `${nb.von}→${nb.bis || "offen"}${nb.bett ? " · " + nb.bett : ""}`,
       details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null } });
+    // AUDIT-KOSTEN K10 — l'homme ne lisait que les ANCIENNES dates : sa cloche (même id) les remplace.
+    if (nb.maId && (nb.von !== b.von || (nb.bis || "") !== (b.bis || ""))) await meldeBelegungMa(u, nb, "Unterkunft geändert");
     // 04.09.2026, décision C1 : déplacer un séjour (dates OU lit) peut créer
     // le même chevauchement que la saisie initiale. Même avertissement, même
     // absence de refus — sinon le contrôle ne tiendrait que sur `belegen` et
@@ -535,6 +537,7 @@ const _roh = {
     // compte (leur cloche sonne, par la même fabrique que `belegen`).
     const wegBelegungen = [];
     const neuOhneKonto = [];
+    const mitKonto = []; // AUDIT-KOSTEN K10b : l'homme AVEC compte déplacé ne recevait aucune cloche
     const neu = alt.map((u) => {
       let belegungen = u.belegungen || [];
       // dans les AUTRES maisons : la journée s'en va — période d'un jour
@@ -563,9 +566,11 @@ const _roh = {
             // ============================================================
             if (b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
+            if (b.maId) mitKonto.push({ u, b: { ...b, von: morgen.toISOString().slice(0, 10) }, titel: "Unterkunft geändert" }); // K10b
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }
           aktionen.push({ aktion: "umgezogen", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}`, nachher: `${b.von}→${tagVorher(datum)}` });
+          if (b.maId) mitKonto.push({ u, b: { ...b, bis: tagVorher(datum) }, titel: "Unterkunft geändert" }); // K10b
           return [{ ...b, bis: tagVorher(datum) }];
         });
       }
@@ -574,13 +579,14 @@ const _roh = {
         const nb = { id: rid(), maId, name: name || "", von: datum, bis: datum };
         belegungen = [...belegungen, nb];
         aktionen.push({ aktion: "tag_gesetzt", haus: u.name });
-        if (!maId) neuOhneKonto.push({ u, b: nb });
+        if (!maId) neuOhneKonto.push({ u, b: nb }); else mitKonto.push({ u, b: nb, titel: "Unterkunft zugewiesen" }); // K10b
       }
       return belegungen === u.belegungen ? u : { ...u, belegungen };
     });
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: neu });
     await zieheBelegungOhneKontoZurueck(wegBelegungen);
     for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);
+    for (const { u, b, titel } of mitKonto) await meldeBelegungMa(u, b, titel);
     await logEreignis({ domaene: "unterkunft",
       aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt", akteur,
       ref: unterkunftId, details: { wer: name || maId, datum, schritte: aktionen } });
@@ -937,6 +943,11 @@ async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[unterkunft] notification", e); }
+}
+/** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
+async function meldeBelegungMa(u, b, titel) {
+  await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
+    titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${b.von} → ${b.bis || "offen"}.`, ziel: { view: "unterkunft" } });
 }
 
 /** ============================================================
