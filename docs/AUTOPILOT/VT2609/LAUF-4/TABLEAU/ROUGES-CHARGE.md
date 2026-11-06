@@ -37,4 +37,6 @@ Aucune borne n'a bougé : ni ratio, ni testTimeout, ni délai de banc.
   est la suite entière à 0 rouge.
 
 ## État
-- (ligne mise à jour à chaque push, plus bas)
+- 06.11 ~19:50 · RENDU 5a031a2c5 (patch-id b79b1de69). Bancs du lot 3 fichiers / 17 tests EXIT=0 (sans dist/ au départ),
+  mutants 6/6 morts, ESLint=0, liens=0, refus=0, build=0. flex-zeilen.sweep EXIT=1 (TeamleiterBereich:438/440) :
+  hors périmètre, corrigé par K3 974376f61, déjà dans a1f95e4a4 (train 22). Suite entière : au train (RÈGLE VITESSE).
