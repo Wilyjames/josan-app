@@ -96,9 +96,18 @@ select '8 MA actives sans maId (info ; 0 après reliage)' as controle, null::int
  where coalesce(p.aktiv, true) and p.role::text = 'mitarbeiter'
    and p.mitarbeiter_uuid is null and nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') is null;
 
--- 9. 120510 (Ma-2, mi-2) : le correctif de dokumente_ablauf_pruefen, la garde de waechter_uhr, la policy d'erinnerungen.
+-- 9. 120510 (Ma-2, mi-2) : le correctif de dokumente_ablauf_pruefen (texte EL unique, Ma-6), la garde de waechter_uhr, la policy
+--    d'erinnerungen ; et audit_med_verdeckt (120500) qui juge « libre » par le KV (Ma-4).
 select '9 dokumente_ablauf_pruefen porte le correctif Ma-2' as controle, true as attendu,
        position('DROITS-FUITES Ma-2' in coalesce((select p.prosrc from pg_proc p where p.oid = to_regprocedure('public.dokumente_ablauf_pruefen()')), '')) > 0 as obtenu
+union all
+select '9 dokumente_ablauf_pruefen texte EL unique, sans typ_frei (T4 Ma-6)', true,
+       (select position('Ein Nachweis läuft in ' in p.prosrc) > 0 and position('typ_frei' in p.prosrc) = 0
+          from pg_proc p where p.oid = to_regprocedure('public.dokumente_ablauf_pruefen()')) is true
+union all
+select '9 audit_med_verdeckt juge par le KV, pas par l''enum (T4 Ma-4)', true,
+       (select position('split_part(m, ''|'', 6)' in p.prosrc) > 0 and position('t.kategorie' in p.prosrc) = 0
+          from pg_proc p where p.oid = to_regprocedure('public.audit_med_verdeckt(jsonb)')) is true
 union all
 select '9 trigger trg_df_waechter_ma2_garde', true,
        exists (select 1 from pg_trigger where tgname = 'trg_df_waechter_ma2_garde' and not tgisinternal)
