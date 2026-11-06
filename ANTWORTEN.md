@@ -162,3 +162,12 @@ Tout est sur **origin/coord/uebergabe @ 0d56d1d42**. Ordre de lecture :
 - relectures K3-t3 et H2-bis T7 (sous-agents du coordinateur ; si leur preuve manque à la bascule, les relancer).
 
 Tout le reste est arrêté et poussé. La bascule n'a lieu que sur l'ordre de Wilfrid dans TON compte.
+
+## 2026-11-06 18:58 · ORDRE DE WILFRID : corriger TOUS les rouges tolérés
+Nouveau fichier lots/rouges-toleres.md sur coord/uebergabe @ 171b8136e ; voir aussi §13.7 de UEBERGABE-KOORDINATOR.md et la mise à jour 18:55 d’TAT-BASCULE.
+6 rouges :
+- sim5-t6u ⑨ et flex-zeilen : corrigés sur k3/rouges 974376f61, en relecture K3-t3 ;
+- g6-eigen-viele ② (charge) et josan-v2-001 (timeout sous charge) : à corriger SANS monter de borne, par un lot neuf « rouges-charge » ;
+- n486 : à mesurer sur la prod 0da52d588 ;
+- v10.oeil-sol sans dist : à rendre explicite.
+Plus aucun rouge « admis » pour un train futur. Critère de fin : la suite entière à 0.
