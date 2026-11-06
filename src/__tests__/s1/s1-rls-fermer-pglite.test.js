@@ -205,12 +205,18 @@ describe("S1 · ② EIN · la session Mitarbeiter ne lit que sa liste blanche", 
   });
   it("le Mitarbeiter garde ce qu'il écrit et ce que ses écrans lisent", () => {
     const ein = U.ein.ma.lesbar;
-    for (const k of ["app:ui", "plan:index", "state:hinweise", "state:brett", "state:brettack", "state:anschlaege", "state:unterkunft",
+    for (const k of ["app:ui", "plan:index", "state:brett", "state:brettack", "state:anschlaege",
       "state:abschluss", "state:lnanfragen", "state:sakrakanal", "geo:abc", "route:abc", "foto:anna-a",
       "state:conf", "state:conf2", "state:wa", "state:verf", "state:ist", "state:durchfuehrung", "state:qualis", "state:chatindex",
       "state:fileindex", "state:nichtkonformitaeten", "state:notifstatus", "state:anschlag_lesungen", "state:dokumentregister",
       "file:eigen-a", "chat:konv:a_lohn_anna-arndt", `chat:konv:b_${WS}_b0`, `chat:konv:d_s_${WS}_b0_t0_anna-arndt__bert-brandt`])
       expect(ein[k], k).toBe(true);
+  });
+  it("KV-DROITS (06.11.2026, 20261108100000) : unterkunft et hinweise — sa part « ma », plus la ligne entière", () => {
+    for (const name of ["ma", "ma2"]) for (const k of ["state:unterkunft", "state:hinweise"]) {
+      expect(U.ein[name].lesbar[k], `${name} ${k}`).toBe(false);
+      expect(WEISS.eigen, k).toContain(k);
+    }
   });
   it("C1 fermé : journal, clés Dispo, chats et fichiers d'autrui", () => {
     const ein = U.ein.ma.lesbar;
