@@ -1,5 +1,5 @@
 diff --git a/src/modules/bestaetigung/hooks.js b/src/modules/bestaetigung/hooks.js
-index 2117ff732..1818e410d 100644
+index 9eefa9e44..1b9319e2b 100644
 --- a/src/modules/bestaetigung/hooks.js
 +++ b/src/modules/bestaetigung/hooks.js
 @@ -16,7 +16,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
@@ -39,26 +39,30 @@ index 2117ff732..1818e410d 100644
        refresh();
      };
  
-@@ -111,21 +116,21 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
+@@ -111,21 +116,24 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
      const wocheBestaetigen = async () => {
        if (!name || !tag) return 0;
        // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
 -      // et l'acte n'en confirme aucune.
 -      const liste = wochenplanListe(week, name, statusMap, { ausser });
-+      // et l'acte n'en confirme aucune. M3 : `wer` (maId d'abord), une écriture par
-+      // nom de CELLULE ; 06.11 : après un update, SEULEMENT l'update.
++      // et l'acte n'en confirme aucune. `wer` (M3) : la session par maId, le nom en repli.
 +      const liste = wochenplanListe(week, wer, statusMap, { ausser });
        if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
 -      let auswirkungen = null;
        const n = await wochenplanBestaetigen({ liste,
 -        woche: async (faellige) => {
-+        woche: (faellige) => wocheNachZellenBestaetigen({ week, maId,
-           // 477 : l'identifiant effectif voyage, pour solder les cloches.
+-          // 477 : l'identifiant effectif voyage, pour solder les cloches.
 -          ({ auswirkungen } = await wocheBefehl({ week, name, faellige: faellige
 -            .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })) }));
 -        },
-+          eigene: faellige.map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })),
++        // M3 : une écriture par nom de CELLULE — chacune sous sa clé conf2.
++        woche: (faellige) => wocheNachZellenBestaetigen({ week, maId,
++          eigene: faellige
++            // 477 : l'identifiant effectif voyage, pour solder les cloches.
++            .map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })),
 +          beiProjektion: (gruen, zelle) => onLegacyRef.current && onLegacyRef.current(gruen, zelle) }),
++        // 06.11 (hotfix Schicht) : SEULEMENT l'update — chaque Schicht « geändert »
++        // encore répondable passe par la porte de la carte, sous le nom de SA cellule.
          einzeln: async (e) => {
 -          ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
 +          const { auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null });
@@ -71,7 +75,7 @@ index 2117ff732..1818e410d 100644
        refresh();
        return n;
      };
-@@ -137,24 +142,24 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
+@@ -137,24 +145,24 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
        statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
        farbeVonId: (id) => { const s = statusMap.get(id); return s ? farbeFuer(s.st) : null; },
        // §3.4 — ce qui est arrivé APRÈS « Ganze Woche bestätigen ».
@@ -83,12 +87,12 @@ index 2117ff732..1818e410d 100644
        // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
        // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
        // i18n, et la langue peut changer sans invalider ce useMemo.
--      faellige: name ? faelligOhne(faelligeVon(week, name, statusMap)) : [],
+-      faellige: name ? wochenplanListe(week, name, statusMap, { ausser }).faellige : [],   // hotfix 06.11 b) : le juge du clic
 -      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
 -      geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
 -      abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
 -      alleGruen: name ? legacyProjektion(week, name, statusMap) : false,
-+      faellige: name ? faelligOhne(faelligeVon(week, wer, statusMap)) : [],
++      faellige: name ? wochenplanListe(week, wer, statusMap, { ausser }).faellige : [],   // hotfix 06.11 b) : le juge du clic
 +      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, wer, statusMap) : [],
 +      geaenderte: name ? geaenderteVon(week, wer, statusMap) : [],
 +      abgelehnte: name ? abgelehnteVon(week, wer, statusMap) : [],
