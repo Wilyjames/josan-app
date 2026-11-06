@@ -157,7 +157,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  le style de la maison. Les trois libs sont pures ; le panneau n'écrit
 //  rien — ses deux gestes sortent et repassent par la porte de la saisie
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
-import AssistentPanel from "../modules/einsatzsteuerung/components/AssistentPanel.jsx";
+const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
 import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
@@ -200,7 +200,7 @@ import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js";   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
-import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
+const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
 //  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
 //
@@ -211,7 +211,7 @@ import DurchfuehrungBoard from "../modules/durchfuehrung/components/Durchfuehrun
 //  graphe — exactement ce que [[chargement-95-morceaux-eager]] a fait payer
 //  5 405 ko au démarrage. On l'importe donc par son chemin, comme le board.
 // ============================================================
-import Zeiterfassung from "../modules/zeitbefund/components/Zeiterfassung.jsx";
+const Zeiterfassung=faul(()=>import("../modules/zeitbefund/components/Zeiterfassung.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 import MaSearch from "../components/MaSearch.jsx";
 // 30.09.2026 · D5 (clause 219, section 5, écran 16) — l'accueil du jour du
 // Mitarbeiter. L'écran ne calcule rien : `lib/sakra-mappe.js` lui remet une
@@ -222,7 +222,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx"; import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx"; import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
+import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
 import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -249,7 +249,7 @@ import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, 
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
-import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
+const DossierSchirm=faul(()=>import("../modules/smart/components/DossierSchirm.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
@@ -291,7 +291,7 @@ import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, se
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
-import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js"; import EinsatzbereichFeld from "../modules/lohn/components/EinsatzbereichFeld.jsx"; import BueroPersonal from "../modules/lohn/components/BueroPersonal.jsx";   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
+import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js"; import EinsatzbereichFeld from "../modules/lohn/components/EinsatzbereichFeld.jsx"; const BueroPersonal=faul(()=>import("../modules/lohn/components/BueroPersonal.jsx"));   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
 // 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
 // (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
 // propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
@@ -364,7 +364,7 @@ import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
 // reste pas sur le Kasten comme un objet que personne n'a rempli.
 import { nachweisLeer, materialAusPlan } from "../lib/nachweis.js";
-import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorschau.jsx";
+const ImportVorschau=faul(()=>import("../modules/einsatzsteuerung/components/ImportVorschau.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
 // se lirait ici comme une fonction de ce fichier.
@@ -435,7 +435,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { pultAntwortZiel, pultAntwortSenden, pultFadenInhaber } from "../modules/chat/pultAntwort.js";
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
-import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -516,19 +516,19 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
 import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
   faelleRepository, FAELLE_QK } from "../modules/einsatzsteuerung/repository.js";
-import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
-import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
+const SaatPanel=faul(()=>import("../modules/einsatzsteuerung/components/SaatPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+const GeoLauf=faul(()=>import("../modules/einsatzsteuerung/components/GeoLauf.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 08.10.2026 · Wortlaut 474 : au telephone en portrait, la grille d abord, les panneaux
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
 import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
-import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
+const AdressenErfassen=faul(()=>import("../modules/einsatzsteuerung/components/AdressenErfassen.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; import VertragsWochenstunden from "../modules/lohn/components/VertragsWochenstunden.jsx"; import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; const VertragsWochenstunden=faul(()=>import("../modules/lohn/components/VertragsWochenstunden.jsx")); import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
 import { KATEGORIE_LOHNART, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../module
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
-import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
+import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
