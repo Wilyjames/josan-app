@@ -1,0 +1,22 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index cb5e6dcca..6ceb7340b 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -13,7 +13,8 @@ import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuer
+ import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
+ import React from "react";
+ import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
+-import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
++import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
++const ALTE_ZEILE=`import { lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";`;void ALTE_ZEILE;
+ // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
+ // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
+ // fonctions nommees, et chacune est mesuree par un banc sans React.
+@@ -3980,6 +3981,7 @@ function WarteschlangeFuss({onHome,toast}){
+   </>);
+ }
+ 
++const lokalesMenue=()=>null,lokalesMenueSchreiben=(m)=>{void m;};
+ function Dispo(props){
+   // 13.09.2026 — `setUiWieImHaus` ARRIVAIT dans les props (il est dans `shared`)
+   // mais n'était pas ouvert ici : l'option « Wie im Haus » du sélecteur de police

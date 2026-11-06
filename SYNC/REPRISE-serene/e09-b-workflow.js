@@ -37,19 +37,18 @@ const CONTEXTE = `LE CONTEXTE.
   - src/__tests__/perf-0511/diagnose-register-projektion.test.jsx (② de la projection, commit 49cd96fea) ;
   - src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx (ce que l'app lit des deux registres survit à la projection, commit 8026b4780).
   Ces bancs ont été écrits pour ne laisser AUCUNE lecture d'une clé retirée passer : listes blanches, homonymes déclarés avec leur niveau, mentions (ERWAEHNUNG) épinglées avec leur raison, et un bloc « Non couvert, à dessein » avec un it.skip « connu-limité ».
-- Le coordinateur a mis la suite e09a1ad6e + 8026b4780 + 49cd96fea dans B, son train local t19 @ 58a20d623 (non poussé), en cherry-pick -x. Sur B, le banc des lecteurs ROUGIT, et il reste rouge rejoué seul (2 essais) :
+- Le coordinateur a mis la suite e09a1ad6e + 8026b4780 + 49cd96fea dans B, son train t19, en cherry-pick -x : c'est ${ESSAI} (58a20d623), poussé sur coord/train21-wip. Cette branche est au coordinateur : tu n'y pousses rien. Sur B, le banc des lecteurs ROUGIT, et il reste rouge rejoué seul (2 essais) :
   1) :1907 r.verboten = ["GateSweepTafel.jsx#Sec : {n} ⟸ Sec({ n, t, sub, children, kopf, anker }) (retirée : gate:tore.[].kontrollen.*.banc, gate:tore.[].kontrollen.*.ecran, abd:zeilen.[].banc, abd:zeilen.[].ecran, abd:zeilen.[].folgen.*.banc, abd:zeilen.[].folgen.*.ecran)"] ;
   2) :2036 ERWAEHNUNG a une mention de plus : "GateSweepTafel.jsx#Sec : undefined ⟶ (LogicalExpression) anker || undefined".
-- La reconstitution de B : ${ESSAI} = 4bc7f3320 (audit/train21) + les fusions de coord/h3 (5dca52c31), coord/r355 (a9320827b), coord/juge-harmonie (e7cd1af39) et claude/epic-hamilton-bfiuy1 (3c3577d6a), puis la suite e09. Ce sont des objets seulement, sans aucune ref.
-  - Les fusions de src sont propres ; seules les tables LAUF-4 de docs/ sont en conflit, et le worktree clairsemé ne les prend pas.
-  - Les MÊMES deux échecs (:1907:166 et :2036:8) y sont reproduits : journal ${S}/e09/b/lecteurs-B.log.
+- B = 4bc7f3320 (audit/train21) + les fusions de coord/h3 (5dca52c31), coord/r355 (a9320827b), coord/juge-harmonie (e7cd1af39) et claude/epic-hamilton-bfiuy1 (3c3577d6a), puis la suite e09.
+  - Une reconstitution de B, 4447d2665 (objets seulement), a reproduit les MÊMES deux échecs (:1907:166 et :2036:8) : journal ${S}/e09/b/lecteurs-B.log. Elle ne diffère de ${ESSAI} que par 13 tables de docs/, et src est identique. Tu travailles sur ${ESSAI} lui-même.
 - La cause probable : 3c3577d6a (lot gate-sweep) donne à Sec, dans src/modules/diagnose/components/GateSweepTafel.jsx, un paramètre anker, rendu en \`data-anker={anker || undefined}\`. Il l'appelle \`<Sec anker="gate-sweep" n="🚪" …>\`. Avant, on avait \`function Sec({ n, t, sub, children, kopf })\`.
 - Le coordinateur demande : « corrige le banc ou le lecteur pour B, sans affaiblir la règle (HOMONYME avec son niveau, épingle ERWAEHNUNG avec sa raison). Livre un patch à appliquer sur 58a20d623. »`
 
 const FIX = {
   type: 'object',
   properties: {
-    hash: { type: 'string', description: 'commit complet sur ' + 'la reconstitution de B, ou vide' },
+    hash: { type: 'string', description: 'commit complet au-dessus de B (58a20d623), ou vide' },
     tree: { type: 'string' },
     patch: { type: 'string', description: 'chemin du patch, sha256, et le contrôle git am (même arbre)' },
     cause: { type: 'string', description: 'pourquoi chacun des deux rouges, preuve exécutée à l\'appui (fichier:ligne du banc et de l\'app)' },

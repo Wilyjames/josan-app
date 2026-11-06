@@ -1,9 +1,41 @@
 # REPRISE — fenêtre serene-cray (K2) et les 3 autres fenêtres — 2026-11-06 06:40 Berlin (05:40 UTC)
 
-> **BANDEAU 07:00 Berlin** : serene tourne ENCORE. Wilfrid, à 06:55 : « continuer le travail, le übergabe vient plus tard ». Ce prompt servira à la passation, plus tard. L'état courant est en tête de SYNC/ETAT-serene-cray.md.
-> - e09 pour B est lancé chez serene, sur le vrai B 58a20d623 (coord/train21-wip).
-> - Le hotfix est à l'agent de FIN (passe des voisins), avant son commit.
-> - **Avant de lancer un script de SYNC/REPRISE-serene/** : la valeur '<modèle Opus 5>' y tient la place de l'identifiant du modèle, puisqu'aucun identifiant n'est écrit dans un fichier. Remplace-la par l'identifiant d'Opus 5 dans ta copie (scratchpad), jamais dans le dépôt.
+> **ARRÊT EXACT — 07:15 Berlin (06:15 UTC).** Wilfrid, vers 07:10 : « il reste 5 %, l'autre fenêtre doit continuer exactement où vous vous êtes arrêtés ». serene a arrêté ses trois workflows et leurs boucles de bancs, puis sauvé chaque worktree dans SYNC/REPRISE-serene/. Reprends EXACTEMENT ici, dans cet ordre (l'ordre du coordinateur de 06:47) :
+>
+> **1. HOTFIX (priorité 1).** L'agent de FIN s'est arrêté pendant la passe finale des voisins, avant son commit.
+> - Les sources : **hotfix-ca85-W.patch** (inchangé : 24 fichiers, sha256 e85813ddf7375ac0…). Appliqué sur ca85b48a4, il donne l'arbre 0bd9438cc.
+>   - Les tables LIENS-LAUF-4, LIENS-PLAN et drehbuch 27.11 n'y sont pas : la règle de 06:11 les exclut du commit.
+>   - INVARIANTEN-LAUF-4.json y est, avec sa seule retouche d'ancre (+3/−3 sur was, zeile, anker), vérifiée par l'agent.
+>   - À 05:16, l'agent a vu « une régression sur l'héritage ⑧ » de la chaîne, l'a examinée, puis a lancé la passe. Je n'ai pas lu sa conclusion : la chaîne jouée au commit doit le confirmer.
+> - La passe finale :
+>   - **hotfix-final3-liste.txt** : 352 bancs ;
+>   - **hotfix-final3-resume.txt** : 95 faits, une ligne par banc, « rc= t= fichier :: comptes » ;
+>   - **hotfix-bancs2.sh** : le lanceur.
+>   Les 10 rouges sont tous dans src/__tests__/vt-lns/, tous en ENOENT sur docs/AUTOPILOT/VT-LNS/DATENSATZ.json. Ce fichier manquait au worktree clairsemé : c'est un rouge d'environnement, à rejouer après `git sparse-checkout add docs/AUTOPILOT/VT-LNS`.
+> - REPRENDS ICI, dans l'ordre :
+>   1. Applique le patch sur ca85b48a4, dans un worktree clairsemé (src, scripts, public, docs/AUTOPILOT/VT2609/LAUF-4, docs/AUTOPILOT/VT-LNS).
+>   2. Joue les 257 bancs restants (la liste, moins ceux du résumé), puis les 10 de vt-lns. Compare chaque rouge à la base ca85b48a4.
+>   3. Puis les étapes 5 à 10 du §3b : le commit, les 2 relecteurs indépendants, l'abandon, les ports.
+> - La pose sur la PROD f8de52306 est vérifiée à blanc : git merge-tree ne donne aucun conflit, et les 24 fichiers sont disjoints des 24 que K3 a changés depuis ca85. Refais-la sur le commit, puis joue le banc du hotfix et ceux de la cascade sur f8de52306 + hotfix (ordre du coordinateur de 06:47).
+>
+> **2. e09 pour B.** Il s'est arrêté juste après son début, sans rien écrire. Relance **e09-b-workflow.js**, à jour : il part du vrai B, 58a20d623 (coord/train21-wip), avec les args `{ "scratch": <ton scratchpad>, "essai": "58a20d6235784bfc1485f9420275d67b99687574" }`.
+>
+> **3. d5#2.** garde:d5#2 s'est arrêté pendant ses campagnes, juste avant ses commits : commiter.sh est prêt depuis 06:48. La garde était corrigée ; la tâche en cours était « rejouer toutes les campagnes (a1af + ed97) et le tableau ».
+> - Ce qui est sauvé :
+>   - **d5-t2-notes.tgz** : le dossier garde-t2, avec banc-t2.test.js, banc-ed97.test.js, lancer-t2.sh, commiter.sh, msg-*.modele, les listes, les campagnes partielles camp-*.tsv et outils/ ;
+>   - **d5-t2-variantes-diffs.tgz** : les 60 variantes d'App, en diff contre leurs bases (a1af : sha256 36f54434…, ed97 : sha256 0c56fda5…) ;
+>   - **d5-t2-W-a1af85c58.patch** et **d5-t2-W97-ed9777fb2.patch** : l'état des deux worktrees.
+> - REPRENDS ICI, dans l'ordre :
+>   1. Recrée W (a1af85c58) et W97 (ed9777fb2), clairsemés, et applique leurs patches.
+>   2. Recrée garde-t1/var/app.jsx et garde-t1/var97/app.jsx : `git show <base>:src/legacy/App.jsx`, puis contrôle le sha256 (REF_SHA dans lancer-t2.sh).
+>   3. Reconstitue var/ et var97/ avec `patch`.
+>   4. Adapte les chemins absolus D et G1 en tête de lancer-t2.sh, puis lance-le.
+>   5. Lis le tableau, puis lance commiter.sh.
+>   6. Puis la relecture adverse du tour 2, avec le texte TRACE de d5-workflow.js.
+>
+> **4. Le recyclage de serene**, après ces livraisons.
+>
+> Avant de lancer un script de SYNC/REPRISE-serene/ : remplace '<modèle Opus 5>' par l'identifiant d'Opus 5, dans ta copie seulement.
 
 
 Écrit par serene-cray à la demande de Wilfrid : « tu n'as plus de Nutzung, un autre compte doit continuer là où tu t'es arrêté ; sauvegarde l'état des 3 autres fenêtres ».

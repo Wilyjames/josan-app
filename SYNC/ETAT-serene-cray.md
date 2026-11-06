@@ -1,7 +1,10 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 07:00 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 07:15 Berlin
+
+## ARRÊT 07:15 Berlin (06:15 UTC)
+Il reste 5 % de quota. serene a arrêté ses trois workflows (hotfix, e09, d5#2) et sauvé chaque worktree. **L'état exact et l'ordre de reprise sont en tête de SYNC/REPRISE-serene-cray.md.** Le bandeau de 07:00 ci-dessous reste juste, sauf ceci : plus rien ne tourne chez serene.
 
 ## BANDEAU 07:00 Berlin (06:00 UTC) — pour le NOUVEAU coordinateur
-- Le coordinateur s'est arrêté à 06:47 Berlin (quota épuisé). Wilfrid, à 06:55 : « continuer le travail, le übergabe vient plus tard ». **serene CONTINUE** et remet ce bandeau à jour à chaque étape. S'il a plus d'une heure, serene s'est arrêtée : reprendre avec SYNC/REPRISE-serene-cray.md.
+- Le coordinateur s'est arrêté à 06:47 Berlin (quota épuisé). Wilfrid, vers 06:50 : « continuer le travail, le übergabe vient plus tard ». **serene CONTINUE** et remet ce bandeau à jour à chaque étape. S'il a plus d'une heure, serene s'est arrêtée : reprendre avec SYNC/REPRISE-serene-cray.md.
 - PROD = STAGING = f8de52306 (refonte/k3-coque, deploy:beide de K3 à 05:30 UTC). Le défaut de la cascade y est toujours : le hotfix n'y est pas. Personne n'ouvre l'app.
 - L'ordre du coordinateur (06:47), et où j'en suis :
   1. **HOTFIX** (2 relecteurs), puis vérifier qu'il se pose sur f8de52306.
