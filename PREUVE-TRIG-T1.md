@@ -21,3 +21,12 @@ REMARQUES (non bloquantes) :
 
 Décision de relecteur : B.kvdroits n'a pas de branche poussée. Hypothèse prise : le balayage est remplacé par ma parité à 110 écritures forgées.
 Preuve : origin/coord/preuves-srv-declencheurs, PREUVE-TRIG-T1.md + sondes/ + logs/.
+
+## Ronde 2 · rejeu sur l'arbre FUSIONNÉ (demande de C)
+Arbre : coord/droits-fuites ce17d6730 + lot 2794d0737 (merge-tree propre). Par rapport à d181fd797, 2794d0737 ajoute seulement `import process from "node:process"` (M1) ; ESLint du dossier du lot : 0.
+- Bancs droits-fuites (11 fichiers) + PS-01, joués AVEC puis SANS la migration 20261107100000 sur le même arbre. SANS revient à droits-fuites seul.
+  - SANS : 36 rouges, 156 verts. AVEC : les MÊMES 36 rouges (diff vide), 164 verts (les 8 du banc du lot en plus).
+  - Aucun rouge propre à la fusion : le lot ne défait aucune garde de droits-fuites.
+- Les 36 rouges existent déjà sur droits-fuites seul : b2-verwaltung-medizin ×2, b3-tour3 ×13, b4-nach-t3 ×13 (cloches médicales) et PS-01 ×8.
+- Sur droits-fuites, PS-01 a aussi ses 2 témoins rouges. Ce n'est pas une fuite : l'UPDATE du MA touche 0 ligne (sonde : rows=0, la ligne lui est cachée), il n'y a donc pas d'exception à comparer. Le témoin du banc est à adapter côté audit-plan-schicht.
+Log : logs/fusion-droits-fuites-ce17d6730.txt.

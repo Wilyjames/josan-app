@@ -1,0 +1,43 @@
+sans lot : ⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+sans lot :  Test Files  4 failed | 8 passed (12)
+sans lot :       Tests  36 failed | 156 passed (192)
+avec lot : ⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+avec lot :  Test Files  4 failed | 9 passed (13)
+avec lot :       Tests  36 failed | 164 passed (200)
+--- rouges (identiques avec/sans) :
+src/__tests__/droits-fuites/b2-verwaltung-medizin-pglite.test.js > B2 tour 2 · ② ⑥a les cloches d'échéance d'une pièce médicale > ⑥a glocke_meldungen
+src/__tests__/droits-fuites/b2-verwaltung-medizin-pglite.test.js > B2 tour 2 · ② ⑥a les cloches d'échéance d'une pièce médicale > ⑥a la Verwaltung li
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > einsatzleiter : aucune cloche de la pièce m�
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > fahrgemeinschaft : aucune cloche de la pièce
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > fuhrpark : aucune cloche de la pièce médica
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > kraftstoff : aucune cloche de la pièce médi
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > lnb : aucune cloche de la pièce médicale de
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > lohn : aucune cloche de la pièce médicale d
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > ma : aucune cloche de la pièce médicale de 
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > material : aucune cloche de la pièce médica
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > projektmanager : aucune cloche de la pièce m
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > qm : aucune cloche de la pièce médicale de 
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > statistiker : aucune cloche de la pièce méd
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > teamleiter : aucune cloche de la pièce médi
+src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > unterkunft : aucune cloche de la pièce médi
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > einsatzleiter : jamais la cloche de la 
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > fahrgemeinschaft : jamais la cloche de 
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > fuhrpark : jamais la cloche de la pièc
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > kraftstoff : jamais la cloche de la pi�
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > lnb : jamais la cloche de la pièce mé
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > lohn : jamais la cloche de la pièce m�
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > ma : jamais la cloche de la pièce méd
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > material : jamais la cloche de la pièc
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > projektmanager : jamais la cloche de la
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > qm : jamais la cloche de la pièce méd
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > statistiker : jamais la cloche de la pi
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > teamleiter : jamais la cloche de la pi�
+src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > mi-1 · dokument_wiederhergestellt est une cloche d'une pièce > unterkunft : jamais la cloche de la pi�
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > témoin A : le MA ne tou
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > témoin B : Schicht pass
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ① même Schicht passé
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ①b même Schicht pass�
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ①c mois CLOS (2026-09)
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ② fausse procuration (
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ③ refus sans motif (Wo
+src/__tests__/droits-fuites/zz-ps01-rel.test.js > PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même > ④ conf v1 « semaine e
