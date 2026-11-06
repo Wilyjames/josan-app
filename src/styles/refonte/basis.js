@@ -36,6 +36,11 @@ export const REFONTE_BASIS_CSS = `
 :where(.shell .content) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class]){border:1px solid var(--linie-stark);border-radius:8px;background:var(--flaeche);padding:6px 10px;min-height:34px;box-sizing:border-box}
 .shell .content :where(input[type=checkbox],input[type=radio]){accent-color:var(--st-ok)}
 :where(.shell .content) :where(h2,h3,h4){font-size:16px;font-weight:650;line-height:1.3}
+/* 06.11 (inventaire controlling-qm) : un champ de date VIDE porte la classe « leer » (DatumFeld.jsx:107), et
+   la règle d'état vide de la maison (.shell .leer, hautDeGamme.js : 28 px de marge, filet tireté, texte
+   centré) le gonflait à 102 px de haut dans toute l'app. Le champ garde la forme d'un champ. */
+.shell .datum-feld.leer{padding:11px 12px;text-align:left;line-height:normal}
+.shell .datum-feld.leer:not(.inp){border:0;border-radius:0;background:none}
 
 .shell .kpi{display:flex;flex-direction:column;border-color:var(--linie);background:var(--flaeche)}
 .shell .kpi>.kl{order:-1;margin:0 0 var(--sp-2);font-weight:600;letter-spacing:.09em;color:var(--tx-muted)}
