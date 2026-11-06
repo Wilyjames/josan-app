@@ -67,3 +67,9 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - m-3 : un écrivain dont l'horloge retarde de plus de ~8 min échappe au premier relevé ; la passe complète des 30 min le rattrape, comme pour les tics suivants (commenté dans `versionsTout.js`).
 - m-4 : le SECOURS du point 2 est un interrupteur de BUILD (`VITE_MA_SCHLANK=aus`, rebâtir et redéployer), pas un geste à chaud ; il éteint aussi staging (un seul build). Staging est AN par défaut depuis le 28.10 (merker `v2:ma_schlank` lisible là seulement). La seule ligne neuve (prod → `istProdHost`) ne s'évalue que sur l'hôte réel : couverte par l2, pas par un déploiement staging.
 - Décisions du coordinateur (06.11) : 348 et 570 restent statiques, jetons rendus ; bascule D2 validée sur le principe, jouée par lui après le train 22 → kit `LENTEUR-KIT-D2.md`.
+
+## Point 5a — préparé, non branché (dépend de ma-erreichbarkeit)
+- Livré : `src/lib/planMitteilung.js` (pur, sans import) et son banc l5a. Un nouvel envoi de plan retire l'envoi PRÉCÉDENT du même MA pour la même semaine (`planTag`), seulement s'il vient de la Dispo et n'est pas encore lu par le MA (`rm !== true`). Les messages retirés sont RENDUS (`ersetzt`) pour l'archive, jamais effacés.
+- Branchement, 2 lignes dans `planSenden.js` (fichier de ma-erreichbarkeit, l. 503 de leur tête 2198378ad) : `planTag: week.tag` dans l'objet poussé ; `setMsgs((p) => planMitteilungenEinfuegen(p, add).liste)`, et l'écriture de `ersetzt` dans la clé d'archive.
+- Dépendances : 1) `planSenden.js` (ma-erreichbarkeit) : le branchement se pose au-dessus de leur tête, après leur pose ; 2) la clé d'archive des messages retirés = celle du 5b (à créer derrière son interrupteur éteint). Sans archive, les retirés seraient perdus : on ne branche donc pas avant le 5b. `state:wa_ohne` (leur option a) n'est pas touché.
+- Limite : les 298 doublons déjà en prod n'ont pas de `planTag` et ne sont pas touchés. Leur sortie relève du 5b (archivage).
