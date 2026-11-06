@@ -20,7 +20,7 @@ const RACINES = [".shell .mat-mod", ".shell .mat-verf", ".shell .rf-kraft"];
 
 const HELL = [
   "--rfm-karte:#FFFFFF", "--rfm-linie:#E6E1D6", "--rfm-weich:#EEEAE1", "--rfm-papier:#FAF8F3",
-  "--rfm-tinte:#1C2027", "--rfm-leise:#5F6672", "--rfm-knopf:#D9D3C6",
+  "--rfm-tinte:#1C2027", "--rfm-leise:#5F6672", "--rfm-knopf:#D9D3C6", "--rfm-feld:color-mix(in srgb,var(--rfm-leise) 75%,var(--rfm-knopf))",
   "--rfm-gold:#C9A44C", "--rfm-gold-hoch:#D9B55C", "--rfm-auf-gold:#1B2537", "--rfm-link:#8A6A1F",
   "--rfm-ok-fl:#E6F1EA", "--rfm-ok:#2A6B45", "--rfm-warn-fl:#F8EFD8", "--rfm-warn:#7A5A12",
   "--rfm-bad-fl:#F5E5E3", "--rfm-bad:#8E2A2A", "--rfm-bad-zeile:#FDF5F4", "--rfm-info-fl:#E7EEF6", "--rfm-info:#2E5C8A",
@@ -30,7 +30,7 @@ const HELL = [
 ].join(";");
 const DUNKEL = [
   "--rfm-karte:#1B222D", "--rfm-linie:#2A3240", "--rfm-weich:#2A3240", "--rfm-papier:#212833",
-  "--rfm-tinte:#EDE6D3", "--rfm-leise:#9AA6B6", "--rfm-knopf:#3B4455",
+  "--rfm-tinte:#EDE6D3", "--rfm-leise:#9AA6B6", "--rfm-knopf:#3B4455", "--rfm-feld:color-mix(in srgb,var(--rfm-leise) 65%,var(--rfm-knopf))",
   "--rfm-gold:#C9A44C", "--rfm-gold-hoch:#D9B55C", "--rfm-auf-gold:#1B2537", "--rfm-link:#E3C77A",
   "--rfm-ok-fl:#1F3A2B", "--rfm-ok:#8FD1A6", "--rfm-warn-fl:#3A2F14", "--rfm-warn:#E3C77A",
   "--rfm-bad-fl:#3F2222", "--rfm-bad:#E8A09A", "--rfm-bad-zeile:#2A2226", "--rfm-info-fl:var(--st-info-fl)", "--rfm-info:var(--st-info)",
@@ -77,12 +77,12 @@ ${alle(".kf-lt-b .lbl", `margin:0;${EY};font-style:normal`)}
 ${alle(".kf-lt-b b", "font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rfm-tinte)")}
 /* la case « Freigegeben » est le CHAMP À REMPLIR : elle garde sa mise en avant (fond or pâle, filet or, comme
    l'original .kf-lt-b.frei) au lieu de se fondre dans la tuile blanche ; le champ (ex. « 18,69 ») porte un filet
-   D9D3C6 franc (le 15 % d'encre du champ commun disparaissait sur le blanc) et l'anneau or au focus. */
+   franc (>= 3:1 sur le blanc et sur l'or pâle) et l'anneau --fokus au focus. */
 ${alle(".kf-lt-b.frei", "background:var(--rfm-warn-fl);border-color:var(--rfm-gold)")}
-${alle(".kf-lt-b.frei .lbl", "color:var(--rfm-link)")}
-${alle(".kf-lt-b .inp.kf-betrag", "min-height:40px;background:var(--rfm-karte);border:1px solid var(--rfm-knopf);border-radius:10px;color:var(--rfm-tinte);font-size:15px;font-weight:650;box-shadow:none;opacity:1")}
-${alle(".kf-lt-b .inp.kf-betrag:hover:not(:disabled):not(:focus)", "border-color:var(--rfm-gold)")}
-${alle(".kf-lt-b .inp.kf-betrag:focus", "border-color:var(--rfm-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--rfm-gold) 28%,transparent);outline:none")}
+${alle(".kf-lt-b.frei .lbl", "color:var(--rfm-warn)")}
+${alle(".kf-lt-b .inp.kf-betrag", "min-height:40px;background:var(--rfm-karte);border:1px solid var(--rfm-feld);border-radius:10px;color:var(--rfm-tinte);font-size:15px;font-weight:650;box-shadow:none;opacity:1")}
+${alle(".kf-lt-b .inp.kf-betrag:hover:not(:disabled):not(:focus)", "border-color:var(--rfm-link)")}
+${alle(".kf-lt-b .inp.kf-betrag:focus", "border-color:var(--fokus);box-shadow:0 0 0 1px var(--fokus);outline:none")}
 
 /* — le tableau (.tbl) : tête ivoire en capitales, lignes au filet doux (bureau seulement) — */
 @media screen and (min-width:621px){

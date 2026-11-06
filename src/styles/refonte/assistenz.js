@@ -24,7 +24,7 @@ const RACINES = [LAGE, ASSI, KAT, EF];
 
 const HELL = [
   "--rfa-karte:#FFFFFF", "--rfa-linie:#E6E1D6", "--rfa-weich:#EEEAE1", "--rfa-papier:#FAF8F3",
-  "--rfa-tinte:#1C2027", "--rfa-leise:#5F6672", "--rfa-blass:#8A919C", "--rfa-knopf:#D9D3C6",
+  "--rfa-tinte:#1C2027", "--rfa-leise:#5F6672", "--rfa-blass:#8A919C", "--rfa-knopf:#D9D3C6", "--rfa-feld:color-mix(in srgb,var(--rfa-leise) 75%,var(--rfa-knopf))",
   "--rfa-gold:#C9A44C", "--rfa-gold-hoch:#D9B55C", "--rfa-auf-gold:#1B2537", "--rfa-link:#8A6A1F",
   "--rfa-nacht:#1B2537", "--rfa-nacht-tx:#FFFFFF", "--rfa-sq:#F8EFD8", "--rfa-sq-tx:#8A6A1F",
   "--rfa-creme:#FFFBF0", "--rfa-creme-linie:#E9D9AE",
@@ -36,7 +36,7 @@ const HELL = [
 ].join(";");
 const DUNKEL = [
   "--rfa-karte:#1B222D", "--rfa-linie:#2A3240", "--rfa-weich:#2A3240", "--rfa-papier:#212833",
-  "--rfa-tinte:#EDE6D3", "--rfa-leise:#9AA6B6", "--rfa-blass:#9AA6B6", "--rfa-knopf:#3B4455",
+  "--rfa-tinte:#EDE6D3", "--rfa-leise:#9AA6B6", "--rfa-blass:#9AA6B6", "--rfa-knopf:#3B4455", "--rfa-feld:color-mix(in srgb,var(--rfa-leise) 65%,var(--rfa-knopf))",
   "--rfa-gold:#C9A44C", "--rfa-gold-hoch:#D9B55C", "--rfa-auf-gold:#1B2537", "--rfa-link:#E3C77A",
   "--rfa-nacht:#2F3C57", "--rfa-nacht-tx:#EDE6D3", "--rfa-sq:#2A3240", "--rfa-sq-tx:#E3C77A",
   "--rfa-creme:#212833", "--rfa-creme-linie:#3A2F14",
@@ -179,7 +179,7 @@ ${ASSI} .ja-reiter{margin:-14px -24px 0;padding:0 20px;border-bottom:1px solid v
 ${ASSI} .ja-reit{font-size:var(--fs-md);font-weight:600;color:var(--rfa-leise)}
 ${ASSI} .ja-reit-an{font-weight:650;color:var(--rfa-tinte);border-bottom-color:var(--rfa-gold)}
 ${ASSI} .ja-faden{gap:14px;padding-top:6px}
-${ASSI} .ja-briefing{align-self:center;font-size:11.5px;font-weight:400;letter-spacing:.08em;color:var(--rfa-blass)}
+${ASSI} .ja-briefing{align-self:center;font-size:11.5px;font-weight:400;letter-spacing:.08em;color:var(--rfa-leise)}
 ${ASSI} .ja-frage{max-width:72%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--rfa-nacht);color:var(--rfa-nacht-tx);font-size:14.5px;line-height:1.45}
 ${ASSI} .ja-frage .ja-ic{color:var(--rfa-nacht-tx)}
 ${ASSI} .ja-antwort{align-self:stretch;max-width:none;gap:10px;padding:14px 18px;border:1px solid var(--rfa-linie);border-radius:4px 18px 18px 18px;background:var(--rfa-karte);box-shadow:none;font-size:14.5px;line-height:1.5;color:var(--rfa-tinte)}
@@ -196,7 +196,8 @@ ${ASSI} .ja-btn:hover:not(:disabled){background:var(--rfa-papier)}
 ${ASSI} .ja-btn-stark{${PRIM}}
 ${ASSI} .ja-btn-stark:hover:not(:disabled){background:var(--rfa-gold-hoch)}
 ${ASSI} .ja-eingabe{gap:10px;margin:0 -24px;padding:14px 20px;border-top:1px solid var(--rfa-weich);background:var(--rfa-karte)}
-${ASSI} .ja-inp{min-height:44px;padding:0 16px;border:1px solid var(--rfa-knopf);border-radius:12px;background:var(--rfa-papier);color:var(--rfa-tinte);font-size:14px}
+${ASSI} .ja-inp{min-height:44px;padding:0 16px;border:1px solid var(--rfa-feld);border-radius:12px;background:var(--rfa-papier);color:var(--rfa-tinte);font-size:14px}
+${ASSI} .ja-inp:hover:not(:disabled):not(:focus){border-color:var(--rfa-leise)}
 ${ASSI} .ja-eingabe .ja-btn{min-height:44px;font-size:14px}
 ${ASSI} .ja-fuss{margin:0 -24px;padding:0 20px 14px;background:var(--rfa-karte);font-size:13px;color:var(--rfa-leise)}
 ${ASSI} .jah-h{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--rfa-leise)}
@@ -215,7 +216,8 @@ ${unter(ASSI, ".ja-btn,.ja-chip,.ja-reit")}{min-height:44px}
 ${KAT}{gap:16px}
 ${KAT} .kat-titel{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rfa-tinte)}
 ${KAT} .kat-sub{font-size:var(--fs-md);color:var(--rfa-leise)}
-${KAT} .kat-suche{min-height:44px;padding:0 16px;border:1px solid var(--rfa-knopf);border-radius:12px;background:var(--rfa-karte);color:var(--rfa-tinte)}
+${KAT} .kat-suche{min-height:44px;padding:0 16px;border:1px solid var(--rfa-feld);border-radius:12px;background:var(--rfa-karte);color:var(--rfa-tinte)}
+${KAT} .kat-suche:hover:not(:disabled):not(:focus){border-color:var(--rfa-leise)}
 ${KAT} .kat-gruppe{${KARTE};gap:0}
 ${KAT} .kat-gruppe-titel{margin:0;padding:14px 18px;border-bottom:1px solid var(--rfa-weich);font-size:17px;font-weight:650;color:var(--rfa-tinte)}
 ${KAT} .kat-liste{gap:0}
@@ -270,7 +272,8 @@ ${EF} .ef-btn:hover:not(:disabled){background:var(--rfa-papier)}
 ${EF} .ef-btn-stark{border-color:var(--rfa-ok);background:var(--rfa-ok);color:var(--rfa-ok-knopf-tx);font-size:13.5px;font-weight:650}
 ${EF} .ef-btn-stark:hover:not(:disabled){border-color:var(--rfa-ok);background:var(--rfa-ok);color:var(--rfa-ok-knopf-tx)}
 ${EF} .ef-box{border-radius:12px;border-color:var(--rfa-linie);background:var(--rfa-papier)}
-${EF} .ef-box-f{border:1px solid var(--rfa-knopf);border-radius:10px;background:var(--rfa-karte);color:var(--rfa-tinte)}
+${EF} .ef-box-f{border:1px solid var(--rfa-feld);border-radius:10px;background:var(--rfa-karte);color:var(--rfa-tinte)}
+${EF} .ef-box-f:hover:not(:disabled):not(:focus){border-color:var(--rfa-leise)}
 ${EF} .ef-fuss{border-top-color:var(--rfa-weich);font-size:12.5px;color:var(--rfa-leise)}
 ${EF} .ef-fuss-r{color:var(--rfa-link)}
 ${EF} .ef-leer{border-radius:12px;border:1px dashed var(--rfa-knopf);color:var(--rfa-leise)}
