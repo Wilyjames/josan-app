@@ -235,8 +235,16 @@ describe("n°462 · un geste, un seul écran", () => {
     const nu = (t) => t.replace(/\s+/g, "");
     const envoi = nu(SENDEN).match(/setWaState\(\(?p\)?=>\{constws=\{\.\.\.\(p\|\|\{\}\)\};([\s\S]{0,240}?)returnws;\}\);/);
     expect(envoi, "l'envoi in-app n'ecrit plus la date d'envoi").not.toBeNull();
-    expect(envoi[1], "la date d'envoi n'est plus posee sous wKey pour chaque ajoute")
-      .toContain(nu("add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; });"));
+    // 06.11.2026 · recalé, diffs NOMMÉS et VOULUS : 12226e080 (LAUF 4 · ma-erreichbarkeit,
+    // tour 6, règle B1' du coordinateur) et ba638f50a (tour 8). Chaque ajouté reste CANDIDAT
+    // sous sa clé `wKey` ; la date ne se pose que sur les clés que l'envoi solde vraiment
+    // (`waSchluesselSchreibbar`). Une clé partagée avec une cellule d'homonyme absente du
+    // texte n'est plus marquée « reçue ». Comportement : src/__tests__/ma-erreichbarkeit/
+    // tour6-b1-m1-401.test.jsx et tour8-mj1b-m1-m2.test.jsx.
+    expect(nu(SENDEN), "chaque ajoute n'est plus candidat sous wKey")
+      .toContain(nu("waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name))"));
+    expect(envoi[1], "la date d'envoi n'est plus posee sur les cles soldees")
+      .toContain(nu("schreibbar.forEach((k) => { ws[k] = now; });"));
     // Ni le fabricant ni l'ecran ne reviennent a la valeur capturee au rendu.
     for (const [wo, t] of [["le fabricant", SENDEN], ["App.jsx", APP]])
       expect(nu(t), `l'ecriture repart de la valeur du rendu (${wo})`).not.toContain(nu("const ws={...waState};"));

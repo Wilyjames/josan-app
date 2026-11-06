@@ -5,5 +5,5 @@ import { erinnerungText } from "../erinnerungenWoche.js";
 export default function ErinnerungVermerk({ eintrag = null }) {
   const t = erinnerungText(eintrag, tt);
   if (!t) return null;
-  return <span className="wax-erinnerung fns" data-testid="erinnerung-vermerk" style={{ display: "block", fontSize: 11, opacity: 0.8 }}>🔔 {t}</span>;
+  return <span className="wax-erinnerung fns" data-testid="erinnerung-vermerk" style={{ display: "block", fontSize: "var(--fs-xs)", opacity: 0.8 }}>🔔 {t}</span>;
 }

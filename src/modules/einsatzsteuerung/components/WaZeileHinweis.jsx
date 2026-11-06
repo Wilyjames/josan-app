@@ -17,9 +17,9 @@ export default function WaZeileHinweis({ week, eins, name, stammdaten = null, er
   return (<>
     <ErinnerungVermerk eintrag={erinnerungFuer(erinnerungen, eins, name, stammdaten)}/>
     {h === "ohneAkte" && <span className="wax-hinweis fns" data-testid="wa-hinweis" data-hinweis="ohneAkte"
-      style={{ display: "block", fontSize: 11 }}>📵 {tt("nicht zustellbar (ohne Akte)")}</span>}
+      style={{ display: "block", fontSize: "var(--fs-xs)" }}>📵 {tt("nicht zustellbar (ohne Akte)")}</span>}
     {h === "inApp" && <span className="wax-hinweis fns" data-testid="wa-hinweis" data-hinweis="inApp"
       title={tt("Ein anderer Mitarbeiter trägt denselben Namen in einer Zelle: WhatsApp kann diesen Teil nicht als gesendet markieren.")}
-      style={{ display: "block", fontSize: 11 }}>ℹ {tt("Gleicher Name wie ein anderer Mitarbeiter — per In-App senden")}</span>}
+      style={{ display: "block", fontSize: "var(--fs-xs)" }}>ℹ {tt("Gleicher Name wie ein anderer Mitarbeiter — per In-App senden")}</span>}
   </>);
 }
