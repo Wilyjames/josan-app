@@ -52,7 +52,7 @@ import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { abmeldeGrundNehmen } from "./lib/abmeldeGrund.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
-import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -105,7 +105,7 @@ let maVorgeladen = false;
 let appBereit = false;
 const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
 /** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
-const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); faulVorladen(); };   // LENTEUR B-1 : les 14 écrans faul au repos (hors ligne)
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
