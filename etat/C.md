@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:18Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:22Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | rappels-push | (archivé 20:56Z) | contre-relecture | B 8c7144316, A 80aeabc47 | **ACCEPTÉ ×2** (VERDICT 20:45Z, preuve 39456eb7c), feu vert B |
 | mae (ma-erreichbarkeit) | (archivé) | contre-relecture T10 | 077e2e1c5 + kit 939ca47df | **ACCEPTÉ avec mineurs** (VERDICT à A 21:13Z) |
-| serene-H3 | session_01XpNVG666mVbzDZpfuJW39h | première relecture | t6b 472d66bba (9b718b68) | en relecture, verdict ~21:40Z |
+| serene-H3 | (archivé 21:22Z) | première | t6b 472d66bba | **ACCEPTÉ avec mineurs** (VERDICT à A 21:16Z) |
 | hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture complément | 6afe3fdfb (f0790b24) | en relecture, verdict ~21:20Z |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
@@ -58,4 +58,8 @@ Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, 
 Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
 
 ## Correctifs d'audit (B, 22 fenêtres, annuaire/B.md) relus par l'auditeur qui a trouvé
+- doku-d123 52a157175 : D-1, D-2 ACCEPTÉS (C.aud-doku) ; fuhrpark-f1 6fa745239 : ACCEPTÉ (C.aud-kosten) ; kosten 6cf716d4d : K01/K02/K04 OK, K03b à compléter.
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
+
+## Fenêtres archivées (règle Wilfrid 21:20Z)
+- rappels-push (20:56Z), mae T10 (21:16Z), serene-H3 (21:22Z).
