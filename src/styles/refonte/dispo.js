@@ -12,7 +12,7 @@
 //
 // Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900) : le clair
 // et le sombre suivent les variables de la maison. Tailles de texte : les px EXACTS des planches
-// (décision de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
+// (décision : « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
 // à l'app, sans pendant dans la planche.
 // Le canvas v32 : carte 20 px, tuile 16 px, ombre douce, étiquette en petites capitales
 // au-dessus du chiffre, en-tête de carte 40 px d'or pâle, tableau à en-tête ivoire.
@@ -169,14 +169,21 @@ ${alle(".kf-item", "padding:12px 14px")}
 .ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
 }
 
-/* 06.11 (Wilfrid : « sur le Wochenplan, où est la duplication et toutes les fonctions ? ») : à la souris,
-   ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte, déjà dans l'original,
-   donc on ne les voyait pas. Au bureau ils restent visibles en permanence, un peu atténués, et
-   prennent leur pleine couleur au survol ou au focus. Rien ne change au toucher (déjà visibles, 44 px)
-   ni à l'impression (toujours retirés). */
+/* 06.11 : à la souris, ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte,
+   déjà dans l'original. Au bureau ils restent visibles en permanence, un peu atténués, et prennent leur
+   pleine couleur au survol ou au focus. Rien ne change au toucher ni à l'impression.
+   Visibles en permanence, ils ne flottent plus sur le pied de la carte (wochenplan.js les y pose en
+   absolu) : ils couvraient le compte « bestätigt » et ⚠. Ils prennent une ligne réservée, à droite sous
+   l'heure, et la case grandit d'autant (24 + 4 px) : l'équipe garde sa hauteur. */
 @media screen and (hover:hover){
- .shell .wm-card .wm-dup,.shell .wm-card .wm-del{opacity:.6}
- .shell .wm-card:hover .wm-dup,.shell .wm-card:hover .wm-del,.shell .wm-card:focus-within .wm-dup,.shell .wm-card:focus-within .wm-del,.shell .wm-card .wm-dup:hover,.shell .wm-card .wm-dup:focus-visible{opacity:1}
  .shell .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm-linien .wm-card .wm-k1 .wm-del{display:inline-flex}
+}
+@media screen and (min-width:621px) and (hover:hover){
+ .shell .wm .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:178px}
+ .shell .wm.wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:150px}
+ .shell .wm.wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
+ .shell .wm .wm-linien .wm-card .wm-k1{position:relative;padding-bottom:31px}
+ .shell .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del){opacity:.6}
+ .shell .wm .wm-linien .wm-card:is(:hover,:focus-within) .wm-k1 :is(.wm-dup,.wm-del),.shell .wm .wm-linien .wm-card .wm-k1 :is(.wm-dup,.wm-del):is(:hover,:focus-visible){opacity:1}
 }
 `;
