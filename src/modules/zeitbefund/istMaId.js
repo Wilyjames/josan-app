@@ -62,25 +62,63 @@ export function istMitMaId(wert, maId) {
 }
 
 /** Le repli « carte entière » (App.jsx `setIst`) : chaque case NOUVELLE ou
- *  CHANGÉE par rapport à `alt` reçoit le maId de sa cellule, lu dans
- *  `wochen` (les semaines chargées). Une case inchangée n'est pas touchée :
- *  la réparation des anciennes est un geste à part, avec sa photo. Rend la
- *  même carte (===) quand rien ne change. */
+ *  CHANGÉE par rapport à `alt` suit sa cellule, lue dans `wochen` (les
+ *  semaines chargées ; un tableau, ou une fonction appelée à la demande, une
+ *  fois, seulement si une case a changé).
+ *  Relecture ist-maid (MAJEUR 1) — LA CELLULE GAGNE :
+ *   · la cellule porte un maId → la case porte CE maId (même si elle en
+ *     traînait un autre, recopié de la case d'avant) ;
+ *   · la cellule existe sans maId → pas de repli sur le maId d'avant : un maId
+ *     simplement traîné depuis `alt` est retiré ; un maId NEUF (autre que celui
+ *     d'avant), nommé par l'appelant, est gardé ;
+ *   · la cellule est introuvable (semaine non chargée) → la case n'est pas touchée.
+ *  Une case inchangée (même objet qu'avant) n'est pas touchée : la réparation
+ *  des anciennes est un geste à part, avec sa photo. Rend la même carte (===)
+ *  quand rien ne change. */
 export function istKarteMitMaId(neu, alt, wochen) {
   if (!neu || typeof neu !== "object") return neu;
-  const liste = Array.isArray(wochen) ? wochen : [];
-  const nachTag = new Map();
-  for (const w of liste) if (w && w.tag != null && !nachTag.has(String(w.tag))) nachTag.set(String(w.tag), w);
+  let nachTag = null;
+  const tage = () => {
+    if (nachTag) return nachTag;
+    nachTag = new Map();
+    const roh = typeof wochen === "function" ? wochen() : wochen;
+    for (const w of (Array.isArray(roh) ? roh : [])) if (w && w.tag != null && !nachTag.has(String(w.tag))) nachTag.set(String(w.tag), w);
+    return nachTag;
+  };
   const A = (alt && typeof alt === "object") ? alt : {};
   let aus = neu;
   for (const [k, v] of Object.entries(neu)) {
-    if (!v || typeof v !== "object" || clean(v.maId)) continue;
+    if (!v || typeof v !== "object") continue;
     if (A[k] === v) continue;
     const ort = istSchluesselTeile(k);
-    const id = ort ? istZellenMaId(nachTag.get(ort.weekTag), ort) : "";
-    if (!id) continue;
+    if (!ort) continue;
+    const week = tage().get(ort.weekTag);
+    if (!istZelle(week, ort)) continue;
+    const id = istZellenMaId(week, ort);
+    const hat = clean(v.maId);
+    const vorher = A[k] && typeof A[k] === "object" ? clean(A[k].maId) : "";
+    let soll;
+    if (id) soll = id;
+    else if (hat && hat !== vorher) continue;   // un maId neuf, nommé par l'appelant
+    else soll = "";
+    if (hat === soll) continue;
     if (aus === neu) aus = { ...neu };
-    aus[k] = { ...v, maId: id };
+    if (soll) aus[k] = { ...v, maId: soll };
+    else { const ohne = { ...v }; delete ohne.maId; aus[k] = ohne; }
   }
   return aus;
+}
+
+/** Ce que `setIst` (App.jsx:2050) passe à `frischerWert` : la valeur (ou la
+ *  fonction) enveloppée par istKarteMitMaId. Relecture ist-maid (MAJEUR 2) :
+ *  avec `opt.durchTor === false` (useDemo, restauration : une carte ENTIÈRE,
+ *  posée telle quelle, souvent dans la même closure qu'un setData dont
+ *  `zbWochen` ne voit pas encore le résultat), AUCUNE enveloppe et AUCUNE
+ *  lecture des semaines. `wochenFn` n'est appelée qu'à la demande. */
+export function istSetzerWert(v, alt, wochenFn, opt) {
+  if (opt && opt.durchTor === false) return v;
+  let w;
+  const wochen = () => (w === undefined ? (w = (typeof wochenFn === "function" ? wochenFn() : wochenFn) || null) : w);
+  if (typeof v === "function") return (x) => istKarteMitMaId(v(x), x, wochen);
+  return istKarteMitMaId(v, alt, wochen);
 }

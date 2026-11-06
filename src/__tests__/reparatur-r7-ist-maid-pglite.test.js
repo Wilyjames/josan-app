@@ -22,11 +22,11 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bu
 import { main } from "../../scripts/reparatur/r7-ist-maid.mjs";
 import { emptyBlock, packWeek } from "../lib/woche.js";
 
-//  ⑥ Les empreintes des fichiers de la règle, telles que coord/ist-maid (7b46865ea) les porte.
+//  ⑥ Les empreintes des fichiers de la règle, telles que coord/ist-maid (dernière synchronisation : relecture ist-maid, tour 2) les porte.
 //  Le même banc d'identité y vit (src/__tests__/r7-ist-maid-pglite.test.js) avec les mêmes valeurs.
-export const R7_REGEL_SHA256 = "2f138bd453119f439d859ce7b66e872e426cfb53b81903eb9038e8f83bbc8899";
-export const IST_MAID_SHA256 = "53eec88be6429c5214f0fc7c6095ca1b03118d603ceed28212fccf578e744be7";
-export const R7_SQL_SHA256 = "b9f2f31b36c89f77ec06daddd2a885d55d9eb200b1ed0b3e602367e3448ead8f";
+export const R7_REGEL_SHA256 = "6018131fdb9255610b340fae19ae5cf44b000e14fc4289f4c1a078efa7e9342d";
+export const IST_MAID_SHA256 = "a6969d05cf26f9b386b8fe6ebbc443f59f0cab005bc1cbb57e46fefb5484ad8a";
+export const R7_SQL_SHA256 = "ff3a8e43e56b7945cfbea451635b576614ceecada7423bba2da7278563c67b91";
 const MASTER = "00000000-0000-4000-8000-00000000d701";
 const AK = `--akteur=${MASTER}`;
 const TAG = "02.11-08.11.26";
@@ -121,8 +121,16 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     const falsch = await jouer(["--welt=staging", "--erwartet=3", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(falsch.code).toBe(2);
     expect(falsch.text).toMatch(/2 case\(s\) sûre\(s\), --erwartet=3/);
-    const keinAk = await jouer(["--welt=staging", "--erwartet=2", "--anwenden"], { sqlTuer: sql, freigabe: true });
-    expect(keinAk.code).toBe(2);
+    //  mB2 (relecture) : --akteur absent ou pas un uuid — refus AVANT toute requête, motif nommé.
+    for (const [argv, motif] of [[[], /REFUS : --akteur=<uuid> est obligatoire pour écrire.*Rien n'est lu ni écrit/],
+      [["--akteur=Wilfrid"], /REFUS : --akteur=Wilfrid n'est pas un uuid\. Rien n'est lu ni écrit/],
+      [["--akteur=00000000-0000-4000-8000-00000000d70"], /n'est pas un uuid/]]) {
+      const journal = [];
+      const x = await jouer(["--welt=staging", "--erwartet=2", "--anwenden", ...argv], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); }, freigabe: true });
+      expect(x.code, argv.join(" ")).toBe(2);
+      expect(x.text).toMatch(motif);
+      expect(journal, "aucune requête").toEqual([]);
+    }
     const v = process.env.JOSAN_SICHERUNG_DIR;
     delete process.env.JOSAN_SICHERUNG_DIR;
     try {
@@ -268,7 +276,30 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     expect(r.photos).toBe(0);
   });
 
-  it("⑥ la règle pure est la copie IDENTIQUE de celle de coord/ist-maid (7b46865ea)", () => {
+  //  mB11 (relecture) : la relecture exige AUSSI la version suivante de state:ist.
+  it("⑪ la relecture rend une version qui n'a pas avancé : ÉCHEC rc 1, la trace le dit", async () => {
+    const r = await inTx(async () => {
+      let nachCas = false;
+      const faux = async (w, q) => {
+        const t = q.trim();
+        if (/^update public\.app_state set value = /.test(t) && t.includes("where key = 'state:ist' and version =")) { nachCas = true; return sqlSp(w, q); }
+        if (nachCas && t === "select value, version from public.app_state where key = 'state:ist'") {
+          const z = await sqlSp(w, q);
+          return z.map((x) => ({ ...x, version: Number(x.version) - 1 }));
+        }
+        return sqlSp(w, q);
+      };
+      const x = await jouer(["--welt=staging", "--erwartet=2", "--anwenden", AK], { sqlTuer: faux, freigabe: true });
+      const ev = await roh("select payload from public.event_log where aktion = 'ist_maid_nachgetragen'");
+      return { ...x, ev };
+    });
+    expect(r.code, r.text).toBe(1);
+    expect(r.text).toMatch(/ÉCHEC : le CAS a répondu « écrit », mais state:ist ne se relit pas comme écrite \(version 1, attendue 2\)/);
+    expect(r.ev.length).toBe(1);
+    expect(JSON.stringify(r.ev[0].payload)).toMatch(/ne se relit pas comme écrite/);
+  });
+
+  it("⑥ la règle pure est la copie IDENTIQUE de celle de coord/ist-maid (dernière synchronisation : relecture ist-maid, tour 2)", () => {
     const h = (p) => createHash("sha256").update(fs.readFileSync(new URL(p, import.meta.url))).digest("hex");
     expect(h("../lib/reparatur/r7IstMaId.js")).toBe(R7_REGEL_SHA256);
     expect(h("../modules/zeitbefund/istMaId.js")).toBe(IST_MAID_SHA256);
