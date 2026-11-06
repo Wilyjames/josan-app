@@ -1,5 +1,16 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 07:55 UTC — coordinateur : Wilfrid, « décide tout selon ton Vorschlag » (octobre, gel, écriture)
+- **1. Les 21 heures réelles et 35 présences d'octobre sans place dans le classeur** : mises de côté par l'outil, dans backup:okt-umschluesseln:<semaine>, et listées. Jamais supprimées. Elles sortent de la semaine, et le classeur fait foi pour octobre (ordre de Wilfrid).
+- **2. Le gel du staging est levé APRÈS le hotfix en prod**, et seulement alors.
+- **3. Ordre d'exécution** :
+  - (a) hotfix accepté par les 2 relecteurs ;
+  - (b) cfb9bb5b4 + hotfix au staging, puis en prod par deploy:beide, avec le MÊME commit et le même index-*.js des deux côtés ;
+  - (c) levée du gel ; restauration du staging selon la décision de 06:45 (documents depuis le Papierkorb, photos depuis la graine, 40 chats perdus) ;
+  - (d) octobre au staging : un essai à blanc sur les données du STAGING d'abord, puis --anwenden ;
+  - (e) octobre en prod : essai à blanc frais, puis --anwenden.
+  - Personne n'ouvre l'app avant (b).
+
 ## 2026-11-06 07:50 UTC — coordinateur : OCTOBRE prêt à blanc (coord/okt-umschluesseln @ 87e5a8bd5)
 - Lot okt-umschluesseln, 4 étapes acceptées :
   - recalage pur ;
