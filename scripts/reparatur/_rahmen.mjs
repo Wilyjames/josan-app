@@ -154,3 +154,10 @@ export async function akteurPruefen(porte, id, { testErlaubt = false } = {}) {
   console.log(`  écriture portée par le profil ${id} (actif)`);
   return id;
 }
+
+/** 06.11 (coordinateur) : la commande de relecture imprimée après une écriture
+ *  doit se JOUER telle quelle — avec --akteur (et --testkonto-erlaubt s'il a
+ *  servi) quand --pruefen les exige. */
+export function relecture(skript, weltKurz, ts, { akteur = null, testkonto = false } = {}) {
+  return `node scripts/reparatur/${skript} --welt=${weltKurz} --pruefen=${ts}${akteur ? ` --akteur=${akteur}` : ""}${akteur && testkonto ? " --testkonto-erlaubt" : ""}`;
+}

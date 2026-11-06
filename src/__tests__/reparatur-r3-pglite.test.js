@@ -76,7 +76,7 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
 
 describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
-  let ts;
+  let ts, rel;
   it("le plan pur : chemins, v2 reconstruite, mise de côté quand on ne sait pas", () => {
     expect(pfadLesen("[dok-a].felder.kunde.wert")).toEqual({ id: "dok-a", weg: [{ k: "felder" }, { k: "kunde" }, { k: "wert" }] });
     expect(pfadLesen("[dok-a].verlauf[t1].von")).toEqual({ id: "dok-a", weg: [{ k: "verlauf" }, { id: "t1" }, { k: "von" }] });
@@ -144,7 +144,7 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     const a = await jouer([...ARGS, `--lesen-aus=${f}`]);
     const plan = (t) => t.split("\n").filter((l) => !/^argv :|ESSAI À BLANC/.test(l));
     expect(plan(a.text)).toEqual(plan(b.text));
-    const { fakten: _z, ...ohne } = daten;
+    const ohne = { ...daten }; delete ohne.fakten;
     const g = join(dir, "r3-trou.json"); writeFileSync(g, JSON.stringify(ohne));
     const c = await jouer([...ARGS, `--lesen-aus=${g}`]);
     expect(c.code).toBe(2);
@@ -191,6 +191,7 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     const r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code, r.text).toBe(0);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];
+    rel = r;
     expect(await kvFiche("dok-a")).toEqual(A_V2);
     for (const [id, w] of [["dok-b", B_JETZT], ["dok-c", C_JETZT], ["dok-d", D_JETZT], ["dok-e", E]]) expect(await kvFiche(id), id).toEqual(w);
     expect(await kvFiche("dok-f")).toEqual(F_V2);
@@ -216,6 +217,54 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     expect(anders.code).toBe(1);
     expect(anders.text).toMatch(/dok-a : la fiche du KV n'est pas la v2/);
     expect(anders.text).toMatch(/dok-a : dokument_lesen .* ne rend pas la v2/);
+  });
+
+  //  06.11 (coordinateur, après l'écriture prod) : (a) la ligne « Relecture »
+  //  imprimée doit se JOUER telle quelle (elle oubliait --akteur : rc=2) ;
+  //  (b) en prod, dokument_setzen passe par dokumente_fiches_direkt : kv_zeilen
+  //  et le miroir portent la v2 tout de suite, le TEXTE de app_state suit après
+  //  dokumente_blob_nachziehen (pg_cron). --pruefen lancé entre les deux rendait
+  //  de faux écarts : la vérité est kv_zeilen + miroir, et c'est dit.
+  it("(a) la commande de relecture imprimée se joue telle quelle", async () => {
+    const ligne = /Relecture : node scripts\/reparatur\/r3-dokumente\.mjs (.+)$/m.exec(rel.text)[1];
+    const z = await jouer(ligne.trim().split(/\s+/), { sqlTuer: sql });
+    expect(z.text).not.toMatch(/REFUS/);
+    expect(z.code, z.text).toBe(0);
+  });
+  //  Le texte en retard, comme en prod : sans déclencheurs (le banc pose
+  //  l'état que le chemin direct laisse entre l'écriture et le rattrapage).
+  const retard = async ({ zeile = A_V2, spiegel = A_V2, veraltet = true } = {}) => {
+    await db.exec("set local session_replication_role = replica");
+    const l = JSON.parse((await roh("select value from public.app_state where key = 'state:dokumente'"))[0].value).map((d) => (d.id === "dok-a" ? A_JETZT : d));
+    await roh("update public.app_state set value = $1 where key = 'state:dokumente'", [JSON.stringify(l)]);
+    await roh("delete from public.kv_zeilen where schluessel = 'state:dokumente' and eintrag_id = 'dok-a'");
+    if (zeile) await roh("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ('state:dokumente', '', 'dok-a', 'state:dokumente', $1::jsonb)", [JSON.stringify(zeile)]);
+    await roh("update public.ausgangsdokumente set daten = $1::jsonb where id = 'dok-a'", [JSON.stringify(spiegel)]);
+    if (!(await roh("select 1 from public.ausgangsdokumente where id = 'dok-a'")).length) await roh("insert into public.ausgangsdokumente (id, wurzel, vorlage, daten) values ('dok-a', 'dok-a', 'PROBE-1', $1::jsonb)", [JSON.stringify(spiegel)]);
+    await roh("insert into public.dokumente_blob_stand (key, veraltet, seit) values ('state:dokumente', $1, now()) on conflict (key) do update set veraltet = excluded.veraltet", [veraltet]);
+  };
+  it("(b) texte KV en retard (veraltet), kv_zeilen et miroir à la v2 : 0 écart, et le retard est DIT", async () => {
+    const r = await mitAenderung(() => retard(), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(r.text).toMatch(/texte de state:dokumente en retard/);
+    expect(r.text).toMatch(/: 0 écart\(s\)/);
+    expect(r.code, r.text).toBe(0);
+  });
+  it("(b) mais la vérité doit porter la v2 : kv_zeilen ou miroir faux, ou texte faux sans retard déclaré → écart", async () => {
+    const z = await mitAenderung(() => retard({ zeile: A_JETZT }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(z.code).toBe(1);
+    expect(z.text).toMatch(/dok-a : kv_zeilen n'est pas la v2/);
+    //  La vérité fausse : le retard du texte n'excuse plus rien.
+    expect(z.text).toMatch(/dok-a : la fiche du KV n'est pas la v2/);
+    expect(z.text).not.toMatch(/en retard/);
+    const sp = await mitAenderung(() => retard({ spiegel: A_JETZT }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(sp.code).toBe(1);
+    expect(sp.text).toMatch(/dok-a : le miroir ausgangsdokumente n'est pas la v2/);
+    const frisch = await mitAenderung(() => retard({ veraltet: false }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(frisch.code).toBe(1);
+    expect(frisch.text).toMatch(/dok-a : la fiche du KV n'est pas la v2/);
+    const ohne = await mitAenderung(() => retard({ zeile: null }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(ohne.code).toBe(1);
+    expect(ohne.text).toMatch(/dok-a : aucune ligne kv_zeilen alors que le texte est déclaré en retard/);
   });
 
   it("rejoué : plus rien à reposer", async () => {

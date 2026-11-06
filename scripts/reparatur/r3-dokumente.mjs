@@ -13,7 +13,7 @@
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { r3Plan, r3Entscheiden, entscheidungKern, gleich } from "../../src/lib/reparatur/r3Dokumente.js";
 
 const WERKZEUG = "r3-dokumente";
@@ -114,16 +114,37 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
     const p = await photoFuerPruefen(porte, photoKey);
     const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
     const ecarts = [];
+    //  06.11 (écriture prod) : dokument_setzen passe par dokumente_fiches_direkt
+    //  quand le rattrapage est allumé — kv_zeilen et le miroir portent la v2 tout
+    //  de suite, le TEXTE de app_state seulement après dokumente_blob_nachziehen
+    //  (pg_cron). La VÉRITÉ est donc kv_zeilen + miroir ; le texte (et
+    //  dokument_lesen, qui le lit en mode kv/dual) n'est un écart que s'il n'est
+    //  pas déclaré en retard ou si la vérité ne porte pas la v2. C'est dit.
+    const stand = await porte.abfrage("blob_stand", `select veraltet from public.dokumente_blob_stand where key = ${lit(KEY)}`);
+    const veraltet = !!(stand[0] && stand[0].veraltet === true);
+    let imRueckstand = 0;
     for (const f of (p.plan || []).filter((x) => x.art === "reposer")) {
+      const zl = await porte.abfrage(`zeile:${f.id}`, `select daten from public.kv_zeilen where schluessel = ${lit(KEY)} and eintrag_id = ${lit(f.id)}`);
+      const sp = await porte.abfrage(`spiegel:${f.id}`, `select daten from public.ausgangsdokumente where id = ${lit(f.id)}`);
+      if (zl.some((z) => !gleich(jsonOderNull(z.daten), f.v2))) ecarts.push(`${f.id} : kv_zeilen n'est pas la v2`);
+      if (sp.length && sp.some((z) => !gleich(jsonOderNull(z.daten), f.v2))) ecarts.push(`${f.id} : le miroir ausgangsdokumente n'est pas la v2`);
+      const wahr = zl.length > 0 && zl.every((z) => gleich(jsonOderNull(z.daten), f.v2)) && sp.every((z) => gleich(jsonOderNull(z.daten), f.v2));
+      const nachzug = veraltet && wahr;
+      let zurueck = false;
       const kv = await porte.abfrage(`kv:${f.id}`, `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' = ${lit(f.id)}`);
-      if (kv.length !== 1) ecarts.push(`${f.id} : ${kv.length} fiche(s) dans ${KEY}`);
-      else if (!gleich(jsonOderNull(kv[0].fiche), f.v2)) ecarts.push(`${f.id} : la fiche du KV n'est pas la v2`);
-      if (!ak[0]) { ecarts.push(`${f.id} : aucun profil master pour lire par dokument_lesen`); continue; }
+      const kvGut = kv.length === 1 && gleich(jsonOderNull(kv[0].fiche), f.v2);
+      //  Sans ligne kv_zeilen, le texte fait foi. Texte déclaré en retard, aucune
+      //  ligne et un texte qui n'est pas la v2 : rien ne porte la vérité.
+      if (!zl.length && veraltet && !kvGut) { ecarts.push(`${f.id} : aucune ligne kv_zeilen alors que le texte est déclaré en retard (et le texte n'est pas la v2)`); continue; }
+      if (kv.length !== 1 && !nachzug) ecarts.push(`${f.id} : ${kv.length} fiche(s) dans ${KEY}`);
+      else if (kv.length !== 1 || !gleich(jsonOderNull(kv[0].fiche), f.v2)) { if (nachzug) zurueck = true; else ecarts.push(`${f.id} : la fiche du KV n'est pas la v2`); }
       const r = await porte.abfrage(`lesen:${f.id}`, `${claims(ak[0].id)} select public.dokument_lesen(${lit(f.id)}) as r from c`);
       const d = jsonOderNull(r[0] ? r[0].r : null);
-      if (!d || !d.da) ecarts.push(`${f.id} : dokument_lesen ne la trouve pas`);
-      else if (!gleich(d.dokument, f.v2)) ecarts.push(`${f.id} : dokument_lesen (quelle ${d.quelle}) ne rend pas la v2`);
+      if (!d || !d.da) { if (nachzug) zurueck = true; else ecarts.push(`${f.id} : dokument_lesen ne la trouve pas`); }
+      else if (!gleich(d.dokument, f.v2)) { if (nachzug) zurueck = true; else ecarts.push(`${f.id} : dokument_lesen (quelle ${d.quelle}) ne rend pas la v2`); }
+      if (zurueck) imRueckstand += 1;
     }
+    if (imRueckstand) console.log(`  ⏳ texte de state:dokumente en retard (dokumente_blob_stand.veraltet = true) pour ${imRueckstand} fiche(s) : la vérité lue est kv_zeilen + miroir, qui portent la v2 ; dokumente_blob_nachziehen (pg_cron) rattrapera le texte — relancer --pruefen plus tard pour le voir aussi.`);
     console.log(`PRÜFUNG ${photoKey} : ${ecarts.length} écart(s) (${(p.plan || []).filter((x) => x.art === "reposer").length} fiche(s) reposée(s))`);
     for (const e of ecarts) console.log(`  ✗ ${e}`);
     if (ecarts.length) refus("", 1);
@@ -174,7 +195,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
     fertig.push(f.id);
     console.log(`  · ${f.id} reposée (version ${version}${e.cas ? `, CAS ${e.cas}` : ""})`);
   }
-  console.log(`\nFait : ${fertig.length} fiche(s) reposée(s). Relecture : node scripts/reparatur/r3-dokumente.mjs --welt=${weltKurz} --pruefen=${ts}`);
+  console.log(`\nFait : ${fertig.length} fiche(s) reposée(s). Relecture : ${relecture("r3-dokumente.mjs", weltKurz, ts, { akteur: akteurId, testkonto: hatFlag("testkonto-erlaubt") })}`);
 }
 
 export const main = (argv = process.argv.slice(2), opts) => laufen(r3, argv, opts);
