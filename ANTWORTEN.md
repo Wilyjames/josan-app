@@ -212,6 +212,18 @@ Tout est dans lots/hotfix-schicht-sichtbarkeit.md sur coord/uebergabe @ 9ce34d36
 - Wilfrid veut :
   (A) aucune Schicht visible avant « Plan senden », y compris une Schicht ajoutée ;
   (B) aucune Bestätigung dans le passé ;
-  (C) un Zwilling actif jusqu’\à sa désactivation, pas jusqu’\à la sortie du Kasten ;
-  (D) un geste « bestätigen tout le mois », et seulement l’\update après un changement.
+  (C) un Zwilling actif jusqu’à sa désactivation, pas jusqu’à la sortie du Kasten ;
+  (D) un geste « bestätigen tout le mois », et seulement l’update après un changement.
 - Avant de déployer : compter en lecture seule les Schichten de la semaine en cours sans state:wa (risque du lundi matin).
+
+## 2026-11-06 20:10 · Question de Wilfrid : « qui a enlevé cette fonction ? y en a-t-il d'autres qui ont disparu ? » → LOT D'AUDIT À LANCER
+**Pour la visibilité des Schichten, mesuré par git log -S :**
+- 98aaa386f, 24.10 15:07 (compte Wilfrid) : « Tout commence par Plan senden ». La semaine à venir n'existe pour le MA qu'une fois envoyée, mais ce commit laisse l'exception « semaine commencée → visible ».
+- 60e28611c, 24.10 17:41 (session Claude) : « IL NAVIGUE, MAIS IL NE CONFIRME PAS ENCORE ». `weltFuerMa` rend le monde TEL QUEL, donc les semaines futures non envoyées redeviennent VISIBLES et seule la Bestätigung reste fermée. Le commit cite une décision de Wilfrid du 24.10 (« il peut naviguer… mais il REÇOIT sa planification seulement quand… »).
+- Conclusion : rien n'a été effacé par erreur. La règle a été ASSOUPLIE le 24.10 sur une décision citée de Wilfrid, que l'ordre d'aujourd'hui remplace. À écrire dans le commit du hotfix, avec les deux sha.
+
+**Lot neuf « audit des fonctions disparues », demandé par Wilfrid, priorité 2 juste après le hotfix :**
+- Source des promesses : les ordres de Wilfrid dans le dépôt (docs/AUTOPILOT/**, Wortlaut, commentaires « ORDRE DE WILFRID » dans src/). Pour chaque ordre (fonction promise), vérifier qu'elle existe encore sur la prod 0da52d588.
+- Méthode : `git log -S'<symbole>' --all` sur les fabricants nommés dans les commentaires « ORDRE DE WILFRID ». Pour chaque fonction trouvée vidée, désactivée ou contournée : sha, date, auteur, motif cité. Lister aussi les `void x;` et les `return data;` qui neutralisent une règle, comme weltFuerMa.
+- Domaines à couvrir d'abord : Plan senden / Bestätigung / Zwilling / Wochenplan, puis Lohn, Abwesenheit, Notifications, Messagerie.
+- Rendu : un tableau « fonction | ordre d'origine (date) | état en prod | qui ou quoi l'a changée | décision de Wilfrid qui l'a remplacée OU perte non voulue ». Seules les pertes non voulues deviennent des correctifs. Ne JAMAIS escalader à Wilfrid une décision qu'il a déjà prise sans montrer les deux dates (règle du skill lauf4-train).
