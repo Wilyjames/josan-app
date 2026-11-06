@@ -47,7 +47,7 @@ describe("C10 · Lohnsperren einer Baustelle, ohne Beträge", () => {
       h(LohnSperrenBaustelle, { week, bi: 0, sd, drole })));
     expect(zeige("teamleiter")).toBe("");
     expect(zeige("qm")).toContain("lohnsperren-baustelle");
-    expect(zeige("einsatzleiter")).toContain("LOHNSPERREN DIESER BAUSTELLE");
+    expect(zeige("einsatzleiter")).toContain("Lohnsperren dieser Baustelle");
     setRechteZeilen([{ rolle: "administrator", permission: LOHNSPERREN_RECHT }, { rolle: "teamleiter", permission: LOHNSPERREN_RECHT }]);
     expect(zeige("teamleiter"), "einstellbar").toContain("lohnsperren-baustelle");
     expect(zeige("qm"), "entzogen").toBe("");

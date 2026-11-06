@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-05T23:12:01.694Z",
+ "erzeugtAm": "2026-11-06T13:15:57.167Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7487,
- "releve": 3374,
+ "releve": 3373,
  "noms": 49,
  "citations": 229,
  "dossier": [
@@ -13707,7 +13707,8 @@
       "src/modules/lohn/components/AbwesenheitHinweise.jsx",
       "src/modules/lohn/components/AzkMonatsentscheid.jsx",
       "src/modules/lohn/components/NachweisSammelPdf.jsx",
-      "src/modules/lohn/components/IstzeitFehltHinweis.jsx"
+      "src/modules/lohn/components/IstzeitFehltHinweis.jsx",
+      "src/components/MonatFeld.jsx"
      ],
      "ancres": [
       "${a}@src/legacy/App.jsx:4686",
@@ -13950,7 +13951,7 @@
       "baustellen-adressen.panel@src/modules/stammdaten/BaustellenAdressenPanel.jsx:88",
       "baustellen-adressen.stand@src/modules/stammdaten/BaustellenAdressenPanel.jsx:89",
       "beenden@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:636[geste]",
-      "beiseite-hinweis@src/components/OfflineLeiste.jsx:241",
+      "beiseite-hinweis@src/components/OfflineLeiste.jsx:264",
       "bestaetigung-zuruecknehmen@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:490[geste]",
       "bestaetigung.entschieden@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:816",
       "bestaetigung.fall-erledigt@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:875",
@@ -15283,7 +15284,6 @@
       "material-engpass-avant-einsatz@src/legacy/App.jsx:15640",
       "material-etiketten-qr-einzel@src/modules/material/components/MaterialVerfolgung.jsx:1613",
       "material-je-baustelle@src/modules/material/components/MaterialBaustellen.jsx:242",
-      "material-kpi-@src/modules/material/components/MaterialVerfolgung.jsx:841[prop]",
       "material-lage-cout-pour-rien@src/modules/material/components/MaterialLage.jsx:144",
       "material-lage-reutilisation@src/modules/material/components/MaterialLage.jsx:114",
       "material-mitarbeiter-entfernt@src/modules/material/components/MaterialVerfolgung.jsx:1285[ausdruck]",
@@ -15874,7 +15874,7 @@
       "schulung-kosten-verteilung@src/modules/verwaltung/components/VerwaltungBereich.jsx:1580",
       "sd-nachweis@src/modules/einsatzsteuerung/components/SchichtDetail.jsx:666",
       "showroom@src/legacy/App.jsx:18213",
-      "sicht-hinweis@src/components/OfflineLeiste.jsx:229",
+      "sicht-hinweis@src/components/OfflineLeiste.jsx:215",
       "sitzung.bleiben@src/components/SitzungsWache.jsx:127",
       "sitzung.warnung@src/components/SitzungsWache.jsx:120",
       "sonstige-text@src/legacy/App.jsx:22052",

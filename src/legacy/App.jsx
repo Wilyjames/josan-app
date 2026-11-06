@@ -14721,7 +14721,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
             onClick={()=>setFlag(b,"re",true)}>{tt("RE setzen ✓")}</button></div>))
         :<div className="okrow">{I.check}<span>{tt("Alle RE gesetzt.")}</span></div>}</Sec>
     </div></>}
-    {seg==="verlauf"&&<Sec n="⟲" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
+    {seg==="verlauf"&&<Sec n="⟲" t={`LN-Verlauf — alle Wochen (${verlauf.length})`}>
       {verlauf.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("von")}</th><th/></tr></thead>
         <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
@@ -15261,7 +15261,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={berlinTag(week.monday)} onBeleg={onBeleg}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
     {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
-      const ist=pg.ist;return(<Sec n="⛽" t="KRAFTSTOFF-PROGNOSE — LAUFENDE WOCHE"
+      const ist=pg.ist;return(<Sec n="⛽" t="Kraftstoff-Prognose — laufende Woche"
         sub={`Voraussichtlicher Kraftstoff dieser Woche aus den geplanten „mit Auto“-Schichten × Ø-Verbrauch je Auto-Schicht (Basis: ${pg.basisWochen} berechnete Woche${pg.basisWochen===1?"":"n"}). Indikativ — der Wochen-Verlauf unten bleibt maßgeblich.`}>
         <div className="prog-grid">
           <div className="prog-card"><span className="prog-k">{tt("Geplante Auto-Schichten")}</span><b className="prog-v">{pg.autoSchichten}</b></div>
@@ -16866,7 +16866,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         printLohnabrechnung(data,sd,selMa,mk,ist,toast,maP?kategorienAusDaten({monat:mk,ma:maP,antraege:antraege||[],
           schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd}):[],befund);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
-    <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
+    <Sec n="W" t={`Wochen-Verlauf — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
       {/* 04.09 (ronde responsive) : cinq colonnes de lecture → cartes sous 620 px. */}
       {Object.keys(maWochen).length?<div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Woche")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th></tr></thead>
@@ -16879,7 +16879,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           <td className="r" data-lbl={tt("Zuschläge")}>{o.zu?euro(o.zu):"–"}</td><td className="r b" data-lbl={tt("Brutto €")}>{euro(o.brutto)}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Keine Einsätze.")}</Empty>}
     </Sec>
-    <Sec n="M" t={`${monthLabel(mk).toUpperCase()} IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN`}
+    <Sec n="M" t={`${monthLabel(mk).toUpperCase()} im Detail — jeder Einsatz mit Zuschlägen`}
       sub={`Aktive Regeln: ${zuNames.join(" · ")||"keine"} — einstellbar im Tab „Zuschläge & Feiertage“.`}>
       {/* UPDATE 1 · 29.09.2026 (clause 219) — LA RÈGLE DE LA COMBINAISON, LÀ OÙ
           LA COLONNE « Funktion » MONTRE UNE PAIRE. La colonne écrit « 302
@@ -17527,7 +17527,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
-    <Sec n="M" t="MONAT FÜR MONAT" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
+    <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th></tr></thead>
         <tbody>{Object.entries(proMonat).sort((a,b)=>a[0].localeCompare(b[0])).map(([mk,o])=>(
@@ -17579,7 +17579,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         text:tt("Die Beträge werden dann nicht mehr automatisch geliefert."),
         details:`${(rechnreg&&rechnreg.rows&&rechnreg.rows.length)||0} ${tt("Zeile(n)")}\n${tt("Dieser Schritt ist unwiderruflich — die Datenbank muss neu hochgeladen werden.")}`,wort:tt("LÖSCHEN")}))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
     </Sec>
-    <Sec n="Σ" t="KOSTENMODELL — PAUSCHALEN JE FUNKTION"
+    <Sec n="Σ" t="Kostenmodell — Pauschalen je Funktion"
       sub="Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automatisch auf die Einsätze. Reale Ausgaben derselben Kategorie zählen NICHT doppelt — sie laufen in den Deckungs-Vergleich unten.">
       <div className="fin-form">
         <JosanWahl className="inp" value={nk.kat} onChange={e=>setNk({...nk,kat:e.target.value})}>{KM_KAT.map(k=><option key={k}>{k}</option>)}</JosanWahl>
@@ -17601,7 +17601,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <button className="edp-del" onClick={()=>setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)})}>{tt("×")}</button></div>);})
         :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
-    <Sec n="−€" t="AUSGABEN (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
+    <Sec n="−€" t="Ausgaben (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
       <div className="hint" data-testid="finanzen-ausgaben-nur-lesen" style={{margin:"0 0 10px"}}>
         {tt("Nur noch lesen — neue Ausgaben werden dort erfasst, wo sie entstehen; die Statistik rechnet sie mit allen Kosten.")}
         <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:6}}>
@@ -19241,7 +19241,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         cercle des règles d'exploitation plutôt que celui de la Sperrregel,
         parce qu'un horizon trop long remplit la file de TOUT LE MONDE : c'est
         donc un réglage d'exploitation, pas un réglage de la Verwaltung. */}
-    {darfRegelnAendern&&<Sec n="📅" t="VORSCHAU — HORIZONT"
+    {darfRegelnAendern&&<Sec n="📅" t="Vorschau — Horizont"
       sub="Wie weit nach vorn sucht die Vorschau nach Nachweisen, die vor einer geplanten Schicht ablaufen?">
       <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}
         <input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
@@ -19276,7 +19276,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
-        </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="Module je Profil — kein · Lesen · Schreiben · Lesen + Schreiben" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
+        </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="Module je Profil — kein · Lesen · Schreiben · Lesen + Schreiben" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
     <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`Mitarbeiter (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.

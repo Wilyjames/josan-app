@@ -38,14 +38,22 @@ const konstrukteur = (wert) => ({
 });
 vi.mock("../../supabase.js", () => ({
   supabase: {
-    rpc: () => konstrukteur({ data: null, error: null }),
+    // HOTFIX 06.11.2026 : le faux serveur répond comme le vrai — le verrou des mois clos une
+    //  LISTE, la sonde un TEXTE, le passage de suppression s'ouvre. Un `null` y est désormais une
+    //  lecture tombée (ou un refus des tables), qui arrête la cascade avant le lot.
+    rpc: (nom) => konstrukteur(nom === "baustelle_lohnmonate_gesperrt" ? { data: [], error: null }
+      : nom === "app_state_probe" ? { data: "ok", error: null }
+        : nom === "baustellen_loeschlauf_oeffnen" ? { data: "00000000-0000-4000-8000-000000000455", error: null }
+          : nom === "baustelle_tabellen_loeschen" ? { data: { zeilen: 0 }, error: null }
+            : { data: null, error: null }),
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
   },
 }));
 
 const { MEM, sGet, sSet, setDemo, setGlobalDemo } = await import("../storage.js");
-const { baustellenLoeschplan, baustelleSidecarsLoeschen,
-  baustelleKaskadenWiederaufnehmen, KASKADE_ART_BAUSTELLE } = await import("../baustelleCascade.js");
+const { baustellenLoeschplan, baustelleSidecarsLoeschen, kaskadeWiederaufnahmeVorschau,
+  baustelleKaskadeWiederaufnehmen, kaskadePlanAbdruck, KASKADE_ART_BAUSTELLE } = await import("../baustelleCascade.js");
+const { setVerlaufAkteur } = await import("../verlauf.js");
 const { absichtSchreiben, kaskadeId } = await import("../kaskade-journal.js");
 const { fuhrparkRepository } = await import("../../modules/fuhrpark/repository.js");
 
@@ -63,6 +71,7 @@ describe("n°455 · la cascade lisait le Fuhrpark sous sa forme d'objet, et jama
   beforeEach(() => {
     setDemo(false); setGlobalDemo(false);
     Object.keys(MEM).forEach((k) => delete MEM[k]);
+    setVerlaufAkteur({ name: "Nina Brandt", drole: "master" });   // HOTFIX 06.11.2026 (H1.1)
   });
 
   // ------------------ ① UNIT : la forme, et ce qu'on en lit ------------------
@@ -122,20 +131,26 @@ describe("n°455 · la cascade lisait le Fuhrpark sous sa forme d'objet, et jama
   });
 
   // ---------- ⑤ KETTE : la porte du CHARGEMENT, celle qui rendait grave ----------
-  it("⑤ KETTE — la REPRISE au chargement ne perd pas le parc non plus", async () => {
-    // C'est ce chemin-là qui rendait le défaut dangereux : la branche est
-    // rejouée sans que personne n'ait cliqué, à chaque ouverture de page,
-    // tant qu'une intention reste ouverte.
+  it("⑤ KETTE — la REPRISE (demandée, après son aperçu) ne perd pas le parc non plus", async () => {
+    // C'est ce chemin-là qui rendait le défaut dangereux : la branche était
+    // rejouée sans que personne n'ait cliqué. HOTFIX 06.11.2026 : plus aucune
+    // reprise ne part seule ; celle qu'on demande rejoue `speicher` ici parce
+    // que le Kasten n'est plus planifié (2 bis) et que le plan est celui noté.
     await sSet("state:fuhrpark", NACKT);
-    await absichtSchreiben({ id: kaskadeId(KASKADE_ART_BAUSTELLE, [ZIEL]),
-      art: KASKADE_ART_BAUSTELLE, ziele: [ZIEL], zweige: ["speicher"], wer: "Nina Brandt" });
+    const leer = [{ tag: "KW38", blocks: [] }];
+    const kid = kaskadeId(KASKADE_ART_BAUSTELLE, [ZIEL]);
+    await absichtSchreiben({ id: kid, art: KASKADE_ART_BAUSTELLE, ziele: [ZIEL], zweige: ["speicher"], wer: "Nina Brandt",
+      planAbdruck: kaskadePlanAbdruck(baustellenLoeschplan(leer, { baustellen: [ZIEL] })) });
 
-    const raus = await baustelleKaskadenWiederaufnehmen([{ tag: "KW38", blocks: [] }]);
-    expect(raus[0].wiederaufgenommen, "la reprise a bien rejoué la cascade").toBe(true);
+    const akteur = { name: "Nina Brandt", drole: "master" };
+    const vorschau = await kaskadeWiederaufnahmeVorschau(kid, { weeks: leer, akteur });
+    expect(vorschau.nurZweige, "l'aperçu nomme ce qui repart").toEqual(["speicher"]);
+    const raus = await baustelleKaskadeWiederaufnehmen(kid, { vorschau, weeks: leer, akteur });
+    expect(raus.kaskadeGeschlossen, "la reprise a bien rejoué la cascade, et l'a fermée").toBe(true);
 
     const nachher = await sGet("state:fuhrpark", null);
     expect(Array.isArray(nachher), "et le parc a gardé sa forme").toBe(true);
     expect((await fuhrparkRepository.uebersicht()).fahrzeuge,
-      "personne n'a cliqué, et personne n'a rien perdu").toHaveLength(2);
+      "personne n'a rien perdu").toHaveLength(2);
   });
 });

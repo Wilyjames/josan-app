@@ -49,7 +49,7 @@
 //    2. `datev()` — l'export du LOHNBÜRO : `hSum+=r.net` remplissait la colonne
 //       « Stunden » avec le plan pendant que « Betrag » venait du réel.
 //    3. la ligne de détail du Lohn-Monat (celle qui a trahi le manque).
-//    4. « MONAT IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN ».
+//    4. « MONAT im Detail — jeder Einsatz mit Zuschlägen ».
 //    5. les deux agrégats déjà corrigés.
 //
 //  Le CSV, lui, lit l'agrégat (`v.net`) : il suit sans être touché.

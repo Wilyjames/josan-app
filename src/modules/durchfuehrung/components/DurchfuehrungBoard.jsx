@@ -400,7 +400,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       {konflikte.length > 0 &&
         <section className="sec" data-anker="df.widersprueche">
           <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-            <span className="sec-t">{tt("WIDERSPRÜCHE")} ({konflikte.length})</span></div>
+            <span className="sec-t">{tt("Widersprüche")} ({konflikte.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.")}</div>
             {konflikte.map((k, i) => (

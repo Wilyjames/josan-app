@@ -27,7 +27,7 @@ describe("n°7 — Ausgaben werden an der Abteilung erfasst", () => {
   });
 
   it("die alten Ausgaben bleiben lesbar, und der Weg zur Abteilung ist da", () => {
-    expect(FIN).toContain('t="AUSGABEN (real)"');
+    expect(FIN).toContain('t="Ausgaben (real)"');
     expect(FIN).toContain("F.ausgaben.slice().sort(");
     expect(FIN).toContain('data-testid="finanzen-ausgaben-nur-lesen"');
     for (const v of ["kosten", "psakleidung", "fzkosten", "statkosten"]) expect(FIN, v).toContain(`zuAbteilung("${v}")`);

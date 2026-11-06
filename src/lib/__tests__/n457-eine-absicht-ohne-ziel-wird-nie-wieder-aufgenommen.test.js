@@ -41,6 +41,7 @@ import { fileURLToPath } from "node:url";
 import { MEM, setDemo, setGlobalDemo, sGet } from "../storage.js";
 import { KASKADE_JOURNAL_KEY } from "../kaskade-journal.js";
 import { baustelleSidecarsLoeschen, KASKADE_ZWEIGE } from "../baustelleCascade.js";
+import { setVerlaufAkteur } from "../verlauf.js";
 
 /** Le faux serveur est un THENABLE NU, comme `PostgrestFilterBuilder` : il
  *  porte `then` et rien d'autre. Un faux plus généreux que le vrai a déjà
@@ -55,6 +56,10 @@ vi.mock("../../supabase.js", () => ({
         return konstrukteur({ data: "11111111-2222-3333-4444-555555555555", error: null });
       }
       if (nom === "baustelle_tabellen_loeschen") return konstrukteur({ data: { zeilen: 3 }, error: null });
+      // HOTFIX 06.11.2026 : le verrou des mois clos rend une LISTE, la sonde un TEXTE, comme le
+      //  vrai serveur — un `null` y est désormais une lecture tombée, qui arrête la cascade.
+      if (nom === "baustelle_lohnmonate_gesperrt") return konstrukteur({ data: [], error: null });
+      if (nom === "app_state_probe") return konstrukteur({ data: "ok", error: null });
       return konstrukteur({ data: null, error: null });
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -64,6 +69,8 @@ vi.mock("../../supabase.js", () => ({
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); setGlobalDemo(false);
+  // HOTFIX 06.11.2026 (H1.1) : un rôle inconnu est un refus ; la session de la Disposition.
+  setVerlaufAkteur({ name: "Banc", drole: "master" });
 });
 
 /** Un plan qui ne porte QUE des références — le cas qui ouvrait une intention

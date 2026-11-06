@@ -74,4 +74,10 @@ export const REFONTE_BASIS_CSS = `
  .shell .sec-ic{width:36px;height:36px;border-radius:11px;background:var(--akzent-weich)}
  .shell .card{border-radius:var(--hg-r-kachel)}
 }
+/* LONGUES LISTES : une liste longue défile dans sa boîte, comme .table-scroll (62vh), la ligne des titres reste en haut ; arrivée au bout, la page reprend la molette. Papierkorb (Dokumente) et écarts de la Durchführung. */
+@media screen{
+ .shell .content .pk-rahmen{max-height:62vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+ .shell .content .pk-rahmen>.tbl>thead>tr>th{position:sticky;top:0;z-index:2}
+ .shell .content .sec-b:has(>.kf-item:nth-of-type(9)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+}
 `;
