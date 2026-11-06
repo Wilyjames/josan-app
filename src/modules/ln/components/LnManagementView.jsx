@@ -579,7 +579,7 @@ export default function LnManagementView(props) {
         {/* Sakra + contact */}
         <div className="ln-card-z">
           {e.sakra
-            ? <span className="ln-sakra">⭐ {e.sakra}<ContactActions tel={e.sakraTel} mail={e.sakraMail} /></span>
+            ? <span className="ln-sakra">⭐ {e.sakra}<ContactActions name={e.sakra} tel={e.sakraTel} mail={e.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {e.team.join(", ") || "—"}</span>}
         </div>
 
@@ -588,7 +588,7 @@ export default function LnManagementView(props) {
         {e.ap && (e.ap.name || e.ap.tel || e.ap.mail) &&
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
-            <ContactActions tel={e.ap.tel} mail={e.ap.mail} />
+            <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
             {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
@@ -884,13 +884,13 @@ export default function LnManagementView(props) {
 
         <div className="ln-card-z">
           {box.sakra
-            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions tel={box.sakraTel} mail={box.sakraMail} /></span>
+            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions name={box.sakra} tel={box.sakraTel} mail={box.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {bz.ziele.join(", ") || "—"}</span>}
         </div>
         {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
-            <ContactActions tel={box.ap.tel} mail={box.ap.mail} />
+            <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
             {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 

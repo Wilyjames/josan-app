@@ -45,7 +45,7 @@ describe("R3.4 · keine Glocke ohne Geste", () => {
     for (const d of ["material/components/MaterialWaechter.jsx", "koordination/components/KoordinationWaechter.jsx"])
       expect(readFileSync("src/modules/" + d, "utf8"), d).toMatch(/!istVerweigerung\(e\)\) zuletzt\.current = null/);
     const repo = readFileSync("src/modules/notifications/repository.js", "utf8");
-    expect(repo, "EIN Mechanismus").toMatch(/await serverHatSchon\(offen\)/);
+    expect(repo, "EIN Mechanismus").toMatch(/await serverHatSchon\(offen[,)]/);   // notfall-sakra tour 3 : serverHatSchon(offen, vorab) garde le bericht à blanc ; un seul mécanisme, même appel
     expect(repo).not.toMatch(/nurUnbekannte|nurNeue/);
   });
 });

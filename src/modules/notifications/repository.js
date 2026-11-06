@@ -1709,9 +1709,9 @@ function schonGesendet(n) {
 function merkeGesendet(n, r) {
   if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
 }
-function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
+function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
 /** Pour les bancs. */
-export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; }
+export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
 // ============================================================
 //  R3.4 · 28.10.2026 (Écran-Test Staging) — UN ENVOI REFUSÉ NE SE REJOUE PAS À
 //  CHAQUE OUVERTURE. Mesuré : unterkunft, 1 à 8 `glocke_senden` à CHAQUE
@@ -1737,6 +1737,60 @@ function merkeFehlversuch(liste) {
     fehlversuche.set(id, { sig, n: zahl, bis: zahl >= 2 ? Date.now() + Math.min(GESENDET_NACHLAUF_MS, SENDE_PAUSE_MS * 2 ** (zahl - 2)) : 0 });
   }
 }
+// 06.11.2026 · lot notfall-sakra — LE COMPTE RENDU DU SERVEUR, RENDU À
+// L'APPELANT. `glocke_senden` dit quels avis il a déviés (`umgeleitet` : un
+// `ma:<id>` sans compte part à la Verwaltung) ou n'a remis à personne
+// (`ohne_empfaenger`). `sendeAlle` le jetait ; le Notfall en a besoin pour dire
+// à l'Einsatzleitung « Sakra ohne App-Konto ». Propriété NON énumérable : le
+// tableau rendu reste, pour tout autre lecteur, exactement le même.
+//
+// Tour 4 (m3) — LE MÉMO NE TAIT PLUS UNE DÉVIATION. Un avis réémis à
+// l'identique dans la fenêtre du mémo (`schonGesendet`) ne repart pas, donc le
+// serveur ne dit rien de lui. On garde, par id, la dernière déviation qu'il a
+// nommée (`umgeleitet` / `ohne_empfaenger`) et on la rend aussi pour un avis
+// court-circuité. `gefragt` : les ids que le serveur a vus dans CETTE réponse ;
+// ceux qu'il n'a pas nommés sont remis, leur ancienne déviation s'efface.
+//
+// Tour 5 (m-c1) : une entrée vit comme le mémo d'envoi (GESENDET_NACHLAUF_MS),
+// depuis la dernière fois qu'elle a servi ; `vergiss` l'efface aussi. La
+// table ne grossit donc plus sans fin.
+// Tour 5 (m-c2) : `nennt` = les sortes que CETTE réponse sait nommer. La porte
+// à blanc ne sait jamais nommer `umgeleitet` : son silence n'efface donc pas
+// une déviation connue (seulement `ohne_empfaenger`). L'envoi réel nomme les deux.
+const ZUSTELL_ARTEN = ["umgeleitet", "ohne_empfaenger"];
+const ZUSTELLUNG = new Map();   // id → { k: "umgeleitet" | "ohne_empfaenger", am }
+function zustellungAufraeumen(jetzt = Date.now()) {
+  for (const [id, e] of ZUSTELLUNG) if (jetzt - e.am >= GESENDET_NACHLAUF_MS) ZUSTELLUNG.delete(id);
+}
+/** Pour les bancs. */
+export function _zustellungAnzahl() { return ZUSTELLUNG.size; }
+function mitServerBericht(arr, srv, lot = [], gefragt = [], nennt = ZUSTELL_ARTEN) {
+  if (!Array.isArray(arr)) return arr;
+  const jetzt = Date.now();
+  zustellungAufraeumen(jetzt);
+  const hat = srv && typeof srv === "object";
+  const b = hat ? { ...srv } : {};
+  if (hat) {
+    const genannt = new Set();
+    for (const k of ZUSTELL_ARTEN) for (const id of Array.isArray(b[k]) ? b[k] : []) { ZUSTELLUNG.set(String(id), { k, am: jetzt }); genannt.add(String(id)); }
+    for (const n of gefragt) {
+      const id = n && n.id ? String(n.id) : "";
+      const e = id && ZUSTELLUNG.get(id);
+      if (e && !genannt.has(id) && nennt.includes(e.k)) ZUSTELLUNG.delete(id);
+    }
+  }
+  let ergaenzt = false;
+  for (const n of lot) {
+    const id = n && n.id ? String(n.id) : "";
+    const e = id && ZUSTELLUNG.get(id);
+    if (!e) continue;
+    e.am = jetzt;   // elle a servi : elle vit encore une fenêtre
+    const liste = Array.isArray(b[e.k]) ? b[e.k].map(String) : [];
+    if (!liste.includes(id)) { b[e.k] = [...liste, id]; ergaenzt = true; }
+  }
+  if (hat || ergaenzt) Object.defineProperty(arr, "serverBericht", { value: b, enumerable: false });
+  return arr;
+}
 async function senden(offen, fn) {
   if (offen.length && offen.every(pausiert)) {
     const e = new Error("glocke_senden pausiert (wiederholter Fehlversuch)"); e.pausiert = true; throw e;
@@ -1760,7 +1814,7 @@ async function senden(offen, fn) {
 // ============================================================
 let unveraendertTuerFehlt = false;
 const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
-async function serverHatSchon(offen) {
+async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
   if (unveraendertTuerFehlt) return 0;
   const mitId = offen.filter((n) => quelleVon(n));
   if (!mitId.length) return 0;
@@ -1768,6 +1822,7 @@ async function serverHatSchon(offen) {
   try { r = await tables.tabelleUnveraendert(mitId); }
   catch (e) { console.warn("[notifications] glocke_unveraendert_lesen", e); return 0; }
   if (!r) { unveraendertTuerFehlt = true; return 0; }
+  if (ablage) ablage.bericht = r;
   const da = new Set((Array.isArray(r.unveraendert) ? r.unveraendert : []).map(String));
   // R3.4 · 28.10.2026 : sans destinataire, dans TOUS les modes. glocke_senden
   // n'écrirait rien, et la copie au magasin ne serait lue par personne non
@@ -2036,15 +2091,21 @@ const _notificationsRepositoryRoh = {
       // reste celui du lot.
       let schon = lot.map(schonGesendet);
       let offen = lot.filter((_, i) => !schon[i]);
-      if (offen.length && await serverHatSchon(offen)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
-      if (!offen.length) return schon;
+      // 06.11.2026 · tour 3 notfall-sakra : la réponse À BLANC compte aussi.
+      // Un `ma:<id>` sans compte et sans Verwaltung y est classé
+      // `ohne_empfaenger` et ne repart pas — le compte rendu doit donc
+      // suivre ce retour-là, sinon l'appelant croit l'avis remis.
+      const vorab = {};
+      const gefragt = offen;
+      if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
+      if (!offen.length) return mitServerBericht(schon, vorab.bericht, lot, vorab.bericht ? gefragt : [], ["ohne_empfaenger"]);
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
         const srvOhne = await senden(offen, () => tables.tabelleSenden(ms));
         offen.forEach((n, i) => merkeGesendet(n, ms[i]));
         if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
         let k = 0;
-        return lot.map((_, i) => schon[i] || ms[k++]);
+        return mitServerBericht(lot.map((_, i) => schon[i] || ms[k++]), srvOhne, lot, offen);
       }
       const srv = await senden(offen, () => tables.tabelleSenden(offen));
       // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
@@ -2054,7 +2115,7 @@ const _notificationsRepositoryRoh = {
       offen.forEach((n, i) => merkeGesendet(n, rOffen[i]));
       if (!unveraendert && etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       let j = 0;
-      return lot.map((_, i) => schon[i] || rOffen[j++]);
+      return mitServerBericht(lot.map((_, i) => schon[i] || rOffen[j++]), srv, lot, offen);
     }
     const r = await backends[be].sendeAlle(lot);
     const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
