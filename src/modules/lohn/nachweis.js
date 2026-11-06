@@ -29,9 +29,9 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
+import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { absenzBezahlt, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
+import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
 import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
@@ -253,10 +253,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // La carte sépare les deux : `null` pour « pas de relevé », et
   // `karte.magazine.ist` pour « personne ne m'a donné le magasin ».
   const karte = karteOder(befund, { ist });
-  const ma = maByName(sd, name) || { name };
+  const stammAus = maByName(sd, name) ? null : lohnStamm(sd, name); if (stammAus) sd = stammAus.sd; const ma = (stammAus && stammAus.ma) || maByName(sd, name) || { name };   // 06.11.2026 · AUDIT L-B5 (AS-2) : un homme SORTI (fiche retirée, `mitarbeiterEntfernen`) se lit au registre `sd.austritte` — contrat et taux du jour du départ, comme l'Einsatzlohn (`lohnStamm`) ; sans cela l'Aufbau AZK retenu le mois d'avant n'était jamais versé
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
-  const vertragRoh = vertragMitVolumen(ma, sd); const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id, sd, { vertragStunden: vertragRoh && vertragRoh.stunden });   // K1-AZK : le Soll RÉGLÉ (Wochenstunden, ou Arbeitstage × la Tagesreferenz de la règle ÜZ) ; null sans réglage · FEHLER 6 : rang MA > Vertrag > Standard
+  const maMonat = maVertragAm(ma, /^\d{4}-\d{2}$/.test(String(monat || "")) ? `${monat}-${String(new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` : null); const vertragRoh = vertragMitVolumen(maMonat, sd); /* 06.11.2026 · AUDIT L-B4 (AS-1) : le Soll d'un mois est celui du contrat EN VIGUEUR à la fin de CE mois (ma.vertragVerlauf, lib/vertrag.js#vertragAm) — rejouer octobre en novembre ne prend plus le contrat de novembre */ const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id, sd, { vertragStunden: vertragRoh && vertragRoh.stunden });   // K1-AZK : le Soll RÉGLÉ (Wochenstunden, ou Arbeitstage × la Tagesreferenz de la règle ÜZ) ; null sans réglage · FEHLER 6 : rang MA > Vertrag > Standard
   // n°143 : un Soll imposé remplace le volume du contrat — c'est ainsi que le
   // document Büro se juge contre SON propre Soll, sans toucher au reste.
   const vertrag = (+sollStunden > 0)
@@ -271,7 +271,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // sien. Le taux et le seuil restent ceux du réglage : ce sont des nombres
   // imprimés, pas une frontière d'argent.
   const vma = vmaRegelAm(sd, monat);
-  const mitZuschlag = zuschlaegeErlaubt(ma);
+  const mitZuschlag = zuschlaegeErlaubt(maMonat);   // L-B4 : le contrat du mois (le jour près, `zuschlagVertragGesperrt(ma, sd, d)` plus bas)
 
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
   const zeilen = [];

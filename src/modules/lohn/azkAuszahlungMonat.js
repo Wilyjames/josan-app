@@ -17,7 +17,7 @@
 import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js";
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
@@ -92,7 +92,13 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
   if (!monat || (!folge && !azkAuszahlungGilt(sd, monat)) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   const jeName = einsaetzeJeName(einsaetze);   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : die Kette bekommt nur die Einsätze DES Mitarbeiters
-  for (const ma of personal || (sd && sd.mitarbeiter) || []) {
+  // 06.11.2026 · AUDIT L-B5 (AS-2) : le registre des départs (`sd.austritte`) garde contrat et taux « pour payer une
+  // dernière fois ». Celui qui est sorti CE mois-ci ou le mois d'avant touche encore l'Aufbau retenu le mois d'avant
+  // (LN-ABGLEICH : retenu en M, versé en M+1) — sans cela, la sortie effaçait le Grundlohn retenu.
+  const ausgetreten = Object.entries((sd && sd.austritte) || {})
+    .filter(([id, e]) => e && e.datum && e.name && [monat, monatVerschieben(monat, -1)].includes(String(e.datum).slice(0, 7)) && ausgeschiedenerStamm(sd, id))
+    .map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }));
+  for (const ma of [...(personal || (sd && sd.mitarbeiter) || []), ...ausgetreten]) {
     if (!ma || !ma.name) continue;
     const key = namensSchluessel(ma.name);
     const einsaetze = jeName.get(key) || [];   // dieselbe Auswahl wie `gleicherName(e.name, ma.name)` in nachweisMonat / azkStartMonat / azkJournalFuer — in derselben Reihenfolge
