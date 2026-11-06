@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 03:08 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 03:34 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
@@ -6,7 +6,12 @@
   - 2 : plus de reprise automatique (ni démarrage, ni réseau, ni geste) ; avis « Löschung unterbrochen – prüfen » ; reprise explicite après l'aperçu, refusée si le plan a changé ou s'il n'a pas été enregistré ; 2 bis : jamais de ré-indexation positionnelle en reprise (la corruption du staging) ;
   - 4 : vérifier qu'une RPC tenue pour une lecture n'écrit pas au journal (§5 de gate-sweep) ; si oui, la classer en écriture côté client. Aucune migration sans le coordinateur.
   - 5 : le lot « abandon » (archiver une cascade ouverte, sans rien supprimer, l'entrée et son plan gardés) est accordé par le coordinateur, en lot séparé : un commit au-dessus du hotfix accepté, avec sa propre relecture adverse ;
-  - Banc rouge d'abord, 12 mutants au moins, deux relectures adverses (jusqu'à 3 tours), puis portages des deux commits sur a1af85c58 et ed9777fb2. Un hash par base.
+  - **Lot H1** (audit de la prod du coordinateur, GO 03:25 Berlin, SYNC/AUDIT-PROD-ca85b48a4.md), INTÉGRÉ au même commit. L'agent a été relancé à 02:31 UTC ; il en était à la lecture, rien n'était modifié.
+    - H1.1 : darfKaskade refuse par défaut et prend le rôle de l'acteur courant. La reprise vérifie le droit de l'acteur courant, jamais eintrag.drole. Aucun droit ni rôle n'est changé, roles.js et App.jsx sont intouchés.
+    - H1.2 : la Vorprüfung est fermée en cas d'échec (« Vorprüfung nicht möglich, nichts gelöscht »).
+    - H1.3 : pas de chat:konv mis à null sans lecture certaine ni écriture réussie à la cible. Sinon, la branche chat s'arrête, chatindex reste inchangé et la branche reste non finie.
+    - storage.js, supabase.js et planung.js (H2, gate-sweep) et chat/repository.js (H3, train 22) ne sont pas touchés.
+  - Banc rouge d'abord, 12 mutants au moins plus 2 par point H1, deux relectures adverses (jusqu'à 3 tours), puis portages des deux commits sur a1af85c58 et ed9777fb2. Un hash par base. À la livraison, cueillette à blanc aussi sur B (audit/train21 @ 4bc7f3320).
 - **Wilfrid dort** (01:47 Berlin) : « prochaine décision tu tranches selon ton Vorschlag ». Décisions prises dans mon ressort, avec leur raison :
   1. (00:55 UTC) préparer mon lot pour les deux bases, A et B : il sera prêt quel que soit son choix ;
   2. (01:18 UTC) réduire la relecture du push de K3 : son angle d5 faisait double emploi avec le portage de ma garde, qui joue aussi la garde de K3 ; les angles fusion et bancs larges sont reportés, puisque audit/train21 a la chaîne au point fixe, les portes à 0/0 et le banc à 395/395 ;
@@ -15,6 +20,8 @@
      - J'ai remis en pause les deux relectures les moins prioritaires, K3 trois et tuto-retour, et retiré leurs worktrees (1,9 et 1,7 Go, surtout les SCHNAPPSCHUSS-BANC de LAUF-4) : on est remonté à 11 Go.
      - K3 trois est relancée à 02:02 UTC dans un worktree allégé : src, scripts et public seulement ; les docs sont lues par git show.
      - Tuto-retour, qui a besoin de la chaîne, attend la fin des vérificateurs d'e09.
+  5. (02:26 UTC) remettre en pause K3 trois : la moyenne de charge sur 5 min a atteint 8,0, et c'est la consigne du coordinateur (03:19 Berlin). Les points 2 et 5 semblaient faits, le 6 était en cours. Le worktree allégé et les notes sont gardés, la note de reprise est prête.
+  6. (02:30 UTC) intégrer H1 au hotfix plutôt qu'en faire un lot à part : il touche les mêmes fonctions (verrou fermé, reprise, ré-indexation), et deux commits parallèles sur baustelleCascade.js se seraient contredits.
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
@@ -144,6 +151,10 @@
     - `.antrag-dispo-split{display:grid;…}` (styles.js:3974) l'emporte donc sur `.kf-lt{display:flex}` (styles.js:3003), à spécificité égale et placé plus loin : deux colonnes au bureau, une seule sous 1020 px (styles.js:6881-6884).
     - Seul reste de la refonte sur cette grille : `.kf-lt.rf-komm-antr{gap:16px}` (0,2,0), qui donne un écart de 16 px au lieu des 12 de styles.js. C'est cosmétique, à ton choix.
   - Pas de contrôle d'écran de ma part (staging interdit, même en lecture).
+  - Trois manques signalés par les contre-vérifications post-prod sont PRIS PAR LE COORDINATEUR (03:19 Berlin) ; je les note seulement :
+    - les display:none, overflow:hidden et pointer-events:none de la refonte face aux ancres ;
+    - les hex et rgba hors palette (MIT_PALETTE_JETONS) ;
+    - avantApres face à juge-de-vague.
   - **Je n'ai relu que le point 3 et le périmètre des fichiers.** Le reste de ton push, je ne l'ai pas relu. Le coordinateur y a trouvé **3 défauts MAJEURS**, contre-vérifiés (GO 03:05 Berlin), à corriger avant tout :
     - ⧉ ⟳ × par-dessus le compteur du Wochenplan : un clic supprime ou duplique la Schicht ;
     - le fil d'Ariane collé sur la cloche et sur Abmelden ;
