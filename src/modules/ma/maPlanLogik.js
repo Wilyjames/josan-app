@@ -69,14 +69,22 @@ export function startZeit(uhrzeit) {
  *  geaendert (neu zu bestätigen) · ok (alles bestätigt) · leer (keine Schicht).
  * @returns {{art:string, anzahl:number, text:string, knopf:string|null}}
  */
+//  06.11.2026 · ORDRE DE WILFRID — « ça doit être eindeutig… compréhensible… ça doit être
+//  Wochenplan bestätigen » : UN libellé, toujours le même. Et « après un update, en cliquant
+//  sur ce bouton, ce n'est que l'update qu'on bestätigt ». L'état « geändert » ne renvoie plus
+//  à « Ansehen » (03.11, 0b60cc9f6) : le même bouton confirme la ou les Schichten mises à jour
+//  (wochenplanBestaetigen.js), rien d'autre.
+export const WOCHENPLAN_KNOPF = "Wochenplan bestätigen";
 export function naechsteAktion({ faellige = 0, geaenderte = 0, alleGruen = false, freigegeben = true, schichten = 0, vorbei = 0 } = {}) {   // 03.11. (Inhaber) : « on ne doit pas pouvoir confirmer un planning qui est déjà dans le passé » — `geaenderte` zählt nur noch Beantwortbare ; `vorbei` = offene, schon vorbei
   if (!schichten) return { art: "leer", anzahl: 0, text: "Diese Woche keine Schicht geplant", knopf: null };
-  if (faellige > 0 && !freigegeben) return { art: "gesperrt", anzahl: faellige, text: "Die Dispo gibt deinen Plan gleich frei", knopf: null };
-  if (faellige > 0) return { art: "bestaetigen", anzahl: faellige,
-    text: faellige === 1 ? "1 Schicht wartet auf deine Bestätigung" : `${faellige} Schichten warten auf deine Bestätigung`,
-    knopf: faellige === 1 ? "Schicht bestätigen" : `Alle ${faellige} bestätigen` };
-  if (geaenderte > 0) return { art: "geaendert", anzahl: geaenderte,
-    text: geaenderte === 1 ? "1 Schicht wurde geändert" : `${geaenderte} Schichten wurden geändert`, knopf: "Ansehen" };
+  const zuTun = faellige + geaenderte;
+  if (zuTun > 0 && !freigegeben) return { art: "gesperrt", anzahl: zuTun, text: "Die Dispo gibt deinen Plan gleich frei", knopf: null };
+  if (faellige > 0) return { art: "bestaetigen", anzahl: zuTun,
+    text: zuTun === 1 ? "1 Schicht wartet auf deine Bestätigung" : `${zuTun} Schichten warten auf deine Bestätigung`,
+    knopf: WOCHENPLAN_KNOPF };
+  if (geaenderte > 0) return { art: "bestaetigen", update: true, anzahl: geaenderte,
+    text: geaenderte === 1 ? "1 Schicht wurde geändert" : `${geaenderte} Schichten wurden geändert`,
+    knopf: WOCHENPLAN_KNOPF };
   if (alleGruen) return { art: "ok", anzahl: 0, text: "Woche bestätigt — danke!", knopf: null };
   if (vorbei > 0) return { art: "vorbei", anzahl: vorbei, text: "Vorbei — die Einsatzleitung bestätigt", knopf: null };
   return { art: "ok", anzahl: 0, text: "Alles beantwortet", knopf: null };

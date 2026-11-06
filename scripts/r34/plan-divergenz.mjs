@@ -8,7 +8,8 @@
 //  (Tabellen) verschieden sind — mit dem Grund. ES SCHREIBT NICHTS: zwei
 //  SELECT je Woche (set_config ist lokal zur Anweisung). Keine Reparatur.
 //
-//    node scripts/r34/plan-divergenz.mjs --welt=prod|staging [--namen] [--json <datei>]
+//    node scripts/r34/plan-divergenz.mjs --welt=prod|staging --akteur=<uuid> [--namen] [--json <datei>]
+//  06.11.2026 : das lesende Profil wird GENANNT (--akteur), kein « erster Master » mehr.
 //
 //  Ausgabe je abweichender Woche: tag | grund | Kästen KV/Tabellen | Baustellen nur im
 //  KV / nur in den Tabellen (Anzahl; Namen nur mit --namen). Exit 0 = gleich, 1 = Abweichung, 2 = Tür.
@@ -43,8 +44,10 @@ export function wochenUrteil(kvRoh, tabRoh) {
 
 async function main() {
   if (!TUER) { console.error("--welt=prod|production|staging"); process.exit(2); }
-  const akteur = ((await sql(TUER, planTabellenSaetze("", {}, "-").akteur)) || [])[0];
-  if (!akteur) { console.error("kein Profil mit drole master — plan_woche_lesen braucht plan.select"); process.exit(2); }
+  const akteurId = argOf("akteur");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(akteurId)) { console.error("--akteur=<uuid> ist nötig (das Profil, das plan_woche_lesen liest ; kein « erster Master » mehr)"); process.exit(2); }
+  const akteur = ((await sql(TUER, `select id::text as id from public.profiles where id = '${akteurId}'::uuid and coalesce(aktiv, true)`)) || [])[0];
+  if (!akteur) { console.error(`kein aktives Profil ${akteurId}`); process.exit(2); }
   const kv = await sql(TUER, "select key, value from public.app_state where key like 'plan:week:%' order by key");
   const tabTags = await sql(TUER, "select tag from public.plan_wochen where deleted_at is null and kopf is not null");
   const tags = [...new Set([...kv.map((z) => z.key.slice(10)), ...tabTags.map((z) => z.tag)])].sort();

@@ -211,7 +211,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </div>
       </section>
 
-      {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("📍")}</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
+      {uebergaben.length>0&&<section data-anker="mitarbeiter-material-uebergabe" className="sec"><div className="sec-h"><span className="sec-n">{secIkone("📍")}</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
         <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
           {/* n°312 : la carte annonce ce qui est ENCORE DEHORS, pas la
               quantité de l'écriture d'origine. Une remise de 4 dont 2 sont
@@ -659,7 +659,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 {/* S38 — les trois phrases existaient DÉJÀ sous le formulaire
                     (photo, quantité, contrôle en cours) ; le bouton les porte
                     maintenant lui aussi, dans le même ordre de priorité. */}
-                <button className="btn-prim" disabled={busy || rueckUngueltig || !foto}
+                <button data-anker="mitarbeiter-material-zurueck" className="btn-prim" disabled={busy || rueckUngueltig || !foto}
                   title={!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
                     : (mengeNum > rueckMax
                       ? (rueckMax <= 0 && schonPruefung > 0 ? tt("Diese Rückgabe wird bereits vollständig geprüft.") : tt("Du kannst nicht mehr zurückgeben, als dir zugeordnet ist."))

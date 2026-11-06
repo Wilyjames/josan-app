@@ -59,7 +59,7 @@ beforeEach(async () => {
   // Das Hostfenster : `kontoId` ist die Quelle der Warteschlange (storage.js `kontoJetzt`).
   vi.stubGlobal("window", {
     localStorage: ls,
-    storage: { kontoId: () => konto },
+    storage: { kontoId: () => konto, get: async (k) => (store[k] != null ? { value: store[k], version: 1 } : null) },   // H2 · planung.js:1520 : la garde « überholt » exige une lecture FRAÎCHE du KV — la doublure sert le KV « serveur » (sans `get`, la lecture levait et seule la copie de l'appareil répondait)
     addEventListener(n, f) { if (n === "online") onlineHoerer.push(f); },
     removeEventListener() {},
   });

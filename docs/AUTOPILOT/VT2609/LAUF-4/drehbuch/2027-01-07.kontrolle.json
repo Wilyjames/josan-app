@@ -67,10 +67,10 @@
    "text": "Wilfrid Nya : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
-    "ankerVorschlag": [
+    "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen » ; ancre non trouvée dans le code : « master-dashboards-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1498 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -143,10 +143,10 @@
    "text": "Wilfrid Nya : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
-    "ankerVorschlag": [
+    "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren » ; ancre non trouvée dans le code : « master-protokolle-leeren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -219,10 +219,10 @@
    "text": "Wilfrid Nya : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
-    "ankerVorschlag": [
+    "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen » ; ancre non trouvée dans le code : « master-baustellen-waisen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -634,7 +634,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1285 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -756,6 +756,12 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dokument_archiviert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "*"
     }
    ],
    "kontrollen": [],
@@ -1011,10 +1017,10 @@
    "text": "Wilfrid Nya : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
-    "ankerVorschlag": [
+    "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen » ; ancre non trouvée dans le code : « master-backup-mois-reouvert » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"

@@ -170,7 +170,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -257,7 +257,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -365,7 +365,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -1945,7 +1945,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -1980,9 +1980,9 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -2077,7 +2077,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -3393,10 +3393,10 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.einreichen : refus",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1077 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -3423,7 +3423,7 @@
    "tor": "kraftstoffRepository.erinnern",
    "torOrt": "src/modules/kraftstoff/repository.js:2838",
    "eingabe": {
-    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
+    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 19 de Jonas Weber (m01), VT2609-B05 Darmstadt, 200 € libérés le 03.12}",
     "bearbeiter": "Hakan Öz",
     "basis": {
      "art": "rest",
@@ -3431,7 +3431,8 @@
      "methode": "PATCH",
      "filter": {
       "key": "eq.state:fuelreq"
-     }
+     },
+     "quelle": "src/modules/kraftstoff/repository.js:2329"
     }
    },
    "erwartet": {
@@ -4105,87 +4106,9 @@
    }
   },
   {
-   "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
-   "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:43",
-   "akteur": {
-    "profil": "kraftstoff",
-    "konto": "p-rolle-kraftstoff"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2633)",
-   "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
-   "eingabe": {
-    "fahrzeugId": "vt2609-fz-04",
-    "name": "Piotr Zieliński",
-    "betragVorschlag": 300,
-    "maId": "m13"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "kraftstoff",
-     "schirm": "ma:antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage",
-     "ort": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kraftstoffRepository.tuevAbweisen",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2893",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "kraftstoff",
-     "bereich": "kraftstoff"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kraftstoffRepository.tuevAbweisen|LIVE RIGHT REMOVED",
-    "tor:kraftstoffRepository.tuevAbweisen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.tuevAbweisen : refus",
-   "rezept": {
-    "schirm": "ma:antr",
-    "ankerVorschlag": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
-   ],
-   "nach": [
-    "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "kraftstoff"
-    }
-   }
-  },
-  {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:44",
+   "uhr": "2026-12-03T18:43",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -4217,8 +4140,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [
@@ -4271,7 +4195,7 @@
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:45",
+   "uhr": "2026-12-03T18:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -4357,7 +4281,7 @@
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:46",
+   "uhr": "2026-12-03T18:45",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -4437,7 +4361,7 @@
   {
    "id": "2026-12-03|master|rechte-rueckgabe|kraftstoff|kraftstoff#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:47",
+   "uhr": "2026-12-03T18:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4506,7 +4430,6 @@
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
-    "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle"
@@ -4515,7 +4438,7 @@
   {
    "id": "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:48",
+   "uhr": "2026-12-03T18:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4565,7 +4488,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.entscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:49",
+   "uhr": "2026-12-03T18:48",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -4648,7 +4571,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:50",
+   "uhr": "2026-12-03T18:49",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -4732,7 +4655,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:51",
+   "uhr": "2026-12-03T18:50",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -4812,7 +4735,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:52",
+   "uhr": "2026-12-03T18:51",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -4898,7 +4821,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:53",
+   "uhr": "2026-12-03T18:52",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -4981,7 +4904,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.anlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:54",
+   "uhr": "2026-12-03T18:53",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5049,10 +4972,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.anlegen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:238 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -5069,7 +4992,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fallVerwerfen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:55",
+   "uhr": "2026-12-03T18:54",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5135,10 +5058,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.fallVerwerfen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -5156,7 +5079,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:56",
+   "uhr": "2026-12-03T18:55",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5221,10 +5144,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.fragen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-fragen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -5242,7 +5165,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:57",
+   "uhr": "2026-12-03T18:56",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5274,7 +5197,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-klaerung-freigabe-zurueck",
+     "anker": "lohn-freigabe-zurueck",
      "ort": "Lohn (automatisch) › Klärung"
     }
    ],
@@ -5308,10 +5231,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.freigabeZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-klaerung-freigabe-zurueck"
+    "anker": [
+     "lohn-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -5328,7 +5251,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:58",
+   "uhr": "2026-12-03T18:57",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5392,10 +5315,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.freigeben : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigeben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -5412,7 +5335,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.geklaert#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T18:59",
+   "uhr": "2026-12-03T18:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5477,10 +5400,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.geklaert : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-geklaert » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -5497,7 +5420,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:00",
+   "uhr": "2026-12-03T18:59",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5563,10 +5486,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.verwerfenZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -5583,7 +5506,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:01",
+   "uhr": "2026-12-03T19:00",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5671,7 +5594,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:02",
+   "uhr": "2026-12-03T19:01",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5759,7 +5682,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:03",
+   "uhr": "2026-12-03T19:02",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5843,7 +5766,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:04",
+   "uhr": "2026-12-03T19:03",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -5926,7 +5849,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:05",
+   "uhr": "2026-12-03T19:04",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6016,7 +5939,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:06",
+   "uhr": "2026-12-03T19:05",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6076,10 +5999,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnRepository.nachweisErzeugt : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/NachweisTab.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis »"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -6097,7 +6020,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:07",
+   "uhr": "2026-12-03T19:06",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6181,7 +6104,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnSammelRepository.sammelFreigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:08",
+   "uhr": "2026-12-03T19:07",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6280,7 +6203,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:09",
+   "uhr": "2026-12-03T19:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6348,7 +6271,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:10",
+   "uhr": "2026-12-03T19:09",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6431,7 +6354,7 @@
   {
    "id": "2026-12-03|lohn|recht-entzogen|sonderfallRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:11",
+   "uhr": "2026-12-03T19:10",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6515,7 +6438,7 @@
   {
    "id": "2026-12-03|master|rechte-rueckgabe|lohn|lohn#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:12",
+   "uhr": "2026-12-03T19:11",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -6588,9 +6511,125 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "id": "2026-12-03|mitarbeiter|monat-zu|abwesenheitTor.zurueckziehen#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T19:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m15"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "tor": "abwesenheitTor.zurueckziehen",
+   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "eingabe": {
+    "maId": "m15",
+    "typ": "urlaub",
+    "grund": "LAUF 4, essai M : reprise d'une demande ouverte dont le mois est clos",
+    "schalter": true
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Der Monat {monat} ist geschlossen.",
+    "quelle": "src/modules/lohn/repository.js:462"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitTor.zurueckziehen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:286",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Der Monat {monat} ist geschlossen.",
+     "quelle": "src/modules/lohn/repository.js:462"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitTor.zurueckziehen|CLOSED MONTH",
+    "tor:abwesenheitTor.zurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran : App.jsx n'appelle pas cette porte (22520 lignes, zéro appel) et le schalter est AUS par défaut ; la porte est jouée par le banc seul (adaptateur abwesenheitTor.zurueckziehen, scripts/v10/lauf4/banc/aufrufer.mjs)"
+   },
+   "text": "mitarbeiter écrit abwesenheitTor.zurueckziehen daté de novembre après la clôture : refus"
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|ohne-m3|sonstigeAntraegeRepository.schichtenAbgleichen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T19:13",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1798)",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1798",
+   "eingabe": {
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Anträge",
+     "anker": "objekt",
+     "ort": "Anträge › ouverture de la vue (geste de fond, aucun bouton)"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M3",
+     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
+     "ergebnis": "ok",
+     "erwartung": "M3 : la porte marque des demandes « entfallen », ni date de prestation ni montant ; elle passe après la clôture"
+    }
+   ],
+   "deckt": [
+    "kontrolle:sonstigeAntraegeRepository.schichtenAbgleichen|CLOSED MONTH",
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M3) de sonstigeAntraegeRepository.schichtenAbgleichen : M3 : la porte marque des demandes « entfallen », ni date de prestation ni montant ; elle passe après la clôture",
+   "rezept": {
+    "schirm": "Anträge",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T19:14",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -6662,7 +6701,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:14",
+   "uhr": "2026-12-03T19:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -6693,7 +6732,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen",
+     "anker": "df.alle-bestaetigen",
      "ort": "Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen"
     }
    ],
@@ -6725,10 +6764,10 @@
    "text": "Marek Wolf écrit durchfuehrungRepository.alleDurchgefuehrt daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "einsatzleiter-durch-alle-bestaetigen"
+    "anker": [
+     "df.alle-bestaetigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen » ; ancre non trouvée dans le code : « einsatzleiter-durch-alle-bestaetigen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen"
@@ -6737,7 +6776,7 @@
   {
    "id": "2026-12-03|teamleiter|monat-zu|durchfuehrungRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:15",
+   "uhr": "2026-12-03T19:16",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -6769,7 +6808,7 @@
     {
      "profil": "teamleiter",
      "schirm": "durchfuehrung",
-     "anker": "teamleiter-durchfuehrung-abschluss",
+     "anker": "df.nicht-durchgefuehrt",
      "ort": "Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt"
     }
    ],
@@ -6812,7 +6851,7 @@
   {
    "id": "2026-12-03|teamleiter|monat-zu|kontrolleRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:16",
+   "uhr": "2026-12-03T19:17",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -6873,10 +6912,10 @@
    "text": "Marco Lenz écrit kontrolleRepository.setzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) » ; ancre non trouvée dans le code : « teamleiter-praesenz-kontrolle » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -6886,7 +6925,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:17",
+   "uhr": "2026-12-03T19:18",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -6956,7 +6995,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:18",
+   "uhr": "2026-12-03T19:19",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7033,7 +7072,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:19",
+   "uhr": "2026-12-03T19:20",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7128,7 +7167,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:20",
+   "uhr": "2026-12-03T19:21",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7196,7 +7235,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:21",
+   "uhr": "2026-12-03T19:22",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -7266,7 +7305,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:22",
+   "uhr": "2026-12-03T19:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -7334,7 +7373,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:23",
+   "uhr": "2026-12-03T19:24",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7402,7 +7441,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:24",
+   "uhr": "2026-12-03T19:25",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7469,7 +7508,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:25",
+   "uhr": "2026-12-03T19:26",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7548,7 +7587,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.einsteigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:26",
+   "uhr": "2026-12-03T19:27",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7622,7 +7661,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:27",
+   "uhr": "2026-12-03T19:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -7690,7 +7729,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fgVorschlagRepository.speichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:28",
+   "uhr": "2026-12-03T19:29",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -7741,7 +7780,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -7773,10 +7812,10 @@
    "text": "Nils Broder écrit fgVorschlagRepository.speichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -7785,7 +7824,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:29",
+   "uhr": "2026-12-03T19:30",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -7795,7 +7834,7 @@
    "tor": "fuhrparkRepository.ereignisSpeichern",
    "torOrt": "src/modules/fuhrpark/repository.js:1660",
    "eingabe": {
-    "id": "vt2609-erg-lauf4-m",
+    "id": "vt2609-erg-lauf4-w2",
     "fahrzeugId": "vt2609-fz-02",
     "typ": "wartung",
     "datum": "2026-11-30",
@@ -7855,7 +7894,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:30",
+   "uhr": "2026-12-03T19:31",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -7865,7 +7904,7 @@
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
    "torOrt": "src/modules/fuhrpark/repository.js:1662",
    "eingabe": {
-    "id": "vt2609-kk-lauf4-m",
+    "id": "vt2609-kk-lauf4-2",
     "art": "kfz_steuer",
     "fahrzeugId": "vt2609-fz-03",
     "bezeichnung": "LAUF 4, essai : Kfz-Steuer",
@@ -7925,7 +7964,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fuhrparkRepository.panneMelden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:31",
+   "uhr": "2026-12-03T19:32",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -7995,7 +8034,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:32",
+   "uhr": "2026-12-03T19:33",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -8064,7 +8103,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.versicherungSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:33",
+   "uhr": "2026-12-03T19:34",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -8074,7 +8113,7 @@
    "tor": "fuhrparkRepository.versicherungSpeichern",
    "torOrt": "src/modules/fuhrpark/repository.js:1664",
    "eingabe": {
-    "id": "vt2609-vs-lauf4-m",
+    "id": "vt2609-vs-lauf4-2",
     "fahrzeugId": "vt2609-fz-05",
     "kennzeichen": "DA-VT 2605",
     "versicherungsnummer": "VS-LAUF4-0006",
@@ -8137,7 +8176,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.annehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:34",
+   "uhr": "2026-12-03T19:35",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8209,7 +8248,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegEinreichen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:35",
+   "uhr": "2026-12-03T19:36",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -8284,7 +8323,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.belegErgaenzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:36",
+   "uhr": "2026-12-03T19:37",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -8355,7 +8394,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.belegPruefen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:37",
+   "uhr": "2026-12-03T19:38",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8421,7 +8460,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|kraftstoffRepository.einreichen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:38",
+   "uhr": "2026-12-03T19:39",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -8500,10 +8539,10 @@
    "text": "mitarbeiter écrit kraftstoffRepository.einreichen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1077 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -8512,7 +8551,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugBestaetigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:39",
+   "uhr": "2026-12-03T19:40",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -8579,7 +8618,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:40",
+   "uhr": "2026-12-03T19:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8647,7 +8686,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:41",
+   "uhr": "2026-12-03T19:42",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8717,7 +8756,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:42",
+   "uhr": "2026-12-03T19:43",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8785,7 +8824,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:43",
+   "uhr": "2026-12-03T19:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8846,7 +8885,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:624 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -8855,7 +8894,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.vorschussFehlend#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:44",
+   "uhr": "2026-12-03T19:45",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -8923,7 +8962,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnDossierRepository.phaseSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:45",
+   "uhr": "2026-12-03T19:46",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -8989,7 +9028,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:46",
+   "uhr": "2026-12-03T19:47",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9063,7 +9102,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.alsErhalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:47",
+   "uhr": "2026-12-03T19:48",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9127,7 +9166,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -9136,7 +9175,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:48",
+   "uhr": "2026-12-03T19:49",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9207,7 +9246,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:960 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:961 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -9216,7 +9255,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxManuellZuordnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:49",
+   "uhr": "2026-12-03T19:50",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9288,7 +9327,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -9298,7 +9337,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:50",
+   "uhr": "2026-12-03T19:51",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9374,7 +9413,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -9383,7 +9422,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.lnHochladen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:51",
+   "uhr": "2026-12-03T19:52",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9452,7 +9491,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:949 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -9462,7 +9501,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:52",
+   "uhr": "2026-12-03T19:53",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9538,7 +9577,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:53",
+   "uhr": "2026-12-03T19:54",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9603,7 +9642,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -9612,7 +9651,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|lnRepository.einreichen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:54",
+   "uhr": "2026-12-03T19:55",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -9691,7 +9730,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:55",
+   "uhr": "2026-12-03T19:56",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9752,7 +9791,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:190 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -9762,7 +9801,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.zeitraumZuordnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:56",
+   "uhr": "2026-12-03T19:57",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -9838,7 +9877,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.entscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:57",
+   "uhr": "2026-12-03T19:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -9903,7 +9942,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:58",
+   "uhr": "2026-12-03T19:59",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -9969,7 +10008,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T19:59",
+   "uhr": "2026-12-03T20:00",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10037,7 +10076,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.bearbeiten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:00",
+   "uhr": "2026-12-03T20:01",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10062,7 +10101,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-buero-bearbeiten",
+     "anker": "lohn.buero.bearbeiten",
      "ort": "Lohn (automatisch) › Büro"
     }
    ],
@@ -10094,10 +10133,10 @@
    "text": "Sabine Krug écrit bueroRepository.bearbeiten daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-buero-bearbeiten"
+    "anker": [
+     "lohn.buero.bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:798 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -10106,7 +10145,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.eintragen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:01",
+   "uhr": "2026-12-03T20:02",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10164,10 +10203,10 @@
    "text": "Sabine Krug écrit bueroRepository.eintragen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-eintragen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -10176,7 +10215,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.konditionSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:02",
+   "uhr": "2026-12-03T20:03",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10237,10 +10276,10 @@
    "text": "Sabine Krug écrit bueroRepository.konditionSetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -10249,7 +10288,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:03",
+   "uhr": "2026-12-03T20:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -10303,10 +10342,10 @@
    "text": "Bettina Rau écrit bueroRepository.monatPruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -10315,7 +10354,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatSchliessen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:04",
+   "uhr": "2026-12-03T20:05",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10370,10 +10409,10 @@
    "text": "Sabine Krug écrit bueroRepository.monatSchliessen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:924 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -10382,7 +10421,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:05",
+   "uhr": "2026-12-03T20:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -10436,10 +10475,10 @@
    "text": "Bettina Rau écrit bueroRepository.pruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -10448,7 +10487,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:06",
+   "uhr": "2026-12-03T20:07",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10518,7 +10557,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:07",
+   "uhr": "2026-12-03T20:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10591,7 +10630,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.vmaRegelSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:08",
+   "uhr": "2026-12-03T20:09",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10657,7 +10696,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnSammelRepository.sammelFreigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:09",
+   "uhr": "2026-12-03T20:10",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10730,7 +10769,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonderfallRepository.setzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:10",
+   "uhr": "2026-12-03T20:11",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -10796,7 +10835,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:11",
+   "uhr": "2026-12-03T20:12",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -10857,7 +10896,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1163 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1164 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -10867,7 +10906,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:12",
+   "uhr": "2026-12-03T20:13",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -10937,7 +10976,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.verbrauchBuchen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:13",
+   "uhr": "2026-12-03T20:14",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -11012,7 +11051,7 @@
   {
    "id": "2026-12-03|lohn|ohne-m3|notationRepository.bewertungEinmalig#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:14",
+   "uhr": "2026-12-03T20:15",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -11077,7 +11116,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:15",
+   "uhr": "2026-12-03T20:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -11139,7 +11178,7 @@
   {
    "id": "2026-12-03|mitarbeiter|ohne-m3|notationRepository.puenktlichkeitBuchen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:16",
+   "uhr": "2026-12-03T20:17",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m09"
@@ -11210,7 +11249,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:17",
+   "uhr": "2026-12-03T20:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -11279,7 +11318,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.aufgabeVerknuepfen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:18",
+   "uhr": "2026-12-03T20:19",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11336,7 +11375,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:697 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:708 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -11345,7 +11384,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:19",
+   "uhr": "2026-12-03T20:20",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11404,7 +11443,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:726 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:737 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -11413,7 +11452,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:20",
+   "uhr": "2026-12-03T20:21",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11451,7 +11490,7 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "wi-r2",
+     "anker": "wirtschaft.befund.anlegen",
      "ort": "Wirtschaft › Befunde und Aufgaben › Befund anlegen"
     }
    ],
@@ -11483,10 +11522,10 @@
    "text": "Jonas Reuter écrit befundRepository.befundAnlegen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "defizit",
-    "ankerVorschlag": [
-     "wi-r2"
+    "anker": [
+     "wirtschaft.befund.anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -11495,7 +11534,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:21",
+   "uhr": "2026-12-03T20:22",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11557,10 +11596,10 @@
    "text": "Jonas Reuter écrit statistikRepository.eigeneKostenSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1716 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -11570,7 +11609,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.kostenmodellSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:22",
+   "uhr": "2026-12-03T20:23",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11639,7 +11678,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:23",
+   "uhr": "2026-12-03T20:24",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11698,10 +11737,10 @@
    "text": "Jonas Reuter écrit statistikRepository.rechnungZeitraumSetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -11710,7 +11749,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungenEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:24",
+   "uhr": "2026-12-03T20:25",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11774,10 +11813,10 @@
    "text": "Jonas Reuter écrit statistikRepository.zuordnungenEntscheiden daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -11787,7 +11826,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:25",
+   "uhr": "2026-12-03T20:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -11845,10 +11884,10 @@
    "text": "Jonas Reuter écrit statistikRepository.zuordnungSetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:703 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -11857,7 +11896,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:26",
+   "uhr": "2026-12-03T20:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -11939,7 +11978,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:27",
+   "uhr": "2026-12-03T20:28",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12007,7 +12046,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:28",
+   "uhr": "2026-12-03T20:29",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12079,7 +12118,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:29",
+   "uhr": "2026-12-03T20:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12155,7 +12194,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:30",
+   "uhr": "2026-12-03T20:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12226,7 +12265,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:31",
+   "uhr": "2026-12-03T20:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12294,7 +12333,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|unterkunftRepository.tagSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:32",
+   "uhr": "2026-12-03T20:33",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -12357,7 +12396,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:33",
+   "uhr": "2026-12-03T20:34",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12431,7 +12470,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:34",
+   "uhr": "2026-12-03T20:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12490,7 +12529,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:35",
+   "uhr": "2026-12-03T20:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12566,7 +12605,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.beenden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:36",
+   "uhr": "2026-12-03T20:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12637,7 +12676,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:37",
+   "uhr": "2026-12-03T20:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12710,7 +12749,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:38",
+   "uhr": "2026-12-03T20:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12779,7 +12818,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planErzeugen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:39",
+   "uhr": "2026-12-03T20:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12846,7 +12885,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:40",
+   "uhr": "2026-12-03T20:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12909,7 +12948,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:41",
+   "uhr": "2026-12-03T20:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -12982,7 +13021,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:42",
+   "uhr": "2026-12-03T20:43",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -13050,7 +13089,7 @@
   {
    "id": "2026-12-03|verwaltung|ohne-m3|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:43",
+   "uhr": "2026-12-03T20:44",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13097,7 +13136,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:44",
+   "uhr": "2026-12-03T20:45",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13166,7 +13205,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:45",
+   "uhr": "2026-12-03T20:46",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13240,7 +13279,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:46",
+   "uhr": "2026-12-03T20:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13305,7 +13344,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:47",
+   "uhr": "2026-12-03T20:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13376,7 +13415,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungSpeichern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:48",
+   "uhr": "2026-12-03T20:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13447,7 +13486,7 @@
   {
    "id": "2026-12-03|verwaltung|ohne-m3|verwaltungRepository.standardTypenSicherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:49",
+   "uhr": "2026-12-03T20:50",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -13494,7 +13533,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:50",
+   "uhr": "2026-12-03T20:51",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -13578,7 +13617,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:51",
+   "uhr": "2026-12-03T20:52",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13650,7 +13689,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.istSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:52",
+   "uhr": "2026-12-03T20:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13731,7 +13770,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlan#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:53",
+   "uhr": "2026-12-03T20:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13813,7 +13852,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:54",
+   "uhr": "2026-12-03T20:55",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -13893,7 +13932,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:55",
+   "uhr": "2026-12-03T20:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -13971,7 +14010,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:56",
+   "uhr": "2026-12-03T20:57",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -13997,7 +14036,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss-storno",
+     "anker": "lohn-abzuege.storno-oeffnen.",
      "ort": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen"
     }
    ],
@@ -14029,10 +14068,10 @@
    "text": "Sabine Krug écrit sonstigeAntraegeRepository.abzugStornieren daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-abzuege-vorschuss-storno"
+    "anker": [
+     "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -14041,7 +14080,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:57",
+   "uhr": "2026-12-03T20:58",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14108,7 +14147,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:58",
+   "uhr": "2026-12-03T20:59",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14200,7 +14239,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:59",
+   "uhr": "2026-12-03T21:00",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14267,7 +14306,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:00",
+   "uhr": "2026-12-03T21:01",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -14336,9 +14375,73 @@
    ]
   },
   {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T21:02",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:997)",
+   "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:997",
+   "eingabe": {
+    "id": "{id d'une Fahrgemeinschaft Bestätigt de novembre}",
+    "fahrerId": "m07",
+    "fahrerName": "Kamil Nowak",
+    "fuehrerscheine": null,
+    "grund": "LAUF 4, essai : Fahrerwechsel nach dem Monatsabschluss",
+    "akteur": "Nils Broder"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:65"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft",
+     "ort": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag › Fahrer wechseln (motif)"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1004",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:65"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftenRepository.fahrerWechseln|CLOSED MONTH",
+    "tor:fahrgemeinschaftenRepository.fahrerWechseln"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Nils Broder écrit fahrgemeinschaftenRepository.fahrerWechseln daté de novembre après la clôture : refus",
+   "rezept": {
+    "schirm": "fahrgemeinschaft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerWechseln : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag › Fahrer wechseln (motif) »"
+   }
+  },
+  {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:01",
+   "uhr": "2026-12-03T21:03",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14405,7 +14508,7 @@
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:02",
+   "uhr": "2026-12-03T21:04",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m15"
@@ -14476,7 +14579,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:03",
+   "uhr": "2026-12-03T21:05",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14526,7 +14629,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.aussteigen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:04",
+   "uhr": "2026-12-03T21:06",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14597,7 +14700,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:05",
+   "uhr": "2026-12-03T21:07",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -14664,7 +14767,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:06",
+   "uhr": "2026-12-03T21:08",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -14735,7 +14838,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:07",
+   "uhr": "2026-12-03T21:09",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -14745,7 +14848,7 @@
    "tor": "fuhrparkRepository.ereignisLoeschen",
    "torOrt": "src/modules/fuhrpark/repository.js:1661",
    "eingabe": {
-    "id": "vt2609-erg-lauf4-m",
+    "id": "vt2609-erg-lauf4-w2",
     "grund": "LAUF 4, essai : Ereignis de novembre retiré après la clôture"
    },
    "erwartet": {
@@ -14757,7 +14860,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzereignis",
-     "anker": "fuhrpark-ereignis-loeschen",
+     "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
      "ort": "Ereignisse › 🗑 Ereignis entfernen"
     }
    ],
@@ -14789,10 +14892,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.ereignisLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzereignis",
-    "ankerVorschlag": [
-     "fuhrpark-ereignis-loeschen"
+    "anker": [
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen » ; ancre non trouvée dans le code : « fuhrpark-ereignis-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-loeschen"
@@ -14801,7 +14904,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:08",
+   "uhr": "2026-12-03T21:10",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -14811,7 +14914,7 @@
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
    "torOrt": "src/modules/fuhrpark/repository.js:1663",
    "eingabe": {
-    "id": "vt2609-kk-lauf4-m",
+    "id": "vt2609-kk-lauf4-2",
     "grund": "LAUF 4, essai : Position de novembre retirée après la clôture"
    },
    "erwartet": {
@@ -14823,7 +14926,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "fuhrpark-kfzkosten-loeschen",
+     "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
      "ort": "Kfz-Kosten › 🗑 Kostenposition entfernen"
     }
    ],
@@ -14856,7 +14959,7 @@
    "rezept": {
     "schirm": "fzkosten",
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
@@ -14867,7 +14970,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:09",
+   "uhr": "2026-12-03T21:11",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -14891,8 +14994,9 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "fuhrpark-protokoll-widerrufen",
-     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen"
+     "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
+     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"
     }
    ],
    "kontrollen": [
@@ -14935,7 +15039,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:10",
+   "uhr": "2026-12-03T21:12",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15005,7 +15109,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:11",
+   "uhr": "2026-12-03T21:13",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15074,7 +15178,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:12",
+   "uhr": "2026-12-03T21:14",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15143,7 +15247,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.freigabeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:13",
+   "uhr": "2026-12-03T21:15",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15213,7 +15317,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:14",
+   "uhr": "2026-12-03T21:16",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -15280,7 +15384,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:15",
+   "uhr": "2026-12-03T21:17",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -15349,7 +15453,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:16",
+   "uhr": "2026-12-03T21:18",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15418,7 +15522,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:17",
+   "uhr": "2026-12-03T21:19",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15487,7 +15591,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:18",
+   "uhr": "2026-12-03T21:20",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -15545,7 +15649,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1423 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -15554,7 +15658,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnDossierRepository.phaseZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:19",
+   "uhr": "2026-12-03T21:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15619,7 +15723,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:20",
+   "uhr": "2026-12-03T21:22",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15688,7 +15792,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -15697,7 +15801,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:21",
+   "uhr": "2026-12-03T21:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15769,7 +15873,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:659 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -15778,7 +15882,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxZuordnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:22",
+   "uhr": "2026-12-03T21:24",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15839,7 +15943,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1097 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -15848,7 +15952,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:23",
+   "uhr": "2026-12-03T21:25",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15929,7 +16033,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:24",
+   "uhr": "2026-12-03T21:26",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15988,7 +16092,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:190 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -15997,7 +16101,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:25",
+   "uhr": "2026-12-03T21:27",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -16064,7 +16168,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:26",
+   "uhr": "2026-12-03T21:28",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16125,7 +16229,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:27",
+   "uhr": "2026-12-03T21:29",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16189,7 +16293,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.konditionEntfernen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:28",
+   "uhr": "2026-12-03T21:30",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16245,10 +16349,10 @@
    "text": "Sabine Krug écrit bueroRepository.konditionEntfernen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -16257,7 +16361,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:29",
+   "uhr": "2026-12-03T21:31",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16325,7 +16429,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:30",
+   "uhr": "2026-12-03T21:32",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16381,10 +16485,10 @@
    "text": "Sabine Krug écrit bueroRepository.monatOeffnen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:924 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -16393,7 +16497,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:31",
+   "uhr": "2026-12-03T21:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16417,7 +16521,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-buero-pruefung-aufheben",
+     "anker": "lohn.buero.pruefung-aufheben",
      "ort": "Lohn (automatisch) › Büro"
     }
    ],
@@ -16449,10 +16553,10 @@
    "text": "Sabine Krug écrit bueroRepository.pruefungAufheben daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-buero-pruefung-aufheben"
+    "anker": [
+     "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:713 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -16464,7 +16568,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:32",
+   "uhr": "2026-12-03T21:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16520,10 +16624,10 @@
    "text": "Sabine Krug écrit lohnKlaerungRepository.fallVerwerfen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -16535,7 +16639,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:33",
+   "uhr": "2026-12-03T21:35",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16559,7 +16663,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-klaerung-freigabe-zurueck",
+     "anker": "lohn-freigabe-zurueck",
      "ort": "Lohn (automatisch) › Klärung"
     }
    ],
@@ -16591,10 +16695,10 @@
    "text": "Sabine Krug écrit lohnKlaerungRepository.freigabeZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "lohn-klaerung-freigabe-zurueck"
+    "anker": [
+     "lohn-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -16603,7 +16707,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:34",
+   "uhr": "2026-12-03T21:36",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16673,7 +16777,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:35",
+   "uhr": "2026-12-03T21:37",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16741,7 +16845,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:36",
+   "uhr": "2026-12-03T21:38",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -16806,7 +16910,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:37",
+   "uhr": "2026-12-03T21:39",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -16816,7 +16920,7 @@
    "tor": "materialRepository.ausgabeStornieren",
    "torOrt": "src/modules/material/repository.js:2758",
    "eingabe": {
-    "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
+    "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : Ausgabe de novembre stornée après la clôture",
     "rolle": "material",
@@ -16871,12 +16975,15 @@
    "funktion": [
     "BE|material|material-storno-position",
     "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
    "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:38",
+   "uhr": "2026-12-03T21:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16943,7 +17050,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:39",
+   "uhr": "2026-12-03T21:41",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17011,7 +17118,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:40",
+   "uhr": "2026-12-03T21:42",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17081,7 +17188,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:41",
+   "uhr": "2026-12-03T21:43",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17150,7 +17257,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:42",
+   "uhr": "2026-12-03T21:44",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17217,7 +17324,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.verbrauchZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:43",
+   "uhr": "2026-12-03T21:45",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -17280,7 +17387,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:44",
+   "uhr": "2026-12-03T21:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17348,7 +17455,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.bewertungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:45",
+   "uhr": "2026-12-03T21:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17401,7 +17508,7 @@
   {
    "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.puenktlichkeitStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:46",
+   "uhr": "2026-12-03T21:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17456,7 +17563,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:47",
+   "uhr": "2026-12-03T21:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17516,7 +17623,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:48",
+   "uhr": "2026-12-03T21:50",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17570,7 +17677,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:49",
+   "uhr": "2026-12-03T21:51",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17624,7 +17731,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:50",
+   "uhr": "2026-12-03T21:52",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17678,7 +17785,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:51",
+   "uhr": "2026-12-03T21:53",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17734,10 +17841,10 @@
    "text": "Jonas Reuter écrit statistikRepository.eigeneKostenLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1777 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -17746,7 +17853,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:52",
+   "uhr": "2026-12-03T21:54",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17803,10 +17910,10 @@
    "text": "Jonas Reuter écrit statistikRepository.kostenmodellZuruecksetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-standard » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -17815,7 +17922,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:53",
+   "uhr": "2026-12-03T21:55",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17876,10 +17983,10 @@
    "text": "Jonas Reuter écrit statistikRepository.rechnungZeitraumZuruecksetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "rentab",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum-reset » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -17888,7 +17995,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:54",
+   "uhr": "2026-12-03T21:56",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -17952,10 +18059,10 @@
    "text": "Jonas Reuter écrit statistikRepository.zuordnungenZuruecksetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -17964,7 +18071,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:55",
+   "uhr": "2026-12-03T21:57",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18034,7 +18141,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:56",
+   "uhr": "2026-12-03T21:58",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18105,7 +18212,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:57",
+   "uhr": "2026-12-03T21:59",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18173,7 +18280,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:58",
+   "uhr": "2026-12-03T22:00",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18241,7 +18348,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:59",
+   "uhr": "2026-12-03T22:01",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18311,7 +18418,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:00",
+   "uhr": "2026-12-03T22:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18381,7 +18488,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:01",
+   "uhr": "2026-12-03T22:03",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18448,7 +18555,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:02",
+   "uhr": "2026-12-03T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -18518,7 +18625,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:03",
+   "uhr": "2026-12-03T22:05",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18587,7 +18694,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:04",
+   "uhr": "2026-12-03T22:06",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18654,7 +18761,7 @@
   {
    "id": "2026-12-03|master|ohne-m3|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:05",
+   "uhr": "2026-12-03T22:07",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -18707,7 +18814,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:06",
+   "uhr": "2026-12-03T22:08",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18774,7 +18881,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:07",
+   "uhr": "2026-12-03T22:09",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18842,7 +18949,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:08",
+   "uhr": "2026-12-03T22:10",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18909,7 +19016,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:09",
+   "uhr": "2026-12-03T22:11",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -18977,7 +19084,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:10",
+   "uhr": "2026-12-03T22:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -19046,7 +19153,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:11",
+   "uhr": "2026-12-03T22:13",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19114,7 +19221,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:12",
+   "uhr": "2026-12-03T22:14",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19194,7 +19301,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:13",
+   "uhr": "2026-12-03T22:15",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19271,7 +19378,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:14",
+   "uhr": "2026-12-03T22:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19347,7 +19454,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:15",
+   "uhr": "2026-12-03T22:17",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -19414,7 +19521,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:16",
+   "uhr": "2026-12-03T22:18",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -19485,7 +19592,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:17",
+   "uhr": "2026-12-03T22:19",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -19554,7 +19661,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:18",
+   "uhr": "2026-12-03T22:20",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -19623,7 +19730,7 @@
   {
    "id": "2026-12-03|lnb|monat-zu|rechnungRepository.vorschlagWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:19",
+   "uhr": "2026-12-03T22:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19681,7 +19788,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:190 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -19690,7 +19797,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:20",
+   "uhr": "2026-12-03T22:22",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19757,7 +19864,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:21",
+   "uhr": "2026-12-03T22:23",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19813,10 +19920,10 @@
    "text": "Sabine Krug écrit lohnKlaerungRepository.verwerfenZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -19825,7 +19932,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:22",
+   "uhr": "2026-12-03T22:24",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -19894,7 +20001,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:23",
+   "uhr": "2026-12-03T22:25",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -19950,10 +20057,10 @@
    "text": "Jonas Reuter écrit statistikRepository.eigeneKostenWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statkosten",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1814 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -19962,7 +20069,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:24",
+   "uhr": "2026-12-03T22:26",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20033,7 +20140,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:25",
+   "uhr": "2026-12-03T22:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20104,7 +20211,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:26",
+   "uhr": "2026-12-03T22:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20172,7 +20279,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:27",
+   "uhr": "2026-12-03T22:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20240,7 +20347,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:28",
+   "uhr": "2026-12-03T22:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -20306,9 +20413,79 @@
    ]
   },
   {
+   "id": "2026-12-03|material|monat-zu|materialRepository.annahmeKorrigieren#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T22:31",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2784)",
+   "tor": "materialRepository.annahmeKorrigieren",
+   "torOrt": "src/modules/material/repository.js:2784",
+   "eingabe": {
+    "bewegungId": "{id d'une Ausgabe de novembre répondue en novembre}",
+    "annahme": "abgelehnt",
+    "grund": "LAUF 4, essai : Korrektur nach dem Monatsabschluss",
+    "wer": "Tim Reuter",
+    "rolle": "material",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+    "quelle": "src/modules/material/repository.js:246"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung",
+     "anker": "material.material.annahme-korrigieren",
+     "ort": "QR-Verfolgung › Journal › ✎ Doch abgelehnt"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "materialRepository.annahmeKorrigieren",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:2233",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+     "quelle": "src/modules/material/repository.js:246"
+    }
+   ],
+   "deckt": [
+    "kontrolle:materialRepository.annahmeKorrigieren|CLOSED MONTH",
+    "tor:materialRepository.annahmeKorrigieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Tim Reuter écrit materialRepository.annahmeKorrigieren daté de novembre après la clôture : refus",
+   "rezept": {
+    "schirm": "matverfolgung",
+    "anker": [
+     "material.material.annahme-korrigieren"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1568 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+   },
+   "funktion": [
+    "BE|material|material-annahme-korrigieren"
+   ]
+  },
+  {
    "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:29",
+   "uhr": "2026-12-03T22:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20332,7 +20509,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20365,9 +20542,9 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -20378,7 +20555,7 @@
   {
    "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:30",
+   "uhr": "2026-12-03T22:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20410,7 +20587,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     },
     {
@@ -20535,9 +20712,9 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -20556,7 +20733,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:31",
+   "uhr": "2026-12-03T22:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -20589,7 +20766,7 @@
     {
      "profil": "qm",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20624,9 +20801,9 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -20647,7 +20824,7 @@
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:32",
+   "uhr": "2026-12-03T22:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -20686,13 +20863,13 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     },
     {
      "profil": "gf",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "ort": "Lohn-Monat"
     }
    ],
@@ -20732,9 +20909,9 @@
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -20746,158 +20923,9 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
-   "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:33",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2633)",
-   "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
-   "eingabe": {
-    "fahrzeugId": "vt2609-fz-04",
-    "name": "Piotr Zieliński",
-    "betragVorschlag": 300,
-    "maId": "m13"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "ma:antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage",
-     "ort": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kraftstoffRepository.tuevAbweisen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2893",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
-     "bereich": "kraftstoff"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kraftstoffRepository.tuevAbweisen|WRONG ACTOR",
-    "tor:kraftstoffRepository.tuevAbweisen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente kraftstoffRepository.tuevAbweisen : refus, l'action est absente de son écran",
-   "rezept": {
-    "schirm": "ma:antr",
-    "ankerVorschlag": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
-   ],
-   "nach": [
-    "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
-   "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:34",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m13"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2633)",
-   "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/kraftstoff/repository.js:2633",
-   "eingabe": {
-    "fahrzeugId": "vt2609-fz-04",
-    "name": "Piotr Zieliński",
-    "betragVorschlag": 300,
-    "maId": "m13"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage",
-     "ort": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kraftstoffRepository.tuevAbweisen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "ohne",
-     "grund": "S3",
-     "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
-     "ergebnis": "ok",
-     "erwartung": "S3 : la porte n'écrit pas elle-même, elle fait écrire le Verlauf (logEreignis, file propre à la clé du journal) et la cloche du Fuhrpark ; la collision est portée par notificationsRepository.sende, deux appels de suite laissent une seule cloche à id fixe fz-tuev-anfrage:vt2609-fz-04",
-     "ueber": "notificationsRepository.sende"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kraftstoffRepository.tuevAbweisen|STALE VERSION/CAS",
-    "tor:kraftstoffRepository.tuevAbweisen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "STALE VERSION/CAS (S3) de kraftstoffRepository.tuevAbweisen : S3 : la porte n'écrit pas elle-même, elle fait écrire le Verlauf (logEreignis, file propre à la clé du journal) et la cloche du Fuhrpark ; la collision est portée par notificationsRepository.sende, deux appels de suite laissent une seule cloche à id fixe fz-tuev-anfrage:vt2609-fz-04",
-   "rezept": {
-    "schirm": "ma:antr",
-    "ankerVorschlag": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
-   ],
-   "nach": [
-    "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:35",
+   "uhr": "2026-12-03T22:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -20948,6 +20976,13 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_erklaerung_zurueckgezogen"
+    },
+    {
+     "profil": "mitarbeiter",
+     "konto": "p-vt2609-m03",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -21007,8 +21042,11 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:p-vt2609-m03"
+     ]
     },
     {
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
@@ -21065,7 +21103,7 @@
   {
    "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:36",
+   "uhr": "2026-12-03T22:37",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21138,7 +21176,7 @@
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:37",
+   "uhr": "2026-12-03T22:38",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21305,7 +21343,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:38",
+   "uhr": "2026-12-03T22:39",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -21390,7 +21428,7 @@
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:39",
+   "uhr": "2026-12-03T22:40",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21486,7 +21524,7 @@
   {
    "id": "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:40",
+   "uhr": "2026-12-03T22:41",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -21573,7 +21611,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:41",
+   "uhr": "2026-12-03T22:42",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -21663,7 +21701,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T22:42",
+   "uhr": "2026-12-03T22:43",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"

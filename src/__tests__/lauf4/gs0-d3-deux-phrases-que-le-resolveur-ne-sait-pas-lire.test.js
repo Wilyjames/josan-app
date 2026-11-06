@@ -113,7 +113,11 @@ describe("LAUF 4 · GS-0 · D3 ⑪ deux phrases que le résolveur ne sait pas li
     // ce qu'elle nomme — « du Lohn », « échue le 07.12 » — n'a aucun lecteur
   });
 
-  it("③ JOUÉ : la Fahrgemeinschaft résolue n'est PAS celle que la phrase décrit", async () => {
+  // 05.11.2026 (lot S2) — CORRIGÉ PAR LE RÉSOLVEUR DES GABARITS
+  //  (scripts/v10/lauf4/gabarit-aufloesen.mjs) : il lit le statut, le jour et
+  //  TOUS les hommes nommés (conducteur et passagers) sur la Fahrgemeinschaft.
+  //  Ce témoin disait le défaut ; il tient désormais la correction.
+  it("③ JOUÉ : la Fahrgemeinschaft résolue EST celle que la phrase décrit (lot S2)", async () => {
     await S.sSet(FAHRGN_KEY, { fahrgemeinschaften: [FG_DECRITE, FG_AUTRE] });
     const tor = await torAufloesen("fahrgemeinschaftenRepository.durchgefuehrtSetzen", {});
     const b = await argumenteBauen("fahrgemeinschaftenRepository.durchgefuehrtSetzen",
@@ -121,10 +125,10 @@ describe("LAUF 4 · GS-0 · D3 ⑪ deux phrases que le résolveur ne sait pas li
     const trace = (b.aufgeloest || []).find((x) => x.feld === "id");
     expect(trace).toBeTruthy();
     expect(trace.phrase).toBe(PHRASE_FG);
-    // la phrase décrit celle du 28.11 en statut Bestätigt ; le résolveur prend
-    // « la dernière des candidates » du chantier nommé.
-    expect(trace.gewaehlt).toBe(FG_AUTRE.id);
-    expect(trace.gewaehlt).not.toBe(FG_DECRITE.id);
+    // la phrase décrit celle du 28.11 en statut Bestätigt ; le résolveur
+    // prenait « la dernière des candidates » du chantier nommé (FG_AUTRE).
+    expect(trace.gewaehlt).toBe(FG_DECRITE.id);
+    expect(trace.gewaehlt).not.toBe(FG_AUTRE.id);
   });
 
   it("④ TÉMOIN : la porte accepte très bien l'identifiant que la phrase décrit", async () => {

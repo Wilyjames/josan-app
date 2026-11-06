@@ -36,7 +36,7 @@ describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la q
   it("la boite et les horloges d'envoi se posent sur la valeur fraiche", () => {
     // AUD-D05-G2-008 (04.11.2026) : le même appel porte en plus les refus de la semaine (statusMap) ; la boîte et les horloges restent celles de planSenden.js.
     expect(APP).toContain("const sendAll=()=>planAnAlleSenden({week,wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,eins,setMsgs,setWaState,toast,statusMap:best.statusMap});");
-    expect(SENDEN).toContain("setMsgs((p) => [...(p || []), ...add]), \"state:msgs\")");   // W1-f (30.10) : le verdict est attendu
+    expect(SENDEN).toContain("setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), \"state:msgs\")");   // W1-f (30.10) : le verdict est attendu
     expect(SENDEN).toContain("setWaState((p) => { const ws = { ...(p || {}) };");
     expect(SENDEN).not.toContain("setMsgs([...(msgs");
     expect(SENDEN).not.toContain("const ws={...waState};");

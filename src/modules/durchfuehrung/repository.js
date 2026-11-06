@@ -30,7 +30,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
 import { korrekturPruefen } from "./abschluss.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
@@ -460,7 +460,7 @@ const _durchfuehrungRepositoryRoh = {
     //     trente cloches que personne n'a demandées. La cloche suit le geste
     //     NOMMÉ, ligne à ligne — celui de Nina qui clôt sa Kontrolle.
     // ------------------------------------------------------------
-    if (status === "durchgefuehrt" && maId) {
+    if (status === "durchgefuehrt" && maId && glockeFuerMaGesendet({ tag, name, waState: await sGet("state:wa", {}) })) {   // hotfix 06.11 c) : pas de cloche vers une Schicht jamais envoyée (le constat, lui, est écrit)
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
       await melde({

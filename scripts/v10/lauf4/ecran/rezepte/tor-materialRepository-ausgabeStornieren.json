@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-ausgabeStornieren",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.ausgabeStornieren"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.id}\"] button.linkbtn[title^=\"Ausgabe stornieren\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Geste visé : la ligne d'Ausgabe du Journal (eingabe.id = id d'une Ausgabe). Bouton « ↩ Storno » sans data-anker, src/modules/material/components/MaterialVerfolgung.jsx:1495-1496 : seul button.linkbtn de la ligne dont le title commence par « Ausgabe stornieren — Menge kehrt ins Lager zurück… » (rendu si (admin||darfStorno) && typ ausgabe && !storniert) → frage(titel « Diese Ausgabe wirklich stornieren? » :1528, eingabe label tt(\"Grund\") :1544, pas de mot) → mat.ausgabeStornieren(b.id, wer, grund, {rolle}) src/modules/material/components/MaterialVerfolgung.jsx:1546 → hooks.js:84-85. (L'autre chemin, « ✕ Ganze Position » src/modules/material/components/MaterialVerfolgung.jsx:1078, porte data-material-key = id de POSITION, pas d'Ausgabe, et demande le mot STORNIEREN : non utilisé.) Réserve : sélecteur par title allemand ; un compte en autre langue ne trouve pas le bouton et n'écrit rien. Limite : eingabe.id est aujourd'hui un libellé « {id de …} » dans le Drehbuch, pas l'id réel : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et le geste échoue sans rien écrire."
+}

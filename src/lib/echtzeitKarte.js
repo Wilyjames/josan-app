@@ -97,7 +97,7 @@ export const ECHTZEIT_KARTE = {
   "state:lohnsaetze": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"],["statistik"],["verwaltung"]],
   "state:material": [["abschluss"],["chat-unread"],["durchfuehrung"],["fuhrpark"],["kraftstoff"],["material"],["verwaltung"]],
   "state:monatsabschluss": [["abschluss"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["ln"],["lohn"],["material"],["notation"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zeitbefund"]],
-  "state:msgs": [["bestaetigung"],["fuhrpark"],["unbestaetigt"]],
+  "state:msgs": [["bestaetigung"],["durchfuehrung"],["fuhrpark"],["unbestaetigt"]],
   "state:nachtraege": [["akten"],["projekte"],["qm-freigaben"],["unterkunft"]],
   "state:nachweis": [["abschluss"],["antraege"],["lohnkosten"],["nachweis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
   "state:nichtkonformitaeten": [["nichtkonformitaeten"]],
@@ -131,8 +131,8 @@ export const ECHTZEIT_KARTE = {
   "state:unterkunft_zahlungen": [["abschluss"],["durchfuehrung"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_zuordnungen": [["abschluss"],["chat-unread"],["durchfuehrung"],["kraftstoff"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:verf": [["abschluss"],["bestaetigung"],["durchfuehrung"],["unbestaetigt"]],
-  "state:verwaltung": [["abschluss"],["antraege"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
-  "state:wa": [["bestaetigung"],["unbestaetigt"]],
+  "state:verwaltung": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
+  "state:wa": [["bestaetigung"],["durchfuehrung"],["unbestaetigt"],["zeitbefund"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
   "state:zeitbefunde": [["bestaetigung"],["fuhrpark"],["unbestaetigt"],["zeitbefund"]],
@@ -156,6 +156,8 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 
 /** Clés nommées par le code et lues par AUCUNE requête TanStack. */
 export const ECHTZEIT_OHNE_LESER = [
+  "app:demoglobal",
+  "app:ui",
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
   "demo:push",

@@ -122,6 +122,15 @@ describe("la migration", () => {
     const cmds = (await q("select cmd from pg_policies where tablename = 'datencenter_zurueckstellungen'")).map((x) => x.cmd).sort();
     expect(cmds).toEqual(["INSERT", "SELECT", "UPDATE"]);
   });
+  // MS5 (relecture K3-t3) : une fonction SECURITY DEFINER sans search_path fixé
+  // résout ses noms dans le search_path de l'APPELANT (détournable par un
+  // schéma placé devant). Lu dans le catalogue du serveur, pas dans le fichier.
+  it("la fonction SECURITY DEFINER du trigger fixe son search_path (public, pg_temp)", async () => {
+    const f = await eins(`select p.prosecdef as definer, p.proconfig as conf from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname = 'datencenter_zurueckstellung_stempel'`);
+    expect(f.definer).toBe(true);
+    expect(f.conf || []).toContain("search_path=public, pg_temp");
+  });
 });
 
 describe("droits : schreiben.dateien", () => {

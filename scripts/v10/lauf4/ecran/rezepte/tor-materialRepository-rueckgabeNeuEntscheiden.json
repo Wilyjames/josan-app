@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-rueckgabeNeuEntscheiden",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.rueckgabeNeuEntscheiden"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-pruefung",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.material.rueckgabe-neu-entscheiden\"][data-material-key=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410). Onglet Prüfung : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav) ; section src/modules/material/components/MaterialVerfolgung.jsx:1131. Liste « Zuletzt entschieden — Entscheidung änderbar » src/modules/material/components/MaterialVerfolgung.jsx:1193-1220 ; bouton « ↩ Entscheidung ändern » data-anker=\"material.material.rueckgabe-neu-entscheiden\" data-material-key={r.id} src/modules/material/components/MaterialVerfolgung.jsx:1210-1218 (rendu si darfIchSchreiben) → neuEntscheiden(r, frei ? \"abgelehnt\" : \"akzeptiert\") src/modules/material/components/MaterialVerfolgung.jsx:662-676 : frage(eingabe label tt(\"Grund\") pflicht :671, pas de mot ; Bestaetigen.jsx:115-118 aria-label=tt(label)) → mat.rueckgabeNeuEntscheiden({id:r.id,status,wer,grund,rolle}) src/modules/material/components/MaterialVerfolgung.jsx:676 → hooks.js:97. Le statut n'est PAS choisi par l'écran : il est l'inverse de la décision en place ; eingabe.status n'est donc pas lu (les gestes connus renversent une Freigabe en abgelehnt, ce que fait l'écran). Limite : eingabe.id est aujourd'hui un libellé « {id de la Rückgabe …} » : tant qu'il n'est pas résolu, le bouton n'est pas trouvé et rien n'est écrit."
+}

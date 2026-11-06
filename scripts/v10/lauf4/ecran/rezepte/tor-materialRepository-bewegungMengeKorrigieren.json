@@ -1,0 +1,36 @@
+{
+  "familie": "tor-materialRepository-bewegungMengeKorrigieren",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "menge",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.bewegungMengeKorrigieren"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.id}\"] [data-anker=\"material.material.bewegung-menge-korrigieren\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Menge\"]",
+      "wert": "$eingabe.menge"
+    },
+    {
+      "bestaetige": true
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund der Korrektur (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Bouton « ✎ Menge » data-anker=\"material.material.bewegung-menge-korrigieren\" src/modules/material/components/MaterialVerfolgung.jsx:1558-1560 (rendu si darfIchSchreiben && !storniert && !fehlgeschlagen && einheitNr==null) → mengeKorrigieren src/modules/material/components/MaterialVerfolgung.jsx:710-718 → zahlUndGrund src/modules/material/components/MaterialVerfolgung.jsx:700-708 : DEUX boîtes successives, (1) eingabe label tt(\"Menge\") :702, okLabel Weiter ; (2) eingabe label \"Grund der Korrektur (Pflicht)\" (:714 grundLabel, :706) → mat.bewegungMengeKorrigieren(b.id, a.menge, a.grund, wer, {rolle}) src/modules/material/components/MaterialVerfolgung.jsx:718 → hooks.js:99-100. Limite : eingabe.id est aujourd'hui un libellé « {id de …} » dans le Drehbuch, pas l'id réel : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et le geste échoue sans rien écrire."
+}

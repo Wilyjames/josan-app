@@ -533,6 +533,27 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
     const wie = (code ? null : ankerHerkunft().get(n)) || null;
     return { anker: [n], quelle: C.get(n), ...(wie && wie !== "attribut" ? { wie } : {}) };
   }
+  // 05.11.2026 — UN SÉLECTEUR COMPOSÉ (« [data-anker="X"][data-baustelle=…].on »)
+  //  vise l'ancre X du code et la resserre par des attributs posés sur la
+  //  MÊME balise. Il se résout par X : toutes les ancres qu'il nomme doivent
+  //  exister, sinon il reste « à poser » comme un nom inconnu.
+  if (n.startsWith("[")) {
+    //  Une ancre CALCULÉE (`data-anker={"ma-anwesenheit-"+s}`) n'est relevée
+    //  que par son préfixe littéral (« ma-anwesenheit- ») : le nom du
+    //  sélecteur passe s'il prolonge ce préfixe d'un seul mot ET si ce mot
+    //  est un littéral du fichier qui rend l'ancre (la variable LUE : « profil »
+    //  dans la liste des onglets, « vorort » dans la liste des états) ; la
+    //  sortie le dit (`wie: "selecteur-prefixe"`).
+    const genannt = [...n.matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1]);
+    const litteral = (k, wort) => {
+      const datei = String(C.get(k) || "").split(":")[0];
+      try { return new RegExp(`["'\`]${wort}["'\`]`).test(readFileSync(join(RACINE, datei), "utf8")); } catch { return false; }
+    };
+    const praefix = (x) => [...C.keys()].find((k) => k.endsWith("-") && x.startsWith(k) && /^[a-z0-9]+$/.test(x.slice(k.length)) && litteral(k, x.slice(k.length)));
+    const ort = (x) => (C.has(x) ? x : praefix(x));
+    if (genannt.length && genannt.every((x) => ort(x)))
+      return { anker: genannt, quelle: C.get(ort(genannt[0])), aus: n, wie: genannt.every((x) => C.has(x)) ? "selecteur" : "selecteur-prefixe" };
+  }
   const R = register || ankerRegister();
   const ziele = R[n] || [];
   const gelenkt = ziele.filter((x) => C.has(x));

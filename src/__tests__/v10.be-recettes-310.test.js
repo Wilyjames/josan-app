@@ -425,7 +425,7 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
   });
 
   it("la forme de la ligne dans l app : « ok » porte un span en graisse 800, « offen » le texte nu « wird geprüft »", () => {
-    expect(APP).toMatch(/rec\.st==="ok"\?<span style=\{\{color:C\.green,fontWeight:800\}\}>\{tt\("bestätigt"\)\}<\/span>:rec\.st==="abgelehnt"\?<span style=\{\{color:C\.red\}\}>\{tt\("abgelehnt"\)\}<\/span>:tt\("wird geprüft"\)/);
+    expect(APP).toMatch(/rec\.st==="ok"\?<span style=\{\{color:kvFarbe\(C\.green\),fontWeight:800\}\}>\{tt\("bestätigt"\)\}<\/span>:rec\.st==="abgelehnt"\?<span style=\{\{color:kvFarbe\(C\.red\)\}\}>\{tt\("abgelehnt"\)\}<\/span>:tt\("wird geprüft"\)/);
     expect(SRC).toMatch(/String\(sp\.style\.fontWeight\) === "800" \? "bestaetigt" : "abgelehnt"/);
   });
 

@@ -196,7 +196,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         ))}
       </div>
       {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
-        ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+        ? <div data-anker="chefin-vorschuss" className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
                 (un placeholder disparaît à la frappe et n'est plus une
                 étiquette) et trois lignes — c'est un motif, pas un mot. */}
