@@ -1,12 +1,13 @@
 # Kit de pose — migrations du lot `ma-erreichbarkeit` (LAUF 4)
 
 - **Pour** : le coordinateur, qui pose avant le train 22.
-- **Écrit le** 06.11.2026, depuis la tête relue `1b37d2c48` (branche `coord/mae-pose`, documentation seulement).
+- **Écrit le** 06.11.2026, depuis la tête relue `1b37d2c48` (branche `coord/mae-pose`, documentation seulement). **Mis à jour au tour 9** (kv_spiegel.wa = « an » : la liste des orphelines passe dans `state:wa_ohne`, migration C).
 - **Fichiers** :
   - A = `supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql` (248 lignes) ;
-  - B = `supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql` (347 lignes).
+  - B = `supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql` (corrigée sur place au tour 9 : `bestaetigung_erinnern` lit `state:wa_ohne`) ;
+  - C = `supabase/migrations/20261106150500_lauf4_wa_ohne_schluessel.sql` (tour 9 : UNE ligne de `app_state_schreibmatrix_ergaenzung`).
 - **Rien n'est posé** : ni en staging, ni en prod.
-- **Les empreintes** `md5(prosrc)` viennent de pglite. La transformation du banc (`ohneSupabaseExtension`) ne touche que les lignes `create extension pg_cron|pg_net`, jamais un corps de fonction : les empreintes valent donc pour la vraie base, si le fichier est joué tel quel.
+- **Les empreintes** viennent de pglite : `src` = `md5(prosrc)`, `fd` = `md5(pg_get_functiondef(oid))` (la méthode du coordinateur ; vérifiée sur la prod pour `ma_fristen_glocken` : `8d5494c8…`). La transformation du banc (`ohneSupabaseExtension`) ne touche que les lignes `create extension pg_cron|pg_net`, jamais un corps de fonction : les empreintes valent donc pour la vraie base, si le fichier est joué tel quel.
 
 ---
 
@@ -18,7 +19,8 @@
 | 1 | les 6 de droits-fuites `20261106120000` … `120500`, si elles ne sont pas déjà posées | Ordre des numéros. A n'en dépend pas fonctionnellement (SECURITY DEFINER, lecture directe d'`app_state`), mais le registre des migrations doit rester monotone. |
 | 2 | **A** `20261106120600` | Crée `bestaetigung_offen` (4 arg.) et `bestaetigung_erinnern`, et ajoute le 5e bloc « bestaetigung » à `ma_fristen_glocken`. |
 | 3 | **B** `20261106150200`, dans la même séance que A | B REMPLACE `bestaetigung_offen` (même signature, + `ma_zelle`) et `bestaetigung_erinnern` (absence, liste `ohne:`), et crée les 6 autres fonctions. |
-| 4 | le client, avec le train 22 | Il lit la RPC `bestaetigung_erinnerungen_woche` et écrit les clés `ohne:` (voir §4). |
+| 4 | **C** `20261106150500`, AVANT le client | Le droit d'écriture de `state:wa_ohne` (= celui de `state:wa`). Sans C, le client du tour 9 voit l'écriture de la liste refusée : il ne pose alors PAS l'heure d'envoi (voir §4). C est indépendante de A et B. |
+| 5 | le client, avec le train 22 | Il lit la RPC `bestaetigung_erinnerungen_woche`, écrit la liste des orphelines dans `state:wa_ohne` puis les clés d'envoi dans `state:wa` (voir §4). |
 
 **Ne jamais poser B avant A.** A, rejouée après B, remet l'ANCIENNE `bestaetigung_offen` et l'ANCIENNE `bestaetigung_erinnern`. D4 perdrait alors l'absence accordée et la liste `ohne:`, sans erreur visible. Si c'est arrivé : rejouer B, qui est idempotente (§3).
 
@@ -26,8 +28,9 @@
 ```
 psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f A
 psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f B
+psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f C
 ```
-- Ni A ni B ne contient de `begin` ou de `commit` au premier niveau (les seuls `begin` sont dans des corps plpgsql) : `--single-transaction` est donc compatible.
+- Ni A, ni B, ni C ne contient de `begin` ou de `commit` au premier niveau (les seuls `begin` sont dans des corps plpgsql) : `--single-transaction` est donc compatible.
 - Inscrire ensuite chaque version au registre `supabase_migrations.schema_migrations` (`20261106120600`, `20261106150200`), selon ta procédure habituelle.
 - Si tu passes par `supabase db push`, l'ordre se fait seul.
 
@@ -47,7 +50,7 @@ psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f B
 
 ```json
 {
-  "pre_ma_fristen_glocken_md5": "select md5(prosrc) from pg_proc where oid = 'public.ma_fristen_glocken(date)'::regprocedure",
+  "pre_ma_fristen_glocken_md5": "select md5(prosrc) src, md5(pg_get_functiondef(oid)) fd from pg_proc where oid = 'public.ma_fristen_glocken(date)'::regprocedure",
   "pre_lot_absent": "select p.oid::regprocedure::text from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('bestaetigung_offen','bestaetigung_erinnern','bestaetigung_offen_anwesend','bestaetigung_abwesenheiten','bestaetigung_iso_tag','bestaetigung_trim','bestaetigung_name_norm','bestaetigung_erinnerungen_woche')",
   "pre_dependances": "select n, exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = n) from unnest(array['kv_ts','namens_schluessel','log_event','e6_glocke_setzen','app_state_drole','app_state_lese_recht','dok_ablauf_ma_glocken','uw_faellig_glocken','ln_unterschrift_erinnern','ln_unterschrift_fehlt_erinnern']) n",
   "pre_tables": "select n, to_regclass('public.' || n) is not null from unnest(array['app_state','app_config','event_log','notifications','mitarbeiter','plan_wochen','plan_bloecke','schichten','schicht_zeilen','app_state_dispo_profil']) n",
@@ -60,7 +63,7 @@ psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f B
 
 | requête | attendu | si ce n'est pas le cas |
 |---|---|---|
-| `pre_ma_fristen_glocken_md5` | `c96419b54ae2cb4c0259ff45d29a1576` (version `20261105050100`, 4 blocs) | **STOP** : un autre lot l'a redéfinie, et A l'écraserait. Me prévenir : je refais le 5e bloc sur la version en place. |
+| `pre_ma_fristen_glocken_md5` | src `c96419b54ae2cb4c0259ff45d29a1576`, fd `8d5494c8d3a5cf03c54848722a6d1f77` (version `20261105050100`, 4 blocs ; fd mesuré en prod le 06.11 : conforme) | **STOP** : un autre lot l'a redéfinie, et A l'écraserait. Me prévenir : je refais le 5e bloc sur la version en place. |
 | `pre_lot_absent` | 0 ligne (première pose) | — |
 | `pre_dependances`, `pre_tables` | tout à `true` | — |
 | `pre_cron` | `23 6 * * *`, `active = true` | — |
@@ -86,7 +89,7 @@ Attendu après A :
 |---|---|---|---|
 | `bestaetigung_erinnern(timestamp with time zone)` | `953e03b79fb30de64f1f036036767ca8` | true | `search_path=public, pg_temp` |
 | `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `e167dc2c4f8a79c6204f2507294be856` | true | `search_path=public, pg_temp` |
-| `ma_fristen_glocken(date)` | `e979a5746a843eb29b0c32bda5ed1cf0` | true | `search_path=public, pg_temp` |
+| `ma_fristen_glocken(date)` | `e979a5746a843eb29b0c32bda5ed1cf0` (fd `29dfeac8a30ed7ea7a8606ec80159419`) | true | `search_path=public, pg_temp` |
 
 - `a_offen_une_seule_signature` = 1.
 - `a_offen_colonnes` = `TABLE(tag text, wk text, name text, ma_id text, beginn timestamp without time zone, erst_gesendet timestamp with time zone)`.
@@ -113,11 +116,11 @@ Attendu après B :
 | fonction | md5 | sd |
 |---|---|---|
 | `bestaetigung_abwesenheiten(jsonb,jsonb)` | `90726196328fbfd1e56a83cc6a01b53b` | true |
-| `bestaetigung_erinnern(timestamp with time zone)` | `45da63c5b31478207b77cdb34cda9c3a` | true |
+| `bestaetigung_erinnern(timestamp with time zone)` | `a527b17598ce4dd346d725804e19e145` (fd `93000d0dd3df1a38c8db525fb8211430`) — tour 9 | true |
 | `bestaetigung_erinnerungen_woche(text)` | `19ed815cc330d67991fa137a0e7572b8` | true |
 | `bestaetigung_iso_tag(text)` | `50ed39dcf95d484e3611231adffa1643` | false |
 | `bestaetigung_name_norm(text)` | `be18d685224d16ec876ae3e2e8939538` | false |
-| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `f351308865237d88883198033946049b` | true |
+| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `9b7c72b82dfe3a3daa4393c80150c6bb` (fd `77b030205169859f7bb280e29259e7b9`) — tour 9, commentaire seul | true |
 | `bestaetigung_offen_anwesend(timestamp with time zone,jsonb,jsonb,jsonb,jsonb,jsonb)` | `64ed77d7b8daf9db590619904f83b317` | true |
 | `bestaetigung_trim(text)` | `9a0613d6eff8c9eb10aa75263d32a6c0` | false |
 | `ma_fristen_glocken(date)` | `e979a5746a843eb29b0c32bda5ed1cf0` (inchangée par B) | true |
@@ -130,6 +133,22 @@ Attendu après B :
 - `b_apercu_sans_effet` : `bestaetigung_offen` est `stable` et n'écrit rien. Cette requête donne l'ordre de grandeur des cellules « offen » avant le filtre d'absence (le vrai lot de cloches est plus petit). Si `state:wa` porte un `\u0000`, le cast tombe : cela ne prouve rien contre la pose, car `bestaetigung_erinnern` nettoie ce caractère elle-même.
 - B ne crée ni policy, ni trigger, ni table. Elle ne pose qu'un seul GRANT (la RPC ci-dessus).
 
+### 2.2 bis Après C
+
+```json
+{
+  "c_ligne": "select muster, recht from public.app_state_schreibmatrix_ergaenzung where muster in ('state:wa', 'state:wa_ohne') order by 1",
+  "c_ma_ferme": "select count(*) from public.app_state_ma_leseliste l where 'state:wa_ohne' like replace(l.muster, '*', '%')",
+  "c_aucun_miroir": "select count(*) from public.kv_spiegel_quellen where schluessel = 'state:wa_ohne'"
+}
+```
+- `c_ligne` : deux lignes, avec le MÊME `recht` (`schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen` en pglite).
+- `c_ma_ferme` = 0 : le MA ne la lit pas (ni liste blanche, ni eigen_spec, ni ma_schreibregel).
+- `c_aucun_miroir` = 0 : aucune ligne de table ne naît de `state:wa_ohne`.
+- Une fois le client parti : `state:wa` ne doit porter AUCUNE clé `ohne:` :
+  `select count(*) from jsonb_object_keys((select value::jsonb from app_state where key = 'state:wa')) k where k like 'ohne:%'` = 0 ;
+  et `select count(*) from wochenplan_versand where woche_tag like 'ohne:%'` = 0.
+
 ### 2.3 Premier passage réel (ou le lendemain matin)
 
 ```json
@@ -138,7 +157,7 @@ Attendu après B :
   "lauf_cloches": "select count(*) cloches, count(distinct quelle_id) cles from notifications where typ = 'bestaetigung_erinnerung' and created_at > now() - interval '1 day'"
 }
 ```
-- `bestaetigung_erinnern()` rend `lauf` = `aus`, `nacht`, `quelle_unlesbar` (toujours journalisé) ou `gelaufen`, avec les compteurs `personen`, `erinnert`, `unveraendert`, `zurueckgezogen`, `ohne_ma`, `abwesenheit_ungueltig`, `antraege_unlesbar` et `freigaben_unlesbar`.
+- `bestaetigung_erinnern()` rend `lauf` = `aus`, `nacht`, `quelle_unlesbar` (toujours journalisé) ou `gelaufen`, avec les compteurs `personen`, `erinnert`, `unveraendert`, `zurueckgezogen`, `ohne_ma`, `abwesenheit_ungueltig`, `antraege_unlesbar`, `freigaben_unlesbar` et `ohne_liste_unlesbar` (tour 9 : `state:wa_ohne` illisible ou pas un objet → la liste est ignorée, et c'est dit).
 - Dans `cron.job_run_details`, le JSON de `ma_fristen_glocken` porte une clé `bestaetigung`.
 - Ne l'appelle pas à la main en prod hors Notschalter : un appel à la main envoie de vraies cloches.
 
@@ -146,21 +165,20 @@ Attendu après B :
 
 ## 3. Preuve d'idempotence (pglite, codes nus)
 
-- **Script** : `scratchpad/pose/idem.mjs` de la session du lot (recopié en annexe A). Il joue toutes les migrations du dépôt, puis `seed.sql`, avec `state:wa` et `state:conf2` lisibles. Ensuite :
+- **Script** : `scratchpad/pose/idem9.mjs` de la session du lot (recopié en annexe A). Il joue toutes les migrations du dépôt (A, B, C comprises), puis `seed.sql`, avec `state:wa`, `state:conf2` et `state:wa_ohne` lisibles. Catalogue comparé : signature, `md5(prosrc)`, `md5(pg_get_functiondef)`, SECURITY DEFINER, ACL, config, résultat, et les lignes `state:wa` / `state:wa_ohne` de l'Ergänzung.
 
 | étape | code |
 |---|---|
-| `bestaetigung_erinnern` initial → `lauf=gelaufen` | 0 |
-| B rejouée ×1, puis ×2 | 0, 0 |
-| catalogue identique (signature, md5, SECURITY DEFINER, ACL, config, résultat) après B ×2 | 0 |
-| paire A puis B, rejouée ×1, puis ×2 | 0, 0 |
-| catalogue identique après la paire ×2 | 0 |
-| `bestaetigung_erinnern` après les rejeux → `gelaufen` | 0 |
-| A seule par-dessus B (retour arrière de B, §5) puis passage → `gelaufen` | 0, 0 |
-| B reposée → catalogue identique à l'origine | 0 |
+| C rejouée ×2 → catalogue identique | 0 |
+| B rejouée ×2 → catalogue identique | 0 |
+| A puis B puis C, rejouées ×2 → catalogue identique | 0 |
+| `bestaetigung_erinnern` après les rejeux → `gelaufen`, `ohne_liste_unlesbar=false` | 0 |
+| A seule par-dessus B (retour arrière de B, §5) puis passage → `gelaufen` | 0 |
+| B reposée → catalogue identique | 0 |
+| ligne C retirée (retour arrière de C) puis C reposée → catalogue identique | 0 |
 | **EXIT_IDEM** | **0** |
 
-- **Joué deux fois de suite** (`idem1.log`, `idem2.log`) : `EXIT1=0`, `EXIT2=0`. Le script de l'annexe A, extrait de ce fichier et joué tel quel : `EXIT_IDEM=0`.
+- **Joué deux fois de suite** (`idem9-1.log`, `idem9-2.log`) : `EXIT1=0`, `EXIT2=0`.
 - **Toutes les requêtes JSON de §2** ont été jouées en pglite aux mêmes étapes (avant A, après A, après B) : aucune erreur, et les valeurs attendues ci-dessus sont celles obtenues. `cron.job` et le registre sont vides sous pglite, donc ces deux requêtes ne sont vérifiées qu'en syntaxe.
 - **Bancs du lot qui couvrent aussi** :
   - le rejeu ;
@@ -168,7 +186,7 @@ Attendu après B :
   - les droits de la RPC ;
   - l'équivalence SQL ↔ `deckung.js`.
   
-  Ils sont dans `lot-d4-abwesenheit-letzte-pglite.test.js` (35/35 à `1b37d2c48`).
+  Ils sont dans `lot-d4-abwesenheit-letzte-pglite.test.js` (38/38 au tour 9, dont la lecture de `state:wa_ohne`) et `tour9-wa-ohne-kv-spiegel-pglite.test.js` (miroir `wa` = « an », porte de C).
 
 ---
 
@@ -178,22 +196,21 @@ Attendu après B :
 - La RPC `bestaetigung_erinnerungen_woche` n'existe pas : PostgREST répond par une erreur, et `erinnerungenWocheLesen` rend `null`.
 - Le vermerk « (Letzte) Erinnerung gesendet am … » ne s'affiche pas. Il n'y a ni plantage ni fausse affirmation (bancs `lot-letzte-erinnerung-anzeige` : « refus ou panne → rien »).
 - Côté serveur, D4 n'existe pas : aucune cloche. C'est l'état d'aujourd'hui. **Repli propre, pas de panne.**
-- Le client écrit des clés `ohne:<tag>_<nom>` (valeur « b0:t2:p1,… ») dans `state:wa`. Aucun lecteur SQL actuel n'en souffre : le miroir KV est vu au point c, la projection MA au point d.
+- Le client du tour 9 n'écrit plus RIEN de `ohne:` dans `state:wa` : la liste des orphelines va dans `state:wa_ohne` (point c).
 
 **b) A posée, B pas encore (ou B tombée).**
 - D4 tourne sans le filtre d'absence et sans la liste `ohne:`. Une personne en congé accordé peut recevoir « Schicht bestätigen ». Une cellule devenue livrable après l'envoi, et jamais reçue, peut déclencher une cloche.
 - La RPC est encore absente, donc il n'y a pas de vermerk.
 - **Conseil** : poser A et B dans la même séance. Si B ne passe pas, mettre le Notschalter à `aus` jusqu'à sa pose.
 
-**c) Miroir KV `wa` allumé** (`app_config.kv_spiegel.wa = 'an'`). C'est **indépendant des migrations, mais lié au client du tour 8**.
-- `kvs_wa` découpe chaque clé de `state:wa` au premier `_`. Une clé `ohne:2026-11-09_jon doe` donnerait une ligne `wochenplan_versand` (`woche_tag = 'ohne:2026-11-09'`, `gesendet_am = now()`). C'est une ligne parasite, sans effet sur l'app, mais `kvs_wa_paritaet` resterait cohérent.
-- Le miroir est éteint par défaut. **Si `pre_miroir_wa` = `'an'`, prévenez-moi avant le train** : j'ajoute au client un préfixe hors `state:wa`, ou je fais ignorer `ohne:` par `kvs_wa`.
+**c) C et le miroir KV `wa` (allumé en prod, mesure du 06.11).**
+- Le tour 9 a sorti la liste des orphelines de `state:wa` : elle vit dans `state:wa_ohne`, que le miroir ne copie pas. `state:wa` ne porte plus que des clés d'envoi, donc `wochenplan_versand` ne reçoit plus de semaine « ohne:… », et la relecture par tables reste exacte (banc `tour9-…` ③, `kvs_wa_paritaet` à 0).
+- **Client du tour 9 SANS C** : la Dispo voit l'écriture de `state:wa_ohne` refusée (S1 : « clé sans ligne → false »). Le client n'écrit alors PAS les clés d'envoi : l'écran dit « Sendezeit nicht gespeichert — bitte erneut senden » (wa.me) ou « Versand unvollständig » (in-app), et les cellules restent « à envoyer ». Rien de faux ne s'écrit, mais l'envoi ne se solde pas. **C doit donc précéder le client.**
+- C sans le client du tour 9 : sans effet (une ligne de réglage que personne n'utilise).
 
-**d) Projection MA (droits-fuites, `wkarte`)**.
-- Une MA « Jon Doe » peut voir SA clé `ohne:<tag>_jon doe` : la liste de coordonnées de SES cellules orphelines, sans nom tiers.
-- Dans la vue d'équipe, `split_part` donne un tag `ohne:…` qui ne correspond à aucune semaine : rien n'est montré.
+**d) Projection MA.** Le MA ne lit pas `state:wa_ohne` (`c_ma_ferme`). Dans `state:wa`, il n'y a plus de clé `ohne:`.
 
-**e) Ancien client (prod) et A+B posées.** Aucune clé `ohne:` n'est écrite, et `coalesce(…, '')` rend le comportement d'avant. Les migrations peuvent donc partir AVANT le client sans dommage.
+**e) Ancien client (prod) et A+B+C posées.** Aucune liste n'est écrite (`state:wa_ohne` absente → liste vide, `ohne_liste_unlesbar=false`) : le comportement d'avant. Les migrations peuvent donc partir AVANT le client sans dommage.
 
 ---
 
@@ -228,6 +245,7 @@ Attendu après B :
   - Rejouer seulement cette section de `050100`, pas le fichier entier.
   - Contrôle : `pre_ma_fristen_glocken_md5` = `c96419b54ae2cb4c0259ff45d29a1576` et `pre_lot_absent` = 0 ligne.
   - Les cloches déjà envoyées restent dans `notifications`. Le retour arrière ne les retire pas : le lot ne supprime jamais, il retire seulement.
+- **Retirer C** : `delete from public.app_state_schreibmatrix_ergaenzung where muster = 'state:wa_ohne';`. À ne faire qu'avec un client SANS le tour 9 : sinon ses envois ne se soldent plus (§4 c).
 - **Registre** : après un retour arrière, retirer la ou les versions de `supabase_migrations.schema_migrations` (ou `supabase migration repair --status reverted`).
 
 ---
@@ -235,7 +253,7 @@ Attendu après B :
 ## Annexe A — script d'idempotence (pglite, sans réseau)
 
 ```js
-// node idem.mjs  → EXIT_IDEM=0
+// node idem9.mjs  → EXIT_IDEM=0
 process.env.TZ = "Europe/Berlin";
 const R = "/home/user/josan-app"; process.chdir(R);
 const { PGlite } = await import(R + "/node_modules/@electric-sql/pglite/dist/index.js");
@@ -244,23 +262,31 @@ const fs = await import("node:fs");
 const { DECOR, SEED, migrationsListe, spielen } = await import(R + "/src/__tests__/bugs947/l15/_pglite-dekor.js");
 const A = "20261106120600_lauf4_bestaetigung_erinnerung.sql";
 const B = "20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql";
-const KAT = `select p.oid::regprocedure::text sig, md5(p.prosrc) src, p.prosecdef sd, coalesce(p.proacl::text,'') acl,
+const C = "20261106150500_lauf4_wa_ohne_schluessel.sql";
+const KAT = `select p.oid::regprocedure::text sig, md5(p.prosrc) src, md5(pg_get_functiondef(p.oid)) fd, p.prosecdef sd, coalesce(p.proacl::text,'') acl,
   coalesce(array_to_string(p.proconfig, ','),'') cfg, pg_get_function_result(p.oid) res
   from pg_proc p where p.pronamespace='public'::regnamespace
   and (p.proname like 'bestaetigung\\_%' or p.proname = 'ma_fristen_glocken') order by 1`;
+const ERG = `select muster, recht, notiz from public.app_state_schreibmatrix_ergaenzung where muster in ('state:wa','state:wa_ohne') order by 1`;
 const db = new PGlite({ extensions: { pgcrypto } });
-const kat = async () => JSON.stringify((await db.query(KAT)).rows);
-const lauf = async () => (await db.query(`select public.bestaetigung_erinnern(timestamptz '2026-11-10 09:00+01') j`)).rows[0].j.lauf;
+const kat = async () => JSON.stringify([(await db.query(KAT)).rows, (await db.query(ERG)).rows]);
+const lauf = async () => (await db.query(`select public.bestaetigung_erinnern(timestamptz '2026-11-10 09:00+01') j`)).rows[0].j;
 await db.exec(DECOR);
 for (const f of migrationsListe()) await spielen(db, f);
 await db.exec(fs.readFileSync(SEED, "utf8"));
-await db.query(`insert into public.app_state (key, value) values ('state:wa','{}'),('state:conf2','{}')
+await db.query(`insert into public.app_state (key, value) values ('state:wa','{}'),('state:conf2','{}'),('state:wa_ohne','{}')
   on conflict (key) do update set value = excluded.value`);
-const k0 = await kat(); let code = 0;
-await spielen(db, B); await spielen(db, B); if (await kat() !== k0) code = 1;
-for (let i = 0; i < 2; i++) { await spielen(db, A); await spielen(db, B); } if (await kat() !== k0) code = 1;
-if (await lauf() !== "gelaufen") code = 1;
-await spielen(db, A); if (await lauf() !== "gelaufen") code = 1;     // A seule (retour de B)
-await spielen(db, B); if (await kat() !== k0) code = 1;
-console.log(`EXIT_IDEM=${code}`); await db.close(); process.exit(code);
+const k0 = await kat(); let code = 0; const out = [];
+for (const r of (await db.query(KAT)).rows) out.push(`K ${r.sig} src=${r.src} fd=${r.fd}`);
+for (const r of (await db.query(ERG)).rows) out.push(`E ${r.muster} = ${r.recht}`);
+const pruef = async (n) => { const g = (await kat()) === k0; out.push(`${n}=${g ? 0 : 1}`); if (!g) code = 1; };
+await spielen(db, C); await spielen(db, C); await pruef("C_x2");
+await spielen(db, B); await spielen(db, B); await pruef("B_x2");
+for (let i = 0; i < 2; i++) { await spielen(db, A); await spielen(db, B); await spielen(db, C); } await pruef("ABC_x2");
+let j = await lauf(); out.push(`lauf=${j.lauf} ohne_liste_unlesbar=${j.ohne_liste_unlesbar}`); if (j.lauf !== "gelaufen") code = 1;
+await spielen(db, A); j = await lauf(); out.push(`A_seule lauf=${j.lauf}`); if (j.lauf !== "gelaufen") code = 1;
+await spielen(db, B); await pruef("B_reposee");
+await db.query(`delete from public.app_state_schreibmatrix_ergaenzung where muster = 'state:wa_ohne'`);
+await spielen(db, C); await pruef("C_retour_puis_repose");
+console.log(out.join("\n")); console.log(`EXIT_IDEM=${code}`); await db.close(); process.exit(code);
 ```
