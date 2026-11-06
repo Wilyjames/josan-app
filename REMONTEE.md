@@ -58,3 +58,7 @@ abwesenheit/ext09-urlaub-lohn-genau-einmal → hébergement conservé au centime
 - Prod = a1f95e4a4 (sha du brief ; train 23 non reçu). Les bancs se rejouent tels quels sur le train 23.
 - R4 classé Majeur latent et non Bloquant : aucun écrivain connu ne crée le doublon ; la requête R4-11 tranche en prod.
 - R2/R3 classés Majeur (Statistik/Kosten, pas la paie versée).
+
+## Chemins lus et jugés sains (sans banc propre)
+- Retenues (Vorschuss, Kraftstoff) → paie : `lohn/logic.js:741` abzuegeJeMitarbeiter ← `LohnBereich.jsx:509` (Vorschüsse de `state:sonstige_antraege`, Lohnabzüge Kraftstoff « bestaetigt » du mois) ; le storno retire la ligne de `abzuege` et refuse un mois clos (`antraege/repository.js:1170-1195`) ; la Rücknahme est refusée tant qu'une retenue existe (l.980). Cohérent.
+- Présence (`state:anwesen`) et PSA (`state:psaq`) : ni la paie ni la Statistik ne les lisent → R1 bis = Mineur (affichage), pas paie.
