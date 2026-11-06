@@ -40,10 +40,4 @@ export const MUTANTEN = [
       m("quittung: autre en-tête", w, fn, w.replace("x-schreib-intent", "x-client-info")),
     ];
   })(),
-  { name: "O1: registre inversé", von: "  if not exists (select 1 from public.app_state_listen_wache w where w.grundschluessel = v_gk) then return null; end if;\n  if tg_op",
-    nach: "  if exists (select 1 from public.app_state_listen_wache w where w.grundschluessel = v_gk) then return null; end if;\n  if tg_op" },
-  { name: "O1: comparaison inversée", von: "if tg_op = 'UPDATE' and new.value is not distinct from old.value then return null; end if;\n\n  begin",
-    nach: "if tg_op = 'UPDATE' and new.value is distinct from old.value then return null; end if;\n\n  begin" },
-  { name: "O1: to_regclass inversé", von: "if to_regclass('public.app_state_listen_wache') is null then return null; end if;",
-    nach: "if to_regclass('public.app_state_listen_wache') is not null then return null; end if;" },
 ];

@@ -130,16 +130,22 @@ Il faut donc l'une de deux choses :
 - 06.11 : RENDU-plan, inventaire seul, sans code. J'attends l'accord du coordinateur sur A, B, C, la note 2 et O1.
 - 06.11 21:10Z : décisions prises en autonomie (§0 du PROTOCOLE).
   - Vorschuss n° 15 : NON touché, pour ne pas changer la sémantique avec des claims non JSON.
-  - O1 : FAIT. C'est un pur réordonnancement des sorties ; aucun lot en vol ne redéfinit cette fonction.
+  - O1 : d'abord fait, puis RETIRÉ sur décision de B (21:18Z) : il touche le corps d'une fonction, hors de la portée « WHEN seulement ». Il reste une PISTE, voir la note 4.
   - B sans `auth.uid()` dans la WHEN (droits de l'appelant).
   - Migration 20261107100000 rédigée. Banc en cours : pas encore de verdict.
   - Partage avec B.ps01 : je garde la WHEN de ma_eigene, B.ps01 garde le corps. Il est prévenu par le bus.
 
+## En tête du RENDU : contrôle K1 du 07.11
+K1 (`coord/hygiene-controle`) attend `avec_when 46`. Après ce lot, il en attend **50**, pour le même total de 53.
+- Ce lot se pose APRÈS la photo T1.
+- Le fichier du contrôle appartient au lot hygiène : je ne le touche pas. A tranche à la pose.
+- Sur la base a1f95e4a4, qui n'a pas encore 150330, le banc compte 52 déclencheurs, et 4 WHEN de plus après la migration.
+
 ## Livré (06.11, soir)
 - Migration `20261107100000_srv_app_state_ausloeser_nur_wenn_noetig.sql` :
   - A, sur 6 déclencheurs (le n° 15 vorschuss n'est pas touché) ;
-  - B, sur 3 déclencheurs ; C, sur 1 ; plus O1.
-- Chaque déclencheur n'est refait QUE s'il existe déjà. O1 n'est posé que si la fonction existe.
+  - B, sur 3 déclencheurs ; C, sur 1. Aucun corps de fonction.
+- Chaque déclencheur n'est refait QUE s'il existe déjà.
   - Cause : deux bancs voisins tombaient (s03 schreib-quittung ④, r32 feldprojektion « ROUGE sans la migration »).
   - Leur base sans la migration d'origine se voyait recréer le déclencheur, ou appeler une fonction absente. C'est corrigé dans la migration, sans toucher à leurs bancs.
 - Banc : `src/__tests__/srv-app-state-declencheurs/` (pglite).
@@ -147,7 +153,7 @@ Il faut donc l'une de deux choses :
   - ① Mêmes issues et même empreinte de toutes les tables publiques.
   - ② Par écriture et par fonction : APRÈS = AVANT quand l'appel est utile, 0 sinon. Les autres fonctions ont les mêmes appels.
   - ③ Migration rejouée deux fois : mêmes résultats.
-  - ④ 47 mutants SQL, tous tués.
+  - ④ 44 mutants SQL, tous tués.
   - ROUGE : `SRV_TRIG_OHNE=1`, ② et la structure tombent.
 
 ### Appels des fonctions de déclencheur sur les 40 écritures (pg_stat_user_functions)
