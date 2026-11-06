@@ -278,8 +278,12 @@ export async function lnAblehnungEskalieren({
   if (!key) return null;
   const ort = [sauber(baustelle), sauber(datum)].filter(Boolean).join(" · ") || "Baustelle";
   const titel = `LN abgelehnt: ${ort}`;
+  // LAUF 4 ln-l123 L-3 — LE TOUR DANS LE TEXTE : un second refus au même motif
+  // écrivait la même cloche à l'identique, qui gardait son « lu » ; l'Einsatzleitung
+  // n'était pas réalertée. Le premier refus garde son texte d'avant.
   const text = `${titel}${sauber(motiv) ? " · Grund: " + sauber(motiv) : ""}`
-    + `${sauber(wer) ? " · " + sauber(wer) : ""}`;
+    + `${sauber(wer) ? " · " + sauber(wer) : ""}`
+    + `${+anzahl > 1 ? ` · ${+anzahl}×` : ""}`;
   // ① les deux cloches ciblées — elles disent LE FAIT, pas une consigne.
   for (const drole of LN_ABLEHNUNG_EMPFAENGER) {
     try {
@@ -577,7 +581,9 @@ const _lnManagementRepositoryRoh = {
           id: `ln-abgelehnt:${key}`,
           titel: ttFor(L, "Leistungsnachweis abgelehnt"),
           text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${baustelle || ""}`
-            + `${motiv ? " — " + motiv : ""}`,
+            + `${motiv ? " — " + motiv : ""}`
+            // LAUF 4 ln-l123 L-3 — le tour : le second refus au même motif réveille le Sakra.
+            + `${+anzahl > 1 ? ` (${+anzahl}×)` : ""}`,
           ziel: { tab: "antr", bereich: "ln" },
         });
       // Escalade : au-delà du seuil, ce n'est plus une affaire entre deux
