@@ -40,3 +40,5 @@ Bancs voisins ajustés (ils figeaient l'ancienne lecture) : s1 ×2, w4 rls-schre
   - Décision t24 : `LN_L123` (sakrakanal, lnklaerung, lnanfragen) gardé par le Rückweg 27.10 comme B1 et KV-DROITS — rouge déjà sur 946ebad28 seul (« C1.b 16 > 13 »).
   - Greffes sur droits-fuites-t23 : toutes tiennent (kv-droits 31/31 ; KVD_ROT=1 : 16 rouges).
   - Rouges hérités, pas du lot (rouges aussi sur la branche parente seule) : droits-fuites b2 (2), b3 (13), b4 (13) sur b4fca09ab ; rechte/rollen-inventar-wache (r8Testkonten.js) sur b4fca09ab et 946ebad28.
+- 07.11.2026 — base prod **ccb09a89f** (remplace dcccbfb32) fusionnée sans conflit ; 20261106150600 (hotfix Schicht) ne touche aucun objet greffé. Bancs identiques (rouges hérités df b2/b3/b4 seuls) ; hotfix-0611-rpc-woche 26/26.
+  - Condition du propriétaire : prod seulement après validation profil par profil ; staging autorisé.
