@@ -1,6 +1,6 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : LECTURE TERMINÉE (7 volets) sur a1f95e4a4. Bilan : 12 Bloquants (5 paie : L-B1..B5 ; 7 droits : L-D1..D5, D8, D9) · 12 Majeurs · 12 Mineurs. Prochaine étape : rejeu des RENDU de B puis du train 23. Bancs calcul : `TZ=Europe/Berlin`.
+État : LECTURE TERMINÉE (7 volets) sur a1f95e4a4. Bilan : 12 Bloquants (5 paie : L-B1..B5 ; 7 droits : L-D1..D5, D8, D9) · 16 Majeurs · 13 Mineurs (restes compris). Prochaine étape : rejeu des RENDU de B puis du train 23. Bancs calcul : `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
@@ -11,6 +11,11 @@ Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `np
 | L-M11 | Majeur | monatsende.js:64 (`sammelNachweise`) | MA sorti dans le mois et retiré des Stammdaten absent du Sammel-PDF, alors que sa paie est calculée et libérée sous son id. | bancs/audit-lohn-reste-sammelpdf-ausgeschieden.test.js — ROUGE |
 | L-M12 | Majeur (Kosten) | lib/geld.js:488 | Statistik/GF-Cockpit ignorent le décompte du Lohn-Manager : chantier 150 € en Statistik contre 120 € payés. | bancs/audit-lohn-reste-statistik-ohne-abrechnung.test.js — ROUGE |
 | T-6 | conforme | `fuelreq.lohnabzuege` ; écrans lohn/components | 47/47 tentatives refusées (EL, TL, MA…) ; aucun écran ne montre de € par personne sans droit, le MA ne voit pas d'argent à l'écran. | bancs/temoin-audit-lohn-reste-lohnabzuege-pglite.test.js |
+| L-M13 | Majeur (Kosten) | src/modules/statistik/firmenkosten.js:85-113 | Urlaub Teilzeit Büro compté 8 h/jour en Statistik/GF : 480 € au lieu de 320 € payés. | bancs/audit-lohn-reste2-statistik-buero-abwesenheit.test.js — ROUGE |
+| L-M14 | Majeur (Kosten) | même endroit | Büro Fixgehalt 2500 € + 3 j Urlaub : Statistik 2980 € au lieu de 2500 € (Urlaub compté en plus du fixe). | même banc — ROUGE |
+| L-M15 | Majeur (Kosten) | même endroit | Krank Teilzeit Büro : Statistik suit la grille (0 €) alors que la paie le verse (160 €, décision A sur L-B2) → Statistik doit suivre la paie. | même banc — ROUGE |
+| L-M16 | Majeur (affichage paie) | nachweis.js:671 → nachweisVorlage.js:178, NachweisTab.jsx:500 | « AZK Ab 0 h · (1.728,00) » : € calculé avant plafonnement au solde ; Gesamt et paie justes. Tout Vollzeit sous son Soll sans Vormonat. | bancs/audit-lohn-reste2-nachweis-pdf-gleich-lohn.test.js — ROUGE |
+| T-7 | conforme | `lohn_kv_eintraege` ; PDF Nachweis | Miroir fermé aux 12 profils sans droit (master/chefin/lohn seuls) ; PDF : toutes les cases du gabarit, Grundlohn/Zusatz/ÜZ-NZ-SZ-FZ/VMA/Brutto/Gesamt = logic.js. | bancs/temoin-audit-lohn-reste2-kv-spiegel-bueroabschluss-pglite.test.js ; reste2 (5 verts) |
 | L-B4 | **Bloquant (paie)** | src/lib/vertrag.js:44 (Vertragsart sans date) ; nachweis.js:943 / `azkVormonatAuto` | Werkstudent, oct. 120 h → 40 h retenues (600 €). Contrat passé à Vollzeit en novembre : octobre rejoué contre 168 h, novembre sort 1280 € au lieu de 1880 € ; 600 € perdus sans message, le Monatsabschluss ne fige rien. | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
 | L-B5 | **Bloquant (paie)** | azkAuszahlungMonat.js:113, nachweis.js:255 (`mitarbeiterEntfernen`) | Sortie : fiche retirée, `sd.austritte` non lu → 600 € retenus en septembre jamais versés en octobre (0 au lieu de 600) ; aucun versement du solde AZK à la sortie. | bancs/audit-lohn-azk-austritt-einbehalt-verloren.test.js — ROUGE |
 | L-M9 | Majeur (paie) | même cause que L-B4 | Vollzeit → Teilzeit 80 le 15.11 : la nuit du 05.11 (sous Vollzeit) perd son Nachtzuschlag (24,38 € → 0). | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
@@ -59,7 +64,7 @@ Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExce
 - L-M5 : Wortlaut n°154 appliqué tel quel → pas d'ÜZ payée le mois même.
 - L-M6 → Mineur : cumul SZ+FZ conservé (aucune baisse de paie), à corriger seulement la part steuerfrei à l'export.
 Non rejoués (volet AZK) : chaîne réelle de confirmation (weekEinsaetze/wochenStatus), L-B4/L-B5 à l'écran.
-Non sondés (volet reste) : table miroir `lohn_kv_eintraege` (clé Büro) ; coût des absences Büro en Statistik (probable même 8 h que L-M10).
+Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
 
 ## Rejeux des correctifs de B
 ### coord/lohn-buero @ f624d86e3 (B.lohn) — VERDICT : ACCEPTÉ (L-B1, L-B2, L-M1, L-M2)
