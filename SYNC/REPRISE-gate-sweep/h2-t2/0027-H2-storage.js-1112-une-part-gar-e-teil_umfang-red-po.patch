@@ -1,0 +1,70 @@
+From 7e61ea3df7aa72b8c7b111e978990ed65b28ff0e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 08:54:46 +0100
+Subject: [PATCH 27/30] =?UTF-8?q?H2=20=C2=B7=20storage.js:1112=20:=20une?=
+ =?UTF-8?q?=20part=20gar=C3=A9e=20=C2=AB=20teil=5Fumfang=20=C2=BB=20red?=
+ =?UTF-8?q?=C3=A9pos=C3=A9e=20telle=20quelle=20reste=20gar=C3=A9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 tour 2 (lecture), bloquant : ausstandMerken remettait
+grund à « netz » et recalculait teil ; une part garée « teil_umfang »
+redéposée avec le MÊME contenu (pagehide, schreibungVormerken) redevenait
+une entrée ordinaire et le rejeu écrivait la part comme valeur ENTIÈRE :
+les lignes des collègues disparaissaient. Le motif et teil sont reportés
+quand le contenu est identique (comme pour une entrée garée « geparkt »).
+Banc h2-teil-umfang-353-tour2 ⑤ : ROUGE (serveur {m1,m1b}) → VERT.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ .../h2/h2-teil-umfang-353-tour2.test.js       | 20 +++++++++++++++++++
+ src/lib/storage.js                            |  2 +-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js b/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
+index 8bf593b3d..fcb5be64f 100644
+--- a/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
++++ b/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
+@@ -42,4 +42,24 @@ describe("H2 · supabase.js:353 tour 2 — teil_umfang ne s'applique qu'à une p
+     const e = (datei(ls, "ausstand:schreiben") || {})[K];
+     expect(e && e.grund).toBe(grund);
+   });
++  it("⑤ une part garée « teil_umfang » redéposée TELLE QUELLE (pagehide) reste garée : les lignes des autres ne sont pas écrasées", async () => {
++    const VOLL3 = { eintraege: [{ id: "m1", ma: "konto-1" }, { id: "o1", ma: "andere" }, { id: "o2", ma: "andere" }] };
++    DB.rows.set(K, { value: JSON.stringify(VOLL3), version: 7, updated_at: uhrAm() });
++    DB.verborgen.add(K); DB.teile.set(K, JSON.stringify({ eintraege: [{ id: "m1", ma: "konto-1" }] }));
++    let { S } = await laden();
++    const gelesen = await S.sGet(K, { eintraege: [] });
++    DB.schreibenFaellt = true;
++    try { await S.sSet(K, { eintraege: [...gelesen.eintraege, { id: "m1b", ma: "konto-1" }] }); } catch { /* en file */ }
++    DB.schreibenFaellt = false;
++    vi.resetModules(); weltAufbauen(vi, ls); DB.verborgen.delete(K);   // rechargement, lecture complète accordée
++    ({ S } = await laden());
++    await S.ausstandSenden();
++    const e = (datei(ls, "ausstand:schreiben") || {})[K];
++    expect(e && e.grund, "point de départ : garée").toBe("teil_umfang");
++    S.schreibungVormerken(K, JSON.parse(e.json));                     // pagehide : la MÊME part redéposée
++    await S.ausstandSenden();
++    expect(zeile(K).wert.eintraege.map((x) => x.id), "les lignes o1 et o2 des collègues restent").toEqual(["m1", "o1", "o2"]);
++    const nach = (datei(ls, "ausstand:schreiben") || {})[K];
++    expect(nach && nach.grund, "toujours garée").toBe("teil_umfang");
++  });
+ });
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index bb0b00056..cfcbe70d4 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}/* H2 · 353 tour 2 : « part » seulement si la part a été LUE ; inconnu = comme ca85 (relecture adverse ③) */   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}if(vor&&vor.grund===TEIL_UMFANG&&vor.json===json)o[key].grund=TEIL_UMFANG;/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||(o[key].grund===TEIL_UMFANG&&!!(vor&&vor.teil));}/* H2 · 353 tour 2 : « part » seulement si la part a été LUE ; inconnu = comme ca85 (relecture adverse ③) */   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+-- 
+2.43.0
+

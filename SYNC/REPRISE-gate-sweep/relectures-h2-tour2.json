@@ -1,0 +1,555 @@
+[
+ {
+  "grappe": "fusion",
+  "defauts": [
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 1112,
+    "description": "ausstandMerken perd le marqueur `vorab` quand la MÊME saisie est redéposée. Le dépôt pré-réseau (sSet l.826) pose `vorab:true` ; le catch réseau de sSet (l.888) redépose le json identique par `ausstandMerken(key,json,\"netz\")` sans `vorab`, et l'objet reconstruit `o[key]={json,ts,grund}` ne le reporte pas — alors que la MÊME ligne reporte `grund`, `geparkt`, `rf`, `fb`, `intent`, `entfernen`. Du coup la règle 819 (`h2ParkGrund`, l.2977 : `basis===undefined && eintrag.vorab`) ne se déclenche QUE si le catch n'a jamais tourné, c'est-à-dire seulement quand la page meurt pendant la RPC — exactement et uniquement ce que le banc met en scène avec `W.haenge()`. Sur le chemin que prend TOUTE écriture hors ligne (erreur réseau → catch), la garde est contournée et la clé ENTIÈRE repart.",
+    "gravite": "bloquant",
+    "scenario": "Reproduit (banc temporaire, supprimé depuis ; TZ=Europe/Berlin, doublure _fusion-welt.js). `state:fahrzeugliste` = {km:1000, farbe:\"weiss\", halter:\"Nowak\"} v1. ① sGet → erw={da:true,v:1}. ② P.voll(\"ausstand:basis\") : la lecture de départ ne tient pas sur le disque (quota ; en prod aussi dès que la base dépasse BASIS_GRENZE=1,5 Mo). ③ réseau coupé, sSet({km:1250}) : dépôt pré-réseau avec vorab:true, puis le catch redépose le même json SANS vorab. Entrée sur le disque : {\"json\":\"{\\\"km\\\":1250}\",\"grund\":\"netz\",\"erw\":{\"da\":true,\"v\":1}} — plus de vorab. ④ rechargement (la base n'a vécu qu'en mémoire) → ausstand:basis absent. ⑤ le bureau écrit {km:1000, farbe:\"blau\", halter:\"Nowak\"} (v2). ⑥ ausstandSenden() → CAS refusé → fusion : basis undefined, pas de vorab, valeur non positionnelle et non zeilenListe → aucun parking → écriture de la clé entière. Mesuré : RESULT {gesendet:1, offen:0, zurueckgehalten:0}, SERVEUR {\"km\":1250} — `farbe` et `halter` du bureau DÉTRUITS en silence, file vidée, rien à l'écran. Contre-épreuve : avec la seule préservation `if(vorab||(vor&&vor.vorab&&vor.json===json))o[key].vorab=true;`, le même scénario donne RESULT {gesendet:0, offen:1, zurueckgehalten:1, abbruchGrund:\"kollision\"}, SERVEUR intact, entrée garée {ursache:\"vorab_ohne_ausgangsstand\"}. Aucun banc du lot ne tombe sans cette préservation (mutant `if(false)o[key].vorab=true;` → seul fusion-819 ② tombe, parce qu'il contourne le catch par haenge())."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 2978,
+    "description": "La règle 2374 gare toute liste à id sans lecture de départ, sauf la famille `state:eventlog*`. Or `state:msgs` (fil MA↔Disposition, écrit en `[...(p||[]), ...add]`, cf. src/modules/einsatzsteuerung/planSenden.js:230) et `state:warueck` sont aussi des clés À LIGNES AJOUTÉES : pour elles, l'union de ca85 était juste. Régression : le message part sur ca85, il est GARÉ ici. Et la base est systématiquement perdue dès que la liste dépasse BASIS_GRENZE (1,5 Mo, ausstandBasisMerken l.2124) — ce n'est donc pas un cas de bord sur un fil ancien.",
+    "gravite": "mineur",
+    "scenario": "Reproduit : `state:msgs` = [{id:m1}] lu, P.voll(\"ausstand:basis\"), hors ligne sSet([m1,m2]) (ma réponse), rechargement, le bureau écrit [m1,m3]. ausstandSenden() → {gesendet:0, offen:1, zurueckgehalten:1, abbruchGrund:\"kollision\"}, serveur [m1,m3], entrée garée {ursache:\"ohne_ausgangsstand\"}. Sur ca85, zeilenVereinigen aurait envoyé [m1,m2,m3] : m2 serait arrivé. Ici m2 attend une décision dont le seul bouton atteignable dans l'app est « ✕ Verwerfen »."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 1399,
+    "description": "`wartetAufBestaetigung` redevient vrai (il était figé à `false` sur ca85, l.1398), ce qui fait réapparaître les entrées dans `halt` — mais avec un mot faux et sans geste d'envoi atteignable. L'entrée garée porte `grund:\"kollision\"` ; la bande du pied (src/legacy/App.jsx:3943, haltZeile → haltGrundSatz) écrit alors « Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet. » (src/lib/kollisionsText.js:126), exactement le contraire de ce que le lot garantit. Et `ausstandBestaetigen` n'est câblé que dans OfflineLeiste, derrière `online && wartend>0` — inatteignable, puisque OfflineLeiste.jsx:257 fait `if (online) return null;` avant le JSX. Seule sortie offerte : « ✕ Verwerfen ». C'est la signature d'échec que ce fichier s'interdit lui-même (ABW-REFUS-MUET, l.2043 : « l'écran disait “elle partira toute seule” »).",
+    "gravite": "mineur",
+    "scenario": "Reproduit : `state:conf2` lu, hors ligne sSet (marque le Kasten b4), le bureau réindexe (b4→b3). ausstandSenden() → garée {ursache:\"positionell\"}, wartetAufBestaetigung:true. haltZeile(e).warum = « Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet. » Puis 5 × ausstandSenden() : setsAuf(K) reste à 2 (le tunnel + le CAS refusé) — plus RIEN ne part, jamais."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 3057,
+    "description": "`haltWegGeraeumt` (correctif 934) n'est prouvé par aucun banc : son retrait laisse h2-934-zwei-tabs-file ① ② ③ verts, ainsi que sim5-t5, sim5-t6s et agenten-speicher-kollision-und-wiederherstellung. La raison : `plattePruefen` rafraîchit déjà `ausstandLesen()` au début de `ausstandSendenIntern`, donc l'entrée écartée ailleurs a disparu du cliché `o` avant la boucle. La ligne ne couvre que la course intra-boucle (un autre onglet remplace l'entrée pendant qu'on attend une clé précédente), et aucun banc ne la met en scène.",
+    "gravite": "mineur",
+    "scenario": "Mutant : suppression de `if(o[key]&&haltWegGeraeumt(key,o[key]))continue;` → h2-934 3/3 verts, sim5-t5 11/11, sim5-t6s 10/10, agenten-speicher-kollision 19/19. Aucun banc ne tombe."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 1200,
+    "description": "La réinversion de `korbLesen` (correctif 934 : korbListenLesen() AVANT le retour du cache, pour que korbCache soit remis à null quand le disque a changé) n'est prouvée par aucun banc. La conséquence réelle qu'elle évite est pourtant lourde : avec un `korbCache` périmé, `beiseiteGesehen` (l.1280) appelle `korbSchreiben({...korbLesen(), ...})`, et korbSchreiben (l.1213) fait, pour chaque clé présente dans la liste fraîche mais absente du cliché périmé, `else if(a.length>1)l[k]=a.slice(0,-1)` — il RETIRE la dernière entrée du Papierkorb de cette clé, c'est-à-dire précisément « ce qu'un autre onglet venait d'y déposer », le défaut que 934 dit fermer.",
+    "gravite": "mineur",
+    "scenario": "Mutant : retour à l'ordre d'avant (`if(korbCache)return korbCache;` puis `const l=korbListenLesen();`) → h2-934 3/3 verts, agenten-bau7-ausstand-verwerfen-und-papierkorb 16/16, beiseite-verweigert-ui-angebot 63/63, urgence-2210-nichts-wartet-auf-ok 18/18, agenten-szenario-s86 10/10. Aucun banc ne tombe : le banc ③ ne passe que par korbListenLesen (korbAnhaengen / korbSchreiben), jamais par la vue korbLesen d'un onglet périmé."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 2984,
+    "description": "La garde `if(!e||e.json!==eintrag.json)return\"offen\";` de `zurEntscheidungParken` n'est prouvée par aucun banc. Elle empêche de marquer `geparkt` + `grund:\"kollision\"` sur une saisie PLUS RÉCENTE arrivée pendant la fusion (qui serait alors retenue pour un motif qui n'est pas le sien et ne repartirait plus seule).",
+    "gravite": "mineur",
+    "scenario": "Mutant : `if(!e)return\"offen\";` → fusion-geparkt-ueberholt 1/1, fusion-geparkt-gleiche-saisie 1/1, fusion-2205 3/3 verts. Aucun banc ne tombe."
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 2372,
+    "description": "Dans `serverZeit`, le `||stand.am` ajouté par le correctif 2353 est une branche morte : `stand` ne vient que de `serverStandHolen` (l.2358), qui normalise déjà `am` en `updated_at`, ou de `e.serverStand` (src/supabase.js:373-384) qui pose `updated_at`. Aucun chemin ne fournit `stand.am`. Le vrai correctif 2353 est le `||g.am` de la l.2358, lui bien prouvé.",
+    "gravite": "mineur",
+    "scenario": "Mutant : retour à `const serverZeit=da&&stand.updated_at?Date.parse(stand.updated_at):NaN;` → fusion-2353-serverzeit-am 1/1 et fusion-819 2/2 restent verts. (Le mutant symétrique sur la l.2358, `updated_at:g.updated_at||null`, tue bien fusion-2353.)"
+   },
+   {
+    "fichier": "/home/user/rv-fusion/src/lib/storage.js",
+    "ligne": 2102,
+    "description": "Le correctif 934 ferme la lecture-une-fois-par-onglet de `ausstand:schreiben`, `ausstand:fremd` et du Papierkorb, mais PAS celle de `ausstand:basis` : `basisLesen` garde `basisCache` sans `plattePruefen`, et `ausstandBasisMerken` réécrit la carte entière depuis ce cache (`const o={...basisLesen()}`). Deux onglets : l'écriture de l'onglet B efface les bases posées par A. La base perdue mène droit au chemin « (ganz, ohne Ausgangsstand) » — donc au défaut 1 ci-dessus pour une valeur non positionnelle. Même motif, même fichier, non traité (ce n'est pas une régression : identique à ca85).",
+    "gravite": "mineur",
+    "scenario": "Non reproduit par banc (aucun banc ne monte deux onglets sur ausstand:basis) ; lu dans le code : basisLesen l.2102-2107 sans plattePruefen, basisSchreiben l.2109 écrit la carte entière, ausstandBasisMerken l.2119-2126 part de {...basisLesen()}."
+   }
+  ],
+  "mutants": [
+   {
+    "description": "Suppression de l'appel `{const parken=h2ParkGrund(...);if(parken)return zurEntscheidungParken(...);}` dans zusammenfuehrenUndSenden (l.2381)",
+    "banc": "fusion-2205 (2/3 ✗), fusion-2183 (5/6 ✗), fusion-2374 (1/1 ✗), fusion-819 (1/2 ✗)",
+    "tue": true
+   },
+   {
+    "description": "h2ParkGrund : règle positionnelle neutralisée (`if(false)return\"positionell\"`)",
+    "banc": "fusion-2205 (1 ✗), fusion-2183 (5 ✗), fusion-geparkt-gleiche-saisie (1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "h2ParkGrund : règle positionnelle affaiblie — `basis!==undefined?null:\"positionell\"` (sans `gleichwertig(server,basis)`)",
+    "banc": "fusion-2205 (1 ✗), fusion-2183 (5 ✗), fusion-geparkt-gleiche-saisie (1 ✗), fusion-geparkt-ueberholt (1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "h2ParkGrund : règle `liste_ohne_id` neutralisée (`konflikte.some(h2Block)` → false)",
+    "banc": "fusion-2205 (1 ✗) ; 2183/2374/819/geparkt-* restent verts",
+    "tue": true
+   },
+   {
+    "description": "h2ParkGrund : règle `vorab_ohne_ausgangsstand` neutralisée",
+    "banc": "fusion-819 (1/2 ✗)",
+    "tue": true
+   },
+   {
+    "description": "h2ParkGrund : règle `ohne_ausgangsstand` (2374) neutralisée",
+    "banc": "fusion-2374 (1/1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandMerken : `if(vorab)o[key].vorab=true;` neutralisé",
+    "banc": "fusion-819 (1/2 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandSelbstErledigenRoh : `if(h2Geparkt(eintrag))return\"offen\";` neutralisé",
+    "banc": "fusion-2205 (1 ✗), fusion-geparkt-gleiche-saisie (1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandMerken : suppression du report « même saisie redéposée reste garée » (grund/geparkt/rf de `vor`)",
+    "banc": "fusion-geparkt-gleiche-saisie (1/1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandMerken : suppression du korbAnhaengen H2_UEBERHOLT (la garée remplacée part à la trappe)",
+    "banc": "fusion-geparkt-ueberholt (1/1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstehendeSchreibungen : retour à `geparkt:h2Geparkt(v)?v.geparkt:null` (champ toujours présent)",
+    "banc": "agenten-axe-r24-a2-die-ziffer-durch-den-tunnel (1/9 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstehendeSchreibungen : `wartetAufBestaetigung:false` (comme ca85)",
+    "banc": "fusion-2205 (2/3 ✗)",
+    "tue": true
+   },
+   {
+    "description": "serverStandHolen : `updated_at:g.updated_at||null` (sans `||g.am`)",
+    "banc": "fusion-2353 (1/1 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandSendenIntern : suppression de `if(o[key].grund===TEIL_UMFANG)zurueckgehalten++;` (tour 2)",
+    "banc": "h2-teil-umfang-353-tour2 (1/3 ✗)",
+    "tue": true
+   },
+   {
+    "description": "plattePruefen : retour constant `false` (cœur du correctif 934)",
+    "banc": "h2-934-zwei-tabs-file (3/3 ✗)",
+    "tue": true
+   },
+   {
+    "description": "ausstandSendenIntern : suppression de `if(o[key]&&haltWegGeraeumt(key,o[key]))continue;`",
+    "banc": "h2-934 3/3 ✓, sim5-t5 11/11 ✓, sim5-t6s 10/10 ✓, agenten-speicher-kollision 19/19 ✓ — AUCUN banc ne tombe",
+    "tue": false
+   },
+   {
+    "description": "korbLesen : retour à l'ordre d'avant (cache servi avant la vérification de fraîcheur du disque)",
+    "banc": "h2-934 3/3 ✓, agenten-bau7-ausstand-verwerfen-und-papierkorb 16/16 ✓, beiseite-verweigert-ui-angebot 63/63 ✓, urgence-2210 18/18 ✓, agenten-szenario-s86 10/10 ✓ — AUCUN banc ne tombe",
+    "tue": false
+   },
+   {
+    "description": "serverZeit : `da&&stand.updated_at?Date.parse(stand.updated_at):NaN` (sans `||stand.am`)",
+    "banc": "fusion-2353 1/1 ✓, fusion-819 2/2 ✓ — AUCUN banc ne tombe (branche morte : aucun chemin ne fournit stand.am)",
+    "tue": false
+   },
+   {
+    "description": "zurEntscheidungParken : suppression de la garde `e.json!==eintrag.json`",
+    "banc": "fusion-geparkt-ueberholt 1/1 ✓, fusion-geparkt-gleiche-saisie 1/1 ✓, fusion-2205 3/3 ✓ — AUCUN banc ne tombe",
+    "tue": false
+   },
+   {
+    "description": "zurEntscheidungParken : suppression de `meldeSchreiben(key)` (le bus qui réveille la bande du pied)",
+    "banc": "fusion-2205 3/3 ✓, fusion-819 2/2 ✓ — AUCUN banc ne tombe",
+    "tue": false
+   },
+   {
+    "description": "ausstandSchreiben : suppression de `ausstandRoh=t` après l'écriture localStorage",
+    "banc": "h2-934 3/3 ✓, fusion-2205 3/3 ✓ — AUCUN banc ne tombe (sémantiquement équivalent : la relecture rend le même texte ; pas compté comme défaut)",
+    "tue": false
+   }
+  ],
+  "resume": "REFUSE — un défaut bloquant reproduit sur la grappe fusion / dépôts pré-réseau.\n\nLE DÉFAUT (storage.js:1112, ausstandMerken). Le marqueur `vorab`, que le lot introduit pour dire « ce dépôt a été posé AVANT le réseau, sans lecture de départ », est PERDU dès que la même saisie est redéposée. Le dépôt pré-réseau de sSet (l.826) le pose ; le catch réseau de sSet (l.888) redépose le json identique par `ausstandMerken(key,json,\"netz\")` sans `vorab`, et l'objet reconstruit `o[key]={json,ts,grund}` ne le reporte pas — alors que la MÊME ligne, retouchée au tour 2, reporte bien `grund`, `geparkt`, `rf`, `fb`, `intent` et `entfernen`. La règle 819 de `h2ParkGrund` (l.2977, `basis===undefined && eintrag.vorab`) ne se déclenche donc QUE si le catch n'a jamais tourné, c'est-à-dire seulement quand la page meurt pendant la RPC — exactement et uniquement ce que le banc fusion-819 ② met en scène avec `W.haenge()`. Sur le chemin que prend TOUTE écriture hors ligne, la garde est contournée.\n\nSCÉNARIO REPRODUIT (banc temporaire, supprimé ; TZ=Europe/Berlin, doublure _fusion-welt.js). `state:fahrzeugliste` {km:1000, farbe:\"weiss\", halter:\"Nowak\"} v1 lue à l'écran (erw v1) ; la lecture de départ ne tient pas sur le disque (quota ; en prod dès que la base dépasse BASIS_GRENZE = 1,5 Mo) ; écriture hors ligne {km:1250} ; rechargement ; le bureau écrit {km:1000, farbe:\"blau\", halter:\"Nowak\"}. Rejeu : CAS refusé, fusion sans base et sans `vorab`, valeur ni positionnelle ni liste à id → aucun parking → la clé ENTIÈRE part. Mesuré : {gesendet:1, offen:0, zurueckgehalten:0}, serveur = {\"km\":1250} — `farbe` et `halter` du bureau détruits en silence, file vidée, rien à l'écran. Contre-épreuve : avec la seule préservation `if(vorab||(vor&&vor.vorab&&vor.json===json))o[key].vorab=true;`, le même scénario rend {gesendet:0, offen:1, zurueckgehalten:1}, serveur intact, entrée garée {ursache:\"vorab_ohne_ausgangsstand\"}. Aucun banc du lot ne voit la différence : le mutant `if(false)o[key].vorab=true;` ne fait tomber que fusion-819 ②, qui contourne le catch.\n\nCE QUI TIENT. La grappe est par ailleurs solide : 15 mutants sur 21 sont tués, et chacune des règles de `h2ParkGrund` (positionell, liste_ohne_id, vorab, ohne_ausgangsstand), le parking lui-même, le report « même saisie reste garée », le Papierkorb H2_UEBERHOLT, `wartetAufBestaetigung`, la forme du champ `geparkt` (tour 2), le `||g.am` de serverStandHolen, le comptage TEIL_UMFANG (tour 2) et `plattePruefen` (cœur de 934) ont chacun un banc qui tombe quand on les casse.\n\nLES SURVIVANTS (bancs qui ne prouvent rien) : `haltWegGeraeumt` (l.3057) et la réinversion de `korbLesen` (l.1200) — deux corrections réelles du lot 934, dont le retrait laisse h2-934 et tous les bancs Papierkorb/ file verts ; la garde `e.json!==eintrag.json` de `zurEntscheidungParken` (l.2984) ; `meldeSchreiben` au parking (l.2987) ; et `||stand.am` (l.2372), qui est une branche morte.\n\nAUTRES POINTS. (a) Régression pour les clés à lignes ajoutées autres que `state:eventlog*` : `state:msgs` (fil MA↔Disposition, écrit en `[...(p||[]), ...add]`) est désormais GARÉ au lieu d'être uni — reproduit : {gesendet:0, zurueckgehalten:1, ursache:\"ohne_ausgangsstand\"} ; le message n'arrive jamais là où ca85 l'envoyait. (b) `wartetAufBestaetigung` redevient vrai (figé à `false` sur ca85) : l'entrée garée réapparaît bien dans la bande du pied (legacy/App.jsx:3943), mais avec la phrase de `haltGrundSatz(\"kollision\")` — « wird automatisch zusammengeführt und gesendet » — c'est-à-dire le contraire exact de ce que le lot garantit, et sans aucun geste d'ENVOI atteignable (`ausstandBestaetigen` n'est câblé que derrière `online && wartend>0` dans OfflineLeiste, inatteignable à cause du `if (online) return null;` de la l.257). Seule sortie offerte : « ✕ Verwerfen ». (c) Le correctif 934 ne couvre pas `ausstand:basis` (basisLesen l.2102 sans `plattePruefen`, carte réécrite en entier) — même motif, et une base perdue mène droit au défaut bloquant ci-dessus.\n\nAucun commit, aucun push, aucun réseau, aucune base, aucune app ouverte ; baustelleCascade.js, legacy/App.jsx et styles/refonte/ non modifiés ; un seul fichier de banc à la fois ; `git status` propre en fin de relecture.",
+  "verdict": "REFUSE"
+ },
+ {
+  "grappe": "lecture",
+  "defauts": [
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 844,
+    "description": "PERTE TOTALE DE LA SAISIE — régression par rapport à ca85b48a4. Les deux nouveaux refus de supabase.js (:419 `eigenSchluessel(key) && leseGefallen.has(key)` et :1117 `zeile && erwV == null && leseGefallen.has(key)`) lèvent une COLLISION ordinaire. Dans sSet, la branche de sauvetage ajoutée au tour 2 n'est gardée que par `ausSpiegel` ; quand aucune version n'a pu être tirée du miroir, `ausSpiegel` est faux et la ligne d'avant s'applique : `if(istKollision(e)){memZurueck(...);ausstandErledigt(key,json);}` — l'entrée pré-déposée est RETIRÉE de la file. Résultat : la saisie n'est ni au serveur, ni en file, ni au Papierkorb, ni au miroir, et `ausstehendeSchreibungen()` est vide. Cela contredit mot pour mot la doctrine affichée par le banc du lot (h2-lesung-gefallen-492.test.js, en-tête : « Dans les deux cas la saisie reste en file, RETENUE (« kollision »), visible — rien n'est supprimé ») et le commentaire de storage.js:826 qui annonce « comme ca85 » pour ce cas précis — sur ca85 la saisie partait au serveur, elle n'était pas perdue.",
+    "gravite": "bloquant",
+    "scenario": "REPRODUIT (banc temporaire, supprimé depuis ; vrai supabase.js + vrai storage.js, doublure _lecture-welt.js).\nCas D, le plus net — la personne voit de VRAIES données : K=\"state:h2_ordinaire\" ; DB.rows[K]={value:{eintraege:[{id:'a',text:'alt'},{id:'kollege'}]},version:4} ; ls[\"spiegel:\"+K]={eintraege:[{id:'a',text:'alt'}]} ; ls[\"spiegelstand:\"+K]={da:true,v:null} (miroir daté d'un hôte sans numéro de version) ; laden() ; DB.lesenFaellt.add(K) ; sGet → rend le miroir [{a,alt}] ; sSet(K,{eintraege:[{a,alt},{id:'ma-saisie'}]}).\nObtenu : erreur « Kollision: state:h2_ordinaire », ausstand:schreiben = {}, ausstand:papierkorb = null, ausstehendeSchreibungen() = [], serveur inchangé → « ma-saisie » détruit en silence.\nTémoin ca85 : en retirant la seule ligne supabase.js:1117, même scénario → erreur null et serveur = [... ,{id:'ma-saisie'}] (la saisie est enregistrée).\nDeux autres variantes reproduites de la même cause : (A) clé « eigen » state:anwesen sans miroir, lecture tombée, sSet → file {} / korb null, alors que sans supabase.js:419 la saisie part au serveur ; (C) clé ordinaire sans miroir, idem."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 1112,
+    "description": "GARDE « teil_umfang » CONTOURNABLE EN UN GESTE ORDINAIRE. `ausstandMerken` recalcule `o[key].teil` à CHAQUE dépôt et remet `grund` à « netz ». Le report de motif ajouté au tour 2 (`if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;...}`) ne protège que les entrées GARÉES au sens `h2Geparkt`, c'est-à-dire `e.geparkt && HALTEGRUENDE.has(e.grund)` ; or HALTEGRUENDE = {kollision, verweigert} et une entrée « teil_umfang » n'a pas de champ `geparkt` → `h2Geparkt` est FAUX pour elle. Une entrée garée « teil_umfang » (teil:true) redéposée avec LA MÊME saisie redevient donc « netz » avec teil:false, et `teilUmfangPruefen` (qui exige `e.teil===true`) ne la voit plus : la PART est écrite comme valeur ENTIÈRE. C'est exactement la promesse que la grappe 353 affirme fermer (« jamais servie ni rejouée seule », « les lignes des autres sont là »).",
+    "gravite": "bloquant",
+    "scenario": "REPRODUIT (banc temporaire, supprimé depuis ; reprise exacte de sitzungEins/sitzungZwei du banc src/__tests__/h2/h2-teil-umfang-353.test.js).\nK=\"state:anwesen\" (EIGEN_SCHLUESSEL), serveur v7 = {m1,o1,o2} ; session 1 : la ligne est cachée (RLS), la part lue = {m1}, la saisie {m1,m1b} tombe en file ; rechargement, l'admin accorde la lecture complète ; ausstandSenden() → entrée garée grund=\"teil_umfang\", teil=true, serveur toujours {m1,o1,o2} (c'est l'état que le banc du lot valide).\nPuis, un seul geste de plus — la personne réenregistre le MÊME contenu : `await S.sSet(K, JSON.parse(entree.json))`.\nObtenu : serveur = {m1, m1b} (version 7, upsert), ausstand:schreiben = {} — les lignes o1 et o2 de deux collègues sont détruites et la file est vide.\nVariante pagehide, même résultat : `S.schreibungVormerken(K, memeValeur)` puis `ausstandSenden()` → entrée passée de grund=\"teil_umfang\"/teil=true à grund=\"netz\"/teil=false, serveur = {m1, m1b} en v8. Ce chemin est réel : planung.js:1138 appelle schreibungVormerken pour « plan:week:<tag> », qui est aussi une clé EIGEN_SCHLUESSEL (motif « plan:week:* »)."
+   },
+   {
+    "fichier": "src/__tests__/h2/h2-teil-umfang-353-tour2.test.js",
+    "ligne": 30,
+    "description": "BANC DU LOT ROUGE À LA LIVRAISON. Le cas ③ (« lecture tombée, saisie, lecture réussie : l'entrée n'est pas requalifiée « teil_umfang » ») échoue sur l'état final du lot, de façon déterministe, fichier joué seul. Il meurt sur sa PREMIÈRE assertion (« point de départ : en file ») : la file est vide au lieu de contenir state:anwesen — conséquence directe du bloquant n°1 (supabase.js:419 lève une collision, storage.js:844 retire le dépôt). Le banc ne teste donc rien de ce qu'il prétend prouver, et le lot livre une suite rouge.",
+    "gravite": "bloquant",
+    "scenario": "cd /home/user/rv-lecture && TZ=Europe/Berlin npx vitest run src/__tests__/h2/h2-teil-umfang-353-tour2.test.js → EXIT=1, « Tests 1 failed | 2 passed (3) », AssertionError: « point de départ : en file: expected [] to deeply equal [ 'state:anwesen' ] » à h2-teil-umfang-353-tour2.test.js:30:93. Rejoué 5 fois de suite : rouge les 5 fois, arbre de travail propre (git status vide). Tous les autres fichiers de la grappe sont verts joués seuls."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 3067,
+    "description": "GARDE MORTE AUX DEUX TIERS. `H2_SCHON_ZURUECKGEHALTEN = {\"teil_verweigert\",\"verweigert\",\"teil_umfang\"}` n'est consulté que dans `wartendBasisVerloren`, APRÈS le filtre `ausstandWert(key)==null`. Or `ausstandWert` rend null dès que `HALTEGRUENDE.has(e.grund)` (donc pour « verweigert ») ou que `e.grund===TEIL_UMFANG` : ces deux motifs ne peuvent jamais atteindre la ligne `if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))`. L'ensemble vaut donc, en comportement, {\"teil_verweigert\"}. Conséquence sur les bancs : le cas ① de h2-484-haltegrund-bleibt.test.js (« verweigert » devenait « kollision ») et le cas ④-« verweigert » de h2-teil-umfang-353-tour2.test.js passent aussi bien sans la garde — ils documentent une régression qui n'était pas possible.",
+    "gravite": "mineur",
+    "scenario": "Mutant M20 : `new Set([\"teil_verweigert\"])` au lieu des trois motifs. src/__tests__/h2/h2-484-haltegrund-bleibt.test.js → EXIT=0 (3 passed). src/__tests__/h2/h2-teil-umfang-353-tour2.test.js → seul ③ (déjà rouge au départ) échoue. Mutant M12 (`new Set([])`) : seul le cas ② (teil_verweigert) tombe ; le cas ① reste vert."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 322,
+    "description": "ASYMÉTRIE `leseOhneVersion` : il est levé dans `sGet` (l.468) et après une écriture réussie (l.833), mais JAMAIS dans `sGetViele` — la lecture groupée réussie laisse la clé marquée « dernière lecture tombée ». Le plus souvent inoffensif (sGetViele pose `versionen`, donc le bloc de la l.826 est sauté), mais quand `versionAusLesung` rend `stand:null` (chemin `zeileVeraltet` sans version connue) la clé garde le drapeau et l'écriture suivante peut être refusée en collision alors qu'une lecture vient de réussir. Aucun banc ne couvre ce chemin (mutant M21 survivant).",
+    "gravite": "mineur",
+    "scenario": "Lecture inverse du code : `grep -n leseOhneVersion src/lib/storage.js` ne rend que les lignes 322, 468, 491, 826, 833 — rien dans le corps de `sGetViele` (l.539-547), dont le chemin de succès fait `versionen.set(key,stand)` sans `leseOhneVersion.delete(key)`. Mutant M21 (`vieleRoh = undefined`, l'emballage leseGefallen de getViele neutralisé) : src/__tests__/h2/h2-ohne-erwartung-1104.test.js EXIT=0, 6 passed — personne ne le voit."
+   },
+   {
+    "fichier": "src/lib/liesZeile.js",
+    "ligne": 110,
+    "description": "`leseGefallen` jamais levé par la porte des lignes. `zeilenLesenUmhuellen` (chargé en différé depuis supabase.js:1068, donc APRÈS l'emballage leseGefallen de supabase.js:1138) remplace `speicher.get` et, sur le chemin de succès « zeilen », rend `r` SANS appeler `get0` : `leseGefallen.delete(key)` n'est donc pas exécuté. Une clé d'un domaine à lignes dont une lecture blob était tombée garde l'étiquette « lecture tombée » pour toute la session, même après une relecture réussie par la porte.",
+    "gravite": "mineur",
+    "scenario": "Lecture du code : src/lib/liesZeile.js l.110-116 — `if (kandidat(key)) { const m = await lesen([key], sig); const r = m && m.get(key); if (r) { merken(key, r); return r; } } return get0.call(...)`. Le `return r` court-circuite `get0`, c'est-à-dire l'emballage de src/supabase.js:1139 qui porte le `leseGefallen.delete(key)`. Portée limitée : ne mord que si `erwV == null` au moment de l'écriture (supabase.js:1117), ce qu'une lecture réussie rend normalement impossible."
+   }
+  ],
+  "mutants": [
+   {
+    "description": "M1 — supabase.js:419 : suppression de la garde `if (eigenSchluessel(key) && leseGefallen.has(key)) throw await kollisionsFehler(key);`",
+    "banc": "src/__tests__/h2/h2-teil-umfang-353.test.js (EXIT=0, 3 passed) ; h2-teil-umfang-353-tour2.test.js (EXIT=1 mais SEUL ③, déjà rouge au départ, même assertion l.30) ; h2-ohne-erwartung-1104.test.js (EXIT=0) ; h2-lesung-gefallen-492.test.js (EXIT=0)",
+    "tue": false
+   },
+   {
+    "description": "M2 — supabase.js:1117 : suppression de `if (zeile && erwV == null && leseGefallen.has(key)) throw await kollisionsFehler(key);`",
+    "banc": "src/__tests__/h2/h2-ohne-erwartung-1104.test.js — EXIT=1, cas (a) tombe",
+    "tue": true
+   },
+   {
+    "description": "M3 — supabase.js:1120 : `const v = erwV != null ? erwV : zeile.version...` ramené à `const v = zeile.version...` (l'attente donnée est de nouveau remplacée par la version relue)",
+    "banc": "src/__tests__/h2/h2-ohne-erwartung-1104.test.js — EXIT=1, cas (b) tombe",
+    "tue": true
+   },
+   {
+    "description": "M4 — supabase.js:1115 : suppression de `if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);`",
+    "banc": "src/__tests__/h2/h2-ohne-erwartung-1104.test.js — EXIT=1, cas (b') tombe",
+    "tue": true
+   },
+   {
+    "description": "M5 — supabase.js:1116 : suppression de `if (!zeile && erwV != null) throw await kollisionsFehler(key);`",
+    "banc": "h2-ohne-erwartung-1104.test.js (EXIT=0, 6 passed) et h2-lesung-gefallen-492.test.js (EXIT=0, 4 passed) ne le voient pas. Seul src/lib/__tests__/sim5-t6s-refus-ist-kein-konflikt.test.js ⑨ tombe — un banc TEXTUEL (il épingle la chaîne de caractères H2_WEGE), aucune preuve de comportement.",
+    "tue": false
+   },
+   {
+    "description": "M6 — storage.js:491 : `leseOhneVersion.add(key)` retiré de l'attrapeur de sGet (retour au ca85)",
+    "banc": "src/__tests__/h2/h2-lesung-gefallen-492.test.js — EXIT=1, 3 des 4 cas tombent",
+    "tue": true
+   },
+   {
+    "description": "M7 — storage.js:826 : tout le bloc `if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){...}` supprimé",
+    "banc": "src/__tests__/h2/h2-lesung-gefallen-492.test.js — EXIT=1, 3 cas tombent",
+    "tue": true
+   },
+   {
+    "description": "M8 — storage.js:826 : seul le `else if(spiegelLesen(key,undefined)!==undefined&&!(sp&&sp.da===true&&sp.v==null))nachKollision.add(key)` supprimé",
+    "banc": "src/__tests__/h2/h2-lesung-gefallen-492.test.js — EXIT=1, cas « miroir sans version » tombe",
+    "tue": true
+   },
+   {
+    "description": "M9 — storage.js:844 : la branche de sauvetage `if(ausSpiegel&&istKollision(e)){...}` (et `if(ausSpiegel)versionen.delete(key)`) supprimée",
+    "banc": "src/__tests__/h2/h2-lesung-gefallen-492.test.js — EXIT=1, cas « miroir daté v3 » tombe",
+    "tue": true
+   },
+   {
+    "description": "M10 — storage.js:362 : `wartendBasisVerloren` neutralisée (`if(stand)return false`)",
+    "banc": "src/__tests__/h2/h2-wartend-cas-484.test.js — EXIT=1, sGet et sGetViele tombent",
+    "tue": true
+   },
+   {
+    "description": "M11 — storage.js:483 : `const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key)` ramené à `ausstandWert(key)`",
+    "banc": "src/__tests__/h2/h2-wartend-cas-484.test.js — EXIT=1, cas sGet tombe",
+    "tue": true
+   },
+   {
+    "description": "M12 — storage.js:3067 : `H2_SCHON_ZURUECKGEHALTEN` vidé (`new Set([])`)",
+    "banc": "src/__tests__/h2/h2-484-haltegrund-bleibt.test.js — EXIT=1, mais SEUL le cas ② (teil_verweigert) tombe ; le cas ① (« verweigert ») reste vert, la garde y est morte",
+    "tue": true
+   },
+   {
+    "description": "M20 — storage.js:3067 : `H2_SCHON_ZURUECKGEHALTEN` réduit à `new Set([\"teil_verweigert\"])` (les motifs « verweigert » et « teil_umfang » retirés)",
+    "banc": "h2-484-haltegrund-bleibt.test.js (EXIT=0, 3 passed) ; h2-teil-umfang-353-tour2.test.js : seul ③ (déjà rouge) tombe → les deux motifs sont inatteignables, aucun banc ne les tient",
+    "tue": false
+   },
+   {
+    "description": "M13 — storage.js:362 : `e.teil!==true` ramené à `e.teil===false` dans teilUmfangPruefen (comportement du tour 1)",
+    "banc": "h2-teil-umfang-353-tour2.test.js : EXIT=1 mais sur la MÊME assertion déjà rouge au départ (l.30, « point de départ : en file »), les cas ④ restent verts ; h2-teil-umfang-353.test.js : EXIT=0, 3 passed → correctif du tour 2 non prouvé",
+    "tue": false
+   },
+   {
+    "description": "M14 — storage.js:1112 : `o[key].teil=...alsTeilGelesen(key)===true` remis à `...||!versionen.has(key)` (inconnu = part, tour 1)",
+    "banc": "h2-teil-umfang-353-tour2.test.js : EXIT=1 sur la même assertion déjà rouge (l.30), ④ verts ; h2-teil-umfang-353.test.js : EXIT=0, 3 passed → correctif du tour 2 non prouvé",
+    "tue": false
+   },
+   {
+    "description": "M15 — storage.js:362 : `HALTEGRUENDE.has(e.grund)||e.grund===\"teil_verweigert\"` retirés de teilUmfangPruefen",
+    "banc": "src/__tests__/h2/h2-teil-umfang-353-tour2.test.js — EXIT=1, les deux cas ④ tombent (en plus de ③)",
+    "tue": true
+   },
+   {
+    "description": "M16 — storage.js:359 : `||e.grund===TEIL_UMFANG` retiré de `ausstandWert`",
+    "banc": "src/__tests__/h2/h2-teil-umfang-353.test.js — EXIT=1, cas « sGet ne sert pas la part » tombe",
+    "tue": true
+   },
+   {
+    "description": "M17 — storage.js:1501 : le saut `o[key].grund===TEIL_UMFANG` retiré de ausstandSendenIntern",
+    "banc": "src/__tests__/h2/h2-teil-umfang-353.test.js — EXIT=1, cas « rejeu après l'octroi » tombe",
+    "tue": true
+   },
+   {
+    "description": "M19 — storage.js:1518 : `if(teilUmfangPruefen(key))return TEIL_GEPARKT;` retiré du rejeu",
+    "banc": "src/__tests__/h2/h2-teil-umfang-353.test.js — EXIT=1, cas « rejeu après l'octroi » tombe",
+    "tue": true
+   },
+   {
+    "description": "M21 — supabase.js:1138 : `vieleRoh = undefined` (l'emballage leseGefallen de getViele neutralisé)",
+    "banc": "src/__tests__/h2/h2-ohne-erwartung-1104.test.js — EXIT=0, 6 passed : aucun banc n'exerce la lecture groupée tombée",
+    "tue": false
+   }
+  ],
+  "resume": "REFUSE. Trois défauts bloquants, tous reproduits dans /home/user/rv-lecture (vrai supabase.js + vrai storage.js, doublure _lecture-welt.js ; bancs temporaires supprimés, git status propre).\n\n1) PERTE TOTALE DE LA SAISIE — régression par rapport à ca85b48a4. Les deux nouveaux refus de supabase.js (:419 pour une clé « eigen », :1117 dans ohneErwartungSchreiben) lèvent une COLLISION ordinaire. Dans sSet, la branche de sauvetage du tour 2 (storage.js:844) n'est gardée que par `ausSpiegel` ; dès qu'aucune version n'a pu être tirée du miroir, c'est la ligne d'avant qui s'applique (`ausstandErledigt(key,json)`) et le dépôt pré-réseau est RETIRÉ. Cas le plus net, où la personne voit de vraies données : miroir daté {da:true,v:null} (hôte sans numéro de version), lecture tombée, la personne ajoute une ligne et enregistre → « Kollision », ausstand:schreiben = {}, papierkorb = null, ausstehendeSchreibungen() = [], serveur inchangé : la saisie n'existe plus nulle part. Témoin ca85 (la seule ligne supabase.js:1117 retirée) : la saisie est enregistrée au serveur. Deux autres variantes reproduites (clé « eigen » sans miroir ; clé ordinaire sans miroir). Cela contredit mot pour mot la doctrine affichée par le banc du lot (h2-lesung-gefallen-492, « rien n'est supprimé ») et le commentaire de storage.js:826 qui annonce « comme ca85 » pour ce cas.\n\n2) GARDE « teil_umfang » CONTOURNABLE EN UN GESTE. `ausstandMerken` (storage.js:1112) recalcule `teil` et remet `grund` à « netz » à chaque dépôt ; le report de motif du tour 2 ne couvre que les entrées `h2Geparkt` (= `geparkt` + HALTEGRUENDE), et « teil_umfang » n'en est pas. Depuis l'état exact que le banc du lot valide (entrée garée teil_umfang, serveur {m1,o1,o2}), un seul `sSet` du MÊME contenu écrit la PART comme valeur ENTIÈRE : serveur {m1,m1b}, file vide — les lignes de deux collègues détruites. Même résultat par `schreibungVormerken` (pagehide), chemin réel pour « plan:week:* » (planung.js:1138), aussi une clé EIGEN_SCHLUESSEL.\n\n3) BANC DU LOT ROUGE À LA LIVRAISON : src/__tests__/h2/h2-teil-umfang-353-tour2.test.js ③ échoue de façon déterministe, fichier joué seul (5/5), sur sa première assertion (l.30) — conséquence du bloquant n°1. Les six autres fichiers de la grappe sont verts joués seuls.\n\nMUTANTS : 13 tués, 6 survivants. Tués : supabase.js:1115/1117/1120, storage.js:491, :826 (bloc et else-if), :844, :362 (wartendBasisVerloren, filtre HALTEGRUENDE), :483, :359, :1501, :1518. Survivants (bancs qui ne prouvent rien) : la garde supabase.js:419 (M1) ; `if (!zeile && erwV != null)` (M5, tenu seulement par le banc textuel sim5-t6s ⑨) ; les DEUX correctifs du tour 2 de la grappe 353 — `e.teil!==true` et la suppression de `||!versionen.has(key)` (M13, M14) : leur unique banc (③) est rouge avant comme après ; les motifs « verweigert » et « teil_umfang » de H2_SCHON_ZURUECKGEHALTEN (M20), inatteignables parce que `ausstandWert` rend déjà null pour eux — l'ensemble vaut {teil_verweigert} et les cas ① / ④-« verweigert » documentent une régression impossible ; l'emballage leseGefallen de `getViele` (M21). Deux mineurs de lecture : `leseOhneVersion` n'est jamais levé par `sGetViele`, et la porte des lignes (liesZeile.js:110) rend sans appeler `get0`, donc sans lever `leseGefallen`.",
+  "verdict": "REFUSE"
+ },
+ {
+  "grappe": "file-comptes",
+  "defauts": [
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 1501,
+    "gravite": "bloquant",
+    "description": "La garde 888 (« verweigert » + empreinte de droits changée/inconnue → mise de côté) est posée AVANT la garde 934 (`haltWegGeraeumt`, l.1502). Elle décide sur le `o[key]` PÉRIMÉ capturé en tête de `ausstandSendenIntern`, sans aucune revérification, puis `verweigertBeiseitelegen` (l.2316) dépose CETTE entrée périmée au Papierkorb et exécute `const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n)` — donc supprime de la file ce qui s'y trouve MAINTENANT. Si un autre onglet (ou un `sSet` concurrent du même onglet) a remplacé l'entrée pendant le tour, la saisie NEUVE est effacée de la file et n'est NULLE PART : ni en file, ni au Papierkorb (qui n'a reçu que l'ancienne), ni dans une ligne de Verlauf. C'est exactement la perte que l'en-tête 934 promet d'empêcher, et c'est le lot lui-même qui court-circuite sa propre protection. `haltWegGeraeumt` est d'ailleurs rendu MORT pour tout le chemin « verweigert » par ce placement (cf. mutant M1, qui ne tue aucun banc). Correctif : déplacer la ligne 1502 avant la garde 888 — essayé, la sonde passe et h2-934 (3/3) + perf-0311/geste-lesungen (8/8) restent verts.",
+    "scenario": "Monde du banc h2-888 (_file-konten-welt). 1) hors ligne, sSet(\"state:erste\") → en file « netz ». 2) RLS sur state:buero, sSet(\"state:buero\",{kosten:400}) refusé → en file « verweigert », rf = empreinte(ZEILEN_ALT). 3) R.setRechteZeilen(ZEILEN_NEU) + rlsSetzen(null) : la garde 888 va tirer. 4) pendant l'envoi de state:erste, un AUTRE onglet écrit sur le disque partagé une entrée NEUVE pour state:buero : {json:'{\"kosten\":999}', grund:\"netz\"}. 5) await S.ausstandSenden(). Résultat reproduit : ausstand:schreiben === {} et ausstand:papierkorb ne contient que {\"kosten\":400} ; la chaîne « 999 » est introuvable — la saisie neuve est perdue sans trace. Avec la ligne 1502 remontée avant la garde 888 : « 999 » est toujours en file, la sonde passe."
+   },
+   {
+    "fichier": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "ligne": 89,
+    "gravite": "mineur",
+    "description": "Le banc ④ « mêmes droits : le comportement d'avant tient (un essai, puis la corbeille, rien de perdu) » ne prouve pas ce qu'il annonce : il n'assert que `welt.schreibungen` vide alors que le RLS est TOUJOURS armé — donc vrai avec ou sans l'essai. Il n'exige nulle part que l'essai ait eu lieu. Conséquence : toute la moitié « l'empreinte est NOTÉE au refus » du correctif 888 est non prouvée (mutants M7, M8, M10 verts partout). Il manque un ④ qui, droits INCHANGÉS, éteigne le RLS et exige exactement une écriture.",
+    "scenario": "Mutant M8 (supprimer `if(o[key].grund===\"verweigert\"&&!o[key].rf)o[key].rf=rechteFp();` l.1112) : h2-888 4/4 vert, perf-0311/geste-lesungen 8/8 vert. Pourtant, sonde ajoutée dans ④ (rlsSetzen(null) avant ausstandSenden) : code réel = 1 écriture sur state:buero (comportement ca85 « un essai »), M8 = 0 écriture, l'entrée part droit au Papierkorb sans essai. Le banc ne voit pas la différence."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 2605,
+    "gravite": "mineur",
+    "description": "L'empreinte `rf` posée au refus « teil_verweigert » (teilVerweigertMerken) et celle posée par `ausstandGrundSetzen` (l.1132, chemins zeilenTuer / nachsenden) ne sont couvertes par aucun banc, parce que les bancs teil existants ne chargent jamais de table de droits : `rechteFp()` y rend null des deux côtés, donc `teilRechteGewechselt` reste faux quoi qu'il arrive. Supprimée, l'empreinte rend `teilRechteGewechselt` toujours vrai dès qu'une table est lue (l'état normal de l'app) : la relance bornée K4-TEIL-ABGELEHNT ne repart JAMAIS seule après la pause, régression silencieuse contre ca85.",
+    "scenario": "Mutant M10 (retirer `rf:rechteFp()` de teilVerweigertMerken) : h2-888 4/4, src/lib/__tests__/k4-teil-abgelehnt-grund.test.js 8/8, src/lib/__tests__/r35-offline-teil-nachsenden.test.js 2/2 — tous verts. Mutant M7 (retirer `n.rf=rechteFp()` de ausstandGrundSetzen l.1132) : h2-888 4/4 vert."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 999,
+    "gravite": "mineur",
+    "description": "La fraîcheur disque du dépôt par compte (`ausstand:fremd`, plattePruefen dans fremdLesen) — la pièce « file d'écriture par compte » du lot 934 — n'est prouvée par aucun banc. Sans elle, l'onglet B à `fremdCache` périmé réinjecte dans la file ACTIVE, via kontoAngleichen, des entrées que l'onglet A a déjà reprises (et peut-être déjà envoyées) pour le même compte, et réécrit `ausstand:fremd` depuis sa vieille carte.",
+    "scenario": "Mutant M4 (`if(fremdCache)return fremdCache;`) : h2-934 3/3, src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js 9/9, src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js 6/6, src/modules/diagnose/__tests__/agenten-szenario-s86-warteschlange-konto.test.js 10/10 — tous verts."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 1201,
+    "gravite": "mineur",
+    "description": "Le réordonnancement de `korbLesen` (korbListenLesen d'abord, pour que le disque remette korbCache à null) et le `korbCache=null` de korbListenLesen (l.1192) ne sont prouvés par aucun banc : le banc 934 ③ ne passe que par korbAnhaengen/korbListenLesen. Or c'est `korbLesen` qui alimente `beiseiteGesehen` : avec une carte périmée, `korbSchreiben` (qui fusionne contre un korbListenLesen FRAIS) voit une clé présente sur le disque et absente de la carte périmée et, si elle n'a qu'une entrée, la LAISSE TOMBER — il efface du Papierkorb ce qu'un autre onglet vient d'y déposer, précisément le fait nommé dans l'en-tête 934.",
+    "scenario": "Mutant M15 (remettre `if(korbCache)return korbCache;` avant `const l=korbListenLesen();`) : h2-934 3/3 vert. Mutant M16 (retirer `korbCache=null;` l.1192) : h2-934 3/3 vert. Chemin réel non couvert : onglet B appelle beiseiteGelegteSchreibungen() (korbCache peuplé) → onglet A met une entrée de côté (korbAnhaengen, une seule entrée pour sa clé) → onglet B appelle beiseiteGesehen(k) → korbSchreiben écrit la vue périmée → la clé d'A disparaît du Papierkorb."
+   },
+   {
+    "fichier": "src/lib/storage.js",
+    "ligne": 1501,
+    "gravite": "mineur",
+    "description": "Changement de comportement non neutre au RETOUR d'un compte et à chaque rechargement, à nommer explicitement : `rechteSpeicher` ne garde TABELLE qu'en mémoire (aucun cache disque), donc `rechteGeladen()` est faux après chaque rechargement et le reste définitivement hors ligne. `rechteUnveraendert` exigeant `jetzt!=null`, toute entrée « verweigert » de la file — y compris celles que kontoAngleichen vient de ramener de `ausstand:fremd` au retour du compte — est balayée au Papierkorb SANS le nouvel essai que ca85 accordait (« un refus de droit se retente UNE fois : un droit a pu être accordé depuis »). C'est assumé et codifié par le banc ②, c'est visible (beiseiteGelegteSchreibungen, bandeau) et récupérable (Wiederherstellen → rfFrei), donc non bloquant — mais la note de lot ne devrait pas la présenter comme « le comportement d'avant tient ». Vérifié par ailleurs : droits réellement chargés et inchangés, l'essai unique a bien lieu comme sur ca85 (sonde : 1 écriture).",
+    "scenario": "Hôte hors ligne : sSet refusé par RLS → entrée « verweigert », rf=null (table jamais lue hors ligne). Le réseau revient, l'écouteur `online` déclenche ausstandSenden avant que lib/rechte.js ait relu role_permissions : jetzt=null → rechteUnveraendert=false → verweigertBeiseitelegen, aucun essai. Idem pour une entrée rendue par `ausstand:fremd` juste après la reconnexion du compte A."
+   },
+   {
+    "fichier": "src/lib/kollisionsText.js",
+    "ligne": 125,
+    "gravite": "mineur",
+    "description": "`GRUND_SATZ` n'a pas de phrase pour le nouveau motif `teil_umfang` (ni pour `teil_verweigert`, déjà absent sur ca85). Une entrée garée pour toujours par ce motif (elle ne peut QUE partir au Papierkorb, jamais au serveur) reçoit donc le repli « Kein Netz — sie geht von allein raus, sobald du wieder online bist » : le bandeau affirme l'inverse de la vérité. Le module affirme lui-même « ce module n'en invente aucune et n'en oublie aucune ». Le motif étant nouveau dans ce lot, la phrase manque avec lui.",
+    "scenario": "Une saisie à part en file avec `teil:true`, la clé n'étant plus lue en part (droits accordés) : teilUmfangPruefen la passe en « teil_umfang » ; ausstehendeSchreibungen la rend avec grund:\"teil_umfang\" et wartetAufBestaetigung:false ; haltGrundSatz(\"teil_umfang\") rend la phrase de « netz ». La personne lit qu'elle repartira seule au retour du réseau, ce qui n'arrivera jamais."
+   }
+  ],
+  "mutants": [
+   {
+    "description": "M1 · 934 : garde de rejeu désarmée — `if(false&&o[key]&&haltWegGeraeumt(key,o[key]))continue;` (l.1502)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js",
+    "tue": false
+   },
+   {
+    "description": "M2 · 934 : `ausstandLesen` relit sa copie mémoire sans vérifier le disque (plattePruefen retiré, l.1484)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js",
+    "tue": true
+   },
+   {
+    "description": "M3 · 934 : `korbListenLesen` relit sa copie mémoire sans vérifier le disque (plattePruefen retiré, l.1191)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js",
+    "tue": true
+   },
+   {
+    "description": "M4 · 934 / compte : `fremdLesen` relit sa copie mémoire sans vérifier le disque (plattePruefen retiré, l.999)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js, src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js, src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js, src/modules/diagnose/__tests__/agenten-szenario-s86-warteschlange-konto.test.js",
+    "tue": false
+   },
+   {
+    "description": "M5 · 888 : garde `verweigert && !rechteUnveraendert` désarmée dans ausstandSendenIntern (l.1501)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M7 · 888 : `ausstandGrundSetzen` ne note plus l'empreinte (`n.rf=rechteFp()` retiré, l.1132)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": false
+   },
+   {
+    "description": "M8 · 888 : `ausstandMerken` ne note plus l'empreinte du refus (l.1112) — change le comportement (plus d'essai sous droits inchangés) sans faire tomber un banc",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js, src/__tests__/perf-0311/geste-lesungen.test.js",
+    "tue": false
+   },
+   {
+    "description": "M9 · 888 : `teilRechteGewechselt` retiré de `teilWartet` (l.2600)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M10 · 888 : `teilVerweigertMerken` ne note plus `rf` (l.2605)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js, src/lib/__tests__/k4-teil-abgelehnt-grund.test.js, src/lib/__tests__/r35-offline-teil-nachsenden.test.js",
+    "tue": false
+   },
+   {
+    "description": "M11 · 888 : `ausstandWiederherstellen` ne pose plus `rfFrei` (l.1293)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M12 · 888 : `teilErneutSenden` ne pose plus `rfFrei` (l.2616)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M13 · 888 : empreinte aveugle à la table des droits (`text=rolle` seul, longueur retirée du fp)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M14 · 888 : empreinte inconnue comptée comme inchangée (`jetzt!=null` retiré de rechteUnveraendert)",
+    "banc": "src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js",
+    "tue": true
+   },
+   {
+    "description": "M15 · 934 : `korbLesen` rend sa copie mémoire avant d'interroger la fraîcheur du disque (ordre d'avant restauré, l.1201)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js",
+    "tue": false
+   },
+   {
+    "description": "M16 · 934 : `korbListenLesen` n'invalide plus `korbCache` (`korbCache=null;` retiré, l.1192)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js",
+    "tue": false
+   },
+   {
+    "description": "M17 · 934 : garde quota de `plattePruefen` retirée (`!aufPlatte||` retiré, l.3051)",
+    "banc": "src/__tests__/h2/h2-934-zwei-tabs-file.test.js, src/__tests__/agenten-speicher-warteschlange-und-kanal.test.js",
+    "tue": false
+   }
+  ],
+  "resume": "REFUSE sur un défaut bloquant reproduit, dans ma grappe exactement.\n\nDÉFAUT BLOQUANT (src/lib/storage.js:1501). La garde 888 est posée AVANT la garde 934 `haltWegGeraeumt` (l.1502). Elle tranche sur le `o[key]` périmé capturé en tête de `ausstandSendenIntern` et, par `verweigertBeiseitelegen` (l.2316), dépose cette entrée périmée au Papierkorb puis fait `delete n[key]` sur la file LUE À L'INSTANT. Si un autre onglet a remplacé l'entrée pendant le tour, la saisie NEUVE est effacée de la file et n'existe plus nulle part : ni file, ni Papierkorb (qui n'a reçu que l'ancienne), ni Verlauf. Reproduit sur le monde du banc h2-888 : file `{}`, Papierkorb avec seulement `{\"kosten\":400}`, la saisie `999` introuvable. Le lot court-circuite donc sa propre protection 934 ; c'est aussi pourquoi le mutant M1 (désarmer `haltWegGeraeumt`) ne tue aucun banc — cette garde est morte pour tout le chemin « verweigert ». Correctif essayé : remonter la l.1502 avant la garde 888 — la sonde passe, h2-934 3/3 et perf-0311 8/8 restent verts. La garde 888 tire à chaque tour dès que l'empreinte est inconnue, ce qui est l'état normal après chaque rechargement et en permanence hors ligne (`rechteSpeicher` ne garde la table qu'en mémoire) : le chemin est chaud, pas rare.\n\nBANCS QUI NE PROUVENT RIEN (7 mutants sur 17 non tués). Toute la moitié « l'empreinte rf est NOTÉE au refus » est non couverte : M8 (ausstandMerken l.1112), M7 (ausstandGrundSetzen l.1132) et M10 (teilVerweigertMerken l.2605) laissent h2-888, perf-0311, k4-teil-abgelehnt-grund et r35-offline-teil-nachsenden entièrement verts — alors que M8 supprime réellement l'essai unique sous droits inchangés (démontré par sonde : code réel 1 écriture, M8 zéro). Le banc ④, qui prétend garder « le comportement d'avant tient », n'assert que `welt.schreibungen` vide avec le RLS encore armé : vrai dans les deux cas. Non couverts aussi : la fraîcheur de `ausstand:fremd` (M4, la pièce « file par compte » du 934), le réordonnancement de `korbLesen` et le `korbCache=null` (M15/M16, le chemin `beiseiteGesehen` → `korbSchreiben` qui efface du Papierkorb la clé qu'un autre onglet vient d'y déposer), et la garde quota de `plattePruefen` (M17). Tués, en revanche : M2, M3, M5, M9, M11, M12, M13, M14 — le cœur des deux gardes et les deux relâches par geste sont bien épinglés.\n\nSORTIES DES ÉCRITURES GARÉES : vérifiées, aucune entrée inatteignable. geparkt → ausstandBestaetigen / ausstandVerwerfen ; verweigert → Papierkorb + Wiederherstellen (rfFrei), et ausstandBestaetigen si le Papierkorb refuse (quota) ; teil_verweigert → teilErneutSenden ; teil_umfang → ausstandVerwerfen seul (jamais envoyable, par doctrine). `offen` est recalculé depuis `ausstandLesen()` en fin de boucle, donc rien ne devient invisible. Deux réserves nommées en mineur : `haltGrundSatz` n'a pas de phrase pour `teil_umfang` et sert donc le repli « Kein Netz — elle repartira seule », qui est faux ; et au retour d'un compte comme à chaque rechargement, l'empreinte inconnue fait balayer tout « verweigert » au Papierkorb sans l'essai de ca85 — assumé par le banc ②, visible et récupérable, mais à ne pas présenter comme inchangé.\n\nRÈGLES : aucun commit, aucun push, aucun réseau, aucune base, aucune app ouverte ; baustelleCascade.js, legacy/App.jsx et styles/refonte/ intouchés ; un seul fichier de banc à la fois ; `git status` propre en fin de relecture et banc 888 revert 4/4 vert.",
+  "verdict": "REFUSE"
+ },
+ {
+  "grappe": "planung",
+  "verdict": "REFUSE",
+  "defauts": [
+   {
+    "fichier": "/home/user/rv-planung/src/data/repositories/planung.js",
+    "ligne": 1791,
+    "gravite": "bloquant",
+    "description": "L'echappatoire `ohneLesung` du tour 2 est bien plus large que le \"demarrage a froid hors ligne (aucune lecture)\" qu'annonce son commentaire. La condition implementee est `!_gelesen.get(tag)`, c'est-a-dire \"aucune empreinte connue\", ce qui couvre aussi une semaine REELLEMENT LUE au serveur mais encore vide — `tabellenLesen` ligne 525 fait `_gelesen.delete(tag)` quand `!data.woche` — et une semaine dont la lecture a ete refusee sur les droits (ligne 523, `istRechtRefus`). Pour ces semaines, `_h2RejeuBasis` (ligne 1803) rend `undefined`, donc `rejeuInDieTabellen` (ligne 1381) appelle `tabellenSchreiben(tag, woche)` SANS base, et la ligne 536 retombe sur `_gelesen` que `tabellenLesen` vient de rafraichir au rejeu : la semaine perimee part avec les empreintes FRAICHES du collegue, le CAS par Kasten accepte, et le travail du collegue est ecrase en silence. C'est le defaut meme que la correction 1377 pretend tuer, et c'est une regression par rapport a l'etat tour 1 du meme lot (commit 1cde7a3ea), ou ce cas envoyait `null` -> refus `erst_lesen` -> semaine GAREE et visible. Le garde-fou `kvKopieIstAermer` (lignes 1222-1230) ne rattrape rien : il ne compare que le NOMBRE de Kaesten portes, pas leur contenu, donc 1 Kasten contre 1 Kasten passe. La distinction est pourtant faisable : il suffirait de noter qu'une lecture des tables a eu lieu pour ce tag (un Set de tags lus dans `tabellenLesen`) au lieu de deduire \"jamais lu\" de l'absence d'empreinte.",
+    "scenario": "Banc temporaire calque sur src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js, doublure serveur identique (CAS par empreinte, `erst_lesen` si `p_gelesen == null`), backend `tables`, aucun reseau. TAG = 16.11-22.11.26, serveur SANS semaine au depart (srv.woche = null, srv.gelesen = null). (1) `await planungRepository.readWeek(TAG)` : la lecture a bien lieu (rpc plan_woche_lesen appelee), le serveur ne porte aucune semaine -> ligne 525 fait `_gelesen.delete(TAG)`. (2) `planungRepository.vormerkenWeek(TAG, woche(\"Mein letzter Atemzug\"))` : depot du dernier souffle -> note `{ inhalt, gelesen: null, ohneLesung: true }`. (3) Pendant que je suis hors ligne, un collegue cree et remplit la semaine : srv.woche = packWeek(woche(\"Kollege hat die Woche angelegt\")), srv.gelesen = { struktur: \"s-koll\", bloecke: [\"h-kollege\"] }. (4) `await rejeuInDieTabellen(\"plan:week:\" + TAG, JSON.stringify(packWeek(meine)))`. Mesure sur le fichier PRISTINE (git checkout fait avant la course) : `p_gelesen envoye = {\"struktur\":\"s-koll\",\"bloecke\":[\"h-kollege\"]}` (les empreintes du collegue, relues a l'instant), `ok = true`, le serveur porte MA semaine perimee, `planRejeuOffen() = []` — le travail du collegue est perdu, rien n'est gare, rien n'est montre. Attendu : `p_gelesen = null`, refus `erst_lesen`, semaine garee et visible, comme au tour 1 du lot."
+   },
+   {
+    "fichier": "/home/user/rv-planung/src/data/repositories/planung.js",
+    "ligne": 1803,
+    "gravite": "mineur",
+    "description": "Le controle d'empreinte du contenu (`n.inhalt === inhalt`), qui est le coeur de la promesse \"les empreintes notees quand CE contenu est entre dans la file\", n'est prouve par aucun banc. Mutant M10 (remplacer les deux retours par `if (n && n.ohneLesung) return undefined;` et `return n && n.gelesen ? n.gelesen : null;`) : les cinq fichiers de banc de la grappe restent verts. Le cas (2) du banc 1377, intitule \"sans empreinte de mise en file (depot d'avant, autre contenu)\", ne passe que parce qu'AUCUNE note n'existe pour ce tag (aucun `vormerkenWeek` n'a eu lieu), pas parce que le contenu differe : il ne distingue pas \"pas de note\" de \"note pour un autre contenu\". Il manque un cas : note posee pour le contenu A avec empreintes G0, rejeu du contenu B sur le meme tag -> `p_gelesen` doit etre `null`.",
+    "scenario": "cd /home/user/rv-planung ; remplacer planung.js:1803 par `if (n && n.ohneLesung) return undefined;` et :1804 par `return n && n.gelesen ? n.gelesen : null;` ; puis TZ=Europe/Berlin npx vitest run sur chacun de src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js, src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js, src/data/__tests__/k1-offline-plan-rejeu.test.js, src/data/__tests__/k1-offline-plan-kaltstart.test.js, src/data/__tests__/k1-offline-plan-konto.test.js : EXIT=0 partout (4, 4, 6, 5 et 6 tests passes)."
+   },
+   {
+    "fichier": "/home/user/rv-planung/src/data/repositories/planung.js",
+    "ligne": 1811,
+    "gravite": "mineur",
+    "description": "L'enveloppe de `kv.writeWeek` qui pose la note (`_h2BasisMerken(tag, packWeek(week))`) n'est prouvee par aucun banc, alors que le commentaire d'en-tete (ligne 1771) la cite comme une des DEUX portes d'entree de la file ou les empreintes sont notees (`vormerkenWeek`, `kv.writeWeek`). Mutant M9 (retirer l'appel, garder l'enveloppe) : les cinq fichiers de banc de la grappe restent verts. Seule la porte `vormerkenWeek` (ligne 1813) est couverte — son mutant M8 fait tomber 3 des 4 cas du banc 1377.",
+    "scenario": "cd /home/user/rv-planung ; remplacer planung.js:1811 par `kv.writeWeek = function writeWeek(tag, week) { return _h2KvWrite.call(this, tag, week); };` ; TZ=Europe/Berlin npx vitest run sur les cinq fichiers de banc de la grappe : EXIT=0 partout."
+   },
+   {
+    "fichier": "/home/user/rv-planung/src/data/repositories/planung.js",
+    "ligne": 1522,
+    "gravite": "mineur",
+    "description": "La nouvelle garde `if (!frisch || !meine) continue;` sort de la boucle SANS rien poser : l'entree garde le motif qu'elle avait deja. Quand la lecture du KV echoue pour une raison autre qu'une coupure reseau — refus de droit sur `plan:week:<tag>`, collision laissant `versionen` vide (storage.js:492 `versionen.delete(key)`) — `frischGelesen` reste faux, l'entree n'est jamais rejouee et le motif reel n'est JAMAIS dit : elle continue d'afficher \"netz\". Sur ca85 l'entree tombait dans `rejeuInDieTabellen`, qui remontait le refus du serveur et le posait par `rejeuOffenMerken` avec son motif allemand. La personne qui appuie sur « Erneut versuchen » (`nurNetz` faux) obtient `durch = 0` et voit l'ecran inchange, sans nouvelle explication. Les cas (1) et (2) du banc 1520 constatent precisement ce silence (`grund` reste \"netz\") mais le presentent comme le comportement voulu ; aucun banc ne couvre le refus de droit sur la lecture du KV.",
+    "scenario": "Mecanisme lisible dans les cas (1) et (2) de src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js (verts) : `faux.frisch = () => false` -> `planRejeuErneut({ nurNetz: true })` rend 0, aucune ecriture, et `planRejeuOffen()` rend toujours `[[TAG, \"netz\"]]`. Le meme chemin est pris quand la cause est un refus de droit et non une coupure : l'entree reste etiquetee \"netz\", se retente a chaque evenement `online` sans jamais avancer, et le vrai motif n'atteint pas la personne."
+   },
+   {
+    "fichier": "/home/user/rv-planung/src/data/repositories/planung.js",
+    "ligne": 1789,
+    "gravite": "mineur",
+    "description": "Ordre de fusion `{ ..._h2BasisSpeicher, ..._h2BasisLesen() }` aux lignes 1789 et 1801 : le DISQUE l'emporte sur la memoire, alors que le commentaire de la ligne 1787 et celui de la ligne 1794 (`disque plein : la note reste en memoire`) promettent l'inverse. La promesse ne tient que pour un tag absent du disque. Pour un tag deja present, une note neuve dont `localStorage.setItem` echoue (quota) est aussitot masquee a la lecture par l'ancienne note du disque : la note de secours en memoire est inatteignable. Effet dans la direction prudente (empreinte de contenu non concordante -> `null` -> refus -> semaine garee), donc sans perte de donnees, mais le comportement annonce est faux et aucun banc ne touche le chemin \"le disque refuse\".",
+    "scenario": "Sur l'appareil, le disque porte deja `{ \"<tag>\": { inhalt: A, gelesen: G0 } }`. Nouveau depot du contenu B sur le meme tag : `_h2BasisMerken` construit la note `{ inhalt: B, gelesen: G1 }`, la pose dans `_h2BasisSpeicher`, puis `localStorage.setItem` leve (quota) et le catch l'avale. Au rejeu de B, `_h2RejeuBasis` fusionne memoire puis disque — le disque ecrase la note neuve — et lit `{ inhalt: A, gelesen: G0 }` : `n.inhalt !== inhalt`, retour `null`, refus `erst_lesen`, semaine garee alors que les bonnes empreintes G1 etaient disponibles en memoire."
+   }
+  ],
+  "mutants": [
+   {
+    "description": "tabellenSchreiben:536 — annulation du troisieme parametre : `p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null` (base ca85)",
+    "banc": "src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js",
+    "tue": true
+   },
+   {
+    "description": "rejeuInDieTabellen:1380-1381 — retour a `const gespeichert = await tabellenSchreiben(tag, woche);` (aucune base de rejeu transmise)",
+    "banc": "src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js",
+    "tue": true
+   },
+   {
+    "description": "_h2BasisMerken:1790-1791 — annulation du correctif tour 2 : retour a `if (!inhalt || !_gelesen.get(tag)) delete o[tag];` (aucune note `ohneLesung`)",
+    "banc": "src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js",
+    "tue": true
+   },
+   {
+    "description": "_h2RejeuBasis:1803 — suppression de la ligne `if (n && inhalt && n.inhalt === inhalt && n.ohneLesung) return undefined;`",
+    "banc": "src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js",
+    "tue": true
+   },
+   {
+    "description": "planung.js:1813 — suppression de `_h2BasisMerken` dans l'enveloppe de `planungRepository.vormerkenWeek`",
+    "banc": "src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js",
+    "tue": true
+   },
+   {
+    "description": "planung.js:1811 — suppression de `_h2BasisMerken` dans l'enveloppe de `kv.writeWeek` (une des deux portes d'entree documentees de la file)",
+    "banc": "les cinq fichiers de la grappe : src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js, src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js, src/data/__tests__/k1-offline-plan-rejeu.test.js, src/data/__tests__/k1-offline-plan-kaltstart.test.js, src/data/__tests__/k1-offline-plan-konto.test.js",
+    "tue": false
+   },
+   {
+    "description": "planRejeuErneut:1520-1522 — annulation complete de la garde : retour au `try { jetzt = await sGet(...); meine = JSON.parse(e.json); } catch {}` + `if (jetzt && meine && !gleichwertig(...))` de ca85",
+    "banc": "src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js",
+    "tue": true
+   },
+   {
+    "description": "planRejeuErneut:1522 — `if (!jetzt || !gleichwertig(...))` affaibli en `if (jetzt && !gleichwertig(...))` : un KV sans semaine n'est plus dit « ueberholt »",
+    "banc": "src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js",
+    "tue": true
+   },
+   {
+    "description": "planRejeuErneut:1521 — `frischGelesen` evalue AVANT `sGet` au lieu d'apres (l'ordre que le correctif a justement introduit)",
+    "banc": "src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js : VERT (le banc remplace `frischGelesen` par une fonction constante, il ne peut pas prouver l'ordre). Tue par src/data/__tests__/k1-offline-plan-konto.test.js (2 echecs sur 6).",
+    "tue": true
+   },
+   {
+    "description": "_h2RejeuBasis:1803-1804 — suppression du controle d'empreinte du contenu : `if (n && n.ohneLesung) return undefined;` et `return n && n.gelesen ? n.gelesen : null;`",
+    "banc": "les cinq fichiers de la grappe : src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js, src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js, src/data/__tests__/k1-offline-plan-rejeu.test.js, src/data/__tests__/k1-offline-plan-kaltstart.test.js, src/data/__tests__/k1-offline-plan-konto.test.js",
+    "tue": false
+   }
+  ],
+  "resume": "Grappe relue : rejeu de planung (src/data/repositories/planung.js:1377 et :1520) et son demarrage a froid hors ligne (K1-OFFLINE G35/G36). Base des cinq fichiers de banc de la grappe : verte (4+4+6+5+6 tests). Dix mutants poses a la main, un fichier de banc a la fois ; huit tues, deux survivants. Arbre de travail propre a la fin (git status vide), aucun commit, aucun reseau.\n\nVERDICT REFUSE pour un defaut bloquant reproduit : l'echappatoire `ohneLesung` ajoutee au tour 2 (lignes 1791 et 1803) ne vise que le demarrage a froid hors ligne d'apres son commentaire, mais sa condition reelle est « aucune empreinte connue ». Elle attrape donc aussi une semaine REELLEMENT LUE au serveur et encore vide (`tabellenLesen` ligne 525 : `_gelesen.delete(tag)` quand le serveur ne porte aucune semaine) et une lecture refusee sur les droits (ligne 523). Pour ces semaines, le rejeu repart « comme ca85 » : il ecrit avec les empreintes relues A L'INSTANT DU REJEU, le CAS par Kasten accepte, et le travail d'un collegue est ecrase en silence — rien n'est gare, rien n'est montre. Scenario reproduit sur le fichier pristine (banc temporaire calque sur le banc 1377, depuis supprime) : semaine neuve lue au serveur, depot du dernier souffle, le collegue cree la semaine, rejeu -> `p_gelesen = {struktur:\\\"s-koll\\\",bloecke:[\\\"h-kollege\\\"]}`, `ok = true`, le serveur porte ma semaine perimee, `planRejeuOffen() = []`. C'est exactement le defaut que la correction 1377 pretend tuer, et c'est une regression par rapport a l'etat tour 1 du meme lot (1cde7a3ea), ou ce cas envoyait `null` -> refus `erst_lesen` -> semaine garee et visible. Le garde-fou `kvKopieIstAermer` ne rattrape rien : il ne compare que le NOMBRE de Kaesten portes (lignes 1222-1230). La distinction manquante est faisable : noter qu'une lecture des tables a eu lieu pour ce tag, au lieu de la deduire de l'absence d'empreinte.\n\nDeux mutants survivent a tous les bancs de la grappe (bancs qui ne prouvent rien) : (a) suppression du controle d'empreinte du contenu dans `_h2RejeuBasis` (lignes 1803-1804), c'est-a-dire le coeur meme de « les empreintes notees quand CE contenu est entre dans la file » — le cas (2) du banc 1377, intitule « autre contenu », ne passe que parce qu'aucune note n'existe ; (b) suppression de `_h2BasisMerken` dans l'enveloppe de `kv.writeWeek` (ligne 1811), une des deux portes d'entree que l'en-tete du correctif revendique.\n\nDeux defauts mineurs de plus : la garde 1522 sort par `continue` sans rien poser, donc une entree bloquee par un refus de droit sur la lecture du KV garde eternellement le motif « netz » et son vrai motif n'est jamais dit (sur ca85 il remontait du serveur) ; et l'ordre de fusion des lignes 1789/1801 fait gagner le disque sur la memoire, ce qui rend inatteignable la note de secours promise par le commentaire « disque plein : la note reste en memoire » des qu'un tag figure deja sur le disque.\n\nBon point : la garde 1520 elle-meme est solidement tenue — son annulation complete, comme l'affaiblissement de `!jetzt ||` en `jetzt &&`, tombent tous deux ; et le banc k1-offline-plan-konto tue le mutant d'ordre que le banc dedie 1520 laisse passer (ce banc remplace `frischGelesen` par une constante et ne peut donc pas prouver que la fraicheur est jugee APRES la lecture)."
+ }
+]

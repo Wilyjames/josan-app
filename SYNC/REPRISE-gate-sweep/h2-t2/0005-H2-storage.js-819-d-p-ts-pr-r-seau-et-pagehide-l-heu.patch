@@ -1,7 +1,7 @@
 From 503380357caf4dc06388560592b64fab9809dbb5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 6 Nov 2026 03:40:30 +0100
-Subject: [PATCH 05/25] =?UTF-8?q?H2=20=C2=B7=20storage.js:819=20:=20d?=
+Subject: [PATCH 05/30] =?UTF-8?q?H2=20=C2=B7=20storage.js:819=20:=20d?=
  =?UTF-8?q?=C3=A9p=C3=B4ts=20pr=C3=A9-r=C3=A9seau=20et=20pagehide=20?=
  =?UTF-8?q?=E2=80=94=20l'heure=20de=20la=20d=C3=A9cision,=20et=20gar=C3=A9?=
  =?UTF-8?q?s=20sans=20base?=

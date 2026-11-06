@@ -1,0 +1,71 @@
+From 0a783b1ab7a7af77e2069a9797b3dc62f2dd87ab Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 08:56:12 +0100
+Subject: [PATCH 29/30] =?UTF-8?q?H2=20=C2=B7=20storage.js:1501=20:=20la=20?=
+ =?UTF-8?q?garde=20934=20passe=20avant=20la=20garde=20888=20au=20rejeu?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 tour 2 (file-comptes), bloquant : la garde 888
+(« verweigert » sous des droits changés → Papierkorb) décidait sur le cliché
+de la file pris en tête du tour ; si un autre onglet avait remplacé l'entrée
+entre-temps, verweigertBeiseitelegen jetait le cliché au Papierkorb et
+retirait de la file la saisie NEUVE : perdue sans trace. haltWegGeraeumt
+(revérification sur le disque) est maintenant jugé AVANT.
+Banc h2-888 ⑤ : ROUGE (999 introuvable) → VERT ; il prouve aussi la garde 934,
+qu'aucun banc ne tenait.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ ...-verweigert-nie-nach-rechtewechsel.test.js | 20 +++++++++++++++++++
+ src/lib/storage.js                            |  3 +--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+index f937ac8f9..a1eb96edf 100644
+--- a/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
++++ b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+@@ -93,4 +93,24 @@ describe("H2 · storage.js:888 — refus de droit puis changement de droits", ()
+     expect(welt.schreibungen).toHaveLength(0);
+     expect(JSON.stringify([platte(ls), S.beiseiteGelegteSchreibungen ? S.beiseiteGelegteSchreibungen() : null, ls._m.get("ausstand:verworfen")])).toContain("100");
+   });
++  it("⑤ tour 2 · un autre onglet remplace l'entrée refusée PENDANT le tour : la garde 888 ne jette pas la saisie neuve", async () => {
++    welt.wirf(TUNNEL());
++    await S.sSet("state:erste", { a: 1 }).catch(() => {});
++    welt.heile();
++    welt.rlsSetzen((k) => k === "state:buero");
++    await expect(S.sSet("state:buero", { kosten: 400 })).rejects.toBeTruthy();
++    expect(platte(ls)["state:buero"].grund).toBe("verweigert");
++    R.setRechteZeilen(ZEILEN_NEU); welt.rlsSetzen(null);   // la garde 888 tirera sur state:buero
++    const setOrig = welt.teamSpeicher.set;
++    welt.teamSpeicher.set = async (k, v, erw) => {
++      if (k === "state:erste") {                         // pendant l'envoi de la clé précédente, un AUTRE onglet écrit le disque partagé
++        const o = platte(ls); o["state:buero"] = { json: JSON.stringify({ kosten: 999 }), ts: Date.now() + 1, grund: "netz", konto: A };
++        ls.setItem("ausstand:schreiben", JSON.stringify(o));
++      }
++      return setOrig(k, v, erw);
++    };
++    await S.ausstandSenden();
++    const ueberall = (ls.getItem("ausstand:schreiben") || "") + (ls.getItem("ausstand:papierkorb") || "") + JSON.stringify(welt.schreibungen);
++    expect(ueberall, "la saisie neuve (999) n'est pas perdue").toContain("999");
++  });
+ });
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 58c7dd18a..cad669ed4 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1498,8 +1498,7 @@ async function ausstandSendenIntern(){
+     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
+-    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG)){if(o[key].grund===TEIL_UMFANG)zurueckgehalten++;continue;}if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+-    if(o[key]&&haltWegGeraeumt(key,o[key]))continue;   /* H2 · 934 : retenue écartée ou remplacée ailleurs entre-temps → pas rejouée (fin du fichier) */
++    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG)){if(o[key].grund===TEIL_UMFANG)zurueckgehalten++;continue;}if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
+     try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
+       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
+-- 
+2.43.0
+

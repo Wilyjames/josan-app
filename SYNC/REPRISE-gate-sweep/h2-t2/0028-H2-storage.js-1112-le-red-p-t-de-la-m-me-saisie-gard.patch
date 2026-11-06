@@ -1,0 +1,66 @@
+From 23267fad7db3a559510325f12ca385319b39a34e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 08:55:21 +0100
+Subject: [PATCH 28/30] =?UTF-8?q?H2=20=C2=B7=20storage.js:1112=20:=20le=20?=
+ =?UTF-8?q?red=C3=A9p=C3=B4t=20de=20la=20m=C3=AAme=20saisie=20garde=20la?=
+ =?UTF-8?q?=20marque=20vorab=20du=20d=C3=A9p=C3=B4t=20pr=C3=A9-r=C3=A9seau?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 tour 2 (fusion), bloquant : sSet dépose avant le réseau
+(vorab:true), puis son catch réseau redépose le MÊME json sans vorab ; la
+marque disparaissait, et la règle 819 (pas de base + vorab → garer) ne
+tenait que si la page mourait pendant la requête. Sur le chemin ordinaire
+hors ligne, un rejeu sans base (base trop grosse pour le disque, puis
+rechargement) écrivait la clé ENTIÈRE par-dessus le bureau.
+Banc fusion-819-vorab-depot ③ : ROUGE (marque perdue) → VERT ; les autres
+bancs de la grappe fusion restent verts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ src/__tests__/h2/fusion-819-vorab-depot.test.js | 15 +++++++++++++++
+ src/lib/storage.js                              |  2 +-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/src/__tests__/h2/fusion-819-vorab-depot.test.js b/src/__tests__/h2/fusion-819-vorab-depot.test.js
+index c1d2a241f..d0a27b488 100644
+--- a/src/__tests__/h2/fusion-819-vorab-depot.test.js
++++ b/src/__tests__/h2/fusion-819-vorab-depot.test.js
+@@ -61,4 +61,19 @@ describe("H2 · storage.js:819 · dépôts pré-réseau et pagehide", () => {
+     expect(e.wartetAufBestaetigung, "visible").toBe(true);
+     expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].json, "conservée entière").toBe(JSON.stringify({ km: 1250, farbe: "weiss" }));
+   });
++  it("③ tour 2 · dépôt pré-réseau, puis l'erreur RÉSEAU redépose la même saisie : la marque vorab reste, rejeu sans base → garé", async () => {
++    W.legeAn(K, { km: 1000, farbe: "weiss", halter: "Nowak" }, T0);
++    await S.sGet(K, null);
++    P.voll("ausstand:basis");                                        // la lecture de départ ne tient pas sur le disque
++    W.wirf(NETZ());
++    await S.sSet(K, { km: 1250, farbe: "weiss", halter: "Nowak" }).catch(() => {});
++    W.heile();
++    expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].vorab, "la marque du dépôt pré-réseau survit au redépôt du catch").toBe(true);
++    S = await ladeStorage(W, P);                                     // rechargement : la base n'a vécu qu'en mémoire
++    W.fremdSchreibt(K, { km: 1000, farbe: "blau", halter: "Nowak" }, T0 + 30_000);
++    const r = await S.ausstandSenden();
++    expect(r.gesendet, "rien n'est parti").toBe(0);
++    expect(W.wert(K), "la couleur du bureau n'est pas écrasée").toEqual({ km: 1000, farbe: "blau", halter: "Nowak" });
++    expect(S.ausstehendeSchreibungen().find((x) => x.key === K).geparkt, "garée").toBeTruthy();
++  });
+ });
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index cfcbe70d4..58c7dd18a 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}if(vor&&vor.grund===TEIL_UMFANG&&vor.json===json)o[key].grund=TEIL_UMFANG;/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||(o[key].grund===TEIL_UMFANG&&!!(vor&&vor.teil));}/* H2 · 353 tour 2 : « part » seulement si la part a été LUE ; inconnu = comme ca85 (relecture adverse ③) */   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab||(vor&&vor.vorab&&vor.json===json))o[key].vorab=true;/* H2 · 819 tour 2 : le redépôt de la MÊME saisie (catch réseau de sSet) garde la marque du dépôt pré-réseau */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}if(vor&&vor.grund===TEIL_UMFANG&&vor.json===json)o[key].grund=TEIL_UMFANG;/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||(o[key].grund===TEIL_UMFANG&&!!(vor&&vor.teil));}/* H2 · 353 tour 2 : « part » seulement si la part a été LUE ; inconnu = comme ca85 (relecture adverse ③) */   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+-- 
+2.43.0
+
