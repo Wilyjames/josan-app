@@ -359,3 +359,6 @@ Ce qui tient :
 Ensuite : patron habituel (§10), puis RENDU avec sha, patch-id, rouges et mutants.
 
 **État au moment de cette mise à jour** : `origin/coord/ma-erreichbarkeit` = `cb83d208b`, arbre propre, rien de commencé pour le tour 8. L'usage était presque épuisé.
+
+### Tour 8 — avancement (au fil de l'eau)
+- [x] 1/6 MJ1' et m2 : `6ecefb8f6`. `zelleHatEmpfaenger(e, stammdaten, eins)` = `!!ficheFuer(stammdaten, e.name, eins)`. La grille juge sur les Einsätze canonisés. Banc `tour8-mj1b-m1-m2.test.jsx` : 10 ✗ sur cb83d208b, puis vert ; fuzz 0 renvoi et 0 faux « ohneAkte » ; mutant « maId suffit » tué. Banc du tour 6 (ma-2 sans fiche) aligné sur MJ1', raison écrite.
