@@ -41,6 +41,10 @@ describe("① LinienLogo : un trait en ligne, sans requête", () => {
     const wg = renderToStaticMarkup(h(LinienLogo, { farbe: "weissgold" }));
     expect(wg).toContain("#fff");
     expect((wg.match(/stroke="url\(#[^)]*-g\)"/g) || []).length).toBe(3);
+    // le dégradé or référencé existe vraiment (mutant M2 : la définition retirée)
+    const ref = /stroke="url\(#([^)]*-g)\)"/.exec(wg)[1];
+    expect(wg).toContain(`<linearGradient id="${ref}"`);
+    expect(wg).toContain("#D9B36A");
   });
   it("mini : quatre traits seulement ; mitSchrift : JOSAN COCKPIT", () => {
     const mini = renderToStaticMarkup(h(LinienLogo, { farbe: "weissgold", mini: true }));
