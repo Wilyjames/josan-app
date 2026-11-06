@@ -1,0 +1,12 @@
+MA | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: tué (3) | sonde navigateur: survit | remis
+MB | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: tué (2) | sonde navigateur: survit | remis
+MC | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: tué (2) | sonde navigateur: survit | remis
+MH | lot: tué (h2bis-tour7.test.js: 2) | sonde vitest: tué (2) | sonde navigateur: tué (E nominal) | remis
+MI | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: survit | sonde navigateur: tué (E nominal) | remis
+MJ | lot: tué (h2bis-tour7.test.js: 2) | sonde vitest: tué (3) | sonde navigateur: survit | remis
+MK | lot: survit | sonde vitest: tué (1) | sonde navigateur: survit | remis
+ML | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: survit | sonde navigateur: survit | remis
+MM | lot: tué (h2bis-tour7.test.js: 2) | sonde vitest: survit | sonde navigateur: tué (sonde plantée) | remis
+MN | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: tué (1) | sonde navigateur: tué (sonde plantée) | remis
+MO | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: survit | sonde navigateur: tué (sonde plantée) | remis
+MP | lot: tué (h2bis-tour7.test.js: 1) | sonde vitest: tué (3) | sonde navigateur: survit | remis

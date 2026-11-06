@@ -1,0 +1,189 @@
+{
+ "A_enLigne_5bascules": {
+  "r": [
+   {
+    "i": 0,
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    },
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    }
+   },
+   {
+    "i": 1,
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    },
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    }
+   },
+   {
+    "i": 2,
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    },
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    }
+   },
+   {
+    "i": 3,
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    },
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    }
+   },
+   {
+    "i": 4,
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    },
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    }
+   }
+  ],
+  "plante": false,
+  "logs": []
+ },
+ "B_horsLigne_puis_5bascules": {
+  "r": [
+   {
+    "depart": {
+     "err": null,
+     "keinNetz": true
+    }
+   },
+   {
+    "i": 0,
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    },
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    }
+   },
+   {
+    "i": 1,
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    },
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    }
+   },
+   {
+    "i": 2,
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    },
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    }
+   },
+   {
+    "i": 3,
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    },
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    }
+   },
+   {
+    "i": 4,
+    "enLigne": {
+     "err": null,
+     "keinNetz": false
+    },
+    "horsLigne": {
+     "err": null,
+     "keinNetz": true
+    }
+   }
+  ],
+  "plante": false,
+  "logs": []
+ },
+ "C_boite_ouverte": {
+  "boite": "🗑Version des Kollegen behalten?× state:t7 Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pflicht) AbbrechenVersion des Kollegen behalten",
+  "boiteSansVerwerfenNiX": true,
+  "boiteEncoreApresBascules": true,
+  "erreurs": [
+   null,
+   null,
+   null
+  ],
+  "logs": [],
+  "korbEnthaelt": true,
+  "fileLeer": true,
+  "meldung": "Eingabe verworfen — sie liegt im Papierkorb."
+ },
+ "D_chunk404": {
+  "datei": {
+   "meldung": "Datei konnte nicht gesichert werden — nichts wurde verworfen",
+   "dl": 0,
+   "korb": false,
+   "resteEnFile": true
+  },
+  "kollege": {
+   "meldung": null,
+   "boite": false,
+   "korb": false,
+   "resteEnFile": true
+  },
+  "logs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "E_nominal": {
+  "dlAvantBoite": 1,
+  "boite": "🗑Version des Kollegen behalten?× state:t7 Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pflicht) AbbrechenVersion des Kollegen beha",
+  "korb": true,
+  "fileLeer": true,
+  "err": null,
+  "logs": []
+ },
+ "F_horsLigneReel": {
+  "datei": {
+   "meldung": "Datei konnte nicht gesichert werden — nichts wurde verworfen",
+   "dl": 0,
+   "resteEnFile": true
+  },
+  "kollege": {
+   "meldung": null,
+   "boiteOuverte": false,
+   "resteEnFile": true
+  },
+  "logs": [
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "CONSTAT_kollege_horsLigne_muet": true,
+ "CONSTAT_kollege_404_muet": true,
+ "BILAN": "VERT (7 attentes)"
+}

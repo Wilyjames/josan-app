@@ -1,0 +1,14 @@
+{
+ "info": {
+  "swAktiv": true,
+  "cacheJs": 10,
+  "appImCache": true,
+  "ausstandImCache": []
+ },
+ "importHorsLigne": {
+  "name": "ausstandDatei-BocqVks6.js",
+  "ok": false,
+  "fehler": "Failed to fetch dynamically imported module: http://127.0.0.1:5198/assets/ausstandDatei-BocqVks6.js"
+ },
+ "importEnLigne": true
+}

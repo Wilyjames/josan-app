@@ -1,0 +1,14 @@
+{
+ "datei": {
+  "dl": 0,
+  "boite": null,
+  "meldung": "Datei konnte nicht gesichert werden — nichts wurde verworfen",
+  "err": null
+ },
+ "kollege": {
+  "dl": 0,
+  "boite": null,
+  "meldung": null,
+  "err": null
+ }
+}
