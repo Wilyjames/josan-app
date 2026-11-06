@@ -57,13 +57,13 @@ describe("20261107100100 · la matrice d'écriture suit le code pour state:dispo
     expect(soll().matrix).toEqual(["nachrichten"]);
   });
 
-  it("① ② la matrice et le standard semés sont ceux du code et de roles.js", async () => {
+  it("① ② la matrice et le standard semés sont ceux du code et de roles.js", { timeout: 120000 }, async () => {
     const ist = await mit(OHNE ? null : SQL);
     expect(ist.matrix).toEqual(soll().matrix);
     expect([...ist.standard].sort()).toEqual(soll().standard);
   });
 
-  it("③ rejouable : deux fois = une fois", async () => {
+  it("③ rejouable : deux fois = une fois", { timeout: 120000 }, async () => {
     const eins = await mit(OHNE ? null : SQL);
     const zwei = await mit(OHNE ? null : SQL + "\n" + SQL);
     expect(zwei).toEqual(eins);

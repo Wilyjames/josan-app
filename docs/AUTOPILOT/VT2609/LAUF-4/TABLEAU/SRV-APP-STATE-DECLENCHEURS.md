@@ -189,3 +189,42 @@ B.ps01, B.ln, B.lohndroits, B.notation et B.doku touchent des gardes d'app_state
 - M1, corrigé : `import process from "node:process"` dans les 2 fichiers du banc. `eslint` sur le dossier sort à 0.
 - R-b, corrigé : WHEN de dispomsgs en 3 déclencheurs (voir plus haut), renvoyée à B.dispo.
 - R-a, pour A à la pose : comparer en staging les 10 `pg_get_triggerdef` avant et après (K1 : avec_when 50).
+
+## Étape 2 (A, 20261106T215748Z) : semis state:dispomsgs|nachrichten
+- Train 23 (`dcccbfb32`) fusionné dans la branche, sans force-push (merge `bdcd8fd9f`).
+  - Sur t23, `_matrix-aus-dem-code.js` dérive la paire, mais rien ne la sème : josan-v2-001 ⑥ est ROUGE (EXIT=1, il manque seulement cette paire).
+- Migration `20261107100100_srv_schreibmatrix_dispomsgs_nachrichten.sql`. Elle sème :
+  - la paire dans `app_state_schreibmatrix` ;
+  - le standard « nachrichten » (les 15 profils, = roles.js) dans `app_state_bereich_standard`.
+  - C'est le contenu de 150400 ④bis (dispoteam), avec `on conflict do nothing` : les deux commutent.
+- Banc `schreibmatrix-dispomsgs-pglite.test.js` : ① et ② semis = code et roles.js, ③ rejouable, ④ 6 mutants tués.
+  - ROUGE avec `SRV_MATRIX_OHNE=1` : EXIT=1. VERT : EXIT=0.
+  - josan-v2-001 : 12/12 avec la migration.
+- droits-fuites : aucun objet touché.
+  - Bancs-gardes sur ce17d6730 + d772bf88e + mes 2 migrations (+ sondes t5) : EXIT=0, 15 fichiers, 201/201.
+  - La fusion git de ma branche avec droits-fuites heurte le TRAIN 23 (echtzeitKarte.js, lohn/repository.js), pas mon lot : droits-fuites n'est pas dans t23. À arbitrer au train 24, côté droits-fuites.
+- Voisins de la matrice (16 bancs qui lisent `app_state_schreibmatrix` ou `bereich_standard`) : EXIT=0, 275/275.
+- B.dispo est prévenu par le bus.
+
+## Lot A.sante 222215Z §1 : kv_paritaet_lesen (20261107100200)
+- La porte : `public.kv_paritaet_lesen()`, stable, security definer, `search_path = public, pg_temp`. Elle rend `{ domaene: { kv, tabelle, fehlt, ueberzaehlig, abweichend } }`, des entiers seulement.
+  - Chaque `kvs_*_paritaet` du registre est appelée dans son propre bloc. Une erreur donne `{ fehler: sqlstate }`.
+  - Une clé absente de la fonction est absente de la sortie.
+- Droits : revoke de public, anon, authenticated et service_role. grant execute au seul `supabase_read_only_user`, confirmé par A (lancer-ro, 22:47Z).
+- Banc `kv-paritaet-lesen-pglite.test.js`, sur le schéma t23 :
+  - (a) 121 domaines sous le rôle read-only ;
+  - (b) chaque domaine = l'appel direct ;
+  - (c) un écart injecté dans ist_zeiten donne ist.abweichend = 1 ;
+  - (d) des entiers seulement ;
+  - (e) authenticated, anon et service_role : 42501 ;
+  - (f) une fonction en erreur donne 22012, une fonction absente 42883, et les autres domaines restent intacts ;
+  - (g) rejouable ;
+  - (h) 9 mutants, tous tués.
+  - ROUGE : EXIT=1 (7 échecs). VERT : EXIT=0 (8/8).
+  - Le décor rejoue les droits par défaut de la plateforme (execute accordé à anon, authenticated et service_role sur toute fonction neuve). Sans eux, le mutant « revoke sans service_role » survivait.
+- Défaut trouvé en jouant les voisins, et corrigé dans 20261107100000 :
+  - la table Probe de LOT B (`dokumente_wache_probe`) copie les BEFORE UPDATE d'app_state ;
+  - les nouvelles WHEN la désalignaient : `dokumente_probe_paritaet` signalait 8 déclencheurs manquants et 8 en trop ;
+  - la migration rejoue maintenant `dokumente_probe_wachen_angleichen()` à la fin, comme 20261104095000.
+- Voisins : registre de parité, probe LOT B, matrice, josan-v2-001 et mes 3 bancs. EXIT=0, 44 fichiers, 663/663.
+- droits-fuites : aucun objet touché. Bancs-gardes sur ce17d6730 + d772bf88e + mes 3 migrations : EXIT=0, 193/193.
