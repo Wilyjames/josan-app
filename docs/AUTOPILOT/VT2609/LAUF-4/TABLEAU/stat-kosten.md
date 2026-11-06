@@ -13,8 +13,9 @@ Base : a1f95e4a4 (prod train 22). Branche : coord/stat-kosten. Points : ST-01..0
 | ST-07 | lib/geld.js : schonAbgezogen baisse offen ; avoir entier baisse le facturé | audit-st-07 | 3/3 |
 | K11 | = ST-01 | src/__tests__/k11-tankbeleg-mehrfach-ziel | (ST-01) |
 | R3 | statistik/logic.js echteKraftstoffMonate : le réel tait l'estimation dans SON mois | lib/__tests__/r3-… + r3b | 4/4 |
-| R2 | lib/geld.js (befund.istFuer + lohnZaehlt), statistik/lohnPforte.js, StatistikBereich, firmenkosten, useFirmenErgebnisse, GfCockpit ; App.jsx : patch stat-kosten-app-r2.patch (jeton demandé à A) | lib/__tests__/r2b-buildgeld-folgt-zeitbefund | 4/4 |
+| R2 | lib/geld.js (befund.istFuer + lohnZaehlt), statistik/lohnPforte.js, StatistikBereich, firmenkosten, useFirmenErgebnisse, GfCockpit, dokumentation LESER.statistik (lohnQuellenLesen, banc r2c, 4/4 mutants) ; App.jsx : patch stat-kosten-app-r2.patch (jeton demandé à A) | lib/__tests__/r2b-buildgeld-folgt-zeitbefund | 4/4 |
 
 ## État
 - 2026-11-06 : livré, bancs verts, 19/19 mutants tués. En attente relecture C.aud-stat / C.aud-remontee.
 - 2026-11-06 (2) : + ST-06, ST-07, K11, R3, R2 GfCockpit. App.jsx en attente de jeton (patch prêt).
+- 2026-11-06 (3) : R2 dokumentation/repository.js:780 ; patch App.jsx (7 lignes + 1 littéral de banc statistik) prêt, appliqué et testé à blanc (lint 0, bancs App-texte 107/107).

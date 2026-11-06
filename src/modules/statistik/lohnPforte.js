@@ -24,3 +24,27 @@ export function useLohnPforte(data) {
   const bereit = !kf.laedt && (!konfig.nurBestaetigt || !!confQ.isSuccess);
   return useMemo(() => (bereit ? lohnPforte(konfig, statusMap) : null), [bereit, konfig, statusMap]);
 }
+
+/** Hors React (lecteurs asynchrones, p. ex. dokumentation/repository.js LESER.statistik) :
+ *  lit les magasins que l'App compose (App.jsx `befundKarte`) et la Konfig de la paie, rend
+ *  `{ befund, lohnZaehlt }` pour `buildGeld`. Une lecture qui échoue → `null` pour cette pièce
+ *  (l'ancien calcul), jamais une porte fermée. `lesen(key, def)` = sGet. */
+export async function lohnQuellenLesen(lesen, data, { heute = undefined } = {}) {
+  const [{ befundKarte }, { ZEITBEFUND_KEY }, { lohnRepository }, { statusMapAlle }, { schluesselKarteNormalisieren }] = await Promise.all([
+    import("../zeitbefund/leser.js"), import("../zeitbefund/logic.js"), import("../lohn/repository.js"), import("../lohn/logic.js"), import("../../lib/format.js")]);
+  const sicher = async (k, d) => { try { const v = await lesen(k, d); return v == null ? d : v; } catch { return undefined; } };
+  const [ist, anwesen, durchfuehrung, antraege, conf, conf2, zeitbefunde] = await Promise.all([
+    sicher("state:ist", {}), sicher("state:anwesen", {}), sicher("state:durchfuehrung", {}), sicher("state:antraege", []),
+    sicher("state:conf", {}), sicher("state:conf2", {}), sicher(ZEITBEFUND_KEY, {})]);
+  let befund = null;
+  if (ist !== undefined && anwesen !== undefined && durchfuehrung !== undefined && antraege !== undefined && conf2 !== undefined && zeitbefunde !== undefined) {
+    befund = befundKarte({ anwesen, ist, durchfuehrung: schluesselKarteNormalisieren(durchfuehrung), antraege, conf: conf2, zusatz: zeitbefunde });
+  }
+  let lohnZaehlt = null;
+  try {
+    const konfig = lohnMonatKonfig(await lohnRepository.konfig(), heute);
+    if (!konfig.nurBestaetigt) lohnZaehlt = lohnPforte(konfig, null);
+    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapAlle(data, conf || {}, conf2 || {}));
+  } catch { lohnZaehlt = null; }
+  return { befund, lohnZaehlt };
+}
