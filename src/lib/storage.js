@@ -252,7 +252,7 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
 const zuletztBekannt=new Map(),versionen=new (class extends Map{delete(k){if(this.parken===k){this.parken=null;const v=super.get(k);if(v&&v.da&&v.v!=null)zuletztBekannt.set(k,v);}else zuletztBekannt.delete(k);return super.delete(k);}})(),memUnsicher=new Set(),memVersion=new Map();   // EXT-19 (3.5.2) memUnsicher : state:dokumente servi depuis MEM hors ligne — la version garée n'est pas celle de cette valeur (EXT-18 ②) · SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part ; tout AUTRE oubli (versionVergessen, collision) l'oublie aussi ; une version null n'est jamais gardee (base sans colonne version : aucune condition possible) · 3.5.4 (Listen-Wache) memVersion : la version dont la valeur de MEM est issue (écriture aboutie) — servie hors ligne sous une AUTRE version garée, MEM est « unsicher » pour TOUTE clé
-export function versionVergessen(key){versionen.delete(key);}
+export function versionVergessen(key){versionen.delete(key);zuletztBekannt.delete(key);leseOhneVersion.delete(key);}   // H2-bis : le geste EXPLICITE « repars sans attente » l'emporte sur le repli de H2 · 492 (version du miroir après une lecture tombée) — aucun appelant de production
 /**
  *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
  *
