@@ -816,7 +816,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const h2bisVor=h2bisHaltVorher(key);const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -841,8 +841,8 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
-      if((ausSpiegel||(e&&e.leseGefallen))&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
-      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
+      if((ausSpiegel||(e&&e.leseGefallen))&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);h2bisHaltZurueck(key,h2bisVor);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
+      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);h2bisHaltZurueck(key,h2bisVor);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
       // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
@@ -3068,3 +3068,21 @@ function haltWegGeraeumt(key,e){if(!HALTEGRUENDE.has(e.grund))return false;const
 //  Banc : src/__tests__/h2/h2-484-haltegrund-bleibt.test.js
 // ============================================================
 var H2_SCHON_ZURUECKGEHALTEN=new Set(["teil_verweigert","verweigert"]);
+// ============================================================
+//  H2-bis · 2 (06.11.2026) — UNE COLLISION NE PERD NI R NI S.
+//  R est retenue sur K ; la saisie S remplace R au dépôt pré-réseau (une
+//  entrée par clé, n°404 ; R garée part au Papierkorb, H2 · fusion) ; le
+//  serveur refuse S (collision vraie ou Schrumpf-Wache) et la sortie retire
+//  S de la file : il ne restait rien. On rend alors R à la file, telle
+//  qu'elle était (et sa lecture de départ), et on la reprend du Papierkorb
+//  si ce même dépôt l'y avait mise. S, elle, remonte à l'appelant (sSeriell).
+//  Banc : src/__tests__/h2bis/h2bis-2-kollision-retenue.test.js
+// ============================================================
+function h2bisHaltVorher(key){try{const v=ausstandLesen()[key];if(!v||!HALTEGRUENDE.has(v.grund))return null;return{e:{...v},b:basisLesen()[key]};}catch{return null;}}
+function h2bisHaltZurueck(key,vor){
+  if(!vor)return;
+  const o=ausstandLesen();if(o[key])return;   // quelque chose est encore en file pour K : on n'y touche pas
+  if(h2Geparkt(vor.e)){const l=korbListenLesen();const a=l[key]||[];const i=a.findIndex((x)=>x&&x.json===vor.e.json&&x.verworfenGrund===H2_UEBERHOLT);if(i>=0)korbListenSchreiben({...l,[key]:[...a.slice(0,i),...a.slice(i+1)]});}
+  ausstandSchreiben({...o,[key]:vor.e});
+  if(typeof vor.b==="string")basisSchreiben({...basisLesen(),[key]:vor.b});
+}
