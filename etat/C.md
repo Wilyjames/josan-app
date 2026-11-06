@@ -34,7 +34,7 @@
 - C.aud-dokumente : BLOQUANT D-2 PDF Lohnbuch avec montants lisibles par teamleiter/einsatzleiter/fuhrpark/qm ; BLOQUANT D-1 freigebenWoche détruit un binaire LN partagé (b836187de).
 - C.aud-lohn : 2 BLOQUANTS paie (AZK-Ist Krank non payé ; Büro Krank forcé).
 - C.aud-plan : PS-01 garde KV conf2 ne juge que la clé (droits+paie) (b948664) ; DEMANDE de lecture prod PS-03.
-- C.aud-notif : glocke_senden MA → collègue libre (be69fc2ad).
+- C.aud-notif : glocke_senden MA → collègue libre (be69fc2ad) ; A6 glocke_zurueckziehen retire une cloche chez TOUS les destinataires, ouvert à tout authenticated (a3b03878e).
 - C.aud-zeit : ZF-01 Zuschlag dimanche/férié perdu quand l'Ist passe minuit (4acb4d40b).
 - C.aud-kosten : K02/K03 retenue sur paie > avance carburant (947da8a).
 - C.aud-stat (INFO) : ST-01..05 remontée Kosten/Statistik fausse (be62b9f63).
