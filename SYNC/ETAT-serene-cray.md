@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 05:22 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 05:35 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -54,8 +54,8 @@
        - d5 et r355 : déjà un relecteur par tour, inchangés hors bascule.
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
-- branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
-  - En local, non poussés : **44cedde81 et 7f3e3dd7d**. C'est la DÉCLARATION d'e09, refaite à 04:16 UTC sur 0da0cce40 ; elle ne touche que les deux bancs de src/__tests__/perf-0511/. Les mutants de preuve (plugin, GateSweepTafel) sont revenus à HEAD. Ces commits remplacent d177ec706 et 0bdfb7a8d. Rien ne sera poussé avant « declare-accepte ».
+- branche : claude/serene-cray-0ys45e @ **49cd96fea** (poussé à 04:25 UTC, en avance rapide depuis ca26d741d, sans force). Plus rien en local qui ne soit poussé.
+  - **e09 LIVRÉ** : 8026b4780 et 49cd96fea. Ce sont 44cedde81 et 7f3e3dd7d reposés tels quels (range-diff « = », patch-id identiques, arbre 1a8106fd0). Ils ne touchent que les deux bancs de src/__tests__/perf-0511/. Voir « LIVRAISON e09 » en bas.
   - Refs locales : 37c04f2f8 (s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7), **59643206f (tâche 4 sur ed9777fb2, option A, refs/serene/tache4-retour)**.
 - Il me reste :
   - le HOTFIX (priorité 1) ;
@@ -70,7 +70,7 @@
     - FLUSS a tort dans deux cas (un finally qui écrase le return) ;
     - l'en-tête et le message promettent plus que le banc ne vérifie, et la liste NON COUVERT n'est pas exhaustive.
     Il y a aussi 5 mineurs. Le tour 2 est en cours ;
-  - 1 : e09, 4e et dernier tour : commits refaits (d177ec706, 0bdfb7a8d).
+  - 1 : **e09 LIVRÉ** (04:25 UTC) : 49cd96fea sur ma branche, « declare-accepte » ; voir « LIVRAISON e09 » en bas. Historique du 4e et dernier tour, commits refaits (d177ec706, 0bdfb7a8d) :
     - preuve-b ACCEPTE (2 mineurs).
     - mutants-a REJETTE (02:44 UTC), avec 3 bloquants, tous de déclaration. CORRECTION de 04:20 Berlin : le push 7a5103115 attribuait ce rejet à regression, à tort (vu au journal du workflow) :
       - les évasions E1 et E2b : une lecture dans le comparateur du memo ou dans un useEffect, que renderToStaticMarkup n'appelle jamais ;
@@ -80,7 +80,7 @@
     - fix:declaration est FINI (04:16 UTC), avec les commits 44cedde81 et 7f3e3dd7d. **Première bascule 548 faite** : verif:declaration tourne en claude-opus-5, vérifié dans les réponses de l'API.
       - C'est un contrôle de conformité ÉTROIT (diffs, les deux bancs changés, sans mutants, sans chaîne ni copie complète du dépôt), selon le GO 04:42.
       - Les 15 agents finis ont été servis par le cache.
-    - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant ;
+    - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant. → FAIT : la vérification de conformité a conclu « declare-accepte » (04:21 UTC), avec 2 mineurs ; livré en 49cd96fea ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; reprise à 02:42 UTC (4e reprise), les points 2 et 5 sont faits et le 6 est en cours ;
   - option A : la relecture du tutoriel sur ed9777fb2 est FINIE (03:15 UTC). Elle REJETTE 59643206f pour sa ROBUSTESSE, pas pour son exactitude.
     - Vrai aujourd'hui, et prouvé :
@@ -1116,3 +1116,27 @@ index edebcbd11..04142a11d 100644
 -- 
 2.43.0
 ```
+
+## LIVRAISON e09 (05:30 Berlin) — 49cd96fea, DÉCLARÉ-ACCEPTÉ
+- Sur ma branche claude/serene-cray-0ys45e, poussé à 04:25 UTC en avance rapide depuis ca26d741d, sans force. Des bancs seulement :
+  - **8026b4780** « test(diagnose) : ce que l'app lit des deux registres survit à la projection du build » : banc neuf src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx (+2240) ;
+  - **49cd96fea** « test(diagnose) : ② de la projection, chaque ligne dans chaque mode… » : src/__tests__/perf-0511/diagnose-register-projektion.test.jsx (+357 −57).
+  - Ce sont 44cedde81 et 7f3e3dd7d (faits sur 0da0cce40), reposés tels quels sur ca26d741d : range-diff « = », patch-id identiques (843d1c1f93fa, d8d2647409ca), arbre 1a8106fd0, le même que la cueillette à blanc. Les 3 commits de ca26d741d touchent 4 autres fichiers de test : aucun recouvrement.
+  - Trace : « Co-Authored-By: Claude Opus 5.5 ». C'est la vraie, puisque fix:declaration a tourné avant la bascule 548.
+- Verdict du contrôle de conformité ÉTROIT (verif:declaration, en claude-opus-5, 04:21 UTC) : **declare-accepte**. Deux mineurs, non bloquants :
+  - la phrase « E1, E2, E3 traités au tour 3 » prête à confusion ;
+  - le passage unique du connu-limité sans skip (sur copie) ne se rejoue pas tel quel.
+- Bancs, un fichier à la fois (TZ=Europe/Berlin, --maxWorkers=1), EXIT=0 partout :
+
+  | commit | projection | lecteurs |
+  |---|---|---|
+  | 49cd96fea (ma branche) | 14/14 | 13 verts + 1 sauté (le it.skip connu-limité) |
+  | beb033160 = B 4bc7f3320 + e09a1ad6e + les deux | 14/14 | 13 + 1 sauté |
+  | 9c032519c = A ed9777fb2 + e09a1ad6e + les deux | 14/14 | 13 + 1 sauté |
+
+  Les essais B et A sont des objets seulement, sans aucune ref. Leur worktree clairsemé est retiré.
+- **Pour un train**, les deux commits ont besoin de **e09a1ad6e** (perf(diagnose) : le plugin scripts/lib/register-projektion.mjs, 3 lignes de vite.config.js et le banc de projection d'origine).
+  - e09a1ad6e n'est sur aucune base : ni ca85b48a4, ni a1af85c58, ni ed9777fb2, ni 4bc7f3320. Sans lui, les deux commits y donnent un conflit modify/delete.
+  - La suite e09a1ad6e, 8026b4780, 49cd96fea, posée à blanc, est PROPRE sur les 4 bases (arbres fcc314c99, fb3f8d74a, 43816659c, a507de74a), et les 16 comptes fixes sont tenus. 573f3dae6 n'y change rien : sur ca85 et B, son contenu y est déjà (même arbre avec ou sans lui).
+  - e09a1ad6e change le build, donc le bundle. Il ne part que sur le go du coordinateur, et sur celui de Wilfrid pour la prod.
+- Reste : rien de mon côté. Les worktrees d'e09 sont retirés (.claude/worktrees vide).
