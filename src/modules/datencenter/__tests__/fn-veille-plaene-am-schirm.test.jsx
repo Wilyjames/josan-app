@@ -99,6 +99,23 @@ describe("l'écran : liste, plan, report", () => {
   });
 });
 
+describe("le report le dit : nur auf diesem Gerät", () => {
+  it("à côté du bouton Zurückstellen quand il est offert", () => {
+    const h = zeige({});
+    expect(h).toContain('data-anker="datencenter.auffaelligkeit.nur-geraet"');
+    expect(h).toContain("nur auf diesem Gerät");
+  });
+  it("sur chaque ligne reportée", () => {
+    const rep = { [ANOM.id]: { bis: "2026-10-20", fakt: faktVon(ANOM) } };
+    const h = zeige({ zurueckgestellt: rep });
+    expect(h).toContain('data-anker="datencenter.auffaelligkeit.geparkt-geraet"');
+    expect(h).toContain("nur auf diesem Gerät");
+  });
+  it("sans le droit, pas de bouton, donc pas de mention superflue", () => {
+    expect(zeige({ darfSchreiben: false })).not.toContain("nur-geraet");
+  });
+});
+
 describe("zeigerSchliessen par son plan, zeigerWiederOeffnen par son bouton", () => {
   async function zeigerOhneZiel() {
     await fiche();

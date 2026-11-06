@@ -8,6 +8,8 @@
 //  chaque ligne ouvre son plan (un oui par étape — rien ne part d'ici) et peut
 //  être REPORTÉE : le report revient à sa date ou sur un fait nouveau
 //  (`wiedervorlage`). Reporter ne ferme rien.
+//  Suite : report partagé = migration à venir (aujourd'hui le report est
+//  stocké par appareil, et l'écran le dit : « nur auf diesem Gerät »).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -74,6 +76,7 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
                     onClick={() => plan(a)}>{tt("Plan ansehen")}</button>
                   <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckstellen"
                     onClick={() => zurueckstellen(a)}>{tt("Zurückstellen")}</button>
+                  <span className="hint" data-anker="datencenter.auffaelligkeit.nur-geraet">{tt("nur auf diesem Gerät")}</span>
                 </div>}
               </li>
             ))}
@@ -81,7 +84,7 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
       {geparkt.length > 0 && <ul className="dc-liste">
         {geparkt.map((a) => (
           <li key={a.id} className="dc-zeile" data-anker="datencenter.auffaelligkeit.geparkt">
-            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {rep[a.id].bis}</div>
+            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {rep[a.id].bis} · <span data-anker="datencenter.auffaelligkeit.geparkt-geraet">{tt("nur auf diesem Gerät")}</span></div>
             {darfSchreiben && <div className="dc-akt">
               <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckholen"
                 onClick={() => zurueckholen(a)}>{tt("Zurückholen")}</button>
