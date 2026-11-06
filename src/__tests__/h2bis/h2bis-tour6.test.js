@@ -47,7 +47,8 @@ describe("1 · le tiroir du bureau", () => {
     expect(bloc).toContain('tt("Meine Version als Datei sichern")');
     expect(bloc).toContain("const m=ausstandDatei;");   // tour 8 · MA-1 : module statique (App.jsx:116)
     expect(bloc).toContain('{tt("Version des Kollegen behalten")}</button>');
-    expect(bloc).toContain('>✕ {tt("Verwerfen")}</button>}');
+    expect(bloc).toContain('>✕ {tt("Verwerfen")}</button><button className="fuss-verwerfen fuss-pruefen"');   // H2-ter · 8a : « Prüfen & senden » suit « Verwerfen », autres motifs seulement
+    expect(bloc).toContain('{tt("Prüfen & senden")}</button></>}');
     expect(APP.split("\n").length - 1).toBe(22520);
   });
 });
