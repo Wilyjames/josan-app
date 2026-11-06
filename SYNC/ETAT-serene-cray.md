@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 04:50 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 04:52 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -42,6 +42,16 @@
      - Les agents en cours finissent leur tâche : les couper perdrait le travail du hotfix.
      - Leurs suites basculent à la frontière : arrêt du workflow, script passé par scratchpad/bascule548.py (les agents finis restent identiques, donc servis par le cache), puis reprise.
      - Ma propre session reste en 5.5 (voir « Pour Wilfrid »).
+  **GO 04:42 du coordinateur (quota)** : il a ACCEPTÉ mon Vorschlag et accordé la décision 9 dans mon ressort.
+     - Je GARDE le hotfix+H1, r355 et d5. Pour e09, seulement le tour de déclaration, sans nouveau vérificateur large.
+     - EN PAUSE (arrêtés à 03:45 UTC) :
+       - s53 tour 2 : le diff en cours est sauvé dans scratchpad/s53t22/pause-0446-diff.patch, et le worktree scratchpad/s53t22/W est gardé ;
+       - K3 trois : le coordinateur prend les 10 défauts de la refonte ;
+       - le générateur du tutoriel : son script est prêt, tout en Opus 5.
+     - Une seule relecture adverse par lot, sauf rejet ; des bancs ciblés. Je l'applique à la frontière, avec la bascule en Opus 5 :
+       - hotfix : UN relecteur pour les deux angles ; le portage n'est relu à part que s'il y a eu un conflit à résoudre ;
+       - e09 : un contrôle de conformité ÉTROIT (diffs, les deux bancs changés, sans mutants, sans chaîne, sans copie complète du dépôt) ;
+       - d5 et r355 : déjà un relecteur par tour, inchangés hors bascule.
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
