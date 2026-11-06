@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js";
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -470,10 +470,10 @@ const _roh = {
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
     const vorher = I[k] || null; const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
-    const v = istUhrzeit(von), b = istUhrzeit(bis);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
+    const v = istUhrzeit(von), b = istUhrzeit(bis); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
-      ...(abgleich ? { st: clean(abgleich) } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
       ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
@@ -1092,7 +1092,7 @@ const _roh = {
     const nFehler = nachPlanFehler({ bestaetigt, von: erste.von, bis: erste.bis });
     if (nFehler) throw new Error(nFehler);
 
-    const I = (await sGet("state:ist", {})) || {};
+    const I = (await sGet("state:ist", {})) || {}; const wochenCache = new Map();
     const uebersprungen = [], gesetzt = [];
     for (const z of liste) {
       if (!z || !z.ort) continue;
@@ -1116,7 +1116,7 @@ const _roh = {
       // file du magasin — l'instantané `I` ci-dessus a pu vieillir pendant
       // les attentes du verrou du mois.
       const gelegt = await spiegelEintragWennFrei("state:ist", k, { von: v, bis: b, ts,
-        ...(z.abgleich ? { st: clean(z.abgleich) } : {}),
+        ...(z.abgleich ? { st: clean(z.abgleich) } : {}), ...(await istMaIdFuer(z.ort, z.person, wochenCache, I[k] && I[k].maId).then((m) => (m ? { maId: m } : {}))),
         ...(z.planNetto == null ? {} : { plan: z.planNetto }) });
       if (!gelegt) {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
@@ -1375,4 +1375,24 @@ async function wocheLesen(weekTag) {
   const roh = clean(weekTag) ? await sGet("plan:week:" + clean(weekTag), null) : null;
   if (!roh || !Array.isArray(roh.blocks)) return null;
   return roh.blocks.some((b) => b && Array.isArray(b.p)) ? unpackWeek(roh) : roh;
+}
+/** ist-maid (06.11.2026) — le maId que porte une case de `state:ist`.
+ *  Relecture (MAJEUR 1) — LA CELLULE GAGNE :
+ *   · la cellule porte un maId (personne effective, istMaId.js) → celui-là ;
+ *   · la cellule existe sans maId → le maId que l'appelant NOMME, s'il est
+ *     autre que celui d'avant ; JAMAIS un repli sur le maId d'avant ;
+ *   · la cellule est introuvable (semaine non chargée) → celui de l'appelant,
+ *     sinon celui d'avant (on ne sait pas mieux), sinon "".
+ *  `cache` : une lecture par semaine pour une boucle (kastenNachPlan).
+ *  La fiche (app:stammdaten) n'est pas relue ici : voir le RENDU (mineur 4). */
+async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
+  const tag = clean(ort && ort.weekTag);
+  let week = null;
+  if (tag) {
+    if (!cache.has(tag)) cache.set(tag, await wocheLesen(tag));
+    week = cache.get(tag);
+  }
+  const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
+  if (istZelle(week, ort)) return istZellenMaId(week, ort) || (genannt && genannt !== vorher ? genannt : "");
+  return genannt || vorher || "";
 }

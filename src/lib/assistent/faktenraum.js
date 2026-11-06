@@ -38,6 +38,7 @@ import {
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
+import { fachFrageStellen, fachFrageErkennen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
 import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
@@ -347,12 +348,13 @@ const imText = (text, namen) => {
 //  le droit de PLANIFIER dans `DISPO_PLAN_SCHREIBT`. L'assistant ne s'en donne
 //  aucun autre : il ne montre que ce que l'écran du profil montre déjà.
 // ------------------------------------------------------------
+const BEKANNT_NEUN = "Bekannt sind neun Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind; zwei Zeiträume oder Baustellen vergleichen; was wäre wenn jemand ausfällt; Auffälligkeiten; eine Prozedur Schritt für Schritt.";
 export const REFUS = Object.freeze({
   leer: { code: "leer", text: "Bitte eine Frage eingeben." },
   nicht_erkannt: {
     code: "nicht_erkannt",
     text: "Diese Frage kenne ich nicht.",
-    ausgang: "Bekannt sind fünf Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind.",
+    ausgang: BEKANNT_NEUN,
   },
   kein_recht_abweichungen: {
     code: "kein_recht",
@@ -1107,6 +1109,45 @@ export const FRAGEN = Object.freeze({
     ansicht: "plan",
     darf: darfPlanLesen,
   }),
+  // K3/fn-assistent — les quatre familles de `fachfragen.js` : annoncées par
+  // leur puce d'exemple, jugées par le même droit qu'à la réponse.
+  [FACH.VERGLEICH]: Object.freeze({
+    id: FACH.VERGLEICH,
+    beispiel: "Vergleiche Oktober mit September",
+    parameter: ["mass", "a", "b"],
+    pflicht: [],
+    quelle: "assistent/vergleichen.vergleichen",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.SIMULATION]: Object.freeze({
+    id: FACH.SIMULATION,
+    beispiel: "Was wäre wenn Adel Muster ausfällt?",
+    parameter: ["art", "ohne"],
+    pflicht: [],
+    quelle: "assistent/simulieren.simulieren",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.ANOMALIE]: Object.freeze({
+    id: FACH.ANOMALIE,
+    beispiel: "Gibt es Auffälligkeiten?",
+    parameter: ["mass"],
+    pflicht: [],
+    quelle: "assistent/anomalien.anomalien",
+    ansicht: "plan",
+    darf: fachDarfPlan,
+  }),
+  [FACH.PROZEDUR]: Object.freeze({
+    id: FACH.PROZEDUR,
+    beispiel: "Meine Prozedur Schritt für Schritt",
+    parameter: ["prozedur"],
+    pflicht: [],
+    quelle: "assistent/prozeduren.prozedurStand",
+    // Les étapes ouvrent des vues propres à la procédure, pas une vue unique.
+    ansicht: null,
+    darf: prozedurDarf,
+  }),
 });
 
 /** La vue du menu que cette question vise, ou `null` (le Mitarbeiter a des
@@ -1183,6 +1224,20 @@ export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
   if (!txt(text)) return { ...leer, refus: REFUS.leer };
+  //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
+  //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
+  //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
+  //  seule : voir `fachfragen.js`. `null` quand la phrase n'est d'aucune des
+  //  quatre familles, et tout continue comme avant.
+  //  LA GARDE « PLAN » VIENT AVANT TOUTE LECTURE du monde (même `woerterDerWelt`),
+  //  puis le droit du registre (`def.darf`) ; chaque famille juge encore le sien.
+  const fachArt = fachFrageErkennen(text);
+  if (fachArt) {
+    const recht = (fachArt.art === FACH.PROZEDUR ? null : darfPlanLesen(kontext)) || FRAGEN[fachArt.art].darf(kontext);
+    if (recht) return { ...leer, erkannt: true, frage: fachArt.art, spracheDerFrage: "de", refus: recht, verstanden: [] };
+  }
+  const fach = fachFrageStellen(text, kontext, welt, woerterDerWelt(welt));
+  if (fach) return { ...leer, ...fach, verstanden: [] };
   //  L'ORDRE DES DEUX LECTEURS. Les motifs d'abord : ils sont sûrs. La
   //  grammaire ensuite, dans DEUX cas seulement — quand les motifs n'ont rien
   //  reconnu, et quand ils sont tombés sur leur règle LARGE (« le mot et la

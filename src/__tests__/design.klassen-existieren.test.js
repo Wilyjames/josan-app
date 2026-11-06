@@ -15,10 +15,10 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { css } from "../styles.js";
+import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
 
 const SRC = path.resolve(process.cwd(), "src");
-const STYLE = css + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const STYLE = css + PW_STIL + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

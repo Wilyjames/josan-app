@@ -66,9 +66,9 @@ export const KONSTAT_WAS = {
   schreiben_beim_laden: "Basis-Schreiben vor der ersten Geste des Nutzers (Familie i).",
 };
 
-function LupeSec({ n, t, sub, stufe, children }) {
+function LupeSec({ n, t, sub, stufe, children, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span>
         <span className="sec-t">{tt(t)}</span>
         {stufe && <span className={"kf-chip " + (CHIP[stufe] || "grau")}>{ICON[stufe] || "🟢"}</span>}
@@ -96,7 +96,7 @@ export function SentinelleKonstate({ konstate = null }) {
   return (
     <LupeSec n="👁" t="SENTINELLE — KONSTATE" stufe={u.stufe}
       sub="Was die App an sich selbst gemessen hat. Sie korrigiert nichts — sie stellt fest.">
-      <div className="kf-item-z">
+      <div data-anker="master-lupe-sentinelle" className="kf-item-z">
         <span>{tt("Konstate")}: <b>{u.gesamt}</b></span>
         <span>{tt("davon Lohn-Cent")}: <b>{u.lohnCent}</b></span>
         {u.lohnCent > 0 && <span>{tt("Summe der Abweichungen")}: <b>{u.centSumme.toFixed(2)} €</b></span>}
@@ -168,7 +168,7 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
   }, [schnappschuss]);
   const stufe = !b ? STUFE.OK : (b.stimmt === true ? STUFE.OK : STUFE.WARN);
   return (
-    <LupeSec n="🗂" t="DATEI-INTEGRITÄT" stufe={waisen && waisen.verwaist.length ? STUFE.WARN : stufe}
+    <LupeSec anker="master-lupe-datei" n="🗂" t="DATEI-INTEGRITÄT" stufe={waisen && waisen.verwaist.length ? STUFE.WARN : stufe}
       sub="Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile.">
       {!b && <div className="hint">{tt("Lädt …")}</div>}
       {b && <>
@@ -220,7 +220,7 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
   const v = verworfen || verworfeneSchreibungen();
   const u = warteschlangeUebersicht({ wartend: w, fremd: f, verworfen: v });
   return (
-    <LupeSec n="📬" t="WARTESCHLANGE" stufe={u.stufe}
+    <LupeSec anker="master-lupe-warteschlange" n="📬" t="WARTESCHLANGE" stufe={u.stufe}
       sub="Was noch nicht beim Server ist: wartende Schreibungen, auf Bestätigung wartende Eingaben, der Papierkorb der Warteschlange.">
       <div className="kf-item-z">
         <span>{tt("Wartend")}: <b>{u.wartend}</b></span>

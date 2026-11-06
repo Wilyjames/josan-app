@@ -93,12 +93,20 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     (vt2609-kraftstoff-besonderheit-m06, 1), 40723f4c3
  *     (vt2609-av-m03-vorschuss-papierkorb, 1). Verdict et écart inchangés
  *     (PASS, vide).
- *  3. Chaîne du 28.11 jusqu'à `dossierRepository.ketteVermerken` : 533 → 537.
+ *  3. Chaîne du 28.11 jusqu'à `dossierRepository.ketteVermerken` : 533 → 537 → 539.
  *     Les quatre essais de `materialRepository.verbrauchsartSetzen` (material
  *     ohne-grund et passage, qm falscher-akteur, gf veraltet) se jouent
  *     désormais le 28.11 et passent avant lui : ba08449d4 (« verbrauchsartSetzen
  *     se joue le 28.11, après le premier Verbrauch confirmé »). Aucun geste
- *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles. */
+ *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles.
+ *     06.11.2026 · intégration vague 5 : 537 → 539. Deux essais de
+ *     `datencenterRepository.dokumentSetzen` (master passage, statistiker
+ *     falscher-akteur) se jouent le 28.11 avant lui : la porte, `schreibend:
+ *     false` jusqu'à f0bf2fb91, est mesurée écrivante à travers sa façade par
+ *     0b54725ac (« schreibend se mesure à travers les façades », lot S1), sa
+ *     fiche dit qu'elle est jouée depuis 3b537b61d, l'un et l'autre fusionnés
+ *     par df6d4b4cd (L1) ; la chaîne 958c0eb90 les pose au Drehbuch. Aucun
+ *     geste retiré (mesuré par ordnen sur les deux arbres). */
 /** 05.11.2026 (train 18) — UNE CHAÎNE ALLONGÉE SE MESURE AU DREHBUCH AVANT DE
  *  S'AFFIRMER. Les remesures 2 et 3 ne valent que si les gestes ajoutés avant
  *  la cible sont DANS le drehbuch du jour (commits de kontrollen.mjs nommés
@@ -112,6 +120,8 @@ const VORAB_26_11 = ["lauf4-essai-typ-c", "lauf4-essai-typ-c-papierkorb", "lauf4
     .map((x) => `2026-11-26|mitarbeiter|vorab-november|${x}#kontrolle`));
 const VERBRAUCHSART_28_11 = ["material|ohne-grund", "material|passage", "qm|falscher-akteur", "gf|veraltet"]
   .map((x) => `2026-11-28|${x}|materialRepository.verbrauchsartSetzen#kontrolle`);
+const DOKUMENTSETZEN_28_11 = ["master|passage", "statistiker|falscher-akteur"]
+  .map((x) => `2026-11-28|${x}|datencenterRepository.dokumentSetzen#kontrolle`);
 /** Le juge rejoue-t-il la référence du DOUBLE CLICK sous la même graine
  *  (18e08856d) ? Sans elle, deux dépôts tirent deux ids et l'écart
  *  `file:<ids>` reste, réparation ou non. Mesuré dans pruefer.mjs. */
@@ -137,9 +147,9 @@ const REMESURE_05_11 = [
   { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 420 }, apres: { chaine: 432 }, siGestes: VORAB_26_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
-    avant: { chaine: 533 }, apres: { chaine: 537 }, siGestes: VERBRAUCHSART_28_11 },
+    avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
-    avant: { chaine: 533 }, apres: { chaine: 537 }, siGestes: VERBRAUCHSART_28_11 },
+    avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
 ];
 /** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
  *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`

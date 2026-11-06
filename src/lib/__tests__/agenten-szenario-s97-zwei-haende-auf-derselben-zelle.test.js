@@ -272,8 +272,17 @@ describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une 
   it("la collision du magasin relit la ligne gagnante et l'accroche au refus", () => {
     expect(SUPA, "plus aucun `throw k` nu pour une collision")
       .not.toMatch(/const k = new Error\("Kollision: " \+ key\); k\.kollision = true; throw k;/);
-    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length,
-      "les deux chemins de collision (CAS et clef neuve)").toBe(2);
+    // H2 (06.11.2026, grappe « lecture ») a ajouté EXPRÈS quatre chemins de collision nommés — même
+    // énumération que sim5-t6s ⑨ (2efe503db) : tout AUTRE chemin fait tomber le banc.
+    const H2_WEGE = [
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
+      "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
+      "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+    ];
+    for (const w of H2_WEGE) expect(SUPA, "chemin H2 nommé").toContain(w);
+    expect((SUPA.match(/throw (?:Object\.assign\()?await kollisionsFehler\(key\)/g) || []).length,
+      "les deux chemins de collision (CAS et clef neuve) + les quatre chemins H2 énumérés").toBe(2 + H2_WEGE.length);
     expect(SUPA).toMatch(/f\.serverStand = stand/);
     // Best-effort : la relecture ne doit JAMAIS transformer le refus.
     expect(SUPA).toMatch(/Serverstand nach Kollision nicht lesbar/);

@@ -441,7 +441,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "wert": "5",
      "konto": "p-vt2609-m11"
     }
@@ -558,7 +558,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "Oliver Grant, 5 Schichten, source app, sans procuration"
     },
     {
@@ -570,7 +570,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "trois personnes restent à confirmer"
     }
    ],
@@ -600,12 +600,12 @@
     "schirm": "ma:plan",
     "schritte": [
      {
-      "klick": "mitarbeiter-ganze-woche"
+      "klick": "ma-woche-cta"
      }
     ],
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
     "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },
@@ -742,7 +742,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "wert": "5",
      "konto": "p-vt2609-m11"
     }
@@ -861,7 +861,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "Mehmet Yıldız, 5 Schichten, source app, sans procuration"
     },
     {
@@ -873,7 +873,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "deux personnes restent à confirmer"
     }
    ],
@@ -903,12 +903,12 @@
     "schirm": "ma:plan",
     "schritte": [
      {
-      "klick": "mitarbeiter-ganze-woche"
+      "klick": "ma-woche-cta"
      }
     ],
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
     "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },
@@ -970,7 +970,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "wert": "5",
      "konto": "p-vt2609-m06"
     }
@@ -1060,7 +1060,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "wert": "4",
      "konto": "p-vt2609-m06"
     }
@@ -1197,7 +1197,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "Andrei Popescu, 4 Schichten, source app, sans procuration"
     },
     {
@@ -1232,12 +1232,12 @@
     "schirm": "ma:plan",
     "schritte": [
      {
-      "klick": "mitarbeiter-ganze-woche"
+      "klick": "ma-woche-cta"
      }
     ],
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
     "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },
@@ -1299,7 +1299,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-ganze-woche",
+     "anker": "ma-woche-cta",
      "wert": "5",
      "konto": "p-vt2609-m10"
     }
@@ -1457,7 +1457,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
-     "anker": "chat-abt-karte",
+     "anker": "ma-chat.fil.",
      "zustand": "Einsatzleitung, dernier message de Tobias Reim",
      "konto": "p-vt2609-m10"
     }
@@ -1543,7 +1543,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
-     "anker": "chat-abt-karte",
+     "anker": "ma-chat.fil.",
      "zustand": "Einsatzleitung · Antwort, 1 non lu",
      "konto": "p-vt2609-m10"
     },
@@ -1838,7 +1838,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "Stufe 2, pas d'escalade Teamleitung"
     },
     {
@@ -1926,7 +1926,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
-     "anker": "chat-abt-karte",
+     "anker": "ma-chat.fil.",
      "zustand": "0 non lu",
      "konto": "p-vt2609-m10"
     },
@@ -2071,7 +2071,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "Tobias Reim, 5 Schichten, source app, sans procuration"
     },
     {
@@ -2114,12 +2114,12 @@
     "schirm": "ma:plan",
     "schritte": [
      {
-      "klick": "mitarbeiter-ganze-woche"
+      "klick": "ma-woche-cta"
      }
     ],
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
     "ankerVorschlag": [
-     "mitarbeiter-ganze-woche"
+     "ma-woche-cta"
     ]
    }
   },

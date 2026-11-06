@@ -109,20 +109,25 @@ describe("LAUF 4 · GS-0 · D2 ④ une annotation écrite une fois et lue par pe
     expect(readFileSync(SANDKASTEN, "utf8")).toContain("for (const n of nach.meldungen || []) {");
   });
 
-  it("③ LA FICHE L'AVAIT ÉCRIT DEUX FOIS — dans un champ unique au registre", () => {
+  // 05.11.2026 (banc, 0c639d356) — RÉPARÉ DANS LE JUGE : NOTIFICATION lit
+  // désormais l'annotation. Une porte dont toutes les cloches déclarées sont un
+  // RETRAIT (`wirkung: "retrait …"`) est jugée sur ce qui DISPARAÎT de la
+  // boîte. L'annotation n'est plus unique : les autres portes de retrait
+  // (vorschlagBestaetigen, alleDurchgefuehrt, erklaerungZurueckziehen,
+  // mitarbeiterEntfernt) la portent aussi.
+  it("③ RÉPARÉ : l'annotation `wirkung: retrait` est lue par le juge, et d'autres fiches la portent", () => {
     const k = readFileSync(KONTROLLEN, "utf8");
     expect(k).toContain('"wirkung":"retrait : la cloche ln-phase:<key> posée par phaseSetzen est retirée (zurueckziehen), aucun nouvel avis"');
     expect(k).toContain("un contrôle qui cherche une cloche arrivée ne la trouvera pas");
-    // `wirkung` dans une entrée `glocke` : une seule fois dans tout le registre
-    // (le mot sert ailleurs comme VALEUR de `details`, jamais comme annotation de cloche)
-    expect(k.match(/"wirkung":"retrait/g).length).toBe(1);
-    // et le juge ne connaît pas ce mot
-    expect(readFileSync(PRUEFER, "utf8").includes("wirkung")).toBe(false);
+    expect(k.match(/"wirkung":"retrait/g).length).toBeGreaterThan(1);
+    // et le juge connaît ce mot, et en fait un jugement sur le retrait
+    const p = readFileSync(PRUEFER, "utf8");
+    expect(p).toContain('const retraits = [].concat(fakt.glocke || []).filter((g) => g && /^retrait/i.test(String(g.wirkung || "")));');
   });
 
-  it("④ L'ÉCHAPPATOIRE EXISTE ET SERT 266 FOIS — mais pas ici", () => {
+  it("④ L'ÉCHAPPATOIRE EXISTE ET SERT 286 FOIS — mais pas ici", () => {
     const k = readFileSync(KONTROLLEN, "utf8");
-    expect(k.match(/"NOTIFICATION":\{/g).length).toBe(276);   // 03.11.2026 : +3, les fiches dispoNachrichtenRepository.aufgabeVermerken, .gelesen et .uebernehmen (Dispo-Team, N0) ; 31.10.2026 : +1, la fiche abwesenheitTor.zurueckziehen (FEHLER 71 b, N0) ; 30.10.2026 : +2, les fiches baustellenQrRepository.baustellenQrErzeugen et .baustellenQrEntziehen (Meldung 11, N0) ; 27.10.2026 : +2, les fiches zeitbefundNamenRepository.umhaengen et sonderfallNamenRepository.umhaengen (R3.3, N0) ; +1, la fiche de bestaetigungNamenRepository.umhaengen (N0) ; +1, abwesenheitTor.erfassen (R3.2 F9, N0)
+    expect(k.match(/"NOTIFICATION":\{/g).length).toBe(286);   // 05.11.2026 (lot L1, fiches des portes rangées « L » qui écrivent) : +13, N0 — todoRepository +1 (43b4de6e1), notificationsRepository +8 (0a02a5bf4), sonstigeAntraegeRepository +3 (d256ec83f), dokumentAblage.akzeptanzZuruecknehmen +1 (e23ed5ba2) ; 05.11.2026 : −3, trois `ohne.NOTIFICATION` remplacés par des cloches de retrait (`wirkung: retrait`), désormais jugées (banc 0c639d356) ; 03.11.2026 : +3, les fiches dispoNachrichtenRepository.aufgabeVermerken, .gelesen et .uebernehmen (Dispo-Team, N0) ; 31.10.2026 : +1, la fiche abwesenheitTor.zurueckziehen (FEHLER 71 b, N0) ; 30.10.2026 : +2, les fiches baustellenQrRepository.baustellenQrErzeugen et .baustellenQrEntziehen (Meldung 11, N0) ; 27.10.2026 : +2, les fiches zeitbefundNamenRepository.umhaengen et sonderfallNamenRepository.umhaengen (R3.3, N0) ; +1, la fiche de bestaetigungNamenRepository.umhaengen (N0) ; +1, abwesenheitTor.erfassen (R3.2 F9, N0)
     // la fiche de cette porte ne porte qu'un `ohne.RÜCKWEG`
     const i = k.indexOf('"lnDossierRepository.phaseZuruecknehmen":');
     const fiche = k.slice(i, k.indexOf("\n", i));

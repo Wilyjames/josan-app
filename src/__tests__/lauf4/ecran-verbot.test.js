@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil, istLeseAnfrage, torGeschrieben, BASIS_ALIASE, motifPasst, grauUrteil, istMissingReason,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -187,6 +187,18 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     const colle = portaeWaehler('[data-anker="bestaetigung.rueck-verwerfen"][data-id="7"]');
     expect(colle.familie).toBe(null);
     expect(portaeUrteil({ ...colle, zahlAnker: 0 })).toMatchObject({ art: "aktion-fehlt-ankre-unter-filter", verweigert: null });
+    // seconde relecture adverse : le NOM DE L'ANCRE du cadre n'est pas une
+    // valeur de ligne, il reste ; sinon la famille devient « n'importe quelle
+    // ancre de la page » et une scène sans ligne « prouve » le refus.
+    expect(portaeWaehler('[data-anker="df.zeile"] [data-anker="df.nicht-durchgefuehrt"]').familie).toBe('[data-anker="df.zeile"]');
+    expect(portaeWaehler('td:has([data-anker="kette.oeffnen"]) [data-anker="kette.oeffnen"]').familie).toBe('td:has([data-anker="kette.oeffnen"])');
+    expect(portaeWaehler('[data-anker^="ze.kasten"] [data-anker="ze.abr"]').familie).toBe('[data-anker^="ze.kasten"]');
+    expect(portaeWaehler('[data-anker="nk.zeile"][data-nk="n7"] [data-anker="nk.geste.bewerten"]').familie).toBe('[data-anker="nk.zeile"][data-nk]');
+    // un cadre sans aucun discriminant n'est pas une famille : non concluant
+    expect(portaeWaehler('body [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler('div [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler('[data-anker] [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
+    expect(portaeWaehler(':root [data-anker="df.nicht-durchgefuehrt"]').familie).toBe(null);
     // et là où il n'y a pas de portée à lire, la fonction rend null
     expect(portaeWaehler('[data-anker="fg.reiter-vorschlaege"]')).toBe(null);
     expect(portaeWaehler("lage.schirm")).toBe(null);
@@ -218,5 +230,148 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     expect(loeschenErlaubt(del, { rollbackBestaetigt: true }).ok).toBe(true);
     expect(loeschenErlaubt(del, { basisLoeschen: true }).ok).toBe(true);
     expect(loeschenErlaubt({ methode: "PATCH" }).ok).toBe(true);
+  });
+});
+
+describe("LAUF 4 · écran · un clic qui n'écrit rien n'est pas une action acceptée (05.11.2026)", () => {
+  // Constat de serene sur 2026-11-26|k10-unterkunft-refus-kosten#deckung : la recette visait
+  // l'ancre de navigation « lage », que le profil a le droit d'ouvrir ; le clic passait, rien
+  // n'était écrit, et le juge concluait « angenommen » — un FAIL de classe B qui n'était pas.
+  const aktion = { da: true, sichtbar: true, deaktiviert: false };
+  it("clic, aucun refus, AUCUNE écriture mesurée ⇒ non concluant, nommé, jamais « angenommen »", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: false }, "Keine Berechtigung");
+    expect(ui.verweigert).toBe(null);
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+    expect(verbotVerdikt(ui, { verweigert: true, art: "rls-0-zeilen" }).status).toBe("BLOCKED");
+  });
+  it("clic, aucun refus, une écriture partie ⇒ « angenommen », comme avant", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: true }, "x");
+    expect(ui.art).toBe("angenommen");
+    expect(verbotVerdikt(ui, { verweigert: true }).status).toBe("FAIL");
+  });
+  it("fil non mesuré (geschrieben inconnu) ⇒ la règle d'avant, inchangée", () => {
+    expect(uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null }, "x").art).toBe("angenommen");
+  });
+  it("les lectures de la maison ne comptent pas comme écritures", () => {
+    for (const pfad of ["/rest/v1/rpc/kv_zeilen_lesen", "/rest/v1/rpc/verlauf_seite", "/rest/v1/rpc/push_kette_bereit", "/rest/v1/rpc/dokumente_ma_koepfe_lesen", "/rest/v1/rpc/verlauf_richtigstellungen"])
+      expect(istLeseAnfrage({ methode: "POST", pfad }), pfad).toBe(true);
+    for (const pfad of ["/rest/v1/app_state", "/rest/v1/rpc/kv_schreiben", "/rest/v1/rpc/app_state_setzen"])
+      expect(istLeseAnfrage({ methode: "PATCH", pfad }), pfad).toBe(false);
+  });
+  // JOURNAL DU 26.11, k10-unterkunft-refus-kosten : le fil du geste (BEWEIS, 18:32) n'avait
+  // QUE la coque en fond, et la garde ci-dessus ne s'appliquait jamais.
+  const FOND = ["/auth/v1/token", "/rest/v1/rpc/glocke_meldungen", "/rest/v1/rpc/waechter_uhr_stand", "/rest/v1/rpc/verlauf_nutzung",
+    "/rest/v1/rpc/dokumente_offene_pflicht_zaehlen", "/rest/v1/rpc/glocke_zurueckziehen", "/rest/v1/rpc/kv_tabellen_lesen_versioniert"];
+  it("26.11 : la coque en fond (jeton, cloche, montre, usage) n'est pas une écriture du clic", () => {
+    for (const pfad of FOND) expect(istLeseAnfrage({ methode: "POST", pfad }), pfad).toBe(true);
+    const fil = FOND.map((pfad) => ({ methode: "POST", pfad }));
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: torGeschrieben(fil, {}) }, "Keine Berechtigung");
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+  });
+  it("26.11 : quand le geste nomme une écriture SPÉCIFIQUE de sa porte (eingabe.basis), seule celle-là compte", () => {
+    const g = { eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } } };
+    expect(torGeschrieben([{ methode: "PATCH", pfad: "/rest/v1/app_state" }], g)).toBe(true);
+    const spez = { eingabe: { basis: { art: "rpc", rpc: "kraftstoff_anfrage_einreichen" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kraftstoff_anfrage_einreichen" }], spez)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], spez)).toBe(false);
+    expect(torGeschrieben(null, g)).toBe(undefined);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_schreiben" }], {})).toBe(true);
+  });
+  it("verif3 : une basis SPÉCIFIQUE compte ses écritures JUMELLES réelles (BASIS_ALIASE), et elles seules", () => {
+    // planung.js:1556-1559 (_d9PlanRpc) : en mode tables + schreib_zeile.plan_week,
+    // l'app écrit par plan_woche_schreiben_zeile (22 gestes portent la basis plan_woche_schreiben).
+    const plan = { eingabe: { basis: { art: "rpc", rpc: "plan_woche_schreiben" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben_zeile" }], plan)).toBe(true);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben" }], plan)).toBe(true);
+    // une écriture ÉTRANGÈRE ne compte pas : pas de repli « toute écriture »
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/lohnsatz_schreiben" }], plan)).toBe(false);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/plan_woche_schreiben_zeile_x" }], plan)).toBe(false);
+    // la table ne nomme que des écritures appelées dans src/
+    expect(BASIS_ALIASE.plan_woche_schreiben).toEqual(["/rest/v1/rpc/plan_woche_schreiben_zeile"]);
+  });
+  it("verif4 (relecture de 82d8f7d0e) : POST /functions/v1/admin-accounts n'est PAS un invite prouvé — le « list » (leseAufrufe.js:45) part par le même chemin", () => {
+    // le fil ne porte que méthode et chemin (spielen.mjs, écouteur « request ») :
+    // rien n'y distingue { action: "invite" } de { action: "list" }.
+    const inv = { eingabe: { basis: { art: "rpc", rpc: "admin_accounts_invite" } } };
+    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/admin-accounts" }], inv)).toBe(false);
+    expect(torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/admin_accounts_invite" }], inv)).toBe(true);
+    expect(BASIS_ALIASE.admin_accounts_invite).toBeUndefined();
+  });
+  it("verif5 (relecture de 90a3900d3) : le chemin GÉNÉRIQUE ne compte aucune lecture déclarée par leseAufrufe.js comme écriture", () => {
+    // istLeseAnfrage rendait false pour tout chemin hors rpc, et ignorait LESE_RPCS / LESE_FUNKTIONEN :
+    // un clic qui ouvre Stammdaten ou Verwaltung lance `admin-accounts list` (kontenCache.js) ⇒ FAIL « angenommen ».
+    const app = { eingabe: { basis: { art: "rest", tabelle: "app_state" } } };
+    const fn = [{ methode: "POST", pfad: "/functions/v1/admin-accounts" }];
+    expect(istLeseAnfrage(fn[0])).toBe(true);
+    expect(torGeschrieben(fn, app)).toBe(false);
+    expect(torGeschrieben(fn, {})).toBe(false);
+    for (const rpc of ["app_speicher_statistik", "app_state_praefix_marken", "eigene_mitarbeiter_id", "baustelle_lohnmonate_gesperrt", "baustelle_loeschen_vorschau",
+      "dokument_lesen", "dokument_kette_lesen", "meine_schichten"]) {
+      expect(istLeseAnfrage({ methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }), rpc).toBe(true);
+      expect(torGeschrieben([{ methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }], app), rpc).toBe(false);
+    }
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null, geschrieben: torGeschrieben(fn, app) }, "Keine Berechtigung");
+    expect(ui.art).toBe("geklickt-ohne-schreiben");
+    // témoins : une fonction SANS action de lecture déclarée et une rpc d'écriture comptent toujours
+    expect(torGeschrieben([{ methode: "POST", pfad: "/functions/v1/push-senden" }], app)).toBe(true);
+    expect(torGeschrieben([...fn, { methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], app)).toBe(true);
+    expect(torGeschrieben([{ methode: "PATCH", pfad: "/rest/v1/app_state" }], app)).toBe(true);
+  });
+  it("relecture E2 : la basis GÉNÉRIQUE (app_state PATCH) ne cache pas une écriture interdite faite par rpc", () => {
+    // 215/224 essais portent cette basis ; l'app écrit ses clés par rpc
+    // (supabase.js:1036, :829-836, schreibZeile.js:102, kvEigen.js:151,
+    // d6Anmelden.js:98, dokumentKetten.js:47). Une rpc d'écriture = écrite.
+    const g = { eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } } };
+    for (const rpc of ["kv_schreiben", "kv_eintraege_setzen", "app_state_setzen_mit_entfernen", "dokument_setzen", "kv_zeilen_setzen",
+      "app_state_eigen_schreiben", "plan_index_setzen", "dokument_ma_setzen", "dokumente_entfernen", "plan_woche_schreiben"])
+      expect(torGeschrieben([...FOND.map((pfad) => ({ methode: "POST", pfad })), { methode: "POST", pfad: `/rest/v1/rpc/${rpc}` }], g), rpc).toBe(true);
+    // la coque en fond seule reste « rien écrit », basis générique ou non
+    expect(torGeschrieben(FOND.map((pfad) => ({ methode: "POST", pfad })), g)).toBe(false);
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null,
+      geschrieben: torGeschrieben([{ methode: "POST", pfad: "/rest/v1/rpc/kv_eintraege_setzen" }], g) }, "Keine Berechtigung");
+    expect(ui).toMatchObject({ verweigert: false, art: "angenommen" });
+  });
+  it("26.11 : le tiret long de l'app et le « - » du Drehbuch (règle 4 du plan) se comparent égaux", () => {
+    const ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen" },
+      "Ablehnungsgrund ist Pflicht - ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen");
+    expect(ui.art).toBe("meldung");
+  });
+  it("26.11 : un motif relevé comme GABARIT ({wer}, {kennzeichen}…) se lit avec des trous", () => {
+    const fz = uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Camille Perrin fährt bereits KA-VT 101 — dort zuerst freigeben oder Grund angeben" },
+      "{wer} fährt bereits {kennzeichen} — dort zuerst freigeben oder Grund angeben");
+    expect(fz.art).toBe("meldung");
+    expect(motifPasst("bereits 2× in 2026-11 — Grenze 2/Monat", "bereits {schonImMonat}× in {monat} — Grenze {grenze}/Monat")).toBe(true);
+    expect(motifPasst("Keine Berechtigung", "{wer} fährt bereits {kennzeichen}")).toBe(false);
+    expect(motifPasst("x (a+b) y", "(a+b)")).toBe(true);
+  });
+  it("26.11 : le motif attendu du refus de M10 se lit À L'ÉCRAN (indice du formulaire) comme dans la porte", async () => {
+    const { readFileSync } = await import("node:fs");
+    const racine = new URL("../../../", import.meta.url);
+    const lire = (p) => readFileSync(new URL(p, racine), "utf8");
+    const g = JSON.parse(lire("docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.stoerung.json")).gesten
+      .find((x) => x.id === "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung");
+    const ecran = lire("src/modules/bestaetigung/components/SchichtBestaetigung.jsx").match(/!grund.trim\(\) && <div className="bst-hint">\{tt\("([^"]+)"/)[1];
+    const porte = lire("src/modules/bestaetigung/versionierung.js").match(/return "(Ablehnungsgrund ist Pflicht[^"]+)"/)[1];
+    expect(motifPasst(ecran, g.erwartet.motif)).toBe(true);
+    expect(motifPasst(porte, g.erwartet.motif)).toBe(true);
+    expect(g.erwartet.motif).not.toMatch(/\u2014/);              // règle 4 du plan
+  });
+});
+
+describe("verif2 ③ le bouton gris du dernier pas se juge contre le motif", () => {
+  const WA = { id: "2026-11-26|statistiker|falscher-akteur|x.y#kontrolle", kontrollen: ["WRONG ACTOR"], erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" } };
+  it("WRONG ACTOR, title sans le motif : non concluant", () => {
+    expect(grauUrteil(WA, "Bitte Pflichtfeld ausfüllen")).toMatchObject({ verweigert: null, art: "aktion-deaktiviert-ohne-motif" });
+    expect(grauUrteil(WA, "")).toMatchObject({ verweigert: null });
+  });
+  it("WRONG ACTOR, title qui dit le motif : refus prouvé", () => {
+    expect(grauUrteil(WA, "Keine Berechtigung (Bereich X)")).toMatchObject({ verweigert: true, art: "aktion-deaktiviert" });
+  });
+  it("MISSING REASON : le gris est le refus, quel que soit le title", () => {
+    const MR = { ...WA, id: "a|b|c#kontrolle", kontrollen: ["MISSING REASON"] };
+    expect(istMissingReason(MR)).toBe(true);
+    expect(istMissingReason({ id: "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02#stoerung", kontrollen: [] })).toBe(true);
+    expect(istMissingReason(WA)).toBe(false);
+    expect(grauUrteil(MR, "")).toMatchObject({ verweigert: true, art: "aktion-deaktiviert" });
   });
 });

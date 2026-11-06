@@ -71,7 +71,8 @@ describe("S029-1 · le bouton confirmait un releve d heures qui n avait pas d he
   });
 
   it("setIst sait resoudre une forme fonctionnelle (sinon le miroir l ecrirait)", () => {
-    expect(APP).toContain('const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",v);');
+        //  ist-maid (relecture M2, jeton :2050) : istSetzerWert rend la fonction enveloppée (résolue par frischerWert sur la valeur fraîche).
+    expect(APP).toContain('const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",istSetzerWert(v,alt,zbWochen,opt));');
     expect(APP).toContain('return spiegelSchreiben("state:ist",n);};');
   });
 });

@@ -11,8 +11,10 @@
 //
 //  Le moteur de sélecteurs est minimal (comme hauswahl-doublure-dom.js) :
 //  listes à virgules, balise, #id, .classe, [attr], [attr=v], [attr="v"],
-//  [attr$="v"], [attr^="v"]. Tout autre sélecteur lève : la doublure ne
-//  prétend pas savoir ce qu'elle ne sait pas.
+//  [attr$="v"], [attr^="v"], la descendance « A B », et (05.11.2026, pour
+//  jouer rz-el-schicht tel qu'il est écrit) `:not(<sel>)` et `:has(<sel>)`
+//  (descendant). Tout autre sélecteur lève : la doublure ne prétend pas
+//  savoir ce qu'elle ne sait pas.
 // ============================================================
 import vm from "node:vm";
 
@@ -20,7 +22,7 @@ import vm from "node:vm";
 //  LE DOM MINIMAL
 // ------------------------------------------------------------
 export class Elt {
-  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null, stil = {} } = {}) {
+  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null, onFill = null, onWahl = null, stil = {} } = {}) {
     this.tagName = String(tag).toUpperCase();
     this.attrs = { ...attrs };
     this.klassen = new Set(klassen);
@@ -32,12 +34,16 @@ export class Elt {
     this.disabled = disabled;
     if (value !== undefined) this.value = value;
     this.onClick = onClick;
+    this.onFill = onFill;             // ce que l'app fait d'un champ rempli puis quitté (onBlur)
+    this.onWahl = onWahl;             // ce que l'app fait d'une option choisie (onChange d'un <select>)
     this.nodeType = 1;
     for (const k of kinder) this.anfuegen(k);
     const self = this;
     this.classList = { contains: (c) => self.klassen.has(c), add: (c) => self.klassen.add(c), remove: (c) => self.klassen.delete(c) };
   }
   get className() { return [...this.klassen].join(" "); }
+  /** Les options d'un <select> (ses enfants <option>), comme le DOM. */
+  get options() { return this.children.filter((c) => c.tagName === "OPTION"); }
   get id() { return this.attrs.id || ""; }
   getAttribute(n) { return Object.prototype.hasOwnProperty.call(this.attrs, n) ? String(this.attrs[n]) : null; }
   setAttribute(n, v) { this.attrs[n] = String(v); }
@@ -53,13 +59,76 @@ export class Elt {
   sichtbarIm() { let e = this; while (e) { if (!e.sichtbar) return false; e = e.parentElement; } return true; }
   contains(x) { while (x) { if (x === this) return true; x = x.parentElement; } return false; }
   alle() { return this.children.flatMap((c) => [c, ...c.alle()]); }
-  matches(sel) { return passt(this, sel); }
-  querySelectorAll(sel) { return this.alle().filter((e) => passt(e, sel)); }
+  // L'API DU DOM (ce que le code évalué DANS la page appelle) : un vrai
+  // navigateur ne connaît que le CSS. `:has-text`, `:text`, `:visible`,
+  // `>>`… y lèvent une SyntaxError (relecture adverse de 435cd262e : la
+  // doublure les apprenait ici et masquait un faux « archive repliée »).
+  matches(sel) { return passt(this, domSelektor(sel)); }
+  querySelectorAll(sel) { domSelektor(sel); return this.alle().filter((e) => passt(e, sel)); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
-  closest(sel) { let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  closest(sel) { domSelektor(sel); let e = this; while (e) { if (passt(e, sel)) return e; e = e.parentElement; } return null; }
+  /** Ce que voit un LOCALISATEUR Playwright (moteur élargi : `:has-text`). */
+  pwAlle(sel) { return this.alle().filter((e) => passt(e, sel)); }
 }
 
-function einfachPasst(el, s) {
+/**
+ * Le garde du DOM : un sélecteur qui porte une syntaxe propre à Playwright
+ * (pseudo-classes `:has-text`, `:text`, `:text-is`, `:text-matches`,
+ * `:visible`, `:nth-match`, `:left-of`… ou la chaîne `>>`, ou un moteur
+ * préfixé `text=`/`css=`/`xpath=`/`internal:`) lève comme `document.querySelectorAll`
+ * le ferait. Rend le sélecteur sinon.
+ */
+const PW_PSEUDO = /:(?:has-text|text|text-is|text-matches|visible|nth-match|left-of|right-of|above|below|near)(?![-\w])/;
+export function domSelektor(sel) {
+  const s = String(sel);
+  // hors guillemets seulement
+  const nackt = s.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+  if (PW_PSEUDO.test(nackt) || nackt.includes(">>") || /^\s*(?:text|css|xpath|id|data-testid|internal:[\w-]+)=/.test(nackt) || /^\s*\/\//.test(nackt)) {
+    const e = new SyntaxError(`Failed to execute 'querySelectorAll' on 'Document': '${s}' is not a valid selector.`);
+    throw e;
+  }
+  return s;
+}
+
+/** Sépare `:not(…)` / `:has(…)` du reste d'un sélecteur simple. */
+function pseudosAbtrennen(s) {
+  const pseudos = [];
+  let rest = "", q = null, eckig = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { rest += ch; if (ch === "\\") { rest += s[++i] || ""; continue; } if (ch === q) q = null; continue; }
+    if (ch === '"' || ch === "'") { q = ch; rest += ch; continue; }
+    if (ch === "[") eckig++;
+    if (ch === "]") eckig--;
+    const m = eckig === 0 ? /^:(not|has-text|has)\(/.exec(s.slice(i)) : null;
+    if (m) {
+      let tiefe = 1, j = i + m[0].length, iq = null;
+      for (; j < s.length && tiefe; j++) {
+        const c = s[j];
+        if (iq) { if (c === "\\") { j++; continue; } if (c === iq) iq = null; continue; }
+        if (c === '"' || c === "'") iq = c;
+        else if (c === "(") tiefe++;
+        else if (c === ")") tiefe--;
+      }
+      if (tiefe) throw new Error(`parenthèse non fermée dans « ${s} »`);
+      pseudos.push({ art: m[1], innen: s.slice(i + m[0].length, j - 1) });
+      i = j - 1;
+      continue;
+    }
+    rest += ch;
+  }
+  return { rest, pseudos };
+}
+
+function einfachPasst(el, roh) {
+  const { rest: s, pseudos } = pseudosAbtrennen(roh);
+  for (const p of pseudos) {
+    if (p.art === "not" && passt(el, p.innen)) return false;
+    if (p.art === "has" && !el.alle().some((d) => passt(d, p.innen))) return false;
+    // `:has-text("…")` de Playwright : le texte de l'élément CONTIENT la chaîne
+    if (p.art === "has-text" && !String(el.textContent || "").includes(p.innen.trim().replace(/^["']|["']$/g, ""))) return false;
+  }
+  if (!s.trim()) { if (pseudos.length) return true; throw new Error(`sélecteur vide : « ${roh} »`); }
   const re = /^([a-zA-Z][a-zA-Z0-9-]*)?((?:[.#][A-Za-z0-9_\\.:-]+|\[[^\]]+\])*)$/;
   const m = re.exec(s.trim());
   if (!m) throw new Error(`sélecteur hors du périmètre de la doublure : « ${s} »`);
@@ -80,22 +149,25 @@ function einfachPasst(el, s) {
   }
   return true;
 }
-function teilen(sel) {
+/** Coupe `sel` sur `trenner` (une expression d'UN caractère) hors guillemets, crochets et parenthèses. */
+function schneiden(sel, trenner) {
   const out = []; let tiefe = 0, cur = "", q = null;
-  for (const ch of sel) {
-    if (q) { cur += ch; if (ch === q) q = null; continue; }
+  for (let i = 0; i < sel.length; i++) {
+    const ch = sel[i];
+    if (q) { cur += ch; if (ch === "\\") { cur += sel[++i] || ""; continue; } if (ch === q) q = null; continue; }
     if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
-    if (ch === "[") tiefe++;
-    if (ch === "]") tiefe--;
-    if (ch === "," && tiefe === 0) { out.push(cur); cur = ""; continue; }
+    if (ch === "[" || ch === "(") tiefe++;
+    if (ch === "]" || ch === ")") tiefe--;
+    if (tiefe === 0 && trenner.test(ch)) { out.push(cur); cur = ""; continue; }
     cur += ch;
   }
   out.push(cur);
   return out.map((s) => s.trim()).filter(Boolean);
 }
+const teilen = (sel) => schneiden(sel, /,/);
 export function passt(el, sel) {
   return teilen(String(sel)).some((s) => {
-    const kette = s.split(/\s+/);
+    const kette = schneiden(s, /\s/);
     if (kette.length === 1) return einfachPasst(el, s);
     // descendance simple « A B »
     if (!einfachPasst(el, kette[kette.length - 1])) return false;
@@ -121,6 +193,20 @@ export function neueSzene(s = {}) {
     menue: [], anker: {}, jw: {}, navigation: () => true, projekt: "https://abcdefgh.supabase.co", apikey: "publishable-doublure",
     toasts: [], refusAnker: null, blattOffen: null, inFlight: 0, ...s,
   };
+}
+
+/**
+ * Un enfant d'ancre, décrit comme une ancre ({ anker, tag, text, attrs,
+ * value, kinder, onClick, onFill, onWahl… }). RÉCURSIF depuis le 05.11.2026 :
+ * une carte du jour d'un Kasten porte des lignes, qui portent des champs.
+ */
+function kindBauen(k) {
+  return new Elt(k.tag || "button", {
+    attrs: { ...(k.anker ? { "data-anker": k.anker } : {}), ...(k.attrs || {}), ...(k.titel ? { title: k.titel } : {}) },
+    klassen: k.klassen || [], text: k.text || "", sichtbar: k.sichtbar !== false, disabled: !!k.aus,
+    value: k.value, onClick: k.onClick || null, onFill: k.onFill || null, onWahl: k.onWahl || null, stil: k.stil || {},
+    kinder: (k.kinder || []).map(kindBauen),
+  });
 }
 
 /** Le document d'une scène, reconstruit à chaque lecture (l'app « re-rend »). */
@@ -180,11 +266,8 @@ function dokumentBauen(szene, page) {
         // dont le geste est un enfant (`assistent.reiter` est un `nav`,
         // AssistentFrage.jsx:600-603). Chaque enfant se décrit comme une
         // ancre : { anker, tag, text, stil, attrs… }.
-        kinder: (d.kinder || []).map((k) => new Elt(k.tag || "button", {
-          attrs: { ...(k.anker ? { "data-anker": k.anker } : {}), ...(k.attrs || {}), ...(k.titel ? { title: k.titel } : {}) },
-          klassen: k.klassen || [], text: k.text || "", sichtbar: k.sichtbar !== false, disabled: !!k.aus,
-          onClick: k.onClick || null, stil: k.stil || {},
-        })),
+        kinder: (d.kinder || []).map(kindBauen),
+        onFill: d.onFill || null, onWahl: d.onWahl || null,
       });
       body.anfuegen(el);
     }
@@ -216,6 +299,7 @@ function dokumentBauen(szene, page) {
     documentElement: html, body,
     querySelectorAll: (sel) => html.querySelectorAll(sel),
     querySelector: (sel) => html.querySelector(sel),
+    pwAlle: (sel) => html.pwAlle(sel),
     addEventListener: () => {},
     createElement: (t) => new Elt(t),
   };
@@ -290,7 +374,16 @@ export class FakePage {
 
   praesenz() { this.journal.push({ konto: this.context_.konto, tat: "praesenz" }); }
 
+  // LE PLANTAGE (journal du 26.11) : une scène `absturz: true` fait planter la
+  // page au chargement, comme Chrome sous ERR_INSUFFICIENT_RESOURCES ; la page
+  // morte lève « Target crashed » à chaque évaluation, et l'événement « crash »
+  // part une fois.
+  on(ev, f) { (this.hoerer = this.hoerer || {})[ev] = ((this.hoerer || {})[ev] || []).concat(f); }
+  isClosed() { return !!this.tot; }
+  abstuerzen() { if (this.tot) return; this.tot = true; for (const f of ((this.hoerer || {}).crash || [])) f(this); }
+
   async goto(url) {
+    if (this.szene.absturz) { this.abstuerzen(); throw new Error("page.goto: Page crashed"); }
     this.pfad = new URL(url).pathname;
     // Une adresse n'est pas un droit : l'app rabat sur l'écran courant et
     // montre un toast (App.jsx, `go`). La doublure fait de même.
@@ -304,6 +397,7 @@ export class FakePage {
   }
 
   async evaluate(fn, arg) {
+    if (this.tot) throw new Error("page.evaluate: Target crashed");
     if (!this.vmCtx) this.neuesDokument();
     if (typeof fn === "string") return vm.runInContext(fn, this.vmCtx);
     this.vorher = this.pfad;
@@ -316,15 +410,19 @@ export class FakePage {
 }
 
 export class FakeLocator {
-  constructor(page, sel, index = null, wurzel = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; }
+  constructor(page, sel, index = null, wurzel = null, hatText = null) { this.page = page; this.sel = sel; this.index = index; this.wurzel = wurzel; this.hatText = hatText; }
   elemente() {
     if (!this.page.vmCtx) this.page.neuesDokument();
     const doc = vm.runInContext("document", this.page.vmCtx);
-    const basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.querySelectorAll(this.sel)) : doc.querySelectorAll(this.sel);
+    // le moteur élargi de Playwright (`:has-text`), pas l'API du DOM
+    let basis = this.wurzel ? this.wurzel.elemente().slice(0, 1).flatMap((w) => w.pwAlle(this.sel)) : doc.pwAlle(this.sel);
+    if (this.hatText) basis = basis.filter((e) => String(e.textContent || "").includes(this.hatText));
     return this.index === null ? basis : basis.slice(this.index, this.index + 1);
   }
-  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel); }
-  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel); }
+  /** `locator.filter({ hasText })` de Playwright, pour une chaîne. */
+  filter({ hasText = null } = {}) { return new FakeLocator(this.page, this.sel, null, this.wurzel, hasText); }
+  first() { return new FakeLocator(this.page, this.sel, 0, this.wurzel, this.hatText); }
+  nth(i) { return new FakeLocator(this.page, this.sel, i, this.wurzel, this.hatText); }
   locator(sub) { return new FakeLocator(this.page, sub, null, this); }
   async count() { return this.elemente().length; }
   async waitFor({ state = "visible" } = {}) {
@@ -340,9 +438,10 @@ export class FakeLocator {
     this.page.vmCtx.__el = e;
     return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__el)`, this.page.vmCtx) ?? null));
   }
-  async evaluateAll(fn) {
+  async evaluateAll(fn, arg) {
     this.page.vmCtx.__els = this.elemente();
-    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els)`, this.page.vmCtx) ?? null));
+    this.page.vmCtx.__arg = arg;
+    return JSON.parse(JSON.stringify(vm.runInContext(`(${fn.toString()})(__els, __arg)`, this.page.vmCtx) ?? null));
   }
   tat(art, extra = {}) {
     const e = this.elemente()[0];
@@ -354,9 +453,9 @@ export class FakeLocator {
   }
   async click() { const e = this.tat("click"); if (e.onClick && !e.disabled) e.onClick(this.page.szene, this.page); }
   async dblclick() { const e = this.tat("dblclick"); if (e.onClick && !e.disabled) { e.onClick(this.page.szene, this.page); e.onClick(this.page.szene, this.page); } }
-  async fill(v) { const e = this.tat("fill", { wert: v }); e.value = v; const a = e.getAttribute("data-anker"); if (a && this.page.szene.felder) this.page.szene.felder[a] = v; }
+  async fill(v) { const e = this.tat("fill", { wert: v }); e.value = v; const a = e.getAttribute("data-anker"); if (a && this.page.szene.felder) this.page.szene.felder[a] = v; if (typeof e.onFill === "function") e.onFill(this.page.szene, v, this.page); }
   async blur() { this.page.journal.push({ konto: this.page.context_.konto, tat: "blur", anker: this.sel }); }
-  async selectOption({ index }) { this.tat("select", { index }); }
+  async selectOption({ index }) { const e = this.tat("select", { index }); if (typeof e.onWahl === "function") e.onWahl(this.page.szene, index, this.page); }
 }
 
 export class FakeContext {

@@ -25,7 +25,7 @@
 //  Usage (voir README.md) :
 //    node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 [--trocken]
 //      [--basis http://lauf4.staging.localhost:4609] [--state-dir D] [--konten spec]
-//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--profil p] [--ab HH:MM] [--bis HH:MM]
+//      [--maschine pc|cloud] [--drehbuch D] [--nur fragment] [--liste fichier.json] [--profil p] [--ab HH:MM] [--bis HH:MM]
 //      [--kanal chrome|chromium] [--chrome-pfad P] [--sichtbar] [--trace-dir D]
 //      [--banc-anker fichier.json] [--basis-loeschen] [--fortsetzen] [--timeout-ms N]
 // ============================================================
@@ -40,22 +40,23 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, grauUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerAuswerten, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
-import { basisPruefen } from "./anmelden.mjs";
+import { basisPruefen, kontoAnmelden } from "./anmelden.mjs";
+import { kampagneCoffreVorhanden } from "../../oeil/vt2609-anmeldung.mjs";
 import { ankerImCode } from "./ankren-im-code.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
-const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt"]);
+const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -191,8 +192,11 @@ export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
     bancAnker = null, basisLoeschen = false, timeoutMs = 15000, ersteMs = 180000, log = console.log, apiNeu = null, kameraStarten = null,
-    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
+    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false, neuAnmelden = null,
   }) {
+    // LA PORTE DE CONNEXION DE LA MAISON, injectée (anmelden.mjs, kontoAnmelden) :
+    // (konto) => { konto, lebt, grund }. `null` = aucune reconnexion, comme avant.
+    this.neuAnmelden = neuAnmelden;
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
     this.paket = null;                      // l'identité du paquet SERVI, posée par le lanceur (serviertePruefen)
     this.basis = basis;
@@ -323,6 +327,7 @@ export class Spieler {
   async zumSchirm(e, schirm, g, profil = (g.akteur && g.akteur.profil) || null) {
     if (!e.angekommen) {
       const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
+      if (a.abgestuerzt) e.abgestuerzt = true;     // le pool rouvre ce contexte au prochain usage
       if (!a.ok) return a;
       e.angekommen = true;
       // LE TÉMOIN WEBCRYPTO, une fois par contexte, à l'arrivée. Un `false`
@@ -338,7 +343,11 @@ export class Spieler {
       }
     }
     const u = await uhrSetzen(e.page, g.uhr);
-    if (!u || !u.ok) return { ok: false, ursache: "sitzung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
+    // UNE HORLOGE QUI NE SE POSE PAS N'EST PAS UNE SESSION MORTE (défaut de
+    // 322d6cfe6) : la page ne montre pas le formulaire de connexion, c'est
+    // l'outillage de la page (addInitScript) qui manque. Sous « sitzung »,
+    // elle déclenchait une reconnexion qui ne pouvait rien y changer.
+    if (!u || !u.ok) return { ok: false, ursache: "umgebung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
     if (!schirm) return { ok: true, grund: "écran courant" };
     let ziel;
     try { ziel = schirmAdresse(schirm, g.tag, { profil }); } catch (err) { return { ok: false, ursache: "rezept", grund: err.message }; }
@@ -362,9 +371,28 @@ export class Spieler {
   async schritteSpielen(e, g, schritte) {
     const log = [];
     const gelesen = [];
+    // LES MESURES DU GESTE (`miss … als`), citées par les pas suivants
+    // (« ${mess.nom} ») : elles vivent le temps d'UN geste.
+    const mess = {};
     for (let i = 0; i < schritte.length; i++) {
-      const s = schritte[i];
+      let s;
+      try { s = messEinsetzen(schritte[i], mess); }
+      catch (err) {
+        log.push({ i, art: schrittArt(schritte[i]), anker: null, ok: false, grund: err.message });
+        return { ok: false, ursache: "rezept", grund: `pas ${i} : ${err.message} (le pas qui la mesure a été sauté ou n'a rien lu)`, log, gelesen, mess };
+      }
       const art = schrittArt(s);
+      // LA CONDITION D'UN PAS (`wenn` / `wennNicht`, schritte.mjs) se lit
+      // AVANT lui, à blanc comme pour de bon : c'est une lecture. Un pas sauté
+      // s'écrit au journal du geste avec la raison.
+      const bed = bedingungVon(s);
+      if (bed) {
+        const da = await sichtbarDa(e.page, bed.anker, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (da !== bed.da) {
+          log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: true, uebersprungen: `${bed.da ? "wenn" : "wennNicht"} ${bed.anker} : ${da ? "présente" : "absente"}` });
+          continue;
+        }
+      }
       if (this.trocken && schreibt(s)) {
         const a = await aktionLesen(e.page, s[art] && typeof s[art] === "string" ? s[art] : null).catch(() => ({ da: false }));
         if (art !== "taste" && art !== "bestaetige" && !(a.da && a.sichtbar)) {
@@ -390,6 +418,15 @@ export class Spieler {
         else if (art === "warte") {
           const w = await lesenPruefen(e.page, { anker: s.warte, zustand: s.zustand }, { timeoutMs: this.timeoutMs });
           r = { ok: w.ok, grund: w.ok ? "" : `ancre ${s.warte} attendue en vain` };
+        } else if (art === "miss") {
+          // UNE MESURE, lecture seule : jouée aussi à blanc.
+          const soll = messSoll(s);
+          if (Number.isNaN(soll)) r = { ok: false, ursache: "rezept", grund: `soll illisible : ${JSON.stringify(s.soll)}` };
+          else {
+            const m = await messen(e.page, s.miss, { attr: s.attr || null, soll, timeoutMs: this.timeoutMs });
+            if (m.ok && s.als) mess[s.als] = m.wert;
+            r = { ok: m.ok, grund: m.ok ? `mesuré ${m.wert}${s.als ? ` → ${s.als}` : ""}` : m.grund, gemessen: m.wert };
+          }
         } else if (art === "lies") {
           const w = this.trocken
             ? await lesenPruefen(e.page, { anker: s.lies }, { timeoutMs: this.timeoutMs })
@@ -398,15 +435,24 @@ export class Spieler {
           r = { ok: w.ok, grund: w.ok ? "" : `relecture de ${s.lies} en cours de geste : ${w.gelesen ? `lu « ${w.gelesen.text} »` : "rien"}` };
         }
       } catch (err) { r = { ok: false, grund: `pas ${i} (${art}) : ${String(err.message || err).slice(0, 200)}` }; }
-      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "" });
+      log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: !!(r && r.ok), grund: (r && r.grund) || "", ...(r && r.gemessen !== undefined ? { gemessen: r.gemessen } : {}) });
       if (!r || !r.ok) {
         const anker = typeof s[art] === "string" && art !== "geh" && art !== "taste" ? s[art] : null;
+        // UN BOUTON GRIS N'EST PAS UNE ANCRE ABSENTE (journal du 26.11, refus
+        // de M10) : `klicken` le dit (`art: "deaktiviert"`, son `title` en
+        // grund), et chercher une « cause » rendait « ancre absente » sur un
+        // bouton que la page montrait. On garde le constat et l'index du pas :
+        // `verbotSpielen` en fait le refus prouvé « aktion-deaktiviert » quand
+        // ce pas est l'action elle-même.
+        if (r && r.art === "deaktiviert") {
+          return { ok: false, ursache: "objekt", deaktiviert: true, schritt: i, titel: r.titel || r.grund || "", grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : bouton désactivé (${r.grund || "motif non dit"})`, log, gelesen };
+        }
         const u = r && r.ursache ? { ursache: r.ursache, grund: r.grund } : await this.ursache(e.page, { anker });
-        return { ok: false, ursache: u.ursache, grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : ${(r && r.grund) || u.grund}${r && r.ursache ? "" : ` — cause : ${u.grund}`}`, log, gelesen };
+        return { ok: false, ursache: u.ursache, schritt: i, grund: `pas ${i} (${art}${anker ? ` ${anker}` : ""}) : ${(r && r.grund) || u.grund}${r && r.ursache ? "" : ` — cause : ${u.grund}`}`, log, gelesen };
       }
       if (schreibt(s)) await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
     }
-    return { ok: true, grund: "", log, gelesen };
+    return { ok: true, grund: "", log, gelesen, mess };
   }
 
   /** La boîte de question de l'app : le mot demandé, puis le bouton principal (frageBestaetigen, _rz-el-gemeinsam.mjs:784). */
@@ -420,7 +466,10 @@ export class Spieler {
     }
     const knopf = box.locator(".m-actions button.btn-prim").first();
     if (!(await knopf.count())) return { ok: false, grund: "bouton de validation absent" };
-    if (await knopf.isDisabled()) return { ok: false, grund: `bouton de validation fermé (${(await knopf.getAttribute("title")) || "motif non dit"})` };
+    if (await knopf.isDisabled()) {
+      const titel = (await knopf.getAttribute("title")) || "";
+      return { ok: false, art: "deaktiviert", titel, grund: `bouton de validation fermé (${titel || "motif non dit"})` };
+    }
     await knopf.click();
     return { ok: true };
   }
@@ -489,9 +538,23 @@ export class Spieler {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
     if (!z.ok) return { ok: false, ursache: z.ursache, grund: z.grund };
+    // LES PAS SONT RÉSOLUS ICI COMME DANS LE PASSAGE (journal du 26.11 :
+    // fuhrpark et lnb envoyaient `[data-id="${eingabe.fahrzeugId}"]` tel quel
+    // à la page). Quand le geste ne porte pas toutes les valeurs que cite le
+    // gabarit — un essai interdit n'a pas à les porter (pruefen.mjs:153) —,
+    // chaque sélecteur à trou se réduit à SA FAMILLE (`familienAufloesen`) :
+    // assez pour juger si l'écran OFFRE l'action, jamais pour la jouer.
+    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
+    const roh = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
+    let pas, luecken = [];
+    try { pas = schritteAufloesen(roh, g.eingabe); }
+    catch { const f = familienAufloesen(roh, g.eingabe); pas = f.schritte; luecken = f.luecken; }
     let anker;
     try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
-    catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
+    catch (err) {
+      anker = luecken.length ? schreibAnker(pas) : null;
+      if (!anker) return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` };
+    }
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
     // DEUX ANCRES POUR DEUX QUESTIONS, et c'est la réparation du relevé de CET
     // du 15.10 : ce qui OFFRE l'action (le premier clic de la recette) décide
@@ -500,8 +563,6 @@ export class Spieler {
     // gabarits « clic puis boîte de question » est le CHAMP d'une boîte
     // fermée, introuvable sur l'écran, et le refus passait pour prouvé alors
     // qu'il ne prouvait que la fermeture de la boîte.
-    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
-    const pas = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
     const angebot = angebotsAnker(pas) || anker;
     this.letzterAnker = angebot;
     const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
@@ -522,27 +583,49 @@ export class Spieler {
       // l'ancre. À blanc on ne lit rien : il n'y a pas de page à interroger.
       const portae = ui.art === "aktion-fehlt-ankre-unter-filter" && !this.trocken ? portaeWaehler(angebot) : null;
       if (portae) {
-        const zahl = async (sel) => { try { return (await e.page.evaluate(ankerInDerSeite, sel)).anzahl; } catch { return null; } };
+        // par un LOCALISATEUR : les sélecteurs de portée portent `:has-text`
+        const zahl = async (sel) => { try { const r = await ankerAuswerten(e.page, sel); return r.fehler ? null : r.anzahl; } catch { return null; } };
         const zahlAnker = await zahl(portae.ankerWaehler);
         const zahlFamilie = portae.familie ? await zahl(portae.familie) : null;
         if (zahlAnker !== null) { ui = portaeUrteil({ ...portae, zahlAnker, zahlFamilie }); portae.zahlAnker = zahlAnker; portae.zahlFamilie = zahlFamilie; }
         wiePortae = portae;
       }
+    } else if (luecken.length) {
+      // L'action est OFFERTE, mais les valeurs pour la jouer manquent : on ne
+      // clique pas une ligne au hasard dans la famille. Non concluant, et dit.
+      ui = { verweigert: null, art: "werte-fehlen", motif: `l'action est offerte (« ${String(angebot).slice(0, 80)} »), mais le geste ne porte pas les valeurs que le gabarit cite pour la jouer : ${luecken.join(", ")}` };
     } else {
       await toastsHolen(e.page);
       const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
+      // LE BOUTON GRIS DE L'ACTION ELLE-MÊME est le refus que l'écran oppose
+      // (« GRIS → la règle de la porte s'applique », verbot.mjs) : le bouton
+      // d'envoi du motif de refus d'une Schicht (SchichtBestaetigung.jsx:170)
+      // ou la validation d'une boîte à champ obligatoire (Bestaetigen.jsx:151).
+      // Seulement le DERNIER pas qui écrit : un bouton gris en chemin n'est
+      // pas l'action interdite.
+      const grauAmEnde = r && !r.ok && r.deaktiviert && r.schritt === letzterSchreibIndex(pas);
       // UNE QUESTION OUVERTE SE RÉPOND (seite.mjs:842) : son « × » ANNULE la
       // demande, donc la refermer reviendrait à ne jamais essayer d'écrire.
       // `verbotSpielen` était le seul endroit de la maison à ne pas appliquer
       // cette règle. Si la recette l'a déjà répondue, il ne reste aucune boîte
       // et ce pas ne fait rien.
-      if (await frageOffen(e.page)) {
+      let grau = grauAmEnde ? r.titel : null;
+      if (!grau && await frageOffen(e.page)) {
         const b = await this.bestaetigen(e.page);
         frage = { geantwortet: b.ok, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+        if (b.art === "deaktiviert") grau = b.titel || b.grund;
       }
-      await warten(1500);
-      const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker: angebot });
+      if (grau !== null) {
+        ui = grauUrteil(g, grau, { anker });
+      } else {
+        await warten(1500);
+        const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
+        // 05.11.2026 : ce que le fil a vu depuis le début du geste — sans écriture
+        // et sans refus, le clic n'a pas tenté l'action interdite (verbot.mjs).
+        const fil = (e.context && e.context.__lauf4 && e.context.__lauf4.schreibungen) || null;
+        const geschrieben = torGeschrieben(fil, g);
+        ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung, geschrieben }, g.erwartet && g.erwartet.motif, { anker: angebot });
+      }
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;
@@ -581,17 +664,44 @@ export class Spieler {
       // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
       // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
       const absence = leser.ohne !== undefined;
-      const w = this.trocken
+      // CHAQUE LECTEUR « verlauf-zeile » PART DE LA VUE SANS ARCHIVE : un
+      // lecteur précédent du même compte a pu la déplier, et la page n'est
+      // pas remontée (seite.mjs, verlaufArchivSchliessen). Repli impossible
+      // = non concluant, jamais une lecture sur l'archive prise pour la vive.
+      const verlaufZeile = !absence && !this.trocken && leser.anker === "verlauf-zeile";
+      if (verlaufZeile) {
+        const zu = await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (!zu.ok) { const x = { ...leser, konto, ok: false, ursache: "verlauf-archiv", grund: `verlauf-archiv : ${zu.grund} ; la vue vive ne peut pas être lue seule` }; gelesen.push(x); erste = erste || x; continue; }
+      }
+      let w = this.trocken
         ? (absence
           ? (leser.zeuge
             ? await lesenPruefen(e.page, { anker: leser.zeuge }, { timeoutMs: this.timeoutMs })
             : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
           : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+      // LA LIGNE DU VERLAUF PEUT ÊTRE DANS L'ARCHIVE (seite.mjs, VERLAUF_ARCHIV) :
+      // on la déplie une fois, puis on relit — MAIS une ligne trouvée là ne
+      // prouve rien (seconde relecture adverse) : l'archive porte tout
+      // l'historique, et une ligne ne dit que son code d'action (data-wert),
+      // donc une ligne d'une course passée, ou d'un autre jour, ferait PASS
+      // sans que CE geste ait écrit. Sans delta avant/après ni ligne datée,
+      // la lecture reste NON CONCLUANTE : BLOCKED « verlauf-archiv ».
+      let archiv = null;
+      let nurArchiv = false;
+      if (!w.ok && verlaufZeile) {
+        archiv = await verlaufArchivOeffnen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        if (archiv.ok) {
+          const nach = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
+          if (nach.ok) { nurArchiv = true; w = { ...nach, ok: false }; } else w = nach;
+          // et on la replie aussitôt : l'état de la vue ne survit pas au lecteur.
+          await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
+        }
+      }
       // `was` NOMME LA VALEUR ATTENDUE QUE CE LECTEUR MESURE, et c'est le
       // Drehbuch qui le déclare : sans lui, la lecture ne peut pas être
       // chiffrée dans `werte` et le comparateur ne la voit pas (beweis.mjs).
-      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, was: leser.was === undefined ? null : leser.was, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, was: leser.was === undefined ? null : leser.was, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}), ...(archiv ? { archiv: archiv.grund } : {}) };
       if (absence) {
         // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
         // des deux choses a manqué : le témoin, ou l'absence elle-même.
@@ -608,7 +718,12 @@ export class Spieler {
         gelesen.push(x);
         continue;
       }
-      if (!w.ok) {
+      if (nurArchiv) {
+        x.ursache = "verlauf-archiv";
+        x.grund = `verlauf-archiv : ${leser.anker} « ${JSON.stringify(leser.wert)} » n'est lu que dans l'ARCHIVE du Verlauf,`
+          + " qui porte tout l'historique du même code : rien ne prouve que CE geste a écrit (ni delta avant/après, ni ligne datée)";
+        erste = erste || x;
+      } else if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
         x.grund = u.ursache === "wert"
@@ -650,8 +765,42 @@ export class Spieler {
     this.sonder = null;
   }
 
-  /** Joue UN geste. Rend ce que beweisZeile attend. */
-  async geste(g, { statusParId = new Map(), heuteIds = null } = {}) {
+  /**
+   * Joue UN geste. Rend ce que beweisZeile attend.
+   *
+   * 06.11.2026 — LA SESSION MORTE SE RECONNECTE, UNE FOIS (journal du 26.11 sur
+   * index-_QzisGY6 : six gestes de l'Einsatzleiter BLOCKED « le formulaire de
+   * connexion est à l'écran », le jeton de p-rolle-einsatzleiter ayant expiré en
+   * cours de journée). Quand l'ACTEUR tombe sur le formulaire de connexion (ou
+   * sur un état sans session) AVANT le moindre pas — rien n'a été cliqué, rien
+   * écrit —, son contexte est refermé, la porte de connexion de la maison
+   * (`neuAnmelden`, kontoAnmelden d'anmelden.mjs) réécrit son état, et le geste
+   * est rejoué depuis cet état neuf. Une seule fois : une reconnexion qui
+   * échoue laisse le geste BLOCKED « sitzung » avec le motif de la porte. Jamais
+   * à blanc (la connexion écrit un état, et un jeu à blanc n'écrit rien), jamais
+   * pour une session morte en cours de geste (le rejeu doublerait l'écriture).
+   */
+  async geste(g, opts = {}) {
+    const r = await this.gesteEinmal(g, opts);
+    const tot = r.sitzungTot;
+    delete r.sitzungTot;
+    if (!tot || this.trocken || typeof this.neuAnmelden !== "function" || r.statut !== "BLOCKED" || r.ursache !== "sitzung"
+      || r.gespielt || (Array.isArray(r.schreibungen) && r.schreibungen.length)) return r;
+    await this.pool.schliessen(tot).catch(() => {});
+    let a;
+    try { a = await this.neuAnmelden(tot); } catch (err) { a = { konto: tot, lebt: false, grund: String((err && err.message) || err).slice(0, 200) }; }
+    const neuAngemeldet = { konto: tot, lebt: !!(a && a.lebt), grund: (a && a.grund) || "" };
+    this.log(`  ${tot} : session morte, reconnexion ${neuAngemeldet.lebt ? "réussie, geste rejoué" : `échouée (${neuAngemeldet.grund})`}`);
+    if (!neuAngemeldet.lebt) return { ...r, neuAngemeldet, grund: `${r.grund} ; reconnexion de ${tot} échouée : ${neuAngemeldet.grund}` };
+    const r2 = await this.gesteEinmal(g, opts);
+    delete r2.sitzungTot;
+    // LA PREUVE LE DIT : une assertion lisible dans le BEWEIS (beweis.mjs ne
+    // garde que ses clefs), en tête de celles du geste rejoué.
+    const phrase = `session morte de ${tot} avant le premier pas (${r.grund}) : reconnecté par la porte de la maison, geste rejoué depuis l'état neuf`;
+    return { ...r2, neuAngemeldet, assertions: [{ ok: true, phrase }, ...(r2.assertions || [])] };
+  }
+
+  async gesteEinmal(g, { statusParId = new Map(), heuteIds = null } = {}) {
     const t0 = Date.now();
     this.aktuell = g.id;
     this.imGange = g;                   // la garde réseau note ses refus sous ce geste
@@ -673,7 +822,13 @@ export class Spieler {
     // qu'elles sont là, sans toucher à rien (trockenSchritte). Le jeu réel,
     // lui, exige une recette : un clic ne se devine pas.
     const gefunden = schritteFuer(g, this.katalog, rezeptFuerGeste);
-    if (gefunden && gefunden.fehlt.length) {
+    // LE JOUEUR SUIT LE JUGE (pruefen.mjs:153, depuis a964b4128) : un essai
+    // interdit n'a pas à porter les valeurs du gabarit. `verbotSpielen` réduit
+    // alors les sélecteurs à trou à leur famille pour juger si l'action est
+    // offerte. Journal du 26.11 : huit gestes k10 #deckung BLOCKED « rezept »
+    // que le juge disait jouables.
+    const refusErwartet = !!(g.erwartet && g.erwartet.ergebnis === "refus");
+    if (gefunden && gefunden.fehlt.length && !refusErwartet) {
       return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
     }
     const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
@@ -682,9 +837,16 @@ export class Spieler {
     // une exception au milieu du geste : `schritteAufloesen` lève, et c'est
     // ici qu'on le transforme en cause `rezept` (classe I).
     let schritte;
+    // `familie` : les pas d'un essai interdit réduits à leur famille — ils ne
+    // se jouent pas (verbotSpielen), donc on ne leur demande pas d'être jouables.
+    let familie = false;
     try { schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet; }
-    catch (err) { return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` }); }
-    const sf = schritte ? pruefeSchritte(schritte, g.eingabe) : [];
+    catch (err) {
+      if (!refusErwartet) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` });
+      schritte = familienAufloesen(gefunden.schritte, g.eingabe).schritte;
+      familie = true;
+    }
+    const sf = schritte && !familie ? pruefeSchritte(schritte, g.eingabe) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
       const anker = [...trockenAnker(schritte || []).geprueft, ...(g.rezept && g.rezept.anker) || []];
@@ -694,7 +856,7 @@ export class Spieler {
 
     let e;
     try { e = kameraFolien(g) && !this.trocken ? await this.kameraOeffnen(g, konto) : await this.eintrag(konto); }
-    catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message }); }
+    catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message, ...((err.ursache || "sitzung") === "sitzung" ? { sitzungTot: konto } : {}) }); }
     this.schreibungenEinsammeln();      // ce qui précède ce geste ne lui appartient pas
     this.notizenEinsammeln();           // et les avis perdus d'avant non plus
 
@@ -712,7 +874,7 @@ export class Spieler {
         if (v.verdikt) {
           assertions.push({ ok: v.ok, phrase: `essai interdit : ${v.verdikt.grund}` });
           if (!v.ok) aktionsFehler = { ursache: v.verdikt.klasse === "I" ? "rezept" : "wert", klasse: v.verdikt.klasse, grund: v.verdikt.grund, statut: v.verdikt.status };
-        } else aktionsFehler = { ursache: v.ursache, grund: v.grund };
+        } else aktionsFehler = { ursache: v.ursache, grund: v.grund, ...(v.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
       } else if (g.tor !== null) {
         if (!schritte) {
           // REFUS NOMMÉ, PAS D'IMPROVISATION : le même texte que le juge rend
@@ -721,7 +883,7 @@ export class Spieler {
           aktionsFehler = rezeptFehlt(g, this.katalog);
         } else {
           const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
-          if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
+          if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund, ...(z.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
           else {
             await toastsHolen(e.page);
             const spiel = (g.kontrollen || []).includes("DOUBLE CLICK") && !this.trocken ? mitDoppelklick(schritte) : schritte;
@@ -743,7 +905,7 @@ export class Spieler {
         }
       } else {
         const z = await this.zumSchirm(e, g.rezept && g.rezept.schirm, g);
-        if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
+        if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund, ...(z.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
       }
     } catch (err) {
       const u = await this.ursache(e.page).catch(() => ({ ursache: "sitzung", grund: "page illisible" }));
@@ -780,6 +942,7 @@ export class Spieler {
     return fertig({
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
+      ...(aktionsFehler && aktionsFehler.sitzungTot && aktionsFehler.ursache === "sitzung" ? { sitzungTot: aktionsFehler.sitzungTot } : {}),
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
       bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
       avis_ohne_empfaenger: avis.anzahl, webcrypto: e && "webcrypto" in e ? e.webcrypto : null,
@@ -904,9 +1067,25 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
   return { zaehler, datei, exit, netz };
 }
 
-/** Le filtre de la ligne de commande : --nur, --profil, --ab, --bis. */
-export function gestenFilter({ nur = null, profil = null, ab = null, bis = null } = {}) {
+/**
+ * Les ids qu'une liste donne pour un jour (`--liste`). Deux formes : un
+ * tableau d'ids, ou l'objet de couverture-minimale.mjs, dont `jours` porte
+ * les ids de chaque jour. Rend un Set (vide si le jour n'y est pas).
+ */
+export function listeIds(inhalt, tag) {
+  if (Array.isArray(inhalt)) return new Set(inhalt.map(String).filter((id) => id.startsWith(`${tag}|`)));
+  if (inhalt && typeof inhalt === "object" && inhalt.jours && typeof inhalt.jours === "object") {
+    const l = inhalt.jours[tag];
+    if (l !== undefined && !Array.isArray(l)) throw new Error(`jours["${tag}"] n'est pas une liste d'ids`);
+    return new Set((l || []).map(String));
+  }
+  throw new Error("une liste est un tableau d'ids, ou un objet { jours: { <jour>: [ids] } }");
+}
+
+/** Le filtre de la ligne de commande : --nur, --liste, --profil, --ab, --bis. */
+export function gestenFilter({ nur = null, liste = null, profil = null, ab = null, bis = null } = {}) {
   return (g) => (!nur || g.id.includes(nur))
+    && (!liste || liste.has(g.id))
     && (!profil || (g.akteur && g.akteur.profil === profil))
     && (!ab || g.uhr.slice(11) >= ab)
     && (!bis || g.uhr.slice(11) <= bis);
@@ -919,6 +1098,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const raus = (code, m) => { console.error(`SPIELEN : ${m}`); process.exit(code); };
   const tag = arg("--tag");
   if (!tag || !/^\d{4}-\d{2}-\d{2}$/.test(tag)) raus(2, "--tag AAAA-MM-JJ est obligatoire");
+  // --liste <fichier> : ne jouer que les ids de ce jour (couverture-minimale.mjs).
+  // Un id de la liste absent du plan du jour est une faute, pas un oubli muet.
+  let gesteListe = null;
+  if (arg("--liste")) {
+    try { gesteListe = listeIds(JSON.parse(readFileSync(arg("--liste"), "utf8")), tag); } catch (err) { raus(2, `--liste : ${err.message}`); }
+    if (!gesteListe.size) raus(2, `--liste : aucun geste du ${tag} dans ${arg("--liste")}`);
+    const { plan: lp } = tagesplan(tag, arg("--drehbuch", DREHBUCH_DIR));
+    const imPlan = new Set(lp.map((g) => g.id));
+    const fremd = [...gesteListe].filter((id) => !imPlan.has(id));
+    if (fremd.length) raus(2, `--liste : ${fremd.length} id(s) absent(s) du Drehbuch du ${tag}, ex. ${fremd[0]}`);
+    console.log(`  liste : ${gesteListe.size} geste(s) du ${tag} (${arg("--liste")})`);
+  }
   if (process.env.TZ !== "Europe/Berlin") console.log("  avertissement : TZ n'est pas Europe/Berlin (export TZ=Europe/Berlin) ; le joueur calcule les semaines en heure locale");
   let basis, dir;
   try {
@@ -972,6 +1163,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), ersteMs: Number(arg("--erste-ms", 180000)), katalog: kat.rezepte, lesenOffen,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
+    // LA SESSION MORTE SE RECONNECTE (06.11.2026) : la porte de connexion de la
+    // maison, seulement au jeu réel et seulement si le coffre du mot de passe
+    // de campagne est là ; sinon le geste reste BLOCKED « sitzung », comme avant.
+    neuAnmelden: !trocken && kampagneCoffreVorhanden().da ? (konto) => kontoAnmelden(browser, { konto, basis, dir }) : null,
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {
       ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
     }),
@@ -994,7 +1189,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   console.log(`LAUF 4 · écran · ${tag} · ${modus} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
   let r;
   try {
-    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
+    r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), liste: gesteListe, profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
   } finally { await browser.close().catch(() => {}); }
   if (r.exit === 2) raus(2, r.grund);
   console.log(`Fin du ${tag} : ${Object.entries(r.zaehler).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun geste"} → ${r.datei}${r.netz ? `, preuve réseau ${r.netz}` : ""}`);

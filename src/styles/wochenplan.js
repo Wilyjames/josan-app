@@ -213,6 +213,7 @@ export const WOCHENPLAN_CSS = `
 /* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----
    Gold/Navy der Maison, die Token der App (--linie, --flaeche, --sh-*, --r-*),
    keine neue Farbwelt. Nur Darstellung. */
+ [data-theme=dark] .wm-linie .wm-band .wm-zl-meta{color:var(--tinte)}
 @media screen and (min-width:621px){
  /* die Werkzeuge der Woche : eine ruhige Reihe, Bestätigt und neue Woche rechtsbündig */
  [data-anker="plan"]:has(>.wm)>.plan-toolbar{align-items:center;row-gap:var(--sp-2,8px)}

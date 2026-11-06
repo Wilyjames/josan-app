@@ -365,6 +365,10 @@ export const AKTION_LABEL = {
   distanzen_entfernt: "Entfernungen entfernt",
   distanzen_gesetzt: "Entfernungen gesetzt",
   distanzen_veraltet: "Entfernungen veraltet",
+  dispo_empfehlung_als_aufgabe: "Dispo-Empfehlung als Aufgabe übernommen",
+  dispo_nachricht_gesendet: "Dispo-Nachricht gesendet",
+  dispo_nachricht_zurueckgenommen: "Dispo-Nachricht zurückgenommen",
+  dispo_nachrichten_uebernommen: "Dispo-Nachrichten abgeglichen",
   dokument_archiviert: "Dokument archiviert",
   // 05.09.2026, K-1676 ② (le libelle vit sur sa propre ligne : le balayage de
   // i18n.logik lit `^  code: "…",$` et ne verrait pas un commentaire de fin).

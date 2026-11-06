@@ -1,0 +1,10 @@
+{
+  "familie": "tor-verwaltungRepository-uebertragVerfallBuchen",
+  "schirm": "urlaubverw",
+  "braucht": [],
+  "toren": ["verwaltungRepository.uebertragVerfallBuchen"],
+  "schritte": [
+    { "warte": "[data-anker=\"urlaubverw\"] section.sec:has(.sec-t:has-text(\"URLAUB-VERWALTUNG\"))" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/verwaltung/components/VerwaltungBereich.jsx. Porte SANS bouton : useEffect de UrlaubTab (:1815-1833) qui, dès le montage de l'écran (et à chaque changement de vw.urlaubKonto), appelle vw.uebertragVerfallBuchen({jahr: now.getFullYear(), betroffene, akteur}) :1830-1831 quand isoDay(now) >= uebertragVerfaelltAm(jahr) (:1825, le 01.04 — toujours vrai dans la fenêtre VT2609 de novembre-décembre) ; jahr et betroffene sont CALCULÉS par l'écran sur les comptes (:1827-1829), jamais saisis, d'où braucht vide. Même famille que tor-bilanzRepository-wochenbildVormerken (porte qui part au montage). Le pas attend la section montée : conteneur data-anker=\"urlaubverw\" (VerwaltungBereich.jsx:3101) et titre .sec-t « URLAUB-VERWALTUNG » (:1911). La porte est idempotente par année (marque uebertragVerfallGebucht, cf. :2137) : un second passage n'écrit rien, ce que le juge doit lire comme tel."
+}
