@@ -581,6 +581,13 @@ const OHNE = ["readBy", "zugestellt", "gelesenAm", "reaktionen"];
 const ohneReadBy = (m) => { const rest = { ...(m || {}) }; for (const k of OHNE) delete rest[k]; return JSON.stringify(rest); };
 const vermerkeSetzen = (aus, felder) => { for (const [k, v] of Object.entries(felder)) { if (v === undefined) delete aus[k]; else aus[k] = v; } return aus; };
 
+/** h2-bis : was ein Abgleich an der Serverliste geändert hat — Zahlen, nie Inhalte
+ *  (für die Zeile im Verlauf). */
+export function abgleichZahlen(vorher, nachher) {
+  const a = new Set(liste(vorher).map((m) => m && m.id)), b = new Set(liste(nachher).map((m) => m && m.id));
+  return { neu: [...b].filter((id) => !a.has(id)).length, weg: [...a].filter((id) => !b.has(id)).length };
+}
+
 export function nachrichtenZusammenfuehren(server, alt, neu) {
   const s = liste(server).filter((m) => m && m.id);
   const a = new Map(liste(alt).filter((m) => m && m.id).map((m) => [m.id, m]));

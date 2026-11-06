@@ -133,6 +133,7 @@ export const AKTION_LABEL = {
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
+  aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
   // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
   // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
@@ -360,6 +361,14 @@ export const AKTION_LABEL = {
   distanzen_entfernt: "Entfernungen entfernt",
   distanzen_gesetzt: "Entfernungen gesetzt",
   distanzen_veraltet: "Entfernungen veraltet",
+  dispo_aufgabe_erledigt: "Dispo-Aufgabe erledigt",
+  dispo_empfehlung_als_aufgabe: "Dispo-Empfehlung als Aufgabe übernommen",
+  dispo_erinnerung_abgesagt: "Dispo-Erinnerung abgesagt",
+  dispo_frage_beantwortet: "Dispo-Frage beantwortet",
+  dispo_nachricht_gesendet: "Dispo-Nachricht gesendet",
+  dispo_nachricht_zurueckgenommen: "Dispo-Nachricht zurückgenommen",
+  dispo_nachrichten_uebernommen: "Dispo-Nachrichten abgeglichen",
+  dispo_reaktion: "Dispo-Reaktion",
   dokument_archiviert: "Dokument archiviert",
   // 05.09.2026, K-1676 ② (le libelle vit sur sa propre ligne : le balayage de
   // i18n.logik lit `^  code: "…",$` et ne verrait pas un commentaire de fin).

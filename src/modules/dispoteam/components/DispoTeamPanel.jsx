@@ -171,6 +171,23 @@ function VerweisKarte({ v, quellen, onOeffnen }) {
 }
 const VERWEIS_WORT = { baustelle: "Baustelle", schicht: "Schicht", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", dokument: "Dokument" };
 
+// h2-bis (05.11, porté 06.11) · RÜCKWEG — der Absender nimmt seine Nachricht zurück, MIT Grund
+// (dispoNachrichtenRepository.zuruecknehmen). Die Blase bleibt, geleert.
+function Zuruecknehmen({ m, onZuruecknehmen, busy }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (!offen) return <button type="button" className="dt-zurueck-n" disabled={busy} onClick={() => setOffen(true)}
+    data-anker={"dispoteam.zuruecknehmen." + m.id}>{tt("Zurücknehmen")}</button>;
+  return (
+    <form className="dt-zurueck-form" onSubmit={(e) => { e.preventDefault(); if (grund.trim()) onZuruecknehmen(m, grund.trim()).then((ok) => { if (ok) setOffen(false); }); }}>
+      <input className="inp" autoFocus maxLength={200} value={grund} onChange={(e) => setGrund(e.target.value)}
+        placeholder={tt("Grund der Rücknahme")} aria-label={tt("Grund der Rücknahme")} data-anker={"dispoteam.zuruecknehmen.grund." + m.id} />
+      <button type="submit" className="dt-zurueck-ok" disabled={busy || !grund.trim()}>{tt("Zurücknehmen")}</button>
+      <button type="button" className="dt-zurueck-ab" onClick={() => { setOffen(false); setGrund(""); }}>{tt("Abbrechen")}</button>
+    </form>
+  );
+}
+
 export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null }) {
   const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
@@ -182,6 +199,14 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
   const druck = useLangDruck(() => setLeiste(true));
   const reagierbar = !lokal && !plan;
   const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
+  // h2-bis : zurückgenommen — die Blase bleibt, ohne Inhalt, ohne Reaktionen.
+  if (m.zurueckgezogen) return (
+    <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id} data-msg-id={m.id}>
+      {mitglieder && !mein && <b className="dt-autor">{m.fromName || tt("Kollege")}</b>}
+      <div className="dt-blase dt-zurueckgezogen" data-anker="dispoteam.zurueckgezogen"><i>{tt("Nachricht zurückgenommen")}</i></div>
+      <div className="dt-meta">{uhrzeit(m.ts)}</div>
+    </div>
+  );
   return (
     <div className={"dt-msg" + (mein ? " dt-mein" : "") + (leiste ? " dt-leiste-an" : "")} data-anker={"dispoteam.nachricht." + m.id} data-msg-id={m.id}>
       {reagierbar && <ReaktionsLeiste onWahl={reagieren} onMehr={() => setMehr((x) => !x)} onAntworten={() => { setLeiste(false); h.onAntworten(m); }} />}
@@ -223,7 +248,8 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
       <Reaktionen m={m} ich={ich} onReagieren={h.onReagieren} />
       <div className="dt-meta">{uhrzeit(m.ts)}{mein && !plan && (mitglieder
           ? <Haken m={m} lokal={lokal} stand={gruppeHaken(m, mitglieder)} info={tt(gruppeInfo(m, mitglieder).text || "Noch niemand sonst in der Gruppe")} onNochmal={() => h.onNochmal(m.id)} />
-          : <Haken m={m} kollege={kollege} lokal={lokal} onNochmal={() => h.onNochmal(m.id)} />)}</div>
+          : <Haken m={m} kollege={kollege} lokal={lokal} onNochmal={() => h.onNochmal(m.id)} />)}
+        {mein && !plan && !lokal && !mitglieder && typeof h.onZuruecknehmen === "function" && <Zuruecknehmen m={m} onZuruecknehmen={h.onZuruecknehmen} busy={busy} />}</div>
     </div>
   );
 });
@@ -254,7 +280,7 @@ const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undef
 /** 06.11 · Teil 4 : der Faden, MEMOISIERT — eine Taste in der Eingabe malt ihn nicht neu
  *  (Banc : 1000 Nachrichten, 40 Profile, < 16 ms je Taste). */
 // Stabile Griffe : jede Funktion ruft die AKTUELLE aus der Ref — gelesen beim Ereignis, nie beim Rendern.
-const GRIFFE = ["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal"];
+const GRIFFE = ["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal", "onZuruecknehmen"];
 const griffeBauen = (ref) => Object.fromEntries(GRIFFE.map((k) => [k, (...a) => ref.current[k](...a)]));
 
 const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) {
@@ -421,6 +447,20 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     catch (e) { toast && toast(tt((e && e.message) || fehler), "err"); }
     finally { setBusy(false); }
   };
+  // h2-bis : rendet true, wenn die Rücknahme steht (das Formular schließt sich dann).
+  const zuruecknehmen = async (m, grund) => {
+    if (busy) return false;
+    setBusy(true);
+    try {
+      const r = await dispoNachrichtenRepository.zuruecknehmen(m.id, { email: ich.email, kontoId: ich.kontoId }, { grund });
+      if (r && r.verboten) { toast && toast(tt(r.verboten === "grund" ? "Grund der Rücknahme fehlt" : "Nur der Absender kann zurücknehmen"), "warn"); return false; }
+      if (r && r.liste) onListe(r.liste);
+      return true;
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Nicht zurückgenommen"), "err");
+      return false;
+    } finally { setBusy(false); }
+  };
   const aufgabe = (m) => mit(async () => {
     const t = await koordinationRepository.todoSpeichern(empfehlungAlsAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null }));
     const r = await dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id);
@@ -446,7 +486,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   };
   // Stabile Griffe für den memoisierten Faden : die Funktionen dahinter wechseln, der Griff nicht.
   const griffe = useRef({});
-  useEffect(() => { griffe.current = { onVorschau: (v) => setVorschau(v), onAufgabe: aufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, onReagieren, onAntworten, onZitat, onNochmal: nochmal }; });
+  useEffect(() => { griffe.current = { onVorschau: (v) => setVorschau(v), onAufgabe: aufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis, onReagieren, onAntworten, onZitat, onNochmal: nochmal, onZuruecknehmen: zuruecknehmen }; });
   // eslint-disable-next-line react-hooks/refs -- motif « ref à jour » : griffeBauen ne lit la ref qu’à l’événement, jamais au rendu
   const h = useMemo(() => griffeBauen(griffe), []);
   const tippen = (e) => {
