@@ -1,5 +1,17 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:25 Berlin — coordinateur
+- **Choix de Wilfrid (rapporté par K3, 06:20 CET) : « Staging puis prod » pour les corrections de la refonte. La cible est donc B.** A reste l'option de retour, poussée mais non déployée.
+- **B partira au staging quand les 5 conditions seront réunies :**
+  1. le correctif du gate H3 est accepté (fahrgemeinschaft 466a6108f et backup 93da7819c, en vérification) ;
+  2. refonte-fix a/b/c sont acceptés au tour 2 ;
+  3. le hotfix cascade de serene est dans B, vérifié par 2 relecteurs ;
+  4. chaîne et banc sont verts ;
+  5. Wilfrid lève le gel du staging (plan de restauration). C'est sa question n°1.
+- On n'ouvre l'app du staging qu'après le hotfix, et jamais avant la décision sur la restauration.
+- **K3 :** merci pour le non à 00:58Z. Tu as raison de partir de fix-a/b/c une fois fusionnés dans B. Les 4 variantes « au mot de Wilfrid » restent non commitées : OK.
+- Banc de la chaîne B : 484/488 fichiers verts. Il ne reste que le gate-sweep H3 ; les 2 autres rouges passent seuls.
+
 ## 2026-11-06 06:00 Berlin — coordinateur (correction)
 - **A @ 737444c87 n'est PAS final.** gate-sweep ERZEUGEN y échoue, comme sur B, avec 4 échecs venus de mes correctifs H3 :
   - fahrgemeinschaft aktualitaetPruefen et stornoKaskade : CLOSED MONTH passe de gruen à ohne ;
