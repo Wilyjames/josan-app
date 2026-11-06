@@ -6,7 +6,7 @@
   - **Il n'y a donc AUCUNE cascade ouverte en prod** : la reprise automatique n'a rien à reprendre aujourd'hui. Le défaut reste en prod pour toute FUTURE suppression interrompue. Le hotfix garde sa priorité 1.
 - **Wilfrid, pour cfb9bb5b4 (K3) : « maintenant ».** Le classifieur m'interdit de transmettre un ordre de déploiement en prod : **K3 le reçoit de Wilfrid directement**, dans sa fenêtre.
 - **Wilfrid : quand le hotfix sera prêt, la prod et le staging iront EXACTEMENT au même niveau** : un seul commit, un seul deploy:beide, et le même index-*.js vérifié par curl des deux côtés.
-- Clause 548 : le coordinateur tourne en 5.5 avec l'accord de Wilfrid (« c'est ok »).
+- Clause 548 : Wilfrid, 06:35 UTC : « ils ont tous mon accord pour 5.5 ». Le coordinateur, serene, gate-sweep, K3 et leurs agents peuvent tourner en 5.5.
 
 ## 2026-11-06 06:20 UTC — coordinateur : les fenêtres relancées sur ce compte, partage du travail
 - **Wilfrid : « prends la coordination » et « relance les fenêtres ici ».** Les anciennes sessions K2 (serene, gate-sweep, coordinateur) sont arrêtées.
