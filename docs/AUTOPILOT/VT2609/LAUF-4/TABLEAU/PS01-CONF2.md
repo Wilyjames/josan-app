@@ -24,3 +24,10 @@ Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-pla
 ## État
 - 07.11 · RENDU 1 : migration 20261107180000, bancs ps01 (28 verts), audit C (8 verts, 6 rouges avant), 26 fichiers conf/conf2 (502 verts),
   8 mutants SQL tués.
+- 07.11 · RENDU 1b : les bancs ps01 écrivent par le chemin réel de l'arbre (`_ps01-schreiben.js` : update REST, ou
+  app_state_eigen_schreiben si la ligne est cachée par droits-fuites B1). droits-fuites : objets touchés = AUCUN
+  (ni app_state_ma_*, ni eigen_schreiben, ni projektion) ; arbre ce17d6730 + d772bf88e + ce lot :
+  droits-fuites/ + glocke-zwei-masken EXIT=0 (190/190) APRÈS 2 lignes de données dans b1-ma-eigene-zeilen
+  (lundi KW45 → semaine à venir ; conf2 de Bert « ok » → « bestaetigt » pour la v1) — sans elles EXIT=1 (1 rouge, refus voulu PS-01).
+  Ces 2 lignes sont portées par ce lot au rebase sur le train 24. Sonde zz-rv-t5 « t4 » : ENOENT sur un fichier du
+  scratchpad d'une autre session (indépendant du lot) ; zz-rv-t5-r24 vert.
