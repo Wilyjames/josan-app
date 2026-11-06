@@ -89,3 +89,84 @@ Un usager écrit une clé neuve pendant la pose (simulé : `plan:praesenz:*` apr
 ## Verdicts de la seconde passe
 - coord/hygiene-base **5b3d92f69 : ACCEPTÉ** ; **bf0763a4f : ACCEPTÉ** (doc et requêtes seulement).
 - coord/hygiene-pose **164a6224f : ACCEPTÉ POUR LE STAGING, REJETÉ POUR LA PRODUCTION en l'état**. Rien de destructif : les migrations sont posées avant le faux rouge, et le kit n'écrit dans app_state ni dans storage. Mais son verdict en production n'est pas fiable sous trafic (K1). Lever la réserve : corriger l'empreinte, ou lancer la production dans une fenêtre sans usager ET lire un « a BOUGÉ » sur kv_n, kv_file ou storage_n comme une information, en vérifiant le registre à la main.
+
+---
+
+# TROISIÈME PASSE — têtes FINALES après correction (06.11, vers 20 h 15)
+
+Cibles, conformes au message du coordinateur :
+- BASE `coord/hygiene-base` **77fad088a** ; patch-id `--stable` 0da52d588..77fad088a = **2fbfc59e64d5** ✔. Elle contient e59b1f748 (R3, R4, m12, m16, C/150330), 6242a9884 (A-a rétabli) et 77fad088a (lot7:39).
+- KIT `coord/hygiene-pose` **d3b78d05b** = acb047837 + fusion de 77fad088a ; patch-id du kit 77fad088a..d3b78d05b = **8e0b6e4ae284** ✔.
+
+## Base 77fad088a
+| Contrôle | Résultat |
+|---|---|
+| bancs `hygiene-base` + lot7 (sur d3b78d05b, qui porte 77fad088a) | 7 fichiers, 70/70 |
+| sans les 5 migrations (base) | 3 fichiers rouges, 26 cas sautés |
+| A-a sur le planSenden.js de 0da52d588 | rouge en ①, ⑥ (comme annoncé) ; vert sur la tête |
+| tests qui lisent planSenden / state:msgs | 36 fichiers, 775/775 |
+| bugs947/l01 + ext32 (ancien banc du compteur) | 52 fichiers, 411/411 |
+| `npm run test:db` | 825/825 |
+| liens 0 · refus 0 · ESLint 0 · build 0 | ✔ |
+| invariants App.jsx / roles.js / styles.js | 22520 / 1901 / 21440 |
+| merge-tree contre 78c7a3e0d, 0da52d588 et a1f95e4a4 (client en prod, train 22) | propre |
+| sha256 des 5 migrations | 0fcfe2eb4c0c, a7195e2e35e5, 8c0f029f5dc9, bdd71c845202, b83661600370 (= manifeste du kit) |
+
+**Corrections de la relecture.**
+- R3 : 150320:120-127 exige la même taille ; une taille absente n'en fait pas une candidate. Ma sonde : 3 objets (taille différente, égale, absente) → 1 seul candidat. VERT.
+- R4 : 150300:110-113 garde la première échéance, et une table passée sous s2 prend null. Ma sonde : 01.01.2026 gardée. VERT.
+- m12 et m16 couverts par le banc.
+
+**150330 (C, compteur du journal sans table de transition).** Même comptage que l'ancien mécanisme : deux mondes PGlite côte à côte, avec et sans 150330. Le banc du lot fait 6 cas. Mes 5 sondes donnent un état identique à chaque pas :
+- P1 : un déclencheur ligne AVANT et APRÈS trg_39 réécrit app_state (imbriqué) ;
+- P2 : une tranche illisible ;
+- P3 : une tranche renommée en clé ordinaire (même angle mort des deux côtés : l'UPDATE ne regarde que la nouvelle clé, ce n'est pas une régression) ;
+- P4 : un savepoint annulé ;
+- P5 : un UPDATE à 0 ligne, suivi de deux tranches dans la même transaction.
+
+Côté structure : 53 déclencheurs, 0 table de transition, 1 d'instruction ; les fonctions sont en security definer avec search_path, sans EXECUTE pour anon ni authenticated. Upsert mixte (insertion et mise à jour) : un seul recomptage au lieu de deux, même anzahl, aucun recomptage perdu.
+
+Coût sur l'écriture d'une autre clé : 100 upserts de state:msgs à 475 Ko, 1 104 / 1 218 ms sans 150330 contre 1 132 / 1 119 ms avec. Neutre en PGlite. Le gain attendu (blocs temporaires de la table de transition) ne se mesure pas en PGlite : il se mesure en staging (`c-mesure-staging.sql`).
+
+Mutants SQL de 150330 contre le banc C : 8 tués sur 10.
+- Tués : c1 (WHEN neu sans tranches du jour), c2 (marque non consommée), c3 (consommateur par ligne), c4 (chemin incrémental retiré), c7 (incrémental avant consommation), c10 (sans delete), c11 (marque de session), c12 (WHEN élargi à `state:eventlog*`).
+- Survivants : c8 (WHEN de l'UPDATE sur old.key) et c9 (pas de repli « retrait de server » en cas d'échec du recomptage).
+
+Compatibilité avec le client en prod (a1f95e4a4) avant et après la pose : la fusion est propre. Le client n'écrit ni ne lit les déclencheurs ; la clé `state:eventlog_stand` garde son contenu (`anzahl`, `server`). Aucune migration de a1f95e4a4 ne touche app_state.
+
+**A-a (planSenden.js:230 et :280-296).**
+- Seule la DERNIÈRE Mitteilung « dispo » du même maId compte, et le texte porte la KW et le tag de la semaine. Deux semaines au même horaire ne se confondent donc pas.
+- La cloche et waState restent calculés sur `add` entier ; la lecture se fait sur la valeur fraîche `p`.
+- lot7:39 n'est pas un affaiblissement : le test exige toujours la forme fonctionnelle `setMsgs((p) => …)` (valeur fraîche, S013-4), et seule la fonction appelée change.
+
+**Constats de la base.**
+- MAJEUR DE TRAIN (pas imputable à la tête, à arbitrer au train) : `planSenden.js` entre en CONFLIT avec `coord/ma-erreichbarkeit` 1d9916f39 (tour 9, en cours) et `coord/mae-pose`. Deux morceaux sont touchés : la ligne `setMsgs` (:230, que D2 réécrit) et la fin du fichier (UNVOLLSTAENDIG contre msgsOhneGleicheWiederholung). La résolution est mécanique (garder les deux), mais le second qui fusionne doit refaire passer lot7 et A-a.
+- MINEUR : c8 et c9 survivent (ci-dessus).
+- MINEUR (pose) : 150330 fait des `drop trigger` sur app_state, donc un AccessExclusiveLock. Sans `lock_timeout`, une transaction longue sur app_state met toute l'app en file derrière la pose. Faire précéder le fichier de `set local lock_timeout = '5s'` dans la requête du kit.
+- INFO : `coord/lenteur` porte encore `src/lib/planMitteilung.js` (c951efb61, 5a « remplace ») et son banc, branchés nulle part. C'est du code mort au train si lenteur est fusionnée ; à retirer là-bas.
+
+**VERDICT BASE 77fad088a : ACCEPTÉ** (le conflit avec ma-erreichbarkeit est à résoudre au train).
+
+## Kit d3b78d05b (v2)
+- Manifeste de 5 fichiers ; les sha256 sont égaux aux fichiers de la tête ; empreinte du manifeste 410571f77dc67cb6. 030100 : toujours aucun chemin (lecture refusée avant le sha, :52 ; registre relu dans tous les cas, :163).
+- Bancs du kit verts. Le script en ligne de commande n'a pas été lancé (garde de session) ; seul `poser()` a été joué, en PGlite.
+- Mes sondes :
+  - K1 (trafic pendant la pose : clés neuves, file: neuve, objet de bucket neuf, à chaque inscription) : la chaîne passe, 5 posées, marque ZWEIMAL posée. **K1 VERT.**
+  - K1b : une file: présente AVANT change pendant le contrôle → « VERSIONS POSÉES : … — registre relu — ÉCARTS : … ». VERT.
+  - K2 : prod refusée avec la marque d'un autre manifeste et sans marque ; acceptée avec la bonne ; 030100 absent. VERT.
+  - K3 : un fichier qui échoue au milieu → ni ses objets ni son inscription (une seule requête, atomique en PGlite). VERT.
+- Mutants du kit v2 (banc du kit) : 11 tués sur 15.
+  - Tués : v1 (marque), v2 (file: changée), v3 (kv_n strict, l'ancien K1), v4 (ERSTPOSE), v5 (marque non posée), v6 (deux requêtes), v7 (pas de rejeu ×2), v8 (030100), v12 (version manquante au staging), v13 (absentes après la pose), v15 (écarts avalés).
+  - Survivants :
+    - v9 : contrôles des transitions et de c_nach retirés de NACHHER_SOLL ;
+    - v10 : marque ZWEIMAL posée SANS --zweimal. Le code est juste, mais si on le cassait, la garde de la production se réduirait à un seul passage staging ; c'est le survivant qui compte ;
+    - v11 : empreinte du journal non vérifiée ;
+    - v14 : appel à blanc qui écrirait dans archiv.
+
+**Constats du kit.**
+- MINEUR : survivants v10, v9, v11, v14 (ajouter un cas négatif pour chacun ; v10 d'abord).
+- MINEUR : une erreur PENDANT la boucle de pose (:120-124 ; K3 : « division by zero ») remonte brute, sans la liste des versions déjà posées dans ce passage. C'est le cas où le coordinateur en a le plus besoin (ex. 150330 refusé sur verrou après les 4 autres). Envelopper la boucle comme les contrôles.
+- MINEUR : `lock_timeout` pour 150330 (voir la base).
+- INFO : l'atomicité « fichier + inscription en une requête » est prouvée en PGlite, pas sur la Management API (non joignable ici). À vérifier au premier passage staging : un fichier qui échoue ne doit laisser aucune ligne au registre.
+
+**VERDICT KIT d3b78d05b : ACCEPTÉ (staging et production)**, avec les mineurs ci-dessus.
