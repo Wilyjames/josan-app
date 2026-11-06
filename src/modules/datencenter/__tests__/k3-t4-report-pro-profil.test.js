@@ -36,3 +36,44 @@ describe("le report local suit le profil de la session", () => {
     expect(zurueckKey().startsWith("josan.datencenter.")).toBe(true);
   });
 });
+
+// t5 (relecture K3-t4) : les reports posés AVANT, sous l'ancienne clé sans
+// profil, ne réapparaissent pas : lecture double (nouvelle clé, puis
+// l'ancienne tant que ce profil ne l'a pas reprise), écriture sur la nouvelle
+// seulement ; l'ancienne clé n'est jamais écrite ni effacée (d'autres profils
+// du même appareil la lisent encore).
+describe("t5 · l'ancienne clé est reprise, jamais réécrite", () => {
+  const ALT = { alt1: { bis: "2026-12-24", fakt: "f1" }, alt2: { bis: "2026-12-31", fakt: "f2" } };
+  const schreiben = [];
+  beforeEach(() => {
+    speicher.set(ZURUECK_KEY, JSON.stringify(ALT));
+    schreiben.length = 0;
+    const set = globalThis.localStorage.setItem;
+    globalThis.localStorage.setItem = (k, v) => { schreiben.push(k); set(k, v); };
+  });
+  it("un report d'avant reste rangé après la mise à jour, et la lecture n'écrit rien", () => {
+    setVerlaufAkteur({ name: "Erika Muster", drole: "chefin" });
+    expect(zurueckLesen()).toEqual(ALT);
+    expect(schreiben).toEqual([]);
+  });
+  it("la nouvelle clé l'emporte sur l'ancienne pour une même anomalie", () => {
+    setVerlaufAkteur({ name: "Erika Muster", drole: "chefin" });
+    speicher.set(ZURUECK_KEY + ".chefin", JSON.stringify({ alt1: { bis: "2027-01-15", fakt: "neu" } }));
+    expect(zurueckLesen().alt1).toEqual({ bis: "2027-01-15", fakt: "neu" });
+    expect(zurueckLesen().alt2).toEqual(ALT.alt2);
+  });
+  it("ramener un report d'avant (supprimer puis écrire) : il ne revient pas par l'ancienne clé", () => {
+    setVerlaufAkteur({ name: "Erika Muster", drole: "chefin" });
+    const neu = { ...zurueckLesen() }; delete neu.alt1;
+    expect(zurueckSchreiben(neu)).toBe(true);
+    expect(Object.keys(zurueckLesen()).sort()).toEqual(["alt2"]);
+    expect(schreiben).toEqual([ZURUECK_KEY + ".chefin"]);
+    expect(JSON.parse(speicher.get(ZURUECK_KEY))).toEqual(ALT);
+  });
+  it("un autre profil du même appareil lit encore l'ancienne clé, intacte", () => {
+    setVerlaufAkteur({ name: "Erika Muster", drole: "chefin" });
+    zurueckSchreiben({});
+    setVerlaufAkteur({ name: "Tim Beispiel", drole: "einsatzleiter" });
+    expect(zurueckLesen()).toEqual(ALT);
+  });
+});

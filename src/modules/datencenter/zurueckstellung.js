@@ -33,12 +33,27 @@ export function ausgeblendet(report, a, heute) {
   return !wiedervorlage({ bis: report.bis, fakt: report.fakt }, { heute, faktJetzt: faktVon(a) }).zurueck;
 }
 
+// t5 (relecture K3-t4) : les reports posés AVANT la clé par profil vivent sous
+// l'ancienne clé, sans profil. Lecture DOUBLE : la clé du profil, puis l'ancienne
+// tant que ce profil ne l'a pas reprise. La première écriture (un clic) range le
+// tout sous la clé du profil avec la marque `ALT_UEBERNOMMEN` ; dès lors,
+// l'ancienne n'est plus lue pour ce profil. L'ancienne clé n'est JAMAIS écrite
+// ni effacée : un autre profil du même appareil la lit encore.
+const ALT_UEBERNOMMEN = "__altUebernommen";
+const lies = (k) => {
+  const o = JSON.parse(localStorage.getItem(k) || "{}");
+  return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+};
 export function zurueckLesen() {
   try {
-    const o = JSON.parse(localStorage.getItem(zurueckKey()) || "{}");
-    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+    const neu = lies(zurueckKey());
+    const { [ALT_UEBERNOMMEN]: uebernommen, ...rest } = neu;
+    if (uebernommen) return rest;
+    let alt = {};
+    try { alt = lies(ZURUECK_KEY); } catch { alt = {}; }
+    return { ...alt, ...rest };
   } catch { return {}; }
 }
 export function zurueckSchreiben(o) {
-  try { localStorage.setItem(zurueckKey(), JSON.stringify(o)); return true; } catch { return false; }
+  try { localStorage.setItem(zurueckKey(), JSON.stringify({ ...o, [ALT_UEBERNOMMEN]: true })); return true; } catch { return false; }
 }
