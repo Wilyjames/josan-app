@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-05T20:32:36.366Z",
+  "erzeugt": "2026-11-06T00:58:54.128Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -12,7 +12,7 @@
     "ohne_konto": 0,
     "ohne_tuer_entschuldigt": 0,
     "ohne_konto_entschuldigt": 10,
-    "entschuldigt": 210
+    "entschuldigt": 207
   },
   "schema": [],
   "tage": [
@@ -34477,12 +34477,12 @@
               "wert": null,
               "zustand": "absent",
               "kontoFehler": null,
-              "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275)"
+              "entschuldigt": null
             }
           ],
           "fehlt": null,
           "tuerQuelle": null,
-          "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275)"
+          "entschuldigt": null
         },
         {
           "nr": 4,
@@ -34504,12 +34504,12 @@
               "wert": null,
               "zustand": "absent",
               "kontoFehler": null,
-              "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198)"
+              "entschuldigt": null
             }
           ],
           "fehlt": null,
           "tuerQuelle": null,
-          "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198)"
+          "entschuldigt": null
         },
         {
           "nr": 5,
@@ -34531,12 +34531,12 @@
               "wert": null,
               "zustand": "absent",
               "kontoFehler": null,
-              "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253)"
+              "entschuldigt": null
             }
           ],
           "fehlt": null,
           "tuerQuelle": null,
-          "entschuldigt": "le geste n'est pas jouable à l'écran : Mein Profil › Push-Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253)"
+          "entschuldigt": null
         },
         {
           "nr": 6,

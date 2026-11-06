@@ -1117,7 +1117,8 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "kette_freigabe_noetig"
+     "wert": "kette_freigabe_noetig",
+     "bedingung": "une étape du geste refusée pour falsche_rolle (verweigert non vide, src/lib/ketten/repository.js:515-518) : sous les droits par défaut les profils de « kette » ont les domaines des six étapes, verweigert est vide et aucune cloche ne part"
     }
    ],
    "kontrollen": [
@@ -1774,7 +1775,8 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "kette_freigabe_noetig"
+     "wert": "kette_freigabe_noetig",
+     "bedingung": "une étape du geste refusée pour falsche_rolle (verweigert non vide, src/lib/ketten/repository.js:515-518) : sous les droits par défaut les profils de « kette » ont les domaines des six étapes, verweigert est vide et aucune cloche ne part"
     }
    ],
    "kontrollen": [
