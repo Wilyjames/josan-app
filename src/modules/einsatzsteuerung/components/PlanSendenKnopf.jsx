@@ -21,11 +21,12 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
-import { planAnAlleSenden, planSendenLage } from "../planSenden.js";
+import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
+import { useWaOhne } from "../useWaOhne.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
-  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false }) {
+  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) {
   // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
   // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
   // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
@@ -36,8 +37,10 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
   // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
   const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
-  const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
-    [week, waState, data]);
+  //  Tour 9 : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture.
+  const waOhne = useWaOhne();
+  const lage = useMemo(() => planSendenLage({ week, waState: waSicht(waState, waOhne), stammdaten: data && data.stammdaten, ausser }),
+    [week, waState, waOhne, data, ausser]);
   //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces
@@ -59,6 +62,16 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre
   //  en ambre, en toutes lettres — une couleur seule ne se lit pas.
+  //  LAUF 4 · tour 4 (P3) — tant que les urlaubFreigaben ne sont pas lues, le
+  //  compteur serait gonflé (un Urlaub n'écarte personne) : la ligne dit
+  //  « wird geprüft », sans chiffre ni bouton.
+  if (pruefung === "laedt") return (
+    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={null}>
+      <div className="geld-banner no-print reihe">
+        <b>📨 {tt("Plan senden")}</b>
+        <span className="fns" data-testid="plan-senden-pruefung">{tt("wird geprüft")}</span>
+      </div>
+    </DispoFalte>);
   const n = lage.zuSenden.length;
   //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
   //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
@@ -70,6 +83,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  la puce `veraltet` juste en dessous, et la phrase absolue est réservée au
   //  cas où il n'en reste aucun.
   const ohneAkte = lage.alle.filter((x) => !lage.mitFiche.includes(x));
+  //  LAUF 4 · ma-erreichbarkeit · D1/D2 (06.11.2026) — LE RENVOI DIT À QUI IL VA.
+  //  Une fois la semaine envoyée (une personne au moins dans state:wa), le
+  //  bouton ne renvoie qu'à ceux qui n'ont rien reçu ou dont une Schicht a
+  //  changé depuis : il le dit dans son libellé. Et un envoi dont l'heure n'a
+  //  pas été écrite (D2) reste nommé « unvollständig » jusqu'au renvoi réussi.
+  const schonGesendet = lage.mitFiche.length > lage.offen.length;
+  const unvollstaendig = versandUnvollstaendig(week && week.tag);
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
@@ -78,15 +98,19 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
             : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+        {pruefung === "fehler" && <span className="wchip red" data-testid="plan-senden-pruefung">⚠ {tt("Prüfung nicht möglich")}</span>}
         {ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
+        {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
+          title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
-            eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })
+            eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
+            freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
-          {tt("Plan an alle senden")} ({n})</button>}
+          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
       </div>
     </DispoFalte>);
 }

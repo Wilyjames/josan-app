@@ -156,7 +156,7 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
   });
   it("le portail lit TOUT par weltFuerMa (plan, Bestätigung, .ics, chat)", () => {
     const APP = lies("../../../legacy/App.jsx");
-    expect(APP).toContain("const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);");
+    expect(APP).toMatch(/const data=useMemo\(\(\)=>weltFuerMa\(weltRoh,name,waState[,)]/);   //  mi-5 : + maId de session
   });
 });
 
@@ -215,7 +215,7 @@ describe("D · UN bouton « Wochenplan bestätigen », puis SEULEMENT l'update",
     expect(APP).toMatch(/kopf=\{tt\("Deine Woche"\)\}[^]*?onAktion=\{akt\.art==="bestaetigen"\?wocheOk/);
     expect(APP).toContain("const n=await best.wocheBestaetigen();");
     const HOOK = lies("../../bestaetigung/hooks.js");
-    expect(HOOK).toMatch(/const liste = wochenplanListe\(week, name, statusMap, \{ ausser \}\);/);
+    expect(HOOK).toMatch(/const liste = wochenplanListe\(week, (name|wer), statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\);/);   //  `wer` = { name, maId } (M3, ma-erreichbarkeit) ; R7' : conf2
     expect(HOOK).toMatch(/const n = await wochenplanBestaetigen\(\{ liste,/);
   });
 });

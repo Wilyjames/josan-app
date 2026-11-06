@@ -12,6 +12,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
 import { setzen, lesen } from "../w4/_ma-schreiben.js";
+import { teilAendern } from "../droits-fuites/_teil-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
@@ -62,12 +63,11 @@ describe("QCM LOS-R1B · B7 b · Server", () => {
 
   it("② der Server lässt den Lohn das Urlaubskonto in state:verwaltung schreiben ; die EL bekommt das Recht nicht", async () => {
     await setzen(db, "state:verwaltung", { urlaubKonto: { "m-erika": { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 } } });
-    const vor = await lesen(db, "state:verwaltung");
-    const neu = { ...vor.value, urlaubKonto: { "m-erika": { anspruch: 26, genommen: 0, uebertrag: 1, jahr: 2026 } } };
-    const n = await als("lohn", async () => (await q(
-      "update public.app_state set value = $2, version = $3 where key = $1 and version = $4 returning version",
-      ["state:verwaltung", JSON.stringify(neu), vor.version + 1, vor.version])).length);
-    expect(n, "eine Zeile geschrieben").toBe(1);
+    // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le Lohn lit state:verwaltung par sa part
+    // « dispo » et écrit par elle (app_state_eigen_schreiben) — le chemin du client (lib/kvEigen.js).
+    const r = await teilAendern(db, (fn) => als("lohn", fn), "state:verwaltung",
+      (v) => ({ ...v, urlaubKonto: { "m-erika": { anspruch: 26, genommen: 0, uebertrag: 1, jahr: 2026 } } }));
+    expect(r, "geschrieben, über die Part").toMatchObject({ ok: true });
     expect((await lesen(db, "state:verwaltung")).value.urlaubKonto["m-erika"].anspruch).toBe(26);
     expect(await hat("einsatzleiter", "schreiben.urlaubkonto"), "nur wer schreiben.verwaltung trug").toBe(false);
   }, 120000);

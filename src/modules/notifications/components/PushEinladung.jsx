@@ -16,16 +16,30 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush } from "../push.js";
 import { iosOhneInstallation, installHinweisZeigen } from "../iosInstallation.js";   // E5 : iPhone ohne Installation
+import { berlinTag } from "../../../lib/dates.js";
 
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · D5 (06.11.2026, Wilfrid) — « à la connexion
+//  d'une MA sans abonnement, une invite claire, une fois par jour au plus ».
+//  Remplace la règle du 03.11 (« Später » = 14 jours de silence) : mesuré en
+//  prod, 5 comptes MA sur 81 abonnés, et l'invite n'était montée que sur
+//  « Heute » alors que l'app de la MA s'ouvre sur « Plan ». Désormais le JOUR
+//  (Berlin) où l'invite s'est montrée — ou où l'on a dit « Später » — est noté,
+//  et elle se tait jusqu'au lendemain. La clé reste la même : une ancienne
+//  marque (un horodatage) se lit par son jour, donc ne tait plus 14 jours.
+// ------------------------------------------------------------
 export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
-export const EINLADUNG_RUHE_TAGE = 14;
 
-/** true, wenn « Später » auf diesem Gerät noch gilt. Nie ein Fehler (privates Fenster). */
+/** true, si l'invite s'est déjà montrée (ou « Später ») AUJOURD'HUI (Berlin) sur cet appareil. Nie ein Fehler. */
 export function einladungRuht(jetzt = Date.now()) {
   try {
     const t = Number(window.localStorage.getItem(EINLADUNG_RUHE_KEY) || 0);
-    return t > 0 && jetzt - t < EINLADUNG_RUHE_TAGE * 864e5;
+    return t > 0 && berlinTag(new Date(t)) === berlinTag(new Date(jetzt));
   } catch { return false; }
+}
+/** Note le jour : l'invite s'est montrée (ou « Später »). */
+export function einladungMerken(jetzt = Date.now()) {
+  try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(jetzt)); } catch { /* privates Fenster : nur für jetzt */ }
 }
 
 /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
@@ -38,6 +52,9 @@ export default function PushEinladung({ toast = null }) {
   const [hinweis, setHinweis] = useState("");
   const [weg, setWeg] = useState(() => einladungRuht());
 
+  //  D5 : le jour se note dès que l'invite (activer, ou iPhone : installer) se montre.
+  const sichtbar = !weg && (status === "inaktiv" || installHinweisZeigen(status, weg, iosOhneInstallation()));
+  useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
   useEffect(() => {
     if (weg) return undefined;
     let lebt = true;
@@ -54,18 +71,13 @@ export default function PushEinladung({ toast = null }) {
       </div>
       <div className="push-einladung-knoepfe">
         <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
-        <button type="button" className="push-einladung-spaeter" onClick={() => {
-          try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster */ }
-          setWeg(true); }}>{tt("Später")}</button>
+        <button type="button" className="push-einladung-spaeter" onClick={() => { einladungMerken(); setWeg(true); }}>{tt("Später")}</button>
       </div>
     </aside>
   );
   if (!einladungZeigen(status, weg)) return null;
 
-  const spaeter = () => {
-    try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster : nur für jetzt */ }
-    setWeg(true);
-  };
+  const spaeter = () => { einladungMerken(); setWeg(true); };
   const aktivieren = async () => {
     setBusy(true);
     try {

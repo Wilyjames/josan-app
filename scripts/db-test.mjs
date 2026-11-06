@@ -708,11 +708,20 @@ const erwBaustellenM1 = await wert(
   `select count(distinct s.baustelle_id) from public.zuweisungen z join public.schichten s on s.id = z.schicht_id where z.mitarbeiter_id = $1`,
   [M1]
 );
+// DROITS-FUITES 06.11.2026 (20261106120400, décision du propriétaire) : les collègues de même Schicht
+// ou même Kasten (chantier × semaine), semaine en cours ± 1 (Berlin) — plus tout l'historique.
 const erwMitarbeiterM1 = await wert(
-  `select count(distinct m.id) from public.mitarbeiter m
-   where m.id = $1
-      or exists (select 1 from public.zuweisungen z1 join public.zuweisungen z2 on z2.schicht_id = z1.schicht_id
-                 where z1.mitarbeiter_id = $1 and z2.mitarbeiter_id = m.id)`,
+  `with f as (select (date_trunc('week', (now() at time zone 'Europe/Berlin')::date) - interval '7 days')::date von,
+                     (date_trunc('week', (now() at time zone 'Europe/Berlin')::date) + interval '13 days')::date bis)
+   select count(distinct m.id) from public.mitarbeiter m
+   where m.deleted_at is null and (m.id = $1
+      or exists (select 1 from f
+                   join public.zuweisungen z1 on z1.mitarbeiter_id = $1
+                   join public.schichten s1 on s1.id = z1.schicht_id and s1.datum between f.von and f.bis
+                   join public.zuweisungen z2 on z2.mitarbeiter_id = m.id
+                   join public.schichten s2 on s2.id = z2.schicht_id and s2.datum between f.von and f.bis
+                  where z1.schicht_id = z2.schicht_id
+                     or (s1.baustelle_id = s2.baustelle_id and date_trunc('week', s1.datum) = date_trunc('week', s2.datum))))`,
   [M1]
 );
 const erwPresenceM1 = await wert(`select count(*) from public.presence where mitarbeiter_id = $1`, [M1]);
@@ -2340,7 +2349,10 @@ await erwarte("MA ne voit PAS ses documents médicaux (RLS restreinte)", `select
 await erwarte("MA voit ses documents NON médicaux (propriétaire)", `select count(*) from public.ma_dokumente where id = $1`, [DNORM], "1");
 await als("einsatzleiter", U.leiter);
 await erwarte("Einsatzleiter ne voit pas le document médical (pas medizinisch.select)", `select count(*) from public.ma_dokumente where id = $1`, [DMED], "0");
-await erwarte("Einsatzleiter voit les MÉTADONNÉES (ablauf_am) via ma_dokumente_meta", `select count(*) >= 1 from public.ma_dokumente_meta where id = $1`, [DMED], "true");
+// DROITS-FUITES 06.11.2026 (20261106120300, décision B2 du propriétaire) : la vue suit la règle de la table —
+// une pièce médicale seulement avec dokumente.medizinisch.select.
+await erwarte("Einsatzleiter ne voit plus les MÉTADONNÉES d'une pièce médicale via ma_dokumente_meta", `select count(*) from public.ma_dokumente_meta where id = $1`, [DMED], "0");
+await erwarte("Einsatzleiter voit les MÉTADONNÉES d'une pièce non médicale via ma_dokumente_meta", `select count(*) >= 1 from public.ma_dokumente_meta where id = $1`, [DNORM], "true");
 await erwarteFehler("Einsatzleiter ne peut pas ouvrir le document médical (RPC → 42501)", `select public.dokument_medizinisch_oeffnen('${DMED}')`, [], "medizinisch.select");
 await als("verwaltung", U.verw);
 await erwarte("Verwaltung voit le document médical (RLS medizinisch.select)", `select count(*) from public.ma_dokumente where id = $1`, [DMED], "1");
@@ -2615,7 +2627,8 @@ await db.query(`insert into public.app_state (key, value) values
    ('state:lohn', '{"geheim":"salaires de tout le monde"}'),
    ('state:nachweis', '{"m1|2026-08":{}}'),
    ('state:material', '{"bewegungen":[]}'),
-   ('state:qualis', '[]')
+   ('state:qualis', '[]'),
+   ('state:hinweise', '{}')
  on conflict (key) do update set value = excluded.value`);
 
 // Le plancher : sans session, rien.
@@ -2682,8 +2695,10 @@ await alsServer();
 
 // CE QUI RESTE OUVERT, et doit le rester : le reste du KV.
 await als("materialwirtschaft", U.ma1);
-await erwarte("… mais il lit toujours state:qualis (on n'a fermé que la paie)",
-  `select count(*) from public.app_state where key = 'state:qualis'`, [], "1");
+// DROITS-FUITES B1 (06.11.2026, 20261106120000) : state:qualis se lit par sa part (U.ma1 est un compte
+// Mitarbeiter) — l'exemple du KV resté ouvert devient state:hinweise.
+await erwarte("… mais il lit toujours state:hinweise (on n'a fermé que la paie)",
+  `select count(*) from public.app_state where key = 'state:hinweise'`, [], "1");
 // r35 (27.10.2026, 20261029180600) : state:material, le MA ne le lit plus en
 // entier — seulement sa projection (ses mouvements ; ceux des autres sans personne).
 await erwarte("r35 — state:material : le MA ne lit plus la ligne entière",
@@ -2842,7 +2857,7 @@ await alsServer();
 // Ce qui reste ouvert doit rester ouvert : le KV hors paie, hors Personalakte.
 await als("unterkunft", U.ma1);
 await erwarte("Q15 — … et le reste du KV reste lisible (on n'a fermé que les taux)",
-  `select public.app_state_lesbar('state:qualis')`, [], "true");
+  `select public.app_state_lesbar('state:hinweise')`, [], "true");   // DROITS-FUITES B1 : state:qualis → sa part
 await alsServer();
 
 // --- RENVOI #26 : LA RPC ACCEPTE CE QUE L'APPLICATION ENVOIE --------------
@@ -3356,6 +3371,10 @@ abschnitt("D03 — vues : RLS de l'appelant, aucune écriture");
   await db.exec(`grant all on ${VIEWS.map((v) => `public.${v}`).join(", ")} to authenticated;
     alter view public.urlaub_stand reset (security_invoker); alter view public.notation_regeln_stand reset (security_invoker);`);
   const telM2 = await wert(`select tel from public.mitarbeiter where id = $1`, [M2]);
+  // DROITS-FUITES 06.11.2026 (20261106120400) : team_kontakte ne montre que les collègues de la semaine
+  // en cours ± 1 — pour montrer la faille, M1 et M2 partagent le temps de la preuve une Schicht d'aujourd'hui.
+  const S_D03 = await wert(`insert into public.schichten (baustelle_id, datum) values ($1, (now() at time zone 'Europe/Berlin')::date) returning id`, [B1]);
+  await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2), ($1, $3)`, [S_D03, M1, M2]);
   await als("mitarbeiter", U.ma1);
   await erwarteAffected("AVANT D03 : un MA réécrit le tel d'un collègue via team_kontakte (la faille)",
     `update public.team_kontakte set tel = 'd03-faille' where id = $1`, [M2], 1);
@@ -3363,6 +3382,7 @@ abschnitt("D03 — vues : RLS de l'appelant, aucune écriture");
     `select count(*) from public.urlaub_stand`, [], await (async () => { await alsServer(); const n = await wert(`select count(*) from public.urlaub_konto`); await als("mitarbeiter", U.ma1); return n; })());
   await alsServer();
   await db.query(`update public.mitarbeiter set tel = $2 where id = $1`, [M2, telM2]);
+  await db.query(`delete from public.schichten where id = $1`, [S_D03]);
   await db.exec(D03);
   ok("migration D03 rejouée (idempotente)");
   for (const v of VIEWS) {

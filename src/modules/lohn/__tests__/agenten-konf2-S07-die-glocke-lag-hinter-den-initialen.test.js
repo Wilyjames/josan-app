@@ -157,8 +157,22 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     expect(APP).toMatch(/<MaViewSwitch\s+list=\{data\.stammdaten\.mitarbeiter\}/);
   });
 
-  it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", () => {
-    expect(APP).toMatch(/const me=maByName\(data\.stammdaten,name\)/);
+  it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", async () => {
+    // 06.11.2026 · recalé, diff NOMMÉ et VOULU : aac5a0346 (LAUF 4 · ma-erreichbarkeit,
+    // D3 tour 2) a réécrit `const me=maByName(data.stammdaten,name)` en `meineFiche(…)` :
+    // le maId de la SESSION d'abord, le nom en repli. La garde de ⑧ (la vue empruntée
+    // prend la fiche du salarié REGARDÉ, jamais celle de la session) tient parce que le
+    // maId n'est passé QUE hors vue empruntée (`!viewAs&&`) — renforcée ici : le texte
+    // exige ce verrou, et le comportement prouve qu'un maId faux retombe sur maByName.
+    expect(APP).toMatch(/const me=meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\);/);
+    const { meineFiche } = await import("../../../lib/meineSchicht.js");
+    const { maByName } = await import("../../../lib/lohn.js");
+    const sd = { mitarbeiter: [{ id: "ma-1", name: "Jon Doe" }, { id: "ma-2", name: "Max Muster" }] };
+    // vue empruntée : `!viewAs&&…` vaut false → la fiche est celle du NOM regardé
+    expect(meineFiche(sd, "Max Muster", false)).toBe(maByName(sd, "Max Muster"));
+    expect(meineFiche(sd, "Max Muster", false).id).toBe("ma-2");
+    // hors vue empruntée, la session (ma-1) gagne : c'est ce que le verrou écarte en vue empruntée
+    expect(meineFiche(sd, "Max Muster", "ma-1").id).toBe("ma-1");
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute pour les avis konto:<uuid> ;
     // la cloche lit toujours me.id, et la vue empruntée ne passe aucun kontoId.
     expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id,kontoId\}\}/);

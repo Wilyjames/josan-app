@@ -66,7 +66,7 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
-} from "../logic.js";
+} from "../logic.js"; import { medizinStand } from "../medizinUrteil.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
@@ -992,12 +992,12 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
   // planifiable : c'est là qu'une entrée reste à mener. Les motifs se disent
   // par `sperrGruendeText`, la phrase de la cellule du Wochenplan.
-  const aufnahme = useMemo(() => {
+  const medTakt = medizinStand(); const aufnahme = useMemo(() => { void medTakt;   // B2 : medTakt — la réponse du serveur (planbar_medizinisch) refait le calcul
     if (!Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
     const p = maPlanbar(vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
-      vw.dokumentTypen, fn, new Date(), einstellungen);
+      vw.dokumentTypen, fn, new Date(), einstellungen, { maId });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur (QM)
     return { ...aufnahmeLage({ planbar: p }), gruendeText: p.gruende.length ? sperrGruendeText(p.gruende) : "" };
-  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTakt]);
   // ============================================================
   //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
   //

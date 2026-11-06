@@ -56,7 +56,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
-import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
+import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js"; import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";   /* DROITS-FUITES B2 : le oui / non du serveur */ import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
@@ -519,10 +519,10 @@ const _lohnRepositoryRoh = {
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
     const typen = (vw && vw.dokumentTypen) || [];
-    const p = lohnRes
+    const urteil = () => (lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
-        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
-      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd);
+        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date(), { maId: ma.id })
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },

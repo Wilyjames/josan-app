@@ -257,8 +257,34 @@ export const farbeFuer = (st) => FARBE[st] || "rot";
 
 // n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
 // semaine paraissait vide — donc « tout confirmé » sans qu'il ait rien vu.
+//  LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) — `wer`
+//  est un nom, ou { name, maId } : quand la cellule ET la session portent un
+//  maId, il décide seul (cellule au nom divergent, homonymes) ; sinon le nom.
+//  La CLÉ de conf2 reste celle de la cellule (`zellNamen`) : wKey(tag, e.name).
+export function gehoertZu(e, wer) {
+  if (!wer) return true;
+  if (typeof wer === "string") return gleicherName(e.name, wer);
+  const zelle = String((e && e.maId) || "").trim();
+  const sitzung = String(wer.maId || "").trim();
+  if (zelle && sitzung) return zelle === sitzung;
+  return gleicherName(e.name, wer.name);
+}
+/** Les noms de CELLULE distincts (par namensSchluessel) d'une liste d'Einsätze. */
+export function zellNamen(liste) {
+  const m = new Map();
+  for (const e of liste || []) { const k = namensSchluessel(e.name); if (k && !m.has(k)) m.set(k, e.name); }
+  return [...m.values()];
+}
+/** « Ganze Woche » : les Schichten à confirmer ({ name: nom de la CELLULE,
+ *  schichtKey, snap, maId }), groupées par nom de cellule — une écriture par
+ *  clé conf2 wKey(tag, nom de la cellule). Le nom ne voyage pas plus loin. */
+export function wochenAuftraege(eigene) {
+  return zellNamen(eigene).map((zelle) => ({ name: zelle,
+    faellige: eigene.filter((f) => namensSchluessel(f.name) === namensSchluessel(zelle))
+      .map((f) => ({ schichtKey: f.schichtKey, snap: f.snap, maId: f.maId || null })) }));
+}
 const zaehlende = (week, name) =>
-  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gleicherName(e.name, name)));
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gehoertZu(e, name)));
 
 /** Projection v1 : state:conf[TAG_Name] n'existe que si TOUS les Einsätze
  *  zählenden du MA sont verts (bestätigt à la version courante). */
@@ -311,7 +337,7 @@ export function nichtBestaetigbareTage(
   const gesehen = new Set();
   const raus = [];
   for (const e of weekEinsaetze(week)) {
-    if (!gleicherName(e.name, name)) continue;   // n°320
+    if (!gehoertZu(e, name)) continue;   // n°320 ; LAUF 4 · M3 : maId d'abord
     const grund = !(e.wirk.zaehlt || e.unbestaetigt)
       ? "zaehlt_nicht"
       : (["offen", "pendeln"].includes((map.get(e.id) || { st: "offen" }).st)
@@ -336,6 +362,15 @@ export function nichtBestaetigbareTage(
  *  Rend { am, neue: [Einsatz] } — `neue` se limite à ce qui attend ENCORE une
  *  réponse : une fois répondu, il n'y a plus rien à signaler. */
 export function neueSeitBestaetigung(week, name, conf2, statusMap) {
+  // LAUF 4 · M3 : une personne par maId peut porter plusieurs noms de cellule —
+  // une clé conf2 par nom, la plus récente « gedeckt » donne `am`.
+  if (name && typeof name === "object") {
+    const teile = zellNamen(zaehlende(week, name)).map((n) =>
+      neueSeitBestaetigung(week, n, conf2, statusMap));
+    const eigene = new Set(zaehlende(week, name).map((e) => e.id));
+    const am = teile.map((t) => t.am).filter(Boolean).sort().pop() || null;
+    return { am, neue: teile.flatMap((t) => t.neue).filter((e) => eigene.has(e.id)) };
+  }
   const wk = week && conf2 && conf2[wKey(week.tag, name)];
   const g = wk && wk.gedeckt;
   if (!g || !g.am) return { am: null, neue: [] };
@@ -350,8 +385,12 @@ export function neueSeitBestaetigung(week, name, conf2, statusMap) {
 
 /** Tous les Einsätze zählenden du MA, prêts pour le repository
  *  (matérialisation d'une confirmation v1 / « Ganze Woche »). */
-export const alleSchichtenVon = (week, name) =>
-  zaehlende(week, name).map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+export const alleSchichtenVon = (week, name, maId = null) =>
+  zaehlende(week, name)
+    // LAUF 4 · M3 : sous la clé d'un nom de cellule, un homonyme d'un AUTRE maId
+    // n'entre pas dans ce que la personne couvre.
+    .filter((e) => !maId || !e.maId || String(e.maId).trim() === String(maId).trim())
+    .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
 
 /** Bilan Dispo de la semaine : MA tout-verts / MA planifiés + minutes
  *  bestätigt (règle verte : SEUL le vert compte dans les heures bestätigt —
