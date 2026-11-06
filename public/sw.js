@@ -322,11 +322,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   let url;
   try { url = new URL(req.url); } catch { return; }
-  if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
-  // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
-  // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était
-  // tombé DANS le commentaire de la ligne précédente et ne tournait pas.
-  if (url.searchParams.has("frisch")) return;
+  if (url.origin !== self.location.origin) return; // laisse passer Supabase & co. if (url.searchParams.has("frisch")) return;   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du serveur, jamais une copie
   // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
   // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
   // le serveur répond `index.html` (200, text/html). On enregistrait donc du
