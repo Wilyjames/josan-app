@@ -56,3 +56,20 @@ Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-pla
 - Côté serveur : pas de garde « mois clos » sur conf2 dans ce lot (la Sperre de mois clos est le lot B.lohndroits, L-D6).
 - Bancs : ps05 de C (copié src/__tests__/ps05/) base EXIT=1 → EXIT=0 ; ps05-mois-clos-grenze 3/3 ;
   18 fichiers Abgleich/absenz EXIT=0 (420).
+
+## RECYCLE (07.11, ~290 k tokens) — reprise pour la fenêtre suivante
+Tête : coord/ps01-conf2-t23 (base origin/k3/deploy-t23 @ 4c2e0cfca). coord/ps01-conf2 = ancienne base a1f95e4a4, figée.
+- FAIT : PS-01 (ACCEPTÉ par C, pose par A au train 24), PS-02 (RENDU, verdict C en attente), PS-05 (RENDU, verdict C en attente).
+- AU REBASE SUR LE TRAIN 24 : porter 2 lignes dans src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js
+  (WOCHE.monday → lundi À VENIR, comme s1/w4 de ce lot ; ligne ~155 « b0:t1:p1 » st "ok" → "bestaetigt"). C.rel-df d'accord, relit au train.
+- RESTE PS-03 (rappel « tel MA n'a pas bestätigt » à l'EINSATZPLANUNG ; prod 0/0/0 en 14 j) :
+  A (coord/ma-erreichbarkeit, 20261106120600_lauf4_bestaetigung_erinnerung.sql, pas encore dans t23) pose déjà
+  bestaetigung_offen(p_jetzt, wa, conf2, conf) — la règle « offen » sur les tables plan + state:wa/conf2 — et
+  bestaetigung_erinnern → cloche « ma:<maId> » SEULEMENT, via e6_glocke_setzen, appelée par ma_fristen_glocken (cron 06:23 UTC).
+  Piste : une fonction bestaetigung_einsatzplanung_erinnern(p_jetzt) qui REUTILISE bestaetigung_offen et pose UNE cloche
+  par (semaine) vers l'Einsatzplanung (destinataire à prendre comme abwesenheitNotif : « dispo:einsatzleiter »),
+  dédup par clé fixe (bestaetigung-ep:<tag>:<stufe>), texte fixe par palier, ajoutée en 6e bloc de ma_fristen_glocken
+  → redéfinit un objet de A : DEMANDER à A (bus) avant ; plage de migration du lot 20261107180000-189999.
+- RESTE homonymes (C.aud-droits, BALAYAGE-REGLES-KV §3) : conf/conf2 clés <tag>_<nom> sans maId. Non couvert par le juge
+  PS-01 : la clé EST le nom, le serveur ne peut pas séparer deux homonymes sans changer la forme de la clé (lot dédié,
+  tous les lecteurs : torBestaetigt, wochenStatus, D4…). D4 de A sépare déjà les cloches par maId. À écrire au RENDU final.
