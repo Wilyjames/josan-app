@@ -12,6 +12,7 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 | ST-02 | Majeur | src/modules/statistik/logic.js:1257 (basisWert « erloes ») + :1343 | Pool « Pauschal nach Umsatz » : un chantier à Erlös NÉGATIF dans la période reçoit une part NÉGATIVE (ses coûts baissent), l'autre porte > 100 % du pool | bancs/audit-st-02-umsatzschluessel-negativer-erloes.test.js (ROUGE : Nord −500 €, Süd 1500 € pour un pool de 1000 €) |
 | ST-03 | Majeur | src/modules/statistik/logic.js:850-865 (anteilsFenster) + :1855 (expandRecurring) | Eigene Kosten « monatlich » AVEC Leistungszeitraum (formulaire StatistikBereich.jsx:1700-1714 le permet) : chaque occurrence est étalée sur TOUT le Zeitraum, et l'horizon coupe les occurrences suivantes → Oktober 254,80 € au lieu de 300 € ; Σ 12 mois 1957,81 € ≠ Jahr 3600 € | bancs/audit-st-03-monatlich-mit-leistungszeitraum.test.js (2 ROUGES) |
 | ST-04 | Majeur | src/modules/statistik/logic.js:1103-1124 (+ formulaire StatistikBereich.jsx:1700) | Coût pauschal « nach Umsatz » AVEC Leistungszeitraum (le formulaire offre von/bis pour umsatzanteil) : le moteur le répartit « pro Kopf & Tag » sans le dire — la règle choisie est ignorée | bancs/audit-st-04-umsatz-mit-leistungszeitraum.test.js (ROUGE : Nord 300 / Süd 100 au lieu de 100 / 300) |
+| ST-05 | Majeur (PAIE→Kosten) | src/modules/statistik/firmenkosten.js:100-111 (abMonat ← bueroKonfig.ts) ; ts réécrit à chaque modif : src/modules/lohn/buero.js:654 | Fixgehalt Büro : la Statistik ne le compte qu'à partir du mois de la DERNIÈRE modification de la condition. Une modif en novembre efface Jan–Okt du seau « Büro » (Jahr/Quartal/Monat) alors que la paie les verse | bancs/audit-st-05-buero-fixgehalt-ab-letzter-aenderung.test.js (ROUGE : paie Q3 9000 €, Statistik 0 €) |
 
 ## ST-01 — Tankbeleg multi-chantier : tout sur le premier
 
@@ -50,3 +51,12 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
   AVANT `wirkungFuer` : Nord 300 €, Süd 100 € (attendu 100 / 300). La trace dit « leistungszeitraum », pas la clé choisie.
 - Wortlaut 25.07 (panel « einstellen comment ces kosten wirken ») : le réglage affiché ne s'applique pas.
 - Recette : dans la branche Zeitraum, utiliser la clé de `wirkungFuer` (erloes/anzahl/tage/gleich) restreinte aux Einsätze du Zeitraum.
+
+## ST-05 — Büro-Fixgehalt : compté depuis la dernière modification
+
+- Scénario : MA Büro, Fixgehalt 3000 €/Monat, eintritt 2025. Le 03.11.2026 le Lohnbüro corrige `stundenTag`
+  (`konditionSetzen` → `ts = now`). Pas de saisie d'heures (mode fix).
+- Résultat : `abMonat[maId] = min(mois des saisies Büro, mois de k.ts)` = 2026-11 → `fixe` vide pour Jan–Okt →
+  Statistik Quartal 3 : seau Büro 0 € ; Jahr 2026 : 3000 € au lieu de ~33 000 €. La paie (`bueroLohnMonat` avec la même konfig) verse 9000 € sur Q3.
+  Le dépôt `state:lohnkosten` (profils sans taux) hérite du même 0.
+- Recette : le début du fixe = `ma.eintritt` (déjà géré par `bueroFixAnteil`) ou une date d'effet versionnée, jamais l'horodatage de la dernière édition.
