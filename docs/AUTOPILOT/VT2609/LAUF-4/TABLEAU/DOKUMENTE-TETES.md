@@ -75,3 +75,8 @@ Aucun lecteur A/B n'a besoin d'un autre champ : aucune migration n'est nécessai
   - Banc ③bis : rouge EXIT=1 (2 sur 16) → vert ; mutants M7, M8, M9 tués.
   - Mineurs : import de PhaseCSchirme mis sur sa propre ligne ; `schalter/d2-kopf-wache` ajouté aux voisins (73 fichiers, 1 073 verts ;
     1 rouge, déjà rouge sur la base : k4-plus-inventar).
+- 06.11 — ACCEPTÉ par C.rel-doktet sur 4af39b082 (preuve 591000e37).
+  Rebase sur la prod du train 23 (dcccbfb32) : branche neuve `coord/dokumente-tetes-t23`, par cherry-pick (sans conflit, sans force).
+  - Delta après rebase : un banc pour le mineur Y3 (ausstehendeSchreibungen lève → le catalogue, 0 porte), mutant Y3 tué (EXIT=1).
+  - storage.js a changé dans le train 23 (ajout de `wartetAufBestaetigung`) : la forme de `ausstehendeSchreibungen()` (`key`) est inchangée.
+  - Bancs du lot + d2-kopf-wache + 71 voisins : 73 fichiers, 1 074 verts ; 1 rouge, aussi rouge sur dcccbfb32 : k4-plus-inventar. Lint EXIT=0. Aucun SQL.

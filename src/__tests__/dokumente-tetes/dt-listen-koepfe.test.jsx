@@ -61,7 +61,7 @@ vi.mock("../../lib/storage.js", async (orig) => {
     ...m,
     DEMO: false,
     istTeamModus: () => h.team,
-    ausstehendeSchreibungen: () => h.inFile,
+    ausstehendeSchreibungen: () => { if (h.inFile === "wirft") throw new Error("file illisible"); return h.inFile; },
     sGet: async (k, d) => { if (k === "state:dokumente") { h.zaehler.sGetZeile += 1; return h.katalog; } return d === undefined ? null : d; },
     sSet: async () => { h.zaehler.schreiben += 1; return true; },
   };
@@ -202,6 +202,13 @@ describe("③bis une écriture de documents de CE poste encore en file : le cata
     expect(h.zaehler.katalog).toBe(2);
     expect(h.zaehler.tuer, "la porte ne doit pas être lue").toBe(0);
     expect(h.zaehler.schreiben).toBe(0);
+  });
+  it("file illisible (ausstehendeSchreibungen lève) : au moindre doute, le catalogue (mutant Y3)", async () => {
+    h.inFile = "wirft";
+    const r = await einDokument.lesen("dok-7", { server: true });
+    expect(r).toMatchObject({ da: true, quelle: "katalog" });
+    expect(h.zaehler.tuer).toBe(0);
+    expect(h.zaehler.katalog).toBe(1);
   });
   it("rien en file : la porte (témoin du compteur)", async () => {
     const r = await einDokument.lesen("dok-6", { server: true });
