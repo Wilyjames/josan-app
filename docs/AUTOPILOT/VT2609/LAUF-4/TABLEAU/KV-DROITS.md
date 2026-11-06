@@ -2,7 +2,7 @@
 
 Coordinateur : B (`session_013TyqLHg7pupmaGcFQaNCwD`). Relecteur : C.aud-droits.
 Modèle : Opus 5.5, autorisé par le coordinateur (Wortlaut 559, message du 06.11).
-Branche `coord/kv-droits`, base nommée **a1f95e4a4** (à rebaser sur la prod du train 23).
+Branche `coord/kv-droits-t23`, base nommée **dcccbfb32** (prod train 23) ; `coord/kv-droits` (base a1f95e4a4) reste l'historique.
 Source : alerte `20261106T211420Z-C_aud-droits-B-gu1v`, BALAYAGE-REGLES-KV.md (29baf9425).
 
 ## Livré
@@ -16,7 +16,9 @@ Source : alerte `20261106T211420Z-C_aud-droits-B-gu1v`, BALAYAGE-REGLES-KV.md (2
 | 5 | `chatindex`, `fileindex`, `material.audit` « anhaengen » sans auteur ; `eventlog*` | arts `chat_beteiligt`, `datei_eigen` ; audit : maId d'abord, sinon `wer` ; eventlog, eventlog_tag_*, eventlog_archiv_tag_* → « gleich » | 4 rouges, 3 légitimes |
 | 6 | repli par le nom quand l'entrée a un id : `material.bewegungen`, `nichtkonformitaeten.erklaerungen` | « ET de OU » : id d'abord, nom seulement sans id | 2 rouges, 2 légitimes ; `fahrgemeinschaft_probleme` tient (nur_neu) |
 
-Migrations (jamais posées) : `20261108100000_kv_droits_projektionen.sql`, `20261108100100_kv_droits_schreibregeln.sql`.
+| A10/A11 | `dokumentation_regeln`, `smart-bilanz`, `sentinelle` ouvertes aux 15 profils | `app_state_teilrecht` : sonder.doku_schwellen / sonder.josan_bilanz ; sentinelle : ajouter (fenêtre 200), libre pour sonder.werksreset | 3 rouges, 4 légitimes |
+
+Migrations (jamais posées) : `20261108100000_kv_droits_projektionen.sql`, `20261108100100_kv_droits_schreibregeln.sql`, `20261108100200_kv_droits_schreibmatrix_a11.sql`. `rechteKatalog.js` SERVER_GEPRUEFT + doku_schwellen, josan_bilanz.
 Client : `src/lib/kvEigen.js` (+ unterkunft, hinweise). Outil : `scripts/rechte/zurueck-auf-27-10.mjs` (C1.b ne reprend pas ces deux parts, comme B1).
 Bancs voisins ajustés (ils figeaient l'ancienne lecture) : s1 ×2, w4 rls-schreiben, lot-c eigen-lesen-schnell, rechte zurueck, u8 ma-eigen, w4-kv-eigen-adapter.
 
@@ -29,3 +31,8 @@ Bancs voisins ajustés (ils figeaient l'ancienne lecture) : s1 ×2, w4 rls-schre
 
 ## État
 - 06.11.2026 — LIVRÉ sur `coord/kv-droits`. Bancs : kv-droits 24/24 (KVD_ROT=1 : 13 rouges) ; avec B1 : 24/24 ; voisins 327/327.
+- 06.11.2026 — d1ee9cf33 ACCEPTÉ (C.aud-droits 20261106T220621Z). A10/A11 ajoutés. Rebase sur dcccbfb32 → `coord/kv-droits-t23`.
+  Bancs sur dcccbfb32 : kv-droits 31/31 (KVD_ROT=1 : 16 rouges) ; voisins 40 fichiers EXIT=0 ; lint EXIT=0.
+  Arbre droits-fuites ce17d6730 + 140300 d772bf88e + lot : droits-fuites 11 fichiers 183/183, sondes zz-rv-t5 3/3, anrufen 7/7, kv-droits 31/31.
+  Greffe verborgen déplacée en tête de liste (le motif de fin reste celui de B1 : un banc qui rejoue B1 après le lot passe).
+  trg_15z : seule redéfinition = B.r1 20261107137500 ; ici une greffe du bloc MA (mesuré avec 137500 : 24/24).
