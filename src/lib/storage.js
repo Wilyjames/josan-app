@@ -2350,7 +2350,7 @@ async function serverStandHolen(key,eintrag){
     }catch(e){if(!istKollision(e))throw e;if(e.serverStand)return{stand:e.serverStand};}
   }
   const g=await window.storage.get(key);
-  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||null}:null};
+  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:null};   // H2 · 2353 : `get()` rend l'heure sous `am` (supabase.js:232)
 }
 async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   const h=serverStand?{stand:serverStand}:await serverStandHolen(key,eintrag);
@@ -2364,7 +2364,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     // si le serveur a été écrit APRÈS ta saisie, sa valeur reste ; sinon (ou
     // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
-    const serverZeit=da&&stand.updated_at?Date.parse(stand.updated_at):NaN;
+    const serverZeit=da&&(stand.updated_at||stand.am)?Date.parse(stand.updated_at||stand.am):NaN;
     meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
     const basis=typeof basisJson==="string"?lies(basisJson):undefined;
     const z=!da?{wert:meins,konflikte:[]}
