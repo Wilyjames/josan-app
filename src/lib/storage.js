@@ -1395,7 +1395,8 @@ export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:false,   // 22.10 : rien n'attend plus un OK (fin du fichier)
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:h2Geparkt(v),geparkt:h2Geparkt(v)?v.geparkt:null,   // H2 · fusion : seule une entrée GARÉE attend une décision
+      // 22.10 : rien n'attend plus un OK (fin du fichier)
     // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
     // survivra pas au rechargement : la file le dit au lieu de le taire.
     nurImSpeicher:!ausstandAufPlatte}));
@@ -2334,6 +2335,7 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
 async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
+  if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
   try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
 }
@@ -2374,6 +2376,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte});if(parken)return zurEntscheidungParken(key,eintrag,parken);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2939,3 +2942,41 @@ function echtzeitStill(key,g){
 // ============================================================
 function istEventlogFamilie(k){return /^(demo:)?state:eventlog(_|$)/.test(String(k||""));}
 async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){console.warn("[storage] verlauf.js nicht ladbar — die Warteschlange des Journals wartet",e);}}
+
+// ============================================================
+//  H2 · grappe « fusion » (06.11.2026, AUDIT-H2 storage.js:2205 / :2183 /
+//  :2374 / :819) — CE QUI NE SE FUSIONNE PAS SEUL EST GARÉ.
+//
+//  LE FAIT (staging, 06.11 01:07Z) : après une cascade de Baustelle, les données
+//  POSITIONNELLES (index du Kasten dans la clé ou dans la valeur, listes sans
+//  id) ont été décalées ; la fusion automatique de la file, qui les prend pour
+//  de simples valeurs, rejoue alors une saisie sur le MAUVAIS Kasten.
+//
+//  LA RÈGLE, fermée en cas d'échec : quand la fusion ne peut pas être sûre,
+//  RIEN n'est écrit. L'entrée est GARÉE — elle reste dans la file, entière,
+//  motif « kollision » + `geparkt` (cause, heure), visible
+//  (`ausstehendeSchreibungen` : `wartetAufBestaetigung`), et n'en sort que par
+//  une décision explicite : `ausstandBestaetigen` (envoyer) ou
+//  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
+// ============================================================
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT } from "./umzug/d6Ziele.js";
+const H2_POSITIONELL=new Set([...H2_D6_WERT]);
+const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
+const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
+function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
+/** La cause qui interdit la fusion automatique, ou null. */
+function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
+  if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
+  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 : index du Kasten dans la valeur
+  if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
+  return null;
+}
+/** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
+function zurEntscheidungParken(key,eintrag,ursache){
+  const o=ausstandLesen();const e=o[key];
+  if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
+  if(!h2Geparkt(e))ausstandSchreiben({...o,[key]:{...e,grund:"kollision",geparkt:{ursache,am:Date.now()}}});
+  console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
+  meldeSchreiben(key);
+  return"offen";
+}
