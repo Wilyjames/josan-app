@@ -18,5 +18,14 @@ Branche `coord/hotfix-schicht`, base `0da52d588` (= prod, `k3/deploy-t21`). Brie
 - Restes signalés : masquage côté client seulement ; le miroir RPC `woche_bestaetigen`
   (relationnel, dualSchreiben) confirme côté serveur toutes les offen/pendeln de la
   semaine ISO ; la démo n'a pas de `state:wa` (l'employé démo ne voit rien avant
-  « Plan senden ») ; merge-tree vs ma-erreichbarkeit : 1 conflit hérité de la base
+  « Plan senden ») ; merge-tree vs ma-erreichbarkeit : 2 conflits (corrigé le 06.11, m6 du relecteur) — `src/__tests__/audit-schirm-rendu.test.js` (hérité de la base) et `src/modules/bestaetigung/hooks.js` ; recette d'union du relecteur : `RAPPORTS/HOTFIX-SCHICHT/union-hooks.diff`
   (`src/__tests__/audit-schirm-rendu.test.js`, présent aussi entre 0da52d588 et elle).
+
+**06.11 · EN COURS (au-dessus de 44bf4ae53)** ·
+- a) `bde3901ea` : une écriture du MA ne cache jamais sa Schicht (`stand.ma`, `planAm`).
+- b) d) `25c077ee7` : après un update, le clic ne confirme que l'update (R7) ; banc `ausser` (M9).
+- c) `06629459c` : la cloche « Schicht erfasst » suit l'envoi (`glockeFuerMaGesendet`).
+- e) TABLEAU corrigé (2 conflits), `union-hooks.diff` versé. Après b), l'union de `hooks.js`
+  prend aussi `faellige: wochenplanListe(week, wer, statusMap, { ausser }).faellige`.
+- Ouvert : `lauf4/banc-spielen` ② — le monde VT2609 n'envoie jamais le plan, la cloche
+  `durchfuehrung|M01` du 26.11 se tait désormais (question à la coordinatrice).
