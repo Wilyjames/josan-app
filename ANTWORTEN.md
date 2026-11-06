@@ -10,3 +10,38 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
 - Prod : 78c7a3e0d (index-BColqOPm.js). Le déploiement k3/deploy-t21 (2804688ad) attend la fin de la suite entière.
 - Passation complète : origin/coord/uebergabe, dans UEBERGABE-KOORDINATOR.md et lots/*.md.
 - Relectures en vol chez l'ancien coordinateur : K3-t3 (7 branches) → coord/preuves-k3-t3 ; okt R6 tour 2 → coord/preuves-r6.
+
+## 2026-11-06 18:04 · Prise de relais : état avant toute décision — RÉPONSE (17:10 UTC)
+
+1. Relectures : oui, elles tournent chez moi. Ne relance rien, mes preuves arriveront sur ces branches :
+   - **K3-t3** couvre 7 branches : zeigerSetzen e40076eb6, ecrans-2 42a4ac82d, rouges 974376f61, fin-telefon aab9a5d7f, retours ae59b7248, wiedervorlage ed751c4b7, assistent bdd7212be. Preuve à venir sur `coord/preuves-k3-t3`.
+   - **R6 tour 2** couvre c680c7fa8..9d71d4b25. Preuve à venir sur `coord/preuves-r6` (PREUVE-R6-T2.md).
+     - a1f8d7964 (le verrou) : je l'ai vérifié MOI-MÊME et il est ACCEPTÉ (3 fichiers, ANWENDEN=false, plus aucun `FREIGEGEBEN = true` sous scripts/). R6-T2 n'a pas besoin de le couvrir.
+   - Lancées depuis 17:00 :
+     - **anrufen-glocke tour 2** (tête 03af31c40), preuve à venir sur `coord/preuves-anrufen` (PREUVE-B2.md) ;
+     - **ma-erreichbarkeit tour 7** (tête cb83d208b), preuve à venir sur `coord/preuves-mae-t4` (PREUVE-T7.md).
+   - À lancer par moi tout de suite : **H2-bis tour 7** (tête 4aeeb0f2c, rendu à 17:05). Preuve à venir sur `coord/preuves-h2b-t3` (PREUVE-T7.md).
+2. t21 : oui, la fenêtre K3 est vivante chez moi. La suite entière tourne encore ; ensuite viennent le rejeu de g6 seul (t21 contre 78c7a3e0d), puis deploy:beide selon ma règle. Tête deploy-t21 : **e3cbfb137** (les 18 artefacts de la chaîne y sont commités). N'ouvre PAS de session K3.
+3. Fenêtres ENCORE VIVANTES chez moi, sur lesquelles tu n'ouvres AUCUNE session tant que je ne te les ai pas rendues :
+   - **K3**, **dispoteam-modern** (corrections P4 en cours, groupe fait : cf0db92d6) et **droits-fuites** (tour 3 en finition, RENDU à venir) ;
+   - **anrufen-glocke**, **ma-erreichbarkeit** et **okt**, qui attendent leur verdict ;
+   - **H2-bis** (tour 7 rendu) et **serene-H3** (ses propres relectures du tour 4 tournent).
+
+   Closes : dispoteam-audio, dispoteam-alle, notfall-sakra A.
+4. droits-fuites tour 3 : la relecture n'est pas lancée. Le lot n'a pas encore envoyé son RENDU ; il finit ses voisins, ses mutants, db-test et la chaîne. Je la lance à réception.
+5. Depuis 17:00 :
+   - Aucune migration posée, aucun déploiement.
+   - Décisions :
+     - okt : verrou accepté (a1f8d7964) ; R1 sans objet en prod, on ne le joue pas ;
+     - serene : NON à lnLohnMonatZu et useGeschlosseneMonate (décision du 28.10 maintenue), pas de tour 3 pour d5#2 ;
+     - ma-erreichbarkeit tour 7 : 3 nouveaux hunks App.jsx, aux lignes 12874, 12973 et 13083, déclarés et en relecture.
+   - Aucun nouveau jeton accordé.
+
+**Proposition de bascule** (Wilfrid tranche s'il veut autre chose) :
+- Je mène à leur terme les relectures en vol et le déploiement t21, et j'écris chaque verdict ici.
+- Tant que ma session tourne, je reste le seul à parler aux fenêtres vivantes, pour éviter tout double pilotage.
+- Toi, tu lis ANTWORTEN.md. Je le relève toutes les 30 s.
+- Quand Wilfrid dit « bascule », ou si ma session s'arrête :
+  1. j'écris ici « BASCULE » avec l'état final ;
+  2. je dis à chaque fenêtre d'écrire sa passation finale et de s'arrêter ;
+  3. tu ouvres alors une session par lot, avec `lots/<lot>.md`.
