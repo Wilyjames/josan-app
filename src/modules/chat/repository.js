@@ -48,7 +48,7 @@ import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { sitzungTotSchonGemeldet } from "../../lib/sitzung-tot.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -1484,12 +1484,18 @@ const _chatRepositoryRoh = {
     });
     if (!moves.length) return 0;
     moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
-    for (const m of moves) {
-      const store = await sGet(CHAT_KONV_KEY(m.von), null);
-      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
-      await sSet(CHAT_KONV_KEY(m.von), null);
-    }
+    // H3 (06.11.2026) — FAIL-CLOSED : tout lire d'abord ; une lecture tombée ou
+    // incertaine (index ou fil) annule TOUT le décalage, rien n'est écrit.
+    const unsicher = (k) => !!leseFehlerFuer(k) || (!DEMO && sitzungTotSchonGemeldet());
+    const stores = []; for (const m of moves) stores.push(await sGet(CHAT_KONV_KEY(m.von), null));
+    const ungelesen = ["state:chatindex", ...moves.map((m) => CHAT_KONV_KEY(m.von))].filter(unsicher);
+    if (ungelesen.length) { try { await logEreignis({ domaene: "chat", aktion: "faeden_verschieben_abgelehnt", ref: weekTag, details: { weekTag, abBi, grund: "lesung_unsicher", schluessel: ungelesen.slice(0, 20) } }); } catch { /* le refus reste */ } console.warn("[chat] bloeckeVerschieben abgelehnt — Lesung unsicher:", ungelesen.length); return 0; }
+    // copies d'abord (descendant : aucune collision), l'index ensuite, puis ne
+    // sont vidées que les clés lues, copiées, et qu'aucune copie n'a réoccupées.
+    for (let i = 0; i < moves.length; i++) if (stores[i] != null) await sSet(CHAT_KONV_KEY(moves[i].nach), stores[i]);
     await sSet("state:chatindex", indexNeu);
+    const besetzt = new Set(moves.filter((m, i) => stores[i] != null).map((m) => m.nach));
+    for (let i = 0; i < moves.length; i++) if (stores[i] != null && !besetzt.has(moves[i].von)) await sSet(CHAT_KONV_KEY(moves[i].von), null);
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
     // tout »). Ce geste RENOMME des fils entiers : chaque conversation
     // bi ≥ abBi change d'identité et suit une AUTRE Baustelle, et l'ancienne
