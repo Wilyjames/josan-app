@@ -84,3 +84,8 @@ Pas d'e-mail pour les avis, et pas de lot à part. Raisons, tirées du Wortlaut 
 | A11 : un résumé push en échec (429/5xx) repartait en N pushes | ✗ | ✓ regroupé de nouveau par appareils manqués | a11-sammel-nach-fehler (5) |
 Hors lot : A9 (dispoteam) → B.dispo. A10, 2e moitié (retrait non propagé au téléphone) : ouvert.
 Limites : l'ancienne cloche d'une Aufgabe émise AVANT ce correctif n'a pas d'id stable et ne peut pas être retirée. push-dispatch n'est vérifié que par transpilation (pas de deno ici).
+
+## Tour 5 (06.11)
+- A12, le geste : la cloche répond pour toutes les Schichten de l'avis (schichtGruppe.js) ; l'accusé n'est posé qu'à la dernière.
+- A10, 2e moitié : à l'ouverture de l'app, la barre du téléphone suit la cloche (telefonAufraeumen.js). Ce qui est retiré ou lu est fermé ; un kritisch non accusé et le résumé restent tant que quelque chose est ouvert. Un push de fermeture est exclu (userVisibleOnly). Limite : sans ouverture de l'app, la notification retirée reste dans la barre.
+- E2' : SANS OBJET, décision du lot. La prod lit en tables avec kv:aus (Q1) ; en kv, l'exclusion de `dispo` nu est écrite comme un choix (repository.js:2338-2340). On ne change pas une voie morte.
