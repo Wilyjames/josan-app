@@ -12,7 +12,7 @@
 //  dit au journal. Une ancienne clé n'est vidée qu'après la copie réussie.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { _leseFehlerVergessen } from "../../../lib/leseFehler.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { chatRepository, CHAT_KONV_KEY } from "../repository.js";
@@ -26,6 +26,8 @@ let echt;
 let daten;
 let fallen;
 let gesetzt;
+let tot;       // clés dont la lecture rend un 401 (session morte)
+let beimLesen; // crochet : appelé avant la réponse d'une lecture (lectures concurrentes)
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -38,8 +40,12 @@ beforeEach(() => {
   daten = new Map();
   fallen = new Set();
   gesetzt = [];
+  tot = new Set();
+  beimLesen = null;
   globalThis.window.storage = {
     get: async (key) => {
+      if (beimLesen) await beimLesen(key);
+      if (tot.has(key)) throw Object.assign(new Error("JWT expired"), { status: 401 });
       if (fallen.has(key)) throw Object.assign(new Error("Lesen hat nicht geantwortet"), { status: 408 });
       return daten.has(key) ? { key, value: daten.get(key), version: 1 } : null;
     },
@@ -113,5 +119,79 @@ describe("H3 chat · bloeckeVerschieben fail-closed", () => {
     expect(JSON.parse(daten.get(CHAT_KONV_KEY(B2)) || "null"), "le fil de b1 (vide) hérite des messages de b2").toBe(null);
     // la clé de b1, lue absente, n'est pas écrite
     expect(gesetzt.some((s) => s.key === CHAT_KONV_KEY(B1))).toBe(false);
+  });
+
+  // -- tour 2 (relecture de 4aac70102) : 401 et lecture concurrente --------
+  it("la lecture d'un fil rend un 401 (session morte) : B1 n'écrase pas B2, rien n'est écrit", async () => {
+    daten.set("state:chatindex", JSON.stringify([B1, B2]));
+    daten.set(CHAT_KONV_KEY(B1), JSON.stringify({ messages: [{ id: "m1", text: "eins" }] }));
+    daten.set(CHAT_KONV_KEY(B2), JSON.stringify({ messages: [{ id: "m2", text: "zwei" }] }));
+    tot.add(CHAT_KONV_KEY(B2));
+
+    const n = await chatRepository.bloeckeVerschieben(WOCHE, 1);
+
+    expect(n, "un décalage sur un 401 a été annoncé").toBe(0);
+    expect(fadenSchreibungen(), "une écriture est partie après un 401").toEqual([]);
+    expect(JSON.parse(daten.get(CHAT_KONV_KEY(B2))).messages[0].id, "le fil de B2 a été écrasé").toBe("m2");
+    expect(JSON.parse(daten.get(CHAT_KONV_KEY(B1))).messages[0].id).toBe("m1");
+    expect(daten.has(CHAT_KONV_KEY(B3))).toBe(false);
+    expect(JSON.parse(daten.get("state:chatindex"))).toEqual([B1, B2]);
+  });
+
+  it("la lecture de l'INDEX rend un 401 : aucun fil ne bouge", async () => {
+    MEM["state:chatindex"] = [B1];
+    daten.set(CHAT_KONV_KEY(B1), JSON.stringify({ messages: [{ id: "m1", text: "eins" }] }));
+    tot.add("state:chatindex");
+
+    const n = await chatRepository.bloeckeVerschieben(WOCHE, 1);
+
+    expect(n).toBe(0);
+    expect(fadenSchreibungen()).toEqual([]);
+    expect(JSON.parse(daten.get(CHAT_KONV_KEY(B1))).messages[0].id).toBe("m1");
+  });
+
+  it("une lecture CONCURRENTE réussie de la même clé n'efface pas l'échec : rien n'est écrit", async () => {
+    daten.set("state:chatindex", JSON.stringify([B1, B2]));
+    daten.set(CHAT_KONV_KEY(B1), JSON.stringify({ messages: [{ id: "m1", text: "eins" }] }));
+    daten.set(CHAT_KONV_KEY(B2), JSON.stringify({ messages: [{ id: "m2", text: "zwei" }] }));
+    fallen.add(CHAT_KONV_KEY(B2));
+    // pendant la lecture de B1 (après l'échec de B2), un autre écran relit B2
+    // avec succès : le Lesefehler de B2 est levé, sa version est connue.
+    let nebenbei = false;
+    beimLesen = async (key) => {
+      if (key === CHAT_KONV_KEY(B1) && !nebenbei) {
+        nebenbei = true;
+        fallen.delete(CHAT_KONV_KEY(B2));
+        await sGet(CHAT_KONV_KEY(B2), null);
+      }
+    };
+
+    const n = await chatRepository.bloeckeVerschieben(WOCHE, 1);
+
+    expect(n, "l'échec caché par la relecture concurrente a été ignoré").toBe(0);
+    expect(fadenSchreibungen()).toEqual([]);
+    expect(JSON.parse(daten.get(CHAT_KONV_KEY(B2))).messages[0].id, "le fil de B2 a été écrasé").toBe("m2");
+    expect(JSON.parse(daten.get("state:chatindex"))).toEqual([B1, B2]);
+  });
+
+  it("une lecture CONCURRENTE réussie après un 401 (session revenue) ne cache pas le 401", async () => {
+    daten.set("state:chatindex", JSON.stringify([B1, B2]));
+    daten.set(CHAT_KONV_KEY(B1), JSON.stringify({ messages: [{ id: "m1", text: "eins" }] }));
+    daten.set(CHAT_KONV_KEY(B2), JSON.stringify({ messages: [{ id: "m2", text: "zwei" }] }));
+    tot.add(CHAT_KONV_KEY(B2));
+    let nebenbei = false;
+    beimLesen = async (key) => {
+      if (key === CHAT_KONV_KEY(B1) && !nebenbei) {
+        nebenbei = true;
+        tot.delete(CHAT_KONV_KEY(B2));
+        await sGet(CHAT_KONV_KEY(B2), null);
+      }
+    };
+
+    const n = await chatRepository.bloeckeVerschieben(WOCHE, 1);
+
+    expect(n).toBe(0);
+    expect(fadenSchreibungen()).toEqual([]);
+    expect(JSON.parse(daten.get(CHAT_KONV_KEY(B2))).messages[0].id).toBe("m2");
   });
 });
