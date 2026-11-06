@@ -355,3 +355,64 @@ Arbre fusionné jetable : 14141a87b fusionnée avec 140300 d772bf88e, sans confl
 2. Corriger Ma-5 : séparer `DF_ALLE` de « sans le lot + 140300 », puis rejouer `anrufen/glocke-zwei-masken` sur l'arbre fusionné.
 3. Corriger Ma-6 : un texte EL unique.
 4. Le kit reprend ensuite le lot (md5 et contrôle 9) ; je relis seulement ce delta.
+
+# Contre-relecture T5 (règle VITESSE, delta seul) — 2026-11-06
+
+Cibles :
+- lot `coord/droits-fuites` **d62f27259..ce17d6730** (1 commit) : patch-id `e00c22cf8708` = annoncé ✓ ;
+- kit `coord/droits-fuites-pose` **14141a87b..d5ef38fbc** : patch-id `799b1770d21f` = annoncé ✓ (fusion du lot 0dd017b7e).
+
+Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. PGlite, données inventées. Pas de prod, pas de staging.
+
+## Verdicts
+
+| Cible | Tête | Verdict |
+|---|---|---|
+| Lot | ce17d6730 | **ACCEPTÉ avec 1 mineur** (mi-T5, couverture de banc, ne bloque pas : le comportement est vérifié) |
+| Kit | d5ef38fbc | **ACCEPTÉ** (md5 et contrôle 9 resynchronisés) |
+
+## Constats fermés (rouge avant → vert après)
+
+- **Ma-4** : sonde T4 `sondes/t5/zz-rv-t5.test.js`, résultats dans `t5-d62f27259.json` puis `t5-ce17d6730.json`.
+  - erinnerungen TL/EL/QM : 2 → 0.
+  - audit TL : 2 → 0 ; OHNEKAT : 1 → 0.
+  - Banc du lot b5-t4 : 2/6 avec le SQL de d62 (120500/120510), 6/6 sur ce17d6730.
+- **Ma-5** : `anrufen/glocke-zwei-masken`, sur l'arbre kit + d772bf88e : 6/7 avec 14141a87b (`ma5-avant.out`) → 7/7 avec d5ef38fbc.
+- **Ma-6** : texte EL avant `FREITYP-Sipo …`, `OHNEKAT-Attest …` → après 3 × « Ein Nachweis läuft in 30 Tagen ab. ». Cloche gardée (alerts 3) ; Verwaltung garde les noms (b5-t4).
+- **Kit** :
+  - `md5-attendu` (PGlite) contre `kit-md5-attendu.json` : 38/39 identiques, le seul écart est `glocke_meldungen`, jugée à part par le contrôle 5 avec 140300.
+  - Contrôle 9 : `t.kategorie` est absent du corps de `audit_med_verdeckt` (0), `typ_frei` absent de `dokumente_ablauf_pruefen` (0), donc le contrôle est vrai.
+  - `plan` : EXIT 0, ordre 120000…120510 puis 140300.
+  - Rollback : les en-têtes ne sont pas touchés par le delta ; l'ordre inverse est inchangé (kit §4.2).
+
+## Mutants (`sondes/t5/mut-t5.py`, `mut-t5.log`) — 6/6 tués
+
+| mutant | bancs du lot (b3+b4+b5) | + sonde RV `zz-rv-t5-r24` |
+|---|---|---|
+| R1 enum réintroduit (t.kategorie) | tué | — |
+| R2 source_key absent → visible | **survivant** | tué |
+| R3 champ 5 au lieu de 6 | tué | — |
+| R4 champ 3 (types cachés du KV) ignoré | **survivant** | tué |
+| R5 daten « medizinisch » accepté | tué | — |
+| R6 texte EL nomme le type | tué | — |
+
+## Mineurs
+
+**mi-T5 — deux propriétés annoncées ne sont gardées par aucun banc du lot.**
+- « Sans source_key → caché » et « le KV prime sur daten » : le code est correct (mesuré par `zz-rv-t5-r24`), mais R2 et R4 survivent à b3, b4 et b5.
+- Scénarios :
+  - R2 : un type écrit par le client sans source_key, avec daten `{kategorie:"schein"}`, devient lisible au TL.
+  - R4 : le KV passe un type en `medizinisch` alors que daten du miroir dit encore « schein » ; l'audit est lisible au TL.
+- À verser dans b5-t4 (les 2 cas de `zz-rv-t5-r24.test.js`).
+
+**mi-T4 (rappel) — la garde se contente d'un repère.**
+- Mesuré à nouveau : texte nommant revenu + repère gardé → allumage ok.
+- C'est une défense secondaire : depuis Ma-6, le texte EL ne dépend plus du type. Ne bloque pas.
+
+## Portes et chiffres (arbre kit + d772bf88e + a1f95e4a4)
+
+- Bancs : droits-fuites + anrufen/glocke-zwei-masken **197/197** (13 fichiers).
+- `liens.mjs --plan --controle` **0**, `refus-motif-leer.mjs` **0**.
+- ESLint sur les fichiers touchés **0**, build **0**.
+- Invariants : App.jsx 22520, roles.js 1901, styles.js 21440.
+- merge-tree : ce17d6730 et d5ef38fbc contre a1f95e4a4 et contre d772bf88e → **0 conflit**. Aucune autre branche coord/* ne touche les fichiers du delta.

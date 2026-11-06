@@ -1,0 +1,87 @@
+{
+ "angleichen": {
+  "domaene": "verwaltung",
+  "paritaet": {
+   "kv": 0,
+   "fehlt": 0,
+   "tabelle": 0,
+   "unlesbar": 0,
+   "dokumente": {
+    "kv": 3,
+    "fehlt": 0,
+    "tabelle": 0,
+    "ohne_typ": 0,
+    "typen_kv": 3,
+    "abweichend": 0,
+    "typen_fehlt": 0,
+    "ueberzaehlig": 0,
+    "typen_tabelle": 3,
+    "ohne_mitarbeiter": 3,
+    "typen_abweichend": 0,
+    "nicht_planbar_aktiv": 0
+   },
+   "abweichend": 0,
+   "fehler_24h": 0,
+   "nicht_gespiegelt": {
+    "maDokumente": 3,
+    "maFunktionen": 0,
+    "dokumentTypen": 3
+   },
+   "ohne_mitarbeiter": 0
+  },
+  "angewendet": true,
+  "schluessel_gelesen": 1,
+  "schluessel_unlesbar": 0
+ },
+ "typen": [
+  {
+   "name": "FREITYP-Sipo",
+   "kategorie": "schein"
+  },
+  {
+   "name": "FREITYP-Sipo",
+   "kategorie": "schein"
+  },
+  {
+   "name": "MEDTYP-G25",
+   "kategorie": "medizinisch"
+  },
+  {
+   "name": "MEDTYP-G25",
+   "kategorie": "medizinisch"
+  },
+  {
+   "name": "OHNEKAT-Attest",
+   "kategorie": "sonstiges"
+  },
+  {
+   "name": "OHNEKAT-Attest",
+   "kategorie": "sonstiges"
+  }
+ ],
+ "nDok": 0,
+ "manuel": true,
+ "pruefen": {
+  "alerts": 3
+ },
+ "elTexte": [
+  {
+   "text": "Ein Nachweis läuft in 30 Tagen ab."
+  },
+  {
+   "text": "Ein Nachweis läuft in 30 Tagen ab."
+  },
+  {
+   "text": "Ein Nachweis läuft in 30 Tagen ab."
+  }
+ ],
+ "erinn_teamleiter": 0,
+ "erinn_einsatzleiter": 0,
+ "erinn_qm": 0,
+ "erinn_verwaltung": 0,
+ "audit_tl": 0,
+ "audit_tl_ohnekat": 0,
+ "garde_avec": "ok {\"aktiv\":true}",
+ "garde_sans": "P0001",
+ "garde_repere_garde_texte_revenu": "ok {\"aktiv\":true}"
+}
