@@ -33,7 +33,7 @@ export const REFONTE_BASIS_CSS = `
    cadre en relief) prend la voix de la maison. Spécificité NULLE (:where) : seul le style natif est
    remplacé, toute règle de classe garde la main. */
 :where(.shell .content) :where(button,input,select,textarea){font-family:inherit;font-size:13px;line-height:inherit;color:inherit}
-:where(.shell .content) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class]){border:1px solid var(--linie-stark);border-radius:8px;background:var(--flaeche);padding:6px 10px;min-height:34px;box-sizing:border-box}
+:where(.shell .content) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class]){border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);padding:6px 10px;min-height:34px;box-sizing:border-box}
 .shell .content :where(input[type=checkbox],input[type=radio]){accent-color:var(--st-ok)}
 :where(.shell .content) :where(h2,h3,h4){font-size:16px;font-weight:650;line-height:1.3}
 /* 06.11 (inventaire controlling-qm) : un champ de date VIDE porte la classe « leer » (DatumFeld.jsx:107), et
@@ -71,7 +71,7 @@ export const REFONTE_BASIS_CSS = `
  .shell .wchip,.shell .kf-chip{font-size:12px;padding:3px 10px}
  .shell .lbl{font-size:13.5px}
  /* D1 : un seul champ .inp (il en existait trois tailles, 15/13/12 px) ; le téléphone garde 15 px et 44 px (cible tactile, pas de zoom iOS) */
- .shell :where(.content) .inp{font-size:13.5px;border-width:1px;border-color:var(--linie-stark);border-radius:10px}
+ .shell :where(.content) .inp:not(.jw){font-size:13.5px;border-width:1px;border-color:var(--linie-stark);border-radius:10px}
 }
 @media(min-width:1021px){.shell :where(.content) input.inp{min-height:38px;padding-top:7px;padding-bottom:7px}}
 @media(min-width:761px){
