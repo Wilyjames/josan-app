@@ -1737,6 +1737,17 @@ function merkeFehlversuch(liste) {
     fehlversuche.set(id, { sig, n: zahl, bis: zahl >= 2 ? Date.now() + Math.min(GESENDET_NACHLAUF_MS, SENDE_PAUSE_MS * 2 ** (zahl - 2)) : 0 });
   }
 }
+// 06.11.2026 · lot notfall-sakra — LE COMPTE RENDU DU SERVEUR, RENDU À
+// L'APPELANT. `glocke_senden` dit quels avis il a déviés (`umgeleitet` : un
+// `ma:<id>` sans compte part à la Verwaltung) ou n'a remis à personne
+// (`ohne_empfaenger`). `sendeAlle` le jetait ; le Notfall en a besoin pour dire
+// à l'Einsatzleitung « Sakra ohne App-Konto ». Propriété NON énumérable : le
+// tableau rendu reste, pour tout autre lecteur, exactement le même.
+function mitServerBericht(arr, srv) {
+  if (Array.isArray(arr) && srv && typeof srv === "object")
+    Object.defineProperty(arr, "serverBericht", { value: srv, enumerable: false });
+  return arr;
+}
 async function senden(offen, fn) {
   if (offen.length && offen.every(pausiert)) {
     const e = new Error("glocke_senden pausiert (wiederholter Fehlversuch)"); e.pausiert = true; throw e;
@@ -2044,7 +2055,7 @@ const _notificationsRepositoryRoh = {
         offen.forEach((n, i) => merkeGesendet(n, ms[i]));
         if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
         let k = 0;
-        return lot.map((_, i) => schon[i] || ms[k++]);
+        return mitServerBericht(lot.map((_, i) => schon[i] || ms[k++]), srvOhne);
       }
       const srv = await senden(offen, () => tables.tabelleSenden(offen));
       // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
@@ -2054,7 +2065,7 @@ const _notificationsRepositoryRoh = {
       offen.forEach((n, i) => merkeGesendet(n, rOffen[i]));
       if (!unveraendert && etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       let j = 0;
-      return lot.map((_, i) => schon[i] || rOffen[j++]);
+      return mitServerBericht(lot.map((_, i) => schon[i] || rOffen[j++]), srv);
     }
     const r = await backends[be].sendeAlle(lot);
     const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
