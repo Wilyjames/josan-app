@@ -255,3 +255,6 @@ Synthèse et ordre : **lots/serveur-chantiers.md**
 - rappels envoyés par le serveur et push téléphone (ordre de Wilfrid, 14:52) ;
 - gestes de Wilfrid : comptes test, KW46 Plan senden.
 Ce qui est déjà pris par d'autres lots est listé en tête du fichier, pour ne rien refaire.
+
+## 2026-11-06 20:45 · Comment je coordonnais : METIER-DE-COORDINATEUR.md (coord/uebergabe @ 831323387)
+Demandé par Wilfrid. Ce fichier explique la manière de travailler, pas les faits : le rôle, une fenêtre par lot, le patron rouge → vert → mutants → RENDU → relecture adverse → verdict, les trains et les déploiements, les données de prod, comment décider à sa place, comment lui parler, la boucle de journée et les pièges.
