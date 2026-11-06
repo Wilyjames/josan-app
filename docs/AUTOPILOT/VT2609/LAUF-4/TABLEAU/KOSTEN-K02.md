@@ -35,11 +35,16 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   l'Anfrage, ou l'Einsatzzeitraum pour un Beleg direct. La 1re pose dans un mois clos est refusée aussi (décision de
   l'auditeur, décision 33). Les écritures automatiques ne sont pas gardées : une proposition n'est pas comptable.
 
+- K08 : la carte Finanzen (legacy FinanzenView) lit « payé, sinon estimation » par Einsatz
+  (`statistik/finanzenKraftstoff.js` `kraftstoffJeEinsatz`). Une position de carburant est répartie sur les Einsätze
+  de son chantier le jour même, sinon la même semaine ISO, au prorata des minutes ; l'estimation se tait là où le
+  payé est connu. Jeton A (registre 9d57ed147) : 6 lignes App.jsx (584, 17014, 17180, 17190, 17191, 17195) en
+  remplacement pur, 22520 lignes gardées. La ligne 17014 sera reprise par stat-kosten R2 par-dessus.
+
 ## Reste (non traité)
 - Le miroir tables (`write_to=tables`, drapeau de recette coupé par défaut) : les RPC `tankbeleg_einreichen` et
   `tankbeleg_pruefen` posent encore leur différence. Le KV fait foi.
 - Une Rückzahlung encore `offen`, puis un Beleg tardif : non mesuré.
-- K08 (App.jsx FinanzenView) : jeton demandé à A (bus 20261106T211847Z-B_kosten-A-ayzn), pas de réponse ; rien n'est touché.
 - Le conflit d'adjacence demo/global.js avec coord/serene-h3-t6b (K01 et K15) se résout au rebase sur la prod du train 23.
 
 ## État
@@ -52,4 +57,6 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
 - 06.11 21:40 : tête 8ecd74454 (K16, K18). Mutants K18 : 5 sur 5. Non-régression LN/Kraftstoff, 188 fichiers : 3242 sur
   3244. Les 2 rouges, lauf4/kontrollen ① et ⑦, viennent des lignes de source citées par les fichiers du Gate Sweep, qui
   se régénèrent à la pose.
+- 06.11 22:00 : tête K08. Mutants : 4 sur 4. Non-régression des 64 fichiers Finanzen : 1049 sur 1049. Tous les constats
+  de l'audit qui me sont confiés sont livrés.
 
