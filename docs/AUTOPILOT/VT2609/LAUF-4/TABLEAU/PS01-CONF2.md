@@ -33,3 +33,4 @@ Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-pla
   Ces 2 lignes sont portées par ce lot au rebase sur le train 24. Sonde zz-rv-t5 « t4 » : ENOENT sur un fichier du
   scratchpad d'une autre session (indépendant du lot) ; zz-rv-t5-r24 vert.
 - 07.11 · REBASE sur le train 23 (origin/k3/deploy-t23 @ 4c2e0cfca) → branche coord/ps01-conf2-t23 (pas de force-push sur coord/ps01-conf2). 27 fichiers PGlite conf/conf2 + ps01 : EXIT=0 (536/536). À poser par A : 20261107180000.
+- 07.11 · banc de C remplacé par coord/audit-plan-schicht@52ab3d6 (compte « 0 ligne » comme refus). ps01 sur t23 : EXIT=0 (32/32) ; ce17d6730 + d772bf88e + ce lot + fixture b1 : ps01 + droits-fuites/ + glocke : EXIT=0 (222/222).
