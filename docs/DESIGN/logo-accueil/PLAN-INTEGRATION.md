@@ -67,3 +67,14 @@ Le bouton de connexion garde le texte « Anmelden » dans les deux onglets. « D
 
 ## Jetons App.jsx demandés
 l.31 (import), l.3036 (boot-logo), l.5263 (side-brand), plus en option l.19791 (mahead). Ce ne sont que des remplacements purs, sur une ligne chacun.
+
+## 4. « Profil wählen » — concept validé par Wilfrid (06.11, maquettes 4)
+- App.jsx `ProfilWahl` l.3532-3576 (jetons à demander) :
+  - le logo au trait or (LinienLogo, 132 px) dans `pw-kopf` ;
+  - « Abmelden » en haut à droite sur ordinateur, en bas et toujours visible sur téléphone (`pw-out` gardé) ;
+  - les émojis `DROLE_IC` remplacés par des icônes au trait dorées (un `LinienIcon` par rôle, pris dans les icônes existantes ou ajoutées au module) ;
+  - les descriptions sur deux lignes (`-webkit-line-clamp:2`) ;
+  - au survol : liseré or, icône dorée pleine et petite flèche.
+- Titre : « Profil » en blanc, « wählen » en or. La phrase `tt("Profil wählen")` reste une seule clé ; on colore son DERNIER mot, quelle que soit la langue, sans créer de mot nouveau.
+- CSS : les règles `.pw-*` (styles.js et refonte). Le plafond des couleurs en dur est à surveiller : passer par les jetons or existants.
+- Rien d'enlevé : les familles, l'ordre des rôles, la tuile « eigene Akte » (data-anker) et l'animation d'entrée.
