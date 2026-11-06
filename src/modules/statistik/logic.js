@@ -859,6 +859,12 @@ export function anteilsFenster(kp) {
   // reçoit la part de ses jours, et la répartition se fait sur les chantiers
   // actifs de CETTE part (von/bis ramenés à l'intersection).
   const einmalig = !kp.rhythmus || kp.rhythmus === "einmalig";
+  // ST-03 (LAUF 4) : une occurrence MENSUELLE avec Leistungszeitraum ne s'étale pas sur tout le
+  // Zeitraum — sa fenêtre est SON mois, borné par von/bis (vide hors Zeitraum : elle ne compte pas).
+  if (zeitraum && monatlich && kp.datum) {
+    const mf = monatsFenster(kp.datum);
+    if (mf) return { von: mf.von > von ? mf.von : von, bis: mf.bis < bis ? mf.bis : bis };
+  }
   if (zeitraum && (monatlich || einmalig)) return { von, bis };
   if (!monatlich) return null;
   return kp.datum ? monatsFenster(kp.datum) : null;
@@ -1114,14 +1120,25 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         const keys = Object.keys(tageBy);
         const totalT = keys.reduce((s, k) => s + tageBy[k], 0);
         if (keys.length && totalT > 0) {
-          let rest = betragCt;
+          // ST-04 (LAUF 4) : le Zeitraum RESTREINT les chantiers servis, il ne remplace pas la clé
+          // choisie (wirkungFuer, Wortlaut 25.07). Umsatz : l'Erlös de la ligne (≥ 0, ST-02) ;
+          // gleich : parts égales ; Schichten / Tage : les Einsätze comptants du Zeitraum.
+          // Base nulle (aucun Erlös positif) → repli sur les Einsätze du Zeitraum, comme anteilSchluessel.
+          const w = wirkungFuer(kp, modell);
+          let gewicht = tageBy, schl = "leistungszeitraum";
+          if (w === "pauschal_umsatz") {
+            const g = Object.fromEntries(keys.map((k) => [k, Math.max(0, +((bs.get(k) || {}).erloesCt) || 0)]));
+            if (keys.some((k) => g[k] > 0)) { gewicht = g; schl = "leistungszeitraum:umsatzanteil"; }
+          } else if (w === "pauschal_gleich") { gewicht = Object.fromEntries(keys.map((k) => [k, 1])); schl = "leistungszeitraum:gleichverteilung"; }
+          else if (w === "pauschal_schichten") schl = "leistungszeitraum:schichtenanteil";
+          const totalG = keys.reduce((s, k) => s + (gewicht[k] || 0), 0);
+          const teile = groessteResteCt(keys.map((k) => (betragCt / 100) * (gewicht[k] || 0) / totalG));
           keys.forEach((k, i) => {
+            if (!(teile[i] || (gewicht[k] || 0) > 0)) return;
             if (!bs.has(k)) bs.set(k, leereZeile(k));
-            const teilCt = i === keys.length - 1 ? rest : Math.round(betragCt * tageBy[k] / totalT);
-            rest -= teilCt;
-            bucheKostenPosition(bs.get(k), kp.kategorie, teilCt, kp);
+            bucheKostenPosition(bs.get(k), kp.kategorie, teile[i], kp);
           });
-          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "leistungszeitraum" });
+          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: schl });
           continue;
         }
       }
@@ -1254,7 +1271,7 @@ const basisWert = (r, b) => {
   if (!r) return 0;
   if (b === "tage") return +r.tage || 0;
   if (b === "anzahl") return +r.anzahl || 0;
-  if (b === "erloes") return +r.erloesCt || 0;
+  if (b === "erloes") return Math.max(0, +r.erloesCt || 0);   // ST-02 : un Erlös négatif ne prend jamais une part négative (ni l'autre > 100 %)
   return (+r.lohnCt || 0) + (+r.kraftstoffCt || 0) + (+r.materialCt || 0) + (+r.unterkunftCt || 0) + (+r.sonstigeCt || 0);
 };
 
