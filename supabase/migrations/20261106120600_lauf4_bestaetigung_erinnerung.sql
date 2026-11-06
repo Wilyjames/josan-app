@@ -33,7 +33,10 @@
 --  alte Wochen-Bestätigung state:conf[<wk>] (Text « ts|quelle », leseLegacyConf).
 --
 -- QUELLEN : app_state state:wa, state:conf2, state:conf (wie 20261105040200 /
---  050100 state:dokumente lesen). Unlesbar → nichts (n°266), mit Grund.
+--  050100 state:dokumente lesen) — SECURITY DEFINER : die Lese-Projektion der
+--  MA (droits-fuites, 20261106120000) betrifft diesen Lauf nicht.
+--  Unlesbar → nichts (n°266), aber NIE still : event_log-Eintrag
+--  « bestaetigung_erinnerung.quelle_unlesbar » und Zähler der letzten 7 Tage.
 -- Notschalter ohne DDL : read_from["bestaetigung:erinnerung_server"] = "aus".
 --
 -- NICHT GEÄNDERT : erinnerungen_verarbeiten, die Tabelle zuweisungen, der
@@ -55,7 +58,7 @@ declare
   v_stunde int := extract(hour from (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin'))::int;
   v_wa jsonb; v_conf2 jsonb; v_conf jsonb;
   v_frist numeric; v_intervall numeric;
-  x record; r jsonb; v_basis text; v_stufe int; v_std numeric; v_n int;
+  x record; r jsonb; v_basis text; v_stufe int; v_std numeric; v_n int; v_grund text;
   v_personen int := 0; v_erinnert int := 0; v_unver int := 0; v_zurueck int := 0; v_ohne_ma int := 0;
 begin
   if coalesce((select c.value ->> 'bestaetigung:erinnerung_server' from public.app_config c where c.key = 'read_from'), 'an') = 'aus' then
@@ -72,7 +75,15 @@ begin
     select coalesce((select a.value::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
     if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
   exception when others then
-    return jsonb_build_object('lauf', 'quelle_unlesbar', 'grund', left(sqlerrm, 300));
+    -- Coordination 06.11 : une source illisible n'est JAMAIS silencieuse — elle
+    -- est journalisée (event_log, typ bestaetigung_erinnerung.quelle_unlesbar)
+    -- et comptée (les 7 derniers jours, rendus avec le lauf).
+    v_grund := left(sqlerrm, 300);
+    perform public.log_event('bestaetigung_erinnerung.quelle_unlesbar', 'app_state', null,
+      jsonb_build_object('grund', v_grund, 'stunde', v_stunde));
+    return jsonb_build_object('lauf', 'quelle_unlesbar', 'grund', v_grund, 'journalisiert', true,
+      'unlesbar_7_tage', (select count(*)::int from public.event_log e
+                           where e.typ = 'bestaetigung_erinnerung.quelle_unlesbar' and e.am >= now() - interval '7 days'));
   end;
   select coalesce((select (c.value #>> '{}')::numeric from public.app_config c where c.key = 'deadline_bestaetigung_h'), 24) into v_frist;
   select coalesce((select (c.value #>> '{}')::numeric from public.app_config c where c.key = 'erinnerung_stufen_intervall_h'), 12) into v_intervall;
@@ -202,4 +213,4 @@ begin
 end $$;
 revoke all on function public.ma_fristen_glocken(date) from public, anon, authenticated;
 comment on function public.ma_fristen_glocken(date) is
-  'AUD E6 (05.11.2026) : die tägliche Aufgabe der Mitarbeiter-Fristen-Glocken — Dokument läuft ab (dok-ablauf-ma), Unterweisung fällig (uw-faellig), LN-Erinnerung (ln-zur-unterschrift:…:erinnerung), Erinnerung « Unterschrift fehlt » (ln-unterschrift:…:erinnerung, 20261105050100), Erinnerung Schicht-Bestätigung (bestaetigung-erinnerung:…, LAUF 4 · D4, 20261106120000). Jeder Lauf in eigenem Block, jeder mit Notschalter.';
+  'AUD E6 (05.11.2026) : die tägliche Aufgabe der Mitarbeiter-Fristen-Glocken — Dokument läuft ab (dok-ablauf-ma), Unterweisung fällig (uw-faellig), LN-Erinnerung (ln-zur-unterschrift:…:erinnerung), Erinnerung « Unterschrift fehlt » (ln-unterschrift:…:erinnerung, 20261105050100), Erinnerung Schicht-Bestätigung (bestaetigung-erinnerung:…, LAUF 4 · D4, 20261106120600). Jeder Lauf in eigenem Block, jeder mit Notschalter.';

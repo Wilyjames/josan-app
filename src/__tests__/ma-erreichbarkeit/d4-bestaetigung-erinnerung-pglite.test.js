@@ -7,7 +7,7 @@
 //  Règle : des rappels sur les données réelles — state:wa (envoyé), state:conf2
 //  (répondu), les tables du plan — par la cloche, une fois par palier, sans
 //  doublon, jamais la nuit, portés par la tâche quotidienne ma-fristen-glocken.
-//  Migration 20261106120000. DONNÉES INVENTÉES.
+//  Migration 20261106120600. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -113,8 +113,25 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
     expect((await lauf("2026-11-08T13:00:00Z")).lauf).toBe("aus");
     await db.exec(`update public.app_config set value = '{}'::jsonb where key = 'read_from'`);
   });
-  it("state:wa illisible → rien, avec le motif", async () => {
+  it("state:wa illisible → rien envoyé, mais JOURNALISÉ et COMPTÉ (jamais silencieux)", async () => {
+    const vorher = (await eins(`select count(*)::int n from public.event_log where typ = 'bestaetigung_erinnerung.quelle_unlesbar'`)).n;
     await db.query(`update public.app_state set value = 'kaputt' where key = 'state:wa'`);
-    expect((await lauf("2026-11-08T13:00:00Z")).lauf).toBe("quelle_unlesbar");
+    const r = await lauf("2026-11-08T13:00:00Z");
+    expect(r).toMatchObject({ lauf: "quelle_unlesbar", journalisiert: true, unlesbar_7_tage: vorher + 1 });
+    expect(r.grund).toBeTruthy();
+    const e = await eins(`select tabelle, payload from public.event_log where typ = 'bestaetigung_erinnerung.quelle_unlesbar' order by id desc limit 1`);
+    expect(e.tabelle).toBe("app_state");
+    expect(e.payload.grund).toBe(r.grund);
+    expect((await lauf("2026-11-08T14:00:00Z")).unlesbar_7_tage, "chaque passage illisible compte").toBe(vorher + 2);
+    expect(await alle(), "et aucune cloche n'est partie").toBe(2);
+  });
+  it("droits-fuites (20261106120000…120500) est joué AVANT : la fonction SECURITY DEFINER lit toujours wa/conf2/conf", async () => {
+    const mig = migrationsListe();
+    const i = mig.indexOf("20261106120600_lauf4_bestaetigung_erinnerung.sql");
+    expect(i).toBeGreaterThan(-1);
+    for (const f of mig.filter((x) => x.startsWith("20261106120") && x.includes("droits_fuites")))
+      expect(mig.indexOf(f), f).toBeLessThan(i);
+    expect(mig.filter((x) => x.includes("droits_fuites")).length).toBe(6);
+    expect((await eins(`select prosecdef from pg_proc where proname = 'bestaetigung_erinnern'`)).prosecdef).toBe(true);
   });
 });
