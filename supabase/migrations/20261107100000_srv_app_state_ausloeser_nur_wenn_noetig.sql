@@ -42,7 +42,9 @@
 --  ne lit pas new en DELETE ; les fusionner ne retire aucun appel.
 -- CONTRÔLE : après pose, total 53, par instruction 1, avec WHEN 50 (46 + 4).
 --  Le K1 du contrôle 07.11 (coord/hygiene-controle) attend 46 : à lire en conséquence.
--- REJOUABLE : drop trigger if exists + create trigger ; create or replace function.
+-- REJOUABLE : chaque déclencheur n'est refait que S'IL EXISTE (une base sans sa
+--  migration d'origine reste sans lui : les bancs « rouge sans X » le demandent) ;
+--  O1 seulement si la fonction existe. Rejouée deux fois : même résultat.
 -- ROLLBACK : rejouer les create trigger d'origine (sans WHEN pour 8, 12, 14, 48 ;
 --  « new.key not like 'state:eventlog%' and new.key not like
 --  'demo:state:eventlog%' » pour les six A) et la fonction de 20261030300000.
@@ -50,82 +52,125 @@
 -- =============================================================================
 
 -- A ---------------------------------------------------------------------------
-drop trigger if exists app_state_override_trg on public.app_state;
-create trigger app_state_override_trg
-  after insert or update on public.app_state
-  for each row
-  when (new.key in ('app:stammdaten', 'demo:app:stammdaten'))
-  execute function public.app_state_override_uebernehmen();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'app_state_override_trg' and not tgisinternal) then
+    drop trigger app_state_override_trg on public.app_state;
+    create trigger app_state_override_trg
+      after insert or update on public.app_state
+      for each row
+      when (new.key in ('app:stammdaten', 'demo:app:stammdaten'))
+      execute function public.app_state_override_uebernehmen();
+  end if;
+end $do$;
 
-drop trigger if exists app_state_schreibrechte_garde_trg on public.app_state;
-create trigger app_state_schreibrechte_garde_trg
-  before insert or update on public.app_state
-  for each row
-  when (new.key in ('app:stammdaten', 'demo:app:stammdaten'))
-  execute function public.app_state_schreibrechte_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'app_state_schreibrechte_garde_trg' and not tgisinternal) then
+    drop trigger app_state_schreibrechte_garde_trg on public.app_state;
+    create trigger app_state_schreibrechte_garde_trg
+      before insert or update on public.app_state
+      for each row
+      when (new.key in ('app:stammdaten', 'demo:app:stammdaten'))
+      execute function public.app_state_schreibrechte_garde();
+  end if;
+end $do$;
 
-drop trigger if exists trg_10_dokumentregel_wache on public.app_state;
-create trigger trg_10_dokumentregel_wache
-  before insert or update on public.app_state
-  for each row
-  when (new.key = 'app:stammdaten')
-  execute function public.app_state_dokumentregel_wache();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_10_dokumentregel_wache' and not tgisinternal) then
+    drop trigger trg_10_dokumentregel_wache on public.app_state;
+    create trigger trg_10_dokumentregel_wache
+      before insert or update on public.app_state
+      for each row
+      when (new.key = 'app:stammdaten')
+      execute function public.app_state_dokumentregel_wache();
+  end if;
+end $do$;
 
-drop trigger if exists trg_15_app_state_ma_tausch on public.app_state;
-create trigger trg_15_app_state_ma_tausch
-  before insert or update on public.app_state
-  for each row
-  when (new.key in ('state:sonstige_antraege', 'demo:state:sonstige_antraege'))
-  execute function public.app_state_ma_tausch_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_15_app_state_ma_tausch' and not tgisinternal) then
+    drop trigger trg_15_app_state_ma_tausch on public.app_state;
+    create trigger trg_15_app_state_ma_tausch
+      before insert or update on public.app_state
+      for each row
+      when (new.key in ('state:sonstige_antraege', 'demo:state:sonstige_antraege'))
+      execute function public.app_state_ma_tausch_garde();
+  end if;
+end $do$;
 
-drop trigger if exists trg_15z_app_state_ist_pruefung on public.app_state;
-create trigger trg_15z_app_state_ist_pruefung
-  before insert or update on public.app_state
-  for each row
-  when (new.key in ('state:ist', 'demo:state:ist'))
-  execute function public.app_state_ist_pruefung_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_15z_app_state_ist_pruefung' and not tgisinternal) then
+    drop trigger trg_15z_app_state_ist_pruefung on public.app_state;
+    create trigger trg_15z_app_state_ist_pruefung
+      before insert or update on public.app_state
+      for each row
+      when (new.key in ('state:ist', 'demo:state:ist'))
+      execute function public.app_state_ist_pruefung_garde();
+  end if;
+end $do$;
 
-drop trigger if exists trg_18_app_state_material_code on public.app_state;
-create trigger trg_18_app_state_material_code
-  before insert or update on public.app_state
-  for each row
-  when (new.key in ('state:material', 'demo:state:material'))
-  execute function public.app_state_material_code_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_18_app_state_material_code' and not tgisinternal) then
+    drop trigger trg_18_app_state_material_code on public.app_state;
+    create trigger trg_18_app_state_material_code
+      before insert or update on public.app_state
+      for each row
+      when (new.key in ('state:material', 'demo:state:material'))
+      execute function public.app_state_material_code_garde();
+  end if;
+end $do$;
 
 -- B ---------------------------------------------------------------------------
-drop trigger if exists trg_15_app_state_ma_eigene on public.app_state;
-create trigger trg_15_app_state_ma_eigene
-  before insert or update on public.app_state
-  for each row
-  when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
-        and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
-  execute function public.app_state_ma_eigene_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_15_app_state_ma_eigene' and not tgisinternal) then
+    drop trigger trg_15_app_state_ma_eigene on public.app_state;
+    create trigger trg_15_app_state_ma_eigene
+      before insert or update on public.app_state
+      for each row
+      when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
+            and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
+      execute function public.app_state_ma_eigene_garde();
+  end if;
+end $do$;
 
-drop trigger if exists trg_16_app_state_teilrecht on public.app_state;
-create trigger trg_16_app_state_teilrecht
-  before insert or update on public.app_state
-  for each row
-  when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
-        and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
-  execute function public.app_state_teilrecht_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_16_app_state_teilrecht' and not tgisinternal) then
+    drop trigger trg_16_app_state_teilrecht on public.app_state;
+    create trigger trg_16_app_state_teilrecht
+      before insert or update on public.app_state
+      for each row
+      when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
+            and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
+      execute function public.app_state_teilrecht_garde();
+  end if;
+end $do$;
 
-drop trigger if exists trg_17_app_state_feldprojektion on public.app_state;
-create trigger trg_17_app_state_feldprojektion
-  before insert or update on public.app_state
-  for each row
-  when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
-        and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
-  execute function public.app_state_feldprojektion_garde();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_17_app_state_feldprojektion' and not tgisinternal) then
+    drop trigger trg_17_app_state_feldprojektion on public.app_state;
+    create trigger trg_17_app_state_feldprojektion
+      before insert or update on public.app_state
+      for each row
+      when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
+            and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
+      execute function public.app_state_feldprojektion_garde();
+  end if;
+end $do$;
 
 -- C ---------------------------------------------------------------------------
-drop trigger if exists trg_97_schreib_quittung on public.app_state;
-create trigger trg_97_schreib_quittung
-  after insert or update on public.app_state
-  for each row
-  when (strpos(coalesce(current_setting('request.headers', true), ''), 'x-schreib-intent') > 0)
-  execute function public.schreib_quittung_setzen();
+do $do$ begin
+  if exists (select 1 from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_97_schreib_quittung' and not tgisinternal) then
+    drop trigger trg_97_schreib_quittung on public.app_state;
+    create trigger trg_97_schreib_quittung
+      after insert or update on public.app_state
+      for each row
+      when (strpos(coalesce(current_setting('request.headers', true), ''), 'x-schreib-intent') > 0)
+      execute function public.schreib_quittung_setzen();
+  end if;
+end $do$;
 
 -- O1 --------------------------------------------------------------------------
+do $o1$ begin
+  if to_regprocedure('public.app_state_listen_papierkorb()') is not null then
+    execute $f$
 create or replace function public.app_state_listen_papierkorb()
 returns trigger
 language plpgsql
@@ -211,5 +256,8 @@ begin
   end loop;
   return null;
 end;
-$$;
-revoke all on function public.app_state_listen_papierkorb() from public, anon, authenticated;
+$$
+$f$;
+    execute 'revoke all on function public.app_state_listen_papierkorb() from public, anon, authenticated';
+  end if;
+end $o1$;

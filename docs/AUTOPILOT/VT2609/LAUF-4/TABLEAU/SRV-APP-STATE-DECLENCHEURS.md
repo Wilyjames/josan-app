@@ -134,3 +134,44 @@ Il faut donc l'une de deux choses :
   - B sans `auth.uid()` dans la WHEN (droits de l'appelant).
   - Migration 20261107100000 rédigée. Banc en cours : pas encore de verdict.
   - Partage avec B.ps01 : je garde la WHEN de ma_eigene, B.ps01 garde le corps. Il est prévenu par le bus.
+
+## Livré (06.11, soir)
+- Migration `20261107100000_srv_app_state_ausloeser_nur_wenn_noetig.sql` :
+  - A, sur 6 déclencheurs (le n° 15 vorschuss n'est pas touché) ;
+  - B, sur 3 déclencheurs ; C, sur 1 ; plus O1.
+- Chaque déclencheur n'est refait QUE s'il existe déjà. O1 n'est posé que si la fonction existe.
+  - Cause : deux bancs voisins tombaient (s03 schreib-quittung ④, r32 feldprojektion « ROUGE sans la migration »).
+  - Leur base sans la migration d'origine se voyait recréer le déclencheur, ou appeler une fonction absente. C'est corrigé dans la migration, sans toucher à leurs bancs.
+- Banc : `src/__tests__/srv-app-state-declencheurs/` (pglite).
+  - Le jeu : 40 écritures, sous 4 identités (sans JWT, service_role, Dispo, MA), avec 12 refus attendus.
+  - ① Mêmes issues et même empreinte de toutes les tables publiques.
+  - ② Par écriture et par fonction : APRÈS = AVANT quand l'appel est utile, 0 sinon. Les autres fonctions ont les mêmes appels.
+  - ③ Migration rejouée deux fois : mêmes résultats.
+  - ④ 47 mutants SQL, tous tués.
+  - ROUGE : `SRV_TRIG_OHNE=1`, ② et la structure tombent.
+
+### Appels des fonctions de déclencheur sur les 40 écritures (pg_stat_user_functions)
+| Fonction | AVANT | APRÈS |
+|---|---|---|
+| app_state_dokumentregel_wache | 41 | 4 |
+| app_state_schreibrechte_garde | 42 | 6 |
+| app_state_override_uebernehmen | 25 | 4 |
+| app_state_ma_tausch_garde | 38 | 2 |
+| app_state_ist_pruefung_garde | 36 | 2 |
+| app_state_material_code_garde | 32 | 1 |
+| app_state_ma_eigene_garde | 38 | 14 |
+| app_state_teilrecht_garde | 35 | 11 |
+| app_state_feldprojektion_garde | 35 | 11 |
+| schreib_quittung_setzen | 25 | 2 |
+| **10 fonctions touchées** | **347** | **57** |
+| **toutes les fonctions de déclencheur** | **575** | **285** |
+
+- Ces chiffres valent pour le jeu du banc, où beaucoup d'écritures visent justement les clés gardées.
+- En prod, la plupart des écritures ne visent aucune des 6 clés de A. Pour une écriture Dispo de state:msgs par exemple, il reste 0 appel sur 7 pour les fonctions A et C, et ma_eigene, teilrecht et feldprojektion restent appelées.
+
+### Garde-fou pour les lots voisins
+B.ps01, B.ln, B.lohndroits, B.notation et B.doku touchent des gardes d'app_state.
+- Si l'un d'eux fait juger une AUTRE clé à l'une des 6 fonctions A, il doit élargir la WHEN de son déclencheur dans la même migration. Sinon, la nouvelle clé n'arrive jamais dans la fonction.
+- Les B (ma_eigene, teilrecht, feldprojektion) ne filtrent aucune clé : seules les écritures sans JWT ou en service_role sont sautées, exactement comme la 1re ligne de ces fonctions.
+- merge-tree sur les branches coord/* poussées : aucune ne touche ces fonctions ou ces déclencheurs.
+  - Les conflits de serene-h3-t6b, mae-*, ma-erreichbarkeit et h2-* existent déjà avec a1f95e4a4. Ils ne concernent aucun fichier de ce lot.

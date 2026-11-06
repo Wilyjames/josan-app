@@ -1,8 +1,8 @@
 // Mutants SQL de 20261107100000 : chaque { von → nach } est une erreur plausible
 // d'écriture de la migration. Le banc ④ exige qu'aucun ne survive à ① ou ②.
-const W = (when, fn) => `when (${when})\n  execute function public.${fn}();`;
+const W = (when, fn) => `when (${when})\n      execute function public.${fn}();`;
 const STAMM = "new.key in ('app:stammdaten', 'demo:app:stammdaten')";
-const G = "coalesce(current_setting('request.jwt.claims', true), '') <> ''\n        and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role'";
+const G = "coalesce(current_setting('request.jwt.claims', true), '') <> ''\n            and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role'";
 const m = (name, when, fn, neu) => ({ name, von: W(when, fn), nach: W(neu, fn) });
 const KEYS = [
   ["override", STAMM, "app_state_override_uebernehmen", "'app:stammdaten'"],
