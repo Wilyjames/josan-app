@@ -248,11 +248,11 @@ export function zentraleSicht(view, nav) {
  *  eigenen Kopf trägt (`band: false`, z. B. Material). */
 /** Die Module, die ihre eigene Szene (ModulKopf/LnKopf) tragen : über ihnen
  *  wird die Bande der Zentrale zur Pastillen-Reihe (keine zwei Szenen übereinander). */
-export const EIGENER_KOPF = Object.freeze(["lage", "msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]);
+export const EIGENER_KOPF = Object.freeze(["lage", "msgs", "ln", "fuel", "unterkunft", "material", "matverfolgung"]); const BANDE_UEBERALL = true;
 
 export function zentraleBand(view, nav) {
   const z = zentraleVon(view, nav);
-  if (z && (z.band === false || z.einzeln)) return null;   // ein einzelnes Modul trägt seinen eigenen Kopf (ModulKopf)
+  if (z && (z.band === false || z.einzeln) && !BANDE_UEBERALL) return null;   // ein einzelnes Modul trägt seinen eigenen Kopf (ModulKopf) ; VARIANTE : die kompakte Ressort-Leiste steht ÜBERALL (einheitliche Köpfe)
   return zentraleSicht(view, nav);
 }
 
