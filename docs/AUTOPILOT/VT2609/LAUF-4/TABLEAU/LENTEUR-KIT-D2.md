@@ -9,7 +9,7 @@ Geste du coordinateur. Staging d'abord, puis la prod, après le train 22 et l'ac
 - Les outils existants ne la posent pas : la fonction `konfig` refuse les domaines `kvs:*` (liste blanche), et `scripts/w4/lese-schalter.mjs` refuse `dokumente` (verrou). Le geste est donc le SQL ci-dessous, celui de `lese-schalter.mjs` (`sqlFuer("schalten")`), sans le `:seit` du mode dual.
 - Les navigateurs relisent `read_from` toutes les 5 min (`backendFlag.js`). Un client en retard reçoit au pire la fiche du KV.
 
-## 1. Contrôle AVANT (lecture seule, `begin transaction read only; … rollback;`)
+## 1. Contrôle AVANT (lecture seule, `begin transaction read only; … rollback;`) — aussi en JSON : `LENTEUR-KIT-D2-controles.json` (avant_*, apres_*, retour_verifie)
 ```sql
 -- a) parité (attendu : kv_n = miroir_n, kv_sans_miroir = 0, miroir_sans_kv = 0, contenu_different = 0)
 --    = la requête d2_parite_comptes de LENTEUR-requetes.json
