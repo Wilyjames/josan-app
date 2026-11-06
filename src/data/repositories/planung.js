@@ -1377,7 +1377,8 @@ export async function rejeuInDieTabellen(key, json) {
     const w = await tabellenLesen(tag);
     if (w && gleichwertig(ohneStand(w), ohneStand(woche))) { rejeuOffenErledigt(tag); return false; }
     if (w && kvKopieIstAermer(tag, w, woche)) { rejeuOffenMerken(tag, roh, { code: "kv_aermer" }); return false; }
-    const gespeichert = await tabellenSchreiben(tag, woche, _h2RejeuBasis(tag, roh));   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée
+    const basis = _h2RejeuBasis(tag, roh);
+    const gespeichert = basis === undefined ? await tabellenSchreiben(tag, woche) : await tabellenSchreiben(tag, woche, basis);   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée ; déposée SANS aucune lecture (démarrage à froid hors ligne) : comme ca85
     basisMerken(tag, gespeichert, { vomServer: true });
   } catch (e) { logSyncFehler(tag, e); rejeuOffenMerken(tag, roh, e); return false; }
   rejeuOffenErledigt(tag);
@@ -1786,18 +1787,20 @@ function _h2BasisMerken(tag, packed) {
     if (!tag) return;
     const inhalt = _h2Inhalt(packed);
     const o = { ..._h2BasisSpeicher, ..._h2BasisLesen() };
-    if (!inhalt || !_gelesen.get(tag)) delete o[tag];   // aucune empreinte connue : rien à noter, le rejeu enverra `null`
+    if (!inhalt) delete o[tag];   // contenu illisible : rien à noter, le rejeu enverra `null`
+    else if (!_gelesen.get(tag)) o[tag] = { inhalt, gelesen: null, ohneLesung: true, am: new Date().toISOString() };   // K1-OFFLINE G35/G36 : déposée sans AUCUNE lecture (démarrage à froid hors ligne) — le rejeu fait comme ca85
     else o[tag] = { inhalt, gelesen: _gelesen.get(tag), am: new Date().toISOString() };
     const tags = Object.keys(o); if (tags.length > 60) { tags.sort((x, y) => String(o[x].am).localeCompare(String(o[y].am))); for (const t of tags.slice(0, tags.length - 60)) delete o[t]; }
     _h2BasisSpeicher = o;
     try { localStorage.setItem(PLAN_REJEU_BASIS_KEY, JSON.stringify(o)); } catch { /* disque plein : la note reste en mémoire */ }
   } catch { /* une note ratée : le rejeu enverra `null`, donc refus et semaine garée */ }
 }
-/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null`. */
+/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null` ; `undefined` si CE contenu a été déposé sans aucune lecture (le rejeu relit, comme ca85). */
 function _h2RejeuBasis(tag, roh) {
   try {
     const n = { ..._h2BasisSpeicher, ..._h2BasisLesen() }[tag];
     const inhalt = _h2Inhalt(roh);
+    if (n && inhalt && n.inhalt === inhalt && n.ohneLesung) return undefined;
     return n && inhalt && n.inhalt === inhalt && n.gelesen ? n.gelesen : null;
   } catch { return null; }
 }

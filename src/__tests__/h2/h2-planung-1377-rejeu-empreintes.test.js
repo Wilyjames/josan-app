@@ -74,7 +74,7 @@ describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file", 
     expect(w.length).toBe(1);
     expect(w[0].args.p_gelesen, "les empreintes du MOMENT de la mise en file, pas celles relues à l'instant").toEqual(G0);
     expect(ok).toBe(false);
-    expect(srv.woche.blocks ? JSON.stringify(srv.woche) : JSON.stringify(srv.woche)).toContain("Kollege hat geändert");
+    expect(JSON.stringify(srv.woche)).toContain("Kollege hat geändert");
     const offen = P.planRejeuOffen();
     expect(offen.map((x) => x.tag), "garée, visible").toEqual([TAG]);
     expect(JSON.parse(store[P.PLAN_REJEU_OFFEN_KEY])[TAG].json, "la saisie reste sur l'appareil").toBe(JSON.stringify(packWeek(stale)));
@@ -102,6 +102,16 @@ describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file", 
     expect(await P.rejeuInDieTabellen("plan:week:" + TAG, JSON.stringify(packWeek(stale)))).toBe(true);
     expect(geschrieben()[0].args.p_gelesen).toEqual(G0);
     expect(JSON.stringify(srv.woche)).toContain("Gerade getippt");
+    expect(P.planRejeuOffen()).toEqual([]);
+  });
+  it("④ K1-OFFLINE G35/G36 : démarrage à froid HORS LIGNE (aucune lecture), dépôt, retour du réseau, personne n'a écrit → la semaine passe, comme sur ca85", async () => {
+    const T4 = "09.11-15.11.26";   // un tag que les cas ①–③ n'ont jamais lu : aucune empreinte en mémoire
+    const getippt = { ...woche("Auf der Baustelle getippt"), tag: T4, monday: new Date(2026, 10, 9).toISOString() };
+    P.planungRepository.vormerkenWeek(T4, getippt);                // aucune empreinte connue au dépôt
+    const ok = await P.rejeuInDieTabellen("plan:week:" + T4, JSON.stringify(packWeek(getippt)));
+    expect(geschrieben()[0].args.p_gelesen, "sans lecture au dépôt : les empreintes relues au rejeu (comportement ca85), jamais null").toEqual(G0);
+    expect(ok).toBe(true);
+    expect(JSON.stringify(srv.woche)).toContain("Auf der Baustelle getippt");
     expect(P.planRejeuOffen()).toEqual([]);
   });
 });
