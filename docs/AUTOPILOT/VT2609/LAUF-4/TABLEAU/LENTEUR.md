@@ -123,3 +123,30 @@ r8 + r9 (lecture seule, coordinateur) → 10 local (boot + MA, avant/après) →
   - 8c (signal en broadcast) : 80 k changements × abonnés présents (1 à quelques-uns) ; sans `pg_stat_statements`, ni le temps par changement ni la part de Realtime ne se mesurent → non proposé.
 - Hypothèse restante, à MESURER avant tout levier : le décodage logique lit TOUT le WAL, y compris les réécritures d'`app_state` (valeurs de centaines de Ko, TOAST), même si `app_state` n'est pas publiée. Si c'est le poste dominant, le levier n'est pas Realtime mais le volume WAL d'`app_state` : ne plus réécrire la copie KV entière à chaque écriture de ligne (mineur 3.9 de l'audit), ne plus réécrire `plan:praesenz:*` à l'identique (lot hygiène, prio 8). Requêtes ajoutées : r8_6 (slots et retard), r8_7 (`pg_stat_replication_slots` : octets décodés et débordés), r8_8 (`pg_stat_wal`), r8_9 (TOAST d'app_state). Deux lectures à 24 h d'intervalle donnent le débit WAL et la part décodée par le slot Realtime.
 - Constat annexe (aucune correction nécessaire) : `versionsTout` saute l'invalidation des racines chat/notifications quand `tabellen_rt` est « SUBSCRIBED ». Ce canal ne s'ouvre plus jamais, la condition est donc toujours fausse et le filet de 2 min les relit : comportement correct, code mort à nettoyer un jour.
+
+## Point 10 — mesure locale (06.11, boot-zeit, monde de banc, RTT 150 ms, 1,5 Mo/s ; 390 = CPU ×4)
+A = prod `0da52d588` (ma_schlank aus) ; B = `4940c13b4` (ma_schlank an, comme en prod après le point 2). Médianes « Boot » (ms, depuis page.goto).
+
+| cas | rôle / appareil | A | B | écart |
+|---|---|---|---|---|
+| appareil NEUF (aucune rôle mémorisée) | mitarbeiter / 390 | 4 141 | 4 779 | +638 |
+| | kraftstoff / desktop | 4 323 | 5 346 | +1 023 |
+| | lnb / desktop | 4 776 | 5 890 | +1 114 |
+| | verwaltung / desktop | 4 787 | 5 743 | +956 |
+| | master / desktop | 4 820 | 5 727 | +907 |
+| rôle déjà mémorisée (`josan:letzteRolle`, cas courant) | mitarbeiter / 390 | 4 245 | 4 113 | −132 |
+| | kraftstoff / desktop | 4 156 | 4 156 | 0 |
+| | lnb / desktop | 4 350 | 4 469 | +119 |
+| | verwaltung / desktop | 4 796 | 4 861 | +65 |
+| | master / desktop | 4 696 | 4 675 | −21 |
+
+- Cause du recul « appareil neuf » : avec ma_schlank AN et sans rôle mémorisée, `vorladenZiel()` rend `null` (lib/maSchlank.js:79) → ni le préchargement à la Maske ni celui au jeton (AuthGate l.98, l.539) ne partent ; App + `geteilt` (946 Ko) attendent le profil (départ ≈ 2 580 ms au lieu de ≈ 820 ms). Ce n'est ni B-1 (1 Ko au démarrage) ni le point 1 (JS gz en baisse : 2 343 → 2 310).
+- Ce recul ne touche que la PREMIÈRE connexion sur un appareil (ou après effacement du stockage) ; ensuite le lot est neutre pour la Dispo (±120 ms, bruit) et gagne 132 ms pour le MA.
+- Levier possible (non codé, à décider) : sans rôle mémorisée, précharger `app` (le cas Dispo, le plus lourd) au lieu de rien — coût pour un MA neuf : le chunk App téléchargé pour rien une fois.
+- Mesure « rôle mémorisée » : copie locale de boot-zeit avec un `addInitScript` qui pose la clé ; non commitée.
+
+## Point 8 (complément demandé) — les 58 autres écrans faul d'App.jsx, hors ligne
+- Antérieurs au lot : 58 `faul(() => import(…))` en plus des 14 du point 1. Même trou que B-1 : un écran jamais ouvert en ligne ne s'ouvre pas hors ligne (le SW ne précache que KERN). Déjà en prod.
+- Coût pour les rendre tous disponibles hors ligne (en plus du démarrage et de B-1) : 51 fichiers, 541 953 o br.
+- Ceux qui comptent pour un MA hors ligne (rendus dans MA / MaAntraege / MaChat) : 14 — MaNkErklaerungen, MaStellungnahme, KraftstoffBereich, SakraLnBereich, MaDokument, KundenModusSperre (déjà dans geteilt-spaet, couvert par B-1), SakraMappe, MaChatSchichten, MaAbweichungMelden, AssistentFrage, MeineUnterschriften, MaSonstigeAntraege, MaAnschlaege, MaterialMaBereich : 13 fichiers, 104 819 o br. Dont AssistentFrage (53 815), SakraMappe (6 606), MaAbweichungMelden (2 139) déjà chargés au démarrage du MA (boot-zeit) → reste ≈ 42 Ko br.
+- Proposition pour le lot à part : étendre faulVorladen à la liste MA (≈ 42 Ko br au repos) ; les 44 écrans Dispo restent à la demande.
