@@ -278,7 +278,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
-import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
+import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
 import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale } from "../modules/gemeinsam/zentralen.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
@@ -4431,7 +4431,7 @@ function Dispo(props){
   // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
   const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
   const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
-  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});const distMenueQ=useQuery({queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});   // M2 (K3-t3) : la matrice des distances, même requête que PlanEdit
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
   const fgMenueQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
@@ -5970,7 +5970,7 @@ function Dispo(props){
           fileWelt={menueWelt} aufschuebe={smartAufschuebe}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-          welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
+          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -6164,7 +6164,7 @@ function Dispo(props){
           <AssistentFrage ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-            welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
+            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
               verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
               maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
               antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -7869,9 +7869,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // première — la porte juge les papiers des DEUX, la paie ne lit que la première.
   const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
-  const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
-    monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),   // 27.10.2026 : la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin
-    verfuegbar:(n)=>verfAmTag(n,dd),
+  const assistCtx=(dd)=>assistentCtx({stammdaten:data.stammdaten,noten,monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),verfAmTag,schulungen:schulungsSperren(vw.schulungen||[]),tuerKontext},dd);   // K3 : assemblé par lib/assistent/assistCtx.js, le MÊME code que l'écran « assistent » (ctxFuer, Dispo)
+    // 27.10.2026 : vorwoche = la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin (passée à assistentCtx ci-dessus)
+    // verfuegbar(n) = verfAmTag(n,dd) : la disponibilité déclarée AU JOUR dd (construite par assistentCtx)
     // AUDIT 06.08 (JOSAN-P1-032) — `schulungen` n'était JAMAIS transmis :
     // `freieKandidaten` teste `schulungen && inSchulung(...)`, donc le verrou
     // des formations restait inerte. Le n°72 dit pourtant : « pendant ce temps
@@ -7879,13 +7879,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // commentaire du filtre annonçait « une exclusion dure, au même titre
     // qu'un congé » — elle ne s'appliquait pas une seule fois.
     // `abs` ne contient que les Anträge (Urlaub/Krank), jamais les Schulungen.
-    schulungen:schulungsSperren(vw.schulungen||[]),
+    // schulungen = schulungsSperren(vw.schulungen) : l'exclusion dure des formations, passée plus haut à assistentCtx
     // U0.2 : LA PORTE, litteralement. Ce n'est plus « le meme verrou que
     // setP » par ressemblance — c'est le meme contexte, passe a la meme
     // fonction. JOSAN-P1-022 ne peut plus revenir par derive, parce qu'il
     // n'y a plus deux codes a deriver. L'assistant appelle la porte
     // lui-meme : rien a oublier de brancher.
-    tuerKontext});
+    // tuerKontext : la porte unique, passée telle quelle à assistentCtx
   // Wortlaut (30) : l'assistant doit proposer ceux qui MATCHENT avec la
   // fonction voulue. Encore faut-il savoir laquelle : c'est celle du premier
   // poste ouvert du jour — exactement celui que « 1-Klick einplanen » remplira.
