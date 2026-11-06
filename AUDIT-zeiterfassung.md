@@ -142,8 +142,18 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
 
 **Banc.** `zf05-…` : témoin Urlaub vert (la cloche part) ; Krank rouge (0 cloche).
 
-## Reste à lire / non couvert (état au premier push)
-- absences qui chevauchent une Schicht (paie double Krank+heures connue, à re-mesurer) ;
-- correction après validation / mois clos (`abschlussWache`) ;
-- pause réelle (`ist.pause`) jamais saisie ni lue par la paie (clause 24) ;
-- RPC/policies `ist_zeiten`, `zeitbefunde`, `urlaub_konto` ; écrans Zeiterfassung.jsx, PraesenzKontrolle.
+## Couvert / conforme / reste à lire
+
+**Lu et conforme (preuve par lecture ou sonde)** : Krank avec AU pendant un Urlaub (le Krank
+remplace l'Urlaub, pas de double journée) ; Urlaub sur un férié (journée « Feiertag », pas
+« Urlaub ») ; Krank + heures le même jour signalé par le Prüfassistent (NW02) ; Ist corrigé après
+Freigabe perd « ok » (Zeiterfassung et PraesenzKontrolle passent par `istSetzen`, `geprueft`
+retiré) ; garde serveur geprüft/ok pour le MA (trg_15z, 20261104080000) ; MA hors ligne SANS
+écriture concurrente : rejeu OK (ZF-02 sondes a/b) ; mois clos : `abschlussWache` sur
+`istSetzen`/`abwesenheitEintragen`/reprise, et le MA est renvoyé vers une Lohn-Klärung ;
+changement d'heure 25.10/29.03 (`netMinutes` avec date : 510 / 390 min pour 22–06) ; reprise
+d'une absence bureau rend les jours au compte.
+
+**Reste à lire** : `antraege` (Schichttausch après saisie d'Ist — même famille positionnelle que
+ZF-06, à mesurer), `pflichten`, `src/ma/MaSchlank.jsx` ligne par ligne, Sakra « nurHeute »
+côté porte (la porte n'impose pas le jour), RPC `kv_tabellen_lesen` pour `ist`/`zeitbefunde`.
