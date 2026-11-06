@@ -13,8 +13,11 @@
 --   · un Vorschuss DÉCIDÉ (genehmigt, abgelehnt) ou RETENU (abgezogen) ne
 --     change plus de statut, SAUF genehmigt → abgezogen avec
 --     schreiben.lohn_abzuege (la retenue du Lohn) ;
---   · un Vorschuss genehmigt ne disparaît pas de la liste et ne passe pas à
---     la corbeille (geloescht).
+--   · un Vorschuss genehmigt ne disparaît pas de la liste, ne passe pas à
+--     la corbeille (geloescht) et ne change pas de montant ;
+--   · relecture A.rel-paie L-D45-T : est Vorschuss toute entrée dont l'ancien
+--     OU le nouveau typ est « vorschuss » ; changer le typ exige
+--     antraege.vorschuss_entscheiden.
 -- Le retrait par le MA avant décision (kollege / beantragt → entfallen,
 -- antraege/repository.js:1066) reste libre. Lohn, GF, Admin : non touchés.
 -- ROLLBACK : rejouer la fonction de 20261027040785.
@@ -56,14 +59,23 @@ begin
     return new;
   end if;
   for e in select x from jsonb_array_elements(v_neu -> 'antraege') x loop
-    if jsonb_typeof(e) <> 'object' or coalesce(e ->> 'typ', '') <> 'vorschuss' then continue; end if;
+    if jsonb_typeof(e) <> 'object' then continue; end if;
     a := null;
     if jsonb_typeof(v_alt -> 'antraege') = 'array' then
       select y into a from jsonb_array_elements(v_alt -> 'antraege') y
        where jsonb_typeof(y) = 'object' and y ->> 'id' = e ->> 'id' limit 1;
     end if;
+    -- relecture L-D45-T : un Vorschuss par l'ANCIEN ou le NOUVEAU typ ; changer le typ = décider
+    if coalesce(e ->> 'typ', '') <> 'vorschuss' and coalesce(a ->> 'typ', '') <> 'vorschuss' then continue; end if;
+    if a is not null and (a ->> 'typ') is distinct from (e ->> 'typ') then
+      raise exception '%', v_msg using errcode = '42501';
+    end if;
     v_vor := a ->> 'status';
     v_nach := e ->> 'status';
+    -- le montant d'un Vorschuss accordé ne change pas sans le droit
+    if v_vor = 'genehmigt' and (a -> 'betrag') is distinct from (e -> 'betrag') then
+      raise exception '%', v_msg using errcode = '42501';
+    end if;
     -- un Vorschuss accordé ne passe pas à la corbeille sans le droit
     if v_vor = 'genehmigt' and v_nach = 'genehmigt'
        and coalesce(a ->> 'geloescht', 'false') <> 'true' and coalesce(e ->> 'geloescht', 'false') = 'true' then

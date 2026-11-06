@@ -253,3 +253,41 @@ describe("témoin L-D2 · la projection du miroir ne perd rien", () => {
     expect(r.c).toBeNull();
   }, 120000);
 });
+
+// ---------- relecture A.rel-paie : L-D45-T, L-D6-R, demo: ----------
+describe("témoins relecture · typ, montant, storno, demo:", () => {
+  it("L-D45-T · l'Einsatzleiter ne fait pas d'un « sonstiges » un Vorschuss (typ changé)", async () => {
+    await setzen(db, K, { antraege: [{ ...V, typ: "sonstiges", status: "beantragt" }], checkins: [] });
+    await aendern(db, "einsatzleiter", K, auf({ typ: "vorschuss" }));
+    expect((await status()).typ).toBe("sonstiges");
+  }, 120000);
+  for (const wer of ["einsatzleiter", "teamleiter", "verwaltung"]) {
+    it(`L-D45-T · ${wer} ne change pas le montant d'un Vorschuss accordé`, async () => {
+      await setze("genehmigt");
+      await aendern(db, wer, K, auf({ betrag: 50 }));
+      expect((await status()).betrag).toBe(500);
+    }, 120000);
+  }
+  it("L-D45-T · Lohn change le typ et le montant (il décide)", async () => {
+    await setze("genehmigt");
+    const r = await aendern(db, "lohn", K, auf({ betrag: 450 }));
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+    expect((await status()).betrag).toBe(450);
+  }, 120000);
+  it("L-D6-R · Lohn confirme une retenue proposée d'un mois clos (vorgeschlagen → bestaetigt reste permis)", async () => {
+    await setzen(db, "state:monatsabschluss", { "2026-09": { monat: "2026-09", status: "geschlossen" } });
+    await setzen(db, "state:fuelreq", { ...fuel("geprueft"), lohnabzuege: [{ id: "la-v", maId: "anna-a", betrag: 60, monat: "2026-09", status: "vorgeschlagen" }] });
+    const r = await aendern(db, "lohn", "state:fuelreq", (s) => ({ ...s, lohnabzuege: s.lohnabzuege.map((l) => ({ ...l, status: "bestaetigt" })) }));
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+  }, 120000);
+  it("L-D6-R · une retenue d'un mois OUVERT se storniert et se retire", async () => {
+    await setzen(db, "state:fuelreq", { ...fuel("geprueft"), lohnabzuege: [{ id: "la-o", maId: "anna-a", betrag: 60, monat: "2026-12", status: "bestaetigt" }] });
+    const r = await aendern(db, "kraftstoff", "state:fuelreq", (s) => ({ ...s, lohnabzuege: s.lohnabzuege.map((l) => ({ ...l, status: "storniert" })) }));
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+  }, 120000);
+  it("demo: · le mois clos du monde demo garde demo:state:fuelreq, et celui du monde réel ne le garde pas", async () => {
+    await setzen(db, "demo:state:monatsabschluss", { "2026-07": { monat: "2026-07", status: "geschlossen" } });
+    expect((await q("select public.lohnmonat_geschlossen('2026-07', 'demo:') d, public.lohnmonat_geschlossen('2026-07') r"))[0]).toEqual({ d: true, r: false });
+    expect((await q("select public.lohnmonat_geschlossen('2026-09', 'demo:') d"))[0].d).toBe(false);
+  }, 120000);
+});
