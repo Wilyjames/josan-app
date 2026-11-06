@@ -103,3 +103,26 @@ describe("Gruppe « Dispo » · Magazin (Demo) und Fenster", () => {
     expect(await zeilen("k-tom")).toEqual([]);
   });
 });
+
+describe("Gruppe « Dispo » · Arten : Empfehlung und Verweis, sonst nichts", () => {
+  const V = { typ: "baustelle", id: "b7", label: "Baustelle Tor 3" };
+  it("der Inhalt : Empfehlung (Titel nötig) und Verweis ja ; Aufgabe, Frage, Erinnerung nein", () => {
+    expect(gruppeInhalt({ text: "Kran ab 7", art: "empfehlung", titel: "Kran" })).toEqual({ text: "Kran ab 7", art: "empfehlung", titel: "Kran" });
+    expect(() => gruppeInhalt({ text: "x", art: "empfehlung" })).toThrow(/Titel/);
+    expect(gruppeInhalt({ art: "verweis", verweis: V })).toEqual({ text: "Verweis: Baustelle Tor 3", art: "verweis", verweis: V });
+    expect(() => gruppeInhalt({ text: "x", art: "verweis" })).toThrow(/Verweis/);
+    for (const art of ["aufgabe", "frage", "erinnerung"]) expect(() => gruppeInhalt({ text: "x", titel: "t", art })).toThrow(/Gruppe/);
+  });
+  it("der Composer der Gruppe bietet Nachricht, Empfehlung, Verweis — nie Aufgabe, Frage, Erinnerung", async () => {
+    await dispoGruppeRepository.senden(TOM, "g1", { text: "Kran ab 7", art: "empfehlung", titel: "Kran" });
+    await dispoGruppeRepository.senden(TOM, "g2", { art: "verweis", verweis: V });
+    gruppeSetzen(await dispoGruppeRepository.lesen(EVA, P));
+    const html = mal(<DispoTeamPanel ich={ICH_EVA} dispoProfiles={P} dispoMsgs={[]} praesenz={{}} start={GRUPPE_ID} konten={null} />);
+    const composer = html.slice(html.indexOf('class="dt-composer"'));
+    for (const a of ["nachricht", "empfehlung", "verweis"]) expect(composer).toContain('data-anker="dispoteam.art.' + a + '"');
+    for (const a of ["aufgabe", "frage", "erinnerung"]) expect(composer).not.toContain('data-anker="dispoteam.art.' + a + '"');
+    expect(html).toContain('data-art="empfehlung"');
+    expect(html).toContain("Baustelle Tor 3");
+    expect(html).not.toContain("Als Aufgabe übernehmen");
+  });
+});

@@ -625,7 +625,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
             <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} /></aside>
           {inGruppe
-            ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} onZurueck={() => setGewaehlt("")} />
+            ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} VerweisWahl={VerweisWahl} quellen={quellen} onVerweis={onVerweis} onZurueck={() => setGewaehlt("")} />
             : kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
                 quellen={quellen} onVerweis={onVerweis} onReaktionenGesehen={onReaktionenGesehen} konten={kontenStand.konten}

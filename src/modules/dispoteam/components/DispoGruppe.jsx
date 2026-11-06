@@ -13,21 +13,28 @@ import { EmojiWahl } from "./Moderne.jsx";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
 import { audioNachricht } from "../audio/vertrag.js";
-import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE_NAME } from "../gruppe.js";
+import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE_NAME, GRUPPE_ARTEN } from "../gruppe.js";
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useMinute } from "../hooks.js";
 import { mitTagen, zitatBauen, zitatName } from "../modern.js";
-import { istVon, TEXT_MAX } from "../logic.js";
+import { istVon, TEXT_MAX, TITEL_MAX } from "../logic.js";
+
+// Im Composer der Gruppe : Nachricht, Empfehlung, Verweis — nie Aufgabe, Frage, Erinnerung
+// (der Server lehnt sie ab, 20261106150100). Sprachnachricht über die Aufnahme.
+const COMPOSER_ARTEN = [["nachricht", "nachricht", "Nachricht"], ["empfehlung", "empfehlung", "Empfehlung"], ["verweis", "verweis", "Verweis"]];
 
 const neueId = () => "dg-" + (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 
-export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe = { nachrichten: [], mitglieder: [], stumm: false }, onZurueck = () => {}, toast, Blase = null, audioAn = false }) {
+export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe = { nachrichten: [], mitglieder: [], stumm: false }, onZurueck = () => {}, toast, Blase = null, audioAn = false, VerweisWahl = null, quellen = null, onVerweis = () => {} }) {
   const meinIch = useMemo(() => ({ email: ich.email, id: ich.kontoId, name: ich.name }), [ich.email, ich.kontoId, ich.name]);
   const jetzt = useMinute();
   const eintraege = useMemo(() => mitTagen(gruppe.nachrichten || [], jetzt), [gruppe.nachrichten, jetzt]);
   const [text, setText] = useState("");
   const [zitat, setZitat] = useState(null);
+  const [art, setArt] = useState("nachricht");
+  const [titel, setTitel] = useState("");
+  const [verweis, setVerweis] = useState(null);
   const [emojiOffen, setEmojiOffen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [audioPhase, setAudioPhase] = useState("bereit");
@@ -53,11 +60,14 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const nachSenden = async () => { gruppeAnkuendigen(); await gruppeLaden(); };
   const senden = async () => {
     const t = text.trim();
-    if (!t || busy) return;
+    if (busy) return;
+    if (art === "nachricht" && !t) return;
+    if (art === "empfehlung" && !titel.trim()) { toast && toast(tt("Titel der Empfehlung fehlt"), "warn"); return; }
+    if (art === "verweis" && !verweis) { toast && toast(tt("Verweis wählen"), "warn"); return; }
     setBusy(true);
     try {
-      await dispoGruppeRepository.senden(meinIch, neueId(), { text: t, zitat });
-      setText(""); setZitat(null); setEmojiOffen(false);
+      await dispoGruppeRepository.senden(meinIch, neueId(), { text: t, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat });
+      setText(""); setZitat(null); setEmojiOffen(false); setTitel(""); setVerweis(null); setArt("nachricht");
       await nachSenden();
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gesendet"), "err"); }
     finally { setBusy(false); }
@@ -74,14 +84,14 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
     catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
   };
   const h = useMemo(() => ({
-    onVorschau: () => {}, onAufgabe: () => {}, onBezug: () => {}, onAntwort: () => {}, onErledigt: () => {}, onAbsagen: () => {}, onVerweis: () => {}, onNochmal: () => {},
+    onVorschau: () => {}, onAufgabe: () => {}, onBezug: () => {}, onAntwort: () => {}, onErledigt: () => {}, onAbsagen: () => {}, onVerweis, onNochmal: () => {},
     onReagieren: (m, emoji) => { dispoGruppeRepository.reagieren(meinIch, m.id, emoji, m).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => toast && toast(tt((e && e.message) || "Reaktion nicht gespeichert"), "err")); },
     onAntworten: (m) => { setZitat(zitatBauen(m)); if (taRef.current) taRef.current.focus(); },
     onZitat: (id) => {
       const el = fadenRef.current && fadenRef.current.querySelector("[data-msg-id=\"" + String(id).replace(/"/g, "") + "\"]");
       if (el && el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" });
     },
-  }), [meinIch, toast]);
+  }), [meinIch, toast, onVerweis]);
   const zahl = (gruppe.mitglieder || []).length;
   return (
     <section className="dt-gespraech dt-gruppe-faden" aria-label={tt("Gruppe") + " " + GRUPPE_NAME} data-anker="dispoteam.gruppe">
@@ -102,12 +112,18 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
           <p>{tt("Alle aus der Disposition lesen hier mit und können schreiben.")}</p></div>}
         {Blase && eintraege.map(({ tag, m }) => [
           tag && <div key={"t:" + m.id} className="dt-tag" role="separator"><span>{tt(tag)}</span></div>,
-          <Blase key={m.id} m={m} mein={istVon(m, meinIch)} kollege={null} art={m.art === "audio" ? "audio" : "nachricht"} jetzt={jetzt} ich={meinIch} h={h}
-            quellen={null} busy={busy} mitglieder={gruppe.mitglieder} />,
+          <Blase key={m.id} m={m} mein={istVon(m, meinIch)} kollege={null} art={GRUPPE_ARTEN.includes(m.art) ? m.art : "nachricht"} jetzt={jetzt} ich={meinIch} h={h}
+            quellen={quellen} busy={busy} mitglieder={gruppe.mitglieder} />,
         ])}
         <div ref={endeRef} />
       </div>
       <div className="dt-composer">
+        {!nimmtAuf && <div className="dt-arten" role="tablist" aria-label={tt("Art")} data-anker="dispoteam.arten">
+          {COMPOSER_ARTEN.map(([a, ic, wort]) => <button key={a} type="button" role="tab" aria-selected={art === a} className={"dt-art" + (art === a ? " an" : "")}
+            onClick={() => setArt(a)} data-anker={"dispoteam.art." + a}><DtIcon name={ic} groesse={15} />{tt(wort)}</button>)}
+        </div>}
+        {!nimmtAuf && art === "empfehlung" && <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt("Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />}
+        {!nimmtAuf && art === "verweis" && VerweisWahl && <VerweisWahl quellen={quellen} wert={verweis} onWahl={setVerweis} />}
         {zitat && <div className="dt-zitat-band" data-anker="dispoteam.zitat.band"><DtIcon name="antworten" groesse={16} />
           <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitatName(zitat, meinIch)}</b><span>{zitat.text}</span></span>
           <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
