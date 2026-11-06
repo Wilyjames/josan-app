@@ -10,8 +10,8 @@
   - storage.js:1024 (retour d'un compte), :1113/1114 (saisie sans compte connu), :1022/1021 (entrée sans signature) ;
   - supabase.js:353 : une part lue avant un changement de droits peut être réécrite comme valeur entière (le mécanisme teil_umfang a été retiré : sans sortie à l'écran) ;
   - la paire state:dispomsgs|nachrichten du semis : c'est un droit, Wilfrid décide.
-- **Mineurs déclarés** : h2GleicheIndizes (une ré-indexation qui garde le jeu de chemins) ; zurEntscheidungParken pose « kollision » sur un « verweigert » ; « Prüfen & senden » n'est atteignable que hors ligne (OfflineLeiste) ; korbAnhaengen sans plafond ; quelques bancs qui ne prouvent rien (vorab de schreibungVormerken, garde 2986, ).
-- **LISTE EXACTE des 37 commits (sans les fusions)**, 3c3577d6a..57734cf9b, dans l'ordre. Les 36 premiers sont H2, à reprendre en cherry-pick -x vers A ; le dernier (a0cc2762b) est CLAUSE 541 :
+- **Mineurs déclarés** : h2GleicheIndizes (une ré-indexation qui garde le jeu de chemins) ; zurEntscheidungParken pose « kollision » sur un « verweigert » ; « Prüfen & senden » n'est atteignable que hors ligne (OfflineLeiste) ; korbAnhaengen sans plafond ; quelques bancs qui ne prouvent rien (vorab de schreibungVormerken, garde 2986, `||stand.am`).
+- **LISTE EXACTE des 37 commits (sans les fusions)**, 3c3577d6a..57734cf9b, dans l'ordre de git log --reverse. Tous sont H2, à reprendre en cherry-pick -x vers A, SAUF a0cc2762b (ligne 24, CLAUSE 541, propre à epic-hamilton) :
 ```
 ee438f1ac H2 · storage.js:2353 : la fusion automatique lit l'heure du serveur sous `am`
 37cb68a1e H2 · storage.js:2205 : la fusion à trois voies ne tranche plus seule les données positionnelles
