@@ -102,7 +102,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
     const plan = (t) => t.split("\n").filter((l) => !/^argv :|ESSAI À BLANC/.test(l));
     expect(plan(a.text)).toEqual(plan(b.text));
     expect(a.text).toMatch(/à réinjecter : 3/);
-    const { empfaenger: _e, ...ohne } = daten;
+    const ohne = { ...daten }; delete ohne.empfaenger;
     const g = join(dir, "r1-trou.json"); writeFileSync(g, JSON.stringify(ohne));
     const c = await jouer([...ARGS, `--lesen-aus=${g}`]);
     expect(c.code).toBe(2);

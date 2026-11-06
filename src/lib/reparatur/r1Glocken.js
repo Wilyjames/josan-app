@@ -30,7 +30,7 @@ export function istDasselbe(n, z) {
 /** Le lot tel que l'app l'enverrait : l'avis du KV sans son horodatage
  *  (glocke_senden ne le prend pas : la table date la ligne elle-même). */
 export function alsSendung(n) {
-  const { created_at: _c, ...rest } = n;
+  const rest = { ...n }; delete rest.created_at;
   return rest;
 }
 

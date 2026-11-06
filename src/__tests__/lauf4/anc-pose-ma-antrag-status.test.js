@@ -14,7 +14,7 @@
 //  le porte pas), vert après.
 // ============================================================
 import { readFileSync, readdirSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
 
 const APP = resolve(process.cwd(), "src/legacy/App.jsx");

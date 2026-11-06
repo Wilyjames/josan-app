@@ -1,6 +1,6 @@
 // SONDE (relecture) — H2-bis · 2 à la PORTE DES LIGNES (zeilenTuerInDerSchlange) : R retenue sur K,
 // S arrive par la porte, la porte répond collision / Schrumpf / refus / réseau : R ne doit pas disparaître.
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { welt, platte, ladeStorage } from "../h2/_fusion-welt.js";
 let W, P, S;
 const K = "state:h2bis_tuer";
@@ -21,7 +21,7 @@ async function mitTuer(fehler, rGeparkt) {
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 const KOLL = () => Object.assign(new Error("Kollision: " + K), { kollision: true });
-const SCHRUMPF = () => Object.assign(new Error("schrumpf"), { schrumpf: true, code: "P0001", message: "Schrumpf-Wache" });
+
 describe("sonde porte des lignes", () => {
   for (const [name, fe] of [["collision", KOLL]]) for (const g of [false, true]) it(`${name} à la porte, R ${g ? "garée" : "retenue"} : R ou S reste en file`, async () => {
     const f = await mitTuer(fe, g);

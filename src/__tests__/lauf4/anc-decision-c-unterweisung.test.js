@@ -10,7 +10,7 @@
 //  introuvables. Le banc lit la SOURCE du Drehbuch et du composant.
 // ============================================================
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
 
 const D = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/";

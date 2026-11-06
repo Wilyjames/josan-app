@@ -15,7 +15,7 @@ import { welt, platte, NETZ } from "../h2/_fusion-welt.js";
 import { warteschlangeBild } from "../../modules/diagnose/warteschlange.js";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
-const bytes = (x) => new TextEncoder().encode(JSON.stringify(x)).length;
+
 // la table mesure octet_length(details::jsonb::text) : une espace après ':' et ',' hors chaînes
 const pgBytes = (x) => new TextEncoder().encode(JSON.stringify(x).replace(/("(?:[^"\\]|\\.)*")|([:,])/g, (m, s, p) => (s ? s : p + " "))).length;
 async function laden(W, P, tabelle = [], mess = pgBytes) {

@@ -1518,7 +1518,7 @@ export async function planRejeuErneut({ nurNetz = false } = {}) {
     // La semaine retenue ne repart que si la copie KV la porte encore : une
     // écriture plus récente (d'ici ou d'ailleurs) ne se fait pas écraser par
     // une fassung périmée — elle est dite « überholt » (Befund 5).
-    let jetzt = null, meine = null, frisch = false;   // H2 · planung.js:1520 — FERMÉ EN CAS D'ÉCHEC : sans lecture fraîche du serveur, rien ne part
+    let jetzt = null, meine = null, frisch = false; /* eslint-disable-line no-useless-assignment -- fermé en cas d'échec, voulu */   // H2 · planung.js:1520 — FERMÉ EN CAS D'ÉCHEC : sans lecture fraîche du serveur, rien ne part
     try { meine = JSON.parse(e.json); jetzt = await sGet("plan:week:" + tag, null); frisch = frischGelesen("plan:week:" + tag); } catch { frisch = false; /* lecture ratée ou entrée illisible : l'entrée reste telle quelle, gardée, et se retente au prochain retour du réseau */ }
     if (!frisch || !meine) continue; if (!jetzt || !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }   // copie de l'appareil (miroir) ≠ preuve ; KV sans semaine = « überholt », gardée, visible
     if (!rejeuMeins(e)) continue;   // le compte a changé pendant la lecture : rien ne part sous le mauvais compte

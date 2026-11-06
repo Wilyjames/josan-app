@@ -100,7 +100,7 @@ describe("R4 · l'audit ouvert, lecture seule", { timeout: 600000 }, () => {
     const plan = (t) => t.split("\n").filter((l) => !/^argv :|ESSAI À BLANC/.test(l));
     expect(a.code).toBe(0);
     expect(plan(a.text)).toEqual(plan(b.text));
-    const { journal: _j, ...ohne } = daten;
+    const ohne = { ...daten }; delete ohne.journal;
     const g = join(dir, "r4-trou.json"); writeFileSync(g, JSON.stringify(ohne));
     expect((await jouer(["--welt=staging", `--lesen-aus=${g}`])).code).toBe(2);
     const w = await jouer(["--welt=staging", "--anwenden"], { sqlTuer: sql, freigabe: true });

@@ -9,7 +9,7 @@
 //  Rouge à 8da506a72 (ancre absente), vert après la pose.
 // ============================================================
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
 
 const CAS = [

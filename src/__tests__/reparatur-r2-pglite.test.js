@@ -162,7 +162,7 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     const plan = (t) => t.split("\n").filter((l) => !/^argv :|ESSAI À BLANC/.test(l));
     expect(a.code).toBe(0);
     expect(plan(a.text)).toEqual(plan(b.text));
-    const { journal: _j, ...ohne } = daten;
+    const ohne = { ...daten }; delete ohne.journal;
     const g = join(dir, "r2-trou.json"); writeFileSync(g, JSON.stringify(ohne));
     expect((await jouer(["--welt=staging", `--lesen-aus=${g}`])).text).toMatch(/« journal » manque/);
     expect((await jouer(["--welt=staging", "--erwartet=6", "--anwenden", AK], { sqlTuer: sql, freigabe: true })).code).toBe(2);

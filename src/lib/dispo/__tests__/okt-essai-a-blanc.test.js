@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join } from "node:path"; import process from "node:process";
 import * as XLSX from "xlsx";
 import { packWeek } from "../../woche.js";
 import { main, dateiSql, schluesselListe, ANWENDEN_FREIGEGEBEN } from "../../../../scripts/dispo/woche-ersetzen.mjs";

@@ -17,7 +17,7 @@ import { stubWelt, stubLocalStorage, montieren, platte, TUNNEL, A } from "../h2/
 const basis = (ls) => JSON.parse(ls.getItem("ausstand:basis") || "{}");
 
 describe("H2-bis · 1 — ausstand:basis entre onglets", () => {
-  let welt, ls, TabA, TabB;
+  let welt, ls, TabB;
   beforeEach(async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "info").mockImplementation(() => {});
@@ -31,7 +31,7 @@ describe("H2-bis · 1 — ausstand:basis entre onglets", () => {
     TabB = await montieren(welt, ls);
     await TabB.sSet("state:b1", { y: 1 });            // B lit (et met en cache) la base
     expect(basis(ls)["state:e"], "B a lu la base de E").toBeTruthy();
-    TabA = await montieren(welt, ls);
+    await montieren(welt, ls);
   });
   afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
