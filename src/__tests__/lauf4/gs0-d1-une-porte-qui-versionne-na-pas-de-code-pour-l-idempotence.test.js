@@ -151,7 +151,10 @@ describe(`LAUF 4 · GS-0 · D1 ⑤ une porte qui versionne n'avait pas de code p
     expect(fin).toBeGreaterThan(i);
     const corps = p.slice(i, fin);
     // la branche lit le code de la colonne voisine, sur la MÊME porte…
-    expect(corps).toContain('const dcI = standVon(k, "DOUBLE CLICK");');
+    // 05.11.2026 (vague 3, 47717eddd) : le code DOUBLE CLICK se lit désormais par
+    // `doppelStand(k)`, qui rend aussi la décision « une ligne par ouverture »
+    // de la fiche. La branche reste celle de la même porte.
+    expect(corps).toMatch(/const dcI = (?:standVon\(k, "DOUBLE CLICK"\)|doppelStand\(k\));/);
     // …et juge la seconde sortie au lieu de la tenir pour un doublon
     expect(corps).toContain('if (["D3", "D5"].includes(dcI.code)) return zweiteSortie(k, { ...s, code: dcI.code }, "IDEMPOTENCE");');
     // elle ne rend plus l'injouable d'avant

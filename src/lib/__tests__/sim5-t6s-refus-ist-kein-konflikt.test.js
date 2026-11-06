@@ -256,7 +256,17 @@ describe("T6-S (a) et (c) — la collision reste la collision, mot pour mot", ()
 
 describe("T6-S — la règle est écrite, et elle parle les cinq langues", () => {
   it("⑨ `supabase.js` : les deux chemins de collision restent, la relecture décide avant de nommer", () => {
-    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length).toBe(2);
+    // H2 (06.11.2026, grappe « lecture ») : quatre chemins de collision NOMMÉS ont été ajoutés exprès —
+    // lecture tombée (supabase.js:419) et écriture sans version connue (supabase.js:1115-1117, ohneErwartungSchreiben,
+    // qui relit la ligne AVANT de nommer). Ils sont énumérés ici : tout AUTRE chemin fait tomber le banc.
+    const H2_WEGE = [
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
+      "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
+      "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+    ];
+    for (const w of H2_WEGE) expect(SUPA, "chemin H2 nommé").toContain(w);
+    expect((SUPA.match(/throw (?:Object\.assign\()?await kollisionsFehler\(key\)/g) || []).length, "les deux chemins d'avant + les quatre chemins H2 énumérés, aucun autre").toBe(2 + H2_WEGE.length);
     expect(SUPA).toContain("if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);");
     expect(SUPA).toMatch(/import \{ nullZeilenIstRefus, nurLesenRefus \} from "\.\/lib\/nullZeilenRefus\.js";/);
   });

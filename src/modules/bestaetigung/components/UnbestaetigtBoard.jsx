@@ -578,7 +578,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && zuErinnern.length > 0 && <span className="sec-act">
-          <button className="btn-dark" disabled={busy} onClick={alleErinnern}>
+          <button data-anker="einsatzleiter-unbest-erinnern" className="btn-dark" disabled={busy} onClick={alleErinnern}>
             ⏰ <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
@@ -687,7 +687,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               : <span className="fns" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
                   ⚠ {tt("kein Telefon")}</span>)}
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
-            <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
+            <button data-anker="einsatzleiter-unbest-rueckmeldung-erfassen" className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
               💬 {tt("Rückmeldung erfassen")}</button>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Startseite Josan Cockpit — Vorschlag</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D4BC85}a:hover{color:#F3E3B8}
+.st-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:stDraw 2.2s cubic-bezier(.65,0,.35,1) forwards}
+.st-mark path:nth-child(2){animation-delay:.1s}.st-mark path:nth-child(3){animation-delay:.25s}
+.st-mark path:nth-child(4){animation-delay:.35s}.st-mark path:nth-child(5){animation-delay:.45s}
+.st-mark path:nth-child(6){animation-delay:.55s}.st-mark path:nth-child(7){animation-delay:.65s}
+.st-mark path:nth-child(8){animation-delay:.72s}.st-mark path:nth-child(9){animation-delay:.8s}
+.st-up{animation:stUp .9s cubic-bezier(.2,.7,.2,1) both}
+.st-up2{animation:stUp .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.st-up3{animation:stUp .9s .45s cubic-bezier(.2,.7,.2,1) both}
+.st-sheen{background:linear-gradient(100deg,#C29A4B 0%,#F3E3B8 35%,#D9B36A 55%,#A9823D 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:stSheen 7s ease-in-out infinite}
+.st-inp{width:100%;box-sizing:border-box;min-height:50px;padding:0 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(7,14,23,.42);color:#fff;font:500 15px Inter,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.st-inp::placeholder{color:#8F9BAA}
+.st-inp:focus{border-color:#D9B36A;box-shadow:0 0 0 3px rgba(217,179,106,.18)}
+.st-btn{transition:transform .17s,box-shadow .17s}
+.st-btn:hover{transform:translateY(-1px);box-shadow:0 16px 36px -10px rgba(194,154,75,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.st-tab{flex:1;min-height:44px;border:none;border-radius:11px;background:transparent;color:#B9C4D2;font:800 14px Inter,system-ui,sans-serif;cursor:pointer}
+.st-tab.on{background:linear-gradient(135deg,#F0D48E 0%,#D9B36A 50%,#C29A4B 100%);color:#131A26;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px -4px rgba(217,179,106,.65)}
+.st-rail{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,179,106,.55),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:stRail 6s linear infinite}
+@keyframes stDraw{to{stroke-dashoffset:0}}
+@keyframes stUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes stSheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@keyframes stRail{0%{background-position:-60% 0}100%{background-position:160% 0}}
+@media (prefers-reduced-motion:reduce){.st-mark path{animation:none;stroke-dashoffset:0}.st-up,.st-up2,.st-up3,.st-sheen,.st-rail{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #0A1523; font-family: Inter, system-ui, sans-serif; color: #FFFFFF">
+  <video autoplay="" muted="" loop="" playsinline="" poster="/_blob/84e3cf8ab1355b461f3d3d1ea500c0e7" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04)">
+    <source src="/_blob/7cff8baa02b10ff7980771c870c083d7" type="video/mp4"></source>
+  </video>
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,14,23,.94) 0%, rgba(7,14,23,.80) 34%, rgba(7,14,23,.38) 62%, rgba(7,14,23,.52) 100%)"></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,14,23,.55) 0%, transparent 22%, transparent 70%, rgba(7,14,23,.85) 100%)"></div>
+  <div style="position: absolute; inset: 0; background: radial-gradient(700px 420px at 18% 38%, rgba(194,154,75,.16), transparent 70%)"></div>
+
+  <div style="position: absolute; inset: 22px; border: 1px solid rgba(217,179,106,.24); border-radius: 30px; pointer-events: none"></div>
+
+  <header style="position: absolute; top: 46px; left: 84px; right: 84px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-size: 12px; font-weight: 800; letter-spacing: 5px; color: #D4BC85">JOSAN-BAHNBETRIEB</div>
+  </header>
+
+  <div style="position: absolute; left: 84px; right: 84px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 64px">
+    <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 600px">
+      <svg class="st-mark" viewBox="24 76 560 236" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan-Bahnbetrieb" style="width: 260px; height: auto; margin: 0 0 22px -10px; filter: drop-shadow(0 14px 28px rgba(0,0,0,.6))">
+        <defs><linearGradient id="stg" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="584" y2="0"><stop offset="0" stop-color="#C29A4B" stop-opacity=".4"></stop><stop offset=".14" stop-color="#F3E3B8"></stop><stop offset=".42" stop-color="#D9B36A"></stop><stop offset=".72" stop-color="#C29A4B"></stop><stop offset="1" stop-color="#A9823D" stop-opacity="0"></stop></linearGradient></defs>
+        <g stroke="url(#stg)">
+          <path pathLength="1" d="M580 150 C 460 130, 330 120, 250 127 C 175 135, 118 167, 92 199 C 81 214, 92 227, 118 225 L 580 186" stroke-width="7"></path>
+          <path pathLength="1" d="M206 106 C 290 86, 400 88, 490 112" stroke-width="5"></path>
+          <path pathLength="1" d="M134 168 C 150 150, 172 142, 204 140 L 192 160 C 172 162, 152 166, 134 168 Z" stroke-width="5"></path>
+          <path pathLength="1" d="M232 158 C 330 141, 450 143, 580 160" stroke-width="4.5"></path>
+          <path pathLength="1" d="M188 190 C 300 167, 430 163, 580 174" stroke-width="4.5"></path>
+          <path pathLength="1" d="M84 242 C 220 232, 400 214, 580 196" stroke-width="6"></path>
+          <path pathLength="1" d="M36 264 L 330 227" stroke-width="4.5"></path>
+          <path pathLength="1" d="M58 286 L 440 232" stroke-width="4.5"></path>
+          <path pathLength="1" d="M180 302 L 580 214" stroke-width="5.5"></path>
+        </g>
+      </svg>
+      <div class="st-up" style="font-size: 12px; font-weight: 800; letter-spacing: 6px; color: #D4BC85; margin-bottom: 18px">EINSATZPLANUNG · BAHNBETRIEB</div>
+      <h1 class="st-up" style="margin: 0; font-size: 96px; line-height: .92; font-weight: 900; letter-spacing: -3px"><span class="st-sheen">Josan</span><br>Cockpit</h1>
+      <div class="st-up2" style="width: 72px; height: 2px; background: linear-gradient(90deg, #D9B36A, transparent); margin: 28px 0 22px"></div>
+      <p class="st-up2" style="margin: 0 0 8px; font-size: 22px; font-weight: 500; color: #E4E9EF">Willkommen zurück.</p>
+      <p class="st-up2" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .3px; color: #AEBAC8">Planung · Sicherheit · Team — alles im Blick.</p>
+    </div>
+
+    <div class="st-up3" style="width: 420px; flex: 0 0 420px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <form style="width: 420px; box-sizing: border-box; padding: 32px; border-radius: 26px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 100px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); display: flex; flex-direction: column; gap: 14px; position: relative">
+      <div style="position: absolute; top: 0; left: 32px; right: 32px; height: 1px; background: linear-gradient(90deg, transparent, rgba(243,227,184,.8), transparent)"></div>
+      <div style="font-size: 20px; font-weight: 800; letter-spacing: -.3px">Anmelden</div>
+      <div style="display: flex; gap: 6px; background: rgba(7,14,23,.40); border: 1px solid rgba(255,255,255,.10); border-radius: 14px; padding: 4px">
+        <button type="button" class="{{tabMa}}" aria-pressed="{{maOn}}" onClick="{{pickMa}}">Mitarbeiter</button>
+        <button type="button" class="{{tabDi}}" aria-pressed="{{diOn}}" onClick="{{pickDi}}">Disposition</button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #C7D0DB">E-Mail
+        <input class="st-inp" type="email" placeholder="name@beispiel.de" autocomplete="username">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #C7D0DB">Passwort
+        <span style="position: relative; display: block">
+          <input class="st-inp" type="{{pwTyp}}" placeholder="••••••••" autocomplete="current-password" style="padding-right: 50px">
+          <button type="button" aria-label="{{pwLabel}}" title="{{pwLabel}}" onClick="{{togglePw}}" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; background: none; color: #C7D0DB; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </span>
+      </label>
+      <button type="button" class="st-btn" style="margin-top: 6px; min-height: 52px; border: none; border-radius: 14px; background: linear-gradient(135deg, #E3C47F 0%, #C29A4B 55%, #A9823D 100%); color: #131A26; font: 800 16px Inter, system-ui, sans-serif; letter-spacing: .3px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 28px -10px rgba(194,154,75,.55), inset 0 1px 0 rgba(255,255,255,.45)">
+        <span>{{cta}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button type="button" style="min-height: 44px; background: none; border: none; color: #C7D0DB; font: 700 13px Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Passwort vergessen?</button>
+      <div style="font-size: 12px; line-height: 1.5; color: #C7D0DB">Anmeldung mit E-Mail und Passwort.</div>
+    </form>
+    <div style="margin-top: 10px; text-align: center; font-size: 13px; color: rgba(255,255,255,.82); text-shadow: 0 1px 8px rgba(0,0,0,.8)">© 2026 · Entwickelt von <span style="color: #E8BE5C; font-weight: 800; font-size: 14px; letter-spacing: .2px">Romuald Wilfrid Nya</span></div>
+    <nav aria-label="Rechtliches" style="display: flex; gap: 2px; justify-content: center">
+      <a href="#" style="display: inline-block; min-height: 32px; line-height: 32px; padding: 0 10px; font-size: 12px; color: rgba(255,255,255,.72); font-weight: 700; text-underline-offset: 3px">Impressum</a>
+      <a href="#" style="display: inline-block; min-height: 32px; line-height: 32px; padding: 0 10px; font-size: 12px; color: rgba(255,255,255,.72); font-weight: 700; text-underline-offset: 3px">Datenschutz</a>
+      <a href="#" style="display: inline-block; min-height: 32px; line-height: 32px; padding: 0 10px; font-size: 12px; color: rgba(255,255,255,.72); font-weight: 700; text-underline-offset: 3px">App installieren</a>
+    </nav>
+    </div>
+  </div>
+
+  <div class="st-rail" style="bottom: 22px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'ma', pw: false }; }
+renderVals() {
+const ma = this.state.tab === 'ma';
+return {
+tabMa: ma ? 'st-tab on' : 'st-tab',
+tabDi: ma ? 'st-tab' : 'st-tab on',
+maOn: ma ? 'true' : 'false',
+diOn: ma ? 'false' : 'true',
+cta: 'Anmelden',
+pwTyp: this.state.pw ? 'text' : 'password',
+pwLabel: this.state.pw ? 'Passwort verbergen' : 'Passwort anzeigen',
+togglePw: () => this.setState({ pw: !this.state.pw }),
+pickMa: () => this.setState({ tab: 'ma' }),
+pickDi: () => this.setState({ tab: 'di' })
+};
+}
+}
+</script>
+</body>
+</html>

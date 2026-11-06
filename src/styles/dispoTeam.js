@@ -117,6 +117,13 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-meta{display:flex;gap:8px;align-items:center;padding:0 8px;font-size:var(--fs-3xs);line-height:1.3;color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .dt-quittung{font-weight:650}
 .dt-quittung.ok{color:var(--akzent-tx)}
+.dt-zurueck-n,.dt-zurueck-ab{padding:0;border:0;background:none;font:inherit;font-size:var(--fs-3xs);color:var(--tx-muted);text-decoration:underline;cursor:pointer}
+.dt-zurueck-n:disabled{opacity:.5;cursor:default}
+.dt-zurueck-form{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dt-zurueck-form .inp{min-width:160px;font-size:var(--fs-xs)}
+.dt-zurueck-ok{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--akzent) 45%,transparent);background:var(--flaeche);font:inherit;font-size:var(--fs-3xs);font-weight:650;color:var(--tinte);cursor:pointer}
+.dt-zurueck-ok:disabled{opacity:.5;cursor:default}
+.dt-blase.dt-zurueckgezogen{background:var(--flaeche-tief);border-style:dashed;color:var(--tx-muted)}
 .dt-blase.dt-empf{padding:16px;border-radius:20px;background:color-mix(in srgb,var(--akzent) 8%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 45%,transparent);box-shadow:0 10px 24px -18px color-mix(in srgb,var(--tinte) 55%,transparent)}
 .dt-mein .dt-blase.dt-empf{background:color-mix(in srgb,var(--akzent) 14%,var(--flaeche))}
 .dt-empf-kopf{display:flex;flex-direction:column;gap:4px}

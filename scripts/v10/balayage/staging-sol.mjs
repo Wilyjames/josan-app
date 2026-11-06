@@ -43,8 +43,8 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
 import { MESSZEUGEN, sqlText, STAMMDATEN_KEY } from "./reset-september.mjs";
 
@@ -54,11 +54,25 @@ const APP_STATE = "public.app_state";
 const MEIN_PRAEFIX = "backup:staging-sol";
 
 const args = process.argv.slice(2);
+//  06.11.2026 (décision du coordinateur) : STAGING SEULEMENT. Toute --welt autre
+//  que staging est refusée, nommée, rc 2, AVANT toute connexion (ni jeton, ni .env).
+//  Tour 3 (m-4) : la vérification et main() ne jouent QUE si l'outil est lancé
+//  directement (if-main) ; un import ne lit rien, ne lance rien, ne sort pas.
+export const STAGING_REFUS = (w, espace = false) => `REFUS : staging-sol — outil « staging seulement » : --welt${espace ? " " : "="}${w} refusé (${espace ? "forme espacée : écrire --welt=staging ; " : ""}seul staging s'écrit, la production jamais). Aucune connexion, rien n'est écrit.`;
+/** Le refus du monde, ou null : toute --welt (forme espacée comprise) autre que --welt=staging. */
+export function stagingPruefen(argv) {
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!/^--welt(?:=|$)/.test(a)) continue;
+    if (!a.includes("=")) return STAGING_REFUS(argv[i + 1] ?? "", true);
+    const w = a.slice(a.indexOf("=") + 1);
+    if (w !== "staging") return STAGING_REFUS(w);
+  }
+  return null;
+}
 const ANWENDEN = args.includes("--anwenden");
 const SPIEGEL = args.includes("--spiegel");
 const ZEUGEN = args.includes("--zeugen");
-const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel", "--zeugen"].includes(x));
-if (inconnu) { console.error(`drapeau inconnu « ${inconnu} »`); process.exit(2); }
 
 // ---------- LES CLEFS QUI FONT LE SOL (et rien d'autre) ----------
 const SPIEGEL_KEYS = new Set([
@@ -265,4 +279,10 @@ async function zeugenSaeen(jeton, ref, S) {
   console.log(`FAIT : témoins ${S2.zeugen.length}/${MESSZEUGEN.length} sur staging (${S2.mitarbeiter} Mitarbeiter), ${doks.length} document(s) posé(s) — sauvegardes ${MEIN_PRAEFIX}:*:${ts}.`);
 }
 
-main().catch((e) => { console.error("ROUGE :", e.message); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const weltRefus = stagingPruefen(args);
+  if (weltRefus) { console.error(weltRefus); process.exit(2); }
+  const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel", "--zeugen", "--welt=staging"].includes(x));
+  if (inconnu) { console.error(`drapeau inconnu « ${inconnu} »`); process.exit(2); }
+  main().catch((e) => { console.error("ROUGE :", e.message); process.exitCode = 1; });
+}

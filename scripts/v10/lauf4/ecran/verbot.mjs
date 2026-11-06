@@ -30,6 +30,7 @@
 //  permis expressément (--basis-loeschen) : une fuite ne doit pas effacer le
 //  monde du test (donnees-de-test-ne-pas-effacer).
 // ============================================================
+import { istLeseRpc, LESE_FUNKTIONEN } from "../../../../src/lib/leseAufrufe.js";
 
 const METHODEN = new Set(["POST", "PATCH", "DELETE"]);
 const NAME = /^[a-z_][a-z0-9_]{0,62}$/i;
@@ -189,7 +190,28 @@ export function portaeWaehler(waehler) {
   // une portée n'est un CADRE que si elle est un ancêtre, donc séparée par une
   // espace ; collée à l'ancre, c'est un filtre du même élément et non un cadre.
   const cadre = vor && /[\s>]$/.test(s.slice(0, i)) ? vor : null;
-  return { anker: innen.anker, ankerWaehler: marke, familie: cadre ? cadre.replace(/="[^"]*"/g, "") : null, voll: s };
+  return { anker: innen.anker, ankerWaehler: marke, familie: familieDesCadres(cadre), voll: s };
+}
+
+/**
+ * LA FAMILLE D'UN CADRE : ses filtres de ligne réduits à leur présence
+ * (`[data-fuhrpark-key="x7"]` → `[data-fuhrpark-key]`), MAIS le nom de l'ancre
+ * gardé (`[data-anker="df.zeile"]` reste tel quel). Seconde relecture adverse :
+ * dépouiller aussi l'ancre faisait de la famille « n'importe quelle ancre de la
+ * page » (`[data-anker]`), et les ancres du menu « prouvaient » le refus sur une
+ * scène sans aucune ligne ; `[data-anker^="x"]` devenait même `[data-anker^]`,
+ * un sélecteur invalide.
+ *
+ * Rend `null` (non concluant) quand le cadre n'a AUCUN discriminant : `:root`,
+ * `html`, `body`, une balise seule, ou `[data-anker]` sans valeur.
+ */
+export function familieDesCadres(cadre) {
+  if (!cadre) return null;
+  const familie = String(cadre).replace(/\[(?!data-anker\s*[\]=^~$*|])([\w-]+)\s*([~^$*|]?=)\s*"[^"]*"\]/g, "[$1]");
+  const ankerMitWert = /\[data-anker\s*[~^$*|]?=\s*"[^"]+"\]/.test(familie);
+  const anderesAttribut = /\[(?!data-anker\s*[\]=^~$*|])[\w-]+[^\]]*\]/.test(familie);
+  const klasseOderId = /[.#][A-Za-z_-][\w-]*/.test(familie.replace(/"[^"]*"/g, ""));
+  return ankerMitWert || anderesAttribut || klasseOderId ? familie : null;
 }
 
 /**
@@ -306,13 +328,160 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
   if (a.deaktiviert) return { verweigert: true, art: "aktion-deaktiviert", motif: a.titel || "l'action est désactivée" };
   if (!befund.geklickt) return { verweigert: null, art: "aktion-da", motif: "l'action est offerte ; à blanc, elle n'est pas cliquée" };
   if (befund.meldung) {
-    const passt = !erwartetMotif || normMotif(befund.meldung).includes(normMotif(erwartetMotif));
+    const passt = !erwartetMotif || motifPasst(befund.meldung, erwartetMotif);
     return { verweigert: true, art: passt ? "meldung" : "meldung-anders", motif: befund.meldung };
   }
+  // 05.11.2026 (gate-sweep, constat de serene sur k10-unterkunft-refus-kosten) —
+  //  UN CLIC QUI N'ÉCRIT RIEN N'EST PAS UNE ACTION ACCEPTÉE. Quand le geste
+  //  désigne une ancre de NAVIGATION (« lage », que le profil a le droit
+  //  d'ouvrir) ou le bouton qui n'ouvre qu'un formulaire, le clic passe, aucun
+  //  refus ne se lit… et rien n'est écrit : l'action interdite n'a pas été
+  //  tentée. Conclure « angenommen » en faisait un FAIL de classe B faux. Si le
+  //  joueur a MESURÉ le fil (`geschrieben` connu) et n'y a vu aucune écriture,
+  //  l'essai d'interface ne conclut pas, et le dit. Inconnu : rien ne change.
+  if (befund.geschrieben === false)
+    return { verweigert: null, art: "geklickt-ohne-schreiben",
+      motif: "l'ancre cliquée n'a rien écrit et rien refusé : ce n'est pas l'action interdite (navigation ou ouverture d'un formulaire) — la recette doit viser l'action qui écrit" };
   return { verweigert: false, art: "angenommen", motif: "l'action offerte a été jouée sans refus visible" };
 }
 
-const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+/** 05.11.2026 — une requête du fil est-elle une LECTURE ? Les lectures de la
+ *  maison passent par des rpc nommées *_lesen, *_seite, *_bereit… ; tout autre
+ *  POST, PATCH ou DELETE compte comme une écriture.
+ *  Relecture de 90a3900d3 : la liste de la maison (src/lib/leseAufrufe.js,
+ *  « die EINE Stelle, an der die Maison sagt, welcher POST nur liest ») fait
+ *  foi aussi ici — `istLeseRpc` (règle des noms, LESE_RPCS, VOLATILE_LESER)
+ *  et LESE_FUNKTIONEN. Le fil ne porte pas le corps : une Edge-Funktion qui a
+ *  une action de lecture déclarée (admin-accounts : `list`, lancé par
+ *  kontenCache.js à l'ouverture de Stammdaten ou Verwaltung) ne PROUVE aucune
+ *  écriture ; elle compte comme lecture, et l'essai reste non concluant
+ *  plutôt que FAIL « angenommen ». */
+export function istLeseAnfrage(x) {
+  const pfad = String((x && x.pfad) || "");
+  // LA COQUE TOURNE EN FOND (journal du 26.11, k10-unterkunft-refus-kosten) :
+  // le jeton de session, la cloche (`glocke_meldungen`, et le retrait des avis
+  // périmés `glocke_zurueckziehen`), la montre (`waechter_uhr_stand`), le
+  // compteur d'usage (`verlauf_nutzung`) et le compteur des pièces dues
+  // partent pendant n'importe quel geste. Les compter comme écritures du clic
+  // rendait « angenommen » sur un clic de navigation.
+  if (/^\/auth\/v1\//.test(pfad)) return true;
+  const f = pfad.match(/^\/functions\/v1\/([a-z0-9_-]+)\/?$/i);
+  if (f) return Object.prototype.hasOwnProperty.call(LESE_FUNKTIONEN, f[1]);
+  const m = pfad.match(/\/rpc\/([a-z0-9_]+)/i);
+  if (!m) return false;
+  if (HINTERGRUND_RPC.includes(m[1].toLowerCase())) return true;
+  if (istLeseRpc(m[1])) return true;
+  return /(lesen|seite|bereit|richtigstellungen|koepfe|meldungen|_stand$|zaehlen$)/i.test(m[1]);
+}
+
+/** Les écritures de la coque qui ne sont l'acte d'aucun geste (journal du 26.11). */
+export const HINTERGRUND_RPC = Object.freeze(["glocke_zurueckziehen", "verlauf_nutzung", "waechter_uhr_stand"]);
+
+/** Relecture E2 : les tables REST qui ne nomment PAS une porte. `app_state`
+ *  est le magasin de clés de toute l'app (215 des 224 essais à basis du 26.11
+ *  la portent), et l'app y écrit surtout par rpc : kv_eintraege_setzen
+ *  (supabase.js:1036), app_state_setzen_mit_entfernen et dokument_setzen
+ *  (supabase.js:829-836), kv_zeilen_setzen (schreibZeile.js:102),
+ *  app_state_eigen_schreiben (kvEigen.js:151), plan_index_setzen
+ *  (d6Anmelden.js:98), dokument_ma_setzen (dokumentKetten.js:47)… Le fil ne
+ *  porte pas le corps des requêtes : on ne peut pas filtrer sur la clé. */
+export const GENERISCHE_BASIS_TABELLEN = Object.freeze(["app_state"]);
+
+/**
+ * Troisième relecture adverse : les ÉCRITURES JUMELLES réelles d'une basis
+ * spécifique, lues dans src/ (chemins du fil, sans `?`). Une basis nomme la
+ * porte que le Drehbuch a vue ; l'app peut écrire la même chose par un autre
+ * chemin, et cette écriture-là est aussi « le clic a écrit ». Table FERMÉE :
+ * une écriture qui n'y est pas reste étrangère (pas de repli « toute
+ * écriture compte »).
+ *  · plan_woche_schreiben → plan_woche_schreiben_zeile :
+ *    src/data/repositories/planung.js:1556-1559 (`_d9PlanRpc`, appelé à :535) —
+ *    en mode `tables` avec schreib_zeile.plan_week, la semaine part par
+ *    `plan_woche_schreiben_zeile`, et ne retombe sur `plan_woche_schreiben`
+ *    que si la porte manque (PGRST202, 42883, 404). 22 gestes portent cette basis.
+ *  · PAS admin_accounts_invite → /functions/v1/admin-accounts (retiré, relecture
+ *    adverse de 82d8f7d0e) : l'invitation part bien par
+ *    `supabase.functions.invoke("admin-accounts", {body})` (App.jsx:17796,
+ *    :18741), mais la LISTE des comptes aussi (leseAufrufe.js:45, une
+ *    lecture), même méthode, même chemin. Le fil ne garde que méthode et
+ *    chemin (spielen.mjs, écouteur « request ») — y garder le corps y
+ *    mettrait des adresses : rien n'y distingue un invite d'un list. Un clic
+ *    qui ne fait qu'un list rendait FAIL « angenommen ». Sans preuve, le cas
+ *    reste NON CONCLUANT (geklickt-ohne-schreiben, BLOCKED).
+ */
+export const BASIS_ALIASE = Object.freeze({
+  plan_woche_schreiben: Object.freeze(["/rest/v1/rpc/plan_woche_schreiben_zeile"]),
+});
+
+/**
+ * Le clic a-t-il écrit ? Quand le geste nomme une écriture SPÉCIFIQUE de sa
+ * porte (`eingabe.basis` : une rpc, ou une table REST qui n'est pas le magasin
+ * générique), SEULE celle-là compte, avec ses jumelles de `BASIS_ALIASE` :
+ * c'est la question que pose l'essai.
+ * Sinon — pas de basis, ou la basis générique `app_state` —, toute requête
+ * qui n'est ni une lecture ni la coque en fond (`istLeseAnfrage`,
+ * `HINTERGRUND_RPC`) : dans le doute, l'écriture compte, sans quoi une
+ * écriture interdite par rpc passait pour « geklickt-ohne-schreiben » au lieu
+ * d'un FAIL de classe B. `fil` non mesuré : undefined.
+ */
+export function torGeschrieben(fil, g) {
+  if (!Array.isArray(fil)) return undefined;
+  const b = g && g.eingabe && g.eingabe.basis;
+  const spezifisch = b && ((b.art === "rpc" && b.rpc) || (b.art === "rest" && b.tabelle && !GENERISCHE_BASIS_TABELLEN.includes(String(b.tabelle))));
+  const ziel = !spezifisch ? null : b.art === "rpc" ? `/rest/v1/rpc/${b.rpc}` : `/rest/v1/${b.tabelle}`;
+  if (ziel) {
+    const ziele = [ziel, ...((b.art === "rpc" && BASIS_ALIASE[b.rpc]) || [])];
+    return fil.some((x) => { const p = String((x && x.pfad) || "").split("?")[0]; return ziele.includes(p) && String(x.methode || "POST").toUpperCase() !== "GET"; });
+  }
+  return fil.some((x) => !istLeseAnfrage(x));
+}
+
+/**
+ * Le message lu porte-t-il le motif attendu ? Un motif relevé dans la source
+ * est parfois un GABARIT (« {wer} fährt bereits {kennzeichen} — … »,
+ * fuhrpark/logic.js:382 ; « bereits {schonImMonat}× in {monat} — … »,
+ * kraftstoff/plausibilitaet.js:232) : chaque `{nom}` y vaut « n'importe quel
+ * texte », le reste se compare mot pour mot (journal du 26.11 : un `includes`
+ * sur le gabarit brut ne pouvait jamais réussir).
+ */
+export function motifPasst(meldung, erwartet) {
+  const ist = normMotif(meldung), soll = normMotif(erwartet);
+  if (!/\{[a-z0-9_]+\}/i.test(soll)) return ist.includes(soll);
+  const teile = soll.split(/\{[a-z0-9_]+\}/i).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(teile.join(".+?")).test(ist);
+}
+
+/**
+ * LE BOUTON GRIS DU DERNIER PAS QUI ÉCRIT (336e6f327), jugé CONTRE LE MOTIF.
+ * Seconde relecture adverse : un bouton gris n'est pas un refus de droit par
+ * nature. Sur un essai WRONG ACTOR, il peut être gris seulement parce qu'un
+ * champ obligatoire est vide, et la moitié interface passait alors pour le
+ * refus attendu sans qu'on regarde pourquoi. Deux cas, et deux seulement,
+ * concluent :
+ *   · le geste est un MISSING REASON (refus attendu SANS motif : la garde
+ *     éteint le bouton tant que le motif manque, c'est exactement le refus) ;
+ *   · le title / aria du bouton DIT le motif attendu (`motifPasst`).
+ * Sinon : non concluant, `aktion-deaktiviert-ohne-motif`.
+ */
+export function istMissingReason(g) {
+  const k = (g && g.kontrollen) || [];
+  return k.includes("MISSING REASON") || /(^|[|#-])ohne-grund([|#-]|$)/.test(String((g && g.id) || ""));
+}
+export function grauUrteil(g, titel, { anker = null } = {}) {
+  const motif = (g && g.erwartet && g.erwartet.motif) || "";
+  const t = String(titel || "");
+  if (istMissingReason(g) || (motif && t && motifPasst(t, motif)))
+    return uiUrteil({ schirm: true, aktion: { da: true, sichtbar: true, deaktiviert: true, titel: t || "l'action est désactivée" }, geklickt: false }, "", { anker });
+  return { verweigert: null, art: "aktion-deaktiviert-ohne-motif",
+    motif: `le bouton de l'action est gris (« ${t || "sans title"} »), mais rien ne dit que c'est le refus attendu`
+      + `${motif ? ` (« ${motif} »)` : ""} : un bouton gris parce qu'un champ manque n'est pas un refus de droit` };
+}
+
+// LES TIRETS SE RAMÈNENT À « - » : la règle 4 du plan interdit U+2014 dans le
+// Drehbuch, qui écrit donc « - » là où l'app écrit « — » (note de
+// 2026-11-26.stoerung.json : « le joueur compare le motif après avoir ramené
+// U+2014 à « - » »). Le joueur ne le faisait pas : journal du 26.11, M10.
+const normMotif = (s) => String(s || "").normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-").toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
  * Le verdict de l'essai entier : vert seulement si les deux moitiés refusent

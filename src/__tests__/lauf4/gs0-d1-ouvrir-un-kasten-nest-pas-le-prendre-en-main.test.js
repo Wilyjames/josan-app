@@ -101,14 +101,17 @@ describe("LAUF 4 · GS-0 · D1 ouvrir un Kasten n'est pas le prendre en main", (
     expect(corps).not.toMatch(/diff[ée]r/i);
   });
 
-  it("⑤ la preuve rejouée porte ce FAIL, à ce geste, et le geste lui-même passe", () => {
+  it("⑤ la preuve rejouée dit la trace différée à ce geste, et le geste lui-même passe", () => {
     const ligne = readFileSync(BEWEIS, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l))
       .find((o) => o.id === GESTE);
     expect(ligne, `le geste ${GESTE} n'est plus dans la preuve`).toBeTruthy();
     expect(ligne.tor).toBe("planungRepository.praesenzSetzen");
     expect(ligne.ergebnis.erhalten).toBe("ok");
     const audit = ligne.kontrollen.find((k) => k.kontrolle === "AUDIT");
-    expect(audit.verdict).toBe("FAIL");
-    expect(audit.motif).toBe("aucune entrée au journal");
+    // 05.11.2026 : la fiche déclare la trace DIFFÉRÉE (audit.wenn, R3.5) — elle
+    // s'écrit au premier enregistrement de la semaine, jamais à l'ouverture seule.
+    // Ouvrir le Kasten n'éprouve donc pas la trace : ni FAIL, ni PASS.
+    expect(audit.verdict).toBe("NICHT_SPIELBAR");
+    expect(audit.motif).toMatch(/conditionnelle \(différée : plan_kasten_uebernommen/);
   });
 });

@@ -50,7 +50,8 @@ export const ORDNER_STANDARD = "josan-sicherungen";
  *  Das Entscheidende ist nicht das Vorwort, sondern die Mitte: ein Wort, das
  *  von einer Sicherung oder einem Ersetzen spricht, UND die Welt `prod`. So
  *  wird auch der Lauf von morgen erkannt, dessen Vorwort heute niemand kennt. */
-export const PROD_SICHERUNG = /(SAUVEGARDE|SICHERUNG|ERSETZT|ENTFERNEN|ERGAENZT|SPUR)[A-Za-z0-9_-]*-prod-.*\.json$/;
+//  06.11.2026 (relecture R6 tour 3, m-5) : + SECOURS — le fichier de secours du Verlauf (VERLAUF-SECOURS-prod-<ts>.json).
+export const PROD_SICHERUNG = /(SAUVEGARDE|SICHERUNG|ERSETZT|ENTFERNEN|ERGAENZT|SPUR|SECOURS)[A-Za-z0-9_-]*-prod-.*\.json$/;
 
 /** Trägt dieser Dateiname eine Produktions-Sicherung? */
 export function istProdSicherung(datei) {

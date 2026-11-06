@@ -117,8 +117,10 @@ describe("LAUF 4 · GS-0 · D3 ⑨ un rôle avec un suffixe passe pour une perso
   });
 
   it("④ les deux côtés de la comparaison sont des rôles, et les deux instruments le disent", () => {
-    // le geste passe un rôle
-    expect(readFileSync(KONTROLLEN, "utf8")).toContain(`"von":"${VON_DU_GESTE}"`);
+    // 05.11.2026 — le geste NE passe PLUS de rôle : `von` est retiré de la
+    // fiche, la porte retombe sur la personne de la SESSION (`handelnde`),
+    // comme à l'écran. Le défaut du geste est réparé à sa source.
+    expect(readFileSync(KONTROLLEN, "utf8")).not.toContain(`"von":"${VON_DU_GESTE}"`);
     // et le nom attendu est fabriqué, faute de fiche pour le QM dans le monde
     const a = readFileSync(AKTEURE, "utf8");
     expect(a).toMatch(/Le QM n'a pas de fiche dans le monde VT2609 : son nom est celui de son compte/);

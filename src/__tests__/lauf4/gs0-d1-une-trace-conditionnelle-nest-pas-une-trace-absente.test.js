@@ -96,14 +96,21 @@ describe("LAUF 4 · GS-0 · D1 ④ une trace conditionnelle n'est pas une trace 
     expect(src).toContain('aktion: "plan_zusammengefuehrt"');
   });
 
-  it("④ NOTIFICATION a sa branche pour les avis conditionnels, AUDIT n'en a aucune", () => {
+  // 05.11.2026 — LE MANQUE EST RÉPARÉ, comme ce banc le prescrivait : la fiche
+  // déclare la condition (`audit.wenn`, kontrollen.mjs) et le contrôle AUDIT a
+  // la branche sœur de NOTIFICATION. La clause garde maintenant la réparation :
+  // la branche existe, elle passe AVANT le FAIL « aucune entrée », et le FAIL
+  // reste pour toute porte dont la trace n'est pas déclarée conditionnelle.
+  it("④ AUDIT a, comme NOTIFICATION, sa branche pour la trace conditionnelle déclarée en fiche", async () => {
     const p = readFileSync(PRUEFER, "utf8");
-    // le frère qui existe
     expect(p).toContain("les avis déclarés de cette porte sont tous conditionnels");
-    // et la branche d'AUDIT qui conclut au défaut dès que le journal est vide
     const i = p.indexOf("async AUDIT(k)");
-    const corps = p.slice(i, i + 2600);
-    expect(corps).toContain('r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure)');
-    expect(corps).not.toMatch(/conditionnel/i);
+    const corps = p.slice(i, p.indexOf("async NOTIFICATION(k)"));
+    const branche = corps.indexOf("la trace de cette porte est conditionnelle");
+    const faute = corps.indexOf('r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure)');
+    expect(branche).toBeGreaterThan(0);
+    expect(faute).toBeGreaterThan(branche);
+    const { FAKTEN } = await import("../../../scripts/v10/lauf4/kontrollen.mjs");
+    expect(FAKTEN["planungRepository.writeWeekZusammengefuehrt"].audit.wenn).toMatch(/serveur a bougé/);
   });
 });

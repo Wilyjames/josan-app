@@ -1,0 +1,82 @@
+// ============================================================
+//  LENTEUR 06.11 · RELECTURE T2 B-1 — LES 14 ÉCRANS « À LA DEMANDE » AU REPOS.
+//
+//  Le point 1 a sorti 14 écrans d'App.jsx du chemin critique (faul()). Le SW
+//  (public/sw.js) ne précache que la coquille `KERN` : un /assets n'entre au
+//  cache qu'à son premier fetch. Sans ce module, un écran jamais ouvert en
+//  ligne (Zeiterfassung, sicht « sakra », sur le chantier) ne s'ouvrait plus
+//  hors ligne. Ici : une fois la session établie, au repos (leerlaufNach,
+//  après `VERZOEGERUNG_MS`), on demande les fichiers de ces écrans ; le SW
+//  les met en cache au passage. Une seule fois par chargement.
+//
+//  RELECTURE T3 · B-1bis — PAR fetch(), JAMAIS PAR import(). Un import()
+//  tombé (réseau coupé juste après la connexion) émet `vite:preloadError`
+//  même attrapé : installiereChunkNeuladung rechargeait alors en EFFAÇANT les
+//  caches — l'app ne s'ouvrait plus hors ligne. Un fetch() qui échoue ne
+//  touche ni la carte des modules ni cet événement. Les URL (chunk de chaque
+//  écran + ses imports statiques + CSS) sont écrites au build par
+//  scripts/lib/faul-karte.mjs à la place de `URLS_ROH` ; en dev : aucune.
+//  Pas de départ hors ligne (on attend `online`), jamais en données économisées.
+//  Liste = cibles de src/__tests__/lenteur-0611/l1-ecrans-a-la-demande.test.js
+//  (banc l1b-faul-vorladen.test.js ; navigateur : scripts/lenteur/faul-offline.mjs
+//  et scripts/lenteur/sonde-coupure.mjs).
+// ============================================================
+import { leerlaufNach } from "./leerlauf.js";
+
+export const VERZOEGERUNG_MS = 8000;
+
+/** Les 14 modules (chemins sous src/) — lus par le plugin de build. */
+export const FAUL_ZIELE = Object.freeze([
+  "modules/einsatzsteuerung/components/AssistentPanel.jsx",
+  "modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+  "modules/zeitbefund/components/Zeiterfassung.jsx",
+  "modules/smart/components/LageMitarbeiter.jsx",
+  "modules/smart/components/KatalogSchirm.jsx",
+  "modules/smart/components/DossierSchirm.jsx",
+  "modules/lohn/components/BueroPersonal.jsx",
+  "modules/einsatzsteuerung/components/ImportVorschau.jsx",
+  "modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+  "modules/einsatzsteuerung/components/SaatPanel.jsx",
+  "modules/einsatzsteuerung/components/GeoLauf.jsx",
+  "modules/einsatzsteuerung/components/AdressenErfassen.jsx",
+  "modules/lohn/components/VertragsWochenstunden.jsx",
+  "modules/material/components/LagerAbgleich.jsx",
+]);
+
+/** Remplacé au build par un JSON (liste d'URL) ; tel quel, ce n'est pas du JSON → aucune URL. */
+const URLS_ROH = "__JOSAN_FAUL_URLS__";
+export function faulUrls(roh = URLS_ROH) {
+  try { const l = JSON.parse(roh); return Array.isArray(l) ? l.filter((u) => typeof u === "string" && u.startsWith("/")) : []; } catch { return []; }
+}
+
+const navJetzt = () => (typeof navigator !== "undefined" ? navigator : null);
+const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
+const holenStandard = (u) => fetch(u, { credentials: "same-origin" });
+
+let gestartet = false;
+
+/** Lance une fois, au repos, la demande des fichiers des 14 écrans. Rend la
+ *  fonction qui annule l'attente. */
+export function faulVorladen({ nach = leerlaufNach, urls = faulUrls(), holen = holenStandard, nav = navJetzt(), fenster = fensterJetzt(), verzoegerung = VERZOEGERUNG_MS } = {}) {
+  if (gestartet) return () => {};
+  try { if (nav && nav.connection && nav.connection.saveData) return () => {}; } catch { /* pas d'API connection */ }
+  gestartet = true;
+  let abbrechen = () => {};
+  let beiNetz = null;
+  const los = () => {
+    if (nav && nav.onLine === false) {
+      if (fenster && typeof fenster.addEventListener === "function") {
+        beiNetz = () => { beiNetz = null; abbrechen = nach(los, { verzoegerung }); };
+        fenster.addEventListener("online", beiNetz, { once: true });
+      }
+      return;
+    }
+    for (const u of urls) {
+      try { Promise.resolve(holen(u)).catch(() => {}); } catch { /* le fichier attendra l'ouverture de l'écran */ }
+    }
+  };
+  abbrechen = nach(los, { verzoegerung });
+  return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
+}
+
+export function _faulVorladenVergessen() { gestartet = false; }

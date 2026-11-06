@@ -179,15 +179,29 @@ export function methodenVonObjekt(zeilen, nz, startIdx) {
       const m = n.match(/^\s*(?:async\s+)?\*?\s*([A-Za-z_$][\w$]*)\s*\(/)
         || n.match(/^\s*([A-Za-z_$][\w$]*)\s*:\s*(?:async\s*)?(?:function\s*)?\(/);
       if (m && !/^(if|for|while|switch|catch|return|await|const|let|var)$/.test(m[1])) {
-        laufend = { name: m[1], zeile: i + 1, koerper: [] };
+        laufend = { name: m[1], zeile: i + 1, koerper: [], klammern: 0 };
       }
     }
-    if (laufend) laufend.koerper.push(zeilen[i]);
+    if (laufend) {
+      laufend.koerper.push(zeilen[i]);
+      laufend.klammern += (n.match(/\(/g) || []).length - (n.match(/\)/g) || []).length;
+    }
     tiefe += auf - zu;
     if (auf > 0) begonnen = true;
-    if (laufend && tiefe <= 1) { raus.push(laufend); laufend = null; }
+    // 05.11.2026 · lot L1 — UNE SIGNATURE SUR DEUX LIGNES NE FERME PLUS LA
+    // MÉTHODE. `async fahrerWechseln(id, { fahrerId = null } = {},` équilibre
+    // ses accolades sur sa PREMIÈRE ligne : la profondeur retombait à 1 et la
+    // méthode se fermait là, son corps entier (sSet, logEreignis) hors de la
+    // mesure. On n'arrête donc une méthode que lorsque sa liste de paramètres
+    // est refermée (`klammern <= 0`).
+    if (laufend && tiefe <= 1 && laufend.klammern <= 0) {
+      delete laufend.klammern; raus.push(laufend); laufend = null;
+    }
     if (begonnen && tiefe <= 0) break;
   }
+  // Une liste de paramètres jamais refermée (texte tronqué) : la méthode est
+  // rendue telle quelle plutôt que perdue.
+  if (laufend) { delete laufend.klammern; raus.push(laufend); }
   return raus.map((m) => ({ ...m, koerper: m.koerper.join("\n") }));
 }
 

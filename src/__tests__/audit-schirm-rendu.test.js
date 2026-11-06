@@ -662,7 +662,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
-      "notifications/NotifyAbweisung",
+      "notifications/NotifyAbweisung", "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
       // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
       // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
       // la règle du changement d'heure ne parle que la semaine qui porte la
@@ -690,7 +690,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // et son propre banc le mesure ainsi (le ⑭ de
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
-      "lohn/IstzeitFehltHinweis", "statistik/KundenAuswertung", // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
+      "lohn/IstzeitFehltHinweis", "lohn/SammelRuecknahmeKnopf", "abwesenheit/MaAntragZurueckziehen", "statistik/KundenAuswertung", // K3/fn-retours : `if (!an || !darf || monatZu) return null` + sans Freigabe rien à zurücknehmen — interrupteur `lohn:sammelruecknahme` éteint par défaut ; il PEINT allumé avec des Freigaben (lohn/__tests__/k3-fn-retours-sammel-ruecknahme-knopf, ②). // MaAntragZurueckziehen : même règle (`!an || nurLesen || demande tranchée`), interrupteur `abwesenheit:selbstrueckzug` ; PEINT allumé (abwesenheit/__tests__/k3-fn-retours-selbstrueckzug-knopf, ②). // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
       "todo/ErinnerungenSenden", /* fn-rappels : `if (!anzahl && phase !== "fertig") return null` — ohne fällige Aufgabe (und ohne Schreibrecht) kein Knopf ; er MALT sobald eine Aufgabe fällig ist : modules/todo/__tests__/fn-rappels-erinnerungen-knopf. */ "ln/IstNachAblageHinweis", "material/LagerWarnung", "material/MatCodeWarnung", // EXT-02b M1 (28.10) : `if (!doppelt.length) return null` — sans code double, rien à dire ; NOURRIE : modules/material/__tests__/ext02b-m1-doppelte-codes-werden-genannt. // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
       // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès

@@ -37,6 +37,7 @@ import { holenMitQuelle } from "../strecke-holen.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import DistanzKorrektur from "./DistanzKorrektur.jsx";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // `holenMitQuelle` a quitte ce fichier le 02.10 (clause 341) : l ecran
 // Unterkunft a besoin du MEME savoir pour enregistrer le releve qu un homme
@@ -87,7 +88,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
       <div className="geld-banner no-print reihe" id="geo-lauf"
         >
         <b>{tt("Entfernungs-Matrix")}</b>
-        <span className="fns" style={{ color: C.red }}>
+        <span className="fns" style={{ color: lesbar(C.red) }}>
           {tt("nichts zu berechnen")}
         </span>
         {ohneBaustelle && <span className="wchip red"
