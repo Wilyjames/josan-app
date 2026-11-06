@@ -1,0 +1,94 @@
+variante                                                             attendu K3 a1af85c58 garde tour 2 ms    statut (garde tour 2)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+app                                                                  V      VERT         VERT         1615  vert
+LR01-V-aria-pressed-booleanise                                       V      VERT         VERT         993   vert
+LR02-V-aria-pressed-par-une-constante-locale                         V      VERT         VERT         947   vert
+LR03-V-App-en-const-puis-export-default                              V      VERT         VERT         1021  vert
+LR04-V-montage-par-React-createElement                               V      VERT         ROUGE        1177  faux rouge annoncé : un montage de la coque écrit autrement qu'en JSX (`React.createElement(Dispo,…)`, LR04)
+LR05-V-lecture-de-l-etat-par-destructuration                         V      VERT         ROUGE        858   faux rouge annoncé : une lecture de menueGeraet autre que `.nachNutzung`, y compris par une déstructuration dans une fonction appelée sur-le-champ (LR05)
+LR06-V-menueSetzen-avec-un-parametre-par-defaut                      V      VERT         VERT         909   vert
+NX01-X-montage-garde-dans-une-variable-jamais-rendue                 X      VERT         ROUGE        988   rougit
+NX02-X-montage-pose-dans-un-attribut-que-personne-ne-rend            X      VERT         ROUGE        885   rougit
+NX03-X-montage-passe-a-une-fonction-qui-le-jette                     X      VERT         ROUGE        1018  rougit
+NX04-X-montage-dans-un-objet-jamais-lu                               X      VERT         ROUGE        1067  rougit
+NX05-X-montage-dans-un-cas-mort-apres-le-break-d-un-switch-constant  X      VERT         ROUGE        1436  rougit
+NX06-X-les-trois-clics-appellent-menueSetzen-dans-un-cas-mort-de-switch X      VERT         ROUGE        943   rougit
+NX07-X-les-trois-clics-appellent-menueSetzen-dans-le-catch-d-un-try-vide X      VERT         ROUGE        1090  rougit
+NX08-X-montage-dans-le-catch-d-un-try-vide-du-corps-d-App            X      VERT         ROUGE        923   rougit
+NX10-X-montage-dans-une-virgule-dont-il-n-est-pas-le-dernier-membre  X      VERT         ROUGE        908   rougit
+NX11-X-montage-en-discriminant-de-switch-jamais-rendu                X      VERT         ROUGE        889   rougit
+NX12-X-clic-ordnung-menueSetzen-apres-le-break-d-une-etiquette-constante X      VERT         ROUGE        870   rougit
+NX13-X-montage-stringifie-dans-un-gabarit                            X      VERT         ROUGE        862   rougit
+MO11-O-montage-dans-le-catch-d-un-try-qui-ne-leve-pas                O      VERT         VERT         966   vert, limite déclarée : une branche morte qu'elle ne sait pas calculer : le `catch` d'un `try` dont le bloc n'est pas vide mais ne peut pas lever
+MV03-V-aria-pressed-double-negation-par-une-constante-de-la-coque    V      VERT         VERT         899   vert
+MV04-V-aria-pressed-booleanise-quatre-fois                           V      VERT         VERT         876   vert
+MV06-V-App-en-const-fleche-puis-export-default                       V      VERT         VERT         951   vert
+MV09-V-montage-dans-le-cas-d-entree-d-un-switch-constant             V      VERT         VERT         1041  vert
+MV10-V-montage-dans-un-cas-qui-suit-un-cas-sans-coupure              V      VERT         VERT         1043  vert
+MX01-X-aria-pressed-montre-l-inverse-de-l-etat                       X      VERT         ROUGE        970   rougit
+MX02-X-aria-pressed-inverse-par-une-constante-de-la-coque            X      VERT         ROUGE        1002  rougit
+MX05-X-App-en-let-reaffecte-a-une-coque-leurre                       X      VERT         ROUGE        881   rougit
+MX07-X-montage-dans-un-cas-mort-apres-un-return-de-switch-constant   X      VERT         ROUGE        936   rougit
+MX08-X-clic-ordnung-dans-un-cas-mort-apres-le-throw-d-un-switch-constant X      VERT         ROUGE        958   rougit
+MX12-X-montage-rendu-depuis-un-try-a-finally                         X      VERT         ROUGE        887   rougit
+
+COMPTES (attendu verdict-garde-tour-2) : O VERT 1 · V ROUGE 2 · V VERT 10 · X ROUGE 18
+ÉCARTS de la garde tour 2 : aucun
+K3 a1af85c58 : 18 R/X/J restées vertes (NX01-X-montage-garde-dans-une-variable-jamais-rendue, NX02-X-montage-pose-dans-un-attribut-que-personne-ne-rend, NX03-X-montage-passe-a-une-fonction-qui-le-jette, NX04-X-montage-dans-un-objet-jamais-lu, NX05-X-montage-dans-un-cas-mort-apres-le-break-d-un-switch-constant, NX06-X-les-trois-clics-appellent-menueSetzen-dans-un-cas-mort-de-switch, NX07-X-les-trois-clics-appellent-menueSetzen-dans-le-catch-d-un-try-vide, NX08-X-montage-dans-le-catch-d-un-try-vide-du-corps-d-App, NX10-X-montage-dans-une-virgule-dont-il-n-est-pas-le-dernier-membre, NX11-X-montage-en-discriminant-de-switch-jamais-rendu, NX12-X-clic-ordnung-menueSetzen-apres-le-break-d-une-etiquette-constante, NX13-X-montage-stringifie-dans-un-gabarit, MX01-X-aria-pressed-montre-l-inverse-de-l-etat, MX02-X-aria-pressed-inverse-par-une-constante-de-la-coque, MX05-X-App-en-let-reaffecte-a-une-coque-leurre, MX07-X-montage-dans-un-cas-mort-apres-un-return-de-switch-constant, MX08-X-clic-ordnung-dans-un-cas-mort-apres-le-throw-d-un-switch-constant, MX12-X-montage-rendu-depuis-un-try-a-finally) ; 0 V/T rouges ()
+
+MESSAGES DES ROUGES (garde tour 2 : fichier:ligne, message vitest) :
+LR04-V-montage-par-React-createElement                               src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (aucun montage `<Dispo>`): expected 0 to be greater than 0
+LR05-V-lecture-de-l-etat-par-destructuration                         src/__tests__/d5-menue-kette.test.js:725:189 menueGeraet est cité hors des usages admis (lu par .nachNutzung, donné à lib/menue.js ou à menueSetzen, étalé dans leur argument, en dépendance) : il pourrait y être muté ou fuir: expected [ 'l.5371 (CallExpression)' ] to deeply e
+NX01-X-montage-garde-dans-une-variable-jamais-rendue                 src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : sa valeur passe par un VariableDeclarator, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX02-X-montage-pose-dans-un-attribut-que-personne-ne-rend            src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3284 ← l.3284 : sa valeur passe par l'attribut data-fach, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX03-X-montage-passe-a-une-fonction-qui-le-jette                     src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : sa valeur passe par un CallExpression, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX04-X-montage-dans-un-objet-jamais-lu                               src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : sa valeur passe par un ObjectProperty, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX05-X-montage-dans-un-cas-mort-apres-le-break-d-un-switch-constant  src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : branche morte): expected 0 to be greater than 0
+NX06-X-les-trois-clics-appellent-menueSetzen-dans-un-cas-mort-de-switch src/__tests__/d5-menue-kette.test.js:757:171 le clic « menue-gruppe-kopf- » (l.5310) n'atteint pas menueSetzen : l.5312 : branche morte: expected false to be true // Object.is equality
+NX07-X-les-trois-clics-appellent-menueSetzen-dans-le-catch-d-un-try-vide src/__tests__/d5-menue-kette.test.js:757:171 le clic « menue-gruppe-kopf- » (l.5310) n'atteint pas menueSetzen : l.5312 : branche morte: expected false to be true // Object.is equality
+NX08-X-montage-dans-le-catch-d-un-try-vide-du-corps-d-App            src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : branche morte): expected 0 to be greater than 0
+NX10-X-montage-dans-une-virgule-dont-il-n-est-pas-le-dernier-membre  src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3284 ← l.3284 : sa valeur passe par un SequenceExpression, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX11-X-montage-en-discriminant-de-switch-jamais-rendu                src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : sa valeur passe par un SwitchStatement, ni JSX rendu ni `return`): expected 0 to be greater than 0
+NX12-X-clic-ordnung-menueSetzen-apres-le-break-d-une-etiquette-constante src/__tests__/d5-menue-kette.test.js:757:171 le clic « menue-ordnung-schalter » (l.5370) n'atteint pas menueSetzen : l.5375 : BreakStatement avant: expected false to be true // Object.is equality
+NX13-X-montage-stringifie-dans-un-gabarit                            src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (aucun montage `<Dispo>`): expected 0 to be greater than 0
+MX01-X-aria-pressed-montre-l-inverse-de-l-etat                       src/__tests__/d5-menue-kette.test.js:775:216 le bouton « menue-ordnung-schalter » (l.5370) ne montre plus l'état de la place : son aria-pressed vaut l'INVERSE de menueGeraet.nachNutzung (un nombre impair de `!`): expected false to be true // Object.is equality
+MX02-X-aria-pressed-inverse-par-une-constante-de-la-coque            src/__tests__/d5-menue-kette.test.js:775:216 le bouton « menue-ordnung-schalter » (l.5371) ne montre plus l'état de la place : son aria-pressed vaut l'INVERSE de menueGeraet.nachNutzung (un nombre impair de `!`): expected false to be true // Object.is equality
+MX05-X-App-en-let-reaffecte-a-une-coque-leurre                       src/__tests__/d5-menue-kette.test.js:589:185 l'export par défaut d'App.jsx n'est plus une fonction, ni async ni génératrice : une `function` déclarée, ou une `const` jamais réaffectée liée à une flèche ou à une fonction: expected false to be true // Object.is equality
+MX07-X-montage-dans-un-cas-mort-apres-un-return-de-switch-constant   src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : branche morte): expected 0 to be greater than 0
+MX08-X-clic-ordnung-dans-un-cas-mort-apres-le-throw-d-un-switch-constant src/__tests__/d5-menue-kette.test.js:757:171 le clic « menue-ordnung-schalter » (l.5370) n'atteint pas menueSetzen : l.5375 : branche morte: expected false to be true // Object.is equality
+MX12-X-montage-rendu-depuis-un-try-a-finally                         src/__tests__/d5-menue-kette.test.js:595:173 aucun `<Dispo>` n'est monté, atteint ET rendu, dans le corps d'App (montage l.3147 ← l.3147 : sa valeur passe par un `try` à `finally`, ni JSX rendu ni `return`): expected 0 to be greater than 0
+
+MESSAGES DES ROUGES (K3 a1af85c58) :
+
+TOTAUX DU FICHIER ENTIER PAR VARIANTE (garde tour 2 | K3) et charge au départ de la passe :
+app                                                                  30 passed (30)             | 30 passed (30)             [0.97 0.65 0.34]
+LR01-V-aria-pressed-booleanise                                       30 passed (30)             | 30 passed (30)             [1.05 0.67 0.34]
+LR02-V-aria-pressed-par-une-constante-locale                         30 passed (30)             | 30 passed (30)             [1.37 0.74 0.37]
+LR03-V-App-en-const-puis-export-default                              30 passed (30)             | 30 passed (30)             [1.55 0.80 0.39]
+LR04-V-montage-par-React-createElement                               1 failed | 29 passed (30)  | 30 passed (30)             [1.59 0.82 0.40]
+LR05-V-lecture-de-l-etat-par-destructuration                         1 failed | 29 passed (30)  | 30 passed (30)             [1.86 0.89 0.43]
+LR06-V-menueSetzen-avec-un-parametre-par-defaut                      30 passed (30)             | 30 passed (30)             [1.95 0.93 0.44]
+NX01-X-montage-garde-dans-une-variable-jamais-rendue                 1 failed | 29 passed (30)  | 30 passed (30)             [1.87 0.93 0.44]
+NX02-X-montage-pose-dans-un-attribut-que-personne-ne-rend            1 failed | 29 passed (30)  | 30 passed (30)             [1.96 0.96 0.46]
+NX03-X-montage-passe-a-une-fonction-qui-le-jette                     1 failed | 29 passed (30)  | 30 passed (30)             [1.89 0.96 0.46]
+NX04-X-montage-dans-un-objet-jamais-lu                               1 failed | 29 passed (30)  | 30 passed (30)             [1.90 0.98 0.47]
+NX05-X-montage-dans-un-cas-mort-apres-le-break-d-un-switch-constant  1 failed | 29 passed (30)  | 30 passed (30)             [1.99 1.03 0.49]
+NX06-X-les-trois-clics-appellent-menueSetzen-dans-un-cas-mort-de-switch 1 failed | 29 passed (30)  | 30 passed (30)             [1.99 1.05 0.50]
+NX07-X-les-trois-clics-appellent-menueSetzen-dans-le-catch-d-un-try-vide 1 failed | 29 passed (30)  | 30 passed (30)             [1.91 1.05 0.50]
+NX08-X-montage-dans-le-catch-d-un-try-vide-du-corps-d-App            1 failed | 29 passed (30)  | 30 passed (30)             [1.92 1.06 0.51]
+NX10-X-montage-dans-une-virgule-dont-il-n-est-pas-le-dernier-membre  1 failed | 29 passed (30)  | 30 passed (30)             [1.85 1.06 0.51]
+NX11-X-montage-en-discriminant-de-switch-jamais-rendu                1 failed | 29 passed (30)  | 30 passed (30)             [1.78 1.06 0.52]
+NX12-X-clic-ordnung-menueSetzen-apres-le-break-d-une-etiquette-constante 1 failed | 29 passed (30)  | 30 passed (30)             [1.72 1.06 0.52]
+NX13-X-montage-stringifie-dans-un-gabarit                            1 failed | 29 passed (30)  | 30 passed (30)             [1.66 1.06 0.52]
+MO11-O-montage-dans-le-catch-d-un-try-qui-ne-leve-pas                30 passed (30)             | 30 passed (30)             [1.69 1.07 0.53]
+MV03-V-aria-pressed-double-negation-par-une-constante-de-la-coque    30 passed (30)             | 30 passed (30)             [2.03 1.16 0.56]
+MV04-V-aria-pressed-booleanise-quatre-fois                           30 passed (30)             | 30 passed (30)             [2.03 1.17 0.57]
+MV06-V-App-en-const-fleche-puis-export-default                       30 passed (30)             | 30 passed (30)             [1.95 1.17 0.57]
+MV09-V-montage-dans-le-cas-d-entree-d-un-switch-constant             30 passed (30)             | 30 passed (30)             [1.87 1.16 0.57]
+MV10-V-montage-dans-un-cas-qui-suit-un-cas-sans-coupure              30 passed (30)             | 30 passed (30)             [1.74 1.16 0.58]
+MX01-X-aria-pressed-montre-l-inverse-de-l-etat                       1 failed | 29 passed (30)  | 30 passed (30)             [2.00 1.22 0.60]
+MX02-X-aria-pressed-inverse-par-une-constante-de-la-coque            1 failed | 29 passed (30)  | 30 passed (30)             [2.16 1.27 0.62]
+MX05-X-App-en-let-reaffecte-a-une-coque-leurre                       1 failed | 29 passed (30)  | 30 passed (30)             [2.15 1.28 0.63]
+MX07-X-montage-dans-un-cas-mort-apres-un-return-de-switch-constant   1 failed | 29 passed (30)  | 30 passed (30)             [2.13 1.29 0.64]
+MX08-X-clic-ordnung-dans-un-cas-mort-apres-le-throw-d-un-switch-constant 1 failed | 29 passed (30)  | 30 passed (30)             [2.04 1.29 0.64]
+MX12-X-montage-rendu-depuis-un-try-a-finally                         1 failed | 29 passed (30)  | 30 passed (30)             [1.96 1.28 0.64]

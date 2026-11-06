@@ -1,0 +1,707 @@
+From 92ad937c91a39885124caad8806d03a6bf4cd04c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:21:16 +0100
+Subject: [PATCH] =?UTF-8?q?garde=20d5-menue-kette,=20sur=20ed9777fb2=20:?=
+ =?UTF-8?q?=20remplace=20l'=C3=A9pingle=20de=20la=20l.179,=20rouge=20depui?=
+ =?UTF-8?q?s=20d5a15be1d?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CAUSE. Sur ed9777fb2, d5-menue-kette est rouge, et l'était déjà : depuis d5a15be1d (5 novembre 2026,
+« fix(ui) : à la reconnexion dans le même onglet… », 61 commits plus tôt), l'import de la l.16 d'App.jsx
+finit par `lokalesMenueSchreiben, anzeigeAnwenderMelden }`, et le test « elle importe la logique du
+menu,
+la file et le journal » exige encore, en src/__tests__/d5-menue-kette.test.js:179,
+expect(APP).toMatch(/lokalesMenue, lokalesMenueSchreiben \}/) — une épingle de TEXTE, qui ne lit ni
+l'appel ni la place (un import en commentaire la satisferait).
+
+CE QUI CHANGE. Seul ce test est remplacé, par la garde posée sur a1af85c58
+(refs/serene/d5-garde-a1af, 571b712d502894e9d9d59dc9088083efdc28d143) : même texte, mêmes vérifications,
+à deux différences près,
+propres à ce fichier — il n'importe pas @babel/parser ni @babel/traverse en tête, la garde les charge
+elle-même par import() (le test devient async) ; la référence de lignes du commentaire suit le fichier
+(l.174-176). Le reste du fichier est identique octet pour octet ; App.jsx n'est pas touché (22520
+lignes, sha256 0c56fda5f089e959cbcf9197ba993fc34445ecc9e8895a034411e03f50d40bda).
+Par rapport au premier tour 2 (cb0c9283e, rejeté) : le montage de la coque doit être RENDU et non
+seulement atteint ; un cas de `switch` constant qui suit un cas coupé par `break`, et le `catch` d'un
+`try` au bloc vide, sont tenus pour morts ; l'aria-pressed admet un `!!` et un nom donné une fois dans
+la coque ; l'export par défaut admet une `const` liée à une flèche ou à une fonction ; menueSetzen
+admet une valeur par défaut à son paramètre.
+
+PREUVE. Le fichier d'origine : 1 failed | 29 passed (30), le test gardé rouge (AssertionError: expected
+'\ufeff/* eslint-disable react-hooks/i…' to match /lokalesMenue, lokalesMenueSchreiben \}/…). Avec la
+garde : le fichier entier 30 passed (30) (test gardé 917 ms, charge 1.37). Les 30 variantes NX, LR, MX,
+MV et MO, reconstituées sur l'App.jsx d'ed9777fb2 par leurs diffs et jouées de même (fichier entier,
+vitest, une à une) : 18 des 18 X rougissent ; 1/1 O vert ; 10 V verts, 2 rouges, annoncés (LR04, LR05).
+Verdicts identiques à ceux d'a1af85c58. Les autres campagnes du tour 1 n'ont pas été rejouées : voir le
+message du commit d'a1af85c58.
+Tableau : SYNC/REPRISE-serene/d5-t2-tableau.txt, sur coord/sync-fenetres.
+
+CE QU'ELLE NE PROUVE PAS (le bloc du test, recopié) :
+    //  CE QU'ELLE NE PROUVE PAS. Elle lit App.jsx seul, sur l'arbre, et n'exécute rien. Elle ne voit donc
+    //  pas :
+    //   · ce qui se passe hors d'App.jsx : que l'application monte App, et que ce qui monte App le rende
+    //     vraiment ; ce que font les modules qu'elle nomme (lib/ui-schrift.js, lib/menue.js, react,
+    //     GemerkterTeil et l'appel de son `render`), leur résolution, la compilation du JSX par la
+    //     configuration, une écriture sur React depuis un autre module ou par un chargement qu'elle ne
+    //     reconnaît pas (au nom calculé, ou par un autre chargeur que `import()` et `require()`), ni
+    //     l'environnement que ces modules lisent à l'exécution (le `globalThis.localStorage` des vraies
+    //     fonctions, les prototypes partagés), qu'un code hors de menueSetzen peut changer ;
+    //   · ce qui ne rend un site mort qu'à l'exécution : une condition dont elle ne sait pas la valeur,
+    //     une instruction qui lève sans `throw` écrit (un appel, une boucle sur `null`), une boucle
+    //     qui ne rend pas la main, un `.map` dont la liste, qu'elle ne connaît pas, est vide, et, dans
+    //     App, une sortie certaine cachée dans un `try`, une boucle, un `switch`, une étiquette ou une
+    //     fonction appelée sur-le-champ ;
+    //   · une branche morte qu'elle ne sait pas calculer, et où un site pourrait donc se cacher : le
+    //     `catch` d'un `try` dont le bloc n'est pas vide mais ne peut pas lever ; un cas d'un `switch`
+    //     constant qu'un cas précédent coupe par une forme qu'elle ne lit pas (un `break` d'étiquette,
+    //     un `return` posé dans un `try`, une boucle, un `switch` imbriqué) ; une boucle dont le test ou
+    //     la liste lui échappent ; un `switch` au discriminant calculé ;
+    //   · ce que l'écran montre : un menu retiré du DOM après coup, caché ou recouvert, un bouton
+    //     désactivé, un clic arrêté avant son gestionnaire, un rendu gardé qui ne suit plus l'état (un
+    //     `deps` sans menueGeraet), un second menu monté à côté, un élément de plus sous une ancre
+    //     qu'elle ne sait pas calculer ;
+    //   · ce que menueSetzen reçoit : un clic ou un effet peut lui redonner l'état tel quel, ou une
+    //     valeur venue d'une copie (E59) ; ni ce que vaut la valeur par défaut de son paramètre, quand
+    //     elle en a une, que la garde admet sans la lire ;
+    //   · qu'aucune copie ne travaille EN PLUS : le résultat de `istGruppeZu(menueGeraet,…)` laissé de
+    //     côté, un état jumeau, lu sur une copie ou par la vraie fonction et montré à côté des sites lus
+    //     (la coche, l'ordre, le pli), un code (effet, gestionnaire, rendu d'un autre composant) qui lit
+    //     ou écrit la même clé de l'appareil hors de menueSetzen, par une copie ou par la vraie fonction.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ src/__tests__/d5-menue-kette.test.js | 610 ++++++++++++++++++++++++++-
+ 1 file changed, 605 insertions(+), 5 deletions(-)
+
+diff --git a/src/__tests__/d5-menue-kette.test.js b/src/__tests__/d5-menue-kette.test.js
+index c3da02ec0..5dcf9df07 100644
+--- a/src/__tests__/d5-menue-kette.test.js
++++ b/src/__tests__/d5-menue-kette.test.js
+@@ -169,14 +169,614 @@ describe("D5 ① — le compteur du menu est celui de la file, sur un monde inve
+ });
+ 
+ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale", () => {
+-  it("elle importe la logique du menu, la file et le journal", () => {
+-    expect(APP).toMatch(/from "\.\.\/lib\/menue\.js"/);
++  it("elle importe la logique du menu, la file et le journal", async () => {
++    expect(APP, "la logique du menu (lib/menue.js) n'est plus importée").toMatch(/from "\.\.\/lib\/menue\.js"/);
+     // La navigation N1 (870d9ac8) importe aussi entscheidungenFuer de la meme
+     // source : la regle est que la coque importe LES VRAIES fonctions, pas la
+     // liste exacte de ce qu elle importe.
+-    expect(APP).toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig(, [\w, ]+)? \} from "\.\.\/lib\/entscheidungen\.js"/);
+-    expect(APP).toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
+-    expect(APP).toMatch(/lokalesMenue, lokalesMenueSchreiben \}/);
++    expect(APP, "la file (lib/entscheidungen.js) n'est plus importée par ses deux fonctions").toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig(, [\w, ]+)? \} from "\.\.\/lib\/entscheidungen\.js"/);
++    expect(APP, "le monde de la file (koordination/sichten.js) n'est plus importé").toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
++    // 05.11.2026 (K3, ordre de Wilfrid) : la prod a ajouté `anzeigeAnwenderMelden` EN FIN de cet
++    // import ; l'ancienne épingle exigeait `lokalesMenueSchreiben }` en dernier. La règle reste celle
++    // des l.174-176 — les VRAIES fonctions, pas la liste exacte — et se lit désormais sur l'ARBRE.
++    // 06.11.2026 : « référencée » ne suffisait pas (relecture adverse de 9d79b9928, onze évasions
++    // E33-E44) ; a1af85c58 exigea l'APPEL à la place du menu et laissa ouvert l'appel rendu mort par sa
++    // position. La garde complète du tour 1 fut rejetée à son tour (seize évasions N01-N16b) : elle
++    // exigeait la FORME d'un appel, pas l'appel — un `useState` qui n'était pas celui de React, un
++    // `await` ou une exception avant l'écriture, une copie écrivant après elle, une coque leurre ou
++    // réaffectée, une place posée après le `return`, une ombre de l'état, une mutation en place. Le
++    // premier tour 2 (6395daadb) fut rejeté pour trois défauts, que celui-ci ferme : elle prouvait que
++    // le `<Dispo>` d'App est ÉCRIT et ATTEINT, jamais qu'il est RENDU (six évasions NX01-NX04, NX10,
++    // NX11 : montage gardé dans une variable, posé dans un attribut, passé à une fonction, mis dans un
++    // objet, au milieu d'une virgule, en discriminant de `switch`) ; elle ne tenait pour morts que les
++    // cas AVANT le cas d'entrée d'un `switch` constant, alors qu'un cas qui SUIT un cas coupé par
++    // `break` est mort aussi, et que le `catch` d'un `try` au bloc vide est inatteignable (quatre
++    // évasions NX05-NX08 ; dans NX06 et NX07 les trois clics passaient toutes les vérifications alors
++    // que menueSetzen n'était jamais appelable) ; et trois refactors légitimes rougissaient, deux avec
++    // un message faux (LR01 `aria-pressed={!!menueGeraet.nachNutzung}`, LR02 la même lecture nommée une
++    // fois, LR03 `const App=…` puis `export default App`).
++    // MÉTHODE : la source, sur l'arbre, fermée sur les liaisons — pas l'exécution. Rendre la coque avec
++    // des doublures de lokalesMenue et lokalesMenueSchreiben demanderait d'importer App.jsx : un banc
++    // voisin qui rend un écran de ce fichier (k3-verwaltung-mittel) coûte 14.45 s, dont 11.95 s de
++    // transformation et 14.07 s pour ce seul rendu (mesuré le 06.11) — la marge sous les 20 s par test
++    // n'y est pas, et `Dispo` n'est pas exportée, ne se monte qu'au bout de la session d'App, et
++    // App.jsx crée le client Supabase de production dès l'import. Le banc à doublures de la
++    // contre-vérification (une région découpée dans le texte, jouée dans un vm) ne voit que sa région,
++    // et dans sa région les épingles exactes ci-dessous fixent déjà le sens de chaque pas. La
++    // contre-vérification elle-même a proposé quatre fermetures STATIQUES, et écrit qu'au-delà « une
++    // garde statique ne prouve pas l'exécution, et il faut l'écrire » : c'est ce que fait le dernier
++    // bloc. La garde lit donc, dans cet ordre :
++    //  ① AUCUNE COPIE. Les deux noms ne sont liés qu'au niveau du module : ni déclarateur, ni
++    //    fonction, ni classe, ni motif, ni paramètre, ni catch, ni for, à aucune portée. C'est lu
++    //    AVANT le reste, pour qu'une copie dans la coque se dise « copie » et non « pas appelé ».
++    //    Un homonyme sans rapport (paramètre, catch) rougit aussi : c'est voulu, eslint n'active
++    //    pas no-shadow, et un nom qui masque est déjà la moitié d'une copie.
++    //  ② L'IMPORT. Une liaison de module, par un spécificateur nommé (ni défaut, ni espace de noms),
++    //    sous son propre nom (`imported.value` quand il est écrit en chaîne, ES2022), depuis
++    //    "../lib/ui-schrift.js". Un import en commentaire ou dans une chaîne n'est pas sur l'arbre.
++    //    menueAnsichtNorm et istGruppeZu : de même, depuis "../lib/menue.js".
++    //  ③ REACT ET LA COQUE. `useState`, `useCallback` et `useRef` sont ceux de React : déstructurés de
++    //    son import par défaut par un `const` du module, importés nommés de "react", ou écrits
++    //    `React.x`. Le fichier ne cite React (tout import par défaut, `default` ou espace de noms de
++    //    "react" ou de l'un de ses chemins) que pour appeler l'une de ses fonctions (`React.useRef(…)`,
++    //    un crochet, createElement, cloneElement, createContext, createRef, forwardRef, memo, lazy,
++    //    isValidElement, startTransition), écrire `<React.Fragment>` (ou StrictMode, Suspense,
++    //    Profiler) ou déstructurer ces seuls noms ; il ne charge "react" par aucun `import()` ni
++    //    `require()` au nom constant, et ne porte ni pragma `@jsx` ni `eval` direct : rien n'y écrit
++    //    React, rien n'y détourne le JSX. La coque est `function Dispo` au niveau du module, ni async ni
++    //    génératrice, jamais réaffectée, et montée par un `<Dispo>` qui renvoie à CETTE liaison, écrit
++    //    dans le corps même d'App — l'export par défaut, une `function` déclarée ou une `const` jamais
++    //    réaffectée liée à une flèche ou à une fonction, ni async ni génératrice — ni dans une branche
++    //    que la garde sait morte, ni après une sortie certaine d'App (`return` ou `throw` écrits, `if`
++    //    qui sort à coup sûr), et RENDU : la valeur de ce `<Dispo>` ne va qu'au rendu d'App, par les
++    //    seuls passages que dit ⑤ ; mise dans une variable, dans un attribut, dans un argument, dans un
++    //    objet, au milieu d'une virgule ou en discriminant de `switch`, elle ne compte pas.
++    //  ④ LA PLACE, EXACTE ET ATTEINTE. Au premier niveau de la coque, sans AUCUNE sortie écrite avant
++    //    elles (`return` ; `throw`, même rattrapé, même dans une fonction appelée sur-le-champ ; `break`
++    //    ou `continue` qui sortent) :
++    //        const[menueGeraet,setMenueGeraet]=useState(()=>menueAnsichtNorm(lokalesMenue()));
++    //        const menueSetzen=(m)=>{const n=menueAnsichtNorm(m);setMenueGeraet(n);lokalesMenueSchreiben(n);};
++    //    exactement, sur l'arbre : useState reçoit un seul argument, la flèche sans paramètre qui rend
++    //    menueAnsichtNorm(lokalesMenue()), rien entre les deux ; menueSetzen prend un seul paramètre
++    //    nommé (une valeur par défaut est admise), n'est ni async ni génératrice, n'est jamais
++    //    réaffectée, et ne fait rien d'autre que `const n=menueAnsichtNorm(m)`, puis `setMenueGeraet(n)`
++    //    (le poseur de CET état) et `lokalesMenueSchreiben(n)`, dans l'un ou l'autre ordre : pas
++    //    d'`await`, aucune autre instruction avant l'écriture ni après elle. Admis, parce que le sens ne
++    //    change pas : `function menueSetzen(m){…}`, un `useCallback` de React aux dépendances nommées,
++    //    l'écriture dans un `try{…}catch{}` au catch VIDE et sans motif, un `return n;` ou `return;`
++    //    final, l'initialiseur écrit `()=>{return …;}`, `React.useState`.
++    //  ⑤ LA PLACE SERT, ET ELLE SEULE. Dans la coque, aucune ombre de menueGeraet, de son poseur ni de
++    //    menueSetzen. Le poseur n'est cité que dans menueSetzen, jamais réaffecté. menueGeraet n'est cité
++    //    que lu par `.nachNutzung` (ou `?.nachNutzung`), donné à une fonction de lib/menue.js ou à
++    //    menueSetzen (ou à sa porte), étalé dans l'argument de l'un d'eux, ou en dépendance (le `deps` de
++    //    GemerkterTeil, le tableau d'un crochet de React) : ni réaffecté, ni muté, ni passé à une autre
++    //    fonction. Le menu cite CES liaisons, à des sites atteints : un `istGruppeZu(menueGeraet,…)` ;
++    //    l'`aria-pressed` du bouton `menue-ordnung-schalter`, qui vaut `menueGeraet.nachNutzung` (ou
++    //    `?.`), au besoin booléanisé par un nombre PAIR de `!` (un nombre impair montrerait l'inverse
++    //    de l'état, et rougit), ou nommé une fois par une `const` de la
++    //    coque jamais réaffectée et citée là ; les trois clics — les ancres `menue-gruppe-kopf-…`,
++    //    `menue-gruppe-pin-…` et `menue-ordnung-schalter`, chacune écrite sur un seul élément dans tout
++    //    le fichier (toute ancre écrite qui commence par elle compte), un élément natif de la coque, à un
++    //    seul `onClick` et sans attribut étalé — appellent menueSetzen, ou sa porte stable écrite comme
++    //    menueGoStabil (PERF 03.11 : `R=useRef(null)`, le useRef de React, `R.current=menueSetzen;` au
++    //    premier niveau de la coque, `useCallback((m)=>R.current(m),[])`, R cité nulle part ailleurs),
++    //    depuis un gestionnaire écrit sur place ou nommé (une constante, une `function`), ni async ni
++    //    générateur. ATTEINT veut dire, à l'écrit : aucune sortie écrite avant le site ; aucune branche
++    //    que la garde sait morte (Babel `evaluate`, à travers `&&`, `||`, `??`, `!`, la virgule, `?:`,
++    //    `if` ; dans un `switch` à discriminant constant, les cas avant le cas d'entrée ET tout cas qui
++    //    le suit dès qu'un cas qui l'en sépare coupe à coup sûr — `break`, `continue`, `return`,
++    //    `throw` ; le `catch` d'un `try` au bloc VIDE ; une boucle à test faux ou sur une constante
++    //    vide) ; aucune fonction de plus entre lui et la coque, sinon le rappel d'un `.map` (sur une
++    //    liste non constante, ou constante et non vide) et le `render` d'un GemerkterTeil ; dans un
++    //    clic, l'appel est écrit dans le gestionnaire même. Et chacun des trois éléments est RENDU, comme
++    //    le montage de ③ : de lui-même jusqu'à la coque, sa valeur ne passe que par du JSX, la droite
++    //    d'un `&&`, `||` ou `??`, une branche de `?:`, la FIN d'une virgule, un tableau et le `return`
++    //    (ou le corps-expression) des seules fonctions admises, hors d'un `try` à `finally` : ni gardée
++    //    dans une variable, ni passée à une fonction, ni posée dans un attribut, ni en discriminant.
++    //  CONTREPARTIE, ANNONCÉE : un alias (E31), un espace de noms (E32), une enveloppe (L07), une sortie
++    //    anticipée dans menueSetzen (L08), un hook (L09), un repli dans la lecture (`??`, FR04), un
++    //    renommage de menueGeraet (FR06), un `useState` déstructuré ailleurs qu'au module, une sortie
++    //    écrite — même conditionnelle, même un `throw` rattrapé — avant la place, avant un site du menu
++    //    ou avant l'appel dans un clic, un gestionnaire async ou calculé (un ternaire), un sous-composant
++    //    ou un rappel autre que `.map` et `render` entre la coque et un site, un montage de la coque
++    //    ailleurs que dans le corps même d'App, sous un autre nom, ou écrit autrement qu'en JSX — un
++    //    `React.createElement(Dispo,…)` rougit (LR04), et le message dit qu'aucun `<Dispo>` n'est monté,
++    //    atteint ET rendu —, un élément du menu gardé dans une variable avant d'être rendu, un `eval`
++    //    direct même inoffensif (E27), une lecture de menueGeraet autre que `.nachNutzung` — y compris
++    //    par une déstructuration, même dans une fonction appelée sur-le-champ (LR05), et le message dit
++    //    que menueGeraet est cité hors des usages admis —, une citation de React hors des formes admises
++    //    (`React.Children.count(…)`), font rougir, comme toute écriture qui s'écarte de ces formes, et le
++    //    message dit laquelle. On déplace alors l'épingle avec le code ; on ne la relâche pas.
++    //  CE QU'ELLE NE PROUVE PAS. Elle lit App.jsx seul, sur l'arbre, et n'exécute rien. Elle ne voit donc
++    //  pas :
++    //   · ce qui se passe hors d'App.jsx : que l'application monte App, et que ce qui monte App le rende
++    //     vraiment ; ce que font les modules qu'elle nomme (lib/ui-schrift.js, lib/menue.js, react,
++    //     GemerkterTeil et l'appel de son `render`), leur résolution, la compilation du JSX par la
++    //     configuration, une écriture sur React depuis un autre module ou par un chargement qu'elle ne
++    //     reconnaît pas (au nom calculé, ou par un autre chargeur que `import()` et `require()`), ni
++    //     l'environnement que ces modules lisent à l'exécution (le `globalThis.localStorage` des vraies
++    //     fonctions, les prototypes partagés), qu'un code hors de menueSetzen peut changer ;
++    //   · ce qui ne rend un site mort qu'à l'exécution : une condition dont elle ne sait pas la valeur,
++    //     une instruction qui lève sans `throw` écrit (un appel, une boucle sur `null`), une boucle
++    //     qui ne rend pas la main, un `.map` dont la liste, qu'elle ne connaît pas, est vide, et, dans
++    //     App, une sortie certaine cachée dans un `try`, une boucle, un `switch`, une étiquette ou une
++    //     fonction appelée sur-le-champ ;
++    //   · une branche morte qu'elle ne sait pas calculer, et où un site pourrait donc se cacher : le
++    //     `catch` d'un `try` dont le bloc n'est pas vide mais ne peut pas lever ; un cas d'un `switch`
++    //     constant qu'un cas précédent coupe par une forme qu'elle ne lit pas (un `break` d'étiquette,
++    //     un `return` posé dans un `try`, une boucle, un `switch` imbriqué) ; une boucle dont le test ou
++    //     la liste lui échappent ; un `switch` au discriminant calculé ;
++    //   · ce que l'écran montre : un menu retiré du DOM après coup, caché ou recouvert, un bouton
++    //     désactivé, un clic arrêté avant son gestionnaire, un rendu gardé qui ne suit plus l'état (un
++    //     `deps` sans menueGeraet), un second menu monté à côté, un élément de plus sous une ancre
++    //     qu'elle ne sait pas calculer ;
++    //   · ce que menueSetzen reçoit : un clic ou un effet peut lui redonner l'état tel quel, ou une
++    //     valeur venue d'une copie (E59) ; ni ce que vaut la valeur par défaut de son paramètre, quand
++    //     elle en a une, que la garde admet sans la lire ;
++    //   · qu'aucune copie ne travaille EN PLUS : le résultat de `istGruppeZu(menueGeraet,…)` laissé de
++    //     côté, un état jumeau, lu sur une copie ou par la vraie fonction et montré à côté des sites lus
++    //     (la coche, l'ordre, le pli), un code (effet, gestionnaire, rendu d'un autre composant) qui lit
++    //     ou écrit la même clé de l'appareil hors de menueSetzen, par une copie ou par la vraie fonction.
++    expect(APP, "un pragma `@jsx` détournerait le JSX que la garde lit").not.toMatch(/@jsx/);
++    // Ce fichier-ci ne charge @babel/parser ni @babel/traverse en tête : la garde les charge elle-même,
++    // pour ne rien changer d'autre que ce test.
++    const { parse } = await import("@babel/parser");
++    const traverseModule = (await import("@babel/traverse")).default;
++    const traverse = traverseModule.default || traverseModule;
++    const ast = parse(APP, { sourceType: "module", plugins: ["jsx"], attachComment: false });
++    const NOMS = ["lokalesMenue", "lokalesMenueSchreiben"];
++    const KLICKS = ["menue-gruppe-kopf-", "menue-gruppe-pin-", "menue-ordnung-schalter"];
++    const L = (p) => `l.${(p?.node ?? p)?.loc?.start.line}`;
++    const meme = (a, b) => !!a && !!b && a.node === b.node;
++    const sous = (p, a) => !!p.findParent((x) => x.node === a.node);
++    // La valeur de vérité de e, quand la garde la connaît (Babel `evaluate`, à travers && || ! et ,).
++    const sur = (e) => {
++      if (!e?.node) return undefined;
++      const v = e.evaluate();
++      if (v.confident) return !!v.value;
++      if (e.isUnaryExpression({ operator: "!" })) { const a = sur(e.get("argument")); return a === undefined ? a : !a; }
++      if (e.isSequenceExpression()) return sur(e.get("expressions").at(-1));
++      if (!e.isLogicalExpression() || e.node.operator === "??") return undefined;
++      const a = sur(e.get("left")), b = sur(e.get("right")), et = e.node.operator === "&&";
++      if (a === !et || b === !et) return !et;
++      return a === et && b === et ? et : undefined;
++    };
++    // Le texte d'une ancre : sa valeur si Babel la réduit à une constante, sinon le préfixe constant
++    // qui précède la partie variable (`"menue-gruppe-pin-"+grp`).
++    const ancre = (v) => {
++      const e = v.isJSXExpressionContainer() ? v.get("expression") : v;
++      const tout = e.evaluate();
++      if (tout.confident) return { entier: true, texte: String(tout.value) };
++      let g = e;
++      while (g.isBinaryExpression({ operator: "+" }) && !g.evaluate().confident) g = g.get("left");
++      if (g.isTemplateLiteral()) return { entier: false, texte: g.node.quasis[0].value.cooked };
++      const t = !meme(g, e) && g.evaluate();
++      return t && t.confident ? { entier: false, texte: String(t.value) } : null;
++    };
++    let racine = null, hauptexport = null;
++    const copies = new Set(), reactDyn = [], evals = [];
++    const ancres = new Map(KLICKS.map((k) => [k, []]));
++    traverse(ast, {
++      Program(p) { racine = p.scope; },
++      ExportDefaultDeclaration(p) { hauptexport = p.get("declaration"); },
++      Scopable(p) {
++        if (p.isProgram()) return;
++        for (const n of NOMS) if (p.scope.hasOwnBinding(n)) copies.add(`${n} redéclaré l.${p.scope.getOwnBinding(n).path.node.loc?.start.line}`);
++      },
++      CallExpression(p) {
++        const s = (p.node.callee.type === "Import" || p.get("callee").isIdentifier({ name: "require" })) && p.node.arguments.length > 0
++          && p.get("arguments.0").evaluate();
++        if (s && s.confident && /^react([/?#]|$)/.test(String(s.value))) reactDyn.push(L(p));
++        if (p.get("callee").isIdentifier({ name: "eval" }) && !p.scope.getBinding("eval")) evals.push(L(p));
++      },
++      ImportExpression(p) {
++        const s = p.get("source").evaluate();
++        if (s.confident && /^react([/?#]|$)/.test(String(s.value))) reactDyn.push(L(p));
++      },
++      JSXAttribute(p) {
++        if (p.node.name.name !== "data-anker" || !p.node.value) return;
++        const a = ancre(p.get("value"));
++        for (const k of KLICKS) if (a && a.texte.startsWith(k))
++          ancres.get(k).push({ el: p.parentPath, propre: (k.endsWith("-") ? !a.entier : a.entier) && a.texte === k });
++      },
++    });
++    // ① Les copies, avant tout le reste.
++    expect([...copies], "une copie locale masque la vraie fonction").toEqual([]);
++    // ② Les imports.
++    const importNomme = (b, nom, source) => !!b && b.kind === "module" && b.path.isImportSpecifier()
++      && (b.path.node.imported.name ?? b.path.node.imported.value) === nom && b.path.parent.source.value === source;
++    for (const n of NOMS) {
++      const b = racine.getBinding(n);
++      expect(b, `${n} n'est lié nulle part au niveau du module`).toBeTruthy();
++      expect(b.kind, `${n} est une copie locale (${b.kind}), pas un import`).toBe("module");
++      expect(b.path.isImportSpecifier(), `${n} : import par défaut ou espace de noms`).toBe(true);
++      const importe = b.path.node.imported.name ?? b.path.node.imported.value;
++      expect(importe, `${n} est un alias de « ${importe} », pas la vraie fonction`).toBe(n);
++      expect(b.path.parent.source.value, `${n} ne vient pas de lib/ui-schrift.js`).toBe("../lib/ui-schrift.js");
++    }
++    const lese = racine.getBinding("lokalesMenue"), schreibe = racine.getBinding("lokalesMenueSchreiben");
++    const norm = racine.getBinding("menueAnsichtNorm"), zu = racine.getBinding("istGruppeZu");
++    expect(importNomme(norm, "menueAnsichtNorm", "../lib/menue.js"), "menueAnsichtNorm n'est plus le vrai, importé nommé de lib/menue.js").toBe(true);
++    expect(importNomme(zu, "istGruppeZu", "../lib/menue.js"), "istGruppeZu n'est plus le vrai, importé nommé de lib/menue.js").toBe(true);
++    // ③ React : ses imports ne sont cités qu'en lecture, et "react" ne se charge pas par import().
++    const REACT = /^react([/?#]|$)/;
++    const reacts = Object.values(racine.bindings).filter((b) => b.kind === "module" && REACT.test(b.path.parent.source?.value ?? "")
++      && (b.path.isImportDefaultSpecifier() || b.path.isImportNamespaceSpecifier()
++        || (b.path.isImportSpecifier() && (b.path.node.imported.name ?? b.path.node.imported.value) === "default")));
++    expect(reacts.length, "React n'est plus importé par défaut de \"react\"").toBeGreaterThan(0);
++    // Les seules citations admises : l'appel d'une fonction de React, un composant de React en JSX, une
++    // déstructuration de ces seuls noms. `React.__defineGetter__(…)`, `React["x"]=`, un alias : non.
++    const API_REACT = /^(use|use[A-Z]\w*|createElement|cloneElement|createContext|createRef|forwardRef|memo|lazy|isValidElement|startTransition)$/;
++    const reactLu = (r) => {
++      const p = r.parentPath;
++      if (p.isMemberExpression({ object: r.node }) && !p.node.computed) return API_REACT.test(p.node.property.name) && p.parentPath.isCallExpression({ callee: p.node });
++      if (p.isJSXMemberExpression({ object: r.node })) return /^(Fragment|StrictMode|Suspense|Profiler)$/.test(p.node.property.name);
++      return p.isVariableDeclarator({ init: r.node }) && p.node.id.type === "ObjectPattern"
++        && p.node.id.properties.every((x) => x.type === "ObjectProperty" && !x.computed && x.key.type === "Identifier" && API_REACT.test(x.key.name));
++    };
++    expect(reacts.flatMap((b) => [...b.constantViolations, ...b.referencePaths.filter((r) => !reactLu(r))]).map(L),
++      "React est cité hors de l'appel d'une de ses fonctions (`React.useRef(…)`…), d'un `<React.Fragment>` ou d'une déstructuration de ses crochets : une écriture sur React s'y cacherait").toEqual([]);
++    expect(reactDyn, "\"react\" est chargé par import() ou require() : ce module-là échappe à la lecture").toEqual([]);
++    expect(evals, "un `eval` direct pourrait écrire l'état du menu ou React sans passer par l'arbre").toEqual([]);
++    // Quel crochet de React cet appelé est-il ? Sinon null.
++    const crochet = (c) => {
++      if (c.isMemberExpression() && !c.node.computed && c.get("object").isIdentifier()
++        && reacts.includes(c.scope.getBinding(c.node.object.name))) return c.node.property.name;
++      if (!c.isIdentifier()) return null;
++      const b = c.scope.getBinding(c.node.name);
++      if (!b || b.scope !== racine || b.constantViolations.length) return null;
++      if (b.path.isImportSpecifier() && REACT.test(b.path.parent.source.value)) return b.path.node.imported.name ?? b.path.node.imported.value;
++      const d = b.path;
++      if (b.kind !== "const" || !d.isVariableDeclarator() || d.node.id.type !== "ObjectPattern" || d.node.init?.type !== "Identifier"
++        || !reacts.includes(d.scope.getBinding(d.node.init.name))) return null;
++      const q = d.node.id.properties.find((x) => x.type === "ObjectProperty" && x.value.type === "Identifier" && x.value.name === c.node.name);
++      return q && !q.computed && q.key.type === "Identifier" ? q.key.name : null;
++    };
++    // ATTEINT À L'ÉCRIT : en remontant de p jusqu'à F, aucune sortie avant lui, aucune branche que la
++    // garde sait morte, et seulement les fonctions de plus que `passer` admet. Sorties « strictes »
++    // (la coque) : toute sortie écrite de la fonction, conditionnelle ou non ; « certaines » (App) :
++    // `return`, `throw`, un bloc qui en contient un, un `if` qui sort à coup sûr.
++    const surLeChamp = (f) => (f.parentPath.isCallExpression() && f.key === "callee")
++      || (f.parentPath.isMemberExpression() && f.key === "object" && !f.parent.computed && ["call", "apply"].includes(f.parent.property.name)
++        && f.parentPath.parentPath.isCallExpression() && f.parentPath.key === "callee");
++    const vues = new Map();
++    const sortiesEcrites = (s, F) => {
++      if (vues.has(s.node)) return vues.get(s.node);
++      const v = [];
++      const deF = (p) => { let f = p.getFunctionParent(); while (f && !meme(f, F) && surLeChamp(f)) f = f.getFunctionParent(); return meme(f, F); };
++      const sort = (b) => {   // un break/continue sort-il de s ?
++        const nom = b.node.label?.name;
++        const cible = b.findParent((q) => q.isFunction() || (nom ? q.isLabeledStatement() && q.node.label.name === nom
++          : q.isLoop() || (b.isBreakStatement() && q.isSwitchStatement())));
++        return !cible || cible.isFunction() || !(meme(cible, s) || sous(cible, s));
++      };
++      const voir = (p) => {
++        if (p.isReturnStatement() ? meme(p.getFunctionParent(), F) : p.isThrowStatement() ? deF(p)
++          : (p.isBreakStatement() || p.isContinueStatement()) && meme(p.getFunctionParent(), F) && sort(p)) v.push(p);
++      };
++      voir(s);
++      s.traverse({ ReturnStatement: voir, ThrowStatement: voir, BreakStatement: voir, ContinueStatement: voir });
++      vues.set(s.node, v);
++      return v;
++    };
++    const sortCertaine = (s) => {
++      if (s.isReturnStatement() || s.isThrowStatement()) return true;
++      if (s.isBlockStatement()) return s.get("body").some(sortCertaine);
++      if (!s.isIfStatement()) return false;
++      const t = sur(s.get("test")), oui = sortCertaine(s.get("consequent")), non = !!s.node.alternate && sortCertaine(s.get("alternate"));
++      return t === true ? oui : t === false ? non : oui && non;
++    };
++    const nonNul = (e) => { const v = e.evaluate(); return v.confident && v.value != null; };
++    const vide = (e) => {   // une constante sur laquelle une boucle ne tourne pas
++      const v = e.evaluate();
++      return v.confident && (v.value == null || v.value === "" || (typeof v.value === "object" && Object.keys(v.value).length === 0));
++    };
++    const entree = (sw) => {   // le cas où entre un switch à discriminant constant (cases.length : aucun), sinon -1
++      const d = sw.get("discriminant").evaluate();
++      if (!d.confident) return -1;
++      const cs = sw.get("cases");
++      let defaut = -1;
++      for (let i = 0; i < cs.length; i++) {
++        if (!cs[i].node.test) { defaut = i; continue; }
++        const t = cs[i].get("test").evaluate();
++        if (!t.confident) return -1;
++        if (t.value === d.value) return i;
++      }
++      return defaut >= 0 ? defaut : cs.length;
++    };
++    // Une coupure certaine de l'instruction, `break` et `continue` compris : ce qui arrête la chute
++    // d'un cas de `switch` vers le suivant.
++    const coupeCertaine = (s) => {
++      if (s.isReturnStatement() || s.isThrowStatement() || s.isBreakStatement() || s.isContinueStatement()) return true;
++      if (s.isBlockStatement()) return s.get("body").some(coupeCertaine);
++      if (!s.isIfStatement()) return false;
++      const t = sur(s.get("test")), oui = coupeCertaine(s.get("consequent")), non = !!s.node.alternate && coupeCertaine(s.get("alternate"));
++      return t === true ? oui : t === false ? non : oui && non;
++    };
++    // Un cas d'un `switch` à discriminant constant est-il mort ? Avant le cas d'entrée : oui, il n'est
++    // jamais choisi. APRÈS lui : oui dès qu'un des cas qui l'en séparent coupe à coup sûr — `let a=0;
++    // switch(1){case 1:break;case 2:a=1;}` laisse a à 0, et le `case 2` est aussi mort que le `case 0`.
++    const casMort = (c) => {
++      const e = entree(c.parentPath);
++      if (e < 0) return false;
++      if (c.key < e) return true;
++      const cs = c.parentPath.get("cases");
++      for (let i = e; i < c.key; i++) if (cs[i].get("consequent").some(coupeCertaine)) return true;
++      return false;
++    };
++    const atteint = (p, F, { passer = () => false, regle = "stricte" } = {}) => {
++      const raisons = [];
++      for (let q = p; !meme(q, F); q = q.parentPath) {
++        const pp = q.parentPath;
++        if (!pp) return [`${L(p)} : hors de la fonction attendue`];
++        if (q.isFunction() && !meme(q, p)) { if (!passer(q)) raisons.push(`${L(q)} : une fonction de plus`); continue; }
++        if (q.inList && (pp.isBlockStatement() || pp.isProgram() || pp.isSwitchCase())) {
++          for (const s of q.getAllPrevSiblings()) {
++            if (regle === "stricte") for (const x of sortiesEcrites(s, q.getFunctionParent())) raisons.push(`${L(x)} : ${x.type} avant`);
++            else if (sortCertaine(s)) raisons.push(`${L(s)} : sortie certaine avant`);
++          }
++        }
++        const k = q.listKey ?? q.key;
++        const morte = (pp.isLogicalExpression() && k === "right" && (pp.node.operator === "&&" ? sur(pp.get("left")) === false
++            : pp.node.operator === "||" ? sur(pp.get("left")) === true : nonNul(pp.get("left"))))
++          || ((pp.isConditionalExpression() || pp.isIfStatement()) && k !== "test" && sur(pp.get("test")) === (k !== "consequent"))
++          || (pp.isSwitchCase() && k === "consequent" && casMort(pp))
++          || (pp.isCatchClause() && k === "body" && pp.parentPath.node.block.body.length === 0)
++          || ((pp.isWhileStatement() || pp.isForStatement()) && k === "body" && !!pp.node.test && sur(pp.get("test")) === false)
++          || ((pp.isForOfStatement() || pp.isForInStatement()) && k === "body" && vide(pp.get("right")));
++        if (morte) raisons.push(`${L(pp)} : branche morte`);
++      }
++      return raisons;
++    };
++    const teil = racine.getBinding("GemerkterTeil");
++    const estTeil = (o) => o.isJSXOpeningElement() && o.get("name").isJSXIdentifier() && importNomme(teil, "GemerkterTeil", "../hooks/GemerkterTeil.js")
++      && o.scope.getBinding(o.node.name.name) === teil;
++    const passer = (f) => {
++      const pp = f.parentPath;
++      if (pp.isCallExpression() && f.listKey === "arguments" && f.key === 0 && pp.get("callee").isMemberExpression()
++        && !pp.node.callee.computed && pp.node.callee.property.name === "map") {
++        const o = pp.get("callee.object").evaluate();
++        return !o.confident || (Array.isArray(o.value) && o.value.length > 0);
++      }
++      return pp.isJSXExpressionContainer() && pp.parentPath.isJSXAttribute() && pp.parent.name.name === "render" && estTeil(pp.parentPath.parentPath);
++    };
++    // RENDU : DE L'ÉLÉMENT LUI-MÊME jusqu'à F, sa valeur ne passe que par du JSX (un enfant, un
++    // `{…}` d'enfant), la droite d'un `&&`, `||` ou `??`, une branche de `?:`, la fin d'une virgule,
++    // un tableau, le `return` ou le corps-expression d'une fonction, et, comme fonctions, le seul
++    // rappel d'un `.map` (l'appel rend la liste) et le `render` d'un GemerkterTeil (l'élément le
++    // rend). Le premier pas compte : un élément mis dans une variable, un attribut, un argument, un
++    // objet ou le discriminant d'un `switch` n'est pas rendu, même si ce qui l'entoure l'est.
++    const rendu = (el0, F) => {
++      const el = el0.isJSXOpeningElement() ? el0.parentPath : el0;   // la balise vaut pour son élément
++      for (let q = el; !meme(q, F);) {
++        const pp = q.parentPath, k = q.listKey ?? q.key;
++        if (!pp) return `${L(el)} : hors de la coque`;
++        if (q.isFunction() && !meme(q, el)) {
++          if (!passer(q)) return `${L(q)} : rendu par une fonction de plus`;
++          q = pp.isCallExpression() ? pp : pp.parentPath.parentPath.parentPath;
++          continue;
++        }
++        const passe = ((pp.isJSXElement() || pp.isJSXFragment()) && k === "children")
++          || (pp.isJSXExpressionContainer() && (pp.parentPath.isJSXElement() || pp.parentPath.isJSXFragment()))
++          || (pp.isLogicalExpression() && k === "right") || (pp.isConditionalExpression() && k !== "test")
++          || (pp.isSequenceExpression() && q.key === pp.node.expressions.length - 1)
++          || (pp.isArrayExpression() && k === "elements") || (pp.isReturnStatement() && k === "argument")
++          || (pp.isArrowFunctionExpression() && k === "body") || (q.isBlockStatement() && pp.isFunction() && k === "body")
++          || (q.isStatement() && (pp.isBlockStatement() || pp.isSwitchCase() || (pp.isIfStatement() && k !== "test")
++            || pp.isLabeledStatement() || (pp.isTryStatement() && !pp.node.finalizer) || pp.isCatchClause() || (pp.isLoop() && k === "body")))
++          || (pp.isSwitchStatement() && k === "cases")
++          || (q.isCatchClause() && pp.isTryStatement() && !pp.node.finalizer);   // le `return` d'un `catch` rend aussi
++        if (!passe) return `${L(pp)} : sa valeur passe par ${pp.isJSXExpressionContainer() && pp.parentPath.isJSXAttribute() ? `l'attribut ${pp.parent.name.name}`
++          : pp.isTryStatement() ? "un `try` à `finally`" : `un ${pp.type}`}, ni JSX rendu ni \`return\``;
++        q = pp;
++      }
++      return null;
++    };
++    // ③ La coque : celle qu'App monte, atteinte ET rendue, jamais réaffectée.
++    const coque = racine.getBinding("Dispo");
++    expect(coque?.path.isFunctionDeclaration(), "la coque `function Dispo` n'est plus au niveau du module").toBe(true);
++    expect(coque.path.node.async || coque.path.node.generator, "la coque est devenue async ou génératrice").toBe(false);
++    expect(coque.constantViolations.map(L), "la liaison `Dispo` est réaffectée : `<Dispo>` monterait autre chose que cette fonction").toEqual([]);
++    if (hauptexport?.isIdentifier()) {   // `const App=…` puis `export default App` : la même fonction.
++      const b = racine.getBinding(hauptexport.node.name);
++      if (b && !b.constantViolations.length) {
++        if (b.path.isFunctionDeclaration()) hauptexport = b.path;
++        else if (b.kind === "const" && b.path.isVariableDeclarator()) {
++          const i = b.path.get("init");
++          if (i.isArrowFunctionExpression() || i.isFunctionExpression()) hauptexport = i;
++        }
++      }
++    }
++    expect(!!hauptexport?.isFunction?.() && !hauptexport.node.async && !hauptexport.node.generator,
++      "l'export par défaut d'App.jsx n'est plus une fonction, ni async ni génératrice : une `function` déclarée, ou une `const` jamais réaffectée liée à une flèche ou à une fonction").toBe(true);
++    const montages = coque.referencePaths.filter((r) => r.isJSXIdentifier() && r.key === "name" && r.parentPath.isJSXOpeningElement());
++    const ecartMontage = (m) => (meme(m.getFunctionParent(), hauptexport)
++      ? [...atteint(m, hauptexport, { regle: "certaine" }), ...[rendu(m.parentPath, hauptexport)].filter(Boolean)]
++      : [`${L(m.getFunctionParent())} : dans une autre fonction qu'App`]).map((r) => `montage ${L(m)} ← ${r}`);
++    expect(montages.filter((m) => !ecartMontage(m).length).length,
++      `aucun \`<Dispo>\` n'est monté, atteint ET rendu, dans le corps d'App (${montages.map((m) => ecartMontage(m).join(", ")).join(" ; ") || "aucun montage `<Dispo>`"})`).toBeGreaterThan(0);
++    // ④ La place : deux déclarations au premier niveau de la coque, exactes, atteintes.
++    const corps = coque.path.get("body"), ici = coque.path.scope;
++    const lecture = corps.get("body").filter((s) => s.isVariableDeclaration({ kind: "const" })).flatMap((s) => s.get("declarations"))
++      .find((d) => d.node.id.type === "ArrayPattern" && d.node.id.elements[0]?.type === "Identifier" && d.node.id.elements[0].name === "menueGeraet");
++    expect(lecture, "`const[menueGeraet,…]` n'est plus une instruction du corps de la coque").toBeTruthy();
++    const ecartLecture = (() => {
++      const id = lecture.node.id, i = lecture.get("init");
++      if (id.elements.length !== 2 || !id.elements.every((x) => x?.type === "Identifier")) return "le motif n'est plus [menueGeraet,poseur]";
++      if (!i.isCallExpression() || crochet(i.get("callee")) !== "useState") return `${L(i)} : l'état n'est plus tenu par le useState de React`;
++      if (i.node.arguments.length !== 1) return `${L(i)} : useState reçoit ${i.node.arguments.length} arguments, pas le seul initialiseur`;
++      const f = i.get("arguments.0");
++      if (!f.isArrowFunctionExpression() || f.node.async || f.node.params.length) return `${L(f)} : l'initialiseur n'est plus une flèche sans paramètre`;
++      let e = f.get("body");
++      if (e.isBlockStatement()) {
++        const s = e.get("body");
++        if (s.length !== 1 || !s[0].isReturnStatement() || !s[0].node.argument) return `${L(e)} : l'initialiseur fait autre chose que rendre la lecture`;
++        e = s[0].get("argument");
++      }
++      if (!(e.isCallExpression() && e.get("callee").isIdentifier() && e.scope.getBinding(e.node.callee.name) === norm && e.node.arguments.length === 1))
++        return `${L(e)} : l'initialiseur ne rend plus menueAnsichtNorm(…), le vrai de lib/menue.js`;
++      const a = e.get("arguments.0");
++      if (!(a.isCallExpression() && a.get("callee").isIdentifier() && a.scope.getBinding(a.node.callee.name) === lese && a.node.arguments.length === 0))
++        return `${L(a)} : menueAnsichtNorm ne reçoit plus exactement lokalesMenue() — rien ne s'intercale, ni repli, ni ternaire, ni \`&&\``;
++      return null;
++    })();
++    expect(ecartLecture, "la lecture de l'appareil n'est plus exactement `useState(()=>menueAnsichtNorm(lokalesMenue()))`").toBe(null);
++    const etat = ici.getBinding("menueGeraet"), poseur = ici.getBinding(lecture.node.id.elements[1].name);
++    expect(meme(etat?.path, lecture) && meme(poseur?.path, lecture), "menueGeraet ou son poseur ne sont plus liés par la place").toBe(true);
++    const setzen = ici.getBinding("menueSetzen");
++    let fn = null, declSetzen = null;
++    if (setzen?.scope === ici && setzen.path.isFunctionDeclaration() && setzen.path.parent === corps.node) { fn = setzen.path; declSetzen = setzen.path; }
++    else if (setzen?.scope === ici && setzen.kind === "const" && setzen.path.isVariableDeclarator() && setzen.path.parentPath.parent === corps.node) {
++      declSetzen = setzen.path.parentPath;
++      let i = setzen.path.get("init");
++      if (i.isCallExpression() && crochet(i.get("callee")) === "useCallback" && i.node.arguments.length === 2
++        && i.get("arguments.1").isArrayExpression() && i.node.arguments[1].elements.every((x) => x?.type === "Identifier")) i = i.get("arguments.0");
++      if (i.isArrowFunctionExpression() || i.isFunctionExpression()) fn = i;
++    }
++    expect(fn, "`menueSetzen` n'est plus une fonction déclarée au premier niveau de la coque (flèche, `function`, ou useCallback de React)").toBeTruthy();
++    expect(setzen.constantViolations.map(L), "`menueSetzen` est réaffectée").toEqual([]);
++    const appelDe = (e, b, args) => e.isCallExpression() && e.get("callee").isIdentifier() && e.scope.getBinding(e.node.callee.name) === b
++      && e.node.arguments.length === args.length && e.get("arguments").every((a, i) => a.isIdentifier() && a.scope.getBinding(a.node.name) === args[i]);
++    const ecartSetzen = (() => {
++      if (fn.node.async || fn.node.generator) return `${L(fn)} : elle est async ou génératrice`;
++      const p0 = fn.node.params[0];
++      const nomP = p0?.type === "Identifier" ? p0.name : (p0?.type === "AssignmentPattern" && p0.left.type === "Identifier" ? p0.left.name : null);
++      if (fn.node.params.length !== 1 || !nomP) return `${L(fn)} : elle ne prend plus un seul paramètre nommé (avec ou sans valeur par défaut)`;
++      const b = fn.get("body");
++      if (!b.isBlockStatement()) return `${L(fn)} : son corps n'est plus un bloc`;
++      const s = b.get("body"), m = fn.scope.getBinding(nomP), s0 = s[0];
++      if (!s0?.isVariableDeclaration({ kind: "const" }) || s0.node.declarations.length !== 1 || s0.node.declarations[0].id.type !== "Identifier"
++        || !appelDe(s0.get("declarations.0.init"), norm, [m])) return `${L(s0 ?? b)} : la première instruction n'est plus « const n=menueAnsichtNorm(m) », le vrai de lib/menue.js`;
++      const n = s0.scope.getBinding(s0.node.declarations[0].id.name), reste = s.slice(1), fin = reste[2];
++      if (reste.length === 3 && fin.isReturnStatement() && (!fin.node.argument || (fin.get("argument").isIdentifier() && fin.scope.getBinding(fin.node.argument.name) === n))) reste.pop();
++      const pose = (x) => x.isExpressionStatement() && appelDe(x.get("expression"), poseur, [n]);
++      const ecrit = (x) => x.isExpressionStatement() && appelDe(x.get("expression"), schreibe, [n]);
++      const abrite = (x) => ecrit(x) || (x.isTryStatement() && !x.node.finalizer && !x.node.handler?.param && x.node.handler?.body.body.length === 0
++        && x.node.block.body.length === 1 && ecrit(x.get("block.body.0")));
++      if (reste.length !== 2 || !((pose(reste[0]) && abrite(reste[1])) || (abrite(reste[0]) && pose(reste[1]))))
++        return `${L(reste.find((x) => !pose(x) && !abrite(x)) ?? reste[2] ?? b)} : après « const n=… », il n'y a plus que setMenueGeraet(n) et lokalesMenueSchreiben(n)`;
++      return null;
++    })();
++    expect(ecartSetzen, "menueSetzen n'est plus exactement « const n=menueAnsichtNorm(m); setMenueGeraet(n); lokalesMenueSchreiben(n); »").toBe(null);
++    for (const [quoi, s] of [["`const[menueGeraet,…]`", lecture.parentPath], ["menueSetzen", declSetzen]])
++      expect(atteint(s, coque.path), `une sortie précède ${quoi} dans la coque : la place n'est pas toujours atteinte`).toEqual([]);
++    // ⑤ La place sert, et elle seule.
++    const PLACE = [...new Set(["menueGeraet", lecture.node.id.elements[1].name, "menueSetzen"])];
++    const ombres = new Set();
++    coque.path.traverse({ Scopable(p) {
++      if (p.scope === ici) return;
++      for (const n of PLACE) if (p.scope.hasOwnBinding(n)) ombres.add(`${n} l.${p.scope.getOwnBinding(n).path.node.loc?.start.line}`);
++    } });
++    expect([...ombres], "une ombre de l'état du menu, de son poseur ou de menueSetzen dans la coque").toEqual([]);
++    expect([...poseur.constantViolations, ...poseur.referencePaths.filter((r) => !sous(r, fn))].map(L), "l'état du menu change ailleurs que par menueSetzen").toEqual([]);
++    // Une porte stable, écrite comme menueGoStabil : G=useCallback((m)=>R.current(m),[]), R=useRef(null),
++    // R cité seulement là et dans `R.current=menueSetzen;`, instruction atteinte de la coque.
++    const porte = (b) => {
++      if (!b || b.scope !== ici || b.kind !== "const" || b.constantViolations.length || !b.path.isVariableDeclarator()) return false;
++      const i = b.path.get("init");
++      if (!i.isCallExpression() || crochet(i.get("callee")) !== "useCallback" || i.node.arguments.length !== 2) return false;
++      const [f, deps] = i.get("arguments");
++      if (!f.isArrowFunctionExpression() || f.node.async || f.node.params.length !== 1 || f.node.params[0].type !== "Identifier"
++        || !deps.isArrayExpression() || deps.node.elements.length) return false;
++      const c = f.get("body");
++      if (!c.isCallExpression() || c.node.arguments.length !== 1 || !c.get("arguments.0").isIdentifier()
++        || c.scope.getBinding(c.node.arguments[0].name) !== f.scope.getBinding(f.node.params[0].name)) return false;
++      const k = c.get("callee");
++      if (!k.isMemberExpression() || k.node.computed || k.node.property.name !== "current" || !k.get("object").isIdentifier()) return false;
++      const r = k.scope.getBinding(k.node.object.name);
++      if (!r || r.scope !== ici || r.kind !== "const" || r.constantViolations.length || !r.path.isVariableDeclarator()) return false;
++      const ri = r.path.get("init");
++      if (!ri.isCallExpression() || crochet(ri.get("callee")) !== "useRef" || ri.node.arguments.length > 1
++        || (ri.node.arguments.length && ri.node.arguments[0].type !== "NullLiteral")) return false;
++      const autres = r.referencePaths.filter((x) => x.parent !== k.node);
++      if (autres.length !== 1) return false;
++      const mm = autres[0].parentPath, aff = mm.parentPath, instr = aff.parentPath;
++      return mm.isMemberExpression({ object: autres[0].node }) && !mm.node.computed && mm.node.property.name === "current"
++        && aff.isAssignmentExpression({ operator: "=", left: mm.node }) && aff.get("right").isIdentifier()
++        && aff.scope.getBinding(aff.node.right.name) === setzen && instr.isExpressionStatement() && instr.parent === corps.node
++        && !atteint(instr, coque.path).length;
++    };
++    const ecrivain = (b) => !!b && (b === setzen || porte(b));
++    const DEPENDANCES = ["useMemo", "useEffect", "useCallback", "useLayoutEffect", "useInsertionEffect", "useImperativeHandle"];
++    const admis = (r) => {
++      const p = r.parentPath;
++      if ((p.isMemberExpression({ object: r.node }) || p.isOptionalMemberExpression({ object: r.node })) && !p.node.computed && p.node.property.name === "nachNutzung") {
++        const q = p.parentPath, k = p.listKey ?? p.key;   // lu : ni écrit, ni appelé, ni prolongé
++        return !((q.isAssignmentExpression() && k === "left") || q.isUpdateExpression() || q.isUnaryExpression({ operator: "delete" })
++          || ((q.isCallExpression() || q.isOptionalCallExpression() || q.isNewExpression()) && k === "callee")
++          || ((q.isMemberExpression() || q.isOptionalMemberExpression()) && k === "object") || q.isTaggedTemplateExpression()
++          || q.isPattern() || q.isRestElement() || (q.isObjectProperty() && q.parentPath.isPattern()) || (q.isForXStatement() && k === "left"));
++      }
++      const appel = (c) => {
++        if (!c.isCallExpression() || !c.get("callee").isIdentifier()) return false;
++        const b = c.scope.getBinding(c.node.callee.name);
++        return ecrivain(b) || (!!b && b.kind === "module" && b.path.isImportSpecifier() && b.path.parent.source.value === "../lib/menue.js");
++      };
++      if (r.listKey === "arguments" && appel(p)) return true;
++      if (p.isSpreadElement() && p.parentPath.isObjectExpression() && p.parentPath.listKey === "arguments" && appel(p.parentPath.parentPath)) return true;
++      if (p.isArrayExpression() && r.listKey === "elements") {
++        const q = p.parentPath;
++        if (q.isJSXExpressionContainer() && q.parentPath.isJSXAttribute() && q.parent.name.name === "deps" && estTeil(q.parentPath.parentPath)) return true;
++        if (q.isCallExpression() && p.listKey === "arguments" && p.key > 0 && p.key === q.node.arguments.length - 1
++          && DEPENDANCES.includes(crochet(q.get("callee")))) return true;
++      }
++      return false;
++    };
++    expect(etat.constantViolations.map(L), "menueGeraet est réaffecté").toEqual([]);
++    expect(etat.referencePaths.filter((r) => !admis(r)).map((r) => `${L(r)} (${r.parentPath.type})`),
++      "menueGeraet est cité hors des usages admis (lu par .nachNutzung, donné à lib/menue.js ou à menueSetzen, étalé dans leur argument, en dépendance) : il pourrait y être muté ou fuir").toEqual([]);
++    // Le menu se sert de CES liaisons, à des sites atteints.
++    const plis = zu.referencePaths.filter((r) => r.key === "callee").map((r) => r.parentPath)
++      .filter((c) => c.get("arguments.0").isIdentifier() && c.scope.getBinding(c.node.arguments[0].name) === etat && sous(c, coque.path));
++    expect(plis.map(L), "le menu ne replie plus ses groupes selon l'état de la place : aucun `istGruppeZu(menueGeraet,…)` par sa liaison").not.toEqual([]);
++    expect(plis.some((c) => !atteint(c, coque.path, { passer }).length),
++      `\`istGruppeZu(menueGeraet,…)\` n'est pas atteint : ${plis.map((c) => atteint(c, coque.path, { passer }).join(", ")).join(" ; ")}`).toBe(true);
++    for (const k of KLICKS) {
++      const els = ancres.get(k);
++      expect(els.map((x) => L(x.el)), `l'ancre « ${k} » doit porter un seul élément dans tout le fichier (toute ancre écrite qui commence par elle compte)`).toHaveLength(1);
++      expect(els[0].propre, `l'ancre « ${k} » (${L(els[0].el)}) n'est plus écrite ${k.endsWith("-") ? `« "${k}"+groupe »` : `« ${k} »`}`).toBe(true);
++      const el = els[0].el, attrs = el.get("attributes");
++      expect(sous(el, coque.path), `l'élément « ${k} » (${L(el)}) n'est pas dans la coque`).toBe(true);
++      expect(atteint(el, coque.path, { passer }), `l'élément « ${k} » (${L(el)}) n'est pas atteint dans le rendu de la coque`).toEqual([]);
++      const ecartRendu = rendu(el, coque.path);
++      expect(ecartRendu, `l'élément « ${k} » (${L(el)}) n'est pas rendu par la coque`).toBe(null);
++      const clics = attrs.filter((a) => a.isJSXAttribute() && a.node.name.name === "onClick");
++      expect(el.get("name").isJSXIdentifier() && /^[a-z]/.test(el.node.name.name) && clics.length === 1 && !attrs.some((a) => a.isJSXSpreadAttribute()),
++        `l'élément « ${k} » (${L(el)}) n'est plus un élément natif à un seul onClick, sans attribut étalé`).toBe(true);
++      let h = clics[0].get("value");
++      h = h.isJSXExpressionContainer() ? h.get("expression") : h;
++      if (h.isIdentifier()) {
++        const b = h.scope.getBinding(h.node.name);
++        if (b?.kind === "const" && b.path.isVariableDeclarator() && !b.constantViolations.length) h = b.path.get("init");
++        else if (b?.kind === "hoisted" && b.path.isFunctionDeclaration() && !b.constantViolations.length) h = b.path;
++      }
++      expect((h.isArrowFunctionExpression() || h.isFunctionExpression() || h.isFunctionDeclaration()) && !h.node.async && !h.node.generator,
++        `le clic « ${k} » (${L(el)}) n'est plus une fonction écrite, ni async ni génératrice`).toBe(true);
++      const appels = [];
++      h.traverse({ CallExpression(c) { if (c.get("callee").isIdentifier()) appels.push(c); } });
++      const sert = appels.filter((c) => ecrivain(c.scope.getBinding(c.node.callee.name)));
++      expect(sert.map(L), `le clic « ${k} » (${L(el)}) n'appelle ni menueSetzen ni sa porte stable (il appelle : ${[...new Set(appels.map((c) => c.node.callee.name + (c.node.callee.name === "menueSetzen" ? " — une autre liaison que la place" : "")))].join(", ") || "rien"})`).not.toEqual([]);
++      expect(sert.some((c) => !atteint(c, h).length), `le clic « ${k} » (${L(el)}) n'atteint pas menueSetzen : ${sert.map((c) => atteint(c, h).join(", ")).join(" ; ")}`).toBe(true);
++      if (k === "menue-ordnung-schalter") {
++        const ap = attrs.filter((a) => a.isJSXAttribute() && a.node.name.name === "aria-pressed");
++        const v = ap.length === 1 && ap[0].get("value");
++        let e = v && v.isJSXExpressionContainer() && v.get("expression");
++        // Deux écritures qui ne changent rien à ce que le bouton montre : le `!!` d'accessibilité (un
++        // nombre PAIR de `!` ; un seul `!` montrerait l'inverse de l'état, et rougit), et la même
++        // lecture nommée une fois par une `const` de la coque (jamais réaffectée) puis citée ici.
++        let nies = 0;   // le nombre de `!` : pair, la valeur montrée est la même ; impair, c'est l'inverse.
++        const nu = () => { while (e && e.isUnaryExpression({ operator: "!" })) { nies++; e = e.get("argument"); } };
++        nu();
++        if (e && e.isIdentifier()) {
++          const b = e.scope.getBinding(e.node.name);
++          if (b && b.kind === "const" && !b.constantViolations.length && b.path.isVariableDeclarator() && sous(b.path, coque.path)) { e = b.path.get("init"); nu(); }
++        }
++        const lu = !!e && (e.isMemberExpression() || e.isOptionalMemberExpression()) && !e.node.computed && e.node.property.name === "nachNutzung"
++          && e.get("object").isIdentifier() && e.scope.getBinding(e.node.object.name) === etat;
++        expect(lu && nies % 2 === 0, `le bouton « ${k} » (${L(el)}) ne montre plus l'état de la place : son aria-pressed ${lu
++          ? "vaut l'INVERSE de menueGeraet.nachNutzung (un nombre impair de `!`)" : "ne vaut pas menueGeraet.nachNutzung (un nombre pair de `!` et un nom donné une fois dans la coque à cette lecture sont admis)"}`).toBe(true);
++      }
++    }
+   });
+ 
+   it("l'ancien `badge(id)` A DISPARU — un seul chiffre par entrée, une seule source", () => {
+-- 
+2.43.0
+
