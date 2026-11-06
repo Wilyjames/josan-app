@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as XLSX from "xlsx";
 import { packWeek } from "../../woche.js";
-import { main, dateiSql, schluesselListe } from "../../../../scripts/dispo/woche-ersetzen.mjs";
+import { main, dateiSql, schluesselListe, ANWENDEN_FREIGEGEBEN } from "../../../../scripts/dispo/woche-ersetzen.mjs";
 
 const TAG = "12.10-18.10.26";
 function klassor(pfad) {
@@ -156,7 +156,7 @@ describe("étape 5 : les lectures ne devinent pas", () => {
     expect(fehlt.code).toBe(2);
     expect(fehlt.out.join("\n")).toMatch(/chat:konv:/);
   });
-  it("étape 6 : le retour aussi est verrouillé, avant toute requête", async () => {
+  it.skipIf(ANWENDEN_FREIGEGEBEN)("étape 6 : le retour aussi est verrouillé, avant toute requête", async () => {
     const journal = [];
     const r = await jouer(["--welt=prod", "--wiederherstellen=T1", "--anwenden"], { sqlTuer: async (_w, q) => { journal.push(q); return []; } });
     expect(r.code).toBe(2);

@@ -28,7 +28,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 import { packWeek } from "../lib/woche.js";
 import { planTabellenSchreiben } from "../../scripts/dispo/plan-tabellen.mjs";
-import { main } from "../../scripts/dispo/woche-ersetzen.mjs";
+import { main, ANWENDEN_FREIGEGEBEN } from "../../scripts/dispo/woche-ersetzen.mjs";
 
 const MASTER = "00000000-0000-4000-8000-00000000c601";
 const TAG = "12.10-18.10.26";
@@ -110,7 +110,8 @@ const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`,
 
 describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, () => {
   let ts;
-  it("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
+  //  06.11 : le signal est donné (ANWENDEN_FREIGEGEBEN = true) ; ce banc ne prouve le verrou que tant qu'il est fermé.
+  it.skipIf(ANWENDEN_FREIGEGEBEN)("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
     const journal = [];
     const r = await jouer(ANWENDEN(), { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
     expect(r.code).toBe(2);
