@@ -11,6 +11,7 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 |---|---|---|---|---|
 | A1 | **Majeur (droits)** | supabase/migrations/20261106140200_anrufen_glocke_melder_vom_server.sql:135-145 | Un salarié écrit une cloche **de sa plume** (typ, titre, texte, `kritisch`, `ziel` libres) à n'importe quel collègue `ma:<clé>`, poussée sur son téléphone — seuls `mitteilung`/`anschlag` sont refusés. | `bancs/a1-glocke-ma-an-kollegen-pglite.test.js` ROUGE |
 | A6 | **Majeur (droits) + perte** | supabase/migrations/20261010110000_w532_glocke_tabellen.sql (glocke_zurueckziehen, seule définition) | Retrait par `quelle_id` chez TOUS les destinataires, ouvert à tout compte : ① un lecteur LNB ouvre un fil → la cloche disparaît chez l'Admin et les autres LNB non lue ; ② un salarié retire l'Absage d'un collègue chez l'Einsatzleitung. | `bancs/a6-glocke-zurueckziehen-fuer-alle-pglite.test.js` ROUGE (2) |
+| A12 | **Majeur (paie indirecte)** | src/modules/einsatzsteuerung/planStille.js:63-69 + notifications/repository.js:2189-2205 | « Plan senden » plie N Schichten d'un homme en UNE cloche dont le `ziel` est la 1re ; « Bestätigen » dans la cloche ne confirme que celle-là, et la réponse retire la cloche → les N-1 autres restent offen (rouge, heures non comptées, Wortlaut 167) sans plus aucune cloche. | `bancs/a12-sammelglocke-erste-schicht.test.js` ROUGE (sous `src/modules/bestaetigung/__tests__/audit-notif/`) |
 | A3 | **Majeur** | src/modules/einsatzsteuerung/planSenden.js:241-247 | « Plan senden » : si l'envoi des cloches d'affectation échoue, la semaine est déjà marquée reçue (waState), le toast a dit « gesendet », la perte ne laisse que `console.warn` — ni Verlauf, ni toast d'erreur, ni reprise. | `bancs/a3-plan-senden-glocke-verloren.test.js` ROUGE (placer sous `src/modules/einsatzsteuerung/__tests__/audit-notif/`) |
 | A2 | **Majeur (pwa)** | public/sw.js:325 | Le laissez-passer `?frisch=` de la Versionswache est tombé DANS le commentaire de la ligne : le worker intercepte la requête « à côté de tout cache ». | `bancs/a2-sw-frisch-durchlassen.test.js` ROUGE |
 | A5 | **Majeur (systémique)** | src/modules/bestaetigung/repository.js:57-60 (+ ~34 sites `catch → console.warn`) | Aucune file de reprise pour les cloches : le magasin met une saisie hors ligne en Warteschlange, la cloche qui l'accompagne meurt dans la console. Cas réel : l'Absage d'un salarié arrive au plan, l'Einsatzleitung n'est jamais sonnée. | `bancs/a5-absage-glocke-verloren.test.js` ROUGE (sous `src/modules/bestaetigung/__tests__/audit-notif/`) |
@@ -75,6 +76,14 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 - **Scénario** : la Chefin attribue « LN nachfassen » à l'Einsatzleitung, se reprend et la passe au LN-Management : LNB n'est jamais sonné, l'Einsatzleitung garde une cloche pour une tâche qui n'est plus la sienne.
 - **Banc** : témoin (1re attribution sonne chez einsatzleiter) vert ; réattribution → `nachher: 0` (attendu 1).
 
+## A12 — la cloche groupée se solde sur la première Schicht
+
+- **Wortlaut** 167 : « tant qu'il n'a PAS confirmé, son nom reste ROUGE et RIEN ne se calcule à son nom (heures NON comptées) » ; 10 « il peut accepter tout et … einzel einzel ».
+- **Code** : `zuweisungAvise` (planStille.js:63-69) garde la PREMIÈRE Schicht de chaque homme : texte « <1re Baustelle> — bitte bestätigen », `ziel {weekTag, block, tag}` de cette seule Schicht. La cloche MA (App.jsx:19838-19886) écrit `bestaetigungRepository.antwort` pour CETTE Schicht (toast « Schicht bestätigt ») puis l'accusé ; `antwort` appelle `schichtGlockenErledigen` (bestaetigung/repository.js:370) qui retire la cloche. Aucune autre cloche ne porte les jours 2..N ; « Ganze Woche bestätigen » n'est pas proposé par la cloche.
+- **Scénario** : Anna est planifiée lundi–vendredi sur deux chantiers ; elle reçoit « Neue Schicht zugewiesen — B1 — bitte bestätigen », tape « Bestätigen » : lundi passe au vert, la cloche disparaît. Mardi–vendredi restent rouges, ses heures ne comptent pas, l'Einsatzleitung voit 4 Schichten non confirmées ; Anna croit avoir tout confirmé.
+- **Banc** : `bancs/a12-sammelglocke-erste-schicht.test.js` — témoin (1 cloche posée) vert ; après la réponse sur la Schicht 1 : `glockenUebrig: 0` (attendu 1 tant que 2 Schichten sont offen).
+- **Piste** : la cloche groupée porte la semaine (`ziel {weekTag}`) et son « Bestätigen » mène à « Ganze Woche bestätigen » / à la liste des jours ; ou une cloche par Schicht ; ne retirer la cloche groupée que quand plus aucune Schicht de l'homme n'est offen.
+
 ## Matrice type × canal (prod a1f95e4a4)
 
 Canaux : **Cloche** (ligne `notifications`, compteur `zaehleUngelesen`, lu/accusé) · **Push** (push-dispatch, si abonné, < 6 h, `push_uhr.aktiv`) · **E-mail** · **Clic** (cloche → `onOpen(n.ziel)` ; push → `/?notif=` → A4).
@@ -82,7 +91,7 @@ Le push suit la cloche pour TOUT type (aucun filtre par type côté serveur) : s
 
 | Événement (typ) | Émetteur | Destinataire | Cloche | Push | E-mail | Clic | Constat |
 |---|---|---|---|---|---|---|---|
-| Schicht zugewiesen (`schicht_zuweisung`) | client, au « Plan senden » (planSenden.js) | `ma:<id>` | ok ; **perdu** si l'envoi échoue | suit | pas prévu | cloche ok / push → cloche seule | A3, A4, A5 |
+| Schicht zugewiesen (`schicht_zuweisung`) | client, au « Plan senden » (planSenden.js) | `ma:<id>` | UNE cloche par homme ; **se solde sur la 1re Schicht** (A12) ; **perdu** si l'envoi échoue | suit | pas prévu | cloche ok / push → cloche seule | A3, A4, A5, **A12** |
 | Schicht avant « Plan senden » | client (App.jsx:8882) | `ma:<id>` | **muet voulu** (ordre 24.10) — non tracé au Verlauf | — | pas prévu | — | voulu |
 | Schicht geändert (`schicht_aenderung`, `schicht_uhrzeit_geaendert`) | client (`melde`, App.jsx) | `ma:<id>` | ok ; échec → Verlauf, pas de reprise | suit | pas prévu | idem | A5 |
 | Schicht storniert / Ausfall (`baustelle_storniert`) | client | `ma:<id>` | ok ; échec → pas de reprise ; trigger serveur retiré (E6) | suit ; le « Neue Schicht » déjà affiché reste | pas prévu | idem | A5, A10 |
