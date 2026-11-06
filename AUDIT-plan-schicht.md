@@ -4,6 +4,15 @@ Auditeur adverse, domaine Plan/Schicht/Bestätigung. Rien corrigé. Données inv
 Les bancs de `bancs/` se jouent depuis un worktree de a1f95e4a4 copiés dans `src/__tests__/audit-plan-schicht/`
 (`npx vitest run src/__tests__/audit-plan-schicht/<fichier>`).
 
+## Bilan (a1f95e4a4)
+
+**0 Bloquant · 5 Majeurs · 1 Mineur.** Chaque constat a son banc rouge.
+- Paie et droits : PS-01, PS-05, PS-06, tous alertés en URGENT.
+- Notification et Wortlaut : PS-02, PS-03.
+- Mineur : PS-04.
+
+Le hotfix-schicht n'en couvre aucun.
+
 ## Tableau des constats
 
 | # | Gravité | Fichier:ligne | Constat | Banc | Couvert par hotfix-schicht ? |
@@ -66,9 +75,15 @@ Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le pl
 - **Écartée.** Cloche MA « Bestätigen » (`legacy/App.jsx` ~19832) : la règle « vorbei » y est appliquée, et sur hotfix-schicht-rpc la vue MA lit `weltFuerMa` (cellules non envoyées masquées) ; elle ne confirme donc pas une version jamais envoyée.
 - **Écartée (lecture).** Statistique et paie : même porte (`wirk.zaehlt` ← `torBestaetigt` ; `zaehltMit` + `statusFuer` en mode « nur bestätigt »). Pas de divergence trouvée sans banc.
 
-## Reste à lire
+- **Écartée.** Schichttausch (`legacy/App.jsx:5049`, `tauschImPlan`) : la cellule garde sa position, seul le nom change, et seulement pour une Schicht à venir.
+- **Piste, sans banc (mineur probable).** `planSendenLage` (`planSenden.js:148-170`) date le « veraltet » au tampon du JOUR du Kasten (`D.stand.am`), pas à celui de la cellule. Une modification sur l'homme A fait renvoyer le plan à tous les hommes du même Kasten et du même jour.
+- **Hors domaine.** `koordination` (todos/ziele/berichte, aucune écriture de plan ou de Bestätigung) et `projekte/nachtrag` (Kosten projet) : rien lu de bloquant pour le plan.
 
-`einsatzsteuerung` (logic.js 5 400 l., PlanungsPanel, SchichtDetail, zusatz/saat), `koordination` (TeamleiterBereich, GfCockpit), `ketten`, `projekte`, le Wochenplan d'App.jsx (PlanEdit, Freigabe, Pendeln), les RPC P2 `schicht_bestaetigen`/`woche_bestaetigen` (non appelées en prod : `dualSchreiben()` faux).
+## Lu / non lu
+
+- **Lu :** `bestaetigung` (repository, logic, absenz, rueck, befehle) ; `planSenden` ; les gardes serveur conf2/conf (w4, vorbei du 03.11, S1) ; `durchfuehrung/repository` (gardes mois clos) ; `schichtSpeicher` ; dans App.jsx, `delP`, `delPersonenZeile`, la cloche MA, MaPlan, l'Abgleich A2, `rueckName`, `tauschAnwenden` ; `ketten/steuerung` ; la porte paie `woche.js` / `lohn/logic` `zaehltMit`.
+- **Non lu en détail :** `einsatzsteuerung/logic.js` (Vorschläge, 5 400 l.), SchichtDetail, zusatz/saat, `koordination/TeamleiterBereich`, GfCockpit, `projekte` (écrans).
+- **Laissé à C.rel-rpc :** les RPC P2 (`schicht_bestaetigen`/`woche_bestaetigen`, non appelées en prod : `dualSchreiben()` faux), qu'il relit dans le hotfix 150600.
 
 ## PS-05 — détail
 
