@@ -1,0 +1,5 @@
+1. Où : Supabase → projet de PRODUCTION → SQL Editor → New query ; collez TOUT `7-audit-lecture-prod.sql` (de `begin read only;` à `rollback;`) et cliquez Run — le script ne fait que lire (transaction read only, annulée à la fin, délai 20 s).
+2. Le résultat est UN seul tableau (colonnes q, n, ligne) d'environ 700 à 1 500 lignes ; si l'éditeur propose une limite de lignes, choisissez « No limit » (ou la plus haute).
+3. À me renvoyer : le tableau entier par « Export → Download CSV » (ou « Copy as markdown »), et, si Supabase affiche une erreur au lieu du tableau, le texte exact de l'erreur.
+4. Si l'éditeur répond « Success. No rows returned », sélectionnez à la souris tout le texte SAUF la dernière ligne `rollback;`, faites « Run selected », puis exécutez seul `rollback;`.
+5. Rien de personnel dans la sortie : seulement des noms de tables/fonctions/index, des comptes, des tailles, des versions et des dates ; aucune valeur du KV, aucun e-mail (masqués en {email}), aucun nom, aucun texte de requête en cours.
