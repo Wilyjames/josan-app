@@ -104,3 +104,6 @@ Tous les bancs d'audit (25 fichiers, 30 cas) : 27 ROUGES / 3 témoins verts — 
 - K08 : toujours ouvert (jeton App.jsx chez A).
 ### unterkunft-f2 @ 4a3414d09 (RENDU 3+4) — ACCEPTÉ : K17 + réserve F2-3 levée
 - Mes bancs f2-*, k10, k14, k17 : 8/8 VERTS ; k17 ROUGE sur train 23. Réserve « payé d'avance » levée (nouveau Soll, Ist inchangé, jamais retirée).
+### stat-kosten @ 35f448e78 (B.stat) — K11 ACCEPTÉ (les autres changements du lot — ST-06, ST-07, R2, R3 — hors de mon domaine, non jugés)
+- Mon k11 : VERT (ROUGE sur train 23). Règle « parts égales entre chantiers distincts, plus grands restes au centime » : acceptée (la Zuordnung ne porte pas de jours par cible).
+- Adverses ajoutés (`bancs/k11b-partage-adverse.test.js`, 3/3 VERTS) : 100 € en 3 = 33,34/33,33/33,33 ; deux Kästen du même chantier = 100 % à lui ; avance rendue en entier = net 0 sur chaque chantier.
