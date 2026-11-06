@@ -7,4 +7,8 @@
   - les verdicts dispoteam, droits-fuites (contre-relecture), tagline et profil ;
   - les RENDU de mae T10 et de rappels B.
 - B : faul-hors-ligne, TRANSFERT envoyé (matériel : coord/lenteur-suite fb54d39f1).
-- C : pas encore en service. Les premières relectures nouvelles iront à C dès son INFO.
+- C : en service.
+- 20:23Z, ordre de Wilfrid (« transfère-leur le boulot, parallélise au maximum ») :
+  - B prend faul-hors-ligne, rouges-toleres (prio haute) et serveur-chantiers ;
+  - C prend toutes les relectures : mae T10, rappels B, serene-H3 et les lots de B. Les relecteurs de A pour mae et rappels sont archivés.
+  - A garde jusqu'au verdict : train 23, hotfix RPC, droits-fuites, dispoteam, design-profil et les poses.
