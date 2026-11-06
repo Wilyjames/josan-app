@@ -13,6 +13,7 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 | ST-03 | Majeur | src/modules/statistik/logic.js:850-865 (anteilsFenster) + :1855 (expandRecurring) | Eigene Kosten « monatlich » AVEC Leistungszeitraum (formulaire StatistikBereich.jsx:1700-1714 le permet) : chaque occurrence est étalée sur TOUT le Zeitraum, et l'horizon coupe les occurrences suivantes → Oktober 254,80 € au lieu de 300 € ; Σ 12 mois 1957,81 € ≠ Jahr 3600 € | bancs/audit-st-03-monatlich-mit-leistungszeitraum.test.js (2 ROUGES) |
 | ST-04 | Majeur | src/modules/statistik/logic.js:1103-1124 (+ formulaire StatistikBereich.jsx:1700) | Coût pauschal « nach Umsatz » AVEC Leistungszeitraum (le formulaire offre von/bis pour umsatzanteil) : le moteur le répartit « pro Kopf & Tag » sans le dire — la règle choisie est ignorée | bancs/audit-st-04-umsatz-mit-leistungszeitraum.test.js (ROUGE : Nord 300 / Süd 100 au lieu de 100 / 300) |
 | ST-05 | Majeur (PAIE→Kosten) | src/modules/statistik/firmenkosten.js:100-111 (abMonat ← bueroKonfig.ts) ; ts réécrit à chaque modif : src/modules/lohn/buero.js:654 | Fixgehalt Büro : la Statistik ne le compte qu'à partir du mois de la DERNIÈRE modification de la condition. Une modif en novembre efface Jan–Okt du seau « Büro » (Jahr/Quartal/Monat) alors que la paie les verse | bancs/audit-st-05-buero-fixgehalt-ab-letzter-aenderung.test.js (ROUGE : paie Q3 9000 €, Statistik 0 €) |
+| ST-06 | Majeur | src/modules/statistik/logic.js:868-874 (positionenDerPeriode : satz filtré par datum) + :890 (positionBetragCt) | Eigene Kosten au TAUX (€/Einsatztag) « einmalig » : vue Jahr = taux × TOUS les jours de l'année (même avant la date), vue Monat/Woche = seulement la période qui contient la date → Σ 12 mois ≠ Jahr | bancs/audit-st-06-invariant-monate-gleich-jahr.test.js (ROUGE : Jahr 18 023,29 € / Σ mois 17 760,79 €, écart 262,50 € = 21 jours × 12,50 €) |
 
 ## ST-01 — Tankbeleg multi-chantier : tout sur le premier
 
@@ -60,3 +61,12 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
   Statistik Quartal 3 : seau Büro 0 € ; Jahr 2026 : 3000 € au lieu de ~33 000 €. La paie (`bueroLohnMonat` avec la même konfig) verse 9000 € sur Q3.
   Le dépôt `state:lohnkosten` (profils sans taux) hérite du même 0.
 - Recette : le début du fixe = `ma.eintritt` (déjà géré par `bueroFixAnteil`) ou une date d'effet versionnée, jamais l'horodatage de la dernière édition.
+
+## ST-06 — Satz €/Einsatztag « einmalig » : Jahr ≠ Σ Monate
+
+- Scénario : Statistiker saisit « Verpflegung, Satz 12,50 €/Einsatztag » (Rhythmus par défaut « einmalig », datum 01.01).
+- Résultat : `positionenDerPeriode` garde la position seulement dans la période qui contient `datum`, puis
+  `positionBetragCt` multiplie le taux par la base de CETTE période. Jahr : 24 Einsatztage × 12,50 = 300 € ;
+  Januar : 3 × 12,50 = 37,50 € ; Februar–Dezember : 0 €. Le banc d'invariant (7 positions variées, aucune ST-03)
+  rend 262,50 € d'écart, et les tests par retrait isolent S1 comme seule coupable.
+- Recette : un taux sans rhythmus s'applique à chaque période à partir de sa date (∩ von/bis, guelltigBis), ou la porte de saisie impose « monatlich ».
