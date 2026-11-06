@@ -114,8 +114,8 @@ export default function SakraKanal({ data, mich, toast }) {
             </span>
           </div>
 
-          {/* Liste des membres avec contact direct (WhatsApp/E-Mail) — destinataires précis.
-              Décision 18.07 « laisse les appels » : plus de bouton d'appel ici. */}
+          {/* Liste des membres avec contact direct (📞 Anrufen, WhatsApp, E-Mail) — destinataires précis.
+              06.11.2026 : l'appel revient (ContactActions l'active par défaut), la décision 18.07 est remplacée. */}
           {zeigeMitglieder && (
             <div className="kanal-mitglieder">
               {kanal.mitglieder.length

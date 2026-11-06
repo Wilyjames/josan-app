@@ -642,6 +642,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // muette ne se confond pas avec une dimension à zéro, et qu aucune
       // phrase ne porte de chiffre.
       "ketten/AufgabenKetteBlock",
+      "ketten/KetteSteuerung", // K3/fn-kette : « Kette abbrechen » sans chaîne en cours, sans onAbbrechen ou sans rôle Disposition ne peint rien (par dessein) ; NOURRI : modules/ketten/__tests__/fn-kette-abbrechen-wiederholen.test.js
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
@@ -661,7 +662,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
-      "notifications/NotifyAbweisung",
+      "notifications/NotifyAbweisung", "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
       // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
       // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
       // la règle du changement d'heure ne parle que la semaine qui porte la
@@ -689,13 +690,22 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // et son propre banc le mesure ainsi (le ⑭ de
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
-      "lohn/IstzeitFehltHinweis", "statistik/KundenAuswertung", // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
-      "ln/IstNachAblageHinweis", "material/LagerWarnung", "material/MatCodeWarnung", // EXT-02b M1 (28.10) : `if (!doppelt.length) return null` — sans code double, rien à dire ; NOURRIE : modules/material/__tests__/ext02b-m1-doppelte-codes-werden-genannt. // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
+      "lohn/IstzeitFehltHinweis", "lohn/SammelRuecknahmeKnopf", "abwesenheit/MaAntragZurueckziehen", "statistik/KundenAuswertung", // K3/fn-retours : `if (!an || !darf || monatZu) return null` + sans Freigabe rien à zurücknehmen — interrupteur `lohn:sammelruecknahme` éteint par défaut ; il PEINT allumé avec des Freigaben (lohn/__tests__/k3-fn-retours-sammel-ruecknahme-knopf, ②). // MaAntragZurueckziehen : même règle (`!an || nurLesen || demande tranchée`), interrupteur `abwesenheit:selbstrueckzug` ; PEINT allumé (abwesenheit/__tests__/k3-fn-retours-selbstrueckzug-knopf, ②). // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
+      "todo/ErinnerungenSenden", /* fn-rappels : `if (!anzahl && phase !== "fertig") return null` — ohne fällige Aufgabe (und ohne Schreibrecht) kein Knopf ; er MALT sobald eine Aufgabe fällig ist : modules/todo/__tests__/fn-rappels-erinnerungen-knopf. */ "ln/IstNachAblageHinweis", "material/LagerWarnung", "material/MatCodeWarnung", // EXT-02b M1 (28.10) : `if (!doppelt.length) return null` — sans code double, rien à dire ; NOURRIE : modules/material/__tests__/ext02b-m1-doppelte-codes-werden-genannt. // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
       // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
       "ln/PflichtOffen", "ln/LnEinreichungen", "ln/LnPruefDialog", "ln/LnPlanLuecken", /* K3-LN-MITTEL (Audit 13-M1/M2, 12-4/7) : `if (!wert) return null` — le dialogue n'existe qu'après le geste ; `if (!liste.length) return null` — sans Baustelle sautée, rien à dire. NOURRIS : modules/ln/__tests__/k3-ln-mittel-postfach-pruefen, lib/__tests__/k3-ln-mittel-plan-luecken. */ // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
       "verwaltung/SchulungOrtFeld",
+      // K3/fn-datencenter : `statistik/BefundRueckwege` rend `null` sans droit « kosten » ou sans geste
+      // possible pour l'état du Befund ; `datencenter/DatencenterPlan` rend `null` sans plan ouvert.
+      // Les deux PEIGNENT nourris : modules/statistik/__tests__/fn-befund-rueckwege-am-schirm (droits)
+      // et modules/datencenter/__tests__/fn-aktionsplan-am-schirm (panneau, étapes).
+      "statistik/BefundRueckwege", "datencenter/DatencenterPlan",
+      // K3/fn-datencenter (« Ziel zuordnen ») : `datencenter/ZielWahl` et `datencenter/DatencenterZuordnen` rendent
+      // `null` tant qu'aucune pièce n'est choisie (`if (!stueck) return null`). Ils PEIGNENT nourris :
+      // modules/datencenter/__tests__/fn-ziel-zuordnen-am-schirm (sélecteur sans valeur d'avance).
+      "datencenter/ZielWahl", "datencenter/DatencenterZuordnen",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de

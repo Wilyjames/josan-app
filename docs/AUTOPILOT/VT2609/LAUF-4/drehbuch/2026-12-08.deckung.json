@@ -581,7 +581,7 @@
    "text": "Verwaltung essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },

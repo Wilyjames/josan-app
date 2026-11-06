@@ -112,7 +112,7 @@ ${alle(".btn-mini", "min-height:28px;padding:0 9px;border-radius:8px;border:1px 
 /* — le segment (.seg) : les volets et les vues — */
 ${alle(".seg2", "display:inline-flex;flex-wrap:wrap;gap:0;padding:3px;border:1px solid var(--rfm-linie);border-radius:10px;background:var(--rfm-papier);box-shadow:none")}
 ${alle(".seg2>button", "min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--rfm-leise);font-size:13px;font-weight:600;box-shadow:none")}
-${alle(".seg2>button:hover", "color:var(--rfm-tinte)")}
+${alle(".seg2>button:hover", "color:var(--rfm-tinte)")}${alle(".seg2.wide", "width:auto;max-width:720px")}
 ${alle(".seg2>button.on", "background:var(--rfm-karte);color:var(--rfm-tinte);box-shadow:var(--rfm-seg-schatten)")}
 ${alle(".seg-badge", "border-radius:999px")}
 /* les filtres (Alle, Baustelle …) : la puce-bouton de la planche */
@@ -141,15 +141,22 @@ ${alle(".hint.orange", "border-style:solid;border-color:var(--rfm-warn-fl);backg
 /* ==== 30 · KRAFTSTOFF : la pile de cartes ==== */
 .shell .rf-kraft .kf-betrag,.shell .rf-kraft .tnum{font-variant-numeric:tabular-nums}
 
+/* tablette : le nom du matériau et le lieu ne sont plus rognés à trois lettres, le tableau défile alors dans sa boîte */
+@media screen and (min-width:621px) and (max-width:1279px){
+${alle(".tbl td:nth-child(2) .inp.cell,.tbl td:nth-child(6) .inp.cell", "min-width:132px")}
+}
+
 /* ---- Téléphone : rien ne déborde, le pouce garde ses 44 px ---- */
 @media screen and (max-width:620px){
 ${alle(".sec", "border-radius:16px")}
-${alle(".sec>.sec-h", "border-radius:16px 16px 0 0;padding-right:14px")}
+${alle(".sec>.sec-h", "border-radius:16px 16px 0 0;padding-right:14px;column-gap:0")}
 ${alle(".sec>.sec-h>.sec-n", "padding:12px 0 12px 14px")}
 ${alle(".sec>.sec-h>.sec-t", "padding:12px 6px")}
 ${alle(".sec>.sec-b", "padding:14px")}
 ${alle(".kpi,.kf-lt-b", "padding:14px 16px")}
 ${alle(".kpi .kv", "font-size:26px")}
+${alle(".table-scroll.tbl-karten>.tbl", "display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}
+${alle(".linkbtn", "min-height:44px;display:inline-flex;align-items:center")}
 ${alle(".seg2", "display:flex;max-width:100%")}
 ${alle(".seg2>button,.chip-pick", "min-height:44px")}
 ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item .btn-ghost,.sec .btn-prim,.plan-toolbar .btn-prim,.kf-lt-akt .btn-prim,.kf-item .btn-prim", "min-height:44px")}

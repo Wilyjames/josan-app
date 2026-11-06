@@ -1,0 +1,5503 @@
+{
+ "revision": "40211a70b",
+ "domaine": "fuhrpark",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+  "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+  "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+  "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+  "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+  "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+  "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+  "src/modules/fahrgemeinschaft/fgBereiche.js",
+  "src/modules/fahrgemeinschaft/fgSchreibweg.js",
+  "src/modules/fahrgemeinschaft/glocken.js",
+  "src/modules/fahrgemeinschaft/index.js",
+  "src/modules/fahrgemeinschaft/indikator.js",
+  "src/modules/fahrgemeinschaft/logic.js",
+  "src/modules/fahrgemeinschaft/menue.js",
+  "src/modules/fahrgemeinschaft/repository.js",
+  "src/modules/fahrgemeinschaft/szenarien.js",
+  "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+  "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx",
+  "src/modules/fuhrpark/effizienz.js",
+  "src/modules/fuhrpark/hooks.js",
+  "src/modules/fuhrpark/index.js",
+  "src/modules/fuhrpark/kostenAnteil.js",
+  "src/modules/fuhrpark/logic.js",
+  "src/modules/fuhrpark/periodeGrund.js",
+  "src/modules/fuhrpark/repository.js",
+  "src/modules/fuhrpark/tuevNeu.js",
+  "src/modules/kraftstoff/ausgabeRueckgabe.js",
+  "src/modules/kraftstoff/belegSchicht.js",
+  "src/modules/kraftstoff/components/DateiLink.jsx",
+  "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+  "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+  "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+  "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
+  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+  "src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+  "src/modules/kraftstoff/components/KraftstoffWaechter.jsx",
+  "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+  "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+  "src/modules/kraftstoff/components/LeitstandBericht.jsx",
+  "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx",
+  "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+  "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+  "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+  "src/modules/kraftstoff/components/MitAutoRecap.jsx",
+  "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+  "src/modules/kraftstoff/components/TransaktionsChat.jsx",
+  "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+  "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+  "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+  "src/modules/kraftstoff/doppelbeleg.js",
+  "src/modules/kraftstoff/fahrerHinweise.js",
+  "src/modules/kraftstoff/hooks.js",
+  "src/modules/kraftstoff/index.js",
+  "src/modules/kraftstoff/kfBereiche.js",
+  "src/modules/kraftstoff/km.js",
+  "src/modules/kraftstoff/logic.js",
+  "src/modules/kraftstoff/meineWocheReihenfolge.js",
+  "src/modules/kraftstoff/navigation.js",
+  "src/modules/kraftstoff/ocr.js",
+  "src/modules/kraftstoff/plausibilitaet.js",
+  "src/modules/kraftstoff/repository.js",
+  "src/modules/kraftstoff/schreibZeile.js",
+  "src/modules/kraftstoff/stufeFehler.js",
+  "src/modules/kraftstoff/treffpunkt.js",
+  "src/modules/kraftstoff/verbrauchSchaetzung.js",
+  "src/modules/kraftstoff/vorschlagRegel.js",
+  "src/modules/kraftstoff/wegToleranz.js",
+  "src/legacy/App.jsx:12412-12526 (FuelSec)",
+  "src/legacy/App.jsx:14983-15121 (KraftstoffFuelView)",
+  "src/legacy/App.jsx:15122-15336 (KraftstoffView)",
+  "src/legacy/App.jsx:15337-15353 (AdressePruefChip)"
+ ],
+ "perimetre": {
+  "module": [
+   "src/modules/fuhrpark/** (hors __tests__)",
+   "src/modules/kraftstoff/** (hors __tests__)",
+   "src/modules/fahrgemeinschaft/** (hors __tests__)"
+  ],
+  "app": [
+   "src/legacy/App.jsx FuelSec 12412-12526",
+   "src/legacy/App.jsx KraftstoffFuelView 14983-15121",
+   "src/legacy/App.jsx KraftstoffView 15122-15336",
+   "src/legacy/App.jsx AdressePruefChip 15337-15353",
+   "App.jsx:5734 (view==\"fuel\" → KraftstoffFuelView)",
+   "App.jsx:6035-6036 (view fz* → FuhrparkBereich)",
+   "App.jsx:6042 (view==\"fahrgemeinschaft\" → FahrgemeinschaftBereich)",
+   "App.jsx:21493 (MaAntraege bereich==\"kraftstoff\" → KraftstoffBereich)"
+  ],
+  "geteilteRenderer": [
+   "src/modules/gemeinsam/ModulKopf.jsx (anker=\"kraftstoff\"/\"fg\")",
+   "src/modules/gemeinsam/ModulBereiche.jsx (anker=\"kraftstoff\"/\"fg\")",
+   "src/modules/audit/components/NachfassMarke.jsx (anker=\"kraftstoff.anfrage.nachgefasst\")"
+  ],
+  "schirme": [
+   "fahrgemeinschaft",
+   "fahrgemeinschaft › nichtoptimiert",
+   "fahrgemeinschaft › probleme",
+   "fahrgemeinschaft › statistik",
+   "fahrgemeinschaft › vorschlaege",
+   "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "fuel",
+   "fuel › Leitstand",
+   "fuel › Leitstand (geteilter Knopf)",
+   "fuel › Leitstand › anfragen",
+   "fuel › Leitstand › belege",
+   "fuel › Leitstand › belege (Doppelbelege)",
+   "fuel › Leitstand › bericht ; koordination (TeamleiterBereich)",
+   "fuel › Leitstand › einstellungen",
+   "fuel › Leitstand › navigation",
+   "fuel › Leitstand › rueck",
+   "fuel › Leitstand › verbrauch",
+   "fz* (Rahmen)",
+   "fzadac",
+   "fzereignis",
+   "fzfahrten",
+   "fzfuehrerschein",
+   "fzkosten",
+   "fzliste",
+   "fzliste (Welches Fahrzeug)",
+   "fzpostfach (Fahrzeug-Postfach)",
+   "fzprotokoll",
+   "fzprotokoll / fzzuord (Sheet) ; ma-tab:profil (Fahrzeug)",
+   "fzversicherung",
+   "fzwartung",
+   "fzzuord",
+   "ma-tab:antr › Kraftstoff",
+   "ma-tab:antr › Kraftstoff (kraftstoff-meine-woche)",
+   "ma-tab:antr › Kraftstoff › liste",
+   "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "plan (indicateur FG)"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b:src, ou nom du relevé du domaine (props rendus, gabarits développés), ou gabarit dynamique du domaine, ou résolution ANKER-RESOLUTION-LAUF3.json",
+  "bedingungHinweis": "garde de rendu calculée par un balayage JSX (&&, ?:, case, .map, if(...) return en tête de composant) ; heuristique, à relire au besoin dans le fichier:ligne"
+ },
+ "anker": [
+  {
+   "anker": "kraftstoff.leitstand",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15045,
+   "schirm": "fuel",
+   "komponente": "KraftstoffFuelView",
+   "element": "<button> <LinienIcon name=\"fuel\" size={16}/> {tt(\"Leitstand (Anfrage…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.bereich-fahrten",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, FG_BEREICHE)",
+   "bedingung": [
+    "je Element von FG_BEREICHE (id=fahrten)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "fg.bereich-planen",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, FG_BEREICHE)",
+   "bedingung": [
+    "je Element von FG_BEREICHE (id=planen)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "fg.bereich-probleme",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, FG_BEREICHE)",
+   "bedingung": [
+    "je Element von FG_BEREICHE (id=probleme)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "fg.bereich-statistik",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, FG_BEREICHE)",
+   "bedingung": [
+    "je Element von FG_BEREICHE (id=statistik)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "fg.bereiche",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<nav mod-bereiche> (ModulBereiche)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereiche",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:18"
+  },
+  {
+   "anker": "fg.kopf",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<header mod-kopf> (ModulKopf)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.kopf",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:12"
+  },
+  {
+   "anker": "fg.kopf-fahrten",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> (ModulKopf-Aktion) tt(\"Fahrten\")",
+   "bedingung": [
+    "!(offeneProbleme > 0)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "fg.kopf-probleme",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> (ModulKopf-Aktion) tt(\"Probleme\")",
+   "bedingung": [
+    "offeneProbleme > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "fg.kopf-vorschlaege",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 286,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> (ModulKopf-Aktion) `${tt(\"Vorschläge prüfen\")} →`",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})",
+   "nachtrag": "critique complétude 2026-11-05 : 1er élément de aktionen[] oublié"
+  },
+  {
+   "anker": "fg.reiter-vorschlaege",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 288,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> <LinienIcon name=\"ziel\" size={16} />{tt(\"Vorschläge\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "planen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.reiter-fahrten",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 289,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> <LinienIcon name=\"auto\" size={16} />{tt(\"Fahrten\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "fahrten"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.reiter-nichtoptimiert",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 290,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> <LinienIcon name=\"suche\" size={16} />{tt(\"Nicht optimiert\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "planen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.reiter-probleme",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 291,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> <LinienIcon name=\"alert\" size={16} />{tt(\"Probleme\")}{offen…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "probleme"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.reiter-statistik",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 293,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<button> <LinienIcon name=\"chart\" size={16} />{tt(\"Statistik\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "statistik"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg-nicht-optimiert",
+   "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+   "zeile": 39,
+   "schirm": "fahrgemeinschaft › nichtoptimiert",
+   "komponente": "FgNichtOptimiert",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🧐…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "einsatzleiter-fg-fahrer-fehlt",
+   "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+   "zeile": 71,
+   "schirm": "fahrgemeinschaft › probleme",
+   "komponente": "FgProbleme",
+   "element": "<div> <span className=\"w150 dchip\"><span className=\"wchip red\">{t…",
+   "bedingung": [
+    "je Element von offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg-problem-klaeren",
+   "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+   "zeile": 81,
+   "schirm": "fahrgemeinschaft › probleme",
+   "komponente": "FgProbleme",
+   "element": "<button> ✓ {tt(\"klären\")}",
+   "bedingung": [
+    "je Element von offen",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg-problem-wieder-oeffnen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+   "zeile": 106,
+   "schirm": "fahrgemeinschaft › probleme",
+   "komponente": "FgProbleme",
+   "element": "<button> ↺ {tt(\"wieder öffnen\")}",
+   "bedingung": [
+    "geklaert.length > 0",
+    "je Element von geklaert.slice(-8).reverse()",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "plan.fg-indikator",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+   "zeile": 33,
+   "schirm": "plan (indicateur FG)",
+   "komponente": "FgSchichtIndikator",
+   "element": "<span> 🧩 {wort}",
+   "bedingung": [
+    "!(ind.zustand === INDIKATOR_ZUSTAND.KEIN_PLAN) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.statistik.zeitraum",
+   "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+   "zeile": 98,
+   "schirm": "fahrgemeinschaft › statistik",
+   "komponente": "FgStatistik",
+   "element": "<div> {FG_ZEITRAEUME.map((z) => ( <button key={z} type=\"button\" c…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "group"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenario",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 20,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "SzenarioKarte",
+   "element": "<div> <div className=\"kf-item-h\"> <span className={\"wchip \" + (be…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien-richtung",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 67,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "Richtung",
+   "element": "<div> <div className=\"sec-t\">{titel}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 93,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "FgSzenarien",
+   "element": "<div> <div className=\"uk-kopf\"> <b className=\"uk-name\">⚖️ {tt(\"Sz…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien-vergleichen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 97,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "FgSzenarien",
+   "element": "<button> {erg ? \"🔄 \" : \"\"}{tt(\"Szenarien A–D\")}",
+   "bedingung": [
+    "disabled={!gewaehlt}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien-getrennt",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 106,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "FgSzenarien",
+   "element": "<div> {tt(\"Die Schichten enden zu verschiedenen Zeiten — die Rück…",
+   "bedingung": [
+    "erg",
+    "erg.getrennt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien-ruecksame",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 112,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "FgSzenarien",
+   "element": "<div> {erg.grund === \"ende_unbekannt\" ? tt(\"Rückfahrt nicht bewer…",
+   "bedingung": [
+    "erg",
+    "!(erg.getrennt)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.szenarien-nicht-geprueft",
+   "datei": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+   "zeile": 117,
+   "schirm": "fahrgemeinschaft › vorschlaege (Szenarien)",
+   "komponente": "FgSzenarien",
+   "element": "<div> {tt(\"Nicht bewertet (aus den Daten dieser Baustelle nicht a…",
+   "bedingung": [
+    "erg"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.vorschlaege",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 235,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🎯…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.baustelle-wahl",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 243,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<JosanWahl> {!bedarf.length && <option value=\"\">{planGeladen ? tt(\"— an…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.analyse",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 251,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> {laeuft ? \"…\" : \"🔄 \" + tt(\"Analyse aktualisieren\")}",
+   "bedingung": [
+    "darfIchSchreiben",
+    "disabled={!gewaehlt || laeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.vorschlag",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 267,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<div> <div className=\"uk-kopf\"> <b className=\"uk-name\">🚗 {v.baust…",
+   "bedingung": [
+    "je Element von tagesVorschlaege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.bestaetigen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 364,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✓ {tt(\"Bestätigen\")}",
+   "bedingung": [
+    "je Element von tagesVorschlaege",
+    "!(!darfIchSchreiben)",
+    "bestForm && bestForm.vorschlagId === v.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.vorschlag-bestaetigen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 368,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✓ {tt(\"Bestätigen\")} ({1 + (v.mitfahrer || []).length} 👥)",
+   "bedingung": [
+    "je Element von tagesVorschlaege",
+    "!(!darfIchSchreiben)",
+    "!(bestForm && bestForm.vorschlagId === v.id)",
+    "disabled={!!v.simulation}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.vorschlag-ablehnen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 373,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✗ {tt(\"Ablehnen (mit Grund)\")}",
+   "bedingung": [
+    "je Element von tagesVorschlaege",
+    "!(!darfIchSchreiben)",
+    "!(bestForm && bestForm.vorschlagId === v.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.entschieden",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 417,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"✓…",
+   "bedingung": [
+    "tagesFgs.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.entschieden.besetzung",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 436,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<span> {nichtDabei.length ? `${anBord}/${anBord + nichtDabei.lengt…",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.entschieden.nicht-dabei",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 439,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<span> ⚠ {tt(\"nicht dabei\")}: {nichtDabei.join(\", \")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "!!nichtDabei.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.treffpunkt-aendern",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 579,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✏ {tt(\"ändern\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-geste": "treffpunkt-aendern"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fz-prot-ma-unbekannt",
+   "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+   "zeile": 140,
+   "schirm": "fzprotokoll / fzzuord (Sheet) ; ma-tab:profil (Fahrzeug)",
+   "komponente": "FahrzeugProtokollSheet",
+   "element": "<span> {tt(\"Nicht in der Mitarbeiterliste — bitte einen Namen aus …",
+   "bedingung": [
+    "!maVorgabe",
+    "clean(maName) && !ma"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-verbrauch-einstellungen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 146,
+   "schirm": "fzliste",
+   "komponente": "VerbrauchEinstellungen",
+   "element": "<div> <label className=\"lbl\">{tt(\"Auto l/100 km\")} <ZahlFeld clas…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.effizienz",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 181,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugEffizienz",
+   "element": "<div> <div className=\"kf-item-z\"> <span className={\"kf-chip \" + (…",
+   "bedingung": [
+    "!(!e) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.effizienz-luecken",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 188,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugEffizienz",
+   "element": "<div> {tt(\"nicht gemessen\")}: {e.luecken.map((x) => tt(x)).join(\"…",
+   "bedingung": [
+    "!(!e) (sonst return null)",
+    "e.luecken.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.fahrzeug",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 210,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugKarte",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\"><Linie…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.fahrzeug-bearbeiten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 234,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugKarte",
+   "element": "<button> ✎ {tt(\"Bearbeiten\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-fahrzeug-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 235,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugKarte",
+   "element": "<button> 🗑 {tt(\"Löschen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-fahrzeug-anlegen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 350,
+   "schirm": "fzliste",
+   "komponente": "FahrzeugFormular",
+   "element": "<div> <div className=\"kf-item-h\"><b className=\"kf-item-t\"> {f.id …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzliste",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 505,
+   "schirm": "fzliste",
+   "komponente": "FahrzeuglisteTab",
+   "element": "<div> {unnoetig.length > 0 && <section className=\"sec\" data-anker…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.unnoetig",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 507,
+   "schirm": "fzliste",
+   "komponente": "FahrzeuglisteTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"💡…",
+   "bedingung": [
+    "unnoetig.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.fahrzeuge",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 522,
+   "schirm": "fzliste",
+   "komponente": "FahrzeuglisteTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🚙…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-welches-fahrzeug",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 664,
+   "schirm": "fzliste (Welches Fahrzeug)",
+   "komponente": "FahrzeugVorschlag",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🚐…",
+   "bedingung": [
+    "!(!fahrzeuge.length) (sonst return null)",
+    "!(!offen) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-zuordnen-periode",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 870,
+   "schirm": "fzzuord",
+   "komponente": "ZuordnungKarte",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\"><Linie…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-zuordnen-sofort",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 885,
+   "schirm": "fzzuord",
+   "komponente": "ZuordnungKarte",
+   "element": "<div> <label className=\"lbl\">{tt(\"Aktueller Fahrer (sofort)\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark.fuhrpark.zuordnung-periode-speichern",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 911,
+   "schirm": "fzzuord",
+   "komponente": "ZuordnungKarte",
+   "element": "<button> ✓ {tt(\"Periode speichern\")}",
+   "bedingung": [
+    "!(!periodeOffen)",
+    "disabled={busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-periode-bearbeiten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 920,
+   "schirm": "fzzuord",
+   "komponente": "ZuordnungKarte",
+   "element": "<div> {editId === z.id ? <> <b>{z.mitarbeiterName || (z.mitarbeit…",
+   "bedingung": [
+    "historie",
+    "je Element von eintraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-periode-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 937,
+   "schirm": "fzzuord",
+   "komponente": "ZuordnungKarte",
+   "element": "<button> 🗑 {tt(\"löschen\")}",
+   "bedingung": [
+    "historie",
+    "je Element von eintraege",
+    "!(editId === z.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-fuehrerschein-datenbank",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1008,
+   "schirm": "fzfuehrerschein",
+   "komponente": "FuehrerscheinPanel",
+   "element": "<tr> <td className=\"b\" data-l={tt(\"Mitarbeiter\")}>{m.name}",
+   "bedingung": [
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{m.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-postfach-hochladen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1163,
+   "schirm": "fzpostfach (Fahrzeug-Postfach)",
+   "komponente": "FahrzeugPostfach",
+   "element": "<button> 📎 {busy ? tt(\"…\") : tt(\"Dokument hochladen\")}",
+   "bedingung": [
+    "disabled={busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-postfach-oeffnen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1182,
+   "schirm": "fzpostfach (Fahrzeug-Postfach)",
+   "komponente": "FahrzeugPostfach",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">📄 {d.t…",
+   "bedingung": [
+    "je Element von dokumente"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-postfach-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1191,
+   "schirm": "fzpostfach (Fahrzeug-Postfach)",
+   "komponente": "FahrzeugPostfach",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "je Element von dokumente"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{d.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.protokolle",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1236,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollListe",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📝…",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.protokoll-unterschrift",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1254,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollListe",
+   "element": "<button> ✍ {tt(\"Unterschrift\")}",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1257,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollListe",
+   "element": "<button> ↩ {tt(\"Widerrufen\")}",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste",
+    "darfWiderrufen && !p.widerrufen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.anfragen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1289,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🙋…",
+   "bedingung": [
+    "offeneAnfragen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-anfrage-beantworten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1312,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<button> ✓ {tt(\"Beantworten\")}",
+   "bedingung": [
+    "offeneAnfragen.length > 0",
+    "je Element von offeneAnfragen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.uebergabe",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1318,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📝…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-protokoll-unterschreiben",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1343,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<button> 📝 {tt(\"Protokoll unterschreiben\")}",
+   "bedingung": [
+    "je Element von fp.fahrzeuge"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-protokoll-papier-hochladen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1344,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<button> 📥 {tt(\"Papier-Protokoll hochladen\")}",
+   "bedingung": [
+    "je Element von fp.fahrzeuge"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-qr-drucken",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1348,
+   "schirm": "fzprotokoll",
+   "komponente": "ProtokollTab",
+   "element": "<button> 🖨 {tt(\"Fahrzeug-QR\")}",
+   "bedingung": [
+    "je Element von fp.fahrzeuge"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-adac-bearbeiten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1462,
+   "schirm": "fzadac",
+   "komponente": "AdacTab",
+   "element": "<button> ✎ {tt(\"Bearbeiten\")}",
+   "bedingung": [
+    "!(edit && edit.id === f.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-adac-postfach",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1463,
+   "schirm": "fzadac",
+   "komponente": "AdacTab",
+   "element": "<button> 📮 {tt(\"ADAC-Ausweis hochladen\")}",
+   "bedingung": [
+    "!(edit && edit.id === f.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzwartung",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1572,
+   "schirm": "fzwartung",
+   "komponente": "WartungTab",
+   "element": "<div> <section className=\"sec\" data-anker=\"fp.tuev-faellig\"> <div…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.tuev-faellig",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1573,
+   "schirm": "fzwartung",
+   "komponente": "WartungTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⏰…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fp.tuev-alle",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1601,
+   "schirm": "fzwartung",
+   "komponente": "WartungTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📋…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-tuev-waechter",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1623,
+   "schirm": "fzwartung",
+   "komponente": "WartungTab",
+   "element": "<td> {w && <span className={\"kf-chip \" + w.farbe}>{w.stufe === \"…",
+   "bedingung": [
+    "je Element von alle"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-label": "{tt(\"Erinnerung\")}",
+    "data-id": "{f.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzereignis",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1794,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⚠…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-ereignis-anlegen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1814,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<div> <div className=\"fp-form\"> <label className=\"lbl\">{tt(\"Fahrz…",
+   "bedingung": [
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-panne-erledigt",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1848,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{info.…",
+   "bedingung": [
+    "je Element von list"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-fuhrpark-key": "{e.id}",
+    "data-id": "{e.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1858,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "je Element von list"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-panne-schaetzen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1876,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<button> 💶 {tt(\"Kosten schätzen\")}",
+   "bedingung": [
+    "je Element von list",
+    "e.typ === \"panne\" && e.panneStatus",
+    "e.panneStatus === \"gemeldet\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{e.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-panne-leitung",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1882,
+   "schirm": "fzereignis",
+   "komponente": "EreignisseTab",
+   "element": "<button> ➡ {tt(\"Rechnung an die Leitung senden\")}",
+   "bedingung": [
+    "je Element von list",
+    "e.typ === \"panne\" && e.panneStatus",
+    "e.panneStatus === \"geschaetzt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{e.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzfahrten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1933,
+   "schirm": "fzfahrten",
+   "komponente": "FahrtenTab",
+   "element": "<div> <section className=\"sec\"> <div className=\"sec-h\"><span clas…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-fahrten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 1984,
+   "schirm": "fzfahrten",
+   "komponente": "FahrtenTab",
+   "element": "<tr> <td data-label={tt(\"Datum\")}>{tagLbl(fa.datumIso)}",
+   "bedingung": [
+    "je Element von proFz",
+    "fahrten.length > 0",
+    "je Element von fahrten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{fa.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzversicherung",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2046,
+   "schirm": "fzversicherung",
+   "komponente": "VersicherungTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🛡…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-versicherung-anlegen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2052,
+   "schirm": "fzversicherung",
+   "komponente": "VersicherungTab",
+   "element": "<div> <div className=\"fp-form\"> <label className=\"lbl\">{tt(\"Fahrz…",
+   "bedingung": [
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-versicherung-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2066,
+   "schirm": "fzversicherung",
+   "komponente": "VersicherungTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "je Element von rows"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{v.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzkosten",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2122,
+   "schirm": "fzkosten",
+   "komponente": "KfzKostenTab",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"💶…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-kfzkosten-erfassen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2145,
+   "schirm": "fzkosten",
+   "komponente": "KfzKostenTab",
+   "element": "<div> <div className=\"fp-form\"> <label className=\"lbl\">{tt(\"Koste…",
+   "bedingung": [
+    "form"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2185,
+   "schirm": "fzkosten",
+   "komponente": "KfzKostenTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "je Element von rows"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "fuhrpark-kfzkosten-loeschen",
+    "data-id": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzzuord",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2321,
+   "schirm": "fz* (Rahmen)",
+   "komponente": "FuhrparkBereich",
+   "element": "<div> <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur…",
+   "bedingung": [
+    "!(fp.laedt) (sonst return <…>)",
+    "case \"fzzuord\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzprotokoll",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2323,
+   "schirm": "fz* (Rahmen)",
+   "komponente": "FuhrparkBereich",
+   "element": "<div> <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole=…",
+   "bedingung": [
+    "!(fp.laedt) (sonst return <…>)",
+    "case \"fzprotokoll\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzpostfach",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2324,
+   "schirm": "fz* (Rahmen)",
+   "komponente": "FuhrparkBereich",
+   "element": "<div> <PostfachTab fp={fp} toast={toast} drole={drole} akteur={ak…",
+   "bedingung": [
+    "!(fp.laedt) (sonst return <…>)",
+    "case \"fzpostfach\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzfuehrerschein",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2325,
+   "schirm": "fz* (Rahmen)",
+   "komponente": "FuhrparkBereich",
+   "element": "<div> <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} …",
+   "bedingung": [
+    "!(fp.laedt) (sonst return <…>)",
+    "case \"fzfuehrerschein\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fzadac",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2326,
+   "schirm": "fz* (Rahmen)",
+   "komponente": "FuhrparkBereich",
+   "element": "<div> <AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur…",
+   "bedingung": [
+    "!(fp.laedt) (sonst return <…>)",
+    "case \"fzadac\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff-abweichungen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+   "zeile": 25,
+   "schirm": "fuel › Leitstand › bericht ; koordination (TeamleiterBereich)",
+   "komponente": "KraftstoffAbweichungen",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⚖…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.treffpunkt-uebernehmen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 119,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "TreffpunktUebernehmenKnopf",
+   "element": "<button> ↩ {tt(\"Treffpunkt der Baustelle übernehmen\")}",
+   "bedingung": [
+    "!(!vorschlag) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.ziel-aus-treffpunkt",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 132,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielQuelleMarke",
+   "element": "<div> 📍 <b>{tt(\"aus dem Wochenplan (Treffpunkt)\")}",
+   "bedingung": [
+    "quelle === ZIEL_QUELLE.treffpunkt (früher return)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.treffpunkt-wird-aufgeloest",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 139,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielQuelleMarke",
+   "element": "<div> ⏳ {tt(\"Adresse zum Treffpunkt-Link wird gesucht …\")}",
+   "bedingung": [
+    "!(quelle === ZIEL_QUELLE.treffpunkt) (sonst return <…>)",
+    "!(quelle === ZIEL_QUELLE.manuell) (sonst return null)",
+    "lauf && lauf.status === \"laedt\" (früher return)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.treffpunkt-link-fehler",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 142,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielQuelleMarke",
+   "element": "<div> {tt(\"Treffpunkt-Link konnte nicht in eine Adresse umgewande…",
+   "bedingung": [
+    "!(quelle === ZIEL_QUELLE.treffpunkt) (sonst return <…>)",
+    "!(quelle === ZIEL_QUELLE.manuell) (sonst return null)",
+    "!(lauf && lauf.status === \"laedt\") (sonst return <…>)",
+    "lauf && lauf.status === \"fehler\" (früher return)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.treffpunkt-link-oeffnen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 145,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielQuelleMarke",
+   "element": "<a> 🗺 {tt(\"Link öffnen\")}",
+   "bedingung": [
+    "!(quelle === ZIEL_QUELLE.treffpunkt) (sonst return <…>)",
+    "!(quelle === ZIEL_QUELLE.manuell) (sonst return null)",
+    "!(lauf && lauf.status === \"laedt\") (sonst return <…>)",
+    "lauf && lauf.status === \"fehler\" (früher return)",
+    "lauf.url"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.treffpunkt-keine-adresse",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 151,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielQuelleMarke",
+   "element": "<div> {tt(\"Treffpunkt im Wochenplan\")}: „{text}“ — {tt(\"keine Adr…",
+   "bedingung": [
+    "!(quelle === ZIEL_QUELLE.treffpunkt) (sonst return <…>)",
+    "!(quelle === ZIEL_QUELLE.manuell) (sonst return null)",
+    "!(lauf && lauf.status === \"laedt\") (sonst return <…>)",
+    "!(lauf && lauf.status === \"fehler\") (sonst return <…>)",
+    "!(!r || treffpunktZiel(tpRoh)) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.ziel-aus-eingabe",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 163,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielBehaltenHinweis",
+   "element": "<div> ✎ {tt(\"Ziel stammt aus deiner Eingabe, nicht aus der neuen …",
+   "bedingung": [
+    "!(!v) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.ziel-schicht-uebernehmen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 166,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "ZielBehaltenHinweis",
+   "element": "<button> ↩ {v.zielQuelle === ZIEL_QUELLE.treffpunkt ? tt(\"Treffpunkt…",
+   "bedingung": [
+    "!(!v) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.motiv-schicht",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 701,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<button> 🛠 <b>{tt(\"Schicht\")}",
+   "bedingung": [
+    "schritt === 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.motiv-${m.id}",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 714,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<button> {tt(m.wort)}",
+   "bedingung": [
+    "schritt === 1",
+    "je Element von FAHRT_MOTIVE"
+   ],
+   "dynamisch": true,
+   "gabarit": "kraftstoff.motiv-${m.id}",
+   "attribute": {
+    "aria-pressed": "{on ? \"true\" : \"false\"}"
+   },
+   "wie": "ausdruck",
+   "werte": [
+    "kraftstoff.motiv-materialabholung",
+    "kraftstoff.motiv-werkstatt",
+    "kraftstoff.motiv-buero",
+    "kraftstoff.motiv-sonstiges"
+   ],
+   "werteQuelle": "src/modules/kraftstoff/verbrauchSchaetzung.js FAHRT_MOTIVE"
+  },
+  {
+   "anker": "kraftstoff.schicht-heute",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 724,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<div> <span className=\"kfs-heute-t\">{tt(\"Heute geplant\")}",
+   "bedingung": [
+    "schritt === 1",
+    "!entwurf.besonderheit",
+    "heuteSchicht && entwurf.schichtId !== heuteSchicht.schichtId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.schicht-heute-uebernehmen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 727,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<button> {tt(\"Diese Schicht bestätigen\")}",
+   "bedingung": [
+    "schritt === 1",
+    "!entwurf.besonderheit",
+    "heuteSchicht && entwurf.schichtId !== heuteSchicht.schichtId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.schicht",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 743,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<button> <span className=\"kfs-sd\"><b>{dateLabel(s.datum)}",
+   "bedingung": [
+    "schritt === 1",
+    "!entwurf.besonderheit",
+    "je Element von schichten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-baustelle": "{s.baustelle || \"\"}",
+    "data-datum": "{s.datum instanceof Date ? isoDay(s.datum) : \"\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.besonderheit-ziel",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 805,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<input> <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuch…",
+   "bedingung": [
+    "schritt === 1",
+    "!(!entwurf.besonderheit)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.start-adresse",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 826,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<input> <AdressVorschlag wert={entwurf.startAdresse} signal={adrSuc…",
+   "bedingung": [
+    "schritt === 2"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.ziel-adresse",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 841,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<input> <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuch…",
+   "bedingung": [
+    "schritt === 2"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.meine-anfragen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+   "zeile": 28,
+   "schirm": "ma-tab:antr › Kraftstoff",
+   "komponente": "KraftstoffBereich",
+   "element": "<button> ⛽ {tt(\"Meine Anfragen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.neue-anfrage",
+   "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+   "zeile": 29,
+   "schirm": "ma-tab:antr › Kraftstoff",
+   "komponente": "KraftstoffBereich",
+   "element": "<button> + {tt(\"Neue Anfrage\")}",
+   "bedingung": [
+    "disabled={nurLesen}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.einstellungen-toleranz",
+   "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
+   "zeile": 54,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "KraftstoffEinstellungen",
+   "element": "<div> <h3>{tt(\"Toleranz: Abweichung Schätzung ↔ Tankgeld\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.einstellungen-toleranz-speichern",
+   "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
+   "zeile": 65,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "KraftstoffEinstellungen",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "disabled={!darf || busy || !String(wert).trim() || !gueltig}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.bereich-analyse",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, KF_BEREICHE)",
+   "bedingung": [
+    "je Element von KF_BEREICHE (id=analyse)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "kraftstoff.bereich-belege",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, KF_BEREICHE)",
+   "bedingung": [
+    "je Element von KF_BEREICHE (id=belege)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "kraftstoff.bereich-eingang",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, KF_BEREICHE)",
+   "bedingung": [
+    "je Element von KF_BEREICHE (id=eingang)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "kraftstoff.bereich-einstellungen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, KF_BEREICHE)",
+   "bedingung": [
+    "je Element von KF_BEREICHE (id=einstellungen)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "kraftstoff.bereiche",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<nav mod-bereiche> (ModulBereiche)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereiche",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:18"
+  },
+  {
+   "anker": "kraftstoff.kopf",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<header mod-kopf> (ModulKopf)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.kopf",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:12"
+  },
+  {
+   "anker": "kraftstoff.kopf-anfragen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> (ModulKopf-Aktion) `${offen} ${tt(offen === 1 ? \"Anfrage prüfen\" : \"Anfragen prüfen\")} →`",
+   "bedingung": [
+    "offen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})",
+   "nachtrag": "critique complétude 2026-11-05 : 1er élément de aktionen[] oublié"
+  },
+  {
+   "anker": "kraftstoff.kopf-belege",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> (ModulKopf-Aktion) tt(\"Belege prüfen\")",
+   "bedingung": [
+    "(zuPruefen + fehlt) > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "kraftstoff.kopf-rueck",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 102,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> (ModulKopf-Aktion) tt(\"Rückzahlungen\")",
+   "bedingung": [
+    "rueckOffen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 120,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<div> <LinienIcon name=\"alert\" size={16} className=\"warn-ic\" /> {…",
+   "bedingung": [
+    "const ruhendZeile = ruhend.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 137,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> ⇄ {tt(\"Ausgabe · Rückgabe\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "eingang",
+    "role": "tab",
+    "aria-selected": "{seg === \"ar\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-anfragen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 138,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> ⛽ {tt(\"Anfragen\")}{offen > 0 && <i className=\"seg-badge\">{o…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "eingang",
+    "role": "tab",
+    "aria-selected": "{seg === \"anfragen\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-belege",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 140,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> 🧾 {tt(\"Belege & Konten\")}{(zuPruefen + fehlt) > 0 && <i cla…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "belege",
+    "role": "tab",
+    "aria-selected": "{seg === \"belege\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-rueck",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 145,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> ↩ {tt(\"Rückzahlungen\")}{rueckOffen > 0 && <i className=\"seg…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "belege",
+    "role": "tab",
+    "aria-selected": "{seg === \"rueck\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-verbrauch",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 147,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> 📈 {tt(\"Verbrauch\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "analyse",
+    "role": "tab",
+    "aria-selected": "{seg === \"verbrauch\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-navigation",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 149,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> 🧭 {tt(\"Navigation\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "analyse",
+    "role": "tab",
+    "aria-selected": "{seg === \"navigation\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.reiter-einstellungen",
+   "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+   "zeile": 152,
+   "schirm": "fuel › Leitstand",
+   "komponente": "KraftstoffLeitstand",
+   "element": "<button> ⚙ {tt(\"Einstellungen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "einstellungen",
+    "role": "tab",
+    "aria-selected": "{seg === \"einstellungen\"}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.navi-zeile",
+   "datei": "src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+   "zeile": 78,
+   "schirm": "fuel › Leitstand › navigation",
+   "komponente": "NavZeile",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{zeile…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 283,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> { } {entfaellt && <div className=\"warn-gross\" style={{ marg…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anfrage": "{a.id}",
+    "data-ma": "{a.maId || \"\"}",
+    "data-baustelle": "{(a.schichtInfo && a.schichtInfo.baustelle) || \"\"}",
+    "data-datum": "{String(anfrageZeitpunkt(a) || \"\").slice(0, 10)}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage-in-arbeit",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 304,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<span> ⏳ {tt(\"Wird gesendet …\")}",
+   "bedingung": [
+    "busy"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.kein-fahrzeug",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 335,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<span> ⚠ {tt(\"Kein Fahrzeug im Plan\")}",
+   "bedingung": [
+    "ohneFahrzeug"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.schicht-schon-freigegeben",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 335,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<span> ⚠ {tt(\"Schicht schon bezahlt\")}: {euro(schonFrei.betragFrei…",
+   "bedingung": [
+    "schonFrei"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.mission",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 362,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> <span>{pruefung.mission.zeitraum.quelle === \"unterkunft\" ? …",
+   "bedingung": [
+    "offen && pruefung && pruefung.mission && (pruefung.mission.freigegebenEuro > 0 || pruefung.mission.budgetEuro != null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 375,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> <div className=\"kf-uk-pruef-t\"> 🏠 <b>{tt(\"Tankgeld oder Unt…",
+   "bedingung": [
+    "offen && pruefung && pruefung.aktiv"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 393,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> {`${tt(\"Unterkunft vorhanden, aber für eine andere Baustell…",
+   "bedingung": [
+    "offen && pruefung && pruefung.aktiv",
+    "pruefung.andereBaustelle"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 399,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> {`${tt(\"Unterkunft-Entscheidung\")}: ${tt(pruefung.geprueft.…",
+   "bedingung": [
+    "offen && pruefung && pruefung.aktiv",
+    "pruefung.geprueft"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.nachfassen-zone",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 497,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> <NachfassMarke eintrag={nachgefasst} anker=\"kraftstoff.anfr…",
+   "bedingung": [
+    "offen && (nachgefasst || onNachfassen || nachfassVerweigert)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.nachgefasst",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 498,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<NachfassMarke>",
+   "bedingung": [
+    "offen && (nachgefasst || onNachfassen || nachfassVerweigert)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-nachgefasst": "{eintrag.ts}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/audit/components/NachfassMarke.jsx:40 (<span wchip amber>)"
+  },
+  {
+   "anker": "kraftstoff.anfrage.nachfassen",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 501,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<button> 🔔 {tt(\"Nachfassen\")}",
+   "bedingung": [
+    "offen && (nachgefasst || onNachfassen || nachfassVerweigert)",
+    "onNachfassen",
+    "disabled={busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anfrage": "{a.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.nachfassen-verweigert",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 514,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<span> {tt(\"Keine Berechtigung: eine Erinnerung schickt nur, wer d…",
+   "bedingung": [
+    "offen && (nachgefasst || onNachfassen || nachfassVerweigert)",
+    "nachfassVerweigert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.fahrer-hinweis",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 519,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> {hinweise.map((h) => <div key={h.code}>⚠ {tt(h.text)}",
+   "bedingung": [
+    "offen && darfEntscheiden && hinweise.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.annehmen",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 533,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<button> ✓ {tt(\"Annehmen\")}",
+   "bedingung": [
+    "offen && darfEntscheiden",
+    "modus === null",
+    "disabled={!dateiGeprueft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.ablehnen",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 536,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<button> ✕ {tt(\"Ablehnen\")}",
+   "bedingung": [
+    "offen && darfEntscheiden",
+    "modus === null",
+    "disabled={!dateiGeprueft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.kein-fahrzeug.hinweis",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 539,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<div> ⚠ {ohneFahrzeugText}",
+   "bedingung": [
+    "offen && darfEntscheiden",
+    "modus === \"annehmen\"",
+    "ohneFahrzeug"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 572,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<fieldset> <legend className=\"lbl\">{tt(\"Unterkunft-Prüfung (Pflicht vo…",
+   "bedingung": [
+    "offen && darfEntscheiden",
+    "modus === \"annehmen\"",
+    "ukMussPruefen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfrage.fahrer-hinweis.grund",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 585,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "AnfrageKarte",
+   "element": "<input>",
+   "bedingung": [
+    "offen && darfEntscheiden",
+    "modus === \"annehmen\"",
+    "hinweise.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.anfragen.unterkunft-hinweise",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 765,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "LeitstandAnfragen",
+   "element": "<span> 🏠 {ukHinweise} {tt(\"Unterkunft prüfen\")}",
+   "bedingung": [
+    "ukHinweise > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.prognose-vorab",
+   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+   "zeile": 782,
+   "schirm": "fuel › Leitstand › anfragen",
+   "komponente": "LeitstandAnfragen",
+   "element": "<div> <b className=\"tnum\">{euro(prognose.vorab)}",
+   "bedingung": [
+    "prognose.hochrechnung != null && (prognose.bisher > 0 || prognose.vorab > 0)",
+    "prognose.vorab > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.doppelbeleg-signal",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 66,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "DoppelbelegChip",
+   "element": "<div> ⚠ {doppelSig.titel} — {doppelSig.text}",
+   "bedingung": [
+    "!(!doppelSig) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.beleg-pruefung",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 110,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "BelegPruefung",
+   "element": "<div> <div className=\"kf-pruef-h\">🔍 <b>{tt(\"Prüfung\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-beleg": "{b && b.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.beleg-uebernehmen",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 197,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "BelegPruefung",
+   "element": "<button> ✓ {tt(\"Eingabe behalten\")} ({euro(b.belegBetrag)})",
+   "bedingung": [
+    "disabled={busy || !darf}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.beleg",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 279,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "TransaktionsKarte",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{a.nam…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff-belegverlust-zuruecknehmen",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 326,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "TransaktionsKarte",
+   "element": "<RevisionKnopf> titel=tt(",
+   "bedingung": [
+    "phase === \"freigegeben\" && a.belegVerlust",
+    "verlust && !verlust.zurueckgenommenAm"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{verlust.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/kraftstoff/components/RevisionKnopf.jsx:43 (<button btn-ghost>) + :55 (<button bst-ok> im Dialog)"
+  },
+  {
+   "anker": "kraftstoff-buchung-zuruecknehmen",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 343,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "TransaktionsKarte",
+   "element": "<RevisionKnopf> titel=tt(",
+   "bedingung": [
+    "fehlBuchung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{fehlBuchung.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/kraftstoff/components/RevisionKnopf.jsx:43 (<button btn-ghost>) + :55 (<button bst-ok> im Dialog)"
+  },
+  {
+   "anker": "kraftstoff.beleg-erinnern",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 353,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "TransaktionsKarte",
+   "element": "<button> 🔔 {tt(\"Erinnern\")}{a.beleg && a.beleg.erinnerungsStufe > 1 …",
+   "bedingung": [
+    "phase === \"freigegeben\" && !a.belegVerlust",
+    "disabled={busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff-pruefung-wieder-oeffnen",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 392,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "TransaktionsKarte",
+   "element": "<RevisionKnopf> titel=tt(",
+   "bedingung": [
+    "phase === \"abgeschlossen\" && a.beleg"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.beleg.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/kraftstoff/components/RevisionKnopf.jsx:43 (<button btn-ghost>) + :55 (<button bst-ok> im Dialog)"
+  },
+  {
+   "anker": "kraftstoff.belege-phase",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 463,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "LeitstandBelege",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{ic}",
+   "bedingung": [
+    "je Element von PHASEN_UI"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff-tankbeleg-papierkorb",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 506,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "LeitstandBelege",
+   "element": "<RevisionKnopf> titel=tt(",
+   "bedingung": [
+    "(lt.tankbelegPapierkorb || []).length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{b.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/kraftstoff/components/RevisionKnopf.jsx:43 (<button btn-ghost>) + :55 (<button bst-ok> im Dialog)"
+  },
+  {
+   "anker": "kraftstoff.salden",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 565,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "LeitstandBelege",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">€",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.saldo",
+   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "zeile": 570,
+   "schirm": "fuel › Leitstand › belege",
+   "komponente": "LeitstandBelege",
+   "element": "<div> <b className=\"kf-saldozeile-n\">{s.name}",
+   "bedingung": [
+    "salden.length",
+    "je Element von salden"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.doppelbelege",
+   "datei": "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx",
+   "zeile": 70,
+   "schirm": "fuel › Leitstand › belege (Doppelbelege)",
+   "komponente": "LeitstandDoppelbelege",
+   "element": "<div> 🧾 {liste.length} {tt(\"Tankbeleg(e) als doppelt abgewiesen\")…",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
+   "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+   "zeile": 282,
+   "schirm": "fuel › Leitstand › rueck",
+   "komponente": "LeitstandRueckzahlungen",
+   "element": "<RevisionKnopf> titel=tt(",
+   "bedingung": [
+    "erledigt.length > 0",
+    "je Element von erledigt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{r.id}"
+   },
+   "wie": "prop",
+   "rendu": "src/modules/kraftstoff/components/RevisionKnopf.jsx:43 (<button btn-ghost>) + :55 (<button bst-ok> im Dialog)"
+  },
+  {
+   "anker": "mitarbeiter-kraftstoff-beleg",
+   "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+   "zeile": 470,
+   "schirm": "ma-tab:antr › Kraftstoff › liste",
+   "komponente": "MeineAnfragen",
+   "element": "<div> <div className=\"kf-item-h\"> <b className=\"kf-item-t\"> {a.be…",
+   "bedingung": [
+    "je Element von anfragen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}",
+    "data-baustelle": "{(a.schichtInfo && a.schichtInfo.baustelle) || \"\"}",
+    "data-datum": "{String(anfrageZeitpunkt(a) || \"\").slice(0, 10)}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "{anker}",
+   "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+   "zeile": 43,
+   "schirm": "fuel › Leitstand (geteilter Knopf)",
+   "komponente": "RevisionKnopf",
+   "element": "<button> {zeichen} {tt(label)}",
+   "bedingung": [
+    "!(!darf) (sonst return null)",
+    "!offen (früher return)"
+   ],
+   "dynamisch": true,
+   "gabarit": "{anker} (prop)",
+   "attribute": {
+    "data-id": "{datenId}"
+   },
+   "wie": "prop-rendu",
+   "werte": [
+    "kraftstoff-belegverlust-zuruecknehmen",
+    "kraftstoff-buchung-zuruecknehmen",
+    "kraftstoff-pruefung-wieder-oeffnen",
+    "kraftstoff-rueckzahlung-wieder-oeffnen",
+    "kraftstoff-tankbeleg-papierkorb"
+   ],
+   "werteQuelle": "Aufrufer mit anker=\"…\" (siehe Einträge wie=prop)"
+  },
+  {
+   "anker": "{anker}",
+   "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+   "zeile": 55,
+   "schirm": "fuel › Leitstand (geteilter Knopf)",
+   "komponente": "RevisionKnopf",
+   "element": "<button> {zeichen} {tt(bestaetigen || label)}",
+   "bedingung": [
+    "!(!darf) (sonst return null)",
+    "!(!offen) (sonst return <…>)",
+    "disabled={busy || !clean(grund)}"
+   ],
+   "dynamisch": true,
+   "gabarit": "{anker} (prop)",
+   "attribute": {
+    "data-id": "{datenId}"
+   },
+   "wie": "prop-rendu",
+   "werte": [
+    "kraftstoff-belegverlust-zuruecknehmen",
+    "kraftstoff-buchung-zuruecknehmen",
+    "kraftstoff-pruefung-wieder-oeffnen",
+    "kraftstoff-rueckzahlung-wieder-oeffnen",
+    "kraftstoff-tankbeleg-papierkorb"
+   ],
+   "werteQuelle": "Aufrufer mit anker=\"…\" (siehe Einträge wie=prop)"
+  },
+  {
+   "anker": "kraftstoff.meine-woche",
+   "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+   "zeile": 78,
+   "schirm": "ma-tab:antr › Kraftstoff (kraftstoff-meine-woche)",
+   "komponente": "VerbrauchMeineWoche",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⛽…",
+   "bedingung": [
+    "!(weeksQ.isLoading) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-quelle",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 47,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "Quelle",
+   "element": "<span> {`${wort} · ${zahl(v.l100)} l/100 km`}",
+   "bedingung": [
+    "!(!v || v.quelle === VERBRAUCH_QUELLE.KEINE) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-schwelle",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 90,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "ToleranzInfo",
+   "element": "<div> {tt(\"Alarmschwelle über der Wochenschätzung\")}: {zahl(regel…",
+   "bedingung": [
+    "!(!regeln) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 140,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchWoche",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⛽…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-woche-wahl",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 145,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchWoche",
+   "element": "<div> <button type=\"button\" className=\"btn-ghost sm\" aria-label={…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-tabelle",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 160,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchWoche",
+   "element": "<div> <table className=\"kfv-tab\"> <thead> <tr> <th scope=\"col\">{t…",
+   "bedingung": [
+    "w && w.zeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-zeile",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 176,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchWoche",
+   "element": "<tr> <th scope=\"row\"><span className=\"kfv-name\">{z.name}",
+   "bedingung": [
+    "w && w.zeilen.length > 0",
+    "je Element von w.zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-ueber",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 189,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchWoche",
+   "element": "<span> ⚠ {tt(\"über der Schwelle\")}",
+   "bedingung": [
+    "w && w.zeilen.length > 0",
+    "je Element von w.zeilen",
+    "z.ueberSchwelle"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.verbrauch-alarm",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "zeile": 242,
+   "schirm": "fuel › Leitstand › verbrauch",
+   "komponente": "VerbrauchAlarm",
+   "element": "<div> ⚠ {alarme.length} {tt(\"Mitarbeiter über der Wochenschätzung…",
+   "bedingung": [
+    "!(!alarme.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.einstellungen-weg-toleranz",
+   "datei": "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+   "zeile": 49,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "WegToleranzEinstellung",
+   "element": "<div> <h3>{tt(\"Weg-Toleranz: Aufschlag auf die Kilometer des Vors…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kraftstoff.einstellungen-weg-toleranz-speichern",
+   "datei": "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+   "zeile": 63,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "WegToleranzEinstellung",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "disabled={!darf || busy || !String(wert).trim() || !gueltig}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "testidAnker": [
+  {
+   "anker": "fg.nur-lesen",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 546,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<div> {tt(FG_NUR_LESEN)}",
+   "bedingung": [
+    "seg === \"fahrten\"",
+    "!darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.nur-lesen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+   "zeile": 116,
+   "schirm": "fahrgemeinschaft › nichtoptimiert",
+   "komponente": "FgNichtOptimiert",
+   "element": "<div> {tt(FG_NUR_LESEN)}",
+   "bedingung": [
+    "je Element von erkannt",
+    "!(darfIchSchreiben)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.nur-lesen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+   "zeile": 182,
+   "schirm": "fahrgemeinschaft › statistik",
+   "komponente": "FgStatistik",
+   "element": "<span> {tt(FG_NUR_LESEN)}",
+   "bedingung": [
+    "!form",
+    "!(darfIchSchreiben)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.plan-nicht-geladen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 256,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<div> ⚠ {tt(FG_PLAN_NICHT_GELADEN)}",
+   "bedingung": [
+    "!planGeladen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fg.nur-lesen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 350,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<span> {tt(FG_NUR_LESEN)}",
+   "bedingung": [
+    "je Element von tagesVorschlaege",
+    "!darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fuhrpark-kfzkosten-loeschen",
+   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "zeile": 2185,
+   "schirm": "fzkosten",
+   "komponente": "KfzKostenTab",
+   "element": "<button> 🗑",
+   "bedingung": [
+    "je Element von rows"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+    "data-id": "{p.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "kf-belegdifferenzen",
+   "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+   "zeile": 193,
+   "schirm": "fuel › Leitstand › rueck",
+   "komponente": "LeitstandRueckzahlungen",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🧾…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "gesteAnker": [
+  {
+   "anker": "durchfuehrung-zuruecknehmen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 479,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ↩ {tt(\"Durchführung zurücknehmen\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\" && f.durchgefuehrt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "bestaetigung-zuruecknehmen",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 490,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ↩ {tt(\"Bestätigung zurücknehmen\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "ablehnung-aufheben",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 499,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ↩ {tt(\"Ablehnung aufheben (mit Grund)\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Abgelehnt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "wieder-aktivieren",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 507,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ↺ {tt(\"wieder aktivieren\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && (f.status === \"Beendet\" || f.status === \"Änderung erforderlich\" || f.status === \"Problem\" )"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fahrer-wechseln",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 516,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> 🔁 {tt(\"Fahrer wechseln\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && (f.status === \"Bestätigt\" || f.status === \"Änderung erforderlich\" || f.status === \"Problem\" )"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "durchgefuehrt",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 559,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✓ {tt(\"durchgeführt\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\" && !f.durchgefuehrt",
+    "disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "treffpunkt-aendern",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 579,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ✏ {tt(\"ändern\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "fg.treffpunkt-aendern"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "problem-melden",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 596,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ⚠ {tt(\"Problem melden\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "darfIchSchreiben && f.status === \"Bestätigt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "beenden",
+   "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "zeile": 636,
+   "schirm": "fahrgemeinschaft › vorschlaege",
+   "komponente": "FgVorschlaege",
+   "element": "<button> ⏹ {tt(\"beenden\")}",
+   "bedingung": [
+    "tagesFgs.length > 0",
+    "je Element von tagesFgs",
+    "(f.status === \"Bestätigt\" || f.status === \"Problem\") && darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "idAnker": [
+  {
+   "anker": "fg-baustellen",
+   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+   "zeile": 553,
+   "schirm": "fahrgemeinschaft",
+   "komponente": "FahrgemeinschaftBereich",
+   "element": "<datalist> {baustellen.map((b) => <option key={b} value={b} />)}",
+   "bedingung": [
+    "seg === \"fahrten\"",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "fz-prot-ma",
+   "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+   "zeile": 139,
+   "schirm": "fzprotokoll / fzzuord (Sheet) ; ma-tab:profil (Fahrzeug)",
+   "komponente": "FahrzeugProtokollSheet",
+   "element": "<datalist> {(mitarbeiter || []).map((m) => <option key={m.id} value={m…",
+   "bedingung": [
+    "!maVorgabe"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kf-adr-liste",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "zeile": 691,
+   "schirm": "ma-tab:antr › Kraftstoff › neu (Stepper)",
+   "komponente": "KraftstoffAnfrage",
+   "element": "<datalist> {vorschlaege.map((v) => <option key={v} value={v} />)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kf-einst-toleranz-feld",
+   "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
+   "zeile": 61,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "KraftstoffEinstellungen",
+   "element": "<ZahlFeld> <span className=\"kfv-klein\">%",
+   "bedingung": [
+    "disabled={!darf || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "kf-einst-weg-toleranz-feld",
+   "datei": "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+   "zeile": 59,
+   "schirm": "fuel › Leitstand › einstellungen",
+   "komponente": "WegToleranzEinstellung",
+   "element": "<ZahlFeld> <span className=\"kfv-klein\">%",
+   "bedingung": [
+    "disabled={!darf || busy}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-ks-freigabe.json",
+   "familie": "rz-ks-freigabe",
+   "schirm": "fuel",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.leitstand",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "kraftstoff.anfrage",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "kraftstoff.anfrage.annehmen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kraftstoff.anfrage",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.anfrage",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.anfrage.annehmen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kraftstoff.anfrage",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.anfrage",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-ma-kraftstoff-anfrage.json",
+   "familie": "rz-ma-kraftstoff-anfrage",
+   "schirm": "ma:antr",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-antrag-kraftstoff",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.neue-anfrage",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.schicht",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "kraftstoff.schicht",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kraftstoff.start-adresse",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kraftstoff.ziel-adresse",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "vorhanden": false,
+     "domaene": false
+    },
+    {
+     "schritt": "warte",
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 4,
+   "alleVorhanden": false
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftRepository-anlegen.json",
+   "familie": "tor-fahrgemeinschaftRepository-anlegen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [],
+   "schritteNurCss": 10,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-ablehnen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-ablehnen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-vorschlaege",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.vorschlag",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.vorschlag-ablehnen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-aktualitaetPruefen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-aktualitaetPruefen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-vorschlaege",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "fg.vorschlaege",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-bestaetigen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-bestaetigen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-vorschlaege",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.vorschlag",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.vorschlag-bestaetigen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fg.vorschlag",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fg.vorschlag",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.vorschlag",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.bestaetigen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-empfangBestaetigen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "schirm": "ma/profil",
+   "anker": [],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-empfangZurueckziehen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-empfangZurueckziehen",
+   "schirm": "ma/profil",
+   "anker": [],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fahrgemeinschaftenRepository-mitfahrtAbsagen.json",
+   "familie": "tor-fahrgemeinschaftenRepository-mitfahrtAbsagen",
+   "schirm": "ma/profil",
+   "anker": [],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fgProblemRepository-geklaert.json",
+   "familie": "tor-fgProblemRepository-geklaert",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-probleme",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg-problem-klaeren",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fgProblemRepository-wiederOeffnen.json",
+   "familie": "tor-fgProblemRepository-wiederOeffnen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-probleme",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg-problem-wieder-oeffnen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fgRegelnRepository-setzen.json",
+   "familie": "tor-fgRegelnRepository-setzen",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-statistik",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 10,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fgVorschlagRepository-speichern.json",
+   "familie": "tor-fgVorschlagRepository-speichern",
+   "schirm": "fahrgemeinschaft",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fg.reiter-vorschlaege",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "fg.baustelle-wahl",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fg.analyse",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-einstellungenSpeichern.json",
+   "familie": "tor-fuhrparkRepository-einstellungenSpeichern",
+   "schirm": "fzliste",
+   "anker": [],
+   "schritteNurCss": 4,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-ereignisLoeschen.json",
+   "familie": "tor-fuhrparkRepository-ereignisLoeschen",
+   "schirm": "fzereignis",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-ereignisSpeichern.json",
+   "familie": "tor-fuhrparkRepository-ereignisSpeichern",
+   "schirm": "fzereignis",
+   "anker": [],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-fahrzeugAnfrageStellen.json",
+   "familie": "tor-fuhrparkRepository-fahrzeugAnfrageStellen",
+   "schirm": "ma/profil",
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "ma-anfrage-grund",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-fuehrerscheinSetzen.json",
+   "familie": "tor-fuhrparkRepository-fuehrerscheinSetzen",
+   "schirm": "fzfuehrerschein",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-kfzKostenLoeschen.json",
+   "familie": "tor-fuhrparkRepository-kfzKostenLoeschen",
+   "schirm": "fzkosten",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-kfzKostenSpeichern.json",
+   "familie": "tor-fuhrparkRepository-kfzKostenSpeichern",
+   "schirm": "fzkosten",
+   "anker": [],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-loeschen.json",
+   "familie": "tor-fuhrparkRepository-loeschen",
+   "schirm": "fzliste",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark-fahrzeug-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-panneMelden.json",
+   "familie": "tor-fuhrparkRepository-panneMelden",
+   "schirm": "ma/profil",
+   "anker": [],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-speichern.json",
+   "familie": "tor-fuhrparkRepository-speichern",
+   "schirm": "fzliste",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "fp.fahrzeuge",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-fuhrparkRepository-zuordnen.json",
+   "familie": "tor-fuhrparkRepository-zuordnen",
+   "schirm": "fzzuord",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "fuhrpark-zuordnen-sofort",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kraftstoffRepository-lohnabzugVorschlagen.json",
+   "familie": "tor-kraftstoffRepository-lohnabzugVorschlagen",
+   "schirm": "fuel",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.leitstand",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.reiter-belege",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.saldo",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kraftstoffRepository-rueckzahlungAnfordern.json",
+   "familie": "tor-kraftstoffRepository-rueckzahlungAnfordern",
+   "schirm": "fuel",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.leitstand",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.reiter-rueck",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kraftstoffRepository-verbrauchRegelnSpeichern.json",
+   "familie": "tor-kraftstoffRepository-verbrauchRegelnSpeichern",
+   "schirm": "fuel",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.leitstand",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.reiter-einstellungen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "kraftstoff.einstellungen-toleranz",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kf-einst-toleranz-feld",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.einstellungen-toleranz-speichern",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kraftstoffRepository-wegToleranzSpeichern.json",
+   "familie": "tor-kraftstoffRepository-wegToleranzSpeichern",
+   "schirm": "fuel",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.leitstand",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.reiter-einstellungen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "kraftstoff.einstellungen-weg-toleranz",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kf-einst-weg-toleranz-feld",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kraftstoff.einstellungen-weg-toleranz-speichern",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegAufheben.json",
+   "familie": "tor-lnManagementRepository-tankbelegAufheben",
+   "schirm": "ln",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-aufheben",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegDateiLoeschen.json",
+   "familie": "tor-lnManagementRepository-tankbelegDateiLoeschen",
+   "schirm": "ln",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-datei-loeschen",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnen.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnen",
+   "schirm": "ln",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnungFreigeben.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnungFreigeben",
+   "schirm": "ln",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnungVerwerfen.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnungVerwerfen",
+   "schirm": "ln",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
+     "vorhanden": true,
+     "domaene": false,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 1617,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), lesen[] dont l'écran est du domaine (fuel, fz*, fahrgemeinschaft, ma-tab Kraftstoff/Fahrgemeinschaft, kraftstoff-*, plan (indicateur FG)) ou dont l'ancre est du domaine",
+  "aufDomaenenSchirm": 1531,
+  "aufDomaenenAnker": 1096,
+  "jeDatei": {
+   "2026-11-26.deckung.json": 13,
+   "2026-11-26.kontrolle.json": 67,
+   "2026-11-26.v3.json": 71,
+   "2026-11-27.deckung.json": 2,
+   "2026-11-27.kontrolle.json": 10,
+   "2026-11-27.v3.json": 59,
+   "2026-11-28.deckung.json": 2,
+   "2026-11-28.kontrolle.json": 110,
+   "2026-11-28.stoerung.json": 4,
+   "2026-11-28.v3.json": 98,
+   "2026-11-29.deckung.json": 1,
+   "2026-11-29.kontrolle.json": 81,
+   "2026-11-29.v3.json": 93,
+   "2026-11-30.deckung.json": 2,
+   "2026-11-30.kontrolle.json": 105,
+   "2026-11-30.stoerung.json": 6,
+   "2026-11-30.v3.json": 110,
+   "2026-12-01.deckung.json": 1,
+   "2026-12-01.v3.json": 39,
+   "2026-12-02.deckung.json": 2,
+   "2026-12-02.v3.json": 17,
+   "2026-12-03.deckung.json": 2,
+   "2026-12-03.kontrolle.json": 66,
+   "2026-12-03.stoerung.json": 5,
+   "2026-12-03.v3.json": 87,
+   "2026-12-04.deckung.json": 5,
+   "2026-12-04.kontrolle.json": 24,
+   "2026-12-04.stoerung.json": 7,
+   "2026-12-04.v3.json": 34,
+   "2026-12-05.deckung.json": 3,
+   "2026-12-05.stoerung.json": 6,
+   "2026-12-05.v3.json": 84,
+   "2026-12-06.deckung.json": 4,
+   "2026-12-06.stoerung.json": 12,
+   "2026-12-06.v3.json": 74,
+   "2026-12-07.deckung.json": 4,
+   "2026-12-07.stoerung.json": 3,
+   "2026-12-07.v3.json": 23,
+   "2026-12-08.deckung.json": 5,
+   "2026-12-08.v3.json": 20,
+   "2026-12-09.deckung.json": 5,
+   "2026-12-09.v3.json": 71,
+   "2026-12-10.deckung.json": 4,
+   "2026-12-10.woche3.json": 17,
+   "2026-12-11.deckung.json": 7,
+   "2026-12-11.woche3.json": 24,
+   "2026-12-12.deckung.json": 5,
+   "2026-12-12.stoerung.json": 8,
+   "2026-12-12.woche3.json": 34,
+   "2026-12-13.deckung.json": 2,
+   "2026-12-13.woche3.json": 7,
+   "2026-12-14.deckung.json": 1,
+   "2026-12-14.stoerung.json": 4,
+   "2026-12-14.woche3.json": 21,
+   "2026-12-15.deckung.json": 2,
+   "2026-12-15.stoerung.json": 2,
+   "2026-12-15.woche3.json": 19,
+   "2026-12-16.deckung.json": 2,
+   "2026-12-16.woche3.json": 21
+  },
+  "parAnker": [
+   {
+    "anker": "fg.vorschlag",
+    "anzahl": 155,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.schicht-heute",
+    "anzahl": 79,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-annehmen",
+    "anzahl": 66,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "einsatzleiter-fg-fahrer-fehlt",
+    "anzahl": 61,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-fahrgemeinschaft",
+    "anzahl": 58,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-tankbeleg-pruefen",
+    "anzahl": 51,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fp.fahrzeug",
+    "anzahl": 50,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-kfzkosten-erfassen",
+    "anzahl": 46,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.meine-anfragen",
+    "anzahl": 41,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "plan.fg-indikator",
+    "anzahl": 35,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.vorschlaege",
+    "anzahl": 32,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "anzahl": 31,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.reiter-fahrten",
+    "anzahl": 30,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.reiter-belege",
+    "anzahl": 28,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuel",
+    "anzahl": 26,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.saldo",
+    "anzahl": 25,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-analyse",
+    "anzahl": 24,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.reiter-anfragen",
+    "anzahl": 20,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fahrgemeinschaft",
+    "anzahl": 18,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-zuordnen-sofort",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.reiter-probleme",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-lohnabzug-vorschlagen",
+    "anzahl": 16,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-fahrten",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.doppelbelege",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-fahrt-anlegen",
+    "anzahl": 13,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-einsteigen",
+    "anzahl": 13,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fzliste",
+    "anzahl": 12,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-panne-leitung",
+    "anzahl": 12,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-zuordnen-periode",
+    "anzahl": 12,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-fuehrerschein-datenbank",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-protokoll-unterschreiben",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-ablehnen",
+    "anzahl": 11,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-ereignis-anlegen",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fp.tuev-faellig",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzkosten",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-erinnern",
+    "anzahl": 10,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-protokoll-widerrufen",
+    "anzahl": 10,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-problem-klaeren",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-postfach-oeffnen",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-belegverlust",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-belegverlust-zuruecknehmen",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-wieder-oeffnen",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-anfrage-beantworten",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-erledigen",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-nicht-zurueckgezahlt",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-versicherung-anlegen",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-tankbeleg-papierkorb",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-freigabe-korrigieren",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.verbrauch",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-problem-wieder-oeffnen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-buchung-zuruecknehmen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-pruefung-wieder-oeffnen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-fahrzeug-anlegen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-fahrzeug-loeschen",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-fahrt-wiederherstellen",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-problem-melden-vorschlaege",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-periode-bearbeiten",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kfv-r3",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-bestaetigen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-ablehnen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-bestaetigung-aufheben",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-ablehnung-aufheben",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-panne-schaetzen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-durchgefuehrt",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-postfach-hochladen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-aufrechnung",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-anfordern",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark.fuhrpark.ereignis-loeschen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-postfach-loeschen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fp.unnoetig",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-regeln",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fg-fahrt-loeschen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-versicherung-loeschen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-treffpunkt-aendern",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-verbrauch-einstellungen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-periode-loeschen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.leitstand",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "fzversicherung",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-panne-erledigt",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-aussteigen",
+    "anzahl": 6,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.beleg",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzzuord",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzadac",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzwartung",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzereignis",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg-nicht-optimiert",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fp.fahrzeuge",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzprotokoll",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzfuehrerschein",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fzfahrten",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kfv-mein-zahlen",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-abweichungen",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.anfrage.unterkunft-pruefung",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-fuhrpark-lecture",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-whatsapp-bericht",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.anfrage",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.verbrauch-zeile",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "fg.reiter-statistik",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.meine-woche",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "tutorial.leiste",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.halo",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.stand",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.ende",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-auswertung-berechnen",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-zuordnung-manuell",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fzpostfach",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-tuev-waechter",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.vorschlag-bestaetigen",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "hoch474-fuel",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-fahrgemeinschaft",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-fzzuord",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "hoch474-fzprotokoll",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fp.tuev-alle",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.verbrauch-quelle",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kfa-r2",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fuhrpark-welches-fahrzeug",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-adac-postfach",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.reiter-nichtoptimiert",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fg.reiter-vorschlaege",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.beleg-erinnern",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.neue-anfrage",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "hoch474-fzfahrten",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.salden",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.verbrauch-tabelle",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fp.uebergabe",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-zuordnung-auto",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff.anfrage.annehmen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-protokoll-papier-hochladen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-qr-drucken",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "fuhrpark-adac-bearbeiten",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff-parametres",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-zuordnung-aufheben",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "kraftstoff-bericht",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "fp.protokolle",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "kraftstoff.belege-phase",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   }
+  ]
+ },
+ "fehlend": [
+  {
+   "anker": "kraftstoff-annehmen",
+   "zitiertVon": {
+    "drehbuch": 66
+   },
+   "gesamt": 66
+  },
+  {
+   "anker": "kraftstoff-tankbeleg-pruefen",
+   "zitiertVon": {
+    "drehbuch": 51
+   },
+   "gesamt": 51
+  },
+  {
+   "anker": "fuel",
+   "zitiertVon": {
+    "drehbuch": 26
+   },
+   "gesamt": 26
+  },
+  {
+   "anker": "fg-analyse",
+   "zitiertVon": {
+    "drehbuch": 24
+   },
+   "gesamt": 24
+  },
+  {
+   "anker": "fahrgemeinschaft",
+   "zitiertVon": {
+    "drehbuch": 18
+   },
+   "gesamt": 18
+  },
+  {
+   "anker": "kraftstoff-lohnabzug-vorschlagen",
+   "zitiertVon": {
+    "drehbuch": 16
+   },
+   "gesamt": 16
+  },
+  {
+   "anker": "fg-einsteigen",
+   "zitiertVon": {
+    "drehbuch": 13
+   },
+   "gesamt": 13
+  },
+  {
+   "anker": "fg-fahrt-anlegen",
+   "zitiertVon": {
+    "drehbuch": 13
+   },
+   "gesamt": 13
+  },
+  {
+   "anker": "kraftstoff-ablehnen",
+   "zitiertVon": {
+    "drehbuch": 11
+   },
+   "gesamt": 11
+  },
+  {
+   "anker": "fuhrpark-protokoll-widerrufen",
+   "zitiertVon": {
+    "drehbuch": 10
+   },
+   "gesamt": 10
+  },
+  {
+   "anker": "kraftstoff-erinnern",
+   "zitiertVon": {
+    "drehbuch": 10
+   },
+   "gesamt": 10
+  },
+  {
+   "anker": "kraftstoff-belegverlust",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9
+  },
+  {
+   "anker": "kraftstoff-nicht-zurueckgezahlt",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9
+  },
+  {
+   "anker": "kraftstoff-rueckzahlung-erledigen",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9
+  },
+  {
+   "anker": "kraftstoff-wieder-oeffnen",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9
+  },
+  {
+   "anker": "fg-fahrt-wiederherstellen",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "fg-problem-melden-vorschlaege",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "kfv-r3",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "kraftstoff-freigabe-korrigieren",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "fg-ablehnen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-ablehnung-aufheben",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-bestaetigen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-bestaetigung-aufheben",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-durchgefuehrt",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-fahrt-loeschen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-regeln",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-treffpunkt-aendern",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "kraftstoff-aufrechnung",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "kraftstoff-rueckzahlung-anfordern",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "fg-aussteigen",
+   "zitiertVon": {
+    "drehbuch": 6
+   },
+   "gesamt": 6
+  },
+  {
+   "anker": "kfv-mein-zahlen",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4
+  },
+  {
+   "anker": "kraftstoff-fuhrpark-lecture",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4
+  },
+  {
+   "anker": "kraftstoff-whatsapp-bericht",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4
+  },
+  {
+   "anker": "hoch474-fahrgemeinschaft",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-fuel",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-fzprotokoll",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-fzzuord",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "kraftstoff-auswertung-berechnen",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "kraftstoff-zuordnung-manuell",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-fzfahrten",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "kfa-r2",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "kraftstoff-bericht",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "kraftstoff-parametres",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "kraftstoff-zuordnung-aufheben",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "kraftstoff-zuordnung-auto",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "mitarbeiter-kraftstoff-anfrage",
+   "zitiertVon": {
+    "rezept:rz-ma-kraftstoff-anfrage": 1
+   },
+   "gesamt": 1
+  }
+ ],
+ "angrenzend": [
+  {
+   "anker": "fuhrpark-qr-selfservice-ma",
+   "ort": "src/legacy/App.jsx:20428"
+  },
+  {
+   "anker": "kraftstoff-postfach-entfernen",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1423"
+  },
+  {
+   "anker": "kraftstoff-postfach-hochladen",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:624"
+  },
+  {
+   "anker": "kraftstoff-summe-abgezogen",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:628"
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-decide",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:621"
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:165"
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno-bestaetigen",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:177"
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno-grund",
+   "ort": "src/modules/lohn/components/LohnabzuegeTab.jsx:173"
+  },
+  {
+   "anker": "ma-antrag-kraftstoff",
+   "ort": "src/legacy/App.jsx:21510"
+  },
+  {
+   "anker": "ma-fg-abgesprungen",
+   "ort": "src/legacy/App.jsx:20272"
+  },
+  {
+   "anker": "ma-fz-adac",
+   "ort": "src/legacy/App.jsx:20438"
+  },
+  {
+   "anker": "ma-fz-tuev",
+   "ort": "src/legacy/App.jsx:20438"
+  },
+  {
+   "anker": "mitarbeiter-fahrgemeinschaft",
+   "ort": "src/legacy/App.jsx:20217"
+  },
+  {
+   "anker": "stamm.kraftstoff-parameter-lesend",
+   "ort": "src/legacy/App.jsx:18970"
+  },
+  {
+   "anker": "unterkunft-entscheidung.regel-kraftstoff",
+   "ort": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1454"
+  }
+ ]
+}

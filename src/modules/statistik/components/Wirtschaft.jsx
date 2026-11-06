@@ -43,6 +43,8 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
+import { BefundRueckwege } from "./BefundRueckwege.jsx";
+import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
@@ -296,6 +298,15 @@ function WirtschaftInhalt({ ctx }) {
   const befunde = useMemo(
     () => (Array.isArray(qB.data) ? qB.data : []).filter((b) => clean(b.baustelle) === clean(selEff)),
     [qB.data, selEff]);
+  // Les mois des Befunde affichés, et lesquels sont CLOS (lecture seule) : les
+  // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
+  const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
+  const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
+    queryFn: async () => {
+      const zu = {};
+      for (const m of befundMonate) { try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = false; } }
+      return zu;
+    } });
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});
@@ -654,7 +665,18 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0
+        {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
+            Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
+        {qB.isError && qB.data !== undefined &&
+          <p className="wis-hinweis" role="alert" data-anker="wirtschaft.befunde.veraltet">
+            {tt("Neu laden fehlgeschlagen — die Liste zeigt den zuletzt gelesenen Stand.")}</p>}
+        {qB.isError && qB.data === undefined
+          ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
+            {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
+          : qB.isPending
+          ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
+            {tt("Befunde werden geladen …")}</div>
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
@@ -714,6 +736,10 @@ function WirtschaftInhalt({ ctx }) {
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>
                   </>}
+                  <BefundRueckwege befund={b} akteur={akteur} drole={drole}
+                    schreibRechte={ctx.schreibRechte} ruf={ruf}
+                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])}
+                    monatLaedt={/^\d{4}-\d{2}$/.test(clean(b.monat)) && qZu.isPending} />
                 </div>
               </li>
             ))}

@@ -67,7 +67,7 @@ import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
-  basisSignatur, kettenVorschau, dossierAbschluss,
+  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN,
 } from "./kette.js";
 import {
   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
@@ -1024,7 +1024,15 @@ const _kettenRoh = {
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return kRefus("schon_abgebrochen");
-    const { person, rolle } = handelnde(von, drole);
+    const { person } = handelnde(von, drole);
+    // K3/fn-kette : interrompre une chaîne relève du domaine « kette » de la
+    // matrice (roles.js « Handlungsketten »), surcharge des Stammdaten comprise,
+    // comme l'écran (`darfKetteSteuern`). Un profil vide est REFUSÉ, même quand
+    // la session en porte un : le profil AGISSANT est celui passé à la porte,
+    // jamais celui de la session pris en repli (K3/mineurs).
+    const rolle = txt(drole) || null;
+    if (!rolle || !darfSchreiben(KETTEN_BEREICH, rolle, schreibRechteAktuell()))
+      return schrittRefus("falsche_rolle", { bereich: KETTEN_BEREICH, text: KETTE_ABBRECHEN_VERBOTEN });
     const am = txt(jetzt) || new Date().toISOString();
     const neu = { ...k, geaendertAm: am,
       abgebrochen: { am, von: person || null, rolle: rolle || null, grund: txt(grund),

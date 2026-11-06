@@ -33,6 +33,10 @@ import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.
 import { clean } from "../../lib/format.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
+/** Eine Glocke einer Meldung (Notfall, Problem, Absage) — an ihrer Id erkannt.
+ *  Hier und nicht in NotificationCenter.jsx : eine .jsx-Datei exportiert nur
+ *  Komponenten (react-refresh/only-export-components). */
+export const istMaMeldung = (n) => String((n && n.id) || "").startsWith(MA_MELDUNG_PRAEFIX);
 
 /** Die drei Wege: Glocken-Typ, Priorität und Titel. */
 export const MA_MELDUNG_ARTEN = Object.freeze({
@@ -73,25 +77,132 @@ export function maMeldungNotifs(art, { msgId, text, rollen, sakra } = {}) {
   }));
 }
 
+// ============================================================
+//  06.11.2026 · LAUF 4, lot notfall-sakra (tour 2) — DER NOTRUF WARTET AUF
+//  NIEMANDEN.
+//
+//  Vorher suchte `maMeldungSenden` erst den Sakra (Plan, Woche, Stammdaten)
+//  und läutete DANACH. Ein Netz, das nicht antwortet, hielt damit den ganzen
+//  Notfall an — auch die Glocke der Einsatzleitung. Jetzt:
+//   ① die Glocke der Einsatzleitung geht SOFORT, ohne die Suche abzuwarten ;
+//   ② die Suche läuft daneben, mit Frist (`SAKRA_FRIST_MS`). Wird der Sakra
+//     rechtzeitig gefunden, bekommt er SEINE Glocke (eigenes Lot: eine
+//     abgelehnte Sakra-Adresse reißt die Einsatzleitung nicht mit) ; sonst
+//     bleibt es bei der Einsatzleitung, und das steht im Protokoll ;
+//   ③ ist der Name mehrdeutig (Rückweg über den Namen, zwei aktive Fiches),
+//     wird KEINER der beiden gerufen — die Einsatzleitung liest
+//     « Sakra nicht eindeutig » ;
+//   ④ hat der Sakra kein App-Konto (der Server leitet `ma:<id>` dann um und
+//     sagt es in `umgeleitet`), liest die Einsatzleitung « Sakra ohne
+//     App-Konto », damit sie ihn anruft.
+// ============================================================
+export const SAKRA_FRIST_MS = 8000;
+
+/** `p`, oder eine Ausnahme nach `ms`. Der Zeitgeber hält den Prozess nicht. */
+export function mitFrist(p, ms, was = "Frist") {
+  let t;
+  const ab = new Promise((_, nein) => {
+    t = setTimeout(() => nein(Object.assign(new Error(`${was}: keine Antwort nach ${ms} ms`), { frist: true })), ms);
+    if (t && typeof t.unref === "function") t.unref();
+  });
+  return Promise.race([Promise.resolve(p), ab]).finally(() => clearTimeout(t));
+}
+
+/** Die Hinweis-Glocke an die Einsatzleitung (eine je Rolle), wenn der Sakra
+ *  nicht direkt erreicht werden kann. Eigene, abgeleitete Id. */
+export function sakraHinweisNotifs(art, { msgId, text, rollen, grund, name } = {}) {
+  const a = MA_MELDUNG_ARTEN[art];
+  const id = clean(msgId);
+  const satz = SAKRA_HINWEIS[grund];
+  if (!a || !id || !satz) return [];
+  const t = `${satz}${clean(name) ? ": " + clean(name) : ""} — bitte direkt anrufen. ${clean(text)}`;
+  return (rollen || []).filter(Boolean).map((r) => ({
+    id: `${MA_MELDUNG_PRAEFIX}${id}:sakra-${grund}:dispo:${r}`,
+    an: "dispo:" + r,
+    typ: a.typ,
+    prioritaet: a.prioritaet,
+    titel: a.titel,
+    text: t.slice(0, 500),
+    ziel: { view: "msgs" },
+  }));
+}
+export const SAKRA_HINWEIS = Object.freeze({
+  mehrdeutig: "Sakra nicht eindeutig",
+  "ohne-konto": "Sakra ohne App-Konto",
+});
+
+/** Hat der Server die Glocke `id` umgeleitet oder niemandem zugestellt?
+ *  (`glocke_senden` : `umgeleitet` / `ohne_empfaenger`, als `serverBericht`
+ *  am Ergebnis von `sendeAlle`.) */
+function ohneKonto(ergebnis, id) {
+  const b = ergebnis && ergebnis.serverBericht;
+  if (!b) return false;
+  return [...(b.umgeleitet || []), ...(b.ohne_empfaenger || [])].map(String).includes(String(id));
+}
+
+async function standardFinden() {
+  const { notfallSakraFinden } = await import("./notfallSakra.js");
+  return notfallSakraFinden();
+}
+
+/** Die Suche und die Glocke des Sakra — NACH dem Notruf, nie davor. Rend
+ *  `true`, wenn der Sakra seine Glocke bekommen hat. Wirft nie. */
+async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist }) {
+  let sak;
+  try { sak = await mitFrist(finden(), frist, "Notfall-Sakra"); }
+  catch (e) {
+    console.warn("[ma] Notfall ging OHNE Sakra an die Einsatzleitung", e);
+    return false;
+  }
+  if (!sak) return false;
+  const hinweis = async (grund) => {
+    const l = sakraHinweisNotifs(art, { msgId, text, rollen, grund, name: sak.name });
+    if (!l.length) return;
+    try { await repo.sendeAlle(l); } catch (e) { console.warn("[ma] Notfall-Sakra Hinweis", e); }
+  };
+  if (sak.mehrdeutig) {
+    console.warn("[ma] Notfall-Sakra nicht eindeutig:", sak.name);
+    await hinweis("mehrdeutig");
+    return false;
+  }
+  const liste = maMeldungNotifs(art, { msgId, text, rollen: [], sakra: sak });
+  if (!liste.length) return false;
+  let r;
+  try { r = await repo.sendeAlle(liste); }
+  catch (e) { console.warn("[ma] Notfall-Sakra", e); return false; }
+  if (ohneKonto(r, liste[0].id)) {
+    console.warn("[ma] Notfall-Sakra ohne App-Konto:", sak.name);
+    await hinweis("ohne-konto");
+    return false;
+  }
+  return true;
+}
+
 /** Sendet die Glocken. Rend `true`, wenn sie angekommen sind, sonst `false`
  *  (kein Empfänger, Netz, Server) — nie eine Ausnahme: die Chat-Zeile steht
- *  schon, und der Aufrufer sagt dem Mitarbeiter die Wahrheit. */
-export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra } = {}) {
-  let liste;
-  // Q-140 (N1) : wer der Sakra dieser Schicht ist, weiß der Plan, nicht der
-  // Knopf. Der Aufrufer darf ihn nennen; nennt er ihn nicht, sucht ihn das
-  // Modul selbst (`notfallSakra.js`, best effort — eine Plan-Lesung, die
-  // scheitert, hält den Notruf an die Einsatzleitung nicht auf).
-  let sak = sakra;
-  if (sak === undefined && MA_MELDUNG_ARTEN[art] && MA_MELDUNG_ARTEN[art].anSakra) {
-    try {
-      const { notfallSakraFinden } = await import("./notfallSakra.js");
-      sak = await notfallSakraFinden();
-    } catch (e) { console.warn("[ma] Notfall-Sakra", e); sak = null; }
-  }
-  try { liste = maMeldungNotifs(art, { msgId, text, rollen: maMeldungEmpfaenger(rechte), sakra: sak }); }
+ *  schon, und der Aufrufer sagt dem Mitarbeiter die Wahrheit.
+ *
+ *  Q-140 (N1) : wer der Sakra dieser Schicht ist, weiß der Plan, nicht der
+ *  Knopf. Der Aufrufer darf ihn nennen (`sakra`, dann EIN Lot wie bisher) ;
+ *  nennt er ihn nicht, sucht ihn das Modul — NACH dem Notruf (s. oben).
+ *  `finden`, `frist` : die Türen der Bank. `nachlauf(p)` bekommt das
+ *  Versprechen der Sakra-Glocke (die App wartet nicht darauf). */
+export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, finden, frist = SAKRA_FRIST_MS, nachlauf } = {}) {
+  const a = MA_MELDUNG_ARTEN[art];
+  if (!repo || typeof repo.sendeAlle !== "function") return false;
+  let rollen;
+  try { rollen = maMeldungEmpfaenger(rechte); }
   catch (e) { console.warn("[ma] Meldung", e); return false; }
-  if (!liste.length || !repo || typeof repo.sendeAlle !== "function") return false;
+  const suchen = !!(a && a.anSakra) && sakra === undefined;
+  // Die Suche beginnt sofort — und niemand wartet auf sie.
+  const sakraGlocke = suchen
+    ? sakraNachsenden(repo, art, { msgId, text, rollen, finden: finden || standardFinden, frist })
+    : null;
+  if (sakraGlocke && typeof nachlauf === "function") nachlauf(sakraGlocke);
+  let liste;
+  try { liste = maMeldungNotifs(art, { msgId, text, rollen, sakra: suchen ? null : sakra }); }
+  catch (e) { console.warn("[ma] Meldung", e); return false; }
+  if (!liste.length) return sakraGlocke ? sakraGlocke : false;
   try { await repo.sendeAlle(liste); return true; }
   catch (e) { console.warn("[ma] Meldung", e); return false; }
 }

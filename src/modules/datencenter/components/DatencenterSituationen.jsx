@@ -23,6 +23,12 @@ import { registerRepository } from "../registerRepository.js";
 import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
+import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
+import { planSchrittAusfuehren } from "../planSchritt.js";
+import DatencenterPlan from "./DatencenterPlan.jsx";
+import DatencenterAuffaelligkeiten from "./DatencenterAuffaelligkeiten.jsx";
+import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 const tagLabel = (iso) => {
   const s = String(iso || "");
@@ -45,8 +51,13 @@ async function porte(aufruf, { toast, ok }) {
 
 // R3.3 — `darfSchreiben` : die Porte des Registers (Wache « dateien ») lehnt
 // Rollen ohne dieses Recht ab ; ihre Knöpfe erscheinen dann nicht (QM liest).
-export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true }) {
+export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null, auffaelligkeiten = null, kandidaten = [], dokName = null }) {
   const [laeuft, setLaeuft] = useState(null);
+  // K3/fn-datencenter : le plan OUVERT (un instantané : il survit à la ligne qui
+  // disparaît quand sa première étape est faite) et les étapes déjà confirmées.
+  const [plan, setPlan] = useState(null);
+  const [planErledigt, setPlanErledigt] = useState([]);
+  const [zuordnen, setZuordnen] = useState(null);   // { wurzel, name } : « Ziel zuordnen » ouvert
   const s = situationen || { vorschlaege: null, deckung: null, ohneZeiger: [], fehlendeQuellen: null, anzahl: 0 };
   const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielName(z) || z.id}`;
 
@@ -68,6 +79,14 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
     setLaeuft(v.zeiger.id);
     await porte(() => registerRepository.vorschlagVerwerfen(v.zeiger.id, { von: akteur, grund: (a.text || "").trim() }),
       { toast, ok: "Vorschlag verworfen — im Verlauf dokumentiert." });
+    setLaeuft(null);
+  };
+  const planOeffnen = (p) => { setPlan(p); setPlanErledigt([]); };
+  const planSchritt = async (schritt) => {
+    setLaeuft("plan");
+    const r = await planSchrittAusfuehren({ plan, schritt, von: akteur, drole, neuBerechnen });
+    if (r.ausgefuehrt) setPlanErledigt((l) => [...l, schritt.id]);
+    if (r.text) toast && toast(r.text, r.ton);
     setLaeuft(null);
   };
   const suchen = async () => {
@@ -94,6 +113,14 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
               ? tt("Nicht gemessen: die Quellen des Datencenters sind noch nicht gelesen.")
               : `${tt("Nicht gelesene Quellen")}: ${s.fehlendeQuellen.join(", ")}`}
         </div>}
+
+      {darfSchreiben && zuordnen &&
+        <DatencenterZuordnen stueck={zuordnen} kandidaten={kandidaten} akteur={akteur} drole={drole}
+          neuBerechnen={neuBerechnen} toast={toast} onSchliessen={() => setZuordnen(null)} />}
+
+      {darfSchreiben && plan &&
+        <DatencenterPlan plan={plan} erledigt={planErledigt} laeuft={laeuft === "plan"}
+          onSchritt={planSchritt} onSchliessen={() => setPlan(null)} />}
 
       {/* ① LA FILE « ZU BESTÄTIGEN » */}
       <section className="dc-teil">
@@ -128,6 +155,8 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
                       disabled={laeuft === v.zeiger.id} onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm dc-tap" data-anker="datencenter.vorschlag.verwerfen"
                       disabled={laeuft === v.zeiger.id} onClick={() => verwerfen(v)}>✕ {tt("Verwerfen")}</button>
+                    <button className="btn-ghost sm dc-tap" data-anker="datencenter.vorschlag.plan"
+                      onClick={() => planOeffnen(planFuerVorschlag(v.zeiger))}>{tt("Plan ansehen")}</button>
                     </>}
                     {v.eintrag &&
                       <button className="linkbtn dc-tap" onClick={() => onFiche(v.eintrag)}>ⓘ {tt("Details")}</button>}
@@ -159,6 +188,10 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
                     {tt("Erster Einsatz")}: {tagLabel(f.ersteSchicht && f.ersteSchicht.tag)}
                     {f.ersteSchicht && f.ersteSchicht.baustelle ? " · " + f.ersteSchicht.baustelle : ""}
                     {" · "}{tt("Einsätze")}: {f.schichten.length}</div>
+                  {darfSchreiben && <div className="dc-akt">
+                    <button className="btn-ghost sm dc-tap" data-anker="datencenter.deckung.plan"
+                      onClick={() => planOeffnen(planFuerFehlendeDeckung(f))}>{tt("Plan ansehen")}</button>
+                  </div>}
                 </li>
               ))}
             </ul>}
@@ -178,11 +211,17 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
                 <div className="dc-zeile-kopf">
                   <b className="dc-name">{e.name}</b>
                   <button className="linkbtn dc-tap" onClick={() => onFiche(e)}>ⓘ {tt("Details")}</button>
+                  {darfSchreiben && <button className="linkbtn dc-tap" data-anker="datencenter.ohne-zeiger.ziel-zuordnen"
+                    onClick={() => setZuordnen({ wurzel: e.wurzel, name: e.name })}>＋ {tt("Ziel zuordnen")}</button>}
                 </div>
               </li>
             ))}
           </ul>}
       </section>
+      {/* ④ LA VEILLE : ses Auffälligkeiten, leur plan, leur report */}
+      <DatencenterAuffaelligkeiten auffaelligkeiten={auffaelligkeiten} vorschlaege={s.vorschlaege || []}
+        darfSchreiben={darfSchreiben} onPlan={planOeffnen} toast={toast}
+        onZuordnen={(w) => setZuordnen({ wurzel: w, name: (dokName && dokName(w)) || w })} heute={berlinTag(new Date())} />
     </div>
   );
 }

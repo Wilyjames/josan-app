@@ -629,6 +629,35 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
   };
 }
 
+/** 06.11.2026 · LOT notfall-sakra — LES COLONNES DU CHEMIN NOTFALL.
+ *  Seulement des colonnes que 20260718400000_p5 (§11) accorde à
+ *  `authenticated` : un Mitarbeiter qui appuie sur Notfall n'a pas le droit
+ *  de lire pin, geburtstag, personalnr… et la lecture entière
+ *  (`stammdatenSatzLesen`) lui répondait 403 (42501) — l'alerte partait sans
+ *  Sakra. Le banc `notfall-sakra-spalten-pglite` tient cette liste dans le grant. */
+export const NOTFALL_MA_SPALTEN = "id,source_key,name,tel,funktionen,aktiv,deleted_at";
+
+/** La lecture DÉDIÉE du chemin Notfall : ce dont `sakraOf`/`maByName` ont
+ *  besoin (nom, téléphone, fonctions), sous la forme d'un `sd` —
+ *  `id` = la clé de la fiche (`source_key`), comme les cellules du plan
+ *  (`maId`) et l'adresse `ma:<id>` de la Glocke. Les vivants seulement,
+ *  comme `sd.mitarbeiter`. Jette en cas d'erreur. */
+export async function notfallMitarbeiterLesen() {
+  const rows = await tabelleLesen("mitarbeiter", NOTFALL_MA_SPALTEN);
+  const mitarbeiter = [];
+  for (const r of rows) {
+    if (!r || !r.source_key || r.deleted_at || r.aktiv === false) continue;
+    mitarbeiter.push({
+      // Une clé reprise avec le préfixe « ma: » (même tolérance que
+      // `ma_von_source`) : sans ce retrait, l'adresse devenait « ma:ma:… »
+      // et la glocke n'atteignait personne.
+      id: String(r.source_key).replace(/^ma:/, ""), uuid: r.id || null, name: r.name || "", tel: r.tel || "",
+      funktionen: Array.isArray(r.funktionen) ? r.funktionen : [],
+    });
+  }
+  return { mitarbeiter };
+}
+
 /** LE MIROIR D'ECRITURE, ligne par ligne, derrière `dualSchreiben()` —
  *  l'appelant décide, ce module n'interroge aucun drapeau. Best-effort au
  *  sens strict : une ligne qui échoue est NOMMÉE dans le compte rendu, elle

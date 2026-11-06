@@ -189,4 +189,6 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${MK}::before{display:none}
   ${MK} .mod-kopf-titel,${MK} .mod-kopf-ring b{color:inherit}
 }
+/* TÉLÉPHONE AU DOIGT : les modules de la bande et les gestes de la tête de module font 40 px. */
+@media (max-width:620px) and (pointer:coarse){${ZK} .zentrale-glied{min-height:40px;height:40px}${ZK}>.zentrale-kopf{height:40px}${MK} .mod-kopf-aktionen>button{min-height:40px}}
 `;

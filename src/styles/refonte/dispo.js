@@ -169,6 +169,14 @@ ${alle(".kf-item", "padding:12px 14px")}
 .ln-mgmt.rf-dispo-postfach .ln-card{border-radius:16px;padding:14px}
 }
 
+/* ---- Écrans variables : le plancher de lisibilité et les cibles au toucher (revue 06.11) ---- */
+@media screen and (max-width:620px){
+.dispo-plan .wm-inhalt-liste button small{font-size:11px}
+.dispo-plan .wm-marke small{font-size:11px}
+.ln-mgmt.rf-dispo-postfach .lnp-nur{min-height:44px}
+.ln-mgmt.rf-dispo-postfach .lnp-nur input[type=checkbox]{width:28px;height:28px;flex:0 0 28px}
+}
+
 /* 06.11 (le propriétaire : « sur le Wochenplan, où est la duplication et toutes les fonctions ? ») : à la souris,
    ⧉ dupliquer, ⟳ Zwilling et × supprimer n'apparaissaient qu'au survol de la carte, déjà dans l'original,
    donc on ne les voyait pas. Au bureau ils restent visibles en permanence, en pleine couleur. Rien ne change au toucher (déjà visibles, 44 px)

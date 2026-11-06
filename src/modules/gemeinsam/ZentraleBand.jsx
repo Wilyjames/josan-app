@@ -26,6 +26,9 @@ function zumAbschnitt(knopf, titel) {
   if (ziel && ziel.scrollIntoView) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Au telephone la bande defile en largeur : le module ouvert est ramene dans la bande (sa seule barre, jamais la page).
+const zeigeAktiv = (el) => { const n = el && el.parentElement; if (!n || !el.getBoundingClientRect) return; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right || r.left < b.left) n.scrollLeft += r.left - b.left - 16; };
+
 export default function ZentraleBand({ view, nav, go, konto = null }) {
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
   const z = konto ? kontoBand(konto) : zentraleBand(view, nav);
@@ -42,7 +45,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
       </div>
       <nav className="zentrale-glieder" aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
-          <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} title={g.unter ? tt(g.unter) : undefined}
+          <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}
             data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (!g.an && typeof go === "function") go(g.view); }}>
             <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone || (g.linie ? <LinienIcon name={g.linie} size={18} /> : null)}</span>
             <span className="zentrale-glied-text">

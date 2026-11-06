@@ -91,10 +91,18 @@ describe("K3-DOK-KETTE · la citation de torWache se résout en un domaine", () 
     expect(kaputt, "une citation qui ne se résout plus = le registre a vieilli").toEqual([]);
   });
 
-  it("les 15 portes de `dokumentAblage` nomment leur domaine, et ce sont les bons", () => {
+  // 06.11.2026, train 21 — SEIZE, PAS QUINZE. f8145e19c (AUD-D08-403, déjà
+  // dans la cible bc9717c47) a posé `dokumentAblage.akzeptanzZuruecknehmen`
+  // derrière la même `wache` (src/lib/dokument/ablage.js:1612) ; le
+  // gate-sweep.json de la cible ne la listait pas encore, celui régénéré par
+  // la branche gate-sweep (2ef9f47f8, fusion 82a4d6d6b) la liste : 16 portes
+  // mesurées (bc9717c47 : 15, 2ef9f47f8 et la tête : 16, la seizième étant
+  // celle-là). La seizième nomme le même domaine que ses sœurs de `wache`.
+  it("les 16 portes de `dokumentAblage` nomment leur domaine, et ce sont les bons", () => {
     const d = Object.fromEntries(ZITATE.filter((z) => z.porte.startsWith("dokumentAblage."))
       .map((z) => [z.porte, bereichVon(z.porte, z.datei, z.zeile)]));
-    expect(Object.keys(d).length).toBe(15);
+    expect(Object.keys(d).length).toBe(16);
+    expect(d["dokumentAblage.akzeptanzZuruecknehmen"]).toBe(d["dokumentAblage.akzeptieren"]);
     // Le domaine ÉTROIT de l'archivage, celui que ⑦ recalcule et que la
     // clause 301 pose en littéral (`je: { archivieren: "dokument_archivieren" }`).
     expect(d["dokumentAblage.archivieren"]).toBe("dokument_archivieren");

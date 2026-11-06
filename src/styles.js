@@ -89,8 +89,8 @@ export const css=`
 .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);
   background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)}
 .boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
-.boot-logo{height:60px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
-  box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
+.boot-logo{background:none;padding:0;border-radius:0;   /* 06.11 design : le trait or (LinienLogo), plus la pastille blanche */
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));
   animation:bootfloat 2.8s ease-in-out infinite}
 .boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 .boot-mark b{color:var(--nacht-creme);font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
@@ -3601,7 +3601,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
    a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
    le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
-@media(max-width:420px){.kpis:not(.dz-kpis),.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) */
+@media(max-width:420px){.kpis:not(.dz-kpis):not(.big),:not(.co-monat)>.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) ; 06.11 K3 : sauf aussi les tuiles de Monat, a deux par rangee comme au bloc 540 */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}

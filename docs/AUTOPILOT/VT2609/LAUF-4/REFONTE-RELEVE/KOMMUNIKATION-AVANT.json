@@ -1,0 +1,2893 @@
+{
+ "revision": "40211a70b",
+ "domaine": "kommunikation",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/modules/anschlaege/autorAnzeige.js",
+  "src/modules/anschlaege/components/AushangWarnung.jsx",
+  "src/modules/anschlaege/components/MaAnschlaege.jsx",
+  "src/modules/anschlaege/components/MappeAushaenge.jsx",
+  "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+  "src/modules/anschlaege/hooks.js",
+  "src/modules/anschlaege/index.js",
+  "src/modules/anschlaege/logic.js",
+  "src/modules/anschlaege/repository.js",
+  "src/modules/chat/components/ChatAnhang.jsx",
+  "src/modules/chat/components/DispoChatFaeden.jsx",
+  "src/modules/chat/components/DispoPosteingang.jsx",
+  "src/modules/chat/components/MaChatSchichten.jsx",
+  "src/modules/chat/eigeneVorab.js",
+  "src/modules/chat/fadenNetz.js",
+  "src/modules/chat/faktFaden.js",
+  "src/modules/chat/hooks.js",
+  "src/modules/chat/index.js",
+  "src/modules/chat/logic.js",
+  "src/modules/chat/privatEmpfaenger.js",
+  "src/modules/chat/pultAntwort.js",
+  "src/modules/chat/repository.js",
+  "src/modules/chat/teamRufnamen.js",
+  "src/modules/mitteilungen/bereichSignal.js",
+  "src/modules/mitteilungen/chatListe.js",
+  "src/modules/mitteilungen/components/MitteilungenChatTeile.jsx",
+  "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+  "src/modules/mitteilungen/warteschlange.js",
+  "src/modules/notifications/absender.js",
+  "src/modules/notifications/alter.js",
+  "src/modules/notifications/ankunft.js",
+  "src/modules/notifications/aufraeumen.js",
+  "src/modules/notifications/components/NotificationBell.jsx",
+  "src/modules/notifications/components/NotificationCenter.jsx",
+  "src/modules/notifications/components/NotifyAbweisung.jsx",
+  "src/modules/notifications/components/PushEinladung.jsx",
+  "src/modules/notifications/components/PushOptIn.jsx",
+  "src/modules/notifications/ereignisse.js",
+  "src/modules/notifications/glockeZeilen.js",
+  "src/modules/notifications/hooks.js",
+  "src/modules/notifications/index.js",
+  "src/modules/notifications/iosInstallation.js",
+  "src/modules/notifications/lesemarkierungOffen.js",
+  "src/modules/notifications/logic.js",
+  "src/modules/notifications/maMeldung.js",
+  "src/modules/notifications/maZiel.js",
+  "src/modules/notifications/notfallSakra.js",
+  "src/modules/notifications/notifyForm.js",
+  "src/modules/notifications/postfach.js",
+  "src/modules/notifications/push.js",
+  "src/modules/notifications/repository.js",
+  "src/modules/notifications/stichtag.js",
+  "src/modules/notifications/uhrzeitGlocke.js",
+  "src/modules/notifications/waechterTor.js",
+  "src/modules/notifications/waechterUhr.js",
+  "src/modules/notifications/zielAdresseNotif.js",
+  "src/modules/smart/components/WoerterbuchSchirm.jsx",
+  "src/modules/smart/woerterbuchRepository.js",
+  "src/modules/smart/woerterbuch.css.txt",
+  "src/modules/ln/kanal.js",
+  "src/modules/ln/kanalRepository.js",
+  "src/modules/ln/components/SakraKanal.jsx",
+  "src/legacy/App.jsx",
+  "src/modules/ln/components/LnManagementView.jsx"
+ ],
+ "perimetre": {
+  "dateien": [
+   {
+    "datei": "src/modules/anschlaege/autorAnzeige.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/anschlaege/components/AushangWarnung.jsx",
+    "schirm": "plan (PlanEdit, App.jsx:9957)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "schirm": "ma-tab:chat (MaChat, bandeau Schwarzes Brett)",
+    "anker": 1
+   },
+   {
+    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+    "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+    "anker": 5
+   },
+   {
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "schirm": "msgs (MsgsView › Schwarzes Brett)",
+    "anker": 1
+   },
+   {
+    "datei": "src/modules/anschlaege/hooks.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/anschlaege/index.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/anschlaege/logic.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/anschlaege/repository.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/components/ChatAnhang.jsx",
+    "schirm": "msgs / ma-tab:chat (pièce jointe d une bulle ; aussi DispoTeamPanel)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+    "schirm": "msgs (DispoFaden, monté par DispoPosteingang et MitteilungenZentrale ; défaut DispoChatFaeden non monté)",
+    "anker": 1
+   },
+   {
+    "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+    "schirm": "msgs (Posteingang der Mitarbeiter)",
+    "anker": 6
+   },
+   {
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+    "anker": 12
+   },
+   {
+    "datei": "src/modules/chat/eigeneVorab.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/fadenNetz.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/faktFaden.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/hooks.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/index.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/logic.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/privatEmpfaenger.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/pultAntwort.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/repository.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/chat/teamRufnamen.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/mitteilungen/bereichSignal.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/mitteilungen/chatListe.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/mitteilungen/components/MitteilungenChatTeile.jsx",
+    "schirm": "msgs (MaTon, ChatLeer importés par App.jsx)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "schirm": "msgs (Mitteilungen-Zentrale)",
+    "anker": 10
+   },
+   {
+    "datei": "src/modules/mitteilungen/warteschlange.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/absender.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/alter.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/ankunft.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/aufraeumen.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/components/NotificationBell.jsx",
+    "schirm": "glocke (en-tête Dispo App.jsx:5580 et MA App.jsx:19833)",
+    "anker": 4
+   },
+   {
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "schirm": "glocke › panneau (schale-glocke-panel)",
+    "anker": 8
+   },
+   {
+    "datei": "src/modules/notifications/components/NotifyAbweisung.jsx",
+    "schirm": "glocke (montée dans l en-tête Dispo, App.jsx:5560)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "schirm": "lage / ma-tab:heute (Lage, LageMitarbeiter)",
+    "anker": 4
+   },
+   {
+    "datei": "src/modules/notifications/components/PushOptIn.jsx",
+    "schirm": "konto (KontoView) / ma-tab:profil (MaProfil) › BENACHRICHTIGUNGEN",
+    "anker": 2
+   },
+   {
+    "datei": "src/modules/notifications/ereignisse.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/glockeZeilen.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/hooks.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/index.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/iosInstallation.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/lesemarkierungOffen.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/logic.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/maMeldung.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/maZiel.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/notfallSakra.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/notifyForm.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/postfach.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/push.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/repository.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/stichtag.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/uhrzeitGlocke.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/waechterTor.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/waechterUhr.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/notifications/zielAdresseNotif.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+    "schirm": "assistent (admin, App.jsx:6007)",
+    "anker": 12
+   },
+   {
+    "datei": "src/modules/smart/woerterbuchRepository.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/smart/woerterbuch.css.txt",
+    "schirm": "feuille de style (texte)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/ln/kanal.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/ln/kanalRepository.js",
+    "schirm": "logique (.js, aucun rendu)",
+    "anker": 0
+   },
+   {
+    "datei": "src/modules/ln/components/SakraKanal.jsx",
+    "schirm": "ln › Sakra-Kanal (LnManagementView seg kanal ; SakraLnBereich)",
+    "anker": 0
+   },
+   {
+    "datei": "src/legacy/App.jsx",
+    "bereiche": [
+     {
+      "von": 5810,
+      "bis": 5823,
+      "schirm": "msgs (Montage Dispo : MitteilungenZentrale, DispoPosteingang, MsgsView)"
+     },
+     {
+      "von": 6007,
+      "bis": 6007,
+      "schirm": "assistent (Montage WoerterbuchSchirm)"
+     },
+     {
+      "von": 13650,
+      "bis": 13847,
+      "schirm": "msgs (MsgsView : chat de chantier + Schwarzes Brett)"
+     },
+     {
+      "von": 18035,
+      "bis": 18037,
+      "schirm": "konto › BENACHRICHTIGUNGEN (PushOptIn)"
+     },
+     {
+      "von": 21385,
+      "bis": 21466,
+      "schirm": "ma-tab:chat (MaChat)"
+     },
+     {
+      "von": 21852,
+      "bis": 21854,
+      "schirm": "ma-tab:profil › BENACHRICHTIGUNGEN (PushOptIn)"
+     }
+    ],
+    "anker": 4
+   },
+   {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "bereiche": [
+     {
+      "von": 1407,
+      "bis": 1410,
+      "schirm": "ln › Sakra-Kanal (seg kanal)"
+     }
+    ],
+    "anker": 2
+   }
+  ],
+  "module": [
+   "src/modules/chat/** (hors __tests__)",
+   "src/modules/anschlaege/** (hors __tests__)",
+   "src/modules/notifications/** (hors __tests__)",
+   "src/modules/mitteilungen/** (Mitteilungen-Zentrale = écran msgs où vivent chat et Brett)",
+   "src/modules/smart/components/WoerterbuchSchirm.jsx + woerterbuchRepository.js + woerterbuch.css.txt",
+   "Kanal : src/modules/ln/kanal.js, kanalRepository.js, components/SakraKanal.jsx + LnManagementView.jsx:1407-1410 (aucun src/modules/kanal à 40211a70b)"
+  ],
+  "app": [
+   "src/legacy/App.jsx 5810-5823 (view msgs : MitteilungenZentrale, DispoPosteingang, MsgsView)",
+   "src/legacy/App.jsx 6007 (view assistent : WoerterbuchSchirm, admin)",
+   "src/legacy/App.jsx MsgsView 13650-13847 (0 data-anker)",
+   "src/legacy/App.jsx MaChat 21385-21466 (0 data-anker ; monte MaAnschlaege + MaChatSchichten)",
+   "src/legacy/App.jsx 18035-18037 KontoView / 21852-21854 MaProfil (Sec BENACHRICHTIGUNGEN autour de PushOptIn)"
+  ],
+  "schirme": [
+   "msgs",
+   "ma-tab:chat (= ma:chat, ma/chat)",
+   "glocke (en-tête Dispo et MA, panneau)",
+   "assistent (Wörterbuch)",
+   "ln › Sakra-Kanal",
+   "konto / ma-tab:profil › Benachrichtigungen",
+   "lage / ma-tab:heute (PushEinladung)",
+   "sakra-mappe (Aushänge)"
+  ],
+  "horsPerimetre": [
+   "src/modules/dispoteam/** (chat d équipe Dispo : relevé DISPO et COQUE)",
+   "src/modules/kraftstoff/components/TransaktionsChat.jsx (relevé FUHRPARK)",
+   "src/components/SakraMappe.jsx sakra-mappe-chat* (fiche MA, monte MappeAushaenge relevé ici)",
+   "App.jsx tabbar MA ma-tab-chat et Glocken-Montage 5560/5580/19833 (COQUE)",
+   "menu KOMMUNIKATION wa/unbest/durchfuehrung/antr/abwesenheiten (autres domaines)"
+  ],
+  "ueberschneidung": [
+   "NotificationBell/NotificationCenter : aussi dans COQUE-AVANT (10 ancres) ; relevées ici en entier car module notifications",
+   "SakraKanal / sakra-kanal : aussi dans LN-AVANT (teamleiter-sakra-kanal, lnb-sakra-kanal)"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé dans le périmètre (y compris abgeleitet ModulKopf/ModulBereiche et instances connues des gabarits), ou nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b:src (3345 noms), ou gabarit dynamique (template literal, préfixe ≥4) de src, ou préfixe de concaténation relevé par codeAnker (`…-`/`….`), ou résolution ANKER-RESOLUTION-LAUF3.json ; un nom cité avec ${eingabe…} est présent si son préfixe littéral (≥3) prolonge une ancre/gabarit",
+  "regleDomaine": "lecture/recette du domaine = ancre relevée dans le périmètre (nom ou gabarit), OU schirm dont la tête est glocke/Glocke/cloche/msgs/ma:chat/ma-tab:chat/ma/chat, OU nom qui dit glocke|cloche|chat|brett|aushang|anschl|kanal|woerterbuch|push|mitteilungen|msgs|posteingang|postfach. ; recette aussi si son tor est chat/anschlaege/notifications/kanal/woerterbuchRepository",
+  "bedingungHinweis": "garde de rendu calculée par AST (@babel/parser) : &&, ||, ?:, if/return anticipé en tête de fonction, case, .map ; heuristique, à relire au fichier:ligne",
+  "cssHinweis": "5 des 18 recettes (anschlaege erstellen/loeschen, chat abteilungPosteingang, kanal alsGelesen/senden) ne visent AUCUNE ancre (sélecteurs CSS/texte seuls) : leurs classes sont listées sous rezepte[].cssKlassen — la refonte ne doit pas les renommer, ou doit poser une ancre avant"
+ },
+ "zaehlung": {
+  "ankerEintraege": 72,
+  "ankerNamenDistinct": 70,
+  "dynamisch": 16,
+  "abgeleitet": 3,
+  "nachArt": {
+   "data-anker": 65,
+   "abgeleitet": 3,
+   "data-testid": 2,
+   "prop:anker": 2
+  },
+  "nachDatei": {
+   "src/modules/anschlaege/components/MaAnschlaege.jsx": 1,
+   "src/modules/anschlaege/components/MappeAushaenge.jsx": 5,
+   "src/modules/anschlaege/components/SchwarzesBrett.jsx": 1,
+   "src/modules/chat/components/DispoChatFaeden.jsx": 1,
+   "src/modules/chat/components/DispoPosteingang.jsx": 6,
+   "src/modules/chat/components/MaChatSchichten.jsx": 12,
+   "src/modules/mitteilungen/components/MitteilungenZentrale.jsx": 10,
+   "src/modules/notifications/components/NotificationBell.jsx": 4,
+   "src/modules/notifications/components/NotificationCenter.jsx": 8,
+   "src/modules/notifications/components/PushEinladung.jsx": 4,
+   "src/modules/notifications/components/PushOptIn.jsx": 2,
+   "src/modules/smart/components/WoerterbuchSchirm.jsx": 12,
+   "src/legacy/App.jsx": 4,
+   "src/modules/ln/components/LnManagementView.jsx": 2
+  },
+  "rezepte": 18,
+  "rezepteAlleVorhanden": 18,
+  "rezepteOhneAnker": 5,
+  "drehbuchLesen": 1502,
+  "drehbuchAnkerDistinct": 28,
+  "drehbuchLesenVorhanden": 1434,
+  "drehbuchLesenDomaeneReleve": 569,
+  "fehlend": 11,
+  "fehlendZitate": 103
+ },
+ "anker": [
+  {
+   "anker": "mitarbeiter-schwarzes-brett",
+   "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+   "zeile": 83,
+   "schirm": "ma-tab:chat (MaChat, bandeau Schwarzes Brett)",
+   "komponente": "MaAnschlaege",
+   "art": "data-anker",
+   "element": "<div className={\"ma-an-item\" + (gelesen ? \"\" : \" ungelesen\")}> <div className=\"ma-an-titel\">{a.titel}</div> <div className=\"ma-an-text\">{a.tex…",
+   "bedingung": [
+    "!(an.liste.length === 0)",
+    "je Element von an.liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}"
+   }
+  },
+  {
+   "anker": "sakra-mappe-aushaenge",
+   "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+   "zeile": 33,
+   "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+   "komponente": "MappeAushaengeListe",
+   "art": "data-anker",
+   "element": "<section className=\"sm-zu card\"> <h3 className=\"sm-zu-t\">{tt(\"Aushänge zu bestätigen\")} <span className=\"sm-chip…",
+   "bedingung": [
+    "!(!Array.isArray(offen) || !offen.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "sakra-mappe-aushaenge-anzahl",
+   "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+   "zeile": 35,
+   "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+   "komponente": "MappeAushaengeListe",
+   "art": "data-anker",
+   "element": "<span className=\"sm-chip\"> {offen.length}",
+   "bedingung": [
+    "!(!Array.isArray(offen) || !offen.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "sakra-mappe-aushaenge-geaendert",
+   "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+   "zeile": 37,
+   "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+   "komponente": "MappeAushaengeListe",
+   "art": "data-anker",
+   "element": "<p className=\"sm-leer\"> {tt(\"Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.\")}",
+   "bedingung": [
+    "!(!Array.isArray(offen) || !offen.length)",
+    "geaendert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "sakra-mappe-aushang",
+   "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+   "zeile": 42,
+   "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+   "komponente": "MappeAushaengeListe",
+   "art": "data-anker",
+   "element": "<li> <span className=\"sm-zu-kopf\"><b>{a.titel || tt(\"Aushang\")}</b></span> <span cla…",
+   "bedingung": [
+    "!(!Array.isArray(offen) || !offen.length)",
+    "je Element von offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-aushang": "{a.id}",
+    "data-grund": "{a.grund}"
+   }
+  },
+  {
+   "anker": "sakra-mappe-aushaenge-oeffnen",
+   "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
+   "zeile": 48,
+   "schirm": "ma-tab:heute/profil › sakra-mappe (SakraMappe, Aushänge)",
+   "komponente": "MappeAushaengeListe",
+   "art": "data-anker",
+   "element": "<button className=\"btn-ghost\"> {tt(\"Lesen und bestätigen\")}",
+   "bedingung": [
+    "!(!Array.isArray(offen) || !offen.length)",
+    "typeof onGehZu === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "title": "{tt(\"Im Schwarzen Brett lesen und bestätigen\")}"
+   }
+  },
+  {
+   "anker": "pm-aushang-veroeffentlichen",
+   "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+   "zeile": 294,
+   "schirm": "msgs (MsgsView › Schwarzes Brett)",
+   "komponente": "SchwarzesBrett",
+   "art": "data-anker",
+   "element": "<button className=\"btn-prim\"> {tt(\"Veröffentlichen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy}"
+   }
+  },
+  {
+   "anker": "msgs",
+   "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+   "zeile": 131,
+   "schirm": "msgs (DispoFaden, monté par DispoPosteingang et MitteilungenZentrale ; défaut DispoChatFaeden non monté)",
+   "komponente": "DispoChatFaeden",
+   "art": "data-anker",
+   "element": "<div className=\"jt-tor\"> {aktiv ? <DispoFaden key={aktiv.id} faden={aktiv} data={data} me={me} tt={tt} t…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "postfach.zeige-offen",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 142,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<button className={\"btn-ghost sm\" + (zeigeArchiv ? \"\" : \" on\")}> 📥 {tt(\"Posteingang\")}",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "postfach.zeige-archiv",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 145,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<button className={\"btn-ghost sm\" + (zeigeArchiv ? \" on\" : \"\")}> 🗃 {tt(\"Archiv\")}{archivN ? ` (${archivN})` : \"\"}",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "postfach.ma-wahl",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 171,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"Alle Mitarbeiter\")}</option> {nachMa.map((g) => ( <option…",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)",
+    "nachMa.length > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "id": "\"pf-ma-wahl\"",
+    "value": "{maGewaehlt}",
+    "aria-label": "{tt(\"Mitarbeiter\")}"
+   }
+  },
+  {
+   "anker": "postfach.fil.${f.konvId}",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 190,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<div className=\"chat-post-zeile\"> <button className={\"chat-schicht-karte\" + (f.ungelesen ? \" neu\" : \"\") + (f.arch…",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)",
+    "!(sichtbar.length === 0)",
+    "je Element von sichtbar"
+   ],
+   "dynamisch": true,
+   "gabarit": "postfach.fil.${f.konvId}",
+   "attribute": {}
+  },
+  {
+   "anker": "postfach.fil-reaktivieren.${f.konvId}",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 206,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<button className=\"btn-ghost sm\"> ↩ {tt(\"Wieder öffnen\")}",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)",
+    "!(sichtbar.length === 0)",
+    "je Element von sichtbar",
+    "!nurLesen",
+    "f.archiviert"
+   ],
+   "dynamisch": true,
+   "gabarit": "postfach.fil-reaktivieren.${f.konvId}",
+   "attribute": {
+    "title": "{tt(\"Wieder in den Posteingang holen\")}"
+   }
+  },
+  {
+   "anker": "postfach.fil-archivieren.${f.konvId}",
+   "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+   "zeile": 208,
+   "schirm": "msgs (Posteingang der Mitarbeiter)",
+   "komponente": "DispoPosteingang",
+   "art": "data-anker",
+   "element": "<button className=\"btn-ghost sm\"> 🗃 {tt(\"Archivieren\")}",
+   "bedingung": [
+    "!(offen)",
+    "!(!meine.length)",
+    "!(sichtbar.length === 0)",
+    "je Element von sichtbar",
+    "!nurLesen",
+    "!(f.archiviert)"
+   ],
+   "dynamisch": true,
+   "gabarit": "postfach.fil-archivieren.${f.konvId}",
+   "attribute": {
+    "title": "{tt(\"Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar\")}"
+   }
+  },
+  {
+   "anker": "ma-chat-oeffnen-fehler",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 201,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "MaChatSchichten",
+   "art": "data-anker",
+   "element": "<div className=\"warnrow\"> ⚠ {tt(\"Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.\")}",
+   "bedingung": [
+    "!(aktiv)",
+    "!!oeffnenFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{oeffnenFehler}"
+   }
+  },
+  {
+   "anker": "ma-chat.fil.${f.konvId}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 212,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "MaChatSchichten",
+   "art": "data-anker",
+   "element": "<button className={\"chat-abt-karte\" + (f.ungelesen ? \" neu\" : \"\")}> <span className=\"cak-ic\" aria-hidden=\"true\">{f.abteilung.ikone}</span> <span cl…",
+   "bedingung": [
+    "!(aktiv)",
+    "je Element von abtAktiv"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.fil.${f.konvId}",
+   "attribute": {}
+  },
+  {
+   "anker": "ma-chat.fil.${f.konvId}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 233,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "MaChatSchichten",
+   "art": "data-anker",
+   "element": "<button className=\"chat-abt-karte archiv\"> <span className=\"cak-ic\" aria-hidden=\"true\">{f.abteilung.ikone}</span> <span cl…",
+   "bedingung": [
+    "!(aktiv)",
+    "abtArchiv.length > 0",
+    "je Element von abtArchiv"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.fil.${f.konvId}",
+   "attribute": {}
+  },
+  {
+   "anker": "ma-chat.fil.${s.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 260,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "MaChatSchichten",
+   "art": "data-anker",
+   "element": "<button className=\"chat-schicht-karte\"> <div className=\"csk-head\"> <span className=\"csk-bst\" title={s.baustelle}>{s.bau…",
+   "bedingung": [
+    "!(aktiv)",
+    "!(schichten.length === 0)",
+    "je Element von schichten"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.fil.${s.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "mitarbeiter-chat-dispo",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 464,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<div className=\"chatwrap\"> <div className=\"chat-fil-head\"> <button className=\"linkbtn\" onClick={onZurueck}…",
+   "bedingung": [
+    "art === \"abteilung\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{aktiv.konvId}"
+   }
+  },
+  {
+   "anker": "mitarbeiter-chat-schicht",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 464,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<div className=\"chatwrap\"> <div className=\"chat-fil-head\"> <button className=\"linkbtn\" onClick={onZurueck}…",
+   "bedingung": [
+    "!(art === \"abteilung\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{aktiv.konvId}"
+   }
+  },
+  {
+   "anker": "ma-chat.lesung-zuruecknehmen",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 481,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<button className=\"linkbtn no-print\"> ↩ {tt(\"gelesen\")}",
+   "bedingung": [
+    "!nurLesen && michId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Zurücknehmen\")}"
+   }
+  },
+  {
+   "anker": "ma-chat.nachricht.${m.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 532,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<div className={\"bub\" + (mine ? \" me\" : \"\")}> {!mine && <div className=\"bub-n\"><Initialen name={m.vonName} size={20} />{m.von…",
+   "bedingung": [
+    "konv.list.length",
+    "je Element von konv.list"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.nachricht.${m.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "ma-chat.nachricht-bearbeiten.${m.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 548,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<button className=\"linkbtn\"> ✎",
+   "bedingung": [
+    "konv.list.length",
+    "je Element von konv.list",
+    "korrigierbar && bearbeite !== m.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.nachricht-bearbeiten.${m.id}",
+   "attribute": {
+    "title": "{tt(\"Bearbeiten\")}"
+   }
+  },
+  {
+   "anker": "ma-chat.nachricht-zurueckziehen.${m.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 550,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<button className=\"linkbtn\"> 🗑",
+   "bedingung": [
+    "konv.list.length",
+    "je Element von konv.list",
+    "korrigierbar && bearbeite !== m.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.nachricht-zurueckziehen.${m.id}",
+   "attribute": {
+    "title": "{tt(\"Löschen\")}"
+   }
+  },
+  {
+   "anker": "ma-chat.nachricht-text.${m.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 564,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<textarea className=\"inp cell chat-ta-ed\">",
+   "bedingung": [
+    "konv.list.length",
+    "je Element von konv.list",
+    "korrigierbar && bearbeite === m.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.nachricht-text.${m.id}",
+   "attribute": {
+    "rows": "{2}",
+    "value": "{entwurf}",
+    "autoFocus": "true",
+    "aria-label": "{tt(\"Nachricht bearbeiten\")}"
+   }
+  },
+  {
+   "anker": "ma-chat.nachricht-speichern.${m.id}",
+   "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+   "zeile": 568,
+   "schirm": "ma-tab:chat (MaChat › MaChatSchichten : fils Schicht/Abteilung)",
+   "komponente": "ChatFil",
+   "art": "data-anker",
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Speichern\")}",
+   "bedingung": [
+    "konv.list.length",
+    "je Element von konv.list",
+    "korrigierbar && bearbeite === m.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "ma-chat.nachricht-speichern.${m.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "mitteilungen.zeile.${z.id}",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 123,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "Zeile",
+   "art": "data-anker",
+   "element": "<li className=\"mz-zeile\"> <span className=\"mz-avatar\" aria-hidden=\"true\">{initialen(z.maName || z.baustel…",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "mitteilungen.zeile.${z.id}",
+   "attribute": {
+    "data-art": "{z.art}",
+    "data-prio": "{z.prioritaet}",
+    "data-stufe": "{z.stufe}"
+   }
+  },
+  {
+   "anker": "mitteilungen.aktion.${a.id}",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 144,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "Zeile",
+   "art": "data-anker",
+   "element": "<button className={i === 0 ? \"mz-btn mz-btn-prim\" : \"mz-btn mz-btn-…> {tt(a.label)}",
+   "bedingung": [
+    "je Element von z.aktionen"
+   ],
+   "dynamisch": true,
+   "gabarit": "mitteilungen.aktion.${a.id}",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "instanzen": {
+    "quelle": "z.aktionen (warteschlange.js:135-263)",
+    "namen": [
+     "mitteilungen.aktion.oeffnen",
+     "mitteilungen.aktion.antworten",
+     "mitteilungen.aktion.archivieren",
+     "mitteilungen.aktion.nachrichten"
+    ]
+   }
+  },
+  {
+   "anker": "mitteilungen.zentrale",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 208,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "data-anker",
+   "element": "<section className=\"mz-zentrale\"> <ModulKopf anker=\"mitteilungen\" ueber={tt(\"Kommunikation\")} titel=\"Mitteilungen…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-mz-bereich": "{bereich}",
+    "aria-label": "{tt(\"Mitteilungen\")}"
+   }
+  },
+  {
+   "anker": "mitteilungen.kopf",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 209,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "abgeleitet",
+   "element": "<ModulKopf>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "ueber": "{tt(\"Kommunikation\")}",
+    "titel": "\"Mitteilungen\"",
+    "satz": "{satz}",
+    "kennzahl": "{{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? \"wartet\" : \"warten\" }}"
+   },
+   "abgeleitetVon": "ModulKopf rend ${anker}.kopf (src/modules/gemeinsam/ModulKopf.jsx:12)"
+  },
+  {
+   "anker": "mitteilungen.bereiche",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 211,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "abgeleitet",
+   "element": "<ModulBereiche>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "bereiche": "{MZ_BEREICHE}",
+    "aktiv": "{bereich}",
+    "reiterLabel": "{REITER_LABEL}",
+    "zahlen": "{{ anfragen: zahlen.gesamt, nachrichten: zahlen.ungeleseneNachrichten }}"
+   },
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereiche (src/modules/gemeinsam/ModulBereiche.jsx:18/25)"
+  },
+  {
+   "anker": "mitteilungen.bereich-${b.id}",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 211,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "abgeleitet",
+   "element": "<ModulBereiche>",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "mitteilungen.bereich-${b.id}",
+   "attribute": {
+    "bereiche": "{MZ_BEREICHE}",
+    "aktiv": "{bereich}",
+    "reiterLabel": "{REITER_LABEL}",
+    "zahlen": "{{ anfragen: zahlen.gesamt, nachrichten: zahlen.ungeleseneNachrichten }}"
+   },
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereich-${b.id} (src/modules/gemeinsam/ModulBereiche.jsx:18/25)",
+   "instanzen": {
+    "quelle": "MZ_BEREICHE MitteilungenZentrale.jsx:50",
+    "namen": [
+     "mitteilungen.bereich-anfragen",
+     "mitteilungen.bereich-nachrichten"
+    ]
+   }
+  },
+  {
+   "anker": "mitteilungen.faden",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 215,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "data-anker",
+   "element": "<div className=\"mz-faden\"> <DispoFaden faden={{ id: offen.konvId, baustelle: `${(offen.abteilung && offen.…",
+   "bedingung": [
+    "bereich === \"anfragen\"",
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "mitteilungen.schlange",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 229,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "data-anker",
+   "element": "<div className=\"mz-schlange\"> <div className=\"mz-leiste\"> <div className=\"mz-filter\" role=\"tablist\" aria-labe…",
+   "bedingung": [
+    "bereich === \"anfragen\"",
+    "!(offen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "mitteilungen.filter.${c.id}",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 234,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "data-anker",
+   "element": "<button className={\"mz-filter-chip\" + (artGueltig === c.id ? \" an\" …> {c.ic && <span aria-hidden=\"true\">{c.ic}</span>} {tt(c.label)} <span className=…",
+   "bedingung": [
+    "bereich === \"anfragen\"",
+    "!(offen)",
+    "je Element von chips"
+   ],
+   "dynamisch": true,
+   "gabarit": "mitteilungen.filter.${c.id}",
+   "attribute": {
+    "type": "\"button\"",
+    "role": "\"tab\"",
+    "aria-selected": "{artGueltig === c.id}"
+   },
+   "instanzen": {
+    "quelle": "chips MitteilungenZentrale.jsx:205 = alle + ARTEN présents (warteschlange.js:39)",
+    "namen": [
+     "mitteilungen.filter.alle",
+     "mitteilungen.filter.nachricht",
+     "mitteilungen.filter.abwesenheit",
+     "mitteilungen.filter.antrag",
+     "mitteilungen.filter.kraftstoff",
+     "mitteilungen.filter.material",
+     "mitteilungen.filter.ln",
+     "mitteilungen.filter.unterkunft",
+     "mitteilungen.filter.stellungnahme"
+    ]
+   }
+  },
+  {
+   "anker": "mitteilungen.suche",
+   "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+   "zeile": 243,
+   "schirm": "msgs (Mitteilungen-Zentrale)",
+   "komponente": "MitteilungenZentrale",
+   "art": "data-anker",
+   "element": "<input>",
+   "bedingung": [
+    "bereich === \"anfragen\"",
+    "!(offen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"search\"",
+    "value": "{suche}",
+    "placeholder": "{tt(\"Name oder Baustelle …\")}"
+   }
+  },
+  {
+   "anker": "schale-glocke",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 235,
+   "schirm": "glocke (en-tête Dispo App.jsx:5580 et MA App.jsx:19833)",
+   "komponente": "NotificationBell",
+   "art": "data-anker",
+   "element": "<div className=\"nbell-wrap\"> {/* 29.09.2026 · P3, clause 232 — LES ANCRES DE LA CLOCHE. Trois ancres, et pas…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-glocke-knopf",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 246,
+   "schirm": "glocke (en-tête Dispo App.jsx:5580 et MA App.jsx:19833)",
+   "komponente": "NotificationBell",
+   "art": "data-anker",
+   "element": "<button className={\"nbell\" + (anzahl > 0 ? \" has\" : \"\") + (ruf ? \" …> {GLOCKE} {anzahl > 0 && <i className=\"nbell-badge\">{anzahl > 99 ? \"99+\" : anzah…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Benachrichtigungen\")}",
+    "aria-label": "{tt(\"Benachrichtigungen\") + (anzahl ? ` (${anzahl})` : \"\")}",
+    "aria-expanded": "{open}"
+   }
+  },
+  {
+   "anker": "schale-glocke-ruf",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 257,
+   "schirm": "glocke (en-tête Dispo App.jsx:5580 et MA App.jsx:19833)",
+   "komponente": "NotificationBell",
+   "art": "data-anker",
+   "element": "<div className=\"nbell-ruf\"> {/* Au téléphone (styles.js), la carte se cale sous la cloche mesurée. PERF 03.…",
+   "bedingung": [
+    "ruf && !open"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"status\"",
+    "aria-live": "\"polite\""
+   }
+  },
+  {
+   "anker": "schale-glocke-panel",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 287,
+   "schirm": "glocke (en-tête Dispo App.jsx:5580 et MA App.jsx:19833)",
+   "komponente": "NotificationBell",
+   "art": "data-anker",
+   "element": "<div className=\"nbell-panel\"> {pf.boxen.length > 1 && <PostfachWahl pf={pf} />} <NotificationCenter list={pf.…",
+   "bedingung": [
+    "open"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "glocke.entscheidung-aendern",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 80,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Ruecknahme",
+   "art": "data-anker",
+   "element": "<button className=\"nc-akt nc-rueck-b\"> ↩ {tt(\"Entscheidung ändern\")}",
+   "bedingung": [
+    "!(!n.gelesen_am && !n.bestaetigt_am)",
+    "!(!onKorrigieren)",
+    "!offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{n.id}"
+   }
+  },
+  {
+   "anker": "glocke.korrektur-grund",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 88,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Ruecknahme",
+   "art": "data-anker",
+   "element": "<input className=\"inp nc-rueck-g\">",
+   "bedingung": [
+    "!(!offen)",
+    "!(!n.gelesen_am && !n.bestaetigt_am)",
+    "!(!onKorrigieren)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{n.id}",
+    "placeholder": "{tt(\"Grund (Pflicht)\")}",
+    "value": "{grund}"
+   }
+  },
+  {
+   "anker": "glocke.ablehnung-grund-korrigieren",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 123,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Ruecknahme",
+   "art": "data-anker",
+   "element": "<button className=\"nc-akt nc-rueck-b nc-grund-korr\"> ✎ {tt(\"Grund der Ablehnung korrigieren\")}",
+   "bedingung": [
+    "!(!offen)",
+    "!(!n.gelesen_am && !n.bestaetigt_am)",
+    "!(!onKorrigieren)",
+    "n.ablehnung_grund"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{n.id}",
+    "disabled": "{leer}",
+    "title": "{leer ? tt(\"Grund ist Pflicht\") : \"\"}"
+   }
+  },
+  {
+   "anker": "glocke.hochgeholt",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 213,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Eintrag",
+   "art": "data-testid",
+   "element": "<div className=\"nc-x nc-vergangen\"> ⚠ {tt(hochHinweis(n, now))}",
+   "bedingung": [
+    "istHochzuholen(n, now)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "glocke.aktion-${a.kind}",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 256,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Eintrag",
+   "art": "data-anker",
+   "element": "<button className={\"nc-akt nc-akt-\" + a.kind + (a.prim ? \" prim\" : …> {AKT_ICON[a.kind] || \"\"}{tt(a.label)}",
+   "bedingung": [
+    "aktionen.length > 0",
+    "je Element von aktionen"
+   ],
+   "dynamisch": true,
+   "gabarit": "glocke.aktion-${a.kind}",
+   "attribute": {
+    "data-id": "{n.id}",
+    "data-wert": "{a.stunden}"
+   },
+   "instanzen": {
+    "quelle": "src/modules/notifications/logic.js:265 AKTION_KINDS",
+    "namen": [
+     "glocke.aktion-bestaetigen",
+     "glocke.aktion-ablehnen",
+     "glocke.aktion-snooze",
+     "glocke.aktion-nav",
+     "glocke.aktion-antworten"
+    ]
+   }
+  },
+  {
+   "anker": "glocke.aktion-snooze-24",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 268,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "Eintrag",
+   "art": "data-anker",
+   "element": "<button className=\"nc-akt nc-akt-snooze nc-snooze-24\"> {tt(\"⏰ 24 h\")}",
+   "bedingung": [
+    "aktionen.length > 0",
+    "je Element von aktionen.filter((a) => a.kind === \"snooze\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{n.id}",
+    "data-wert": "{24}",
+    "title": "{tt(\"Auf morgen verschieben\")}"
+   }
+  },
+  {
+   "anker": "glocke.infos-mehr",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 496,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "NotificationCenter",
+   "art": "data-anker",
+   "element": "<button className=\"nc-modus nc-mehr\"> {tt(\"Weitere Infos zeigen\")} ({infos.length - infosZahl})",
+   "bedingung": [
+    "infos.length > infosZahl"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "glocke.archiv",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 500,
+   "schirm": "glocke › panneau (schale-glocke-panel)",
+   "komponente": "NotificationCenter",
+   "art": "data-testid",
+   "element": "<button className=\"nc-modus\"> {archivOffen ? tt(\"ausblenden\") : tt(\"zeigen\")}",
+   "bedingung": [
+    "archiv.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "start.push-installieren",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 49,
+   "schirm": "lage / ma-tab:heute (Lage, LageMitarbeiter)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<aside className=\"push-einladung\"> <span className=\"push-einladung-zeichen\" aria-hidden=\"true\">📲</span> <div clas…",
+   "bedingung": [
+    "installHinweisZeigen(status, weg, iosOhneInstallation())"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Benachrichtigungen\")}"
+   }
+  },
+  {
+   "anker": "start.push-installieren.ja",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 56,
+   "schirm": "lage / ma-tab:heute (Lage, LageMitarbeiter)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<a className=\"push-einladung-ja\"> {tt(\"So geht’s\")}",
+   "bedingung": [
+    "installHinweisZeigen(status, weg, iosOhneInstallation())"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "href": "\"/download/\""
+   }
+  },
+  {
+   "anker": "start.push-einladung",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 85,
+   "schirm": "lage / ma-tab:heute (Lage, LageMitarbeiter)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<aside className=\"push-einladung\"> <span className=\"push-einladung-zeichen\" aria-hidden=\"true\">🔔</span> <div clas…",
+   "bedingung": [
+    "!(!einladungZeigen(status, weg))",
+    "!(installHinweisZeigen(status, weg, iosOhneInstallation()))"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Benachrichtigungen\")}"
+   }
+  },
+  {
+   "anker": "start.push-einladung.ja",
+   "datei": "src/modules/notifications/components/PushEinladung.jsx",
+   "zeile": 93,
+   "schirm": "lage / ma-tab:heute (Lage, LageMitarbeiter)",
+   "komponente": "PushEinladung",
+   "art": "data-anker",
+   "element": "<button className=\"push-einladung-ja\"> {busy ? \"…\" : tt(\"Benachrichtigungen aktivieren\")}",
+   "bedingung": [
+    "!(!einladungZeigen(status, weg))",
+    "!(installHinweisZeigen(status, weg, iosOhneInstallation()))"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   }
+  },
+  {
+   "anker": "push.aktiv",
+   "datei": "src/modules/notifications/components/PushOptIn.jsx",
+   "zeile": 76,
+   "schirm": "konto (KontoView) / ma-tab:profil (MaProfil) › BENACHRICHTIGUNGEN",
+   "komponente": "PushOptIn",
+   "art": "data-anker",
+   "element": "<span className=\"st-chip genehmigt\"> {tt(\"aktiv\")}",
+   "bedingung": [
+    "!(status === \"laedt\")",
+    "status === \"aktiv\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "push.aktivieren",
+   "datei": "src/modules/notifications/components/PushOptIn.jsx",
+   "zeile": 98,
+   "schirm": "konto (KontoView) / ma-tab:profil (MaProfil) › BENACHRICHTIGUNGEN",
+   "komponente": "PushOptIn",
+   "art": "data-anker",
+   "element": "<button className=\"btn-prim\"> {busy ? \"…\" : \"🔔 \" + tt(\"Benachrichtigungen aktivieren\")}",
+   "bedingung": [
+    "!(status !== \"inaktiv\")",
+    "!(status === \"aktiv\")",
+    "!(status === \"laedt\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy}"
+   }
+  },
+  {
+   "anker": "woerterbuch",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 34,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<section className=\"wb card\"> <h3 className=\"wb-t\">{tt(\"Wörterbuch der Firma\")}</h3> <p className=\"wb-leer\" d…",
+   "bedingung": [
+    "!lage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch-ungelesen",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 36,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<p className=\"wb-leer\"> {tt(\"Das Wörterbuch wurde nicht gelesen.\")}",
+   "bedingung": [
+    "!lage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 47,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<section className=\"wb card\"> <h3 className=\"wb-t\">{tt(\"Wörterbuch der Firma\")}</h3> <p className=\"wb-hinweis…",
+   "bedingung": [
+    "!(!lage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch-offen",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 51,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<div className=\"wb-block\"> <h4 className=\"wb-h\">{tt(\"Vorschläge\")} <span className=\"wb-zahl\">{lage.offen.l…",
+   "bedingung": [
+    "!(!lage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch-vorschlag",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 56,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<li className=\"wb-zeile\"> <span className=\"wb-wort\">« {e.wort} »</span> <span className=\"wb-bed\">→ {bedeu…",
+   "bedingung": [
+    "!(!lage)",
+    "lage.offen.length",
+    "je Element von lage.offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{e.id}"
+   }
+  },
+  {
+   "anker": "woerterbuch-annehmen",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 63,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<button className=\"btn-prim\"> {tt(\"Annehmen\")}",
+   "bedingung": [
+    "!(!lage)",
+    "lage.offen.length",
+    "je Element von lage.offen",
+    "darfAnnehmen || darfAblehnen",
+    "darfAnnehmen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   }
+  },
+  {
+   "anker": "woerterbuch-grund",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 68,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<PassendesFeld className=\"inp wb-grund\">",
+   "bedingung": [
+    "!(!lage)",
+    "lage.offen.length",
+    "je Element von lage.offen",
+    "darfAnnehmen || darfAblehnen",
+    "darfAblehnen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Grund der Ablehnung (Pflicht)\")}",
+    "kurz": "{tt(\"Grund (Pflicht)\")}",
+    "placeholder": "{tt(\"Grund der Ablehnung (Pflicht)\")}",
+    "value": "{gruende[e.id] || \"\"}"
+   }
+  },
+  {
+   "anker": "woerterbuch-ablehnen",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 73,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<button className=\"btn-ghost\"> {tt(\"Ablehnen\")}",
+   "bedingung": [
+    "!(!lage)",
+    "lage.offen.length",
+    "je Element von lage.offen",
+    "darfAnnehmen || darfAblehnen",
+    "darfAblehnen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!String(gruende[e.id] || \"\").trim()}"
+   }
+  },
+  {
+   "anker": "woerterbuch-leer",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 83,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<p className=\"wb-leer\"> {tt(\"Kein Vorschlag wartet.\")}",
+   "bedingung": [
+    "!(!lage)",
+    "!(lage.offen.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch-angenommen",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 86,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<div className=\"wb-block\"> <h4 className=\"wb-h\">{tt(\"Angenommene Wörter\")} <span className=\"wb-zahl\">{lage…",
+   "bedingung": [
+    "!(!lage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch-suche",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 88,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<input className=\"inp wb-suche\">",
+   "bedingung": [
+    "!(!lage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"search\"",
+    "aria-label": "{tt(\"Suchen\")}",
+    "placeholder": "{tt(\"Suchen\")}",
+    "value": "{suche}"
+   }
+  },
+  {
+   "anker": "woerterbuch-eintrag",
+   "datei": "src/modules/smart/components/WoerterbuchSchirm.jsx",
+   "zeile": 94,
+   "schirm": "assistent (admin, App.jsx:6007)",
+   "komponente": "WoerterbuchSchirm",
+   "art": "data-anker",
+   "element": "<li className=\"wb-zeile\"> <span className=\"wb-wort\">« {e.wort} »</span> <span className=\"wb-bed\">→ {bedeu…",
+   "bedingung": [
+    "!(!lage)",
+    "angenommen.length",
+    "je Element von angenommen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{e.id}"
+   }
+  },
+  {
+   "anker": "mitteilungen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5810,
+   "schirm": "msgs (Montage Dispo : MitteilungenZentrale, DispoPosteingang, MsgsView)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div className=\"mz-mod\"> <MitteilungenZentrale data={data} drole={drole} ansichten={allow} msgs={msgs} t…",
+   "bedingung": [
+    "view===\"msgs\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "woerterbuch.tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6007,
+   "schirm": "assistent (Montage WoerterbuchSchirm)",
+   "komponente": "Dispo",
+   "art": "data-anker",
+   "element": "<div> <WoerterbuchSchirm liste={smartWb.liste} nurLesen={false} onAnnehmen={async(id)…",
+   "bedingung": [
+    "view===\"assistent\"&&istAdmin(drole)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "konto.benachrichtigungen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 18035,
+   "schirm": "konto › BENACHRICHTIGUNGEN (PushOptIn)",
+   "komponente": "KontoView",
+   "art": "prop:anker",
+   "element": "<Sec> <PushOptIn toast={toast}/>",
+   "bedingung": [
+    "!demoOn"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "\"🔔\"",
+    "t": "{tt(\"BENACHRICHTIGUNGEN\")}",
+    "sub": "{tt(\"Benachrichtigungen auf diesem Gerät, auch wenn die App geschlossen ist.\")}"
+   }
+  },
+  {
+   "anker": "ma-profil.benachrichtigungen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21852,
+   "schirm": "ma-tab:profil › BENACHRICHTIGUNGEN (PushOptIn)",
+   "komponente": "MaProfil",
+   "art": "prop:anker",
+   "element": "<Sec> <PushOptIn toast={toast}/>",
+   "bedingung": [
+    "!(!me)",
+    "!viewAs"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "\"🔔\"",
+    "t": "{tt(\"BENACHRICHTIGUNGEN\")}",
+    "sub": "{tt(\"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App…"
+   }
+  },
+  {
+   "anker": "teamleiter-sakra-kanal",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1408,
+   "schirm": "ln › Sakra-Kanal (seg kanal)",
+   "komponente": "LnManagementView",
+   "art": "data-anker",
+   "element": "<div className=\"jt-tor\"> <SakraKanal data={data} mich={mich} toast={toast} />",
+   "bedingung": [
+    "!(!week)",
+    "seg === \"kanal\"",
+    "(drole || \"lnb\") === \"teamleiter\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "lnb-sakra-kanal",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1408,
+   "schirm": "ln › Sakra-Kanal (seg kanal)",
+   "komponente": "LnManagementView",
+   "art": "data-anker",
+   "element": "<div className=\"jt-tor\"> <SakraKanal data={data} mich={mich} toast={toast} />",
+   "bedingung": [
+    "!(!week)",
+    "seg === \"kanal\"",
+    "!((drole || \"lnb\") === \"teamleiter\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-anschlaegeRepository-erstellen.json",
+   "familie": "tor-anschlaegeRepository-erstellen",
+   "schirm": "msgs",
+   "toren": [
+    "anschlaegeRepository.erstellen"
+   ],
+   "anker": [],
+   "schritteNurCss": 5,
+   "cssKlassen": [
+    {
+     "klasse": "an-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "inp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "jw-knopf",
+     "vorhanden": true
+    },
+    {
+     "klasse": "an-form-row",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-anschlaegeRepository-loeschen.json",
+   "familie": "tor-anschlaegeRepository-loeschen",
+   "schirm": "msgs",
+   "toren": [
+    "anschlaegeRepository.loeschen"
+   ],
+   "anker": [],
+   "schritteNurCss": 2,
+   "cssKlassen": [
+    {
+     "klasse": "an-item",
+     "vorhanden": true
+    },
+    {
+     "klasse": "an-item-titel",
+     "vorhanden": true
+    },
+    {
+     "klasse": "edp-del",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-abteilungPosteingang.json",
+   "familie": "tor-chatRepository-abteilungPosteingang",
+   "schirm": "msgs",
+   "toren": [
+    "chatRepository.abteilungPosteingang"
+   ],
+   "anker": [],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "chat-abt-h",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-alsGelesen.json",
+   "familie": "tor-chatRepository-alsGelesen",
+   "schirm": "ma/chat",
+   "toren": [
+    "chatRepository.alsGelesen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.fil.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.fil.${f.konvId}"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "chatwrap",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-archivieren.json",
+   "familie": "tor-chatRepository-archivieren",
+   "schirm": "msgs",
+   "toren": [
+    "chatRepository.archivieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "postfach.fil-archivieren.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit postfach.fil-archivieren.${f.konvId}"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-lesungZuruecknehmen.json",
+   "familie": "tor-chatRepository-lesungZuruecknehmen",
+   "schirm": "ma/chat",
+   "toren": [
+    "chatRepository.lesungZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.fil.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.fil.${f.konvId}"
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.lesung-zuruecknehmen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "chatwrap",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-nachrichtBearbeiten.json",
+   "familie": "tor-chatRepository-nachrichtBearbeiten",
+   "schirm": "ma/chat",
+   "toren": [
+    "chatRepository.nachrichtBearbeiten"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.fil.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.fil.${f.konvId}"
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.nachricht-bearbeiten.${eingabe.nachrichtId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.nachricht-bearbeiten.${m.id}"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ma-chat.nachricht-text.${eingabe.nachrichtId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.nachricht-text.${m.id}"
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.nachricht-speichern.${eingabe.nachrichtId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.nachricht-speichern.${m.id}"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [
+    {
+     "klasse": "chatwrap",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-nachrichtZuruecknehmen.json",
+   "familie": "tor-chatRepository-nachrichtZuruecknehmen",
+   "schirm": "ma/chat",
+   "toren": [
+    "chatRepository.nachrichtZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.fil.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.fil.${f.konvId}"
+    },
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.nachricht-zurueckziehen.${eingabe.nachrichtId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.nachricht-zurueckziehen.${m.id}"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "chatwrap",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-reaktivieren.json",
+   "familie": "tor-chatRepository-reaktivieren",
+   "schirm": "msgs",
+   "toren": [
+    "chatRepository.reaktivieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "postfach.zeige-archiv",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "postfach.fil-reaktivieren.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit postfach.fil-reaktivieren.${f.konvId}"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-chatRepository-senden.json",
+   "familie": "tor-chatRepository-senden",
+   "schirm": "ma/chat",
+   "toren": [
+    "chatRepository.senden"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-chat.fil.${eingabe.konvId}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit ma-chat.fil.${f.konvId}"
+    }
+   ],
+   "schritteNurCss": 2,
+   "cssKlassen": [
+    {
+     "klasse": "chatwrap",
+     "vorhanden": true
+    },
+    {
+     "klasse": "chat-ta",
+     "vorhanden": true
+    },
+    {
+     "klasse": "chat-send-row",
+     "vorhanden": true
+    },
+    {
+     "klasse": "sendbtn",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kanalRepository-alsGelesen.json",
+   "familie": "tor-kanalRepository-alsGelesen",
+   "schirm": "ln",
+   "toren": [
+    "kanalRepository.alsGelesen"
+   ],
+   "anker": [],
+   "schritteNurCss": 1,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kanalRepository-senden.json",
+   "familie": "tor-kanalRepository-senden",
+   "schirm": "ln",
+   "toren": [
+    "kanalRepository.senden"
+   ],
+   "anker": [],
+   "schritteNurCss": 3,
+   "cssKlassen": [
+    {
+     "klasse": "kanal",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-ablehnungGrundKorrigieren.json",
+   "familie": "tor-notificationsRepository-ablehnungGrundKorrigieren",
+   "schirm": "ma",
+   "toren": [
+    "notificationsRepository.ablehnungGrundKorrigieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "schale-glocke-knopf",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "schale-glocke-panel",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "glocke.entscheidung-aendern",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "glocke.korrektur-grund",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "glocke.ablehnung-grund-korrigieren",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-erinnern.json",
+   "familie": "tor-notificationsRepository-erinnern",
+   "schirm": "ma",
+   "toren": [
+    "notificationsRepository.erinnern"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "schale-glocke-knopf",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "schale-glocke-panel",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "nc-akt",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-letzteLesemarkierungZuruecknehmen.json",
+   "familie": "tor-notificationsRepository-letzteLesemarkierungZuruecknehmen",
+   "schirm": "plan",
+   "toren": [
+    "notificationsRepository.letzteLesemarkierungZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "schale-glocke-knopf",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "schale-glocke-panel",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "cssKlassen": [
+    {
+     "klasse": "nc-alle-zurueck",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-markAlleGelesen.json",
+   "familie": "tor-notificationsRepository-markAlleGelesen",
+   "schirm": "plan",
+   "toren": [
+    "notificationsRepository.markAlleGelesen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "schale-glocke-knopf",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "schale-glocke-panel",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "nc-alle",
+     "vorhanden": true
+    },
+    {
+     "klasse": "nc-alle-zurueck",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-woerterbuchRepository-ablehnen.json",
+   "familie": "tor-woerterbuchRepository-ablehnen",
+   "schirm": "assistent",
+   "toren": [
+    "woerterbuchRepository.ablehnen"
+   ],
+   "anker": [
+    {
+     "schritt": "fuelle",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "woerterbuch-grund",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "woerterbuch-ablehnen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-woerterbuchRepository-annehmen.json",
+   "familie": "tor-woerterbuchRepository-annehmen",
+   "schirm": "assistent",
+   "toren": [
+    "woerterbuchRepository.annehmen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "woerterbuch-vorschlag",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "woerterbuch-annehmen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 1502,
+  "gesamtLesenAlleDomaenen": 13622,
+  "dateien": 86,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] selon regleDomaine",
+  "parAnker": [
+   {
+    "anker": "glocke",
+    "anzahl": 850,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "ANKER-RESOLUTION-LAUF3 -> schale-glocke",
+    "schirme": {
+     "glocke": 850
+    },
+    "dateien": 15
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 203,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:heute": 113,
+     "todos": 16,
+     "gfcockpit": 14,
+     "postfach": 12,
+     "material": 8,
+     "unbest": 7,
+     "ma:plan": 6,
+     "fahrgemeinschaft": 4,
+     "lohnauto": 3,
+     "wa (Chat)": 3,
+     "fzliste": 2,
+     "projekte": 2,
+     "dokumente": 2,
+     "ma:heute": 2,
+     "lage › lage": 2,
+     "fuel": 1,
+     "koord": 1,
+     "unterkunft": 1,
+     "ln": 1,
+     "cloche": 1,
+     "msgs": 1,
+     "lage": 1
+    },
+    "dateien": 9
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 96,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "Glocke (en-tête)": 19,
+     "lage › lage": 17,
+     "Glocke": 7,
+     "plan": 6,
+     "lage": 5,
+     "ma:plan": 5,
+     "ma:antr": 5,
+     "koord": 4,
+     "gfcockpit": 4,
+     "postfach": 3,
+     "unterkunft": 3,
+     "ma:chat": 3,
+     "fuel": 2,
+     "durchfuehrung": 2,
+     "todos": 2,
+     "statzuord": 2,
+     "fzliste": 1,
+     "lohnauto": 1,
+     "ln": 1,
+     "ma:profil": 1,
+     "fzereignis": 1,
+     "msgs": 1,
+     "antr": 1
+    },
+    "dateien": 23
+   },
+   {
+    "anker": "mitarbeiter-chat-schicht",
+    "anzahl": 93,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:chat": 52,
+     "ma:chat": 41
+    },
+    "dateien": 13
+   },
+   {
+    "anker": "msgs",
+    "anzahl": 54,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "msgs": 53,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 14
+   },
+   {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "anzahl": 32,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma:chat": 23,
+     "ma-tab:chat": 9
+    },
+    "dateien": 11
+   },
+   {
+    "anker": "mitarbeiter-chat-dispo",
+    "anzahl": 27,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma:chat": 15,
+     "ma-tab:chat": 9,
+     "msgs": 3
+    },
+    "dateien": 10
+   },
+   {
+    "anker": "pm-aushang-suivi",
+    "anzahl": 23,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 23
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "teamleiter-sakra-kanal",
+    "anzahl": 18,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ln": 16,
+     "wa": 2
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "einsatzleiter-msgs-envoyer",
+    "anzahl": 17,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 17
+    },
+    "dateien": 10
+   },
+   {
+    "anker": "lnb-sakra-kanal",
+    "anzahl": 12,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ln": 12
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "pm-aushang-veroeffentlichen",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "msgs": 11
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "teamleiter-schwarzes-brett",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 9
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "dispoteam.zuruecknehmen.dm-lauf4-01",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "woerterbuch-ablehnen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "assistent": 7
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "woerterbuch-annehmen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "assistent": 7
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "dispoteam.senden",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/dispoteam/components/DispoTeamPanel.jsx:194",
+    "schirme": {
+     "msgs": 6
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "sakra-mappe-aushaenge",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma:profil › sakra-mappe": 3,
+     "ma:heute": 3
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "unterkunft-msgs",
+    "anzahl": 5,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 5
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "mitarbeiter-cloche",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:heute": 4
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "ma-chat.fil.",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/chat/components/MaChatSchichten.jsx:212",
+    "schirme": {
+     "ma:chat": 3
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "ma-plan.push",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/ma/maPlanSchirm.jsx:105",
+    "schirme": {
+     "ma-tab:plan": 1,
+     "speicher": 1,
+     "session": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "chat-post-zeile",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "chefin-bericht-lesen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/koordination/components/GfCockpit.jsx:930",
+    "schirme": {
+     "msgs": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mitteilungen",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "msgs": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "lohn-suche-globale",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "msgs": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "ma-tab-chat",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "prefixe ma-tab- (src/legacy/App.jsx:19916)",
+    "schirme": {
+     "ma-tab:chat": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "push.aktiv",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma:profil": 1
+    },
+    "dateien": 1
+   }
+  ],
+  "drehbuchRezeptZitate": {
+   "pm-aushang-suivi": 18,
+   "pm-aushang-veroeffentlichen": 9,
+   "mitarbeiter-chat-schicht": 80,
+   "teamleiter-sakra-kanal": 12,
+   "lnb-sakra-kanal": 10,
+   "schale-glocke-panel": 36,
+   "mitarbeiter-push": 3,
+   "woerterbuch-annehmen": 6,
+   "woerterbuch-ablehnen": 6,
+   "mitarbeiter-schwarzes-brett": 20,
+   "teamleiter-schwarzes-brett": 2,
+   "mitteilungen": 2,
+   "einsatzleiter-msgs-envoyer": 8,
+   "dispoteam.senden": 5,
+   "msgs": 1,
+   "material-aushang-publier": 1,
+   "unterkunft-schwarzes-brett": 1,
+   "mitarbeiter-chat-dispo": 5,
+   "ma-tab-chat": 1,
+   "mitarbeiter-cloche": 1,
+   "schale-glocke": 14,
+   "schale-glocke-knopf": 14,
+   "unterkunft-msgs": 1
+  }
+ },
+ "fehlend": [
+  "pm-aushang-suivi",
+  "einsatzleiter-msgs-envoyer",
+  "teamleiter-schwarzes-brett",
+  "dispoteam.zuruecknehmen.dm-lauf4-01",
+  "unterkunft-msgs",
+  "mitarbeiter-cloche",
+  "mitarbeiter-push",
+  "chat-post-zeile",
+  "lohn-suche-globale",
+  "material-aushang-publier",
+  "unterkunft-schwarzes-brett"
+ ],
+ "fehlendDetail": [
+  {
+   "anker": "pm-aushang-suivi",
+   "zitiertVon": {
+    "drehbuch.lesen": 23,
+    "drehbuch.rezept": 18
+   },
+   "gesamt": 41,
+   "schirme": {
+    "msgs": 23
+   },
+   "hinweis": "nom de fiche (src/diagnose/abbildung-seiten.json:441), jamais posé au DOM"
+  },
+  {
+   "anker": "einsatzleiter-msgs-envoyer",
+   "zitiertVon": {
+    "drehbuch.lesen": 17,
+    "drehbuch.rezept": 8
+   },
+   "gesamt": 25,
+   "schirme": {
+    "msgs": 17
+   },
+   "hinweis": "nom de fiche (src/diagnose/abbildung-seiten.json:90), jamais posé au DOM"
+  },
+  {
+   "anker": "teamleiter-schwarzes-brett",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 2
+   },
+   "gesamt": 11,
+   "schirme": {
+    "msgs": 9
+   },
+   "hinweis": "aucune occurrence dans src (le Brett de la Dispo n a que pm-aushang-veroeffentlichen)"
+  },
+  {
+   "anker": "dispoteam.zuruecknehmen.dm-lauf4-01",
+   "zitiertVon": {
+    "drehbuch.lesen": 7
+   },
+   "gesamt": 7,
+   "schirme": {
+    "msgs": 7
+   },
+   "hinweis": "aucune occurrence dans src (DispoTeamPanel : domaine DISPO/COQUE)"
+  },
+  {
+   "anker": "unterkunft-msgs",
+   "zitiertVon": {
+    "drehbuch.lesen": 5,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 6,
+   "schirme": {
+    "msgs": 5
+   },
+   "hinweis": "aucune occurrence dans src"
+  },
+  {
+   "anker": "mitarbeiter-cloche",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ma-tab:heute": 4
+   },
+   "hinweis": "nom de fiche (src/diagnose/abbildung-seiten.json:46), jamais posé au DOM"
+  },
+  {
+   "anker": "mitarbeiter-push",
+   "zitiertVon": {
+    "drehbuch.rezept": 3
+   },
+   "gesamt": 3,
+   "schirme": {},
+   "hinweis": "nom de fiche (src/diagnose/abbildung-seiten.json:41), jamais posé au DOM ; ancres réelles push.aktivieren / push.aktiv"
+  },
+  {
+   "anker": "chat-post-zeile",
+   "zitiertVon": {
+    "drehbuch.lesen": 2
+   },
+   "gesamt": 2,
+   "schirme": {
+    "msgs": 2
+   },
+   "hinweis": "classe CSS (className) de la ligne du Posteingang, DispoPosteingang.jsx:190 — pas une ancre ; l ancre de la ligne est postfach.fil.${f.konvId}"
+  },
+  {
+   "anker": "lohn-suche-globale",
+   "zitiertVon": {
+    "drehbuch.lesen": 1
+   },
+   "gesamt": 1,
+   "schirme": {
+    "msgs": 1
+   },
+   "hinweis": "aucune occurrence dans src"
+  },
+  {
+   "anker": "material-aushang-publier",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {},
+   "hinweis": "aucune occurrence dans src"
+  },
+  {
+   "anker": "unterkunft-schwarzes-brett",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {},
+   "hinweis": "aucune occurrence dans src"
+  }
+ ]
+}

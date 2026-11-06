@@ -6,17 +6,19 @@
 //    • ligne Ansprechpartner (LN-Management),
 //    • membres du Sakra-Kanal.
 //
-//  DÉCISION 18.07 (« laisse stp les appels ») : la fonctionnalité d'APPELS
-//  dans l'app est abandonnée — pas de bouton d'appel dans les contextes
-//  d'équipe/chat/Sakra. La messagerie reste (WhatsApp + E-Mail). Le bouton
-//  📞 tel: n'apparaît QUE si `call` est explicitement demandé (réservé au
-//  contact direct de l'Ansprechpartner, que Wilfrid a explicitement voulu).
+//  DÉCISION 18.07 (« laisse stp les appels ») : les appels avaient été retirés
+//  des contextes d'équipe/chat/Sakra.
+//  06.11.2026 · LOT « anrufen » — CETTE DÉCISION EST REMPLACÉE. Demande de
+//  l'utilisateur : un bouton d'appel « partout où c'est utile ». Le bouton
+//  📞 tel: est donc ACTIF par défaut ; il ouvre le clavier du téléphone avec
+//  le numéro, l'appel passe par le forfait de la personne (aucun service
+//  tiers, aucun coût). `call={false}` l'éteint là où il ne sert pas.
 //
 //  Le DESTINATAIRE est toujours explicite (`name`) — jamais d'appel anonyme.
 //  Ne rend rien si aucun moyen de contact n'est connu.
 // ============================================================
 import { tt } from "../i18n.js";
-import { telHref, mailHref, waHref } from "../lib/kontakt.js";
+import { anrufHref, mailHref, waHref } from "../lib/kontakt.js";
 
 export default function ContactActions({
   name = "",
@@ -25,10 +27,10 @@ export default function ContactActions({
   waMsg = "",
   size = "md",           // "sm" | "md"
   showLabel = true,
-  call = false,          // 📞 tel: — off par défaut (décision « laisse les appels »)
+  call = true,           // 📞 tel: — ACTIF par défaut depuis le 06.11.2026 (demande de l'utilisateur : « ajoute partout où c'est utile ») ; remplace la décision du 18.07 « laisse les appels ». `call={false}` l'éteint où il ne sert pas.
   className = "",
 }) {
-  const t = call ? telHref(tel) : "";
+  const t = call && String(name || "").trim() ? anrufHref(tel) : "";   // jamais d'appel anonyme (m3)   // 06.11.2026 : anrufHref (règle stricte de kontakt.js : caractères admis, indicatif requis, 7–15 chiffres, 13 au plus pour +49 ; sortie « tel:+… »), le numéro stocké « 49… » n'est plus composé en local
   const wa = waHref(tel, waMsg);
   const m = mailHref(mail);
   if (!t && !wa && !m) return null;

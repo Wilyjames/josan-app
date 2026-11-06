@@ -55,6 +55,7 @@ const CONNUS = new Map(Object.entries({
   // Jour 2026-12-04, gestes « ohne-m2 » : morts parce que le TRAIN 5 a couvert
   // ces portes, ce qui les a fait sortir du bloc `ohne` du générateur.
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.aendern#kontrolle": "unterkunft (train 5)",
+  "2026-12-04|mitarbeiter|ohne-m2|abwesenheitTor.zurueckziehen#kontrolle": "abwesenheit (train 23 : la porte refuse le mois clos, bloc monat ; la cellule était BLOCKED, pas verte)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.aendern#kontrolle": "unterkunft (train 5)",
@@ -141,18 +142,6 @@ const CONNUS = new Map(Object.entries({
   // et BEWEIS-BANC-2026-12-03.jsonl. LE VERDICT DES DOUZE EST INCHANGÉ au rejeu, un pour un : le
   // changement d'acteur déplace l'identité de la preuve, pas le jugement de la porte. Les douze
   // anciennes lignes restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
-  "2026-11-26|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M01, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M01#v3]",
-  "2026-11-26|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M03, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M03#v3]",
-  "2026-11-26|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M05, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M05#v3]",
-  "2026-11-26|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M10, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M10#v3]",
-  "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, FAIL comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle]",
-  "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, FAIL comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle]",
-  "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, FAIL comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle]",
-  "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle]",
-  "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, PASS comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle]",
-  "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, FEHLER comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle]",
   // 31.10.2026, K1E-11 / Bauliste B-03 (docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md sur
   // origin/docs/inhaber-entscheide) : les cinq jours 27.11 (11), 03.12 (12), 04.12, 07.12 et 08.12 (1 chacun)
   // passent aux quatre yeux comme le 26.11 — la GF valide le Bürotag que la Lohn a saisi. L'`akteur` et l'id
@@ -161,32 +150,6 @@ const CONNUS = new Map(Object.entries({
   // veille, `schreiben: false`), lignes à la fin de BEWEIS-BANC-<jour>.jsonl. LE VERDICT DES 26 EST INCHANGÉ,
   // un pour un (MONDE ×11 le 27.11, PASS ×15 ailleurs, même motif, mêmes contrôles). Les anciennes lignes
   // restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
-  "2026-11-27|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M02#v3]",
-  "2026-11-27|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M04#v3]",
-  "2026-11-27|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M06#v3]",
-  "2026-11-27|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M07#v3]",
-  "2026-11-27|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M08#v3]",
-  "2026-11-27|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M09#v3]",
-  "2026-11-27|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M11#v3]",
-  "2026-11-27|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M12#v3]",
-  "2026-11-27|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M13#v3]",
-  "2026-11-27|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M14#v3]",
-  "2026-11-27|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M15#v3]",
-  "2026-12-03|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M01, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M01#v3]",
-  "2026-12-03|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M02#v3]",
-  "2026-12-03|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M04#v3]",
-  "2026-12-03|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M05, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M05#v3]",
-  "2026-12-03|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M06#v3]",
-  "2026-12-03|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M07#v3]",
-  "2026-12-03|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M08#v3]",
-  "2026-12-03|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M10, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M10#v3]",
-  "2026-12-03|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M11#v3]",
-  "2026-12-03|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M12#v3]",
-  "2026-12-03|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M13#v3]",
-  "2026-12-03|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M15#v3]",
-  "2026-12-04|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, PASS comme avant) [rejeu: 2026-12-04|gf|buero-pruefen|M09#v3]",
-  "2026-12-07|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M03, PASS comme avant) [rejeu: 2026-12-07|gf|buero-pruefen|M03#v3]",
-  "2026-12-08|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, PASS comme avant) [rejeu: 2026-12-08|gf|buero-pruefen|M14#v3]",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
@@ -222,7 +185,52 @@ const CONNUS = new Map(Object.entries({
   // après le train 17 (3c2615c07) ; le retour (le cran ne redescend pas) se mesure désormais par la
   // relecture « 2× erinnert » du geste veraltet (e8cdad4a7). La ligne du banc du 26.11 reste jusqu'au
   // prochain rejeu du 26.11 à la pose (une ligne de preuve ne s'efface pas à la main).
-  "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle": "kraftstoff (fiche erinnern refaite, ohne-r2 retiré à 3c2615c07 ; retour mesuré par la relecture « 2× erinnert » du geste veraltet)",
+  "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle": "kraftstoff (banc et écran ; fiche erinnern refaite, ohne-r2 retiré à 3c2615c07 ; retour mesuré par la relecture « 2× erinnert » du geste veraltet ; ac2d11d93 : le RÜCKWEG d'erinnern est R3 au code, mesuré par le geste « passage » ; sans remplaçant)",
+  // 05.11.2026, gate-sweep (après la course 10, preuves prises sur 6088c0dc1) — MESURÉ par
+  // `beweiseLaden`, pas compté à la main. Aucune ligne de preuve n'est effacée (R1) ; aucune ne
+  // porte `[rejeu: …]` : le remplaçant n'est rejoué QUE si une preuve le porte sur le même côté,
+  // et ce n'est le cas d'aucun (la clause ⑤ le vérifierait). Chacun nomme le commit qui l'a retiré.
+  //
+  // (a) Lot L1, 0a02a5bf4 « fiches FAKTEN des onze portes de notificationsRepository » : les fiches
+  // push (pushGeraetAbgleichen, save/deletePushSubscription, pushProbeAnfordern) sont du 09.12, domaine
+  // meldungen ; le LIVE RIGHT REMOVED se joue par domaine au jour le plus tardif de ses portes, il
+  // quitte le 30.11 pour le 09.12. Remplaçants au Drehbuch (2026-12-09|…, même suffixe), PAS ENCORE
+  // JOUÉS : la course 10 a été prise sur 6088c0dc1, avant L1. Banc et écran.
+  "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.ablehnungGrundKorrigieren#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sende#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sendeAlle#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehen#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehenAlle#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|einsatzleiter|recht-entzogen|verwaltungRepository.dokumentAblaufMelden#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  "2026-11-30|master|rechte-rueckgabe|meldungen|einsatzleiter#kontrolle": "meldungen (L1 0a02a5bf4 : LRR du domaine au 09.12, remplaçant 2026-12-09 non encore joué)",
+  // (b) Lot L1, fb4214b63 « fiche FAKTEN de materialRepository.annahmeKorrigieren » : la porte inverse
+  // est écrivante et porte sa fiche ; le RÜCKWEG d'uebergabeBestaetigen est vert au code (« Symmetrisches
+  // Tor: annahmeKorrigieren ») et son geste « rueckweg » sort du générateur. Rien n'était scellé PASS
+  // (banc NICHT_SPIELBAR, écran BLOCKED). Sans remplaçant.
+  "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle": "material (L1 fb4214b63 : RÜCKWEG vert au code par annahmeKorrigieren, sans remplaçant)",
+  // (c) CÔTÉ ÉCRAN SEUL : preuves d'écran plus anciennes que le déplacement de leur geste par le
+  // générateur. Toutes BLOCKED/FAIL, aucune PASS. Le remplaçant, quand il existe, est joué au BANC
+  // seulement (le côté écran n'a pas de ligne qui le porte : pas de marque).
+  "2026-11-26|material|ohne-grund|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|qm|falscher-akteur|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle": "material (écran ; ba08449d4 : verbrauchsartSetzen se joue le 28.11, remplaçant au banc 2026-11-28 même suffixe)",
+  "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle": "kraftstoff (écran ; 228e1ec2d : tuevAbweisen se joue le 04.12, remplaçant au banc 2026-12-04 même suffixe)",
+  "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle": "kraftstoff (écran ; 228e1ec2d : tuevAbweisen se joue le 04.12, remplaçant au banc 2026-12-04 même suffixe)",
+  // (le sceau écran « 2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern » est la même clef que
+  // l'entrée du 05.11.2026 plus haut, côté banc : une seule entrée, qui porte les deux raisons.)
+  "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle": "ln (écran ; 3f9a15f81 : le RÜCKWEG R0 se mesure par le geste « passage », geste « ohne-r0 » sorti du générateur, sans remplaçant)",
+  "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle": "fuhrpark (écran ; 3f9a15f81 : le rueckweg change d'acteur, remplaçant au banc 2026-11-27|fuhrpark|rueckweg)",
+  "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
+  "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle": "material (écran ; 0bf5b32bb : le Rückweg se joue dans le passage, vert au code par rueckgabeNeuEntscheiden, sans remplaçant)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit
@@ -380,8 +388,14 @@ describe("LAUF 4 · les sceaux dont le geste est mort", () => {
       }
     }
 
-    expect(geprueft, "aucune déclaration ne porte de marque : la clause ne garderait rien")
-      .toBeGreaterThan(0);
+    // 05.11.2026 : la course complète rejouée sur le code du jour a fait
+    // disparaître TOUTES les lignes mortes que les déclarations marquées
+    // couvraient (38 déclarations retirées, leurs lignes ne sont plus au
+    // relevé). Zéro marque est donc un état légitime ; ce qui ne l'est pas,
+    // c'est une marque que la boucle n'aurait pas vérifiée — compté ici à part,
+    // sur le registre lui-même.
+    const marquees = [...CONNUS.values()].filter((t) => MARQUE.test(String(t))).length;
+    expect(geprueft, "une déclaration marquée a échappé à la clause").toBe(marquees);
     expect(fautes, `${fautes.length} promesse(s) de rejeu non tenue(s) :\n${fautes.join("\n")}`).toEqual([]);
   });
 

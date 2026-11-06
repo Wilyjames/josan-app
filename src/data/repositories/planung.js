@@ -482,6 +482,7 @@ const wurf = (error, wo) => { if (error) throw new Error(`${wo}: ${error.message
  *  le serveur n'écrit que les Kästen qui en diffèrent. `null` (ou absent) :
  *  rien n'a été lu des tables pour ce tag. */
 const _gelesen = new Map();
+const _h2Beantwortet = new Set();   // H2 · 1380 tour 2 : les tags pour lesquels le serveur a RÉPONDU à une lecture (semaine, vide ou refus de droits)
 
 /** Les refus du serveur, dits en clair. Une phrase par code, et aucune ne
  *  promet ce qui n'arrive pas : la semaine n'est PAS rechargée à l'écran ; la
@@ -520,20 +521,20 @@ export function istRechtRefus(error) {
 async function tabellenLesen(tag) {
   const supabase = await sb();
   const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
-  if (istRechtRefus(error)) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  if (istRechtRefus(error)) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
-  if (!data || !data.woche) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
-  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
+  if (!data || !data.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  _h2Beantwortet.add(tag); _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
   return unpackWeek(data.woche);
 }
 
 /** Écrit la semaine dans les tables (une transaction) et rend la semaine
  *  RELUE du serveur, qui porte aussi ce que les autres ont écrit sur les
  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
-async function tabellenSchreiben(tag, week) {
+async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.js:1377 : `basisRejeu` = les empreintes de la MISE EN FILE (rejeu), jamais celles relues à l'instant
   const supabase = await sb();
   const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
-    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
+    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: basisRejeu.length ? basisRejeu[0] : _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
   });
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
@@ -846,7 +847,7 @@ const wocheAblage = {
     const vorher = planBasis(tag);
     const a = verlaufAkteur();
     const week = planStandStempeln(vorher, roh, {
-      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
+      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
     }).woche;
     // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
     // devinée, avant la première écriture d'un onglet.
@@ -1285,8 +1286,8 @@ async function tabellenLesenViele(tags) {
   const aus = new Map();
   for (const tag of tags) {
     const d = data && data[tag];
-    if (!d || !d.woche) { _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
-    _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
+    if (!d || !d.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
+    _h2Beantwortet.add(tag); _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
     aus.set(tag, unpackWeek(d.woche));
   }
   return aus;
@@ -1377,7 +1378,8 @@ export async function rejeuInDieTabellen(key, json) {
     const w = await tabellenLesen(tag);
     if (w && gleichwertig(ohneStand(w), ohneStand(woche))) { rejeuOffenErledigt(tag); return false; }
     if (w && kvKopieIstAermer(tag, w, woche)) { rejeuOffenMerken(tag, roh, { code: "kv_aermer" }); return false; }
-    const gespeichert = await tabellenSchreiben(tag, woche);
+    const basis = _h2RejeuBasis(tag, roh);
+    const gespeichert = basis === undefined ? await tabellenSchreiben(tag, woche) : await tabellenSchreiben(tag, woche, basis);   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée ; déposée SANS aucune lecture (démarrage à froid hors ligne) : comme ca85
     basisMerken(tag, gespeichert, { vomServer: true });
   } catch (e) { logSyncFehler(tag, e); rejeuOffenMerken(tag, roh, e); return false; }
   rejeuOffenErledigt(tag);
@@ -1429,7 +1431,8 @@ function tabellenLesenOderGeraet(tag) {
 const _ausGeraet = new Set();
 const _ausGeraetHoerer = new Set();
 function ausGeraetSagen() { const l = [..._ausGeraet]; for (const f of [..._ausGeraetHoerer]) { try { f(l); } catch (e) { console.warn("[planung] ausGeraet", e); } } }
-function planAusGeraetMelden(tag) { if (_ausGeraet.has(tag)) return; _ausGeraet.add(tag); ausGeraetSagen(); }
+import { lesungGefallenMerken } from "../../lib/lesungGefallen.js";   // LENTEUR T2 (m-2) : une semaine servie par la copie de l'appareil compte comme lecture tombée
+function planAusGeraetMelden(tag) { lesungGefallenMerken(); if (_ausGeraet.has(tag)) return; _ausGeraet.add(tag); ausGeraetSagen(); }
 function planAusGeraetVorbei(tag) { if (!_ausGeraet.delete(tag)) return; ausGeraetSagen(); }
 /** Les semaines que CET écran montre depuis la copie de l'appareil. */
 export function planAusGeraet() { return [..._ausGeraet]; }
@@ -1516,9 +1519,9 @@ export async function planRejeuErneut({ nurNetz = false } = {}) {
     // La semaine retenue ne repart que si la copie KV la porte encore : une
     // écriture plus récente (d'ici ou d'ailleurs) ne se fait pas écraser par
     // une fassung périmée — elle est dite « überholt » (Befund 5).
-    let jetzt = null, meine = null;
-    try { jetzt = await sGet("plan:week:" + tag, null); meine = JSON.parse(e.json); } catch { /* illisible : on retente tel quel */ }
-    if (jetzt && meine && !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }
+    let jetzt = null, meine = null, frisch = false; /* eslint-disable-line no-useless-assignment -- fermé en cas d'échec, voulu */   // H2 · planung.js:1520 — FERMÉ EN CAS D'ÉCHEC : sans lecture fraîche du serveur, rien ne part
+    try { meine = JSON.parse(e.json); jetzt = await sGet("plan:week:" + tag, null); frisch = frischGelesen("plan:week:" + tag); } catch { frisch = false; /* lecture ratée ou entrée illisible : l'entrée reste telle quelle, gardée, et se retente au prochain retour du réseau */ }
+    if (!frisch || !meine) continue; if (!jetzt || !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }   // copie de l'appareil (miroir) ≠ preuve ; KV sans semaine = « überholt », gardée, visible
     if (!rejeuMeins(e)) continue;   // le compte a changé pendant la lecture : rien ne part sous le mauvais compte
     if (await rejeuInDieTabellen("plan:week:" + tag, e.json)) durch++;
   }
@@ -1760,3 +1763,55 @@ planungRepository.readWeek = function readWeek(tag, optionen) {
 };
 /** Banc : oublie les lectures en vol. */
 export function _a2PlanImFlugFuerBank() { _a2ImFlug.clear(); }
+
+// ============================================================
+//  H2 (06.11.2026) · planung.js:1377 — LE REJEU ÉCRIT AVEC LES EMPREINTES DE
+//  LA MISE EN FILE. `rejeuInDieTabellen` relisait les tables puis écrivait la
+//  semaine retenue avec les empreintes FRAÎCHES (`_gelesen` rafraîchi par
+//  `tabellenLesen`) : le CAS par Kasten du serveur ne voyait plus rien de ce
+//  que d'autres avaient changé depuis le dépôt. Désormais, au moment où une
+//  semaine entre dans la file (`vormerkenWeek`, `kv.writeWeek`), les
+//  empreintes connues à cet instant sont notées sur l'appareil avec une
+//  empreinte du contenu déposé. Le rejeu les envoie telles quelles ; s'il n'y
+//  en a pas pour CE contenu (dépôt d'avant, autre écrivain, fusion), il envoie
+//  `null` : le serveur refuse (`erst_lesen`) et la semaine est GARÉE
+//  (`planRejeuOffen`), jamais écrite sur une base devinée, jamais jetée.
+//  En fin de fichier : planung.js est cité par numéro de ligne.
+//  Banc : src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+// ============================================================
+export const PLAN_REJEU_BASIS_KEY = "v2:planung:rejeu_basis";
+function _h2Hash(text) { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return text.length + ":" + h.toString(16); }
+function _h2Inhalt(packed) { try { return _h2Hash(_k0311Stabil(typeof packed === "string" ? JSON.parse(packed) : packed)); } catch { return null; } }
+function _h2BasisLesen() { try { const o = JSON.parse(localStorage.getItem(PLAN_REJEU_BASIS_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } }
+let _h2BasisSpeicher = {};   // si le disque refuse, la note vit au moins dans cette page
+function _h2BasisMerken(tag, packed) {
+  try {
+    if (!tag) return;
+    const inhalt = _h2Inhalt(packed);
+    const o = { ..._h2BasisSpeicher, ..._h2BasisLesen() };
+    if (!inhalt) delete o[tag];   // contenu illisible : rien à noter, le rejeu enverra `null`
+    else if (!_gelesen.get(tag) && !_h2Beantwortet.has(tag)) o[tag] = { inhalt, gelesen: null, ohneLesung: true, am: new Date().toISOString() };   // K1-OFFLINE G35/G36 : déposée sans qu'AUCUNE lecture ait abouti (démarrage à froid hors ligne) — le rejeu fait comme ca85 ; lue mais vide ou refusée : rien à noter, le rejeu enverra `null` (tour 2)
+    else if (!_gelesen.get(tag)) delete o[tag];
+    else o[tag] = { inhalt, gelesen: _gelesen.get(tag), am: new Date().toISOString() };
+    const tags = Object.keys(o); if (tags.length > 60) { tags.sort((x, y) => String(o[x].am).localeCompare(String(o[y].am))); for (const t of tags.slice(0, tags.length - 60)) delete o[t]; }
+    _h2BasisSpeicher = o;
+    try { localStorage.setItem(PLAN_REJEU_BASIS_KEY, JSON.stringify(o)); } catch { /* disque plein : la note reste en mémoire */ }
+  } catch { /* une note ratée : le rejeu enverra `null`, donc refus et semaine garée */ }
+}
+/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null` ; `undefined` si CE contenu a été déposé sans aucune lecture (le rejeu relit, comme ca85). */
+function _h2RejeuBasis(tag, roh) {
+  try {
+    const n = { ..._h2BasisSpeicher, ..._h2BasisLesen() }[tag];
+    const inhalt = _h2Inhalt(roh);
+    if (n && inhalt && n.inhalt === inhalt && n.ohneLesung) return undefined;
+    return n && inhalt && n.inhalt === inhalt && n.gelesen ? n.gelesen : null;
+  } catch { return null; }
+}
+/** Banc : oublie les notes. */
+export function _h2RejeuBasisFuerBank() { _h2BasisSpeicher = {}; }
+{
+  const _h2KvWrite = kv.writeWeek;
+  kv.writeWeek = function writeWeek(tag, week) { _h2BasisMerken(tag, packWeek(week)); return _h2KvWrite.call(this, tag, week); };
+  const _h2Vormerken = planungRepository.vormerkenWeek;
+  planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) { try { _h2BasisMerken(tag, packWeek(week)); } catch { /* le dépôt passe quand même */ } return _h2Vormerken.call(this, tag, week); };
+}

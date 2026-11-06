@@ -91,3 +91,21 @@ export function istKettenBlockAnker(nom) {
   const m = /^kette\.([a-z0-9_]+)\.([a-z-]+)$/.exec(String(nom || ""));
   return !!m && KETTEN_BLOCK_TEILE.includes(m[2]);
 }
+
+// ============================================================
+//  K3/fn-kette · LES ANCRES DES DEUX GESTES DE PILOTAGE (arrêter la chaîne,
+//  reprendre une étape en échec). Posées par `KetteSteuerung`.
+// ============================================================
+export const KETTEN_STEUER_ANKER = Object.freeze([
+  "kette.abbrechen",              // le bouton « Kette abbrechen »
+  "kette.abbrechen-grund",        // le champ du motif
+  "kette.abbrechen-bestaetigen",  // le « Ja » de la confirmation
+  "kette.abbrechen-zurueck",      // le « Nein » de la confirmation
+  "kette.fehlgeschlagen",         // le bloc des étapes en échec
+  "kette.abgebrochen",            // la mention « abgebrochen, par qui, pourquoi »
+  "kette.wiederholen-bestaetigen", // le « Ja » de la reprise d'une étape
+  "kette.wiederholen-zurueck",    // le « Nein » de la reprise
+]);
+/** Le bouton de reprise d'une étape en échec : suivi du code de l'étape. En
+ *  clair dans le composant aussi (le juge du registre lit les sources). */
+export const KETTEN_WIEDERHOLEN_ANKER = "kette.wiederholen-";

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ladebildschirm mit goldenem Linienlogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D9B36A}a:hover{color:#EAD9AE}
+.ld-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:ldDraw 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.ld-mark path:nth-child(2){animation-delay:.08s}
+.ld-mark path:nth-child(3){animation-delay:.22s}
+.ld-mark path:nth-child(4){animation-delay:.3s}
+.ld-mark path:nth-child(5){animation-delay:.38s}
+.ld-mark path:nth-child(6){animation-delay:.46s}
+.ld-mark path:nth-child(7){animation-delay:.54s}
+.ld-mark path:nth-child(8){animation-delay:.6s}
+.ld-mark path:nth-child(9){animation-delay:.66s}
+.ld-float{animation:ldFloat 3.6s ease-in-out infinite}
+.ld-bar span{display:block;height:100%;width:42%;border-radius:3px;background:linear-gradient(90deg,transparent,#C29A4B,#EAD9AE,transparent);animation:ldSlide 1.25s ease-in-out infinite}
+@keyframes ldDraw{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ldFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ldSlide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
+@media (prefers-reduced-motion:reduce){.ld-mark path{animation:none;stroke-dashoffset:0}.ld-float,.ld-bar span{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background-color: #0C1826; background-image: radial-gradient(700px 420px at 50% -10%, #17253C 0%, #0C1826 56%, #070E17 100%); font-family: Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+  <div style="position: absolute; left: 50%; top: 42%; width: 360px; height: 220px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(194,154,75,.16), transparent)"></div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative">
+    <div class="ld-float">
+      <svg class="ld-mark" viewBox="24 76 560 236" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan-Bahnbetrieb" style="width: 200px; height: auto; filter: drop-shadow(0 12px 26px rgba(0,0,0,.55))">
+        <defs><linearGradient id="ldg" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="584" y2="0"><stop offset="0" stop-color="#C29A4B" stop-opacity=".4"></stop><stop offset=".14" stop-color="#F3E3B8"></stop><stop offset=".42" stop-color="#D9B36A"></stop><stop offset=".72" stop-color="#C29A4B"></stop><stop offset="1" stop-color="#A9823D" stop-opacity="0"></stop></linearGradient></defs>
+        <g stroke="url(#ldg)">
+          <path pathLength="1" d="M580 150 C 460 130, 330 120, 250 127 C 175 135, 118 167, 92 199 C 81 214, 92 227, 118 225 L 580 186" stroke-width="8"></path>
+          <path pathLength="1" d="M206 106 C 290 86, 400 88, 490 112" stroke-width="6"></path>
+          <path pathLength="1" d="M134 168 C 150 150, 172 142, 204 140 L 192 160 C 172 162, 152 166, 134 168 Z" stroke-width="6"></path>
+          <path pathLength="1" d="M232 158 C 330 141, 450 143, 580 160" stroke-width="5.5"></path>
+          <path pathLength="1" d="M188 190 C 300 167, 430 163, 580 174" stroke-width="5.5"></path>
+          <path pathLength="1" d="M84 242 C 220 232, 400 214, 580 196" stroke-width="7"></path>
+          <path pathLength="1" d="M36 264 L 330 227" stroke-width="5.5"></path>
+          <path pathLength="1" d="M58 286 L 440 232" stroke-width="5.5"></path>
+          <path pathLength="1" d="M180 302 L 580 214" stroke-width="6.5"></path>
+        </g>
+      </svg>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <b style="color: #EFE6CE; font-weight: 900; font-size: 23px; letter-spacing: 6px; padding-left: 6px">JOSAN</b>
+      <i style="color: #C29A4B; font-style: normal; font-weight: 800; font-size: 11px; letter-spacing: 9px; padding-left: 9px">COCKPIT</i>
+    </div>
+    <div class="ld-bar" style="width: 158px; height: 3px; border-radius: 3px; background: rgba(194,154,75,.16); overflow: hidden"><span></span></div>
+    <div style="font-size: 12px; letter-spacing: 2.5px; color: #9AA6B5; text-transform: uppercase">wird geladen</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -241,7 +241,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "M04, M06, M09 et M10 non confirmés pour la KW01 2027"
     }
    ],
@@ -659,7 +659,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 €"
     },
     {
@@ -763,7 +763,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "VT2609-U02 Karlsruhe · 2026-12 · bezahlt 750,00 €"
     },
     {
@@ -870,7 +870,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "VT2609-U04 Nürnberg · 2026-12 · bezahlt 1 000,00 €"
     },
     {
@@ -2189,7 +2189,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "U03 · Beendet · bis 2026-12-31"
     },
     {
@@ -2240,7 +2240,7 @@
    "rezept": {
     "familie": "vertrag-beenden",
     "anker": [
-     "uh-r1"
+     "unterkunft.haeuser.karte"
     ]
    }
   },

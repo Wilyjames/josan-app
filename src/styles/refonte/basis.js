@@ -74,10 +74,22 @@ export const REFONTE_BASIS_CSS = `
  .shell .sec-ic{width:36px;height:36px;border-radius:11px;background:var(--akzent-weich)}
  .shell .card{border-radius:var(--hg-r-kachel)}
 }
-/* LONGUES LISTES : une liste longue défile dans sa boîte, comme .table-scroll (62vh), la ligne des titres reste en haut ; arrivée au bout, la page reprend la molette. Papierkorb (Dokumente) et écarts de la Durchführung. */
+/* LONGUES LISTES : une liste longue défile dans sa boîte, comme .table-scroll (62vh), la ligne des titres reste en haut ; arrivée au bout, la page reprend la molette. Papierkorb (Dokumente), écarts de la Durchführung, lacunes de l'Auditmappe, Verlauf des LN. */
 @media screen{
  .shell .content .pk-rahmen{max-height:62vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
  .shell .content .pk-rahmen>.tbl>thead>tr>th{position:sticky;top:0;z-index:2}
+ .shell .content :is(.amp-liste,.ln-verlauf):has(>:nth-child(9)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
  .shell .content .sec-b:has(>.kf-item:nth-of-type(9)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 }
+/* TÉLÉPHONE : la valeur d'un sélecteur passe à la ligne au lieu d'être coupée ; un lien d'action se touche au doigt (40 px). */
+@media (max-width:620px){
+ .shell .content .jw .jw-wert{white-space:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible}
+ .shell .content .jw{height:auto;min-height:40px}
+ .shell .content .table-scroll.tbl-karten>.tbl{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+ .shell .content .table-scroll:has(>.tbl.tbl-karten):not(.tbl-karten){max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+}
+@media (max-width:620px) and (pointer:coarse){
+ .shell .content .linkbtn{min-height:40px;display:inline-flex;align-items:center}
+}
+[data-theme=dark] .datum-feld.leer .datum-anzeige.datum-anzeige{color:var(--tx-muted)}
 `;

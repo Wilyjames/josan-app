@@ -43,6 +43,7 @@ ${Z}>.rf-ln-werkzeuge>.jw>.jw-knopf{min-height:36px;height:36px;box-sizing:borde
 ${Z}>.rf-ln-werkzeuge>.wm-head{order:1;flex:0 0 auto}
 /* tuiles KPI compactes */
 ${Z}>.kpis .kpi{border-radius:16px;padding:12px 16px;box-shadow:var(--sh-1);border:1px solid var(--linie);background:var(--flaeche)}
+@media(min-width:641px){${LN}>.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 ${Z}>.kpis .kv{font-size:var(--fs-3xl);line-height:1.1}
 /* les quatre menus : cartes sobres, rayon 16 */
 ${Z} .lnz-menue.ln-card{border-radius:16px;border-top:1px solid var(--linie);border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);background:var(--flaeche);box-shadow:var(--sh-1);padding:14px 16px}
@@ -212,6 +213,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   ${W}>.lnw-wahl{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px}
   ${W}>.lnw-wahl>.inp{max-width:100%}
   ${W}>.lnw-wahl>.inp>.jw-knopf{min-height:var(--tap)}
+  ${LN} .warn-gross .linkbtn{display:inline-flex;align-items:center;min-height:40px;margin-left:0;padding:0 4px}
   ${W}>.lnw-leitfaden{padding:12px 14px}
   ${W}>.lnw-leitfaden>li:not(:last-child)::after{content:none;display:none}
   ${V}{border-radius:16px;padding-bottom:14px}

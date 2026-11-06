@@ -1,0 +1,12 @@
+{
+  "familie": "tor-koordinationRepository-berichtLoeschen",
+  "schirm": "berichte",
+  "braucht": ["id", "grund"],
+  "toren": ["koordinationRepository.berichtLoeschen"],
+  "schritte": [
+    { "klick": "[data-anker=\"koordination.koordination.bericht-loeschen\"][data-koordination-key=\"${eingabe.id}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:src/modules/koordination/components/GfCockpit.jsx). Vue « berichte » (GF/QM ; rôles chefin/master, src/lib/roles.js:222-223), section « ALLE BERICHTE » : chaque ligne est div.kf-item[data-id={b.id}] (GfCockpit.jsx:966) et son 🗑 porte data-anker=\"koordination.koordination.bericht-loeschen\" data-koordination-key={b.id} (:995) — l'id RÉEL de l'eingabe (« vt2609-bericht-statistiker-01 ») vise donc la bonne ligne sans passer par le titre. Le 🗑 appelle loeschenFragen(b) (:831-853) : frage() gefahr, eingabe { label « Grund der Löschung (Pflicht) », pflicht } SANS mehrzeilig (:841) → input.inp.frage-voll (src/components/Bestaetigen.jsx:115), aucun `wort` demandé donc un seul .frage-voll dans .modal.frage-box (Bestaetigen.jsx:78) ; puis la porte : await ko.berichtLoeschen(b.id, a.text) (GfCockpit.jsx:851). Variantes : le Teamleiter (teamleiter|veraltet) n'a ni la vue berichte ni ce 🗑 (TeamleiterBereich.jsx:318-333 n'offre que Lesen/Status/Archivieren) : le pas 1 y échoue sur l'ancre, sans écrire. Les gestes sans id/grund (variantes anr/kw des autres familles) sont refusés « exige des valeurs », jamais joués à moitié."
+}

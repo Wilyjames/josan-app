@@ -36,6 +36,7 @@
 //  client Supabase et un DOM est une règle que personne ne relit.
 // ------------------------------------------------------------
 
+import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis)
 /** La forme exacte rendue par le serveur, relevée le 22.08 sur la vraie
  *  production (`GET /rest/v1/app_state` avec un jeton refusé) :
  *      { code: "PGRST301", details: null, hint: null,
@@ -126,6 +127,7 @@ let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
 export function sitzungTotMelden(jetzt = Date.now()) {
   if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
+  lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant. Ici et pas plus haut : le premier 401 depuis le chargement passe toujours (gemeldet/sperreBis à zéro) — et la 1re ligne de la fonction est celle de ma-erreichbarkeit
   try {
     const s = typeof window !== "undefined" && window.storage;
     if (s && typeof s.sitzungBeenden === "function") {
