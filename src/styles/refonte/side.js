@@ -19,7 +19,7 @@
 // ☰) chaque cible garde ses 44 px : les hauteurs de la maquette (32, 34, 40 px)
 // ne valent qu'au bureau (≥ 1021 px).
 export const REFONTE_SIDE_CSS = `
-.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:#A0ABBC;--rf-nacht-zahl:#DCE3EC;
+.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
  color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
 [data-theme=dark] .side.no-print{background:var(--navy)}
 .side.no-print,.side.no-print.open{border-radius:0!important}.side.no-print .side-brand{border-radius:0!important}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
