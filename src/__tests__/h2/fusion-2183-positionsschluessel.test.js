@@ -57,4 +57,19 @@ describe("H2 · storage.js:2183 · pas de fusion clé par clé sur les clés pos
     expect((await S.ausstandSenden()).gesendet).toBe(1);
     expect(W.wert(K)).toEqual(meins);
   });
+  for (const K of D6_POSITIONS_SCHLUESSEL) {
+    it(`tour 4 · ${K} : écritures DISJOINTES sans ré-indexation (base connue, mêmes index) → fusion comme ca85, rien n'est garé`, async () => {
+      const basis = { [`${W1}_3_1_0`]: "", [`${W1}_7_1_0`]: "" };
+      W.legeAn(K, basis);
+      await S.sGet(K, null);
+      W.wirf(NETZ());
+      await S.sSet(K, { ...basis, [`${W1}_3_1_0`]: "8" });              // l'appareil : Kasten 3
+      W.heile();
+      W.fremdSchreibt(K, { ...basis, [`${W1}_7_1_0`]: "6" }, Date.now() - 60_000);   // le bureau : Kasten 7
+      const r = await S.ausstandSenden();
+      expect(r.gesendet, "la saisie part").toBe(1);
+      expect(W.wert(K), "les deux Kästen sont là").toEqual({ [`${W1}_3_1_0`]: "8", [`${W1}_7_1_0`]: "6" });
+      expect(S.ausstehendeSchreibungen().find((x) => x.key === K), "rien n'est garé").toBeUndefined();
+    });
+  }
 });
