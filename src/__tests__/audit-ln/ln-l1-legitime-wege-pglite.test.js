@@ -68,6 +68,11 @@ describe("state:ln · la MA garde ses gestes", () => {
     expect(r.ok, JSON.stringify(r)).toBe(false);
     expect((await lesen(db, K)).value["KW43|0|2"].st).toBe("abgelehnt");
   });
+  it("un autre statut que « hochgeladen » (whatsapp, sans pruefer) est refusé", async () => {
+    const r = await setze("KW43|0|4", { st: "whatsapp", wer: "Anna Arndt", fileId: "f-4" });
+    expect(r.ok, JSON.stringify(r)).toBe(false);
+    expect((await lesen(db, K)).value["KW43|0|4"].st).toBe("hochgeladen");
+  });
   it("poser un pruefer sur son dépôt est refusé", async () => {
     const r = await setze("KW43|0|4", hoch("f-4", { pruefer: "Anna Arndt" }));
     expect(r.ok, JSON.stringify(r)).toBe(false);
