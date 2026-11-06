@@ -33,9 +33,18 @@
 -- Banc : src/__tests__/ma-erreichbarkeit/tour9-wa-ohne-kv-spiegel-pglite.test.js
 -- =============================================================================
 
-insert into public.app_state_schreibmatrix_ergaenzung (muster, recht, notiz) values
-  ('state:wa_ohne',
-   coalesce((select e.recht from public.app_state_schreibmatrix_ergaenzung e where e.muster = 'state:wa'),
-            'schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen'),
-   'LAUF 4 · ma-erreichbarkeit tour 9 (20261106150500) : liste des cellules orphelines à l''envoi (m1), même droit que state:wa ; MA fermé.')
-on conflict (muster) do update set recht = excluded.recht, notiz = excluded.notiz;
+-- Garde : une base sans la table de S1 (bancs qui l'écartent) ne lève pas ; la prod l'a.
+do $do$
+begin
+  if to_regclass('public.app_state_schreibmatrix_ergaenzung') is null then
+    raise notice '20261106150500 : app_state_schreibmatrix_ergaenzung absente (S1 non posée) — rien à faire';
+    return;
+  end if;
+  insert into public.app_state_schreibmatrix_ergaenzung (muster, recht, notiz) values
+    ('state:wa_ohne',
+     coalesce((select e.recht from public.app_state_schreibmatrix_ergaenzung e where e.muster = 'state:wa'),
+              'schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen'),
+     'LAUF 4 · ma-erreichbarkeit tour 9 (20261106150500) : liste des cellules orphelines à l''envoi (m1), même droit que state:wa ; MA fermé.')
+  on conflict (muster) do update set recht = excluded.recht, notiz = excluded.notiz;
+end
+$do$;

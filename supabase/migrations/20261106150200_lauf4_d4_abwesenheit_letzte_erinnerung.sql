@@ -159,13 +159,29 @@ language sql stable security definer set search_path = public, pg_temp as $$
                where m.deleted_at is null and coalesce(m.source_key, '') <> ''
                  and public.namens_schluessel(m.name) = public.namens_schluessel(e.name) limit 1)) as ma_id
       from eff e
+  ), liste as (
+    -- Tour 9 (mi-1) : die Liste der beim Senden verwaisten Zellen (state:wa_ohne, von
+    --  bestaetigung_erinnern als « ohne:<wk> » übergeben) : Einträge « b<bi>:t<d>:p<pi>@<maId der Zelle> »
+    select substr(o.key, 6) as wk, split_part(x.eintrag, '@', 1) as pos,
+           substr(x.eintrag, position('@' in x.eintrag) + 1) as mid
+      from jsonb_each_text(p_wa) o(key, value), regexp_split_to_table(o.value, ',') x(eintrag)
+     where left(o.key, 5) = 'ohne:' and x.eintrag <> ''
+  ), veraltet as (
+    -- … VERALTET, wenn an einer gelisteten Stelle nicht mehr DIESELBE Zelle steht (Zeile eingefügt,
+    --  verschoben, maId gesetzt) : dann gilt für dieses wk NICHTS als gesendet (keine Erinnerung,
+    --  der Client sendet neu und schreibt die Liste neu)
+    select distinct l.wk from liste l
+     where not exists (select 1 from eff c
+                        where c.wk = l.wk and 'b' || c.bi || ':t' || c.d || ':p' || c.pi = l.pos
+                          and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = public.bestaetigung_trim(l.mid))
   ), offen as (
     select e.* from pers e
      where e.beginn > (p_jetzt at time zone 'Europe/Berlin')
        and public.kv_ts(p_wa ->> e.wk) is not null
-       -- Tour 8 (m1) : eine beim Senden verwaiste Zelle (ohne Empfänger, Liste state:wa_ohne, von bestaetigung_erinnern als « ohne:<wk> » übergeben, des
-       --  Clients) hat NICHTS erhalten — sie ist nicht « gesendet », auch wenn wk geschrieben ist
-       and position(',' || ('b' || e.bi || ':t' || e.d || ':p' || e.pi) || ',' in ',' || coalesce(p_wa ->> ('ohne:' || e.wk), '') || ',') = 0
+       -- Tour 8 (m1) : eine beim Senden verwaiste Zelle hat NICHTS erhalten — sie ist nicht
+       --  « gesendet », auch wenn wk geschrieben ist ; tour 9 (mi-1) : eine veraltete Liste auch nicht
+       and position(',' || ('b' || e.bi || ':t' || e.d || ':p' || e.pi) || '@' in ',' || coalesce(p_wa ->> ('ohne:' || e.wk), '') || ',') = 0
+       and not exists (select 1 from veraltet v where v.wk = e.wk)
        and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
            not in ('bestaetigt', 'abgelehnt')
        and not coalesce(not (p_conf2 ? e.wk) and jsonb_typeof(p_conf -> e.wk) = 'string'
