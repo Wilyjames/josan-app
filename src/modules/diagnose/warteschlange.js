@@ -78,15 +78,19 @@ export function warteschlangeExport(platte, konto, jetzt = Date.now) {
  *  (phrases existantes de l'application), jamais un succès. */
 export const REJEU_NICHT_GESENDET = "Änderungen noch nicht gesendet";
 export const REJEU_BESTAETIGUNG = "wartet auf Bestätigung";
+// H2-bis tour 6 · 2 : une entrée garée spur_zu_gross ne se confirme pas — la vraie suite, avec les phrases du bandeau.
+export const REJEU_ZU_GROSS = "zu groß, um die Kollegen-Version zu sichern · Meine Version als Datei sichern · Version des Kollegen behalten";
+const zuGross = (e) => !!(e && e.geparkt && e.geparkt.ursache === "spur_zu_gross");
 export async function warteschlangeRejeu(storage, key, akteur) {
   const r = await storage.ausstandWiederherstellen(key, akteur);
   if (!r || !r.ok) return { ok: false, fehler: (r && r.fehler) || null };
   const wartet = () => (typeof storage.ausstehendeSchreibungen === "function" ? storage.ausstehendeSchreibungen() : []).find((x) => x && x.key === key);
   const e = wartet();
+  if (zuGross(e)) return { ok: false, fehler: REJEU_ZU_GROSS };
   if (e && e.geparkt && !(typeof storage.ausstandBestaetigen === "function" && storage.ausstandBestaetigen(key)))
     return { ok: false, fehler: REJEU_BESTAETIGUNG };
   const s = await storage.ausstandSenden();
   const rest = wartet();
-  if (rest) return { ok: false, fehler: rest.geparkt ? REJEU_BESTAETIGUNG : REJEU_NICHT_GESENDET, senden: s };
+  if (rest) return { ok: false, fehler: zuGross(rest) ? REJEU_ZU_GROSS : rest.geparkt ? REJEU_BESTAETIGUNG : REJEU_NICHT_GESENDET, senden: s };
   return { ok: true, senden: s };
 }
