@@ -24,13 +24,14 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush } from "../push.js";
 import { iosOhneInstallation, installHinweisZeigen } from "../iosInstallation.js";   // E5 : iPhone ohne Installation
-import { SPAETER_KEY, einladungRuht as rhythmusRuht, spaeterMerken, zuruecksetzen, tagFrei, tagBelegen, verweigertRuht, verweigertMerken } from "../einladungRhythmus.js";
+import { SPAETER_KEY, einladungRuht as rhythmusRuht, einladungMerken, spaeterMerken, zuruecksetzen, tagFrei, tagBelegen, verweigertRuht, verweigertMerken } from "../einladungRhythmus.js";
 import { istMobil, pushAbdeckungLesen } from "../pushAbdeckung.js";
 
 export const EINLADUNG_RUHE_KEY = SPAETER_KEY;
 
 /** true, wenn « Später » auf diesem Gerät noch gilt (Rhythmus : morgen, 7 Tage, 30 Tage). Nie ein Fehler. */
 export function einladungRuht(jetzt = Date.now()) { return rhythmusRuht(jetzt); }
+export { einladungMerken };   // D5 (ma-erreichbarkeit) : montrée = tue le reste du jour
 
 /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
 export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
@@ -87,6 +88,8 @@ export default function PushEinladung({ toast = null }) {
   const ios = bereit && frei && !qr && installHinweisZeigen(status, weg, iosOhneInstallation());
   const art = bereit ? einladungArt({ status, ruht: weg, verweigertRuht: vRuht, frei, qrHatVorrang: qr }) : null;
   const sichtbar = ios || !!art;
+  //  D5 : le jour se note dès que l'invite (activer, ou iPhone : installer) se montre ; et elle prend le jour (plafond).
+  useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
   useEffect(() => { if (sichtbar) tagBelegen("einladung"); }, [sichtbar]);
   useEffect(() => { if (art === "verweigert") verweigertMerken(); }, [art]);
 

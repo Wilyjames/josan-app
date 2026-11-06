@@ -11,6 +11,9 @@
 //   · PLAFOND : UNE invite par jour, tous endroits confondus (invite de la Lage
 //     ou de l'accueil MA, ligne « blockiert », carte QR). Le même endroit peut
 //     se remontrer le jour même (rechargement), un autre attend le lendemain.
+//   · D5 (ma-erreichbarkeit, Wilfrid 06.11 : « au plus une fois par jour ») :
+//     une invite MONTRÉE se tait le reste du jour (einladungMerken), sans
+//     compter comme un « Später ».
 //   · P2 : navigateur bloqué → une ligne, une fois tous les 14 jours.
 //  Tout est local à l'appareil (localStorage) et ne jette jamais (fenêtre privée).
 //
@@ -22,6 +25,7 @@ import { berlinTag } from "../../lib/dates.js";
 export const SPAETER_KEY = "josan.push.einladung.spaeter";       // horodatage du dernier « Später » (clé du 03.11)
 export const SPAETER_N_KEY = "josan.push.einladung.spaeter_n";   // « Später » d'affilée
 export const TAG_KEY = "josan.push.einladung.tag";               // "YYYY-MM-DD|<endroit>" : qui a pris le jour
+export const ART_KEY = "josan.push.einladung.art";               // "gezeigt" (D5) ou "spaeter" : ce que dit SPAETER_KEY
 export const VERWEIGERT_KEY = "josan.push.einladung.verweigert"; // dernière ligne « blockiert »
 export const VERWEIGERT_TAGE = 14;
 
@@ -41,6 +45,7 @@ export function pauseNach(n) {
 export function einladungRuht(jetzt = Date.now()) {
   const t = Number(lesen(SPAETER_KEY) || 0);
   if (!(t > 0)) return false;
+  if (lesen(ART_KEY) === "gezeigt") return tagVon(t) === tagVon(jetzt);
   const n = Math.max(1, Number(lesen(SPAETER_N_KEY) || 0) || 1);
   const p = pauseNach(n);
   if (p === 1) return tagVon(t) === tagVon(jetzt);
@@ -49,15 +54,24 @@ export function einladungRuht(jetzt = Date.now()) {
 
 /** « Später » : un de plus d'affilée. */
 export function spaeterMerken(jetzt = Date.now()) {
-  const n = Number(lesen(SPAETER_N_KEY) || 0) || (lesen(SPAETER_KEY) ? 1 : 0);
+  const alt = lesen(SPAETER_KEY) && lesen(ART_KEY) !== "gezeigt" ? 1 : 0;   // ancienne marque = un « Später »
+  const n = Number(lesen(SPAETER_N_KEY) || 0) || alt;
   schreiben(SPAETER_N_KEY, n + 1);
   schreiben(SPAETER_KEY, jetzt);
+  schreiben(ART_KEY, "spaeter");
+}
+
+/** D5 : l'invite s'est montrée — elle se tait le reste du jour (Berlin). Ce n'est pas un « Später ». */
+export function einladungMerken(jetzt = Date.now()) {
+  schreiben(SPAETER_KEY, jetzt);
+  schreiben(ART_KEY, "gezeigt");
 }
 
 /** Abonné : le compteur repart de zéro. */
 export function zuruecksetzen() {
   loeschen(SPAETER_N_KEY);
   loeschen(SPAETER_KEY);
+  loeschen(ART_KEY);
 }
 
 /** Le jour est-il libre pour cet endroit (personne d'autre ne l'a pris aujourd'hui) ? */

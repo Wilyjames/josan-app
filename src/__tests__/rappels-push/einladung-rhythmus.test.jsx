@@ -73,6 +73,28 @@ describe("② ancienne marque", () => {
   });
 });
 
+describe("①bis D5 : montrée = se tait le reste du jour, sans compter comme « Später »", () => {
+  it("montrée à 08:00 → tue jusqu'à minuit (Berlin), revient le lendemain", () => {
+    R.einladungMerken(T("2026-11-09T07:00:00Z"));
+    expect(R.einladungRuht(T("2026-11-09T21:00:00Z"))).toBe(true);
+    expect(R.einladungRuht(T("2026-11-09T23:30:00Z"))).toBe(false);
+  });
+  it("montrée puis « Später » = UN « Später » (pas deux)", () => {
+    const t0 = T("2026-11-09T07:00:00Z");
+    R.einladungMerken(t0); R.spaeterMerken(t0);
+    expect(window.localStorage.getItem(R.SPAETER_N_KEY)).toBe("1");
+  });
+  it("montrée après 3 « Später » : le lendemain elle revient (l'affichage ne rallonge pas la pause)", () => {
+    const t0 = T("2026-11-09T07:00:00Z");
+    for (let i = 0; i < 3; i++) R.spaeterMerken(t0);
+    R.einladungMerken(t0 + 8 * TAG);
+    expect(R.einladungRuht(t0 + 9 * TAG)).toBe(false);
+  });
+  it("PushEinladung note le jour à l'affichage (épingle D5 de ma-erreichbarkeit, mot pour mot)", () => {
+    expect(lies("src/modules/notifications/components/PushEinladung.jsx")).toMatch(/useEffect\(\(\) => \{ if \(sichtbar\) einladungMerken\(\); \}, \[sichtbar\]\);/);
+  });
+});
+
 describe("③ remise à zéro", () => {
   it("abonné → le compteur repart : une perte d'abonnement ramène le rythme du lendemain", () => {
     const t0 = T("2026-11-09T08:00:00Z");
