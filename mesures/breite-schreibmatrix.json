@@ -1,0 +1,32 @@
+{
+ "state:qualis": {
+  "code": "42501",
+  "n": 0,
+  "geaendert": false
+ },
+ "state:dokumentation_regeln": {
+  "code": "ok",
+  "n": 1,
+  "geaendert": true
+ },
+ "state:akten": {
+  "code": "42501",
+  "n": 0,
+  "geaendert": false
+ },
+ "state:sentinelle": {
+  "code": "ok",
+  "n": 1,
+  "geaendert": true
+ },
+ "state:dokumentationen": {
+  "code": "42501",
+  "n": 0,
+  "geaendert": false
+ },
+ "state:smart-bilanz": {
+  "code": "ok",
+  "n": 1,
+  "geaendert": true
+ }
+}
