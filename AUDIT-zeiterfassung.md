@@ -8,11 +8,30 @@
 
 | # | Gravité | Fichier:ligne | Constat | Banc |
 |---|---|---|---|---|
+| ZF-06 | **BLOQUANT (paie fausse, heures attribuées à un autre)** | `src/legacy/App.jsx:9466-9478` (`delPersonenZeile` : `pers.splice` puis renumérotation), `src/lib/schichtSpeicher.js:13` (`DUPLIKATION_SCHICHT_SPEICHER` = conf2 + durchfuehrung seulement), clé positionnelle `src/lib/woche.js:813` | Effacer une ligne de personne d'un Kasten renumérote les confirmations et les constats, PAS `state:ist` ni `state:anwesen` (clé `<semaine>_<bi>_<d>_<pi>`) : l'Ist confirmé de la rangée effacée est payé à la personne qui monte, et chaque rangée suivante hérite de celui du dessus. | `bancs/zf06-zeile-loeschen-ist-rutscht.test.js` (2 rouges, 2 témoins) |
 | ZF-01 | **Majeur (paie)** | `src/lib/lohn.js:826` (`istEinsatz`), `:664-700` (`zuschlaegeFuer`), `:1053` (`netMinutes`) | Une Ist-Zeit qui commence de l'autre côté de minuit par rapport au plan est datée du jour du PLAN : les minutes vécues glissent d'un jour, le Sonntags-/Feiertagszuschlag tombe (ou se pose sur le mauvais jour). | `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` (2 rouges, 1 témoin vert) |
 | ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
 | ZF-03 | **Majeur (paie, signal perdu)** | `src/modules/zeitbefund/abrechnung.js:539-549` (`doppelwert`), `src/modules/zeitbefund/repository.js:459-520` (`istSetzen`, aucune cloche) | Ist corrigé et confirmé APRÈS le décompte du Lohn-Manager : la paie reste au décompte (voulu), mais l'écart reste affiché 0 et personne n'est prévenu — l'heure corrigée n'est jamais vue. | `bancs/zf03-ist-nach-abrechnung-still.test.js` (1 rouge, 1 témoin) |
 | ZF-04 | **Majeur (paie + cloche absente)** | `src/modules/zeitbefund/components/Zeiterfassung.jsx:370-377` (`istSetzen` : `abgleich` = null, aucune cloche), `src/modules/lohn/components/LohnBereich.jsx:463-468` (ne compte que `st==="offen"`), `src/modules/zeitbefund/logic.js:349-350` (`wasFehlt`), `src/modules/zeitbefund/abrechnung.js` (`istAbweichungFuerLohn` : seulement confirmé) | L'Ist que le Sakra (ou l'Einsatzleitung sans droit de Freigabe) saisit dans la Zeiterfassung n'a ni « ok » ni « offen » : aucune cloche, aucun compteur de clôture ne le voit, le mois ferme et la paie reste au plan. | `bancs/zf04-sakra-ist-unsichtbar-beim-abschluss.test.js` (2 rouges, 2 témoins) |
 | ZF-05 | **Majeur (notification perdue)** | `src/modules/abwesenheit/wirkung.js:202-216` (`abwesenheitWirkung` : Krank → seulement `krankImUrlaubWirkung`), appelée par `src/legacy/App.jsx:13281-13330` (`telErfassen`) et `src/modules/zeitbefund/components/Zeiterfassung.jsx:623-650` | Krank saisi par le BUREAU (téléphone / Zeiterfassung), accordé sur-le-champ, sur un jour planifié : aucune cloche à l'Einsatzleitung (le MA qui se déclare lui-même la sonne « kritisch », l'Urlaub accordé aussi). | `bancs/zf05-krank-telefonisch-ohne-einsatzleitung.test.js` (1 rouge, 1 témoin) |
+
+## ZF-06 — effacer une ligne de personne fait glisser les heures réelles (BLOQUANT, paie)
+
+**Scénario.** Kasten Musterstrecke, mardi 03.11, trois rangées : Anna (pi 0), Bert (pi 1), Carl
+(pi 2). Ist confirmés : Anna 07:00–19:00, Bert 07:00–13:00, Carl rien (plan 07–15). Jeudi,
+la Disposition efface la rangée d'Anna (mois ouvert, motif saisi) : `pers.splice(0, 1)`.
+`nachZeilenLoeschungReindexieren` renumérote `state:conf2` et `state:durchfuehrung`
+(Wortlaut 456 ③) mais pas `state:ist` : la clé `2026-11-02_0_1_0` (Anna) désigne maintenant
+Bert, `…_0_1_1` (Bert) désigne Carl. La paie lit `istFuer(e)` par `e.id` positionnel :
+- **Bert est payé 11 h nettes (07–19, les heures d'Anna)** au lieu de 5,5 h ;
+- **Carl est payé 5,5 h (07–13, celles de Bert)** au lieu de 7,5 h ;
+- les Zuschläge suivent. `state:anwesen` (présence/absence, motif) glisse de la même façon.
+Le commentaire de `schichtSpeicher.js:21-27` affirme que seuls deux magasins portent la rangée ;
+`baustelleCascade.js:1840` remappe pourtant déjà `state:ist`, `state:anwesen`, `state:psaq` quand
+un BLOC change d'indice — la rangée a été oubliée.
+
+**Banc.** `zf06-…` : témoin (avant effacement chacun a ses heures) ; témoin (`state:ist` absent
+des magasins renumérotés, rendu intact) ; 2 rouges (Bert lit 19:00 ; Carl lit 13:00).
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 
