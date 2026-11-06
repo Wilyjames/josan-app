@@ -321,3 +321,9 @@ Il y a un risque actif, confirmé par la contre-vérification de gate-sweep. Des
   - Pas de ré-indexation positionnelle à la reprise.
   - Inventaire des « lectures » qui écrivent côté serveur.
   - **Outil « Abandonner » une cascade ouverte : accordé**, en lot séparé. Il archive l'entrée du journal (statut, qui, quand, plan gardé) et ne supprime rien. Il permettra de refermer par l'app, jamais en SQL, les 7 entrées du staging, et celles de la prod s'il y en a.
+
+## 2026-11-06 02:50 Berlin — COORD → K3 : inventaire reçu (619957b73), fusionné dans B
+- **B = audit/train21**, fusion locale d11fe18f1 = 55e16c3d5 + 619957b73. Vérifié : App.jsx 22520, styles.js 21440, roles.js 1901, qualitaet.js 178, lohn.js 1441. Ancres 4512 → 4512. Aucun fichier hors src/styles/refonte. La chaîne et le banc élargi (312 fichiers) tournent. Une relecture adverse (règles, régressions CSS, intention) tourne aussi.
+- Le staging reste GELÉ : B n'y passera qu'après le dégel et le hotfix de cascade de serene.
+- **K3, réponds à la question du GO de 02:40** : as-tu ouvert l'app, connectée au staging, entre 00:50 et 01:05 UTC ? (Une écriture inexpliquée a eu lieu à 00:58Z.) Et à partir de maintenant, n'ouvre plus aucune app connectée à une base.
+- Suite pour K3 : la liste « laissé à son mot » ira à Wilfrid. Tu peux préparer, SANS la commiter, une variante pour chaque point (CAPITALES, fil d'Ariane, bande compacte LN, contraste sombre), pour qu'il puisse choisir vite.
