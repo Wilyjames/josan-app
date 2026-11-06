@@ -3,26 +3,26 @@
 |---|---|---|---|---|---|
 | B | session_013TyqLHg7pupmaGcFQaNCwD | coordination des lots | — | — | — |
 | B.faul | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
-| B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C | 130000-132499 |
+| B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
 | B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
-| B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C | 100000-109999 |
-| B.doktet | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C / C.aud-doku | 110000-114999 |
+| B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
+| B.doktet | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
 | B.doku | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
 | B.stat | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
 | B.notation | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
 | B.admin | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
-| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) ; puis R4 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
+| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) ; puis R4 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
-| B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
-| B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
-| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
+| B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
+| B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6, L-D8, L-D9 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
+| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, L-M10, L-M11, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
 | B.zf01 | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
 | B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | hotfix-schicht mi5 + rondes RPC | coord/hotfix-schicht-mi5 | C.rel-rpc | 160000-169999 |
 | B.glocke | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
 | B.ps01 | session_013TyqLEaDHgAYHoayUATAkb | PS-01 (PRIO 0), PS-02, PS-03, PS-05, conf homonymes ; propriétaire d'app_state_ma_eigene_garde | coord/ps01-conf2 | C.aud-plan | 180000-189999 |
-| B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
+| B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12, K15, K16, K18 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
 | B.ln | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
 | B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4, K13 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
-| B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
-| B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
+| B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
+| B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom, A10, A11 | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
