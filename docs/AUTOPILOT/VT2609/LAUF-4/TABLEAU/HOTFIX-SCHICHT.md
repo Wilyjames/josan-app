@@ -65,3 +65,13 @@ vide » (150600:114), mutant M8 rouge. Bancs RPC 12 fichiers 141/141. mi-5 refus
 fabriquée : régénérée sur l'arbre fusionné). m-3 (parité client par cellule/maId ↔ 150600 par nom de fiche) :
 LATENT, serveur plus strict, pas de fuite → reporté à une prochaine migration (169999 max, non posée), par
 analogie avec la règle « aucune exception » (le refus est le côté sûr). m-2 : juste, aucun geste.
+
+**06.11 · mi-5 REBASÉ sur la prod du train 23 (coord/hotfix-schicht-mi5-t23, base dcccbfb32, B.hotfix)** ·
+Écarté du train 24 (conflits planSenden.js / PushEinladung.jsx). Fusion de e4fd7ea27 sur dcccbfb32,
+branche neuve, aucune force. Conflits : planSenden.js (setMsgs = msgsOhneGleicheWiederholung de t23
++ verdict state:wa/state:wa_ohne par cellule de mi-5 ; les deux blocs de fin gardés), lohn/repository.js
+(imports droits-fuites B2 gardés, darfLohnsaetze retiré : t23 ne l'emploie plus), echtzeitKarte.js
+régénérée. PushEinladung.jsx : aucun conflit sur cette base. state:wa_ohne dans BACKUP_KEYS : ligne de
+ma-erreichbarkeit 077e2e1c5 (MJ4) à l'identique. merge-tree 0 avec notif-bout-en-bout 5dd1562cf et avec
+ma-erreichbarkeit 077e2e1c5. Bancs : 7 hotfix-0611 + 79 voisins + hygiene-base : 1164/1165 puis
+backup-portee vert. Build 0, porte 2 : 0, porte 1 : 1 (table périmée, 0 sur dcccbfb32 ; refabriquée à la pose).
