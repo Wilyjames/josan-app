@@ -1,0 +1,37 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/7ae269cc-4a2e-5125-bc8f-d93c363a2989/scratchpad/wl
+
+ ❯ |baenke| src/__tests__/droits-fuites/b3-tour3-pglite.test.js (39 tests | 1 failed) 15660ms
+     × « Bert Brandt » sans maId : ni verf, ni qualis ; ses ids sont vides 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · a une MA sans maId ne résout plus par le nom de son profil > « Bert Brandt » sans maId : ni verf, ni qualis ; ses ids sont vides
+AssertionError: expected { 'bert-b': { mo: 'frei' } } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "bert-b": {
++     "mo": "frei",
++   },
++ }
+
+ ❯ src/__tests__/droits-fuites/b3-tour3-pglite.test.js:240:54
+    238|   });
+    239|   it("« Bert Brandt » sans maId : ni verf, ni qualis ; ses ids sont vi…
+    240|     expect(await teil(EXTRA.ohnemaid, "state:verf")).toEqual({});
+       |                                                      ^
+    241|     expect(await teil(EXTRA.ohnemaid, "state:qualis")).toEqual([]);
+    242|     expect((await alsSub(EXTRA.ohnemaid, () => q("select public.app_st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 182 passed (183)
+   Start at  22:38:39
+   Duration  49.38s (transform 5.32s, setup 480ms, import 5.55s, tests 157.99s, environment 1ms)
+

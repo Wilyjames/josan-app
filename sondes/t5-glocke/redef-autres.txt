@@ -1,0 +1,2 @@
+origin/coord/admin-a5 20261107135000_a5_eigene_ids_belegte_akte.sql : app_state_eigene_ids app_state_eigener_name 
+origin/coord/glocke-droits 20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql : glocke_zurueckziehen 

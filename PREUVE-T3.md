@@ -425,3 +425,8 @@ Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. P
   et b3 « Lohn ne retire pas la cloche d'une pièce purgée ». Même arbre SANS 170100 : 183/183. Log : sondes/t5-glocke/.
 - BLOQUANT droits pour glocke-droits (pas pour droits-fuites) : un profil sans dokumente.medizinisch.select retire de nouveau l'échéance d'une pièce médicale.
   Correctif : 170100 doit partir de la définition de 120500 (dernière), clause médicale gardée, + sa clause chat.
+
+# Note T5-ter — liste des objets de droits-fuites pour B, et admin-a5 135000 (2026-11-06 21:4xZ)
+- Liste et bancs-gardes : sondes/t5-glocke/DEMANDE-B.md (liste.tsv, redef-autres.txt = balayage origin/coord/*).
+- admin-a5 208d30380, 20261107135000 : app_state_eigene_ids/app_state_eigener_name sans la garde app_state_ma_sitzung (constat T2 « a » rouvert).
+  ce17d6730 + 208d30380 : 182/183 (b3-tour3 « Bert Brandt sans maId ») ; sans 135000 : 183/183. Log : sondes/t5-glocke/a5-fusion.log. BLOQUANT droits pour admin-a5.
