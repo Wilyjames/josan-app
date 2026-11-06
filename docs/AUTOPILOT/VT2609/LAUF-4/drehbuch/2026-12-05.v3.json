@@ -7536,7 +7536,10 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+   "ankerProsa": [
+    "uw-r6"
+   ]
   },
   {
    "id": "2026-12-05|statistiker|jalon-orakel-0512|B05-B07#v3",

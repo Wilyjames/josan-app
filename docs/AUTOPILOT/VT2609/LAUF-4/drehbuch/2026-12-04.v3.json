@@ -5480,7 +5480,10 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+   "ankerProsa": [
+    "dcz-r2"
+   ]
   },
   {
    "id": "2026-12-04|master|datencenter-zu-klaeren|dcz-r3#v3",
