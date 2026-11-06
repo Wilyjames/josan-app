@@ -378,7 +378,7 @@ const _bestaetigungRepositoryRoh = {
   /** @rueckweg zuruecknehmen — la semaine se reprend jour par jour. */
   async wocheBestaetigen(args) {
     // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
-    const rf = antwortRechtFehler(args && args.name);
+    const rf = antwortRechtFehler(args && args.name, args && args.maId && (args.faellige || []).length && (args.faellige || []).every((f) => f && clean(f.maId || "") === clean(args.maId)) ? args.maId : null);   // LAUF 4 · M3 : nom de CELLULE ≠ session — le maId de session vaut s'il est celui de CHAQUE Schicht
     if (rf) throw new Error(rf);
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));

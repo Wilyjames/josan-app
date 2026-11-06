@@ -21,7 +21,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 import {
   sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
   wochenStatus, legacyProjektion, wochenBilanz,
-  rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
+  rueckwirkendeFaellige, RUECKWIRKEND_TEXT, wochenAuftraege,
 } from "./logic.js";
 import { istRueckwirkend } from "./rueck.js";
 import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
@@ -264,10 +264,12 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
 
   ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),   // LAUF 4 · D6
 
-  schreiben: ({ week, name, faellige }) =>
+  // LAUF 4 · M3 : `name` est le nom de la CELLULE (clé conf2) ; `maId`, celui
+  // de la session — la porte du magasin s'en sert quand les deux noms divergent.
+  schreiben: ({ week, name, faellige, maId = null }) =>
     bestaetigungRepository.wocheBestaetigen({
-      tag: week.tag, name, monday: week.monday, faellige,
-      alleSchichten: alleSchichtenVon(week, name),
+      tag: week.tag, name, monday: week.monday, faellige, maId: maId || null,
+      alleSchichten: alleSchichtenVon(week, name, maId),
     }),
 
   auswirkungen: ({ week, name }) => wochenWirkung(week, name),
@@ -401,3 +403,24 @@ export const projektionAus = (auswirkungen = []) => {
   return w ? !!w.alleGruen : null;
 };
 export { wKey };
+
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) —
+//  « Ganze Woche bestätigen » pour une personne trouvée par maId : une
+//  écriture par nom de CELLULE, sous wKey(tag, nom de la cellule) — jamais le
+//  nom de la session. Dispo, Lohn, rappels D4, projection droits-fuites et
+//  wochen_bestaetigungen (namens_schluessel du KV) relisent ainsi la
+//  Bestätigung sous la clé qu'ils cherchent déjà. `eigene` : les Schichten
+//  fällig de la personne, { name (cellule), schichtKey, snap, maId }. `beiProjektion(gruen, zelle)` :
+//  la projection v1 de chaque clé, pour l'hôte legacy.
+// ------------------------------------------------------------
+export async function wocheNachZellenBestaetigen({ week, eigene, maId = null, beiProjektion = null }) {
+  let n = 0;
+  for (const { name: zelle, faellige } of wochenAuftraege(eigene || [])) {
+    const { auswirkungen } = await wocheBestaetigen({ week, name: zelle, faellige, maId: maId || null });
+    const gruen = projektionAus(auswirkungen);
+    if (beiProjektion && gruen != null) beiProjektion(gruen, zelle);
+    n += faellige.length;
+  }
+  return n;
+}

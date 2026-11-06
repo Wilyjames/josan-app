@@ -181,3 +181,21 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
     expect(await alle(), "et aucune cloche n'est partie").toBe(2);
   });
 });
+
+// LAUF 4 · M3 (décision de la coordination, 06.11) — « Ganze Woche » d'une
+// session « John Doe » ma-7 écrit conf2 sous la clé de la CELLULE « Jon Doe » :
+// le rappel serveur la compte comme confirmée. Clé de session → toujours ouverte.
+describe("D4 · M3 — la Bestätigung sous la clé de la CELLULE est comptée", () => {
+  const T3 = "23.11-29.11.26";
+  const offen = async (conf2) => (await q(`select wk, ma_id from public.bestaetigung_offen($1::timestamptz, $2::jsonb, $3::jsonb, '{}'::jsonb)
+    where tag = $4`, ["2026-11-20T08:00:00Z", JSON.stringify({ [`${T3}_jon doe`]: GESENDET }), JSON.stringify(conf2), T3]));
+  it("cellule « Jon Doe » ma-7 (fiche « John Doe ») : ouverte, puis confirmée sous « jon doe » → plus rien", async () => {
+    await db.exec(`insert into public.mitarbeiter (name, source_key) values ('John Doe', 'm7')`);
+    await woche(T3, "2026-11-23", [[0, tagRoh(), [[0, zelle("Jon Doe", "m7")]]]]);
+    expect(await offen({})).toEqual([{ wk: `${T3}_jon doe`, ma_id: "m7" }]);
+    expect(await offen({ [`${T3}_jon doe`]: { schichten: { "b0:t0:p0": { st: "bestaetigt" } } } })).toEqual([]);
+  });
+  it("mutant : sous la clé de SESSION « john doe », D4 la voit toujours ouverte", async () => {
+    expect((await offen({ [`${T3}_john doe`]: { schichten: { "b0:t0:p0": { st: "bestaetigt" } } } })).length).toBe(1);
+  });
+});
