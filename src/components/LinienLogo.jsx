@@ -30,13 +30,14 @@ const ZUEGE = [
 ];
 
 const WEISS = [[0, "#fff", .35], [.14, "#fff", 1], [.72, "#fff", 1], [1, "#fff", 0]];
+const WEISS_MATT = [[0, "#B8995E", .3], [.14, "#CDB585", .9], [.72, "#BFA36E", .9], [1, "#A88B55", 0]];   // 06.11.2026, Wilfrid : la barre, moins éclatante, plus dorée
 const GOLD = [[0, "#C29A4B", .4], [.14, "#F3E3B8", 1], [.42, "#D9B36A", 1], [.72, "#C29A4B", 1], [1, "#A9823D", 0]];
 
 const ZEICHNEN_CSS = (schleife) => `
 .linien-zeichnen path{stroke-dasharray:1;stroke-dashoffset:1;animation:${schleife
   ? "linienSchleife 3.6s cubic-bezier(.65,0,.35,1) infinite"
-  : "linienZeichnen 3.6s cubic-bezier(.65,0,.35,1) forwards"}}
-${[2, 3, 4, 5, 6, 7, 8, 9].map((n) => `.linien-zeichnen path:nth-child(${n}){animation-delay:${((n - 1) * .15).toFixed(2)}s}`).join("")}
+  : "linienZeichnen 2.8s cubic-bezier(.65,0,.35,1) forwards"}}
+${[2, 3, 4, 5, 6, 7, 8, 9].map((n) => `.linien-zeichnen path:nth-child(${n}){animation-delay:${((n - 1) * .12).toFixed(2)}s}`).join("")}
 @keyframes linienZeichnen{to{stroke-dashoffset:0}}
 @keyframes linienSchleife{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.linien-zeichnen path{animation:none;stroke-dashoffset:0}}`;
@@ -57,7 +58,7 @@ export default function LinienLogo({ farbe = "weiss", mini = false, breite = 136
     <svg viewBox={VB} width={breite} height={Math.round(breite * HOEHE)} fill="none" strokeLinecap="round" strokeLinejoin="round"
       role="img" aria-label="Josan-Bahnbetrieb" className={zeichnen ? "linien-zeichnen" : undefined} style={{ display: "block", overflow: "visible" }}>
       <defs>
-        {farbe !== "gold" && <Verlauf id={wId} stops={WEISS} />}
+        {farbe !== "gold" && <Verlauf id={wId} stops={farbe === "weissgold" ? WEISS_MATT : WEISS} />}
         {farbe !== "weiss" && <Verlauf id={gId} stops={GOLD} />}
       </defs>
       <g stroke={`url(#${grund})`}>
