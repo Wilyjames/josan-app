@@ -52,7 +52,7 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   ROUGE sur la base, VERT ensuite. Mutants : 6 sur 6 tués pour K02/K03, 2 sur 2 pour K01.
   Non-régression des 129 fichiers kraftstoff/werksReset : 2261 sur 2262 ; le seul rouge,
   agenten-r25-dichtigkeit, est rouge aussi sur la base.
-- 06.11 21:30 : tête 0ccb3f1c0. Bancs src/audit-kosten : 11 fichiers verts. Mutants : K03b 1/1, K05 5/5, K09 2/2, K12 3/3.
+- 06.11 21:30 : tête 0ccb3f1c0. Bancs src/__tests__/audit-kosten : 11 fichiers verts. Mutants : K03b 1/1, K05 5/5, K09 2/2, K12 3/3.
   Non-régression de 268 fichiers : 4049 sur 4052 ; les 3 rouges (wortlaut-459, agenten-r25) sont rouges aussi sur la base.
 - 06.11 21:40 : tête 8ecd74454 (K16, K18). Mutants K18 : 5 sur 5. Non-régression LN/Kraftstoff, 188 fichiers : 3242 sur
   3244. Les 2 rouges, lauf4/kontrollen ① et ⑦, viennent des lignes de source citées par les fichiers du Gate Sweep, qui

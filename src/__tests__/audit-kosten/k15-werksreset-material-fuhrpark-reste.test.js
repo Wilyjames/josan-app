@@ -4,8 +4,8 @@
 // `verbrauch` est lu par artikelStand (material/logic.js:1017-1021) : la maison neuve hérite d'une
 // consommation par chantier que plus aucune sortie n'explique.
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo, sGet, sSet, setGlobalDemo } from "../lib/storage.js";
-import { werksReset } from "../modules/demo/global.js";
+import { MEM, setDemo, sGet, sSet, setGlobalDemo } from "../../lib/storage.js";
+import { werksReset } from "../../modules/demo/global.js";
 
 beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 

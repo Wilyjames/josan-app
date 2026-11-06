@@ -4,10 +4,10 @@
 // Décision 33 : « un mois clos ne bouge jamais » ; le module Kraftstoff garde pourtant chacune de
 // ses portes d'argent par monatsTor(monatDerAnfrage).
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
-import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../lib/storage.js";
-import { lnManagementRepository as managementRepository } from "../modules/ln/managementRepository.js";
-import { abschlussRepository } from "../modules/abschluss/repository.js";
-import { kostenAusKraftstoff } from "../modules/statistik/sammler.js";
+import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../../lib/storage.js";
+import { lnManagementRepository as managementRepository } from "../../modules/ln/managementRepository.js";
+import { abschlussRepository } from "../../modules/abschluss/repository.js";
+import { kostenAusKraftstoff } from "../../modules/statistik/sammler.js";
 
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false);

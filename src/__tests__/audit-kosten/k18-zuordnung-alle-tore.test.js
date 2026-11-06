@@ -2,9 +2,9 @@
 // poser (1re pose comprise), poser sur plusieurs cibles, lever, libérer une proposition ;
 // et un Beleg direct du Postfach se juge à son Einsatzzeitraum. Un mois ouvert reste libre.
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
-import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../lib/storage.js";
-import { lnManagementRepository as L } from "../modules/ln/managementRepository.js";
-import { abschlussRepository } from "../modules/abschluss/repository.js";
+import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../../lib/storage.js";
+import { lnManagementRepository as L } from "../../modules/ln/managementRepository.js";
+import { abschlussRepository } from "../../modules/abschluss/repository.js";
 
 const ZU = "state:tankbelegzuordnung";
 beforeEach(async () => {

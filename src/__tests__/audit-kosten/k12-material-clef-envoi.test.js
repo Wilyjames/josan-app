@@ -3,9 +3,9 @@
 // Sans clef, deux sorties identiques à 11 s d'écart restent deux gestes réels.
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../lib/storage.js";
-import { materialRepository as M } from "../modules/material/repository.js";
-import { kostenAusMaterial } from "../modules/statistik/sammler.js";
+import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../../lib/storage.js";
+import { materialRepository as M } from "../../modules/material/repository.js";
+import { kostenAusMaterial } from "../../modules/statistik/sammler.js";
 
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false);
@@ -31,7 +31,7 @@ describe("K12 clef d'envoi de la sortie Material", () => {
     expect((await sorties()).n).toBe(2);
   });
   it("l'écran de sortie envoie sa clef et la garde pour un renvoi du même geste", () => {
-    const src = readFileSync(new URL("../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
+    const src = readFileSync(new URL("../../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/clientRequestId:\s*rufRef\.current\.id/);
     expect(src).toMatch(/rufRef\.current\.sig !== sig/);
   });

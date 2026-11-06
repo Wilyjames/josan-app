@@ -6,21 +6,21 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const FUEL = { e1: 40 };
 const gesehen = [];
-vi.mock("../lib/geld.js", async (orig) => {
+vi.mock("../../lib/geld.js", async (orig) => {
   const m = await orig();
   return { ...m, buildGeld: (...a) => { const g = m.buildGeld(...a); return { ...g, fuelBy: FUEL }; } };
 });
-vi.mock("../modules/statistik/logic.js", async (orig) => {
+vi.mock("../../modules/statistik/logic.js", async (orig) => {
   const m = await orig();
   return { ...m, rentabilitaetJeBaustelle: (args) => { gesehen.push(args); return m.rentabilitaetJeBaustelle(args); } };
 });
-vi.mock("../modules/statistik/sammler.js", async (orig) => {
+vi.mock("../../modules/statistik/sammler.js", async (orig) => {
   const m = await orig();
   return { ...m, abgeleiteteKosten: () => [{ id: "kp1", quelle: "kraftstoff_anfrage", baustelle: "BS-PAYE", betrag: 25, datum: "2026-10-01" }] };
 });
 
-import { MEM, setDemo } from "../lib/storage.js";
-import { dokumentationRepository } from "../modules/dokumentation/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { dokumentationRepository } from "../../modules/dokumentation/repository.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); gesehen.length = 0; });
 

@@ -3,9 +3,9 @@
 // Or le seul lecteur du drapeau est `annehmen` (l.1255) : la dette se compense sur la PROCHAINE
 // AVANCE carburant, jamais sur le salaire (la paie passe par lohnabzugVorschlagen/Bestaetigen).
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../lib/storage.js";
-import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
-import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { kraftstoffRepository } from "../../modules/kraftstoff/repository.js";
+import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
 

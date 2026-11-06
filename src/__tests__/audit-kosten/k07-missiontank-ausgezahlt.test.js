@@ -3,7 +3,7 @@
 // (même défaut que S-078, kraftstoff/logic.js:1698-1712). Le Leitstand (LeitstandAnfragen.jsx:367)
 // affiche « ausgezahlt: 0,00 € » pour une avance déjà versée.
 import { describe, it, expect } from "vitest";
-import { missionTank } from "../modules/unterkunft/tankgeld.js";
+import { missionTank } from "../../modules/unterkunft/tankgeld.js";
 
 describe("K07 missionTank ausgezahlt", () => {
   it("une avance « angenommen » (virée) compte comme versée", () => {

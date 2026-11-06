@@ -2,9 +2,9 @@
 // ou Rückzahlung erledigt) → le Beleg tardif est GARDÉ, AUCUNE différence n'est posée,
 // ni au dépôt, ni au rejeu hors ligne, ni au nachreichen, ni à la Prüfung.
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../lib/storage.js";
-import { kraftstoffRepository as K } from "../modules/kraftstoff/repository.js";
-import { _resetDemo } from "../modules/notifications/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { kraftstoffRepository as K } from "../../modules/kraftstoff/repository.js";
+import { _resetDemo } from "../../modules/notifications/repository.js";
 
 const MA = { id: "ma-test", name: "Test Fahrer" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });

@@ -1,9 +1,9 @@
 // AUDIT-KOSTEN K03 — Rückzahlung « zurückgezahlt » (avance entière rendue), puis le Tankbeleg arrive :
 // une tankbeleg_differenz s'ajoute alors que l'homme a déjà tout rendu.
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../lib/storage.js";
-import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
-import { _resetDemo } from "../modules/notifications/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { kraftstoffRepository } from "../../modules/kraftstoff/repository.js";
+import { _resetDemo } from "../../modules/notifications/repository.js";
 
 const MA = { id: "ma-test", name: "Test Fahrer" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });

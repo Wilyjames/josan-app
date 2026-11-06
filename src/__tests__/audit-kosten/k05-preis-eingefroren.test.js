@@ -3,9 +3,9 @@
 // APRÈS la hausse prend le nouveau prix. Un article sans prix qui en reçoit un complète
 // l'historique (rien n'était figé).
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo, sGet } from "../lib/storage.js";
-import { materialRepository as M, MATERIAL_KEY } from "../modules/material/repository.js";
-import { kostenAusMaterial } from "../modules/statistik/sammler.js";
+import { MEM, setDemo, sGet } from "../../lib/storage.js";
+import { materialRepository as M, MATERIAL_KEY } from "../../modules/material/repository.js";
+import { kostenAusMaterial } from "../../modules/statistik/sammler.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 const kosten = async () => kostenAusMaterial(await sGet(MATERIAL_KEY, {})).filter((k) => k.quelle === "material_ausgabe")

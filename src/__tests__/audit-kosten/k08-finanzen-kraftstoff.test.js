@@ -3,7 +3,7 @@
 // et porte le payé, réparti sur ses Einsätze du jour (sinon de la semaine) au prorata des minutes.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { kraftstoffJeEinsatz } from "../modules/statistik/finanzenKraftstoff.js";
+import { kraftstoffJeEinsatz } from "../../modules/statistik/finanzenKraftstoff.js";
 
 const E = (id, baustelle, date, net) => ({ id, baustelle, date: new Date(date + "T08:00:00"), net });
 const G = { valid: [E("e1", "BS-A", "2026-10-05", 480), E("e2", "BS-A", "2026-10-05", 240), E("e3", "BS-B", "2026-10-05", 480), E("e4", "BS-A", "2026-10-07", 480)],
@@ -28,7 +28,7 @@ describe("K08 Finanzen × carburant payé", () => {
     expect(G.valid.map(fu)).toEqual([20, 10, 40, 20]);
   });
   it("la carte Finanzen lit cette règle (et plus G.fuelBy seul)", () => {
-    const src = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+    const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     const fv = src.slice(src.indexOf("function FinanzenView("), src.indexOf("function FinanzenView(") + 40000);
     expect(fv).toMatch(/kraftstoffJeEinsatz\(G,\s*stK\)/);
     expect(fv.match(/G\.fuelBy\[e\.id\]/g) || [], "ROUGE : la carte agrège encore l'estimation seule").toEqual([]);
