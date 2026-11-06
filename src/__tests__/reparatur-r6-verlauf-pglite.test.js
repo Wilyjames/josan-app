@@ -282,6 +282,68 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     expect(r.d).toBe(0);
   });
 
+  //  tour 4 (n-3) : le fichier n'est pas cru sur parole.
+  it("tour 4 (n-3) · un secours sans akteur, ou avec un namenAus.felder hors liste : REFUS rc 2, rien n'est écrit", async () => {
+    const ohne = secours({ akteur: undefined });
+    const leer = secours({ akteur: "" });
+    const felder = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["id"] } }, PW] });
+    const zuviel = secours({ spuren: [{ ...secoursEintrag(ANG), namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["nachher", "ref"] } }, PW] });
+    const fremd = secours({ spuren: [secoursEintrag(ANG), { ...PW, namenAus: { quelle: "app:stammdaten", fiche: "f-sec1", felder: ["nachher"] } }] });
+    const r = await mitAenderung(fiche, async () => {
+      const n0 = await evZahl();
+      const o = [];
+      for (const f of [ohne, leer]) for (const argv of [[], ["--erwartet=2", "--anwenden", AK]]) o.push(["akteur", await jouer(["--welt=staging", `--aus-secours=${f}`, ...argv], { sqlTuer: sqlSp, freigabe: true })]);
+      for (const f of [felder, zuviel, fremd]) o.push(["felder", await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true })]);
+      const photos = await roh("select count(*)::int as n from public.app_state where key like 'backup:daten-reparatur:r6:%'");
+      return { o, d: (await evZahl()) - n0, photos: photos[0].n };
+    });
+    for (const [art, x] of r.o) {
+      expect(x.code, x.text).toBe(2);
+      expect(x.text).toMatch(art === "akteur" ? /REFUS : le fichier de secours ne nomme pas l'akteur de l'écriture \(uuid\) : refuser plutôt que deviner/ : /namenAus\.felder hors de la liste de l'outil .*fichier retouché/);
+    }
+    expect(r.d).toBe(0);
+    expect(r.photos).toBe(0);
+  });
+
+  //  tour 4 (n-2, X1/X3) : le chemin d'écriture --aus-secours éprouve la porte et le profil.
+  it("tour 4 (X1) · --aus-secours : la porte refuserait la trace (essai à blanc) : REFUS rc 2, aucune photo, rien n'est écrit", async () => {
+    const f = secours();
+    const tuer = async (w, q) => (/^do \$verlauf_probe\$/.test(q.trim()) ? (() => { throw new Error("banc : la porte refuse"); })() : sqlSp(w, q));
+    const r = await mitAenderung(fiche, async () => {
+      const n0 = await evZahl();
+      const x = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: tuer, freigabe: true });
+      const photos = await roh("select count(*)::int as n from public.app_state where key like 'backup:daten-reparatur:r6:%'");
+      return { ...x, d: (await evZahl()) - n0, photos: photos[0].n };
+    });
+    expect(r.code, r.text).toBe(2);
+    expect(r.text).toMatch(/REFUS : la trace « mitarbeiter_angelegt » serait refusée par la porte du Verlauf \(essai à blanc annulé\) : banc : la porte refuse/);
+    expect(r.d).toBe(0);
+    expect(r.photos).toBe(0);
+  });
+
+  it("tour 4 (X3) · --aus-secours : un profil inactif, ou un compte de test sans --testkonto-erlaubt : REFUS rc 2, rien n'est écrit", async () => {
+    const f = secours();
+    const r = await mitAenderung(fiche, async () => {
+      //  « rien n'est écrit » se mesure autour de l'OUTIL seul : la mise à jour du profil par le banc a ses propres traces.
+      await roh("update public.profiles set aktiv = false where id = $1", [MASTER]);
+      let n0 = await evZahl();
+      const inaktiv = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true });
+      let d = (await evZahl()) - n0;
+      await roh("update public.profiles set aktiv = true, email = 'probe@josan-test.invalid' where id = $1", [MASTER]);
+      n0 = await evZahl();
+      const test = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true });
+      d += (await evZahl()) - n0;
+      const photos = await roh("select count(*)::int as n from public.app_state where key like 'backup:daten-reparatur:r6:%'");
+      return { inaktiv, test, d, photos: photos[0].n };
+    });
+    expect(r.inaktiv.code, r.inaktiv.text).toBe(2);
+    expect(r.inaktiv.text).toMatch(/REFUS : le profil 00000000-0000-4000-8000-00000000d601 n'est pas actif/);
+    expect(r.test.code, r.test.text).toBe(2);
+    expect(r.test.text).toMatch(/est un compte de test \(@josan-test\.invalid\)/);
+    expect(r.d).toBe(0);
+    expect(r.photos).toBe(0);
+  });
+
   it("la porte ne pose pas une trace : ÉCHEC rc 1, ce qui est recopié est dit", async () => {
     let n = 0;
     const tuer = async (w, q) => (/select public\.verlauf_anhaengen/.test(q) && ++n === 2 ? [{ r: { neu: 0, bereits: 0 } }] : sql(w, q));

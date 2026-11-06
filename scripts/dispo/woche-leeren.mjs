@@ -296,11 +296,21 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   try { await appStateCas(SQL, welt, key, wert, jetzt.version); }
   catch (e) { halt(1, `ÉCHEC : ${e && e.message ? e.message : e}. Rien d'autre n'est écrit ; photo ${photoKey}.`); }
   //  Le compare-and-swap RELU : la valeur écrite, à la version suivante.
-  const nachCas = await lesen(key);
-  if (!nachCas || nachCas.value !== wert || Number(nachCas.version) !== Number(jetzt.version) + 1) halt(1, `ÉCHEC : ${key} ne se relit pas comme écrite (version ${nachCas ? nachCas.version : "absente"}, attendue ${Number(jetzt.version) + 1}). Les tables ne sont pas touchées ; photo ${photoKey}.`);
-  console.log(`  · ${key} vidée (relue, version ${nachCas.version})`);
-  let tabellenOk = false;
+  //  06.11 (relecture R6 tour 3, n-1) : le CAS a répondu « écrit » — à partir
+  //  d'ici, AUCUNE sortie avant la trace. Une relecture qui échoue ou ne colle
+  //  pas (l'app a réécrit la clé, ou le réseau est tombé) : les tables ne sont
+  //  PAS touchées, la trace dit « woche_geleert_tabellen_nicht », sinon le
+  //  secours, puis rc 1 avec un message qui dit que le KV EST vidé.
+  let relFehler = null;
   try {
+    const l = await SQL(welt, `select value, version from public.app_state where key = ${sqlText(key)}`);
+    const nachCas = Array.isArray(l) && l.length ? { value: l[0].value, version: l[0].version } : null;
+    if (!nachCas || nachCas.value !== wert || Number(nachCas.version) !== Number(jetzt.version) + 1) relFehler = `${key} ne se relit pas comme écrite (version ${nachCas ? nachCas.version : "absente"}, attendue ${Number(jetzt.version) + 1})`;
+    else console.log(`  · ${key} vidée (relue, version ${nachCas.version})`);
+  } catch (e) { relFehler = `relecture de ${key} impossible (${e && e.message ? e.message : e})`; }
+  if (relFehler) console.error(`ATTENTION : ${relFehler}. Le compare-and-swap a répondu « écrit » : le KV EST vidé (ou réécrit depuis par l'app) ; les tables ne sont PAS touchées.`);
+  let tabellenOk = false;
+  if (!relFehler) try {
     const r = await planTabellenSchreiben(SQL, welt, tag, neu, akteurId);
     tabellenOk = r.ok;
     if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
@@ -313,7 +323,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   const relecture = `Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}`;
   const retour = `Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`;
   const spur0 = tabellenOk ? spurOk : spurFehl;
-  const spur = { ...spur0, details: spur0.details.replace("photo à venir", `photo ${photoKey}`) };
+  const spur = { ...spur0, details: spur0.details.replace("photo à venir", `photo ${photoKey}${relFehler ? ` ; relecture du KV non conforme : ${relFehler}` : ""}`) };
   try {
     await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, spur,
       { schonGetan: `La semaine EST vidée${tabellenOk ? "" : " (KV seulement, les tables NE le sont PAS)"} ; photo ${photoKey}. ${relecture}. ${retour}` });
@@ -326,6 +336,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   }
   console.log(`\nFait. ${relecture}`);
   console.log(retour);
+  if (relFehler) halt(1, `ÉCHEC : ${relFehler}. Le KV EST vidé (le compare-and-swap a répondu « écrit »), les tables ne sont PAS touchées ; la trace posée au Verlauf le dit (woche_geleert_tabellen_nicht). Photo ${photoKey}. ${retour}`);
   if (!tabellenOk) halt(1, "Les tables ne suivent pas le KV : voir ATTENTION ci-dessus. La trace posée au Verlauf le dit (woche_geleert_tabellen_nicht).");
 }
 

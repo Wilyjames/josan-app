@@ -21,7 +21,7 @@ import { ORDNER_ENV, imDepot, sicherungZiel } from "./sicherungAblage.mjs";
 export const SECOURS_PRAEFIX = "VERLAUF-SECOURS";
 export const secoursName = (weltKurz, ts) => `${SECOURS_PRAEFIX}-${weltKurz}-${ts}.json`;
 /** Les champs d'une trace qui peuvent porter un nom de personne, par aktion. */
-const NAMENSFELDER = { mitarbeiter_angelegt: ["nachher"] };
+export const NAMENSFELDER = Object.freeze({ mitarbeiter_angelegt: Object.freeze(["nachher"]) });
 
 /** Une trace SANS nom : le champ nominatif devient null, et l'on garde de quoi le relire (l'id de la fiche). */
 export function secoursEintrag(e) {
@@ -57,7 +57,7 @@ export function secoursSchreiben({ weltKurz, ts, werkzeug, akteur, photo, fehler
   writeFileSync(ziel, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug, akteur, photo, fehler, spuren: eintraege }, null, 2), "utf8");
   console.error(`${fehler}\n  La trace COMPLÈTE (sans nom : les fiches par leur id) est gardée dans ${ziel} :`);
   for (const e of eintraege) console.error(`    · ${e.id} ${e.aktion}`);
-  console.error(`  R6 recopiera depuis ce fichier : node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=${weltKurz} --aus-secours=${ziel}   (essai à blanc ; puis --erwartet=${eintraege.length} --akteur=${akteur} --anwenden)`);
+  console.error(`  R6 recopiera depuis ce fichier : node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=${weltKurz} --aus-secours=${ziel}   (essai à blanc : il dit le --erwartet exact, les traces déjà en base en moins — au plus ${eintraege.length} ; puis --erwartet=<n du plan> --akteur=${akteur} --anwenden)`);
   return ziel;
 }
 

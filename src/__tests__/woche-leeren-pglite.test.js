@@ -535,6 +535,58 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
     });
   });
 
+  //  tour 4 (n-1, sonde W6) : un CAS RÉUSSI dont la relecture échoue — l'app réécrit la clé juste
+  //  après, ou le réseau tombe. La semaine EST vidée : on ne sort pas avant la trace.
+  const casPuisApp = (wurf) => async (w, q) => {
+    const t = q.trim();
+    if (/^update public\.app_state set value/.test(t) && t.includes(`'plan:week:${B}'`) && !/^do /.test(t)) {
+      const r = await sqlSp(w, q);
+      await sqlSp(w, `update public.app_state set version = version + 1 where key = 'plan:week:${B}'`);
+      casPuisApp.fait = true;
+      return r;
+    }
+    if (wurf && casPuisApp.fait && /^select value, version from public\.app_state where key = 'plan:week:/.test(t)) throw new Error("réseau coupé (banc)");
+    return sqlSp(w, q);
+  };
+  for (const [nom, wurf, motif] of [["l'app réécrit la clé avant la relecture", false, /ne se relit pas comme écrite \(version \d+, attendue \d+\)/],
+    ["la relecture tombe (réseau)", true, /relecture de plan:week:07\.09-13\.09\.26 impossible \(réseau coupé \(banc\)\)/]]) {
+    it(`n-1 · CAS réussi, ${nom} : trace « tabellen_nicht », tables intactes, rc 1, « le KV EST vidé »`, async () => {
+      await inTx(async () => {
+        casPuisApp.fait = false;
+        const tab = await tabellen(B);
+        const vorKv = await wert(`plan:week:${B}`);
+        const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: casPuisApp(wurf), freigabe: true });
+        expect(r.code).toBe(1);
+        expect(r.text).toMatch(motif);
+        expect(r.text).toMatch(/ÉCHEC : .*Le KV EST vidé \(le compare-and-swap a répondu « écrit »\), les tables ne sont PAS touchées ; la trace posée au Verlauf le dit \(woche_geleert_tabellen_nicht\)\. Photo backup:woche-ersetzen:\S+\. Retour possible : /);
+        expect(r.text).not.toMatch(/Rien n'est écrit/);
+        expect(await wert(`plan:week:${B}`)).not.toEqual(vorKv);
+        expect(await tabellen(B)).toEqual(tab);
+        const ev = await roh("select aktion, payload from public.event_log where aktion like 'woche_geleert%'");
+        expect(ev.map((e) => e.aktion)).toEqual(["woche_geleert_tabellen_nicht"]);
+        expect(JSON.stringify(ev[0].payload)).toMatch(/relecture du KV non conforme/);
+      });
+    });
+  }
+
+  it("n-1 · CAS réussi, relecture non conforme ET trace refusée : le secours est écrit, rc 1", async () => {
+    await inTx(async () => {
+      casPuisApp.fait = false;
+      const f = casPuisApp(false);
+      const faux = async (w, q) => (/select public\.verlauf_anhaengen/.test(q) && casPuisApp.fait ? [{ r: { neu: 0, bereits: 0 } }] : f(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(1);
+      const notfall = /est gardée dans (\S+) :/.exec(r.text);
+      expect(notfall).not.toBeNull();
+      const n = JSON.parse(fs.readFileSync(notfall[1], "utf8"));
+      expect(n.spuren.map((e) => e.aktion)).toEqual(["woche_geleert_tabellen_nicht"]);
+      expect(r.text).toMatch(/ÉCHEC : la semaine EST vidée, mais sa trace au Verlauf manque/);
+      //  tour 4 (n-4a) : la commande imprimée ne fige pas --erwartet sur le total — le plan à blanc dit le reste à poser.
+      expect(r.text).toMatch(/essai à blanc : il dit le --erwartet exact, les traces déjà en base en moins — au plus 1 ; puis --erwartet=<n du plan> --akteur=/);
+      expect(r.text).not.toMatch(/puis --erwartet=1 --akteur/);
+    });
+  });
+
   it("R6 · la relecture du compare-and-swap exige AUSSI la version suivante", async () => {
     await inTx(async () => {
       const faux = async (w, q) => {
