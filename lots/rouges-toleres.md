@@ -26,3 +26,8 @@ Hors liste, pour mémoire. Ce sont des rouges de procédure SUR LES BRANCHES DE 
 2. Lot neuf « rouges-charge » pour 3 et 4 : une seule fenêtre, puisque c'est la même cause (charge).
 3. Points 5 et 6 : mesure rapide par K3 ou par le lot neuf.
 4. Critère de fin : la suite entière sur la tête du train à 0 rouge, sans aucune borne montée. Le coordinateur l'écrit dans ETAT et dans ANTWORTEN.
+
+## Mesure n486 (K3, 06.11, 18 h 40)
+- SEUL, sur la prod 0da52d588 : `npx vitest run src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js`, EXIT=0, 9 tests sur 9.
+- DANS LA SUITE ENTIÈRE, sur e3cbfb137 (= 0da52d588 sans les 3 correctifs ni les artefacts post-correctifs, qui ne touchent pas n486) : VERT. Il est absent des 7 fichiers rouges (4400 passés sur 4408).
+- Conclusion : n486 n'est pas rouge sur la prod actuelle, ni seul ni dans la suite. Le rouge vu par droits-fuites sur l'ancienne base n'est pas reproduit ; il reste à le rejouer dans la composition de droits-fuites pour savoir s'il dépend de l'ordre.
