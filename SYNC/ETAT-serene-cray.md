@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 05:35 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 05:52 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -52,6 +52,13 @@
        - hotfix : UN relecteur pour les deux angles ; le portage n'est relu à part que s'il y a eu un conflit à résoudre ;
        - e09 : un contrôle de conformité ÉTROIT (diffs, les deux bancs changés, sans mutants, sans chaîne, sans copie complète du dépôt) ;
        - d5 et r355 : déjà un relecteur par tour, inchangés hors bascule.
+  **Décisions du coordinateur, 05:31 et 05:35 Berlin** (après mon RENDU e09 et mon RECYCLE) :
+     - e09 va dans B seulement (t19, cherry-pick -x, tête locale 58a20d623), par la chaîne et le banc du train. Rien vers A : l'option de retour reste au plus petit. Rien vers la prod sans le go de Wilfrid.
+     - Je mène hotfix+H1 (wf_12c60431-544) et d5 (wf_6d539f81-930) jusqu'aux livraisons : patch ca85 (pour le go de Wilfrid), patch A sur ed9777fb2, patch B posé à blanc sur 4bc7f3320. Aucun nouveau travail d'ici là.
+     - Ensuite je RECYCLE (mon contexte est à 476 k tokens, au-delà des 300 k de lauf4-lot), avec une note de reprise ici.
+     - Hotfix (P1) : un 2e relecteur INDÉPENDANT, en Opus 5, après l'acceptation du premier. C'est la seule exception au GO 04:42. Le GO tient malgré « ultracode », un réglage serveur actif sur nos deux sessions depuis 04:33 UTC : si le quota tombe, toute la flotte s'arrête.
+     - Je l'ai écrit dans scratchpad/edit548-hotfix-v2.py, qui remplace la v1 et sera appliqué à la frontière, avant bascule548. À chaque tour, le premier relecteur couvre les deux angles. S'il n'a aucun bloquant, le 2e passe (relecture:independant#<tour>) : il ne voit pas son rapport et suit sa propre méthode. Un bloquant de l'un ou de l'autre ouvre la reprise.
+     - Essai à blanc sur une copie, avec des agents simulés. Les 5 scénarios donnent l'ordre attendu : les deux acceptent ; le 2e rejette puis accepte ; le 1er rejette ; le 2e rejette à chaque tour (arrêt au tour 3) ; le 2e meurt. hotfix:ca85 garde son modèle (cache) ; tous les autres tournent en claude-opus-5.
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ **49cd96fea** (poussé à 04:25 UTC, en avance rapide depuis ca26d741d, sans force). Plus rien en local qui ne soit poussé.
@@ -1139,4 +1146,5 @@ index edebcbd11..04142a11d 100644
   - e09a1ad6e n'est sur aucune base : ni ca85b48a4, ni a1af85c58, ni ed9777fb2, ni 4bc7f3320. Sans lui, les deux commits y donnent un conflit modify/delete.
   - La suite e09a1ad6e, 8026b4780, 49cd96fea, posée à blanc, est PROPRE sur les 4 bases (arbres fcc314c99, fb3f8d74a, 43816659c, a507de74a), et les 16 comptes fixes sont tenus. 573f3dae6 n'y change rien : sur ca85 et B, son contenu y est déjà (même arbre avec ou sans lui).
   - e09a1ad6e change le build, donc le bundle. Il ne part que sur le go du coordinateur, et sur celui de Wilfrid pour la prod.
+- **Décision du coordinateur (05:31 Berlin)** : la suite e09a1ad6e + 8026b4780 + 49cd96fea va dans B seulement (t19, cherry-pick -x, tête locale 58a20d623), par la chaîne et le banc du train, puis le push. Rien vers A. Rien vers la prod sans le go de Wilfrid.
 - Reste : rien de mon côté. Les worktrees d'e09 sont retirés (.claude/worktrees vide).
