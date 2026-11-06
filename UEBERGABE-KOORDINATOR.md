@@ -277,3 +277,26 @@ Lis d'abord cette section, puis ETAT-BASCULE.md (sections « MISE À JOUR 17:30 
 
 ### 13.7 ORDRE DE WILFRID 18:55 : les rouges tolérés DOIVENT être corrigés
 Voir lots/rouges-toleres.md, qui contient 6 rouges, leur cause, leur état et le geste à faire. Points 1 et 2 : corrigés sur k3/rouges 974376f61, en relecture K3-t3. Points 3 (g6 ②, charge) et 4 (josan-v2-001, timeout) : à corriger SANS monter de borne, par un lot neuf « rouges-charge ». Point 5 (n486) : à mesurer sur la prod. Point 6 (v10.oeil-sol sans dist) : à rendre explicite. Rien de tout cela n'est plus « admis » pour un train futur. Le critère de fin est la suite entière à 0.
+
+### 13.8 Problèmes SERVEUR et GATE-SWEEP encore ouverts (ajout 19:00, demandé par Wilfrid)
+Source gate-sweep : origin/coord/sync-fenetres:SYNC/ETAT-gate-sweep.md (564 lignes ; patchs et bundle dans SYNC/REPRISE-gate-sweep/).
+
+**Gate-sweep, la file d'écritures du client (H2 / H2-bis). Défauts OUVERTS pour le train 22 (geste d'écran, jeton App.jsx, validation de Wilfrid) :**
+1. storage.js:1024, `kontoAngleichen` (`const meins=fremd[id]`) : au retour d'un compte, ses écritures garées repartent seules en file, sans âge ni regard. Il faut un geste explicite qui les reprenne.
+2. storage.js:1113/1114, `ausstandMerken` : une saisie déposée sans compte connu n'est pas signée, et le rejeu l'envoie sous le compte suivant.
+3. storage.js:1021/1022 : une entrée sans signature est rangée sous le compte connecté.
+4. supabase.js:353 : une part lue avant un changement de droits peut être réécrite comme valeur entière. Le mécanisme teil_umfang a été retiré, faute de sortie à l'écran.
+5. La paire `state:dispomsgs|nachrichten` du semis (josan-v2-001 ⑥ / r35) : c'est un DROIT, Wilfrid décide. C'est aussi la « garde serveur sur state:dispomsgs » déclarée par dispoteam-modern.
+6. Pas de quarantaine « ? » tant qu'aucun geste ne permet d'en sortir.
+7. portee() (scripts/v10/lauf4/leser-anker.mjs:154) borne le parcours à 500 composants et TRONQUE SANS LE DIRE (ancre lohn-nachweis-azk-korrektur 9→4 en V3, 2→1 en K7). Elle doit au minimum signaler la troncature.
+8. Mineurs déclarés : h2GleicheIndizes ; zurEntscheidungParken pose « kollision » sur un « verweigert » ; « Prüfen & senden » n'est atteignable que hors ligne ; korbAnhaengen sans plafond ; quelques bancs qui ne prouvent rien (vorab de schreibungVormerken, garde 2986, `||stand.am`).
+9. Report vers A : cherry-pick -x des correctifs H2 (liste exacte des 37 commits dans ETAT-gate-sweep.md, SAUF a0cc2762b), plus H2-bis après acceptation de T7 (9 commits + 67f0af664, sans artefacts). Jamais de merge contenant ca85b48a4 vers A. Le commit 3c3577d6a (épingle sim5 2420 → 2422) efface sim5 ⑨ sur A.
+10. Non poussés et sauvés seulement en patchs : E3 (a)…(e) dans ag-E3/ ; les 98 ancres dans anc64-train21.bundle ; h2-ca85 dans h2-ca85/. À reprendre ou à classer.
+
+**Serveur (base Supabase et fonctions SQL) :**
+- AUCUNE migration posée le 06.11. File de pose : §6 et lots/*.md. 140200 (anrufen) passe AVANT le client ; 140000 (dispoteam) AVANT le client ; 120000–120500 (droits-fuites) AVANT le client, sinon « Prüfung nicht möglich ».
+- droits-fuites, c'est-à-dire les fuites de droits côté serveur : 6 fonctions SQL, tour 3 non rendu (lots/droits-fuites.md).
+- Lenteur serveur (g6, chargement pglite) : lot à cadrer ; g6 ② est aussi dans lots/rouges-toleres.md.
+- notifv2 n'a pas de cloche médicale ; 106 entrées ist sans maId ; 1 MA réelle active sans fiche ; 16 comptes test actifs à archiver, jamais DELETE.
+- serene-H3 : un 401 du serveur pendant la photo d'avant vide le filet d'une semaine (chat+backup REJETÉ, tour 5).
+- Gel du staging : respecté. Personne n'ouvre l'app du staging ni celle de la prod.
