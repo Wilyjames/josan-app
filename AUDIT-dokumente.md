@@ -57,4 +57,6 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
   Le lot droits-fuites ne touche pas `file:*` : rien à déduire.
 
 ## Reste à lire
-Nachweise/échéances, Postfach (LN + Baustelle), DokumentAnsicht (liens signés), upload hors ligne, anschlaege, notation, erfahrung, dokumentation, QM.
+- Nachweise / échéances (`verwaltung/logic.js` dokumentStatus, warnStufe, `ablaufBestand.js`) : survolé, pas de constat ; recoupe le domaine Verwaltung et droits-fuites Ma-2 (120510).
+- DokumentAnsicht (« In der App senden », `file:dokp-*` via `c15_e16_dokp_beteiligt`) : recoupe droits-fuites `dokumente_vor_ganzer_geste` ; non rejoué.
+- Upload hors ligne d'un LN (`ln/hooks.js:80-95`, pas de file d'attente, l'erreur réseau remonte) : à juger (Wortlaut : hors ligne = planning + Anfragen).
