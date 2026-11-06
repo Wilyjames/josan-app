@@ -137,4 +137,15 @@ describe("ist-maid — l'écrivain pose le maId de la cellule", () => {
     await setzen(0, "Anna Erfunden", { bis: "16:00" });
     expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:00", maId: ID_A });
   });
+  //  Contre-relecture T2 (A-1, sonde T6 du relecteur) : semaine absente, maId NOMMÉ ET ancien → le nommé.
+  it("⑩ T6 · semaine absente : le nommé l'emporte sur l'ancien, sinon l'ancien, sinon rien", async () => {
+    await setzen(0, "Anna Erfunden");
+    for (const k of Object.keys(MEM)) if (k.includes("plan:week")) delete MEM[k];
+    await setzen(0, "Anna Erfunden", { bis: "16:00", person: { name: "Anna Erfunden", maId: "ma-genannt" } });
+    expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:00", maId: "ma-genannt" });
+    await setzen(0, "Anna Erfunden", { bis: "16:30" });
+    expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:30", maId: "ma-genannt" });
+    await setzen(2, "Dora Ohneid");
+    expect(Object.prototype.hasOwnProperty.call((await ist())[eKey(TAG, 0, 0, 2)], "maId")).toBe(false);
+  });
 });
