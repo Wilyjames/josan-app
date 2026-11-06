@@ -8,7 +8,8 @@
 //   ② ruheTage > 0 : durée fixe sur SA clé (Team : 7 jours) ;
 //   ③ les deux clés ne se taisent pas l'une l'autre ;
 //   ④ le composant : props Team gardées ; Team prend le jour sous le nom
-//      « team » ; son « Später » écrit SA clé ; l'épingle D5 tient.
+//      « team » ; son « Später » écrit SA clé ; l'épingle D5 tient ; Team ne
+//      note jamais le jour de l'accueil (Relecture P2 M1).
 // ============================================================
 import process from "node:process";
 process.env.TZ = "Europe/Berlin";
@@ -74,6 +75,9 @@ describe("union ④ le composant", () => {
   it("le « Später » de Team écrit SA clé ; celui de l'accueil compte dans le rythme", () => {
     expect(KOMP).toMatch(/if \(ruheTage > 0\) \{ try \{ window\.localStorage\.setItem\(ruheKey, String\(Date\.now\(\)\)\); \}/);
     expect(KOMP).toMatch(/else spaeterMerken\(\);/);
+  });
+  it("Relecture P2 M1 : la fenêtre Team ne note pas le jour de l'accueil (banc vivant : push-einladung-team-m1)", () => {
+    expect(KOMP).toMatch(/const sichtbar = !\(ruheTage > 0\) && \(ios \|\| art === "einladung"\);/);
   });
   it("une seule fois le calcul de « sichtbar » (pas la ligne D5 en double)", () => {
     expect(KOMP.match(/const sichtbar = /g)).toHaveLength(1);

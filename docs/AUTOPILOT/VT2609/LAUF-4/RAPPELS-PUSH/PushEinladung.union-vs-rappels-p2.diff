@@ -1,6 +1,6 @@
 --- rappels-p2:PushEinladung.jsx
 +++ union:PushEinladung.jsx
-@@ -29,8 +29,17 @@
+@@ -34,8 +34,17 @@
  
  export const EINLADUNG_RUHE_KEY = SPAETER_KEY;
  
@@ -20,7 +20,7 @@
  export { einladungMerken };   // D5 (ma-erreichbarkeit) : montrée = tue le reste du jour
  
  /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
-@@ -64,12 +73,17 @@
+@@ -98,12 +107,17 @@
    );
  }
  
@@ -40,18 +40,21 @@
    const [vRuht, setVRuht] = useState(() => verweigertRuht());
    // Sur PC, on attend la réponse du serveur avant de décider (sinon l'invite clignote puis cède à la carte QR).
    const [abdeckung, setAbdeckung] = useState(undefined);
-@@ -83,7 +97,7 @@
+@@ -116,16 +130,21 @@
+   }, [mobil]);
    useEffect(() => { if (status === "aktiv") zuruecksetzen(); }, [status]);
  
-   const bereit = mobil || abdeckung !== undefined;
 -  const wer = "einladung";   // l'endroit qui prend le jour (plafond) ; la fenêtre Team (dispoteam) dira "team" à l'union
 +  const wer = ruheTage > 0 ? "team" : "einladung";   // l'endroit qui prend le jour (plafond) : la fenêtre Team, ou l'accueil
    const frei = tagFrei(wer);
-   const qr = qrHatVorrang(mobil, abdeckung);
-   const ios = bereit && frei && !qr && installHinweisZeigen(status, weg, iosOhneInstallation());
-@@ -93,7 +107,11 @@
+   const { ios, art } = einladungEntscheid({ mobil, abdeckung, status, ruht: weg, verweigertRuht: vRuht, frei, iosOhne: iosOhneInstallation() });
+   //  D5 : le jour se note (un pas du rythme) quand l'INVITE se montre (activer, ou iPhone : installer) — pas la ligne « bloqué » (n5).
+-  const sichtbar = ios || art === "einladung";
++  //  Relecture P2 M1 : la fenêtre Team (ruheTage > 0) a SA clé ; elle ne note jamais le jour de l'accueil.
++  const sichtbar = !(ruheTage > 0) && (ios || art === "einladung");
    useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
-   useEffect(() => { if (sichtbar) tagBelegen(wer); }, [sichtbar, wer]);
+   //  Plafond : tout affichage prend le jour (invite, iPhone, ligne « bloqué »).
+   useEffect(() => { if (ios || art) tagBelegen(wer); }, [ios, art, wer]);
    useEffect(() => { if (art === "verweigert") verweigertMerken(); }, [art]);
 -  const spaeterGeste = () => { spaeterMerken(); setWeg(true); };
 +  const spaeterGeste = () => {
@@ -62,7 +65,7 @@
  
    if (ios) return (
      <aside className="push-einladung" data-anker="start.push-installieren" aria-label={tt("Benachrichtigungen")}>
-@@ -127,15 +145,15 @@
+@@ -159,15 +178,15 @@
    };
  
    return (
