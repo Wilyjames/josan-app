@@ -23,8 +23,8 @@
 --  SEUL rôle de la voie read-only (constante v_rolle ci-dessous ; si le rôle
 --  n'existe pas, aucun grant). Décision §0 : une seule porte qui ne rend que des
 --  comptes, plutôt que d'ouvrir 121 fonctions (« lecture prod = comptages »).
--- RÔLE : supabase_read_only_user, HYPOTHÈSE en attendant le select current_user
---  de A par lancer-ro (bus 20261106T22…-B_trig-A). À remplacer ici seulement.
+-- RÔLE : supabase_read_only_user, CONFIRMÉ par A (select current_user par
+--  lancer-ro, prod lecture seule, 06.11 22:47Z, bus 20261106T224550Z-A-B_trig-so3o).
 -- NICHT GEÄNDERT : aucune fonction de parité, aucun registre, aucun déclencheur,
 --  aucune donnée ; aucun objet de droits-fuites.
 -- REJOUABLE : create or replace ; revoke/grant idempotents.
