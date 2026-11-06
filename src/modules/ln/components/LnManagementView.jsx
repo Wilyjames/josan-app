@@ -12,6 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
+import { lesbar, lesbarAufHell } from "../../../lib/farbeLesbar.js";
 import { useEffect, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -104,7 +105,7 @@ const Kpi = KpiKachel;
 function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
-  return <span className="wchip" style={{ background: C.primPale, color: C.primDeep }}
+  return <span className="wchip" style={{ background: C.primPale, color: lesbarAufHell(C.primDeep) }}
     title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
 }
 function ContactActions({ tel, mail }) {
@@ -560,7 +561,7 @@ export default function LnManagementView(props) {
     return (
       <div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}
         style={fokus ? { outline: `2px solid ${C.amber}`, outlineOffset: 2, borderRadius: 10 } : undefined}>
-        {fokus && <div className="hint" style={{ color: C.amber, fontWeight: 700 }}>
+        {fokus && <div className="hint" style={{ color: lesbar(C.amber), fontWeight: 700 }}>
           ↳ {tt("Aus der Benachrichtigung geöffnet")}</div>}
         <div className="ln-card-h">
           <span className="ln-card-tag">{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
@@ -600,7 +601,7 @@ export default function LnManagementView(props) {
             {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
-          <div className="hint" style={{ color: C.amber }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
+          <div className="hint" style={{ color: lesbar(C.amber) }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
 
         {/* Fichiers reçus — Wortlaut 57 : un LN peut porter PLUSIEURS PDF. */}
         {e.fileId &&
@@ -608,7 +609,7 @@ export default function LnManagementView(props) {
             {dateienVon(e).map((d, di) =>
               <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
                 {geoeffnet.current.has(d.fileId) ? "✓" : "📎"} {d.fname || tt("Nachweis ansehen")}</button>)}
-            {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>
+            {mussOeffnen(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>
               · {dateienVon(e).length > 1
                 ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
                 : tt("zuerst öffnen")}</span>}
@@ -637,7 +638,7 @@ export default function LnManagementView(props) {
               data-anker="lnb-sakra-anschreiben" data-id={e.key}
               onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
             {!zz.ziele.length &&
-              <span className="fns" style={{ color: C.red, fontWeight: 700 }}>
+              <span className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
             <button className="linkbtn" style={{ color: "var(--st-ok)" }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
@@ -928,7 +929,7 @@ export default function LnManagementView(props) {
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
             <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
             {bNiemand &&
-              <div className="fns" style={{ color: C.red, fontWeight: 700 }}>
+              <div className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</div>}
             <div className="rowbtns no-print">
               <button className="btn-mini" disabled={bNiemand}
@@ -952,7 +953,7 @@ export default function LnManagementView(props) {
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
-            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: C.amber }}>🔒 {tt(boxZuGrund(box))}</div>}
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}>🔒 {tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet

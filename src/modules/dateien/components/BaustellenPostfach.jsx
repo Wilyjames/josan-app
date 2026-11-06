@@ -10,6 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
+import { lesbar } from "../../../lib/farbeLesbar.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -559,9 +560,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           title={ziele.length ? ziele.map((z) => z.title).join(", ") : keinZielWort()}>
           🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
         </span>
-        {gleicherTagZiele(ziele) > 0 && (<span className="fns" data-anker="postfach.gleicher-tag" style={{ alignSelf: "center", color: C.amber }}>⚠ {GLEICHER_TAG_HINWEIS(gleicherTagZiele(ziele), tt)}</span>)}{/* EXT-26 · Inhaber-Entscheid (a) : plusieurs Kästen le même jour reçoivent le même LN — dit, avec leur nombre · n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
+        {gleicherTagZiele(ziele) > 0 && (<span className="fns" data-anker="postfach.gleicher-tag" style={{ alignSelf: "center", color: lesbar(C.amber) }}>⚠ {GLEICHER_TAG_HINWEIS(gleicherTagZiele(ziele), tt)}</span>)}{/* EXT-26 · Inhaber-Entscheid (a) : plusieurs Kästen le même jour reçoivent le même LN — dit, avec leur nombre · n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
         {!ziele.length && befund.storniert.length > 0 && (
-          <span className="fns" style={{ alignSelf: "center", color: C.amber }}>
+          <span className="fns" style={{ alignSelf: "center", color: lesbar(C.amber) }}>
             ⚠ {tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")}
           </span>)}
       </div>

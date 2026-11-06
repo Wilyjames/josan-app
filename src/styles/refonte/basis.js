@@ -86,8 +86,10 @@ export const REFONTE_BASIS_CSS = `
  .shell .content .jw .jw-wert{white-space:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible}
  .shell .content .jw{height:auto;min-height:40px}
  .shell .content .table-scroll.tbl-karten>.tbl{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+ .shell .content .table-scroll:has(>.tbl.tbl-karten):not(.tbl-karten){max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
 }
 @media (max-width:620px) and (pointer:coarse){
  .shell .content .linkbtn{min-height:40px;display:inline-flex;align-items:center}
 }
+[data-theme=dark] .datum-feld.leer .datum-anzeige.datum-anzeige{color:var(--tx-muted)}
 `;

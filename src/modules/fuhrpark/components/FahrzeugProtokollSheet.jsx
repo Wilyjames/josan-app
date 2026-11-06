@@ -21,6 +21,7 @@ import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js";
 import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung } from "../logic.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
@@ -167,7 +168,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               {letzte && Number(letzte.km) >= 0 && (
                 <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}
                   {(() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return false; } })()
-                    && <b className="fz-prot-ungesendet" style={{ color: C.red }} role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
+                    && <b className="fz-prot-ungesendet" style={{ color: lesbar(C.red) }} role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
               <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>

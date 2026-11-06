@@ -17,6 +17,7 @@ import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgel
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
   anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile } from "../rechnung.js";
 import { wochenTage } from "../management.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 function Sec({ n, t, sub, children }) {
   return (
@@ -228,7 +229,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
           {/* MODE MANUEL — Baustelle, OHNE Leistungszeitraum (§133) */}
           {zrModus === "manuell" && <>
-            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+            <div className="fns" style={{ margin: "2px 0 6px", color: lesbar(C.slate) }}>
               {tt("Direkte 1:1-Zuordnung — kein Leistungszeitraum.")}
             </div>
             <JosanWahl className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
@@ -255,7 +256,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
           {/* MODE A-NUMMER — clé universelle, éventuellement ∩ Zeitraum (§139) */}
           {zrModus === "anr" && <>
-            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+            <div className="fns" style={{ margin: "2px 0 6px", color: lesbar(C.slate) }}>
               {tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
             </div>
             {anrListe.length
@@ -305,10 +306,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                   ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
                       🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
                     </div>
-                  : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                  : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
                       🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
                     </div>)
-              : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+              : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
                   ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
                 </div>)}
             <div className="rowbtns">
@@ -416,7 +417,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 <span className="wchip slate">{tt("abgelehnt")}</span>
               </div>
               <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
-              <div className="fns" style={{ color: C.slate }}>
+              <div className="fns" style={{ color: lesbar(C.slate) }}>
                 ✕ {tt("Vorschlag abgelehnt")}{e.abgelehntVon ? ` · ${e.abgelehntVon}` : ""}
               </div>
               <div className="rg-actions no-print">
