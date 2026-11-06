@@ -22,3 +22,16 @@ Patch : droits-fuites-t23-correctif.patch (s'applique sur b4fca09ab).
 Avec le patch, sur b4fca09ab + d772bf88e : droits-fuites + anrufen + w4 (2) + lot-b (6) = 23 fichiers, 365/365 ;
 k4/fit-bereinigen-glocke + lot-c/eigen-lesen-schnell + h2 (40 fichiers) = EXIT=0.
 Hors lot : rechte/rollen-inventar-wache est aussi rouge sur la prod t23 nue (mesure A.rel-paie).
+
+## kv-droits-t23 1faa9e64b (A10/A11 + greffe verborgen en tête)
+- 100100 identique à d1ee9cf33 (acceptée). 100000 : seule la greffe de app_state_ma_verborgen change (en TÊTE de liste,
+  'v_gk in (''state:msgs'',') ; la fin de liste reste le motif de droits-fuites B1.
+- 20261108100200 (A10/A11) : des lignes app_state_teilrecht seulement (aucune fonction, aucun droit).
+  state:dokumentation_regeln → sonder.doku_schwellen (GF, Admin) ; state:smart-bilanz → sonder.josan_bilanz (GF, TL, QM, Admin) ;
+  state:sentinelle → tout profil Dispo AJOUTE un constat (fenêtre de 200), le journal entier par sonder.werksreset (Admin).
+  Les écrivains de l'app exigent les mêmes droits (dokumentation/repository.js:958, smart/bilanzRepository.js:36),
+  et sentinelle.js:97 ne fait qu'ajouter (slice(-200)) : aucune fonction retirée.
+- Arbre droits-fuites-t23 b4fca09ab + d772bf88e + le correctif ci-dessus + les 3 migrations kv-droits et leurs bancs :
+  droits-fuites + anrufen + kv-droits = 19 fichiers, 348/348, EXIT=0. kv-droits-a11 avec KVD_ROT=1 : 3 rouges / 7 (il mord).
+- Train : les 7 conflits de liste client (kvEigen.js, w4-kv-eigen-adapter, s1-ma-parcours, s1-rls-fermer, lot-c,
+  rechte/zurueck-auf-27-10 ×2) se résolvent par UNION (même méthode que C.aud-droits 220621Z, 210/210). Non refaits ici.
