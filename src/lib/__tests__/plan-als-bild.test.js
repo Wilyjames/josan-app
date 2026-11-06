@@ -305,6 +305,9 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
     // clés que le texte envoyé solde vraiment (`waEintraege`) : `curKey` seul marquait
     // « reçues » les cellules d'un homonyme absentes du texte. Le comportement de
     // `waEintraege` est gardé par src/__tests__/ma-erreichbarkeit/tour8-mj1b-m1-m2.test.jsx.
-    expect(APP).toMatch(/const gesendet=\(\)=>\{const t=new Date\(\)\.toISOString\(\);setWaState\(\{\.\.\.waState,\.\.\.waEintraege\(week,eins,cur,data\.stammdaten,t,waState\)\}\);\};/);
+    // Tour 9 (même lot) : le geste passe par `waGesendet` — la liste des orphelines part
+    // d'abord dans state:wa_ohne, puis les clés ; un refus se DIT (toast) et ne pose rien.
+    // Comportement : src/__tests__/ma-erreichbarkeit/tour9-wa-ohne-kv-spiegel-pglite.test.js.
+    expect(APP).toContain('const gesendet=()=>{waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});};');
   });
 });

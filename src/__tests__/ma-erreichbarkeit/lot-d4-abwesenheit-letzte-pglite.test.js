@@ -84,6 +84,7 @@ afterAll(async () => { if (db) await db.close(); });
 beforeEach(async () => {
   await db.exec(`delete from public.notifications where quelle_id like 'bestaetigung-erinnerung:%'`);
   await kv("state:wa", WA);
+  await kv("state:wa_ohne", {});
   await kv("state:verwaltung", { urlaubFreigaben: {} });
 });
 
@@ -183,6 +184,40 @@ describe("tour 8 (m1) · la liste « ohne:<wk> » du client", () => {
     const leer = (await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, '[]'::jsonb, '{}'::jsonb) o
       where o.ma_id = 'm7'`, [JSON.stringify({ ...WA, [`ohne:${TAG}_jon doe`]: "" })])).map((x) => x.name).sort();
     expect(leer).toEqual(["John Doe", "Jon Doe"]);
+  });
+});
+
+describe("tour 9 · la liste des orphelines vit dans state:wa_ohne (kv_spiegel.wa = « an »)", () => {
+  //  m7 n'a que deux cellules ouvertes : lundi « Jon Doe » (b0:t0:p2) et mardi « John Doe » (b0:t1:p2).
+  //  Listées orphelines à l'envoi sous LEURS clés, elles n'ont rien reçu : aucune cloche pour m7.
+  const LISTE = { [`${TAG}_jon doe`]: "b0:t0:p2", [`${TAG}_john doe`]: "b0:t1:p2" };
+  it("le rappel lit state:wa_ohne : les cellules listées ne sont pas « gesendet »", async () => {
+    await kv("state:antraege", []);
+    await kv("state:wa_ohne", LISTE);
+    const r = await lauf();
+    expect(r.lauf).toBe("gelaufen");
+    expect(await m7()).toEqual([]);
+    expect(await lebend()).toEqual([Q("h1", 1)]);
+  });
+  it("témoin : liste vide → m7 est rappelé ; state:wa ne porte plus de « ohne: »", async () => {
+    await kv("state:antraege", []);
+    await kv("state:wa_ohne", { [`${TAG}_jon doe`]: "", [`${TAG}_john doe`]: "" });
+    await lauf();
+    expect(await m7()).toEqual([Q("m7", 1)]);
+  });
+  it("state:wa_ohne illisible ou absente : le rappel tourne (sans la liste), et le dit", async () => {
+    await kv("state:antraege", []);
+    for (const wert of ["kaputt{", "[]"]) {
+      await db.exec(`delete from public.notifications where quelle_id like 'bestaetigung-erinnerung:%'`);
+      await kv("state:wa_ohne", wert);
+      const r = await lauf();
+      expect(r.lauf, wert).toBe("gelaufen");
+      expect(r.ohne_liste_unlesbar, wert).toBe(true);
+      expect(await m7(), wert).toEqual([Q("m7", 1)]);
+    }
+    await db.exec(`delete from public.app_state where key = 'state:wa_ohne'`);
+    const r = await lauf();
+    expect(r.ohne_liste_unlesbar).toBe(false);
   });
 });
 

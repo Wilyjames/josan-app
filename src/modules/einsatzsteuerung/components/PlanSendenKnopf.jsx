@@ -21,7 +21,8 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
-import { planAnAlleSenden, planSendenLage, versandUnvollstaendig } from "../planSenden.js";
+import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
+import { useWaOhne } from "../useWaOhne.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
@@ -36,8 +37,10 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
   // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
   const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
-  const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten, ausser }),
-    [week, waState, data, ausser]);
+  //  Tour 9 : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture.
+  const waOhne = useWaOhne();
+  const lage = useMemo(() => planSendenLage({ week, waState: waSicht(waState, waOhne), stammdaten: data && data.stammdaten, ausser }),
+    [week, waState, waOhne, data, ausser]);
   //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces

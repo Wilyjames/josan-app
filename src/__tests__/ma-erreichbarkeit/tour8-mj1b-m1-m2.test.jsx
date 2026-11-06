@@ -29,13 +29,19 @@ const tp = () => ({ uhrzeit: "07:00-15:00", kunde: "K", status: "" });
 const z = (gm, maId) => ({ funktion: "SAKRA", gemeldet: gm, ...(maId ? { maId } : {}) });
 const leer = () => [{}, {}, {}, {}, {}, {}, {}];
 
+//  Tour 9 : `ws` est la VUE (PS.waSicht) — state:wa et la liste state:wa_ohne, chacune écrite
+//  par son setter ; state:wa ne reçoit jamais de clé « ohne: » (miroir kvs_wa).
 async function klick(W, ws, S) {
-  const lage = PS.planSendenLage({ week: W, waState: ws, stammdaten: S });
-  let msgs = []; let neu = ws;
+  const wa = Object.fromEntries(Object.entries(ws).filter(([k]) => !k.startsWith("ohne:")));
+  const ohne = Object.fromEntries(Object.entries(ws).filter(([k]) => k.startsWith("ohne:")).map(([k, v]) => [k.slice(5), v]));
+  const lage = PS.planSendenLage({ week: W, waState: PS.waSicht(wa, ohne), stammdaten: S });
+  let msgs = []; let neu = wa; let neuOhne = ohne;
   if (lage.zuSenden.length) await PS.planAnAlleSenden({ week: W, wi: 0, hinweise: {}, stammdaten: S, wochen: [W], eins: lage.einsaetze,
-    nurNeue: true, waState: ws, setMsgs: (f) => { msgs = f([]); return true; }, setWaState: (f) => { neu = f(ws); return true; },
+    nurNeue: true, waState: PS.waSicht(wa, ohne), setMsgs: (f) => { msgs = f([]); return true; }, setWaState: (f) => { neu = f(wa); return true; },
+    setWaOhne: (f) => { neuOhne = f(ohne); return true; },
     toast: () => {}, bestaetigen: async () => true, meldeAlle: async () => {}, antraege: [], freigaben: {}, statusMap: new Map() });
-  return { envoyes: msgs.map((m) => m.name), ws: neu };
+  expect(Object.keys(neu).filter((k) => k.startsWith("ohne:"))).toEqual([]);
+  return { envoyes: msgs.map((m) => m.name), ws: PS.waSicht(neu, neuOhne) };
 }
 const drei = async (W, S) => { let ws = {}; const e = []; for (let i = 0; i < 3; i++) { const r = await klick(W, ws, S); e.push(r.envoyes); ws = r.ws; } return { envois: e, ws }; };
 
@@ -105,12 +111,14 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
       expect(PS.planSendenLage({ week: W, waState: c2.ws, stammdaten: S9 }).zuSenden).toEqual([]);
       expect((await klick(W, c2.ws, S9)).envoyes).toEqual([]);
     });
-    it("wa.me : waEintraege écrit la clé ET la liste des orphelines", () => {
+    it("wa.me : waEintraege écrit la clé (state:wa) ; waOhneEintraege la liste des orphelines (state:wa_ohne, tour 9)", () => {
       const W = wJ(); const eins = PS.personenKanon(PS.planSendenEinsaetze(W), STAMM).eins;
       const e = PS.waEintraege(W, eins, "John Doe", STAMM, "T");
       expect(e[wKey(TAG, "Jon Doe")]).toBe("T");
-      expect(e[PS.waOhneSchluessel(wKey(TAG, "Jon Doe"))]).toBe("b0:t2:p1");
-      expect(e[PS.waOhneSchluessel(wKey(TAG, "John Doe"))]).toBe("");
+      expect(Object.keys(e).filter((k) => k.startsWith("ohne:"))).toEqual([]);
+      const o = PS.waOhneEintraege(W, eins, "John Doe", STAMM);
+      expect(o[wKey(TAG, "Jon Doe")]).toBe("b0:t2:p1");
+      expect(o[wKey(TAG, "John Doe")]).toBe("");
     });
   });
 
