@@ -57,45 +57,58 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("PS-01 · la garde de state:conf2 ne juge que la clé", () => {
-  it("témoin : le MA ne touche pas l'entrée d'un autre (la garde de clé marche)", async () => {
+const SNAP = { d: "2026-09-29", u: "07:00-15:00", b: "Probe", t: "", f: "" };   // la forme réelle (schnappschuss)
+
+describe("PS-01 · la garde de state:conf2 se fie au snap et au ts que le MA écrit lui-même", () => {
+  it("témoin A : le MA ne touche pas l'entrée d'un autre (garde de clé)", async () => {
     const neu = await conf2Lesen();
     neu[`${WOCHE}_udo probe`].schichten["b0:t1:p1"].st = "abgelehnt";
     expect(await fehler(schreibeConf2(neu))).toMatch(/Keine Berechtigung/);
   });
 
-  it("① Schicht PASSÉE confirmée par le MA lui-même : doit être refusée", async () => {
+  it("témoin B : Schicht passée, snap réel, ts = maintenant → refusée (trg_15y_conf2_vorbei mord)", async () => {
     const neu = await conf2Lesen();
-    neu[K].schichten["b0:t1:p0"] = { st: "bestaetigt", ts: "2026-11-06T20:00:00.000Z", quelle: "app",
-      v: "fp", snap: { d: "Di", u: "07:00-15:00", b: "Probe", t: "", f: "" } };
-    expect(await fehler(schreibeConf2(neu))).toMatch(/Keine Berechtigung/);
+    neu[K].schichten["b0:t1:p0"] = { st: "bestaetigt", ts: new Date().toISOString(), quelle: "app", v: "fp", snap: SNAP };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei/);
   });
 
-  it("② fausse procuration (stellvertretend, erfasst_von) écrite par le MA : doit être refusée", async () => {
+  it("① même Schicht passée, SANS snap ni v → doit être refusée (la paie la lit bestätigt : woche.js:157-161)", async () => {
     const neu = await conf2Lesen();
-    neu[K].schichten["b0:t2:p0"] = { st: "bestaetigt", ts: "2026-11-06T20:00:00.000Z", quelle: "app",
+    neu[K].schichten["b0:t1:p0"] = { st: "bestaetigt", ts: new Date().toISOString(), quelle: "app" };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+
+  it("①b même Schicht passée, snap réel, ts ANTIDATÉ par le MA → doit être refusée", async () => {
+    const neu = await conf2Lesen();
+    neu[K].schichten["b0:t1:p0"] = { st: "bestaetigt", ts: "2026-09-28T05:00:00.000Z", quelle: "app", v: "fp", snap: SNAP };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
+  });
+
+  it("② fausse procuration (stellvertretend, erfasst_von) écrite par le MA → doit être refusée", async () => {
+    const neu = await conf2Lesen();
+    neu[K].schichten["b0:t2:p0"] = { st: "bestaetigt", ts: new Date().toISOString(), quelle: "app",
       stellvertretend: true, erfasst_von: "Einsatzleitung Probe" };
-    expect(await fehler(schreibeConf2(neu))).toMatch(/Keine Berechtigung/);
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
   });
 
-  it("③ refus sans motif (Wortlaut : motif obligatoire) : doit être refusé", async () => {
+  it("③ refus sans motif (Wortlaut : motif obligatoire) → doit être refusé", async () => {
     const neu = await conf2Lesen();
-    neu[K].schichten["b0:t3:p0"] = { st: "abgelehnt", ts: "2026-11-06T20:00:00.000Z", quelle: "app" };
-    expect(await fehler(schreibeConf2(neu))).toMatch(/Keine Berechtigung/);
+    neu[K].schichten["b0:t3:p0"] = { st: "abgelehnt", ts: new Date().toISOString(), quelle: "app" };
+    expect(await fehler(schreibeConf2(neu))).toMatch(/vorbei|Keine Berechtigung/);
   });
 
-  it("④ conf v1 « semaine entière » posée par le MA sur une semaine passée : doit être refusée", async () => {
-    expect(await fehler(schreibeConf({ [`2026-09-21_hans probe`]: "2026-11-06T20:00:00.000Z|app" })))
-      .toMatch(/Keine Berechtigung/);
+  it("④ conf v1 « semaine entière » plus récente que conf2 (v1 l'emporte : woche.js:155-156) → doit être refusée", async () => {
+    expect(await fehler(schreibeConf({ [K]: new Date().toISOString() + "|app" })))
+      .toMatch(/vorbei|Keine Berechtigung/);
   });
 });
 
 describe("PS-01 · preuve que l'écriture a bien eu lieu (pas un UPDATE filtré à 0 ligne)", () => {
-  it("l'entrée forgée est dans la base, et la ligne de la paie la lit « bestaetigt »", async () => {
+  it("les entrées forgées sont en base", async () => {
     const c = await conf2Lesen();
-    expect(c[K].schichten["b0:t1:p0"].st).toBe("bestaetigt");
-    expect(c[K].schichten["b0:t2:p0"].stellvertretend).toBe(true);
     const v1 = JSON.parse((await q("select value from public.app_state where key='state:conf'"))[0].value);
-    expect(v1["2026-09-21_hans probe"]).toBeUndefined();   // ROUGE si ④ est passé
+    // ROUGE tant que ①..④ passent : on attend que rien de forgé ne soit en base.
+    expect({ st: c[K].schichten["b0:t1:p0"].st, proc: !!c[K].schichten["b0:t2:p0"], v1: !!v1[K] })
+      .toEqual({ st: "offen", proc: false, v1: false });
   });
 });
