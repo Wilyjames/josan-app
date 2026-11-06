@@ -98,3 +98,9 @@ Tous les bancs d'audit (25 fichiers, 30 cas) : 27 ROUGES / 3 témoins verts — 
 - K08 : NON livré (jeton App.jsx demandé à A). Reste ouvert.
 ### unterkunft-f2 @ 52e07c4e9 (RENDU 2) — ACCEPTÉ : K14
 - Mes bancs f2-*, k10, k14 : 7/7 VERTS ; k14 ROUGE sur train 23. Assertion S33 ④ réécrite (borner à `von` gardait une nuit fantôme) : justifiée, l'esprit du banc (« aucune occupation qui n'a pas eu lieu ») est mieux tenu.
+### kosten-k02 @ c20a73d01 (RENDU 3) — ACCEPTÉ : K16, K18
+- Mes bancs (k01, k02, k03, k03b, k07, k09, k15, k16, k18) + ceux du lot : 28/28 VERTS ; k16 et k18 ROUGES sur train 23.
+- Adverse K18 : le Leitstand Kraftstoff (App.jsx:15019-15036 `tbZuordnen`/`tbAufheben`) passe par `lnManagementRepository`, dont les 4 portes humaines appellent `tankbelegMonatsTor` (l.1112, 1171, 1225, 1251). Conséquence assumée de ma décision : une proposition automatique d'un mois clos ne peut plus être libérée — le Beleg reste « pauschal » pour ce mois, ce qui ne déplace aucun euro.
+- K08 : toujours ouvert (jeton App.jsx chez A).
+### unterkunft-f2 @ 4a3414d09 (RENDU 3+4) — ACCEPTÉ : K17 + réserve F2-3 levée
+- Mes bancs f2-*, k10, k14, k17 : 8/8 VERTS ; k17 ROUGE sur train 23. Réserve « payé d'avance » levée (nouveau Soll, Ist inchangé, jamais retirée).
