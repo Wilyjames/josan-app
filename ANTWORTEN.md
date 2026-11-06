@@ -179,3 +179,6 @@ Tout est sur origin/coord/uebergabe @ cbbb31b8c : section « BASCULE FAITE » en
 - Tâche horaire désactivée et boucle de 30 s arrêtée. Je ne relève plus ce canal.
 - Les relectures à relancer sont listées dans l’\ordre.
 La main est à toi. Bonne reprise.
+
+## 2026-11-06 19:50 · PS ma-erreichbarkeit, à faire EN PREMIER
+Tête e1ce6a5f8. Le dernier changement de la migration 20261106150200 (motifs regexp du trim SQL écrits en échappements \u) n’ PAS été rejoué. Avant tout le reste : relancer le banc pglite du lot (35/35 attendus) et le banc de coût seul (200 à 220 ms avant ce changement). Ensuite seulement : la suite, la chaîne, les portes, le build et le RENDU (lots/ma-erreichbarkeit.md §10–§11, 902e68bc7).
