@@ -163,24 +163,43 @@ language sql stable security definer set search_path = public, pg_temp as $$
     -- Tour 9 (mi-1) : die Liste der beim Senden verwaisten Zellen (state:wa_ohne, von
     --  bestaetigung_erinnern als « ohne:<wk> » übergeben) : Einträge « b<bi>:t<d>:p<pi>@<maId der Zelle> »
     select substr(o.key, 6) as wk, split_part(x.eintrag, '@', 1) as pos,
-           substr(x.eintrag, position('@' in x.eintrag) + 1) as mid
+           case when position('@' in x.eintrag) > 0 then substr(x.eintrag, position('@' in x.eintrag) + 1) else '' end as mid,
+           exists (select 1 from eff c
+                    where c.wk = substr(o.key, 6) and 'b' || c.bi || ':t' || c.d || ':p' || c.pi = split_part(x.eintrag, '@', 1)
+                      and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = public.bestaetigung_trim(
+                            case when position('@' in x.eintrag) > 0 then substr(x.eintrag, position('@' in x.eintrag) + 1) else '' end)) as hier
       from jsonb_each_text(p_wa) o(key, value), regexp_split_to_table(o.value, ',') x(eintrag)
      where left(o.key, 5) = 'ohne:' and x.eintrag <> ''
+  ), gruppe as (
+    -- Tour 10 (mi-1, relecture T9) : DIESELBE Regel wie der Client (planSenden.js listeAufloesen).
+    --  Ein Eintrag, an dessen Stelle nicht mehr dieselbe Zelle (wk, maId) steht, wird über seinen
+    --  INHALT wiedergefunden : im selben Block, am selben Tag, unter derselben wk und derselben maId,
+    --  unter den Zellen, die nicht schon wörtlich gefunden sind — wenn es GENAU so viele sind wie
+    --  Einträge zu verorten.
+    select l.wk, regexp_replace(l.pos, ':p[^:]*$', '') as bt, public.bestaetigung_trim(l.mid) as mid, count(*) as n
+      from liste l where not l.hier group by 1, 2, 3
+  ), kand as (
+    select g.wk, g.bt, g.mid, g.n, c.bi, c.d, c.pi
+      from gruppe g
+      left join eff c on c.wk = g.wk and 'b' || c.bi || ':t' || c.d = g.bt
+                     and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = g.mid
+                     and not exists (select 1 from liste h where h.hier and h.wk = c.wk
+                                       and h.pos = 'b' || c.bi || ':t' || c.d || ':p' || c.pi)
   ), veraltet as (
-    -- … VERALTET, wenn an einer gelisteten Stelle nicht mehr DIESELBE Zelle steht (Zeile eingefügt,
-    --  verschoben, maId gesetzt) : dann gilt für dieses wk NICHTS als gesendet (keine Erinnerung,
-    --  der Client sendet neu und schreibt die Liste neu)
-    select distinct l.wk from liste l
-     where not exists (select 1 from eff c
-                        where c.wk = l.wk and 'b' || c.bi || ':t' || c.d || ':p' || c.pi = l.pos
-                          and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = public.bestaetigung_trim(l.mid))
+    -- … sonst (mehrdeutig, unauffindbar : maId gesetzt, Zelle gelöscht) VERALTET : für dieses wk gilt
+    --  NICHTS als gesendet (keine Erinnerung, der Client sendet neu und schreibt die Liste neu)
+    select k.wk from kand k group by k.wk, k.bt, k.mid, k.n having count(k.pi) <> k.n
+  ), gelistet as (
+    select l.wk, l.pos from liste l where l.hier
+    union
+    select k.wk, 'b' || k.bi || ':t' || k.d || ':p' || k.pi from kand k where k.pi is not null
   ), offen as (
     select e.* from pers e
      where e.beginn > (p_jetzt at time zone 'Europe/Berlin')
        and public.kv_ts(p_wa ->> e.wk) is not null
        -- Tour 8 (m1) : eine beim Senden verwaiste Zelle hat NICHTS erhalten — sie ist nicht
        --  « gesendet », auch wenn wk geschrieben ist ; tour 9 (mi-1) : eine veraltete Liste auch nicht
-       and position(',' || ('b' || e.bi || ':t' || e.d || ':p' || e.pi) || '@' in ',' || coalesce(p_wa ->> ('ohne:' || e.wk), '') || ',') = 0
+       and not exists (select 1 from gelistet g where g.wk = e.wk and g.pos = 'b' || e.bi || ':t' || e.d || ':p' || e.pi)
        and not exists (select 1 from veraltet v where v.wk = e.wk)
        and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
            not in ('bestaetigt', 'abgelehnt')

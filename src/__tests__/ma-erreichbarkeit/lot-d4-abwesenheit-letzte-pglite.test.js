@@ -224,7 +224,7 @@ describe("tour 9 · la liste des orphelines vit dans state:wa_ohne (kv_spiegel.w
 describe("tour 9 · relecture T8 : mi-1 (liste périmée) et mi-3 (Q2, Q3, Q4)", () => {
   const offenM = async (wa, antr = []) => (await q(`select o.tag, o.name, o.ma_id from public.bestaetigung_offen_anwesend('2026-11-05T08:00:00Z',
     $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, '{}'::jsonb) o order by 1, 2, 3`, [JSON.stringify(wa), JSON.stringify(antr)]));
-  const T2 = "07.12-13.12.26"; const T3 = "14.12-20.12.26"; const T4 = "21.12-27.12.26";
+  const T2 = "07.12-13.12.26"; const T3 = "14.12-20.12.26"; const T4 = "21.12-27.12.26"; const T5 = "28.12-03.01.27";
   const AM = "2026-11-03T09:00:00.000Z";
   beforeAll(async () => {
     //  T2 (Q3) : lundi, « Jon Doe » m7 en p2 et une orpheline « Jon Doe » sans maId en p20
@@ -233,6 +233,32 @@ describe("tour 9 · relecture T8 : mi-1 (liste périmée) et mi-3 (Q2, Q3, Q4)",
     await woche(T3, "2026-12-14", [[0, tagRoh(), [[2, zelle("Jon Doe", "\u00a0m7\ufeff")]]]]);
     //  T4 (mi-1) : John Doe m7 lundi en p0, orpheline « Jon Doe » mercredi en p1 (la liste à l'envoi)
     await woche(T4, "2026-12-21", [[0, tagRoh(), [[0, zelle("John Doe", "m7")]]], [2, tagRoh(), [[1, zelle("Jon Doe", "m7")]]]]);
+    //  T5 (tour 10, mi-1 de la relecture T9 = sonde D) : lundi, Ali en p0 (ligne insérée APRÈS l'envoi),
+    //  « Jon Doe » de m7 en p1, l'orpheline « Jon Doe » (sans maId) en p2 — à l'envoi elle était en p1 ;
+    //  mercredi, deux orphelines « Jon Doe » en p0 et p1 (le cas ambigu)
+    await woche(T5, "2026-12-28", [[0, tagRoh(), [[0, zelle("Ali", "a1")], [1, zelle("Jon Doe", "m7")], [2, zelle("Jon Doe")]]],
+      [2, tagRoh(), [[0, zelle("Jon Doe")], [1, zelle("Jon Doe")], [3, zelle("Jon Doe", "m7")]]]]);
+  });
+  it("tour 10 · mi-1 : SQL relocalise comme le JS — l'orpheline décalée se retrouve, la cellule de m7 reste rappelée", async () => {
+    const r5 = async (liste) => (await offenM({ [`${T5}_jon doe`]: AM, [`ohne:${T5}_jon doe`]: liste }))
+      .filter((x) => x.tag === T5).map((x) => `${x.name}/${x.ma_id}`);
+    //  Rappelé = « gesendet ». Les deux cellules de m7 (lundi p1, mercredi p3) le sont toujours ; une
+    //  orpheline LISTÉE (retrouvée) ne l'est pas ; une orpheline NON listée l'est (le texte d'alors la portait).
+    const M7 = ["Jon Doe/m7", "Jon Doe/m7"]; const N = "Jon Doe/null";
+    //  la liste de l'envoi : l'orpheline du lundi était en p1, elle est maintenant en p2 (Ali inséré en p0)
+    //  → retrouvée par son contenu (seule « Jon Doe » sans maId du lundi) ; mercredi p0 et p1 à leur place
+    expect(await r5("b0:t0:p1@,b0:t2:p0@,b0:t2:p1@")).toEqual(M7);
+    expect(await r5("b0:t0:p2@,b0:t2:p0@,b0:t2:p1@")).toEqual(M7);   //  témoin : la liste exacte d'aujourd'hui
+    expect(await r5("b0:t0:p1@")).toEqual([...M7, N, N]);              //  les orphelines du mercredi non listées
+    expect(await r5("")).toEqual([...M7, N, N, N]);
+    //  ambigu : UNE entrée du mercredi à replacer, DEUX candidates (p0 et p1, aucune à sa place) → périmée
+    expect(await r5("b0:t2:p7@")).toEqual([]);
+    //  …deux entrées pour deux candidates : retrouvées (le lundi p2, non listé, reste rappelé)
+    expect(await r5("b0:t2:p7@,b0:t2:p8@")).toEqual([...M7, N]);
+    //  …une à sa place (p0), une à replacer : il ne reste qu'une candidate (p1) → retrouvée
+    expect(await r5("b0:t2:p0@,b0:t2:p9@")).toEqual([...M7, N]);
+    //  introuvable : la maId listée n'est plus sur aucune cellule du jour → périmée
+    expect(await r5("b0:t0:p1@zz")).toEqual([]);
   });
   it("Q3 : « p2 » n'est pas « p20 » — la liste est délimitée (virgule, @)", async () => {
     const wa = { [`${T2}_jon doe`]: AM, [`ohne:${T2}_jon doe`]: "b0:t0:p20@" };

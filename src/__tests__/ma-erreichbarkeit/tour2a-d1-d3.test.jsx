@@ -19,7 +19,7 @@
 //  M6 : libellé « Nicht gesendete Schichten senden ».
 //  DONNÉES INVENTÉES.
 // ============================================================
-process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
+/* global process */ process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -137,8 +137,11 @@ describe("M1 · M2 · M3 — la règle par Schicht", () => {
     expect(ng().get(id(0, 0, 3))).toBe("neu");
     const lage = PS.planSendenLage({ week: WEEK, waState: WA, stammdaten: STAMM, ausser });
     expect(lage.mitFiche).toContain("Jon Doe");
-    let ws = { ...WA }; let an = [];
+    let ws = { ...WA }; let an = []; let ohne = {};
+    //  tour 10 (MJ2) : la liste se relit dans le geste ; ici, un magasin en mémoire (sans serveur, la
+    //  lecture du vrai magasin tombe et le geste, à raison, n'écrit rien)
     await PS.planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [WEEK], nurNeue: true, waState: WA,
+      setWaOhne: async (f) => { ohne = f(ohne); return true; },
       setMsgs: (f) => { an = f([]).map((x) => x.maId); return true; }, setWaState: (f) => { ws = f(ws); return true; },
       toast: () => {}, bestaetigen: async () => true, meldeAlle: async () => {}, antraege: [], freigaben: null, statusMap: RITA_ABGELEHNT });
     expect(an).toContain("ma-7");

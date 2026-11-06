@@ -9,14 +9,15 @@
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
 import { waOhneHoeren, waOhneLaden, waOhneStand } from "./planSenden.js";
 
+//  Tour 10 (mi-7, relecture T9) : le client est celui que main.jsx donne au fournisseur
+//  (data/queryClient.js), passé EXPLICITEMENT — plus de try/catch autour d'un hook : hors du
+//  fournisseur (bancs de rendu, aperçus), la lecture part quand même, sur le même client.
+//  Le geste qui écrit ne dépend pas de cette lecture : il relit state:wa_ohne lui-même
+//  (waOhneSchreiben, MJ2) ; elle sert l'AFFICHAGE (« à envoyer »).
 export function useWaOhne() {
-  //  Hors du fournisseur de l'app (bancs de rendu, aperçus), useQuery lève « No QueryClient » :
-  //  l'appel reste INCONDITIONNEL (l'ordre des hooks ne change pas d'un rendu à l'autre, le
-  //  fournisseur non plus) ; l'écran lit alors la dernière liste connue du module.
-  try {
-    useQuery({ queryKey: ["einsatzsteuerung", "waOhne"], queryFn: () => waOhneLaden(), staleTime: 30000 });
-  } catch { /* hors fournisseur : la liste connue du module suffit */ }
+  useQuery({ queryKey: ["einsatzsteuerung", "waOhne"], queryFn: () => waOhneLaden(), staleTime: 30000 }, queryClient);
   return useSyncExternalStore(waOhneHoeren, waOhneStand, waOhneStand);
 }

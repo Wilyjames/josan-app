@@ -38,7 +38,7 @@ import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { sGet } from "../../lib/storage.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
+import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -423,21 +423,32 @@ function sicht(ws) {
 /** La lecture de state:wa_ohne (au montage des écrans qui jugent l'envoi). */
 export async function waOhneLaden({ lesen = null } = {}) {
   try {
-    const sGet = lesen || (await import("../../lib/storage.js")).sGet;
-    waOhneMerken(await sGet(WA_OHNE, {}));
+    waOhneMerken(await (lesen || sGet)(WA_OHNE, {}));
   } catch (e) { console.warn("[plan] state:wa_ohne lesen", e); }
   return ohneStand;
 }
 /** L'écriture de state:wa_ohne, en mise à jour FONCTIONNELLE sur la valeur fraîche.
- *  Rend true / false (refus, réseau) — jamais d'exception. Une collision se rejoue une fois. */
-export async function waOhneSchreiben(fn, { lesen = null, schreiben = null } = {}) {
-  const st = lesen && schreiben ? null : await import("../../lib/storage.js");
-  const sGet = lesen || st.sGet; const sSet = schreiben || st.sSet;
+ *  Rend true / false (refus, réseau) — jamais d'exception. Une collision se rejoue une fois.
+ *  Tour 10 (MJ2, relecture T9) — LE GESTE JUGE SUR CE QU'IL VIENT DE LIRE. `fn` reçoit la
+ *  liste du magasin : c'est sur elle (et non sur la dernière liste connue de l'écran, vide
+ *  tant que la lecture du montage n'a pas répondu) que les appelants décident des clés
+ *  d'envoi. Une lecture qui n'a pas atteint le serveur (`frischGelesen` faux : sGet a rendu
+ *  le miroir ou le repli) ne sert JAMAIS de base : false, rien ne s'écrit, les cellules
+ *  restent « à envoyer ». `fn` qui rend la liste lue telle quelle : rien à écrire (true).
+ *  `lesen` / `schreiben` / `frisch` : injectables pour les bancs (sinon le magasin). */
+export async function waOhneSchreiben(fn, { lesen = null, schreiben = null, frisch = null } = {}) {
   for (let versuch = 0; versuch < 2; versuch++) {
     try {
-      const alt = await sGet(WA_OHNE, {});
-      const neu = fn(alt && typeof alt === "object" && !Array.isArray(alt) ? alt : {});
-      await sSet(WA_OHNE, neu);
+      const alt = await (lesen || sGet)(WA_OHNE, {});
+      if (!(frisch ? frisch(WA_OHNE) : (lesen ? true : frischGelesen(WA_OHNE)))) {
+        console.warn("[plan] state:wa_ohne : lecture non fraîche — rien ne s'écrit");
+        return false;
+      }
+      const basis = alt && typeof alt === "object" && !Array.isArray(alt) ? alt : {};
+      waOhneMerken(basis);
+      const neu = fn(basis);
+      if (neu === basis) return true;
+      await (schreiben ? schreiben(WA_OHNE, neu) : sSet(WA_OHNE, neu));
       waOhneMerken(neu);
       return true;
     } catch (e) {
@@ -447,6 +458,16 @@ export async function waOhneSchreiben(fn, { lesen = null, schreiben = null } = {
     }
   }
   return false;
+}
+/** Tour 10 (MJ1, relecture T9) — le renommage d'un MA (repli client de
+ *  mitarbeiterUmbenennen ; en équipe : mitarbeiter_umbenennen, 20261106150700) :
+ *  les entrées de « <tag>_<ancien> » qui suivent les cellules renommées (sans maId, ou de
+ *  la maId renommée) passent sous « <tag>_<neuf> » (waOhneKarteUmhaengen, lib/bugs947/
+ *  umbenennen.js). Rend le nombre de clefs touchées, ou null (refus, lecture non fraîche). */
+export async function waOhneUmhaengen(alt, neu, id, io = {}) {
+  let zahl = 0;
+  const ok = await waOhneSchreiben((p) => { const r = waOhneKarteUmhaengen(p, alt, neu, id); zahl = r.zahl; return r.karte; }, io);
+  return ok ? zahl : null;
 }
 const zellId = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 //  Tour 9 (mi-1, relecture T8) — une entrée de la liste est « <position>@<maId de la cellule> ».
@@ -523,12 +544,19 @@ export function waOhneEintraege(week, eins, name, stammdaten, ws = null) {
   return waVerwaist(week, eins, waSchluesselZuSchreiben(week, eins, name, stammdaten, ws), stammdaten);
 }
 /** Le geste du lien wa.me (App.jsx 13024) : la liste d'abord, puis les clés ; liste refusée → rien. */
+//  Tour 10 (MJ2) : le jugement se fait DANS la mise à jour de state:wa_ohne, sur la liste
+//  que le geste vient de lire — jamais sur la liste connue de l'écran (vide avant sa lecture).
 export async function waGesendet({ week, eins, name, stammdaten, waState, setWaState, setWaOhne = waOhneSchreiben }) {
-  const ws = waSicht(waState);
   const t = new Date().toISOString();
-  const o = waOhneEintraege(week, eins, name, stammdaten, ws);
-  if (Object.keys(o).length && !(await setWaOhne((p) => ({ ...(p || {}), ...o })))) return false;
-  const e = waEintraege(week, eins, name, stammdaten, t, ws);
+  let e = {};
+  const ok = await setWaOhne((p) => {
+    const b = p || {};
+    const ws = waSicht(waState, b);
+    e = waEintraege(week, eins, name, stammdaten, t, ws);
+    const o = waOhneEintraege(week, eins, name, stammdaten, ws);
+    return Object.keys(o).length ? { ...b, ...o } : b;
+  });
+  if (!ok) return false;
   if (!Object.keys(e).length) return true;
   return setWaState((p) => ({ ...(p || {}), ...e }));
 }
@@ -633,9 +661,14 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (state:wa ne les porte pas) et le prochain clic les reprend.
   let waOk = true;
   try {
-    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))], stammdaten || {}, waState || null));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
-    const verwaist = waVerwaist(week, einsaetze, [...schreibbar], stammdaten || {});   //  Tour 8 (m1) ; tour 9 : dans state:wa_ohne, PAS dans state:wa
-    const ro = Object.keys(verwaist).length ? await rueckmeldung(setWaOhne((p) => ({ ...(p || {}), ...verwaist })), WA_OHNE) : { ok: true };
+    //  Tour 10 (MJ2) : les clés se jugent sur la liste que la mise à jour de state:wa_ohne vient de lire.
+    let schreibbar = new Set();
+    const ro = await rueckmeldung(setWaOhne((p) => {
+      const b = p || {};
+      schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))], stammdaten || {}, waSicht(waState || {}, b)));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
+      const verwaist = waVerwaist(week, einsaetze, [...schreibbar], stammdaten || {});   //  Tour 8 (m1) ; tour 9 : dans state:wa_ohne, PAS dans state:wa
+      return Object.keys(verwaist).length ? { ...b, ...verwaist } : b;
+    }), WA_OHNE);
     if (!ro.ok) throw new Error("state:wa_ohne refusée : les clés d'envoi ne s'écrivent pas");
     const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
     const rw = await rueckmeldung(waZusage, "state:wa");
