@@ -321,6 +321,7 @@ git checkout -- docs src/diagnose/gate-sweep.json                          # la 
 
 ## 9. Geste en cours, file, état des relecteurs
 
+- **(Voir §14 : arrêt à ~18:25, un verdict rendu, trois à relancer.)**
 - **Geste en cours (06.11 ~18:20)** : relecture adverse du TOUR 4, lancée ~17:00 dans l'ancienne session : un
   workflow de 4 agents (un par grappe), chacun dans son worktree détaché complet, bancs ciblés, avec mission :
   (1) le diff ne change que ce qu'il annonce, aucune ligne décalée ; (2) ≥ 3 variantes neuves de panne, aucune
@@ -371,3 +372,29 @@ Rien de local qui ne se reconstruise depuis les patchs.
 1. Demander au coordinateur si des verdicts du tour 4 lui sont parvenus.
 2. Sinon : §8.1 (arbre 3f3fdf536), puis relancer les 4 relecteurs (§9).
 3. 4 acceptent → RENDU final + preuves sur `coord/preuves-*` + ligne ETAT. Un rejet → tour 5.
+
+## 14. ARRÊT 06.11 ~18:25 — RELECTURE DU TOUR 4 : ÉTAT EXACT ET « À RELANCER »
+
+Ordre du propriétaire (usage presque épuisé) : la relecture du tour 4 a été ARRÊTÉE après 1 verdict sur 4.
+Tout est sur `coord/sync-fenetres`, dossier `SYNC/REPRISE-serene/h3-t4-relecture/` (commits b4845ed89, bc01d0b60) :
+`verdict-chat-backup.json` (verdict complet, preuves), `prompts-relecture-t4.js` (le script de relecture EXACT :
+consignes communes + une consigne par grappe ; prendre les modèles de la clause 548), `verdicts-t3.md` (constats du
+tour 3), `preuves-*.tgz` (bancs et relevés partiels des relecteurs).
+
+- **chat+backup : REJETÉ** (rendu). Bloquant : un 401 (session morte) pendant la photo d'avant sur une clé que la
+  photo RETIRE (semaine) laisse un filet creux — le drapeau de session retombe à la lecture réussie suivante, donc
+  `h3FotoSicher` (backup.js:2234-2246, test `!totVorher && sitzungTotSchonGemeldet()`) ne le voit pas, et le retour
+  efface la semaine ; le message de commit affirme le contraire. Mineurs : (1) tout Lesefehler né pendant la photo
+  refuse, même sur une clé hors photo (lecture de fond concurrente) ; (2) quand l'INDEX du chat tombe, la boîte dit
+  « Betroffene Kästen » d'une liste qui n'est pas un Kasten ; (3) `leseFehlerFuer(k) ||` redondant dans la boucle
+  du filet. → TOUR 5 pour cette grappe. Piste : enregistrer chaque clé que `sammleBackup` TENTE de lire et exiger,
+  pour chacune hors préfixes du journal, `frischGelesen` (le 401 ne pose pas de version), sans dépendre du drapeau
+  de session ; restreindre les Lesefehler aux clés tentées ; « (Index) » nommé comme tel. Banc rouge d'abord
+  (rejouer le cas du relecteur, dans verdict-chat-backup.json), puis mutants, voisins, chaîne, patchs h3-t5-*.
+- **verwaltung : À RELANCER** (relecteur interrompu, pas de verdict ; relevés partiels dans preuves-verwaltung.tgz).
+- **Fahrgemeinschaft : À RELANCER** (pas de verdict).
+- **portes de geste : À RELANCER** (pas de verdict).
+Relancer = le script `prompts-relecture-t4.js` tel quel (args `{ "scratch": <scratchpad> }`), ou ses consignes en
+4 agents indépendants ; pour chat+backup, relancer APRÈS le tour 5, avec ce verdict comme liste à rejouer.
+refs/serene/* : toutes ont leurs patchs poussés (h3-t1..t4, e09, d5-t2) ; `refs/serene/h3-cfb9` et `h3-d61b`
+pointaient en dernier sur un commit de main (96c9acc95), pas sur un travail de cette fenêtre : rien à sauver.
