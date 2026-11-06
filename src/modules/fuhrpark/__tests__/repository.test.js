@@ -305,7 +305,8 @@ describe("Versicherung — CRUD und Fahrzeug-Kaskade", () => {
     await fuhrparkRepository.loeschen(f.id, null, { grund: "Banc: geprüfte Löschung" });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge.some((x) => x.id === f.id)).toBe(false);
-    expect(u.versicherungen.some((x) => x.fahrzeugId === f.id)).toBe(false);
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    expect(u.versicherungen.some((x) => x.fahrzeugId === f.id)).toBe(true);
   });
 });
 

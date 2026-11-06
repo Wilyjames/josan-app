@@ -409,7 +409,10 @@ export function kostenAusEreignissen(fuhrpark = {}) {
       const kfz = f ? `${f.kennzeichen || ""}${f.name ? " · " + f.name : ""}`.trim() : "";
       return {
         id: "ereignis:" + e.id,
-        kategorie: "steuern",     // même famille que les autres coûts de parc
+        // 06.11.2026 · LAUF 4, F1-4 — même famille que la même dépense posée
+        // au ledger (`hooks.js#kostenAusFuhrpark`, art « reparatur ») : une
+        // panne réparée n'est pas un impôt. Le TÜV reste avec Steuer/Versicherung.
+        ...(e.typ === "tuev" ? { kategorie: "steuern" } : { kategorie: "frei", kategorieFrei: "Kfz-Reparatur" }),
         bezeichnung: `${EREIGNIS_LABEL[e.typ] || "Ereignis"}${kfz ? " " + kfz : ""}`
           + (clean(e.beschreibung) ? ` — ${clean(e.beschreibung)}` : ""),
         betrag: r2(zahl(e.kosten)),
