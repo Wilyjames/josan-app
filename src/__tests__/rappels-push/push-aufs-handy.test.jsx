@@ -106,9 +106,8 @@ describe("⑥ branchements", () => {
   const LAGE = lies("src/modules/smart/components/Lage.jsx");
   const OPT = lies("src/modules/notifications/components/PushOptIn.jsx");
   const MOD = lies("src/modules/notifications/pushAbdeckung.js");
-  it("la Lage monte la carte juste après l'invite (épingle du 03.11 intacte)", () => {
-    expect(LAGE).toMatch(/<\/header>\n\s*<PushEinladung \/>\n\s*<PushAufsHandy \/>/);
-    expect(LAGE).toMatch(/import PushAufsHandy from "\.\.\/\.\.\/notifications\/components\/PushAufsHandy\.jsx";/);
+  it("la Lage ne monte plus ni l'invite ni la carte (hotfix Wilfrid 06.11.2026)", () => {
+    expect(LAGE).not.toMatch(/<PushEinladung \/>|<PushAufsHandy \/>/);
   });
   it("PushOptIn montre la ligne de l'admin sous la carte, pour tous les états", () => {
     expect(OPT).toMatch(/export default function PushOptIn\(\{ toast \}\) \{\n\s*return \(<><PushOptInKern toast=\{toast\} \/><PushAbdeckungZeile \/><\/>\);/);
