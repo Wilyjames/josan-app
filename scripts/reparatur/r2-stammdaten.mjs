@@ -1,0 +1,123 @@
+// ============================================================
+//  R2 — app:stammdaten FACE À LA TABLE mitarbeiter : le côté que le journal
+//  dit le plus récent fait foi, l'autre le reçoit par la porte de l'app
+//  (stammdaten_fiche_schreiben, CAS par fiche_version ; ou le blob, CAS sur
+//  sa version). Indécidable : mis de côté pour Wilfrid. Les fiches sans nom
+//  ne sont pas sautées. Décision : src/lib/reparatur/r2Stammdaten.js.
+//  Les VALEURS ne s'impriment pas (données personnelles) : ids et champs.
+//
+//  USAGE
+//    node scripts/reparatur/r2-stammdaten.mjs --abfragen
+//    node scripts/reparatur/r2-stammdaten.mjs --welt=staging [--erwartet=7] --lesen-aus=<f.json>
+//    node scripts/reparatur/r2-stammdaten.mjs --welt=staging [--erwartet=7]              (plan)
+//    node scripts/reparatur/r2-stammdaten.mjs --welt=staging [--erwartet=7] --anwenden   (VERROUILLÉ)
+//    node scripts/reparatur/r2-stammdaten.mjs --welt=staging --pruefen=<ts>
+// ============================================================
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { argvLesen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { appStateCas } from "../dispo/woche-ersetzen.mjs";
+import { r2Plan, blobMitZeilen, felderDiff } from "../../src/lib/reparatur/r2Stammdaten.js";
+import { ficheAusZeile, ficheGleich } from "../../src/data/repositories/stammdatenTabellen.js";
+
+const WERKZEUG = "r2-stammdaten";
+const KEY = "app:stammdaten";
+//  La forme de stammdaten_fichen_lesen (20261103177100), lue directement :
+//  le rôle de l'outil voit la table ; la fonction exige un compte connecté.
+const ZEILE = `jsonb_build_object('id', m.id, 'source_key', m.source_key, 'fiche_version', m.fiche_version,
+  'name', m.name, 'tel', m.tel, 'email', m.email, 'start_adresse', m.start_adresse, 'geo', m.geo,
+  'funktionen', m.funktionen, 'eintritt', m.eintritt, 'austritt', m.austritt, 'aktiv', m.aktiv,
+  'gesperrte_funktionen', m.gesperrte_funktionen, 'personalnr', m.personalnr,
+  'geburtstag', m.geburtstag, 'sprache', m.sprache, 'vertrag', m.vertrag,
+  'steuerklasse', m.steuerklasse, 'notfall_name', m.notfall_name, 'notfall_tel', m.notfall_tel,
+  'urlaub_tage', m.urlaub_tage, 'pin', m.pin, 'setup_ok', m.setup_ok,
+  'weitere', m.weitere, 'getragene_felder', m.getragene_felder)`;
+export const R2_ABFRAGEN = {
+  blob: `select value, version from public.app_state where key = ${lit(KEY)}`,
+  zeilen: `select ${ZEILE} as r from public.mitarbeiter m where m.source_key is not null order by m.source_key`,
+  journal: "select id::text as id, am, aktion, ref_text, nachher, payload from public.event_log where domaene = 'stammdaten' and aktion in ('mitarbeiter_geaendert', 'buero_fiche_geloescht', 'buero_fiche_wiederhergestellt') order by am, id",
+  akteur: "select id from public.profiles where role = 'disposition' and drole = 'master' and aktiv order by created_at nulls last, id limit 1",
+};
+const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
+const zeilenAus = (l) => l.map((x) => jsonOderNull(x.r)).filter(Boolean);
+
+async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
+  const { argOf, hatFlag } = argvLesen(argv);
+  if (hatFlag("abfragen")) { console.log(JSON.stringify(R2_ABFRAGEN, null, 2)); return; }
+  const lesenAus = argOf("lesen-aus"), pruefen = argOf("pruefen");
+  if (lesenAus && (hatFlag("anwenden") || pruefen)) refus("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --pruefen y sont interdits. Rien n'est lu ni écrit.");
+  if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
+  if (hatFlag("anwenden") && !(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
+  const weltKurz = argOf("welt");
+  if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
+  const porte = porteOeffnen({ weltKurz, lesenAus, sqlTuer });
+  if (lesenAus) console.log(`ESSAI À BLANC : toute lecture vient de ${lesenAus} ; aucune base n'est touchée.`);
+
+  if (pruefen) {
+    const photoKey = `${PHOTO_PREFIX}r2:${pruefen}`;
+    const p = await photoFuerPruefen(porte, photoKey);
+    const b = await porte.abfrage("blob", R2_ABFRAGEN.blob);
+    const sd = jsonOderNull(b[0] ? b[0].value : null) || {};
+    const Z = new Map(zeilenAus(await porte.abfrage("zeilen", R2_ABFRAGEN.zeilen)).map((r) => [String(r.source_key), ficheAusZeile(r)]));
+    const B = new Map((sd.mitarbeiter || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+    const ecarts = [];
+    for (const f of (p.faelle || []).filter((x) => x.art !== "beiseite")) {
+      const ziel = f.art === "zeile_schreiben" ? f.blobFiche : f.zeileFiche;
+      if (!ficheGleich(B.get(f.id), ziel)) ecarts.push(`${f.id} : le blob n'est pas la fiche retenue (${f.art})`);
+      const rest = felderDiff(B.get(f.id), Z.get(f.id));
+      if (!Z.get(f.id)) ecarts.push(`${f.id} : aucune ligne`);
+      else if (rest.length) ecarts.push(`${f.id} : blob et ligne divergent encore [${rest.join(", ")}]`);
+    }
+    console.log(`PRÜFUNG ${photoKey} : ${ecarts.length} écart(s) (${(p.faelle || []).filter((x) => x.art !== "beiseite").length} fiche(s) réparée(s))`);
+    for (const e of ecarts) console.log(`  ✗ ${e}`);
+    if (ecarts.length) refus("", 1);
+    return;
+  }
+
+  const b = await porte.abfrage("blob", R2_ABFRAGEN.blob);
+  if (!b[0]) refus(`REFUS : ${KEY} est absente.`);
+  const sd = jsonOderNull(b[0].value);
+  if (!sd || !Array.isArray(sd.mitarbeiter)) refus(`REFUS : ${KEY} ne porte pas de liste mitarbeiter. Rien n'est écrit.`);
+  const zeilen = zeilenAus(await porte.abfrage("zeilen", R2_ABFRAGEN.zeilen));
+  const journal = await porte.abfrage("journal", R2_ABFRAGEN.journal);
+  const faelle = r2Plan({ blob: sd.mitarbeiter, zeilen, journal });
+  const divergent = faelle.filter((f) => f.felder.length);
+  console.log(`\nR2 · monde « ${weltKurz} » · ${KEY} version ${b[0].version} : ${sd.mitarbeiter.length} fiche(s) ; table : ${zeilen.length} ligne(s) ; journal : ${journal.length} ligne(s)`);
+  console.log(`  FICHES QUI DIVERGENT : ${divergent.length}${divergent.some((f) => f.ohneName) ? ` (dont ${divergent.filter((f) => f.ohneName).length} sans nom au blob, comptées)` : ""}`);
+  for (const f of faelle) {
+    const zeichen = { zeile_schreiben: "→ ligne", blob_schreiben: "→ blob", beiseite: "! de côté" }[f.art];
+    console.log(`  ${zeichen.padEnd(9)} ${f.id}${f.felder.length ? ` [${f.felder.join(", ")}]` : ""}${f.ohneName ? " (sans nom au blob)" : ""} : ${f.grund}`);
+    for (const u of f.urteile || []) console.log(`      ${u.feld} : ${u.seite ? `fait foi : ${u.seite} (journal ${new Date(u.am).toISOString()})` : u.grund}`);
+  }
+  const erwartet = argOf("erwartet");
+  if (erwartet && Number(erwartet) !== divergent.length) refus(`REFUS : ${divergent.length} fiche(s) divergent, --erwartet=${erwartet}. Rien n'est écrit.`);
+  const zuZeile = faelle.filter((f) => f.art === "zeile_schreiben"), zuBlob = faelle.filter((f) => f.art === "blob_schreiben");
+  if (!hatFlag("anwenden")) { console.log(`\n${zuZeile.length} ligne(s) et ${zuBlob.length} fiche(s) du blob à réécrire ; ${faelle.filter((f) => f.art === "beiseite").length} de côté. Rien n'a été écrit. Ajouter --anwenden pour appliquer.`); return; }
+  if (!zuZeile.length && !zuBlob.length) { console.log("Rien à réécrire."); return; }
+
+  await sichtBeweisen(porte, { freigabe });
+  const ak = await porte.abfrage("akteur", R2_ABFRAGEN.akteur);
+  if (!ak[0]) refus("REFUS : aucun profil disposition/master actif pour porter l'écriture. Rien n'est écrit.");
+  const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r2:${ts}`;
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz,
+    grund: "R2 : app:stammdaten face à mitarbeiter, le côté le plus récent d'après le journal fait foi", blobVersion: b[0].version,
+    faelle: faelle.map(({ urteile: _u, ...f }) => f) });
+  //  ① les lignes, une par appel (CAS par fiche_version)
+  for (const f of zuZeile) {
+    const r = await porte.schreiben(`${claims(ak[0].id)} select public.stammdaten_fiche_schreiben(${lit(JSON.stringify([{ fiche: f.blobFiche, version: f.zeileVersion }]))}::jsonb) as r from c`);
+    const e = jsonOderNull(r && r[0] ? r[0].r : null) || {};
+    if (!e.ok) refus(`ARRÊT : stammdaten_fiche_schreiben a refusé ${f.id} (${JSON.stringify(e)}). Photo ${photoKey}.`, 1);
+    console.log(`  · ligne ${f.id} réécrite (fiche_version ${(e.fichen && e.fichen[0] && e.fichen[0].version) ?? "?"})`);
+  }
+  //  ② le blob, une fois, sur la version lue (CAS)
+  if (zuBlob.length) {
+    try { await appStateCas(porte.roh, porte.welt, KEY, JSON.stringify(blobMitZeilen(sd, zuBlob.map((f) => f.zeileFiche))), b[0].version); }
+    catch (e) { refus(`ARRÊT : ${KEY} : ${e && e.message ? e.message : e}. Lignes déjà réécrites : ${zuZeile.map((f) => f.id).join(", ") || "aucune"}. Photo ${photoKey}.`, 1); }
+    console.log(`  · ${KEY} : ${zuBlob.length} fiche(s) reprise(s) de la ligne`);
+  }
+  console.log(`\nFait. Relecture : node scripts/reparatur/r2-stammdaten.mjs --welt=${weltKurz} --pruefen=${ts}`);
+}
+
+
+export const main = (argv = process.argv.slice(2), opts) => laufen(r2, argv, opts);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main().then((c) => process.exit(c));
