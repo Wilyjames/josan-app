@@ -197,7 +197,8 @@ const kv = {
    *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
    *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
    *     sans ecrire (ni ecrivain, ni seconde trace) ;
-   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, antrag, antraege }
+   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, monatZu?, antrag, antraege }
+   * 06.11.2026 : `monatZu` (texte) = un mois couvert est clos, rien ecrit.
    */
   async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
     const frisch = await frischeListe();
@@ -214,6 +215,11 @@ const kv = {
     if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
       return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
     if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
+    // 06.11.2026 · K3/fn-retours — « UN MOIS CLOS NE BOUGE PLUS ». Ce n'est pas un
+    // droit retire : la reprise touche chaque mois que la demande couvre, et
+    // le meme `monatZu` que la paie (lohn/repository.js) la refuse, nommee.
+    const mz = await monatZuFuer(a);
+    if (mz) return nein({ monatZu: mz });
     const stempel = jetzt || new Date().toISOString();
     const neu = { ...a, status: "storniert", zurueckGrund: String(grund).trim(), // Lot 12 : `grund` reste celui de l'Antrag
       zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
@@ -227,6 +233,25 @@ const kv = {
   },
 
 };
+
+/** Les mois (AAAA-MM) qu'une demande couvre, de `von` a `bis` — au plus 24. */
+function monateVon(a) {
+  const v = String((a && a.von) || "").slice(0, 7);
+  const b = String((a && (a.bis || a.von)) || "").slice(0, 7) || v;
+  if (!/^\d{4}-\d{2}$/.test(v) || !/^\d{4}-\d{2}$/.test(b)) return [];
+  const raus = []; let [j, m] = v.split("-").map(Number);
+  while (raus.length < 24) {
+    const k = `${j}-${String(m).padStart(2, "0")}`; raus.push(k);
+    if (k >= b) break;
+    m += 1; if (m > 12) { m = 1; j += 1; }
+  }
+  return raus;
+}
+async function monatZuFuer(a) {
+  const { monatZu } = await import("../lohn/repository.js");
+  for (const m of monateVon(a)) { const t = await monatZu(m); if (t) return t; }
+  return null;
+}
 
 /** Le schalter de `zurueckziehen` — STANDARD AUS. Un booleen passe par
  *  l'appelant (banc) l'emporte ; sinon `read_from` (backendFlag.schalterAn),

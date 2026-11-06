@@ -27,7 +27,7 @@ import { lohnSammelRepository, SAMMEL_RUECKNAHME_SCHALTER } from "../sammelfreig
 export default function SammelRuecknahmeKnopf({ monat, zeilen = [], freigaben = {}, darf = false,
   drole = null, schreibRechte = null, maIdVon, toast = null, monatZu = false }) {
   const [laeuft, setLaeuft] = useState(false);
-  let an = false;
+  let an;
   try { an = schalterAn(SAMMEL_RUECKNAHME_SCHALTER) === true; } catch { an = false; }
   if (!an || !darf || monatZu) return null;
   const kandidaten = (zeilen || [])

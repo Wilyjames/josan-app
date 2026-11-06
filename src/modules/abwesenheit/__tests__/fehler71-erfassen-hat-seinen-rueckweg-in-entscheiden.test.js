@@ -271,7 +271,22 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     expect((await zurueck({ id: "s-1", wer: ADEM, schalter: true, grund: "doch nicht" })).ok, "rouverte, elle se reprend de nouveau").toBe(true);
   });
 
-  it("l'ecran ne connait pas encore cette porte : allumer le schalter ne change rien tant qu'aucun appelant n'existe", () => {
-    expect(APP.includes("abwesenheitTor.zurueckziehen"), "App.jsx reste a 22520 lignes et sans appel").toBe(false);
+  it("l'ecran connait cette porte, mais SEULEMENT derriere l'interrupteur (CHANGEMENT DE REGLE, K3/fn-retours 06.11.2026)", () => {
+    // Avant : « App.jsx reste a 22520 lignes et sans appel » (porte d'abord,
+    // bouton ensuite). Le coordinateur a decide le bouton : la regle devient une
+    // borne AU MOINS AUSSI STRICTE — App.jsx n'APPELLE toujours pas la porte
+    // (le mot n'y figure pas), l'appel n'existe que dans le composant du module,
+    // et celui-ci ne se peint que derriere `schalterAn("abwesenheit:selbstrueckzug")`.
+    expect(APP.includes("abwesenheitTor.zurueckziehen"), "App.jsx n'appelle pas la porte").toBe(false);
+    const comp = readFileSync(join(SRC, "modules", "abwesenheit", "components", "MaAntragZurueckziehen.jsx"), "utf8")
+      .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+    const calls = comp.match(/abwesenheitTor\.zurueckziehen\(/g) || [];
+    expect(calls, "un seul appel, dans le composant").toHaveLength(1);
+    expect(comp.indexOf("schalterAn(SELBSTRUECKZUG_SCHALTER)"), "l'interrupteur est lu avant l'appel")
+      .toBeGreaterThan(-1);
+    expect(comp.indexOf("schalterAn(SELBSTRUECKZUG_SCHALTER)")).toBeLessThan(comp.indexOf("abwesenheitTor.zurueckziehen("));
+    expect(comp).toMatch(/if \(!an \|\| nurLesen/);
+    expect((comp.match(/schalter\s*:/g) || []), "l'ecran ne passe jamais `schalter:`").toHaveLength(0);
   });
+
 });
