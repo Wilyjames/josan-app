@@ -40,3 +40,18 @@ L-B5/L-M11 (registre des départs), L-M10 (Soll/Tag Büro), L-M16, App.jsx 608/1
 Mineur : `ausgeschiedenerStamm` rend la fiche du registre par id même pour un réembauché (le chemin direct passe avant la
 garde « fiche vivante ») ; azkAuszahlungJeMa traite alors deux fois la même clé, mais `out.set` écrase avec la même
 valeur : pas de double paiement.
+
+## Contre-relecture : 9fc7764da (sur la prod ccb09a89f) — ACCEPTÉ
+- L-B4-W corrigé (vertragWechsel : l'entrée bis = la veille fait foi ; le même contrat retire l'entrée). Mes deux bancs sont repris dans le lot.
+- L-M17 (Schlussauszahlung, nouveau ; réserve de C.aud-lohn) relu comme une première relecture :
+  - au mois de la sortie, min(bezahlbar, neu) sort comme Abbau payé, et le compte tombe à 0 ;
+  - l'Aufbau du mois d'avant (ausgezahlt) est déjà retiré de bezahlbar par azkFolgemonat : pas de double paiement ;
+  - le mois suivant et celui d'après sont à 0 (banc L-B5 réécrit).
+- Rouge sur l'ancienne tête ee6b6dbed (lib, azkFolgemonat, azkAuszahlungMonat, nachweis d'ee6b6dbed) : EXIT=1, 4 rouges (L-M17 ×2, même jour ×2).
+  Sur la tête 9fc7764da : les 17 fichiers .test.js non-pglite du delta → EXIT=0 (120/120).
+- Mutants L-M17 : sans plafond bezahlbar → EXIT=1 ; compte non remis à 0 → EXIT=1 ; Lohn-Monat sans le cas sortie → EXIT=1. Les 3 sont tués.
+- SQL : migration 155000 inchangée depuis d8ff85a06. Sur droits-fuites ce17d6730 + zwei-masken d772bf88e, avec la migration et les bancs pglite du lot : EXIT=0 (14 fichiers, 211/211).
+- App.jsx : 22520 lignes. merge-tree 0 avec paie-reelle-t23 2c2507697 et stat-kosten d50e2d1fc.
+- Hors lot : droits-fuites ce17d6730 ne se fusionne plus sur ccb09a89f (conflits echtzeitKarte.js, lohn/repository.js) ; il doit être rebasé sur le train 23.
+- Mineur : le solde de sortie se paie au Grundlohn du mois de la sortie, même pour des heures retenues à un taux plus ancien. C'est la règle de tout Abbau ; à garder en tête.
+- À A : L-M17 est une décision prise « par l'esprit du Wortlaut » (une heure travaillée se paie). À acter et à annoncer.
