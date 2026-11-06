@@ -1,4 +1,4 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 22:55Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 22:58Z
 - 24 fenêtres de lot (nouvelles : B.css css-mobile, B.h2 h2-mineurs-reprise ; B.hotfix recyclé en sante-prod) : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
 - ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
 - PROCHAINES ÉTAPES (22:55Z) :
@@ -13,7 +13,7 @@
     - B.kvdroits (A10/A11 + rebase) ;
     - B.trig (kv_paritaet_lesen) ;
   - au repos, en attente de verdict : B.faul, B.notif, B.dispo, B.fuhrpark, B.notation, B.hotfix, B.css.
-- Fenêtres archivées : B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
+- Fenêtres archivées : B.notation (22:58Z) ; B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
 - Règle droits-fuites (arbitrage de C, confirmé par B, 21:46Z) : diffusée à 14 fenêtres. Toutes attendent un verdict, ou un rebase sur la prod du train 23.
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
 - PRIO 0 paie : zf01, r1 (= ZF-06 = PS-06), kosten K02 et K03, lohn (L-B1), ps01, lohndroits.
@@ -24,10 +24,6 @@
 - TRAIN 23 DÉPLOYÉ dcccbfb32 (22:24Z) : diffusé à 22:27Z aux 24 fenêtres. Rebase en cours, RENDU delta à A.rel-*.
 - Nouveau : kv_paritaet_lesen → B.trig ; S1 corrigé → B.hotfix ; B.ps01 recyclé (nouvelle session …LJj3xb783fAyEHPC5u).
 - Acceptés : h2-mineurs-reprise bb938cdec, lohn-buero d8ff85a06, paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
-- J'attends :
-  - le sha de la prod du train 23 (A), pour que toutes les fenêtres rebasent ;
-  - une plage de migrations supplémentaire (A) ;
-  - le rapport anonyme de la paie réelle (A → B.paie) ;
-  - l'accord sur lenteur 5a après mae.
-- Cadence CENTRALISÉE (ordre A 21:49Z) : B relève toutes les 8 min (« Bus B 8 min ») et fait le facteur ; les fenêtres n'ont plus de chaîne (14 rappels supprimés, 22 fenêtres prévenues). Veille horaire en filet.
-- Jetons App.jsx accordés par A (21:52Z) : B.r1, B.lohn (L-B4), B.paie (L-B3), B.dispo (MJ-F), B.kosten (K08), B.stat (R2 ; 17014 partagée avec K08).
+- J'attends de A : RIEN (point A 4gru, 23:00Z).
+- Prod : dcccbfb32 + hotfix-accueil 230b15964 (22:50Z).
+- Le train 24 attend B.df (droits-fuites-t23), lohn-buero repris, paie-reelle sur t23 et kv-droits.
