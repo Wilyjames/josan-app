@@ -5,6 +5,13 @@
 > - Aucun secret, aucun e-mail, aucun nom réel, aucun identifiant de modèle. Un profil se désigne par son uuid.
 > - Le bloc **PROMPT DE REPRISE** est au § 12.
 
+> **MISE À JOUR (06.11 ~19 h 35) — R6 FAIT, tour 4 en cours, mandat ist-maid ouvert**
+> - Coordination : **session_016ocQJaH35WqXWHrxctauHm** (remplace l'ancienne). Clause 548 levée par Wilfrid.
+> - **R6 tour 3 ACCEPTÉ** (preuve `eff331081`, PREUVE-R6-T3.md : 0 bloquant, 0 majeur, 4 mineurs).
+> - **R6 JOUÉ par la coordination depuis `a0420205c`** : staging 21 traces, `--pruefen` 0 écart (`backup:daten-reparatur:r6:2026-11-06T18-20-16-996Z`) ; prod 14 traces, `--pruefen` 0 écart (`backup:daten-reparatur:r6:2026-11-06T18-22-32-915Z`), nouvel essai à blanc = 0. Verrou remis à false.
+> - **Tour 4 (mineurs n-1…n-4c)** : `26f38dc19` au-dessus de `a0420205c`, poussé. Reste : rouges sur `a0420205c`, mutants (script `scratchpad/mut8.py`, 21), patch-id, ligne d'état, RENDU.
+> - **Mandat ist-maid** : `coord/ist-maid` (depuis `0da52d588`) `7b46865ea` = correctif de l'écrivain de state:ist (maId de la cellule) + règle R7 pure + requête `docs/IST-MAID/r7-comptage-ist-maid-sur.sql`. Prod (coordination) : gesamt 106, sicher 106. Reste : mutants ist-maid ; outil R7 sur la branche NEUVE `coord/ist-maid-r7` depuis `a0420205c` (copie identique de `src/lib/reparatur/r7IstMaId.js` + `istMaId.js`, banc d'identité) ; jeton App.jsx:2050 à demander (repli `setIst`, `istKarteMitMaId`).
+
 > **MISE À JOUR FINALE (06.11 ~18 h 40, bascule ordonnée par Wilfrid)**
 > - Tête `coord/okt-umschluesseln` = **`a0420205c`**. Patch-id `a1f8d7964..a0420205c` = **`f09965ccdcb3`**. ETAT `0b71b7ed0`.
 > - **Mutants du tour 3 : 24/24 MORTS** : MAJ1a–f, A5, A7, A9, B3, m-5 ×3, m-6, m-1, m-2, m-8, secours ×4, m-4, Mb4b, Mb4c. **Il n'en reste aucun.**
@@ -115,7 +122,7 @@ Cadre commun : `scripts/reparatur/_rahmen.mjs` (`6ebf51601`, 10:37). Il fournit 
 | **R3** | fiches de `state:dokumente` écrasées par une fusion, reconstruites depuis event_log, reposées par `dokument_setzen` | `10df8f19e`, `a3c2bd34f` (la ligne « Relecture » porte `--akteur` ; `--pruefen` sur kv_zeilen) | **JOUÉ en prod** |
 | **R4** | audits de suppression restés ouverts → `--aufgeben` (marqués « abandonné », rien n'est supprimé, retour `--zurueck`) | `6ebf51601`, `7b68862f5` (décision : NE PAS finir la suppression), `80f27f198` (MAJEUR : la trace passe par `verlaufAnhaengen`, jamais par le texte de `state:eventlog`) | **JOUÉ en prod** |
 | **R5** | comptes Dispo sans nom ; fichier des noms HORS dépôt | `1e8498329`, `63f4df57f` | **JOUÉ en prod** |
-| **R6** | traces écrites dans le TEXTE de `state:eventlog` (invisibles : `read_from.verlauf = tables`), recopiées dans `event_log` par `verlauf_anhaengen`, idempotentes par l'id | `c680c7fa8` (tour 1), `bb4286b75`, `e50327803`, `964aa767d`, `9d71d4b25` (tour 2), `a0420205c` (tour 3) | **EN RELECTURE (tour 3)**. Non joué. |
+| **R6** | traces écrites dans le TEXTE de `state:eventlog` (invisibles : `read_from.verlauf = tables`), recopiées dans `event_log` par `verlauf_anhaengen`, idempotentes par l'id | `c680c7fa8` (tour 1), `bb4286b75`, `e50327803`, `964aa767d`, `9d71d4b25` (tour 2), `a0420205c` (tour 3) | **JOUÉ** par la coordination (staging 21, prod 14, `--pruefen` 0 écart). Tour 4 (mineurs) `26f38dc19`. |
 
 ### 2d. Relectures R6 (coordination)
 
