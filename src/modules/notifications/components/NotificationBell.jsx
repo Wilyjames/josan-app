@@ -15,7 +15,7 @@ import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";im
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
-import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */
+import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
@@ -53,6 +53,9 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const [tiefId] = useState(() => (typeof window !== "undefined" && window.location
     && (tieflinkLesen(window.location.href) || {}).id) || null);
   const tiefErledigt = useRef(false);
+  //  A10 (2e moitié) : la liste lue, la barre du téléphone suit la cloche —
+  //  une fois par identité de liste, jamais dans la vue empruntée.
+  const aufgeraeumtFuer = useRef(null);
   const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
@@ -144,6 +147,12 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     setOpen(false);
     if (onOpen) onOpen(n);
   };
+
+  useEffect(() => {
+    if (!bereit || !quittiert || aufgeraeumtFuer.current === list) return;
+    aufgeraeumtFuer.current = list;
+    telefonAufraeumen(list);
+  });
 
   //  P6 — le doigt a désigné UN avis : une fois la liste lue, il s'ouvre par
   //  le même chemin qu'un clic (lu, puis l'écran visé). Une seule fois par

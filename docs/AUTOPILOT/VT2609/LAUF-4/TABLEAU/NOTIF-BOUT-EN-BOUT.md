@@ -7,3 +7,4 @@
 - 06.11 · tour 4 : A12 (paie), A7 et A11 corrigés, banc rouge d'abord ; mutants 13 tués sur 15, 2 équivalents déclarés.
 - 06.11 · tour 4b : droits-fuites. Une cloche de PIÈCE part au téléphone avec un titre et un texte génériques, car le masque médical se juge à la lecture (p3 7/7, miroir de glocke_ist_stueck df-push-spiegel 2/2). m-A5 et m-A3 traités.
 - 06.11 · tour 5 : A12 rejeté par C.aud-notif sur le geste. La cloche répond maintenant pour toutes les Schichten de l'avis (schichtGruppe.js) ; banc a12-geste 5/5, rouge avant ; mutants 4/4.
+- 06.11 · tour 5b : A10 2e moitié (a10 6/6, mutants 5/5) ; E2' déclaré sans objet. Relecture : A.rel-dispo (C en pause).
