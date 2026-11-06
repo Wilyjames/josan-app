@@ -49,4 +49,22 @@ Aucun lecteur A/B n'a besoin d'un autre champ : aucune migration n'est nécessai
 - Le banc rouge mesurera les octets réels (compteur sur `window.storage.get("state:dokumente")` et sur les réponses RPC, monde PGlite, données inventées).
 
 ## État
-- 06.11 — RENDU-plan, sans code. En attente du feu vert du coordinateur (point « einDokument en kv »).
+- 06.11 — RENDU-plan, sans code (3f6f19423).
+- 06.11 — Feu vert du coordinateur : einDokument passe par la porte serveur en kv, à trois conditions (a, b, c).
+- 06.11 — LIVRÉ (code + bancs) :
+  - CHANGEMENT DE CHEMIN : `listenLeser.koepfeAktiv` = tables, ou (mode équipe et pas de secours). En kv et en dual, les 9 vues lisent les têtes ;
+    `volleLaden` et `vollesDokument` passent par `einDokument.lesen(id, { server: true })`, qui prend en kv le chemin de `tables`
+    (la porte, puis le catalogue si elle tombe). dual est inchangé.
+  - Secours (c) : `read_from["dokumente:koepfe"] = "aus"`, ce qui ramène kv et dual au catalogue sans redéploiement (cache de la carte : 5 min).
+    Hors mode équipe : le catalogue, comme avant.
+  - Lecteurs directs passés au listenLeser : nachweisPaketVorbereiten:73, PhaseCSchirme:332 (geste). datencenter/repository:229 et erfahrung/lesen:75
+    suivent d'eux-mêmes (ils lisent `koepfeAktiv`).
+  - NON fait : kastenNummern:105 (dupB). L'import paresseux du listenLeser fait dépasser son délai au banc `k4/duplikat-zwei-geraete-pglite`
+    (deux appareils, resetModules). C'est un geste, et sGet rend la valeur gardée à version égale : il est laissé tel quel.
+    PhaseCSchirme:109 (liste de l'écran ouvert) n'est pas fait non plus : ~10 gestes synchrones (`dokVon`, PDF, envoi) lisent le contenu.
+    C'est un lot à part.
+  - Bancs : `dokumente-tetes/dt-listen-koepfe.test.jsx` (rouge 8/14 sur la base, vert 13/13 ; 6 mutants tués),
+    `dokumente-tetes/dt-droits-octets-pglite.test.js` (vert 5/5 ; mutant serveur tué : `dokument_lesen` sans `app_state_lesbar`).
+  - Octets par écriture de document (PGlite, 527 fiches, ligne de 1 445 859 o) : avant 1 863 175 o (la ligne, telle qu'elle sort en JSON : 1 862 093,
+    + le delta des têtes : 1 082) ; après 1 082 o ; 4 114 o si une grappe est ouverte (+ une fiche par dokument_lesen : 3 032).
+  - Voisins : 72 fichiers, 1 063 tests verts. 1 rouge, déjà rouge sur la base : `k4/k4-plus-inventar`.
