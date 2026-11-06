@@ -11,6 +11,7 @@
 | ZF-01 | **Majeur (paie)** | `src/lib/lohn.js:826` (`istEinsatz`), `:664-700` (`zuschlaegeFuer`), `:1053` (`netMinutes`) | Une Ist-Zeit qui commence de l'autre côté de minuit par rapport au plan est datée du jour du PLAN : les minutes vécues glissent d'un jour, le Sonntags-/Feiertagszuschlag tombe (ou se pose sur le mauvais jour). | `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` (2 rouges, 1 témoin vert) |
 | ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
 | ZF-03 | **Majeur (paie, signal perdu)** | `src/modules/zeitbefund/abrechnung.js:539-549` (`doppelwert`), `src/modules/zeitbefund/repository.js:459-520` (`istSetzen`, aucune cloche) | Ist corrigé et confirmé APRÈS le décompte du Lohn-Manager : la paie reste au décompte (voulu), mais l'écart reste affiché 0 et personne n'est prévenu — l'heure corrigée n'est jamais vue. | `bancs/zf03-ist-nach-abrechnung-still.test.js` (1 rouge, 1 témoin) |
+| ZF-04 | **Majeur (paie + cloche absente)** | `src/modules/zeitbefund/components/Zeiterfassung.jsx:370-377` (`istSetzen` : `abgleich` = null, aucune cloche), `src/modules/lohn/components/LohnBereich.jsx:463-468` (ne compte que `st==="offen"`), `src/modules/zeitbefund/logic.js:349-350` (`wasFehlt`), `src/modules/zeitbefund/abrechnung.js` (`istAbweichungFuerLohn` : seulement confirmé) | L'Ist que le Sakra (ou l'Einsatzleitung sans droit de Freigabe) saisit dans la Zeiterfassung n'a ni « ok » ni « offen » : aucune cloche, aucun compteur de clôture ne le voit, le mois ferme et la paie reste au plan. | `bancs/zf04-sakra-ist-unsichtbar-beim-abschluss.test.js` (2 rouges, 2 témoins) |
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 
@@ -68,6 +69,22 @@ Wortlaut 222/223 : la correction « reste lisible à côté de la proposition du
 nouvelle proposition n'est confrontée à rien.
 
 **Banc.** `zf03-…` : témoin vert ; « après correction » rouge (ni écart ≠ 0, ni drapeau).
+
+## ZF-04 — l'Ist du Sakra n'est ni décidé ni compté ouvert (Majeur, paie)
+
+**Scénario.** Mardi 03.11, plan 07:00–15:00. Le soir, le Sakra ouvre « Zeiterfassung — mein Team »
+et saisit pour Anna 07:00–19:00 (la porte range sa Meldung, EXT-20). `istSetzen` reçoit
+`abgleich: abgleichBeimSpeichern(null, …)` = `null` : la case n'a pas de `st`. Ensuite :
+- aucune cloche (`Zeiterfassung.jsx` n'appelle aucun `sende` ; seul le `saveIst` du téléphone du MA
+  sonne `ist_abweichung`, App.jsx:20618) ;
+- la paie reste au plan (450 min) — normal tant que non libéré ;
+- la clôture Lohn compte `r.st === "offen"` → 0 → « Ist-Zeiten entschieden ✓ » ;
+- la clôture Zeiterfassung (`abschlussHindernis` → `wasFehlt`) ne regarde que la présence des bornes → `erlaubt: true` ;
+- le compas Smart (`istAbweichungFuerLohn`) ne lit que les Ist CONFIRMÉS.
+Le mois se ferme ; 3,5 h déclarées par le chef de chantier ne sont jamais tranchées.
+
+**Banc.** `zf04-…` : 2 témoins verts (prédicat cité = celui du code ; paie au plan) ; 2 rouges
+(compteur Lohn 0 au lieu de 1 ; clôture Zeiterfassung `erlaubt` au lieu de bloquée).
 
 ## Reste à lire (état au premier push)
 - absences qui chevauchent une Schicht (paie double Krank+heures connue, à re-mesurer) ;
