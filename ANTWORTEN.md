@@ -205,3 +205,13 @@ PROD = 0da52d588 / index-CQvIsAM2.js (t21, 18:33). Aucune migration posée le 06
 | Rouges tolérés (ordre de Wilfrid) | lots/rouges-toleres.md : g6 ② et josan-v2-001 (charge) à corriger SANS monter de borne ; n486 vert sur la prod (à rejouer dans la composition de droits-fuites) ; oeil-sol sans dist à rendre explicite |
 | Gate-sweep / serveur | §13.8 : storage.js 1024, 1113/1114 et 1021/1022, supabase.js:353, portee() qui tronque à 500, mineurs, report vers A, patchs non poussés (ag-E3, anc64, h2-ca85) ; paire state:dispomsgs = DÉCISION DE WILFRID |
 | À cadrer | lenteur (g6) ; maId dans ist (106 entrées) ; 1 MA réelle sans fiche ; cloche médicale notifv2 ; 16 comptes test à archiver (jamais DELETE) |
+
+## 2026-11-06 20:05 · HOTFIX PROD, PRIORITÉ 1 (ordre de Wilfrid) : Schichten visibles et bestätigbar sans « Plan senden »
+Tout est dans lots/hotfix-schicht-sichtbarkeit.md sur coord/uebergabe @ 9ce34d36f.
+- Cause : planSenden.js `schichtFreigegeben` rend true pour toute semaine COMMENCÉE ou PASSÉE (exception du 14.10), et `weltFuerMa` laisse voir les semaines futures non envoyées (décision du 24.10). Un import Excel est donc visible, et même bestätigbar dans le passé.
+- Wilfrid veut :
+  (A) aucune Schicht visible avant « Plan senden », y compris une Schicht ajoutée ;
+  (B) aucune Bestätigung dans le passé ;
+  (C) un Zwilling actif jusqu’\à sa désactivation, pas jusqu’\à la sortie du Kasten ;
+  (D) un geste « bestätigen tout le mois », et seulement l’\update après un changement.
+- Avant de déployer : compter en lecture seule les Schichten de la semaine en cours sans state:wa (risque du lundi matin).
