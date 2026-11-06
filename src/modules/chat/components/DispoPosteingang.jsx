@@ -128,7 +128,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
   };
 
   return (
-    <div className="chatwrap">
+    <div className="chatwrap rf-komm rf-komm-msgs">
       <div className="chat-abt-h">
         <b>{tt("Posteingang der Mitarbeiter")}</b>
         <span className="fns">

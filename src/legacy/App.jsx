@@ -879,7 +879,7 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // pas seulement son contenu ; et les onglets de Stammdaten (Kunden) comme
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
-function Sec({n,t,sub,children,actions,anker,ordnung,sprung}){return(<section className="sec" id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
+function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")} id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
   <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
@@ -5261,7 +5261,7 @@ function Dispo(props){
           (« Josan-Bahnbetrieb »), donc rien ne se perd pour un lecteur
           d'ecran. */}
       <div className="side-brand"><LogoChip h={44}/>
-        <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
+        <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>{/* REFONTE 11.2026 (canvas v32) : la recherche globale existante (Ctrl/⌘ K), aussi dans la barre */}<button type="button" className="side-suche no-print" data-anker="menue-suche" title={tt("Suche in der ganzen App")} aria-label={tt("Suche in der ganzen App")} onClick={()=>{setMenuOpen(false);setSucheOpen(true);}}><LinienIcon name="suche" size={16}/><span>{tt("Suchen …")}</span><kbd aria-hidden="true">{typeof navigator!=="undefined"&&/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘K":"Ctrl K"}</kbd></button>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour chaque profil. */}
       <button type="button" className="tut-tor no-print" data-anker="menue-tutorial"
@@ -5756,7 +5756,7 @@ function Dispo(props){
             renommé — l'entrée de menu reste « Durchführung » (n°60).
             ============================================================ */}
         {view==="durchfuehrung"&&(week?<>
-          <div className="seg no-print" data-anker="df-volet" role="tablist"
+          <div className="seg no-print rf-komm-volet" data-anker="df-volet" role="tablist"
             aria-label={tt("Ansicht der Durchführung")} style={{marginBottom:10}}>
             <button role="tab" aria-selected={dfVolet==="board"} data-anker="df-volet-board"
               className={dfVolet==="board"?"on":""}
@@ -5844,7 +5844,7 @@ function Dispo(props){
               montre la semaine par la porte `lohn` : c'est là qu'une absence
               se pose sur une période, et qu'un jour sans constat se voit.
               ============================================================ */}
-          <div className="seg no-print" data-anker="abw-volet" role="tablist"
+          <div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"
             aria-label={tt("Ansicht der Abwesenheiten")} style={{marginBottom:10}}>
             <button role="tab" aria-selected={abwVolet==="uebersicht"} data-anker="abw-volet-uebersicht"
               className={abwVolet==="uebersicht"?"on":""}
@@ -6338,7 +6338,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   const oeffneWarnung=async(w)=>{
     if(w&&w.ziel&&w.ziel.view)return goto(w.ziel.view,w.ziel.view==="plan"?twi:undefined);
     await frage({titel:tt("Warnung"),text:w&&w.t,gefahr:false,okLabel:tt("Schließen")});};
-  return(<div data-anker="cockpit">
+  return(<div className="dispo-cockpit" data-anker="cockpit">
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
         <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
@@ -12198,7 +12198,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </>),
   };
 
-  return(<div data-anker="plan">
+  return(<div className="dispo-plan" data-anker="plan">
     {/* ============================================================
         UPDATE 2 · 29.09.2026 — LE PANNEAU PLEIN D'UNE CELLULE.
         Il vit hors du tableau, en modale : sous 430 px il prend toute la
@@ -12579,7 +12579,7 @@ function MonatView({data,drole,toast,goto,
       maN:Object.keys(perMA).length};},[list,sd]);
   const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
-  return(<div>
+  return(<div className="co-monat">
     <div className="plan-toolbar">
       <div className="seg2">
         <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>{tt("Monat")}</button>
@@ -12722,7 +12722,7 @@ function QuartalView({data,openWeek,anlegen}){
     const zukunft=zukunftsWochen({vorhandeneTags:vorhanden,ab:today0(),anker:basis,anzahl:zukunftN});
     return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
-  return(<div data-anker="quartal">
+  return(<div className="dispo-quartal" data-anker="quartal">
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
       {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
@@ -13062,7 +13062,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     chatOeffnen();
     gesendet();
     hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
-  return(<div data-anker="wa" className="wax">
+  return(<div data-anker="wa" className="wax rf-komm rf-komm-wa">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
       {/* 07.10.2026 — LA RELANCE A UN SEUL ÉCRAN. Celle d'ici n'inscrivait
@@ -13498,7 +13498,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // une perte. Le groupe est placé JUSTE APRÈS « In Prüfung » — c'est un état
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
-  return(<div data-anker="antr">
+  return(<div data-anker="antr" className="rf-komm rf-komm-antr">
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
@@ -13733,7 +13733,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
-  return(<div>
+  return(<div className="rf-komm rf-komm-msgs">
     {!allTopics&&<div className="mc-themen">
       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar mc-filter no-print">
@@ -13881,7 +13881,7 @@ function LohnView({data,lohn,setLohn,toast}){
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
-  return(<div>
+  return(<div className="rf-lohn rf-lohnabr">
     {/* UPDATE 10 : ce que cette entrée fait seule — « Lohnzettel » et « Zugang
         für Mitarbeiter ». Elle ne CALCULE rien : c'est « Lohn (automatisch) »
         qui calcule, et le dire ici est tout l'objet de la bande. */}
@@ -14239,7 +14239,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
 function LohnZustaendig({view}){
   const e=LOHN_EINGAENGE.find((x)=>x.view===view);
   if(!e)return null;
-  return(<div className="hint" data-anker={`lohn-zustaendig-${view}`}>
+  return(<div className={"hint"+" rf-lohn-zustaendig"+(view==="loehne"?" rf-lohn-zustaendig-loehne":"")} data-anker={`lohn-zustaendig-${view}`}>
     <b>{tt(e.titel)}</b>{` — ${tt("Zuständig hier")}: `}
     {e.zustaendig.map((z)=>tt(z)).join(" · ")}</div>);}
 
@@ -14927,10 +14927,10 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
     try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
-  return(<div data-anker="speicher">
+  return(<div className="rf-verwaltung-speicher" data-anker="speicher">
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
-      actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
-      {sizes&&<div className="kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
+      actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
+      {sizes&&<div className="kpis rf-verwaltung-speicher-kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
         <Kpi l="LN-Dateien" v={Object.values(wochenLN).flat().length}/>
         <Kpi l="AU-Dateien" v={auAlt.length}/><Kpi l="Lohn-Dateien" v={lohnD.length}/>
         {/* n°171 : ce que les AUTRES écrans ont déposé — carburant, matériel,
@@ -14947,28 +14947,28 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
           libère des FICHIERS, il ne sauvegarde rien. Une ligne, pas un bouton —
           on ne double pas une porte, on la nomme. */}
       <div className="hint">{tt("Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator).")}</div>
-      <h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
+      <h4 className="rf-verwaltung-speicher-ey" style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
       {Object.keys(wochenLN).length?Object.entries(wochenLN).sort((a,b)=>a[0].localeCompare(b[0])).map(([tag,list])=>(
-        <div key={tag} className="drow"><span className="b w150">{tag}</span>
+        <div key={tag} className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tag}</span>
           <span className="fns">{list.length} {tt("Datei(en)")}{sizes?` · ${fmtB(list.reduce((s,x)=>s+(sizes[x.rec.fileId]||0),0))}`:""}</span>
           <span className="grow"/>
           <button className="linkbtn" onClick={()=>freigebenWoche(tag)}>{tt("Dateien freigeben")}</button></div>))
         :<Empty>{tt("Keine LN-Dateien gespeichert.")}</Empty>}
-      {vollzugriff&&<h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("WEITERE DATEIEN")}</h4>}
+      {vollzugriff&&<h4 className="rf-verwaltung-speicher-ey" style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("WEITERE DATEIEN")}</h4>}
       {!vollzugriff&&<div className="hint">{tt("AU- und Lohn-Dateien verwaltet die Geschäftsführung.")}</div>}
       {vollzugriff&&<>
-      <div className="drow"><span className="b w150">{tt("AU-Bescheinigungen")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("AU-Bescheinigungen")}</span>
         <span className="fns">{auAlt.length} {tt("Datei(en)")}</span><span className="grow"/>
         {auAlt.length>0&&<button className="linkbtn" onClick={freigebenAU}>{tt("freigeben")}</button>}</div>
-      <div className="drow"><span className="b w150">{tt("Lohnabrechnungen")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("Lohnabrechnungen")}</span>
         <span className="fns">{lohnD.length} {tt("Datei(en)")}</span><span className="grow"/>
         {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>{tt("freigeben")}</button>}</div>
-      <div className="drow"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
+      <div className="drow rf-verwaltung-speicher-zeile"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
         <span className="fns">{qualisD===null?tt(QUALIS_UNGELESEN_TEXT):<>{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</>}</span></div></>}
     </Sec>
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
       sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
-      <div className="rowbtns">
+      <div className="rowbtns rf-verwaltung-speicher-wartung">
         <button className="btn-ghost" style={{color:C.red}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
         <button className="btn-ghost" onClick={clearCache}>↻ {tt("App-Cache leeren & neu laden")}</button></div>
     </Sec>
@@ -15036,7 +15036,7 @@ function KraftstoffFuelView(props){
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
   };
-  return(<div data-anker="fuel">
+  return(<div data-anker="fuel" className="rf-kraft">
     {/* `ks-ansicht` ne peint rien : elle NOMME cette barre. Le Leitstand en
         rend une seconde `.seg2.wide` juste en dessous, et ses cinq volets
         commencent eux aussi par « ⛽ » : sans ce nom, lire « l'onglet actif »
@@ -15247,7 +15247,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
     window.open(waLink(chefTel,msg),"_blank");};
   const canParam=stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : wie FuelSec — kraftstoff.bearbeiten aus der Rechte-Tabelle
-  return(<div>
+  return(<div className="rf-kraft rf-kraft-alt">
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
@@ -16660,7 +16660,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
     <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
-  return(<div data-anker="lohnmonat">
+  return(<div className="rf-lohn-monat rf-lohn-monat-alt" data-anker="lohnmonat">
     {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
         important des quatre bandes : cet écran ne tient PAS un second calcul
         du mois — il lit celui de « Lohn (automatisch) », depuis que le `rows`
@@ -17264,7 +17264,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  « Statistik seule ». L'onglet Rentabilität mène désormais à la
   //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
   // ------------------------------------------------------------
-  return(<div data-anker="finanzen">
+  return(<div className="co-finanzen" data-anker="finanzen">
     <div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
@@ -17972,7 +17972,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="konto-schirm" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
+  return(<div className="konto-schirm rf-verwaltung-konto" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
         PROFIL CONNU LE LIT ICI. `startAnsicht(KEIN_PROFIL)` l'amène sur
         « Mein Konto » — le seul écran qui ne montre les affaires de
@@ -17983,8 +17983,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       🔑 {tt(KEIN_PROFIL_TEXT)}</div>}
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
       sub="Deine Infos sehen deine Kolleginnen und Kollegen der Disposition im Showroom und in Nachrichten. Die Rolle wird von Administrator/Geschäftsführung vergeben.">
-      <div style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
-        <div style={{textAlign:"center"}} key={bump}>
+      <div className="rf-verwaltung-konto-ident" style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
+        <div className="rf-verwaltung-konto-foto" style={{textAlign:"center"}} key={bump}>
           <Avatar id={dpAvatarId(em)} name={pName||DROLE_LABEL[drole]||"?"} size={84}/>
           <div className="rowbtns" style={{justifyContent:"center",marginTop:8}}>
             <label className="btn-ghost filebtn sm">{I.camera}<span>{tt("Foto")}</span>
@@ -17992,13 +17992,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
         </div>
         <div style={{flex:"1 1 260px",display:"flex",flexDirection:"column",gap:10,minWidth:220}}>
-          <label className="lbl" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
+          <label className="lbl rf-verwaltung-konto-feld" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
-            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
-            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
+            <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
+            <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-            <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
+            <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
             <span style={{color:C.slate,fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
@@ -18032,7 +18032,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         appareil, et ses cloches `dispo:<profil>` ne partaient jamais en push.
         La même carte, la même porte serveur (push_geraet_eintragen, ouverte à
         tout profil actif) ; rien en démo, qui n'a pas de serveur. */}
-    {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen"
+    {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen" rf="rf-verwaltung-konto-benachrichtigungen"
       sub={tt("Benachrichtigungen auf diesem Gerät, auch wenn die App geschlossen ist.")}>
       <PushOptIn toast={toast}/></Sec>}
     {/* 12.09.2026 : « seul l'admin master ». Pas `isAdmin`, qui vaut aussi
@@ -18041,14 +18041,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         recevra. */}
     {rechtOderStandard("anzeige.write",drole,["master"])&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
       sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
-      <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
-        <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
+      <div className="rf-verwaltung-konto-anzeige" style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
+        <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
           <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
             style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
             {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
           </JosanWahl></label>
-        <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
+        <label className="lbl rf-verwaltung-konto-feld" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
           <JosanWahl className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),fsProzent:Number(e.target.value)})}>
             {SCHRIFT_STUFEN.map(pz=><option key={pz} value={pz}>{pz} %</option>)}
@@ -18210,7 +18210,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     return(<button key={e} disabled={dis} title={dis?tt("Schon unter „An“ — nicht zusätzlich in Kopie"):""} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
       <Avatar id={dpAvatarId(e)} name={nameOf(p.email)} size={20}/> {nameOf(p.email)}</button>);};
 
-  return(<div data-anker="showroom">
+  return(<div data-anker="showroom" className="rf-komm rf-komm-show">
     <Sec n="✍️" t="NEUE NACHRICHT" sub="Schreib dem ganzen Team (öffentlicher Showroom) oder privat an bestimmte Personen und/oder Funktionen — mit optionaler Kopie.">
       <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
         <button className={"chip-pick"+(team?" on":"")} onClick={()=>setTeam(true)}>🌐 {tt("Ganzes Team")}</button>

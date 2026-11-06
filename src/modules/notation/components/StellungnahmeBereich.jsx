@@ -772,7 +772,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue (`notation`,
      58 cit., KONTROLLE ; décision ④, forme K16), comme `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt" data-anker="notation">
+    <div className="kf-lt rf-dispo-notation" data-anker="notation">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>

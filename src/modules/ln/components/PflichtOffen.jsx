@@ -55,7 +55,7 @@ export default function PflichtOffen({
     entwurf: v.entwurf, zeilen: v.zeilen, dokument: schon, planStaende: planStaende || [],
   }));
   return (
-    <div data-testid="lnwv-pflicht" data-anker="lnw.pflicht-offen" data-anzahl={pflicht.length}>
+    <div className="rf-lnw-pflicht-offen" data-testid="lnwv-pflicht" data-anker="lnw.pflicht-offen" data-anzahl={pflicht.length}>
       {pflicht.length > 0 && <p className="lnwv-warn-zeile">
         <b>{tt(PFLICHT_TEXT.titel)} ({pflicht.length})</b>{" — "}{tt(PFLICHT_TEXT.trotzdem)}
       </p>}

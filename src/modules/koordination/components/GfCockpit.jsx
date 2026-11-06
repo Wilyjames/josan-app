@@ -496,7 +496,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt ko-schirm ko-gfcockpit">
       <section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
@@ -895,7 +895,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       // Le lecteur de rapport a trente-six ancres à lui ; l'endroit d'où il
       // s'ouvre n'en avait aucune, et sa recette ne pouvait donc pas dire
       // qu'elle y était arrivée.
-      <div className="kf-lt" data-anker="gf-bericht-leser">
+      <div className="kf-lt ko-schirm ko-berichte" data-anker="gf-bericht-leser">
         <BerichtLeser
           bericht={offen} akteur={wer} drole={drole}
           aufgaben={ko.todos || null}
@@ -916,7 +916,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt ko-schirm ko-berichte">
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>

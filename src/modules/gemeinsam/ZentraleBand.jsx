@@ -11,6 +11,11 @@ import { tt } from "../../i18n.js";
 import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js";
 import LinienIcon from "./LinienIcon.jsx";
 
+// REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
+// peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
+// Sans sigle (Mein Konto), l icone au trait reste.
+const KURZ = Object.freeze({ kraftstoff: "KS", fuhrpark: "FP", unterkunft: "UK", fahrgemeinschaft: "FG", planung: "DI", protokoll: "PA", material: "MA", lohn: "LG", statistik: "CO", koordination: "KO", kommunikation: "KM", qualitaet: "QM", projekt: "PJ", assistenz: "AS", leistungsnachweise: "LN", system: "VS", personal: "PE" });
+
 /** Ein Abschnitt von « Mein Konto » : der Abschnitt, dessen Titel so heißt. */
 function zumAbschnitt(knopf, titel) {
   const schirm = knopf && knopf.closest ? knopf.closest(".konto-schirm") : null;
@@ -28,7 +33,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
   return (
     <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined}>
       <div className="zentrale-kopf">
-        <span className="zentrale-ic" aria-hidden="true"><LinienIcon name={z.linie} size={24} /></span>
+        <span className="zentrale-ic" aria-hidden="true" data-kurz={KURZ[z.id]}><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
           <span className="zentrale-ueber">{tt("Ressort")} · {z.glieder.length} {tt(z.wort || "Module")}</span>
           <h2 className="zentrale-titel">{tt(z.titel)}</h2>
@@ -37,7 +42,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
       </div>
       <nav className="zentrale-glieder" aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
-          <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined}
+          <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} title={g.unter ? tt(g.unter) : undefined}
             data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (!g.an && typeof go === "function") go(g.view); }}>
             <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone || (g.linie ? <LinienIcon name={g.linie} size={18} /> : null)}</span>
             <span className="zentrale-glied-text">

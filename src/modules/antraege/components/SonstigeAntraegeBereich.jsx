@@ -455,7 +455,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt antrag-dispo-split">
+    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr">
       {typen.map((typ) => {
         const info = typInfo(typ);
         // §7 : « offen » ne veut plus dire « beantragt » seulement — une

@@ -399,7 +399,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
 
   return (
-    <div data-anker="koord" className="kf-lt">
+    <div data-anker="koord" className="kf-lt ko-schirm ko-lage">
       <section className="sec">
         {/* ============================================================
             05.09.2026 — S64 (« Die Aufgabe, die eine Abteilung annimmt »),
@@ -1002,7 +1002,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
   return (
-    <div data-anker="todosall" className="kf-lt">
+    <div data-anker="todosall" className="kf-lt ko-schirm ko-aufgaben">
       <section className="sec" data-anker="teamleiter-aufgabe-statut">
         {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
@@ -1367,7 +1367,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   };
 
   return (
-    <div data-anker="ziele" className="kf-lt">
+    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
@@ -1564,7 +1564,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   return (
-    <>
+    <div className="ko-schirm ko-ueberwachung">
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
     <KraftstoffAbweichungen toast={toast} />
@@ -1743,7 +1743,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
         </div>
       </div>
     </section>
-    </>
+    </div>
   );
 }
 
@@ -1759,7 +1759,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
 // ============================================================
 function KoordSkelett() {
   return (
-    <div className="kf-lt koo-skel" aria-busy="true" aria-live="polite">
+    <div className="kf-lt koo-skel ko-schirm" aria-busy="true" aria-live="polite">
       <div className="koo-skel-kopf">
         <div className="skel" /><div className="skel" /><div className="skel" /><div className="skel" />
       </div>

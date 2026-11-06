@@ -30,6 +30,9 @@ import { weltFuerKoordination } from "../modules/koordination/sichten.js";
 import { menueZaehler, zaehlerAnzeige } from "../lib/menue.js";
 import { css } from "../styles.js";
 import { resolveur, ohneKommentare } from "./_kaskade.js";
+import { parse } from "@babel/parser";
+import traverseModule from "@babel/traverse";
+const traverse = traverseModule.default || traverseModule;
 
 const RACINE = process.cwd();
 const APP = readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8");
@@ -176,7 +179,31 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
     // liste exacte de ce qu elle importe.
     expect(APP).toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig(, [\w, ]+)? \} from "\.\.\/lib\/entscheidungen\.js"/);
     expect(APP).toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
-    expect(APP).toMatch(/lokalesMenue, lokalesMenueSchreiben \}/);
+    // 05.11.2026 (K3, ordre de Wilfrid) : la prod a ajouté `anzeigeAnwenderMelden` EN FIN de cet
+    // import ; l'ancienne épingle exigeait `lokalesMenueSchreiben }` en dernier. La règle reste celle
+    // de la l.174 — les VRAIES fonctions, pas la liste exacte — et se lit désormais sur l'ARBRE :
+    // un import écrit en commentaire ne compte pas, et une copie locale (déclarateur, fonction,
+    // motif de déstructuration, paramètre, à n'importe quelle portée) fait rougir.
+    const ast = parse(APP, { sourceType: "module", plugins: ["jsx"] });
+    const NOMS = ["lokalesMenue", "lokalesMenueSchreiben"];
+    let racine = null;
+    const copies = new Set();
+    traverse(ast, {
+      Program(p) { racine = p.scope; },
+      Scopable(p) {
+        for (const n of NOMS) if (p.scope !== racine && p.scope.hasOwnBinding(n)) copies.add(`${n} redéclaré l.${p.scope.getOwnBinding(n).path.node.loc?.start.line}`);
+      },
+    });
+    for (const n of NOMS) {
+      const b = racine.getBinding(n);
+      expect(b, `${n} n'est lié nulle part au niveau du module`).toBeTruthy();
+      expect(b.kind, `${n} est une copie locale (${b.kind}), pas un import`).toBe("module");
+      expect(b.path.isImportSpecifier(), `${n} : import par défaut ou espace de noms`).toBe(true);
+      expect(b.path.node.imported.name).toBe(n);
+      expect(b.path.parent.source.value, `${n} ne vient pas de lib/ui-schrift.js`).toBe("../lib/ui-schrift.js");
+      expect(b.referenced, `${n} est importé mais jamais appelé`).toBe(true);
+    }
+    expect([...copies], "une copie locale masque la vraie fonction").toEqual([]);
   });
 
   it("l'ancien `badge(id)` A DISPARU — un seul chiffre par entrée, une seule source", () => {

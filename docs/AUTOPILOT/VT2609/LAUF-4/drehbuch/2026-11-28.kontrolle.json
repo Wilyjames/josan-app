@@ -5422,9 +5422,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1650)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1660)",
    "tor": "fuhrparkRepository.ereignisSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1650",
+   "torOrt": "src/modules/fuhrpark/repository.js:1660",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "fahrzeugId": "vt2609-fz-02",
@@ -5487,7 +5487,7 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5495,7 +5495,7 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:599",
+     "zeile": "src/modules/fuhrpark/repository.js:609",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5505,21 +5505,21 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:598",
+     "zeile": "src/modules/fuhrpark/repository.js:608",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer le même Ereignis (même id, mêmes champs) le rend tel quel : ni écriture, ni ligne de Verlauf (Gate Sweep 7)",
-     "quelle": "src/modules/fuhrpark/repository.js:594"
+     "quelle": "src/modules/fuhrpark/repository.js:604"
     },
     {
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:664",
+     "zeile": "src/modules/fuhrpark/repository.js:674",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_ereignis_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:659"
+     "quelle": "src/modules/fuhrpark/repository.js:669"
     },
     {
      "porte": "fuhrparkRepository.ereignisSpeichern",
@@ -5576,9 +5576,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1650)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1660)",
    "tor": "fuhrparkRepository.ereignisSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1650",
+   "torOrt": "src/modules/fuhrpark/repository.js:1660",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "fahrzeugId": "vt2609-fz-02",
@@ -5616,7 +5616,7 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -5666,9 +5666,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1650)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1660)",
    "tor": "fuhrparkRepository.ereignisSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1650",
+   "torOrt": "src/modules/fuhrpark/repository.js:1660",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w2",
     "fahrzeugId": "vt2609-fz-03",
@@ -5687,7 +5687,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:656"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:666"
      },
      {
       "was": "état final",
@@ -5717,14 +5717,14 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:656",
+     "zeile": "src/modules/fuhrpark/repository.js:666",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:656"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:666"
      },
      "endzustand": "les deux Ereignisse (wartung de vt2609-fz-02, unfall de vt2609-fz-03) sont au dossier : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_ereignis_angelegt"
     }
@@ -5763,9 +5763,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag",
@@ -5825,7 +5825,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5833,7 +5833,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1197",
+     "zeile": "src/modules/fuhrpark/repository.js:1207",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5843,27 +5843,27 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1190",
+     "zeile": "src/modules/fuhrpark/repository.js:1200",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répondre deux fois à la même demande réécrit la réponse et la date, ajoute une ligne de Verlauf et réémet la cloche du Mitarbeiter sous le même id ; la demande reste unique et erledigt",
-     "quelle": "src/modules/fuhrpark/repository.js:1184"
+     "quelle": "src/modules/fuhrpark/repository.js:1194"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1203",
+     "zeile": "src/modules/fuhrpark/repository.js:1213",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_erledigt",
-     "quelle": "src/modules/fuhrpark/repository.js:1188"
+     "quelle": "src/modules/fuhrpark/repository.js:1198"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1207",
+     "zeile": "src/modules/fuhrpark/repository.js:1217",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5919,9 +5919,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag",
@@ -5955,7 +5955,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -6006,9 +6006,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai : second onglet, Antwort ergänzt",
@@ -6023,7 +6023,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1199"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1209"
      },
      {
       "was": "état final",
@@ -6053,14 +6053,14 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1199",
+     "zeile": "src/modules/fuhrpark/repository.js:1209",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1199"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1209"
      },
      "endzustand": "la demande est erledigt avec la réponse du second onglet (dernier écrivain gagne) ; deux lignes fahrzeug_anfrage_erledigt, la seconde avec vorher = erledigt"
     }
@@ -6100,9 +6100,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "fahrzeugschein",
@@ -6164,7 +6164,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6172,7 +6172,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1084",
+     "zeile": "src/modules/fuhrpark/repository.js:1094",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6182,21 +6182,21 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1084",
+     "zeile": "src/modules/fuhrpark/repository.js:1094",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le dépôt ajoute une seconde pièce (id neuf, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1086"
+     "quelle": "src/modules/fuhrpark/repository.js:1096"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1106",
+     "zeile": "src/modules/fuhrpark/repository.js:1116",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_dokument_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:1091"
+     "quelle": "src/modules/fuhrpark/repository.js:1101"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
@@ -6255,9 +6255,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "fahrzeugschein",
@@ -6294,7 +6294,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -6346,9 +6346,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "versicherung",
@@ -6366,7 +6366,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1101"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1111"
      },
      {
       "was": "état final",
@@ -6396,14 +6396,14 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1101",
+     "zeile": "src/modules/fuhrpark/repository.js:1111",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1101"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1111"
      },
      "endzustand": "les deux pièces (Fahrzeugschein et Versicherungsschein) sont au Postfach de vt2609-fz-08 ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_dokument_angelegt"
     }
@@ -6444,9 +6444,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1668)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1678)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1668",
+   "torOrt": "src/modules/fuhrpark/repository.js:1678",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "an_leitung",
@@ -6537,7 +6537,7 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6545,7 +6545,7 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1481",
+     "zeile": "src/modules/fuhrpark/repository.js:1491",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6555,27 +6555,27 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1474",
+     "zeile": "src/modules/fuhrpark/repository.js:1484",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer le même statut réécrit les mêmes champs de l'Ereignis : aucun doublon, une ligne de Verlauf de plus et la cloche de la GF réémise sous le même id",
-     "quelle": "src/modules/fuhrpark/repository.js:1499"
+     "quelle": "src/modules/fuhrpark/repository.js:1509"
     },
     {
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1520",
+     "zeile": "src/modules/fuhrpark/repository.js:1530",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_status_gesetzt",
-     "quelle": "src/modules/fuhrpark/repository.js:1509"
+     "quelle": "src/modules/fuhrpark/repository.js:1519"
     },
     {
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1530",
+     "zeile": "src/modules/fuhrpark/repository.js:1540",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6637,9 +6637,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1668)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1678)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1668",
+   "torOrt": "src/modules/fuhrpark/repository.js:1678",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "an_leitung",
@@ -6674,7 +6674,7 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -6727,9 +6727,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1668)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1678)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1668",
+   "torOrt": "src/modules/fuhrpark/repository.js:1678",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "erledigt",
@@ -6744,7 +6744,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1510"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1520"
      },
      {
       "was": "état final",
@@ -6774,14 +6774,14 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1510",
+     "zeile": "src/modules/fuhrpark/repository.js:1520",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1510"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1520"
      },
      "endzustand": "la panne porte le statut erledigt et le coût 850 € du premier onglet (le patch du second ne touche pas kosten) ; deux lignes panne_status_gesetzt, les avis des deux étapes sont partis"
     }
@@ -21115,7 +21115,7 @@
      "porte": "dossierRepository.abgleichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21235,7 +21235,7 @@
      "porte": "dossierRepository.abgleichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -21440,7 +21440,7 @@
      "porte": "dossierRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21575,7 +21575,7 @@
      "porte": "dossierRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -21852,7 +21852,7 @@
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21885,11 +21885,11 @@
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:162",
+     "zeile": "src/modules/smart/dossierRepository.js:169",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_aufgeschoben",
-     "quelle": "src/modules/smart/dossierRepository.js:162"
+     "quelle": "src/modules/smart/dossierRepository.js:169"
     },
     {
      "porte": "dossierRepository.aufschieben",
@@ -21954,7 +21954,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:161"
+     "quelle": "src/modules/smart/dossierRepository.js:168"
     }
    },
    "erwartet": {
@@ -21978,7 +21978,7 @@
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -22050,7 +22050,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:161"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:168"
      },
      {
       "was": "état final",
@@ -22080,7 +22080,7 @@
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:161",
+     "zeile": "src/modules/smart/dossierRepository.js:164",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -22089,7 +22089,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:161"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:168"
      },
      "endzustand": "le dossier garde le report du premier onglet (version 2) ; le second, rejoué sur l'état frais après la collision, porte une version périmée et est refusé avant toute écriture, rien n'est écrit à la Koordination"
     }
@@ -22125,9 +22125,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22140,7 +22140,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Entscheidung braucht ihren Wortlaut.",
-    "quelle": "src/modules/smart/dossierRepository.js:171"
+    "quelle": "src/modules/smart/dossierRepository.js:178"
    },
    "lesen": [
     {
@@ -22162,7 +22162,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Eine Entscheidung braucht ihren Wortlaut.",
-     "quelle": "src/modules/smart/dossierRepository.js:171",
+     "quelle": "src/modules/smart/dossierRepository.js:178",
      "erwartung": "G0 dit qu'aucun motif n'est dû ; la source exige pourtant le Wortlaut de la décision : sans lui, la décision est refusée"
     }
    ],
@@ -22194,9 +22194,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22257,7 +22257,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22265,7 +22265,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:175",
+     "zeile": "src/modules/smart/dossierRepository.js:182",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22280,7 +22280,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:176",
+     "zeile": "src/modules/smart/dossierRepository.js:183",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la version lue avant le premier appel, la décision est refusée (version périmée) ; le dossier garde le Wortlaut et la main du premier appel",
@@ -22290,11 +22290,11 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:184",
+     "zeile": "src/modules/smart/dossierRepository.js:191",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_entschieden",
-     "quelle": "src/modules/smart/dossierRepository.js:184"
+     "quelle": "src/modules/smart/dossierRepository.js:191"
     },
     {
      "porte": "dossierRepository.entscheiden",
@@ -22344,9 +22344,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22362,7 +22362,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:183"
+     "quelle": "src/modules/smart/dossierRepository.js:190"
     }
    },
    "erwartet": {
@@ -22386,7 +22386,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -22434,9 +22434,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -22458,7 +22458,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:183"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:190"
      },
      {
       "was": "état final",
@@ -22488,7 +22488,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:183",
+     "zeile": "src/modules/smart/dossierRepository.js:190",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -22497,7 +22497,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:183"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:190"
      },
      "endzustand": "le dossier reste erledigt avec la décision du premier onglet (version 2) ; le second, rejoué sur l'état frais, est refusé avant toute écriture, le fait n'est fermé qu'une fois à la Koordination"
     }
@@ -22533,9 +22533,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22593,7 +22593,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22601,7 +22601,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:278",
+     "zeile": "src/modules/smart/dossierRepository.js:285",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22611,11 +22611,11 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:283",
+     "zeile": "src/modules/smart/dossierRepository.js:290",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_kette_geoeffnet",
-     "quelle": "src/modules/smart/dossierRepository.js:280"
+     "quelle": "src/modules/smart/dossierRepository.js:287"
     },
     {
      "porte": "dossierRepository.ketteVermerken",
@@ -22678,9 +22678,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22717,7 +22717,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -22765,9 +22765,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -22785,7 +22785,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:282"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:289"
      },
      {
       "was": "état final",
@@ -22815,14 +22815,14 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:282",
+     "zeile": "src/modules/smart/dossierRepository.js:289",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:282"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:289"
      },
      "endzustand": "la porte relit la liste après la collision et ajoute la seconde chaîne : le dossier porte les deux chaînes, rien de perdu"
     }
@@ -22858,9 +22858,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22922,9 +22922,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22986,7 +22986,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22994,7 +22994,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:199",
+     "zeile": "src/modules/smart/dossierRepository.js:206",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -23009,7 +23009,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:200",
+     "zeile": "src/modules/smart/dossierRepository.js:207",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la version lue avant le premier appel, la confirmation est refusée (version périmée) ; le dossier garde la main et l'heure du premier appel",
@@ -23019,11 +23019,11 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:202",
+     "zeile": "src/modules/smart/dossierRepository.js:209",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_loesung_bestaetigt",
-     "quelle": "src/modules/smart/dossierRepository.js:202"
+     "quelle": "src/modules/smart/dossierRepository.js:209"
     },
     {
      "porte": "dossierRepository.loesungBestaetigen",
@@ -23072,9 +23072,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -23112,7 +23112,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -23160,9 +23160,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -23183,7 +23183,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:201"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:208"
      },
      {
       "was": "état final",
@@ -23213,7 +23213,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:201",
+     "zeile": "src/modules/smart/dossierRepository.js:208",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -23222,7 +23222,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:201"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:208"
      },
      "endzustand": "le dossier reste erledigt avec la confirmation du premier onglet (version 3) ; le second, rejoué sur l'état frais après la collision, est refusé avant toute écriture, un seul avis au responsable du fait"
     }
@@ -23258,9 +23258,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -23324,9 +23324,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -23390,7 +23390,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -23398,7 +23398,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:257",
+     "zeile": "src/modules/smart/dossierRepository.js:264",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -23413,7 +23413,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:258",
+     "zeile": "src/modules/smart/dossierRepository.js:265",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier appel, le relais est refusé (version périmée) : aucune seconde cloche, le destinataire n'est noté qu'une fois",
@@ -23423,17 +23423,17 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:267",
+     "zeile": "src/modules/smart/dossierRepository.js:274",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_weitergegeben",
-     "quelle": "src/modules/smart/dossierRepository.js:267"
+     "quelle": "src/modules/smart/dossierRepository.js:274"
     },
     {
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:260",
+     "zeile": "src/modules/smart/dossierRepository.js:267",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -23476,9 +23476,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -23518,7 +23518,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -23566,9 +23566,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -23591,7 +23591,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:266"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:273"
      },
      {
       "was": "état final",
@@ -23621,7 +23621,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:266",
+     "zeile": "src/modules/smart/dossierRepository.js:273",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -23630,7 +23630,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:266"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:273"
      },
      "endzustand": "le dossier garde le relais du premier onglet (version 2) ; le second, rejoué sur l'état frais, est refusé avant d'envoyer la cloche, un seul destinataire averti"
     }
@@ -26557,7 +26557,7 @@
      "porte": "unterkunftZuordnungRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26682,7 +26682,7 @@
      "porte": "unterkunftZuordnungRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -26890,7 +26890,7 @@
      "porte": "unterkunftZuordnungRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27025,7 +27025,7 @@
      "porte": "unterkunftZuordnungRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -27308,7 +27308,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27316,7 +27316,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1285",
+     "zeile": "src/modules/unterkunft/repository.js:1278",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27336,7 +27336,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1292",
+     "zeile": "src/modules/unterkunft/repository.js:1294",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_beendet",
@@ -27346,7 +27346,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1326",
+     "zeile": "src/modules/unterkunft/repository.js:1328",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -27431,7 +27431,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -27530,7 +27530,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1291",
+     "zeile": "src/modules/unterkunft/repository.js:1293",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -28085,7 +28085,7 @@
      "porte": "dossierRepository.abgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28174,7 +28174,7 @@
      "porte": "dossierRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28234,7 +28234,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:161"
+     "quelle": "src/modules/smart/dossierRepository.js:168"
     }
    },
    "erwartet": {
@@ -28258,7 +28258,7 @@
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28300,9 +28300,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28318,7 +28318,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:183"
+     "quelle": "src/modules/smart/dossierRepository.js:190"
     }
    },
    "erwartet": {
@@ -28342,7 +28342,7 @@
      "porte": "dossierRepository.entscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28384,9 +28384,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28423,7 +28423,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28465,9 +28465,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28505,7 +28505,7 @@
      "porte": "dossierRepository.loesungBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28547,9 +28547,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28589,7 +28589,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -28631,9 +28631,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28648,7 +28648,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:245"
+     "quelle": "src/modules/smart/dossierRepository.js:252"
     }
    },
    "erwartet": {
@@ -28672,7 +28672,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -34268,9 +34268,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1651)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1661)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1651",
+   "torOrt": "src/modules/fuhrpark/repository.js:1661",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "grund": "",
@@ -34286,7 +34286,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:681"
+    "quelle": "src/modules/fuhrpark/repository.js:691"
    },
    "lesen": [
     {
@@ -34304,11 +34304,11 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:681",
+     "zeile": "src/modules/fuhrpark/repository.js:691",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:681"
+     "quelle": "src/modules/fuhrpark/repository.js:691"
     }
    ],
    "deckt": [
@@ -34342,9 +34342,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1651)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1661)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1651",
+   "torOrt": "src/modules/fuhrpark/repository.js:1661",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "grund": "LAUF 4, essai : Ereignis saisi par erreur",
@@ -34403,7 +34403,7 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34411,7 +34411,7 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:681",
+     "zeile": "src/modules/fuhrpark/repository.js:691",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34421,21 +34421,21 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:684",
+     "zeile": "src/modules/fuhrpark/repository.js:694",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Ereignis déjà retiré, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:670"
+     "quelle": "src/modules/fuhrpark/repository.js:680"
     },
     {
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:688",
+     "zeile": "src/modules/fuhrpark/repository.js:698",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_ereignis_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:683"
+     "quelle": "src/modules/fuhrpark/repository.js:693"
     },
     {
      "porte": "fuhrparkRepository.ereignisLoeschen",
@@ -34510,9 +34510,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1651)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1661)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1651",
+   "torOrt": "src/modules/fuhrpark/repository.js:1661",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "grund": "LAUF 4, essai : Ereignis saisi par erreur",
@@ -34546,7 +34546,7 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -34596,9 +34596,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1651)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1661)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1651",
+   "torOrt": "src/modules/fuhrpark/repository.js:1661",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -34613,7 +34613,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:687"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:697"
      },
      {
       "was": "état final",
@@ -34643,14 +34643,14 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:687",
+     "zeile": "src/modules/fuhrpark/repository.js:697",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:687"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:697"
      },
      "endzustand": "l'Ereignis est retiré une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend schon:true ; une seule ligne fahrzeug_ereignis_geloescht"
     }
@@ -34689,9 +34689,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1672)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1672",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
     "grund": "",
@@ -34707,7 +34707,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1122"
+    "quelle": "src/modules/fuhrpark/repository.js:1132"
    },
    "lesen": [
     {
@@ -34725,11 +34725,11 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1122",
+     "zeile": "src/modules/fuhrpark/repository.js:1132",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1122"
+     "quelle": "src/modules/fuhrpark/repository.js:1132"
     }
    ],
    "deckt": [
@@ -34766,9 +34766,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1672)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1672",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
     "grund": "LAUF 4, essai : mauvais document déposé",
@@ -34827,7 +34827,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34835,7 +34835,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1127",
+     "zeile": "src/modules/fuhrpark/repository.js:1137",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34845,21 +34845,21 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1126",
+     "zeile": "src/modules/fuhrpark/repository.js:1136",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une pièce déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:1093"
+     "quelle": "src/modules/fuhrpark/repository.js:1103"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1129",
+     "zeile": "src/modules/fuhrpark/repository.js:1139",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_dokument_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:1133"
+     "quelle": "src/modules/fuhrpark/repository.js:1143"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
@@ -34925,9 +34925,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1672)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1672",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
     "grund": "LAUF 4, essai : mauvais document déposé",
@@ -34961,7 +34961,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -35012,9 +35012,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1672)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1672",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -35029,7 +35029,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1128"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1138"
      },
      {
       "was": "état final",
@@ -35059,14 +35059,14 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1128",
+     "zeile": "src/modules/fuhrpark/repository.js:1138",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1128"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1138"
      },
      "endzustand": "la pièce est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne fahrzeug_dokument_geloescht"
     }
@@ -35106,9 +35106,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1665)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1675)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1665",
+   "torOrt": "src/modules/fuhrpark/repository.js:1675",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "",
@@ -35126,7 +35126,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund des Widerrufs ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1347"
+    "quelle": "src/modules/fuhrpark/repository.js:1357"
    },
    "lesen": [
     {
@@ -35144,11 +35144,11 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1348",
+     "zeile": "src/modules/fuhrpark/repository.js:1358",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund des Widerrufs ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1347"
+     "quelle": "src/modules/fuhrpark/repository.js:1357"
     }
    ],
    "deckt": [
@@ -35185,9 +35185,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1665)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1675)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1665",
+   "torOrt": "src/modules/fuhrpark/repository.js:1675",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
@@ -35223,7 +35223,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -35274,9 +35274,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1665)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1675)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1665",
+   "torOrt": "src/modules/fuhrpark/repository.js:1675",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : second onglet, même révocation",
@@ -35293,7 +35293,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1373"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1383"
      },
      {
       "was": "état final",
@@ -35323,14 +35323,14 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1373",
+     "zeile": "src/modules/fuhrpark/repository.js:1383",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1373"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1383"
      },
      "endzustand": "le PV est révoqué une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, le trouve déjà widerrufen et le rend tel quel"
     }
@@ -44750,9 +44750,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -44782,7 +44782,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:214",
+     "zeile": "src/modules/smart/dossierRepository.js:221",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -44817,9 +44817,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -44880,7 +44880,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44888,7 +44888,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:217",
+     "zeile": "src/modules/smart/dossierRepository.js:224",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -44903,7 +44903,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:218",
+     "zeile": "src/modules/smart/dossierRepository.js:225",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la version lue avant le premier appel, la réouverture est refusée (version périmée) ; un dossier déjà « offen » serait de toute façon refusé (« nicht_wieder »)",
@@ -44913,17 +44913,17 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:246",
+     "zeile": "src/modules/smart/dossierRepository.js:253",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_wieder_geoeffnet",
-     "quelle": "src/modules/smart/dossierRepository.js:246"
+     "quelle": "src/modules/smart/dossierRepository.js:253"
     },
     {
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:238",
+     "zeile": "src/modules/smart/dossierRepository.js:245",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -44983,9 +44983,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -45000,7 +45000,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:245"
+     "quelle": "src/modules/smart/dossierRepository.js:252"
     }
    },
    "erwartet": {
@@ -45024,7 +45024,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:290",
+     "zeile": "src/modules/smart/dossierRepository.js:297",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -45072,9 +45072,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -45095,7 +45095,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:245"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:252"
      },
      {
       "was": "état final",
@@ -45125,7 +45125,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:245",
+     "zeile": "src/modules/smart/dossierRepository.js:252",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -45134,7 +45134,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:245"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:252"
      },
      "endzustand": "le dossier est rouvert une seule fois, avec le motif du premier onglet (version 3) ; le second, rejoué sur l'état frais, est refusé avant toute reprise à la Koordination"
     }
@@ -46746,9 +46746,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1356)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1358)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1356",
+   "torOrt": "src/modules/unterkunft/repository.js:1358",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "",
@@ -46783,7 +46783,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1361",
+     "zeile": "src/modules/unterkunft/repository.js:1363",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -46824,9 +46824,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1356)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1358)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1356",
+   "torOrt": "src/modules/unterkunft/repository.js:1358",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
@@ -46892,7 +46892,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -46900,7 +46900,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1360",
+     "zeile": "src/modules/unterkunft/repository.js:1362",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -46910,7 +46910,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1358",
+     "zeile": "src/modules/unterkunft/repository.js:1360",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la Zuordnung déjà active, la porte la rend telle quelle : aucune trace, aucune cloche (non-geste)",
@@ -46920,7 +46920,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1376",
+     "zeile": "src/modules/unterkunft/repository.js:1378",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_wieder_geoeffnet",
@@ -46930,7 +46930,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1386",
+     "zeile": "src/modules/unterkunft/repository.js:1388",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -47003,9 +47003,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1356)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1358)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1356",
+   "torOrt": "src/modules/unterkunft/repository.js:1358",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
@@ -47040,7 +47040,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1395",
+     "zeile": "src/modules/unterkunft/repository.js:1397",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -47091,9 +47091,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1356)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1358)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1356",
+   "torOrt": "src/modules/unterkunft/repository.js:1358",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "second onglet, même réouverture",
@@ -47139,7 +47139,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1375",
+     "zeile": "src/modules/unterkunft/repository.js:1377",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -48381,9 +48381,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag",
@@ -48465,9 +48465,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "fahrzeugschein",
@@ -48554,9 +48554,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1668)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1678)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1668",
+   "torOrt": "src/modules/fuhrpark/repository.js:1678",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "an_leitung",
@@ -49913,9 +49913,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -49995,9 +49995,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -50081,9 +50081,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -50169,9 +50169,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",

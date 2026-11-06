@@ -39,14 +39,14 @@ export const TRACES = Object.freeze([
     "ligneCitante": 9,
     "citee": 23,
     "datei": "src/styles/tokens.js",
-    "jeton": "green:\"#376E44\", greenSoft:\"#EAF2EB\", red:\"#A2332F\", redSoft"
+    "jeton": "green:\"#2A6B45\", greenSoft:\"#E6F1EA\", red:\"#8E2A2A\", redSoft"
   },
   {
     "citant": "src/modules/einsatzsteuerung/__tests__/harmonie-m3-jeton-au-lieu-du-hex.test.jsx",
     "ligneCitante": 11,
     "citee": 24,
     "datei": "src/styles/tokens.js",
-    "jeton": "amber:\"#8A5119\", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 l"
+    "jeton": "amber:\"#7A5A12\", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 l"
   },
   {
     "citant": "src/modules/datencenter/components/DatencenterView.jsx",
@@ -192,7 +192,7 @@ export const TRACES = Object.freeze([
     "ligneCitante": 87,
     "citee": 23,
     "datei": "src/styles/tokens.js",
-    "jeton": "green:\"#376E44\", greenSoft:\"#EAF2EB\", red:\"#A2332F\", redSoft"
+    "jeton": "green:\"#2A6B45\", greenSoft:\"#E6F1EA\", red:\"#8E2A2A\", redSoft"
   },
   {
     "citant": "src/__tests__/lauf4/harmonie-coque-menu.test.js",

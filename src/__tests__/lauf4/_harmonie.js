@@ -28,6 +28,7 @@
 //  banc n'est pas un navigateur. Il prouve qu'une propriété a changé de
 //  valeur et par quel sélecteur — pas que l'écran en est guéri.
 // ============================================================
+import { gleichNachPalette } from "./_palette-v32.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -154,7 +155,12 @@ export async function avantApres({ pile: p, props, ctx = {}, ref, refNachher = n
     const nachher = { wert: B.wert(mb, prop, thema), durch: B.durch(mb, prop) };
     return {
       prop, vorher, nachher,
-      geaendert: vorher.wert !== nachher.wert,
+      // 05.11.2026 — la palette canvas v32 validée par Wilfrid remplace les
+      // couleurs de la maison : une couleur d'avant devenue sa sœur validée
+      // (table _palette-v32.js) ne compte pas comme un changement. Seule la
+      // comparaison au travail courant est concernée.
+      geaendert: refNachher ? vorher.wert !== nachher.wert
+        : !gleichNachPalette(vorher.wert, nachher.wert),
       // LE VERDICT QUI COMPTE. Une valeur peut changer de deux façons : la
       // règle qui la portait a été RÉÉCRITE (même sélecteur gagnant), ou
       // une règle PLUS SPÉCIFIQUE est venue par-dessus. La seconde laisse

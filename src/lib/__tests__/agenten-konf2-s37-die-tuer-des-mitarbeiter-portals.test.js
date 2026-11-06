@@ -165,7 +165,9 @@ describe("KONF2 · S37 ③④ — la porte qui existe, et le piege qui la fait r
   it("le groupe de menu « Mitarbeiter-Ansicht » est un groupe de nav ordinaire, offert a l'Administrator", () => {
     expect(APP).toMatch(/onViewAsMa&&istAdmin\(drole\)&&\(data\?\.stammdaten\?\.mitarbeiter\?\.length>0\)/);
     expect(APP).toMatch(/<MaViewSwitch list=\{data\.stammdaten\.mitarbeiter\} onPick=\{\(name\)=>\{onViewAsMa\(name\);/);
-    expect(APP).toMatch(/<button (?:data-anker="[^"]*" )?className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
+    // 05.11.2026 — le train 17 (a8813351a) a posé l'ancre data-anker="chefin-ma-ansicht" sur cette balise :
+    // le gabarit, toujours au caractère près, l'inclut (une ancre est un contrat avec le tutoriel et gate-sweep).
+    expect(APP).toMatch(/<button data-anker="chefin-ma-ansicht" className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
   });
 
   it("ses entrees sont des `.side-grp-items > button` portant le NOM du Mitarbeiter", () => {

@@ -84,6 +84,9 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
     expect(addBQuelle.indexOf("if(nurLesen)return;"))
       .toBeLessThan(addBQuelle.indexOf("addLaeuft.current"));
     // …et le bouton n'est même pas offert en lecture seule.
+    // 05.11.2026 — avec l'ancre data-anker="einsatzleiter-plan-kasten-poser" que le train 17 (a8813351a) y a posée :
+    // le gabarit, toujours au caractère près, l'inclut ; l'ancre est un contrat (la recette gate-sweep
+    // rz-el-schicht la clique en premier pas).
     expect(APP).toContain("{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>");
   });
 

@@ -17,7 +17,7 @@ export const LOHN_BETRAG_HINWEIS = "Beträge je Person nur für Lohn, Geschäfts
 export default function LohnBetragHinweis({ drole }) {
   if (hatRecht("lohn.betraege_lesen", drole) && hatRecht("lohn.select", drole)) return null;
   return (
-    <div className="hint" role="note" data-anker="lohn.betrag_hinweis" style={{ marginBottom: 10 }}>
+    <div className="hint rf-lohn-betrag-hinweis" role="note" data-anker="lohn.betrag_hinweis" style={{ marginBottom: 10 }}>
       🔒 {tt(LOHN_BETRAG_HINWEIS)}
     </div>
   );

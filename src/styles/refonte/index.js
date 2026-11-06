@@ -1,0 +1,52 @@
+// REFONTE 2026-11 — la feuille de la refonte, posée EN DERNIER (après toutes les feuilles de la maison) :
+// un lot par domaine, chacun dans son fichier. Branchée sur une ligne existante de qualitaet.js (178 lignes tenues).
+// Ordre : coque (side, kopf, szene), puis basis (Bausteine communs), puis un fichier par domaine.
+import { REFONTE_SIDE_CSS } from "./side.js";
+import { REFONTE_KOPF_CSS } from "./kopf.js";
+import { REFONTE_SZENE_CSS } from "./szene.js";
+import { REFONTE_BASIS_CSS } from "./basis.js";
+import { REFONTE_ASSISTENZ_CSS } from "./assistenz.js";
+import { REFONTE_KOORDINATION_CSS } from "./koordination.js";
+import { REFONTE_CONTROLLING_CSS } from "./controlling.js";
+import { REFONTE_DISPO_CSS } from "./dispo.js";
+import { REFONTE_LN_CSS } from "./ln.js";
+import { REFONTE_MATERIAL_CSS } from "./material.js";
+import { REFONTE_KOMMUNIKATION_CSS } from "./kommunikation.js";
+import { REFONTE_LOGISTIK_CSS } from "./logistik.js";
+import { REFONTE_FUHRPARK_CSS } from "./fuhrpark.js";
+import { REFONTE_PERSONAL_CSS } from "./personal.js";
+import { REFONTE_LOHN_CSS } from "./lohn.js";
+import { REFONTE_QM_CSS } from "./qm.js";
+import { REFONTE_VERWALTUNG_CSS } from "./verwaltung.js";
+import { REFONTE_MAAPP_CSS } from "./maapp.js";
+// 05.11.2026 · « px exacts partout » (Wilfrid) SANS casser le réglage « Schriftgröße » de chaque
+// personne (lib/ui-schrift.js recalcule --fs-* selon son pourcentage) : chaque taille exacte d'une
+// planche devient « N px × le facteur de l'utilisateur », lu sur --fs-5xl (30 px à 100 %).
+// À 100 % au bureau le rendu est EXACTEMENT la planche ; à 120 % tout grandit comme avant.
+// Et le PLANCHER DE LISIBILITÉ de la maison est gardé : sous 15 px, la taille ne descend jamais
+// sous le palier --fs-* qu'elle remplaçait (au bureau ce palier vaut au plus N : la planche reste
+// exacte ; au téléphone la maison relève ses paliers, lib/ui-schrift.js TELEFON_FS, et le texte suit).
+const PALIER = (n) => (n < 10 ? "--fs-3xs" : n < 11 ? "--fs-xxs" : n < 12 ? "--fs-xs" : n < 13 ? "--fs-sm" : n < 15 ? "--fs-md" : null);
+const MIT_SCHRIFTGROESSE = (css) => css.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g, (_, n) => {
+  const exakt = `calc(var(--fs-5xl,30px) * ${n} / 30)`;
+  const p = PALIER(+n);
+  return p ? `font-size:max(${exakt},var(${p}))` : `font-size:${exakt}`;
+});
+// LA DIGUE DES COULEURS (wortlaut-444) : chaque valeur de la palette validée (canvas v32) n'est
+// écrite qu'UNE fois, en jeton --rfp-<hex> sur :root ; les règles la lisent par var(). Rendu identique
+// (personne ne redéfinit --rfp-*), mais 246 hex et 41 rgba deviennent 64 + 15 déclarations.
+const LANG = (h) => (h.length === 4 ? "#" + [...h.slice(1)].map((c) => c + c).join("") : h).toLowerCase();
+const MIT_PALETTE_JETONS = (css) => {
+  const jetons = new Map();
+  const corps = css.replace(/#[0-9a-fA-F]{3,8}\b/g, (h) => {
+    const n = "--rfp-" + LANG(h).slice(1);
+    if (!jetons.has(n)) jetons.set(n, LANG(h).toUpperCase());
+    return `var(${n})`;
+  }).replace(/rgba?\([^()]*\)/g, (r) => {
+    const n = "--rfp-a" + r.replace(/\s/g, "").replace(/^rgba?\(|\)$/g, "").split(",").map((x) => "-" + x.replace(".", "p")).join("");
+    if (!jetons.has(n)) jetons.set(n, r);
+    return `var(${n})`;
+  });
+  return `:root{${[...jetons].map(([n, v]) => `${n}:${v}`).join(";")}}` + corps;
+};
+export const REFONTE_CSS = MIT_PALETTE_JETONS(MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS));

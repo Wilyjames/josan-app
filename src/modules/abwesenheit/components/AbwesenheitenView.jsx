@@ -512,7 +512,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk" data-anker="abwesenheiten">
+    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>

@@ -570,7 +570,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
-  return (<div className="ub">
+  return (<div className="ub rf-komm rf-komm-best">
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>

@@ -94,15 +94,29 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
       const dir = path.join(process.cwd(), "src/styles");
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "r355-css-"));
       try {
-        for (const g of fs.readdirSync(dir).filter((x) => /^[^.]+\.js$/.test(x))) {
-          const { code } = cssKommentareEntfernen(fs.readFileSync(path.join(dir, g), "utf8"));
-          fs.writeFileSync(path.join(tmp, g), code.replace(/(from\s+|import\()(["'])(\.\.\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(dir, rel)).href + q));
-        }
+        // 05.11.2026 · refonte (K3) : src/styles/refonte/ est un SOUS-DOSSIER branché par
+        // qualitaet.js (« ./refonte/index.js ») ; le build en retire aussi les commentaires.
+        // La copie descend donc dans les sous-dossiers, au même chemin relatif. Banc rouge
+        // depuis 8a8b22ce2 (point d'accroche de la refonte), noté dans la passation à K3.
+        const copier = (von, nach) => {
+          for (const e of fs.readdirSync(von, { withFileTypes: true })) {
+            if (e.isDirectory()) { fs.mkdirSync(path.join(nach, e.name)); copier(path.join(von, e.name), path.join(nach, e.name)); continue; }
+            if (!/^[^.]+\.js$/.test(e.name)) continue;
+            const { code } = cssKommentareEntfernen(fs.readFileSync(path.join(von, e.name), "utf8"));
+            fs.writeFileSync(path.join(nach, e.name), code.replace(/(from\s+|import\()(["'])(\.\.\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(von, rel)).href + q));
+          }
+        };
+        copier(dir, tmp);
         return await import(pathToFileURL(path.join(tmp, f)).href + "?t=" + Date.now());
       } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
     };
     let rest = 0;
-    for (const f of fs.readdirSync(path.join(process.cwd(), "src/styles")).filter((x) => /^[^.]+\.js$/.test(x))) {
+    // 05.11.2026 · refonte (K3) : les fichiers du sous-dossier src/styles/refonte/ comptent aussi
+    // leurs propres commentaires (le build les retire comme les autres).
+    const dateien = fs.readdirSync(path.join(process.cwd(), "src/styles"), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? fs.readdirSync(path.join(process.cwd(), "src/styles", e.name)).filter((x) => /^[^.]+\.js$/.test(x)).map((x) => e.name + "/" + x)
+        : (/^[^.]+\.js$/.test(e.name) ? [e.name] : []));
+    for (const f of dateien) {
       const t = await lade("src/styles/" + f);
       const b = await wieImBuild(f);
       for (const [k, v] of Object.entries(t.original)) {

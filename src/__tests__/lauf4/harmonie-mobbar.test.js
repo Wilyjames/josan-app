@@ -68,7 +68,7 @@ describe("K14 · le bouton actif de la barre du pouce rendait 3,24", () => {
     });
     expect(fond.geaendert, "la valeur de --akzent a changé : elle porte ailleurs")
       .toBe(false);
-    expect(fond.nachher.wert).toBe("#B0893C");
+    expect(fond.nachher.wert).toBe("#C9A44C"); // palette canvas v32 validée par Wilfrid le 05.11.2026
   });
 
   it("le bouton INACTIF n'a pas bougé : seul l'actif était en cause", async () => {
