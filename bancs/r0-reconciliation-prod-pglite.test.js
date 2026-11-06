@@ -84,6 +84,7 @@ beforeAll(async () => {
   SPIEGEL_DOM.push(...dom);
   await setze("plan:week:" + TAG, WOCHE);
   await setze("state:ist", IST);
+  await setze("plan:index", ["KW36-2026", TAG]);
   await setze("state:antraege", [{ id: "aud-a1", name: "Testa Alpha", typ: "urlaub", von: "2026-09-14", bis: "2026-09-18", status: "genehmigt" }]);
   await setze("state:fuelreq", { anfragen: [{ id: "aud-f1", status: "angenommen", betrag: 50 }], transaktionen: [], belege: [], lohnabzuege: [] });
   await setze("state:lohnkosten", { "2026-09": { "AUD-B1": 32000, _ts: "2026-09-30T10:00:00Z" } });
@@ -93,7 +94,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("R0 · reconciliation-prod.json — forme", () => {
   it("chaque entrée a id, but, sql (SELECT/WITH seul, une instruction), attendu", () => {
-    expect(QUERIES.length).toBeGreaterThanOrEqual(11);
+    expect(QUERIES.length).toBeGreaterThanOrEqual(12);
     for (const Q of QUERIES) {
       expect(Object.keys(Q).sort(), Q.id).toEqual(["attendu", "but", "id", "sql"]);
       expect(Q.sql, Q.id).toMatch(/^(select|with) /i);
@@ -138,6 +139,7 @@ describe("R0 · données saines → 0 écart", () => {
     for (const z of await lauf("M-09-tote-aggregate")) expect(Number(z.zeilen), z.tabelle).toBe(0);
     expect(await lauf("R1-01-zeilen-geloescht-je-monat")).toEqual([]);
     expect(await lauf("M-10-spiegel-fehler-je-monat")).toEqual([]);
+    expect(Number((await lauf("R4-11-plan-index-doublons"))[0].doublons)).toBe(0);
   });
 });
 
@@ -170,6 +172,10 @@ describe("R0 · fautes injectées → l'écart se voit", () => {
     expect(f.reduce((s, z) => s + Number(z.fehler), 0)).toBeGreaterThanOrEqual(1);
     const k = await lauf("M-08-kraftstoff-spiegel");
     expect(k.reduce((s, z) => s + Number(z.fehlt_einseitig), 0)).toBe(1);
+  });
+  it("plan:index avec un tag en double → R4-11 doublons = 1", async () => {
+    await setze("plan:index", ["KW36-2026", TAG, TAG]);
+    expect(Number((await lauf("R4-11-plan-index-doublons"))[0].doublons)).toBe(1);
   });
   it("agrégat mort rempli → M-09 le montre", async () => {
     const t = (await q(`select 1 from information_schema.columns where table_name = 'agg_kraftstoff'`)).length;

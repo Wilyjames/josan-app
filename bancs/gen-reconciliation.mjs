@@ -47,6 +47,10 @@ const Q = [
     but: "Erreurs d'écriture des miroirs (kv_spiegel_fehler) par mois, domaine et SQLSTATE : chaque erreur = une entrée KV absente ou périmée dans sa table miroir (aucun contenu, seulement des comptages).",
     sql: `select to_char(am at time zone 'Europe/Berlin', 'YYYY-MM') as monat, domaene, sqlstate, count(*) as fehler from public.kv_spiegel_fehler where domaene in ('ist', 'lohnkosten', 'antraege', 'fuelreq', 'kraftstoff', 'zeitbefunde') group by 1, 2, 3 order by 1, 2, 3`,
     attendu: "0 ligne" },
+  { id: "R4-11-plan-index-doublons",
+    but: "R4 · un tag de semaine présent deux fois dans plan:index fait charger la semaine deux fois (ladeplan.js wochenFenster/ordneNachIndex, planung.js wochenLesen rend tags.map) → heures et paie doublées. Comptages seulement.",
+    sql: `select count(*) as tags, count(distinct t) as tags_distinct, count(*) - count(distinct t) as doublons from public.app_state a cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.value::jsonb) = 'array' then a.value::jsonb else '[]'::jsonb end) as t where a.key = 'plan:index'`,
+    attendu: "doublons = 0 (sinon R4 devient Bloquant paie)" },
 ];
 fs.writeFileSync(process.argv[2], JSON.stringify(Q, null, 2) + "\n");
 console.log(Q.length);
