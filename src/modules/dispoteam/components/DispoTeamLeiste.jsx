@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { zentraleBand } from "../../gemeinsam/zentralen.js";
 import { useDispoPraesenz } from "../hooks.js";
-import { teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
+import { anzeigeName, teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 
@@ -31,10 +31,10 @@ export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dis
       <div className="dt-leiste-reihe">
         {team.online.map((k) => (
           <button key={k.email || k.kennung} type="button" className="dt-karte" onClick={() => dispoTeamOeffnen(k.email)} data-anker={"dispoteam.leiste." + (k.email || k.kennung)}
-            title={k.email ? tt("Nachricht an") + " " + (k.name || k.email) : (k.name || tt("Kollege")) + " · " + tt("online, nicht im Dispo-Verzeichnis")}>
-            <TeamAvatar email={k.email || k.kennung} name={k.name} online />
+            title={k.email ? tt("Nachricht an") + " " + anzeigeName(k) : tt(anzeigeName(k)) + " · " + tt("online, nicht im Dispo-Verzeichnis")}>
+            <TeamAvatar email={k.email || k.kennung} name={anzeigeName(k)} online />
             <span className="dt-karte-text">
-              <b className="dt-zeile-name">{k.name || k.email}</b>
+              <b className="dt-zeile-name">{anzeigeName(k)}</b>
               <span className="dt-zeile-profil">{tt(DROLE_LABEL[k.drole] || k.drole || "Disposition")}</span>
             </span>
             <span className="dt-zeile-rechts">

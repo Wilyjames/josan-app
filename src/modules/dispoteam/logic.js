@@ -1,4 +1,5 @@
-import { vorStichtag } from "../notifications/stichtag.js";   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
+import { vorStichtag } from "../notifications/stichtag.js";
+import { nameAusEmail } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
 //
@@ -56,11 +57,20 @@ export function initialen(name, email = "") {
   return s.toUpperCase();
 }
 
-/** Der Vorname — für die Glocke : « Neue Nachricht von Annie ». */
+/** Der Vorname — für die Glocke : « Neue Nachricht von Annie ». Nie die Adresse. */
 export function vorname(name, email = "") {
   const n = clean(name);
   if (n && !n.includes("@")) return n.split(/\s+/)[0];
-  return clean(email).split("@")[0] || "Kollege";
+  const v = nameAusEmail(n.includes("@") ? n : email).split(" ")[0] || "";
+  return v && !v.endsWith(".") ? v : "Kollege";
+}
+
+/** 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails ; tous ceux de la
+ *  Dispo doivent avoir au moins un prénom ». Der Anzeigename einer Dispo-Person :
+ *  Name → aus der Adresse (nameAusEmail) → Profil → « Kollege ». NIE die Adresse. */
+export function anzeigeName(k, profilName = () => "") {
+  const n = clean(k && k.name);
+  return (n && !n.includes("@") ? n : "") || nameAusEmail(k && k.email) || nameAusEmail(n) || clean(profilName(k && k.drole)) || "Kollege";
 }
 
 // ------------------------------------------------------------
@@ -140,13 +150,13 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
     if (k.email === me) continue;
     const l = lebend.get(k.email);
     const z = zahl(merk[k.email]) || null;
-    const zeile = { ...k, name: k.name || (l && l.name) || "", drole: k.drole || "",
+    const zeile = { ...k, name: anzeigeName({ name: k.name || (l && l.name) || "", email: k.email }), drole: k.drole || "",
       online: !!l, seit: l ? l.seit : null, zuletzt: z, ungelesen: zahl(ungelesen[k.email]) + (k.id ? zahl(ungelesen[k.id]) : 0) };
     (l ? online : offline).push(zeile);
   }
   online.push(...ohneAdresse);
   online.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")) || (a.email || a.kennung).localeCompare(b.email || b.kennung));
-  offline.sort((a, b) => (zahl(b.zuletzt) - zahl(a.zuletzt)) || String(a.name || a.email).localeCompare(String(b.name || b.email), "de"));
+  offline.sort((a, b) => (zahl(b.zuletzt) - zahl(a.zuletzt)) || anzeigeName(a).localeCompare(anzeigeName(b), "de"));
   return { online, offline };
 }
 
@@ -161,14 +171,14 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
 //  Nur Einträge aus teamListe — also nie ein Mitarbeiter, nie ich.
 // ------------------------------------------------------------
 const suchForm = (s) => namensForm(s);
-const nameVon = (k) => String((k && (k.name || k.email || k.kennung)) || "");
+const nameVon = (k) => anzeigeName(k);
 const nachName = (a, b) => nameVon(a).localeCompare(nameVon(b), "de");
 
 /** Passt der Kollege zur Suche (Name oder Profil ; ohne Groß/klein, ohne Akzente) ? */
 export function suchePasst(k, suche, profilName = (d) => d) {
   const q = suchForm(suche);
   if (!q) return true;
-  return [k && k.name, k && !k.name ? k.email : "", k && k.drole, profilName(k && k.drole)]
+  return [anzeigeName(k), k && k.drole, profilName(k && k.drole)]
     .some((x) => suchForm(x).includes(q));
 }
 
@@ -236,7 +246,7 @@ export function leerTitel(zahlTeam) {
 /** Der Hinweis in der Eingabe, wenn der Kollege offline ist ; sonst null. */
 export function offlineHinweis(k) {
   if (!k || k.online || !k.email) return null;
-  return (clean(k.name) || k.email) + " ist gerade offline — die Nachricht wartet beim nächsten Öffnen";
+  return anzeigeName(k) + " ist gerade offline — die Nachricht wartet beim nächsten Öffnen";
 }
 
 // ------------------------------------------------------------

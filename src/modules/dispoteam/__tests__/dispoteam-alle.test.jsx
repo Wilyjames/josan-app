@@ -127,3 +127,54 @@ describe("Dispo-Team · das Fenster malt alle", () => {
     expect(h).toContain('data-anker="dispoteam.senden"');
   });
 });
+
+// 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails ; tous ceux de la Dispo doivent avoir au moins un prénom ».
+import { nameAusEmail, dispoName, dispoVorname } from "../../../lib/roles.js";
+import { dispoIch } from "../../chat/logic.js";
+import DispoTeamLeiste from "../components/DispoTeamLeiste.jsx";
+
+describe("Dispo-Team · nie eine Adresse als Name", () => {
+  it("nameAusEmail : acht Formen", () => {
+    expect(nameAusEmail("anna.meier@example.test")).toBe("Anna Meier");
+    expect(nameAusEmail("p.nom@example.test")).toBe("P. Nom");
+    expect(nameAusEmail("bertram@example.test")).toBe("Bertram");
+    expect(nameAusEmail("jean-paul.dupont@example.test")).toBe("Jean-Paul Dupont");
+    expect(nameAusEmail("ANNA.MEIER2@example.test")).toBe("Anna Meier");
+    expect(nameAusEmail("max_mustermann@example.test")).toBe("Max Mustermann");
+    expect(nameAusEmail("zoë.zürn@example.test")).toBe("Zoë Zürn");
+    expect(nameAusEmail("dispo+1@example.test")).toBe("Dispo");
+    expect(nameAusEmail("1234@example.test")).toBe("");
+    expect(nameAusEmail("")).toBe("");
+    expect(nameAusEmail(null)).toBe("");
+  });
+
+  it("dispoName : Name → aus der Adresse → Profil → « Kollege » ; dispoVorname : nur ein ganzes Wort", () => {
+    const P = { "anna.meier@example.test": { email: "anna.meier@example.test", name: "", drole: "verwaltung" } };
+    expect(dispoName("anna.meier@example.test", P)).toBe("Anna Meier");
+    expect(dispoName("1234@example.test", { "1234@example.test": { drole: "verwaltung" } })).not.toContain("@");
+    expect(dispoName("", {})).toBe("Kollege");
+    expect(dispoVorname("anna.meier@example.test", P)).toBe("Anna");
+    expect(dispoVorname("p.nom@example.test", {})).toBe("");
+    expect(dispoIch("anna.meier@example.test", P).name).toBe("Anna Meier");
+  });
+
+  it("ohne Namen im Register : kein « @ » im sichtbaren Text des Fensters", () => {
+    const P = {
+      a: { email: "ida@example.test", name: "", drole: "einsatzleiter", id: "k-ida" },
+      b: { email: "olga.ohne@example.test", name: "", drole: "verwaltung", id: "k-olga" },
+      c: { email: "x.y@example.test", name: "", drole: "verwaltung", id: "k-xy" },
+      d: { email: "7@example.test", name: "", drole: "verwaltung", id: "k-7" },
+    };
+    const PR = { personen: [{ email: "olga.ohne@example.test", name: "", kontoId: "k-olga", seit: T(0) }] };
+    const M = [{ id: "z", from: "x.y@example.test", to: ["ida@example.test"], text: "Hallo", ts: T(3), readBy: [] }];
+    const ICH0 = { email: "ida@example.test", name: "", drole: "einsatzleiter", kontoId: "k-ida" };
+    const sichtbar = (h) => [h.replace(/<[^>]*>/g, " "), ...[...h.matchAll(/(?:title|aria-label|placeholder)="([^"]*)"/g)].map((x) => x[1])].join(" ");
+    for (const p of [{}, { start: "olga.ohne@example.test" }, { start: "x.y@example.test" }, { start: "7@example.test" }]) {
+      const h = mal(<DispoTeamPanel ich={ICH0} dispoProfiles={P} dispoMsgs={M} praesenz={PR} onListe={() => {}} onClose={() => {}} {...p} />);
+      expect(sichtbar(h)).not.toContain("@");
+      expect(h).toContain("Olga Ohne");
+    }
+    const l = mal(<DispoTeamLeiste view="msgs" nav={[["Kommunikation", [["msgs", "Nachrichten", "chat"]]]]} account={{ id: "k-ida", email: "ida@example.test" }} dispoProfiles={P} dispoMsgs={[]} />);
+    expect(sichtbar(l)).not.toContain("@");
+  });
+});

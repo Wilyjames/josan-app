@@ -32,9 +32,9 @@ describe("Wortlaut 260 · le nom complet du profil Dispo", () => {
     expect(unterzeichnerName("niemand@beispiel.test", profile)).toBe("niemand@beispiel.test");
     expect(unterzeichnerName("", profile)).toBe("");
     expect(unterzeichnerName(null, null)).toBe("");
-    // `dispoName` (l'annuaire) rend un libellé de rôle ou « — » quand il ne sait
-    // pas : c'est pourquoi la signature ne passe PAS par lui.
-    expect(dispoName("", null)).toBe("—");
+    // `dispoName` (l'annuaire) rend un libellé de rôle ou « Kollege » (06.11.2026,
+    // avant « — ») quand il ne sait pas : c'est pourquoi la signature ne passe PAS par lui.
+    expect(dispoName("", null)).toBe("Kollege");
   });
 
   it("App.jsx passe `unterzeichner` à PhaseCTor : le nom complet, le Mitarbeiter du compte, le profil", () => {

@@ -15,12 +15,13 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 import {
-  teamListe, teamGruppen, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
+  teamListe, teamGruppen, anzeigeName, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
   gelesenVom, istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
 } from "../logic.js";
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
+const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));   // 06.11 : nie die Adresse
 
 const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
 
@@ -33,9 +34,9 @@ function KollegeZeile({ k, an, onWahl }) {
     <button type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus")} onClick={() => k.email && onWahl(k.email)}
       disabled={!k.email} title={k.email ? undefined : tt("Online, aber nicht im Dispo-Verzeichnis — keine Nachricht möglich")}
       aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + (k.email || k.kennung)}>
-      <TeamAvatar email={k.email || k.kennung} name={k.name} online={k.online} grau={!k.online} />
+      <TeamAvatar email={k.email || k.kennung} name={wer(k)} online={k.online} grau={!k.online} />
       <span className="dt-zeile-text">
-        <b className="dt-zeile-name">{k.name || k.email}</b>
+        <b className="dt-zeile-name">{wer(k)}</b>
         {v ? <span className={"dt-zeile-profil dt-vorschau" + (k.ungelesen > 0 ? " dt-neu" : "")}>{vorschauText(v)}</span>
           : <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>}
       </span>
@@ -190,12 +191,12 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
   const tasten = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); senden(); } };
 
   return (
-    <section className="dt-gespraech" aria-label={tt("Gespräch mit") + " " + (kollege.name || kollege.email)}>
+    <section className="dt-gespraech" aria-label={tt("Gespräch mit") + " " + wer(kollege)}>
       <header className="dt-g-kopf">
         <button type="button" className="dt-zurueck" onClick={onZurueck} aria-label={tt("Zurück zum Team")}><DtIcon name="zurueck" groesse={20} /></button>
-        <TeamAvatar email={kollege.email} name={kollege.name} online={kollege.online} groesse="l" />
+        <TeamAvatar email={kollege.email} name={wer(kollege)} online={kollege.online} groesse="l" />
         <div className="dt-g-wer">
-          <b className="dt-g-name">{kollege.name || kollege.email}</b>
+          <b className="dt-g-name">{wer(kollege)}</b>
           <span className="dt-g-status">{profilLabel(kollege.drole)} · {kollege.online
             ? <span className="dt-an-text">{tt("online seit")} {uhrzeit(kollege.seit)}</span>
             : (kollege.zuletzt ? tt("zuletzt") + " " + zeitLabel(kollege.zuletzt) : tt("nicht verbunden"))}</span>
@@ -203,7 +204,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
       </header>
       <div className="dt-faden" aria-live="polite">
         {msgs.length === 0 && <div className="dt-faden-leer">
-          <TeamAvatar email={kollege.email} name={kollege.name} online={kollege.online} groesse="xl" />
+          <TeamAvatar email={kollege.email} name={wer(kollege)} online={kollege.online} groesse="xl" />
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
           <p>{tt("Schreib das erste Wort, schick eine Datei oder gib eine Empfehlung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
@@ -226,7 +227,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
           <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>
           <input ref={dateiRef} type="file" className="dt-datei-feld" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
           <textarea ref={taRef} className="dt-ta" rows={1} maxLength={TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={tasten}
-            placeholder={art === "empfehlung" ? tt("Was empfiehlst du — und warum?") : tt("Nachricht an") + " " + (kollege.name || kollege.email) + " …"} />
+            placeholder={art === "empfehlung" ? tt("Was empfiehlst du — und warum?") : tt("Nachricht an") + " " + wer(kollege) + " …"} />
           <button type="button" className="dt-senden" disabled={busy} onClick={senden} data-anker="dispoteam.senden" aria-label={tt("Senden")}><DtIcon name="senden" groesse={18} /><span className="dt-senden-t">{busy ? "…" : tt("Senden")}</span></button>
         </div>
       </div>
@@ -273,7 +274,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
                 <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
                 {schnellwahl(alle).length > 0 && <div className="dt-schnell">{schnellwahl(alle).map((k) => (
                   <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>
-                    <TeamAvatar email={k.email} name={k.name} online={k.online} groesse="s" /><span>{k.name || k.email}</span>
+                    <TeamAvatar email={k.email} name={wer(k)} online={k.online} groesse="s" /><span>{wer(k)}</span>
                   </button>))}</div>}
               </div>}
         </div>

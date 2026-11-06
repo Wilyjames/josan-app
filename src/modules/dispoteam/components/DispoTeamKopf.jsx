@@ -11,14 +11,14 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
-import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
+import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
 import DtIcon from "./DtIcon.jsx";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
 export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go }) {
   const email = em(account && account.email);
-  const ichName = (dispoIch(email, dispoProfiles) || {}).name || email;
+  const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // 06.11 : nie die Adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });

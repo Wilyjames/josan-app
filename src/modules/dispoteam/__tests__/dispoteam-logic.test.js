@@ -168,7 +168,7 @@ describe("Empfehlung → Aufgabe, Glocke", () => {
   it("Initialen, Vorname, Zeit", () => {
     expect(initialen("Annie Kunz")).toBe("AK");
     expect(initialen("", "leo.ln@josan.app")).toBe("LL");
-    expect(vorname("", "medard@josan.app")).toBe("medard");
+    expect(vorname("", "medard@josan.app")).toBe("Medard");   // 06.11.2026 : nameAusEmail, jamais la partie brute de l'e-mail
     expect(zeitLabel(T0 - 5 * 60000, T0)).toBe("vor 5 Min.");
     expect(zeitLabel(T0 - 10000, T0)).toBe("gerade eben");
   });
