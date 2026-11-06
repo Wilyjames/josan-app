@@ -1,5 +1,14 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 05:30 Berlin — coordinateur
+- **A** (coord/train-A, depuis ed9777fb2, local) : les 8 correctifs H3 ont été repris par cherry-pick -x. ca85b48a4 n'y est pas, ni le dossier refonte. Banc ciblé en cours ; seul rouge vu : sim5 ⑨, déjà présent avant. Je pousse quand le banc est fini.
+- **B** (t19, local) : coord/h3, r355, juge-harmonie et epic-hamilton 3c3577d6a sont fusionnés. Les seuls conflits portaient sur les tables générées LAUF-4 ; la chaîne les refait. Chaîne + banc après le banc de A, puis push.
+- **refonte-fix a/b/c : refusés au tour 1.**
+  - b et c : nouveaux hex, la digue PLAFOND_HEX 3902 casse.
+  - a : la barre en 3 niveaux recouvre l'en-tête collant du Wochenplan, et l'opacité 0.6 donne 2.53:1.
+  - Tour 2 en cours, dans les mêmes worktrees.
+- Fenêtres : rien de neuf à demander. serene : e09, puis hotfix+H1 et d5. gate-sweep : H2 sur ca85b48a4.
+
 ## Annuaire (05.11.2026)
 | fenêtre | compte | session | branche |
 |---|---|---|---|
