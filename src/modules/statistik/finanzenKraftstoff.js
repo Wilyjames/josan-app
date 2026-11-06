@@ -13,9 +13,14 @@
 //  position de carburant porte un chantier et un jour : elle se répartit
 //  sur les Einsätze de CE chantier CE jour, au prorata des minutes (la
 //  règle de `buildGeld` pour l'estimation) ; à défaut, sur ceux du même
-//  chantier la même semaine ISO. Une position qu'aucun Einsatz du plan ne
-//  porte ne se fabrique pas sur un autre chantier.
-//  Rend une fonction `(einsatz) → euros`.
+//  chantier la même semaine ISO ; à défaut (K08b : la Belegdifferenz est
+//  datée de la Prüfung, la Rückzahlung du jour où elle est soldée), sur les
+//  Einsätze qui portent déjà la position-MÈRE de la même Anfrage (même
+//  `quelleId`) ; à défaut, sur tous les Einsätze du chantier. Ce qu'aucun
+//  Einsatz du plan ne porte n'est jamais perdu ni posé sur un autre
+//  chantier : il va dans `ohneEinsatz` (ligne « Kraftstoff ohne Einsatz »
+//  de la carte, `ohneEinsatzEinbuchen`). Total de la carte = Statistik.
+//  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
@@ -39,16 +44,53 @@ export function kraftstoffJeEinsatz(G, st) {
     if (!jeBaustelle.has(bs)) jeBaustelle.set(bs, []);
     jeBaustelle.get(bs).push(e);
   }
-  const echtBy = {};
-  for (const p of (st && st.abgeleiteteKosten) || []) {
-    if (!p || p.kategorie !== "kraftstoff" || !clean(p.baustelle) || !Number.isFinite(+p.betrag)) continue;
-    const alle = jeBaustelle.get(clean(p.baustelle)) || [];
+  const echtBy = {}; const ohneEinsatz = []; const zielVon = new Map();   // quelleId → Einsätze de la position-mère
+  const pos = ((st && st.abgeleiteteKosten) || []).filter((p) => p && p.kategorie === "kraftstoff" && clean(p.baustelle) && Number.isFinite(+p.betrag));
+  const passe = (p, alle) => {
     let ziel = alle.filter((e) => isoDay(e.date) === p.datum);
     if (!ziel.length) { const w = wocheVon(p.datum); ziel = w ? alle.filter((e) => wocheVon(isoDay(e.date)) === w) : []; }
+    return ziel;
+  };
+  // Deux passes : les positions qui trouvent leur jour/semaine d'abord (les mères), puis les autres.
+  const spaeter = [];
+  const buchen = (p, ziel) => {
     const tot = ziel.reduce((s, e) => s + netz(e), 0);
-    if (!(tot > 0)) continue;
+    if (!(tot > 0)) return false;
     for (const e of ziel) echtBy[e.id] = (echtBy[e.id] || 0) + (+p.betrag) * netz(e) / tot;
+    if (p.quelleId && !zielVon.has(p.quelleId)) zielVon.set(p.quelleId, ziel);
+    return true;
+  };
+  for (const p of pos) { if (!buchen(p, passe(p, jeBaustelle.get(clean(p.baustelle)) || []))) spaeter.push(p); }
+  for (const p of spaeter) {
+    const alle = jeBaustelle.get(clean(p.baustelle)) || [];
+    if (p.quelleId && zielVon.has(p.quelleId) && buchen(p, zielVon.get(p.quelleId))) continue;
+    if (buchen(p, alle)) continue;
+    ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
   const istEcht = (e) => echter.has(e && e.baustelle) || echter.has(clean(e && e.baustelle));
-  return (e) => (istEcht(e) ? (echtBy[e.id] || 0) : (fuelBy[e.id] || 0));
+  const fn = (e) => (istEcht(e) ? (echtBy[e.id] || 0) : (fuelBy[e.id] || 0));
+  fn.ohneEinsatz = ohneEinsatz;
+  return fn;
+}
+
+/** Une date `YYYY-MM-DD` dans la période de la carte : le mois `selM`, ou la semaine qui
+ *  commence au lundi `montag` (YYYY-MM-DD). */
+export function imZeitraum(tag, { mode, selM, montag } = {}) {
+  const t = String(tag || "").slice(0, 10);
+  if (!t) return false;
+  return mode === "monat" ? t.slice(0, 7) === selM : !!montag && wocheVon(t) === wocheVon(montag);
+}
+
+/** K08b — la ligne « Kraftstoff ohne Einsatz » : ajoute à une table de la carte (agrégat
+ *  `{h,ein,lohn,zu,fuel,aus,n}` par clé) le carburant payé qu'aucun Einsatz ne porte, dans la
+ *  période. `schluessel(p)` donne la clé de la ligne (jour, chantier, ou libellé fixe). */
+export const OHNE_EINSATZ = "— Kraftstoff ohne Einsatz —";
+export function ohneEinsatzEinbuchen(m, fuE, schluessel, zr) {
+  for (const p of (fuE && fuE.ohneEinsatz) || []) {
+    if (!imZeitraum(p.datum, zr)) continue;
+    const k = schluessel(p) || OHNE_EINSATZ;
+    const o = m[k] = m[k] || { h: 0, ein: 0, lohn: 0, zu: 0, fuel: 0, aus: 0, n: 0 };
+    o.fuel += p.betrag;
+  }
+  return m;
 }
