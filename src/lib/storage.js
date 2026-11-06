@@ -1396,7 +1396,7 @@ export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:h2Geparkt(v),geparkt:h2Geparkt(v)?v.geparkt:null,   // H2 · fusion : seule une entrée GARÉE attend une décision
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:h2Geparkt(v),...(h2Geparkt(v)?{geparkt:v.geparkt}:{}),   // H2 · fusion : seule une entrée GARÉE attend une décision ; le champ `geparkt` n'apparaît QUE sur elle (contrat R24 A13⑤ des autres entrées inchangé)
       // 22.10 : rien n'attend plus un OK (fin du fichier)
     // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
     // survivra pas au rechargement : la file le dit au lieu de le taire.
