@@ -34,7 +34,8 @@ export default function DatencenterPlan({ plan, erledigt = [], laeuft = false, o
                 : tt("Nicht umkehrbar.")}</div>
               <div className="dc-akt">
                 <button type="button" className="btn-prim sm dc-tap" data-anker="datencenter.plan.schritt-ja"
-                  disabled={z !== "bereit" || laeuft} onClick={() => onSchritt && onSchritt(s)}>
+                  disabled={z !== "bereit" || laeuft} onClick={() => onSchritt && onSchritt(s)}
+                  title={laeuft ? tt("Ein Schritt läuft gerade.") : z === "erledigt" ? tt("Dieser Schritt ist schon erledigt.") : z !== "bereit" ? tt("Erst die vorigen Schritte ausführen.") : ""}>
                   ✓ {tt("Schritt ausführen")}</button>
               </div>
             </li>
