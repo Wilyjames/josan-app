@@ -47,7 +47,7 @@ import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage
 import { tageLesen, EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN, WERT_FAMILIEN } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../../src/lib/dispo/wocheLeeren.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
-import { appStateCas, appStateAnlegen, probeLaufen, sichtLesen, abweichungen } from "./woche-ersetzen.mjs";
+import { appStateCas, appStateAnlegen, sichtLesen, abweichungen } from "./woche-ersetzen.mjs";
 
 //  Le seul déverrouillage de --anwenden : ce booléen, changé par un commit
 //  au signal du coordinateur. (Le banc passe `freigabe` à main.)
@@ -96,6 +96,70 @@ export function strukturFakten(alt, neu) {
   const tage = ab.flatMap((b) => ((b && b.d) || []).filter((x) => Array.isArray(x) && tagGeplant(x) && neuTag.has(String(x[13] == null ? "" : x[13]).trim()) && !tagGeplant(neuTag.get(String(x[13]).trim())))).length;
   const papierkorb = kaesten + tage;
   return { kaestenVorher: ab.length, kaestenNachher: nb.length, geloescht: (ab.length > nb.length ? ab.length - nb.length : 0) + weniger, neueBaustellen, papierkorb };
+}
+
+// ------------------------------------------------------------
+//  06.11 (relecture du delta c6832cc97, BLOQUANT) — LES TABLES DES JOURS
+//  GARDÉS. Le noyau plan_woche_schreiben réécrit TOUS les jours d'un Kasten
+//  modifié dès qu'une valeur DÉRIVÉE diffère (id MA résolu, von/bis…) : un
+//  jour gardé identique dans le KV peut changer dans les tables. L'essai à
+//  blanc joue donc le KV ET plan_woche_schreiben dans UN bloc annulé, et
+//  compare to_jsonb de chaque Schicht et de chaque ligne de personnel des
+//  jours gardés avant/après. Tout écart = refus, premier écart nommé.
+// ------------------------------------------------------------
+export const TABELLEN_OK = "OKT_PROBE_OK", TABELLEN_DIFF = "OKT_PROBE_DIFF", TABELLEN_FEHLER = "OKT_PROBE_TABELLEN";
+const ALLE_TAGE = [0, 1, 2, 3, 4, 5, 6];
+/** L'expression SQL (jsonb) des tables des jours HORS `tage` : { schichten: {source_key: row}, zeilen: {…} }. */
+export function tabellenStandSql(tag, tage) {
+  const gardes = ALLE_TAGE.filter((d) => !tage.includes(d));
+  const arr = gardes.length ? `array[${gardes.join(",")}]::int[]` : "'{}'::int[]";
+  return `(select jsonb_build_object(
+    'schichten', coalesce((select jsonb_object_agg(s.source_key, to_jsonb(s)) from public.schichten s join public.plan_wochen w on w.id = s.woche_id where w.tag = ${sqlText(tag)} and s.wochentag = any(${arr})), '{}'::jsonb),
+    'zeilen', coalesce((select jsonb_object_agg(coalesce(z.source_key, z.id::text), to_jsonb(z)) from public.schicht_zeilen z join public.schichten s on s.id = z.schicht_id join public.plan_wochen w on w.id = s.woche_id where w.tag = ${sqlText(tag)} and s.wochentag = any(${arr})), '{}'::jsonb)))`;
+}
+/** L'essai à blanc complet : CAS du KV, plan_woche_schreiben (claims de `akteurId`), comparaison des jours gardés, puis annulation. */
+export function tabellenProbeSql({ key, wert, version, tag, tage, akteurId }) {
+  const claims = sqlText(JSON.stringify({ sub: String(akteurId), role: "authenticated" }));
+  const stand = tabellenStandSql(tag, tage);
+  const body = `declare n int; v_vor jsonb; v_nach jsonb; v_g jsonb; v_r jsonb; v_teil text; v_k text; v_a jsonb; v_b jsonb; v_c text;
+begin
+  v_vor := ${stand};
+  update public.app_state set value = ${sqlText(wert)}, version = ${Number(version) + 1}, updated_at = now() where key = ${sqlText(key)} and version = ${Number(version)};
+  get diagnostics n = row_count;
+  if n <> 1 then raise exception 'OKT_PROBE_KOLLISION %', ${sqlText(key)}; end if;
+  perform set_config('request.jwt.claims', ${claims}, true);
+  v_g := public.plan_woche_lesen(${sqlText(tag)}) -> 'gelesen';
+  v_r := public.plan_woche_schreiben(${sqlText(tag)}, ${sqlText(wert)}::jsonb, v_g);
+  if coalesce((v_r ->> 'ok')::boolean, false) is not true then raise exception '${TABELLEN_FEHLER} %', coalesce(v_r ->> 'code', '?'); end if;
+  v_nach := ${stand};
+  foreach v_teil in array array['schichten', 'zeilen'] loop
+    select coalesce(a.key, b.key), a.value, b.value into v_k, v_a, v_b
+      from jsonb_each(v_vor -> v_teil) a full join jsonb_each(v_nach -> v_teil) b on a.key = b.key
+     where a.value is distinct from b.value order by 1 limit 1;
+    if v_k is not null then
+      select string_agg(e.key, ',' order by e.key) into v_c
+        from (select key from jsonb_each(coalesce(v_a, '{}'::jsonb)) union select key from jsonb_each(coalesce(v_b, '{}'::jsonb))) e
+       where (v_a -> e.key) is distinct from (v_b -> e.key);
+      raise exception '${TABELLEN_DIFF} % % · %', v_teil, v_k, coalesce(v_c, case when v_a is null then 'ligne nouvelle' else 'ligne disparue' end);
+    end if;
+  end loop;
+  raise exception '${TABELLEN_OK}';
+end`;
+  if (body.includes("$okt_tab$")) throw new Error("une valeur contient le délimiteur de l'essai à blanc");
+  return `do $okt_tab$\n${body}\n$okt_tab$`;
+}
+/** Rend { ok } | { ok:false, diff } | { ok:false, fehler }. */
+export async function tabellenProbe(sqlFn, welt, args) {
+  let q;
+  try { q = tabellenProbeSql(args); } catch (e) { return { ok: false, fehler: e.message }; }
+  try { await sqlFn(welt, q); }
+  catch (e) {
+    const m = e && e.message ? e.message : String(e);
+    if (m.includes(TABELLEN_OK)) return { ok: true };
+    const d = new RegExp(`${TABELLEN_DIFF} ([^"\\n]*)`).exec(m);
+    return d ? { ok: false, diff: d[1].trim() } : { ok: false, fehler: m };
+  }
+  return { ok: false, fehler: "l'essai à blanc s'est terminé sans son exception d'annulation" };
 }
 
 async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = null } = {}) {
@@ -160,6 +224,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   const fakt = strukturFakten(altGepackt, neu);
   console.log(`  tables : ${fakt.geloescht} ligne(s) supprimée(s) (Kästen ${fakt.kaestenVorher} → ${fakt.kaestenNachher}, jours et lignes mis à jour sur place) · ${fakt.neueBaustellen} Baustelle(s) créée(s) (premier titre et adresse de chaque Kasten inchangés)`);
   console.log(`  Papierkorb : ${fakt.papierkorb} dépôt(s) prévu(s) par le serveur (Kasten dont aucune sid ne revient, jour planifié revenu non planifié ; copie récupérable, le retour ne les retire pas)`);
+  if (fakt.papierkorb) halt(2, `REFUS : le serveur déposerait ${fakt.papierkorb} élément(s) au Papierkorb (la forme de cette semaine n'est pas celle de la prod mesurée). Rien n'est écrit.`);
   if (fakt.geloescht || fakt.neueBaustellen) halt(2, `REFUS : la forme vidée ferait supprimer ${fakt.geloescht} ligne(s) ou créer ${fakt.neueBaustellen} Baustelle(s). Rien n'est écrit.`);
   //  Les clés dépendantes : relues pour être DITES, jamais écrites.
   const abh = {};
@@ -172,6 +237,19 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
     if (n) console.log(`  ⓘ ${k} : ${n} entrée(s) des jours vidés RESTENT telles quelles (ordre : le plan seulement)`);
   }
   if (JSON.stringify(neu) === JSON.stringify(altGepackt)) { console.log("\nDéjà vide sur ces jours : rien à écrire."); return; }
+  //  L'essai à blanc des TABLES (KV + plan_woche_schreiben, annulés) : avec
+  //  --probe dans le plan, toujours avant --anwenden.
+  const wert = JSON.stringify(neu);
+  let akteurId = null;
+  if (hatFlag("probe") || hatFlag("anwenden")) {
+    const ak = (await SQL(welt, planTabellenSaetze(tag, neu, "-").akteur))[0];
+    if (!ak || !ak.id) halt(2, "REFUS : aucun profil master actif pour écrire les tables (plan_woche_schreiben). Rien n'est écrit.");
+    akteurId = ak.id;
+    const pr = await tabellenProbe(SQL, welt, { key, wert, version: jetzt.version, tag, tage, akteurId });
+    if (pr.diff) halt(2, `REFUS : tables hors jours : le noyau réécrirait un jour gardé ; premier écart : ${pr.diff}. Rien n'est écrit.`);
+    if (!pr.ok) halt(2, `REFUS : l'essai à blanc est refusé par la base : ${pr.fehler}\n  Rien n'est écrit, aucune photo n'est posée.`);
+    console.log(`  essai à blanc (KV + plan_woche_schreiben, annulés) : accepté · tables hors jours : identiques (to_jsonb des schichten et schicht_zeilen des jours gardés)`);
+  } else console.log("  tables hors jours : NON éprouvées sans --probe (essai à blanc côté serveur : KV + plan_woche_schreiben, annulés)");
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); return; }
 
   //  L'ÉCRITURE.
@@ -179,17 +257,15 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   if (!nochmal || Number(nochmal.version) !== Number(jetzt.version)) halt(1, `REFUS : ${key} a bougé pendant le plan (version ${jetzt.version} → ${nochmal && nochmal.version}). Rien n'est écrit.`);
   const sicht = await sichtLesen(SQL, welt);
   if (!sicht.beweis) halt(2, `REFUS : le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la table app_state${sicht.fehler ? ` (${sicht.fehler})` : ""}. Rien n'est écrit.`);
-  const wert = JSON.stringify(neu);
-  const pr = await probeLaufen(SQL, welt, [{ key, value: wert, version: jetzt.version }]);
-  if (!pr.ok) halt(2, `REFUS : l'essai à blanc est refusé par la base : ${pr.fehler}\n  Rien n'est écrit, aucune photo n'est posée.`);
-  console.log("  essai à blanc : le serveur accepte l'écriture (annulée)");
+  //  Les tables des jours gardés, telles qu'avant : dans la photo, pour --pruefen.
+  const tabellenVorher = jsonOderNull(((await SQL(welt, `select ${tabellenStandSql(tag, tage)} as j`))[0] || {}).j);
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const sicherung = sicherungZiel(`WOCHE-LEEREN-SAUVEGARDE-${weltKurz}-${ts}.json`);
   sicherungSchreiben(sicherung, { am: new Date().toISOString(), welt: weltKurz, key, version: jetzt.version, value: jetzt.value });
   console.log(`  sauvegarde fichier : ${sicherung}`);
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   const photo = { am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG, grund: GRUND, tags: [tag],
-    pruefung: { montag, tage: tage.join(","), versionen: { [key]: jetzt.version, ...abh } },
+    pruefung: { montag, tage: tage.join(","), versionen: { [key]: jetzt.version, ...abh }, tabellenVorher },
     schluessel: { [key]: { value: jetzt.value, version: jetzt.version } } };
   await appStateAnlegen(SQL, welt, photoKey, JSON.stringify(photo));
   const rp = jsonOderNull((await lesen(photoKey) || {}).value);
@@ -251,6 +327,12 @@ async function pruefen({ SQL, welt, lesen, ts }) {
     const r = jsonOderNull(((await SQL(welt, planTabellenSaetze(tag, soll, ak.id).lesen))[0] || {}).r);
     diff(`${key} (plan_woche_lesen)`, woche(soll), r && r.woche ? woche(r.woche) : null);
   }
+  //  Les tables des jours gardés : to_jsonb identiques à celles de la photo.
+  if (p.pruefung.tabellenVorher) {
+    const jetztTab = jsonOderNull(((await SQL(welt, `select ${tabellenStandSql(tag, String(tage).split(",").filter(Boolean).map(Number))} as j`))[0] || {}).j);
+    const u = ersterUnterschied(p.pruefung.tabellenVorher, jetztTab);
+    if (u) ecarts.push(`tables hors jours : premier écart à ${u}`);
+  } else ecarts.push("tables hors jours : la photo ne porte pas leur état d'avant");
   console.log(`PRÜFUNG ${photoKey} : ${key}, jours ${tage}`);
   //  Les clés dépendantes : l'outil ne les écrit pas. Une version qui a bougé
   //  est une écriture de l'app depuis : DITE, pas comptée.
