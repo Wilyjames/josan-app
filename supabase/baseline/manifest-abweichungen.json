@@ -136,6 +136,9 @@
       "koerper:waechter_uhr_ma2_garde()",
       "policy:erinnerungen.erinnerungen_select",
       "trigger:waechter_uhr.trg_df_waechter_ma2_garde"
+    ],
+    "20261106120520": [
+      "trigger:dokumente_wache_probe.probe_trg_13_notifv2_ohne_stueck"
     ]
   }
 }
