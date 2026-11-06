@@ -76,7 +76,10 @@ describe("E06-4 · les fichiers de paie rendus sur VT2609", () => {
   it("App.jsx : les deux fichiers LOHN-GRUNDLAGE passent par csvDeutsch avant le téléchargement", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain('out=csvDeutsch(out);downloadText(lohnDateiname("Lohn","grundlage",mk),"\\uFEFF"+out,"text/csv")');
-    expect(app).toContain('out=csvDeutsch(out);downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv")');
+    // 06.11.2026 · AUDIT L-B3 : le DATEV Grundlage naît du module, qui rend déjà le texte par csvDeutsch.
+    expect(app).toContain('const out=datevGrundlageCsv(einheit.res,sd,{vermerk:vm});');
+    expect(app).toContain('downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv")');
+    expect(readFileSync(new URL("../../modules/lohn/datevGrundlage.js", import.meta.url), "utf8")).toMatch(/return csvDeutsch\(out\);/);
   });
 });
 

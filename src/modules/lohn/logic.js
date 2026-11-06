@@ -291,7 +291,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   // pas (App.jsx, qui ne bouge qu'en Z4), on en fabrique une sur le seul
   // magasin qu'il a passé — et `karte.magazine` dit qu'elle n'en porte qu'un.
   const karte = karteOder(befund, { ist });
-  const map = {};
+  const map = {}; const vmaJeTag = new Map();   // L-M4 : A → (jour civil → { minutes, régime du jour })
   // 03.09.2026, agents (banc « LOHNKERN · le nom qui porte l'argent ») —
   // LA LIGNE DE PAIE PORTAIT LA CLÉ, PAS L'HOMME. Le n°321 a fait passer la
   // CLÉ de cette carte par `namensSchluessel` aux DEUX portes ; mais la
@@ -382,12 +382,12 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     // ============================================================
     const vmaR = vmaRegelAm(sd, e.date);
     if (vmaR.modus === "auszahlung" && vmaVertragErlaubt((lohnStamm(sd, e.name) || {}).ma, sd, e.date)) {   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
-      const vmaSatz = vmaTagesSatz(L.netMin, vmaR);
-      if (vmaSatz) {
-        A.vmaTage += 1;
-        A.vmaExakt += vmaSatz;
-        if (A.vmaLohnart == null) A.vmaLohnart = vmaR.lohnart;
-      }
+      // 06.11.2026 · AUDIT L-M4 (C2) : le VMA est un forfait par JOUR CIVIL (§ 9 Abs. 4a EStG, « 8 € je
+      // Baustellentag ≥ 8 h ») — les Einsätze du même jour s'ADDITIONNENT avant le seuil, et un jour ne
+      // paie qu'UN VMA. Ici on cumule ; le jugement tombe une fois par jour, plus bas (`vmaJeTag`).
+      const tk = e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10);
+      const jeTag = vmaJeTag.get(A) || new Map(); vmaJeTag.set(A, jeTag);
+      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t);
     }
     A.rows.push({ ...e, L });
   }
@@ -467,6 +467,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
     A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0) + (A.ausgleich || 0));   /* B-13 : + das AZK-Geld (nur ab Stichtag gesetzt) · LN-ABGLEICH : + der Ausgleich des Vormonats */ if (A.brutto < 0 && A.ausgleich < 0) { const off = geldLinie(Math.min(-A.ausgleich, -A.brutto)); A.ausgleichOffen = off; A.ausgleich = geldLinie(A.ausgleich + off); A.ausgleichNachberechnung = geldLinie(A.ausgleich + (A.ausgleichAzkEuro || 0)); A.brutto = geldLinie(A.brutto + off); } if (A.brutto < 0 && A.azkAufbauEuro > 0) { const vor = A.azkAufbauEuro, kap = geldLinie(Math.min(vor, -A.brutto)); A.azkAufbauEuro = geldLinie(vor - kap); A.azkAufbauStunden = rund2((A.azkAufbauStunden || 0) * (A.azkAufbauEuro / vor)); A.azkAuszahlung = geldLinie(A.azkAuszahlung + kap); A.azkEinbehaltGekappt = kap; A.brutto = geldLinie(A.brutto + kap); }   // LN-ABGLEICH · BRUTTO NIE < 0 : ein negativer Ausgleich wird höchstens bis zum Brutto verrechnet (der Rest bleibt OFFEN, `ausgleichOffen`, sichtbar) ; der AZK-Einbehalt ist schon im Nachweis gedeckelt (azkFolgemonat.js ③) — dies ist nur das Netz, falls die beiden Rechnungen auseinanderliefen
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
+    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
@@ -1091,7 +1092,7 @@ const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 // Un champ TEXTE d'un fichier comptable ne s'ouvre jamais en formule : on le
 // désamorce par une apostrophe, la convention des tableurs.
 const csvFormelSicher = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);
-const csvText = (x) => csvFormelSicher(
+export const csvText = (x) => csvFormelSicher(
   String(x == null ? "" : x).replace(/[;\r\n"]/g, " ").trim());
 
 /** CSV récapitulatif du mois — une ligne par Mitarbeiter.
@@ -1887,7 +1888,7 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
 //  reçoit rien : l'attribution reste la décision ouverte du volet 4 (seau
 //  `ohneBaustelle.mindest` de `lohnkostenJeBaustelle`).
 // ============================================================
-export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined } = {}) {
+export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined, sd = null } = {}) {   // AUDIT m7 (ECR-4) : `sd` — le Stichtag `sd.mindestAusAb` de la paie, lu ici aussi (repli : G.sd)
   const jeMannMonat = {};
   for (const e of (G && G.all) || []) {
     if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
@@ -1897,7 +1898,7 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined 
   }
   const jeName = {}; let summe = 0;
   for (const A of Object.values(jeMannMonat)) {
-    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle, sd: sd || (G && G.sd) || null });
     const tage = imZeitraum ? mi.tage.filter((t) => imZeitraum(new Date(t.tag + "T00:00:00"))) : mi.tage;
     if (!tage.length) continue;
     const eur = geldLinie(tage.reduce((s, t) => s + t.eur, 0));
