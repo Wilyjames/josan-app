@@ -271,7 +271,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // Le magasin refuse LA CLÉ DU FILET, et rien d'autre : la restauration
     // elle-même aboutit. C'est le cas mesuré, et le plus traître.
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });   // H3 (06.11.2026) : sans filet, la restauration ne passe que sur la seconde confirmation
 
     expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
     expect(await vorWiederherstellungBackup(), "et le filet n'est pas là").toBe(null);
@@ -352,7 +352,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
         return { zeilen, abgeschnitten: false };
       },
       async set(key, json) {
-        if (REFUS && key === REFUS && REFUS_RESTE > 0) {
+        if (REFUS && (key === REFUS || (REFUS.startsWith("*") && key.endsWith(REFUS.slice(1)))) && REFUS_RESTE > 0) {   // H3 · tour 2 : « *suffixe » vise un morceau du filet, dont le nom porte sa génération
           REFUS_RESTE -= 1;
           const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e;
         }
@@ -365,6 +365,10 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     // Sans elle, le `sSet` juste dessous serait refuse et le banc mentirait
     // sur l ordre dans lequel il tourne.
     await sGet("state:statistik", null);
+    // H3 (06.11.2026) : un cas qui REFUSE une clé du filet laisse sa garde de
+    // collision dans l'état du module ; le cas suivant posait alors son filet
+    // en échec SANS LE VOIR (la restauration continuait). La lecture la lève.
+    await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);   // H3 · tour 3 : l'index seul ; les morceaux portent une génération (plus de nom fixe à relire)
     await sSet("state:statistik", { eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
   });
 
@@ -426,7 +430,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
 
     // chaque morceau est une ligne a lui, sous son propre nom
     for (const k of index.teile.slice(0, 5)) {
-      expect(LAGER.has("backup:vor_wiederherstellung:t:" + k), `le morceau « ${k} » est une ligne`).toBe(true);
+      expect(LAGER.has(`backup:vor_wiederherstellung:g:${index.gen}:t:` + k), `le morceau « ${k} » est une ligne, sous la génération que l index nomme (H3 · tour 2)`).toBe(true);
     }
     // et le tout se relit
     const voll = await vorWiederherstellungVoll();
@@ -437,13 +441,15 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     const photo = await sammleBackup();
     // on refuse UN morceau, pas l index : sans la regle, l index serait ecrit
     // quand meme et nommerait une cle qui n existe pas — une reference morte.
-    REFUS = "backup:vor_wiederherstellung:t:state:statistik"; REFUS_RESTE = 99;
+    REFUS = "*:t:state:statistik"; REFUS_RESTE = 99;   // H3 · tour 2 : le morceau de state:statistik, quelle que soit sa génération
 
-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });   // H3 (06.11.2026) : sans filet, la restauration ne passe que sur la seconde confirmation
     expect(r.rueckwegVerloren, "la perte est nommee").toBeTruthy();
-    expect(await vorWiederherstellungBackup(), "aucun index : le filet se lit ABSENT").toBe(null);
+    // H3 · tour 3 : ce banc n'a AUCUN filet antérieur, donc aucun index ne se lit. Avec un filet d'avant, un morceau refusé laisse
+    // l'index PRÉCÉDENT debout et entier (S041-8 ③, h3-backup ④) — jamais un mélange.
+    expect(await vorWiederherstellungBackup(), "pas de filet antérieur : aucun index ne se lit").toBe(null);
     expect(await vorWiederherstellungVoll(), "et le tout ne rend rien non plus").toBe(null);
-    // la restauration, elle, a bien eu lieu : un filet manquant ne l annule pas
+    // la restauration, elle, a bien eu lieu : sur la seconde confirmation (`ohneRueckweg`), un filet manquant ne l annule pas (H3)
     expect(r.geschrieben).toBeGreaterThan(0);
   });
 

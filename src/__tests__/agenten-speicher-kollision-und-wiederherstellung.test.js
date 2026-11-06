@@ -396,7 +396,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // 11h00 — quelqu'un cree un projet, puis on decouvre que la matinee est
     // a jeter : on restaure la photo de 10h00.
     await S.sSet("state:projekte", [{ id: "P1", name: "Falsch angelegt" }]);
-    const r = await B.backupWiederherstellen(foto, { rolle: "master" });
+    const r = await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true });   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(r.geschrieben, "la restauration a bien travaille").toBeGreaterThan(0);
     // Or `if (v == null) continue` (l.282) saute precisement les magasins que
     // la photo a vus vides. L'etat rendu n'est celui d'AUCUN instant : les
@@ -433,7 +433,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // `file:` ne sait pas attendre (n°416) — il JETTE, et la boucle s'arrete.
     U.zustand.nurDateien = true;
     let e = null;
-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e = x; }
+    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e, "la restauration s'est bien interrompue").toBeInstanceOf(Error);
     // ⒜ AUCUN ORPHELIN. Le binaire part le PREMIER, donc il tombe le premier :
     // ni son index, ni celui des semaines n'ont bouge. L'app n'affiche aucune
@@ -456,7 +456,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     U.zustand.nurDateien = false;
     U.zustand.verweigertAuf = new Set(["state:antraege"]);
     let e2 = null;
-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e2 = x; }
+    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e2 = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e2, "la coupure du milieu s'annonce aussi").toBeInstanceOf(Error);
     expect(e2.geschrieben, "une cle est passee avant la coupure").toBe(1);
     expect(e2.keys, "et elle est nommee").toEqual(["file:F1"]);
@@ -491,7 +491,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     // bouge pas d'une cle. C'est le fait qui compte — un motif qui n'empeche
     // rien ne vaut pas mieux qu'un silence.
     let e = null;
-    try { await B.backupWiederherstellen(ohne, { rolle: "master" }); } catch (x) { e = x; }
+    try { await B.backupWiederherstellen(ohne, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
     expect(e, "la restauration refuse d'ouvrir").toBeInstanceOf(Error);
     expect(e.message, "avec le motif de la porte").toMatch(/Versionsnummer/);
     expect(U.lies(WA), "et rien n'est parti dans le magasin").toBeNull();
