@@ -184,3 +184,41 @@ Constat (§4 bis) :
 - Diagnostic confirmé : `glocke_empfaenger` filtre `aktiv` mais pas les comptes test.
 - **Décision : pas de code.** L'archivage des comptes test passe par l'outil R8 (en relecture), joué par le coordinateur après le verdict. Il désactive 14 comptes test ; les 2 comptes communs master et chefin restent.
 - Conséquence pour P4 : rien à changer. `push_abo_erinnern` et `push_abdeckung` excluent déjà `@josan-test.invalid`.
+
+## 10. Relecture de c7f509d98 : ACCEPTÉE (preuve coord/preuves-rappels 99db5e639), mineurs corrigés au-dessus
+- **m1** (filtre de rôle, `150350.sql:142`, mutant M3) : un compte actif `extern`, sans appareil et récent, ne reçoit rien. C'est dans le banc `push-abdeckung-pglite`, et le mutant meurt.
+- **m2** (repli « migration absente », `pushAbdeckung.js:21`, C5) : nouveau banc `push-abdeckung-repli` (6 tests).
+  - Il couvre PGRST202, une erreur accompagnée de données, une réponse sans `eigen`, une exception et le mode démo : tous rendent `null` (en démo, sans même appeler la RPC).
+  - 4 mutants tués.
+- **m3** : OUI, `last_sign_in_at` vieillit. GoTrue ne l'écrit qu'à la CONNEXION (mot de passe, OTP, lien), pas au renouvellement par refresh token. Une app installée qui reste connectée paraissait dormante après 30 jours.
+  - Correction dans une **nouvelle migration `20261106150351_rappels_push_aktivitaet.sql`**, puisque 150350 est en cours de pose et ne bouge plus.
+  - `push_letzte_aktivitaet(uuid)` prend la plus récente des dates entre `last_sign_in_at` et `auth.sessions.refreshed_at`/`updated_at` (lues par `to_jsonb`, donc rien ne casse si une colonne manque). Fermée à `authenticated`.
+  - `push_abdeckung` et `push_abo_erinnern` sont recréées mot pour mot, avec cette seule source changée.
+  - À compter en prod, lecture seule : `lecture-m3-aktivitaet.sql` (colonne `bloque_par_last_sign_in`).
+  - Banc : une compte connectée le 01.09 dont la session a été renouvelée le 05.11 est active (cloche et chiffres) ; une session ancienne reste dormante. 4 mutants tués.
+- **m4** : retour en arrière complet dans `rollback-150350.sql` :
+  - il RETIRE d'abord les cloches `push_fehlt` (`zurueckgezogen_am`), sans les supprimer, puis le job et les 4 fonctions ;
+  - il est rejouable ;
+  - le banc l'exécute (§⑦ : cloches toutes retirées, même nombre de lignes, plus de job ni de fonction, second passage sans effet). 3 mutants tués.
+- **m6** : `PushOptIn.jsx:118` affiche `{tt(satz)}`. Le banc était rouge avant, vert après.
+- **m7** : les 16 rouges ATTENDUS sur cette branche seule. Ce sont des bancs qui ne passent qu'une fois les lots voisins présents :
+  - `rappels-push-integration-pglite` (9), qui attend 120600, 140000, 140200 et 150200 :
+    - les quatre migrations de la chaîne du rappel sont dans le dépôt
+    - push_faellige_beanspruchen et push_uhr_ticken FINALES lisent sichtbar_ab
+    - la dernière migration qui réécrit chacune est 140000 ou plus récente
+    - avant l'heure : sichtbar_ab posé par le glocke_senden FINAL, ni prise ni « fällig »
+    - destinataire SANS appareil : l'horloge ne la clôt pas « ohne_abo » avant l'heure (il peut encore s'abonner)
+    - l'heure venue : l'horloge appelle push-dispatch, l'avis est pris UNE fois
+    - ④ une Direktnachricht sans heure
+    - ⑤ une glocke serveur (e6_glocke_setzen, chemin de la relance Bestätigung), même avec un sichtbarAb glissé
+    - bestaetigung_erinnern (150200) passe par e6_glocke_setzen et ne nomme pas sichtbarAb
+  - `push-einladung-fusion` (7), qui attend l'union avec ma-erreichbarkeit et dispoteam (sur `coord/rappels-p2`, ce banc est réécrit pour l'union à trois) :
+    - einladungMerken existe et le défaut de ruheTage est 0 (jour de Berlin)
+    - montrée aujourd'hui → tue le reste du jour, revient à 00:30 Berlin
+    - 6 jours : se tait ; 8 jours : revient
+    - « Später » dans Team ne tait pas l'invite de l'écran d'arrivée, et inversement
+    - le jour se note à l'affichage SEULEMENT en mode jour (épingle D5 intacte)
+    - les deux « Später » (iPhone et activer) notent la clé de l'instance
+    - les props de la fenêtre Team restent (ruheKey, ruheTage, anker, titel, satz, klasse)
+  - Plus deux rouges déjà déclarés : `leser-anker-poser` ⑬ (artefact ANKER à refabriquer au train) et `flex-zeilen` (déjà rouge sur la base).
+- **Ordre de pose** : 150350 (en cours), puis **150351** (staging, puis prod), avec le kit §6.

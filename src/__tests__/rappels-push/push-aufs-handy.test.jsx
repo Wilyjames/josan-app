@@ -113,6 +113,7 @@ describe("⑥ branchements", () => {
   it("PushOptIn montre la ligne de l'admin sous la carte, pour tous les états", () => {
     expect(OPT).toMatch(/export default function PushOptIn\(\{ toast \}\) \{\n\s*return \(<><PushOptInKern toast=\{toast\} \/><PushAbdeckungZeile \/><\/>\);/);
     expect(OPT).toMatch(/abdeckungSatz\(a && a\.alle\)/);
+    expect(OPT, "Relecture m6 : la ligne passe par tt()").toMatch(/👥 \{tt\(satz\)\}/);
   });
   it("un seul accès serveur : la RPC push_abdeckung", () => {
     expect(MOD.match(/\.rpc\(/g)).toHaveLength(1);

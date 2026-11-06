@@ -87,3 +87,32 @@ drop function if exists public.push_abdeckung();
 drop function if exists public.push_abo_ist_handy(text);
 ```
 Le client reste muet sans la fonction : la RPC échoue et il n'affiche ni carte ni chiffre (banc push-aufs-handy ②).
+
+## 6. 150351 (Relecture m3), à poser APRÈS 150350
+```
+node scripts/v10/balayage/migration-anwenden.mjs staging    supabase/migrations/20261106150351_rappels_push_aktivitaet.sql --anwenden
+# contrôle ci-dessous sur le staging, puis :
+node scripts/v10/balayage/migration-anwenden.mjs production supabase/migrations/20261106150351_rappels_push_aktivitaet.sql --anwenden
+```
+Contrôle après la pose (lecture seule) :
+```sql
+select (select count(*) from cron.job) as cron_jobs,
+       to_regprocedure('public.push_letzte_aktivitaet(uuid)') is not null as f_aktivitaet,
+       has_function_privilege('authenticated', 'public.push_letzte_aktivitaet(uuid)', 'execute') as auth_aktivitaet,
+       position('push_letzte_aktivitaet' in pg_get_functiondef('public.push_abo_erinnern(timestamptz)'::regprocedure)) > 0 as erinnern_neu,
+       position('push_letzte_aktivitaet' in pg_get_functiondef('public.push_abdeckung()'::regprocedure)) > 0 as abdeckung_neu,
+       (select count(*) from supabase_migrations.schema_migrations where version = '20261106150351') as registre;
+```
+Attendu :
+- `cron_jobs` inchangé (N + 1 depuis 150350) ;
+- `f_aktivitaet = true`, `auth_aktivitaet = false` ;
+- `erinnern_neu = true`, `abdeckung_neu = true` ;
+- `registre = 1`.
+
+Ensuite, pour mesurer l'effet : `lecture-m3-aktivitaet.sql`.
+
+## 7. Retour en arrière complet (Relecture m4), remplace le §5 pour les fonctions
+`RAPPELS-PUSH/rollback-150350.sql` (une transaction, rejouable) :
+1. retire les cloches `push_fehlt` encore ouvertes (archivées, jamais supprimées) ;
+2. supprime le job `push-abo-erinnerung` ;
+3. supprime les fonctions `push_abo_erinnern`, `push_abdeckung`, `push_letzte_aktivitaet` et `push_abo_ist_handy`.

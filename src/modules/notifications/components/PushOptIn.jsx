@@ -115,7 +115,7 @@ function PushAbdeckungZeile() {
     return () => { lebt = false; };
   }, []);
   if (!satz) return null;
-  return <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {satz}</div>;
+  return <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {tt(satz)}</div>;
 }
 
 export default function PushOptIn({ toast }) {
