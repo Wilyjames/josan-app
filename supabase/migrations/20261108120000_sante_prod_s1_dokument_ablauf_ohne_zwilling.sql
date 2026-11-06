@@ -9,7 +9,8 @@
 --  pour une pièce, chez chaque compte Verwaltung. Atteignable dès l'allumage (prod : aktiv = false).
 --
 -- GESTE (et rien d'autre) : la cloche du bureau part sous la clé du navigateur, vers les mêmes destinataires
---  (glocke_empfaenger('dispo:verwaltung')), avec son texte (« <Name> · <Typ> — bis <ablaufAm> »), et SEULEMENT
+--  (glocke_empfaenger('dispo:verwaltung')), avec le texte et la référence de 120510 ① (« <Typ> läuft in N Tagen
+--  ab. », ref ma_dokumente — lus par les masques et les bancs de droits-fuites), et SEULEMENT
 --  si elle manque (on conflict do nothing : une cloche posée n'est ni réécrite, ni rajeunie). Que le serveur
 --  passe avant ou après le navigateur, il n'y a qu'une cloche ; Q-143 (« tâche serveur ») tient : sans
 --  navigateur ouvert, le bureau est quand même prévenu.
@@ -42,11 +43,9 @@ begin
   for r in
     select d.id, d.mitarbeiter_id, d.ablauf_am, d.typ_id, t.warnung_tage, t.name as typ_name,
            coalesce(nullif(d.source_key, ''), d.id::text) as kv_id,          -- SANTE-PROD S1 (d) : l'id du KV
-           case when jsonb_typeof(d.daten -> 'ablaufAm') = 'string' then d.daten ->> 'ablaufAm' end as kv_ablauf,
-           m.name as ma_name
+           case when jsonb_typeof(d.daten -> 'ablaufAm') = 'string' then d.daten ->> 'ablaufAm' end as kv_ablauf
     from public.ma_dokumente d
     join public.dokument_typen t on t.id = d.typ_id
-    left join public.mitarbeiter m on m.id = d.mitarbeiter_id
     where d.deleted_at is null
   loop
     -- 1) Rafraîchir le snapshot du status (le temps a pu passer).
@@ -74,12 +73,10 @@ begin
           -- verwaltung/repository.js:2658), et seulement si elle n'est pas déjà posée — jamais un jumeau.
           perform set_config('josan.intern', 'on', true);
           insert into public.notifications as n
-            (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id)
+            (empfaenger_id, an, typ, prioritaet, titel, text, ziel, ref_tabelle, ref_id, quelle_id, absender_id)
           select e, 'dispo:verwaltung', 'dokument_ablauf', 'wichtig'::public.notification_prioritaet,
-                 'Dokument läuft ab',
-                 left(coalesce(nullif(r.ma_name, ''), '') || ' · ' || coalesce(r.typ_name, '') || ' — bis '
-                      || coalesce(nullif(r.kv_ablauf, ''), r.ablauf_am::text), 2000),
-                 '{"view":"dokumente"}'::jsonb,
+                 'Dokument läuft ab', r.typ_name || ' läuft in ' || w || ' Tagen ab.',   -- le texte de 120510 ①, inchangé
+                 '{"view":"dokumente"}'::jsonb, 'ma_dokumente', r.id,
                  left('dok-ablauf:' || r.kv_id || ':' || coalesce(nullif(r.kv_ablauf, ''), r.ablauf_am::text) || ':' || w::text, 160),
                  null
             from public.glocke_empfaenger('dispo:verwaltung') e

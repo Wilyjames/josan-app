@@ -143,7 +143,29 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
     for (const g of l) for (const p of BROWSER_FAMILIEN) expect(String(g.quelle_id || "")).not.toMatch(new RegExp("^" + p));
   }, 120000);
 
-  it("(b) une erinnerungen échue avance d'une étape exactement ; une non échue ne bouge pas", async () => {
+  //  (b) CORRIGÉ par A.sante (T1 C05, 20261106T222215Z-A_sante-B-8vye §2) : la table erinnerungen est
+  //  VIDE en prod — pas d'arriéré, pas de vague à l'allumage. Ce qui compte : ce que le tick CRÉE.
+  it("(b) un document qui expire dans 7 jours : au plus une erinnerungen par (document, destinataire) ; un 2e passage n'en crée pas", async () => {
+    await aufraeumen();
+    const DOK7 = "00000000-0000-4000-8000-0000000000d7";
+    await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten)
+      values ($1::uuid, $2, $3, (now() at time zone 'Europe/Berlin')::date + 7, $4::text, $5)`,
+      [DOK7, MA, TYP, "dok-kv-d7", JSON.stringify({ id: "dok-kv-d7", mitarbeiterId: MA_KV, typId: TYP })]);
+    expect(Number((await un("select count(*) n from public.erinnerungen")).n), "prod : table vide").toBe(0);
+    const zaehlen = async () => q(`select coalesce(empfaenger_id::text, '-') e, count(*)::int n from public.erinnerungen
+      where ref_tabelle = 'ma_dokumente' and ref_id = $1 group by 1`, [DOK7]);
+    expect(await ticken()).toBe("gelaufen");
+    const nach1 = await zaehlen();
+    expect(nach1.length, "le tick pose l'escalade de la pièce").toBeGreaterThan(0);
+    for (const z of nach1) expect(z.n, `une seule erinnerungen pour (${DOK7}, ${z.e})`).toBe(1);
+    const st = await un("select stufe, aktiv, naechste_am::date::text d from public.erinnerungen where ref_id = $1", [DOK7]);
+    expect([st.stufe, st.aktiv], "J-7 : étape 2, non échue avant l'échéance").toEqual([2, true]);
+    expect(await ticken()).toBe("gelaufen");
+    expect(await zaehlen()).toEqual(nach1);
+    expect(Number((await un("select count(*) n from public.erinnerungen")).n)).toBe(nach1.reduce((a, z) => a + z.n, 0));
+  }, 120000);
+
+  it("(b2) complément : une erinnerungen échue avance d'une étape exactement ; une non échue ne bouge pas", async () => {
     await aufraeumen();
     await db.exec(`
       insert into public.erinnerungen (id, typ, ref_tabelle, ref_id, naechste_am, stufe, eskalation_rolle) values
