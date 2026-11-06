@@ -1,5 +1,6 @@
 # ÉTAT okt-umschluesseln
 
+- 2026-11-06 · okt-umschluesseln · 2e essai staging (sonde : même 23514) corrigé (13a5f89a9) : un Tankbeleg dont la Freigabe est coupée est mis de côté au lieu de suivre son chantier · banc PGlite 8/8, mutants tués · en attente de la relance staging par le coordinateur
 - 2026-11-06 · okt-umschluesseln · échec staging 28.09 corrigé (7e13b4aa0) : fuelreq avant tankbelegzuordnung, essai à blanc serveur avant toute écriture, retour remet KV + plan_wochen/plan_bloecke dans le bon ordre · banc PGlite 7/7 rouge→vert, mutants tués · sortie staging proposée : retour complet puis relance · en attente du coordinateur
 - 2026-11-06 · okt-umschluesseln · réparation : essai prod lu (4202e617b) · R1 sans objet, R2 aucune écriture (10 colonnes hors fiche notées pour un futur lot), R3 2 fiches à reposer, R4 décisions humaines · en attente du hotfix prod et du signal
 - 2026-11-06 · okt-umschluesseln · réparation, corrections RENDU e688a77ba · --akteur=<uuid> obligatoire (actif, pas @josan-test.invalid) ; R2 sur empreintes md5, R3 sur faits : aucune valeur dans le fichier d'essai, valeurs relues à l'écriture et décision identique exigée · R1 11, R2 12, R3 12, R4 4 ; 16 mutants rouges · rien contre une base
