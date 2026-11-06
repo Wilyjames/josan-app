@@ -64,3 +64,8 @@ Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
     reposée après 170100, sinon la clause chat s'efface.
   - B (21:47Z) : glocke_meldungen n'est pas touchée par le lot (aucune des deux migrations) ;
     140300 fait foi.
+- 06.11 21:5xZ — VERDICT C.aud-notif sur 2baca2ca2 : ACCEPTÉ (A1 + A6), 1170/1170 sur l'arbre
+  fusionné.
+  - CONDITION DE TRAIN : glocke-droits ne passe qu'AVEC droits-fuites ET glocke-zwei-masken
+    d772bf88e.
+  - Cadence : je n'ai plus de chaîne de rappels (ordre de A, 21:49Z). B joue le facteur.
