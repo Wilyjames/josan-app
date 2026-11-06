@@ -73,3 +73,38 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - Branchement, 2 lignes dans `planSenden.js` (fichier de ma-erreichbarkeit, l. 503 de leur tête 2198378ad) : `planTag: week.tag` dans l'objet poussé ; `setMsgs((p) => planMitteilungenEinfuegen(p, add).liste)`, et l'écriture de `ersetzt` dans la clé d'archive.
 - Dépendances : 1) `planSenden.js` (ma-erreichbarkeit) : le branchement se pose au-dessus de leur tête, après leur pose ; 2) la clé d'archive des messages retirés = celle du 5b (à créer derrière son interrupteur éteint). Sans archive, les retirés seraient perdus : on ne branche donc pas avant le 5b. `state:wa_ohne` (leur option a) n'est pas touché.
 - Limite : les 298 doublons déjà en prod n'ont pas de `planTag` et ne sont pas touchés. Leur sortie relève du 5b (archivage).
+
+## 5a ANNULÉ (coordinateur, 06.11 ~18:51)
+Le lot hygiène garde A-a (Plan senden n'ajoute pas une Mitteilung identique à la dernière ; sans clé nouvelle). `c951efb61` (lib/planMitteilung.js) reste NON branché. `8aaad2830` (archive `state:msgs_archiv`, banc PGlite, brouillon de migration) est retiré par le revert `2af9051c6`. La branche locale `coord/lenteur-5a` n'est pas poussée.
+Constat gardé (banc PGlite du 06.11) : une clé `state:*` NOUVELLE, écrite par un profil Dispo, est refusée même au master par le verrou S1 (`schreiben_scharf`, migration 20261103180290) tant qu'elle n'a pas de ligne dans `app_state_schreibmatrix_ergaenzung`. À savoir pour tout futur lot qui crée une clé.
+
+## Points 8, 9, 10 — plan chiffré (sans code)
+Contrainte : `pg_stat_statements` est absent en prod ; staging et prod sont interdits aux lots. Restent les vues standard de Postgres, en lecture seule (`LENTEUR-8-9-requetes.json`, jouées par le coordinateur), et les bancs LOCAUX.
+
+### 8 — Realtime (45 % du temps base au 22.10, non remesurable par pg_stat_statements)
+- Modèle de coût : Realtime relit le WAL de chaque changement d'une table publiée, puis évalue la RLS pour CHAQUE abonnement. Coût ≈ (changements/s sur les tables publiées) × (abonnements sur ces tables).
+- Côté client, aujourd'hui : 3 canaux par onglet. `app_state_rt` sur `app_state_signal` (1 abonnement), `tabellen_rt` sur 11 tables (`realtimeTabellenKarte.js`), et `role_permissions` (`rechte.js:149`), soit 13 abonnements `postgres_changes` par onglet.
+- Mesure demandée : r8_1 à r8_5 (tables publiées ; abonnements par table, depuis `realtime.subscription`, sans la colonne `claims` ; changements par table publiée depuis `stats_reset` ; connexions par application).
+- Leviers, à chiffrer avec r8 :
+  - (a) retirer de la publication les tables publiées qu'aucun client n'écoute (gain = leurs changements × abonnés, sans risque client) ;
+  - (b) `role_permissions` : 1 abonnement par onglet pour une table qui ne change presque jamais. Le remplacer par le relevé de 5 min déjà en place (`backendFlag`) retire 1 abonnement sur 13 ;
+  - (c) `app_state_signal` : 1 ligne par écriture KV, évaluée pour chaque onglet. Passer ce signal en broadcast serveur (`realtime.send` dans le déclencheur, canal privé déjà en place) supprime la relecture du WAL et la RLS par abonné pour le plus gros flux. C'est une migration et un changement client : le plus gros gain, et le plus gros risque.
+- Coût du lot : lecture r8 (coordinateur, 1 passe) ; (a) migration seule ; (b) ≈ 1 fichier client + banc ; (c) migration + `supabase.js` + bancs, à cadrer après r8.
+
+### 9 — PATCH app_state (CAS), 52 déclencheurs, fichiers temporaires
+- Mesure demandée : r9_1 à r9_6 (`track_functions` ; fonctions les plus chères par `pg_stat_user_functions`, seulement si `track_functions` ≠ none ; `temp_files` / `temp_bytes` de `pg_stat_database` ; écritures et mises à jour HOT d'app_state ; écritures du signal ; déclencheurs avec fonction, portée et WHEN).
+- Mesure LOCALE proposée (banc PGlite, toutes les migrations, données inventées) : temps d'un UPDATE d'app_state sur une valeur de 417 Ko (taille de `state:msgs`), 100 fois, avec tous les déclencheurs, puis chaque déclencheur désactivé tour à tour. On obtient le coût de chacun, classé, sans toucher la prod. Les 9 déclencheurs sans WHEN en premier.
+- Leviers attendus : une clause `WHEN` (ou un court-circuit d'entrée) sur les déclencheurs qui ne concernent qu'un préfixe de clé ; `alter function … set work_mem` sur les 2 ou 3 fonctions qui débordent (si r9_2 les nomme). Ce sont des migrations : numéros à demander.
+- Coût : banc PGlite ≈ 1 fichier, quelques minutes par passe ; migrations ensuite, une par levier.
+
+### 10 — les 10 lignes BLOQUANT de PERF.csv (staging du 04.11, navigateur)
+- Elles ont été mesurées dans un navigateur sur staging, ce qui est interdit aujourd'hui. Il n'existe aucun « après » comparable sans staging.
+- Remesurable EN LOCAL avec l'outil existant (`scripts/k4/boot-messung.mjs` → `r355/boot-zeit.mjs` : monde de banc PGlite, Playwright, localhost seulement, données inventées) :
+  - démarrage par rôle (Kraftstoff 9,3 s ; LN p95 11 s) ;
+  - MA à froid 390/412 px (5,6–6,4 s), avant (0da52d588) et après (coord/lenteur), avec `ma_schlank` et sans.
+- Pas d'outil local pour les écrans Verlauf / Diagnose / Stamm et le 1er Chat MA. Il faudrait étendre boot-zeit avec une navigation vers la vue, ce qui est un outil de mesure et non du code d'app.
+- Limite : les chiffres locaux ne sont pas ceux du staging ; ils donnent l'écart avant/après, pas la valeur absolue.
+- Coût : boot-messung ≈ 1 build par variante, puis 3 passes × rôles × 2 appareils. Environ 15 à 30 min de machine, peu de jetons (sortie JSON).
+
+### Ordre proposé
+r8 + r9 (lecture seule, coordinateur) → 10 local (boot + MA, avant/après) → banc PGlite des déclencheurs (9) → leviers 8a/8b → 9 (migrations) → 8c à cadrer.
