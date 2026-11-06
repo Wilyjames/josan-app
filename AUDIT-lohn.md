@@ -60,3 +60,11 @@ Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExce
 - L-M6 → Mineur : cumul SZ+FZ conservé (aucune baisse de paie), à corriger seulement la part steuerfrei à l'export.
 Non rejoués (volet AZK) : chaîne réelle de confirmation (weekEinsaetze/wochenStatus), L-B4/L-B5 à l'écran.
 Non sondés (volet reste) : table miroir `lohn_kv_eintraege` (clé Büro) ; coût des absences Büro en Statistik (probable même 8 h que L-M10).
+
+## Rejeux des correctifs de B
+### coord/lohn-buero @ f624d86e3 (B.lohn) — VERDICT : ACCEPTÉ (L-B1, L-B2, L-M1, L-M2)
+- Mes bancs Büro/AZK (buero-absenzen, azk-krank-unbezahlt-im-ist, témoins fixgehalt-teilmonat et status-vier-flaechen) : VERTS. Les rouges restants (L-B4, L-M9, L-M10) sont hors de ce lot, attendus.
+- Cas adverses (rejeu/audit-lohn-rejeu-buero-adverse.test.js) :
+  - L-B1 sous le Soll (64 h + 16 h Krank non payé, compte à 40 h) : même paie (1024 €) avec ou sans Krank ; le compte n'est plus entamé (Abbau 16 → 0). Conforme au n°104 (« reste DOCUMENTÉE … AZK-Ist — seul l'argent ne suit pas »). Décision de B (combler le Soll sans le dépasser) acceptée.
+  - L-B2 Wartezeit à cheval (Eintritt 01.10, Krank 27-30.10) : 27-28 non payés, 29-30 payés = 160 € — VERT.
+  - NOUVEAU L-m12 (Mineur, hors lot) : en Fixgehalt, un Krank pendant la Wartezeit garde le salaire entier (1600 € avec ou sans Krank) — même racine que L-m3.
