@@ -196,3 +196,16 @@ Aucun. Tous les verdicts arrivés ont été envoyés à leur fenêtre.
 - **Passations détaillées reçues :** anrufen-glocke (374 lignes), ma-erreichbarkeit (331), serene-h3 (373), h2-bis (276).
   - Attendues : k3, dispoteam-modern et droits-fuites (déjà écrite en version courte), okt (version courte).
   - Celle de dispoteam-modern est sur SA branche : docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/DISPOTEAM-MODERN-UEBERGABE.md. Si elle n'est pas recopiée ici, prends-la là-bas.
+
+## MISE À JOUR 18:30 UTC+1 — état des fenêtres après l'ordre « tout enregistrer »
+| Fenêtre (session) | Tête poussée | Passation | État / prochain geste pour le repreneur |
+|---|---|---|---|
+| K3 (session_01UVC4SuM3L5N4KTrE9mbG9z) | k3/deploy-t21 e3cbfb137 | lots/k3.md 912b85f73 | mesure g6 en cours ; t21 NON déployé à 18:30 (prod sert index-BColqOPm.js). GO conditionnel a–d inchangé. Relecture K3-t3 en vol (sous-agent du coordinateur). |
+| droits-fuites (session_01UVC4SqbcZywXvJyZBfckBN) | coord/droits-fuites bd3a9f153 | lots/droits-fuites.md 8fa111f66 | ARRÊTÉE. Relancer une session avec son PROMPT DE REPRISE. Reste : tests voisins, mutants B2, manifeste, db-test, chaîne, portes, puis RENDU tour 3 → relecture. |
+| ma-erreichbarkeit (session_01UVC4Sv2yfRzuGE9wcGDXGk) | cb83d208b | lots/ma-erreichbarkeit.md b253ec853 | tour 7 REJETÉ (MJ1'). Attend « go tour 8 » ; non donné, faute d'usage. Le repreneur le donne. |
+| H2-bis (session_01UVC4SuXeoQ2iyF7Yk5PA7x) | coord/h2-bis 4aeeb0f2c | lots/h2-bis.md d1272a9a5 | arbre propre ; attend le verdict T7 (sous-agent du coordinateur ; PREUVE-T7 attendue sur coord/preuves-h2b-t3). Si elle n'existe pas à la bascule : relancer la relecture (prompt dans relectures/README.md). |
+| anrufen-glocke (session_01UVC4SuiYeGLPeaCpm3Ppfh) | 03af31c40 accepté | lots/anrufen-glocke.md 7091601e9 | ACCEPTÉ → train 22, migration 140200 posée AVANT ; tour 3 n1–n5 non bloquant. |
+| okt (session_01UVC4Suq5JXKNDi1vPkzwr2) | coord/okt-umschluesseln a0420205c (R6 tour 3) | lots/okt.md f9815ba25 (18:01, PÉRIMÉE) | rafraîchissement demandé ; RENDU tour 3 à relire (base 9d71d4b25/a1f8d7964, preuve tour 2 e43724d3e). R6 non joué. |
+| dispoteam-modern (session_01UVC4St8ax21RmA63oyXmSA) | coord/dispoteam-modern 61f605bdd (M1–M4) | lots/dispoteam-modern.md = cf0db92d6 (17:56, PÉRIMÉE) | rafraîchissement demandé ; migration 150050 écrite NON posée. Reste : Tom Leiter, fusion audio 7f46fd4a0 + nimmtAuf « stoppt », mineurs, RENDU final unique. |
+| serene-H3 (session_01UVC4StnbSuGa6tkEU2dNzF) | voir lots/serene-h3.md | da257b33e | ARRÊTÉE ; chat+backup rejeté (401 en pleine photo perd une semaine) ; verwaltung, Fahrgemeinschaft et portes à relancer. |
+| dispoteam-alle / dispoteam-audio / notfall-sakra-A | — | lots/*.md | CLOS. Migrations 140000/140100 reprises par dispoteam-modern. |
