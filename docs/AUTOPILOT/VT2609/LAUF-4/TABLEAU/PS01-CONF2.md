@@ -108,3 +108,5 @@ Tête : coord/ps01-conf2-t23 (base origin/k3/deploy-t23 @ 4c2e0cfca). coord/ps01
 - Fixture droits-fuites/b1 : NON posée ici — le fichier (et tout src/__tests__/droits-fuites/, et ses migrations 120000…120500)
   n'existe pas sur dcccbfb32 ; il vit sur coord/ma-erreichbarkeit (fichier de A, train 24). Les 2 lignes, exactes, sont
   données à A dans le RENDU, à poser quand droits-fuites et 20261107180000 se rencontrent. Bancs-gardes droits-fuites : absents de la base.
+- 07.11 · PS-03 ACCEPTÉ par A.rel-droits (bus 76n2, preuve coord/preuves-ps03-a f9da39461). Train : 120600 + 150200 (mae) avant 180100 ;
+  retirer « BASE A » au rebase si mae est dans le train. Cron 06:41 UTC à activer par A (staging puis prod). PS-02/PS-05 : verdict attendu.
