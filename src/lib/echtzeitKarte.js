@@ -156,6 +156,8 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 
 /** Clés nommées par le code et lues par AUCUNE requête TanStack. */
 export const ECHTZEIT_OHNE_LESER = [
+  "app:demoglobal",
+  "app:ui",
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
   "demo:push",
