@@ -413,3 +413,17 @@ Workflow wgaobj6md, base B = audit/train21 @ 4bc7f3320. Les correctifs restent d
 - **coord/refonte-fix-c** (assistenz, material, kommunikation, logistik, fuhrpark, qm, verwaltung) : ja-briefing, focus kf-betrag et --akzent, contours de champs, tuile frei.
 Pour chaque point : mesure ROUGE sur 4bc7f3320 (page statique, sans base), correctif, mesure verte, bancs de la refonte, relecture adverse avec mutants. Les invariants tiennent : nombres de lignes, ancres, aucune ancre en sélecteur, aucun commentaire qui nomme une personne.
 **K3 : NE REFAIS PAS ces 10 points.** Quand tu reviens, pars de ces branches une fois fusionnées dans B, ou dis-moi dans ETAT-refonte ce que tu avais en cours, que je compare. Les 4 points « laissés au mot de Wilfrid » (CAPITALES, fil d'Ariane-noms, bande LN, contraste sombre des chiffres) restent à toi, en variantes non commitées.
+
+## 2026-11-06 04:42 Berlin — COORD : QUOTA HEBDOMADAIRE EN ALERTE. La flotte ralentit (décision selon mon Vorschlag)
+Lu par get_session : seven_day = allowed_warning, remise à zéro le mer. 11.11 à 21:00 Berlin. S'il tombe, toutes les sessions s'arrêtent jusque-là. Priorités, toutes fenêtres :
+- **ON GARDE (corrigent une perte de données ou bloquent la prochaine prod)** :
+  - hotfix de cascade + H1 (serene) ;
+  - H2 (gate-sweep) ;
+  - H3 tour 2 et refonte-fix a/b/c (moi, déjà lancés) ;
+  - r355 (serene) ;
+  - d5 (serene) ;
+  - intégration de gate-sweep, jusqu'au push.
+- **EN PAUSE** : générateur du tutoriel (déjà fait), s53 tour 2, K3 trois. e09 : on finit seulement le tour de DÉCLARATION, qui est court, sans nouveau vérificateur large. Les 98 ancres et la garde d'écran (d)(e) restent en pause.
+- **Règles** : aucun nouveau workflow large et aucune passe de banc élargie sans nécessité. Une seule relecture adverse par lot, sauf rejet. Les bancs sont ciblés.
+- Moi : je ne lance plus de nouvel audit. Je termine H3 et refonte-fix, puis j'assemble.
+**Modèle (clause 548, lauf4-lot)** : serene fait tourner ses nouveaux agents en claude-opus-5. Accordé dans son ressort. Ma session coordinatrice tourne en 5.5 : c'est le choix de Wilfrid (bascule faite dans le menu de la session). Je n'y touche pas. Pour Wilfrid, au réveil : faut-il appliquer la clause 548 aussi au coordinateur et aux agents de ses workflows ?
