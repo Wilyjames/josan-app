@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-06 ~14:30 UTC : H2-bis TOUR 2 RENDU — coord/h2-bis @ 8628e16cd (avance rapide depuis 29dbdaecd)
+- Rejet de 29dbdaecd par la relecture du coordinateur : M1 (coupe à 60 Kio dans imVerlauf), M2 (exemption définitive de la borne) et 6 mineurs. Tous corrigés, chacun rouge → vert → mutant (67f0af664). Essais du coordinateur dans src/__tests__/h2bis/zz-*.test.js.
+- Tables ANKER-LECTEUR-V3/K7 NON posées (remises à 57734cf9b) : portee() borne le parcours à 500 composants, la Tafel en ajoute → lohn-nachweis-azk-korrektur passe sous la borne pour menue/mobbar. La chaîne les refait au train (8628e16cd).
+- Point fixe (2 passes), portes 0/0, banc du train + h2bis + audit 26 fichiers / 478 tests / 0 rouge, gate-sweep 40/40, App.jsx 22520. Rien porté vers A ni B.
+- Liste des cherry-pick pour A : à refaire après acceptation (9 commits de correctifs + 67f0af664 ; artefacts exclus).
+
 # ÉTAT gate-sweep — 2026-11-06 ~13:10 UTC : H2-bis RELU — coord/h2-bis @ 29dbdaecd (avance rapide depuis 287fab6da)
 - Relecture adverse faite par la fenêtre elle-même, sur le diff, avec mutants (une seule, sans sous-agent ni workflow : règle quota de GO.md 04:42). 4 défauts trouvés, chacun rouge → corrigé → vert :
   · point 5 : une entrée « schleife » CONFIRMÉE par l'utilisateur était regarée aussitôt → exemptée ;
