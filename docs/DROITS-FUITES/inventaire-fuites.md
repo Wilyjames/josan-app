@@ -11,4 +11,4 @@
 | glocke_zurueckziehen : retrait d'une cloche d'autrui | 20261106120100 | fermée par ce lot (critère app_state_ma_sitzung) |
 | team_kontakte : contacts hors de l'équipe réelle | 20261106120400 | fermée par ce lot (Schicht stornée, zuweisung refusée exclues) |
 | Clés encore lues entières par le MA (unterkunft, notifv2, lnanfragen, dokumente, hinweise, chatindex…) | inventaire-ma-cles-lecture-seule.sql | mesurée (comptage en lecture seule) — tour 3, décision de Wilfrid |
-| Porte `abbrechen` de la Kette de remplacement sans contrôle de droit serveur | Kette (fonctions) | **fermée par K3** (branche k3/fn-kette : droit de l'écran plan — einsatzleiter, master, chefin) ; pas refaite ici |
+| Porte `abbrechen` de la Kette de remplacement : sans garde propre, drole null accepté | lib/ketten/repository.js (porte abbrechen) | **fermée par K3** (branche k3/fn-kette : garde dans la porte sur le droit `kette` — matrice roles.js, plancher serveur 20261016090000 — drole vide ou null refusé) ; pas refaite ici |
