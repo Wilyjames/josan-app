@@ -68,3 +68,10 @@ Aucun lecteur A/B n'a besoin d'un autre champ : aucune migration n'est nécessai
   - Octets par écriture de document (PGlite, 527 fiches, ligne de 1 445 859 o) : avant 1 863 175 o (la ligne, telle qu'elle sort en JSON : 1 862 093,
     + le delta des têtes : 1 082) ; après 1 082 o ; 4 114 o si une grappe est ouverte (+ une fiche par dokument_lesen : 3 032).
   - Voisins : 72 fichiers, 1 063 tests verts. 1 rouge, déjà rouge sur la base : `k4/k4-plus-inventar`.
+- 06.11 — VERDICT C.rel-doktet sur 5af90e8c1 : REJETÉ (1 Majeur). Corrigé :
+  - Majeur : en kv, `server: true` lisait la porte même si une écriture de state:dokumente de ce poste attendait en file
+    (fiche d'AVANT → quittance → saisie écrasée). `einDokument.mitServer` reste désormais sur le catalogue (la valeur en file) quand DOKUMENTE_KEY est en file
+    (`dokumenteInFile`, la règle de koepfe.js:79). Au moindre doute : le catalogue.
+  - Banc ③bis : rouge EXIT=1 (2 sur 16) → vert ; mutants M7, M8, M9 tués.
+  - Mineurs : import de PhaseCSchirme mis sur sa propre ligne ; `schalter/d2-kopf-wache` ajouté aux voisins (73 fichiers, 1 073 verts ;
+    1 rouge, déjà rouge sur la base : k4-plus-inventar).
