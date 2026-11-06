@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 02:52 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 03:08 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
@@ -11,20 +11,27 @@
   1. (00:55 UTC) préparer mon lot pour les deux bases, A et B : il sera prêt quel que soit son choix ;
   2. (01:18 UTC) réduire la relecture du push de K3 : son angle d5 faisait double emploi avec le portage de ma garde, qui joue aussi la garde de K3 ; les angles fusion et bancs larges sont reportés, puisque audit/train21 a la chaîne au point fixe, les portes à 0/0 et le banc à 395/395 ;
   3. (01:30 UTC) délester la machine (charge 17 pour 4 cœurs : risque de faux rouges par délai et de mesures faussées) pour le hotfix : en pause, à reprendre ensuite, la relecture du tutoriel sur ed9777fb2, la relecture des trois correctifs de K3 et le portage de la garde d5 sur a1af85c58.
+  4. (01:55 UTC) protéger le disque. Il est tombé à 5,6 Go libres, parce que les 2 vérificateurs d'e09 travaillent dans des copies complètes du dépôt (2,4 Go chacune).
+     - J'ai remis en pause les deux relectures les moins prioritaires, K3 trois et tuto-retour, et retiré leurs worktrees (1,9 et 1,7 Go, surtout les SCHNAPPSCHUSS-BANC de LAUF-4) : on est remonté à 11 Go.
+     - K3 trois est relancée à 02:02 UTC dans un worktree allégé : src, scripts et public seulement ; les docs sont lues par git show.
+     - Tuto-retour, qui a besoin de la chaîne, attend la fin des vérificateurs d'e09.
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
-  - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS. Le 4e tour les remplacera.
+  - En local, non poussés : d177ec706 et 0bdfb7a8d (e09, 4e tour, refaits à 01:49 UTC, en vérification adverse). Ils remplacent c47a979b6 et 013dc5c21 (3e tour, rejetés). Rien ne sera poussé avant leur acceptation.
   - Refs locales : 37c04f2f8 (s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7), **59643206f (tâche 4 sur ed9777fb2, option A, refs/serene/tache4-retour)**.
 - Il me reste :
   - le HOTFIX (priorité 1) ;
-  - 9 : **r355**, correctif écrit, ROUGE puis VERT sur les octets du build ; mutants et voisins en cours ;
+  - 9 : **r355** : la relecture #1 (02:00 UTC) a REJETÉ le correctif 984f9621e.
+    - Le bloquant : le point (4) du coordinateur n'est pas tenu. La CSS servie n'est pas identique octet pour octet, commentaires mis à part, parce que les 19 feuilles de src/styles/refonte/ passent aussi par l'étape des blancs (cssLeerraumKuerzen). L'auteur l'avait décidé seul.
+    - S'y ajoutent 4 mineurs : ④ trop étroit, la neutralité des blancs non gardée par le banc, le point (3) tenu au niveau des modules et pas des octets de dist, le motif « .+ » trop large.
+    - Le tour 2 est en cours. Une fois le correctif accepté, je vérifie aussi, cueilli sur la tête de K3, que les commentaires de la refonte qui citent Wilfrid (GO 03:05 : basis.js:44, dispo.js:172, verwaltung.js:102) ne partent plus dans le paquet ;
   - 8 : la relecture post-prod : 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
   - 6 : la garde d5 complète : sa contre-vérification l'a REJETÉE à 01:36 UTC. Elle exigeait la forme d'un appel, pas l'appel effectif : 15 évasions neuves et 7 faux rouges. Un 2e tour est en cours directement sur a1af85c58 (4 fermetures statiques ou exécution avec doublures, faux rouges FR02, FR03 et FR05 corrigés, bloc « CE QU'ELLE NE PROUVE PAS » exact), avec ed9777fb2 si c'est sûr. Il remplace le portage ;
-  - s53, 2e tour (preuves en cours) ;
-  - 1 : e09, 4e et dernier tour (preuves en cours ; ce qui reste se DÉCLARE) ;
+  - s53, 2e tour : commit c46fea429 sur 1b34eef3e, en relecture adverse ;
+  - 1 : e09, 4e et dernier tour : commits refaits (d177ec706, 0bdfb7a8d), en vérification adverse. Ce qui reste se DÉCLARE ;
   - la relecture des correctifs de K3 (a1af85c58) : statique faite ; point 3 de 619957b73 confirmé statiquement (voir « Pour K3 ») ; points 2, 5 et 6 repris dès que la charge le permet ;
-  - option A : la relecture du tutoriel sur ed9777fb2 (en pause).
+  - option A : la relecture du tutoriel sur ed9777fb2 (en pause pour le disque, reprise après les vérificateurs d'e09).
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
@@ -137,6 +144,10 @@
     - `.antrag-dispo-split{display:grid;…}` (styles.js:3974) l'emporte donc sur `.kf-lt{display:flex}` (styles.js:3003), à spécificité égale et placé plus loin : deux colonnes au bureau, une seule sous 1020 px (styles.js:6881-6884).
     - Seul reste de la refonte sur cette grille : `.kf-lt.rf-komm-antr{gap:16px}` (0,2,0), qui donne un écart de 16 px au lieu des 12 de styles.js. C'est cosmétique, à ton choix.
   - Pas de contrôle d'écran de ma part (staging interdit, même en lecture).
+  - **Je n'ai relu que le point 3 et le périmètre des fichiers.** Le reste de ton push, je ne l'ai pas relu. Le coordinateur y a trouvé **3 défauts MAJEURS**, contre-vérifiés (GO 03:05 Berlin), à corriger avant tout :
+    - ⧉ ⟳ × par-dessus le compteur du Wochenplan : un clic supprime ou duplique la Schicht ;
+    - le fil d'Ariane collé sur la cloche et sur Abmelden ;
+    - le champ de date vide sans cadre ni fond.
 
 ## Pour K3 — tâche 4 : le tutoriel, à prendre sur ta branche (commit hors aspect, 00:05 Berlin)
 Commit **7229f86da** sur 1b34eef3e. Il ne touche que scripts/tutorial/inventar.mjs et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json : ni src/, ni l'aspect, ni App.jsx. Je ne peux pousser que claude/serene-cray-0ys45e, qui n'est pas sur ta base ; le voici donc en patch.
