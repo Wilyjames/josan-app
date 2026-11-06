@@ -27,7 +27,7 @@ import { baustellenPersonal } from "../../einsatzbereich.js";
 import { maByName } from "../../lohn.js";
 import { vorwocheVon } from "../../wochenplanZeilen.js";
 import { schulungsSperren } from "../../../modules/verwaltung/logic.js";
-import { planungsKontext } from "../../../modules/einsatzsteuerung/logic.js";
+import { planungsKontext, matrixSchreiben, MATRIX_ART, LAGE } from "../../../modules/einsatzsteuerung/logic.js";
 import { woche, MITARBEITER, QUALIS, ANTRAEGE, VERF, EINSATZLEITUNG } from "./s8-welt.js";
 
 const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
@@ -52,7 +52,7 @@ const VW = { laedt: false, maDokumente: [], dokumentTypen: [], schulungen: [], m
 const quellen = (data, extra = {}) => ({ data, antraege: ANTRAEGE, verf: VERF, qualis: QUALIS, vw: VW, unterkuenfte: [], ...extra });
 
 // ---------- chemin A : la ligne d'App.jsx, évaluée ----------
-function wegA(data) {
+function wegA(data, distanzMatrix = {}) {
   const week = data.weeks[0];
   const abs = buildAbsences(ANTRAEGE);
   const arbzg = arbzgMap(week);
@@ -62,7 +62,7 @@ function wegA(data) {
   const noten = data.stammdaten.noten || {};
   const vw = VW, verf = VERF;
   const qualisPlan = qualisMitDokumenten(QUALIS, vw.maDokumente, vw.dokumentTypen);
-  const tuerKontext = planungsKontext({ stammdaten: data.stammdaten, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, antraege: ANTRAEGE, schulungen: vw.schulungen, verfuegbarkeit: verf, qualis: QUALIS, arbzg, unterkuenfte: [], distanzMatrix: {} });
+  const tuerKontext = planungsKontext({ stammdaten: data.stammdaten, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, antraege: ANTRAEGE, schulungen: vw.schulungen, verfuegbarkeit: verf, qualis: QUALIS, arbzg, unterkuenfte: [], distanzMatrix });
   const verfAmTag = (n, dd) => { const m = maByName(data.stammdaten, n); return dd && m ? (((verf || {})[m.id] || {})[isoDay(dd)] || "") : ""; };
   const zeile = SRC[ZEILE_A - 1];
   const f = new Function("data", "noten", "monthH", "weekH", "qualisPlan", "arbzg", "maNames", "abs", "vorwocheVon", "week", "verfAmTag", "vw", "tuerKontext", "schulungsSperren", "assistentCtx",
@@ -78,8 +78,10 @@ function wegB(n, data, q = {}) {
   const ukMenueQ = { isSuccess: q.uk !== null, data: q.uk === undefined ? [] : q.uk };
   const antraege = q.antraege === undefined ? ANTRAEGE : q.antraege;
   const vwAssistent = q.vw === undefined ? VW : q.vw;
-  const f = new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "assistentCtxFuer", `return (${m[1]});`);
-  return f(data, props, antraege, vwAssistent, ukMenueQ, assistCtxModul.assistentCtxFuer);
+  // M2 (relecture K3-t3) : la matrice des distances lue par la même requête que PlanEdit (DISTANZ_QK).
+  const distMenueQ = { isSuccess: q.dist !== null, data: q.dist === undefined ? {} : q.dist };
+  const f = new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "distMenueQ", "assistentCtxFuer", `return (${m[1]});`);
+  return f(data, props, antraege, vwAssistent, ukMenueQ, distMenueQ, assistCtxModul.assistentCtxFuer);
 }
 
 const ADEL = { ohne: "Adel Muster" };
@@ -127,6 +129,44 @@ describe("même question, même réponse par les deux chemins", () => {
       expect(t(mk(wegB(n, d)))).toBe(t(mk(wegA(d))));
     });
   }
+});
+
+// ---------- M2 (relecture K3-t3, sonde R6) : une matrice des distances remplie ----------
+// Les adresses de départ de s8 : Stefan 76871 (« mittel » au code postal), Gerda et
+// Malik 76870 (« nah » au code postal). La route MESURÉE dit l'inverse.
+const ZIEL = "Musterstadt Nord, 76870 Musterstadt";
+const MATRIX = [["Stefan Beispiel", 4], ["Gerda Beispiel", 88], ["Malik Beispiel", 91], ["Adel Muster", 2]].reduce(
+  (m, [n, km]) => matrixSchreiben(m, { art: MATRIX_ART.MA_BAU, von: MITARBEITER.find((x) => x.name === n).start, nach: ZIEL },
+    { km, lage: LAGE.GEMESSEN, quelle: "banc", am: "2026-09-01" }), {});
+
+// Le monde s8 tel quel (sans les 59 h de Malik) : au code postal, Malik mène ; par la route, Stefan.
+const mondeS8 = () => ({ weeks: [woche()], stammdaten: { mitarbeiter: MITARBEITER.map((m) => ({ ...m })) } });
+
+describe("M2 · la matrice des distances : même question, même réponse par les deux chemins", () => {
+  it("témoin : la matrice change bien le classement de PlanEdit (sinon le banc ne prouverait rien)", () => {
+    const d = mondeS8();
+    const ohne = wasWaereWenn({ week: d.weeks[0], ctxFuer: wegA(d), ...ADEL });
+    const mit = wasWaereWenn({ week: d.weeks[0], ctxFuer: wegA(d, MATRIX), ...ADEL });
+    expect(vorschlaege(mit)).not.toEqual(vorschlaege(ohne));
+  });
+  for (const n of WELT_ZEILEN) {
+    it(`wasWaereWenn : ligne ${n} ≡ PlanEdit avec la matrice lue`, () => {
+      const d = mondeS8();
+      const a = wasWaereWenn({ week: d.weeks[0], ctxFuer: wegA(d, MATRIX), ...ADEL });
+      const b = wasWaereWenn({ week: d.weeks[0], ctxFuer: wegB(n, d, { dist: MATRIX }), ...ADEL });
+      expect(vorschlaege(b)).toEqual(vorschlaege(a));
+      expect(b).toEqual(a);
+    });
+  }
+  it("la matrice non lue : pas de contexte (« nicht gemessen »), jamais un classement sans elle", () => {
+    expect(wegB(5973, monde(), { dist: null })).toBeNull();
+    expect(assistCtxModul.assistentCtxFuer(quellen(monde(), { distanzMatrix: null }))).toBeNull();
+  });
+  it("les deux lignes lisent la matrice par la même requête que PlanEdit (DISTANZ_QK)", () => {
+    const def = SRC.find((l) => /const distMenueQ=useQuery\(\{queryKey:DISTANZ_QK,queryFn:\(\)=>distanzRepository\.lesen\(\)\}\)/.test(l));
+    expect(def, "la requête du menu").toBeTruthy();
+    for (const n of WELT_ZEILEN) expect(SRC[n - 1]).toContain("distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null");
+  });
 });
 
 describe("une source non lue : « nicht gemessen », jamais un faux", () => {

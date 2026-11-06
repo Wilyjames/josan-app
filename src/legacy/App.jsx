@@ -4431,7 +4431,7 @@ function Dispo(props){
   // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
   const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
   const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
-  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});const distMenueQ=useQuery({queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});   // M2 (K3-t3) : la matrice des distances, même requête que PlanEdit
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
   const fgMenueQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
@@ -5970,7 +5970,7 @@ function Dispo(props){
           fileWelt={menueWelt} aufschuebe={smartAufschuebe}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -6164,7 +6164,7 @@ function Dispo(props){
           <AssistentFrage ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
               verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
               maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
               antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}

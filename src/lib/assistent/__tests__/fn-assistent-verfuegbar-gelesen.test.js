@@ -60,8 +60,8 @@ function weltB(n, verf, extra = {}) {
   const bloc = SRC.slice(n - 1, n + 4).join("\n");
   const m = /welt=\{(\(\)=>\(\{[\s\S]*?ersatzKette:false\}\))\}/.exec(bloc);
   const props = { verf, qualis: QUALIS, lnState: LN_STATE };
-  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", `return (${m[1]});`);
-  return f(d, props, ANTRAEGE, VW, planungsKontext, [], null, null, modul.assistentCtxFuer, { isSuccess: true, data: [] }, extra)();
+  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", "distMenueQ", `return (${m[1]});`);
+  return f(d, props, ANTRAEGE, VW, planungsKontext, [], null, null, modul.assistentCtxFuer, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, extra)();
 }
 const mit = (w) => ({ ...w, jetzt: JETZT });
 const text = (e) => formulieren(e, "de").saetze.map((s) => s.text).join("\n");

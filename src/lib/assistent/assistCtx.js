@@ -82,7 +82,10 @@ function gelesen(q) {
   return !!(q && q.data && istListe(q.data.weeks) && q.data.stammdaten && istListe(q.data.stammdaten.mitarbeiter)
     && istListe(q.antraege) && q.verf != null && istListe(q.qualis)
     && vw && !vw.laedt && istListe(vw.maDokumente) && istListe(vw.dokumentTypen) && istListe(vw.schulungen)
-    && istListe(q.unterkuenfte));
+    && istListe(q.unterkuenfte)
+    // M2 (relecture K3-t3) : la matrice des distances classe les candidats
+    // (`naeheStufe`) ; non lue, aucun contexte — jamais un classement sans elle.
+    && !!q.distanzMatrix && typeof q.distanzMatrix === "object");
 }
 
 /**
@@ -118,7 +121,7 @@ export function assistentCtxFuer(q) {
         tuerKontext: planungsKontext({
           stammdaten, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen,
           antraege, schulungen: vw.schulungen, verfuegbarkeit: verf, qualis, arbzg,
-          unterkuenfte: q.unterkuenfte, distanzMatrix: q.distanzMatrix || {},
+          unterkuenfte: q.unterkuenfte, distanzMatrix: q.distanzMatrix,
         }),
       });
     }

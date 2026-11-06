@@ -11,7 +11,9 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { frageStellen } from "../faktenraum.js";
-import { fachFrageStellen } from "../fachfragen.js";
+import { fachFrageStellen, fachDarfPlan, FACH } from "../fachfragen.js";
+import { FRAGEN } from "../faktenraum.js";
+import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { welt as basisWelt } from "./s8-welt.js";
 
 const SRC = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
@@ -59,5 +61,21 @@ describe("M2 · la garde « plan » avant toute lecture", () => {
     const e = frageStellen("Auffälligkeiten?", { drole: "einsatzleiter", person: { name: "E M" } }, basisWelt());
     expect(e.refus).toBeNull();
     expect(e.antwort).not.toBeNull();
+  });
+});
+
+// MA2 (relecture K3-t3) : la garde « plan » de frageStellen (faktenraum.js:1236)
+// et le droit de chaque famille non procédurale sont LE MÊME prédicat. Le
+// mutant qui retire la première est donc ÉQUIVALENT : le refus tombe au même
+// endroit, avant toute lecture du monde. Ce banc tient l'équivalence : si une
+// famille change de droit, il rougit, et la garde redevient à banquer.
+describe("MA2 · la garde « plan » et le droit de famille : un seul prédicat", () => {
+  it("les familles non procédurales jugent par fachDarfPlan", () => {
+    for (const art of [FACH.VERGLEICH, FACH.SIMULATION, FACH.ANOMALIE]) expect(FRAGEN[art].darf, art).toBe(fachDarfPlan);
+  });
+  it("pour chaque profil (et sans profil), même verdict que « plan » dans les vues", () => {
+    const profile = [...Object.keys(DROLE_LABEL), "", null, "mitarbeiter", "inconnu"];
+    expect(profile.length).toBeGreaterThan(10);
+    for (const d of profile) expect(!fachDarfPlan({ drole: d }), String(d)).toBe(ansichtenVon(String(d || "")).includes("plan"));
   });
 });
