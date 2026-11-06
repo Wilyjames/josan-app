@@ -62,3 +62,15 @@ abwesenheit/ext09-urlaub-lohn-genau-einmal → hébergement conservé au centime
 ## Chemins lus et jugés sains (sans banc propre)
 - Retenues (Vorschuss, Kraftstoff) → paie : `lohn/logic.js:741` abzuegeJeMitarbeiter ← `LohnBereich.jsx:509` (Vorschüsse de `state:sonstige_antraege`, Lohnabzüge Kraftstoff « bestaetigt » du mois) ; le storno retire la ligne de `abzuege` et refuse un mois clos (`antraege/repository.js:1170-1195`) ; la Rücknahme est refusée tant qu'une retenue existe (l.980). Cohérent.
 - Présence (`state:anwesen`) et PSA (`state:psaq`) : ni la paie ni la Statistik ne les lisent → R1 bis = Mineur (affichage), pas paie.
+
+## Résultats prod (A, 21:12Z, reconciliation-prod.json 4eb6da786, lecture seule)
+| Requête | Résultat | Lecture |
+|---|---|---|
+| M-00 | miroirs « an » ; antraege et conf2 relus depuis les TABLES | parités ci-dessous nécessaires — elles sont à 0 |
+| R1-01 | 0 suppression de ligne | exposition R1 nulle à ce jour ; correction préventive |
+| R1-02 | 106/106 « ohne_zeile » (2026-10) | **faux positif de la requête** : elle lisait `pers` (forme dépliée) alors que `plan:week:*` est stocké en forme `packWeek` (`blocks[bi].p[pi][d]`). Requête corrigée (lit les deux formes), banc r0 mis sur la vraie forme (`packWeek`) — 13/13 vert. À RELANCER. |
+| M-03 / M-07 / M-08 | 0 écart (Ist 106, Anträge, Kraftstoff) | miroirs fidèles |
+| R2-04 / R2-05 / M-06 | vides | aucun décompte Lohn-Manager, aucun dépôt state:lohnkosten en prod : R2 sans exposition actuelle |
+| M-09 | agg_* = 0 | agrégats morts vides, personne ne les lit |
+| M-10 | 0 erreur de miroir | — |
+| R4-11 | 11 tags, 0 doublon | R4 reste latent (pas Bloquant) |

@@ -11,6 +11,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { packWeek } from "../../lib/woche.js";   // la forme STOCKÉE de plan:week:* (A, 06.11 : R1-02 lisait la forme dépliée)
 
 const ROOT = process.cwd();
 const MIG = path.join(ROOT, "supabase", "migrations");
@@ -82,7 +83,7 @@ beforeAll(async () => {
   const dom = (await q(`select domaene from public.kv_spiegel_quellen where schluessel in ('state:ist','state:lohnkosten','state:antraege','state:fuelreq')`)).map((r) => r.domaene);
   await q(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(Object.fromEntries(dom.map((d) => [d, "an"])))]);
   SPIEGEL_DOM.push(...dom);
-  await setze("plan:week:" + TAG, WOCHE);
+  await setze("plan:week:" + TAG, packWeek(WOCHE));
   await setze("state:ist", IST);
   await setze("plan:index", ["KW36-2026", TAG]);
   await setze("state:antraege", [{ id: "aud-a1", name: "Testa Alpha", typ: "urlaub", von: "2026-09-14", bis: "2026-09-18", status: "genehmigt" }]);
@@ -145,7 +146,7 @@ describe("R0 · données saines → 0 écart", () => {
 
 describe("R0 · fautes injectées → l'écart se voit", () => {
   it("R1 : la ligne de A supprimée au plan, state:ist intact → R1-02 compte 1 sans_zeile ; R1-01 compte l'événement", async () => {
-    await setze("plan:week:" + TAG, { ...WOCHE, blocks: [{ ...WOCHE.blocks[0], pers: [WOCHE.blocks[0].pers[1]] }] });
+    await setze("plan:week:" + TAG, packWeek({ ...WOCHE, blocks: [{ ...WOCHE.blocks[0], pers: [WOCHE.blocks[0].pers[1]] }] }));
     await q(`insert into public.event_log (am, typ, aktion, domaene, ref_text) values ('2026-09-09T10:00:00Z', 'kv', 'personenzeile_geloescht', 'plan', $1)`, [TAG]);
     const r = await lauf("R1-02-ist-ohne-person");
     expect(Number(r[0].ohne_zeile)).toBe(1);
