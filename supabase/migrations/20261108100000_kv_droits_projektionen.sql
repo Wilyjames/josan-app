@@ -30,8 +30,8 @@
 --    lui (même règle id d'abord, nom en repli). plan:index illisible : vide.
 --  ③ app_state_ma_projektion : deux arts GREFFÉS sur la version en place
 --    (motif « else null end; » unique, comme droits-fuites B1 — pas de copie).
---  ④ app_state_ma_verborgen : les deux clés GREFFÉES après
---    'state:fahrgemeinschaft_probleme' → app_state_lesbar = false pour la
+--  ④ app_state_ma_verborgen : les deux clés GREFFÉES en tête de la liste
+--    (avant 'state:msgs' ; la fin de liste reste le motif de droits-fuites B1) → app_state_lesbar = false pour la
 --    session MA (ligne existante) ; les miroirs *_kv_* (policy
 --    app_state_lesbar(quelle)) suivent ; le client lit la part
 --    (app_state_eigen_lesen ; src/lib/kvEigen.js EIGEN_SCHLUESSEL).
@@ -174,7 +174,9 @@ do $do$
 declare
   v_oid regprocedure := to_regprocedure('public.app_state_ma_verborgen(text)');
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
-  v_alt text := '''state:fahrgemeinschaft_probleme''';
+  -- en TÊTE de la liste : le motif de fin de liste ('…vorschlaege', '…probleme')) then) reste celui
+  -- que droits-fuites B1 (20261106120000 ④) greffe — un banc qui rejoue B1 après ce fichier le retrouve.
+  v_alt text := 'v_gk in (''state:msgs'',';
 begin
   if position('''state:hinweise''' in v_def) > 0 then return; end if;
   if v_def is null or position(v_alt in v_def) = 0 then
@@ -184,7 +186,7 @@ begin
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'KV-DROITS : app_state_ma_verborgen — la liste des clés n''est pas celle attendue' using errcode = 'P0001';
   end if;
-  execute replace(v_def, v_alt, v_alt || ', ''state:unterkunft'', ''state:hinweise''');
+  execute replace(v_def, v_alt, 'v_gk in (''state:unterkunft'', ''state:hinweise'', ''state:msgs'',');
 end
 $do$;
 -- (create or replace garde les droits de la fonction greffée)
