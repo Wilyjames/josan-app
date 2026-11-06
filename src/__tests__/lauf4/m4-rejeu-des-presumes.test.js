@@ -83,12 +83,20 @@ const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), 
  *     (vt2609-kraftstoff-besonderheit-m06, 1), 40723f4c3
  *     (vt2609-av-m03-vorschuss-papierkorb, 1). Verdict et écart inchangés
  *     (PASS, vide).
- *  3. Chaîne du 28.11 jusqu'à `dossierRepository.ketteVermerken` : 533 → 537.
+ *  3. Chaîne du 28.11 jusqu'à `dossierRepository.ketteVermerken` : 533 → 537 → 539.
  *     Les quatre essais de `materialRepository.verbrauchsartSetzen` (material
  *     ohne-grund et passage, qm falscher-akteur, gf veraltet) se jouent
  *     désormais le 28.11 et passent avant lui : ba08449d4 (« verbrauchsartSetzen
  *     se joue le 28.11, après le premier Verbrauch confirmé »). Aucun geste
- *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles. */
+ *     retiré ; verdict et écart inchangés (PASS, vide) sur les deux familles.
+ *     06.11.2026 · intégration vague 5 : 537 → 539. Deux essais de
+ *     `datencenterRepository.dokumentSetzen` (master passage, statistiker
+ *     falscher-akteur) se jouent le 28.11 avant lui : la porte, `schreibend:
+ *     false` jusqu'à f0bf2fb91, est mesurée écrivante à travers sa façade par
+ *     0b54725ac (« schreibend se mesure à travers les façades », lot S1), sa
+ *     fiche dit qu'elle est jouée depuis 3b537b61d, l'un et l'autre fusionnés
+ *     par df6d4b4cd (L1) ; la chaîne 958c0eb90 les pose au Drehbuch. Aucun
+ *     geste retiré (mesuré par ordnen sur les deux arbres). */
 const REMESURE_05_11 = [
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle", famille: "DOUBLE CLICK",
     avant: { etat: "CONFIRMÉ", rejeu: "FAIL" },
@@ -105,9 +113,9 @@ const REMESURE_05_11 = [
   { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 420 }, apres: { chaine: 432 } },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
-    avant: { chaine: 533 }, apres: { chaine: 537 } },
+    avant: { chaine: 533 }, apres: { chaine: 539 } },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
-    avant: { chaine: 533 }, apres: { chaine: 537 } },
+    avant: { chaine: 533 }, apres: { chaine: 539 } },
 ];
 const ENTETE = { ...TOUTES.find((x) => x._entete) };
 for (const r of REMESURE_05_11) {
