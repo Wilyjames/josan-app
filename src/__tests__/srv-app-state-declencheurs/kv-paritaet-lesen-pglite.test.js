@@ -29,7 +29,10 @@ let VORL;
 async function welt(sql = OHNE ? null : SQL) {
   const db = await VORL.clone();
   await db.exec(`do $$ begin if not exists (select 1 from pg_roles where rolname = '${RO}') then create role ${RO} nologin; end if; end $$;
-                 grant usage on schema public to ${RO};`);
+                 grant usage on schema public to ${RO};
+                 -- la plateforme Supabase donne execute à service_role (et anon/authenticated) sur toute
+                 -- fonction neuve du schéma : le décor le refait, pour que le revoke de la migration compte.
+                 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;`);
   if (sql) await db.exec(sql);
   return db;
 }
@@ -57,7 +60,9 @@ function nurZahlen(j) {
 beforeAll(async () => {
   VORL = await baseAufbauen({ ohne: [MIG] });
   // des données dans un domaine de paie miroité, pour (b) et (c)
-  await setzen(VORL, "state:ist", { "anna-a|2026-11-02": { st: "offen", von: "07:00", bis: "15:00" }, "bert-b|2026-11-02": { st: "ok", von: "06:00", bis: "14:00" } });
+  await VORL.query(`insert into public.app_config (key, value) values ('kv_spiegel', '{"ist": "an"}'::jsonb)
+                    on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || '{"ist": "an"}'::jsonb`);
+  await setzen(VORL, "state:ist", { "2026-W45_0_1_0": { maId: "anna-a", st: "offen", von: "07:00", bis: "15:00" }, "2026-W45_0_1_1": { maId: "bert-b", st: "ok", von: "06:00", bis: "14:00" } });
 }, 240000);
 
 describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la voie read-only", () => {
@@ -78,7 +83,8 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     for (const q of quellen) {
       const x = (await db.query(`select public.${q.paritaet}() j`)).rows[0].j;
       const soll = Object.fromEntries(FUENF.filter((k) => typeof x[k] === "number").map((k) => [k, Math.trunc(x[k])]));
-      if (JSON.stringify(j[q.domaene]) !== JSON.stringify(soll)) ab.push(`${q.domaene}: ${JSON.stringify(j[q.domaene])} ≠ ${JSON.stringify(soll)}`);
+      const sortiert = (o) => JSON.stringify(Object.fromEntries(Object.entries(o || {}).sort()));
+      if (sortiert(j[q.domaene]) !== sortiert(soll)) ab.push(`${q.domaene}: ${JSON.stringify(j[q.domaene])} ≠ ${JSON.stringify(soll)}`);
     }
     await db.close();
     expect(ab).toEqual([]);
