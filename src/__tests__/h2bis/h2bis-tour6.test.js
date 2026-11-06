@@ -42,10 +42,12 @@ describe("1 · le tiroir du bureau", () => {
     const i = APP.indexOf('{halt.map(x=>{const z=haltZeile(x);return(<div key={x.key} className="fuss-halt no-print">');
     expect(i).toBeGreaterThan(0);
     const bloc = APP.slice(i, APP.indexOf("{korb.length>0&&", i));
-    expect(bloc).toContain('{z.zuGross&&<button');
+    // tour 7 : les deux gestes passent par ausstandDatei.js (import dynamique) ; « ✕ Verwerfen » ne reste qu'aux autres motifs
+    expect(bloc).toContain('{z.zuGross?((g)=><><button className="fuss-verwerfen fuss-sichern" onClick={g("datei")}>');
     expect(bloc).toContain('tt("Meine Version als Datei sichern")');
-    expect(bloc).toContain('import("../lib/ausstandDatei.js").then(m=>m.dateiSichern(x.key))');
-    expect(bloc).toContain('{z.zuGross?<>✕ {tt("Version des Kollegen behalten")}</>:<>✕ {tt("Verwerfen")}</>}');
+    expect(bloc).toContain('import("../lib/ausstandDatei.js")');
+    expect(bloc).toContain('{tt("Version des Kollegen behalten")}</button>');
+    expect(bloc).toContain('>✕ {tt("Verwerfen")}</button>}');
     expect(APP.split("\n").length - 1).toBe(22520);
   });
 });

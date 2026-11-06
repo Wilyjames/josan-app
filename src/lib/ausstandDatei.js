@@ -1,12 +1,19 @@
 // ============================================================
-//  H2-bis tour 6 (06.11.2026) — « Meine Version als Datei sichern » : MES valeurs d'une entrée garée
-//  spur_zu_gross, dans un fichier JSON sur l'appareil (storage.ausstandAlsDatei). Rend vrai quand le
-//  téléchargement est parti ; l'appelant met ensuite la saisie au Papierkorb (ausstandVerwerfen).
-//  Chargé à la demande depuis le tiroir du bureau (App.jsx) et depuis OfflineLeiste.
-//  Banc : src/__tests__/h2bis/h2bis-tour6.test.js
+//  H2-bis tours 6-7 (06.11.2026) — les deux gestes d'une entrée garée spur_zu_gross (décision du coordinateur).
+//   · « Meine Version als Datei sichern » : MES valeurs dans un fichier JSON sur l'appareil
+//     (storage.ausstandAlsDatei) ; la saisie ne va au Papierkorb QUE si le fichier est parti.
+//   · « Version des Kollegen behalten » : une boîte au même libellé, motif obligatoire, puis ausstandVerwerfen.
+//  Chargé UNIQUEMENT à la demande (import dynamique), depuis le tiroir du bureau (App.jsx) comme depuis
+//  OfflineLeiste : un seul mode, pas d'INEFFECTIVE_DYNAMIC_IMPORT.
+//  Bancs : src/__tests__/h2bis/h2bis-tour6.test.js, h2bis-tour7.test.js
 // ============================================================
-import { ausstandAlsDatei } from "./storage.js";
+import { tt } from "../i18n.js";
+import { ausstandAlsDatei, ausstandVerwerfen } from "./storage.js";
+import { schluesselText } from "./kollisionsText.js";
 
+export const DATEI_FEHLER = "Datei konnte nicht gesichert werden — nichts wurde verworfen";
+
+/** Le téléchargement : vrai seulement quand le fichier est réellement parti (clic fait, sans erreur). */
 export function dateiSichern(key) {
   const d = ausstandAlsDatei(key);
   if (!d || !d.ok) { console.warn("[warteschlange] Datei", d && d.fehler); return false; }
@@ -17,4 +24,28 @@ export function dateiSichern(key) {
     setTimeout(() => URL.revokeObjectURL(url), 0);
     return true;
   } catch (e) { console.warn("[warteschlange] Datei", e); return false; }
+}
+
+/** « Version des Kollegen behalten » : la boîte dit ce geste-là, puis la saisie va au Papierkorb.
+ *  `frage` (lib/frage.js) et `wer` (le nom de l'acteur) viennent de l'écran. */
+export async function kollegenVersionBehalten(key, { frage, wer } = {}) {
+  const a = await frage({ titel: tt("Version des Kollegen behalten?"), gefahr: true, text: schluesselText(key).text,
+    details: tt("Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."),
+    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+    okLabel: tt("Version des Kollegen behalten") });
+  if (!a || !a.ok) return { ok: false, abgebrochen: true };
+  return ausstandVerwerfen(key, a.text, typeof wer === "function" ? wer() : null);
+}
+
+/** « Meine Version als Datei sichern » : le fichier d'abord ; sans fichier, RIEN n'est mis au Papierkorb. */
+export async function dateiSichernUndBehalten(key, umgebung = {}) {
+  if (!dateiSichern(key)) return { ok: false, fehler: DATEI_FEHLER };
+  return kollegenVersionBehalten(key, umgebung);
+}
+
+/** La phrase à montrer après l'un des deux gestes (rien si la personne a refermé la boîte). */
+export function gestenMeldung(r) {
+  if (r && r.ok) return tt("Eingabe verworfen — sie liegt im Papierkorb.");
+  if (r && r.abgebrochen) return null;
+  return tt((r && r.fehler) || "Nichts wurde verworfen");
 }
