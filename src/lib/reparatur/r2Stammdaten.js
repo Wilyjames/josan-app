@@ -145,3 +145,58 @@ export function blobMitZeilen(sd, ersatz) {
   const E = new Map(ersatz.map((f) => [String(f.id), f]));
   return { ...sd, mitarbeiter: (sd.mitarbeiter || []).map((m) => (m && E.has(String(m.id)) ? E.get(String(m.id)) : m)) };
 }
+
+// ============================================================
+//  06.11.2026 (coordinateur) — DÉCISION R2 : LES FICHES SANS NOM AU BLOB.
+//  « On restaure depuis la ligne de table vers le blob, rien d'autre. »
+//  Une fiche du blob SANS NOM dont la ligne porte un nom : chaque champ de la
+//  liste permise (par défaut name, email) VIDE au blob (absent, null, "" ou
+//  liste vide : le texte du journal « — ») et REMPLI à la ligne est repris de
+//  la ligne. Aucun autre champ, aucune autre fiche ; la ligne n'est pas
+//  écrite. Les « lignes sans fiche au blob » sont COMPTÉES, jamais touchées.
+//  Sur jetons (empreintes ou valeurs), comme r2Entscheiden.
+// ============================================================
+export const NAME_FELDER = ["name", "email"];
+export function nameAusZeileEntscheiden({ blob, zeilen, leer = WERT_LEER, erlaubt = NAME_FELDER }) {
+  const B = new Map((blob || []).map((b) => [String(b.id), b]));
+  const Z = new Map((zeilen || []).map((z) => [String(z.id), z]));
+  const istLeer = (t) => !t || t.jt === leer.jt;
+  const faelle = [];
+  for (const [id, b] of B) {
+    if (!b.ohneName) continue;
+    const z = Z.get(id);
+    if (!z) { faelle.push({ id, art: "beiseite", felder: [], grund: "sans nom au blob, aucune ligne en table" }); continue; }
+    if (istLeer((z.felder || {}).name)) { faelle.push({ id, art: "beiseite", felder: [], grund: "sans nom au blob, et la ligne n'a pas de nom non plus" }); continue; }
+    //  Le nom : vide au sens de `ohneName` (absent, non-texte, ou blancs seuls).
+    const blobLeer = (k) => (k === "name" ? true : istLeer((b.felder || {})[k]));
+    const kandidat = Object.keys(z.felder || {}).filter((k) => k !== "id" && !istLeer(z.felder[k]) && blobLeer(k)).sort();
+    const felder = kandidat.filter((k) => erlaubt.includes(k));
+    const nicht = kandidat.filter((k) => !erlaubt.includes(k));
+    //  Un champ permis qui diffère mais que le BLOB porte (rempli) : la ligne
+    //  ne l'écrase pas — ce serait effacer une valeur (prod, 06.11 : l'email
+    //  rempli au blob, vide à la ligne). Dit, jamais touché.
+    const blobVoll = erlaubt.filter((k) => k !== "name" && !istLeer((b.felder || {})[k]) && ((b.felder || {})[k] || leer).h !== ((z.felder || {})[k] || leer).h).sort();
+    const rest = `${nicht.length ? ` ; vides au blob mais hors de la liste, NON touchés : ${nicht.join(", ")}` : ""}${blobVoll.length ? ` ; différents mais REMPLIS au blob (la ligne ne les écrase pas), NON touchés : ${blobVoll.join(", ")}` : ""}`;
+    if (!felder.length) { faelle.push({ id, art: "beiseite", felder: [], nichtGenommen: nicht, blobVoll, grund: `sans nom au blob, aucun champ permis à reprendre de la ligne${rest}` }); continue; }
+    faelle.push({ id, art: "blob_aus_zeile", felder, nichtGenommen: nicht, blobVoll,
+      grund: `nom vide au blob : ${felder.join(", ")} repris de la ligne${rest}` });
+  }
+  const ohneFiche = [...Z.keys()].filter((id) => !B.has(id)).sort();
+  return { faelle, ohneFiche };
+}
+/** La même décision sur VALEURS ; chaque cas porte la fiche du blob avant et après. */
+export function nameAusZeilePlan({ blob, zeilen, erlaubt = NAME_FELDER }) {
+  const BF = new Map((Array.isArray(blob) ? blob : []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const ZF = new Map((Array.isArray(zeilen) ? zeilen : []).filter((r) => r && r.source_key).map((r) => [String(r.source_key), ficheAusZeile(r)]));
+  const e = nameAusZeileEntscheiden({ erlaubt,
+    blob: [...BF].map(([id, m]) => ({ id, ohneName: !(typeof m.name === "string" && m.name.trim()), felder: felderToken(m) })),
+    zeilen: [...ZF].map(([id, f]) => ({ id, felder: felderToken(f) })) });
+  return { ...e, faelle: e.faelle.map((f) => {
+    if (f.art !== "blob_aus_zeile") return f;
+    const vorher = BF.get(f.id), z = ZF.get(f.id);
+    const nachher = { ...vorher };
+    for (const k of f.felder) nachher[k] = z[k];
+    return { ...f, vorher, nachher };
+  }) };
+}
+export const nameKern = (e) => ({ faelle: (e.faelle || []).map((f) => ({ id: f.id, art: f.art, felder: f.felder, nichtGenommen: f.nichtGenommen || [], blobVoll: f.blobVoll || [] })).sort((a, b) => (a.id < b.id ? -1 : 1)), ohneFiche: e.ohneFiche });
