@@ -704,7 +704,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (verloren.length) {
     const an = new Set(verloren.map((v) => String((v && v.an) || "")));
     const wer = add.filter((a) => an.has("ma:" + a.maId)).map((a) => a.name);
-    toast(`${tt("Benachrichtigung in der App nicht zugestellt")}: ${verloren.length} ${tt("von")} ${avise.length}${wer.length ? ` (${wer.join(", ")})` : ""} — ${tt("die Mitteilung ist gesendet, bitte die Betroffenen direkt informieren")}`, "err");
+    toast(`${tt("Benachrichtigung in der App nicht zugestellt")}: ${verloren.length} ${tt("von")} ${avise.length}${wer.length ? ` (${wer.join(", ")})` : ""} — ${tt("die Mitteilung ist gesendet; kommt die Benachrichtigung nicht nach, bitte die Betroffenen direkt informieren")}`, "err");
   }
   return true;
   } finally { LAUFEND.delete(sperre); }
