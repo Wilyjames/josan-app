@@ -1,0 +1,89 @@
+--- ma-erreichbarkeit:PushEinladung.jsx
++++ fusion:PushEinladung.jsx
+@@ -30,30 +30,42 @@
+ // ------------------------------------------------------------
+ export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
+ 
+-/** true, si l'invite s'est déjà montrée (ou « Später ») AUJOURD'HUI (Berlin) sur cet appareil. Nie ein Fehler. */
+-export function einladungRuht(jetzt = Date.now()) {
++// FUSION (train 22, les deux gardés) : ruheTage = 0 (défaut) → règle D5, « jusqu'au
++// lendemain (Berlin) » ; ruheTage > 0 → une durée fixe (fenêtre Team : 7 jours,
++// sa propre clé). Chaque appel sans argument reste celui de ma-erreichbarkeit.
++export const EINLADUNG_RUHE_TAGE = 0;
++/** true, si l'invite s'est déjà montrée (ou « Später ») AUJOURD'HUI (Berlin) sur cet appareil,
++ *  ou — ruheTage > 0 — depuis moins de ruheTage jours (clé propre). Nie ein Fehler. */
++export function einladungRuht(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE) {
+   try {
+-    const t = Number(window.localStorage.getItem(EINLADUNG_RUHE_KEY) || 0);
++    const t = Number(window.localStorage.getItem(ruheKey) || 0);
++    if (ruheTage > 0) return t > 0 && jetzt - t < ruheTage * 864e5;
+     return t > 0 && berlinTag(new Date(t)) === berlinTag(new Date(jetzt));
+   } catch { return false; }
+ }
+ /** Note le jour : l'invite s'est montrée (ou « Später »). */
+-export function einladungMerken(jetzt = Date.now()) {
+-  try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(jetzt)); } catch { /* privates Fenster : nur für jetzt */ }
++export function einladungMerken(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY) {
++  try { window.localStorage.setItem(ruheKey, String(jetzt)); } catch { /* privates Fenster : nur für jetzt */ }
+ }
+ 
+ /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
+ export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
+ 
+ 
+-export default function PushEinladung({ toast = null }) {
++// 06.11.2026 · Dispo-Team (Koordination) : dieselbe Einladung im Fenster
++// « Team & Nachrichten », mit eigener Ruhe (7 Tage), eigenem Anker und
++// eigenem Satz. Ohne diese Props bleibt alles wie auf der Startseite.
++export default function PushEinladung({ toast = null, ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE,
++  anker = "start.push-einladung", titel = "Nichts mehr verpassen",
++  satz = "Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.", klasse = "" }) {
+   const [status, setStatus] = useState(null);
+   const [busy, setBusy] = useState(false);
+   const [hinweis, setHinweis] = useState("");
+-  const [weg, setWeg] = useState(() => einladungRuht());
++  const [weg, setWeg] = useState(() => einladungRuht(Date.now(), ruheKey, ruheTage));
+ 
+   //  D5 : le jour se note dès que l'invite (activer, ou iPhone : installer) se montre.
+-  const sichtbar = !weg && (status === "inaktiv" || installHinweisZeigen(status, weg, iosOhneInstallation()));
++  //  Seulement en règle « jour » (ruheTage = 0) : la fenêtre Team ne se tait que par « Später ».
++  const sichtbar = !ruheTage && !weg && (status === "inaktiv" || installHinweisZeigen(status, weg, iosOhneInstallation()));
+   useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
+   useEffect(() => {
+     if (weg) return undefined;
+@@ -71,13 +83,13 @@
+       </div>
+       <div className="push-einladung-knoepfe">
+         <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
+-        <button type="button" className="push-einladung-spaeter" onClick={() => { einladungMerken(); setWeg(true); }}>{tt("Später")}</button>
++        <button type="button" className="push-einladung-spaeter" onClick={() => { einladungMerken(Date.now(), ruheKey); setWeg(true); }}>{tt("Später")}</button>
+       </div>
+     </aside>
+   );
+   if (!einladungZeigen(status, weg)) return null;
+ 
+-  const spaeter = () => { einladungMerken(); setWeg(true); };
++  const spaeter = () => { einladungMerken(Date.now(), ruheKey); setWeg(true); };
+   const aktivieren = async () => {
+     setBusy(true);
+     try {
+@@ -94,15 +106,15 @@
+   };
+ 
+   return (
+-    <aside className="push-einladung" data-anker="start.push-einladung" aria-label={tt("Benachrichtigungen")}>
++    <aside className={"push-einladung" + (klasse ? " " + klasse : "")} data-anker={anker} aria-label={tt("Benachrichtigungen")}>
+       <span className="push-einladung-zeichen" aria-hidden="true">🔔</span>
+       <div className="push-einladung-text">
+-        <b>{tt("Nichts mehr verpassen")}</b>
+-        <span>{tt("Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.")}</span>
++        <b>{tt(titel)}</b>
++        {satz ? <span>{tt(satz)}</span> : null}
+         {hinweis ? <span className="push-einladung-hinweis" role="status">{hinweis}</span> : null}
+       </div>
+       <div className="push-einladung-knoepfe">
+-        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker="start.push-einladung.ja">
++        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker={anker + ".ja"}>
+           {busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>
+         <button type="button" className="push-einladung-spaeter" onClick={spaeter} disabled={busy}>{tt("Später")}</button>
+       </div>

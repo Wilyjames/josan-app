@@ -18,14 +18,83 @@ Conclusion : **pas de Worker Cloudflare, pas de nouveau pg_cron, pas de nouvelle
 - **ma-erreichbarkeit** : `20261106120600` + `150200` — relance de la Schicht-Bestätigung côté serveur (pg_cron `ma-fristen-glocken`, 07:23 Berlin, paliers J+1/J+3) → cloche → push ; D5 : invite push montée sur l'écran d'arrivée MA, une fois par jour.
 => Les points (1) et (2) du mandat sont couverts par ces deux lots, **à condition de les poser** (140000 avant le client dispoteam).
 
-## 3. Défaut trouvé entre les deux lots
-`git merge-tree --write-tree origin/coord/ma-erreichbarkeit origin/coord/dispoteam-modern` → EXIT=1, **CONFLICT dans `src/modules/notifications/components/PushEinladung.jsx`** (les deux lots modifient `einladungRuht` et le composant). Le train cassera. Recommandation : dispoteam-modern fusionne ma-erreichbarkeit et garde les deux (paramètres `ruheKey/ruheTage/anker/titel/satz` + la règle « une fois par jour » de D5) — ou je livre la résolution en commit de fusion si tu me donnes le fichier.
+## 3. Conflit PushEinladung.jsx : la résolution EXACTE pour K3 (train 22)
+Décision du coordinateur : K3 résout au train 22 en gardant les deux. À appliquer telle quelle :
+- **Fichier final complet** : `RAPPELS-PUSH/PushEinladung.fusion.jsx.txt` (sha256 tronqué `52fcaf9c99b8b1bf`). Copier tel quel sur `src/modules/notifications/components/PushEinladung.jsx`.
+- **Différence par rapport à la version de ma-erreichbarkeit** : `RAPPELS-PUSH/PushEinladung.fusion-vs-ma-erreichbarkeit.diff`.
+- **Règle** : `ruheTage = 0` (le défaut) donne la règle D5 de ma-erreichbarkeit : jusqu'au lendemain (Berlin), le jour noté dès l'affichage. `ruheTage > 0` donne la durée fixe de dispoteam-modern, sur sa propre clé (fenêtre Team : 7 jours, clé `josan.push.dispoteam.spaeter`). Chaque appel sans argument reste celui de ma-erreichbarkeit.
+- **`einladungRuht` final** :
+```js
+export const EINLADUNG_RUHE_TAGE = 0;
+export function einladungRuht(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE) {
+  try {
+    const t = Number(window.localStorage.getItem(ruheKey) || 0);
+    if (ruheTage > 0) return t > 0 && jetzt - t < ruheTage * 864e5;
+    return t > 0 && berlinTag(new Date(t)) === berlinTag(new Date(jetzt));
+  } catch { return false; }
+}
+export function einladungMerken(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY) {
+  try { window.localStorage.setItem(ruheKey, String(jetzt)); } catch { /* privates Fenster : nur für jetzt */ }
+}
+```
+- **Dans le composant** : les props de dispoteam (`ruheKey, ruheTage, anker, titel, satz, klasse`) sont gardées.
+  - `const sichtbar = !ruheTage && !weg && (…)` : la fenêtre Team ne se tait que par « Später ». L'épingle D5 `useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);` est inchangée.
+  - Les deux « Später » appellent `einladungMerken(Date.now(), ruheKey); setWeg(true);`.
+- **Banc** : `src/__tests__/rappels-push/push-einladung-fusion.test.js` (8 tests).
+  - Rouge sur 0da52d588, et rouge sur chaque lot seul (6 échecs sur 8).
+  - Vert sur la fusion, avec les bancs des deux lots : hotfix-0311/push-einladung, ma-erreichbarkeit/d5-push-einladung, dispoteam-arten. Total 44/44.
+  - 5 mutants tués : jour noté aussi en mode durée ; `einladungMerken` qui ignore la clé ; règle inversée ; lecture de la mauvaise clé ; défaut à 14.
+- **ESLint** : 3 erreurs `react-refresh/only-export-components` sur le fichier fusionné. C'est le même nombre que la version de ma-erreichbarkeit, déjà là avant (des fonctions exportées par un composant). Rien de nouveau.
 
-## 4. Ce qui RESTE vraiment (proposition, à trancher)
-- **R1 (sans code d'app)** : requêtes de lecture seule (comptes seulement) pour prouver que l'horloge vit en prod — `RAPPELS-PUSH/lecture-prod.sql`.
-- **R2 banc d'intégration pglite** (nouveau fichier `src/__tests__/rappels-push-bout-en-bout-pglite.test.js`) : une Erinnerung planée à T+5 min n'est pas prise avant, est prise à T (une seule fois), une DM et une relance Bestätigung sont prises dans la minute ; rouge sur 0da52d588 (pas de `sichtbar_ab`), vert sur la fusion avec dispoteam-modern. Besoin : base de banc = fusion des deux lots (je la fais localement, je ne pousse que le banc).
-- **R3 (optionnel)** : invite push aussi pour Dispo/Admin à l'ouverture de l'app (hors fenêtre Team) — 2/14 Dispo seulement. Touche App.jsx (1 ligne, JETON) ou le shell ; je déconseille tant que le conflit §3 n'est pas résolu (même composant).
-- Aucun App.jsx sans jeton ; aucune migration nécessaire (réserve 150350–150399 inutilisée sauf si tu veux R3 côté serveur).
+## 4. R2 : banc d'intégration (fait)
+`src/__tests__/rappels-push/rappels-push-integration-pglite.test.js` pose TOUTES les migrations du dépôt dans l'ordre du train. Il ne refait pas le banc sichtbar_ab de dispoteam. Il prouve :
+1. 120600, 140000, 140200 et 150200 sont présentes.
+2. Les définitions FINALES de `push_faellige_beanspruchen` et de `push_uhr_ticken` lisent `sichtbar_ab`, et aucune migration posée après 140000 ne les réécrit.
+3. Une Erinnerung planifiée par un Dispo passe par le `glocke_senden` FINAL, celui d'**anrufen-glocke 140200, qui le réécrit APRÈS 140000** :
+   - avant l'heure : `sichtbar_ab` est posé, le tic rend « nichts », l'avis n'est pas pris, un destinataire sans appareil n'est pas clos « ohne_abo » ;
+   - à l'heure : le tic rend « aufgerufen » et fait un appel `net.http_post` à push-dispatch ; l'avis est pris une seule fois.
+4. Une DM sans heure part au premier tic.
+5. Une glocke serveur (`e6_glocke_setzen`, le chemin de la relance Bestätigung) part au premier tic, même avec un `sichtbarAb` glissé dans ses données.
+6. `bestaetigung_erinnern` final (150200) ne planifie rien.
+
+Résultats :
+- Rouge 9/9 sur 0da52d588 ; vert 9/9 sur la fusion locale ma-erreichbarkeit + dispoteam-modern + anrufen-glocke. Cette fusion vit dans un worktree jetable, jamais poussé.
+- 7 mutants tués : déclencheur qui ignore sichtbarAb ; règle retirée de la prise, de la clôture ohne_abo, puis de « fällig » ; `glocke_senden` qui perd sichtbarAb ; tout le monde planifie ; un lot posé plus tard qui réécrit la prise.
+
+## 4 bis. POURQUOI si peu d'abonnés (29 comptes disposition actifs, 2 abonnés ; MA 5/82)
+Ce que dit le code de 0da52d588 :
+- **A. Le Dispo voit l'invite, mais pas longtemps.**
+  - Depuis le 05.11, chaque connexion atterrit sur la Lage (`startAnsicht.js`), et la Lage monte `<PushEinladung />` (`Lage.jsx:241`).
+  - Mais « Später » la tait **14 jours** (règle du 03.11, qui vaut encore pour la Dispo dans la base). Un « Später » le 03.11 la cache jusqu'au 17.11.
+  - La fusion du §3 corrige ce point pour tous les comptes, Dispo compris : jusqu'au lendemain seulement.
+- **B. Permission refusée = silence pour toujours.**
+  - `getPushStatus` rend « verweigert », et `einladungZeigen` n'invite que « inaktiv ». L'invite ne dit donc RIEN à un navigateur qui a cliqué « Bloquer » une fois.
+  - Seule la carte du Konto le dit (`App.jsx:18037`, `PushOptIn`), et personne n'y va.
+- **C. iPhone sans app installée.**
+  - L'invite affiche « So geht’s » (installer sur l'écran d'accueil), mais on ne peut pas s'abonner depuis Safari.
+  - Une MA sur iPhone qui n'installe pas ne sera jamais abonnée.
+- **D. PC de bureau partagé : un appareil = UN compte.**
+  - `push_subscriptions.endpoint` est unique. `push_geraet_eintragen` rend « frei » sans consentement, puis « uebernommen » : l'appareil passe au dernier qui clique.
+  - Sur un PC partagé par plusieurs Dispo, un seul compte a le push. Et sur PC, rien n'arrive navigateur fermé.
+  - Le but du mandat est « sur le TÉLÉPHONE », mais rien n'amène le Dispo du PC à son téléphone.
+- **E. Un abonnement expiré est-il renouvelé ? OUI dans le code.**
+  - `sw.js:306` (`pushsubscriptionchange`) se réabonne avec la même clé et prévient la fenêtre.
+  - `pushAbgleich` (`AuthGate.jsx:676`, 3 s après chaque connexion) recrée l'abonnement perdu si cet appareil est au même compte (`PUSH_INHABER_KEY`), et suit une clé VAPID changée.
+  - push-dispatch purge les 404/410 ; le prochain chargement réabonne.
+  - Limite : un appareil sans marque de propriétaire (stockage vidé) n'est pas réabonné en silence. Il retombe alors dans l'invite (A).
+- **F. Comptes peu utilisés** : 29 « aktiv » ne veut pas dire 29 personnes qui se connectent. À mesurer (Q1).
+
+Mesures à jouer (lecture seule, comptes seulement) : `RAPPELS-PUSH/lecture-abonnes.sql` (Q1 à Q4).
+
+Propositions, AUCUNE codée avant ton accord, par effet attendu :
+- **P1 (gratuit, train 22)** : la fusion du §3 fait aussi valoir « jusqu'au lendemain » pour la Dispo (A).
+- **P2 (petit, PushEinladung.jsx, après le train 22)** : pour « verweigert », une ligne une fois par semaine sur la Lage et le Plan MA : « Benachrichtigungen sind im Browser blockiert — so erlaubst du sie » (lien vers /download/#push) (B).
+- **P3 (moyen, sans App.jsx)** : sur PC (pas mobile), l'invite propose « Aufs Handy holen » : un QR code vers l'app, qui ouvre l'invite sur le téléphone. C'est le seul levier pour D, et c'est le but du mandat.
+- **P4 (serveur, migration réservée 150350)** :
+  - une glocke « Benachrichtigungen fehlen auf deinem Handy » une fois par semaine pour chaque compte actif sans abonnement, dans la cloche seulement (pas de push, par construction) ;
+  - plus un compteur dans la carte « Benachrichtigungen » de l'admin : X sur Y comptes ont le push (A, B, F).
+- **P5 (geste)** : Wilfrid demande aux Dispo d'activer le push sur leur téléphone. Q4 suit le résultat jour par jour.
+- Ma recommandation : P1 (déjà décidé) puis P3 et P4 ; P2 aussi : un refus du navigateur ne se mesure pas côté serveur.
 
 ## 5. Secrets (NOMS seulement, déjà existants, rien à générer)
 - Fonction `push-dispatch` : `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (posés par `push-schluessel-setzen.mjs`).
