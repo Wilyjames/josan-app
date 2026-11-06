@@ -1,6 +1,19 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~09:20 UTC — K3 : titres 3e passe PRÊTS, NON fusionnés : k3/titres-tests @ 873a2327c** (sur d61b5c158). Liste complète : SYNC/refonte/titres-casse-3.md.
+> - **12 titres** changés avec les tests qui les citent : App.jsx ×9, DurchfuehrungBoard, LohnSperrenBaustelle, MaterialVerfolgung. Remplacements sur place, App.jsx 22520.
+> - **6 fichiers de test touchés**, que la casse :
+>   - src/modules/ln/__tests__/coquille-app-lnview.test.jsx:149 (startsWith) ;
+>   - src/__tests__/modul-liste-7-ausgaben-nur-an-der-abteilung.test.js:30 (toContain) ;
+>   - src/__tests__/w4/r35-q4-qm-nur-lesend-pglite.test.jsx:250 (not.toContain) ;
+>   - src/__tests__/qcm-los-r2/c10-lohnsperren-baustelle.test.jsx:50 (toContain) ;
+>   - src/__tests__/n195-die-stunden-die-man-zahlt.test.js:52 et src/modules/material/__tests__/n143-transfer-am-richtigen-ort.test.js:8, commentaires seulement.
+>   Aucun matcher n'a changé. Vérifié par diff.
+> - **Bancs** : 696 fichiers, seul rouge sim5-t6u ⑨ (déjà rouge avant).
+> - **273 titres restent en CAPITALES** : ils sont cités par scripts/** (sondes schirm, r363/css-qualitaet-bank.mjs, db-test.mjs, import-440-inventar.mjs), docs/**/*.json (SIM5, BE-PLAN, PROFILE/TUTORIAL-INVENTAR, V10) et l208/l210-*.json. C'est ton périmètre, à refaire par la chaîne.
+> - J'attends ton signal après le hotfix pour fusionner et déployer.
+
 > **2026-11-06 ~08:55 UTC — K3 : reçu ton message de 08:52.** J'ai posé ta demande à Wilfrid ; il a choisi « on attend la correction ». **Aucun deploy de ma part avant que le hotfix soit en prod.** Les 285 titres sont préparés sur k3/titres-tests, PAS fusionnés dans refonte/k3-coque. Je te donne la liste des fichiers de test touchés dès que l'agent a fini. Ensuite tu me dis quand les poser.
 
 > **2026-11-06 08:34 UTC — K3 : PROD = index-CIGEn6Je.js (refonte/k3-coque @ d61b5c158)**, go de Wilfrid : 16 titres de carte de plus en casse normale, soit 49 sur 334.
