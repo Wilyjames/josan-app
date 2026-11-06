@@ -127,3 +127,32 @@ describe("A3 · une pièce EFFACÉE (Art. 17 : value null) reste celle de son au
     expect(r).toEqual({ objekt: 0, kv: 0 });
   });
 });
+
+describe("A4 · QM « sieht alles, nur lesend » : n'écrase ni pièce ni LN au serveur", () => {
+  it("qm : ni objet ni ligne file:* d'autrui, ni state:ln, ni state:anschlaege", async () => {
+    await q("insert into public.app_state (key,value,version) values ('state:ln','{}',1),('state:anschlaege','[]',1) on conflict (key) do nothing");
+    const r = {
+      dateiObjekt: await ueberschreibt(KONTO.qm, "file:aud-buero"),
+      dateiKv: await ueberschreibtKv(KONTO.qm, "file:aud-buero"),
+      ln: await probe(() => als(KONTO.qm, async () => (await q("update public.app_state set value='{\"x\":1}', version=version+1 where key='state:ln' returning key")).length)),
+      brett: await probe(() => als(KONTO.qm, async () => (await q("update public.app_state set value='[1]', version=version+1 where key='state:anschlaege' returning key")).length)),
+    };
+    expect(r).toEqual({ dateiObjekt: 0, dateiKv: 0, ln: 0, brett: 0 });
+  });
+});
+
+describe("A5 · écraser la pièce d'un AUTRE écran (preuve : scan de LN, PDF bureau) — mesure par rôle", () => {
+  it("relevé : qui écrase file:aud-ln-scan (désigné par state:ln) et file:aud-buero", async () => {
+    await q("insert into public.app_state (key,value,version) values ('state:ln',$1,1) on conflict (key) do update set value=excluded.value", [JSON.stringify({ "02.11-08.11.26|0|1": { st: "geprueft", fileId: "aud-ln-scan", wer: "Bert Probe" } })]);
+    await q("insert into public.app_state (key,value,version) values ('file:aud-ln-scan',$1,1) on conflict do nothing", [WERT]);
+    await q("insert into storage.objects (bucket_id,name) values ('kv-dateien','file:aud-ln-scan') on conflict do nothing");
+    const M = {};
+    for (const d of ALLE_PROFILE) M[d] = { ln: await ueberschreibt(KONTO[d], "file:aud-ln-scan"), buero: await ueberschreibt(KONTO[d], "file:aud-buero") };
+    M.MA1 = { ln: await ueberschreibt(MA1, "file:aud-ln-scan"), buero: await ueberschreibt(MA1, "file:aud-buero") };
+    console.log("A5", JSON.stringify(M));
+    // Attendu (esprit Wortlaut : une preuve vérifiée ne change plus) : seuls les rôles qui gèrent le LN réécrivent le scan.
+    const LN_ROLLEN = ["master", "chefin", "lnb"];
+    const fremd = Object.entries(M).filter(([d, r]) => r.ln === 1 && !LN_ROLLEN.includes(d)).map(([d]) => d);
+    expect(fremd).toEqual([]);
+  });
+});
