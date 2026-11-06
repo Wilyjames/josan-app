@@ -27,7 +27,7 @@
 //
 //  Usage : node scripts/css-mobil/sonde.mjs [--url http://localhost:5199]
 //          [--breiten 360,390,412] [--themen hell,dunkel] [--tour]
-//          [--json sortie.json] [--bilder dossier]
+//          [--json sortie.json] [--bilder dossier] [--rollen MA,Teamleiter]
 //  Code de sortie : 0 = vert, 1 = au moins un rouge, 2 = sonde cassée.
 // ============================================================
 import { createRequire } from "node:module";
@@ -42,6 +42,7 @@ const THEMEN = String(arg("themen", "hell,dunkel")).split(",");
 const TOUR = !!arg("tour", false);
 const JSON_AUS = arg("json", null);
 const BILDER = arg("bilder", null);
+const NUR = arg("rollen", null) ? String(arg("rollen")).split(",") : null;   // --rollen MA,Teamleiter : seulement ces rôles
 
 // Les rôles de l'écran de choix (démo Dispo) ; le portail Mitarbeiter à part.
 const ROLLEN = ["Administrator", "Geschäftsführung", "Teamleiter", "Einsatzleitung", "Unterkunft", "Fahrgemeinschaft",
@@ -56,7 +57,7 @@ function messen(opt) {
   const schnitt = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
   const W = innerWidth, H = innerHeight;
   const inhalt = document.querySelector(".content") || document.querySelector(".macontent");
-  scrollTo(0, 0);
+  scrollTo({ top: 0, behavior: "instant" });
 
   // 1. le titre de l'en-tête
   const t = document.querySelector(".mainbar .mainbar-t, .mahead .mahead-t");
@@ -157,7 +158,7 @@ async function messenDefilement(p) {
     if (!inhalt) return R;
     const klebt = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.position === "sticky" || cs.position === "fixed") return x; } return null; };
     // au repos : le premier contenu commence sous l'en-tête collant
-    scrollTo(0, 0); await frame();
+    scrollTo({ top: 0, behavior: "instant" }); await frame();
     const kopf = document.querySelector(".mainbar, .mahead");
     const erst = [...inhalt.children].find(vis);
     if (scrollY === 0 && kopf && erst && erst.getBoundingClientRect().top < kopf.getBoundingClientRect().bottom - 1 && !klebt(erst))
@@ -172,7 +173,7 @@ async function messenDefilement(p) {
       if (hit && !z.contains(hit) && !hit.contains(z)) { const k = klebt(hit); if (k && k.getBoundingClientRect().top < innerHeight / 2 && !k.classList.contains("nbell-ruf") && !k.closest(".nbell-ruf, .toasts")) rot("klebend", name(z), `caché sous ${name(k)} après scrollIntoView (${Math.round(k.getBoundingClientRect().bottom - r.top)} px)`); }
     }
     // le bas : la dernière chose du contenu finit au-dessus de la barre du bas
-    scrollTo(0, document.documentElement.scrollHeight); await frame();
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); await frame();
     const leiste = [...document.querySelectorAll(".mobbar, .tabbar, .ma-tabbar")].find((e) => vis(e) && getComputedStyle(e).position === "fixed");
     if (leiste) {
       const oben = leiste.getBoundingClientRect().top;
@@ -183,7 +184,7 @@ async function messenDefilement(p) {
         if (hit && leiste.contains(hit)) rot("unten", name(letzt.e), `finit ${Math.round(letzt.r.bottom - oben)} px sous la barre du bas`);
       }
     }
-    scrollTo(0, 0);
+    scrollTo({ top: 0, behavior: "instant" });
     return R;
   });
 }
@@ -211,23 +212,24 @@ async function main() {
     faelle.push({ w, th, rolle: "MA", sichten: null });
   }
   for (const f of faelle) {
+    if (NUR && !NUR.includes(f.rolle)) continue;
     const ctx = await b.newContext({ viewport: { width: f.w, height: 860 }, isMobile: true, hasTouch: true, colorScheme: f.th === "dunkel" ? "dark" : "light" });
     const p = await ctx.newPage();
     try {
       let sichten = f.sichten;
-      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll(".tabbar [data-view], .ma-tabbar button, nav button")].filter((e) => e.offsetParent).slice(0, 6).map((e, i) => e.getAttribute("data-view") || "#" + i)); }
+      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
       else { await rolleOeffnen(p, f.rolle); await thema(p, f.th); sichten = sichten || await p.evaluate(() => ["", ...[...document.querySelectorAll(".mobbar [data-view]")].map((e) => e.getAttribute("data-view"))]); }
       for (const v of sichten) {
-        if (v && v.startsWith("#")) { await p.evaluate((i) => { const e = [...document.querySelectorAll(".tabbar [data-view], .ma-tabbar button, nav button")].filter((x) => x.offsetParent)[i]; if (e) e.click(); }, +v.slice(1)); await warte(p, 1800); }
+        if (v && v.startsWith("#")) { await p.evaluate((a) => { const e = document.querySelector(`.tabbar [data-anker="${a}"]`); if (e) e.click(); }, v.slice(1)); await warte(p, 1800); }
         else if (v) await sicht(p, v);
-        if (f.rolle === "MA") await thema(p, f.th);
-        const titel = await p.evaluate(() => (document.querySelector(".mainbar-t, .mahead-t, h1") || {}).textContent || "");
+        if (f.rolle === "MA") await p.evaluate((d) => { document.documentElement.dataset.theme = d ? "dark" : "light"; }, f.th === "dunkel");   // le portail n'a pas de bascule dans sa barre : même effet que applyUi (App.jsx l.931)
+        const titel = await p.evaluate(() => (document.querySelector(".mainbar-t, .mahead-t, .tabbar button.on, .tabbar [aria-current], h1") || {}).textContent || "");
         const r1 = await p.evaluate(messen, { neunundneunzig: true });
         const r2 = await messenDefilement(p);
         gemessen++;
         const fall = `${f.w}px ${f.th} ${f.rolle} ${v || "(Start)"} « ${titel.trim().slice(0, 30)} »`;
         for (const r of [...r1, ...r2]) alle.push({ fall, ...r });
-        if (BILDER) { mkdirSync(BILDER, { recursive: true }); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${BILDER}/${f.w}-${f.th}-${f.rolle}-${v || "start"}.png`.replace(/[^\w./-]/g, "_") }); }
+        if (BILDER) { mkdirSync(BILDER, { recursive: true }); await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await p.screenshot({ path: `${BILDER}/${f.w}-${f.th}-${f.rolle}-${v || "start"}.png`.replace(/[^\w./-]/g, "_") }); }
       }
     } catch (e) { alle.push({ fall: `${f.w}px ${f.th} ${f.rolle}`, art: "sonde", wo: "-", was: String(e.message).split("\n")[0].slice(0, 160) }); }
     await ctx.close();
