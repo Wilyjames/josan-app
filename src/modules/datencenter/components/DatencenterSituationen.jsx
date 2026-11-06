@@ -27,6 +27,7 @@ import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokumen
 import { planSchrittAusfuehren } from "../planSchritt.js";
 import DatencenterPlan from "./DatencenterPlan.jsx";
 import DatencenterAuffaelligkeiten from "./DatencenterAuffaelligkeiten.jsx";
+import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
 
 const tagLabel = (iso) => {
@@ -50,12 +51,13 @@ async function porte(aufruf, { toast, ok }) {
 
 // R3.3 — `darfSchreiben` : die Porte des Registers (Wache « dateien ») lehnt
 // Rollen ohne dieses Recht ab ; ihre Knöpfe erscheinen dann nicht (QM liest).
-export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null, auffaelligkeiten = null }) {
+export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null, auffaelligkeiten = null, kandidaten = [], dokName = null }) {
   const [laeuft, setLaeuft] = useState(null);
   // K3/fn-datencenter : le plan OUVERT (un instantané : il survit à la ligne qui
   // disparaît quand sa première étape est faite) et les étapes déjà confirmées.
   const [plan, setPlan] = useState(null);
   const [planErledigt, setPlanErledigt] = useState([]);
+  const [zuordnen, setZuordnen] = useState(null);   // { wurzel, name } : « Ziel zuordnen » ouvert
   const s = situationen || { vorschlaege: null, deckung: null, ohneZeiger: [], fehlendeQuellen: null, anzahl: 0 };
   const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielName(z) || z.id}`;
 
@@ -111,6 +113,10 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
               ? tt("Nicht gemessen: die Quellen des Datencenters sind noch nicht gelesen.")
               : `${tt("Nicht gelesene Quellen")}: ${s.fehlendeQuellen.join(", ")}`}
         </div>}
+
+      {darfSchreiben && zuordnen &&
+        <DatencenterZuordnen stueck={zuordnen} kandidaten={kandidaten} akteur={akteur} drole={drole}
+          neuBerechnen={neuBerechnen} toast={toast} onSchliessen={() => setZuordnen(null)} />}
 
       {darfSchreiben && plan &&
         <DatencenterPlan plan={plan} erledigt={planErledigt} laeuft={laeuft === "plan"}
@@ -205,6 +211,8 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
                 <div className="dc-zeile-kopf">
                   <b className="dc-name">{e.name}</b>
                   <button className="linkbtn dc-tap" onClick={() => onFiche(e)}>ⓘ {tt("Details")}</button>
+                  {darfSchreiben && <button className="linkbtn dc-tap" data-anker="datencenter.ohne-zeiger.ziel-zuordnen"
+                    onClick={() => setZuordnen({ wurzel: e.wurzel, name: e.name })}>＋ {tt("Ziel zuordnen")}</button>}
                 </div>
               </li>
             ))}
@@ -212,7 +220,8 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
       </section>
       {/* ④ LA VEILLE : ses Auffälligkeiten, leur plan, leur report */}
       <DatencenterAuffaelligkeiten auffaelligkeiten={auffaelligkeiten} vorschlaege={s.vorschlaege || []}
-        darfSchreiben={darfSchreiben} onPlan={planOeffnen} toast={toast} heute={berlinTag(new Date())} />
+        darfSchreiben={darfSchreiben} onPlan={planOeffnen} toast={toast}
+        onZuordnen={(w) => setZuordnen({ wurzel: w, name: (dokName && dokName(w)) || w })} heute={berlinTag(new Date())} />
     </div>
   );
 }

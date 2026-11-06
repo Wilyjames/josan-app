@@ -42,6 +42,8 @@ import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchT
 import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
 import { veilleAusLesung } from "../veilleQuelle.js";
+import { zielKandidaten } from "../zielWahl.js";
+import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
 import { zeigerWiederOeffnenAusfuehren } from "../planSchritt.js";
 import DokumentFiche from "./DokumentFiche.jsx";
 import { dokumenteSuchen } from "../../../lib/dokument/suche.js";
@@ -135,6 +137,13 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // K3/fn-datencenter : la veille, LUE (jamais écrite) sur la même lecture que les autres regards.
   const veilleErgebnis = useMemo(() => veilleAusLesung({ eintraege, stand: lz.lesung ? lz.lesung.stand : null,
     quellen: dz.quellen }), [eintraege, lz.lesung, dz.quellen]);
+  // K3/fn-datencenter : les cibles que le Datencenter sait nommer, pour « Ziel zuordnen ».
+  const kandidaten = useMemo(() => zielKandidaten({
+    personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || null),
+    fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : null,
+    weeks }), [stammdaten, dz.quellen, weeks]);
+  const dokNameVonWurzel = (w) => { const e = eintraege.find((x) => x.wurzel === w); return e ? e.name : null; };
+  const [ficheZuordnen, setFicheZuordnen] = useState(null);
   // Rouvrir un Zeiger clos : un clic, une question avec motif, la porte du registre (droit « dateien »).
   const zeigerAufmachen = async (z) => {
     const r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur });
@@ -473,7 +482,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
           {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
           {blick === "situationen" &&
-            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh} auffaelligkeiten={veilleErgebnis}
+            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh} auffaelligkeiten={veilleErgebnis} kandidaten={kandidaten} dokName={dokNameVonWurzel}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
 
           {blick === "dokumente" && <>
@@ -849,7 +858,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   versions, « qui s'en sert », liens clos, exigences couvertes. */}
               {!lz.lesung
                 ? <div className="hint dc-fiche">{tt("Wird geladen …")}</div>
-                : <DokumentFiche fiche={fiche} zielName={zielName} onWiederOeffnen={darfDateien ? zeigerAufmachen : null} />}
+                : <DokumentFiche fiche={fiche} zielName={zielName} onWiederOeffnen={darfDateien ? zeigerAufmachen : null}
+                  onZuordnen={darfDateien ? ((e) => setFicheZuordnen({ wurzel: e.wurzel, name: e.name })) : null} />}
+              {darfDateien && ficheZuordnen && <DatencenterZuordnen stueck={ficheZuordnen} kandidaten={kandidaten} akteur={akteur}
+                drole={drole} neuBerechnen={lz.refresh} toast={toast} onSchliessen={() => setFicheZuordnen(null)} />}
               <div className="m-actions">
                 <button className="btn-ghost" onClick={() => setAnsicht(null)}>{tt("Schließen")}</button>
                 {ansicht.datei

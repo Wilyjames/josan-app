@@ -701,6 +701,10 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // Les deux PEIGNENT nourris : modules/statistik/__tests__/fn-befund-rueckwege-am-schirm (droits)
       // et modules/datencenter/__tests__/fn-aktionsplan-am-schirm (panneau, étapes).
       "statistik/BefundRueckwege", "datencenter/DatencenterPlan",
+      // K3/fn-datencenter (« Ziel zuordnen ») : `datencenter/ZielWahl` et `datencenter/DatencenterZuordnen` rendent
+      // `null` tant qu'aucune pièce n'est choisie (`if (!stueck) return null`). Ils PEIGNENT nourris :
+      // modules/datencenter/__tests__/fn-ziel-zuordnen-am-schirm (sélecteur sans valeur d'avance).
+      "datencenter/ZielWahl", "datencenter/DatencenterZuordnen",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
