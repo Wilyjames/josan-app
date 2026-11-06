@@ -39,9 +39,15 @@ export const REFONTE_BASIS_CSS = `
 /* 06.11 (inventaire controlling-qm) : un champ de date VIDE porte la classe « leer » (DatumFeld.jsx:107), et
    la règle d'état vide de la maison (.shell .leer, hautDeGamme.js : 28 px de marge, filet tireté, texte
    centré) le gonflait à 102 px de haut dans toute l'app. Le champ garde la forme d'un champ. */
-.shell .datum-feld.leer{padding:11px 12px;text-align:left;line-height:normal}
-.shell .datum-feld.leer:not(.inp){border:0;border-radius:0;background:none}
-/* 06.11 (exigence de Wilfrid : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
+.shell .datum-feld.leer{text-align:left;line-height:normal}
+.shell .datum-feld.leer:where(.inp){padding:11px 12px}
+.shell .datum-feld.leer:is([class="datum-feld leer"],[class="datum-feld leer aus"]){padding:0;border:0;border-radius:0;background:none}
+/* avec une classe de champ, le champ vide garde le cadre de cette classe (styles.js .nk-inp, .mam-inp, .amp-inp) */
+.shell :where(.datum-feld.leer).nk-inp{padding:var(--sp-2) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);color:var(--tinte);font-size:var(--t-klein)}
+.shell :where(.datum-feld.leer).mam-inp{padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--t-text)}
+[data-theme=dark] .shell :where(.datum-feld.leer).mam-inp{background:var(--flaeche-tief)}
+.shell :where(.datum-feld.leer).amp-inp{padding:0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--t-klein)}
+/* 06.11 (exigence : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
    (LN, modules) était coupée à 2 lignes, puis 1, avec « … » (zentraleV2.js:76 et :166). Elle s'affiche
    entière et passe à la ligne. Au téléphone, la maison la retire toujours (lnModul.js:29), inchangé. */
 .shell .mod-bereich-unter,.shell .ln-bereich-unter{-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
