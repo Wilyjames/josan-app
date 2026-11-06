@@ -1,0 +1,325 @@
+From b38e1d7df65d62163d4fe3328afc8d66d643b075 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 10:26:12 +0100
+Subject: [PATCH 1/4] =?UTF-8?q?H3=20verwaltung=20:=20les=20migrations=20du?=
+ =?UTF-8?q?=20montage=20n'=C3=A9crivent=20qu'apr=C3=A8s=20une=20lecture=20?=
+ =?UTF-8?q?s=C3=BBre?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Audit prod (06.11.2026), lot H3, défauts verwaltung/repository.js:1745 et :544.
+standardTypenSicherstellen, dokumentTypenDublettenZusammenfuehren et
+personalakteTrennen tournent au montage de VerwaltungBereich, sans geste. Une
+lecture tombée rendait un registre vide (ou la copie ancienne de l'onglet), qui
+était réécrit en entier ; une Personalakte lue en échec était réécrite avec les
+seules pièces du déménagement.
+- Les trois n'écrivent plus qu'après une lecture confirmée par le serveur
+  (frischGelesen, et aucun leseFehlerFuer) ; la Personalakte vide ne sert que
+  si le serveur dit qu'elle n'existe pas.
+- Dubletten n'écrit plus rien sans fusion (la marque seule réécrivait le
+  registre) : gs0-d3 ② suit cette décision.
+Aucune ligne décalée et longueur inchangée (verwaltung/repository.js est cité par
+ligne et sa longueur épinglée, sim5-schulung ⑪ ⑫) : les aides sont dans un
+fichier neuf, verwaltung/sichereLesung.js.
+Banc h3-verwaltung : 6 rouges sur la base (cfb9bb5b4 ; ces fichiers sont identiques dans d61b5c158), 10/10 verts ; 5 mutants tués.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...-schreibt-nur-nach-sicherer-lesung.test.js | 153 ++++++++++++++++++
+ ...me-ne-signent-pas-du-nom-dun-homme.test.js |  15 +-
+ src/modules/verwaltung/repository.js          |  12 +-
+ src/modules/verwaltung/sichereLesung.js       |  35 ++++
+ 4 files changed, 205 insertions(+), 10 deletions(-)
+ create mode 100644 src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+ create mode 100644 src/modules/verwaltung/sichereLesung.js
+
+diff --git a/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js b/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+new file mode 100644
+index 000000000..683e50745
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-verwaltung-montage-schreibt-nur-nach-sicherer-lesung.test.js
+@@ -0,0 +1,153 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — verwaltung/repository.js : LES MIGRATIONS DU MONTAGE N'ÉCRIVENT QU'APRÈS
++//  UNE LECTURE SÛRE.
++//
++//  Déclencheur : VerwaltungBereich.jsx, au montage, pour tout rôle qui
++//  entretient le registre — `standardTypenSicherstellen()`, puis
++//  `dokumentTypenDublettenZusammenfuehren()`, et `personalakteTrennen()`.
++//  Aucun geste de l'utilisateur.
++//  Avant : `norm(await sGet(VERWALTUNG_KEY, null))` lisait un repli VIDE quand
++//  la lecture tombait (poste neuf, fenêtre privée, délai dépassé) ;
++//   ① Dubletten écrivait TOUJOURS state:verwaltung (même sans fusion), donc
++//     un registre vide par-dessus le vrai ;
++//   ② standardTypenSicherstellen semait le catalogue sur ce vide et l'écrivait ;
++//   ③ personalakteTrennen prenait une Personalakte lue en échec pour VIDE et
++//     la réécrivait avec les seules pièces du déménagement.
++//  Ce banc ne parle à aucun serveur : un faux `window.storage` (mode équipe),
++//  `supabase` simulé. Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: () => ({ then: (ok) => ok({ data: null, error: null }) }),
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { verwaltungRepository, VERWALTUNG_KEY, PERSONALAKTE_KEY } = await import("../../modules/verwaltung/repository.js");
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT_LESEN = new Set();
++let echterWindow;
++const lies = (k) => { const r = SERVER.get(k); return r ? JSON.parse(r.value) : undefined; };
++const setz = (k, v) => SERVER.set(k, { value: JSON.stringify(v), version: 1 });
++
++// Un registre réel : un type, une pièce, et (pour ③) une part sensible restée dans state:verwaltung.
++const TYP = { id: "t-ausweis", name: "Personalausweis", pflicht: true };
++const REGISTER = (extra = {}) => ({ dokumentTypen: [TYP, { id: "t-ausweis-2", name: "Personalausweis" }],
++  maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis" }], urlaubKonto: { m1: { rest: 12 } }, ...extra });
++const AKTE = { dokumente: { d0: { dateiId: "f-alt", notiz: "Akte von m0" } },
++  medizinischZugriffe: [{ id: "z0", wer: "Büro", am: "2026-10-01" }] };
++
++beforeEach(() => {
++  setDemo(false); setGlobalDemo(false);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT_LESEN = new Set();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: "Sarah Kim", drole: "master" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT_LESEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++});
++afterEach(() => {
++  globalThis.window = echterWindow; setVerlaufAkteur(null);
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++});
++
++describe("H3 verwaltung · le montage n'écrit qu'après une lecture sûre", () => {
++  it("① Dubletten : lecture tombée → state:verwaltung n'est PAS écrit", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.dokumentTypenDublettenZusammenfuehren().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture du registre").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY), "le registre réel est intact").toEqual(REGISTER());
++  });
++  it("① Dubletten : lecture sûre SANS doublon → aucune écriture (pas de registre réécrit pour une seule marque)", async () => {
++    setz(VERWALTUNG_KEY, { dokumentTypen: [TYP], maDokumente: [], urlaubKonto: { m1: { rest: 12 } } });
++    const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
++    expect(r.zusammengefuehrt).toBe(0);
++    expect(GESCHRIEBEN, "rien à fusionner, rien d'écrit").not.toContain(VERWALTUNG_KEY);
++  });
++  it("① témoin : lecture sûre AVEC doublon → la fusion s'écrit, rien n'est perdu", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
++    expect(r.zusammengefuehrt).toBe(1);
++    const S = lies(VERWALTUNG_KEY);
++    expect(S.urlaubKonto).toEqual({ m1: { rest: 12 } });
++    expect(S.dokumentTypen.map((t) => t.id)).toEqual(["t-ausweis"]);
++    expect(S.dokumentTypenDublettenVersion).toBeGreaterThan(0);
++  });
++  it("① Dubletten : lecture tombée, l'onglet garde une copie ANCIENNE avec doublon → cette copie n'est PAS réécrite par-dessus le serveur", async () => {
++    MEM[VERWALTUNG_KEY] = REGISTER({ urlaubKonto: { m1: { rest: 30 } } });   // la copie de l'onglet, d'avant
++    setz(VERWALTUNG_KEY, REGISTER());                                          // le serveur, à jour
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.dokumentTypenDublettenZusammenfuehren().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture depuis le repli").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("② standardTypenSicherstellen : lecture tombée → pas de semis sur un registre vide", async () => {
++    setz(VERWALTUNG_KEY, REGISTER());
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.standardTypenSicherstellen().catch(() => null);
++    expect(GESCHRIEBEN, "aucune écriture du registre").not.toContain(VERWALTUNG_KEY);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("② témoin : registre que le serveur dit ABSENT → le semis s'écrit", async () => {
++    const r = await verwaltungRepository.standardTypenSicherstellen();
++    expect(r.angelegt).toBeGreaterThan(0);
++    expect(GESCHRIEBEN).toContain(VERWALTUNG_KEY);
++  });
++  it("③ personalakteTrennen : Personalakte lue en échec → elle n'est PAS réécrite, la part sensible reste où elle est", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu", notiz: "neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(PERSONALAKTE_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN, "la Personalakte n'est pas touchée").not.toContain(PERSONALAKTE_KEY);
++    expect(lies(PERSONALAKTE_KEY), "les dossiers des autres et le journal médical restent").toEqual(AKTE);
++    expect(GESCHRIEBEN, "et la part sensible n'est pas retirée de state:verwaltung").not.toContain(VERWALTUNG_KEY);
++  });
++  it("③ personalakteTrennen : state:verwaltung lu en échec → rien ne bouge", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN).toEqual([]);
++  });
++  it("③ personalakteTrennen : state:verwaltung lu en échec, l'onglet garde une copie ANCIENNE avec une part sensible → rien ne bouge", async () => {
++    MEM[VERWALTUNG_KEY] = REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-alt" }] });
++    setz(VERWALTUNG_KEY, REGISTER());
++    setz(PERSONALAKTE_KEY, AKTE);
++    KAPUTT_LESEN.add(VERWALTUNG_KEY);
++    await verwaltungRepository.personalakteTrennen().catch(() => null);
++    expect(GESCHRIEBEN, "ni la Personalakte ni le registre").toEqual([]);
++    expect(lies(VERWALTUNG_KEY)).toEqual(REGISTER());
++  });
++  it("③ témoin : tout est lisible — la pièce rejoint la Personalakte SANS effacer celles des autres", async () => {
++    setz(VERWALTUNG_KEY, REGISTER({ maDokumente: [{ id: "d1", maId: "m1", typId: "t-ausweis", dateiId: "f-neu", notiz: "neu" }] }));
++    setz(PERSONALAKTE_KEY, AKTE);
++    const r = await verwaltungRepository.personalakteTrennen();
++    expect(r.verschoben).toBe(1);
++    const A = lies(PERSONALAKTE_KEY);
++    expect(A.dokumente.d0).toEqual(AKTE.dokumente.d0);
++    expect(A.dokumente.d1).toEqual({ dateiId: "f-neu", notiz: "neu" });
++    expect(A.medizinischZugriffe).toEqual(AKTE.medizinischZugriffe);
++  });
++});
+diff --git a/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js b/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
+index ce2d575f0..447109021 100644
+--- a/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
++++ b/src/__tests__/lauf4/gs0-d3-les-portes-systeme-ne-signent-pas-du-nom-dun-homme.test.js
+@@ -83,15 +83,22 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
+     expect(ligne.akteur).not.toBe(PERSONNE.name);
+   });
+ 
+-  it("② aucun doublon : la porte ÉCRIT (le marqueur de version) et ne trace RIEN", async () => {
++  // H3 · audit prod (06.11.2026) : la question laissée à D3 ci-dessus est
++  // tranchée par le coordinateur — SANS FUSION, PAS D'ÉCRITURE. Le marqueur
++  // seul réécrivait TOUT state:verwaltung à chaque premier montage, y compris
++  // par-dessus un registre lu en échec (le défaut de l'audit). Il n'y a donc
++  // plus d'« écriture sans trace » : il n'y a plus d'écriture.
++  it("② aucun doublon : la porte n'ÉCRIT RIEN (ni marqueur ni registre) et ne trace RIEN", async () => {
+     await S.sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "t1", name: "Führerschein", pflicht: false }], maDokumente: [] });
+     const avant = await journal();
++    const vorher = await S.sGet(VERWALTUNG_KEY, {});
+     const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
+     expect(r.zusammengefuehrt).toBe(0);
+-    // l'écriture a bien eu lieu : le marqueur est posé
++    // rien n'est écrit : le registre est celui d'avant, sans marqueur
+     const S2 = await S.sGet(VERWALTUNG_KEY, {});
+-    expect(+S2.dokumentTypenDublettenVersion).toBeGreaterThanOrEqual(1);
+-    // et le journal n'a pas bougé — « il a écrit, il n'a rien tracé »
++    expect(S2).toEqual(vorher);
++    expect(+S2.dokumentTypenDublettenVersion || 0).toBe(0);
++    // et le journal n'a pas bougé
+     expect(await journal()).toEqual(avant);
+   });
+ 
+diff --git a/src/modules/verwaltung/repository.js b/src/modules/verwaltung/repository.js
+index 84e48fdef..219275a5b 100644
+--- a/src/modules/verwaltung/repository.js
++++ b/src/modules/verwaltung/repository.js
+@@ -20,7 +20,7 @@
+ //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
+ //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
+ // ============================================================
+-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
++import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen } from "./sichereLesung.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
+ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
+ import { queryClient } from "../../data/queryClient.js";
+ // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
+@@ -537,11 +537,11 @@ const kv = {
+    *  montage de l'écran Verwaltung (rôles habilités) ; la migration SQL fait le
+    *  même geste côté serveur pour ce qui dormait déjà en production. */
+   async personalakteTrennen() {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { verschoben: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 (fin du fichier) : rien ne se déménage depuis un repli
+     const sensibleDocs = (S.maDokumente || []).filter((d) => d && (SENSIBEL.some((k) => d[k] != null) || (d.pruefung && d.pruefung.notiz != null)));
+     const zugriffe = Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [];
+     if (!sensibleDocs.length && !zugriffe.length) return { verschoben: 0 };
+-    const A = (await akteLesen()) || LEERE_AKTE();
++    const A = await h3AkteZumTrennen(); if (!A) return { verschoben: 0, abgebrochen: "personalakte_unlesbar" };   // H3 : la Personalakte VIDE seulement si le serveur dit qu'elle n'existe pas ; lue en échec → rien n'est écrit
+     const dokumente = { ...A.dokumente };
+     for (const d of sensibleDocs) {
+       const teil = {};
+@@ -1399,7 +1399,7 @@ const kv = {
+    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
+    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
+   async standardTypenSicherstellen() {
+-    let S = norm(await sGet(VERWALTUNG_KEY, null));
++    let S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { angelegt: 0 };   // H3 : un registre tombé n'est pas un registre neuf — pas de semis par-dessus
+     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
+     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
+     const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
+@@ -1704,7 +1704,7 @@ const kv = {
+   //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
+   //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
+   async dokumentTypenDublettenZusammenfuehren() {
+-    const S = norm(await sGet(VERWALTUNG_KEY, null));
++    const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { zusammengefuehrt: 0, fusionen: [] };   // H3 : lecture tombée → rien n'est écrit
+     if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
+     const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
+     const maDoks = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+@@ -1742,7 +1742,7 @@ const kv = {
+           geloeschtGrund: `Dublette — zusammengeführt mit ${neu.id}` }))];
+       fusionen.push({ name: neu.name, behalten: neu.id, entfernt: andere.map((t) => t.id), pflicht, dokumenteUmgehaengt: umgehaengt });
+     }
+-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
++    if (!fusionen.length) return { zusammengefuehrt: 0, fusionen }; await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,   // H3 : sans fusion, RIEN n'est écrit (la marque seule réécrivait tout le registre)
+       dokumentTypenDublettenVersion: DOKUMENT_TYPEN_DUBLETTEN_VERSION });
+     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+     if (fusionen.length) await spure({ aktion: "dokumenttypen_dubletten_zusammengefuehrt", akteur: "Systemmigration", details: { fusionen } });
+diff --git a/src/modules/verwaltung/sichereLesung.js b/src/modules/verwaltung/sichereLesung.js
+new file mode 100644
+index 000000000..8298e8444
+--- /dev/null
++++ b/src/modules/verwaltung/sichereLesung.js
+@@ -0,0 +1,35 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — LES MIGRATIONS DU MONTAGE N'ÉCRIVENT QU'APRÈS UNE LECTURE SÛRE.
++//  Fichier NEUF : verwaltung/repository.js est cité par numéro de ligne et
++//  sa longueur est épinglée (sim5-schulung ⑪ ⑫) ; rien n'y est ajouté.
++//  `standardTypenSicherstellen`, `dokumentTypenDublettenZusammenfuehren` et
++//  `personalakteTrennen` tournent au montage de VerwaltungBereich, sans geste.
++//  `sGet` ne jette jamais : une lecture tombée rendait le repli (`null`, puis
++//  `norm(null)` = un registre VIDE, ou la copie ancienne de l'onglet), et ces
++//  migrations réécrivaient state:verwaltung en entier, ou la Personalakte
++//  avec les seules pièces du déménagement (les dossiers des autres et le
++//  journal des accès médicaux perdus). Elles n'écrivent plus qu'après une
++//  lecture que le serveur a confirmée, présente ou absente (`frischGelesen`),
++//  jamais après une lecture tombée (`leseFehlerFuer`). Même motif que H1.3
++//  du hotfix des cascades. Et Dubletten n'écrit plus rien sans fusion.
++// ============================================================
++import { sGet, frischGelesen } from "../../lib/storage.js";
++import { leseFehlerFuer } from "../../lib/leseFehler.js";
++
++const PERSONALAKTE_SCHLUESSEL = "state:personalakte";   // = PERSONALAKTE_KEY (./repository.js), sans cycle d'import
++
++/** Vrai quand la dernière lecture de `key` a abouti au serveur (présente ou absente). */
++export function h3SicherGelesen(key) { return frischGelesen(key) && !leseFehlerFuer(key); }
++
++/** La Personalakte pour le déménagement : `null` si sa lecture n'est pas sûre
++ *  (rien ne doit alors être écrit), une Akte VIDE seulement si le serveur dit
++ *  qu'elle n'existe pas. */
++export async function h3AkteZumTrennen() {
++  let roh;
++  try { roh = await sGet(PERSONALAKTE_SCHLUESSEL, null); } catch { return null; }
++  if (!h3SicherGelesen(PERSONALAKTE_SCHLUESSEL)) return null;
++  if (!roh || typeof roh !== "object") return { dokumente: {}, medizinischZugriffe: [] };
++  return { dokumente: roh.dokumente && typeof roh.dokumente === "object" ? roh.dokumente : {},
++    medizinischZugriffe: Array.isArray(roh.medizinischZugriffe) ? roh.medizinischZugriffe : [] };
++}
+-- 
+2.43.0
+
