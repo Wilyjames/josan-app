@@ -63,11 +63,26 @@
 //  visent la semaine par position ne sont pas recalés : l'écriture est
 //  refusée tant que `--unbehandelt-gesehen` ne dit pas qu'on les a lus.
 //
+//  ÉTAPE 6 (06.11.2026).
+//    · --anwenden (semaine ET retour) est VERROUILLÉ dans le code
+//      (ANWENDEN_FREIGEGEBEN = false) jusqu'au signal du coordinateur.
+//    · Avant d'écrire : une clé lue absente ou vide (state:lnklaerung = [],
+//      backup:* absente…) exige la PREUVE que le rôle voit toute app_state
+//      (droit de lecture + RLS contournée ou absente) ; sinon refus en dur.
+//    · --pruefen=<ts> --klassor=<le même classeur>, LECTURE SEULE, après
+//      --anwenden : rejoue le plan sur l'état d'avant (photo + clés non
+//      écrites), compare case par case au KV, à plan_woche_lesen et à
+//      kv_tabellen_lesen, cherche chaque mise de côté dans
+//      backup:okt-umschluesseln:<tag>, vérifie les versions (écrites : +1 ;
+//      lues hors du plan : inchangées). 0 = 0 écart, 1 = écarts listés.
+//
 //  Codes de sortie : 0 plan imprimé ou écriture réussie ; 1 le monde a bougé
 //  ou une écriture a échoué ; 2 arguments, accès ou classeur en cause, rien
 //  n'est touché.
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
@@ -80,11 +95,19 @@ import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenV
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
-import { planTabellenSchreiben } from "./plan-tabellen.mjs";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
+import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
+import { ohneStand } from "../../src/lib/planStand.js";
+import { SID_NEU_PRAEFIX } from "../../src/lib/schichtId.js";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
 const WERKZEUG = "woche-ersetzen";
+//  06.11.2026 (étape 6) — L'ÉCRITURE EST VERROUILLÉE DANS LE CODE jusqu'au
+//  signal du coordinateur : --anwenden (semaine ou retour) est refusé avant
+//  toute requête. Le seul déverrouillage est ce booléen, changé par un commit.
+//  (Le banc passe `freigabe` à main ; aucun argument de la ligne de commande
+//  ne le peut.)
+export const ANWENDEN_FREIGEGEBEN = false;
 const REF_NAME = { prod: "production", staging: "staging" };
 
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
@@ -200,7 +223,7 @@ async function wiederherstellen(welt, weltKurz, ts) {
   process.exit(0);
 }
 
-export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}) {
+export async function main(argv = process.argv.slice(2), { sqlTuer = null, freigabe = false } = {}) {
   ARGV = argv;
   console.log(`argv : ${ARGV.join(" ")}`);
   if (hatFlag("schluessel-liste")) {
@@ -217,6 +240,10 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   const lesenAus = argOf("lesen-aus");
   //  L'ESSAI À BLANC NE PEUT PAS ÉCRIRE : refusé avant toute lecture.
   if (lesenAus && (hatFlag("anwenden") || argOf("wiederherstellen"))) { console.error("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --wiederherstellen y sont interdits. Rien n'est lu ni écrit."); process.exit(2); }
+  //  06.11.2026 (étape 6) : --pruefen ne fait QUE lire.
+  const pruefenTs = argOf("pruefen");
+  if (pruefenTs && (hatFlag("anwenden") || argOf("wiederherstellen") || lesenAus)) { console.error("REFUS : --pruefen ne fait que lire ; --anwenden, --wiederherstellen et --lesen-aus y sont interdits. Rien n'est lu."); process.exit(2); }
+  if (hatFlag("anwenden") && !(ANWENDEN_FREIGEGEBEN || freigabe)) { console.error("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (ANWENDEN_FREIGEGEBEN = false). Rien n'est lu ni écrit."); process.exit(2); }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) { console.error("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut."); process.exit(2); }
   const welt = REF_NAME[weltKurz];
@@ -231,6 +258,11 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
 
   const zurueck = argOf("wiederherstellen");
   if (zurueck) return wiederherstellen(welt, weltKurz, zurueck);
+  //  --pruefen : l'état d'AVANT l'écriture est reconstruit (photo + clés non
+  //  écrites relues), le plan est REJOUÉ dessus avec le même classeur, puis
+  //  comparé à ce que la base rend par les voies de l'app.
+  const pruefung = pruefenTs ? await pruefenVorbereiten(welt, pruefenTs) : null;
+  const uidQuelle = pruefung ? pruefung.uidAusPhoto : uid;
 
   const montag = argOf("montag");
   if (!/^\d{2}\.\d{2}$/.test(montag)) { console.error("REFUS : --montag=JJ.MM (le lundi de la semaine, par ex. 12.10)."); process.exit(2); }
@@ -244,8 +276,10 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   //     07.10, un classeur lu pendant que Wilfrid l'enregistrait a donné un
   //     plan de 7 Kästen et une écriture de 11.
   let wb, mtime;
-  try { mtime = statSync(klassor).mtime; wb = XLSX.read(readFileSync(klassor), { type: "buffer" }); }
+  let klassorSha256;
+  try { mtime = statSync(klassor).mtime; const buf = readFileSync(klassor); klassorSha256 = createHash("sha256").update(buf).digest("hex"); wb = XLSX.read(buf, { type: "buffer" }); }
   catch (e) { console.error(`REFUS : le classeur ne se lit pas : ${klassor}\n  ${e && e.message ? e.message : e}`); process.exit(2); }
+  if (pruefung && pruefung.photo.pruefung.klassorSha256 !== klassorSha256) { console.error(`REFUS : le classeur ${klassor} n'est pas celui de l'écriture (empreinte ${klassorSha256.slice(0, 12)}…, la photo dit ${String(pruefung.photo.pruefung.klassorSha256).slice(0, 12)}…). Rien n'est comparé.`); process.exit(2); }
 
   //  ② L'ÉTIQUETTE se LIT dans l'index, elle ne se calcule pas.
   const index = await lesenStreng(welt, "plan:index");
@@ -290,11 +324,11 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   const material = materialAnwenden(neu);
   //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
   //  case qui la nomme reçoive son identifiant par la règle commune.
-  const neueFiches = fichenPlanen(mitarbeiter, uid);
+  const neueFiches = fichenPlanen(mitarbeiter, uidQuelle);
   //  09.10.2026, classeur (8) : « prendre tous les noms ». Les noms qui
   //  restaient sans fiche sont reliés (une seule fiche proche) ou reçoivent
   //  leur fiche, AVANT l'écriture de la semaine. Voir alleNamenAufloesen.
-  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uid);
+  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uidQuelle);
   neueFiches.push(...aufgeloest.neueFiches);
   const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
   const sids = sidsUebernehmen(alt, neu);
@@ -391,6 +425,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
     : { nurWoche: tag, wi: tags.map(String).indexOf(tag) });
   console.log(`  sauvegarde fichier : ${sicherung}`);
 
+  if (pruefung) return pruefenVergleichen({ welt, tag, key, kompakt, zuSchreiben, recal, pruefung });
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
   if (revueOffen.length && !hatFlag("unbehandelt-gesehen")) { console.error("REFUS : des valeurs visent la semaine par position et ne sont pas recalées (⚠ ci-dessus). Les lire, puis ajouter --unbehandelt-gesehen. Rien n'est écrit."); process.exit(2); }
 
@@ -408,9 +443,25 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
     const n = await lesen(welt, z.key); const v = lesVersion[z.key];
     if ((n ? n.version : null) !== (v ? v.version : null)) { console.error(`REFUS : ${z.key} a bougé pendant le plan (version ${v ? v.version : "absente"} → ${n ? n.version : "absente"}). Rien n'est écrit.`); process.exit(1); }
   }
+  //  06.11.2026 (étape 6) — LE COMPTE VOIT-IL CE QU'IL A LU ? Une clé lue
+  //  absente ou vide peut être une clé que le compte ne voit pas (sous RLS,
+  //  une ligne cachée se lit comme une ligne absente ; le compte master de
+  //  test lit state:lnklaerung = []). Sans la preuve que ce compte voit
+  //  TOUTE la table, refus en dur.
+  const vide = (v) => v == null || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+  const leerGelesen = [...new Set(gelesenKeys)].filter((k) => vide(lesWerte[k]));
+  const sicht = await sichtLesen(SQL, welt);
+  console.log(`  visibilité : rôle ${sicht.rolle} ${sicht.beweis ? "voit toute la table app_state (RLS contournée ou absente, droit de lecture)" : `ne prouve PAS qu'il voit toute la table${sicht.fehler ? ` (${sicht.fehler})` : ""}`}`);
+  if (leerGelesen.length && !sicht.beweis) { console.error(`REFUS : clés lues absentes ou vides : ${leerGelesen.join(", ")} ; le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la table (une ligne cachée se lit comme absente). Rien n'est écrit.`); process.exit(2); }
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
     grund: "Wortlaut 527 : la semaine remplacée par l'onglet du classeur de la Dispo", tags: [tag],
+    //  06.11.2026 (étape 6) : ce que --pruefen=<ts> rejoue. Les versions de
+    //  TOUTES les clés lues (les écrites et les autres), l'empreinte du
+    //  classeur, et les identifiants des fiches tirés au hasard.
+    pruefung: { montag, tage: argOf("tage") || "", klassorSha256, neueFicheIds: neueFiches.map((f) => f.id),
+      versionen: { "plan:index": index ? index.version : null, "app:stammdaten": sdRoh ? sdRoh.version : null, [key]: jetzt.version,
+        ...Object.fromEntries(gelesenKeys.map((k) => [k, lesVersion[k] ? lesVersion[k].version : null])) } },
     schluessel: { [key]: { value: jetzt.value, version: jetzt.version },
       ...(neueFiches.length ? { "app:stammdaten": { value: sdRoh.value, version: sdRoh.version } } : {}),
       //  OKT-UMSCHLÜSSELN : chaque clé recalée est dans la photo ; la clé de
@@ -487,6 +538,119 @@ async function tabellenNachziehen(welt, tag, gepackt) {
     if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
     else console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${r.code}). Le KV l'est. Divergence lisible : node scripts/r34/plan-divergenz.mjs --welt=…`);
   } catch (e) { console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${e && e.message ? e.message : e}). Le KV l'est.`); }
+}
+
+// ------------------------------------------------------------
+//  06.11.2026 (étape 6) — LA VISIBILITÉ, LA RELECTURE.
+// ------------------------------------------------------------
+/** Le compte qui parle à la base voit-il TOUTE app_state ? Preuve : droit de
+ *  lecture, et RLS contournée (superuser / bypassrls) ou absente. */
+export const SICHT_SQL = "select current_user::text as rolle, coalesce((select rolsuper or rolbypassrls from pg_catalog.pg_roles where rolname = current_user), false) as umgeht_rls, "
+  + "coalesce((select relrowsecurity from pg_catalog.pg_class where oid = 'public.app_state'::regclass), true) as rls_an, has_table_privilege('public.app_state', 'select') as darf_lesen";
+export async function sichtLesen(sqlFn, welt) {
+  try {
+    const r = (await sqlFn(welt, SICHT_SQL))[0];
+    return { rolle: r ? r.rolle : "?", beweis: !!(r && r.darf_lesen === true && (r.umgeht_rls === true || r.rls_an === false)) };
+  } catch (e) { return { rolle: "?", beweis: false, fehler: e && e.message ? e.message : String(e) }; }
+}
+
+/** Les écarts entre ce qui devait être écrit et ce qui se lit, chemin par
+ *  chemin. Un sid NEUF (tiré au hasard, préfixe s1-) ne se rejoue pas : deux
+ *  sids neufs sont égaux ici ; le KV et les tables, eux, sont comparés entre
+ *  eux sans cette tolérance. */
+export function abweichungen(soll, ist, { sidNeuGleich = true } = {}, pfad = "", out = []) {
+  if (out.length >= 200) return out;
+  if (sidNeuGleich && /(^|\.)sid$/.test(pfad) && typeof soll === "string" && typeof ist === "string" && soll.startsWith(SID_NEU_PRAEFIX) && ist.startsWith(SID_NEU_PRAEFIX)) return out;
+  if (soll && ist && typeof soll === "object" && typeof ist === "object" && Array.isArray(soll) === Array.isArray(ist)) {
+    for (const k of new Set([...Object.keys(soll), ...Object.keys(ist)])) abweichungen(soll[k], ist[k], { sidNeuGleich }, pfad ? `${pfad}.${k}` : k, out);
+    return out;
+  }
+  if (!isDeepStrictEqual(soll, ist)) out.push({ pfad: pfad || "(valeur)", soll, ist });
+  return out;
+}
+
+async function pruefenVorbereiten(welt, ts) {
+  const echt = SQL;
+  const sicht = await sichtLesen(echt, welt);
+  console.log(`PRÜFUNG (lecture seule) : rôle ${sicht.rolle}`);
+  if (!sicht.beweis) { console.error(`REFUS : le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la table app_state${sicht.fehler ? ` (${sicht.fehler})` : ""} ; une clé cachée se lirait comme absente. Rien n'est comparé.`); process.exit(2); }
+  const photoKey = `${PHOTO_PREFIX}${ts}`;
+  const ph = await lesenStreng(welt, photoKey);
+  const photo = jsonOderNull(ph && ph.value);
+  if (!photo || !photo.schluessel || !photo.pruefung || !photo.pruefung.versionen) { console.error(`REFUS : ${photoKey} est absente ou ne porte pas la section « pruefung » (écriture antérieure à l'étape 6). Rien n'est comparé.`); process.exit(2); }
+  const P = photo.pruefung;
+  for (const [nom, w] of [["montag", P.montag], ["tage", P.tage || ""]]) {
+    const a = argOf(nom);
+    if (a && a !== w) { console.error(`REFUS : --${nom}=${a}, la photo dit « ${w} ». Rien n'est comparé.`); process.exit(2); }
+    if (!a && w) ARGV.push(`--${nom}=${w}`);
+  }
+  //  L'état d'AVANT : la photo pour les clés écrites ; la base pour les
+  //  autres, dont la version doit être restée celle d'avant.
+  const ecarts = [], snap = {};
+  for (const [k, v] of Object.entries(P.versionen)) {
+    const e = photo.schluessel[k];
+    if (e && e.neuAngelegt) { snap[k] = { value: null, version: null }; continue; }
+    if (e) { snap[k] = { value: e.value, version: e.version }; continue; }
+    const jetzt = await lesenStreng(welt, k);
+    snap[k] = jetzt ? { value: jetzt.value, version: jetzt.version } : { value: null, version: null };
+    const vj = jetzt ? Number(jetzt.version) : null, va = v == null ? null : Number(v);
+    if (vj !== va) ecarts.push(`${k} : hors du plan, a bougé (version ${va ?? "absente"} → ${vj ?? "absente"})`);
+  }
+  const ids = [...(P.neueFicheIds || [])];
+  SQL = dateiSql(snap);
+  return { echt, photoKey, photo, ecarts, uidAusPhoto: () => (ids.length ? ids.shift() : "fiche-hors-photo") };
+}
+
+const claimsMit = (akteurId) => `with c as materialized (select set_config('request.jwt.claims', ${sqlText(JSON.stringify({ sub: String(akteurId), role: "authenticated" }))}, true) as x)`;
+
+async function pruefenVergleichen({ welt, tag, key, kompakt, zuSchreiben, recal, pruefung }) {
+  const { echt, photo, photoKey, ecarts } = pruefung;
+  SQL = echt;
+  const zeigen = (x) => { const s = JSON.stringify(x); return s === undefined ? "absent" : s.length > 80 ? `${s.slice(0, 77)}…` : s; };
+  const diff = (wo, soll, ist, opt) => { for (const a of abweichungen(soll, ist, opt)) ecarts.push(`${wo} ${a.pfad} : attendu ${zeigen(a.soll)}, lu ${zeigen(a.ist)}`); };
+  const versionSoll = (k) => { const e = photo.schluessel[k]; return !e ? null : e.neuAngelegt ? 1 : Number(e.version) + 1; };
+  const versionPruefen = (k, j) => { const s = versionSoll(k), v = j ? Number(j.version) : null; if (s !== v) ecarts.push(`${k} : version ${v ?? "absente"}, attendue ${s} (une seule écriture, celle de l'outil)`); };
+  const woche = (v) => ohneStand(unpackWeek(jsonOderNull(v) || {}));
+  const soll = woche(kompakt);
+  //  ① la semaine dans le KV
+  const wk = await lesen(welt, key);
+  versionPruefen(key, wk);
+  const kvWoche = wk ? woche(wk.value) : null;
+  diff(`${key} (KV)`, soll, kvWoche);
+  //  ② la semaine dans les tables, par plan_woche_lesen (la voie de l'app)
+  const ak = (await echt(welt, planTabellenSaetze(tag, kompakt, "-").akteur))[0];
+  if (!ak || !ak.id) ecarts.push(`${key} (plan_woche_lesen) : aucun profil master actif pour lire les tables`);
+  else {
+    const r = jsonOderNull(((await echt(welt, planTabellenSaetze(tag, kompakt, ak.id).lesen))[0] || {}).r);
+    const tabWoche = r && r.woche ? woche(r.woche) : null;
+    diff(`${key} (plan_woche_lesen)`, soll, tabWoche);
+    diff(`${key} (plan_woche_lesen ≠ KV)`, kvWoche, tabWoche, { sidNeuGleich: false });
+  }
+  console.log(`  semaine ${key} relue par le KV et par plan_woche_lesen (tables)`);
+  //  ③ chaque magasin recalé, par le KV et par kv_tabellen_lesen
+  const quellen = [];
+  for (const z of zuSchreiben) {
+    const j = await lesen(welt, z.key);
+    versionPruefen(z.key, j);
+    diff(`${z.key} (KV)`, z.neu, j ? jsonOderNull(j.value) : undefined);
+    if (!ak || !ak.id) continue;
+    const t = (await echt(welt, `${claimsMit(ak.id)} select (r).value as value, (r).quelle as quelle, (r).abweichung as abweichung from (select public.kv_tabellen_lesen(array[${sqlText(z.key)}]::text[]) as r from c) s`))[0];
+    quellen.push(`${z.key}=${t ? t.quelle : "rien"}${t && t.abweichung ? ` (${t.abweichung})` : ""}`);
+    if (t && t.value != null) diff(`${z.key} (kv_tabellen_lesen)`, z.neu, jsonOderNull(t.value));
+  }
+  console.log(`  magasins recalés relus par le KV et par kv_tabellen_lesen : ${quellen.join(", ") || "aucun"}`);
+  //  ④ chaque entrée mise de côté est dans sa sauvegarde
+  const bs = await lesen(welt, recal.beiseiteKey);
+  const liste = (jsonOderNull(bs && bs.value) || {}).eintraege || [];
+  let n = 0;
+  for (const f of recal.familien) for (const b of f.beiseite || []) {
+    n++;
+    if (!liste.some((e) => e && e.key === f.key && e.von === b.von && isDeepStrictEqual(e.wert, b.wert))) ecarts.push(`mise de côté absente de ${recal.beiseiteKey} : ${f.key} ${b.von}`);
+  }
+  console.log(`  mises de côté cherchées dans ${recal.beiseiteKey} : ${n}`);
+  console.log(`\nPRÜFUNG ${photoKey} : ${ecarts.length} écart(s)`);
+  for (const e of ecarts) console.log(`  ✗ ${e}`);
+  process.exit(ecarts.length ? 1 : 0);
 }
 
 function fiches(namen, art) { return namen.filter((n) => n.art === art).length; }

@@ -1,0 +1,235 @@
+// ============================================================
+//  OKT-UMSCHLÜSSELN · ÉTAPE 6 (06.11.2026) — --pruefen, LA RELECTURE APRÈS
+//  L'ÉCRITURE, ET LE COMPTE QUI ÉCRIT.
+//
+//  Demande du coordinateur :
+//   (a) un mode --pruefen, en lecture seule, lancé APRÈS --anwenden : il relit
+//       la base par les voies de l'app (plan_woche_lesen, kv_tabellen_lesen,
+//       le KV), compare au classeur case par case, vérifie que chaque entrée
+//       mise de côté est dans backup:okt-umschluesseln:<semaine>, et qu'aucune
+//       clé hors du plan n'a bougé (version d'avant contre version d'après) ;
+//   (b) avant d'écrire, l'outil vérifie qu'il VOIT ce qu'il lit : une clé lue
+//       absente ou vide (state:lnklaerung, backup:*) exige la preuve que le
+//       compte voit toute la table ; sinon refus en dur ;
+//   --anwenden reste verrouillé dans le code jusqu'au signal.
+//
+//  Le banc joue l'outil ENTIER (main) sur PGlite avec toutes les migrations :
+//  --anwenden (déverrouillé pour le seul banc), puis --pruefen ; chaque écart
+//  est posé dans une transaction annulée ensuite. DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import fs from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import * as XLSX from "xlsx";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
+import { packWeek } from "../lib/woche.js";
+import { planTabellenSchreiben } from "../../scripts/dispo/plan-tabellen.mjs";
+import { main } from "../../scripts/dispo/woche-ersetzen.mjs";
+
+const MASTER = "00000000-0000-4000-8000-00000000c601";
+const TAG = "12.10-18.10.26";
+let db, dir, xlsx;
+const sql = async (_w, q) => (await db.query(q)).rows;
+const roh = async (q, p) => (await db.query(q, p)).rows;
+
+function klassor(pfad) {
+  const kopf = [], leer = [], abw = [], kasten = [], p1 = [], p2 = [], p3 = [];
+  for (let d = 0; d < 7; d++) {
+    kopf.push(46307 + d, "", ["MO", "DI", "MI", "DO", "FR", "SA", "SO"][d], "", "Gemeldet als", "Abgerechnet als");
+    leer.push("", "", "", "", "", "");
+    abw.push(d === 0 ? "Mitarbeiter Abwesendheit" : "", "", "", "", "", "");
+    kasten.push(...(d < 2 ? ["Probe Nord", "LN", "LO", "RE", "06:00-14:00", "Kunde Probe"] : ["", "", "", "", "", ""]));
+    p1.push(...(d < 2 ? ["HIBA", "", "", "", "Zora Erfunden", "Zora Erfunden"] : ["", "", "", "", "", ""]));
+    p2.push(...(d < 2 ? ["HIBA", "", "", "", "Yann Probe", "Yann Probe"] : ["", "", "", "", "", ""]));
+    //  Un nom sans fiche : l'écriture lui crée sa fiche, d'identifiant TIRÉ AU HASARD.
+    p3.push(...(d === 0 ? ["HIBA", "", "", "", "Kai Neuling", "Kai Neuling"] : ["", "", "", "", "", ""]));
+  }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([kopf, leer, abw, kasten, p2, p1, p3]), "12.10.26-18.10.26");
+  writeFileSync(pfad, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
+}
+//  En base : Zora en ligne 0, Yann en ligne 1 ; le classeur les inverse.
+const zelle = (n) => ({ funktion: "HIBA", gemeldet: n, abgerechnet: n, auto: "" });
+const ALT = packWeek({ tag: TAG, monday: "2026-10-12", blocks: [{ addr: "", rechnr: "", titles: ["Probe Nord", "", "", "", "", "", ""],
+  days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: d < 2 ? "06:00-14:00" : "", kunde: d < 2 ? "Kunde Probe" : "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: d < 2 ? `sid-${d}` : "" })),
+  pers: [{ perDay: Array.from({ length: 7 }, (_, d) => (d < 2 ? zelle("Zora Erfunden") : zelle(""))) }, { perDay: Array.from({ length: 7 }, (_, d) => (d < 2 ? zelle("Yann Probe") : zelle(""))) }], mat: [] }] });
+const START = {
+  "plan:index": [TAG],
+  "app:stammdaten": { mitarbeiter: [{ id: "z1", name: "Zora Erfunden" }, { id: "y1", name: "Yann Probe" }] },
+  [`plan:week:${TAG}`]: ALT,
+  //  L'heure réelle de Zora (ligne 0) ; une heure posée sur une case qui n'a
+  //  pas de Schicht ni avant ni après (jour 4) : elle part de côté.
+  "state:ist": { [`${TAG}_0_0_0`]: { von: "06:00", bis: "15:00" }, [`${TAG}_0_4_0`]: { von: "07:00", bis: "08:00" }, "05.10-11.10.26_0_0_0": { von: "05:00", bis: "13:00" } },
+  "state:lnklaerung": [],
+  "state:msgs": [{ id: "g1", text: "Einsatzplan" }],
+};
+
+async function jouer(argv, opts) {
+  const out = [];
+  const log = vi.spyOn(console, "log").mockImplementation((...a) => out.push(a.join(" ")));
+  const err = vi.spyOn(console, "error").mockImplementation((...a) => out.push(`ERR ${a.join(" ")}`));
+  const exit = vi.spyOn(process, "exit").mockImplementation((c) => { throw Object.assign(new Error("exit"), { code: c }); });
+  let code = null;
+  try { await main(argv, opts); } catch (e) { if (e && e.message === "exit") code = e.code; else throw e; }
+  finally { log.mockRestore(); err.mockRestore(); exit.mockRestore(); }
+  return { code, out, text: out.join("\n") };
+}
+/** Un écart posé le temps d'un --pruefen, puis annulé. */
+async function mitAenderung(aendern, fn) {
+  await db.exec("begin");
+  try { await aendern(); return await fn(); } finally { await db.exec("rollback"); }
+}
+const wert = async (k) => { const r = (await roh("select value from public.app_state where key = $1", [k]))[0]; return r ? JSON.parse(r.value) : null; };
+const setzen = async (k, v) => roh("update public.app_state set value = $2, version = version + 1 where key = $1", [k, JSON.stringify(v)]);
+
+beforeAll(async () => {
+  dir = mkdtempSync(join(tmpdir(), "okt-pruefen-"));
+  process.env.JOSAN_SICHERUNG_DIR = dir;
+  xlsx = join(dir, "klassor.xlsx"); klassor(xlsx);
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  await roh("insert into auth.users (id, email) values ($1, 'master@okt.test')", [MASTER]);
+  await roh("insert into public.profiles (id, email, role, drole) values ($1, 'master@okt.test', 'disposition', 'master')", [MASTER]);
+  const readFrom = { chat: "kv", "lies_zeile.chat": "ein" };
+  for (const d of ["ist", "lnklaerung", "msgs"]) { readFrom[`schreib_zeile.${d}`] = "ein"; readFrom[`kvs:${d}`] = "tables"; }
+  await roh(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(readFrom)]);
+  await roh(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify({ ist: "an", lnklaerung: "an", msgs: "an" })]);
+  for (const [k, w] of Object.entries(START)) await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);
+  expect((await planTabellenSchreiben(sql, null, TAG, ALT)).ok).toBe(true);
+}, 600000);
+afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
+
+const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`, "--anwenden"];
+
+describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, () => {
+  let ts;
+  it("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
+    const journal = [];
+    const r = await jouer(ANWENDEN(), { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/--anwenden est verrouillé/);
+    expect(journal).toEqual([]);
+  });
+
+  it("un compte qui ne voit pas toute la table : une clé lue vide ou absente est un refus, rien n'est écrit", async () => {
+    await roh("do $$ begin if not exists (select 1 from pg_roles where rolname = 'okt_sans_bypass') then create role okt_sans_bypass nobypassrls; end if; end $$");
+    await roh("grant usage on schema public to okt_sans_bypass");
+    await roh("grant select, insert, update on public.app_state to okt_sans_bypass");
+    await roh("grant select on public.profiles to okt_sans_bypass");
+    const vorher = await roh("select key, version from public.app_state order by key");
+    await db.exec("alter table public.app_state enable row level security");
+    await db.exec("drop policy if exists okt_alles on public.app_state");
+    await db.exec("create policy okt_alles on public.app_state to okt_sans_bypass using (true) with check (true)");
+    await db.exec("set role okt_sans_bypass");
+    let r;
+    try { r = await jouer(ANWENDEN(), { sqlTuer: sql, freigabe: true }); }
+    finally { await db.exec("reset role"); await db.exec("drop policy okt_alles on public.app_state"); }
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/REFUS : .*state:lnklaerung/);
+    expect(r.text).toMatch(/okt_sans_bypass/);
+    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  it("--anwenden (déverrouillé pour le banc) avec un compte qui voit tout : écrit, photo posée", async () => {
+    const r = await jouer(ANWENDEN(), { sqlTuer: sql, freigabe: true });
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/visibilité : rôle .* voit toute la table/);
+    expect(r.text).toMatch(/« Kai Neuling » \(id/);
+    ts = /Photo backup:woche-ersetzen:(\S+) écrite/.exec(r.text)[1];
+    expect((await wert("state:ist"))[`${TAG}_0_0_1`]).toEqual({ von: "06:00", bis: "15:00" });
+    expect((await wert(`backup:okt-umschluesseln:${TAG}`)).eintraege.length).toBeGreaterThan(0);
+  });
+
+  it("--pruefen juste après : 0 écart, et il n'écrit rien", async () => {
+    const journal = [];
+    const vorher = await roh("select key, version from public.app_state order by key");
+    const r = await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/PRÜFUNG .* : 0 écart/);
+    expect(r.text).toMatch(/plan_woche_lesen/);
+    expect(r.text).toMatch(/kv_tabellen_lesen : .*state:ist=tabellen/);
+    expect(r.text).toMatch(/mises de côté cherchées dans backup:okt-umschluesseln:12\.10-18\.10\.26 : [1-9]/);
+    expect(journal.filter((q) => /^\s*(update|insert|delete)\b/i.test(q) || /plan_woche_schreiben/.test(q))).toEqual([]);
+    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  it("--pruefen avec un compte qui ne voit pas toute la table : refus, rien n'est comparé", async () => {
+    await db.exec("create policy okt_alles on public.app_state to okt_sans_bypass using (true) with check (true)");
+    await db.exec("set role okt_sans_bypass");
+    let r;
+    try { r = await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`], { sqlTuer: sql }); }
+    finally { await db.exec("reset role"); await db.exec("drop policy okt_alles on public.app_state"); }
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/REFUS : le rôle okt_sans_bypass ne prouve pas/);
+    expect(r.text).not.toMatch(/PRÜFUNG backup/);
+  });
+
+  it("--pruefen refuse --anwenden et --lesen-aus", async () => {
+    expect((await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`, "--anwenden"], { sqlTuer: sql, freigabe: true })).code).toBe(2);
+    expect((await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`, "--lesen-aus=x.json"], { sqlTuer: sql })).code).toBe(2);
+  });
+
+  const pruefen = () => jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`], { sqlTuer: sql });
+
+  it("une case du KV qui diffère du classeur : listée", async () => {
+    const r = await mitAenderung(async () => {
+      const w = await wert(`plan:week:${TAG}`);
+      const s = JSON.stringify(w).replace("Kunde Probe", "Kunde Falsch");
+      await setzen(`plan:week:${TAG}`, JSON.parse(s));
+    }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/plan:week:12\.10-18\.10\.26 \(KV\).*kunde/);
+  });
+
+  it("les tables qui diffèrent du KV : listées (plan_woche_lesen)", async () => {
+    const r = await mitAenderung(async () => { expect((await planTabellenSchreiben(sql, null, TAG, ALT)).ok).toBe(true); }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/\(plan_woche_lesen\)/);
+  });
+
+  it("un magasin recalé revenu à l'ancienne position : listé, par le KV et par kv_tabellen_lesen", async () => {
+    const r = await mitAenderung(async () => {
+      const ist = await wert("state:ist");
+      ist[`${TAG}_0_0_0`] = ist[`${TAG}_0_0_1`]; delete ist[`${TAG}_0_0_1`];
+      await setzen("state:ist", ist);
+    }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/state:ist \(KV\)/);
+    expect(r.text).toMatch(/state:ist \(kv_tabellen_lesen\)/);
+  });
+
+  it("une entrée mise de côté absente de backup:okt-umschluesseln : listée", async () => {
+    const r = await mitAenderung(async () => {
+      const b = await wert(`backup:okt-umschluesseln:${TAG}`);
+      await setzen(`backup:okt-umschluesseln:${TAG}`, { ...b, eintraege: [] });
+    }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/mise de côté absente de backup:okt-umschluesseln:12\.10-18\.10\.26 : state:ist/);
+  });
+
+  it("un magasin recalé réécrit à l'identique depuis : sa version le dit", async () => {
+    const r = await mitAenderung(async () => { await setzen("state:ist", await wert("state:ist")); }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/state:ist : version 3, attendue 2/);
+  });
+
+  it("une clé lue hors du plan qui a bougé : listée (version d'avant contre version d'après)", async () => {
+    const r = await mitAenderung(async () => { await setzen("state:msgs", [{ id: "g1", text: "Einsatzplan" }, { id: "g2", text: "neu" }]); }, pruefen);
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/state:msgs : hors du plan, a bougé \(version 1 → 2\)/);
+  });
+
+  it("un classeur qui n'est pas celui de l'écriture : refus", async () => {
+    const autre = join(dir, "autre.xlsx"); klassor(autre); fs.appendFileSync(autre, Buffer.from([0]));
+    const r = await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${autre}`], { sqlTuer: sql });
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/n'est pas celui de l'écriture/);
+  });
+});

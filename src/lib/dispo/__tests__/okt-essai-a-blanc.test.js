@@ -156,6 +156,13 @@ describe("étape 5 : les lectures ne devinent pas", () => {
     expect(fehlt.code).toBe(2);
     expect(fehlt.out.join("\n")).toMatch(/chat:konv:/);
   });
+  it("étape 6 : le retour aussi est verrouillé, avant toute requête", async () => {
+    const journal = [];
+    const r = await jouer(["--welt=prod", "--wiederherstellen=T1", "--anwenden"], { sqlTuer: async (_w, q) => { journal.push(q); return []; } });
+    expect(r.code).toBe(2);
+    expect(r.out.join("\n")).toMatch(/--anwenden est verrouillé/);
+    expect(journal).toEqual([]);
+  });
   it("le retour d'une famille de valeurs ne remet que les chaînes recalées", async () => {
     const ersetzt = [{ pfad: [0, "ref", "baustelleKey"], von: `${TAG}|0|0`, nach: `${TAG}|1|0` }];
     const photo = { schluessel: { "state:koordination": { value: [{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }], version: 4, ersetzungen: ersetzt } } };
@@ -167,7 +174,7 @@ describe("étape 5 : les lectures ne devinent pas", () => {
       if (/state:koordination/.test(q)) return [{ value: jetzt, version: 5 }];
       return [];
     };
-    const r = await jouer(["--welt=prod", "--wiederherstellen=T1", "--anwenden"], { sqlTuer: tuer });
+    const r = await jouer(["--welt=prod", "--wiederherstellen=T1", "--anwenden"], { sqlTuer: tuer, freigabe: true });
     expect(r.code).toBe(0);
     const wert = /set value = '((?:[^']|'')*)'/.exec(geschrieben[0])[1].replace(/''/g, "'");
     expect(JSON.parse(wert)).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t9" }]);
