@@ -107,10 +107,15 @@ describe("① aucune semaine ne s'ouvre sans envoi — ni à son lundi, ni aprè
     b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
     b.pers[0].perDay[0] = { funktion: "300 SAS", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
     const data = { weeks: [{ ...KW44, blocks: [b] }] };
-    for (const tag of ["2026-10-25", "2026-10-26", "2026-11-06"]) {
+    for (const tag of ["2026-10-25", "2026-10-26", "2026-11-01"]) {
       const monde = weltFuerMa(data, "Anna Muster", {}, tag);
       expect(monde.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
     }
+    //  Décision de Wilfrid du 06.11 sur le passé (variante b) : une fois la
+    //  semaine ENTIÈREMENT passée, la case jamais envoyée se relit (lecture
+    //  seule) — la porte de la Bestätigung, elle, reste fermée.
+    expect(weltFuerMa(data, "Anna Muster", {}, "2026-11-06").weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
+    expect(frei(KW44, "2026-11-06")).toBe(false);
     const ws = { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" };
     expect(weltFuerMa(data, "Anna Muster", ws, "2026-10-25").weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
   });

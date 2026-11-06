@@ -135,17 +135,23 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 //      Un jour déjà passé d'une semaine envoyée reste visible : une
 //      correction après coup n'efface pas un jour travaillé (et
 //      `selbstAntwortErlaubt` interdit de toute façon de le confirmer).
+//  DÉCISION DE WILFRID DU 06.11 SUR LE PASSÉ (variante b) : une semaine
+//  ENTIÈREMENT PASSÉE jamais envoyée (512 Schichten, 62 MA mesurés en prod en
+//  lecture seule) reste VISIBLE à l'homme, en lecture seule — elle n'est
+//  jamais bestätigbar (`schichtFreigegeben` dit non, et la Schicht est finie).
+//  La règle stricte vaut à partir de la semaine EN COURS.
 //  Plan, cases, Bestätigung, .ics, chat et cloche du portail lisent ce monde-ci
 //  (App.jsx, `MA`) : vider la case ferme tout d'un geste.
 export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
+  const h = heute || heuteIso();
+  const montag = berlinTag(week && week.monday);
   const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
-  if (!gesendet) return false;
+  if (!gesendet) return !!montag && berlinTagPlus(montag, 6) < h;   //  (b) semaine passée : lecture seule
   const D = ((block && block.days) || [])[d];
   const am = D && D.stand && D.stand.am;
   if (!am) return true;
-  const montag = berlinTag(week && week.monday);
   const tagIso = montag ? berlinTagPlus(montag, d) : "";
-  if (tagIso && tagIso < (heute || heuteIso())) return true;   //  jour passé d'une semaine envoyée
+  if (tagIso && tagIso < h) return true;   //  jour passé d'une semaine envoyée
   return !(amVergleich(am, gesendet) > 0);
 }
 export function weltFuerMa(data, name, waState, heute) {
