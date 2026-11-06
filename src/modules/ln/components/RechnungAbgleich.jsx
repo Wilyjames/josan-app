@@ -454,7 +454,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec>
 
       {/* ---------- Déjà zugeordnet ---------- */}
-      <Sec n="✓" t={`ZUGEORDNET (${zugeordnet.length})`}
+      <Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}
         sub="Baustellen mit bestätigter Rechnung. RE-Haken fehlt? Hier nachsetzen.">
         {zugeordnet.length ? zugeordnet.map((e) => (
           <div key={e.key} className="drow">
@@ -487,7 +487,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
       {/* ---------- Sans facture au registre ---------- */}
       {offen.length > 0 &&
-        <Sec n="○" t={`OHNE RECHNUNG IM REGISTER (${offen.length})`}
+        <Sec n="○" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
           {offen.map((e) => (
             <div key={e.key} className="drow">

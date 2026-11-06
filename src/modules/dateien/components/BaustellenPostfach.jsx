@@ -1578,7 +1578,7 @@ export default function BaustellenPostfach(props) {
 
         {/* ---------- Wortlaut 36 : l'osmose des nouveaux modules ---------- */}
         {kKlaerungen.length > 0 &&
-          <Sec ic="❓" t="KLÄRUNGEN (LN ↔ EINSATZLEITUNG)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
+          <Sec ic="❓" t="Klärungen (LN ↔ Einsatzleitung)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
             sub="Fragen des LN-Managements zu dieser Baustelle — Antwort und Entscheidung bleiben hier.">
             {kKlaerungen.map((k) => (
               <div key={k.id} className="drow" style={{ flexDirection: "column", alignItems: "stretch", gap: 2 }}>
