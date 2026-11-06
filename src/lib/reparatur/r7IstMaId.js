@@ -17,11 +17,13 @@
 //  docs/IST-MAID/r7-comptage-ist-maid-sur.sql ; le banc compare les deux sur le même monde.
 // ============================================================
 import { effektiveZelle } from "../woche.js";
+import { clean } from "../format.js";
 import { istSchluesselTeile, istZelle } from "../../modules/zeitbefund/istMaId.js";
 
-const clean = (s) => (s == null ? "" : String(s).trim());
-/** Nom normalisé : espaces repliés, minuscules. Le même que le SQL. */
-export const r7NameNorm = (s) => clean(s).replace(/\s+/g, " ").toLowerCase();
+//  Relecture ist-maid (mineur 3) : le MÊME nettoyage partout, et le même que le SQL —
+//  `clean` (format.js) : tout espace JavaScript replié en une espace, puis trim.
+/** Nom normalisé : `clean`, puis minuscules. Le même que le SQL (lower de l'expression nettoyée). */
+export const r7NameNorm = (s) => clean(s).toLowerCase();
 
 export const R7_MOTIFS = Object.freeze([
   "sicher", "schon_maid", "kein_objekt", "schluessel_unlesbar", "woche_fehlt",

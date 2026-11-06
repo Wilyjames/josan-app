@@ -21,9 +21,9 @@ import { createHash } from "node:crypto";
 //  Les empreintes de la règle : l'outil R7 (coord/ist-maid-r7) en porte une COPIE IDENTIQUE,
 //  et son banc (reparatur-r7-ist-maid-pglite) exige les mêmes valeurs. Changer la règle ici
 //  sans la recopier là-bas fait rougir l'un des deux bancs.
-export const R7_REGEL_SHA256 = "2f138bd453119f439d859ce7b66e872e426cfb53b81903eb9038e8f83bbc8899";
-export const IST_MAID_SHA256 = "53eec88be6429c5214f0fc7c6095ca1b03118d603ceed28212fccf578e744be7";
-export const R7_SQL_SHA256 = "b9f2f31b36c89f77ec06daddd2a885d55d9eb200b1ed0b3e602367e3448ead8f";
+export const R7_REGEL_SHA256 = "6018131fdb9255610b340fae19ae5cf44b000e14fc4289f4c1a078efa7e9342d";
+export const IST_MAID_SHA256 = "a6969d05cf26f9b386b8fe6ebbc443f59f0cab005bc1cbb57e46fefb5484ad8a";
+export const R7_SQL_SHA256 = "ff3a8e43e56b7945cfbea451635b576614ceecada7423bba2da7278563c67b91";
 
 const SQL = readFileSync(new URL("../../docs/IST-MAID/r7-comptage-ist-maid-sur.sql", import.meta.url), "utf8");
 
@@ -107,6 +107,32 @@ describe("R7 ist-maid — la règle « sûr »", () => {
     expect(code).not.toMatch(/\bset_config\b|\bpublic\.\w+\s*\(/i);
     const r = await db.query(SQL);
     expect(r.fields.map((f) => f.name)).toEqual(["motif", "anzahl"]);
+  });
+
+  //  Relecture ist-maid (mineur 3) : le MÊME nettoyage en JS et en SQL (tab, NBSP, espaces exotiques, espaces doublés).
+  it("②bis espaces : tab, NBSP, U+2003, espaces doublés — JS et SQL nettoient pareil, et ces cases sont SÛRES", async () => {
+    const T3 = "16.11-22.11.26";
+    const W3 = packWeek(woche(T3, [
+      { gemeldet: "\tAnna\u00a0Erfunden ", maId: " id-a\u00a0" },
+      { gemeldet: "Bert  Erfunden", maId: "id-b\t" },
+      { gemeldet: "\u3000Ida Leerzeichen\u2003", maId: "\ufeffid-i" },
+    ]));
+    const IST3 = { [`${T3}_0_0_0`]: h({ name: "anna erfunden\u2003" }), [`${T3}_0_0_1`]: h(), [`${T3}_0_0_2`]: h({ maId: " \u00a0 " }) };
+    const STAMM3 = { mitarbeiter: [{ id: "id-a", name: "Anna  Erfunden" }, { id: "\u00a0id-b", name: "bert erfunden" }, { id: "id-i", name: "Ida\u00a0Leerzeichen" }] };
+    const js = r7Plan({ ist: IST3, wochen: { [T3]: W3 }, stammdaten: STAMM3 });
+    expect(js.zaehler.sicher, JSON.stringify(js.zaehler)).toBe(3);
+    expect(js.sicher.map((x) => x.maId)).toEqual(["id-a", "id-b", "id-i"]);
+    await db.exec("begin");
+    try {
+      for (const [k, v] of [["state:ist", IST3], ["app:stammdaten", STAMM3], [`plan:week:${T3}`, W3]]) {
+        await db.query("insert into public.app_state(key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
+      }
+      const r = await db.query(SQL);
+      const sql = Object.fromEntries(r.rows.map((x) => [x.motif, x.anzahl]));
+      const erwartet = { gesamt: js.gesamt };
+      for (const [m, n] of Object.entries(js.zaehler)) if (n) erwartet[m] = n;
+      expect(sql).toEqual(erwartet);
+    } finally { await db.exec("rollback"); }
   });
 
   it("④ r7Anwenden : maId posé sur les cases sûres seulement, rien d'autre ne bouge", () => {

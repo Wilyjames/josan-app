@@ -102,4 +102,39 @@ describe("ist-maid — l'écrivain pose le maId de la cellule", () => {
     await setzen(0, "Anna Erfunden", { person: { name: "Anna Erfunden", maId: "ma-falsch" } });
     expect((await ist())[eKey(TAG, 0, 0, 0)].maId).toBe(ID_A);
   });
+  //  Relecture ist-maid (MAJEUR 1) : le maId suit la cellule, il ne reste pas figé.
+  const umbesetzen = async (pi, zelle) => {
+    const w = JSON.parse(JSON.stringify(W));
+    w.blocks[0].pers[pi].perDay[0] = { ...w.blocks[0].pers[pi].perDay[0], ...zelle };
+    await sSet("plan:week:" + TAG, w);
+  };
+  it("⑦ M1 · la cellule passe de A à B : la case réécrite porte B", async () => {
+    await setzen(0, "Anna Erfunden");
+    expect((await ist())[eKey(TAG, 0, 0, 0)].maId).toBe(ID_A);
+    await umbesetzen(0, { gemeldet: "Bert Erfunden", maId: ID_B });
+    await setzen(0, "Bert Erfunden", { bis: "16:00" });
+    expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:00", maId: ID_B });
+  });
+  it("⑧ M1 · la cellule existe mais n'a plus de maId : pas de repli sur le maId d'avant", async () => {
+    await setzen(0, "Anna Erfunden");
+    await umbesetzen(0, { gemeldet: "Dora Ohneid", maId: "" });
+    await setzen(0, "Dora Ohneid", { bis: "16:00" });
+    const c = (await ist())[eKey(TAG, 0, 0, 0)];
+    expect(c.bis).toBe("16:00");
+    expect(Object.prototype.hasOwnProperty.call(c, "maId")).toBe(false);
+  });
+  it("⑧bis M1 · cellule sans maId, l'appelant renvoie le maId d'avant : retiré ; un maId neuf (autre) : gardé", async () => {
+    await setzen(0, "Anna Erfunden");
+    await umbesetzen(0, { gemeldet: "Dora Ohneid", maId: "" });
+    await setzen(0, "Dora Ohneid", { bis: "16:00", person: { name: "Dora Ohneid", maId: ID_A } });
+    expect(Object.prototype.hasOwnProperty.call((await ist())[eKey(TAG, 0, 0, 0)], "maId")).toBe(false);
+    await setzen(0, "Dora Ohneid", { bis: "16:30", person: { name: "Dora Ohneid", maId: ID_B } });
+    expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:30", maId: ID_B });
+  });
+  it("⑨ M1 · la semaine n'est plus chargée : le maId d'avant est gardé (on ne sait pas mieux)", async () => {
+    await setzen(0, "Anna Erfunden");
+    for (const k of Object.keys(MEM)) if (k.includes("plan:week")) delete MEM[k];
+    await setzen(0, "Anna Erfunden", { bis: "16:00" });
+    expect((await ist())[eKey(TAG, 0, 0, 0)]).toMatchObject({ bis: "16:00", maId: ID_A });
+  });
 });

@@ -5,7 +5,7 @@
 //  (App.jsx, sous jeton) appellera avant d'écrire la carte entière :
 //   ① une case NOUVELLE reçoit le maId de sa cellule (gemeldet / abgerechnet) ;
 //   ② une case INCHANGÉE (même objet qu'avant) n'est pas touchée ;
-//   ③ une case qui porte déjà un maId le garde ;
+//   ③ la cellule gagne sur un maId posé par l'appelant ;
 //   ④ cellule sans maId, semaine non chargée, clé illisible, valeur nulle :
 //     rien n'est inventé ;
 //   ⑤ rien à poser → la même carte (===) ;
@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, packWeek } from "../../../lib/woche.js";
-import { istKarteMitMaId, istMitMaId, istSchluesselTeile } from "../istMaId.js";
+import { istKarteMitMaId, istMitMaId, istSchluesselTeile, istSetzerWert } from "../istMaId.js";
 import { saatIst, saatBlock } from "../../einsatzsteuerung/saat.js";
 
 const TAG = "02.11-08.11.26";
@@ -48,9 +48,11 @@ describe("ist-maid — istKarteMitMaId", () => {
     expect(r[k(1)].maId).toBe("id-c");
   });
 
-  it("③ un maId déjà posé est gardé", () => {
+  it("③ un maId posé par l'appelant cède à celui de la cellule (relecture : la cellule gagne)", () => {
     const r = istKarteMitMaId({ [k(0)]: { ...h, maId: "autre" } }, {}, [W]);
-    expect(r[k(0)].maId).toBe("autre");
+    expect(r[k(0)].maId).toBe("id-a");
+    const same = { [k(0)]: { ...h, maId: "id-a" } };
+    expect(istKarteMitMaId(same, {}, [W]), "déjà juste : la même carte").toBe(same);
   });
 
   it("④ rien n'est inventé", () => {
@@ -90,16 +92,17 @@ describe("ist-maid — istKarteMitMaId", () => {
     }
   });
   //  Jeton App.jsx (coordination, 06.11) : :490 et :2050, remplacements purs, 22520 lignes.
-  it("App.jsx : setIst passe par istKarteMitMaId, zbWochen() lu UNE fois par appel (jamais en boucle), 22520 lignes", () => {
+  it("App.jsx : setIst passe par istSetzerWert, zbWochen lu à la demande (jamais en boucle), 22520 lignes", () => {
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const zeilen = src.split("\n");
     expect(zeilen.length - (src.endsWith("\n") ? 1 : 0), "comme wc -l").toBe(22520);
-    expect(zeilen[489]).toMatch(/import \{ istKarteMitMaId \} from "\.\.\/modules\/zeitbefund\/istMaId\.js";$/);
+    expect(zeilen[489]).toMatch(/import \{ istSetzerWert \} from "\.\.\/modules\/zeitbefund\/istMaId\.js";$/);
     const z = zeilen[2049];
     expect(z.startsWith("  const setIst=(v,opt)=>{")).toBe(true);
     const kopf = z;   // la ligne 2050 entière (setIstS est à la ligne suivante)
-    expect(kopf).toContain('const n=frischerWert(frisch,"ist",typeof v==="function"?(x)=>istKarteMitMaId(v(x),x,zbWochen()):istKarteMitMaId(v,alt,zbWochen()));');
-    expect((kopf.match(/zbWochen\(\)/g) || []).length, "une fois par branche").toBe(2);
+    //  Relecture (M2) : zbWochen passé SANS l'appeler — istSetzerWert le lit à la demande, et jamais avec durchTor:false.
+    expect(kopf).toContain('const n=frischerWert(frisch,"ist",istSetzerWert(v,alt,zbWochen,opt));');
+    expect((kopf.match(/zbWochen\(\)/g) || []).length, "jamais appelé sur cette ligne").toBe(0);
     expect(kopf, "aucune boucle autour").not.toMatch(/\b(for|while)\b|\.(map|forEach|reduce)\(/);
   });
 
@@ -119,5 +122,68 @@ describe("ist-maid — istKarteMitMaId", () => {
     expect(durchlaeufe, "les semaines, une seule fois").toBe(1);
     expect(dauer).toBeLessThan(250);
     expect(Object.values(r).filter((v) => v.maId).length).toBe(40 * 2);
+  });
+  //  Relecture ist-maid (MAJEUR 1) : la cellule gagne.
+  it("⑦ M1 · une case changée qui traîne le maId d'avant (spread de r) reçoit celui de la cellule", () => {
+    const alt = { [k(1)]: { ...h, maId: "id-a" } };
+    const neu = { [k(1)]: { ...alt[k(1)], st: "ok" } };
+    expect(istKarteMitMaId(neu, alt, [W])[k(1)].maId).toBe("id-c");
+  });
+  it("⑧ M1 · cellule sans maId : le maId traîné depuis la case d'avant est retiré ; un maId neuf (autre) est gardé", () => {
+    const alt = { [k(2)]: { ...h, maId: "id-x" } };
+    const traine = istKarteMitMaId({ [k(2)]: { ...alt[k(2)], st: "ok" } }, alt, [W]);
+    expect(Object.prototype.hasOwnProperty.call(traine[k(2)], "maId")).toBe(false);
+    const neuId = istKarteMitMaId({ [k(2)]: { ...h, st: "ok", maId: "id-neu" } }, alt, [W]);
+    expect(neuId[k(2)].maId).toBe("id-neu");
+  });
+  it("⑨ M1 · semaine non chargée : la case garde son maId", () => {
+    const alt = { [k(0)]: { ...h, maId: "id-a" } };
+    const neu = { [k(0)]: { ...alt[k(0)], st: "ok" } };
+    expect(istKarteMitMaId(neu, alt, [])).toBe(neu);
+  });
+  //  Relecture ist-maid (MAJEUR 2) : useDemo / restauration (durchTor:false) — aucune enveloppe, zbWochen jamais lu.
+  it("M2 · istSetzerWert(durchTor:false) rend la carte TELLE QUELLE et ne lit jamais les semaines", () => {
+    let lu = 0;
+    const zb = () => { lu += 1; return [W]; };
+    const demo = { [k(0)]: { ...h }, [k(1)]: { ...h, maId: "demo-id" } };
+    expect(istSetzerWert(demo, {}, zb, { durchTor: false })).toBe(demo);
+    const fn = (p) => ({ ...p, [k(0)]: { ...h } });
+    expect(istSetzerWert(fn, {}, zb, { durchTor: false })).toBe(fn);
+    expect(lu).toBe(0);
+  });
+  it("M2 · sinon : enveloppe ; les semaines lues UNE fois, et seulement si une case change", () => {
+    let lu = 0;
+    const zb = () => { lu += 1; return [W]; };
+    const alt = { [k(0)]: { ...h } };
+    expect(istSetzerWert(alt, alt, zb, undefined)).toBe(alt);
+    expect(istSetzerWert({ ...alt }, alt, zb, {})).toEqual(alt);
+    expect(lu, "rien de changé : pas de lecture").toBe(0);
+    const r = istSetzerWert({ [k(0)]: { ...h, st: "ok" }, [k(1)]: { ...h } }, alt, zb, { grund: "x" });
+    expect(r[k(0)].maId).toBe("id-a");
+    expect(r[k(1)].maId).toBe("id-c");
+    expect(lu).toBe(1);
+    const f = istSetzerWert((p) => ({ ...p, [k(1)]: { ...h, st: "ok" } }), alt, zb, undefined);
+    expect(typeof f).toBe("function");
+    expect(f(alt)[k(1)].maId).toBe("id-c");
+    expect(lu).toBe(2);
+  });
+  it("M2 · le cas réel de useDemo : nouvelles semaines posées, zbWochen voit encore les ANCIENNES — la carte de démo n'hérite d'aucun maId", () => {
+    //  Les anciennes semaines : même étiquette, d'autres personnes dans les mêmes cellules.
+    const ancienne = woche();
+    ancienne.blocks[0].pers[0].perDay[0] = { ...ancienne.blocks[0].pers[0].perDay[0], gemeldet: "Alt Person", maId: "alt-1" };
+    ancienne.blocks[0].pers[1].perDay[0] = { ...ancienne.blocks[0].pers[1].perDay[0], abgerechnet: "", gemeldet: "Alt Zwei", maId: "alt-2" };
+    let lu = 0;
+    const zbWochenAlt = () => { lu += 1; return [ancienne]; };   // la closure de useDemo : setData pas encore vu
+    const demoIst = { [k(0)]: { ...h, st: "ok" }, [k(1)]: { ...h } };
+    const altIst = { [k(0)]: { ...h, maId: "alt-1" } };
+    //  Le geste de useDemo : setIst(S.ist, { durchTor: false }).
+    const n = istSetzerWert(demoIst, altIst, zbWochenAlt, { durchTor: false });
+    expect(n).toBe(demoIst);
+    expect(Object.values(n).some((v) => v && v.maId), "aucun maId tiré des anciennes semaines").toBe(false);
+    expect(lu).toBe(0);
+    //  Témoin : sans le garde, les anciennes semaines estampilleraient la démo (le défaut M2).
+    const ohneGarde = istSetzerWert(demoIst, altIst, zbWochenAlt, {});
+    expect(ohneGarde[k(0)].maId).toBe("alt-1");
+    expect(ohneGarde[k(1)].maId).toBe("alt-2");
   });
 });

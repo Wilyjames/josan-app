@@ -17,6 +17,11 @@
 --   fiche_doppelt          : plusieurs fiches à ce maId ;
 --   fiche_name_weicht_ab   : la fiche porte un autre nom que la cellule ;
 --   eintrag_name_weicht_ab : la case nomme quelqu'un d'autre que la cellule.
+-- NETTOYAGE (relecture ist-maid, mineur 3) : chaque texte passe par la MÊME règle que `clean`
+-- (src/lib/format.js : /\s+/g -> une espace, puis trim) : tout espace au sens de JavaScript (\t \n \v \f \r,
+-- espace, NBSP U+00A0, U+1680, U+2000-U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF) est
+-- replié en une espace, puis l'espace de tête et de queue est retirée. Ni btrim (espaces seules),
+-- ni la classe \s de la base (qui dépend de la locale).
 -- Aucune fonction de l'app n'est appelée. N'écrit rien.
 -- =============================================================================
 with
@@ -27,7 +32,7 @@ ist as (
    where a.key = 'state:ist'
 ),
 fiche as (
-  select nullif(btrim(m ->> 'id'), '') as id, m ->> 'name' as name
+  select nullif(regexp_replace(regexp_replace(coalesce(m ->> 'id', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g'), '') as id, m ->> 'name' as name
     from public.app_state a,
          lateral jsonb_array_elements(case when jsonb_typeof(a.value::jsonb -> 'mitarbeiter') = 'array'
                                            then a.value::jsonb -> 'mitarbeiter' else '[]'::jsonb end) m
@@ -53,26 +58,26 @@ z as (   -- la cellule, empaquetée (blocks[bi].p[pi][d] = [funktion, gemeldet, 
 ),
 eff as (
   select z.*,
-         case when coalesce(btrim(z.zelle ->> 'abgerechnet'), '') <> '' then btrim(z.zelle ->> 'abgerechnet')
-              else btrim(coalesce(z.zelle ->> 'gemeldet', '')) end as eff_name,
-         nullif(case when coalesce(btrim(z.zelle ->> 'abgerechnet'), '') <> '' then btrim(coalesce(z.zelle ->> 'abMaId', ''))
-                     else btrim(coalesce(z.zelle ->> 'maId', '')) end, '') as eff_id
+         case when regexp_replace(regexp_replace(coalesce(z.zelle ->> 'abgerechnet', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') <> '' then regexp_replace(regexp_replace(coalesce(z.zelle ->> 'abgerechnet', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g')
+              else regexp_replace(regexp_replace(coalesce(z.zelle ->> 'gemeldet', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') end as eff_name,
+         nullif(case when regexp_replace(regexp_replace(coalesce(z.zelle ->> 'abgerechnet', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') <> '' then regexp_replace(regexp_replace(coalesce(z.zelle ->> 'abMaId', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g')
+                     else regexp_replace(regexp_replace(coalesce(z.zelle ->> 'maId', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') end, '') as eff_id
     from z
 ),
 urteil as (
   select case
            when jsonb_typeof(eff.v) <> 'object' then 'kein_objekt'
-           when nullif(btrim(coalesce(eff.v ->> 'maId', '')), '') is not null then 'schon_maid'
+           when regexp_replace(regexp_replace(coalesce(eff.v ->> 'maId', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') <> '' then 'schon_maid'
            when eff.m is null then 'schluessel_unlesbar'
            when eff.woche is null then 'woche_fehlt'
            when eff.zelle is null then 'zelle_fehlt'
            when eff.eff_id is null then 'zelle_ohne_maid'
            when (select count(*) from fiche f where f.id = eff.eff_id) = 0 then 'fiche_fehlt'
            when (select count(*) from fiche f where f.id = eff.eff_id) > 1 then 'fiche_doppelt'
-           when (select lower(regexp_replace(btrim(coalesce(f.name, '')), '\s+', ' ', 'g')) from fiche f where f.id = eff.eff_id)
-                <> lower(regexp_replace(eff.eff_name, '\s+', ' ', 'g')) then 'fiche_name_weicht_ab'
-           when coalesce(btrim(eff.v ->> 'name'), '') <> ''
-                and lower(regexp_replace(btrim(eff.v ->> 'name'), '\s+', ' ', 'g')) <> lower(regexp_replace(eff.eff_name, '\s+', ' ', 'g'))
+           when (select lower(regexp_replace(regexp_replace(coalesce(f.name, ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g')) from fiche f where f.id = eff.eff_id)
+                <> lower(eff.eff_name) then 'fiche_name_weicht_ab'
+           when regexp_replace(regexp_replace(coalesce(eff.v ->> 'name', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g') <> ''
+                and lower(regexp_replace(regexp_replace(coalesce(eff.v ->> 'name', ''), '[\t\n\v\f\r    -     　﻿]+', ' ', 'g'), '^ | $', '', 'g')) <> lower(eff.eff_name)
                 then 'eintrag_name_weicht_ab'
            else 'sicher' end as motif
     from eff
