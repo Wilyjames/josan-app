@@ -340,12 +340,15 @@ describe("③ étape 4 : les replis par la personne (06.11)", () => {
     expect(fam(p, "state:tankbelegzuordnung").neu).toEqual({ b1: { ziele: [{ baustelleKey: `${TAG}|1` }] } });
     expect(fam(p, "state:koordination").neu).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }]);
     expect(fam(p, "state:sonstige_antraege").neu).toEqual([{ id: "c1", zuweisungRef: `${TAG}:1:0:Anna Beispiel` }]);
-    expect(fam(p, "state:chatindex")).toBeUndefined();
+    //  06.11 (étape 5) : les fils de chat sont recalés (banc okt-revue) ; ici,
+    //  le magasin du fil n'a pas été lu : le plan le réclame au lieu de deviner.
+    expect(fam(p, "state:chatindex").neu).toEqual(["b_28-09-04-10-26_b1", "b_autre_b1"]);
+    expect(p.chatZuLesen).toEqual(["chat:konv:b_28-09-04-10-26_b0", "chat:konv:b_28-09-04-10-26_b1"]);
     const revue = p.unbehandelt.flatMap((u) => (u.eintraege || []).map((e) => `${u.key} ${e.pfad} ${e.ref}`));
     expect(revue).toEqual(expect.arrayContaining([
       `state:fuelreq anfragen[1].schichtId ${k(0, 0, 9)}`,
       `state:koordination [1].vorschlagKey ln-abgelehnt:${TAG}|0|0`,
-      "state:chatindex [0] b_28-09-04-10-26_b0"]));
-    expect(revue).toHaveLength(3);
+    ]));
+    expect(revue).toHaveLength(2);
   });
 });

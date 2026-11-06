@@ -30,7 +30,12 @@ const zelle = (n) => ({ funktion: "HIBA", gemeldet: n, abgerechnet: n, auto: "" 
 const altWoche = packWeek({ tag: TAG, monday: "2026-10-12", blocks: [{ addr: "", rechnr: "", titles: ["Probe Nord", "", "", "", "", "", ""],
   days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: d < 2 ? "06:00-14:00" : "", kunde: d < 2 ? "Kunde Probe" : "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: d < 2 ? `sid-${d}` : "" })),
   pers: [{ perDay: Array.from({ length: 7 }, (_, d) => (d < 2 ? zelle("Zora Erfunden") : zelle(""))) }, { perDay: Array.from({ length: 7 }, (_, d) => (d < 2 ? zelle("Yann Probe") : zelle(""))) }], mat: [] }] });
+//  06.11 (étape 5) : le fichier porte CHAQUE clé que le plan lit ; une clé
+//  absente de la base y figure avec { value: null } (le gabarit de
+//  --schluessel-liste). Une clé absente du FICHIER est un refus.
+const LEER = Object.fromEntries(schluesselListe(TAG).appState.map((k) => [k, { value: null, version: null }]));
 const DATEN = {
+  ...LEER,
   "plan:index": { value: ["05.10-11.10.26", TAG], version: 3 },
   "app:stammdaten": { value: { mitarbeiter: [{ id: "z1", name: "Zora Erfunden" }, { id: "y1", name: "Yann Probe" }] }, version: 7 },
   [`plan:week:${TAG}`]: { value: altWoche, version: 11 },
@@ -99,7 +104,9 @@ describe("--lesen-aus : l'essai à blanc", () => {
     await expect(tuer("production", "update public.app_state set value = '1', version = 2 where key = 'plan:index' and version = 1 returning key")).rejects.toThrow(/refusée/);
     await expect(tuer("production", "insert into public.app_state (key) values ('x') returning key")).rejects.toThrow(/refusée/);
     expect(await tuer("production", `with c as (select 1) select public.plan_woche_lesen('${TAG}') as r from c`)).toEqual([{ r: { ok: true } }]);
-    expect(await tuer("production", "select value, version from public.app_state where key = 'fehlt'")).toEqual([]);
+    //  06.11 (étape 5) : absente du FICHIER = refus ; absente de la BASE = { value: null }.
+    await expect(tuer("production", "select value, version from public.app_state where key = 'fehlt'")).rejects.toThrow(/absente du fichier/);
+    expect(await dateiSql({ fehlt: { value: null, version: null } })("production", "select value, version from public.app_state where key = 'fehlt'")).toEqual([]);
   });
 });
 
@@ -111,5 +118,58 @@ describe("--schluessel-liste", () => {
     expect(journal).toEqual([]);
     for (const k of ["plan:index", "app:stammdaten", `plan:week:${TAG}`, "state:ist", "state:conf2", `backup:okt-umschluesseln:${TAG}`]) expect(r.out).toContain(k);
     expect(r.out.join("\n")).toMatch(/APPELS RPC \(0\)/);
+  });
+});
+
+describe("étape 5 : les lectures ne devinent pas", () => {
+  const ohne = (k) => { const d = { ...DATEN }; delete d[k]; return d; };
+  const datei = (name, daten) => { const f = join(dir, name); writeFileSync(f, JSON.stringify(daten)); return f; };
+  const ARGS = ["--welt=prod", "--montag=12.10"];
+  it("une clé absente du fichier : refus en dur, la clé nommée", async () => {
+    const r = await jouer([...ARGS, `--klassor=${xlsx}`, `--lesen-aus=${datei("ohne.json", ohne("state:lnklaerung"))}`]);
+    expect(r.code).toBe(2);
+    expect(r.out.join("\n")).toMatch(/state:lnklaerung/);
+    expect(r.out.join("\n")).not.toMatch(/Rien n'a été écrit/);
+  });
+  it("une lecture qui échoue : refus en dur, la clé nommée", async () => {
+    const tuer = async (w, q) => { if (/state:lnklaerung/.test(q)) throw new Error("coupure"); return bouchon(DATEN, [])(w, q); };
+    const r = await jouer([...ARGS, `--klassor=${xlsx}`], { sqlTuer: tuer });
+    expect(r.code).toBe(2);
+    expect(r.out.join("\n")).toMatch(/state:lnklaerung.*coupure|coupure.*state:lnklaerung/);
+  });
+  it("une valeur illisible : refus en dur", async () => {
+    const r = await jouer([...ARGS, `--klassor=${xlsx}`], { sqlTuer: bouchon({ ...DATEN, "state:lnklaerung": { value: "{kaputt", version: 1 } }, []) });
+    expect(r.code).toBe(2);
+    expect(r.out.join("\n")).toMatch(/state:lnklaerung.*illisible/);
+  });
+  it("les fils de chat : imprimés ; un magasin de fil absent du fichier est un refus", async () => {
+    const SL = "12-10-18-10-26";
+    const zwei = { ...DATEN, "state:chatindex": { value: [`b_${SL}_b0`, `d_b_${SL}_b0_yann-probe__zora-erfunden`], version: 2 },
+      [`chat:konv:b_${SL}_b0`]: { value: { messages: [{ id: "m1", text: "t" }] }, version: 1 },
+      [`chat:konv:d_b_${SL}_b0_yann-probe__zora-erfunden`]: { value: { messages: [{ id: "m2", text: "t" }] }, version: 1 } };
+    const ok = await jouer([...ARGS, `--klassor=${xlsx}`, `--lesen-aus=${datei("chat.json", zwei)}`]);
+    expect(ok.code).toBe(0);
+    expect(ok.out.join("\n")).toMatch(/state:chatindex : 0 déplacée\(s\), 2 inchangée\(s\)/);
+    //  Le Kasten passe en index 1 (un Kasten vide le précède) : le fil le suit, et son magasin doit être lu.
+    const vorne = { ...zwei, "state:chatindex": { value: [`b_${SL}_b0`, `b_${SL}_b1`], version: 2 }, [`plan:week:${TAG}`]: { value: { ...altWoche, blocks: [{ ...altWoche.blocks[0], t: ["Probe Sued", "", "", "", "", "", ""] }, altWoche.blocks[0]] }, version: 11 } };
+    const fehlt = await jouer([...ARGS, `--klassor=${xlsx}`, `--lesen-aus=${datei("chat2.json", vorne)}`]);
+    expect(fehlt.code).toBe(2);
+    expect(fehlt.out.join("\n")).toMatch(/chat:konv:/);
+  });
+  it("le retour d'une famille de valeurs ne remet que les chaînes recalées", async () => {
+    const ersetzt = [{ pfad: [0, "ref", "baustelleKey"], von: `${TAG}|0|0`, nach: `${TAG}|1|0` }];
+    const photo = { schluessel: { "state:koordination": { value: [{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }], version: 4, ersetzungen: ersetzt } } };
+    const jetzt = [{ id: "t1", ref: { baustelleKey: `${TAG}|1|0` } }, { id: "t9" }];
+    const geschrieben = [];
+    const tuer = async (_w, q) => {
+      if (/^update public\.app_state/.test(q)) { geschrieben.push(q); return [{ key: "x" }]; }
+      if (/backup:woche-ersetzen:T1/.test(q)) return [{ value: photo, version: 1 }];
+      if (/state:koordination/.test(q)) return [{ value: jetzt, version: 5 }];
+      return [];
+    };
+    const r = await jouer(["--welt=prod", "--wiederherstellen=T1", "--anwenden"], { sqlTuer: tuer });
+    expect(r.code).toBe(0);
+    const wert = /set value = '((?:[^']|'')*)'/.exec(geschrieben[0])[1].replace(/''/g, "'");
+    expect(JSON.parse(wert)).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t9" }]);
   });
 });

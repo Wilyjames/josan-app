@@ -77,7 +77,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
-import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
+import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
 import { planTabellenSchreiben } from "./plan-tabellen.mjs";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
@@ -108,8 +108,12 @@ export function dateiSql(daten) {
     const q = String(query);
     const k = new RegExp(`^select value, version from ${APP_STATE.replace(".", "\\.")} where key = '((?:[^']|'')*)'$`).exec(q.trim());
     if (k) {
-      const e = d[literal(k[1])];
-      return e && typeof e === "object" && "value" in e ? [{ value: e.value, version: e.version }] : [];
+      const schluessel = literal(k[1]);
+      //  Une clé absente du FICHIER n'est pas une clé absente de la base : on
+      //  ne sait pas, donc on refuse (étape 5). Absente de la base = { "value": null }.
+      if (!Object.prototype.hasOwnProperty.call(d, schluessel)) throw new Error(`clé absente du fichier --lesen-aus : ${schluessel} (ajoute-la, avec { "value": null } si elle n'existe pas en base)`);
+      const e = d[schluessel];
+      return e && typeof e === "object" && e.value != null ? [{ value: e.value, version: e.version }] : [];
     }
     const r = /select public\.plan_woche_lesen\('((?:[^']|'')*)'\) as r/.exec(q);
     if (r && !/\b(update|insert|delete)\b/i.test(q.replace(/'(?:[^']|'')*'/g, "''")) && !/plan_woche_schreiben/.test(q)) {
@@ -132,6 +136,19 @@ async function lesen(welt, key) {
   const l = await SQL(welt, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
   if (!Array.isArray(l)) throw new Error(`lecture de ${key} illisible`);
   return l.length ? { value: l[0].value, version: l[0].version } : null;
+}
+//  06.11.2026 (étape 5) — LE PLAN NE DEVINE PAS CE QU'IL N'A PAS LU. Une
+//  lecture qui échoue, ou une valeur présente mais illisible, arrête l'outil
+//  (code 2, rien n'est écrit) en nommant la clé : la prendre pour absente
+//  ferait recaler une semaine sans les entrées qu'elle porte.
+async function lesenStreng(welt, key) {
+  let r;
+  try { r = await lesen(welt, key); }
+  catch (e) { console.error(`REFUS : lecture de ${key} impossible (${e && e.message ? e.message : e}). Rien n'est écrit.`); process.exit(2); }
+  if (r && r.value != null && typeof r.value === "string" && r.value.trim() !== "null" && jsonOderNull(r.value) == null) {
+    console.error(`REFUS : ${key} est illisible (ni JSON ni objet). Rien n'est écrit.`); process.exit(2);
+  }
+  return r;
 }
 async function schreiben(welt, key, value, version) {
   const l = await SQL(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
@@ -164,7 +181,8 @@ async function wiederherstellen(welt, weltKurz, ts) {
     //  OKT-UMSCHLÜSSELN : un magasin recalé porte TOUTES les semaines ; le
     //  retour n'y remet que la semaine de la photo, et garde ce que l'app a
     //  écrit depuis pour les autres.
-    if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
+    if (Array.isArray(v.ersetzungen)) wert = JSON.stringify(wertZurueckspielen(jsonOderNull(jetzt.value), v.ersetzungen));
+    else if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
     await schreiben(welt, k, wert, jetzt.version);
     console.log(`  · ${k} remis`);
     if (k.startsWith("plan:week:")) await tabellenNachziehen(welt, k.slice(10), jsonOderNull(wert));
@@ -221,7 +239,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   catch (e) { console.error(`REFUS : le classeur ne se lit pas : ${klassor}\n  ${e && e.message ? e.message : e}`); process.exit(2); }
 
   //  ② L'ÉTIQUETTE se LIT dans l'index, elle ne se calcule pas.
-  const index = await lesen(welt, "plan:index");
+  const index = await lesenStreng(welt, "plan:index");
   const idx = jsonOderNull(index && index.value);
   const tags = Array.isArray(idx) ? idx : (idx && Array.isArray(idx.tags) ? idx.tags : []);
   const treffer = tags.map(String).filter((x) => x.startsWith(`${montag}-`));
@@ -238,14 +256,14 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   const ausKlassor = wochen[0];
 
   //  ③ LES FICHES, lues dans le même monde : la règle des noms est la sienne.
-  const sdRoh = await lesen(welt, "app:stammdaten");
+  const sdRoh = await lesenStreng(welt, "app:stammdaten");
   const sd = jsonOderNull(sdRoh && sdRoh.value);
   const mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : null;
   if (!mitarbeiter) { console.error("REFUS : app:stammdaten ne porte pas de liste `mitarbeiter`. Sans fiches, aucun nom ne peut être rattaché, et rien n'est touché."); process.exit(2); }
 
   //  ④ LA SEMAINE EN BASE, et sa sauvegarde dans un fichier, relue.
   const key = `plan:week:${tag}`;
-  const jetzt = await lesen(welt, key);
+  const jetzt = await lesenStreng(welt, key);
   if (!jetzt) { console.error(`REFUS : ${key} est absente de la base alors que l'index la nomme.`); process.exit(1); }
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const sicherung = sicherungZiel(`WORTLAUT-527-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
@@ -274,11 +292,22 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   //  OKT-UMSCHLÜSSELN : la semaine finale (jours partiels) et le recalage des
   //  clés positionnelles, lus dans le MÊME monde, avec leur version.
   const lesWerte = {}, lesVersion = {};
-  for (const k of umschluesselnZuLesen(tag)) {
-    const r = await lesen(welt, k);
-    if (r) { lesWerte[k] = jsonOderNull(r.value); lesVersion[k] = { value: r.value, version: r.version }; }
+  const einlesen = async (k) => {
+    const r = await lesenStreng(welt, k);
+    //  Lue et absente : la clé est dans `lesWerte` avec null (le plan sait qu'elle a été lue).
+    lesWerte[k] = r ? jsonOderNull(r.value) : null;
+    if (r) lesVersion[k] = { value: r.value, version: r.version };
+  };
+  for (const k of umschluesselnZuLesen(tag)) await einlesen(k);
+  let recal = seitenUmschluesseln({ tag, alt, neu, werte: lesWerte, tage });
+  //  Les fils de chat : leurs magasins ne se connaissent qu'après state:chatindex.
+  //  Seconde passe, puis refus s'il en manque encore.
+  if (recal.chatZuLesen && recal.chatZuLesen.length) {
+    for (const k of recal.chatZuLesen) await einlesen(k);
+    recal = seitenUmschluesseln({ tag, alt, neu, werte: lesWerte, tage });
+    if (recal.chatZuLesen.length) { console.error(`REFUS : magasins de fils de chat non lus : ${recal.chatZuLesen.join(", ")}. Rien n'est écrit.`); process.exit(2); }
   }
-  const recal = seitenUmschluesseln({ tag, alt, neu, werte: lesWerte, tage });
+  const gelesenKeys = Object.keys(lesWerte);
   const kompakt = packWeek(unpackWeek(packWeek(recal.woche)));
   const vorher = wocheZaehlen(alt, true), nachher = wocheZaehlen(kompakt);
   const vergleich = schichtenVergleich(alt, unpackWeek(kompakt));
@@ -339,6 +368,13 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   console.log(`    recalées par repli : ${replis}`);
   if (recal.materialVerworfen) console.log(`    ⚠ ${recal.materialVerworfen} matériel(s) du classeur hors des jours remplacés : NON repris`);
   const zuSchreiben = umschluesselnZuSchreiben(recal);
+  //  Comment le retour remettra chaque clé : la sauvegarde et les magasins de
+  //  fil entiers ; une famille de valeurs par ses seules chaînes recalées ;
+  //  les autres magasins pour la seule semaine.
+  const ersetzungenVon = new Map(recal.familien.filter((f) => f.ersetzungen && f.ersetzungen.length).map((f) => [f.key, f.ersetzungen]));
+  const photoArt = (z) => (z.beiseite || z.key.startsWith("chat:konv:") ? {}
+    : ersetzungenVon.has(z.key) ? { ersetzungen: ersetzungenVon.get(z.key) }
+    : { nurWoche: tag, wi: tags.map(String).indexOf(tag) });
   console.log(`  sauvegarde fichier : ${sicherung}`);
 
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
@@ -354,7 +390,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   //  Toutes les clés LUES, pas seulement celles qui s'écrivent : une entrée
   //  posée entre le plan et l'écriture dans un magasin que le plan laissait
   //  tel quel resterait sinon sur une position qui a changé de personne.
-  for (const z of umschluesselnZuLesen(tag).map((key2) => ({ key: key2 }))) {
+  for (const z of gelesenKeys.map((key2) => ({ key: key2 }))) {
     const n = await lesen(welt, z.key); const v = lesVersion[z.key];
     if ((n ? n.version : null) !== (v ? v.version : null)) { console.error(`REFUS : ${z.key} a bougé pendant le plan (version ${v ? v.version : "absente"} → ${n ? n.version : "absente"}). Rien n'est écrit.`); process.exit(1); }
   }
@@ -366,7 +402,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
       //  OKT-UMSCHLÜSSELN : chaque clé recalée est dans la photo ; la clé de
       //  sauvegarde qui n'existait pas encore y est notée comme créée.
       ...Object.fromEntries(zuSchreiben.map((z) => [z.key, !lesVersion[z.key] ? { neuAngelegt: true }
-        : { value: lesVersion[z.key].value, version: lesVersion[z.key].version, ...(z.beiseite ? {} : { nurWoche: tag, wi: tags.map(String).indexOf(tag) }) }])) } }));
+        : { value: lesVersion[z.key].value, version: lesVersion[z.key].version, ...photoArt(z) }])) } }));
   const rp = jsonOderNull((await lesen(welt, photoKey) || {}).value);
   if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"]) || zuSchreiben.some((z) => !rp.schluessel[z.key])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);

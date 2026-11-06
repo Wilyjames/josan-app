@@ -47,7 +47,8 @@
 //  et le motif dit où elle est maintenant.
 // ============================================================
 import { wochenMerkmale } from "./kw41Loeschplan.js";
-import { effektiveZelle } from "../woche.js";
+import { effektiveZelle, weekEinsaetze } from "../woche.js";
+import { baustelleFadenName } from "../../modules/chat/logic.js";
 import { namensSchluessel } from "../format.js";
 
 const t = (v) => String(v == null ? "" : v).trim();
@@ -64,7 +65,7 @@ export const KASTEN_FAMILIEN = Object.freeze(["state:ln", "state:rechnungzuordnu
  *  est comptée et listée (`unbehandelt`) ; l'outil refuse d'écrire tant
  *  qu'on ne l'a pas vue. */
 export const WERT_FAMILIEN = Object.freeze(["state:tankbelegzuordnung", "state:lnklaerung", "state:koordination", "state:sonstige_antraege",
-  "state:dispomsgs", "state:msgs", "state:chatindex", "state:fuelreq"]);
+  "state:dispomsgs", "state:msgs", "state:fuelreq"]);
 
 export const beiseiteSchluessel = (tag) => `backup:okt-umschluesseln:${wochenMerkmale(tag).tag}`;
 
@@ -496,6 +497,108 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     abschliessen(f, f.verschoben.length || f.beiseite.length, neuWert);
   }
 
+  //  ⓖ LES FILS DE CHAT (06.11, étape 5). Un fil de chantier s'appelle
+  //     `b_<slug>_b<bi>` (chat/logic.js `baustelleKonvId`) : il est rangé par
+  //     l'INDEX du Kasten. Un fil privé `d_b_<slug>_b<bi>_<a>__<b>` porte le
+  //     même index ; un fil de Schicht `s_<slug>_b<bi>_t<d>` porte aussi le
+  //     jour. Leurs messages vivent sous `chat:konv:<id>`, et `state:chatindex`
+  //     les énumère. Un fil ne doit jamais changer de chantier (donc de
+  //     personnes) ni disparaître :
+  //       · le fil d'un Kasten va au chantier du MÊME NOM dans la semaine
+  //         finale (`baustelleFadenName`, la règle de fusion n°485) : il reste
+  //         où il est si son index y porte encore ce chantier, sinon il rejoint
+  //         le fil canonique (plus petit index) du chantier ;
+  //       · un Kasten sans nom suit son Kasten (kastenTabelle) ; un fil de
+  //         Schicht suit sa Schicht ;
+  //       · plusieurs fils qui arrivent au même id sont réunis, chaque message
+  //         une fois (par son id) ;
+  //       · sans destination unique : le magasin entier va dans la sauvegarde,
+  //         listé, et son ancien id est vidé — il ne parle plus au nom d'un
+  //         autre chantier.
+  //     Les magasins `chat:konv:<id>` doivent avoir été LUS : ceux qui
+  //     manquent sont rendus dans `chatZuLesen`, et l'outil refuse d'écrire
+  //     sans eux.
+  const chatZuLesen = [];
+  if (hat("state:chatindex") && Array.isArray(werte["state:chatindex"])) {
+    const key = "state:chatindex"; const f = neueFamilie(key);
+    const namen = (week) => {
+      const m = new Map();
+      for (const e of weekEinsaetze(week)) { if (!e || !e.name || m.has(e.block)) continue; const n = baustelleFadenName(e.baustelle); if (n) m.set(e.block, n); }
+      return m;
+    };
+    const altNamen = namen(alt), finNamen = namen(fin);
+    const kanon = new Map();
+    for (const [b, n] of [...finNamen].sort((x, y) => x[0] - y[0])) if (!kanon.has(n)) kanon.set(n, b);
+    const kastenFaden = (bi) => {
+      const n = altNamen.get(bi);
+      if (n) {
+        if (finNamen.get(bi) === n) return { bi };
+        return kanon.has(n) ? { bi: kanon.get(n) } : { grund: `le chantier « ${n} » n'est plus dans la semaine finale` };
+      }
+      const z = kaesten.get(bi);
+      return z && z.bi != null ? { bi: z.bi } : { grund: z ? z.grund : `Kasten ${bi} absent de la semaine d'avant` };
+    };
+    const esc = M.slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const RE_B = new RegExp(`^(d_)?b_${esc}_b(\\d+)(_.+)?$`);
+    const RE_S = new RegExp(`^(d_)?s_${esc}_b(\\d+)_t(\\d+)(_.+)?$`);
+    const fadenZiel = (id) => {
+      let m;
+      if ((m = RE_S.exec(id))) {
+        if (!m[1] && m[4]) return null;
+        const z = schichten.get(`${m[2]}:${m[3]}`);
+        return !z ? { grund: "Schicht absente de la semaine d'avant" } : z.bi == null ? { grund: z.grund } : { id: `${m[1] || ""}s_${M.slug}_b${z.bi}_t${m[3]}${m[4] || ""}` };
+      }
+      if ((m = RE_B.exec(id))) {
+        if (!m[1] && m[3]) return null;
+        const z = kastenFaden(+m[2]);
+        return z.grund ? z : { id: `${m[1] || ""}b_${M.slug}_b${z.bi}${m[3] || ""}` };
+      }
+      return null;
+    };
+    const ziele = new Map(); const neuIndex = []; const weg = [];
+    for (const id of werte[key]) {
+      const z = typeof id === "string" ? fadenZiel(id) : null;
+      if (!z) { if (!neuIndex.includes(id)) neuIndex.push(id); continue; }
+      if (z.grund) { weg.push({ id, grund: z.grund }); if (!neuIndex.includes(id)) neuIndex.push(id); continue; }
+      ziele.set(id, z.id);
+      if (!neuIndex.includes(z.id)) neuIndex.push(z.id);
+      if (z.id === id) f.unveraendert += 1; else f.verschoben.push({ von: id, nach: z.id });
+    }
+    //  Les magasins touchés : chaque source qui bouge, chaque cible, chaque fil de côté.
+    const quellenVon = new Map();
+    for (const [von, nach] of ziele) quellenVon.set(nach, [...(quellenVon.get(nach) || []), von]);
+    const betroffen = new Set([...f.verschoben.flatMap((v) => [v.von, v.nach]), ...weg.map((w) => w.id)]);
+    const gelesen = (k) => Object.prototype.hasOwnProperty.call(werte, k);
+    for (const id of betroffen) if (!gelesen(`chat:konv:${id}`)) chatZuLesen.push(`chat:konv:${id}`);
+    const chatNeu = {};
+    if (!chatZuLesen.length) {
+      const laden = (id) => { const v = werte[`chat:konv:${id}`]; return istObjekt(v) ? v : null; };
+      for (const id of betroffen) {
+        const quellen = quellenVon.get(id) || [];
+        const eigen = laden(id);
+        const basis = quellen.includes(id) ? eigen : (quellen.length ? laden(quellen[0]) : eigen);
+        if (!quellen.length) { if (eigen && (eigen.messages || []).length) chatNeu[`chat:konv:${id}`] = { ...eigen, messages: [] }; continue; }
+        const gesehen = new Set(); const messages = [];
+        for (const q of [...quellen.filter((x) => x === id), ...quellen.filter((x) => x !== id)]) {
+          for (const msg of ((laden(q) || {}).messages || [])) {
+            const mid = istObjekt(msg) && t(msg.id) ? t(msg.id) : JSON.stringify(msg);
+            if (gesehen.has(mid)) continue; gesehen.add(mid); messages.push(msg);
+          }
+        }
+        const neuWert = { ...(basis || {}), messages };
+        if (JSON.stringify(neuWert) !== JSON.stringify(eigen || { messages: [] })) chatNeu[`chat:konv:${id}`] = neuWert;
+      }
+      for (const w of weg) {
+        const v = laden(w.id);
+        f.beiseite.push({ von: w.id, wert: w.id, grund: w.grund });
+        if (v && (v.messages || []).length) beiseiteAlle.push({ key: `chat:konv:${w.id}`, von: `chat:konv:${w.id}`, wert: v, grund: w.grund });
+      }
+    } else for (const w of weg) f.beiseite.push({ von: w.id, wert: w.id, grund: w.grund });
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    f.chatNeu = chatNeu;
+    abschliessen(f, JSON.stringify(neuIndex) !== JSON.stringify(werte[key]), neuIndex);
+  }
+
   //  ⓕ LES MAGASINS DE VALEURS (06.11, étape 4). Une chaîne qui EST une
   //     référence positionnelle complète de la semaine est recalée par la
   //     même règle :
@@ -540,22 +643,23 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   };
   for (const key of WERT_FAMILIEN) {
     if (!hat(key)) continue;
-    const f = neueFamilie(key); const revue = []; let gesehen = false;
-    const gehen = (v, pfad) => {
+    const f = neueFamilie(key); const revue = []; let gesehen = false; f.ersetzungen = [];
+    const gehen = (v, pfad, weg = []) => {
       if (typeof v === "string") {
         const r = wertRef(v);
         if (r == null) { if (nenntTag(v)) revue.push({ pfad, ref: v, grund: "nomme la semaine sans être une référence positionnelle reconnue" }); return v; }
         gesehen = true;
         if (r.grund) { revue.push({ pfad, ref: v, grund: r.grund }); return v; }
-        if (r.neu === v) f.unveraendert += 1; else f.verschoben.push({ von: `${pfad}=${v}`, nach: `${pfad}=${r.neu}`, ...(r.repli ? { repli: r.repli } : {}) });
+        if (r.neu === v) f.unveraendert += 1;
+        else { f.verschoben.push({ von: `${pfad}=${v}`, nach: `${pfad}=${r.neu}`, ...(r.repli ? { repli: r.repli } : {}) }); f.ersetzungen.push({ pfad: weg, von: v, nach: r.neu }); }
         return r.neu;
       }
-      if (Array.isArray(v)) return v.map((x, i) => gehen(x, `${pfad}[${i}]`));
+      if (Array.isArray(v)) return v.map((x, i) => gehen(x, `${pfad}[${i}]`, [...weg, i]));
       if (istObjekt(v)) {
         const o = {};
         for (const [k2, x] of Object.entries(v)) {
           if (nenntTag(k2)) revue.push({ pfad: `${pfad}${pfad ? "." : ""}${k2}`, ref: k2, grund: "une CLÉ d'objet nomme la semaine : non renommée" });
-          o[k2] = gehen(x, `${pfad}${pfad ? "." : ""}${k2}`);
+          o[k2] = gehen(x, `${pfad}${pfad ? "." : ""}${k2}`, [...weg, k2]);
         }
         return o;
       }
@@ -573,19 +677,21 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     ? { tag: M.tag, eintraege: [...(vorher ? vorher.eintraege : []), ...beiseiteAlle.map((b) => ({ key: b.key, von: b.von, wert: b.wert, grund: b.grund }))] }
     : undefined;
 
-  return { merkmale: M, woche: fin, herkunft, materialVerworfen, familien, beiseiteKey, beiseiteNeu, unbehandelt };
+  return { merkmale: M, woche: fin, herkunft, materialVerworfen, familien, beiseiteKey, beiseiteNeu, unbehandelt, chatZuLesen };
 }
 
 /** Les clés que le recalage ÉCRIT (avec leur nouvelle valeur). */
 export function umschluesselnZuSchreiben(plan) {
   const l = (plan && plan.familien ? plan.familien : []).filter((f) => f.neu !== undefined).map((f) => ({ key: f.key, neu: f.neu }));
+  //  Les magasins des fils de chat déplacés, réunis ou mis de côté.
+  for (const f of (plan && plan.familien) || []) for (const [key, neu] of Object.entries(f.chatNeu || {})) l.push({ key, neu });
   if (plan && plan.beiseiteNeu) l.push({ key: plan.beiseiteKey, neu: plan.beiseiteNeu, beiseite: true });
   return l;
 }
 
 /** Les clés que l'outil doit LIRE pour le recalage. */
 export function umschluesselnZuLesen(tag) {
-  return ["plan:index", ...EINSATZ_FAMILIEN, ...PERSONEN_FAMILIEN, "state:warueck", ...KASTEN_FAMILIEN, "state:hinweise", ...WERT_FAMILIEN, beiseiteSchluessel(tag)];
+  return ["plan:index", ...EINSATZ_FAMILIEN, ...PERSONEN_FAMILIEN, "state:warueck", ...KASTEN_FAMILIEN, "state:hinweise", ...WERT_FAMILIEN, "state:chatindex", beiseiteSchluessel(tag)];
 }
 
 // ------------------------------------------------------------
@@ -599,6 +705,11 @@ export function umschluesselnZuLesen(tag) {
 // ------------------------------------------------------------
 export function wocheZurueckspielen({ tag, key, jetzt, photo, wi = -1 }) {
   const M = wochenMerkmale(tag);
+  if (key === "state:chatindex") {
+    const gehoert = (id) => typeof id === "string" && new RegExp(`^(d_)?[bs]_${M.slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}_b\\d+`).test(id);
+    const rest = (Array.isArray(jetzt) ? jetzt : []).filter((id) => !gehoert(id));
+    return [...rest, ...(Array.isArray(photo) ? photo : []).filter((id) => gehoert(id) && !rest.includes(id))];
+  }
   if (key === "state:warueck") {
     const gehoert = (r) => istObjekt(r) && t(r.tag) === M.tag;
     return [...(Array.isArray(jetzt) ? jetzt : []).filter((r) => !gehoert(r)), ...(Array.isArray(photo) ? photo : []).filter(gehoert)];
@@ -611,5 +722,23 @@ export function wocheZurueckspielen({ tag, key, jetzt, photo, wi = -1 }) {
   const neu = {};
   for (const [k, v] of Object.entries(istObjekt(jetzt) ? jetzt : {})) if (!gehoert(k)) neu[k] = v;
   for (const [k, v] of Object.entries(istObjekt(photo) ? photo : {})) if (gehoert(k)) neu[k] = v;
+  return neu;
+}
+
+/** Le retour d'une famille de VALEURS : chaque chaîne recalée revient à son
+ *  ancienne forme, au même chemin, SEULEMENT si elle y porte encore la valeur
+ *  que le recalage a écrite. Ce que l'app a écrit depuis (une tâche ajoutée,
+ *  une référence changée) reste. */
+export function wertZurueckspielen(jetzt, ersetzungen) {
+  const neu = kopie(jetzt);
+  for (const e of ersetzungen || []) {
+    const weg = Array.isArray(e && e.pfad) ? e.pfad : null;
+    if (!weg) continue;
+    if (!weg.length) { if (neu === e.nach) return e.von; continue; }
+    let o = neu;
+    for (const s2 of weg.slice(0, -1)) { o = o == null ? undefined : o[s2]; }
+    const letzt = weg[weg.length - 1];
+    if (o != null && typeof o === "object" && o[letzt] === e.nach) o[letzt] = e.von;
+  }
   return neu;
 }
