@@ -416,3 +416,12 @@ Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. P
 - ESLint sur les fichiers touchés **0**, build **0**.
 - Invariants : App.jsx 22520, roles.js 1901, styles.js 21440.
 - merge-tree : ce17d6730 et d5ef38fbc contre a1f95e4a4 et contre d772bf88e → **0 conflit**. Aucune autre branche coord/* ne touche les fichiers du delta.
+
+# Note T5-bis — 170100 de glocke-droits (b5dd804c5) contre droits-fuites (2026-11-06 21:3xZ)
+
+- 20261107170100 dit reprendre « mot pour mot » glocke_zurueckziehen de 120100. Or 120500 (⑨, B2 tour 2/3) l'a redéfinie avec la clause
+  `and not (public.glocke_ist_stueck(n.typ, n.quelle_id) and public.glocke_med_verdeckt(n.quelle_id, n.an))`. 170100 la perd.
+- Mesuré (arbre jetable ce17d6730 + b5dd804c5 + d772bf88e, PGlite) : droits-fuites 181/183, rouges = b2 « ② Lohn retire … PAS celle d'une pièce médicale »
+  et b3 « Lohn ne retire pas la cloche d'une pièce purgée ». Même arbre SANS 170100 : 183/183. Log : sondes/t5-glocke/.
+- BLOQUANT droits pour glocke-droits (pas pour droits-fuites) : un profil sans dokumente.medizinisch.select retire de nouveau l'échéance d'une pièce médicale.
+  Correctif : 170100 doit partir de la définition de 120500 (dernière), clause médicale gardée, + sa clause chat.

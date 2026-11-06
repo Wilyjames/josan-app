@@ -1,0 +1,54 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/7ae269cc-4a2e-5125-bc8f-d93c363a2989/scratchpad/wg
+
+ ❯ |baenke| src/__tests__/droits-fuites/b3-tour3-pglite.test.js (39 tests | 1 failed) 12677ms
+     × glocke_zurueckziehen : Lohn ne retire pas la cloche d'une pièce purgée (il ne la voit pas) 15ms
+ ❯ |baenke| src/__tests__/droits-fuites/b2-verwaltung-medizin-pglite.test.js (47 tests | 1 failed) 13990ms
+     × ② glocke_zurueckziehen : Lohn retire la cloche d'une pièce ordinaire, PAS celle d'une pièce médicale ; la Verwaltung, si 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/droits-fuites/b2-verwaltung-medizin-pglite.test.js > B2 tour 2 · ② ⑥a les cloches d'échéance d'une pièce médicale > ② glocke_zurueckziehen : Lohn retire la cloche d'une pièce ordinaire, PAS celle d'une pièce médicale ; la Verwaltung, si
+AssertionError: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ src/__tests__/droits-fuites/b2-verwaltung-medizin-pglite.test.js:495:15
+    493|   it("② glocke_zurueckziehen : Lohn retire la cloche d'une pièce ordin…
+    494|     const n = await als(db, "lohn", async () => (await q("select publi…
+    495|     expect(n).toBe(1);
+       |               ^
+    496|     const offen = (await q("select quelle_id from public.notifications…
+    497|     expect(offen).toEqual(expect.arrayContaining([ID.med, ID.maFremd, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |baenke| src/__tests__/droits-fuites/b3-tour3-pglite.test.js > tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed > glocke_zurueckziehen : Lohn ne retire pas la cloche d'une pièce purgée (il ne la voit pas)
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ src/__tests__/droits-fuites/b3-tour3-pglite.test.js:211:15
+    209|   it("glocke_zurueckziehen : Lohn ne retire pas la cloche d'une pièce …
+    210|     const n = await als(db, "lohn", async () => (await q("select publi…
+    211|     expect(n).toBe(0);
+       |               ^
+    212|   });
+    213| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 9 passed (11)
+      Tests  2 failed | 181 passed (183)
+   Start at  22:31:43
+   Duration  45.43s (transform 4.42s, setup 369ms, import 4.54s, tests 143.28s, environment 1ms)
+
