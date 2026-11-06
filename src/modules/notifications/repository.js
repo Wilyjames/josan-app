@@ -1145,7 +1145,9 @@ const fehltLesestand = (error) => !!error && String(error.code || "") !== "42501
   && (/^(PGRST200|PGRST202|42883|42P01)$/.test(String(error.code || ""))
     || /could not find (the function|a relationship)|schema cache/i.test(String(error.message || "")));
 /** Nur für Tests : den Rückfall wieder zurücksetzen. */
-export function _lesestandZuruecksetzen() { lesestandJeProfil = true; }
+export function _lesestandZuruecksetzen() { lesestandJeProfil = true; mitSichtbarAb = true; }
+// 06.11 (relecture finale m1) : la lecture COMPLÈTE demande aussi sichtbar_ab (20261106140000) ; un serveur sans la colonne (42703) → une fois sans elle, comme le Lesestand.
+let mitSichtbarAb = true;
 function zeilenGeteilt(uid, lesen) {
   const k = uid + "|" + tabellenStand;
   const laufend = laufendeLesungen.get(k);
@@ -1235,12 +1237,12 @@ const tables = {
     // borne fixe (300 le premier jour) cachait les plus anciens, non lus et
     // échéances compris, sans le dire. Une page d'erreur arrête tout et JETTE.
     // EXT-32 P14 (28.10.2026) : la 1re page demande aussi le COMPTE exact ; les pages restantes partent ENSEMBLE, à la taille effective de la 1re (plafond serveur tenu), et la lecture s'arrête au compte — plus de page vide au bout ni de file d'allers-retours. Sans compte, ou pages en deçà du compte : comme avant, jusqu'à une page VIDE.
-    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
+    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitSichtbarAb ? ",sichtbar_ab" : "") + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
       .eq("empfaenger_id", uid).is("zurueckgezogen_am", null).neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
       .order("created_at", { ascending: false }).order("id", { ascending: true }).range(von, bis);
     const OHNE_STAND = Symbol("ohneStand");
     // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht — einmal ohne sie von vorn, mit dem gelesen_am der Zeile. 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire », et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
-    const pruefen = (a, mitStand) => { if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
+    const pruefen = (a, mitStand) => { if (a.error && mitSichtbarAb && String(a.error.code || "") === "42703" && /sichtbar_ab/.test(String(a.error.message || ""))) { mitSichtbarAb = false; return OHNE_STAND; } if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
     for (;;) {
       const mitStand = lesestandJeProfil, erste = await seite(0, LISTE_SEITE - 1, mitStand, true), data = pruefen(erste, mitStand);
       if (data === OHNE_STAND) continue;

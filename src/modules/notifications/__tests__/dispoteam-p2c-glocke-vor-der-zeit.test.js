@@ -6,7 +6,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const faux = vi.hoisted(() => ({ backend: "tables", tabelle: [] }));
+const faux = vi.hoisted(() => ({ backend: "tables", tabelle: [], selects: [], ohneSpalte: false }));
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
   return { ...echt, backendFuer: (d) => (d === "notifications" ? faux.backend : "kv"), kvAus: () => false };
@@ -16,7 +16,13 @@ function anfrage() {
   const b = new Proxy({}, { get(_, p) {
     if (p === "then") {
       const bereich = schritte.find((x) => x[0] === "range");
-      const data = bereich ? faux.tabelle.slice(bereich[1], bereich[2] + 1) : faux.tabelle;
+      // 06.11 (relecture finale m1) : le mock RESPECTE les colonnes du select — un champ non demandé ne revient pas ;
+      // `ohneSpalte` : un serveur sans 20261106140000 répond 42703 à « sichtbar_ab ».
+      const sel = schritte.find((x) => x[0] === "select"); faux.selects.push(sel && sel[1]);
+      if (faux.ohneSpalte && sel && /sichtbar_ab/.test(String(sel[1]))) return (ok) => Promise.resolve({ data: null, error: { code: "42703", message: "column notifications.sichtbar_ab does not exist" } }).then(ok);
+      const cols = sel ? String(sel[1]).split(",").map((c) => c.trim()).filter((c) => /^[a-z_]+$/.test(c)) : null;
+      const roh = bereich ? faux.tabelle.slice(bereich[1], bereich[2] + 1) : faux.tabelle;
+      const data = cols ? roh.map((z) => Object.fromEntries(cols.filter((c) => c in z).map((c) => [c, z[c]]))) : roh;
       return (ok) => Promise.resolve({ data, error: null }).then(ok);
     }
     return (...args) => { schritte.push([p, ...args]); return b; };
@@ -33,6 +39,7 @@ vi.mock("../../../supabase.js", () => ({
 
 import { notificationsRepository, _gesendetVergessen, KV_NOTIF_V2_KEY } from "../repository.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
+import { glockeZeilen } from "../glockeZeilen.js";
 
 const WHO = { art: "dispo", drole: "einsatzleiter", kontoId: "u-eva" };
 const morgen = new Date(Date.now() + 864e5).toISOString();
@@ -42,6 +49,7 @@ const zeile = (quelle_id, extra = {}) => ({ id: "r-" + quelle_id, quelle_id, an:
 
 let store;
 beforeEach(() => {
+  faux.ohneSpalte = false;
   store = {};
   globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
   setDemo(false);
@@ -61,7 +69,20 @@ describe("MJ4 · tables : nicht vor der Zeit", () => {
   it("mn4 · nur die Spalte sichtbar_ab (Weg notify, daten leer) : ebenfalls unsichtbar", async () => {
     faux.backend = "tables";
     faux.tabelle = [zeile("dm:p3:konto:u-eva", { daten: null, sichtbar_ab: morgen })];
+    // m1 : la LECTURE COMPLÈTE aussi (mémoire incrémentale vidée : pas d'héritage du test d'avant).
+    glockeZeilen.vergessen(); faux.selects.length = 0;
     expect((await notificationsRepository.list(WHO)).map((n) => n.id)).not.toContain("dm:p3:konto:u-eva");
+    expect(faux.selects.some((x) => /sichtbar_ab/.test(String(x))), "la lecture complète demande sichtbar_ab").toBe(true);
+  });
+  it("m1/m6 · serveur SANS 20261106140000 (42703 sur sichtbar_ab) : la lecture complète se replie, pas d'erreur", async () => {
+    faux.backend = "tables"; faux.ohneSpalte = true;
+    faux.tabelle = [zeile("dm:p4:konto:u-eva", { daten: { sichtbarAb: morgen } }), zeile("dm:p5:konto:u-eva")];
+    glockeZeilen.vergessen(); faux.selects.length = 0;
+    try {
+      const ids = (await notificationsRepository.list(WHO)).map((n) => n.id);
+      expect(ids).toContain("dm:p5:konto:u-eva");
+      expect(ids).not.toContain("dm:p4:konto:u-eva");   // daten.sichtbarAb tient toujours
+    } finally { faux.ohneSpalte = false; }
   });
 });
 
