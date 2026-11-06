@@ -77,7 +77,8 @@ const setzen = (id = ID, bis = "2026-12-01") => eins(
   `insert into public.datencenter_zurueckstellungen (anomalie_id, bis, fakt) values ($1, $2::date, '["x"]')
    on conflict (anomalie_id) do update set bis = excluded.bis, fakt = excluded.fakt, zustand = 'aktiv' returning *`, [id, bis]);
 
-let nichtBerechtigt = "administrator";
+let nichtBerechtigt = "administrator";   // ni schreiben.dateien ni ansicht.datencenter
+let nurAnsicht = null;                    // ansicht.datencenter sans schreiben.dateien (ex. QM)
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
@@ -95,10 +96,12 @@ beforeAll(async () => {
       ('${OHNE}', 'o@test', 'dispo'), ('${MA}', 'ma@test', 'mitarbeiter');
   `);
   // un rôle v2 qui existe mais ne tient PAS schreiben.dateien (mesuré, pas supposé)
-  const r = await q(`select e.enumlabel as rolle from pg_enum e join pg_type t on t.oid = e.enumtypid
-    where t.typname = 'rolle' and not exists (select 1 from public.role_permissions rp
-      where rp.permission = 'schreiben.dateien' and rp.rolle::text = e.enumlabel) order by e.enumsortorder`);
-  nichtBerechtigt = r.length ? r[0].rolle : null;
+  const ohne = (p) => `not exists (select 1 from public.role_permissions rp where rp.permission = '${p}' and rp.rolle::text = e.enumlabel)`;
+  const mit = (p) => `exists (select 1 from public.role_permissions rp where rp.permission = '${p}' and rp.rolle::text = e.enumlabel)`;
+  const waehle = async (cond) => (await q(`select e.enumlabel as rolle from pg_enum e join pg_type t on t.oid = e.enumtypid
+    where t.typname = 'rolle' and ${cond} order by e.enumsortorder`))[0]?.rolle || null;
+  nichtBerechtigt = await waehle(`${ohne("schreiben.dateien")} and ${ohne("ansicht.datencenter")}`);
+  nurAnsicht = await waehle(`${ohne("schreiben.dateien")} and ${mit("ansicht.datencenter")}`);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -129,7 +132,7 @@ describe("droits : schreiben.dateien", () => {
     const lu = await als("verwaltung", GERAET_A, () => q("select * from public.datencenter_zurueckstellungen"));
     expect(lu.map((x) => x.anomalie_id)).toEqual([ID]);
   });
-  it("② un rôle sans le droit est refusé en écriture et ne lit rien", async () => {
+  it("② non autorisé ne lit pas : un rôle sans le droit est refusé en écriture et ne lit rien", async () => {
     expect(nichtBerechtigt, "un rôle sans schreiben.dateien doit exister dans l'énum").toBeTruthy();
     const e = await als(nichtBerechtigt, OHNE, () => fehler(setzen("autre:1")));
     expect(e).toMatch(/row-level security/i);
@@ -137,6 +140,11 @@ describe("droits : schreiben.dateien", () => {
     // changer la ligne d'un autre : 0 ligne touchée
     const n = await als(nichtBerechtigt, OHNE, () => q("update public.datencenter_zurueckstellungen set zustand = 'gehoben' returning 1"));
     expect(n).toHaveLength(0);
+  });
+  it("②ter un rôle qui voit la page sans droit d'écriture lit (droit de la vue) mais n'écrit pas", async () => {
+    expect(nurAnsicht, "un rôle ansicht.datencenter sans schreiben.dateien doit exister").toBeTruthy();
+    expect((await als(nurAnsicht, OHNE, () => q("select 1 from public.datencenter_zurueckstellungen"))).length).toBeGreaterThan(0);
+    expect(await als(nurAnsicht, OHNE, () => fehler(setzen("autre:3")))).toMatch(/row-level security/i);
   });
   it("② bis : la session Mitarbeiter est refusée aussi", async () => {
     expect(await als("mitarbeiter", MA, () => fehler(setzen("autre:2")))).toMatch(/row-level security/i);

@@ -10,8 +10,10 @@
 --
 -- RECHT : public.authorize('schreiben.dateien') — dasselbe Recht, das im Client die
 --  Knöpfe des Datencenters hütet (darfSchreiben("dateien", …) in DatencenterView).
---  Gelesen wird mit demselben Recht : wer den Report nicht setzen darf, sieht ihn
---  nicht (kein Konto ohne Recht, auch keine MA-Sitzung).
+--  GELESEN wird mit dem Recht, das die Anzeige hütet : 'ansicht.datencenter' (Menü
+--  « Datencenter », roles.js ALLOW "datencenter" ; Menüpunkt App.jsx:3458). Wer
+--  die Seite öffnen darf, sieht die Reports (auch ohne Schreibrecht, z. B. QM) ;
+--  kein Konto ohne Ansicht, auch keine MA-Sitzung.
 -- KEIN DELETE : keine DELETE-Policy, kein DELETE-Recht, kein DELETE hier. Einen
 --  Report aufheben = zustand 'gehoben' (UPDATE) ; die Zeile bleibt als Spur.
 -- REJOUABLE : if not exists / drop policy if exists / create or replace.
@@ -56,7 +58,7 @@ create trigger datencenter_zurueckstellung_stempel
 drop policy if exists dc_zurueck_lesen on public.datencenter_zurueckstellungen;
 create policy dc_zurueck_lesen on public.datencenter_zurueckstellungen
   for select to authenticated
-  using (public.authorize('schreiben.dateien'));
+  using (public.authorize('ansicht.datencenter'));
 
 drop policy if exists dc_zurueck_anlegen on public.datencenter_zurueckstellungen;
 create policy dc_zurueck_anlegen on public.datencenter_zurueckstellungen
