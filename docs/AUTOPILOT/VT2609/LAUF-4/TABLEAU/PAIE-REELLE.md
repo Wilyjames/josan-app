@@ -29,3 +29,8 @@ sont effacés en fin de lot.
   e360fbebc, même porte, câblage plus complet). UNE seule correction : la sienne. Les miennes sont retirées
   (1e2d6c649) ; mes deux bancs de l'audit lui sont transférés par le bus (verts sur la fusion, 6/6). Je garde m7
   (`mindestAusGeld` lit `sd`, repli `G.sd`). merge-tree 0 avec stat-kosten, lohn-buero, zf01.
+- 06.11 · 22:15Z · L-B3 posé (App.jsx, jeton A, 17 remplacements purs, 22520 tenu) ; 4 bancs de source repointés.
+  RENDU du paquet d'audit à C.aud-lohn (20261106T220715Z). Rapport anonyme de A reçu (20261106T220142Z) : constat
+  `PAIE-REELLE-CONSTAT.md` — A a rejoué l'ANCIEN régime (avant le 01.09.2026) ; dans le régime en vigueur, les 12 cas
+  synthétiques donnent les chiffres des fiches (banc `paie-reelle-faelle-a` 12/12, témoin LN éteint = chiffres
+  « app » de A). Aucun écart de règle : aucune correction de paie. Aucune donnée réelle n'est venue ici : rien à effacer.
