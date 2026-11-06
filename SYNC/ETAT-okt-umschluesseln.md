@@ -1,5 +1,6 @@
 # ÉTAT okt-umschluesseln
 
+- 2026-11-06 · okt-umschluesseln · réparation : essai prod lu (4202e617b) · R1 sans objet, R2 aucune écriture (10 colonnes hors fiche notées pour un futur lot), R3 2 fiches à reposer, R4 décisions humaines · en attente du hotfix prod et du signal
 - 2026-11-06 · okt-umschluesseln · réparation, corrections RENDU e688a77ba · --akteur=<uuid> obligatoire (actif, pas @josan-test.invalid) ; R2 sur empreintes md5, R3 sur faits : aucune valeur dans le fichier d'essai, valeurs relues à l'écriture et décision identique exigée · R1 11, R2 12, R3 12, R4 4 ; 16 mutants rouges · rien contre une base
 - 2026-11-06 · okt-umschluesseln · réparation des données RENDU 6ebf51601..c6f1d606f · R1 avis notifv2 → table, R2 stammdaten blob/ligne, R3 fiches dokumente v2, R4 audit ouvert (lecture seule) ; verrou REPARATUR_FREIGEGEBEN, essai à blanc, --pruefen · bancs R1 10, R2 8, R3 8, R4 4 ; 38 mutants rouges · rien contre une base
 - 2026-11-06 · okt-umschluesseln · étape 6 RENDU a3a5589c3 · --anwenden verrouillé dans le code, preuve de visibilité avant écriture, --pruefen=<ts> lecture seule ; compte et séquence ci-dessous · okt-pruefen-pglite 13, okt-essai-a-blanc 10 ; 18 mutants rouges · rien contre une base
@@ -36,3 +37,10 @@ Outils : `scripts/reparatur/r{1,2,3,4}-*.mjs`, décision pure dans `src/lib/repa
 - R4 : `node scripts/reparatur/r4-loeschaudit.mjs --welt=staging [--lesen-aus=…]` — LECTURE SEULE, pas de --anwenden : dit si la suppression est finie côté tables, liste les lignes kaskaden sans entrée au journal (fermée hors fenêtre / OUVERTE). La clôture : la reprise de l'app, après le hotfix.
 
 **Correction (e688a77ba)** : toute écriture (R1, R2, R3) et --pruefen de R3 exigent `--akteur=<uuid>` (le profil de Wilfrid) : refus s il manque, si le profil n est pas actif ou finit par @josan-test.invalid. Le fichier --abfragen de R2 ne porte que des empreintes md5 par champ ; celui de R3 que des faits (booléens, comptes). Les valeurs sont relues en direct au moment d écrire ; si leur décision diffère, refus.
+
+**Essai prod du 06.11 (4202e617b, lecture seule ; aucun identifiant de personne ici, les ids sortent de l'outil)** :
+- R1 sans objet en prod : les 14 avis unterkunft_freigegeben du 02.11 sont déjà en table (le constat « 12 perdues » venait d'un compte de test sous RLS). 2 avis visent un salarié sans compte : personne ne les lira.
+- R2 : aucune écriture justifiée. 2 fiches sans nom au blob : pour Wilfrid. CONSTAT pour un futur lot (aligner les colonnes hors getragene_felder) : 10 lignes mitarbeiter portent une valeur non neutre dans une colonne que la fiche ne déclare pas porter (funktionen : 3, aktiv=false : 3, gesperrte_funktionen : 4) ; l'app (ficheAusZeile) l'ignore, les lecteurs SQL de la colonne la voient. Liste : `node scripts/reparatur/r2-stammdaten.mjs --welt=prod`, section « COLONNES QUE LA FICHE NE PORTE PAS ».
+- R3 : la fusion est le 30.10 entre 08:53 et 08:54 UTC → `--von=2026-10-30T08:50:00Z --bis=2026-10-30T09:00:00Z --erwartet=2` ; 2 fiches à reposer, après le hotfix et sur le signal.
+- R4 : 6 audits ouverts ; Bruchsal (1 bloc planifié) : décision humaine ; « test » (0 bloc) : la reprise suffit ; 2 audits sans chantier nommé : décision humaine.
+- Profil de test admis pour --akteur seulement avec --testkonto-erlaubt (décision de Wilfrid). REPARATUR_FREIGEGEBEN = false jusqu'au signal après le hotfix.
