@@ -64,6 +64,6 @@ Section « ÉTAT DES FENÊTRES » : mise à jour à chaque relevé, avec les tê
 
 ## ÉTAT — 17:08 UTC · passations complètes
 
-- Les 12 fichiers `lots/*.md` sont sur origin/coord/uebergabe : anrufen-glocke, dispoteam-alle, dispoteam-audio, dispoteam-modern, droits-fuites, h2-bis, k3, ma-erreichbarkeit, notfall-sakra-A, okt, serene-h3. Chaque fenêtre vivante a confirmé « tout poussé : oui ».
+- Les 11 fichiers `lots/*.md` sont sur origin/coord/uebergabe : anrufen-glocke, dispoteam-alle, dispoteam-audio, dispoteam-modern, droits-fuites, h2-bis, k3, ma-erreichbarkeit, notfall-sakra-A, okt, serene-h3. Chaque fenêtre vivante a confirmé « tout poussé : oui ».
 - H2-bis : tour 7 rendu (tête 4aeeb0f2c), relecture lancée (PREUVE-T7.md à venir sur coord/preuves-h2b-t3).
 - K3 : la suite entière de t21 tourne toujours. La prod n'a pas changé.
