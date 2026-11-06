@@ -43,4 +43,4 @@ description: Les règles de travail d'un lot du LAUF 4 (josan-app) dans le cloud
 - La production, et la branche `v2-socle`.
 - Le mot de passe de campagne en clair, dans un fichier, un message ou un journal.
 - Le fichier d'un autre lot.
-- Un modèle 5.5 : seulement Sonnet 5 ou Opus 5 (clause 548).
+- Modèle : la clause 548 est LEVÉE par le propriétaire (06.11) ; claude-opus-5-5 est autorisé pour toute la flotte. Ne t’arrête pas sur le modèle.
