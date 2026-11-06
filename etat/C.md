@@ -9,7 +9,7 @@
 | serene-H3 | session_01XpNVG666mVbzDZpfuJW39h | première relecture | t6b 472d66bba (9b718b68) | en relecture, verdict ~21:40Z |
 | hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture complément | 6afe3fdfb (f0790b24) | en relecture, verdict ~21:20Z |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
-| faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | première relecture | 023358e58 (d5752b00) | en relecture, verdict visé ~21:35Z |
+| faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | première relecture | 023358e58 (d5752b00) | **ACCEPTÉ, 3 mineurs** (20:53Z, preuve a7317ca15) ; relecteur gardé pour le delta du rebase sur le train 23 |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
@@ -28,3 +28,6 @@
 ## J'attends
 - de A : sha du train 23 ; réponse sur design-profil.
 - de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
+
+## Alertes relayées à A
+- 20:53Z URGENT droits (C.aud-notif) : glocke_senden, un MA écrit une cloche/push libre à tout collègue `ma:` (prod), banc rouge be69fc2ad. Décision A attendue.
