@@ -101,15 +101,15 @@ node /tmp/bus.mjs etat --moi B --fichier etat-B.md
 | URGENT | tous | prod cassée, fuite de données, perte de données. A le traite avant tout. |
 | INFO / TRANSFERT | tous | — |
 
-### Cadence (Wilfrid : « 10 min c'est bon »)
-- Chaque coordinateur relève le bus (`lire`) **toutes les 10 minutes**, et aussi au début de CHAQUE tour.
-- Comment : une tâche planifiée ne peut pas tourner plus d'une fois par heure. On utilise donc une CHAÎNE de `send_later` à 10 min, nommée « Bus <moi> 10 min ». Chaque passage :
+### Cadence (Wilfrid 21:00Z : « il faut checker les updates dans le canal chaque 5 min »)
+- Chaque coordinateur relève le bus (`lire`) **toutes les 5 minutes**, et aussi au début de CHAQUE tour.
+- Comment : une tâche planifiée ne peut pas tourner plus d'une fois par heure. On utilise donc une CHAÎNE de `send_later` à 5 min, nommée « Bus <moi> 5 min ». Chaque passage :
   (1) relève le bus et traite ou accuse chaque message ;
-  (2) reprogramme le suivant à 10 min, avec le même nom et le même texte.
-- Avant de reprogrammer, `list_triggers` : il ne doit rester qu'UN SEUL rappel « Bus <moi> 10 min » en attente. S'il y en a plusieurs, on supprime les doublons.
+  (2) reprogramme le suivant à 5 min, avec le même nom et le même texte.
+- Avant de reprogrammer, `list_triggers` : il ne doit rester qu'UN SEUL rappel « Bus <moi> 5 min » en attente. S'il y en a plusieurs, on supprime les doublons.
 - La veille horaire (tâche planifiée) reste le filet : si la chaîne est cassée, elle la relance.
 - Un passage sans message ne dérange personne : aucune note à Wilfrid.
-- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 20 min. Un URGENT est traité au passage suivant (10 min au plus).
+- Une DEMANDE reçoit une réponse ou un `ack` avec une note en moins de 20 min. Un URGENT est traité au passage suivant (5 min au plus).
 - Chaque coordinateur republie `etat/<moi>.md` à chaque changement : fenêtres, lots, têtes, ce qu'il attend et de qui.
 - A répond aux demandes de jeton dans les 20 min. Un jeton n'est valable que pour la ligne et le texte annoncés.
 
@@ -137,6 +137,6 @@ Wilfrid : « toutes les fenêtres de tous les comptes doivent pouvoir communique
 - **Toujours au coordinateur** :
   - un ACCEPTÉ va à `A`, qui construit le train à partir des VERDICT ;
   - tout URGENT ou BLOQUE va à `A` ET à son propre coordinateur.
-- **Cadence d'une fenêtre** : `bus lire --moi <adresse>` au début de chaque tour, et une chaîne `send_later` de 10 minutes nommée « Bus <adresse> 10 min » tant que la fenêtre attend quelque chose. Dès qu'elle n'attend plus rien, elle arrête la chaîne.
+- **Cadence d'une fenêtre** : `bus lire --moi <adresse>` au début de chaque tour, et une chaîne `send_later` de 5 minutes nommée « Bus <adresse> 5 min » tant que la fenêtre attend quelque chose. Dès qu'elle n'attend plus rien, elle arrête la chaîne.
 - **Commande de départ d'une fenêtre** : `git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > $SCRATCH/bus.mjs && BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs init`.
 - Les règles ne changent pas : aucun secret, aucune donnée personnelle, pas de force-push. Une fenêtre n'écrit que ses propres messages et ses propres accusés.
