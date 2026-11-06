@@ -23,6 +23,22 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { liesDrehbuch, DREHBUCH_DIR, RACINE, PROFILE, KONTROLLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ankerWelt } from "../vt2609/welt/drehbuch-anker.mjs";
+import { ankerPruefen as imCode } from "../../../scripts/v10/lauf4/code-anker.mjs";
+
+// 05.11.2026 — L'ANCRE DE LA PROSE SURVIT AUSSI PAR SON REMAP. ca552a957 a
+//  remplacé, dans les champs d'écran, 261 noms de la prose par l'ancre que
+//  l'app rend (table ANKER-REMAP-LAUF-4.json, preuve fichier:ligne). Un
+//  lecteur peut aussi viser l'ancre par un SÉLECTEUR composé
+//  (« [data-anker="X"][data-baustelle=…].on ») : l'ancre X qu'il nomme compte.
+//  Une ancre calculée (« ma-anwesenheit- » + état) survit par son préfixe.
+const REMAP = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-REMAP-LAUF-4.json"), "utf8")).remaps;
+const imSelektor = (a) => [a, ...[...String(a || "").matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1])];
+const ueberlebt = (a, anker) => {
+  if (anker.has(a)) return true;
+  const z = REMAP[a] && REMAP[a].nach;
+  if (!z) return false;
+  return anker.has(z) || (z.endsWith("-") && [...anker].some((x) => typeof x === "string" && x.startsWith(z)));
+};
 
 const TAGE = ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02"];
 const PROSA_ZAHLEN = [125, 125, 124, 124, 124, 89, 55];
@@ -87,8 +103,8 @@ describe("LAUF 4 · K5 · conversion des jours 1 à 7 (Wortlaut 540)", () => {
       const deckt = new Set(g.flatMap((x) => x.deckt || []));
       for (const d of p.deckt || []) if (!deckt.has(d)) fehlt.push(`${h} : deckt ${d}`);
       if (p.kette && !g.some((x) => x.kette === p.kette && x.glied === p.maillon)) fehlt.push(`${h} : ${p.kette} maillon ${p.maillon}`);
-      const anker = new Set(g.flatMap((x) => [...((x.rezept && x.rezept.anker) || []), ...((x.rezept && x.rezept.ankerVorschlag) || []), ...(x.lesen || []).map((l) => l.anker)]));
-      for (const a of [...(p.anker || []), ...(p.ankerVorschlag || [])]) if (!anker.has(a)) fehlt.push(`${h} : ancre ${a}`);
+      const anker = new Set(g.flatMap((x) => [...((x.rezept && x.rezept.anker) || []), ...((x.rezept && x.rezept.ankerVorschlag) || []), ...(x.lesen || []).flatMap((l) => imSelektor(l.anker))]));
+      for (const a of [...(p.anker || []), ...(p.ankerVorschlag || [])]) if (!ueberlebt(a, anker)) fehlt.push(`${h} : ancre ${a}`);
     }
     expect(fehlt).toEqual([]);
   });
@@ -104,7 +120,14 @@ describe("LAUF 4 · K5 · conversion des jours 1 à 7 (Wortlaut 540)", () => {
       if (!ok) konto.push(`${g.id} : ${k}`);
       for (const l of g.lesen || []) {
         if (!PROFILE.includes(l.profil)) konto.push(`${g.id} : lecteur ${l.profil}`);
-        if (!set.has(l.anker)) anker.push(`${g.id} : ${l.anker}`);
+        // L'ancre que l'app écrit : le relevé du monde (ankerWelt, noms composés)
+        //  OU le relevé du code (code-anker.mjs : un nom d'un seul mot comme
+        //  « bestaetigungen », un sélecteur composé, une ancre calculée).
+        //  Un nom nu calculé (« ma-tab-profil ») se lit comme le sélecteur qui
+        //  le vise : préfixe relevé ET mot littéral dans le fichier du rendu.
+        const a = String(l.anker || "");
+        const vise = a.startsWith("[") ? a : `[data-anker="${a}"]`;
+        if (!set.has(a) && !(imCode(a).anker || []).length && !(imCode(vise).anker || []).length) anker.push(`${g.id} : ${l.anker}`);
       }
     }
     expect(konto).toEqual([]);

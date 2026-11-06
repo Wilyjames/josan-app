@@ -139,10 +139,17 @@ describe("LAUF 4 · GS-0 · D1 ⑦ un dossier nommé seulement en prose ne retro
     expect((await docs()).length).toBe(1);
   });
 
-  it("③ LA CLEF NE PEUT PAS SORTIR DE LA PROSE : ni adaptateur, ni phrase résoluble", () => {
+  // 05.11.2026 (banc, 0c639d356) — RÉPARÉ DANS L'ADAPTATEUR : la porte a
+  // désormais son adaptateur, `dokumentAblage.nachfuehren`, qui tire l'Akte de
+  // la Baustelle nommée en prose (« B03 » → « AKTE-2026-VT2609-B03 ») et le
+  // code du modèle, et laisse tomber les clefs d'affichage. La phrase reste non
+  // résoluble par le résolveur général : c'est l'adaptateur qui la lit.
+  it("③ RÉPARÉ : la clef sort de la prose par un adaptateur dédié, pas par le résolveur de phrases", () => {
     const a = readFileSync(AUFRUFER, "utf8");
-    // aucune mention de cette porte dans tout le bâtisseur d'appels
-    expect(a.includes("nachfuehren")).toBe(false);
+    // l'adaptateur de la porte, et ce qu'il lit
+    expect(a).toContain('"dokumentAblage.nachfuehren": async (eingabe, ctx) => {');
+    expect(a).toContain("akte = `AKTE-2026-VT2609-B${code}`;");
+    expect(a).toContain('const prosa = ["ansicht", "umfang", "tag", "kontrolleDatum", "geste"];');
     // et la seule chose que le résolveur sait lire est une phrase entre chevrons
     expect(a).toContain("const BESCHREIBUNG = /^\\s*[<{][^>}]{3,}[>}]\\s*$/;");
     const BESCHREIBUNG = /^\s*[<{][^>}]{3,}[>}]\s*$/;

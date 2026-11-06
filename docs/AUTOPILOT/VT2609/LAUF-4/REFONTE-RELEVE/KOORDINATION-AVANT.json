@@ -1,0 +1,5407 @@
+{
+ "revision": "40211a70b",
+ "domaine": "KOORDINATION",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  {
+   "datei": "src/legacy/App.jsx",
+   "schirm": "cockpit / koord / gfcockpit / todos (montage)",
+   "anker": 3,
+   "bereiche": [
+    {
+     "von": 5577,
+     "bis": 5577,
+     "schirm": "(toutes vues Dispo) KoordinationWaechter monté dans la coque"
+    },
+    {
+     "von": 5719,
+     "bis": 5719,
+     "schirm": "cockpit (montage view==='cockpit')"
+    },
+    {
+     "von": 6073,
+     "bis": 6128,
+     "schirm": "koord|todosall|ziele|ueberwachung → TeamleiterBereich ; gfcockpit|berichte|entscheidungen → GfCockpit ; todos → AufgabeSchirm + TodoEcke"
+    },
+    {
+     "von": 6223,
+     "bis": 6468,
+     "schirm": "cockpit (Cockpit, STEUERUNG › Cockpit)"
+    }
+   ]
+  },
+  {
+   "datei": "src/modules/koordination/components/BerichtChips.jsx",
+   "schirm": "berichte / koord / todos (chips d'un Bericht)",
+   "anker": 1
+  },
+  {
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "anker": 10
+  },
+  {
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "schirm": "berichte / koord › bericht-leser",
+   "anker": 40
+  },
+  {
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "anker": 6
+  },
+  {
+   "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+   "schirm": "entscheidungen (Entscheidungsfeld)",
+   "anker": 2
+  },
+  {
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "anker": 23
+  },
+  {
+   "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+   "schirm": "coque (veille, aucun rendu visible)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/components/MeineZiele.jsx",
+   "schirm": "todos (MeineZiele)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "anker": 24
+  },
+  {
+   "datei": "src/modules/koordination/hooks.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/index.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/logic.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/repository.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/koordination/sichten.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/aufgabe.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "schirm": "todos (AufgabePanel)",
+   "anker": 32
+  },
+  {
+   "datei": "src/modules/todo/components/AufgabeSchirm.jsx",
+   "schirm": "todos (AufgabeSchirm)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/components/Kalender.jsx",
+   "schirm": "todos / todosall (Kalender)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "schirm": "todos (TodoEcke)",
+   "anker": 10
+  },
+  {
+   "datei": "src/modules/todo/hooks.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/index.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/logic.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/todo/repository.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/audit/nachfassen.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/audit/nachfassenRepository.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/audit/components/NachfassMarke.jsx",
+   "schirm": "Nachfassen (marque nachgefasst, montée par kraftstoff LeitstandAnfragen)",
+   "anker": 1
+  },
+  {
+   "datei": "src/lib/entscheidungen.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/components/Kompass.jsx",
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "anker": 29
+  }
+ ],
+ "perimetre": {
+  "app": [
+   "src/legacy/App.jsx 5577 : <KoordinationWaechter/> monté dans la coque Dispo",
+   "src/legacy/App.jsx 5719 : view==='cockpit' → <Cockpit> (STEUERUNG › Cockpit)",
+   "src/legacy/App.jsx 6073-6128 : ['koord','todosall','ziele','ueberwachung'] → <TeamleiterBereich> ; ['gfcockpit','berichte','entscheidungen'] → <GfCockpit> ; view==='todos' → <AufgabeSchirm> + <TodoEcke>",
+   "src/legacy/App.jsx 6223-6468 : function Cockpit (data-anker cockpit, einsatzleiter-cockpit-accueil, cockpit.ist-quelle)"
+  ],
+  "module": [
+   "src/modules/koordination/** (hors __tests__) : BerichtChips, BerichtEingang, BerichtLeser, EntscheidungsSicht, Entscheidungsfeld, GfCockpit, KoordinationWaechter, MeineZiele, TeamleiterBereich + logique",
+   "src/modules/todo/** (hors __tests__) : AufgabeSchirm, AufgabePanel, TodoEcke, Kalender + logique (BEFEHLE, AUFGABE_FILTER)",
+   "src/modules/audit/{nachfassen.js,nachfassenRepository.js,components/NachfassMarke.jsx} (Nachfassen)",
+   "src/lib/entscheidungen.js (règles de la file Entscheidungen, aucun rendu ; fournit les valeurs de vorschau.betroffen.${e.regel})",
+   "src/components/Kompass.jsx (rendu dans gfcockpit, GfCockpit.jsx:502 ; aussi monté par smart/Lage.jsx:297)"
+  ],
+  "vues": [
+   "cockpit",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "gfcockpit",
+   "berichte",
+   "entscheidungen",
+   "todos"
+  ],
+  "modulesAbsents": "src/modules/klaerung, src/modules/entscheidung, src/modules/nachfassen, src/modules/cockpit n'existent pas à 40211a70b : Entscheidungen = GfCockpit/Entscheidungsfeld + lib/entscheidungen.js ; Nachfassen = audit/nachfassen* + NachfassMarke ; Cockpit = Cockpit d'App.jsx + GfCockpit ; Klärungen : aucun écran Klärung dans koordination/todo (les Klärungen vivent dans lohn/KlaerungTab, ln/klaerung — relevés LOHN/LN).",
+  "schirme": [
+   "Nachfassen",
+   "berichte / koord / todos",
+   "berichte / koord › bericht-leser",
+   "cockpit",
+   "entscheidungen",
+   "gfcockpit / berichte / entscheidungen",
+   "gfcockpit / koord / ueberwachung",
+   "gfcockpit › Kompass",
+   "koord / todosall / ziele / ueberwachung",
+   "todos"
+  ],
+  "horsPerimetre": [
+   "composants montés sur ces vues mais relevés par leur domaine : NotificationBell (schale-glocke*, COQUE/KOMMUNIKATION), DossierSchirm/JosanBand (smart : dossier.*, josan-*), DispoTeamLeiste/DispoTeamKopf (DISPO), KraftstoffAbweichungen (FUHRPARK), JosanWahl/DatumFeld/DateiLink (communs, sans ancre propre hors ${data-anker}.blatt)",
+   "QmUebersicht (qm.nachfassen.knopf) et unterkunft.uebersicht.nachfassen : Nachfassen d'autres domaines (QM, Unterkunft)",
+   "WirtschaftCockpit (statistik, entscheidung.status-weiter)"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé dans le périmètre (y compris instances connues des gabarits et des props anker/ankerBasis/D4_ANKER), ou nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() sur un git archive de 40211a70b:src (3345 noms), ou gabarit dynamique de src (préfixe ≥4), ou préfixe de concaténation codeAnker, ou résolution ANKER-RESOLUTION-LAUF3.json, ou id=\"…\" de src (littéral ou gabarit aufg-eingabe-${b.id}, ef-grund-/ef-rolle-${id}), ou valeur data-geste connue (aufschieben). Une lecture du Drehbuch écrite en sélecteur ([data-anker=\"X\"][data-…]) est ramenée à X.",
+  "regleDomaine": "lecture/recette du domaine = ancre relevée dans le périmètre (nom ou gabarit), OU schirm dont la tête (avant ›) est cockpit|koord|todosall|ziele|ueberwachung|gfcockpit|berichte|entscheidungen|todos|bericht-leser, OU nom ^(koordination.|todo.|aufgabe-panel|bericht-|meine-berichte|teamleiter-(koord|ueberwachung|ziel|aufgabe|berichte|eskalation-aufgabe)|chefin-(digest|kacheln|bericht|aufgabe|ziel)|einsatzleiter-(todos|cockpit)|gf.|kompass-|nachfassen.|cockpit|vorschau.betroffen|hoch474-<vue du domaine>|<vue du domaine>)",
+  "garde": "bedingung = garde de rendu calculée par AST (@babel/parser) : &&, ||, ?:, if/return anticipé, case, .map ; heuristique, à relire au fichier:ligne"
+ },
+ "zaehlung": {
+  "ankerEintraege": 181,
+  "ankerNamenDistinct": 173,
+  "statisch": 165,
+  "dynamisch": 16,
+  "konkreteInstanzen": 78,
+  "nachArt": {
+   "data-anker": 143,
+   "data-testid": 12,
+   "abgeleitet": 21,
+   "prop:anker": 5
+  },
+  "nachDatei": {
+   "src/legacy/App.jsx": 3,
+   "src/modules/koordination/components/BerichtChips.jsx": 1,
+   "src/modules/koordination/components/BerichtEingang.jsx": 10,
+   "src/modules/koordination/components/BerichtLeser.jsx": 40,
+   "src/modules/koordination/components/EntscheidungsSicht.jsx": 6,
+   "src/modules/koordination/components/Entscheidungsfeld.jsx": 2,
+   "src/modules/koordination/components/GfCockpit.jsx": 23,
+   "src/modules/koordination/components/TeamleiterBereich.jsx": 24,
+   "src/modules/todo/components/AufgabePanel.jsx": 32,
+   "src/modules/todo/components/TodoEcke.jsx": 10,
+   "src/modules/audit/components/NachfassMarke.jsx": 1,
+   "src/components/Kompass.jsx": 29
+  },
+  "nachSchirm": {
+   "todos": 42,
+   "berichte / koord › bericht-leser": 40,
+   "gfcockpit › Kompass": 29,
+   "koord / todosall / ziele / ueberwachung": 24,
+   "gfcockpit / berichte / entscheidungen": 23,
+   "berichte / koord / todos": 11,
+   "gfcockpit / koord / ueberwachung": 6,
+   "cockpit": 3,
+   "entscheidungen": 2,
+   "Nachfassen": 1
+  },
+  "geteiltMitAnderenReleves": 28,
+  "rezepte": 9,
+  "rezepteAlleVorhanden": 9,
+  "rezepteOhneAnker": 3,
+  "drehbuchLesen": 711,
+  "drehbuchLesenAlleDomaenen": 13622,
+  "drehbuchAnkerDistinct": 81,
+  "drehbuchLesenVorhanden": 526,
+  "drehbuchLesenAnkerReleve": 448,
+  "fehlend": 36,
+  "fehlendZitate": 291,
+  "idAnker": 5,
+  "testidAnker": 12,
+  "dataGeste": 0
+ },
+ "anker": [
+  {
+   "anker": "cockpit",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6341,
+   "element": "<div> <div className=\"cock-head\"> <div><div className=\"cock-date\">{now.toLocaleDateSt…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "cockpit (Cockpit, STEUERUNG › Cockpit)",
+   "komponente": "Cockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "einsatzleiter-cockpit-accueil",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6362,
+   "element": "<div className=\"cock-cols\"> <Sec n=\"☀\" t=\"HEUTE IM EINSATZ\" actions={week&&<button className=\"linkbtn\" onCl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "cockpit (Cockpit, STEUERUNG › Cockpit)",
+   "komponente": "Cockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "cockpit.ist-quelle",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6430,
+   "element": "<span className=\"fns\"> {tt(\"Quelle\")}: {r.wer||(r.quelle&&r.quelle.wer)||tt(\"nicht gemessen\")}{r.ts?` …",
+   "bedingung": [
+    "istOffen.length>0&&rechtOderStandard(\"sonder.ist_bestaetigen\",drole||\"\",[\"master\",\"chefin\",\"einsatzleiter\"])",
+    "je Element von istOffen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "cockpit (Cockpit, STEUERUNG › Cockpit)",
+   "komponente": "Cockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-status",
+   "datei": "src/modules/koordination/components/BerichtChips.jsx",
+   "zeile": 41,
+   "element": "<span className={\"kf-chip \" + (dim ? \"grau\" : sm.farbe)}> {sm.ic} {tt(sm.label)}",
+   "bedingung": [
+    "status"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord / todos (chips d'un Bericht)",
+   "komponente": "BerichtChips",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-filter",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 54,
+   "element": "<div className=\"koo-wrap no-print\"> {/* Le COMPTE d'abord : « 3 neu · 2 in Bearbeitung » dit en un coup d'œil s'il …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-zaehler",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 58,
+   "element": "<span className=\"conf-pill\"> {BERICHT_STATUS.filter((s) => zaehler[s] > 0).map((s) => ( <span key={s}>{zaehl…",
+   "bedingung": [
+    "zaehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-f-status",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 66,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"alle Status\")}</option> {BERICHT_STATUS.map((s) => ( <opt…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{f.status || \"\"}"
+   },
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-f-abteilung",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 74,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"alle Abteilungen\")}</option> {abteilungen.map((r) => <opt…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{f.abteilung || \"\"}"
+   },
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-f-sort",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 80,
+   "element": "<JosanWahl className=\"inp\"> {BERICHT_SORTIERUNG.map((s) => <option key={s} value={s}>{tt(SORT_LABEL[s] || s…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{f.sortierung || \"datum\"}"
+   },
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-f-suche",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 88,
+   "element": "<input className=\"inp\">",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{f.suche || \"\"}",
+    "placeholder": "{tt(\"Suche\")}"
+   },
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtFilterLeiste",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-gelesen",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 103,
+   "element": "<div className=\"kf-item-z fns\"> 👁 {txt}",
+   "bedingung": [
+    "!(!txt)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtGelesenZeile",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-setz-${s}",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 112,
+   "element": "<button className=\"linkbtn\"> {berichtStatusMeta(s).ic} {tt(berichtStatusMeta(s).label)}",
+   "bedingung": [
+    "!(!onStatus)",
+    "je Element von BERICHT_STATUS.filter((s) => s !== aktuell && s !== \"neu\")"
+   ],
+   "dynamisch": true,
+   "gabarit": "bericht-setz-${s}",
+   "attribute": {},
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtStatusAktionen",
+   "art": "data-testid",
+   "instanzen": {
+    "quelle": "koordination/logic.js:880 BERICHT_STATUS sans « neu » ni l'état courant",
+    "namen": [
+     "bericht-setz-gelesen",
+     "bericht-setz-in_bearbeitung",
+     "bericht-setz-erledigt"
+    ]
+   }
+  },
+  {
+   "anker": "bericht-anlagen",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 133,
+   "element": "<div className=\"kf-item-z koo-wrap\"> {alle.map((a) => ( <span key={a.id} className=\"kf-chip grau\">📎{\" \"} {onOeffnen…",
+   "bedingung": [
+    "!(!alle.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtAnlagen",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-anlage-entfernen",
+   "datei": "src/modules/koordination/components/BerichtEingang.jsx",
+   "zeile": 140,
+   "element": "<button className=\"linkbtn no-print\"> ✕",
+   "bedingung": [
+    "!(!alle.length)",
+    "je Element von alle",
+    "onEntfernen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{a.id}",
+    "disabled": "{!!entfernenRefus}",
+    "title": "{entfernenRefus ? tt(entfernenRefus) : tt(\"Anhang entfernen\")}",
+    "aria-label": "{tt(\"Anhang entfernen\")}"
+   },
+   "schirm": "berichte / koord / todos (Bericht-Eingang : filtres, gelesen, statut, Anlagen)",
+   "komponente": "BerichtAnlagen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 123,
+   "element": "<section className=\"blr-hist\"> <h4 className=\"blr-etikett\">{titel}</h4> {!daten.vollstaendig && ( <p className…",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "Historie",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop anker de <Historie> (BerichtLeser.jsx:565/568)",
+    "namen": [
+     "bericht-leser-lesehistorie",
+     "bericht-leser-bearbeitung"
+    ]
+   }
+  },
+  {
+   "anker": "${anker}-luecke",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 126,
+   "element": "<p className=\"blr-luecke\"> ⚠ {tt(\"Frühere Einträge wurden nicht aufgezeichnet.\")} — {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "!daten.vollstaendig"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}-luecke",
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "Historie",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop anker de <Historie> + \"-luecke\" (BerichtLeser.jsx:565/568)",
+    "namen": [
+     "bericht-leser-lesehistorie-luecke",
+     "bericht-leser-bearbeitung-luecke"
+    ]
+   }
+  },
+  {
+   "anker": "bericht-leser",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 208,
+   "element": "<section className=\"blr card\"> <div className=\"empty\" data-anker=\"bericht-leser-leer\"> <span className=\"empty-…",
+   "bedingung": [
+    "!b || !b.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Bericht lesen\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-leer",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 209,
+   "element": "<div className=\"empty\"> <span className=\"empty-ic\" aria-hidden=\"true\">📄</span> {tt(\"Kein Bericht gewäh…",
+   "bedingung": [
+    "!b || !b.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 358,
+   "element": "<section className=\"blr card hoch\"> <header className=\"schirm-kopf blr-kopf\" data-anker=\"bericht-leser-kopf\"> <div …",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Bericht lesen\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-kopf",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 364,
+   "element": "<header className=\"schirm-kopf blr-kopf\"> <div className=\"blr-kopf-t\"> <h3 className=\"blr-titel\">{clean(b.titel) || tt(\"B…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-gelesen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 371,
+   "element": "<span className={\"wchip \" + (gelesen ? \"slate\" : \"blue\")}> {gelesen ? tt(\"Gelesen\") : tt(\"Noch nicht gelesen.\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-bearbeitet",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 374,
+   "element": "<span className={\"wchip \" + (bearbeitet ? \"green\" : \"amber\")}> {bearbeitet ? tt(berichtStatusMeta(roh).label) : tt(\"Noch nicht bearbeitet.\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-schliessen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 382,
+   "element": "<button className=\"btn-ghost sm blr-zu\"> ← {tt(\"Zurück zur Liste\")}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "onSchliessen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-fakten",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 389,
+   "element": "<dl className=\"blr-fakten\"> <div><dt>{tt(\"Autor\")}</dt> <dd>{clean(b.autor) || rolleName(b.abteilung) || tt…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-baustelle",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 397,
+   "element": "<dd> {(ort && ort.baustelle) || tt(\"nicht angegeben\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-schicht",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 400,
+   "element": "<dd> {(ort && ort.sid) || tt(\"nicht angegeben\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-text",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 405,
+   "element": "<div className=\"blr-text schirm-lese\"> {absaetze.length ? absaetze.map((p, i) => <p key={i} className=\"blr-p\">{p}</p>)…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-kennzahlen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 412,
+   "element": "<section className=\"blr-kz\"> <h4 className=\"blr-etikett\">{tt(\"Kennzahlen\")}</h4> <dl className=\"blr-kz-l\"> {…",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "kennzahlen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlagen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 430,
+   "element": "<section className=\"blr-anl\"> <h4 className=\"blr-etikett\">{tt(\"Anhänge\")}</h4> {!anlagen.length ? <p classNam…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 437,
+   "element": "<li> <DateiLink dateiId={a.dateiId} name={a.dateiName} /> {anlageGroesse(a.groesse) …",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "!(!anlagen.length)",
+    "je Element von anlagen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-nachgereicht",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 441,
+   "element": "<span className=\"wchip slate\"> {tt(\"nachgereicht\")}{a.ts ? \" · \" + zeitText(a.ts) : \"\"}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "!(!anlagen.length)",
+    "je Element von anlagen",
+    "a.nachgereicht"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-entfernen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 451,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Anhang entfernen\")}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "!(!anlagen.length)",
+    "je Element von anlagen",
+    "onAnlageEntfernen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!darfEntfernen}",
+    "title": "{entfernenRefus ? tt(entfernenRefus) : \"\"}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-neu",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 473,
+   "element": "<div className=\"field blr-neu\"> <label className=\"lbl\" htmlFor=\"blr-datei\">{tt(\"Anhang nachreichen\")}</label> <…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-waehlen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 476,
+   "element": "<button className=\"btn-ghost blr-datei-knopf\"> 📎 {tt(\"Dateien wählen\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{nachreichGesperrt || laedt}",
+    "title": "{nachreichGesperrt ? nachreichGrund() : (laedt ? tt(\"Anhang wird hochgeladen …\") : \"\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-entwurf",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 492,
+   "element": "<ul className=\"blr-entwurf\"> {entwurf.map((x) => ( <li key={x.schluessel} className={x.grund ? \"blr-nein\" : …",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "entwurf.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-verwerfen",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 498,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Verwerfen\")}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "entwurf.length > 0",
+    "je Element von entwurf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\""
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-anlage-senden",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 506,
+   "element": "<button className=\"btn-prim sm\"> {laedt ? tt(\"Anhang wird hochgeladen …\") : tt(\"Senden\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{nachreichGesperrt || laedt || !entwurf.some((x) => !x.grund)}",
+    "title": "{nachreichGesperrt ? nachreichGrund() : (!entwurf.some((x) => !x.grund) ? tt(\"Datei wählen\") : \"\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 521,
+   "element": "<section className=\"blr-aufg\"> <h4 className=\"blr-etikett\">{tt(\"Verknüpfte Aufgaben\")}</h4> <p className=\"blr-…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-unbekannt",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 525,
+   "element": "<p className=\"blr-leer fns\"> {tt(\"Die Aufgaben konnten nicht gelesen werden.\")}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "verknuepft === null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-zeile",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 532,
+   "element": "<li> {clean(t.titel) || tt(\"Aufgabe\")}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "!(verknuepft === null)",
+    "!(verknuepft.length === 0)",
+    "je Element von verknuepft"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-neu",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 538,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Als Aufgabe übernehmen\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!onAufgabeNeu || !vorlage}",
+    "title": "{!onAufgabeNeu || !vorlage ? tt(\"Keine Berechtigung\") : \"\"}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-wahl",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 544,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Aufgabe\")}</option> {anhaengbar.map((t) => ( <option key=…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{zielAufgabe}",
+    "disabled": "{!onAufgabeVerweis || !anhaengbar.length}",
+    "title": "{!onAufgabeVerweis ? tt(\"Keine Berechtigung\") : (!anhaengbar.length ? tt(\"Keine Aufgabe, an die die…"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-wahl.blatt",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 544,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Aufgabe\")}</option> {anhaengbar.map((t) => ( <option key=…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{zielAufgabe}",
+    "disabled": "{!onAufgabeVerweis || !anhaengbar.length}",
+    "title": "{!onAufgabeVerweis ? tt(\"Keine Berechtigung\") : (!anhaengbar.length ? tt(\"Keine Aufgabe, an die die…"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "abgeleitet",
+   "abgeleitetVon": "JosanWahl rend ${anker}.blatt (src/modules/gemeinsam/JosanWahl.jsx:88/212)"
+  },
+  {
+   "anker": "bericht-leser-aufgabe-verweis",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 556,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Verknüpfen\")}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!onAufgabeVerweis || !zielAufgabe}",
+    "title": "{!onAufgabeVerweis ? tt(\"Keine Berechtigung\") : (!zielAufgabe ? tt(\"Aufgabe\") : \"\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-lesehistorie",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 565,
+   "element": "<Historie>",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "titel": "{tt(\"Leseverlauf\")}",
+    "daten": "{lese}",
+    "leerText": "{tt(\"Noch hat niemand diesen Bericht geöffnet.\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "bericht-leser-lesehistorie-luecke",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 565,
+   "element": "<Historie>",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "titel": "{tt(\"Leseverlauf\")}",
+    "daten": "{lese}",
+    "leerText": "{tt(\"Noch hat niemand diesen Bericht geöffnet.\")}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "abgeleitet",
+   "abgeleitetVon": "Historie rend ${anker}-luecke (src/modules/koordination/components/BerichtLeser.jsx:121-126)"
+  },
+  {
+   "anker": "bericht-leser-bearbeitung",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 568,
+   "element": "<Historie>",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "titel": "{tt(\"Bearbeitungsverlauf\")}",
+    "daten": "{bearb}",
+    "leerText": "{tt(\"Noch nicht bearbeitet.\")}",
+    "zeile": "{(e) => ( <span className=\"blr-hist-s\"> {tt(berichtStatusMeta(e.von || \"neu\").label)} → {tt(bericht…"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "bericht-leser-bearbeitung-luecke",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 568,
+   "element": "<Historie>",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "titel": "{tt(\"Bearbeitungsverlauf\")}",
+    "daten": "{bearb}",
+    "leerText": "{tt(\"Noch nicht bearbeitet.\")}",
+    "zeile": "{(e) => ( <span className=\"blr-hist-s\"> {tt(berichtStatusMeta(e.von || \"neu\").label)} → {tt(bericht…"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "abgeleitet",
+   "abgeleitetVon": "Historie rend ${anker}-luecke (src/modules/koordination/components/BerichtLeser.jsx:121-126)"
+  },
+  {
+   "anker": "bericht-leser-accuse",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 576,
+   "element": "<p className=\"blr-akkusativ fns\"> 👁 {berichtGelesenText(b, tt, rolleName)}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "berichtGelesenText(b, tt, rolleName)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-fehler",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 580,
+   "element": "<div className=\"blr-fehler\"> {fehler}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "fehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-befehle",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 584,
+   "element": "<div className=\"aktionen-unten blr-befehle\"> {BERICHT_STATUS.filter((s) => s !== \"neu\" && s !== roh).map((s) => ( <button ke…",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-status-${s}",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 587,
+   "element": "<button className=\"btn-ghost sm\"> {berichtStatusMeta(s).ic} {tt(berichtStatusMeta(s).label)}",
+   "bedingung": [
+    "!(!b || !b.id)",
+    "je Element von BERICHT_STATUS.filter((s) => s !== \"neu\" && s !== roh)"
+   ],
+   "dynamisch": true,
+   "gabarit": "bericht-leser-status-${s}",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!!statusGrund()}",
+    "title": "{statusGrund()}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "koordination/logic.js:880 BERICHT_STATUS sans « neu » ni l'état courant",
+    "namen": [
+     "bericht-leser-status-gelesen",
+     "bericht-leser-status-in_bearbeitung",
+     "bericht-leser-status-erledigt"
+    ]
+   }
+  },
+  {
+   "anker": "bericht-leser-status",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 595,
+   "element": "<span className=\"wchip slate\"> {tt(berichtStatusMeta(status).label)}",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-leser-breite",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 601,
+   "element": "<div className=\"blr-griff no-print\">",
+   "bedingung": [
+    "!(!b || !b.id)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"separator\"",
+    "aria-orientation": "\"vertical\"",
+    "aria-label": "{tt(\"Breite anpassen\")}",
+    "aria-valuenow": "{breite}",
+    "aria-valuemin": "{LESER_BREITE_MIN}",
+    "aria-valuemax": "{LESER_BREITE_MAX}",
+    "tabIndex": "{0}"
+   },
+   "schirm": "berichte / koord › bericht-leser",
+   "komponente": "BerichtLeser",
+   "art": "data-anker"
+  },
+  {
+   "anker": "${ankerBasis}-fakt",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 108,
+   "element": "<div className={`kf-item ${e.schwere}${e.nichtGemessen ? \" d4-st…> <div className=\"kf-item-h\"> <b className=\"kf-item-t\"> <span aria-hidden=\"true\">…",
+   "bedingung": [
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-fakt",
+   "attribute": {
+    "data-entscheidung": "{e.id}",
+    "data-regel": "{e.regel}"
+   },
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsZeile",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-fakt",
+     "teamleiter-koord-cockpit-fakt",
+     "teamleiter-ueberwachung-abteilungen-fakten-fakt"
+    ]
+   }
+  },
+  {
+   "anker": "${ankerBasis}-oeffnen",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 123,
+   "element": "<button className=\"btn-ghost sm no-print\"> {tt(\"Öffnen\")}",
+   "bedingung": [
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-oeffnen",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!kannGehen}",
+    "title": "{e.nichtGemessen ? tt(\"Nicht gemessen — die Quelle hat nicht geantwortet; hier ist nichts zu öffnen…"
+   },
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsZeile",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-oeffnen",
+     "teamleiter-koord-cockpit-oeffnen",
+     "teamleiter-ueberwachung-abteilungen-fakten-oeffnen"
+    ]
+   }
+  },
+  {
+   "anker": "${ankerBasis}-ungelesen",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 198,
+   "element": "<div className=\"warnrow d4-warn\"> {tt(\"Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fe…",
+   "bedingung": [
+    "!gelesen",
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-ungelesen",
+   "attribute": {},
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsSicht",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-ungelesen",
+     "teamleiter-koord-cockpit-ungelesen",
+     "teamleiter-ueberwachung-abteilungen-fakten-ungelesen"
+    ]
+   }
+  },
+  {
+   "anker": "${ankerBasis}-leer",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 211,
+   "element": "<div className={`okrow${stummListe.length ? \" d4-leer-warn\" : \"\"…> {/* UN VIDE N'A LE DROIT DE SE DIRE RASSURANT QUE SI AUCUNE SOURCE NE S'EST TUE…",
+   "bedingung": [
+    "!(!gelesen)",
+    "fakten.length === 0",
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-leer",
+   "attribute": {},
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsSicht",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-leer",
+     "teamleiter-koord-cockpit-leer",
+     "teamleiter-ueberwachung-abteilungen-fakten-leer"
+    ]
+   }
+  },
+  {
+   "anker": "${ankerBasis}-liste",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 223,
+   "element": "<div className={listenKlasse}> {fakten.map((e) => ( <EntscheidungsZeile key={e.id} e={e} profil={profil} istEr…",
+   "bedingung": [
+    "!(!gelesen)",
+    "!(fakten.length === 0)",
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-liste",
+   "attribute": {},
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsSicht",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-liste",
+     "teamleiter-koord-cockpit-liste",
+     "teamleiter-ueberwachung-abteilungen-fakten-liste"
+    ]
+   }
+  },
+  {
+   "anker": "${ankerBasis}-stumm",
+   "datei": "src/modules/koordination/components/EntscheidungsSicht.jsx",
+   "zeile": 240,
+   "element": "<div className=\"d4-stummzeile\"> <span className=\"d4-stumm-t\">{tt(\"Nicht gemessen\")}</span> {/* LA PHRASE NUE DE…",
+   "bedingung": [
+    "!(!gelesen)",
+    "stummListe.length",
+    "ankerBasis"
+   ],
+   "dynamisch": true,
+   "gabarit": "${ankerBasis}-stumm",
+   "attribute": {},
+   "schirm": "gfcockpit / koord / ueberwachung (EntscheidungsSicht)",
+   "komponente": "EntscheidungsSicht",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop ankerBasis de <EntscheidungsSicht> (GfCockpit.jsx:594, TeamleiterBereich.jsx:484/1683)",
+    "namen": [
+     "chefin-digest-stumm",
+     "teamleiter-koord-cockpit-stumm",
+     "teamleiter-ueberwachung-abteilungen-fakten-stumm"
+    ]
+   }
+  },
+  {
+   "anker": "vorschau.betroffen.${e.regel}",
+   "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+   "zeile": 288,
+   "element": "<div className=\"ef-betroffen\"> <div className=\"ef-betroffen-t\"> {tt(\"Betroffene Schichten\")} <span className=\"…",
+   "bedingung": [
+    "Array.isArray(e.betroffen) && e.betroffen.length"
+   ],
+   "dynamisch": true,
+   "gabarit": "vorschau.betroffen.${e.regel}",
+   "attribute": {},
+   "schirm": "entscheidungen (Entscheidungsfeld)",
+   "komponente": "Zeile",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "src/lib/entscheidungen.js regel: \"…\" (seulement si e.betroffen non vide)",
+    "namen": [
+     "vorschau.betroffen.abwesenheit_offen",
+     "vorschau.betroffen.aufgabe_blockiert",
+     "vorschau.betroffen.aufgabe_ueberfaellig",
+     "vorschau.betroffen.beleg_fehlt",
+     "vorschau.betroffen.bericht_kritisch",
+     "vorschau.betroffen.dokument_auffaelligkeit",
+     "vorschau.betroffen.einweisung_fehlt",
+     "vorschau.betroffen.fahrt_nach_planaenderung",
+     "vorschau.betroffen.fahrzeug_tuev_laeuft_ab",
+     "vorschau.betroffen.fuehrerschein_laeuft_ab",
+     "vorschau.betroffen.kontrolle_offen",
+     "vorschau.betroffen.kraftstoff_offen",
+     "vorschau.betroffen.ln_abgelehnt",
+     "vorschau.betroffen.ln_fehlt",
+     "vorschau.betroffen.ln_freigabe_ohne_empfaenger",
+     "vorschau.betroffen.ln_korrektur_angefordert",
+     "vorschau.betroffen.ln_ruecklauf_zu_pruefen",
+     "vorschau.betroffen.ln_scan_ohne_zuordnung",
+     "vorschau.betroffen.ln_unterschrift_fehlt",
+     "vorschau.betroffen.ln_zuordnung_abweichung",
+     "vorschau.betroffen.lohn_abrechnung_ungesehen",
+     "vorschau.betroffen.lohn_ist_abweichung",
+     "vorschau.betroffen.ma_nicht_planbar",
+     "vorschau.betroffen.material_nicht_bereit",
+     "vorschau.betroffen.material_rueckgabe_ueberfaellig",
+     "vorschau.betroffen.monat_nicht_abschliessbar",
+     "vorschau.betroffen.nachweis_laeuft_ab",
+     "vorschau.betroffen.nk_frist_ueberschritten",
+     "vorschau.betroffen.nk_wirksamkeit_offen",
+     "vorschau.betroffen.pflicht_vor_einsatz",
+     "vorschau.betroffen.schicht_problem",
+     "vorschau.betroffen.schicht_unbestaetigt",
+     "vorschau.betroffen.unterkunft_fehlt"
+    ]
+   }
+  },
+  {
+   "anker": "entscheidungen.dossier",
+   "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+   "zeile": 423,
+   "element": "<button className=\"ef-btn\"> {tt(\"Dossier öffnen\")}",
+   "bedingung": [
+    "typeof onDossier === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{e.nichtGemessen || busy}",
+    "title": "{e.nichtGemessen ? tt(\"Nicht gemessen — auf einem Unbekannten wird kein Dossier geöffnet.\") : tt(\"D…"
+   },
+   "schirm": "entscheidungen (Entscheidungsfeld)",
+   "komponente": "Zeile",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.aufgabe",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 386,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📌\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZuweisenBox",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.aufgabe-neu",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 390,
+   "element": "<button className=\"btn-ghost sm no-print koo-sec-btn\"> ＋ {tt(\"Neue Aufgabe\")}",
+   "bedingung": [
+    "!f"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZuweisenBox",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.aufgabe-zuweisen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 413,
+   "element": "<button className=\"btn-prim fp-einst-btn\"> {tt(\"Zuweisen\")}",
+   "bedingung": [
+    "f"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZuweisenBox",
+   "art": "data-anker"
+  },
+  {
+   "anker": "kompass-gfcockpit",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 500,
+   "element": "<section className=\"sec\"> <div className=\"sec-b\"> <Kompass kompass={kompass} titel=\"Kompass\" onGehZu={(vi…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.gesamtlage",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 507,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"💼\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.gf.geld-nicht-gemessen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 514,
+   "element": "<span className=\"kf-chip\"> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "geldStumm"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "chefin-digest",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 543,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🌅\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.digest"
+  },
+  {
+   "anker": "chefin-digest-zuerst",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 555,
+   "element": "<div className=\"kf-item blau koo-digest\"> <b>{tt(gruss)}{benutzerVorname ? \", \" + benutzerVorname : \"\"} · {datum}</b> <di…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{z ? z.id : undefined}",
+    "data-regel": "{z ? z.regel : undefined}"
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.digest"
+  },
+  {
+   "anker": "chefin-digest-ungelesen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-ungelesen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-leer",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-leer (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-liste",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-liste (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-stumm",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-stumm (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-fakt",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-fakt (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-oeffnen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 594,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{digest.gelesen}",
+    "fakten": "{digest.fakten}",
+    "stumm": "{digest.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "kompakt": "true",
+    "leerText": "\"Nichts Dringendes — ruhiger Start.\""
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.digest",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-oeffnen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "chefin-digest-ausserhalb",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 604,
+   "element": "<div className=\"d4-ausser\"> <span className=\"d4-ausser-t\">{tt(\"Nicht in der Warteschlange\")}</span> <div cl…",
+   "bedingung": [
+    "digest.ausserhalb.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.digest"
+  },
+  {
+   "anker": "chefin-kacheln",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 626,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📊\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.kacheln"
+  },
+  {
+   "anker": "gf.abteilungen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 628,
+   "element": "<span className=\"sec-t\"> {tt(\"DASHBOARDS JE ABTEILUNG\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.ma-dashboard",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 683,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"👥\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "ZahlenCockpit",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf-bericht-leser",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 898,
+   "element": "<div className=\"kf-lt\"> <BerichtLeser bericht={offen} akteur={wer} drole={drole} aufgaben={ko.todos || …",
+   "bedingung": [
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "BerichteTab",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.berichte",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 920,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📥\")}</span> <span cl…",
+   "bedingung": [
+    "!(offen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "BerichteTab",
+   "art": "data-anker"
+  },
+  {
+   "anker": "chefin-bericht-lesen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 930,
+   "element": "<div className=\"kf-item klickbar\"> <div className=\"kf-item-h\"><b className=\"kf-item-t\">{rolleLabel(rolle)}</b> <sp…",
+   "bedingung": [
+    "!(offen)",
+    "je Element von [...letzte.entries()]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "{…}": "{...klickbar(() => lesen(b))}",
+    "data-id": "{rolle}"
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "BerichteTab",
+   "art": "data-anker"
+  },
+  {
+   "anker": "gf.bericht-lesen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 938,
+   "element": "<span> <button className=\"linkbtn\" onClick={(e) => { e.stopPropagation(); lesen(b); }}…",
+   "bedingung": [
+    "!(offen)",
+    "je Element von [...letzte.entries()]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "BerichteTab",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.koordination.bericht-loeschen",
+   "datei": "src/modules/koordination/components/GfCockpit.jsx",
+   "zeile": 995,
+   "element": "<button className=\"linkbtn\"> 🗑",
+   "bedingung": [
+    "!(offen)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{b.id}"
+   },
+   "schirm": "gfcockpit / berichte / entscheidungen (GfCockpit)",
+   "komponente": "BerichteTab",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.koordination.bericht-als-gelesen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 333,
+   "element": "<button className=\"linkbtn\"> 📖 {tt(\"Lesen\")}",
+   "bedingung": [
+    "!(offen)",
+    "je Element von zeigen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "BerichteBlock",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.koordination.bericht-status-setzen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 335,
+   "element": "<button className=\"linkbtn\"> 🗂 {tt(\"Archivieren\")}",
+   "bedingung": [
+    "!(offen)",
+    "je Element von zeigen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "BerichteBlock",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.koordination.bericht-als-gelesen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 366,
+   "element": "<button className=\"linkbtn\"> 📖 {tt(\"Lesen\")}",
+   "bedingung": [
+    "!(offen)",
+    "archivOffen",
+    "je Element von archiv"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "BerichteBlock",
+   "art": "data-anker"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 456,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🚨\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.koordination"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-alle",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 462,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Alle Entscheidungen\")}",
+   "bedingung": [
+    "istErreichbar(\"entscheidungen\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.\")}"
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.koordination"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-ungelesen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-ungelesen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-leer",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-leer (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-liste",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-liste (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-stumm",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-stumm (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-fakt",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-fakt (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-koord-cockpit-oeffnen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 484,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "{radar.gelesen}",
+    "fakten": "{radar.fakten}",
+    "stumm": "{radar.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Keine Eskalation — alles im grünen Bereich.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "KoordCockpit",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.koordination",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-oeffnen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "koordination.koordination.todo-pruefung-aufheben",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 870,
+   "element": "<button className=\"btn-ghost sm\"> ↺ {tt(\"Prüfung\")}",
+   "bedingung": [
+    "t.status === \"geprueft\"",
+    "pruefungOffen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{!pruefGrund.trim()}"
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "AufgabeZeile",
+   "art": "data-anker"
+  },
+  {
+   "anker": "koordination.koordination.todo-nachricht",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 913,
+   "element": "<input className=\"inp\">",
+   "bedingung": [
+    "msgOpen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{t.id}",
+    "placeholder": "{tt(\"Kommentar …\")}",
+    "value": "{msgText}"
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "AufgabeZeile",
+   "art": "data-anker"
+  },
+  {
+   "anker": "teamleiter-aufgabe-statut",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1006,
+   "element": "<section className=\"sec\"> {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est grossier …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "AlleAufgaben",
+   "art": "data-anker"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1595,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏢\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.abteilungen"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-filter",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1643,
+   "element": "<button className={\"d4-filter no-print\" + (fileRolle === r ? \" d4-f…> {fakten.length}",
+   "bedingung": [
+    "zeilen.length > 0",
+    "je Element von zeilen",
+    "abt.gelesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{fileRolle === r}",
+    "data-regel-rolle": "{r}",
+    "data-entscheidung": "{fakten.map((e) => e.id).sort().join(\" \") || undefined}",
+    "title": "{fakten.length ? tt(\"Die Fakten dieser Abteilung aus der Warteschlange zeigen.\") : tt(\"Für diese Ab…"
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.abteilungen"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1666,
+   "element": "<div className=\"d4-abt\"> <div className=\"d4-abt-kopf\"> <b>{rolleLabel(fileRolle)}</b> <span>{tt(\"Entsche…",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.abteilungen"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-ungelesen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-ungelesen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-leer",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-leer (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-liste",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-liste (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-stumm",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-stumm (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-fakt",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-fakt (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-abteilungen-fakten-oeffnen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1683,
+   "element": "<EntscheidungsSicht>",
+   "bedingung": [
+    "gewaehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "gelesen": "true",
+    "fakten": "{gewaehlt.fakten}",
+    "stumm": "{gewaehlt.stumm}",
+    "profil": "{akteur}",
+    "istErreichbar": "{istErreichbar}",
+    "listenKlasse": "\"kf-liste esk-liste\"",
+    "leerText": "\"Für diese Abteilung wartet kein gemessener Fakt.\""
+   },
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "abgeleitet",
+   "konstante": "D4_ANKER.abteilungen",
+   "abgeleitetVon": "EntscheidungsSicht rend ${anker}-oeffnen (src/modules/koordination/components/EntscheidungsSicht.jsx:108/123/198/211/223/240 (EntscheidungsZeile via ankerBasis:232))"
+  },
+  {
+   "anker": "teamleiter-ueberwachung-zugewiesen",
+   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+   "zeile": 1693,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"👁️\")}</span> <span c…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "koord / todosall / ziele / ueberwachung (TeamleiterBereich)",
+   "komponente": "UeberwachungTab",
+   "art": "data-anker",
+   "konstante": "D4_ANKER.zugewiesen"
+  },
+  {
+   "anker": "aufgabe-panel-status",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 77,
+   "element": "<span className={`wchip ${ton}`}> {tt(s.label)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "StatusChip",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-zeile",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 92,
+   "element": "<button className={`aufg-z${gewaehlt ? \" an\" : \"\"}${spaet ? \" spaet…> <span className=\"aufg-z-kopf\"> <span className=\"aufg-z-titel\" title={clean(t.ti…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "data-id": "{t.id}",
+    "aria-current": "{gewaehlt ? \"true\" : undefined}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "Zeile",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-detail",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 148,
+   "element": "<section className=\"aufg-detail card hoch\"> <header className=\"aufg-d-kopf\"> <div className=\"aufg-d-titel\"> <StatusChip sta…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Aufgabe im Detail\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-schliessen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 157,
+   "element": "<button className=\"btn-ghost aufg-d-zu\"> {tt(\"Zurück\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "title": "{tt(\"Zurück zur Liste\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-beschreibung",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 174,
+   "element": "<p className=\"aufg-d-text schirm-lese\"> {clean(t.beschreibung)}",
+   "bedingung": [
+    "clean(t.beschreibung)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-quelle",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 181,
+   "element": "<div className=\"aufg-d-quelle\"> <span className=\"aufg-d-etikett\">{tt(\"Quelle\")}</span> <span>{quelle.bekannt ? …",
+   "bedingung": [
+    "quelle"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-quelle-oeffnen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 190,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Zur Quelle\")}",
+   "bedingung": [
+    "quelle",
+    "quelle.ziel && typeof onGoto === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "title": "{tt(\"Die Quelle dieser Aufgabe öffnen\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-anlagen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 202,
+   "element": "<div className=\"aufg-d-anlagen\"> <span className=\"aufg-d-etikett\">{tt(\"Anlagen\")}</span> {anlagen.eigene.length …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-abhaengigkeit",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 213,
+   "element": "<div className={`aufg-d-abh${abh.offen || abh.unbekannt ? \" aufg…> <span className=\"aufg-d-etikett\">{tt(\"Hängt ab von\")}</span> <span>{abh.unbekan…",
+   "bedingung": [
+    "abh"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-blockgrund",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 223,
+   "element": "<div className=\"aufg-d-grund aufg-warn\"> <span className=\"aufg-d-etikett\">{tt(\"Blockiert weil\")}</span> <span>{clean(t.b…",
+   "bedingung": [
+    "clean(t.blockGrund)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-nachbesserung",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 229,
+   "element": "<div className=\"aufg-d-grund aufg-warn\"> <span className=\"aufg-d-etikett\">{tt(\"Nachzubessern\")}</span> <span>{clean(t.na…",
+   "bedingung": [
+    "clean(t.nachbesserung)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-nachweis-wert",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 235,
+   "element": "<div className=\"aufg-d-grund\"> <span className=\"aufg-d-etikett\">{tt(\"Nachweis\")}</span> <span>{clean(t.nachwei…",
+   "bedingung": [
+    "clean(t.nachweis)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-nachweis-wert",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 240,
+   "element": "<div className=\"aufg-d-grund aufg-warn\"> <span className=\"aufg-d-etikett\">{tt(\"Nachweis\")}</span> <span>{tt(\"zu ergänzen…",
+   "bedingung": [
+    "!(clean(t.nachweis))",
+    "nachweisPflichtig(t)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-abgeschlossen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 251,
+   "element": "<p className=\"fns\"> {tt(\"Abgeschlossen — wieder öffnen nur durch Geschäftsführung oder Administrato…",
+   "bedingung": [
+    "zu && !darfWieder"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-befehle",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 254,
+   "element": "<div className=\"aktionen-unten aufg-d-befehle\"> {darfWieder ? <button type=\"button\" className=\"btn-ghost\" data-anker={WIEDEROEF…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-wiederoeffnen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 256,
+   "element": "<button className=\"btn-ghost\"> {tt(WIEDEROEFFNEN_BEFEHL.label)}",
+   "bedingung": [
+    "darfWieder"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker",
+   "konstante": "WIEDEROEFFNEN_BEFEHL.anker"
+  },
+  {
+   "anker": "${b.anker}",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 274,
+   "element": "<button className={b.id === \"erledigen\" ? \"btn-prim\" : \"btn-ghost\"}> {tt(b.label)}",
+   "bedingung": [
+    "!zu",
+    "je Element von BEFEHLE"
+   ],
+   "dynamisch": true,
+   "gabarit": "${b.anker}",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{gesperrt || busy}",
+    "title": "{gesperrt ? tt(grund) : (busy ? tt(\"Ein Schreibvorgang läuft noch.\") : \"\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "todo/aufgabe.js:469-476 BEFEHLE[].anker (befehleFuer)",
+    "namen": [
+     "aufgabe-panel-zuweisen",
+     "aufgabe-panel-starten",
+     "aufgabe-panel-blockieren",
+     "aufgabe-panel-erledigen",
+     "aufgabe-panel-zurueckgeben",
+     "aufgabe-panel-pruefen"
+    ]
+   }
+  },
+  {
+   "anker": "aufgabe-panel-zuweisen-form",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 293,
+   "element": "<div className=\"field aufg-d-form\"> <label className=\"lbl\" htmlFor=\"aufg-ziel\">{tt(\"Abteilung\")}<span className=\"pf…",
+   "bedingung": [
+    "offen",
+    "!(!b)",
+    "b.id === \"zuweisen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-zuweisen-bestaetigen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 303,
+   "element": "<button className=\"btn-prim\"> {tt(\"Bestätigen\")}",
+   "bedingung": [
+    "offen",
+    "!(!b)",
+    "b.id === \"zuweisen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!ziel || busy}",
+    "title": "{!ziel ? tt(\"Ohne Abteilung geht die Aufgabe nirgendwohin.\") : \"\"}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-eingabe",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 320,
+   "element": "<div className={`field aufg-d-form${grund ? \" fehler\" : \"\"}`}> <label className=\"lbl\" htmlFor={feldId}> {tt(b.braucht === \"nachweis\" ? \"Nachwe…",
+   "bedingung": [
+    "offen",
+    "!(b.id === \"zuweisen\")",
+    "!(!b)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-bestaetigen",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 338,
+   "element": "<button className=\"btn-prim\"> {tt(\"Bestätigen\")}",
+   "bedingung": [
+    "offen",
+    "!(b.id === \"zuweisen\")",
+    "!(!b)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!!grund || busy}",
+    "title": "{grund ? tt(grund) : (busy ? tt(\"Ein Schreibvorgang läuft noch.\") : \"\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-verlauf",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 360,
+   "element": "<div className=\"aufg-d-verlauf\"> <span className=\"aufg-d-etikett\">{tt(\"Verlauf\")}{lauf.length ? ` (${lauf.length…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabeDetail",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 506,
+   "element": "<div className={`aufg${aktuell ? \" aufg-offen\" : \"\"}`}> <header className=\"schirm-kopf aufg-kopf\" data-anker=\"aufgabe-panel-kopf\"> <div…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-kopf",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 507,
+   "element": "<header className=\"schirm-kopf aufg-kopf\"> <div> <h2>{tt(\"Aufgaben\")}</h2> <p className=\"schirm-sub\"> {tt(\"Eine Aufgabe, e…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-suche",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 515,
+   "element": "<label className=\"aufg-suche\"> <span className=\"lbl\">{tt(\"Suchen\")}</span> <input type=\"search\" className=\"inp…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-filter",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 528,
+   "element": "<nav className=\"aufg-filter\"> {AUFGABE_FILTER.map((f) => (f.art === \"schalter\" ? ( <button key={f.id} type=\"b…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Aufgaben filtern\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-filter-${f.id}",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 535,
+   "element": "<button className={`chip-pick${wahl[f.id] ? \" on\" : \"\"}`}> <span>{tt(f.label)}</span> <span className=\"aufg-f-z\">{zaehler[f.id]}</span>",
+   "bedingung": [
+    "je Element von AUFGABE_FILTER",
+    "f.art === \"schalter\""
+   ],
+   "dynamisch": true,
+   "gabarit": "aufgabe-panel-filter-${f.id}",
+   "attribute": {
+    "type": "\"button\"",
+    "aria-pressed": "{!!wahl[f.id]}",
+    "title": "{tt(\"Dieser Filter bleibt auf diesem Gerät gespeichert.\")}"
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "todo/aufgabe.js:444 AUFGABE_FILTER art=schalter",
+    "namen": [
+     "aufgabe-panel-filter-meine",
+     "aufgabe-panel-filter-ueberfaellig",
+     "aufgabe-panel-filter-blockiert",
+     "aufgabe-panel-filter-zu_pruefen"
+    ]
+   }
+  },
+  {
+   "anker": "aufgabe-panel-filter-${f.id}",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 548,
+   "element": "<label className=\"aufg-tf\"> <span className=\"lbl\">{tt(f.label)}</span> <input type=\"search\" className=\"inp\"…",
+   "bedingung": [
+    "je Element von AUFGABE_FILTER",
+    "!(f.art === \"schalter\")"
+   ],
+   "dynamisch": true,
+   "gabarit": "aufgabe-panel-filter-${f.id}",
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "todo/aufgabe.js:444 AUFGABE_FILTER art=text",
+    "namen": [
+     "aufgabe-panel-filter-baustelle",
+     "aufgabe-panel-filter-verantwortlich"
+    ]
+   }
+  },
+  {
+   "anker": "aufgabe-panel-fehler",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 562,
+   "element": "<div className=\"aufg-fehler\"> {fehler}",
+   "bedingung": [
+    "fehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-leer",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 567,
+   "element": "<div className=\"empty aufg-leer\"> <p>{tt(\"Die Aufgaben wurden nicht gelesen.\")}</p> <p className=\"empty-grund\">{t…",
+   "bedingung": [
+    "todos === null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-liste",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 574,
+   "element": "<div className=\"aufg-liste-sp\"> {sichtbar.length ? ( <ul className=\"aufg-liste\"> {sichtbar.map((t) => ( <Zeile …",
+   "bedingung": [
+    "!(todos === null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "aufgabe-panel-leer",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 584,
+   "element": "<div className=\"empty aufg-leer\"> <p>{alle.length ? tt(\"Kein Treffer für diese Filter.\") : tt(\"Keine Aufgabe.\")}<…",
+   "bedingung": [
+    "!(todos === null)",
+    "!(sichtbar.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (AufgabePanel)",
+   "komponente": "AufgabePanel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "einsatzleiter-todos-ziele-bericht",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 153,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📤\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (TodoEcke)",
+   "komponente": "BerichtBox",
+   "art": "data-anker"
+  },
+  {
+   "anker": "meine-berichte",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 165,
+   "element": "<div className=\"kf-liste\"> {meine.map((b) => ( <div key={b.id} className=\"kf-item\" data-id={b.id}> <div cl…",
+   "bedingung": [
+    "!f && !!meine.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (TodoEcke)",
+   "komponente": "BerichtBox",
+   "art": "data-testid"
+  },
+  {
+   "anker": "bericht-form-baustelle",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 267,
+   "element": "<label className=\"lbl\"> {tt(\"Baustelle des Berichts\")} <input className=\"inp\" value={f.baustelle || \"\"}…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (TodoEcke)",
+   "komponente": "BerichtFormular",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-form-schicht",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 270,
+   "element": "<label className=\"lbl\"> {tt(\"Schicht des Berichts (SID)\")} <input className=\"inp\" value={f.sid || \"\"} o…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (TodoEcke)",
+   "komponente": "BerichtFormular",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bericht-anlage-waehlen",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 295,
+   "element": "<button className=\"btn-ghost sm\"> 📎 {tt(\"Datei anhängen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "todos (TodoEcke)",
+   "komponente": "BerichtFormular",
+   "art": "data-testid"
+  },
+  {
+   "anker": "todo.koordination.todo-nachricht",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 415,
+   "element": "<input className=\"inp\">",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{t.id}",
+    "placeholder": "{tt(\"Nachricht an den/die Auftraggeber:in …\")}",
+    "value": "{text}"
+   },
+   "schirm": "todos (TodoEcke)",
+   "komponente": "Nachrichten",
+   "art": "data-anker"
+  },
+  {
+   "anker": "todo.koordination.todo-nachricht-senden",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 418,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Senden\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{t.id}"
+   },
+   "schirm": "todos (TodoEcke)",
+   "komponente": "Nachrichten",
+   "art": "data-anker"
+  },
+  {
+   "anker": "todo.koordination.todo-organisation-frist",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 639,
+   "element": "<DatumFeld className=\"inp\">",
+   "bedingung": [
+    "zugewiesen && t.organisationStatus !== \"akzeptiert\" && (t.status === \"offen\" || t.status === \"in_arbeit\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{orgDeadline}",
+    "data-koordination-key": "{t.id}"
+   },
+   "schirm": "todos (TodoEcke)",
+   "komponente": "AufgabeKarte",
+   "art": "data-anker"
+  },
+  {
+   "anker": "todo.koordination.todo-organisation",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 640,
+   "element": "<button className=\"btn-ghost sm\"> 📤 {tt(\"An Auftraggeber:in melden\")}",
+   "bedingung": [
+    "zugewiesen && t.organisationStatus !== \"akzeptiert\" && (t.status === \"offen\" || t.status === \"in_arbeit\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{t.id}"
+   },
+   "schirm": "todos (TodoEcke)",
+   "komponente": "AufgabeKarte",
+   "art": "data-anker"
+  },
+  {
+   "anker": "todo.koordination.todo-loeschen",
+   "datei": "src/modules/todo/components/TodoEcke.jsx",
+   "zeile": 670,
+   "element": "<button className=\"linkbtn\"> 🗑",
+   "bedingung": [
+    "t.quelle === \"selbst\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-koordination-key": "{t.id}"
+   },
+   "schirm": "todos (TodoEcke)",
+   "komponente": "AufgabeKarte",
+   "art": "data-anker"
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/modules/audit/components/NachfassMarke.jsx",
+   "zeile": 40,
+   "element": "<span className=\"wchip amber\"> 🔔 {tt(\"Nachgefasst\")} · {tsLabel(eintrag.ts)}{eintrag.autor ? ` · ${eintrag.au…",
+   "bedingung": [
+    "!(!eintrag || !eintrag.ts)"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {
+    "data-nachgefasst": "{eintrag.ts}"
+   },
+   "schirm": "Nachfassen (marque nachgefasst, montée par kraftstoff LeitstandAnfragen)",
+   "komponente": "NachfassMarke",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "défaut anker=\"nachfassen.marke\" (NachfassMarke.jsx:37) ; kraftstoff/LeitstandAnfragen.jsx:498",
+    "namen": [
+     "nachfassen.marke",
+     "kraftstoff.anfrage.nachgefasst"
+    ]
+   }
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 36,
+   "element": "<span className=\"kp-fehlt\"> {tt(wort)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Fehlt",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "prop anker de <Fehlt> (Kompass.jsx:73/79/85)",
+    "namen": [
+     "kompass-ohne-verantwortlichen",
+     "kompass-ohne-frist",
+     "kompass-ohne-abschluss"
+    ]
+   }
+  },
+  {
+   "anker": "kompass-aufgabe",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 48,
+   "element": "<li className={\"kp-a kp-\" + (a.schwere || \"info\")}> <div className=\"kp-a-kopf\"> <span className=\"kp-ic\" aria-hidden=\"true\">{a.ic}</…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{a.regel}",
+    "data-entscheidung": "{a.id}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-anzahl",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 54,
+   "element": "<span className=\"sm-chip\"> {a.anzahl}",
+   "bedingung": [
+    "a.anzahl != null && a.anzahl > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-namen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 65,
+   "element": "<div className=\"kp-a-namen\"> {namen.join(\" · \")}",
+   "bedingung": [
+    "namen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-verantwortlich",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 71,
+   "element": "<dd> {a.verantwortlichFehlt ? <Fehlt anker=\"kompass-ohne-verantwortlichen\" wort={OHN…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-ohne-verantwortlichen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 73,
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.verantwortlichFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_VERANTWORTLICHEN}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 77,
+   "element": "<dd> {a.fristFehlt ? <Fehlt anker=\"kompass-ohne-frist\" wort={OHNE_FRIST} /> : anzeig…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-ohne-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 79,
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.fristFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_FRIST}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-abschluss",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 83,
+   "element": "<dd> {a.abschlussFehlt ? <Fehlt anker=\"kompass-ohne-abschluss\" wort={OHNE_ABSCHLUSS}…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-ohne-abschluss",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 85,
+   "element": "<Fehlt>",
+   "bedingung": [
+    "a.abschlussFehlt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "wort": "{OHNE_ABSCHLUSS}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "prop:anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-vertagt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 92,
+   "element": "<p className=\"kp-vertagt\"> <span>{tt(\"Vertagt bis\")}</span> <b>{anzeigeTag(vertagt.bis)}</b> <span classNa…",
+   "bedingung": [
+    "vertagt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-abgelehnt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 98,
+   "element": "<p className=\"kp-abgelehnt\"> <span>{tt(\"Abgelehnt — die Pflicht bleibt bestehen\")}</span> <span className=\"s…",
+   "bedingung": [
+    "letzterRefus"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-ablehnungen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 102,
+   "element": "<span className=\"sm-chip\"> {refus.length}",
+   "bedingung": [
+    "letzterRefus",
+    "refus && refus.length > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-oeffnen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 108,
+   "element": "<button className=\"btn-prim\"> {tt(\"Öffnen\")}",
+   "bedingung": [
+    "typeof onGehZu === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-vertagen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 114,
+   "element": "<button className=\"btn-ghost\"> {tt(\"Vertagen\")}",
+   "bedingung": [
+    "typeof onVertagen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufgabe-ablehnen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 119,
+   "element": "<button className=\"btn-ghost\"> {tt(\"Mit Grund ablehnen\")}",
+   "bedingung": [
+    "typeof onAblehnen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-entscheidung": "{a.id}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Aufgabe",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 137,
+   "element": "<section className=\"kp\"> <h3 className=\"kp-h\"><span>{tt(titel)}</span></h3> <div className=\"sm-stumm\" da…",
+   "bedingung": [
+    "!kompass || kompass.gelesen !== true"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-ungelesen",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 139,
+   "element": "<div className=\"sm-stumm\"> <span className=\"sm-stumm-t\">{tt(\"Entscheidungs-Warteschlange\")}</span> <em cla…",
+   "bedingung": [
+    "!kompass || kompass.gelesen !== true"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 149,
+   "element": "<section className=\"kp\"> <h3 className=\"kp-h\"> <span>{tt(titel)}</span> {aufgaben.length ? <span classNa…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-anzahl",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 153,
+   "element": "<span className=\"sm-chip\"> {aufgaben.length}",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "aufgaben.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-luecken",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 160,
+   "element": "<div className=\"kp-luecken\"> {kompass.ohneVerantwortlichen > 0 ? <span data-anker=\"kompass-luecken-verantwor…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-luecken-verantwortlich",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 162,
+   "element": "<span> <span className=\"sm-chip\">{kompass.ohneVerantwortlichen}</span> {\" \"}{tt(OHNE_V…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0",
+    "kompass.ohneVerantwortlichen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-luecken-frist",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 167,
+   "element": "<span> <span className=\"sm-chip\">{kompass.ohneFrist}</span> {\" \"}{tt(OHNE_FRIST)}",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0",
+    "kompass.ohneFrist > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-liste",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 175,
+   "element": "<ul className=\"kp-liste\"> {aufgaben.map((a) => ( <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onVertagen={…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "aufgaben.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-leer",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 180,
+   "element": "<p className=\"sm-leer\"> {tt(\"Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.\")}",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "!(aufgaben.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-vertagt-box",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 186,
+   "element": "<details className=\"kp-vertagt-box\"> <summary> <span>{tt(\"Vertagt\")}</span> <span className=\"sm-chip\">{vertagt.lengt…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "vertagt.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-stumm",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 201,
+   "element": "<div className=\"sm-stumm\"> <span className=\"sm-stumm-t\">{tt(\"Nicht gemessen\")}</span> {stumm.map((a) => ( …",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "stumm.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-stumm-punkt",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 204,
+   "element": "<span className=\"sm-stumm-punkt\"> {tt(a.text)}",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "stumm.length",
+    "je Element von stumm"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{a.regel}"
+   },
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  },
+  {
+   "anker": "kompass-aufschuebe-stumm",
+   "datei": "src/components/Kompass.jsx",
+   "zeile": 212,
+   "element": "<div className=\"sm-stumm\"> <span className=\"sm-stumm-t\">{tt(\"Vertagungen und Ablehnungen\")}</span> <em cla…",
+   "bedingung": [
+    "!(!kompass || kompass.gelesen !== true)",
+    "kompass.aufschuebeGelesen === false"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "gfcockpit › Kompass (aussi monté par smart/Lage)",
+   "komponente": "Kompass",
+   "art": "data-anker",
+   "auchIn": [
+    "ASSISTENZ"
+   ]
+  }
+ ],
+ "idAnker": [
+  {
+   "id": "blr-datei",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "zeile": 482,
+   "element": "<input type=file> (Anlage wählen, bericht-leser)",
+   "dynamisch": false
+  },
+  {
+   "id": "ef-grund-${eintrag.id}",
+   "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+   "zeile": 153,
+   "element": "<textarea> Grund (Entscheidungsfeld)",
+   "dynamisch": true
+  },
+  {
+   "id": "ef-rolle-${eintrag.id}",
+   "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+   "zeile": 197,
+   "element": "<JosanWahl> Rolle (Entscheidungsfeld)",
+   "dynamisch": true
+  },
+  {
+   "id": "aufg-ziel",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 295,
+   "element": "<JosanWahl> Ziel-Abteilung (aufgabe-panel-zuweisen-form)",
+   "dynamisch": false
+  },
+  {
+   "id": "aufg-eingabe-${b.id}",
+   "datei": "src/modules/todo/components/AufgabePanel.jsx",
+   "zeile": 326,
+   "element": "<textarea|input> Eingabe d'une commande (aufgabe-panel-eingabe)",
+   "dynamisch": true,
+   "instanzen": [
+    "aufg-eingabe-starten",
+    "aufg-eingabe-blockieren",
+    "aufg-eingabe-erledigen",
+    "aufg-eingabe-zurueckgeben",
+    "aufg-eingabe-pruefen",
+    "aufg-eingabe-wiederoeffnen"
+   ]
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-berichtAlsGelesen.json",
+   "familie": "tor-koordinationRepository-berichtAlsGelesen",
+   "schirm": "koord",
+   "toren": [
+    "koordinationRepository.berichtAlsGelesen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "koordination.koordination.bericht-als-gelesen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-berichtLoeschen.json",
+   "familie": "tor-koordinationRepository-berichtLoeschen",
+   "schirm": "berichte",
+   "toren": [
+    "koordinationRepository.berichtLoeschen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "koordination.koordination.bericht-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-berichtSpeichern.json",
+   "familie": "tor-koordinationRepository-berichtSpeichern",
+   "schirm": "todos",
+   "toren": [
+    "koordinationRepository.berichtSpeichern"
+   ],
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "bericht-form-baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "sec",
+     "vorhanden": true
+    },
+    {
+     "klasse": "sec-n",
+     "vorhanden": true
+    },
+    {
+     "klasse": "sec-h",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-ghost",
+     "vorhanden": true
+    },
+    {
+     "klasse": "kf-item",
+     "vorhanden": true
+    },
+    {
+     "klasse": "fp-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "inp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "kf-lt-akt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-prim",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-berichtStatusSetzen.json",
+   "familie": "tor-koordinationRepository-berichtStatusSetzen",
+   "schirm": "koord",
+   "toren": [
+    "koordinationRepository.berichtStatusSetzen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "bericht-setz-${eingabe.status}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit bericht-setz-${s}"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-entscheidungSchliessen.json",
+   "familie": "tor-koordinationRepository-entscheidungSchliessen",
+   "schirm": "entscheidungen",
+   "toren": [
+    "koordinationRepository.entscheidungSchliessen"
+   ],
+   "anker": [],
+   "schritteNurCss": 3,
+   "cssKlassen": [
+    {
+     "klasse": "ef-btn",
+     "vorhanden": true
+    },
+    {
+     "klasse": "ef-btn-stark",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-entscheidungVertagen.json",
+   "familie": "tor-koordinationRepository-entscheidungVertagen",
+   "schirm": "entscheidungen",
+   "toren": [
+    "koordinationRepository.entscheidungVertagen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "entscheidungen.dossier",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "dossier.geste",
+     "vorhanden": true,
+     "domaene": false,
+     "wie": "code src/modules/smart/components/DossierSchirm.jsx:220"
+    },
+    {
+     "schritt": "klick",
+     "anker": "aufschieben",
+     "vorhanden": true,
+     "domaene": false,
+     "wie": "valeur data-geste de [data-anker=dossier.geste] (smart/components/DossierSchirm.jsx:220, geste « aufschieben » smart/hooks.js:87)"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "dossier.bestaetigung",
+     "vorhanden": true,
+     "domaene": false,
+     "wie": "code src/modules/smart/components/DossierSchirm.jsx:228"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "dossier.bestaetigung",
+     "vorhanden": true,
+     "domaene": false,
+     "wie": "code src/modules/smart/components/DossierSchirm.jsx:228"
+    },
+    {
+     "schritt": "klick",
+     "anker": "dossier.ja",
+     "vorhanden": true,
+     "domaene": false,
+     "wie": "code src/modules/smart/components/DossierSchirm.jsx:252"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-todoSpeichern.json",
+   "familie": "tor-koordinationRepository-todoSpeichern",
+   "schirm": "todosall",
+   "toren": [
+    "koordinationRepository.todoSpeichern"
+   ],
+   "anker": [],
+   "schritteNurCss": 6,
+   "cssKlassen": [
+    {
+     "klasse": "taa-kopf-akt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-ghost",
+     "vorhanden": true
+    },
+    {
+     "klasse": "taa-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "fp-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "lbl",
+     "vorhanden": true
+    },
+    {
+     "klasse": "jw-knopf",
+     "vorhanden": true
+    },
+    {
+     "klasse": "taa-breit",
+     "vorhanden": true
+    },
+    {
+     "klasse": "inp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "taa-form-akt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-prim",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-todoStatus.json",
+   "familie": "tor-koordinationRepository-todoStatus",
+   "schirm": "todos",
+   "toren": [
+    "koordinationRepository.todoStatus"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "aufgabe-panel-zeile",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "aufgabe-panel-erledigen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "aufgabe-panel-bestaetigen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-koordinationRepository-zielSpeichern.json",
+   "familie": "tor-koordinationRepository-zielSpeichern",
+   "schirm": "ziele",
+   "toren": [
+    "koordinationRepository.zielSpeichern"
+   ],
+   "anker": [],
+   "schritteNurCss": 7,
+   "cssKlassen": [
+    {
+     "klasse": "kf-lt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "sec-h",
+     "vorhanden": true
+    },
+    {
+     "klasse": "koo-sec-btn",
+     "vorhanden": true
+    },
+    {
+     "klasse": "koo-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "fp-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "lbl",
+     "vorhanden": true
+    },
+    {
+     "klasse": "jw-knopf",
+     "vorhanden": true
+    },
+    {
+     "klasse": "taa-breit",
+     "vorhanden": true
+    },
+    {
+     "klasse": "inp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "koo-akt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-prim",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 711,
+  "gesamtLesenAlleDomaenen": 13622,
+  "dateien": 86,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] selon regleDomaine",
+  "parAnker": [
+   {
+    "anker": "einsatzleiter-cockpit-accueil",
+    "anzahl": 170,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "cockpit › HEUTE IM EINSATZ": 154,
+     "cockpit": 16
+    },
+    "dateien": 12
+   },
+   {
+    "anker": "todo.koordination.todo-organisation",
+    "anzahl": 33,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todos": 33
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 31,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/notifications/components/NotificationBell.jsx:235",
+    "schirme": {
+     "todos": 16,
+     "gfcockpit": 14,
+     "koord": 1
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "dossier.tor",
+    "anzahl": 28,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/legacy/App.jsx:5652",
+    "schirme": {
+     "entscheidungen": 28
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "einsatzleiter-todos-ziele-bericht",
+    "anzahl": 24,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todos": 24
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "todos",
+    "anzahl": 23,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todos": 23
+    },
+    "dateien": 12
+   },
+   {
+    "anker": "teamleiter-ueberwachung-zugewiesen",
+    "anzahl": 18,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ueberwachung": 17,
+     "todosall": 1
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "bericht-leser",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "koord": 14,
+     "berichte": 1,
+     "bericht-leser": 1
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "chefin-bericht-lesen",
+    "anzahl": 16,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "berichte": 14,
+     "msgs": 2
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "chefin-digest",
+    "anzahl": 15,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 15
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "aufgabe-panel-status",
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 8,
+     "todos": 5
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "teamleiter-ueberwachung-abteilungen",
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ueberwachung": 13
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "teamleiter-ziel-pruefung",
+    "anzahl": 13,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 13
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "entscheidungen",
+    "anzahl": 12,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "entscheidungen": 12
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "teamleiter-koord-cockpit",
+    "anzahl": 12,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "koord": 12
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "aufgabe-panel-zeile",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todos": 11
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "aufgabe-panel-liste",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 10
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "koordination.koordination.todo-pruefung-aufheben",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 10
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 10,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/notifications/components/NotificationBell.jsx:287",
+    "schirme": {
+     "koord": 4,
+     "gfcockpit": 4,
+     "todos": 2
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "chefin-bericht-archivieren",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "berichte": 9
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "koordination.koordination.bericht-als-gelesen",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "koord": 9
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "teamleiter-aufgabe-organisation",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ueberwachung": 9
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "chefin-aufgabe-pruefen",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 8
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "chefin-bericht-wiederherstellen",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "berichte": 8
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "chefin-ziel-pruefen",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 8
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "koordination.koordination.todo-nachricht",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 8
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "teamleiter-aufgabe-organisation-zurueck",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ueberwachung": 8
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 8
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "bericht-leser-status-in_bearbeitung",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "koord": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "cockpit",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "cockpit": 6,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "gf.gesamtlage",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 7
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "hoch474-berichte",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "berichte": 6,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "koordination.koordination.bericht-loeschen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "berichte": 5,
+     "koord": 2
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "teamleiter-aufgabe-loeschen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 7
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "teamleiter-aufgabe-statut",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 6,
+     "todos": 1
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "teamleiter-ziel-anlegen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 7
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "teamleiter-ziel-loeschen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "bericht-leser-anlage-senden",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "koord": 6
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "gf.ma-dashboard",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 6
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "teamleiter-aufgabe-zuweisen",
+    "anzahl": 6,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 6
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "hoch474-entscheidungen",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "entscheidungen": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "hoch474-gfcockpit",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "gfcockpit": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "hoch474-koord",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "koord": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "hoch474-todosall",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "hoch474-ziele",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "teamleiter-berichte-archiv",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "berichte": 3,
+     "koord": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "aufgabe-panel-pruefen",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 3
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "berichte",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "berichte": 3
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "meine-berichte",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todos": 3
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "todosall",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "todosall": 3
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "aufgabe-panel-zuweisen-form",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todos": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "chefin-kacheln",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "chefin-nachtrag",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/projekte/components/ProjekteBereich.jsx:1083",
+    "schirme": {
+     "entscheidungen": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "chefin-rentab-defizit",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "entscheidungen": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "gf.aufgabe",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "gf.berichte",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "kompass-gfcockpit",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "gfcockpit": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "koord",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "koord": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "ueberwachung",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ueberwachung": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "ziele",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ziele": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "aufgabe-panel-nachweis-wert",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "todosall": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bericht-leser-aufgabe-neu",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "bericht-leser": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bericht-leser-baustelle",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "berichte": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bericht-leser-gelesen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "bericht-leser": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bericht-leser-status",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "berichte": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bericht-leser-text",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "berichte": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "bl-r2",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "bericht-leser": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "chefin-ma-ansicht",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "cockpit.ist-quelle",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "cockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "einsatzleiter-cockpit-ist-zeiten",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "cockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "einsatzleiter-fg-fahrer-fehlt",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/fahrgemeinschaft/components/FgProbleme.jsx:71",
+    "schirme": {
+     "cockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "gfcockpit",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "hoch474-todos",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "hoch474-ueberwachung",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "josan-satz",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/smart/components/JosanBand.jsx:59",
+    "schirme": {
+     "entscheidungen": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "josan-warum",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/smart/components/JosanBand.jsx:71",
+    "schirme": {
+     "entscheidungen": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "teamleiter-eskalation-aufgabe-fallige",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "koord": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.ende",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:236",
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.halo",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:282",
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.leiste",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialHost.jsx:48",
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.stand",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:297",
+    "schirme": {
+     "gfcockpit": 1
+    },
+    "dateien": 1
+   }
+  ],
+  "rezeptZitate": {
+   "bericht-leser": 15,
+   "einsatzleiter-todos-ziele-bericht": 19,
+   "todo.koordination.todo-organisation": 16,
+   "teamleiter-aufgabe-organisation": 7,
+   "teamleiter-aufgabe-zuweisen": 14,
+   "teamleiter-ziel-anlegen": 10,
+   "koordination.koordination.bericht-loeschen": 7,
+   "teamleiter-aufgabe-loeschen": 7,
+   "teamleiter-aufgabe-organisation-zurueck": 8,
+   "teamleiter-ziel-loeschen": 15,
+   "chefin-ziel-pruefen": 2,
+   "teamleiter-ueberwachung-zugewiesen": 5,
+   "hoch474-todosall": 1,
+   "hoch474-ziele": 1,
+   "hoch474-ueberwachung": 1,
+   "cockpit": 1,
+   "teamleiter-ziel-pruefung": 7,
+   "teamleiter-eskalation-aufgabe-fallige": 1,
+   "teamleiter-ziel-verdict-manuel": 1,
+   "chefin-bericht-lesen": 12,
+   "chefin-bericht-archivieren": 7,
+   "dossier.tor": 24,
+   "chefin-bericht-wiederherstellen": 7,
+   "koordination.koordination.todo-pruefung-aufheben": 9,
+   "koordination.koordination.bericht-als-gelesen": 4,
+   "teamleiter-berichte-archiv": 4,
+   "chefin-digest": 1,
+   "chefin-kacheln": 1,
+   "gf.ma-dashboard": 1,
+   "bericht-leser-anlage-senden": 5,
+   "koordination.koordination.todo-nachricht": 7,
+   "chefin-aufgabe-pruefen": 1,
+   "teamleiter-aufgabe-statut": 1,
+   "teamleiter-aufgabe-pruefung": 4,
+   "teamleiter-ueberwachung-abteilungen": 2,
+   "bericht-leser-aufgabe-neu": 1,
+   "bericht-leser-gelesen": 1,
+   "teamleiter-koord-cockpit": 1,
+   "einsatzleiter-cockpit-accueil": 58,
+   "einsatzleiter-cockpit-ist-zeiten": 1,
+   "hoch474-todos": 1,
+   "hoch474-entscheidungen": 1,
+   "hoch474-gfcockpit": 1,
+   "hoch474-berichte": 1,
+   "hoch474-koord": 1,
+   "chefin-rentab-defizit": 1,
+   "button.btn-prim.uk-btn": 1,
+   "verlauf.liste": 1,
+   "aufgabe-panel-zeile": 13,
+   "aufgabe-panel-befehle": 13,
+   "aufgabe-panel-erledigen": 6,
+   "aufgabe-panel-pruefen": 9,
+   "aufg-eingabe-erledigen": 4,
+   "aufgabe-panel-bestaetigen": 4
+  }
+ },
+ "fehlend": [
+  "todos",
+  "teamleiter-ziel-loeschen",
+  "teamleiter-aufgabe-zuweisen",
+  "teamleiter-ziel-pruefung",
+  "teamleiter-ziel-anlegen",
+  "chefin-bericht-archivieren",
+  "teamleiter-aufgabe-organisation",
+  "teamleiter-aufgabe-organisation-zurueck",
+  "chefin-bericht-wiederherstellen",
+  "teamleiter-aufgabe-loeschen",
+  "entscheidungen",
+  "teamleiter-aufgabe-pruefung",
+  "chefin-ziel-pruefen",
+  "chefin-aufgabe-pruefen",
+  "hoch474-berichte",
+  "teamleiter-berichte-archiv",
+  "hoch474-entscheidungen",
+  "hoch474-gfcockpit",
+  "hoch474-koord",
+  "hoch474-todosall",
+  "hoch474-ziele",
+  "berichte",
+  "chefin-rentab-defizit",
+  "todosall",
+  "einsatzleiter-cockpit-ist-zeiten",
+  "hoch474-todos",
+  "hoch474-ueberwachung",
+  "koord",
+  "teamleiter-eskalation-aufgabe-fallige",
+  "ueberwachung",
+  "ziele",
+  "bl-r2",
+  "button.btn-prim.uk-btn",
+  "chefin-ma-ansicht",
+  "gfcockpit",
+  "teamleiter-ziel-verdict-manuel"
+ ],
+ "fehlendDetail": [
+  {
+   "anker": "todos",
+   "zitiertVon": {
+    "drehbuch.lesen": 23
+   },
+   "gesamt": 23,
+   "schirme": {
+    "todos": 23
+   }
+  },
+  {
+   "anker": "teamleiter-ziel-loeschen",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 15
+   },
+   "gesamt": 22,
+   "schirme": {
+    "ziele": 7
+   }
+  },
+  {
+   "anker": "teamleiter-aufgabe-zuweisen",
+   "zitiertVon": {
+    "drehbuch.lesen": 6,
+    "drehbuch.rezept": 14
+   },
+   "gesamt": 20,
+   "schirme": {
+    "todosall": 6
+   }
+  },
+  {
+   "anker": "teamleiter-ziel-pruefung",
+   "zitiertVon": {
+    "drehbuch.lesen": 13,
+    "drehbuch.rezept": 7
+   },
+   "gesamt": 20,
+   "schirme": {
+    "ziele": 13
+   }
+  },
+  {
+   "anker": "teamleiter-ziel-anlegen",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 10
+   },
+   "gesamt": 17,
+   "schirme": {
+    "ziele": 7
+   }
+  },
+  {
+   "anker": "chefin-bericht-archivieren",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 7
+   },
+   "gesamt": 16,
+   "schirme": {
+    "berichte": 9
+   }
+  },
+  {
+   "anker": "teamleiter-aufgabe-organisation",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 7
+   },
+   "gesamt": 16,
+   "schirme": {
+    "ueberwachung": 9
+   }
+  },
+  {
+   "anker": "teamleiter-aufgabe-organisation-zurueck",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 8
+   },
+   "gesamt": 16,
+   "schirme": {
+    "ueberwachung": 8
+   }
+  },
+  {
+   "anker": "chefin-bericht-wiederherstellen",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 7
+   },
+   "gesamt": 15,
+   "schirme": {
+    "berichte": 8
+   }
+  },
+  {
+   "anker": "teamleiter-aufgabe-loeschen",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 7
+   },
+   "gesamt": 14,
+   "schirme": {
+    "todosall": 7
+   }
+  },
+  {
+   "anker": "entscheidungen",
+   "zitiertVon": {
+    "drehbuch.lesen": 12
+   },
+   "gesamt": 12,
+   "schirme": {
+    "entscheidungen": 12
+   }
+  },
+  {
+   "anker": "teamleiter-aufgabe-pruefung",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 4
+   },
+   "gesamt": 12,
+   "schirme": {
+    "todosall": 8
+   }
+  },
+  {
+   "anker": "chefin-ziel-pruefen",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 2
+   },
+   "gesamt": 10,
+   "schirme": {
+    "ziele": 8
+   }
+  },
+  {
+   "anker": "chefin-aufgabe-pruefen",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 9,
+   "schirme": {
+    "todosall": 8
+   }
+  },
+  {
+   "anker": "hoch474-berichte",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 8,
+   "schirme": {
+    "berichte": 6,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "teamleiter-berichte-archiv",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 4
+   },
+   "gesamt": 8,
+   "schirme": {
+    "berichte": 3,
+    "koord": 1
+   }
+  },
+  {
+   "anker": "hoch474-entscheidungen",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "entscheidungen": 3,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "hoch474-gfcockpit",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "gfcockpit": 3,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "hoch474-koord",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "koord": 3,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "hoch474-todosall",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "todosall": 3,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "hoch474-ziele",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ziele": 3,
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "berichte",
+   "zitiertVon": {
+    "drehbuch.lesen": 3
+   },
+   "gesamt": 3,
+   "schirme": {
+    "berichte": 3
+   }
+  },
+  {
+   "anker": "chefin-rentab-defizit",
+   "zitiertVon": {
+    "drehbuch.lesen": 2,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 3,
+   "schirme": {
+    "entscheidungen": 2
+   }
+  },
+  {
+   "anker": "todosall",
+   "zitiertVon": {
+    "drehbuch.lesen": 3
+   },
+   "gesamt": 3,
+   "schirme": {
+    "todosall": 3
+   }
+  },
+  {
+   "anker": "einsatzleiter-cockpit-ist-zeiten",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "cockpit": 1
+   }
+  },
+  {
+   "anker": "hoch474-todos",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "hoch474-ueberwachung",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "telefon-hochformat-474": 1
+   }
+  },
+  {
+   "anker": "koord",
+   "zitiertVon": {
+    "drehbuch.lesen": 2
+   },
+   "gesamt": 2,
+   "schirme": {
+    "koord": 2
+   }
+  },
+  {
+   "anker": "teamleiter-eskalation-aufgabe-fallige",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "koord": 1
+   }
+  },
+  {
+   "anker": "ueberwachung",
+   "zitiertVon": {
+    "drehbuch.lesen": 2
+   },
+   "gesamt": 2,
+   "schirme": {
+    "ueberwachung": 2
+   }
+  },
+  {
+   "anker": "ziele",
+   "zitiertVon": {
+    "drehbuch.lesen": 2
+   },
+   "gesamt": 2,
+   "schirme": {
+    "ziele": 2
+   }
+  },
+  {
+   "anker": "bl-r2",
+   "zitiertVon": {
+    "drehbuch.lesen": 1
+   },
+   "gesamt": 1,
+   "schirme": {
+    "bericht-leser": 1
+   }
+  },
+  {
+   "anker": "button.btn-prim.uk-btn",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {},
+   "hinweis": "forme non-ancre (route, attribut ou sélecteur CSS) citée comme ancre"
+  },
+  {
+   "anker": "chefin-ma-ansicht",
+   "zitiertVon": {
+    "drehbuch.lesen": 1
+   },
+   "gesamt": 1,
+   "schirme": {
+    "gfcockpit": 1
+   }
+  },
+  {
+   "anker": "gfcockpit",
+   "zitiertVon": {
+    "drehbuch.lesen": 1
+   },
+   "gesamt": 1,
+   "schirme": {
+    "gfcockpit": 1
+   }
+  },
+  {
+   "anker": "teamleiter-ziel-verdict-manuel",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {}
+  }
+ ]
+}

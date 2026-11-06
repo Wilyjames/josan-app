@@ -28,6 +28,7 @@
 //  Ce module tourne sous vitest (il importe `vi` et des écrans .jsx) : c'est
 //  le banc src/__tests__/lauf4/banc-spielen.test.js qui l'appelle.
 // ============================================================
+import { DESTRUKTIV_ECRAN_FINAL_REIHE, DESTRUKTIV_ECRAN_FINAL_TAG } from "../kontrollen.mjs";
 import { vi } from "vitest";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -41,10 +42,11 @@ import { liesDrehbuch, pruefeGeste, FENSTER, KONTROLLEN } from "../geste-schema.
 import { akteurAus, alsSitzung } from "./akteure.mjs";
 import { torAufloesen } from "./tore.mjs";
 import { motifVergleich, gekuerzt } from "./ergebnis.mjs";
-import { argumenteBauen } from "./aufrufer.mjs";
+import { argumenteBauen, lesungArgumente } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
-import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
-import { lesenPruefen } from "./leser.mjs";
+import { istGlobalDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
+import { PRUEFER, VOR, NACH, rufen, lesungPruefen, lesungNichtGemessen } from "./pruefer.mjs";
+import { lesenPruefen, wertTrifft } from "./leser.mjs";
 import { wertGleich } from "../vergleich.mjs";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
@@ -167,7 +169,7 @@ async function wertePruefen(geste, lesen, ctx) {
         quelle: outil ? null : l.schirm, monde: !outil, motif: l.motif });
       continue;
     }
-    const ok = w.wert == null || wertGleich(l.gelesen.wert, w.wert);
+    const ok = w.wert == null || wertTrifft(l.gelesen.wert, w.wert);
     out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: l.gelesen.wert, ok, quelle: `${l.schirm}`, motif: ok ? null : `lu ${JSON.stringify(l.gelesen.wert)}` });
   }
   return out;
@@ -244,6 +246,7 @@ export async function gesteSpielen(geste, { tag } = {}) {
   }
   zeile.akteur.drole = akteur.drole;
   const ctx = { tag: tag || geste.tag, akteur, geste };
+  if (geste.lesung) return lesungSpielen(geste, akteur, ctx, fertig);
   const soll = geste.erwartet.ergebnis;
   const kontrollen = [];
   let ergebnis = null; let aufruf = null;
@@ -333,10 +336,19 @@ export async function gesteSpielen(geste, { tag } = {}) {
     // normalisée, et non parce qu'un lot a corrigé quelque chose, doit SE
     // VOIR : sinon on croira qu'un lot l'a fermée. Même idée que le bloc
     // `herkunft` du comparateur.
+    // 05.11.2026 — « refus introuvable dans la source » N'EST PAS UN MOTIF.
+    //  K4 a écrit ce libellé quand la fiche ne citait pas la phrase du refus.
+    //  Le comparer mot à mot rougissait tout refus réel (51 gestes). Pour un
+    //  essai sans motif, ce qui se juge est que le refus PARLE du motif.
+    if (/^refus introuvable dans la source/.test(String(geste.erwartet.motif || ""))) {
+      if (!/grund|begründ|begruend|motif|reason|warum/i.test(String(ergebnis.motif || "")))
+        return fertig("FAIL", `refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « ${ergebnis.motif} »`, rest);
+    } else {
     const v = motifVergleich(geste.erwartet.motif, ergebnis.motif);
     if (v.normalisiert.length) rest.motifNormalisiert = v.normalisiert;
     if (!v.passt)
       return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+    }
   }
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
@@ -348,6 +360,81 @@ export async function gesteSpielen(geste, { tag } = {}) {
   if (lFehler.length) return fertig("FAIL", `relecture en échec : ${lFehler.map((x) => `${x.schirm || x.was} (${x.motif})`).join(" ; ")}`, rest);
   const offen = kontrollen.filter((x) => x.verdict === "NICHT_SPIELBAR").map((x) => x.kontrolle);
   return fertig("PASS", offen.length ? `vert ; contrôles non jouables au banc : ${offen.join(", ")}` : "vert", rest);
+}
+
+// ------------------------------------------------------------
+//  UNE PORTE DE LECTURE, JOUÉE POUR ÊTRE MESURÉE (05.11.2026, LAUF 4 S1)
+// ------------------------------------------------------------
+//  Un geste `lesung` (scripts/v10/lauf4/lesungen.mjs) appelle une porte que le
+//  registre range « L ». Les arguments se résolvent D'ABORD (une résolution
+//  `$aus` lit le monde par une autre porte, et ce n'est pas elle qu'on mesure),
+//  puis l'état est pris, la porte appelée sous la session de l'acteur, l'état
+//  repris, et le juge (`lesungPruefen`) tranche. Le monde d'avant est RENDU
+//  ensuite, quoi qu'il arrive : une lecture qui écrit est nommée rouge, elle ne
+//  déforme pas la suite du jour.
+async function lesungSpielen(geste, akteur, ctx, fertigRoh) {
+  // Toute sortie SANS mesure nomme ses onze contrôles avec son motif : sinon le
+  // registre lirait la ligne comme une lecture touchée, « ohne Objekt ».
+  const fertig = (verdict, motif, rest = {}) => fertigRoh(verdict, motif,
+    verdict === "PASS" || rest.kontrollen ? rest : { ...rest, kontrollen: lesungNichtGemessen(verdict, motif) });
+  let tor;
+  try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || ortDatei(geste.torOrt) }); }
+  catch (e) {
+    if (e.imSchirm || e.schlechterName) return fertig("NICHT_SPIELBAR", e.message);
+    return fertig("FEHLER", e.message);
+  }
+  ctx.tor = tor;
+  const start = await zustandNehmen();
+  let built;
+  try { built = await alsSitzung(akteur, () => lesungArgumente(geste.eingabe, ctx, { torAufloesen })); }
+  catch (e) { await zustandSetzen(start); return fertig("FEHLER", `les arguments de la lecture ne se résolvent pas : ${e.message}`); }
+  const aufruf = { modus: built.modus || "lesung", aufgeloest: built.aufgeloest || [] };
+  if (built.monde || built.unspielbar) {
+    await zustandSetzen(start);
+    return fertig(built.monde ? "MONDE" : "NICHT_SPIELBAR", built.monde || built.unspielbar, { aufruf });
+  }
+  await zustandSetzen(start);
+  vi.setSystemTime(new Date(geste.uhr));
+  // Ce qui vit HORS du magasin (l'abonnement push de la démo, une Map du
+  //  module) ne se voit pas dans l'état pris : la recette nomme alors ses
+  //  TÉMOINS, des lectures relues avant et après l'appel (`zeugen`), et le
+  //  geste d'amont qui pose l'objet (`vorlauf`) ou le retire ensuite
+  //  (`nachher`). L'amont se joue AVANT la prise de l'état : on mesure la
+  //  porte, pas sa préparation.
+  const e = geste.eingabe || {};
+  const nebenher = async (liste) => {
+    for (const v of liste || []) {
+      const t = await torAufloesen(v.tor);
+      const b = await alsSitzung(akteur, () => lesungArgumente({ lesung: v.lesung || [] }, ctx, { torAufloesen }));
+      if (b.args) await alsSitzung(akteur, () => t.fn(...b.args));
+    }
+  };
+  const zeugenLesen = async () => {
+    if (!(e.zeugen || []).length) return [];
+    const b = await alsSitzung(akteur, () => lesungArgumente({ lesung: e.zeugen.map((z) => ({ ...z, ganz: true })) }, ctx, { torAufloesen }));
+    return (b.args || []).map((x) => JSON.stringify(x === undefined ? null : x));
+  };
+  try { await nebenher(e.vorlauf); }
+  catch (err) { await zustandSetzen(start); return fertig("FEHLER", `le geste d'amont de la lecture lève : ${err.message}`, { aufruf }); }
+  const zeugenVor = await zeugenLesen();
+  const vor = await zustandNehmen();
+  const haupt = await rufen(tor, akteur, { args: built.args });
+  const nach = await zustandNehmen();
+  const zeugenNach = await zeugenLesen();
+  try { await nebenher(e.nachher); } catch { /* le ménage ne change pas la mesure */ }
+  await zustandSetzen(start);
+  vi.setSystemTime(new Date(geste.uhr));
+  const zeugen = (e.zeugen || []).map((z, i) => ({ tor: z.$aus, vor: zeugenVor[i], nach: zeugenNach[i] }));
+  if (haupt.art === "kein-browser")
+    return fertig("NICHT_SPIELBAR", `${haupt.motif} (${tor.datei}) : cette lecture se joue a l'ecran`, { aufruf });
+  const u = lesungPruefen({ vor, nach, haupt, wirkung: e.wirkung || null, zeugen });
+  return fertig(u.verdict, u.motif, {
+    aufruf,
+    ergebnis: { erwartet: "ok", erhalten: haupt.ergebnis, motif: haupt.motif || null, art: haupt.art,
+      rueckgabe: haupt.wert === undefined ? null : gekuerzt(haupt.wert, 400) },
+    kontrollen: u.kontrollen, lesung: u.messung, lesen: [], werte: [],
+    weltZurueck: "porte de lecture : le monde d'avant l'appel est rendu, mesure faite",
+  });
 }
 
 const rufenBauen = (geste, akteur, ctx) => alsSitzung(akteur, () => argumenteBauen(geste.tor, geste.eingabe, ctx));
@@ -390,7 +477,28 @@ export async function tagSpielen({ tag, dirs = [], gesten: liste = null, aus, st
   const tStart = performance.now();
 
   const zeilen = [];
-  for (const g of ordnen(gesten.filter((x) => x.tag === tag))) zeilen.push(await gesteSpielen(g, { tag }));
+  for (const g of ordnen(gesten.filter((x) => x.tag === tag))) {
+    // 05.11.2026 — LE MONDE JETABLE, POUR DE VRAI. Les portes destructrices
+    //  (DESTRUKTIV_ECRAN_FINAL_REIHE : remise à zéro des tableaux de bord,
+    //  purge des journaux, départs…) sont jouées au banc à leur jour pour leurs
+    //  contrôles, « monde jetable » disait la fiche. Mais le monde du banc se
+    //  CHAÎNE : le 27.11, dashboardsZuruecksetzen vidait state:koordination, et
+    //  tous les gestes suivants de la coordination tombaient sur « nicht
+    //  gefunden ». Le geste destructeur est donc joué, jugé, relu — puis le
+    //  monde d'avant lui est rendu à la suite du jour.
+    const destruktiv = DESTRUKTIV_ECRAN_FINAL_REIHE.includes(g.tor) && g.tag !== DESTRUKTIV_ECRAN_FINAL_TAG;
+    const vorher = destruktiv ? await zustandNehmen() : null;
+    zeilen.push(await gesteSpielen(g, { tag }));
+    if (vorher) { await zustandSetzen(vorher); zeilen[zeilen.length - 1].weltZurueck = "porte destructrice : le monde d'avant le geste est rendu à la suite du jour"; }
+    // 05.11.2026 — LE MODE DÉMO GLOBAL NE FUIT PLUS D'UN GESTE À L'AUTRE. Le
+    //  Master qui active la démo (modules/demo/global.js) bascule le magasin
+    //  sur les clés « demo:* » ; le banc ne le rendait qu'au prochain
+    //  `zustandSetzen`. D'ici là, chaque geste écrivait sous « demo: », et ses
+    //  objets étaient invisibles au monde réel (vt2609-av-m01-vorschuss, et le
+    //  reste de la journée). Le geste de démo est joué et jugé ; le monde réel
+    //  reprend la main pour le suivant.
+    if (istGlobalDemo()) { setGlobalDemo(false); zeilen[zeilen.length - 1].demoAus = "le mode démo global allumé par ce geste est éteint avant le geste suivant"; }
+  }
   vi.setSystemTime(new Date(`${tag}T23:59`));
   const ende = await zustandNehmen();
   const summe = {};

@@ -1,0 +1,62 @@
+{
+ "revisionAvant": "40211a70b",
+ "revisionApres": "bf52e74c8",
+ "branche": "refonte/dom-lohn-ln",
+ "domaine": "LN (Leistungsnachweise)",
+ "erzeugtAm": "2026-11-05",
+ "reference": "LN-AVANT.json (390 ancres, 41 recettes)",
+ "methode": "git show/grep/diff uniquement ; relevé data-anker|data-testid (fichier:ligne:valeur) sur le périmètre de LN-AVANT à 40211a70b et bf52e74c8 -> 876 lignes, identiques ; chaque ligne d'ancre de LN-AVANT comparée à bf52e74c8 (égale, ou égale une fois className retiré) ; sélecteurs de toutes les recettes extraits et confrontés aux fichiers modifiés ; feuille src/styles/refonte/ln.js passée au crible (display:none, visibility, pointer-events, order, overflow, content).",
+ "fichiersPerimetreModifies": [
+  "src/modules/ln/components/LnZentrale.jsx",
+  "src/legacy/App.jsx (lignes 13884 et 16663 seulement : LohnView/LohnMonatView, domaine Lohn, aucune ancre LN touchée, aucun décalage de lignes)"
+ ],
+ "ancresPerdues": [],
+ "ancresRenommees": [],
+ "ancresDeplacees": [],
+ "nouvellesGardes": [],
+ "attributsDataChanges": [],
+ "lignesAncreModifiees": [
+  {
+   "anker": "ln.zentrale",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 58,
+   "aenderung": "className \"lnz\" -> \"lnz rf-ln-eingang\"",
+   "nurClassName": true
+  },
+  {
+   "anker": "ln.zentrale.zeile",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 110,
+   "aenderung": "className \"ln-card\" -> \"ln-card rf-ln-zeile\" ; data-id={box.key} inchangé",
+   "nurClassName": true
+  },
+  {
+   "anker": "ln.zentrale.details",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 118,
+   "aenderung": "className \"btn-mini\" -> \"btn-mini rf-ln-aktion\" ; data-id, aria-expanded inchangés",
+   "nurClassName": true
+  }
+ ],
+ "diffDomaine": {
+  "src/modules/ln/components/LnZentrale.jsx": "11 lignes, toutes des ajouts de classes rf-ln-* (eingang, werkzeuge, tabkopf, zeile, status, art, quelle, aktion, kunde, ma) en conservant toutes les classes existantes ; aucun texte, condition, ordre ni attribut data-* modifié ; nombre de lignes inchangé.",
+  "src/legacy/App.jsx": "2 lignes hors LN (Lohn) : <div> -> <div className=...> ; ancres LN de App.jsx (ln-klassisch-dossier 14695, ln-verlauf-dossier 14739, ma-dokument-tor 19999, ma-ln-monat-zu 21081) aux mêmes lignes, identiques.",
+  "src/styles/refonte/ln.js": "nouvelle feuille (202 lignes), portée bornée à .ln-mgmt[data-anker=ln] … ; aucun sélecteur nu sur classe partagée.",
+  "src/styles/refonte/index.js + qualitaet.js": "branchement de REFONTE_CSS (import + concaténation en fin) — socle, pas de JSX.",
+  "horsDomaine": "src/modules/lohn/components/LohnBereich.jsx, src/styles/refonte/lohn.js et feuilles vides des autres domaines."
+ },
+ "rezepte": {
+  "gesamt": 41,
+  "kaputt": 0,
+  "hinweis": "aucune classe retirée, aucun texte changé : .ln-card, b.ln-card-t, .ln-card-z, .ln-card-h, .ln-panel, .btn-mini(.red/.green), .linkbtn, .ln-reiter button[data-gruppe], .frage-box .frage-voll, .drow[data-ln-management-key], .rg-card, .lnp-erwartung, details.ln-done>summary, canvas.signatur-pad, .wp .jw-knopf, .kanal, :has-text(\"Nach Tag\"/\"Rechnungen\"/\"Dateien\"/\"Tankbelege\"/\"LNW-Vorbereitung\"/\"Ohne LN (Zeitraum)\"/\"Sakra-Kanal\"…) trouvent leur cible comme à 40211a70b. Seul fichier JSX LN modifié = LnZentrale.jsx, où .ln-card et .ln-card-z gardent leurs classes.",
+  "parRecette": "toutes OK"
+ },
+ "observationsCss": [
+  "ln.js : ${Z}>.rf-ln-zeile>.ln-card-h>.grow{display:none} (dans une media query) — span vide d'espacement, aucune recette ni ancre ne le vise.",
+  "ln.js : .rf-ln-werkzeuge>.inp{order:-1} et .wm-head{order:1} — réordonnancement VISUEL de la barre d'outils (recherche avant Baustelle, semaine à droite) ; DOM inchangé, aucune incidence sur les sélecteurs.",
+  "ln.js : .sec-h::after{content:none} et .lnw-leitfaden>li::after content \"—\" (décor) — pas de texte DOM.",
+  "ln.js : .lnwv{overflow:hidden} — rognage possible de débordements visuels dans LNW-Vorbereitung ; ne masque pas d'ancre (pas de hauteur nulle)."
+ ],
+ "lohnmonat": "data-anker=\"lohnmonat\" absent à 40211a70b (intégration postérieure) : non compté.",
+ "verdict": "propre"
+}

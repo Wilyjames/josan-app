@@ -171,6 +171,13 @@ export async function zustandNehmen() {
 }
 
 /** Rend un état pris par `zustandNehmen` (ou lu d'un instantané). */
+/** La surcharge des droits d'un magasin (app:stammdaten.schreibrechte), ou null. */
+export function rechteVon(mem) {
+  const sd = mem && mem["app:stammdaten"];
+  const o = sd && sd.schreibrechte;
+  return o && typeof o === "object" && Object.keys(o).length ? o : null;
+}
+
 export async function zustandSetzen(z) {
   const wochen = new Set([...Object.keys(MEM), ...Object.keys(z.mem || {})]
     .filter((k) => k.startsWith("plan:week:")).map((k) => k.slice("plan:week:".length)));
@@ -179,7 +186,10 @@ export async function zustandSetzen(z) {
   setDemo(true);
   setGlobalDemo(false);
   setVerlaufAkteur(null);
-  setSchreibRechteAktuell(null);
+  // 05.11.2026 : la surcharge des droits est celle du magasin rendu (App.jsx
+  // l'y relit à chaque changement des Stammdaten), plus « aucune » d'office —
+  // un droit retiré par la matrice reste retiré jusqu'à ce qu'on le rende.
+  setSchreibRechteAktuell(rechteVon(MEM));
   lohnsaetzeVergessen();
   await torenNeuSetzen();
   _resetDemo();
@@ -207,6 +217,7 @@ export async function imSandkasten(z, fn) {
 // ------------------------------------------------------------
 const VOLATIL = /^(id|uid|uuid|ts|at|zeit|stamp|timestamp|created_at|updated_at|createdAt|updatedAt|gelesen_am|erstelltAm|geaendertAm|gesetztAm|aktualisiertAm|bearbeitetAm|entschiedenAm|zuletzt|version|rev|_rev)$/;
 const ISO_ZEIT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/;
+const ISO_MINUIT = /^\d{4}-\d{2}-\d{2}T00:00(:00(\.0+)?)?Z$/;
 // Un id engendré : un uuid, ou des segments séparés par « - » ou « _ », sans
 // espace, avec des chiffres ET des lettres, assez long pour ne pas être un code
 // métier (« s1-mwx32u80-8-oeucvl », « nx-1764140700000-ab12cd », « rid-… »).
@@ -253,6 +264,15 @@ export function kanonisch(x) {
     return out;
   }
   if (typeof x === "string") {
+    // 05.11.2026 — UNE FRIST N'EST PAS UNE HORLOGE. Un champ date de l'écran
+    // (`<input type="date">`, puis `new Date(v).toISOString()`) rend MINUIT
+    // UTC pile : « 2026-12-03T00:00:00.000Z » est une échéance que l'homme a
+    // choisie, pas l'heure d'une écriture. La rendre « <zeit> » rendait
+    // aveugle toute porte qui change une Frist (todoOrganisation : 02.12 →
+    // 03.12 jugé « le geste n'écrit rien », relevé du 26.11). Le banc joue
+    // entre 18:00 et 23:59 à Berlin : aucune horloge d'écriture ne tombe sur
+    // minuit UTC pile, la date reste donc juge et l'horloge reste volatile.
+    if (ISO_MINUIT.test(x)) return x.slice(0, 10);
     if (ISO_ZEIT.test(x)) return "<zeit>";
     if (istIdWert(x)) return "<id>";
   }

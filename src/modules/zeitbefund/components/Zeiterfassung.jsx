@@ -810,7 +810,7 @@ export default function Zeiterfassung({
           <h2>{tt(regel.titel)}</h2>
           <p className="schirm-sub schirm-lese">{tt(regel.zweck)}</p>
         </div>
-        <div className="schirm-akt ze-akt">
+        <div data-anker="U-ZE-12" className="schirm-akt ze-akt">
           {nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
             disabled={!!wo("nachweis") || befunde == null}
             title={wo("nachweis") ? tt(wo("nachweis"))

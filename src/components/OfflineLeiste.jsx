@@ -335,7 +335,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   };
 
   return (
-    <div className="off-leiste no-print" role="status" aria-live="polite"
+    <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
       style={{ background: online ? C.amber : C.slate }}>
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>

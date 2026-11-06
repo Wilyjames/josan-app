@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-fehlschlagVerbuchen",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.fehlschlagVerbuchen"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.id}\"] [data-anker=\"material.material.fehlschlag-verbuchen\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Bouton « ⚠ Nicht angekommen » data-anker=\"material.material.fehlschlag-verbuchen\" src/modules/material/components/MaterialVerfolgung.jsx:1409-1412 (rendu si uebergabeNochUnterwegs) → frage(titel « Warum ist die Ausgabe nicht angekommen? » :1426, eingabe label \"Grund (Pflicht)\" :1448, pas de mot ; refus toast warn si plus rien dehors :1424) → mat.fehlschlagVerbuchen(b.id, wer, a.text) src/modules/material/components/MaterialVerfolgung.jsx:1450 → hooks.js:86. (L'autre appel, src/modules/material/components/MaterialVerfolgung.jsx:169, est la veille automatique des 14 jours, sans écran.) Limite : eingabe.id est aujourd'hui un libellé « {id de …} » dans le Drehbuch, pas l'id réel : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et le geste échoue sans rien écrire."
+}

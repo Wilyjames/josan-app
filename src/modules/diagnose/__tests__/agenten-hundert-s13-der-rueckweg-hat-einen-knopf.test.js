@@ -49,7 +49,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
   it("le bouton n'existe QUE quand une photo existe", () => {
     // Un bouton toujours là, gris la plupart du temps, se lit « quelque chose
     // ne marche pas ». Ici l'absence de bouton dit l'absence de photo.
-    expect(VUE).toContain("{vorMonat && <button className=\"btn-ghost\" disabled={bkBusy} onClick={monatBackupLaden}>");
+    expect(VUE).toContain("{vorMonat && <button data-anker=\"master-backup-mois-reouvert\" className=\"btn-ghost\" disabled={bkBusy} onClick={monatBackupLaden}>");
     expect(VUE).toContain('↶ {tt("Stand vor Monats-Wiedereröffnung wiederherstellen")}');
   });
 

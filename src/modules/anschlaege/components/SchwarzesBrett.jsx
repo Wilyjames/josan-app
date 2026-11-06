@@ -374,13 +374,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // gestion : c'est là que la relance se décide.
                 const offene = darfVerwalten ? an.offeneLeser(a.id) : [];
                 return (
-                  <div key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
+                  <div data-anker="teamleiter-schwarzes-brett" key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
                     <div className="an-item-h">
                       <span className="an-item-titel">📌 {a.titel}</span>
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
                       {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(a.gueltigBis)}</span>}
                       <span className="grow" />
-                      {darfVerwalten && <button className="btn-ghost sm" title={tt("Bearbeiten")}
+                      {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
                       {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
                     </div>

@@ -224,7 +224,7 @@
    "text": "Fahrgemeinschaft essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },
@@ -657,7 +657,7 @@
    "text": "Unterkunft essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « abwesenheiten » : refusé.",
    "rezept": {
     "anker": [
-     "lohn-abzuege-vorschuss-storno"
+     "lohn-abzuege.storno-oeffnen."
     ]
    }
   },
@@ -969,7 +969,7 @@
     {
      "profil": "gf",
      "schirm": "defizit",
-     "anker": "defizit"
+     "anker": "statistik.wirtschaft"
     }
    ],
    "deckt": [
@@ -1263,7 +1263,7 @@
    "text": "LN-Management essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },

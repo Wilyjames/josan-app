@@ -89,11 +89,19 @@ describe("Nachrichten-Magazin", () => {
     const v = await dispoNachrichtenRepository.aufgabeVermerken("e1", t1.id);
     expect(v.liste.find((m) => m.id === "e1").aufgabe.id).toBe(t1.id);
   });
-  it("ohne das Recht « nachrichten » : die Nachrichten behalten ihr Recht von gestern", async () => {
+  // 05.11.2026 — DIE REGEL HAT GEWECHSELT, AUF DAS WORT DES INHABERS : bis
+  // gestern schrieb dieses Magazin ohne Garde (« ne change aucun droit
+  // d'accès ») ; jetzt « Poser torWache(nachrichten) ». Wem die Geschäftsführung
+  // den Bereich « nachrichten » nimmt, der schreibt hier nicht mehr — und es
+  // wird nichts geschrieben. Wer ihn hat (Standard : alle Profile), schreibt.
+  it("ohne das Recht « nachrichten » : abgelehnt, nichts geschrieben ; mit dem Recht : geschrieben", async () => {
     const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
     setSchreibRechteAktuell({ nachrichten: ["lohn"] });
     try {
-      expect((await dispoNachrichtenRepository.senden({ id: "x", von: "annie@josan.app", an: "b@x", text: "x" })).nachricht.id).toBe("x");
+      await expect(dispoNachrichtenRepository.senden({ id: "x", von: "annie@josan.app", an: "b@x", text: "x" }))
+        .rejects.toThrow(/Keine Berechtigung/);
+      expect(await sGet(NACHRICHTEN_KEY, [])).toEqual([]);
     } finally { setSchreibRechteAktuell(null); }
+    expect((await dispoNachrichtenRepository.senden({ id: "x", von: "annie@josan.app", an: "b@x", text: "x" })).nachricht.id).toBe("x");
   });
 });

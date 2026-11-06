@@ -2217,7 +2217,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   return (
     <div className="kf-lt stk" data-anker="lohn-konfig-auto">
       {/* Bloc 13 : les quatre Zuschläge du template, réglables */}<ZuschlagSaetze sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast} journal={journal} />{/* K3-ZUSCHLAG-SAETZE (30.10.2026) : ohne lohn.zuschlaege_bearbeiten kein Schirm für die Sätze — der Server verweigert ohnehin. */}
-      <fieldset className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
+      <fieldset data-anker="lohn-nachweis-saetze" className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
         <div className="sec-b">
@@ -2780,7 +2780,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-testid="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
         </div>
-        <input className="inp search w-text" value={suche}
+        <input data-anker="lohn-suche-globale" className="inp search w-text" value={suche}
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>

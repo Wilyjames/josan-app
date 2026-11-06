@@ -9,8 +9,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
    "uhr": "2026-11-28T04:30",
@@ -28,7 +27,9 @@
     "baustelle": "B05",
     "von": "06:00",
     "bis": "17:38",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -43,14 +44,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:38"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:38"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -71,9 +75,8 @@
    "glied": 1,
    "text": "Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -83,8 +86,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
    "uhr": "2026-11-28T04:31",
@@ -102,7 +104,9 @@
     "baustelle": "B05",
     "von": "06:00",
     "bis": "17:46",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -117,14 +121,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:46"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:46"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -145,9 +152,8 @@
    "glied": 1,
    "text": "Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:46 · Samstag (kein SZ) · (Schicht justierbar : -14 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -157,8 +163,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
    "uhr": "2026-11-28T04:32",
@@ -176,7 +181,9 @@
     "baustelle": "B01",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "275 MO LF"
+    "funktion": "275 MO LF",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -191,14 +198,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -219,9 +229,8 @@
    "glied": 1,
    "text": "Schicht M03 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:00 · Samstag (kein SZ)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -231,8 +240,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
    "uhr": "2026-11-28T04:33",
@@ -250,7 +258,9 @@
     "baustelle": "B01",
     "von": "06:00",
     "bis": "17:48",
-    "funktion": "300 SAS"
+    "funktion": "300 SAS",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -265,14 +275,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:48"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:48"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -293,9 +306,8 @@
    "glied": 1,
    "text": "Schicht M04 · VT2609-B01 Frankfurt · 300 SAS · 06:00-17:48 · Samstag (kein SZ) · (Schicht justierbar : -12 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -305,8 +317,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
    "uhr": "2026-11-28T04:34",
@@ -324,7 +335,9 @@
     "baustelle": "B01",
     "von": "06:00",
     "bis": "18:08",
-    "funktion": "275 MO LF"
+    "funktion": "275 MO LF",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -339,14 +352,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:08"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:08"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -367,9 +383,8 @@
    "glied": 1,
    "text": "Schicht M05 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:08 · Samstag (kein SZ) · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -379,8 +394,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
    "uhr": "2026-11-28T04:35",
@@ -398,7 +412,9 @@
     "baustelle": "B02",
     "von": "06:00",
     "bis": "18:14",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -413,14 +429,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:14"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:14"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -441,9 +460,8 @@
    "glied": 1,
    "text": "Schicht M06 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:14 · Samstag (kein SZ) · (Schicht justierbar : +14 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -453,8 +471,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
    "uhr": "2026-11-28T04:36",
@@ -472,7 +489,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "17:52",
-    "funktion": "300 SAS"
+    "funktion": "300 SAS",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -487,14 +506,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:52"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:52"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -515,9 +537,8 @@
    "glied": 1,
    "text": "Schicht M07 · VT2609-B06 Nürnberg · 300 SAS · 06:00-17:52 · Samstag (kein SZ) · (Schicht justierbar : -8 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -527,8 +548,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
    "uhr": "2026-11-28T04:37",
@@ -546,7 +566,9 @@
     "baustelle": "B03",
     "von": "06:00",
     "bis": "17:40",
-    "funktion": "275 MO LF"
+    "funktion": "275 MO LF",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -561,14 +583,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:40"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:40"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -589,9 +614,8 @@
    "glied": 1,
    "text": "Schicht M08 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:40 · Samstag (kein SZ) · (Schicht justierbar : -20 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -601,8 +625,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
    "uhr": "2026-11-28T04:38",
@@ -620,7 +643,9 @@
     "baustelle": "B02",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -635,14 +660,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -663,9 +691,8 @@
    "glied": 1,
    "text": "Schicht M09 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -675,8 +702,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
    "uhr": "2026-11-28T04:39",
@@ -694,7 +720,9 @@
     "baustelle": "B03",
     "von": "06:00",
     "bis": "17:57",
-    "funktion": "275 MO LF"
+    "funktion": "275 MO LF",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -709,14 +737,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:57"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:57"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -737,9 +768,8 @@
    "glied": 1,
    "text": "Schicht M11 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:57 · Samstag (kein SZ) · (Schicht justierbar : -3 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -749,8 +779,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
    "uhr": "2026-11-28T04:40",
@@ -768,7 +797,9 @@
     "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "225 ARB W"
+    "funktion": "225 ARB W",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -783,14 +814,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -811,9 +845,8 @@
    "glied": 1,
    "text": "Schicht M12 · VT2609-B04 Saarbrücken · 225 ARB W · 06:00-18:00 · Samstag (kein SZ)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -823,8 +856,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
    "uhr": "2026-11-28T04:41",
@@ -842,7 +874,9 @@
     "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -857,14 +891,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -885,9 +922,8 @@
    "glied": 1,
    "text": "Schicht M13 · VT2609-B04 Saarbrücken · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -897,8 +933,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
    "uhr": "2026-11-28T04:42",
@@ -916,7 +951,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "17:38",
-    "funktion": "275 MO LF"
+    "funktion": "275 MO LF",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -931,14 +968,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-17:38"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-17:38"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -959,9 +999,8 @@
    "glied": 1,
    "text": "Schicht M14 · VT2609-B06 Nürnberg · 275 MO LF · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -971,8 +1010,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
    "uhr": "2026-11-28T04:43",
@@ -990,7 +1028,9 @@
     "baustelle": "B06",
     "von": "06:00",
     "bis": "18:00",
-    "funktion": "250 BAE"
+    "funktion": "250 BAE",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1005,14 +1045,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "ma-tab:plan",
-     "anker": "wochenplan.zeile",
-     "wert": "06:00-18:00"
+     "anker": "wochenplan.karte",
+     "wert": {
+      "enthaelt": "06:00-18:00"
+     }
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -1033,9 +1076,8 @@
    "glied": 1,
    "text": "Schicht M15 · VT2609-B06 Nürnberg · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
    "rezept": {
-    "anker": [
-     "wochenplan.zeile"
-    ]
+    "familie": "rz-el-schicht",
+    "schirm": "plan"
    }
   },
   {
@@ -1607,8 +1649,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1625,7 +1668,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1698,8 +1741,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1716,7 +1760,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1789,8 +1833,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1807,7 +1852,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1880,8 +1925,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1898,7 +1944,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -1971,8 +2017,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1989,7 +2036,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2062,8 +2109,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2080,7 +2128,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2196,8 +2244,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2214,7 +2263,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2287,8 +2336,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2305,7 +2355,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2378,8 +2428,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2396,7 +2447,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2469,8 +2520,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2487,7 +2539,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2560,8 +2612,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2578,7 +2631,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2651,8 +2704,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2669,7 +2723,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2742,8 +2796,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2760,7 +2815,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2833,8 +2888,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2851,7 +2907,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [
@@ -2892,8 +2948,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2908,7 +2963,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:38",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2922,9 +2979,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -2943,7 +2999,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « unterwegs » (B05 06:00-17:38)"
+   "text": "M01 meldet « unterwegs » (B05 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -2952,8 +3012,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2968,7 +3027,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:46",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:46"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2982,9 +3043,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3003,7 +3063,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « unterwegs » (B05 06:00-17:46)"
+   "text": "M02 meldet « unterwegs » (B05 06:00-17:46)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3012,8 +3076,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3028,7 +3091,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:00",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3042,9 +3107,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3063,7 +3127,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « unterwegs » (B01 06:00-18:00)"
+   "text": "M03 meldet « unterwegs » (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3072,8 +3140,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3088,7 +3155,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-17:48",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-17:48"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3102,9 +3171,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3123,7 +3191,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « unterwegs » (B01 06:00-17:48)"
+   "text": "M04 meldet « unterwegs » (B01 06:00-17:48)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3132,8 +3204,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3148,7 +3219,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:08",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:08"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3162,9 +3235,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3183,7 +3255,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « unterwegs » (B01 06:00-18:08)"
+   "text": "M05 meldet « unterwegs » (B01 06:00-18:08)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3192,8 +3268,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3208,7 +3283,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:14",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:14"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3222,9 +3299,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3243,7 +3319,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M06 meldet « unterwegs » (B02 06:00-18:14)"
+   "text": "M06 meldet « unterwegs » (B02 06:00-18:14)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3252,8 +3332,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3268,7 +3347,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:52",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:52"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3282,9 +3363,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3303,7 +3383,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « unterwegs » (B06 06:00-17:52)"
+   "text": "M07 meldet « unterwegs » (B06 06:00-17:52)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3312,8 +3396,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3328,7 +3411,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:40",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:40"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3342,9 +3427,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3363,7 +3447,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « unterwegs » (B03 06:00-17:40)"
+   "text": "M08 meldet « unterwegs » (B03 06:00-17:40)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3372,8 +3460,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3388,7 +3475,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:00",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3402,9 +3491,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3423,7 +3511,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « unterwegs » (B02 06:00-18:00)"
+   "text": "M09 meldet « unterwegs » (B02 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3432,8 +3524,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3448,7 +3539,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:57",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:57"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3462,9 +3555,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3483,7 +3575,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « unterwegs » (B03 06:00-17:57)"
+   "text": "M11 meldet « unterwegs » (B03 06:00-17:57)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3492,8 +3588,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3508,7 +3603,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3522,9 +3619,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3543,7 +3639,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « unterwegs » (B04 06:00-18:00)"
+   "text": "M12 meldet « unterwegs » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3552,8 +3652,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3568,7 +3667,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3582,9 +3683,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3603,7 +3703,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « unterwegs » (B04 06:00-18:00)"
+   "text": "M13 meldet « unterwegs » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3612,8 +3716,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3628,7 +3731,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:38",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3642,9 +3747,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3663,7 +3767,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « unterwegs » (B06 06:00-17:38)"
+   "text": "M14 meldet « unterwegs » (B06 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3672,8 +3780,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M15-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3688,7 +3795,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-18:00",
-    "status": "unterwegs"
+    "status": "unterwegs",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3702,9 +3811,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "unterwegs"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-unterwegs\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3723,7 +3831,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M15 meldet « unterwegs » (B06 06:00-18:00)"
+   "text": "M15 meldet « unterwegs » (B06 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|krank-ohne-au|M11#v3",
@@ -3779,8 +3891,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M01-B05-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3795,7 +3906,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:38",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3809,9 +3922,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3830,7 +3942,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « vor Ort » (B05 06:00-17:38)"
+   "text": "M01 meldet « vor Ort » (B05 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3839,8 +3955,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3855,7 +3970,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:46",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:46"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3869,9 +3986,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3890,7 +4006,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « vor Ort » (B05 06:00-17:46)"
+   "text": "M02 meldet « vor Ort » (B05 06:00-17:46)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3899,8 +4019,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3915,7 +4034,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:00",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3929,9 +4050,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -3950,7 +4070,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « vor Ort » (B01 06:00-18:00)"
+   "text": "M03 meldet « vor Ort » (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -3959,8 +4083,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M04-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3975,7 +4098,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-17:48",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-17:48"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3989,9 +4114,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4010,7 +4134,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « vor Ort » (B01 06:00-17:48)"
+   "text": "M04 meldet « vor Ort » (B01 06:00-17:48)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4019,8 +4147,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4035,7 +4162,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:08",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:08"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4049,9 +4178,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4070,7 +4198,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « vor Ort » (B01 06:00-18:08)"
+   "text": "M05 meldet « vor Ort » (B01 06:00-18:08)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4079,8 +4211,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4095,7 +4226,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:14",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:14"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4109,9 +4242,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4130,7 +4262,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M06 meldet « vor Ort » (B02 06:00-18:14)"
+   "text": "M06 meldet « vor Ort » (B02 06:00-18:14)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4139,8 +4275,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M07-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4155,7 +4290,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:52",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:52"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4169,9 +4306,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4190,7 +4326,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « vor Ort » (B06 06:00-17:52)"
+   "text": "M07 meldet « vor Ort » (B06 06:00-17:52)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4199,8 +4339,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4215,7 +4354,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:40",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:40"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4229,9 +4370,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4250,7 +4390,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « vor Ort » (B03 06:00-17:40)"
+   "text": "M08 meldet « vor Ort » (B03 06:00-17:40)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4259,8 +4403,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M09-B02-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4275,7 +4418,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:00",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4289,9 +4434,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4310,7 +4454,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « vor Ort » (B02 06:00-18:00)"
+   "text": "M09 meldet « vor Ort » (B02 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4319,8 +4467,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4335,7 +4482,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:57",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:57"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4349,9 +4498,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4370,7 +4518,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « vor Ort » (B03 06:00-17:57)"
+   "text": "M11 meldet « vor Ort » (B03 06:00-17:57)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4379,8 +4531,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4395,7 +4546,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4409,9 +4562,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4430,7 +4582,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « vor Ort » (B04 06:00-18:00)"
+   "text": "M12 meldet « vor Ort » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4439,8 +4595,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4455,7 +4610,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4469,9 +4626,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4490,7 +4646,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « vor Ort » (B04 06:00-18:00)"
+   "text": "M13 meldet « vor Ort » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4499,8 +4659,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4515,7 +4674,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:38",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4529,9 +4690,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4550,7 +4710,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « vor Ort » (B06 06:00-17:38)"
+   "text": "M14 meldet « vor Ort » (B06 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4559,8 +4723,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M15-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4575,7 +4738,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-18:00",
-    "status": "vorort"
+    "status": "vorort",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4589,9 +4754,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "vor Ort"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-vorort\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -4610,7 +4774,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M15 meldet « vor Ort » (B06 06:00-18:00)"
+   "text": "M15 meldet « vor Ort » (B06 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -4619,8 +4787,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr2#v3",
    "uhr": "2026-11-28T06:30",
@@ -4640,7 +4807,11 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "datum": "2026-11-28"
     },
-    "anr": "A9001001"
+    "anr": "A9001001",
+    "ecranBaustelle": "VT2609-B01 Frankfurt",
+    "ecranDatum": "2026-11-28",
+    "startAdresse": "Bahnhofstraße 1, 60329 Frankfurt",
+    "zielAdresse": "Bahnhofstraße 1, 60329 Frankfurt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4680,10 +4851,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M03 envoie la Kraftstoff-Anfrage nr 2 (VT2609-B01 Frankfurt, 300 € · exact)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -4693,8 +4862,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr10#v3",
    "uhr": "2026-11-28T06:31",
@@ -4714,7 +4882,11 @@
      "baustelle": "VT2609-B03 Karlsruhe",
      "datum": "2026-11-28"
     },
-    "anr": "A9001003"
+    "anr": "A9001003",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-11-28",
+    "startAdresse": "Bahnhofstraße 1, 76137 Karlsruhe",
+    "zielAdresse": "Bahnhofstraße 1, 76137 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4754,10 +4926,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M11 envoie la Kraftstoff-Anfrage nr 10 (VT2609-B03 Karlsruhe, 335 € · Beleg inférieur → Lohnabzug (Klärung M11))",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -4767,8 +4937,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr21#v3",
    "uhr": "2026-11-28T06:32",
@@ -4788,7 +4957,11 @@
      "baustelle": "VT2609-B06 Nürnberg",
      "datum": "2026-11-28"
     },
-    "anr": "A9001006"
+    "anr": "A9001006",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-11-28",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4828,10 +5001,8 @@
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
    "text": "M14 envoie la Kraftstoff-Anfrage nr 21 (VT2609-B06 Nürnberg, 400 € · refus puis reopen)",
    "rezept": {
-    "familie": "be/mitarbeiter-2.mjs",
-    "anker": [
-     "mitarbeiter-kraftstoff-anfrage"
-    ]
+    "familie": "rz-ma-kraftstoff-anfrage",
+    "schirm": "ma:antr"
    }
   },
   {
@@ -4841,8 +5012,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-28|material|ausgabe-qr|warn-M05#v3",
    "uhr": "2026-11-28T07:00",
@@ -4862,7 +5032,8 @@
     "empfaenger": "Lukas Brandt",
     "empfaengerId": "m05",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-warn"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4905,10 +5076,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 1 × VT2609 Warnmittel → VT2609-B01 Frankfurt, destinataire M05",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -4971,8 +5140,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-28|material|ausgabe-qr|signal-M01#v3",
    "uhr": "2026-11-28T07:01",
@@ -4992,7 +5160,8 @@
     "empfaenger": "Jonas Weber",
     "empfaengerId": "m01",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-signal"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5035,10 +5204,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B05 Darmstadt, destinataire M01",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -5048,8 +5215,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-28|material|ausgabe-qr|funk-M03#v3",
    "uhr": "2026-11-28T07:02",
@@ -5069,7 +5235,8 @@
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-funk"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5112,10 +5279,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, destinataire M03",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -5125,8 +5290,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-28|material|ausgabe-qr|funk-M09#v3",
    "uhr": "2026-11-28T07:03",
@@ -5146,7 +5310,8 @@
     "empfaenger": "Mehmet Yıldız",
     "empfaengerId": "m09",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-funk"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5189,10 +5354,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, destinataire M09",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -5257,8 +5420,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
+    "spielbar": true
    },
    "id": "2026-11-28|material|ausgabe-qr|koffer-M11#v3",
    "uhr": "2026-11-28T07:04",
@@ -5278,7 +5440,8 @@
     "empfaenger": "Sarah Collins",
     "empfaengerId": "m11",
     "uebergabeArt": "qr",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "artikelId": "vt2609-art-koffer"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5321,10 +5484,8 @@
    "glied": 1,
    "text": "Ausgabe par QR : 1 × VT2609 Werkzeugkoffer → VT2609-B03 Karlsruhe, destinataire M11",
    "rezept": {
-    "familie": "be/material-1.mjs",
-    "anker": [
-     "material-rueckgabe-radar"
-    ]
+    "familie": "rz-mat-ausgabe",
+    "schirm": "matverfolgung"
    }
   },
   {
@@ -5548,8 +5709,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr2#v3",
    "uhr": "2026-11-28T07:30",
@@ -5565,7 +5725,10 @@
     "anfrage": "nr 2",
     "mitarbeiter": "M03",
     "betragFreigegeben": 300,
-    "notiz": "exact"
+    "notiz": "exact",
+    "maId": "m03",
+    "ecranBaustelle": "VT2609-B01 Frankfurt",
+    "ecranDatum": "2026-11-28"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5608,10 +5771,8 @@
    "glied": 3,
    "text": "Anfrage nr 2 libérée : 300 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {
@@ -5621,8 +5782,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr10#v3",
    "uhr": "2026-11-28T07:31",
@@ -5638,7 +5798,10 @@
     "anfrage": "nr 10",
     "mitarbeiter": "M11",
     "betragFreigegeben": 335,
-    "notiz": "Beleg inférieur → Lohnabzug (Klärung M11)"
+    "notiz": "Beleg inférieur → Lohnabzug (Klärung M11)",
+    "maId": "m11",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-11-28"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5681,10 +5844,8 @@
    "glied": 3,
    "text": "Anfrage nr 10 libérée : 335 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {
@@ -5694,8 +5855,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
+    "spielbar": true
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr21#v3",
    "uhr": "2026-11-28T07:32",
@@ -5711,7 +5871,10 @@
     "anfrage": "nr 21",
     "mitarbeiter": "M14",
     "betragFreigegeben": 400,
-    "notiz": "refus puis reopen"
+    "notiz": "refus puis reopen",
+    "maId": "m14",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-11-28"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5754,10 +5917,8 @@
    "glied": 3,
    "text": "Anfrage nr 21 libérée : 400 €",
    "rezept": {
-    "familie": "be/kraftstoff-1.mjs",
-    "anker": [
-     "kraftstoff-annehmen"
-    ]
+    "familie": "rz-ks-freigabe",
+    "schirm": "fuel"
    }
   },
   {
@@ -5829,7 +5990,8 @@
     {
      "profil": "master",
      "schirm": "assistent",
-     "anker": "assistent.antwort"
+     "anker": "assistent.relais-antwort",
+     "ankerQuelle": "src/modules/assistent/components/AssistentFrage.jsx:704"
     },
     {
      "profil": "master",
@@ -6115,7 +6277,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "assistent-befehl",
-     "anker": "befehl-r1"
+     "anker": "assistent.befehl"
     },
     {
      "profil": "einsatzleiter",
@@ -6171,12 +6333,12 @@
     {
      "profil": "projektmanager",
      "schirm": "machbarkeit",
-     "anker": "mb-r1"
+     "anker": "machbarkeit.tabelle"
     },
     {
      "profil": "projektmanager",
      "schirm": "machbarkeit",
-     "anker": "mb-r2"
+     "anker": "machbarkeit.stand"
     }
    ],
    "kontrollen": [],
@@ -6619,12 +6781,13 @@
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "nav-r1"
+     "anker": "nav.faden",
+     "ankerQuelle": "src/modules/navigation/NavFaden.jsx:22"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "navigation",
-     "anker": "faden-r1"
+     "anker": "nav.faden"
     }
    ],
    "kontrollen": [],
@@ -6848,17 +7011,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r1"
+     "anker": "import-vorschau"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r2"
+     "anker": "import-vorschau.fuss.bestaetigen"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "import-vorschau",
-     "anker": "iv-r3"
+     "anker": "import-vorschau.summe"
     }
    ],
    "kontrollen": [],
@@ -7060,7 +7223,7 @@
     {
      "profil": "master",
      "schirm": "assistent-befehl",
-     "anker": "befehl-r1"
+     "anker": "assistent.befehl"
     }
    ],
    "kontrollen": [
@@ -7074,7 +7237,7 @@
    ],
    "rezept": {
     "anker": [
-     "befehl-r1"
+     "assistent.befehl"
     ]
    },
    "text": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
@@ -7110,7 +7273,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     },
     {
      "profil": "gf",
@@ -7164,7 +7327,7 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     },
     {
      "profil": "lnb",
@@ -7179,7 +7342,7 @@
    "rezept": {
     "familie": "be/teamleiter-3.mjs",
     "anker": [
-     "teamleiter-postfach"
+     "postfach"
     ]
    },
    "text": "Baustellen-Postfach — le dossier complet d'un chantier"
@@ -7267,7 +7430,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-01"
+     "anker": "bk"
     },
     {
      "profil": "lohn",
@@ -7282,7 +7445,7 @@
    "rezept": {
     "familie": "u-buero-kalender.schirm.mjs",
     "anker": [
-     "U-BK-01"
+     "bk"
     ]
    },
    "text": "Buero-Kalender — la saisie des heures de bureau par exception › Le volet et la grille du mois"
@@ -7313,7 +7476,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     },
     {
      "profil": "einsatzleiter",
@@ -7323,7 +7486,7 @@
     {
      "profil": "gf",
      "schirm": "bestaetigungen",
-     "anker": "chefin-bestaetigung-stellvertretend"
+     "anker": "bestaetigungen-vertreten"
     }
    ],
    "kontrollen": [],
@@ -7333,7 +7496,7 @@
    "rezept": {
     "familie": "be/verwaltung-4.mjs",
     "anker": [
-     "verwaltung-bestaetigungen"
+     "bestaetigungen"
     ]
    },
    "text": "Bestätigungen › « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule"
@@ -7373,7 +7536,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-unnoetige-kosten"
+     "anker": "fp.unnoetig"
     },
     {
      "profil": "statistiker",
@@ -7383,7 +7546,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzwartung",
-     "anker": "fuhrpark-tuev-radar"
+     "anker": "fp.tuev-faellig"
     }
    ],
    "kontrollen": [
@@ -7502,7 +7665,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -7725,7 +7889,7 @@
     {
      "profil": "projektmanager",
      "schirm": "machbarkeit",
-     "anker": "mb-r1"
+     "anker": "machbarkeit.tabelle"
     },
     {
      "profil": "projektmanager",
@@ -7740,7 +7904,7 @@
    "rezept": {
     "familie": "u-machbarkeit.schirm.mjs",
     "anker": [
-     "mb-r1"
+     "machbarkeit.tabelle"
     ]
    },
    "text": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs"
@@ -7771,7 +7935,7 @@
     {
      "profil": "master",
      "schirm": "josan-tiroir",
-     "anker": "tiroir-r1"
+     "anker": "josan-knopf"
     },
     {
      "profil": "einsatzleiter",
@@ -7785,7 +7949,7 @@
    ],
    "rezept": {
     "anker": [
-     "tiroir-r1"
+     "josan-knopf"
     ]
    },
    "text": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui"
@@ -7878,7 +8042,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     },
     {
      "profil": "gf",
@@ -7900,7 +8064,7 @@
    "rezept": {
     "familie": "be/teamleiter-2.mjs",
     "anker": [
-     "teamleiter-berichte-lesen"
+     "koordination.koordination.bericht-als-gelesen"
     ]
    },
    "text": "Koordination › Berichte der Abteilungen — lesen"
@@ -7961,7 +8125,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-4.mjs",
     "anker": [
-     "einsatzleiter-brett-publier"
+     "pm-aushang-veroeffentlichen"
     ]
    },
    "text": "Mitteilungen › Schwarzes Brett — publier un Anschlag"
@@ -7993,7 +8157,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-02"
+     "anker": "bk-gitter"
     },
     {
      "profil": "lohn",
@@ -8008,7 +8172,7 @@
    "rezept": {
     "familie": "u-buero-kalender.schirm.mjs",
     "anker": [
-     "U-BK-02"
+     "bk-gitter"
     ]
    },
    "text": "Buero-Kalender — la saisie des heures de bureau par exception › Ce qui se pose SANS clic"
@@ -8039,7 +8203,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r1"
+     "anker": "kunden.ungeregelt"
     },
     {
      "profil": "lnb",
@@ -8055,7 +8219,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r1"
+     "kunden.ungeregelt"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Ouvrir les Stammdaten, onglet Kunden"
@@ -8095,7 +8259,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "fuhrpark-unnoetige-kosten"
+     "anker": "fp.unnoetig"
     },
     {
      "profil": "statistiker",
@@ -8116,7 +8280,7 @@
    "rezept": {
     "familie": "be/fuhrpark-3.mjs",
     "anker": [
-     "fuhrpark-ereignis-loeschen"
+     "fuhrpark.fuhrpark.ereignis-loeschen"
     ]
    },
    "text": "Ereignisse › 🗑 Ereignis entfernen"
@@ -8233,7 +8397,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -8345,7 +8510,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture"
+     "anker": "projekte"
     },
     {
      "profil": "gf",
@@ -8355,7 +8520,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-decision"
+     "anker": "chefin-nachtrag"
     }
    ],
    "kontrollen": [],
@@ -8365,7 +8530,7 @@
    "rezept": {
     "familie": "be/statistiker-3.mjs",
     "anker": [
-     "statistiker-projekte-lecture"
+     "projekte"
     ]
    },
    "text": "Projekte & Nachträge › lecture seule"
@@ -8443,7 +8608,7 @@
     {
      "profil": "projektmanager",
      "schirm": "machbarkeit",
-     "anker": "mb-r2"
+     "anker": "machbarkeit.stand"
     },
     {
      "profil": "projektmanager",
@@ -8458,7 +8623,7 @@
    "rezept": {
     "familie": "u-machbarkeit.schirm.mjs",
     "anker": [
-     "mb-r2"
+     "machbarkeit.stand"
     ]
    },
    "text": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Une source non lue ne rend pas « faisable »"
@@ -8489,7 +8654,8 @@
     {
      "profil": "master",
      "schirm": "josan-tiroir",
-     "anker": "tiroir-r2"
+     "anker": "josan-tiroir",
+     "ankerQuelle": "src/modules/smart/components/JosanTiroir.jsx:50"
     },
     {
      "profil": "einsatzleiter",
@@ -8540,7 +8706,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     },
     {
      "profil": "gf",
@@ -8601,7 +8767,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     }
    ],
    "kontrollen": [
@@ -8658,7 +8824,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-favoriten",
-     "anker": "fav-r1"
+     "anker": "menue-favoriten"
     },
     {
      "profil": "einsatzleiter",
@@ -8672,7 +8838,7 @@
    ],
    "rezept": {
     "anker": [
-     "fav-r1"
+     "menue-favoriten"
     ]
    },
    "text": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes"
@@ -8704,12 +8870,13 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-03"
+     "anker": "bk-summe-abwesend",
+     "ankerQuelle": "src/modules/lohn/components/BueroKalender.jsx:407"
     },
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-04"
+     "anker": "bk"
     }
    ],
    "kontrollen": [],
@@ -8750,7 +8917,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r2"
+     "anker": "kunden.fiche"
     }
    ],
    "kontrollen": [],
@@ -8760,7 +8927,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r2"
+     "kunden.fiche"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Cliquer un kunden.waehlen"
@@ -8805,7 +8972,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
    "kontrollen": [
@@ -8934,7 +9101,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -9050,7 +9218,7 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     }
    ],
    "kontrollen": [],
@@ -9106,7 +9274,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-candidat"
+     "anker": "projekte.nachtrag-erfassen"
     }
    ],
    "kontrollen": [
@@ -9163,7 +9331,7 @@
     {
      "profil": "projektmanager",
      "schirm": "machbarkeit",
-     "anker": "mb-r3"
+     "anker": "machbarkeit.variante.speichern"
     },
     {
      "profil": "gf",
@@ -9173,7 +9341,7 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [
@@ -9189,7 +9357,7 @@
    "rezept": {
     "familie": "u-machbarkeit.schirm.mjs",
     "anker": [
-     "mb-r3"
+     "machbarkeit.variante.speichern"
     ]
    },
    "text": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas"
@@ -9226,7 +9394,7 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-dokument-hinzufuegen"
+     "anker": "verwaltung.dokument-neu"
     }
    ],
    "kontrollen": [
@@ -9289,7 +9457,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "teamleiter-berichte-lesen"
+     "anker": "koordination.koordination.bericht-als-gelesen"
     },
     {
      "profil": "gf",
@@ -9310,7 +9478,7 @@
    "rezept": {
     "familie": "be/gf-1.mjs",
     "anker": [
-     "chefin-bericht-loeschen"
+     "koordination.koordination.bericht-loeschen"
     ]
    },
    "text": "Berichte › Bericht löschen"
@@ -9351,12 +9519,12 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-schreibrecht-case"
+     "anker": "schreibrecht."
     },
     {
      "profil": "gf",
      "schirm": "stamm",
-     "anker": "chefin-schreibrechte"
+     "anker": "stammdaten.schreibrechte"
     },
     {
      "profil": "lohn",
@@ -9371,7 +9539,7 @@
    "rezept": {
     "familie": "be/teamleiter-3.mjs",
     "anker": [
-     "teamleiter-schreibrechte"
+     "stammdaten.schreibrechte"
     ]
    },
    "text": "Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture"
@@ -9402,7 +9570,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-favoriten",
-     "anker": "fav-r2"
+     "anker": "menue-favoriten",
+     "ankerQuelle": "src/legacy/App.jsx:5282"
     },
     {
      "profil": "einsatzleiter",
@@ -9478,7 +9647,7 @@
    "rezept": {
     "familie": "u-buero-kalender.schirm.mjs",
     "anker": [
-     "U-BK-04"
+     "bk"
     ]
    },
    "text": "Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe"
@@ -9509,7 +9678,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r3"
+     "anker": "kunden.fiche"
     }
    ],
    "kontrollen": [],
@@ -9519,7 +9688,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r3"
+     "kunden.fiche"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Sans droit d'écriture"
@@ -9569,7 +9738,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
    "kontrollen": [
@@ -9688,7 +9857,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r2"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "statistiker",
@@ -9822,7 +9992,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -9839,7 +10009,7 @@
    "rezept": {
     "familie": "be/gf-1.mjs",
     "anker": [
-     "chefin-organisation-zuruecknehmen"
+     "teamleiter-aufgabe-organisation-zurueck"
     ]
    },
    "text": "Koordination › Organisation d'une tâche — la retirer"
@@ -9870,7 +10040,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-tasten",
-     "anker": "tasten-r1"
+     "anker": "nav.tasten"
     }
    ],
    "kontrollen": [],
@@ -9879,7 +10049,7 @@
    ],
    "rezept": {
     "anker": [
-     "tasten-r1"
+     "nav.tasten"
     ]
    },
    "text": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil"
@@ -9911,7 +10081,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto › buero-kalender",
-     "anker": "U-BK-05"
+     "anker": "bk-uebernehmen",
+     "ankerQuelle": "src/modules/lohn/components/BueroKalender.jsx:426"
     },
     {
      "profil": "lohn",
@@ -9958,7 +10129,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r4"
+     "anker": "kunden.fiche"
     }
    ],
    "kontrollen": [],
@@ -9968,7 +10139,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r4"
+     "kunden.fiche"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Dans kunden.fiche"
@@ -10013,7 +10184,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     },
     {
      "profil": "fuhrpark",
@@ -10147,7 +10318,9 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-haeuser",
-     "anker": "uh-r3"
+     "anker": "unterkunft.haeuser",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:406",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -10267,12 +10440,12 @@
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "teamleiter-aufgabe-pruefung-aufheben"
+     "anker": "koordination.koordination.todo-pruefung-aufheben"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -10289,7 +10462,7 @@
    "rezept": {
     "familie": "be/gf-1.mjs",
     "anker": [
-     "chefin-pruefung-aufheben"
+     "koordination.koordination.todo-pruefung-aufheben"
     ]
    },
    "text": "Koordination › Prüfung d'une tâche — l'annuler"
@@ -10320,7 +10493,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "nav-tasten",
-     "anker": "tasten-r2"
+     "anker": "nav.tasten",
+     "ankerQuelle": "src/modules/navigation/Tastenblatt.jsx:26"
     },
     {
      "profil": "einsatzleiter",
@@ -10374,7 +10548,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r2"
+     "anker": "datencenter.dossiers.system"
     },
     {
      "profil": "lohn",
@@ -10430,7 +10604,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r5"
+     "anker": "kunden.codes"
     },
     {
      "profil": "einsatzleiter",
@@ -10445,7 +10619,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r5"
+     "kunden.codes"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Lire kunden.codes"
@@ -10621,7 +10795,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r2"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     }
    ],
    "kontrollen": [
@@ -10749,7 +10924,7 @@
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "chefin-lohn-freigabe-zurueck"
+     "anker": "lohn-freigabe-zurueck"
     }
    ],
    "kontrollen": [
@@ -10766,7 +10941,7 @@
    "rezept": {
     "familie": "be/gf-3.mjs",
     "anker": [
-     "chefin-lohn-freigeben"
+     "lohn-freigeben"
     ]
    },
    "text": "Lohn (automatisch) › Lohn freigeben"
@@ -10798,12 +10973,12 @@
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r1"
+     "anker": "schicht-detail.kopf"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "wochenplan-zelle-zusatz",
-     "anker": "wp-r1"
+     "anker": "wochenplan.zelle.zusatz"
     }
    ],
    "kontrollen": [],
@@ -10813,7 +10988,7 @@
    "rezept": {
     "familie": "u-schicht-detail.schirm.mjs",
     "anker": [
-     "sd-r1"
+     "schicht-detail.kopf"
     ]
    },
    "text": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Ouvrir le panneau depuis une cellule"
@@ -10854,7 +11029,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r6"
+     "anker": "kunden.liste"
     },
     {
      "profil": "lnb",
@@ -10864,7 +11039,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r1"
+     "anker": "kunden.ungeregelt"
     }
    ],
    "kontrollen": [],
@@ -10874,7 +11049,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r6"
+     "kunden.liste"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › Taper dans kunden.neu-name puis kunden.neu-anlegen"
@@ -11155,7 +11330,7 @@
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "chefin-lohn-freigeben"
+     "anker": "lohn-freigeben"
     }
    ],
    "kontrollen": [
@@ -11172,7 +11347,7 @@
    "rezept": {
     "familie": "be/gf-3.mjs",
     "anker": [
-     "chefin-lohn-freigabe-zurueck"
+     "lohn-freigabe-zurueck"
     ]
    },
    "text": "Lohn (automatisch) › Lohn-Freigabe zurücknehmen"
@@ -11213,12 +11388,13 @@
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r2"
+     "anker": "schicht-detail",
+     "ankerQuelle": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:264"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "wochenplan-zelle-zusatz",
-     "anker": "wp-r1"
+     "anker": "wochenplan.zelle.zusatz"
     }
    ],
    "kontrollen": [
@@ -11264,7 +11440,7 @@
     {
      "profil": "verwaltung",
      "schirm": "kunden",
-     "anker": "kunden-r7"
+     "anker": "kunden.schirm"
     }
    ],
    "kontrollen": [],
@@ -11274,7 +11450,7 @@
    "rezept": {
     "familie": "u-kunden.schirm.mjs",
     "anker": [
-     "kunden-r7"
+     "kunden.schirm"
     ]
    },
    "text": "Kunden (onglet des Stammdaten) › À 375 px"
@@ -11441,7 +11617,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "mitarbeiter",
@@ -11509,7 +11686,7 @@
     {
      "profil": "projektmanager",
      "schirm": "projekte",
-     "anker": "pm-nachtrag-candidat"
+     "anker": "projekte.nachtrag-erfassen"
     }
    ],
    "kontrollen": [
@@ -11618,7 +11795,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r3"
+     "anker": "schicht-detail.phasec.checkliste"
     }
    ],
    "kontrollen": [],
@@ -11628,7 +11805,7 @@
    "rezept": {
     "familie": "u-schicht-detail.schirm.mjs",
     "anker": [
-     "sd-r3"
+     "schicht-detail.phasec.checkliste"
     ]
    },
    "text": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Sans chantier, les deux portes de la phase C refusent ET disent pourquoi"
@@ -11674,7 +11851,7 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen"
+     "anker": "verwaltung.dokument-neu"
     },
     {
      "profil": "lohn",
@@ -11729,7 +11906,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     },
     {
      "profil": "fuhrpark",
@@ -11856,7 +12033,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "statistiker",
@@ -11979,7 +12157,7 @@
     {
      "profil": "gf",
      "schirm": "gfcockpit",
-     "anker": "chefin-mitarbeiter-dashboard"
+     "anker": "gf.ma-dashboard"
     },
     {
      "profil": "einsatzleiter",
@@ -12032,7 +12210,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "schicht-detail",
-     "anker": "sd-r4"
+     "anker": "sd-nachweis"
     },
     {
      "profil": "einsatzleiter",
@@ -12047,7 +12225,7 @@
    "rezept": {
     "familie": "u-schicht-detail.schirm.mjs",
     "anker": [
-     "sd-r4"
+     "sd-nachweis"
     ]
    },
    "text": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Le panneau documentaire paraît quand il est câblé"
@@ -12160,7 +12338,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
    "kontrollen": [
@@ -12222,7 +12400,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "mitarbeiter",
@@ -12332,7 +12511,7 @@
     {
      "profil": "gf",
      "schirm": "gfcockpit",
-     "anker": "chefin-mitarbeiter-dashboard"
+     "anker": "gf.ma-dashboard"
     },
     {
      "profil": "gf",
@@ -12513,12 +12692,13 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "fuhrpark-protokoll-widerrufen"
+     "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
    "kontrollen": [
@@ -12575,7 +12755,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-uebersicht",
-     "anker": "uu-r1"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "voletAnker": "unterkunft.bereich-bestand"
     },
     {
      "profil": "verwaltung",
@@ -12692,12 +12873,12 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-schreibrecht-case"
+     "anker": "schreibrecht."
     },
     {
      "profil": "teamleiter",
      "schirm": "stamm",
-     "anker": "teamleiter-schreibrechte"
+     "anker": "stammdaten.schreibrechte"
     },
     {
      "profil": "lohn",
@@ -12712,7 +12893,7 @@
    "rezept": {
     "familie": "be/gf-3.mjs",
     "anker": [
-     "chefin-schreibrechte"
+     "stammdaten.schreibrechte"
     ]
    },
    "text": "Stammdaten › Schreibrechte — régler la matrice des droits"
@@ -12790,12 +12971,12 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-eigener-verlauf"
+     "anker": "verlauf"
     },
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [],
@@ -12805,7 +12986,7 @@
    "rezept": {
     "familie": "be/verwaltung-1.mjs",
     "anker": [
-     "verwaltung-eigener-verlauf"
+     "verlauf"
     ]
    },
    "text": "Stammdaten › journal filtré — relire ses propres écritures"
@@ -12968,7 +13149,7 @@
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen"
+     "anker": "bestaetigungen"
     }
    ],
    "kontrollen": [],
@@ -13019,7 +13200,7 @@
     {
      "profil": "teamleiter",
      "schirm": "ma-tab:plan",
-     "anker": "teamleiter-plan-kasten"
+     "anker": "einsatzleiter-plan-kasten-poser"
     },
     {
      "profil": "einsatzleiter",
@@ -13251,7 +13432,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-1.mjs",
     "anker": [
-     "einsatzleiter-plan-kasten-nommer"
+     "kasten-adresse"
     ]
    },
    "text": "Wochenplan › Kasten — nommer le chantier et son adresse"
@@ -13329,7 +13510,7 @@
     {
      "profil": "gf",
      "schirm": "gfcockpit",
-     "anker": "chefin-mitarbeiter-dashboard"
+     "anker": "gf.ma-dashboard"
     },
     {
      "profil": "verwaltung",
@@ -13344,7 +13525,7 @@
    "rezept": {
     "familie": "be/gf-1.mjs",
     "anker": [
-     "chefin-mitarbeiter-dashboard"
+     "gf.ma-dashboard"
     ]
    },
    "text": "Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier"
@@ -13395,7 +13576,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen"
+     "anker": "df.alle-bestaetigen"
     }
    ],
    "kontrollen": [
@@ -13514,7 +13695,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "anker": "todo.koordination.todo-organisation"
     }
    ],
    "kontrollen": [
@@ -13797,7 +13978,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-durch-alle-bestaetigen"
+     "anker": "df.alle-bestaetigen"
     }
    ],
    "kontrollen": [
@@ -13812,7 +13993,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-1.mjs",
     "anker": [
-     "einsatzleiter-plan-kasten-dupliquer"
+     "kasten.duplizieren"
     ]
    },
    "text": "Wochenplan › Kasten — dupliquer un Kasten"
@@ -13899,12 +14080,12 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire"
+     "anker": "verlauf"
     },
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "teamleiter-postfach"
+     "anker": "postfach"
     }
    ],
    "kontrollen": [
@@ -13919,7 +14100,7 @@
    "rezept": {
     "familie": "be/einsatzleiter-1.mjs",
     "anker": [
-     "einsatzleiter-plan-baustelle-supprimer"
+     "kasten.baustelle-loeschen"
     ]
    },
    "notiz": "Relevé incertain : delB l.8430 lance d'abord baustelleSidecarsLoeschen (src/lib/baustelleCascade.js:525, mélange d'écritures directes et de portes notifications/dateien) puis updateWeek l.8503 → writeWeekZusammengefuehrt ; je retiens la porte du plan mais l'ordre exact des portes de la cascade n'est pas tranché.",
@@ -13993,7 +14174,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "wochenplan-material",
-     "anker": "ma-r1"
+     "anker": "wochenplan.material"
     }
    ],
    "kontrollen": [],
@@ -14003,7 +14184,7 @@
    "rezept": {
     "familie": "u-wochenplan-material.schirm.mjs",
     "anker": [
-     "ma-r1"
+     "wochenplan.material"
     ]
    },
    "text": "Wochenplan — la table de Material d'un jour › Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE"
@@ -14082,7 +14263,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "zeiterfassung",
-     "anker": "U-ZE-09"
+     "anker": "ze-leer-ungemessen",
+     "ankerQuelle": "src/modules/zeitbefund/components/Zeiterfassung.jsx:940"
     },
     {
      "profil": "lnb",
@@ -14175,7 +14357,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "zeiterfassung",
-     "anker": "U-ZE-10"
+     "anker": "ze-historie"
     },
     {
      "profil": "lnb",
@@ -14190,7 +14372,7 @@
    "rezept": {
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
-     "U-ZE-10"
+     "ze-historie"
     ]
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › La case et son passe"
@@ -14222,7 +14404,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "zeiterfassung",
-     "anker": "U-ZE-11"
+     "anker": "ze-schirm"
     },
     {
      "profil": "lnb",
@@ -14237,7 +14419,7 @@
    "rezept": {
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
-     "U-ZE-11"
+     "ze-schirm"
     ]
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › Telephone, 375 px"
@@ -14377,7 +14559,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r1"
+     "anker": "datencenter.dossiers"
     }
    ],
    "kontrollen": [],
@@ -14436,7 +14618,7 @@
     {
      "profil": "master",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen"
     }
    ],
    "kontrollen": [],
@@ -14596,7 +14778,8 @@
     {
      "profil": "master",
      "schirm": "defizit",
-     "anker": "chefin-rentab-defizit"
+     "anker": "statistik.wirtschaft",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -14698,8 +14881,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M01-B05-0600#v3",
    "uhr": "2026-11-28T17:38",
@@ -14714,7 +14896,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:38",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14728,9 +14912,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -14749,7 +14932,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « Feierabend » (B05 06:00-17:38)"
+   "text": "M01 meldet « Feierabend » (B05 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -14758,8 +14945,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3",
    "uhr": "2026-11-28T17:38",
@@ -14774,7 +14960,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:38",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:38"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14788,9 +14976,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:38\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -14809,7 +14996,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « Feierabend » (B06 06:00-17:38)"
+   "text": "M14 meldet « Feierabend » (B06 06:00-17:38)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -14818,8 +15009,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
    "uhr": "2026-11-28T17:40",
@@ -14834,7 +15024,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:40",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:40"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14848,9 +15040,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:40\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -14869,7 +15060,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « Feierabend » (B03 06:00-17:40)"
+   "text": "M08 meldet « Feierabend » (B03 06:00-17:40)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -14878,8 +15073,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
    "uhr": "2026-11-28T17:46",
@@ -14894,7 +15088,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B05 06:00-17:46",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "uhrzeit": "06:00-17:46"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14908,9 +15104,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B05 Darmstadt\"][data-uhrzeit=\"06:00-17:46\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -14929,7 +15124,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « Feierabend » (B05 06:00-17:46)"
+   "text": "M02 meldet « Feierabend » (B05 06:00-17:46)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -14938,8 +15137,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3",
    "uhr": "2026-11-28T17:48",
@@ -14954,7 +15152,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-17:48",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-17:48"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14968,9 +15168,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-17:48\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -14989,7 +15188,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « Feierabend » (B01 06:00-17:48)"
+   "text": "M04 meldet « Feierabend » (B01 06:00-17:48)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -14998,8 +15201,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3",
    "uhr": "2026-11-28T17:52",
@@ -15014,7 +15216,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-17:52",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-17:52"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15028,9 +15232,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-17:52\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15049,7 +15252,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « Feierabend » (B06 06:00-17:52)"
+   "text": "M07 meldet « Feierabend » (B06 06:00-17:52)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15301,8 +15508,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
    "uhr": "2026-11-28T17:57",
@@ -15317,7 +15523,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B03 06:00-17:57",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00-17:57"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15331,9 +15539,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B03 Karlsruhe\"][data-uhrzeit=\"06:00-17:57\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15352,7 +15559,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « Feierabend » (B03 06:00-17:57)"
+   "text": "M11 meldet « Feierabend » (B03 06:00-17:57)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15361,8 +15572,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15377,7 +15587,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:00",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15391,9 +15603,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15412,7 +15623,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « Feierabend » (B01 06:00-18:00)"
+   "text": "M03 meldet « Feierabend » (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15421,8 +15636,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M09-B02-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15437,7 +15651,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:00",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15451,9 +15667,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15472,7 +15687,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « Feierabend » (B02 06:00-18:00)"
+   "text": "M09 meldet « Feierabend » (B02 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15481,8 +15700,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15497,7 +15715,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15511,9 +15731,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15532,7 +15751,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « Feierabend » (B04 06:00-18:00)"
+   "text": "M12 meldet « Feierabend » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15541,8 +15764,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15557,7 +15779,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B04 06:00-18:00",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15571,9 +15795,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B04 Saarbrücken\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15592,7 +15815,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « Feierabend » (B04 06:00-18:00)"
+   "text": "M13 meldet « Feierabend » (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15601,8 +15828,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M15-B06-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15617,7 +15843,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B06 06:00-18:00",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "uhrzeit": "06:00-18:00"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15631,9 +15859,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B06 Nürnberg\"][data-uhrzeit=\"06:00-18:00\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15652,7 +15879,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M15 meldet « Feierabend » (B06 06:00-18:00)"
+   "text": "M15 meldet « Feierabend » (B06 06:00-18:00)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -15904,8 +16135,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
    "uhr": "2026-11-28T18:08",
@@ -15920,7 +16150,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B01 06:00-18:08",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "uhrzeit": "06:00-18:08"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15934,9 +16166,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B01 Frankfurt\"][data-uhrzeit=\"06:00-18:08\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -15955,7 +16186,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « Feierabend » (B01 06:00-18:08)"
+   "text": "M05 meldet « Feierabend » (B01 06:00-18:08)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -16045,8 +16280,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3",
    "uhr": "2026-11-28T18:14",
@@ -16061,7 +16295,9 @@
    "aufruf": "src/legacy/App.jsx:20345",
    "eingabe": {
     "schicht": "2026-11-28 B02 06:00-18:14",
-    "status": "feierabend"
+    "status": "feierabend",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "uhrzeit": "06:00-18:14"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16075,9 +16311,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "schirm": "ma-tab:plan",
+     "anker": "[data-anker=\"ma-anwesenheit-feierabend\"][data-baustelle=\"VT2609-B02 Mannheim\"][data-uhrzeit=\"06:00-18:14\"].on"
     },
     {
      "profil": "einsatzleiter",
@@ -16096,7 +16331,11 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M06 meldet « Feierabend » (B02 06:00-18:14)"
+   "text": "M06 meldet « Feierabend » (B02 06:00-18:14)",
+   "rezept": {
+    "familie": "rz-ma-anwesenheit",
+    "schirm": "ma/plan"
+   }
   },
   {
    "quelle": "v3",
@@ -17488,7 +17727,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-praesenz-kontrolle"
+     "anker": "df.zeile",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:526"
     },
     {
      "profil": "gf",
@@ -17549,7 +17789,7 @@
     {
      "profil": "master",
      "schirm": "stamm",
-     "anker": "master-mitarbeiter-crud"
+     "anker": "stammdaten.mitarbeiter"
     },
     {
      "profil": "mitarbeiter",
@@ -17596,12 +17836,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "kraftstoff-meine-woche",
-     "anker": "kfm-r1"
+     "anker": "kraftstoff.meine-woche"
     },
     {
      "profil": "kraftstoff",
      "schirm": "kraftstoff-verbrauch-woche",
-     "anker": "kfv-r1"
+     "anker": "kraftstoff.verbrauch"
     }
    ],
    "kontrollen": [],
@@ -17610,7 +17850,7 @@
    ],
    "rezept": {
     "anker": [
-     "kfm-r1"
+     "kraftstoff.meine-woche"
     ]
    },
    "text": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning"
@@ -17683,7 +17923,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
-     "anker": "sm-r1"
+     "anker": "sakra-mappe"
     },
     {
      "profil": "einsatzleiter",
@@ -17698,7 +17938,7 @@
    "rezept": {
     "familie": "u-sakra-mappe.schirm.mjs",
     "anker": [
-     "sm-r1"
+     "sakra-mappe"
     ]
    },
    "text": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »"
@@ -17730,7 +17970,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
-     "anker": "sm-r2"
+     "anker": "sakra-mappe-stumm-zeile"
     },
     {
      "profil": "einsatzleiter",
@@ -17745,7 +17985,7 @@
    "rezept": {
     "familie": "u-sakra-mappe.schirm.mjs",
     "anker": [
-     "sm-r2"
+     "sakra-mappe-stumm-zeile"
     ]
    },
    "text": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »"
@@ -17777,7 +18017,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
-     "anker": "sm-r3"
+     "anker": "sakra-mappe"
     },
     {
      "profil": "einsatzleiter",
@@ -17792,7 +18032,7 @@
    "rezept": {
     "familie": "u-sakra-mappe.schirm.mjs",
     "anker": [
-     "sm-r3"
+     "sakra-mappe"
     ]
    },
    "text": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour SANS vacation et un plan NON LU ne disent pas la même phrase"
@@ -17824,12 +18064,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
-     "anker": "sm-r4"
+     "anker": "sakra-mappe-dokumente"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "dokument-ansicht",
-     "anker": "dokument-ansicht-r19"
+     "anker": "dokument.unterschriften"
     }
    ],
    "kontrollen": [],
@@ -17839,7 +18079,7 @@
    "rezept": {
     "familie": "u-sakra-mappe.schirm.mjs",
     "anker": [
-     "sm-r4"
+     "sakra-mappe-dokumente"
     ]
    },
    "text": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer"
@@ -17947,7 +18187,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-ln"
+     "anker": "ln"
     }
    ],
    "kontrollen": [],
@@ -17956,7 +18196,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-ln"
+     "ln"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait"
@@ -17986,7 +18226,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-notation"
+     "anker": "notation"
     }
    ],
    "kontrollen": [],
@@ -17995,7 +18235,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-notation"
+     "notation"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait"
@@ -18142,7 +18382,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-msgs"
+     "anker": "msgs"
     }
    ],
    "kontrollen": [],
@@ -18151,7 +18391,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-msgs"
+     "msgs"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait"
@@ -18181,7 +18421,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-auditmappe"
+     "anker": "auditmappe.tor"
     }
    ],
    "kontrollen": [],
@@ -18190,7 +18430,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-auditmappe"
+     "auditmappe.tor"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait"
@@ -18220,7 +18460,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-dokumentation"
+     "anker": "dokumentation"
     }
    ],
    "kontrollen": [],
@@ -18229,7 +18469,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-dokumentation"
+     "dokumentation"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait"
@@ -18259,7 +18499,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-verlauf"
+     "anker": "verlauf"
     }
    ],
    "kontrollen": [],
@@ -18268,7 +18508,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-verlauf"
+     "verlauf"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait"
@@ -18337,7 +18577,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "telefon-hochformat-474",
-     "anker": "hoch474-konto"
+     "anker": "konto.schirm"
     }
    ],
    "kontrollen": [],
@@ -18346,7 +18586,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-konto"
+     "konto.schirm"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait"
@@ -18415,7 +18655,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "hoch474-ma-heute"
+     "anker": "lage-ma.tor"
     }
    ],
    "kontrollen": [],
@@ -18424,7 +18664,7 @@
    ],
    "rezept": {
     "anker": [
-     "hoch474-ma-heute"
+     "lage-ma.tor"
     ]
    },
    "text": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait"
@@ -18454,7 +18694,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "hoch474-ma-plan"
+     "anker": "ma-plan",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     }
    ],
    "kontrollen": [],

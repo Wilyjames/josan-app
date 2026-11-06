@@ -623,6 +623,159 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   return raus;
 }
 
+/* ============================================================
+ *  05.11.2026 · lot L1 (constat S1) — LA COQUE D'ÉCRITURE : CE QU'UNE
+ *  PORTE ATTEINT, ET QUI ÉCRIT.
+ *
+ *  Le classement `schreibend` exigeait une marque d'écriture DANS le corpus
+ *  de la porte, et ce corpus ne descend que d'un niveau, dans le même
+ *  fichier, et jamais dans le membre `tables` d'une table de backends. Joué
+ *  au banc, VINGT ET UNE portes rangées « lecture » écrivaient (231 FAIL) :
+ *   · `backends[x()].ablehnen(…)` → `kv.ablehnen` → `this._setStatus` →
+ *     `sSet` : deux niveaux, le second par `this` ;
+ *   · `koordinationRepository.todoSpeichern(a)` : l'écriture vit dans un
+ *     AUTRE fichier ;
+ *   · `this.zurueckziehenAlle(ids)`, `this.einstellungenSpeichern(…)` : une
+ *     sœur de la même porte ;
+ *   · `backends[pushBackend()].savePushSubscription` : `tables` (`.rpc(`) et
+ *     le magasin de démonstration (`demoPush.set(…)`).
+ *
+ *  LA MESURE : chaque fonction locale, chaque méthode d'objet local et
+ *  chaque méthode de magasin exporté est une UNITÉ. Une unité écrit si son
+ *  corps porte une marque d'écriture, ou si elle APPELLE une unité qui
+ *  écrit (point fixe, à travers les fichiers par le nom exporté du
+ *  magasin). Un membre d'une table de backends qui MUTE l'état du module
+ *  (`demoStore = …`, `demoPush.set(…)`) écrit aussi : c'est le magasin du
+ *  monde de démonstration. Ailleurs, une telle mutation reste un cache, et
+ *  n'est pas comptée.
+ *
+ *  Ce qui n'est PAS suivi, et pourquoi : une porte déclarée `nurLesen` garde
+ *  sa règle (①, dans g8) — la maison l'a déclarée hors file ET hors garde,
+ *  et la reclasser est une décision de magasin, pas de mesure.
+ * ============================================================ */
+const HUELLE_DIREKT = new RegExp(IDIOM.schreibMarke.source
+  + "|\\bsRemove\\s*\\(|\\bsDel\\s*\\(|\\bsSeriell\\s*\\(|\\bsaveFile\\s*\\(");
+const RUF_PUNKT = /([A-Za-z_$][\w$]*)\s*\.\s*([A-Za-z_$][\w$]*)\s*\(/g;
+const RUF_TABELLE = /([A-Za-z_$][\w$]*)\s*\[[^\]]*\]\s*\.\s*([A-Za-z_$][\w$]*)\s*\(/g;
+const RUF_NACKT = /(^|[^\w$.])([A-Za-z_$][\w$]*)\s*\(/g;
+
+function alleBackendTabellen(zeilen) {
+  const raus = new Map();
+  for (const z of zeilen) {
+    const m = /^\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*\{\s*([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)+)\s*,?\s*\}\s*;/
+      .exec(z || "");
+    if (m) raus.set(m[1], m[2].split(",").map((x) => x.trim()).filter(Boolean));
+  }
+  return raus;
+}
+
+export function schreibHuelleVon(wurzel = SRC) {
+  const kontexte = new Map();      // datei -> { funktionen:Set, objekte:Map(obj->Set), tabellen:Map }
+  const einheiten = new Map();     // clef -> { direkt, code, datei, obj }
+  const exporte = new Map();       // exportName -> { datei, obj }
+  for (const p of quellDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    const zeilen = text.split("\n");
+    const nz = nacktAlle(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const funktionen = hilfsFunktionen(zeilen, nz);
+    const tabellen = alleBackendTabellen(zeilen);
+    const mitglieder = new Set([...tabellen.values()].flat());
+    // L'état du module : `let x`, `var x`, `const x = new Map|Set`.
+    const zustand = [];
+    for (const l of nz) {
+      const m = /^(?:let|var)\s+([A-Za-z_$][\w$]*)/.exec(l)
+        || /^const\s+([A-Za-z_$][\w$]*)\s*=\s*new\s+(?:Map|Set)\b/.exec(l);
+      if (m) zustand.push(m[1]);
+    }
+    const mutiert = zustand.length ? new RegExp("(?:^|[^\\w$.])(?:" + zustand.join("|")
+      + ")\\s*(?:=(?!=)|\\[[^\\]]*\\]\\s*=(?!=)|\\.\\s*(?:set|delete|clear|push|splice|unshift|pop|shift)\\s*\\()") : null;
+    const objMethoden = new Map();
+    for (const [o, ms] of objekte) objMethoden.set(o, new Map(ms));
+    // Les magasins exportés : `seriellesRepository(K, _roh)`, `mitWache(_roh, …)`
+    // pointent leur objet brut ; l'objet nu exporté est sa propre unité.
+    const reRoh = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:seriellesRepository\s*\(\s*[^,]+,|mitWache\s*\()\s*([A-Za-z_$][\w$]*)/g;
+    let m;
+    while ((m = reRoh.exec(text))) if (objMethoden.has(m[2])) exporte.set(m[1], { datei: p, obj: m[2] });
+    for (const repo of repositoriesVon(text, p)) {
+      if (exporte.has(repo.exportName) && exporte.get(repo.exportName).datei === p) continue;
+      objMethoden.set(repo.exportName, new Map(repo.methoden.map((x) => [x.name, x])));
+      exporte.set(repo.exportName, { datei: p, obj: repo.exportName });
+    }
+    const codeVon = (von, bis) => nz.slice(von, bis).join("\n");
+    for (const [fn, f] of funktionen) {
+      const code = codeVon(f.zeile - 1, f.bis);
+      einheiten.set(p + "|" + fn, { direkt: HUELLE_DIREKT.test(code), code, datei: p, obj: null });
+    }
+    for (const [o, ms] of objMethoden) {
+      for (const [mn, me] of ms) {
+        const code = codeVon(me.zeile - 1, me.zeile - 1 + me.koerper.split("\n").length);
+        const direkt = HUELLE_DIREKT.test(code) || (mitglieder.has(o) && !!mutiert && mutiert.test(code));
+        einheiten.set(p + "|" + o + "." + mn, { direkt, code, datei: p, obj: o });
+      }
+    }
+    kontexte.set(p, { funktionen: new Set(funktionen.keys()), objekte: objMethoden, tabellen });
+  }
+  /** Les unités qu'un code APPELLE, lues dans le contexte de son fichier. */
+  const kantenVon = (datei, obj, code) => {
+    const k = kontexte.get(datei);
+    const raus = new Set();
+    if (!k) return raus;
+    const ziel = (o, mn) => {
+      if (k.objekte.has(o) && k.objekte.get(o).has(mn)) return datei + "|" + o + "." + mn;
+      const e = exporte.get(o);
+      if (e) return e.datei + "|" + e.obj + "." + mn;
+      return null;
+    };
+    // Les alias locaux d'une table : `const backend = backends[x()];`
+    const aliase = new Map();
+    for (const [t, mit] of k.tabellen) {
+      const re = new RegExp("(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*" + t + "\\s*\\[", "g");
+      let a;
+      while ((a = re.exec(code))) aliase.set(a[1], mit);
+    }
+    let r;
+    RUF_PUNKT.lastIndex = 0;
+    while ((r = RUF_PUNKT.exec(code))) {
+      const [, o, mn] = r;
+      if (o === "this") { if (obj) raus.add(datei + "|" + obj + "." + mn); continue; }
+      if (aliase.has(o)) { for (const x of aliase.get(o)) raus.add(datei + "|" + x + "." + mn); continue; }
+      const z = ziel(o, mn);
+      if (z) raus.add(z);
+    }
+    RUF_TABELLE.lastIndex = 0;
+    while ((r = RUF_TABELLE.exec(code))) {
+      const [, t, mn] = r;
+      if (k.tabellen.has(t)) for (const x of k.tabellen.get(t)) raus.add(datei + "|" + x + "." + mn);
+    }
+    RUF_NACKT.lastIndex = 0;
+    while ((r = RUF_NACKT.exec(code))) if (k.funktionen.has(r[2])) raus.add(datei + "|" + r[2]);
+    return raus;
+  };
+  const kanten = new Map();
+  for (const [key, e] of einheiten) kanten.set(key, kantenVon(e.datei, e.obj, e.code));
+  const schreibt = new Set([...einheiten].filter(([, e]) => e.direkt).map(([key]) => key));
+  for (let neu = true; neu;) {
+    neu = false;
+    for (const [key, ks] of kanten) {
+      if (schreibt.has(key)) continue;
+      for (const x of ks) if (x !== key && schreibt.has(x)) { schreibt.add(key); neu = true; break; }
+    }
+  }
+  return {
+    schreibt,
+    /** Le code PROPRE d'une porte écrit-il, directement ou par ce qu'il appelle ?
+     *  Rend l'unité atteinte qui écrit (sa clef), ou null. */
+    erreicht(datei, exportName, code) {
+      if (HUELLE_DIREKT.test(code)) return "direkt";
+      const e = exporte.get(exportName);
+      const obj = e && e.datei === datei ? e.obj : null;
+      for (const x of kantenVon(datei, obj, code)) if (schreibt.has(x)) return x;
+      return null;
+    },
+  };
+}
+
 /** LA GARDE DU REPOSITORY, telle qu'elle est ÉCRITE à l'export :
  *    export const xRepository = seriellesRepository(KEY, _roh,
  *      { nurLesen: [...], wache: torWache("material", { ohneWache: [...] }) });
@@ -1923,7 +2076,12 @@ export function kontrollenVon(tor) {
   // ouvert par chacun rendrait le journal illisible, donc inutile — exactement
   // ce que le n°158 protège. La règle vaut pour la maison entière, pas porte
   // par porte : ce qui s'appelle « als gelesen » se date chez son lecteur.
-  const lesequittung = /(alsgelesen|markgelesen|markungelesen|lesequittung|lesung)/i.test(name);
+  // 05.11.2026 · `gelesenQuittung` — la porte qui ne s'appelle QUE `gelesen`
+  // (dispoNachrichtenRepository.gelesen : poser MON « lu » sur des ids) est la
+  // meme quittance que `alsGelesen` ; le nom exact, rien de plus large
+  // (mesure : c'est la seule porte de ce nom ; `berichtGelesen` et
+  // `korrekturAlsGelesen` restent comme ils sont).
+  const lesequittung = /(alsgelesen|markgelesen|markungelesen|lesequittung|lesung)/i.test(name) || /^gelesen$/i.test(name);
   // LA PORTE QUI NE FAIT QUE SONNER. `dokumentAblaufMelden` pose des cloches
   // à identifiant déterministe et n'écrit RIEN dans un magasin : le module le
   // dit en toutes lettres (« l'idempotence se lit chez le destinataire, elle
@@ -2542,6 +2700,8 @@ export function balayen(wurzel = SRC, opt = {}) {
   const rechtePruefer = rechtePrueferVon(wurzel);
   // …et celle des fonctions d'appui qui consultent le verrou du mois.
   const monatsPruefer = monatsPrueferVon(wurzel);
+  // …et la coque d'écriture (lot L1) : ce que chaque unité atteint, et qui écrit.
+  const huelle = schreibHuelleVon(wurzel);
   for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     // Les trois formes d'un magasin : la file (`seriellesRepository`), la
@@ -2571,7 +2731,7 @@ export function balayen(wurzel = SRC, opt = {}) {
       tore.push(...portenAusRepo(repo, {
         zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
         rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
-        monatsPruefer, opt,
+        monatsPruefer, opt, huelle,
       }));
     }
   }
@@ -2595,7 +2755,7 @@ export function balayen(wurzel = SRC, opt = {}) {
     tore.push(...portenAusRepo(repo, {
       zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
       rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
-      monatsPruefer, opt,
+      monatsPruefer, opt, huelle,
     }));
   }
   tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
@@ -2611,7 +2771,7 @@ export function balayen(wurzel = SRC, opt = {}) {
 function portenAusRepo(repo, ctx) {
   const { zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
     rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
-    monatsPruefer, opt } = ctx;
+    monatsPruefer, opt, huelle } = ctx;
   const raus = [];
   const namen = new Set(repo.methoden.map((m) => m.name));
   // ============================================================
@@ -2650,9 +2810,13 @@ function portenAusRepo(repo, ctx) {
       // `eigenKoerper` = les lignes PROPRES de la porte (segment 0), pour que
       // la règle ① de `schreibt` cède à une mesure et non à une déclaration,
       // sans se laisser tromper par les méthodes sœurs sur-assemblées ici.
-      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n"),
+      // 05.11.2026 · lot L1 — …OU son corps PROPRE atteint une unité qui
+      // écrit (`schreibHuelleVon`), hors des lectures déclarées `nurLesen`.
+      schreibend: (schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n"),
         eigenKoerper: korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n") }, repo.nurLesen)
-        && IDIOM.schreibMarke.test(code),
+        && IDIOM.schreibMarke.test(code))
+        || (!!huelle && !(repo.nurLesen && repo.nurLesen.has(m.name))
+          && !!huelle.erreicht(p, repo.exportName, korpus.filter((z) => !z.seg).map((z) => z.code).join("\n"))),
       korpus,
       signatur: signaturVon(korpus),
       geschwister: namen,
@@ -2987,7 +3151,23 @@ export const KRITERIEN = JSON.stringify({
     //    preuves ⑦ fausses (lehreSchreiben, lehreSchliessen, lehreWiederoeffnen,
     //    toutes a « speicher_stumm ») remplacees par la vraie garde de chaque
     //    porte ; aucun vert perdu, aucune autre cellule ne bouge.
-    "frischeLesung"],
+    "frischeLesung",
+    //  · `gelesenQuittung` (05.11) — la porte nommee exactement `gelesen` est
+    //    une quittance de lecture (AUDIT ohne P2, Q8). Une seule porte de ce
+    //    nom dans le depot : dispoNachrichtenRepository.gelesen.
+    "gelesenQuittung",
+    //  · `schreibHuelle` (05.11, lot L1, constat S1) — `schreibend` se mesure
+    //    aussi à travers les façades : une porte non déclarée `nurLesen` dont
+    //    le corps PROPRE atteint une unité qui écrit (point fixe sur les
+    //    fonctions, objets locaux, `this.`, tables de backends — `tables`
+    //    compris —, magasins exportés d'autres fichiers, état muté par un
+    //    backend rangé) ÉCRIT ; et `methodenVonObjekt` (g8) ne ferme plus une
+    //    méthode avant la fin de sa liste de paramètres. Mesure contre
+    //    fb5a9e030 : portes d'écriture 545 -> 572, les 21 portes du constat S1
+    //    et six autres, chacune lue à sa ligne d'écriture ; aucune cellule
+    //    d'une porte non reclassée ne bouge ; verts 4469 -> 4559, rouges
+    //    0 -> 47, tous sur les 27 reclassées.
+    "schreibHuelle"],
 });
 
 // ------------------------------------------------------------

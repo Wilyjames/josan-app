@@ -10,8 +10,8 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 94,
-    "ausgeschlossen": 87,
+    "spielbar": 116,
+    "ausgeschlossen": 65,
     "fehlerhaft": 25,
     "ursachen": {
       "aucune recette": 16,
@@ -20,92 +20,22 @@
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 78,
-    "PASS": 72,
-    "NICHT_SPIELBAR": 28,
-    "MONDE": 16
+    "PASS": 99,
+    "FAIL": 55,
+    "NICHT_SPIELBAR": 26,
+    "MONDE": 14
   },
   "dauer": {
-    "aufbau_ms": 93,
-    "gesten_ms": 44039,
-    "gesamt_ms": 44131
+    "aufbau_ms": 66,
+    "gesten_ms": 30181,
+    "gesamt_ms": 30247
   },
   "klassen": {
-    "FAIL": 78,
-    "NICHT_SPIELBAR": 28,
-    "MONDE": 16
+    "FAIL": 55,
+    "NICHT_SPIELBAR": 26,
+    "MONDE": 14
   },
   "ecarts": [
-    {
-      "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
-      "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
-    },
     {
       "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
       "tor": "abwesenheitTor.erfassen",
@@ -209,14 +139,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "200 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 23 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
@@ -230,14 +153,14 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
+      "zitat": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+      "zitat": "relecture en échec : material (32 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
@@ -249,23 +172,23 @@
     {
       "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "21 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+      "zitat": "relecture en échec : lage (statut lu « ungelesen », attendu « wichtig »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "200 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)"
+      "zitat": "27 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, rueckgabe)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
@@ -286,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
@@ -328,7 +251,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : offen) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : bestätigt) ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -354,9 +277,9 @@
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : bestätigt))"
     },
     {
       "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",
@@ -370,21 +293,21 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : bestätigt))"
     },
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M09#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : bestätigt))"
     },
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M12#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : bestätigt))"
     },
     {
       "id": "2026-12-02|qm|nk-massnahme|M08#v3",
@@ -448,13 +371,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Unterkunft : le geste ne nomme pas « von », que la porte exige"
-    },
-    {
-      "id": "2026-12-02|unterkunft|auszug|U03#v3",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
@@ -695,34 +611,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
     },
     {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
       "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
       "tor": "nichtkonformitaetenRepository.bewerten",
       "verdict": "FAIL",
@@ -749,83 +637,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
-    },
-    {
-      "id": "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.abbrechen#kontrolle",
-      "tor": "kettenRepository.abbrechen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.freigeben#kontrolle",
-      "tor": "kettenRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittAusfuehren#kontrolle",
-      "tor": "kettenRepository.schrittAusfuehren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittWiederholen#kontrolle",
-      "tor": "kettenRepository.schrittWiederholen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
-      "tor": "kettenRepository.schrittZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
-      "tor": "kettenRepository.starten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle",
-      "tor": "kettenRepository.vorbereiten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-02|master|rechte-rueckgabe|kette|einsatzleiter#kontrolle",
-      "tor": "rechte.schreibrechtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
-      "tor": "kettenRepository.abbrechen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist schon abgebrochen. · schon_abgebrochen"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
@@ -923,12 +734,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 71,
+    "A": 55,
     "B": 0,
     "C": 0,
-    "K": 7,
+    "K": 0,
     "I": 0,
-    "M": 16,
-    "OFFEN": 112
+    "M": 14,
+    "OFFEN": 137
   }
 }

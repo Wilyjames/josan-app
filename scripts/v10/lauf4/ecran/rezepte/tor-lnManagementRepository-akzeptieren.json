@@ -1,0 +1,36 @@
+{
+  "familie": "tor-lnManagementRepository-akzeptieren",
+  "schirm": "ln",
+  "braucht": [
+    "key",
+    "rec"
+  ],
+  "toren": [
+    "lnManagementRepository.akzeptieren"
+  ],
+  "schritte": [
+    {
+      "klick": "ln.bereich-eingang",
+      "nav": true
+    },
+    {
+      "klick": ".ln-reiter button[data-gruppe=\"eingang\"]:has-text(\"Nach Tag\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lnb-ouvrir-avant-decider\"][data-id=\"${eingabe.rec.fileId}\"]",
+      "nav": true
+    },
+    {
+      "klick": ".datei-vorschau .m-x",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"ln.ln-management.akzeptieren\"][data-ln-management-key=\"${eingabe.key}\"]"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:<fichier>). Onglets : div.seg2.wrap.ln-reiter (src/modules/ln/components/LnManagementView.jsx:1199), boutons « Nach Tag » data-gruppe=eingang (:1202), « Ohne LN (Zeitraum) » data-gruppe=zuordnung (:1200), « Tankbelege » data-gruppe=abrechnung (:1214), « Dateien » data-gruppe=archiv (:1230) — un setSeg, d'où nav:true ; scopés par .ln-reiter et data-gruppe car « Ohne LN (Zeitraum) » existe aussi en linkbtn (:1158). Boîte de question : src/components/Bestaetigen.jsx:78 (.frage-box) et :115 (input.inp.frage-voll quand eingabe sans mehrzeilig). Onglet « Nach Tag » (seg offen). Carte EintragCard : le bouton akzeptieren est DÉSACTIVÉ tant que le fichier n'est pas ouvert (disabled={mussOeffnen(e)}, src/modules/ln/components/LnManagementView.jsx:623-625 ; garde :398). D'où : ouvrir le fichier par data-anker=\"lnb-ouvrir-avant-decider\" data-id={d.fileId} (:609-610) → oeffnen(e,d) marque le fileId lu et ouvre l'aperçu (:375-383) ; l'aperçu est <DateiVorschau> (:1148), fermé par son × button.m-x (src/components/DateiVorschau.jsx:111 .datei-vorschau, :128 .m-x, onClose = pur fermer) ; puis data-anker=\"ln.ln-management.akzeptieren\" data-ln-management-key={e.key} (:624) → akzeptieren(e) (:397-418) : frage() booléen sans eingabe (:401-411) → bestaetige → mgmt.akzeptieren(e) (:417) → lnManagementRepository.akzeptieren (src/modules/ln/hooks.js:313-318). Limite nommée : un LN à PLUSIEURS fichiers exige de les ouvrir tous (entscheidungGesperrt) ; la recette n'ouvre que rec.fileId. La variante lnb|monat-zu porte des remplacements (« <fileId du LN du vendredi 27.11> ») : l'ancre ne se trouvera pas, aucun clic n'écrit. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LES CINQ BEREICHE CACHENT LES ONGLETS DES AUTRES. Depuis le 03.11 l'écran ln porte cinq cartes de Bereich (src/modules/ln/components/LnBereiche.jsx:21, data-anker `ln.bereich-<id>`, clic → onWahl(ersterReiter(id)), src/modules/ln/lnBereiche.js:14-28) et la barre d'onglets porte data-ln-gruppe=bereichVon(seg) (src/modules/ln/components/LnManagementView.jsx:1198) : tout onglet d'un autre groupe y est display:none (src/styles/lnModul.js:24-28). L'écran s'ouvre sur seg « zeitraum » (LnManagementView.jsx:132), groupe « zuordnung » : l'onglet visé était « présent mais invisible ». Le pas qui ouvre le Bereich parent passe donc AVANT l'onglet, par son ancre ; quand l'onglet visé est le PREMIER de son Bereich (zeitraum, lnw, rechnung), le clic sur le Bereich l'ouvre seul et le libellé traduit de l'onglet n'est plus visé. Ancre présente dans les deux copies figées (LnManagementView-*.js)."
+}

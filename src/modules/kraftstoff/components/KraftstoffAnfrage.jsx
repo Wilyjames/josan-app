@@ -1074,7 +1074,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {tuevSperre && <div className="okrow warte">⛔ <span>{tuevSperrZeile}</span></div>}
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
-          <button className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
+          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
             {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
           </button>
         </div>

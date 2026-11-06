@@ -62,9 +62,32 @@ export function TeamListe({ team, gewaehlt, onWahl }) {
   );
 }
 
-function Blase({ m, mein, kollege, onVorschau, onAufgabe, onBezug, busy }) {
+// 05.11.2026 · RÜCKWEG — der Absender nimmt seine Nachricht zurück, MIT Grund
+// (dispoNachrichtenRepository.zuruecknehmen). Die Blase bleibt, geleert.
+function Zuruecknehmen({ m, onZuruecknehmen, busy }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (!offen) return <button type="button" className="dt-zurueck-n" disabled={busy} onClick={() => setOffen(true)}
+    data-anker={"dispoteam.zuruecknehmen." + m.id}>{tt("Zurücknehmen")}</button>;
+  return (
+    <form className="dt-zurueck-form" onSubmit={(e) => { e.preventDefault(); if (grund.trim()) onZuruecknehmen(m, grund.trim()).then((ok) => { if (ok) setOffen(false); }); }}>
+      <input className="inp" autoFocus maxLength={200} value={grund} onChange={(e) => setGrund(e.target.value)}
+        placeholder={tt("Grund der Rücknahme")} aria-label={tt("Grund der Rücknahme")} data-anker={"dispoteam.zuruecknehmen.grund." + m.id} />
+      <button type="submit" className="dt-zurueck-ok" disabled={busy || !grund.trim()}>{tt("Zurücknehmen")}</button>
+      <button type="button" className="dt-zurueck-ab" onClick={() => { setOffen(false); setGrund(""); }}>{tt("Abbrechen")}</button>
+    </form>
+  );
+}
+
+function Blase({ m, mein, kollege, onVorschau, onAufgabe, onBezug, onZuruecknehmen, busy }) {
   const empf = m.art === "empfehlung";
   const gelesen = mein && gelesenVom(m, kollege);
+  if (m.zurueckgezogen) return (
+    <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id}>
+      <div className="dt-blase dt-zurueckgezogen"><i>{tt("Nachricht zurückgenommen")}</i></div>
+      <div className="dt-meta">{zeitLabel(m.ts)}</div>
+    </div>
+  );
   return (
     <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id}>
       <div className={"dt-blase" + (empf ? " dt-empf" : "")}>
@@ -77,7 +100,8 @@ function Blase({ m, mein, kollege, onVorschau, onAufgabe, onBezug, busy }) {
           : <button type="button" className="dt-aufgabe" disabled={busy} onClick={() => onAufgabe(m)}><DtIcon name="plus" groesse={14} />{tt("Als Aufgabe übernehmen")}</button>)}
         {empf && mein && m.aufgabe && m.aufgabe.id && <div className="dt-aufgabe-ok"><DtIcon name="haken" groesse={14} />{tt("Als Aufgabe übernommen")}</div>}
       </div>
-      <div className="dt-meta">{zeitLabel(m.ts)}{mein && <span className={"dt-quittung" + (gelesen ? " ok" : "")}>{gelesen ? tt("gelesen") : tt("gesendet")}</span>}</div>
+      <div className="dt-meta">{zeitLabel(m.ts)}{mein && <span className={"dt-quittung" + (gelesen ? " ok" : "")}>{gelesen ? tt("gelesen") : tt("gesendet")}</span>}
+        {mein && <Zuruecknehmen m={m} onZuruecknehmen={onZuruecknehmen} busy={busy} />}</div>
     </div>
   );
 }
@@ -151,6 +175,21 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
     } finally { setBusy(false); }
   };
 
+  // Rendet true, wenn die Rücknahme steht (das Formular schließt sich dann).
+  const zuruecknehmen = async (m, grund) => {
+    if (busy) return false;
+    setBusy(true);
+    try {
+      const r = await dispoNachrichtenRepository.zuruecknehmen(m.id, { email: ich.email, kontoId: ich.kontoId }, { grund });
+      if (r && r.verboten) { toast && toast(tt(r.verboten === "grund" ? "Grund der Rücknahme fehlt" : "Nur der Absender kann zurücknehmen"), "warn"); return false; }
+      if (r && r.liste) onListe(r.liste);
+      return true;
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Nicht zurückgenommen"), "err");
+      return false;
+    } finally { setBusy(false); }
+  };
+
   const onBezug = (view) => { if (typeof go === "function") go(view); };
   const tasten = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); senden(); } };
 
@@ -173,7 +212,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
           <p>{tt("Schreib das erste Wort, schick eine Datei oder gib eine Empfehlung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
         {msgs.map((m) => <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege}
-          onVorschau={setVorschau} onAufgabe={aufgabe} onBezug={onBezug} busy={busy} />)}
+          onVorschau={setVorschau} onAufgabe={aufgabe} onBezug={onBezug} onZuruecknehmen={zuruecknehmen} busy={busy} />)}
         <div ref={endeRef} />
       </div>
       <div className="dt-composer">

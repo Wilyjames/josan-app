@@ -340,7 +340,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
       </div>
     </section>
 
-    <section className="sec">
+    <section data-anker="teamleiter-berichte-archiv" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
         <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
         <span className="grow" />
@@ -399,7 +399,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
 
   return (
-    <div className="kf-lt ko-schirm ko-lage">
+    <div data-anker="koord" className="kf-lt ko-schirm ko-lage">
       <section className="sec">
         {/* ============================================================
             05.09.2026 — S64 (« Die Aufgabe, die eine Abteilung annimmt »),
@@ -754,7 +754,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     tt(prioInfo(t.prioritaet).label),
   ].filter(Boolean).join(" · ");
   return (
-    <div className={"taa-zeile kf-item " + st.farbe}>
+    <div data-anker="chefin-aufgabe-pruefen" className={"taa-zeile kf-item " + st.farbe}>
       <div className="drow taa-row">
         <span className="w150 dchip"><span className={"wchip " + wf}>{tt(st.label)}</span></span>
         <span className="grow">
@@ -829,7 +829,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             qui reste à faire. « Wieder öffnen » restait le seul retour, et il
             efface la Rückmeldung sans dire pourquoi ni quoi compléter. */}
         {t.status === "erledigt" && <>
-          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
+          <button className="btn-ghost sm" data-anker="teamleiter-aufgabe-pruefung" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
           <button className="btn-ghost sm" onClick={zurueckgeben}>↩ {tt("Unzureichend")}</button>
           <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
         </>}
@@ -897,7 +897,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
             delegant est annonce, et l erreur d un second clic se dit au lieu de
             remonter nue. */}
-        <button className="linkbtn" onClick={async () => {
+        <button data-anker="teamleiter-aufgabe-loeschen" className="linkbtn" onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
           catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
@@ -1002,7 +1002,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
   return (
-    <div className="kf-lt ko-schirm ko-aufgaben">
+    <div data-anker="todosall" className="kf-lt ko-schirm ko-aufgaben">
       <section className="sec" data-anker="teamleiter-aufgabe-statut">
         {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
@@ -1018,7 +1018,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
             </div>
             {filterAktiv && <button className="btn-ghost sm" onClick={filterLeeren}>✕ {tt("Filter zurücksetzen")}</button>}
-            {!form && <button className="btn-ghost sm"
+            {!form && <button data-anker="teamleiter-aufgabe-zuweisen" className="btn-ghost sm"
               onClick={() => setForm({ ...LEER_TODO })}>＋ {tt("Aufgabe zuweisen")}</button>}
           </div>
         </div>
@@ -1274,7 +1274,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       compte. Abschließen clôt ; Unzureichend rend l'objectif
                       AVEC ce qui manque, et la boucle recommence. */}
                   {darfUrteilen && z.status === "gemeldet" && <>
-                    <button className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
+                    <button data-anker="teamleiter-ziel-pruefung" className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
                     <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
                   </>}
                   {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
@@ -1286,7 +1286,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       trace de ce qui avait été visé. Le patron est celui du 🗑
                       des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
                       fichier l.510 — même geste, même question. */}
-                  <button className="linkbtn" title={tt("Löschen")}
+                  <button data-anker="teamleiter-ziel-loeschen" className="linkbtn" title={tt("Löschen")}
                     onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>🗑</button>
                 </div>
               </div>
@@ -1367,7 +1367,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   };
 
   return (
-    <div className="kf-lt ko-schirm ko-ziele">
+    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
@@ -1378,7 +1378,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
               neuf — et un objectif date d'hier naît deja hors de sa periode.
               Le champ est modifiable, mais une valeur par defaut fausse se
               valide sans qu'on la relise. Le jour se lit AU CLIC. */}
-          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
+          {!form && <button data-anker="teamleiter-ziel-anlegen" className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
@@ -1439,7 +1439,7 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
   if (!offen) {
     return (
       <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" onClick={() => setOffen(true)}>
+        <button data-anker="teamleiter-aufgabe-organisation-zurueck" className="btn-ghost sm" onClick={() => setOffen(true)}>
           ↺ {tt("Organisation")}</button>
       </div>
     );
@@ -1728,7 +1728,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">
-                    <button className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
+                    <button data-anker="teamleiter-aufgabe-organisation" className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
                   </div>}
                 {/* 04.09.2026 — R6 · LA SECONDE MOITIÉ DE LA DOCTRINE Q34.
                     (audit l.168/l.288 : `koordination/repository.js:225` lève

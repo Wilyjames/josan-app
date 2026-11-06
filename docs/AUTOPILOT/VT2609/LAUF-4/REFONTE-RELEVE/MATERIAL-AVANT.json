@@ -1,0 +1,4943 @@
+{
+ "revision": "40211a70b",
+ "domaine": "MATERIAL",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  {
+   "datei": "src/legacy/App.jsx",
+   "schirm": "material / matverfolgung / ma:material (montage)",
+   "anker": 18,
+   "bereiche": [
+    {
+     "von": 5554,
+     "bis": 5554,
+     "schirm": "coque Dispo (MaterialWaechter monté, veille)"
+    },
+    {
+     "von": 5735,
+     "bis": 5738,
+     "schirm": "material | matverfolgung (montage view)"
+    },
+    {
+     "von": 11058,
+     "bis": 11058,
+     "schirm": "plan (Wochenplan › Material : LagerWarnung)"
+    },
+    {
+     "von": 15354,
+     "bis": 15394,
+     "schirm": "material › woche (MatTeamMsg)"
+    },
+    {
+     "von": 15395,
+     "bis": 15410,
+     "schirm": "matverfolgung (MatVerfolgungStandalone)"
+    },
+    {
+     "von": 15411,
+     "bis": 15957,
+     "schirm": "material (MaterialView)"
+    },
+    {
+     "von": 20043,
+     "bis": 20044,
+     "schirm": "ma:material (montage MaterialMaBereich)"
+    }
+   ]
+  },
+  {
+   "datei": "src/modules/material/ausgabeRueckgabe.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/baustelleArtikelweise.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/baustellenQr.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/baustellenQrLogik.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/baustellenSicht.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/bestandslage.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/bewegung.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "anker": 7
+  },
+  {
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "anker": 9
+  },
+  {
+   "datei": "src/modules/material/components/LagerWarnung.jsx",
+   "schirm": "plan / material › woche (LagerWarnung)",
+   "anker": 1
+  },
+  {
+   "datei": "src/modules/material/components/MatCodeWarnung.jsx",
+   "schirm": "material › lager (MatCodeWarnung)",
+   "anker": 1
+  },
+  {
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "anker": 8
+  },
+  {
+   "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
+   "schirm": "material › ar (MaterialAusgabeRueckgabe)",
+   "anker": 1
+  },
+  {
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "anker": 13
+  },
+  {
+   "datei": "src/modules/material/components/MaterialLage.jsx",
+   "schirm": "material › lage (MaterialLage)",
+   "anker": 2
+  },
+  {
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "anker": 31
+  },
+  {
+   "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+   "schirm": "ma:material (MaterialMaBereich)",
+   "anker": 1
+  },
+  {
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "schirm": "material (MaterialModulKopf)",
+   "anker": 6
+  },
+  {
+   "datei": "src/modules/material/components/MaterialQrCodes.jsx",
+   "schirm": "material › verfolgung › QR-Codes (MaterialQrCodes)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/components/MaterialScan.jsx",
+   "schirm": "material › verfolgung / ma:material (MaterialScan)",
+   "anker": 2
+  },
+  {
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "anker": 7
+  },
+  {
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "anker": 35
+  },
+  {
+   "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
+   "schirm": "material › verfolgung › vorschlaege (MaterialVorschlaege)",
+   "anker": 3
+  },
+  {
+   "datei": "src/modules/material/components/MaterialWaechter.jsx",
+   "schirm": "coque (veille, aucun rendu visible)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/hooks.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/index.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/kamera.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/lagerBedarf.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/logic.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/matBereiche.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/materialName.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/nichterhalten.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/qrLeser.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/radarPlan.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/radarWert.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/repository.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/rueckgabeTuer.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/schreibZeile.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/verbrauchsart.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  },
+  {
+   "datei": "src/modules/material/verfolgungKpis.js",
+   "schirm": "logique (.js, aucun rendu)",
+   "anker": 0
+  }
+ ],
+ "perimetre": {
+  "app": [
+   "src/legacy/App.jsx 5554 : <MaterialWaechter/> monté dans la coque Dispo (aucun rendu)",
+   "src/legacy/App.jsx 5735-5738 : view==='material' → <MaterialView> ; view==='matverfolgung' → <MatVerfolgungStandalone>",
+   "src/legacy/App.jsx 11058 : <LagerWarnung> dans le Wochenplan (ancre par défaut wochenplan.material.lager)",
+   "src/legacy/App.jsx 15354-15394 MatTeamMsg ; 15395-15410 MatVerfolgungStandalone ; 15411-15957 MaterialView (volets woche/bestand/verbrauch/abgleich/ar/verfolgung/lage)",
+   "src/legacy/App.jsx 20043-20044 : MA-App tab==='material' → <MaterialMaBereich>"
+  ],
+  "module": [
+   "src/modules/material/** (hors __tests__) : 17 composants (BaustellenQr, LagerAbgleich, LagerWarnung, MatCodeWarnung, MaterialAktionSheet, MaterialAusgabeRueckgabe, MaterialBaustellen, MaterialLage, MaterialLageVerbrauch, MaterialMaBereich, MaterialModulKopf, MaterialQrCodes, MaterialScan, MaterialVerbrauchsart, MaterialVerfolgung, MaterialVorschlaege, MaterialWaechter) + logique (baustellenQr.js, baustellenQrLogik.js, qrLeser.js, kamera.js, matBereiche.js, verfolgungKpis.js, …)"
+  ],
+  "vues": [
+   "material",
+   "matverfolgung",
+   "ma:material (MA-App, onglet Material)"
+  ],
+  "rendusPartages": [
+   "src/modules/gemeinsam/ModulKopf.jsx:12/27 (anker=\"material\" / \"material-qr\" → ${anker}.kopf + aktionen[].anker)",
+   "src/modules/gemeinsam/ModulBereiche.jsx:18/25 (${anker}.bereiche, ${anker}.bereich-${b.id})",
+   "src/components/KpiKachel.jsx:29 (Kpi anker → data-anker)",
+   "src/modules/gemeinsam/JosanWahl.jsx:88/212 (${data-anker}.blatt)",
+   "src/legacy/App.jsx:882 Sec (anker → data-anker)",
+   "src/components/ZahlFeld.jsx:33/46 (…rest → data-anker)"
+  ],
+  "horsPerimetre": [
+   "composants montés sur ces vues mais relevés par leur domaine : NotificationBell (schale-glocke*), DateiVorschau, tutorial.* (COQUE)"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé dans le périmètre (y compris instances connues des gabarits et des props anker), ou nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() sur un git archive de 40211a70b:src (3345 noms), ou gabarit dynamique de src (préfixe ≥4), ou préfixe de concaténation codeAnker, ou résolution ANKER-RESOLUTION-LAUF3.json, ou id=\"…\" de src (littéral ou gabarit material-stammdaten-${bi}). Une lecture du Drehbuch écrite en sélecteur ([data-anker=\"X\"]…) est ramenée à X.",
+  "regleDomaine": "lecture/recette du domaine = ancre relevée dans le périmètre (nom ou gabarit), OU schirm dont la tête (avant ›, sans parenthèse) est material|matverfolgung|ma:material|ma-tab:material|ma/material, OU nom ^(material|mat.|mat-|mlv|matverfolgung|ma-material|mitarbeiter-material|chefin-material|erfahrung.wirt|hoch474-(material|matverfolgung|ma-material)$). Les lectures « plan (Material) » / « wochenplan-material » (Wochenplan) restent au domaine DISPO (voir angrenzend).",
+  "garde": "bedingung = garde de rendu calculée par AST (@babel/parser) : &&, ||, ?:, if/return anticipé, case, .map ; heuristique, à relire au fichier:ligne"
+ },
+ "zaehlung": {
+  "ankerEintraege": 145,
+  "ankerNamenDistinct": 142,
+  "statisch": 121,
+  "dynamisch": 24,
+  "konkreteInstanzen": 26,
+  "nachArt": {
+   "data-anker": 124,
+   "prop:anker": 6,
+   "abgeleitet": 10,
+   "objekt-prop": 5
+  },
+  "nachDatei": {
+   "src/legacy/App.jsx": 18,
+   "src/modules/material/components/BaustellenQr.jsx": 7,
+   "src/modules/material/components/LagerAbgleich.jsx": 9,
+   "src/modules/material/components/LagerWarnung.jsx": 1,
+   "src/modules/material/components/MatCodeWarnung.jsx": 1,
+   "src/modules/material/components/MaterialAktionSheet.jsx": 8,
+   "src/modules/material/components/MaterialAusgabeRueckgabe.jsx": 1,
+   "src/modules/material/components/MaterialBaustellen.jsx": 13,
+   "src/modules/material/components/MaterialLage.jsx": 2,
+   "src/modules/material/components/MaterialLageVerbrauch.jsx": 31,
+   "src/modules/material/components/MaterialMaBereich.jsx": 1,
+   "src/modules/material/components/MaterialModulKopf.jsx": 6,
+   "src/modules/material/components/MaterialScan.jsx": 2,
+   "src/modules/material/components/MaterialVerbrauchsart.jsx": 7,
+   "src/modules/material/components/MaterialVerfolgung.jsx": 35,
+   "src/modules/material/components/MaterialVorschlaege.jsx": 3
+  },
+  "nachSchirm": {
+   "material › verfolgung / matverfolgung": 35,
+   "material › lage": 33,
+   "material": 24,
+   "material › verfolgung › baustellen": 13,
+   "material › abgleich": 9,
+   "material › lager": 8,
+   "material › verfolgung": 8,
+   "material › verfolgung › baustellen-QR / ma:material": 7,
+   "material › verfolgung › vorschlaege": 3,
+   "material › verfolgung / ma:material": 2,
+   "plan / material › woche": 1,
+   "material › ar": 1,
+   "ma:material": 1
+  },
+  "geteiltMitAnderenReleves": 2,
+  "rezepte": 13,
+  "rezepteAlleVorhanden": 13,
+  "rezepteOhneAnker": 0,
+  "drehbuchLesen": 449,
+  "drehbuchLesenAlleDomaenen": 13622,
+  "drehbuchAnkerDistinct": 64,
+  "drehbuchLesenVorhanden": 188,
+  "drehbuchLesenAnkerReleve": 176,
+  "fehlend": 33,
+  "fehlendZitate": 321,
+  "idAnker": 5,
+  "testidAnker": 0,
+  "dataGeste": 0
+ },
+ "anker": [
+  {
+   "anker": "mat-volet-woche",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15616,
+   "element": "<button className={seg===\"woche\"?\"on\":\"\"}> {tt(\"Woche (bearbeiten)\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "\"planung\""
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-volet-bestand",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15618,
+   "element": "<button className={seg===\"bestand\"?\"on\":\"\"}> {tt(\"Bestand & Radar\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "\"lager\""
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-volet-verbrauch",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15624,
+   "element": "<button className={seg===\"verbrauch\"?\"on\":\"\"}> {tt(\"Material-Lage mit Verbrauch\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "\"analyse\""
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-volet-abgleich",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15629,
+   "element": "<button className={seg===\"abgleich\"?\"on\":\"\"}> ⚖️ {tt(\"Lager-Abgleich\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "\"lager\""
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-volet-ausgabe-rueckgabe",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15630,
+   "element": "<button className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")}> ⇄ {tt(\"Ausgabe · Rückgabe\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "data-gruppe": "\"planung\"",
+    "aria-pressed": "{seg===\"ar\"}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-engpass-avant-einsatz",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15640,
+   "element": "<section className=\"mat-engpass\"> <div className=\"mat-engpass-h\"><span className=\"mat-engpass-ic\">!</span><div> <…",
+   "bedingung": [
+    "seg===\"woche\"&&engpass.length>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.engpass.liste",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15645,
+   "element": "<div className=\"mat-engpass-grid\"> {engpass.map((e,i)=><details key={i} className=\"mat-engpass-card\" data-anker=\"m…",
+   "bedingung": [
+    "seg===\"woche\"&&engpass.length>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.engpass.position",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15645,
+   "element": "<details className=\"mat-engpass-card\"> <summary className=\"mat-engpass-zeile\"><b>{e.name}</b><span className=\"mat-engp…",
+   "bedingung": [
+    "seg===\"woche\"&&engpass.length>0",
+    "je Element von engpass"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.baustelle",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15650,
+   "element": "<Sec> {b.mat.length>0?<div className=\"table-scroll\"><table className=\"tbl\"> {/* UPDAT…",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "{String(anzeigeIndex+1).padStart(2,\"0\")}",
+    "t": "{title.toUpperCase()}",
+    "sub": "{\"Baustellen-Tage: \"+(dayLabels(b)||\"—\")}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "mat.position",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15658,
+   "element": "<tr> <td style={{whiteSpace:\"nowrap\"}}><JosanWahl className=\"inp cell\" disabled={!ka…",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke",
+    "b.mat.length>0",
+    "je Element von b.mat"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{matZu||undefined}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.position-status",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15685,
+   "element": "<JosanWahl className=\"inp cell\"> <option value=\"\">{tt(\"Automatisch\")}: {tt(auto.status)}</option>{MAT_STATUS.fil…",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke",
+    "b.mat.length>0",
+    "je Element von b.mat"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{m.status||\"\"}",
+    "disabled": "{!kannMaterial||!!matZu}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.position-status.blatt",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15685,
+   "element": "<JosanWahl className=\"inp cell\"> <option value=\"\">{tt(\"Automatisch\")}: {tt(auto.status)}</option>{MAT_STATUS.fil…",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke",
+    "b.mat.length>0",
+    "je Element von b.mat"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{m.status||\"\"}",
+    "disabled": "{!kannMaterial||!!matZu}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "abgeleitet",
+   "abgeleitetVon": "JosanWahl rend ${anker}.blatt (src/modules/gemeinsam/JosanWahl.jsx:88/212)"
+  },
+  {
+   "anker": "mat.position-neu",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15698,
+   "element": "<button className=\"btn-addp\"> {tt(\"+ Material\")}",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke",
+    "kannMaterial"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.vorschlag.lager",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15722,
+   "element": "<LagerWarnung>",
+   "bedingung": [
+    "seg===\"woche\"",
+    "week",
+    "je Element von planBloecke",
+    "bedarfBi===bi",
+    "je Element von neu",
+    "a"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "lager": "{artikelStand(a,mat.bewegungen).imLager}",
+    "menge": "{v.menge}"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "mlv-schicht-wahl",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15779,
+   "element": "<div className=\"plan-toolbar no-print\"> <label className=\"lbl\" style={{margin:0}}>{tt(\"Schicht wählen\")}</label> <Josan…",
+   "bedingung": [
+    "seg===\"verbrauch\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.inventar",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15828,
+   "element": "<Sec> <MatCodeWarnung inventar={inventar}/><div className=\"kf-lt-akt no-print\" style=…",
+   "bedingung": [
+    "seg===\"bestand\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "\"📦\"",
+    "t": "{`INVENTAR — LAGERBESTAND (${inventar.length})`}",
+    "sub": "\"Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarb…"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "mat.nachbestellen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15902,
+   "element": "<Sec> {invNach.length?invNach.map(a=>(<div key={a.id} className=\"warnrow\" style={{bor…",
+   "bedingung": [
+    "seg===\"bestand\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "\"🛒\"",
+    "t": "{`NACHBESTELL-RADAR (${invNach.length})`}",
+    "sub": "\"Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder…"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "mat.rueckgabe-radar",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15912,
+   "element": "<Sec> {radar.length?radar.map(v=>(<div key={v.artikelId+\"|\"+v.baustelle} className=\"w…",
+   "bedingung": [
+    "seg===\"bestand\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "n": "\"⚠\"",
+    "t": "{`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:\"\"}`}",
+    "sub": "\"Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzt…"
+   },
+   "schirm": "material (MaterialView)",
+   "komponente": "MaterialView",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "material.baustellen-qr",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 67,
+   "element": "<section className=\"sec no-print\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏗\")}</span><span cla…",
+   "bedingung": [
+    "!baustellen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenQrVerwaltung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-qr",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 73,
+   "element": "<section className=\"sec no-print\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏗\")}</span><span cla…",
+   "bedingung": [
+    "!(!baustellen.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenQrVerwaltung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-qr-erzeugen",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 89,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"QR-Code erzeugen\")}",
+   "bedingung": [
+    "!(!baustellen.length)",
+    "je Element von baustellen",
+    "darf",
+    "!e || !e.token"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{!!busy}"
+   },
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenQrVerwaltung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-qr-neu",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 91,
+   "element": "<button className=\"linkbtn\"> ↻ {tt(\"Neuen QR-Code erzeugen\")}",
+   "bedingung": [
+    "!(!baustellen.length)",
+    "je Element von baustellen",
+    "darf",
+    "!(!e || !e.token)",
+    "frage !== key"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenQrVerwaltung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-qr-sperren",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 94,
+   "element": "<button className=\"linkbtn\"> {tt(\"Nur sperren\")}",
+   "bedingung": [
+    "!(!baustellen.length)",
+    "je Element von baustellen",
+    "darf",
+    "!(!e || !e.token)",
+    "!(frage !== key)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{!!busy}"
+   },
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenQrVerwaltung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-ausgabe",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 135,
+   "element": "<div className=\"modal ma-mat-sheet\"> <div className=\"modal-h\"><b>🏗 {baustelle}</b><button className=\"m-x\" aria-labe…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"dialog\"",
+    "aria-modal": "\"true\""
+   },
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenAusgabeSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.baustellen-ausgabe-buchen",
+   "datei": "src/modules/material/components/BaustellenQr.jsx",
+   "zeile": 151,
+   "element": "<button className=\"btn-prim\"> ✓ {tt(\"Ausgabe buchen\")}{gewaehlt.length ? ` (${gewaehlt.length})` : \"\"}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy || nurLesen || !gewaehlt.length}",
+    "title": "{nurLesen ? tt(\"Nur lesen — die Ausgabe braucht das Schreibrecht für Material.\") : !gewaehlt.length…"
+   },
+   "schirm": "material › verfolgung › baustellen-QR / ma:material (Baustellen-QR, BaustellenAusgabeSheet)",
+   "komponente": "BaustellenAusgabeSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 100,
+   "element": "<div className=\"kf-lt mat-abgleich\"> <section className=\"sec\" data-anker=\"mat.abgleich.artikel\"> <div className=\"sec…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.artikel",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 101,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⚖️\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.zeile",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 113,
+   "element": "<details className={\"kf-item \" + (z.fehlt > 0 ? \"rot\" : z.einheitKon…> <summary className=\"kf-item-h\"> <b className=\"kf-item-t\">{z.name}</b> <span cla…",
+   "bedingung": [
+    "sicht.zeilen.length > 0",
+    "je Element von sicht.zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.ergebnis",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 118,
+   "element": "<span className={\"kf-chip \" + (z.fehlt > 0 ? \"rot\" : \"gruen\")}> {z.fehlt > 0 ? `${tt(\"fehlt\")} ${mengeMitEinheit(z.fehlt, z.einheit)}` : `${tt(…",
+   "bedingung": [
+    "sicht.zeilen.length > 0",
+    "je Element von sicht.zeilen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.ohne-artikel",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 153,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"❓\")}</span> <span cla…",
+   "bedingung": [
+    "sicht.ohneArtikel.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.namen",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 172,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🔤\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.namensgruppe",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 183,
+   "element": "<div className=\"kf-item\"> <div className=\"kf-item-h\"> <b className=\"kf-item-t\">{g.von} → {g.ziel}</b> <sp…",
+   "bedingung": [
+    "namen.gruppen.length > 0",
+    "je Element von namen.gruppen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.vereinheitlichen",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 188,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Vereinheitlichen\")}",
+   "bedingung": [
+    "namen.gruppen.length > 0",
+    "je Element von namen.gruppen",
+    "kannSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{!!busy}"
+   },
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat.abgleich.namen-unbekannt",
+   "datei": "src/modules/material/components/LagerAbgleich.jsx",
+   "zeile": 211,
+   "element": "<div className=\"kf-liste\"> {namen.unbekannt.map((u, i) => ( <div key={i} className=\"kf-item orange\"> <div …",
+   "bedingung": [
+    "namen.unbekannt.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › abgleich (LagerAbgleich)",
+   "komponente": "LagerAbgleich",
+   "art": "data-anker"
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/modules/material/components/LagerWarnung.jsx",
+   "zeile": 10,
+   "element": "<span className=\"wchip amber\"> ⚠ {lagerHinweisText(h, tt)}",
+   "bedingung": [
+    "!(!h)"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {
+    "title": "{tt(\"Warnung — die Planung bleibt möglich\")}"
+   },
+   "schirm": "plan / material › woche (LagerWarnung)",
+   "komponente": "LagerWarnung",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "défaut anker=\"wochenplan.material.lager\" (LagerWarnung.jsx:7, monté sans anker App.jsx:11058) ; anker=\"mat.vorschlag.lager\" (App.jsx:15722)",
+    "namen": [
+     "wochenplan.material.lager",
+     "mat.vorschlag.lager"
+    ]
+   }
+  },
+  {
+   "anker": "mat.inventar.code-doppelt",
+   "datei": "src/modules/material/components/MatCodeWarnung.jsx",
+   "zeile": 14,
+   "element": "<div className=\"warnrow\"> ⚠ {tt(\"Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel\")…",
+   "bedingung": [
+    "!(!doppelt.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lager (MatCodeWarnung)",
+   "komponente": "MatCodeWarnung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.draussen",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 233,
+   "element": "<div className=\"drow\"> {/* 04.09.2026, audit des cadres (B, point 4) : sous 720 px le modal a `overflo…",
+   "bedingung": [
+    "draussenListe.length > 0",
+    "je Element von draussenListe"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-baustelle": "{b}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe-starten",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 262,
+   "element": "<button className=\"btn-prim\"> ➡ {tt(\"Materialausgabe starten\")}",
+   "bedingung": [
+    "!modus"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{!!einheitAusgabeFehler}",
+    "title": "{einheitAusgabeFehler ? tt(einheitAusgabeFehler) : \"\"}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe.baustelle",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 276,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Baustelle wählen\")}</option> {baustellen.map((b) => <opti…",
+   "bedingung": [
+    "modus === \"ausgabe\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{baustelleGueltig ? baustelle : \"\"}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe.baustelle.blatt",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 276,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Baustelle wählen\")}</option> {baustellen.map((b) => <opti…",
+   "bedingung": [
+    "modus === \"ausgabe\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{baustelleGueltig ? baustelle : \"\"}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "abgeleitet",
+   "abgeleitetVon": "JosanWahl rend ${anker}.blatt (src/modules/gemeinsam/JosanWahl.jsx:88/212)"
+  },
+  {
+   "anker": "material.ausgabe.menge",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 282,
+   "element": "<ZahlFeld className=\"inp\">",
+   "bedingung": [
+    "modus === \"ausgabe\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "min": "\"0\"",
+    "value": "{menge}",
+    "readOnly": "{!!einheitNr}",
+    "placeholder": "{\"max \" + stand.imLager}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe.empfaenger",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 297,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Empfänger wählen\")}…</option> {geplant.length > 0 && <opt…",
+   "bedingung": [
+    "modus === \"ausgabe\"",
+    "geplanteAuf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{empfaenger}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe.empfaenger.blatt",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 297,
+   "element": "<JosanWahl className=\"inp\"> <option value=\"\">{tt(\"Empfänger wählen\")}…</option> {geplant.length > 0 && <opt…",
+   "bedingung": [
+    "modus === \"ausgabe\"",
+    "geplanteAuf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{empfaenger}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "abgeleitet",
+   "abgeleitetVon": "JosanWahl rend ${anker}.blatt (src/modules/gemeinsam/JosanWahl.jsx:88/212)"
+  },
+  {
+   "anker": "material.ausgabe-buchen",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 346,
+   "element": "<button className=\"btn-prim\"> ✓ {tt(\"Ausgabe verbindlich buchen\")}",
+   "bedingung": [
+    "modus === \"ausgabe\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFeh…",
+    "title": "{ausgabeSperrgrund || \"\"}"
+   },
+   "schirm": "material › verfolgung (MaterialAktionSheet)",
+   "komponente": "MaterialAktionSheet",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.ausgabe-rueckgabe",
+   "datei": "src/modules/material/components/MaterialAusgabeRueckgabe.jsx",
+   "zeile": 34,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⇄\")}</span><span clas…",
+   "bedingung": [
+    "!(teil === \"anfragen\")",
+    "!(!ar)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › ar (MaterialAusgabeRueckgabe)",
+   "komponente": "MaterialAusgabeRueckgabe",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-baustelle-artikel-scannen",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 174,
+   "element": "<button className=\"btn-ghost sm no-print\"> 📷 {tt(\"Artikel-QR scannen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-sammel-ausgabe-formular",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 184,
+   "element": "<div className=\"kf-item blau\"> <div className=\"kf-item-h\" style={{ flexWrap: \"wrap\", gap: 6 }}><b className=\"k…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-ausgabe-stand",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 186,
+   "element": "<span className={\"kf-chip \" + (st.fehlen ? \"orange\" : \"gruen\")}> {st.fehlen ? `${st.fehlen} ${tt(\"von\")} ${st.artikel} ${tt(\"Artikeln fehlen noc…",
+   "bedingung": [
+    "st.artikel > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-artikel-ausgeben",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 221,
+   "element": "<button className=\"btn-prim sm\"> ↗ {tt(\"Ausgeben\")}",
+   "bedingung": [
+    "je Element von liste",
+    "z.imBestand"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy || !(z.imLager > 0)}",
+    "title": "{!(z.imLager > 0) ? tt(\"Nichts davon im Lager — nicht ausgebbar\") : \"\"}"
+   },
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-je-baustelle",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 242,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏗\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "tabIndex": "{-1}"
+   },
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-offene-rueckgaben-zaehler",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 246,
+   "element": "<span className={\"kf-chip \" + (zaehler.positionenOffen ? \"orange\"…> ↩ {zaehler.positionenOffen} {tt(\"offen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-baustelle-gruppe",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 274,
+   "element": "<div className={\"kf-item \" + (g.ueberfaellig ? \"rot\" : g.positio…> <div className=\"kf-item-h\" style={{ flexWrap: \"wrap\", gap: 6 }}> <button classN…",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-baustelle": "{g.baustelle}"
+   },
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-baustelle-nur-plan",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 279,
+   "element": "<span className=\"kf-chip grau\"> {planListeFuer(planListe, g.baustelle).length} {tt(\"Artikel geplant · noch nich…",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen",
+    "g.nurPlan"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-baustelle-bilanz-chips",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 282,
+   "element": "<span> {bil.zaehler.zuGeben > 0 && <span className=\"kf-chip blau\">↗ {bil.zaehler.zuGeb…",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-sammel-rueckgabe-baustelle",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 292,
+   "element": "<button className=\"btn-ghost sm no-print\"> ↩ {tt(\"Rückgabe\")}",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen",
+    "darfSchreiben && g.positionenOffen > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-sammel-ausgabe-baustelle",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 295,
+   "element": "<button className=\"btn-ghost sm no-print\"> ↗ {tt(\"Ausgabe\")}",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen",
+    "darfSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-baustelle-bilanz",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 299,
+   "element": "<div className=\"kf-item rot\"> <div className=\"kf-item-h\"><b className=\"kf-item-t\">{tt(\"Was auf dieser Baustel…",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen",
+    "istAuf && (bil.fehlt.length + bil.defekt.length + bil.probleme.length > 0)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-artikel-zurueck",
+   "datei": "src/modules/material/components/MaterialBaustellen.jsx",
+   "zeile": 336,
+   "element": "<button className=\"btn-prim sm\"> ↩ {tt(\"Zurück\")}",
+   "bedingung": [
+    "!(!gruppen.length)",
+    "je Element von gruppen",
+    "(istAuf || rueck) && g.positionen.length > 0",
+    "je Element von g.positionen",
+    "rueck"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy}"
+   },
+   "schirm": "material › verfolgung › baustellen (MaterialBaustellen)",
+   "komponente": "MaterialBaustellen",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-lage-reutilisation",
+   "datei": "src/modules/material/components/MaterialLage.jsx",
+   "zeile": 114,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"♻\")}</span> <span cla…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLage)",
+   "komponente": "MaterialLage",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-lage-cout-pour-rien",
+   "datei": "src/modules/material/components/MaterialLage.jsx",
+   "zeile": 144,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"📉\")}</span> <span cl…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLage)",
+   "komponente": "MaterialLage",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-zst-${zustand}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 63,
+   "element": "<span className={\"mlv-zst mlv-zst-\" + zustand}> {tt(ZUSTAND_WORT[zustand] || zustand)}",
+   "bedingung": [
+    "!(!zustand)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-zst-${zustand}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "Zustand",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "material/bewegung.js:91-99 ZUSTAENDE",
+    "namen": [
+     "mlv-zst-geplant",
+     "mlv-zst-reserviert",
+     "mlv-zst-ausgegeben",
+     "mlv-zst-angekommen",
+     "mlv-zst-benutzt",
+     "mlv-zst-zurueck",
+     "mlv-zst-verloren"
+    ]
+   }
+  },
+  {
+   "anker": "mlv-herkunft-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 75,
+   "element": "<details className=\"mlv-herkunft\"> <summary className=\"mlv-herkunft-kopf\"> {tt(\"Herkunft\")} · {liste.length} {zeil…",
+   "bedingung": [
+    "!(!liste.length)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-herkunft-${zeile.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "Herkunft",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-ist-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 109,
+   "element": "<span className=\"mlv-ist\"> {w.wert}",
+   "bedingung": [
+    "w.bestaetigt"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-ist-${zeile.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "IstZelle",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-ist-offen-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 112,
+   "element": "<span className=\"mlv-ist-offen\"> {tt(IST_UNBEKANNT)}",
+   "bedingung": [
+    "!(w.bestaetigt)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-ist-offen-${zeile.schluessel}",
+   "attribute": {
+    "title": "{tt(w.grund)}"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "IstZelle",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-einheit-konflikt-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 139,
+   "element": "<span className=\"mlv-mini\"> {tt(\"Mehrere Einheiten — keine Summe möglich\")}",
+   "bedingung": [
+    "!(!p)",
+    "p.einheitKonflikt"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-einheit-konflikt-${zeile.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "PlanZelle",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-widerrufen-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 144,
+   "element": "<span className=\"mlv-mini\"> {tt(\"Widerrufen\") + \" · \" + (menge(zeile.widerrufen.menge, zeile.widerrufen.ein…",
+   "bedingung": [
+    "!(!p)",
+    "zeile.widerrufen"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-widerrufen-${zeile.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "PlanZelle",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-verbrauchsart-${zeile.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 158,
+   "element": "<span className=\"mlv-mini\"> {tt(VERBRAUCHSART_WORT[k])}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "mlv-verbrauchsart-${zeile.schluessel}",
+   "attribute": {
+    "data-verbrauchsart": "{zeile.verbrauchsart == null ? \"\" : zeile.verbrauchsart}",
+    "title": "{tt(zeile.verbrauchsartSatz)}"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "ArtRegel",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 251,
+   "element": "<section className=\"mlv\"> <header className=\"mlv-kopf\" data-anker=\"mlv-kopf\"> <span className=\"mlv-kopf-t…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "aria-label": "{tt(\"Material-Lage mit Verbrauch\")}"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-kopf",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 252,
+   "element": "<header className=\"mlv-kopf\"> <span className=\"mlv-kopf-t\">{tt(\"Material-Lage mit Verbrauch\")}</span> <span c…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-kopf-schicht",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 254,
+   "element": "<span className=\"mlv-kopf-d\"> {[txt(schicht && schicht.baustelle), txt(schicht && schicht.tag)] .filter(Boole…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-kopf-storniert",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 259,
+   "element": "<span className=\"mlv-kopf-marke\"> {tt(\"Schicht storniert\")}",
+   "bedingung": [
+    "storniert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-kopf-scans",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 264,
+   "element": "<span className=\"mlv-kopf-d\"> {bilanz.zusammengefasst.length + \" \" + tt(\"doppelte Scans zusammengefasst\")}",
+   "bedingung": [
+    "bilanz.zusammengefasst.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Zwei Scans desselben Ereignisses zählen einmal\")}"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-fehler",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 272,
+   "element": "<div className=\"field-fehler mlv-fehler\"> {fehler}",
+   "bedingung": [
+    "fehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-leer",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 276,
+   "element": "<div className=\"empty mlv-leer\"> {tt(\"Für diese Schicht ist kein Material geplant und keine Bewegung erfasst.\")}",
+   "bedingung": [
+    "!bilanz.zeilen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-tbl-wrap",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 283,
+   "element": "<div className=\"tbl-wrap mlv-tbl-wrap\"> <div className=\"table-scroll\"><table className=\"tbl mlv-tbl\" data-anker=\"mlv-tb…",
+   "bedingung": [
+    "bilanz.zeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-tbl",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 284,
+   "element": "<table className=\"tbl mlv-tbl\"> <thead> <tr> <th>{tt(\"Artikel\")}</th> <th className=\"num\">{tt(\"Geplant\")}</th> …",
+   "bedingung": [
+    "bilanz.zeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-zeile-${z.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 300,
+   "element": "<tr> <td> <span className=\"mlv-art\">{z.name}</span> {z.einheitKonflikt && ( <span cl…",
+   "bedingung": [
+    "bilanz.zeilen.length > 0",
+    "je Element von bilanz.zeilen"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-zeile-${z.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-pile",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 330,
+   "element": "<div className=\"mlv-pile\"> {bilanz.zeilen.map((z) => ( <article className=\"card mlv-fiche\" key={z.schluess…",
+   "bedingung": [
+    "bilanz.zeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-fiche-${z.schluessel}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 333,
+   "element": "<article className=\"card mlv-fiche\"> <div className=\"mlv-fiche-kopf\"> <span className=\"mlv-art\">{z.name}</span> <Zus…",
+   "bedingung": [
+    "bilanz.zeilen.length > 0",
+    "je Element von bilanz.zeilen"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-fiche-${z.schluessel}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-storno-vorschau",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 363,
+   "element": "<p className=\"field-hilfe\"> {tt(\"Eine Stornierung dieser Schicht würde die Reservierung aufheben; die erfas…",
+   "bedingung": [
+    "!storniert && wirkung.widerrufen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-gesperrt",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 370,
+   "element": "<p className=\"field-hilfe\"> {txt(sperrGrund) || tt(\"Diese Schicht ist schreibgeschützt.\")}",
+   "bedingung": [
+    "lesen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-neu",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 374,
+   "element": "<div className=\"mlv-neu\"> <label className=\"field\" data-anker=\"mlv-neu-artikel\"> <span className=\"lbl\">{t…",
+   "bedingung": [
+    "!(lesen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-neu-artikel",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 375,
+   "element": "<label className=\"field\"> <span className=\"lbl\">{tt(\"Artikel\")}</span> <JosanWahl className=\"inp\" value={…",
+   "bedingung": [
+    "!(lesen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-neu-menge",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 386,
+   "element": "<label className=\"field\"> <span className=\"lbl\"> {tt(\"Verbrauchte Menge\")}{gewaehlt && gewaehlt.einheit ?…",
+   "bedingung": [
+    "!(lesen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-neu-buchen",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 399,
+   "element": "<button className=\"btn-prim\"> {tt(\"Verbrauch bestätigen\")}",
+   "bedingung": [
+    "!(lesen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{busy || !gewaehlt || !txt(neu.menge)}",
+    "title": "{!gewaehlt ? tt(\"Zuerst einen Artikel wählen\") : (!txt(neu.menge) ? tt(\"Ohne Menge ist der Verbrauc…"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-verbrauch-wrap",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 412,
+   "element": "<div className=\"tbl-wrap\"> <div className=\"table-scroll\"><table className=\"tbl\" data-anker=\"mlv-verbrauch-…",
+   "bedingung": [
+    "verbrauchZeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-verbrauch-tbl",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 413,
+   "element": "<table className=\"tbl\"> <thead> <tr> <th>{tt(\"Bestätigter Verbrauch\")}</th> <th className=\"num\">{tt(\"Me…",
+   "bedingung": [
+    "verbrauchZeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-verbrauch-${v.id}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 425,
+   "element": "<tr> <td> <span className=\"mlv-art\">{v.name}</span> {v.storniert && ( <span classNam…",
+   "bedingung": [
+    "verbrauchZeilen.length > 0",
+    "je Element von verbrauchZeilen"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-verbrauch-${v.id}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-verbrauch-storno-${v.id}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 429,
+   "element": "<span className=\"mlv-mini\"> {tt(\"Zurückgenommen\") + \" · \" + txt(v.stornoGrund)}",
+   "bedingung": [
+    "verbrauchZeilen.length > 0",
+    "je Element von verbrauchZeilen",
+    "v.storniert"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-verbrauch-storno-${v.id}",
+   "attribute": {},
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-storno-ok-${v.id}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 448,
+   "element": "<button className=\"btn-danger mlv-weg\"> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "verbrauchZeilen.length > 0",
+    "je Element von verbrauchZeilen",
+    "!v.storniert && !lesen",
+    "stornoId === v.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-storno-ok-${v.id}",
+   "attribute": {
+    "type": "\"button\"",
+    "disabled": "{!txt(stornoGrund)}",
+    "title": "{!txt(stornoGrund) ? tt(\"Eine Rücknahme braucht einen Grund — ohne ihn lässt sich später nicht erkl…"
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mlv-storno-${v.id}",
+   "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+   "zeile": 459,
+   "element": "<button className=\"btn mlv-weg\"> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "verbrauchZeilen.length > 0",
+    "je Element von verbrauchZeilen",
+    "!v.storniert && !lesen",
+    "!(stornoId === v.id)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mlv-storno-${v.id}",
+   "attribute": {
+    "type": "\"button\""
+   },
+   "schirm": "material › lage (MaterialLageVerbrauch)",
+   "komponente": "MaterialLageVerbrauch",
+   "art": "data-anker"
+  },
+  {
+   "anker": "ma-material-scan",
+   "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+   "zeile": 201,
+   "element": "<button className=\"ma-mat-scan no-print\"> <span>📷</span><b>{tt(\"QR-Code scannen\")}</b><small>{nurLesen ? tt(MA_ANSICHT_S…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{nurLesen}",
+    "title": "{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}"
+   },
+   "schirm": "ma:material (MaterialMaBereich)",
+   "komponente": "MaterialMaBereich",
+   "art": "data-anker",
+   "auchIn": [
+    "MAAPP"
+   ]
+  },
+  {
+   "anker": "material.kopf",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 19,
+   "element": "<ModulKopf>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "ueber": "{`${tt(\"Material\")}${wocheText ? ` · ${wocheText}` : \"\"}`}",
+    "titel": "\"Material\"",
+    "satz": "{satz}",
+    "kennzahl": "{{ wert: total, label: \"Positionen\" }}",
+    "aktionen": "{[ pruef > 0 && { text: `${pruef} ${tt(pruef === 1 ? \"Rückgabe prüfen\" : \"Rückgaben prüfen\")} →`, o…"
+   },
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "abgeleitet",
+   "abgeleitetVon": "ModulKopf rend ${anker}.kopf (src/modules/gemeinsam/ModulKopf.jsx:12)"
+  },
+  {
+   "anker": "material.kopf-rueckgaben",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 22,
+   "element": "<button> (ModulKopf-Aktion, src/modules/gemeinsam/ModulKopf.jsx:27) { text: `${pruef} ${tt(pruef === 1 ? \"Rückgabe prüfen\" : \"Rückgaben prüfen\")} →`, onClick…",
+   "bedingung": [
+    "pruef > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "objekt-prop"
+  },
+  {
+   "anker": "material.kopf-engpass",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 23,
+   "element": "<button> (ModulKopf-Aktion, src/modules/gemeinsam/ModulKopf.jsx:27) { text: `${knapp} ${tt(\"Engpässe ansehen\")}`, onClick: () => setSeg(\"woche\"), art: pruef …",
+   "bedingung": [
+    "knapp > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "objekt-prop"
+  },
+  {
+   "anker": "material.kopf-qr",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 24,
+   "element": "<button> (ModulKopf-Aktion, src/modules/gemeinsam/ModulKopf.jsx:27) { text: tt(\"QR-Verfolgung\"), onClick: () => setSeg(\"verfolgung\"), art: \"ghost\", anker: \"m…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "objekt-prop"
+  },
+  {
+   "anker": "material.bereiche",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 26,
+   "element": "<ModulBereiche>",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "bereiche": "{MAT_BEREICHE}",
+    "aktiv": "{bereichVonSeg(MAT_BEREICHE, seg, \"planung\")}",
+    "reiterLabel": "{MAT_REITER_LABEL}",
+    "zahlen": "{{ planung: knapp + pruef, lager: unterMindest }}"
+   },
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "abgeleitet",
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereiche (src/modules/gemeinsam/ModulBereiche.jsx:18/25)"
+  },
+  {
+   "anker": "material.bereich-${b.id}",
+   "datei": "src/modules/material/components/MaterialModulKopf.jsx",
+   "zeile": 26,
+   "element": "<ModulBereiche>",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "material.bereich-${b.id}",
+   "attribute": {
+    "bereiche": "{MAT_BEREICHE}",
+    "aktiv": "{bereichVonSeg(MAT_BEREICHE, seg, \"planung\")}",
+    "reiterLabel": "{MAT_REITER_LABEL}",
+    "zahlen": "{{ planung: knapp + pruef, lager: unterMindest }}"
+   },
+   "schirm": "material (MaterialModulKopf)",
+   "komponente": "MaterialModulKopf",
+   "art": "abgeleitet",
+   "instanzen": {
+    "quelle": "material/matBereiche.js MAT_BEREICHE",
+    "namen": [
+     "material.bereich-planung",
+     "material.bereich-lager",
+     "material.bereich-analyse",
+     "material.bereich-verfolgung"
+    ]
+   },
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereich-${b.id} (src/modules/gemeinsam/ModulBereiche.jsx:18/25)"
+  },
+  {
+   "anker": "material.kamera-fehler",
+   "datei": "src/modules/material/components/MaterialScan.jsx",
+   "zeile": 131,
+   "element": "<p className=\"hint\"> {kameraFehler.text} {kameraFehler.code ? <span data-anker=\"material.kamera-code…",
+   "bedingung": [
+    "hatDetector",
+    "kameraFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "material › verfolgung / ma:material (MaterialScan)",
+   "komponente": "MaterialScan",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.kamera-code",
+   "datei": "src/modules/material/components/MaterialScan.jsx",
+   "zeile": 133,
+   "element": "<span> ({kameraFehler.code})",
+   "bedingung": [
+    "hatDetector",
+    "kameraFehler",
+    "kameraFehler.code"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / ma:material (MaterialScan)",
+   "komponente": "MaterialScan",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-verbrauchsart-ungelesen",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 58,
+   "element": "<span className=\"wchip amber\"> {tt(ARTIKEL_UNGELESEN_TEXT)}",
+   "bedingung": [
+    "!istFiche(artikel)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 95,
+   "element": "<span className=\"fns mvb\"> {lesen || !onSetzen ? <span className={\"wchip \" + (art == null ? \"amber\" : \"sla…",
+   "bedingung": [
+    "!(!istFiche(artikel))"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}",
+   "attribute": {
+    "data-verbrauchsart": "{art == null ? \"\" : art}",
+    "title": "{tt(VERBRAUCHSART_REGEL_SATZ[k])}"
+   },
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}-wahl",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 101,
+   "element": "<JosanWahl className=\"inp cell\"> <option value=\"\">{tt(KURZ[\"\"])}</option> <option value={VERBRAUCHSART.VERBRAUCH…",
+   "bedingung": [
+    "!(!istFiche(artikel))",
+    "!(lesen || !onSetzen)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}-wahl",
+   "attribute": {
+    "value": "{art == null ? \"\" : art}",
+    "disabled": "{laeuft}",
+    "aria-label": "{tt(\"Verbrauchsart\")}"
+   },
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}-wahl.blatt",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 101,
+   "element": "<JosanWahl className=\"inp cell\"> <option value=\"\">{tt(KURZ[\"\"])}</option> <option value={VERBRAUCHSART.VERBRAUCH…",
+   "bedingung": [
+    "!(!istFiche(artikel))",
+    "!(lesen || !onSetzen)"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}-wahl.blatt",
+   "attribute": {
+    "value": "{art == null ? \"\" : art}",
+    "disabled": "{laeuft}",
+    "aria-label": "{tt(\"Verbrauchsart\")}"
+   },
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "abgeleitet",
+   "abgeleitetVon": "JosanWahl rend ${anker}.blatt (src/modules/gemeinsam/JosanWahl.jsx:88/212)",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}-offen",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 109,
+   "element": "<span className=\"wchip amber\"> {tt(\"zählt als dauerhaft\")}",
+   "bedingung": [
+    "!(!istFiche(artikel))",
+    "art == null || hinweis",
+    "art == null"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}-offen",
+   "attribute": {},
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}-ausgebucht",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 114,
+   "element": "<span className=\"mlv-mini\"> {tt(\"durch Verbrauch ausgebucht\")}: {zahl(ausgebucht)} {artikel.einheit || \"\"}",
+   "bedingung": [
+    "!(!istFiche(artikel))",
+    "ausgebucht > 0"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}-ausgebucht",
+   "attribute": {},
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "mat-verbrauchsart-${artikel.id}-fehler",
+   "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
+   "zeile": 116,
+   "element": "<span className=\"wchip red\"> {tt(fehler)}",
+   "bedingung": [
+    "!(!istFiche(artikel))",
+    "fehler"
+   ],
+   "dynamisch": true,
+   "gabarit": "mat-verbrauchsart-${artikel.id}-fehler",
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "material › lager (MaterialVerbrauchsart)",
+   "komponente": "MaterialVerbrauchsart",
+   "art": "data-anker",
+   "hinweis": "anker = \"mat-verbrauchsart-\" + artikel.id (MaterialVerbrauchsart.jsx:64)"
+  },
+  {
+   "anker": "material-qr.kopf",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 829,
+   "element": "<ModulKopf>",
+   "bedingung": [
+    "!eingebettet"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "ueber": "{tt(\"Material-QR\")}",
+    "titel": "\"QR-Zentrale\"",
+    "satz": "{`${kz.artikelDraussen || 0} ${tt(\"Artikelarten draußen\")} · ${kz.mengeDraussen || 0} ${tt(\"Stück\")…",
+    "kennzahl": "{{ wert: kz.mengeDraussen || 0, label: \"Stück draußen\" }}",
+    "aktionen": "{[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length =…"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "abgeleitet",
+   "abgeleitetVon": "ModulKopf rend ${anker}.kopf (src/modules/gemeinsam/ModulKopf.jsx:12)"
+  },
+  {
+   "anker": "material-qr.kopf-pruefung",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 829,
+   "element": "<button> (ModulKopf-Aktion, src/modules/gemeinsam/ModulKopf.jsx:27) { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? \"Rückgabe prüfen…",
+   "bedingung": [
+    "!eingebettet",
+    "offenePruefungen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "objekt-prop"
+  },
+  {
+   "anker": "material-qr.kopf-vorschlaege",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 829,
+   "element": "<button> (ModulKopf-Aktion, src/modules/gemeinsam/ModulKopf.jsx:27) { text: `🤖 ${vorschlaege.length} ${tt(\"Vorschläge\")}`, onClick: () => setTab(\"vorschlaeg…",
+   "bedingung": [
+    "!eingebettet",
+    "vorschlaege.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "objekt-prop"
+  },
+  {
+   "anker": "material-qr.bereiche",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 829,
+   "element": "<ModulBereiche>",
+   "bedingung": [
+    "!eingebettet"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "bereiche": "{MATQR_BEREICHE}",
+    "aktiv": "{bereichVonSeg(MATQR_BEREICHE, tab, \"ueberblick\")}",
+    "reiterLabel": "{MATQR_REITER_LABEL}",
+    "zahlen": "{{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "abgeleitet",
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereiche (src/modules/gemeinsam/ModulBereiche.jsx:18/25)"
+  },
+  {
+   "anker": "material-qr.bereich-${b.id}",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 829,
+   "element": "<ModulBereiche>",
+   "bedingung": [
+    "!eingebettet"
+   ],
+   "dynamisch": true,
+   "gabarit": "material-qr.bereich-${b.id}",
+   "attribute": {
+    "bereiche": "{MATQR_BEREICHE}",
+    "aktiv": "{bereichVonSeg(MATQR_BEREICHE, tab, \"ueberblick\")}",
+    "reiterLabel": "{MATQR_REITER_LABEL}",
+    "zahlen": "{{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "abgeleitet",
+   "instanzen": {
+    "quelle": "material/matBereiche.js MATQR_BEREICHE",
+    "namen": [
+     "material-qr.bereich-ueberblick",
+     "material-qr.bereich-pruefen",
+     "material-qr.bereich-archiv"
+    ]
+   },
+   "abgeleitetVon": "ModulBereiche rend ${anker}.bereich-${b.id} (src/modules/gemeinsam/ModulBereiche.jsx:18/25)"
+  },
+  {
+   "anker": "material-rueckgabe-ohne-ausgabe",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 830,
+   "element": "<div className=\"hint rot\"> ⚠ <b>{tt(\"Rückgabe ohne Ausgabe\")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} ·…",
+   "bedingung": [
+    "(kz.ohneAusgabe || []).length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"alert\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-qr-scannen",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 831,
+   "element": "<button className=\"btn-prim\"> 📷 {tt(\"Scannen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.verfolgung-tab-${k}",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 833,
+   "element": "<button className={tab === k ? \"on\" : \"\"}> {l}",
+   "bedingung": [
+    "je Element von TABS"
+   ],
+   "dynamisch": true,
+   "gabarit": "material.verfolgung-tab-${k}",
+   "attribute": {
+    "data-gruppe": "{bereichVonSeg(MATQR_BEREICHE, k)}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker",
+   "instanzen": {
+    "quelle": "MaterialVerfolgung.jsx:820-826 TABS",
+    "namen": [
+     "material.verfolgung-tab-uebersicht",
+     "material.verfolgung-tab-pruefung",
+     "material.verfolgung-tab-vorschlaege",
+     "material.verfolgung-tab-bericht",
+     "material.verfolgung-tab-journal",
+     "material.verfolgung-tab-artikel"
+    ]
+   }
+  },
+  {
+   "anker": "material-kpi-${k.id}",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 841,
+   "element": "<Kpi>",
+   "bedingung": [
+    "tab === \"uebersicht\"",
+    "je Element von verfolgungKpiKacheln(kz, C)"
+   ],
+   "dynamisch": true,
+   "gabarit": "material-kpi-${k.id}",
+   "attribute": {
+    "l": "{k.l}",
+    "v": "{k.v}",
+    "c": "{k.c}",
+    "sub": "{k.sub}",
+    "titel": "\"Zur Liste\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "prop:anker",
+   "instanzen": {
+    "quelle": "material/verfolgungKpis.js:22-25 (verfolgungKpiKacheln)",
+    "namen": [
+     "material-kpi-artikel",
+     "material-kpi-baustellen",
+     "material-kpi-menge",
+     "material-kpi-ueberfaellig"
+    ]
+   }
+  },
+  {
+   "anker": "material-rueckgaben-offen",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 896,
+   "element": "<section className=\"sec\"> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"↩\")}</span> <span cla…",
+   "bedingung": [
+    "tab === \"uebersicht\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "tabIndex": "{-1}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-sammel-rueckgabe",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1000,
+   "element": "<button className=\"btn-prim fp-einst-btn\"> {sammelErgebnis.allesZurueck ? tt(\"Alles zurückbuchen\") : tt(\"Zurückbuchen — mi…",
+   "bedingung": [
+    "tab === \"uebersicht\"",
+    "sammelOrt",
+    "sammelPositionen.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{transferUnvollstaendig.length > 0 ? tt(\"Für einen Transfer fehlen Ziel-Baustelle und Empfänger — d…",
+    "disabled": "{sammelBusy || transferUnvollstaendig.length > 0}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.ausgabe-stornieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1078,
+   "element": "<button className=\"btn-ghost sm\"> ✕ {tt(\"Ganze Position stornieren\")}",
+   "bedingung": [
+    "tab === \"uebersicht\"",
+    "!(!offen.length)",
+    "je Element von offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-material-key": "{o.id}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-transferieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1083,
+   "element": "<button className=\"btn-ghost sm\"> ⇄ {tt(\"Transferieren\")}",
+   "bedingung": [
+    "tab === \"uebersicht\"",
+    "!(!offen.length)",
+    "je Element von offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Auf eine andere Baustelle transferieren\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-rueckgabe-freigeben",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1163,
+   "element": "<button className=\"btn-mini green\"> ✓ {tt(\"Freigeben\")}",
+   "bedingung": [
+    "tab === \"pruefung\"",
+    "!(!offenePruefungen.length)",
+    "je Element von offenePruefungen",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busyId === r.id || !gepruefteUploads.has(r.id)}",
+    "title": "{gepruefteUploads.has(r.id) ? \"\" : tt(\"Foto wird geladen — Entscheidung erst nach Sichtprüfung mögl…"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-rueckgabe-ablehnen-grund",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1176,
+   "element": "<input className=\"inp\">",
+   "bedingung": [
+    "tab === \"pruefung\"",
+    "!(!offenePruefungen.length)",
+    "je Element von offenePruefungen",
+    "darfIchSchreiben && ablOffen === r.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "value": "{ablGrund}",
+    "placeholder": "{tt(\"Warum wird die Rückgabe abgelehnt?\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-rueckgabe-ablehnen",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1179,
+   "element": "<button className=\"btn-mini red\"> {tt(\"Ablehnung senden\")}",
+   "bedingung": [
+    "tab === \"pruefung\"",
+    "!(!offenePruefungen.length)",
+    "je Element von offenePruefungen",
+    "darfIchSchreiben && ablOffen === r.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busyId === r.id || !clean(ablGrund)}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.rueckgabe-neu-entscheiden",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1217,
+   "element": "<button className=\"btn-ghost sm\"> ↩ {tt(\"Entscheidung ändern\")}",
+   "bedingung": [
+    "tab === \"pruefung\"",
+    "entschiedeneRueckgaben.length > 0",
+    "je Element von entschiedeneRueckgaben",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busyId === r.id}",
+    "title": "{frei ? tt(\"Die Freigabe war ein Irrtum — das Material bleibt dem Mitarbeiter zugeordnet\") : tt(\"Di…",
+    "data-material-key": "{r.id}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "chefin-material-admin",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1277,
+   "element": "<button className=\"btn-mini red\"> {tt(\"Material-Dashboard zurücksetzen\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "admin"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.journal.liste",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1281,
+   "element": "<div className=\"table-scroll tbl-karten mv-journal-wrap\"> <table className=\"tbl mv-journal\"> <thead><tr><th>{tt(\"Wann\")}</th><th>{tt(\"Akt…",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-mitarbeiter-entfernt",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1285,
+   "element": "<tr className={[b.storniert ? \"storniert\" : \"\", b.fehlgeschlage…> <td className=\"fns\" data-l={tt(\"Wann\")} style={{ whiteSpace: \"nowrap\" }}>{zeitL…",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "b.austrittOffen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-material-key": "{b.id}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.fehlschlag-verbuchen",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1412,
+   "element": "<button className=\"linkbtn no-print\"> ⚠ {tt(\"Nicht angekommen\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "uebergabeNochUnterwegs(b, bewegungen)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{wohinStrittig(b) || tt(\"Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, d…"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.fehlschlag-aufheben",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1474,
+   "element": "<button className=\"linkbtn no-print\"> ↺ {tt(\"Fehlschlag aufheben\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "(admin || darfStorno) && b.typ === \"ausgabe\" && b.fehlgeschlagen && !b.storniert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.bewegung-menge-korrigieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1560,
+   "element": "<button className=\"linkbtn no-print\"> ✎ {tt(\"Menge\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && !b.storniert && !b.fehlgeschlagen && b.einheitNr == null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Die gebuchte Menge war falsch — sie lässt sich korrigieren, die Buchung bleibt stehen\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.storno-aufheben",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1563,
+   "element": "<button className=\"linkbtn no-print\"> ↺ {tt(\"Storno aufheben\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && b.storniert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Der Storno war ein Irrtum — die Ausgabe gilt wieder\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.annahme-korrigieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1567,
+   "element": "<button className=\"linkbtn no-print\"> ✎ {tt(\"Doch voll erhalten\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && b.annahme && !b.storniert",
+    "b.annahme !== \"voll\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Die Antwort des Mitarbeiters war falsch erfasst — doch vollständig angenommen\")}",
+    "data-wert": "\"voll\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.annahme-korrigieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1570,
+   "element": "<button className=\"linkbtn no-print\"> ✎ {tt(\"Doch abgelehnt\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && b.annahme && !b.storniert",
+    "b.annahme !== \"abgelehnt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Die Antwort des Mitarbeiters war falsch erfasst — doch abgelehnt\")}",
+    "data-wert": "\"abgelehnt\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.annahme-korrigieren",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1573,
+   "element": "<button className=\"linkbtn no-print\"> ✎ {tt(\"Teilannahme\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && b.annahme && !b.storniert"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Nur ein Teil wurde angenommen — die erhaltene Menge korrigieren\")}",
+    "data-wert": "\"teilweise\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-verlust-melden",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1576,
+   "element": "<button className=\"linkbtn no-print\"> ✖ {tt(\"Verlust\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && !b.storniert && !b.fehlgeschlagen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Das Material ist verschwunden — Bestand abschreiben, der Mitarbeiter ist entlastet\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-schaden-melden",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1578,
+   "element": "<button className=\"linkbtn no-print\"> 💥 {tt(\"Schaden\")}",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "darfIchSchreiben && b.typ === \"ausgabe\" && !b.storniert && !b.fehlgeschlagen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "title": "{tt(\"Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben\")}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.material.bewegung-loeschen",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1581,
+   "element": "<button className=\"linkbtn del\"> 🗑",
+   "bedingung": [
+    "tab === \"journal\"",
+    "!(!journal.length)",
+    "je Element von journal",
+    "admin || darfStorno"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-etiketten-qr-einzel",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1613,
+   "element": "<button className=\"btn-ghost sm\"> 🖨 {tt(\"Etiketten drucken\")}{druckGesperrt ? \"\" : ` (${druckEtiketten})`}",
+   "bedingung": [
+    "tab === \"artikel\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{druckGesperrt || !druckEtiketten}",
+    "title": "{!inventar.length ? tt(\"Kein Artikel im Lager — nichts zu drucken\") : (druckArt !== \"alle\" && !druc…"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-ausgeben-direkt",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1651,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Ausgeben / Zurücknehmen\")}",
+   "bedingung": [
+    "tab === \"artikel\"",
+    "!(!liste.length)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-artikel": "{a.id}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "MaterialVerfolgung",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.qr-neu",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1762,
+   "element": "<button className={(mehrdeutig ? \"btn-ghost sm\" : \"linkbtn\") + \" ma…> ↻ {tt(\"Neuen QR-Code erzeugen\")}",
+   "bedingung": [
+    "!frage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "QrNeuKnopf",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.qr-neu-frage",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1766,
+   "element": "<div className=\"kf-chip orange\"> {tt(\"Das alte Etikett wird ungültig. Neuen QR-Code erzeugen?\")}{\" \"} <button cl…",
+   "bedingung": [
+    "!(!frage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "\"group\""
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "QrNeuKnopf",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material.qr-neu-ja",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 1768,
+   "element": "<button className=\"btn-ghost sm\"> {tt(\"Ja, neu erzeugen\")}",
+   "bedingung": [
+    "!(!frage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "disabled": "{busy}"
+   },
+   "schirm": "material › verfolgung / matverfolgung (MaterialVerfolgung)",
+   "komponente": "QrNeuKnopf",
+   "art": "data-anker"
+  },
+  {
+   "anker": "material-radar-planliste",
+   "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
+   "zeile": 172,
+   "element": "<div className=\"mv-plan\"> <div className=\"mv-plan-t\">{tt(\"Im Plan für diese Baustelle\")} <span className=…",
+   "bedingung": [
+    "!(!vorschlaege.length)",
+    "je Element von vorschlaege",
+    "v.baustelle"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › vorschlaege (MaterialVorschlaege)",
+   "komponente": "MaterialVorschlaege",
+   "art": "data-anker"
+  },
+  {
+   "anker": "erfahrung.wirt",
+   "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
+   "zeile": 198,
+   "element": "<div> <ErfahrungAbschnitt bereich=\"material\" kompakt toast={toast} kontext={{ baustel…",
+   "bedingung": [
+    "!(!vorschlaege.length)",
+    "je Element von vorschlaege",
+    "v.typ === \"ausgeben_geplant\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "material › verfolgung › vorschlaege (MaterialVorschlaege)",
+   "komponente": "MaterialVorschlaege",
+   "art": "data-anker",
+   "auchIn": [
+    "LN"
+   ]
+  },
+  {
+   "anker": "material-vorschlaege-radar",
+   "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
+   "zeile": 214,
+   "element": "<div className=\"kf-lt-akt mat-vorschlag-actions no-print\"> <button className=\"bst-ok\" disabled={busy} onClick={() => entscheiden(v, \"akzep…",
+   "bedingung": [
+    "!(!vorschlaege.length)",
+    "je Element von vorschlaege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{v.key}"
+   },
+   "schirm": "material › verfolgung › vorschlaege (MaterialVorschlaege)",
+   "komponente": "MaterialVorschlaege",
+   "art": "data-anker"
+  }
+ ],
+ "idAnker": [
+  {
+   "id": "mat-empfaenger",
+   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
+   "zeile": 307,
+   "element": "<datalist> Empfänger (Ausgabe)",
+   "dynamisch": false
+  },
+  {
+   "id": "mat-transfer-ziele",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 242,
+   "element": "<datalist> Transfer-Ziele",
+   "dynamisch": false
+  },
+  {
+   "id": "mat-sammel-ziele",
+   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+   "zeile": 961,
+   "element": "<datalist> Sammel-Rückgabe Ziele",
+   "dynamisch": false
+  },
+  {
+   "id": "ma-mat-baustellen",
+   "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+   "zeile": 623,
+   "element": "<datalist> Baustellen (MA)",
+   "dynamisch": false
+  },
+  {
+   "id": "material-stammdaten-${bi}",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 15696,
+   "element": "<datalist> Artikel der Baustelle (MaterialView › woche)",
+   "dynamisch": true
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-mat-ausgabe.json",
+   "familie": "rz-mat-ausgabe",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.bewegungBuchen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-artikel",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material-ausgeben-direkt",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.ausgabe-starten",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "waehle",
+     "anker": "material.ausgabe.baustelle",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "material.ausgabe.menge",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "waehle",
+     "anker": "material.ausgabe.empfaenger",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.ausgabe-buchen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material-ausgeben-direkt",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "warte",
+     "anker": "material.draussen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-artikel",
+     "vorhanden": true
+    },
+    {
+     "attribut": "data-baustelle",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-annahmeKorrigieren.json",
+   "familie": "tor-materialRepository-annahmeKorrigieren",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.annahmeKorrigieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.annahme-korrigieren",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "data-wert",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-ausgabeStornieren.json",
+   "familie": "tor-materialRepository-ausgabeStornieren",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.ausgabeStornieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "linkbtn",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "title",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-bewegungLoeschen.json",
+   "familie": "tor-materialRepository-bewegungLoeschen",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.bewegungLoeschen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.bewegung-loeschen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-bewegungMengeKorrigieren.json",
+   "familie": "tor-materialRepository-bewegungMengeKorrigieren",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.bewegungMengeKorrigieren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.bewegung-menge-korrigieren",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 2,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-bewegungenLeeren.json",
+   "familie": "tor-materialRepository-bewegungenLeeren",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.bewegungenLeeren"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "chefin-material-admin",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-fehlschlagAufheben.json",
+   "familie": "tor-materialRepository-fehlschlagAufheben",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.fehlschlagAufheben"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.fehlschlag-aufheben",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-fehlschlagVerbuchen.json",
+   "familie": "tor-materialRepository-fehlschlagVerbuchen",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.fehlschlagVerbuchen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.fehlschlag-verbuchen",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-inventarLoeschen.json",
+   "familie": "tor-materialRepository-inventarLoeschen",
+   "schirm": "material",
+   "toren": [
+    "materialRepository.inventarLoeschen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "mat-volet-bestand",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "mat-verbrauchsart-${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit mat-verbrauchsart-${artikel.id}"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "linkbtn",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-inventarSpeichern.json",
+   "familie": "tor-materialRepository-inventarSpeichern",
+   "schirm": "material",
+   "toren": [
+    "materialRepository.inventarSpeichern"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "mat-volet-bestand",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "warte",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "waehle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "waehle",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "mat.inventar",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [
+    {
+     "klasse": "kf-lt-akt",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-addp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "fp-form",
+     "vorhanden": true
+    },
+    {
+     "klasse": "lbl",
+     "vorhanden": true
+    },
+    {
+     "klasse": "inp",
+     "vorhanden": true
+    },
+    {
+     "klasse": "jw-knopf",
+     "vorhanden": true
+    },
+    {
+     "klasse": "btn-prim",
+     "vorhanden": true
+    },
+    {
+     "klasse": "fp-einst-btn",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": []
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-rueckgabeNeuEntscheiden.json",
+   "familie": "tor-materialRepository-rueckgabeNeuEntscheiden",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.rueckgabeNeuEntscheiden"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-pruefung",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.rueckgabe-neu-entscheiden",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-stornoAufheben.json",
+   "familie": "tor-materialRepository-stornoAufheben",
+   "schirm": "matverfolgung",
+   "toren": [
+    "materialRepository.stornoAufheben"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "material.verfolgung-tab-journal",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.journal.liste",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "klick",
+     "anker": "material.material.storno-aufheben",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    }
+   ],
+   "schritteNurCss": 1,
+   "cssKlassen": [
+    {
+     "klasse": "frage-box",
+     "vorhanden": true
+    },
+    {
+     "klasse": "frage-voll",
+     "vorhanden": true
+    }
+   ],
+   "alleVorhanden": true,
+   "selektorAttribute": [
+    {
+     "attribut": "data-material-key",
+     "vorhanden": true
+    },
+    {
+     "attribut": "aria-label",
+     "vorhanden": true
+    }
+   ]
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-materialRepository-verbrauchsartSetzen.json",
+   "familie": "tor-materialRepository-verbrauchsartSetzen",
+   "schirm": "material",
+   "toren": [
+    "materialRepository.verbrauchsartSetzen"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "mat-volet-bestand",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "releve"
+    },
+    {
+     "schritt": "waehle",
+     "anker": "mat-verbrauchsart-${eingabe.id}-wahl",
+     "vorhanden": true,
+     "domaene": true,
+     "wie": "gabarit mat-verbrauchsart-${artikel.id}"
+    }
+   ],
+   "schritteNurCss": 0,
+   "cssKlassen": [],
+   "alleVorhanden": true,
+   "selektorAttribute": []
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 449,
+  "gesamtLesenAlleDomaenen": 13622,
+  "dateien": 86,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] selon regleDomaine",
+  "parAnker": [
+   {
+    "anker": "material-rueckgabe-radar",
+    "anzahl": 46,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 23,
+     "ma-tab:material": 23
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "mitarbeiter-material-uebergabe",
+    "anzahl": 30,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 22,
+     "ma:material": 8
+    },
+    "dateien": 9
+   },
+   {
+    "anker": "material.journal.liste",
+    "anzahl": 29,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung › Journal": 20,
+     "matverfolgung": 5,
+     "material": 4
+    },
+    "dateien": 8
+   },
+   {
+    "anker": "material",
+    "anzahl": 27,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "material": 27
+    },
+    "dateien": 9
+   },
+   {
+    "anker": "material-journal-supprimer-ligne",
+    "anzahl": 16,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 16
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-nachbestell-radar",
+    "anzahl": 16,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 16
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "mat.inventar",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material › Inventar": 14
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-vorschlaege-radar",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 14
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-ma-mein-verlauf",
+    "anzahl": 13,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 8,
+     "ma:material": 5
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "material-rueckgabe-freigeben",
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 13
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "material-nicht-angekommen",
+    "anzahl": 12,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 12
+    },
+    "dateien": 7
+   },
+   {
+    "anker": "material-ausgeben-direkt",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 11
+    },
+    "dateien": 6
+   },
+   {
+    "anker": "material-verlust-melden",
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 11
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-fehlschlag-aufheben",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 9
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "material-menge-korrigieren",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 9
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-storno-position",
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 9
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "material-transferieren",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 9
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-storno-aufheben",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 8
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/notifications/components/NotificationBell.jsx:235",
+    "schirme": {
+     "material": 8
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "material-artikel-anlegen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "material": 6,
+     "ma-tab:material": 1
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-artikel-supprimer",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "material": 7
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-etiketten-qr-einzel",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 7
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "material-rueckgabe-decision-changer",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 7
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material.baustellen-qr",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material.baustellen-qr-sperren",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "mitarbeiter-material-zurueck",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma:material": 7
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "mat.rueckgabe-radar",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 4,
+     "matverfolgung": 2
+    },
+    "dateien": 5
+   },
+   {
+    "anker": "material-qr-scannen",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 6
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "mlv-neu-buchen",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 6
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-lage-cout-pour-rien",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:material": 4,
+     "material": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "matverfolgung",
+    "anzahl": 5,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 5
+    },
+    "dateien": 4
+   },
+   {
+    "anker": "hoch474-material",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "material": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "hoch474-matverfolgung",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 3,
+     "telefon-hochformat-474": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-engpass-avant-einsatz",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:material": 3,
+     "material": 1
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-lage-bestandslage",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 4
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-ma-uebergabe-bestaetigen",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 4
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "material-verlauf-filtrable",
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 3,
+     "matverfolgung": 1
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "mlv",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 4
+    },
+    "dateien": 3
+   },
+   {
+    "anker": "ma-material-scan",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:material": 2,
+     "ma:material": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-ma-rueckgabe-einreichen",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 3
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-rueckgabe-ablehnen",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 3
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "mlv-tbl",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 2,
+     "material": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "mat-volet-bestand",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mat.position",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 2
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-annahme-korrigieren",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "matverfolgung": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-kaskade-storno",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-ma-mitnehmen",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 2
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "material-mitarbeiter-entfernt",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:material": 1,
+     "matverfolgung": 1
+    },
+    "dateien": 2
+   },
+   {
+    "anker": "chefin-material-admin",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "hoch474-ma-material",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mat-volet-woche",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mat.engpass.liste",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mat.nachbestellen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "mat.position-status",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-bedarf-historie",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-lage-reutilisation",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-message-equipe-jour",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-sammel-rueckgabe",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-schaden-melden",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "releve",
+    "schirme": {
+     "matverfolgung": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "material-woche-position-editer",
+    "anzahl": 1,
+    "vorhanden": false,
+    "domaene": false,
+    "wie": null,
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.ende",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:236",
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.halo",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:282",
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.leiste",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialHost.jsx:48",
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   },
+   {
+    "anker": "tutorial.stand",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "code src/modules/tutorial/TutorialSpieler.jsx:297",
+    "schirme": {
+     "ma-tab:material": 1
+    },
+    "dateien": 1
+   }
+  ],
+  "rezeptZitate": {
+   "material.baustellen-qr-sperren": 6,
+   "material.baustellen-qr": 6,
+   "material-ausgeben-direkt": 7,
+   "material-etiketten-qr-einzel": 6,
+   "material-verlust-melden": 8,
+   "material-mitarbeiter-entfernt": 8,
+   "material-rueckgabe-radar": 3,
+   "material-kaskade-storno": 1,
+   "material-engpass-avant-einsatz": 1,
+   "material-lage-bestandslage": 1,
+   "material-lage-reutilisation": 1,
+   "material-lage-cout-pour-rien": 1,
+   "material-nicht-angekommen": 4,
+   "material-fehlschlag-aufheben": 1,
+   "material-menge-korrigieren": 1,
+   "material-annahme-korrigieren": 1,
+   "material-schaden-melden": 1,
+   "material-journal-supprimer-ligne": 1,
+   "mlv-neu-buchen": 5,
+   "material-qr-scannen": 1,
+   "material-ausgeben-depot": 1,
+   "material-zuruecknehmen-direkt": 1,
+   "mitarbeiter-material-zurueck": 8,
+   "mitarbeiter-material-uebergabe": 8,
+   "chefin-material-admin": 8,
+   "material-rueckgabe-freigeben": 10,
+   "material-rueckgabe-ablehnen": 2,
+   "material-ma-mitnehmen": 2,
+   "material-ma-rueckgabe-einreichen": 2,
+   "material-ma-uebergabe-bestaetigen": 2,
+   "material-ma-mein-verlauf": 1,
+   "hoch474-material": 1,
+   "hoch474-matverfolgung": 1,
+   "material-aushang-publier": 1,
+   "hoch474-ma-material": 1,
+   "material-transferieren": 8,
+   "material-vorschlaege-radar": 7,
+   "material-woche-position-editer": 4,
+   "material-bedarf-historie": 1,
+   "material-message-equipe-jour": 3,
+   "material-verlauf-filtrable": 1,
+   "material-artikel-anlegen": 1,
+   "material-artikel-modifier": 1,
+   "material-artikel-supprimer": 1,
+   "material-nachbestell-radar": 3,
+   "material-storno-position": 1,
+   "material-storno-aufheben": 1,
+   "material-sammel-rueckgabe": 1,
+   "material-rueckgabe-decision-changer": 1,
+   "ma-material-scan": 4,
+   "sakra-mappe-material-oeffnen": 1,
+   "sakra-mappe-material-nicht-erhalten": 1,
+   "material.journal.liste": 15,
+   "mat.inventar": 8,
+   "einsatzleiter-plan-material-auto": 1
+  }
+ },
+ "fehlend": [
+  "material-rueckgabe-radar",
+  "mitarbeiter-material-uebergabe",
+  "material",
+  "material-nachbestell-radar",
+  "material-journal-supprimer-ligne",
+  "material-nicht-angekommen",
+  "mitarbeiter-material-zurueck",
+  "material-ma-mein-verlauf",
+  "material-fehlschlag-aufheben",
+  "material-menge-korrigieren",
+  "material-storno-position",
+  "material-storno-aufheben",
+  "material-artikel-anlegen",
+  "material-artikel-supprimer",
+  "material-rueckgabe-decision-changer",
+  "material-ma-uebergabe-bestaetigen",
+  "hoch474-material",
+  "hoch474-matverfolgung",
+  "material-lage-bestandslage",
+  "material-ma-rueckgabe-einreichen",
+  "material-verlauf-filtrable",
+  "material-woche-position-editer",
+  "matverfolgung",
+  "material-ma-mitnehmen",
+  "material-message-equipe-jour",
+  "material-annahme-korrigieren",
+  "material-kaskade-storno",
+  "hoch474-ma-material",
+  "material-bedarf-historie",
+  "material-artikel-modifier",
+  "material-ausgeben-depot",
+  "material-aushang-publier",
+  "material-zuruecknehmen-direkt"
+ ],
+ "fehlendDetail": [
+  {
+   "anker": "material-rueckgabe-radar",
+   "zitiertVon": {
+    "drehbuch.lesen": 46,
+    "drehbuch.rezept": 3
+   },
+   "gesamt": 49,
+   "schirme": {
+    "matverfolgung": 23,
+    "ma-tab:material": 23
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "mitarbeiter-material-uebergabe",
+   "zitiertVon": {
+    "drehbuch.lesen": 30,
+    "drehbuch.rezept": 8
+   },
+   "gesamt": 38,
+   "schirme": {
+    "ma-tab:material": 22,
+    "ma:material": 8
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material",
+   "zitiertVon": {
+    "drehbuch.lesen": 27
+   },
+   "gesamt": 27,
+   "schirme": {
+    "material": 27
+   },
+   "hinweis": "nom de vue cité comme ancre (aucun data-anker de ce nom)"
+  },
+  {
+   "anker": "material-nachbestell-radar",
+   "zitiertVon": {
+    "drehbuch.lesen": 16,
+    "drehbuch.rezept": 3
+   },
+   "gesamt": 19,
+   "schirme": {
+    "ma-tab:material": 16
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-journal-supprimer-ligne",
+   "zitiertVon": {
+    "drehbuch.lesen": 16,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 17,
+   "schirme": {
+    "matverfolgung": 16
+   }
+  },
+  {
+   "anker": "material-nicht-angekommen",
+   "zitiertVon": {
+    "drehbuch.lesen": 12,
+    "drehbuch.rezept": 4
+   },
+   "gesamt": 16,
+   "schirme": {
+    "matverfolgung": 12
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "mitarbeiter-material-zurueck",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 8
+   },
+   "gesamt": 15,
+   "schirme": {
+    "ma:material": 7
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-ma-mein-verlauf",
+   "zitiertVon": {
+    "drehbuch.lesen": 13,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 14,
+   "schirme": {
+    "ma-tab:material": 8,
+    "ma:material": 5
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-fehlschlag-aufheben",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 10,
+   "schirme": {
+    "matverfolgung": 9
+   }
+  },
+  {
+   "anker": "material-menge-korrigieren",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 10,
+   "schirme": {
+    "matverfolgung": 9
+   }
+  },
+  {
+   "anker": "material-storno-position",
+   "zitiertVon": {
+    "drehbuch.lesen": 9,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 10,
+   "schirme": {
+    "matverfolgung": 9
+   }
+  },
+  {
+   "anker": "material-storno-aufheben",
+   "zitiertVon": {
+    "drehbuch.lesen": 8,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 9,
+   "schirme": {
+    "matverfolgung": 8
+   }
+  },
+  {
+   "anker": "material-artikel-anlegen",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 8,
+   "schirme": {
+    "material": 6,
+    "ma-tab:material": 1
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-artikel-supprimer",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 8,
+   "schirme": {
+    "material": 7
+   }
+  },
+  {
+   "anker": "material-rueckgabe-decision-changer",
+   "zitiertVon": {
+    "drehbuch.lesen": 7,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 8,
+   "schirme": {
+    "matverfolgung": 7
+   }
+  },
+  {
+   "anker": "material-ma-uebergabe-bestaetigen",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 2
+   },
+   "gesamt": 6,
+   "schirme": {
+    "ma-tab:material": 4
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "hoch474-material",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "material": 3,
+    "telefon-hochformat-474": 1
+   },
+   "hinweis": "capture format téléphone 474 px, pas une ancre DOM"
+  },
+  {
+   "anker": "hoch474-matverfolgung",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "matverfolgung": 3,
+    "telefon-hochformat-474": 1
+   },
+   "hinweis": "capture format téléphone 474 px, pas une ancre DOM"
+  },
+  {
+   "anker": "material-lage-bestandslage",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ma-tab:material": 4
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-ma-rueckgabe-einreichen",
+   "zitiertVon": {
+    "drehbuch.lesen": 3,
+    "drehbuch.rezept": 2
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ma-tab:material": 3
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-verlauf-filtrable",
+   "zitiertVon": {
+    "drehbuch.lesen": 4,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ma-tab:material": 3,
+    "matverfolgung": 1
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-woche-position-editer",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 4
+   },
+   "gesamt": 5,
+   "schirme": {
+    "ma-tab:material": 1
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "matverfolgung",
+   "zitiertVon": {
+    "drehbuch.lesen": 5
+   },
+   "gesamt": 5,
+   "schirme": {
+    "matverfolgung": 5
+   },
+   "hinweis": "nom de vue cité comme ancre (aucun data-anker de ce nom)"
+  },
+  {
+   "anker": "material-ma-mitnehmen",
+   "zitiertVon": {
+    "drehbuch.lesen": 2,
+    "drehbuch.rezept": 2
+   },
+   "gesamt": 4,
+   "schirme": {
+    "ma-tab:material": 2
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-message-equipe-jour",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 3
+   },
+   "gesamt": 4,
+   "schirme": {
+    "ma-tab:material": 1
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-annahme-korrigieren",
+   "zitiertVon": {
+    "drehbuch.lesen": 2,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 3,
+   "schirme": {
+    "matverfolgung": 2
+   }
+  },
+  {
+   "anker": "material-kaskade-storno",
+   "zitiertVon": {
+    "drehbuch.lesen": 2,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 3,
+   "schirme": {
+    "ma-tab:material": 2
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "hoch474-ma-material",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "ma-tab:material": 1
+   },
+   "hinweis": "capture format téléphone 474 px, pas une ancre DOM; aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-bedarf-historie",
+   "zitiertVon": {
+    "drehbuch.lesen": 1,
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 2,
+   "schirme": {
+    "ma-tab:material": 1
+   },
+   "hinweis": "aussi dans fehlend de MAAPP-AVANT"
+  },
+  {
+   "anker": "material-artikel-modifier",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {}
+  },
+  {
+   "anker": "material-ausgeben-depot",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {}
+  },
+  {
+   "anker": "material-aushang-publier",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {},
+   "hinweis": "aussi absente du relevé KOMMUNIKATION (Aushang)"
+  },
+  {
+   "anker": "material-zuruecknehmen-direkt",
+   "zitiertVon": {
+    "drehbuch.rezept": 1
+   },
+   "gesamt": 1,
+   "schirme": {}
+  }
+ ],
+ "angrenzend": [
+  {
+   "anker": "wochenplan.material.status",
+   "ort": "Wochenplan (DISPO-AVANT)",
+   "drehbuch": "8 lectures schirm « plan (Material) »"
+  },
+  {
+   "anker": "wochenplan.material",
+   "ort": "Wochenplan (DISPO-AVANT)",
+   "drehbuch": "1 lecture schirm « wochenplan-material »"
+  },
+  {
+   "anker": "wochenplan.material.*, nw-material-*, k2-material-*, einsatzleiter-plan-material-auto",
+   "ort": "Wochenplan / Nachweis (DISPO-AVANT)"
+  },
+  {
+   "anker": "sakra-mappe-material-*",
+   "ort": "MA-App Sakra-Mappe (MAAPP-AVANT)"
+  },
+  {
+   "anker": "ma-schicht-material",
+   "ort": "MA-App Schicht (MAAPP-AVANT)"
+  },
+  {
+   "anker": "ma-tab-material (barre d'onglets MA, App.jsx:19915)",
+   "ort": "MAAPP / COQUE"
+  },
+  {
+   "anker": "fuhrpark-qr-selfservice-ma, fuhrpark-qr-drucken",
+   "ort": "QR Fuhrpark (FUHRPARK-AVANT)"
+  },
+  {
+   "anker": "material-kachel / GfCockpit, GlobalSearch, MaSearch, BaustellenPostfach (lisent le magasin material sans ancre material)",
+   "ort": "KOORDINATION / COQUE / DATEIEN"
+  }
+ ]
+}

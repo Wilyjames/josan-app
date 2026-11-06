@@ -1,0 +1,22 @@
+{
+  "familie": "tor-materialRepository-verbrauchsartSetzen",
+  "schirm": "material",
+  "braucht": [
+    "id",
+    "verbrauchsart"
+  ],
+  "toren": [
+    "materialRepository.verbrauchsartSetzen"
+  ],
+  "schritte": [
+    {
+      "klick": "mat-volet-bestand",
+      "nav": true
+    },
+    {
+      "waehle": "mat-verbrauchsart-${eingabe.id}-wahl",
+      "wert": "$eingabe.verbrauchsart"
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « material » = MaterialView (src/legacy/App.jsx:15411, profils material/gf/…) ; volet « Bestand & Radar » = bouton data-anker=\"mat-volet-bestand\" App.jsx:15618 (nav, setSeg) ; section <Sec anker=\"mat.inventar\"> App.jsx:15828 (seg bestand, :15818) ; table d'inventaire App.jsx:15866-15868 (filtre invLager « alle » par défaut, :15539), une ligne <tr key={a.id}> par article SANS attribut propre, mais chaque ligne porte la cellule MaterialVerbrauchsart (App.jsx:15871) dont le span a data-anker=\"mat-verbrauchsart-\"+artikel.id (src/modules/material/components/MaterialVerbrauchsart.jsx:64, :95), seul usage du composant dans src (vérifié par git grep). Sélecteur JosanWahl data-anker=anker+\"-wahl\" src/modules/material/components/MaterialVerbrauchsart.jsx:100-105 (data-anker porté par le bouton .jw-knopf, src/modules/gemeinsam/JosanWahl.jsx:232-233 ; options value \"\" | verbrauchbar | dauerhaft, data-wert = value, JosanWahl.jsx:217), rendu seulement si kannMaterial (sinon chip en lecture, :97-99 ; App.jsx:15871 lesen={!kannMaterial}) → setzen src/modules/material/components/MaterialVerbrauchsart.jsx:66-82 → onSetzen(ziel,null) → App.jsx:15871 mat.verbrauchsartSetzen(a.id,art,{wer,grund,rolle,schreibRechte}) → hooks.js:74-75. Limite dite : quand la porte exige un motif (VERBRAUCHSART_OHNE_GRUND), une boîte « Grund » s'ouvre (src/modules/material/components/MaterialVerbrauchsart.jsx:75-82) ; ce gabarit ne la remplit pas (elle n'apparaît que sur refus, un pas fuelle inconditionnel casserait le cas courant) : le geste s'arrête alors sur la boîte ouverte, sans seconde écriture. Si la valeur est déjà celle demandée, setzen ne fait rien (:69)."
+}

@@ -238,7 +238,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
     // R33 (27.10.2026, Koordinator-Entscheid c) : +27 lignes, la porte « stornieren » des contrats avant leur début
     // et ses deux gardes (beenden, planErzeugen refusent un contrat storniert) ; mesure 2420.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2420);
+    // 9cc0e8beb (« rejouer Zuordnung beenden à la même date ne mange plus le
+    // terme d'avant », dans la cible bc9717c47) : +2 lignes (wc -l 2419 -> 2421) ;
+    // mesure 2422, rouge déjà sur bc9717c47, constaté au train 21.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2422);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

@@ -256,7 +256,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         <div className="sec-h"><span className="sec-n">{secIkone("📄")}</span>
           <span className="sec-t">{tt("STUNDENZETTEL – ZUSAMMENSTELLUNG")}</span>
           <span className="grow" />
-          {n && <button className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
+          {n && <button data-anker="lohn-nachweis-pdf" className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
             onClick={async () => {
               try { const { nachweisPdfErzeugen } = await import("../nachweisPdf.js");
                 // n°143 : le PDF porte la marque du document qu'il est —
@@ -316,7 +316,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 pour qui fait RÉELLEMENT les deux — sinon il n'y a rien à
                 choisir, et un onglet vide ferait douter d'un document manquant. */}
             {hatBeides && (
-              <span className="anw-btns">
+              <span data-anker="lohn-nachweis-buero-baustelle" className="anw-btns">
                 {[["baustelle", "🛠", "Nachweis Baustelle"], ["buero", "🏢", "Nachweis Büro"]].map(([b, ic, lbl]) => (
                   <button key={b} className={"anw" + (aktiv === b ? " on" : "")}
                     onClick={() => setBereich(b)}>{ic} {tt(lbl)}</button>))}

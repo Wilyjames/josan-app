@@ -237,6 +237,7 @@ const uhrQuelle = (offsetMs) => `(() => {
     if (!lignes.length) return false;
     const premiere = lignes[0];
     if (premiere.indexOf("/assets/supabase-") >= 0) return true;
+    if (premiere.indexOf("/assets/vendor-start-") >= 0) return true;
     const e = __josanEintrittUrl();
     return !!e && premiere.indexOf(e) >= 0;
   };
@@ -265,7 +266,7 @@ const uhrQuelle = (offsetMs) => `(() => {
   // (.click()) n emet aucun pointerdown : sans cette ligne, aucun geste de
   // recette ne compte comme une presence.
   window.__josanUhr = {
-    setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
+    setzen: (iso) => { const ziel = new RealDate(iso).getTime(); let t = RealDate.now() + offset; while (ziel - t > 1200000) { t += 1200000; offset = t - RealDate.now(); try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} } offset = ziel - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
     offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString(),
   };
 })();`;

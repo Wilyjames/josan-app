@@ -25,7 +25,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -77,35 +79,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Jonas Weber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -137,7 +111,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -189,35 +165,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Emre Kaya"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -249,7 +197,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -301,35 +251,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B01 Frankfurt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Camille Perrin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -361,7 +283,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -413,35 +337,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B07 Kaiserslautern"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Lukas Brandt"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -473,7 +369,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -525,35 +423,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Andrei Popescu"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -585,7 +455,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -637,35 +509,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Kamil Nowak"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -697,7 +541,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -749,35 +595,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Léa Martin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -809,7 +627,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -861,35 +681,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Mehmet Yıldız"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -921,7 +713,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -973,35 +767,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Tobias Reim"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1033,7 +799,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1085,35 +853,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Sarah Collins"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1145,7 +885,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1197,35 +939,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Ioana Dumitru"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1257,7 +971,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1309,35 +1025,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Piotr Zieliński"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1369,7 +1057,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1421,35 +1111,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Stefan Huber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1562,19 +1224,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-06/einsatzleiter/14",
-   "prosa": "Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 06:00-18:00 · SONNTAG → SZ",
-   "text": "L'Einsatzleitung planifie M15 (Burak Şahin) sur VT2609-B06 Nürnberg, fonction 200 ARB, de 06:00 à 18:00 (SONNTAG → SZ)",
+   "prosa": "Schicht M15 · VT2609-B06 Nürnberg · 200 HELFER · 06:00-18:00 · SONNTAG → SZ",
+   "text": "L'Einsatzleitung planifie M15 (Burak Şahin) sur VT2609-B06 Nürnberg, fonction 200 HELFER, de 06:00 à 18:00 (SONNTAG → SZ)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m15",
     "baustelle": "B06",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-06",
-    "fall": "SONNTAG → SZ"
+    "fall": "SONNTAG → SZ",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Burak Şahin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1626,35 +1290,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Burak Şahin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -2057,7 +1693,11 @@
     "baustelle": "B01",
     "offline": true,
     "km": null,
-    "fall": "offline sans km → refus"
+    "fall": "offline sans km → refus",
+    "ecranBaustelle": "VT2609-B01 Frankfurt",
+    "ecranDatum": "2026-12-06",
+    "startAdresse": "Bahnhofstraße 1, 60329 Frankfurt",
+    "zielAdresse": "Bahnhofstraße 1, 60329 Frankfurt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2094,38 +1734,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-06|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -3610,7 +3219,11 @@
     "baustelle": "B03",
     "betrag": 500,
     "fall": "Umweg",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-06",
+    "startAdresse": "Bahnhofstraße 1, 76137 Karlsruhe",
+    "zielAdresse": "Bahnhofstraße 1, 76137 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3652,38 +3265,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-06|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -5663,7 +5245,9 @@
     "von": "08:00",
     "bis": "11:28",
     "datum": "2026-12-06",
-    "fall": "Ausgleich dérivé, 208 minutes nettes (cellule S)"
+    "fall": "Ausgleich dérivé, 208 minutes nettes (cellule S)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5708,35 +5292,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B07 Kaiserslautern"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "08:00-11:28"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Oliver Grant"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -5858,7 +5414,10 @@
     "nr": 12,
     "maId": "m11",
     "betrag": 500,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B03 Karlsruhe",
+    "ecranDatum": "2026-12-06",
+    "betragFreigegeben": 500
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5907,27 +5466,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ],
-    "schirm": "fuel › Anfragen",
-    "schritte": [
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen",
-      "nav": true
-     },
-     {
-      "fuelle": ".kf-lt-form textarea.inp.ta",
-      "wert": "$eingabe.notiz"
-     },
-     {
-      "klick": ".kf-lt-form .bst-ok"
-     }
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr12#v3"
@@ -8310,7 +7849,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8440,22 +7979,28 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3",
+   "id": "2026-12-06|gf|t11-5-stellungnahme|M13#v3",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T12:00",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m13"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-06/gf/0",
    "prosa": "T11 ⑤ La Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé",
-   "text": "M13 donne sa Stellungnahme : il était sur le chantier",
+   "text": "La Geschäftsführung enregistre la Stellungnahme de M13 : il était sur le chantier",
    "tor": "notationRepository.stellungnahmeSpeichern",
    "torOrt": "src/modules/notation/repository.js:1007",
    "eingabe": {
-    "maId": "m13",
-    "text": "Ich war am 05.12 auf der Baustelle B04."
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "betreff": "Ausfall 05.12 (korrigiert)",
+    "text": "Ich war am 05.12 auf der Baustelle B04.",
+    "verursacher": [
+     "m13"
+    ],
+    "erstelltVon": "chefin",
+    "clientRequestId": "st-vt2609-m13-2026-12-06"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8491,7 +8036,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "le compte Mitarbeiter n'a que les sept onglets de l'app MA ; la vue notation (StellungnahmeBereich, App.jsx:6077) est un écran de bureau, et aucun onglet MA ne pose la Stellungnahme — à l'écran elle s'enregistre par « Antwort erfassen » du bureau, au banc la porte se joue sous le nom de l'homme"
+    "motif": "05.11.2026 : la Stellungnahme se pose au bureau (StellungnahmeBereich, App.jsx:6077), sous la Geschäftsführung ; le compte Mitarbeiter n'écrit pas dans la Notation (« Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen »)"
    },
    "rezept": {
     "anker": [
@@ -8827,7 +8372,7 @@
     "funktion:BE|gf|chefin-schuldfrage"
    ],
    "nach": [
-    "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3"
+    "2026-12-06|gf|t11-5-stellungnahme|M13#v3"
    ],
    "banc": {
     "spielbar": true
@@ -9078,8 +8623,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9143,20 +8689,22 @@
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "hoch474-verlauf",
+     "anker": "verlauf",
      "ankerArt": "be"
     },
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9251,14 +8799,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9269,8 +8819,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9332,14 +8883,15 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "hoch474-ln",
+     "anker": "ln",
      "ankerArt": "be"
     },
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],
@@ -9396,8 +8948,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9457,20 +9010,22 @@
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "hoch474-verlauf",
+     "anker": "verlauf",
      "ankerArt": "be"
     },
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9527,14 +9082,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9545,8 +9102,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9601,14 +9159,15 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "hoch474-ln",
+     "anker": "ln",
      "ankerArt": "be"
     },
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],
@@ -9660,8 +9219,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "hoch474-fuel",
-     "ankerArt": "be"
+     "anker": "fuel",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15039"
     }
    ],
    "kontrollen": [],
@@ -9721,20 +9281,22 @@
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "hoch474-verlauf",
+     "anker": "verlauf",
      "ankerArt": "be"
     },
     {
      "profil": "master",
      "schirm": "speicher",
-     "anker": "hoch474-speicher",
-     "ankerArt": "be"
+     "anker": "speicher",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14930"
     },
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "hoch474-datencenter",
-     "ankerArt": "be"
+     "anker": "datencenter",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterView.jsx:413"
     }
    ],
    "kontrollen": [],
@@ -9791,14 +9353,16 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "hoch474-lohnauto",
-     "ankerArt": "be"
+     "anker": "lohnauto",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:2764"
     },
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "hoch474-lohnmonat",
-     "ankerArt": "be"
+     "anker": "lohnmonat",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:16663"
     },
     {
      "profil": "lohn",
@@ -9809,8 +9373,9 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "hoch474-loehne",
-     "ankerArt": "be"
+     "anker": "loehne",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:14628"
     }
    ],
    "kontrollen": [],
@@ -9865,14 +9430,15 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "hoch474-ln",
+     "anker": "ln",
      "ankerArt": "be"
     },
     {
      "profil": "lnb",
      "schirm": "postfach",
-     "anker": "hoch474-postfach",
-     "ankerArt": "be"
+     "anker": "postfach",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1193"
     }
    ],
    "kontrollen": [],
@@ -10014,7 +9580,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10096,7 +9662,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10178,7 +9744,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10260,7 +9826,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10342,7 +9908,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10424,7 +9990,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10506,7 +10072,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10588,7 +10154,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10670,7 +10236,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10752,7 +10318,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10834,7 +10400,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10916,7 +10482,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -10998,7 +10564,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -11080,7 +10646,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
