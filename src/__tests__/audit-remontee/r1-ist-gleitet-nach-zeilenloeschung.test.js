@@ -20,7 +20,7 @@ import { dayDate } from "../../lib/dates.js";
 import { berechneLohnMonat } from "../../modules/lohn/logic.js";
 import { nachZeilenLoeschungReindexieren, ZEILE_EINSATZ_SPEICHER } from "../../lib/schichtSpeicher.js";
 import { zeileEinsatzSpeicherNachziehen } from "../../lib/zeileEinsatzNachziehen.js";
-import { nachDuplikationReindexieren } from "../../lib/baustelleCascade.js";
+import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER } from "../../lib/baustelleCascade.js";
 
 const MAS = [
   { id: "x-a", name: "Testa Alpha", vertrag: "vollzeit_168" },
@@ -162,5 +162,19 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
     expect(APP).toContain('import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";');
     const a = APP.indexOf('if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);');
     expect(APP.slice(a, a + 400)).toContain('if(neu["state:ist"])setIst(neu["state:ist"],{durchTor:false});if(neu["state:anwesen"])setAnwesen(neu["state:anwesen"],{durchTor:false});if(neu["state:psaq"])setPsaq(neu["state:psaq"]);');
+  });
+
+  it("⑧ R5 (C.aud-remontee 3b479a4c0) · dupB(0) au milieu, liste de l'App : B garde ses 540 min", () => {
+    const kasten = (titel, name) => ({ titles: [titel], days: [{ uhrzeit: "07:00-15:00", status: "Erfolgreich" }],
+      pers: name ? [{ perDay: [{ gemeldet: name, status: "Erfolgreich" }] }] : [{ perDay: [{}] }] });
+    const wo = (blocks) => ({ tag: TAG, monday: new Date(2026, 8, 7).toISOString(), blocks });
+    const ist = { [`${TAG}_1_0_0`]: { von: "06:00", bis: "16:00", st: "ok", ts: "2026-09-07T16:00:00Z" } };
+    expect(paie({ weeks: [wo([kasten("AUD-K0", "Testa Alpha"), kasten("AUD-K1", "Testb Beta")])] }, ist)["Testb Beta"]).toBe(540);
+    // la liste EXACTE que dupB lit (App.jsx, réindexation de la duplication)
+    const namen = ["state:hinweise", ...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER.filter((k) => k !== "state:conf2"), ...ZEILE_EINSATZ_SPEICHER];
+    const speicher = Object.fromEntries(namen.map((k) => [k, k === "state:ist" ? ist : {}]));
+    const neu = nachDuplikationReindexieren({ weekTag: TAG, wi: 0, speicher }, 0);
+    const nachher = wo([kasten("AUD-K0", "Testa Alpha"), kasten("AUD-K0 (Kopie)", null), kasten("AUD-K1", "Testb Beta")]);
+    expect(paie({ weeks: [nachher] }, neu["state:ist"])["Testb Beta"], "B payé sans son pointage ?").toBe(540);
   });
 });

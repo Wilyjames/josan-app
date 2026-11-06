@@ -24,3 +24,4 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
     istSetzen n'inscrit aucune identité, donc la défense couvrirait peu).
   · Banc voisin agenten-widerlegt-r08 : dépendances injectées (ZEILE_EINSATZ_SPEICHER, setIst/setAnwesen/setPsaq).
   · Patch App.jsx (6 lignes modifiées, 22520 inchangé) : r1-reindex-app-jeton.patch, en attente du jeton.
+- 2026-11-06 (3) : R5 (C.aud-remontee 3b479a4c0, dupB au milieu) couvert par le même correctif — banc ⑧ (B garde 540 ; sans décalage : 450). NB : ⑤ ⑦ ⑧-liste ne passent qu'avec le patch App.jsx (jeton).
