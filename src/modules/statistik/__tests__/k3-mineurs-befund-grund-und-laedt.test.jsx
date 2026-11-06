@@ -94,6 +94,22 @@ describe("③bis la liste des Befunde n'a PAS PU être lue (m-1, relecture k3/mi
   });
 });
 
+describe("③ter une relecture échoue alors que la liste est en cache (relecture K3-t4)", () => {
+  it("la liste déjà lue reste peinte, avec un avertissement — jamais « nicht gelesen » à sa place", () => {
+    const B = { id: "B7", baustelle: "BAU-NORD", status: "offen", monat: "2026-09", titel: "Rechnung fehlt" };
+    queryClient.setQueryDefaults(["statistik", "befunde"], { retryOnMount: false });
+    queryClient.setQueryData(["statistik", "befunde"], [B]);
+    queryClient.getQueryCache().find({ queryKey: ["statistik", "befunde"] })
+      .setState({ status: "error", error: new Error("Netz weg"), fetchStatus: "idle" });
+    const html = schirm();
+    expect(html).toContain('data-anker="wirtschaft.befunde.liste"');
+    expect(html).toContain('data-befund-status="offen"');
+    expect(html).toContain('data-anker="wirtschaft.befunde.veraltet"');
+    expect(html).not.toContain('data-anker="wirtschaft.befunde.fehler"');
+    queryClient.setQueryDefaults(["statistik", "befunde"], { retryOnMount: true });
+  });
+});
+
 describe("② à l'écran : Wirtschaft passe « pas encore lu » au composant", () => {
   const BEF = { id: "B9", baustelle: "BAU-NORD", status: "offen", monat: "2026-09", titel: "Rechnung fehlt" };
   const rueckKnopf = (html) => (html.match(/<button[^>]*data-anker="[^"]*zuruecknehmen[^"]*"[^>]*>/g) || []);

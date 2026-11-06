@@ -665,7 +665,12 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {qB.isError
+        {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
+            Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
+        {qB.isError && qB.data !== undefined &&
+          <p className="wis-hinweis" role="alert" data-anker="wirtschaft.befunde.veraltet">
+            {tt("Neu laden fehlgeschlagen — die Liste zeigt den zuletzt gelesenen Stand.")}</p>}
+        {qB.isError && qB.data === undefined
           ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
             {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
           : qB.isPending
