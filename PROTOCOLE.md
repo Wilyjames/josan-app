@@ -14,6 +14,15 @@ Wilfrid : « rien ne doit plus passer par moi, tout doit se faire de façon auto
   2. si elle n'y est pas, on tranche dans l'esprit du Wortlaut ;
   3. on écrit la décision et sa raison (numéro de clause, ou « par analogie avec … ») dans le RENDU, le VERDICT ou l'état.
 - **Chaque fenêtre décide elle-même** dans son lot. Elle ne remonte à son coordinateur que ce qui sort de son lot ou touche un autre lot.
+- **Subsidiarité (Wilfrid, 20:56Z) :** « tout doit être traité à leur échelle… je ne suis plus disponible, tout doit être automatisé… même les questions doivent être tranchées à sa proche échelle… toutes les fenêtres ont d'avance mon autorisation. »
+  - Une question se tranche au niveau le plus proche qui peut le faire :
+    1. la fenêtre elle-même ;
+    2. sinon la fenêtre d'en face (lot ↔ relecteur) ;
+    3. sinon son coordinateur ;
+    4. sinon A.
+  - Une fenêtre n'attend JAMAIS une réponse pour avancer : elle tranche, elle écrit pourquoi, et elle continue.
+  - Chaque fenêtre a D'AVANCE l'autorisation de Wilfrid pour tout ce qui sert ce qu'il a demandé. Les seules limites sont les règles fixes ci-dessous et les gestes réservés à A (prod, staging, poses, déploiement).
+  - Chaque coordinateur met cette règle, mot pour mot, dans le prompt de TOUTE fenêtre qu'il ouvre.
 - **Autorité : A > B > C.** En cas de désaccord, c'est le plus haut qui tranche. A coordonne B et C. Une décision de A s'impose à B et à C, une décision de B s'impose à C.
 - **Seul A parle à Wilfrid,** et seulement pour l'informer, jamais pour lui demander une permission. Exception : quelque chose que lui seul possède, par exemple un fichier qu'il n'a pas encore fourni.
 - **Les règles fixes de Wilfrid restent des décisions déjà prises :**
