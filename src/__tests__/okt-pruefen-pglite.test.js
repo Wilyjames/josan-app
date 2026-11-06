@@ -23,7 +23,8 @@ import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
+import { createHash } from "node:crypto";
 import * as XLSX from "xlsx";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -151,36 +152,64 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
 
   //  06.11 (relecture R6, « A » et « C ») : l'akteur NOMMÉ et la trace éprouvée AVANT toute écriture ;
   //  une trace qui manque quand même : fichier de secours, relecture et rapport, PUIS rc 1.
-  it("A · sans --akteur, ou un compte de test : rc 2, rien n'est écrit", async () => {
-    const vorher = await roh("select key, version from public.app_state order by key");
-    const ohne = await mitAenderung(async () => {}, () => jouer(ANWENDEN().filter((a) => !a.startsWith("--akteur=")), { sqlTuer: sqlSp, freigabe: true }));
+  //  Tour 3 (m-7) : « rien n'est écrit » se mesure DANS la transaction, AVANT le rollback (clés, versions,
+  //  empreintes, event_log) — un état relu après le rollback ne prouverait rien.
+  const staat = async () => ({ kv: await roh("select key, version, md5(value) as h from public.app_state order by key"), ev: (await roh("select count(*)::int as n from public.event_log"))[0].n });
+  const unberuehrt = (aendern, argv, opts) => mitAenderung(aendern, async () => {
+    const vor = await staat();
+    const r = await jouer(argv, opts);
+    return { ...r, vor, nach: await staat() };
+  });
+  const evAktion = async () => Object.fromEntries((await roh("select aktion, count(*)::int as n from public.event_log where aktion in ('mitarbeiter_angelegt', 'plan_woche_ersetzt', 'plan_positionen_umgeschluesselt') group by aktion")).map((z) => [z.aktion, z.n]));
+  const neuGeplant = (text) => Number(/FICHES MITARBEITER À CRÉER \((\d+)\)/.exec(text)[1]);
+
+  it("A · sans --akteur, ou un compte de test : rc 2, rien n'est écrit (mesuré avant le rollback)", async () => {
+    const ohne = await unberuehrt(async () => {}, ANWENDEN().filter((a) => !a.startsWith("--akteur=")), { sqlTuer: sqlSp, freigabe: true });
     expect(ohne.code).toBe(2);
     expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire pour écrire/);
-    const test = await mitAenderung(() => roh("update public.profiles set email = 'x@josan-test.invalid' where id = $1", [MASTER]),
-      () => jouer(ANWENDEN(), { sqlTuer: sqlSp, freigabe: true }));
+    expect(ohne.nach).toEqual(ohne.vor);
+    const test = await unberuehrt(() => roh("update public.profiles set email = 'x@josan-test.invalid' where id = $1", [MASTER]), ANWENDEN(), { sqlTuer: sqlSp, freigabe: true });
     expect(test.code).toBe(2);
     expect(test.text).toMatch(/compte de test/);
-    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+    expect(test.nach).toEqual(test.vor);
   });
 
-  it("A · la porte refuserait une trace (essai à blanc) : rc 2, aucune photo, rien n'est écrit", async () => {
-    const vorher = await roh("select key, version from public.app_state order by key");
+  it("A · la porte refuserait une trace (essai à blanc) : rc 2, AUCUNE photo, rien n'est écrit (mesuré avant le rollback)", async () => {
     const faux = async (w, q) => (/^do \$verlauf_probe\$/.test(q.trim()) ? (() => { throw new Error("verlauf_anhaengen : entrée trop longue"); })() : sqlSp(w, q));
-    const r = await mitAenderung(async () => {}, () => jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true }));
+    const r = await unberuehrt(async () => {}, ANWENDEN(), { sqlTuer: faux, freigabe: true });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/REFUS : la trace « .* » serait refusée par la porte du Verlauf .*Rien n'est écrit, aucune photo n'est posée/s);
-    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+    expect(r.nach).toEqual(r.vor);
+    expect(r.nach.kv.filter((z) => z.key.startsWith("backup:woche-ersetzen:"))).toEqual(r.vor.kv.filter((z) => z.key.startsWith("backup:woche-ersetzen:")));
   });
 
-  it("A · 17 familles + 6 chat:konv (ref de 572 signes avant) : ref borné, la liste complète dans details ; la porte accepte", async () => {
+  it("tour 3 (m-5) · sans JOSAN_SICHERUNG_DIR : rc 2 AVANT toute écriture (ni sauvegarde, ni photo)", async () => {
+    const vorDir = process.env.JOSAN_SICHERUNG_DIR;
+    const dateienVor = fs.readdirSync(dir).sort();
+    delete process.env.JOSAN_SICHERUNG_DIR;
+    try {
+      const r = await unberuehrt(async () => {}, ANWENDEN(), { sqlTuer: sqlSp, freigabe: true });
+      expect(r.code).toBe(2);
+      expect(r.text).toMatch(/REFUS : JOSAN_SICHERUNG_DIR n'est pas posé/);
+      expect(r.nach).toEqual(r.vor);
+    } finally { process.env.JOSAN_SICHERUNG_DIR = vorDir; }
+    expect(fs.readdirSync(dir).sort()).toEqual(dateienVor);
+  });
+
+  it("A · 17 familles + 6 chat:konv (ref de 572 signes avant) : ref borné, la liste complète dans details ; la porte accepte ; le hash ne dépend pas de l'ordre (A5)", async () => {
     const familien = [...Array.from({ length: 17 }, (_, i) => `state:familie_${String(i).padStart(2, "0")}_positionen`),
       ...Array.from({ length: 6 }, (_, i) => `chat:konv:b_28-09-04-10-26_baustelle-mit-langem-namen-${i}_b${i}`)];
-    const spuren = verlaufSpuren({ neueFiches: [], tag: TAG, klassor: "/x/klassor.xlsx", ausKlassor: { blatt: "KW 41" }, vorher: { kaesten: 2, schichten: 4 }, nachher: { kaesten: 2, schichten: 5 },
-      photoKey: "backup:woche-ersetzen:x", recal: { familien: [], beiseiteNeu: false }, geplant: familien });
+    const basis = { neueFiches: [], tag: TAG, klassor: "/x/klassor.xlsx", ausKlassor: { blatt: "KW 41" }, vorher: { kaesten: 2, schichten: 4 }, nachher: { kaesten: 2, schichten: 5 },
+      photoKey: "backup:woche-ersetzen:x", recal: { familien: [], beiseiteNeu: false } };
+    const spuren = verlaufSpuren({ ...basis, geplant: familien });
     const u = spuren.find((e) => e.aktion === "plan_positionen_umgeschluesselt");
     expect(JSON.stringify({ tags: [TAG], schluessel: familien }).length).toBeGreaterThan(REF_GRENZE);
     expect(u.ref).toEqual({ tags: [TAG], familien: 23, hash: expect.stringMatching(/^[0-9a-f]{12}$/) });
     expect(u.details.schluessel).toEqual([...familien].sort());
+    //  A5 : le hash est celui de la liste TRIÉE, quel que soit l'ordre d'entrée, et se recalcule depuis details.
+    const andersrum = verlaufSpuren({ ...basis, geplant: [...familien].reverse() }).find((e) => e.aktion === "plan_positionen_umgeschluesselt");
+    expect(andersrum.ref.hash).toBe(u.ref.hash);
+    expect(u.ref.hash).toBe(createHash("sha256").update(u.details.schluessel.join("\n")).digest("hex").slice(0, 12));
     const r = await mitAenderung(async () => {}, async () => {
       const porte = verlaufPorte(sqlSp, null);
       const p = await verlaufProbe(porte, MASTER, spuren);
@@ -191,18 +220,87 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     expect(r.n).toBe(1);
   });
 
-  it("A · la trace manque APRÈS les écritures : fichier de secours (trace complète), relecture et rapport faits, PUIS rc 1", async () => {
+  it("A · la trace manque APRÈS les écritures : secours HORS du dépôt (A7), SANS nom (m-5), relecture et rapport faits, PUIS rc 1", async () => {
     const faux = async (w, q) => (/^with c as materialized .* select public\.verlauf_anhaengen/s.test(q.trim()) ? [{ r: { neu: 0, bereits: 0 } }] : sqlSp(w, q));
     const r = await mitAenderung(async () => {}, () => jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true }));
     expect(r.code, r.text).toBe(1);
-    const notfall = /La trace COMPLÈTE est gardée dans (\S+) /.exec(r.text);
+    const notfall = /est gardée dans (\S+) :/.exec(r.text);
     expect(notfall).not.toBeNull();
-    const n = JSON.parse(fs.readFileSync(notfall[1], "utf8"));
+    //  A7 : dans JOSAN_SICHERUNG_DIR, jamais dans le dépôt (ni le cwd).
+    expect(notfall[1].startsWith(dir + sep)).toBe(true);
+    expect(notfall[1].startsWith(process.cwd() + sep)).toBe(false);
+    expect(notfall[1]).toMatch(/VERLAUF-SECOURS-staging-[0-9T-]+Z\.json$/);
+    const roh1 = fs.readFileSync(notfall[1], "utf8");
+    const n = JSON.parse(roh1);
     expect(n.spuren.map((e) => e.aktion)).toContain("plan_woche_ersetzt");
     expect(n.akteur).toBe(MASTER);
+    //  m-5 : aucun nom, ni dans le fichier ni sur stderr ; la fiche créée par son id.
+    const angelegt = n.spuren.filter((e) => e.aktion === "mitarbeiter_angelegt");
+    expect(angelegt.length).toBe(neuGeplant(r.text));
+    for (const e of angelegt) { expect(e.nachher).toBeNull(); expect(e.namenAus).toEqual({ quelle: "app:stammdaten", fiche: e.details.id, felder: ["nachher"] }); }
+    for (const name of ["Kai Neuling", "Zora Erfunden", "Yann Probe"]) {
+      expect(roh1).not.toContain(name);
+      expect(r.out.filter((l) => l.startsWith("ERR ")).join("\n")).not.toContain(name);
+    }
+    expect(r.text).toMatch(/R6 recopiera depuis ce fichier : node scripts\/reparatur\/r6-verlauf-nachtragen\.mjs --welt=staging --aus-secours=/);
     expect(r.text).toMatch(/relu en base : version/);
     expect(r.text).toMatch(/Fait\. Rapport : /);
     expect(r.text.indexOf("Fait. Rapport")).toBeLessThan(r.text.lastIndexOf("ÉCHEC : la semaine est écrite, relue et rapportée"));
+  });
+
+  //  Tour 3 (MAJ-1) : APRÈS la photo, une écriture qui échoue (CAS en collision) ne sort plus avant les traces.
+  const collision = (key) => async (w, q) => {
+    if (new RegExp(`^update public\\.app_state set value = .* where key = '${key.replace(/[.]/g, "\\.")}' and version = \\d+ returning key$`, "s").test(q.trim())) {
+      await sqlSp(w, `update public.app_state set version = version + 1 where key = '${key}'`);   // l'app écrit entre la vérification et le CAS
+    }
+    return sqlSp(w, q);
+  };
+  it("MAJ-1 · W5 : l'app écrit state:ist entre la vérification et le CAS → les traces de ce qui EST écrit (fiches comprises), relecture, rapport, PUIS rc 1", async () => {
+    const r = await mitAenderung(async () => {}, async () => {
+      const res = await jouer(ANWENDEN(), { sqlTuer: collision("state:ist"), freigabe: true });
+      return { ...res, ev: await evAktion() };
+    });
+    expect(r.code, r.text).toBe(1);
+    expect(r.text).toMatch(/ÉCHEC sur state:ist : COLLISION/);
+    expect(r.ev.mitarbeiter_angelegt).toBe(neuGeplant(r.text));
+    expect(r.ev.plan_woche_ersetzt).toBe(1);
+    expect(r.text).toMatch(/relu en base : version/);
+    const rapport = /Fait\. Rapport : (\S+)/.exec(r.text);
+    expect(rapport).not.toBeNull();
+    const rp = JSON.parse(fs.readFileSync(rapport[1], "utf8"));
+    expect(rp.abbruch).toMatch(/COLLISION/);
+    expect(rp.geschrieben).toMatchObject({ fiches: true, woche: true });
+    expect(rp.spuren.map((e) => e.aktion)).toContain("mitarbeiter_angelegt");
+    expect(r.text.indexOf("Fait. Rapport")).toBeLessThan(r.text.lastIndexOf("ÉCHEC : l'écriture s'est arrêtée après la photo"));
+    expect(r.text).toMatch(/Traces de ce qui est écrit : \d+ posée\(s\)/);
+  });
+
+  it("MAJ-1 · le CAS de la semaine échoue APRÈS la création des fiches → mitarbeiter_angelegt posées, pas de plan_woche_ersetzt, relecture, rapport, PUIS rc 1", async () => {
+    const r = await mitAenderung(async () => {}, async () => {
+      const res = await jouer(ANWENDEN(), { sqlTuer: collision(`plan:week:${TAG}`), freigabe: true });
+      return { ...res, ev: await evAktion() };
+    });
+    expect(r.code, r.text).toBe(1);
+    expect(r.text).toMatch(/ÉCHEC sur plan:week:12\.10-18\.10\.26 : COLLISION.* fiche\(s\) SONT créées/);
+    expect(r.ev.mitarbeiter_angelegt).toBe(neuGeplant(r.text));
+    expect(r.ev.plan_woche_ersetzt).toBeUndefined();
+    expect(r.ev.plan_positionen_umgeschluesselt).toBeUndefined();
+    expect(r.text).toMatch(/relu en base : version/);
+    expect(r.text).toMatch(/Fait\. Rapport : /);
+    expect(r.text).toMatch(/ÉCHEC : l'écriture s'est arrêtée après la photo .*Écrit : fiches oui, semaine non, recalées 0\//);
+  });
+
+  it("MAJ-1 · collision ET trace refusée : le fichier de secours (traces de ce qui est écrit), relecture, rapport, PUIS rc 1", async () => {
+    const faux = async (w, q) => (/^with c as materialized .* select public\.verlauf_anhaengen/s.test(q.trim()) ? [{ r: { neu: 0, bereits: 0 } }] : collision("state:ist")(w, q));
+    const r = await mitAenderung(async () => {}, () => jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true }));
+    expect(r.code, r.text).toBe(1);
+    const notfall = /est gardée dans (\S+) :/.exec(r.text);
+    expect(notfall).not.toBeNull();
+    const n = JSON.parse(fs.readFileSync(notfall[1], "utf8"));
+    expect(n.spuren.filter((e) => e.aktion === "mitarbeiter_angelegt").length).toBe(neuGeplant(r.text));
+    expect(n.spuren.map((e) => e.aktion)).toContain("plan_woche_ersetzt");
+    expect(r.text).toMatch(/Fait\. Rapport : /);
+    expect(r.text).toMatch(/Traces de ce qui est écrit : au fichier de secours/);
   });
 
   it("--anwenden (déverrouillé pour le banc) avec un compte qui voit tout : écrit, photo posée", async () => {

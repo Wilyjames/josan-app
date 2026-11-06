@@ -41,7 +41,7 @@ export function nurLesend(q) {
   if (/;\s*\S/.test(ohne)) return false;
   return !/\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do)\b/i.test(ohne)
     //  06.11 (relecture R6) : verlauf_anhaengen écrit — « anhaengen » est dans la liste ; et les autres portes qui écrivent par select.
-    && !/(setzen|senden|schreiben|anlegen|anhaengen|ablegen|rueckfuellen|angleichen|entfernen|loeschen|zurueckziehen|nachziehen|upsert|set_config)\s*\(/i.test(ohne);
+    && !/(setzen|senden|schreiben|anlegen|anhaengen|ablegen|rueckfuellen|angleichen|entfernen|loeschen|zurueckziehen|nachziehen|upsert|set_config)"?\s*\(/i.test(ohne);   // tour 3 (m-8) : aussi l'identifiant entre guillemets, public."verlauf_anhaengen"(
 }
 
 export function argvLesen(argv) {

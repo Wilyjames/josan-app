@@ -19,10 +19,20 @@
 //    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod                         (essai à blanc : le plan)
 //    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --erwartet=14 --akteur=<uuid> --anwenden   (VERROUILLÉ)
 //    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --pruefen=<ts>
+//    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --aus-secours=<VERLAUF-SECOURS-….json>   (essai à blanc)
+//    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --aus-secours=<…> --erwartet=<n> --akteur=<uuid> --anwenden   (VERROUILLÉ)
+//
+//  --aus-secours (tour 3, m-5) : recopie les traces gardées dans un fichier de
+//  secours de woche-ersetzen / woche-leeren (scripts/lib/verlaufSecours.mjs).
+//  Le fichier n'a aucun nom : une fiche créée y est son id, et son nom est relu
+//  dans app:stammdaten au moment de la recopie (jamais imprimé). Idempotent par
+//  l'id (une trace déjà en base n'est pas recopiée) ; l'akteur doit être celui
+//  de l'écriture (celui du fichier) ; essai à blanc de la porte avant la photo.
 // ============================================================
-import { resolve } from "node:path";
+import { resolve, basename } from "node:path";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, verlaufProbe, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { r6Plan, r6Zaehlen, kurzId } from "../../src/lib/reparatur/r6Verlauf.js";
 
 const WERKZEUG = "r6-verlauf-nachtragen";
@@ -37,7 +47,8 @@ export const R6_ABFRAGEN = {
       coalesce((x ->> 'aktion') ~ '^[A-Za-z0-9_.:-]{1,120}$', false) as aktion_ok,
       (length(coalesce(x ->> 'ref', '')) > 500 or length(coalesce(x ->> 'vorher', '')) > 4000 or length(coalesce(x ->> 'nachher', '')) > 4000
         or length(coalesce(x ->> 'grund', '')) > 4000 or octet_length(coalesce(x -> 'details', 'null'::jsonb)::text) > 65536) as zu_lang,
-      octet_length(jsonb_build_array(x)::text) > 524288 as zu_gross
+      --  tour 3 (m-1) : la charge EXACTE envoyée — verlaufAnhaengen pose { demo: false, ...e } (x l'emporte), la porte mesure p_eintraege::text.
+      octet_length(jsonb_build_array('{"demo":false}'::jsonb || x)::text) > 524288 as zu_gross
     from public.app_state a, ${LISTE} x
     where ${QUELLEN} and jsonb_typeof(x) = 'object' and ${FEHLT("x")}
     order by a.key`,
@@ -49,18 +60,21 @@ export const R6_ABFRAGEN = {
       case when l.id is null then 'clé d''idempotence sans ligne event_log'
         when l.aktion is distinct from x ->> 'aktion' then 'aktion'
         when l.ref_text is distinct from x ->> 'ref' or l.vorher is distinct from x ->> 'vorher' or l.nachher is distinct from x ->> 'nachher'
-          or l.grund is distinct from x ->> 'grund' or (l.payload -> 'details') is distinct from (x -> 'details') then 'contenu'
+          or l.grund is distinct from x ->> 'grund' or coalesce(l.payload -> 'details', 'null'::jsonb) is distinct from coalesce(x -> 'details', 'null'::jsonb) then 'contenu'
         else 'ts' end as grund
     from public.app_state a, ${LISTE} x
     left join public.event_log l on l.quelle_key = 'verlauf' and l.idempotenz_key = 'verlauf:' || (x ->> 'id')
     where ${QUELLEN} and jsonb_typeof(x) = 'object' and not ${FEHLT("x")}
       and (l.id is null or l.aktion is distinct from x ->> 'aktion' or l.ref_text is distinct from x ->> 'ref'
         or l.vorher is distinct from x ->> 'vorher' or l.nachher is distinct from x ->> 'nachher' or l.grund is distinct from x ->> 'grund'
-        or (l.payload -> 'details') is distinct from (x -> 'details')
+        or coalesce(l.payload -> 'details', 'null'::jsonb) is distinct from coalesce(x -> 'details', 'null'::jsonb)
         or ((x ->> 'ts') ~ '^\d{4}-\d{2}-\d{2}T' and coalesce(l.payload ->> 'ts_client', l.am::text)::timestamptz is distinct from (x ->> 'ts')::timestamptz))
     order by a.key, 2`,
   quellen: `select a.key, count(*) as n from public.app_state a, ${LISTE} x where ${QUELLEN} group by a.key order by a.key`,
+  //  --aus-secours : les noms des fiches créées, relus au moment de la recopie (jamais imprimés).
+  stammdaten: "select value from public.app_state where key = 'app:stammdaten'",
 };
+const DA = (id) => `select 1 from public.event_idempotenz where idempotenz_key = ${lit(`verlauf:${id}`)}`;
 const SPUR = (id) => `select l.aktion, l.akteur::text as akteur from public.event_log l where l.idempotenz_key = ${lit(`verlauf:${id}`)}`;
 const NOCH_DA = (key, id) => `select 1 from public.app_state a, ${LISTE} x where a.key = ${lit(key)} and x ->> 'id' = ${lit(id)}`;
 
@@ -73,8 +87,11 @@ async function r6(argv, { sqlTuer = null, freigabe = false, jetzt = () => new Da
   const akteurId = hatFlag("anwenden") ? akteurArg(argOf) : null;
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
+  const ausSecours = argOf("aus-secours");
+  if (ausSecours && pruefen) refus("REFUS : --aus-secours et --pruefen ne vont pas ensemble. Rien n'est lu.");
   const porte = porteOeffnen({ weltKurz, lesenAus: null, sqlTuer });
   if (pruefen) return r6Pruefen(porte, pruefen);
+  if (ausSecours) return r6AusSecours(porte, { datei: ausSecours, weltKurz, argOf, hatFlag, freigabe, akteurId });
 
   const quellen = await porte.abfrage("quellen", R6_ABFRAGEN.quellen);
   const roh = (await porte.abfrage("fehlend", R6_ABFRAGEN.fehlend)).map((z) => ({ ...z, e: jsonOderNull(z.e) }));
@@ -127,6 +144,65 @@ async function r6(argv, { sqlTuer = null, freigabe = false, jetzt = () => new Da
   console.log(`\nFait : ${neu} trace(s) recopiée(s)${bereits ? `, ${bereits} déjà présente(s) entre-temps (non recopiées)` : ""} ; state:eventlog n'est pas touché. Relecture : ${relecture("r6-verlauf-nachtragen.mjs", weltKurz, ts)}`);
 }
 
+//  --aus-secours=<fichier> : les traces d'un fichier de secours, recopiées par
+//  la porte. Le plan d'abord (essai à blanc, lecture seule) ; --anwenden exige
+//  --erwartet exact et l'akteur du fichier.
+function erwartetPruefen(argOf, hatFlag, n) {
+  const erwartet = argOf("erwartet");
+  if (erwartet && !/^\d+$/.test(erwartet)) refus(`REFUS : --erwartet=${erwartet} n'est pas un entier (chiffres seulement). Rien n'est écrit.`);
+  if (!erwartet) { if (hatFlag("anwenden")) refus(`REFUS : --erwartet=<n> est obligatoire pour écrire (${n} trace(s) à recopier). Rien n'est écrit.`); }
+  else if (Number(erwartet) !== n) refus(`REFUS : ${n} trace(s) à recopier, --erwartet=${erwartet}. Rien n'est écrit.`);
+}
+async function r6AusSecours(porte, { datei, weltKurz, argOf, hatFlag, freigabe, akteurId }) {
+  let s;
+  try { s = JSON.parse(readFileSync(datei, "utf8")); } catch (e) { refus(`REFUS : le fichier de secours ${basename(String(datei))} ne se lit pas (${String(e && e.message ? e.message : e).slice(0, 120)}). Rien n'est écrit.`); }
+  if (!s || typeof s !== "object" || !Array.isArray(s.spuren)) refus(`REFUS : ${basename(String(datei))} n'est pas un fichier de secours du Verlauf (pas de « spuren »). Rien n'est écrit.`);
+  if (s.welt !== weltKurz) refus(`REFUS : le fichier de secours est du monde « ${s.welt} », --welt=${weltKurz}. Rien n'est écrit.`);
+  const fiches = new Map();
+  if (s.spuren.some((e) => e && e.namenAus)) {
+    const z = await porte.abfrage("stammdaten", R6_ABFRAGEN.stammdaten);
+    const sd = jsonOderNull(z[0] ? z[0].value : null);
+    for (const m of (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [])) if (m && m.id != null) fiches.set(String(m.id), m);
+  }
+  const zu = [], beiseite = [], schon = [];
+  for (const e of s.spuren) {
+    if (!e || typeof e !== "object" || Array.isArray(e) || !e.id || !e.aktion) { beiseite.push({ id: e && e.id, grund: "entrée illisible (ni id ni aktion)" }); continue; }
+    const { namenAus, ...x } = e;
+    if (namenAus) {
+      const m = fiches.get(String(namenAus.fiche));
+      if (!m || !String(m.name || "").trim()) { beiseite.push({ id: e.id, aktion: e.aktion, grund: `fiche ${namenAus.fiche} absente de app:stammdaten (le nom ne se relit pas)` }); continue; }
+      for (const f of namenAus.felder || []) x[f] = m.name;
+    }
+    if ((await porte.abfrage(`da:${kurzId(e.id)}`, DA(e.id))).length) { schon.push(e); continue; }
+    zu.push(x);
+  }
+  console.log(`\nR6 --aus-secours · monde « ${weltKurz} » · ${basename(String(datei))} (outil ${s.werkzeug || "?"}, photo ${s.photo || "?"}) : ${s.spuren.length} trace(s) ; à recopier ${zu.length}, déjà en base ${schon.length}, de côté ${beiseite.length} (aucun contenu imprimé)`);
+  for (const x of zu) console.log(`  + ${kurzId(x.id)} ${x.aktion}`);
+  for (const x of schon) console.log(`  = ${kurzId(x.id)} ${x.aktion} : déjà en base (non recopiée)`);
+  for (const b of beiseite) console.log(`  ! de côté ${kurzId(b.id)} (${b.aktion ?? "?"}) : ${b.grund}`);
+  erwartetPruefen(argOf, hatFlag, zu.length);
+  if (!hatFlag("anwenden")) { console.log(`\n${zu.length} trace(s) à recopier. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${zu.length} --akteur=${s.akteur || "<uuid>"} --anwenden pour appliquer.`); return; }
+  if (!zu.length) { console.log("Rien à recopier."); return; }
+  if (s.akteur && String(s.akteur).toLowerCase() !== String(akteurId).toLowerCase()) refus(`REFUS : la trace porte l'akteur de l'écriture (${s.akteur}) ; --akteur=${akteurId} diffère. Rien n'est écrit.`);
+  await sichtBeweisen(porte, { freigabe });
+  await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
+  const vp = await verlaufProbe(porte, akteurId, zu);
+  if (!vp.ok) refus(`REFUS : la trace « ${vp.aktion} » serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}. Rien n'est écrit, aucune photo n'est posée.`);
+  const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r6:${ts}`;
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz, von: akteurId,
+    grund: `R6 --aus-secours : traces gardées dans ${basename(String(datei))} (photo de l'écriture ${s.photo || "?"}), recopiées par verlauf_anhaengen`,
+    quelle: "secours", datei: basename(String(datei)),
+    eintraege: zu.map((x) => ({ id: x.id, aktion: x.aktion, ts: x.ts ?? null, key: null, quelle: "secours" })), beiseite: beiseite.map((b) => ({ id: b.id ?? null, grund: b.grund })) });
+  let neu = 0, bereits = 0;
+  const fertig = [];
+  for (const x of zu) {
+    const d = await verlaufAnhaengen(porte, akteurId, x, { schonGetan: `Recopiées : ${fertig.length}/${zu.length}. Photo ${photoKey}. Rejouer est sans risque (idempotent par l'id).` });
+    neu += Number(d.neu || 0); bereits += Number(d.bereits || 0);
+    fertig.push(x.id);
+  }
+  console.log(`\nFait : ${neu} trace(s) recopiée(s) depuis le fichier de secours${bereits ? `, ${bereits} déjà présente(s) entre-temps` : ""} ; state:eventlog n'est pas touché. Relecture : ${relecture("r6-verlauf-nachtragen.mjs", weltKurz, ts)}`);
+}
+
 //  --pruefen : chaque trace de la photo existe dans event_log (par sa clé
 //  d'idempotence) ; la source n'a pas été retirée (dit, pas un écart : la
 //  rotation du journal en texte peut la déplacer).
@@ -139,7 +215,7 @@ async function r6Pruefen(porte, ts) {
     const l = await porte.abfrage(`spur:${kurzId(x.id)}`, SPUR(x.id));
     if (l.length !== 1) ecarts.push(`${kurzId(x.id)} (${x.aktion}) : ${l.length} ligne(s) event_log, attendue 1`);
     else if (l[0].aktion !== x.aktion) ecarts.push(`${kurzId(x.id)} : la ligne event_log porte une autre aktion`);
-    if (!(await porte.abfrage(`quelle:${kurzId(x.id)}`, NOCH_DA(x.key, x.id))).length) weg += 1;
+    if (x.quelle !== "secours" && !(await porte.abfrage(`quelle:${kurzId(x.id)}`, NOCH_DA(x.key, x.id))).length) weg += 1;
   }
   if (weg) console.log(`  ⓘ ${weg} entrée(s) ne sont plus dans leur clé d'origine (rotation du journal en texte ; R6 n'y retire rien) — pas un écart`);
   console.log(`PRÜFUNG ${photoKey} : ${ecarts.length} écart(s) (${(p.eintraege || []).length} trace(s) recopiée(s))`);

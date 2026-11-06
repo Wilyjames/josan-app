@@ -14,7 +14,7 @@ import fs from "node:fs";
 import process from "node:process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
@@ -306,7 +306,34 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : la trace « woche_geleert » au Verlauf manque .*La semaine EST vidée ; photo backup:woche-ersetzen:\S+\. Relecture : node scripts\/dispo\/woche-leeren\.mjs --welt=staging --pruefen=/);
+      //  tour 3 (m-6) : le même fichier de secours que woche-ersetzen, hors du dépôt, recopié par R6 --aus-secours.
+      const notfall = /est gardée dans (\S+) :/.exec(r.text);
+      expect(notfall).not.toBeNull();
+      expect(notfall[1].startsWith(dir + sep)).toBe(true);
+      expect(notfall[1]).toMatch(/VERLAUF-SECOURS-staging-[0-9T-]+Z\.json$/);
+      const n = JSON.parse(fs.readFileSync(notfall[1], "utf8"));
+      expect(n.spuren.map((e) => e.aktion)).toEqual(["woche_geleert"]);
+      expect(n.spuren[0].details).toMatch(/photo backup:woche-ersetzen:/);
+      expect(n.akteur).toBe(MASTER);
+      expect(r.text).toMatch(/R6 recopiera depuis ce fichier : node scripts\/reparatur\/r6-verlauf-nachtragen\.mjs --welt=staging --aus-secours=/);
+      expect(r.text).toMatch(/ÉCHEC : la semaine EST vidée, mais sa trace au Verlauf manque/);
     });
+  });
+
+  it("tour 3 (m-5) · sans JOSAN_SICHERUNG_DIR : rc 2 avant toute écriture", async () => {
+    const vorDir = process.env.JOSAN_SICHERUNG_DIR;
+    const dateienVor = fs.readdirSync(dir).sort();
+    delete process.env.JOSAN_SICHERUNG_DIR;
+    try {
+      await inTx(async () => {
+        const vorher = await roh("select key, version from public.app_state order by key");
+        const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: sqlSp, freigabe: true });
+        expect(r.code).toBe(2);
+        expect(r.text).toMatch(/REFUS : JOSAN_SICHERUNG_DIR n'est pas posé/);
+        expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+      });
+    } finally { process.env.JOSAN_SICHERUNG_DIR = vorDir; }
+    expect(fs.readdirSync(dir).sort()).toEqual(dateienVor);
   });
 
   it("C · sans --akteur, ou un compte de test : rc 2, rien n'est écrit (plus de « premier master »)", async () => {
@@ -346,6 +373,20 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(r.text).toMatch(/REFUS : la trace « woche_geleert » serait refusée par la porte du Verlauf/);
       expect(r.text).not.toMatch(/Photo backup/);
       expect(await stand()).toEqual(vorher);
+    });
+  });
+
+  it("B3 · la porte refuserait la trace d'ÉCHEC (woche_geleert_tabellen_nicht) seulement : rc 2, aucune photo, rien n'est écrit — les DEUX traces sont éprouvées", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const ev = (await roh("select count(*)::int as n from public.event_log"))[0].n;
+      const faux = async (w, q) => (/^do \$verlauf_probe\$/.test(q.trim()) && q.includes("woche_geleert_tabellen_nicht") ? (() => { throw new Error("verlauf_anhaengen : entrée trop longue"); })() : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(2);
+      expect(r.text).toMatch(/REFUS : la trace « woche_geleert_tabellen_nicht » serait refusée par la porte du Verlauf/);
+      expect(r.text).not.toMatch(/Photo backup/);
+      expect(await stand()).toEqual(vorher);
+      expect((await roh("select count(*)::int as n from public.event_log"))[0].n).toBe(ev);
     });
   });
 

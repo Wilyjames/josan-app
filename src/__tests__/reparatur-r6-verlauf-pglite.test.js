@@ -7,18 +7,30 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 import { main } from "../../scripts/reparatur/r6-verlauf-nachtragen.mjs";
 import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
 import { r6Plan } from "../lib/reparatur/r6Verlauf.js";
+import { secoursEintrag } from "../../scripts/lib/verlaufSecours.mjs";
 
 const MASTER = "00000000-0000-4000-8000-00000000d601";
 const AK = `--akteur=${MASTER}`;
 let db;
 const sql = async (_w, q) => (await db.query(q)).rows;
 const roh = async (q, p) => (await db.query(q, p)).rows;
+//  Dans une transaction de banc : chaque requête dans son savepoint (l'essai à blanc de la porte, annulé par exception, n'avorte pas le banc).
+let spN = 0;
+const sqlSp = async (w, q) => {
+  const sp = `r6_sp_${++spN}`;
+  await db.exec(`savepoint ${sp}`);
+  try { const r = await sql(w, q); await db.exec(`release savepoint ${sp}`); return r; }
+  catch (e) { await db.exec(`rollback to savepoint ${sp}`); await db.exec(`release savepoint ${sp}`); throw e; }
+};
 async function jouer(argv, opts) {
   const out = [];
   const log = vi.spyOn(console, "log").mockImplementation((...a) => out.push(a.join(" ")));
@@ -60,7 +72,8 @@ beforeAll(async () => {
   await roh("select public.verlauf_anhaengen($1::jsonb)", [JSON.stringify([T1])]);
   await roh("select set_config('request.jwt.claims', '', false)");
 }, 600000);
-afterAll(async () => { await db?.close(); });
+let tmp;
+afterAll(async () => { await db?.close(); if (tmp) rmSync(tmp, { recursive: true, force: true }); });
 
 describe("R6 · les traces du journal en texte absentes de event_log, recopiées par la porte", { timeout: 600000 }, () => {
   let ts;
@@ -151,6 +164,122 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     expect(nurLesend("select public.verlauf_anhaengen('[]'::jsonb) as r")).toBe(false);
     expect(nurLesend("with c as materialized (select 1) select public.verlauf_anhaengen('[]'::jsonb) from c")).toBe(false);
     expect(nurLesend("select key from public.app_state")).toBe(true);
+    //  tour 3 (m-8) : l'identifiant entre guillemets aussi.
+    expect(nurLesend('select public."verlauf_anhaengen"(\'[]\'::jsonb) as r')).toBe(false);
+    expect(nurLesend('select * from public."verlauf_anhaengen" (\'[]\'::jsonb)')).toBe(false);
+  });
+
+  it("tour 3 (m-1) · au bord : une entrée de 524 285 octets stockée pèse 524 300 à l'envoi (demo:false) — mise de côté, et la porte la refuserait bien", async () => {
+    //  Sans « demo » stocké (comme une trace écrite par un outil) : verlaufAnhaengen ajoute demo:false à l'envoi.
+    const mit = (n) => { const e = spur("probe-t8-0008", "woche_geleert", { dateien: [{ name: "x", data: "a".repeat(n) }] }); delete e.demo; return e; };
+    const mass = async (e) => (await roh("select octet_length(jsonb_build_array($1::jsonb)::text)::int as n", [JSON.stringify(e)]))[0].n;
+    let n = 524000;
+    n += 524285 - (await mass(mit(n)));
+    const RAND = mit(n);
+    expect(await mass(RAND)).toBe(524285);
+    expect((await roh("select octet_length(jsonb_build_array('{\"demo\":false}'::jsonb || $1::jsonb)::text)::int as n", [JSON.stringify(RAND)]))[0].n).toBeGreaterThan(524288);
+    const r = await mitAenderung(async () => {
+      await roh("update public.app_state set value = $1 where key = 'state:eventlog'", [JSON.stringify([RAND, T2])]);
+    }, async () => {
+      const plan = await jouer(["--welt=staging"], { sqlTuer: sql });
+      await roh("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: MASTER, role: "authenticated" })]);
+      let porte = null;
+      try { await roh("select public.verlauf_anhaengen($1::jsonb)", [JSON.stringify([{ demo: false, ...RAND }])]); } catch (e) { porte = e.message; }
+      return { ...plan, porte };
+    });
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/! de côté probe-t8-0008 \(woche_geleert, state:eventlog\) : appel de plus de 512 Kio/);
+    expect(r.porte).toMatch(/512|trop|lourd|gross|appel/i);
+  });
+
+  it("tour 3 (m-2) · une entrée à details: null, identique à sa ligne event_log (posée par la porte) : PAS « contenu différent »", async () => {
+    const NUL = spur("probe-t9-0009", "woche_geleert", { details: null });
+    const r = await mitAenderung(async () => {
+      await roh("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: MASTER, role: "authenticated" })]);
+      await roh("select public.verlauf_anhaengen($1::jsonb)", [JSON.stringify([NUL])]);
+      await roh("select set_config('request.jwt.claims', '', true)");
+      await roh("update public.app_state set value = $1 where key = 'state:eventlog'", [JSON.stringify([NUL, T2])]);
+    }, () => jouer(["--welt=staging"], { sqlTuer: sql }));
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).not.toMatch(/contenu différent/);
+    expect(r.text).toMatch(/SANS trace dans event_log : 3 /);   // t2 (texte et tranche) et t4 ; t9 est en base
+  });
+
+  //  Tour 3 (m-5) : le fichier de secours (woche-ersetzen / woche-leeren), recopié par R6 --aus-secours.
+  const ANG = spur("probe-s1-0001", "mitarbeiter_angelegt", { domaene: "stammdaten", ref: "f-sec1", vorher: null, nachher: "Sabine Secours", details: { id: "f-sec1" } });
+  const PW = spur("probe-s2-0002", "plan_woche_ersetzt");
+  const secours = (extra = {}) => {
+    tmp = tmp || mkdtempSync(join(tmpdir(), "r6-secours-"));
+    const f = join(tmp, `VERLAUF-SECOURS-staging-${Math.random().toString(36).slice(2)}.json`);
+    writeFileSync(f, JSON.stringify({ welt: "staging", werkzeug: "woche-ersetzen", akteur: MASTER, photo: "backup:woche-ersetzen:probe", spuren: [secoursEintrag(ANG), PW], ...extra }));
+    return f;
+  };
+  const fiche = () => roh("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ mitarbeiter: [{ id: "f-sec1", name: "Sabine Secours" }] })]);
+
+  it("--aus-secours · le fichier n'a aucun nom ; le plan (essai à blanc) : 2 à recopier, rien d'imprimé de nominatif, rien n'est écrit", async () => {
+    const f = secours();
+    expect(fs.readFileSync(f, "utf8")).not.toContain("Sabine Secours");
+    const r = await mitAenderung(fiche, async () => {
+      const n0 = await evZahl();
+      const res = await jouer(["--welt=staging", `--aus-secours=${f}`], { sqlTuer: sql });
+      return { ...res, d: (await evZahl()) - n0 };
+    });
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/à recopier 2, déjà en base 0, de côté 0/);
+    expect(r.text).toMatch(/\+ probe-s1-0001 mitarbeiter_angelegt/);
+    expect(r.text).toMatch(/Rien n'a été écrit \(essai à blanc\)\. Ajouter --erwartet=2 --akteur=00000000-0000-4000-8000-00000000d601 --anwenden/);
+    expect(r.text).not.toContain("Sabine Secours");
+    expect(r.d).toBe(0);
+  });
+
+  it("--aus-secours --anwenden : le nom relu dans app:stammdaten (jamais imprimé), au nom de l'akteur du fichier ; rejoué : déjà en base, +0 ; --pruefen : 0 écart", async () => {
+    const f = secours();
+    const r = await mitAenderung(fiche, async () => {
+      const n0 = await evZahl();
+      const eins = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true });
+      const n1 = await evZahl();
+      const zwei = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=0", "--anwenden", AK], { sqlTuer: sqlSp, freigabe: true });
+      const ts = /Relecture : node scripts\/reparatur\/r6-verlauf-nachtragen\.mjs --welt=staging --pruefen=(\S+)/.exec(eins.text)[1];
+      const pruef = await jouer(["--welt=staging", `--pruefen=${ts}`], { sqlTuer: sql });
+      const zeile = (await roh("select nachher, akteur::text as akteur from public.event_log where idempotenz_key = 'verlauf:probe-s1-0001'"))[0];
+      return { eins, zwei, pruef, zeile, d1: n1 - n0, d2: (await evZahl()) - n1 };
+    });
+    expect(r.eins.code, r.eins.text).toBe(0);
+    expect(r.d1).toBe(2);
+    expect(r.zeile).toEqual({ nachher: "Sabine Secours", akteur: MASTER });
+    expect(r.eins.text).not.toContain("Sabine Secours");
+    expect(r.zwei.code, r.zwei.text).toBe(0);
+    expect(r.zwei.text).toMatch(/à recopier 0, déjà en base 2/);
+    expect(r.zwei.text).toMatch(/Rien à recopier/);
+    expect(r.d2).toBe(0);
+    expect(r.pruef.code, r.pruef.text).toBe(0);
+    expect(r.pruef.text).toMatch(/: 0 écart\(s\) \(2 trace\(s\) recopiée\(s\)\)/);
+    expect(r.pruef.text).not.toMatch(/ne sont plus dans leur clé/);
+  });
+
+  it("--aus-secours : refus nommés — autre monde, autre akteur, --erwartet faux ; fiche absente : de côté ; verrouillé ; rien n'est écrit", async () => {
+    const f = secours();
+    const r = await mitAenderung(async () => {}, async () => {
+      const n0 = await evZahl();
+      const ohneFiche = await jouer(["--welt=staging", `--aus-secours=${f}`], { sqlTuer: sql });
+      await fiche();
+      const welt = await jouer(["--welt=prod", `--aus-secours=${f}`], { sqlTuer: sql });
+      const anders = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", "--akteur=00000000-0000-4000-8000-0000000000aa"], { sqlTuer: sql, freigabe: true });
+      const falsch = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
+      const zu = await jouer(["--welt=staging", `--aus-secours=${f}`, "--erwartet=2", "--anwenden", AK], { sqlTuer: sql });
+      return { ohneFiche, welt, anders, falsch, zu, d: (await evZahl()) - n0 };
+    });
+    expect(r.ohneFiche.text).toMatch(/! de côté probe-s1-0001 \(mitarbeiter_angelegt\) : fiche f-sec1 absente de app:stammdaten/);
+    expect(r.ohneFiche.text).toMatch(/à recopier 1, déjà en base 0, de côté 1/);
+    expect(r.welt.code).toBe(2);
+    expect(r.welt.text).toMatch(/REFUS : le fichier de secours est du monde « staging », --welt=prod/);
+    expect(r.anders.code).toBe(2);
+    expect(r.anders.text).toMatch(/REFUS : la trace porte l'akteur de l'écriture/);
+    expect(r.falsch.code).toBe(2);
+    expect(r.falsch.text).toMatch(/REFUS : 2 trace\(s\) à recopier, --erwartet=3/);
+    expect(r.zu.code).toBe(2);
+    expect(r.zu.text).toMatch(/verrouillé dans le code/);
+    expect(r.d).toBe(0);
   });
 
   it("la porte ne pose pas une trace : ÉCHEC rc 1, ce qui est recopié est dit", async () => {

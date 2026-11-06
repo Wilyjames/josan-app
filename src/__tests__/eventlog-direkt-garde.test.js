@@ -12,10 +12,16 @@
 //  commentaire), SOIT dans la liste des lecteurs ci-dessous, avec sa raison.
 //  La liste est exacte dans les deux sens. Un nouveau fichier qui nomme le
 //  journal fait rougir le banc tant qu'on ne l'a pas classé.
+//  Tour 3 (m-3) : le texte est NORMALISÉ avant la recherche (minuscules, tout
+//  sauf [a-z0-9_:] retiré : une clé fendue 'state:event' + 'log' ou
+//  `state:event${L}` se recolle), et « state:event » compte aussi. Et un
+//  fichier qui IMPORTE une constante nommant le journal (exportée par un
+//  fichier de scripts/ ou de src/) doit être classé comme s'il la nommait.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync, mkdtempSync } from "node:fs";
-import { join, relative } from "node:path";
+import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { join, relative, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
@@ -29,6 +35,19 @@ function alle(dir) {
   });
 }
 const rel = (p) => relative(WURZEL, p).split("\\").join("/");
+//  m-3 : le texte normalisé, et ce qui y nomme le journal.
+export const normiert = (text) => String(text).toLowerCase().replace(/[^a-z0-9_:]/g, "");
+export const nenntJournal = (text) => /eventlog|state:event/.test(normiert(text));
+//  Les constantes exportées qui nomment le journal, par fichier.
+export function journalKonstanten(text) {
+  return [...String(text).matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*([^;\n]+)/g)].filter((m) => nenntJournal(m[2])).map((m) => m[1]);
+}
+//  Ce qu'un fichier importe (ou réexporte) d'un fichier relatif : [[chemin résolu, noms | "*"]].
+export function importe(text, datei) {
+  return [...String(text).matchAll(/(?:import|export)\s*(\{[^}]*\}|\*\s*as\s+[\w$]+|\*)\s*from\s*["']([^"']+)["']/g)]
+    .filter((m) => m[2].startsWith("."))
+    .map((m) => [rel(resolve(dirname(datei), m[2])), m[1].startsWith("*") ? "*" : m[1].replace(/[{}]/g, "").split(",").map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)]);
+}
 //  Un appel RÉEL : une instruction en début de ligne (un commentaire `//` ou ` *` ne compte pas).
 export const geschlossen = (text) => /^[ \t]*historischGesperrt\(\s*["'][^"']+["']\s*\)\s*;/m.test(text);
 
@@ -98,12 +117,21 @@ export const LESER = {
   "scripts/v10/schirm/proben/s100-konf2-voie4.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs": SCHIRM,
   "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-dokument-ansicht.schirm.mjs": SCHIRM,
   "scripts/v10/schirm/proben/u-lnw-bearbeiten.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-machbarkeit.schirm.mjs": SCHIRM,
+  "scripts/lib/verlaufSecours.mjs": "le fichier de secours du Verlauf (hors base, hors dépôt) ; NOMME state:eventlog pour dire qu'on n'y écrit jamais — la recopie passe par R6 --aus-secours",
   "scripts/w4/archiv-suche-bank.mjs": "banc LOCAL (PGlite) de la recherche dans l'archive",
 };
 
 describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou lecteur listé", () => {
   const dateien = alle(join(WURZEL, "scripts"));
-  const nennen = dateien.filter((p) => /eventlog/i.test(readFileSync(p, "utf8"))).map(rel).sort();
+  const texte = new Map(dateien.map((p) => [p, readFileSync(p, "utf8")]));
+  //  Les fichiers (scripts/ et src/) qui exportent une constante nommant le journal.
+  const quellen = new Map();
+  for (const p of [...dateien, ...alle(join(WURZEL, "src"))]) {
+    const k = journalKonstanten(texte.get(p) ?? readFileSync(p, "utf8"));
+    if (k.length) quellen.set(rel(p), k);
+  }
+  const importeur = (p) => importe(texte.get(p), p).some(([ziel, namen]) => quellen.has(ziel) && (namen === "*" || namen.some((n) => quellen.get(ziel).includes(n))));
+  const nennen = dateien.filter((p) => nenntJournal(texte.get(p)) || importeur(p)).map(rel).sort();
 
   it("la liste est EXACTE dans les deux sens : chaque fichier qui nomme « eventlog » est fermé ou lecteur, et rien d'autre n'est listé", () => {
     const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p) && !Object.prototype.hasOwnProperty.call(NUR_STAGING, p));
@@ -114,6 +142,19 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
     expect([...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => Object.prototype.hasOwnProperty.call(NUR_STAGING, p))).toEqual([]);
     for (const [p, grund] of Object.entries(NUR_STAGING)) expect(String(grund).length, p).toBeGreaterThan(10);
     for (const [p, grund] of Object.entries(LESER)) expect(String(grund).length, p).toBeGreaterThan(10);
+  });
+
+  it("m-3 · la règle voit la clé fendue, le gabarit, et l'importeur d'une constante ; pas event_log", () => {
+    expect(nenntJournal("const K = 'state:event' + 'log'; await cas(welt, K, f);")).toBe(true);
+    expect(nenntJournal("const L = 'log'; const K = `state:event${L}`;")).toBe(true);
+    expect(nenntJournal('const K = "state:" + "even" + "tlog";')).toBe(true);
+    expect(nenntJournal("select * from public.event_log")).toBe(false);
+    expect(journalKonstanten('export const JOURNAL = "state:" + "eventlog";\nexport const ANDERS = "plan:index";')).toEqual(["JOURNAL"]);
+    const imp = importe('import { JOURNAL as J, x } from "./banc/sandkasten.mjs";\nimport * as V from "../../../src/lib/verlauf.js";\nexport { JOURNAL } from "./banc/sandkasten.mjs";', join(WURZEL, "scripts/v10/lauf4/neu.mjs"));
+    expect(imp).toEqual([["scripts/v10/lauf4/banc/sandkasten.mjs", ["JOURNAL", "x"]], ["src/lib/verlauf.js", "*"], ["scripts/v10/lauf4/banc/sandkasten.mjs", ["JOURNAL"]]]);
+    //  Des fichiers qui exportent une constante du journal existent (la règle d'import a de quoi mordre).
+    expect(quellen.get("src/lib/verlauf.js")).toEqual(expect.arrayContaining(["EVENTLOG_KEY"]));
+    expect(quellen.get("scripts/v10/lauf4/banc/sandkasten.mjs")).toEqual(["JOURNAL"]);
   });
 
   it("chaque fermé porte un appel RÉEL (pas en commentaire) ; aucun lecteur n'en porte", () => {
@@ -140,15 +181,29 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   //  --welt=staging passe la serrure (et bute ensuite sur le blocage : il voulait se connecter).
   const lancer = (datei, args) => spawnSync(process.execPath, ["--import", join(WURZEL, "src/__tests__/fixtures/netz-sperre.mjs"), join(WURZEL, datei), ...args],
     { cwd: HOME, encoding: "utf8", timeout: 60000, env: { PATH: process.env.PATH, HOME } });
+  it.each(Object.keys(NUR_STAGING))("m-4 · %s importé (avec n'importe quels arguments) : ne lit rien, ne lance rien, ne sort pas", (datei) => {
+    const imp = join(HOME, "importeur-staging-sol.mjs");
+    writeFileSync(imp, `import { stagingPruefen } from ${JSON.stringify(pathToFileURL(join(WURZEL, datei)).href)};\nconsole.log("IMPORT OK", stagingPruefen(["--welt=prod"]) ? "refus" : "ok", stagingPruefen(["--welt=staging"]));\n`);
+    for (const args of [[], ["--welt=prod", "--spiegel"], ["--inconnu"]]) {
+      const r = spawnSync(process.execPath, ["--import", join(WURZEL, "src/__tests__/fixtures/netz-sperre.mjs"), imp, ...args],
+        { cwd: HOME, encoding: "utf8", timeout: 60000, env: { PATH: process.env.PATH, HOME } });
+      expect(r.status, `${args.join(" ")}\n${r.stdout}\n${r.stderr}`).toBe(0);
+      expect(r.stdout.trim()).toBe("IMPORT OK refus null");
+      expect(r.stderr).toBe("");
+    }
+  });
+
   it.each(Object.keys(NUR_STAGING))("%s refuse toute --welt autre que staging (prod, production, vide, en second), rc 2, sans connexion", (datei) => {
     for (const args of [["--welt=prod"], ["--welt=production"], ["--welt="], ["--welt", "prod"], ["--spiegel", "--anwenden", "--welt=prod"], ["--welt=staging", "--welt=prod"]]) {
       const r = lancer(datei, args);
       expect(r.status, `${args.join(" ")}\n${r.stdout}\n${r.stderr}`).toBe(2);
       expect(r.stderr.trim().split("\n"), "le refus seul, rien après").toHaveLength(1);
-      expect(r.stderr).toMatch(/REFUS : staging-sol — outil « staging seulement » : --welt=\S* refusé .*Aucune connexion, rien n'est écrit\./);
+      expect(r.stderr).toMatch(/REFUS : staging-sol — outil « staging seulement » : --welt[= ]\S* refusé .*Aucune connexion, rien n'est écrit\./);
       expect(r.stderr).not.toMatch(/NETZ-SPERRE/);
       expect(r.stdout).toBe("");
     }
+    //  m-4 (cosmétique) : la forme espacée nomme sa valeur.
+    expect(lancer(datei, ["--welt", "prod"]).stderr).toMatch(/--welt prod refusé \(forme espacée : écrire --welt=staging/);
     const ok = lancer(datei, ["--welt=staging"]);
     expect(ok.stderr).not.toMatch(/REFUS : staging-sol/);
     expect(ok.stderr).toMatch(/NETZ-SPERRE/);

@@ -40,6 +40,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import process from "node:process";
 import { sicherungZiel } from "../lib/sicherungAblage.mjs";
+import { secoursSchreiben, sicherungsOrdnerFehlt } from "../lib/verlaufSecours.mjs";   // relecture R6 tour 3 (m-5, m-6)
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { unpackWeek } from "../../src/lib/woche.js";
 import { ohneStand } from "../../src/lib/planStand.js";
@@ -176,6 +177,8 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   const pruefenTs = argOf("pruefen");
   if (pruefenTs && hatFlag("anwenden")) halt(2, "REFUS : --pruefen ne fait que lire ; --anwenden y est interdit. Rien n'est lu.");
   if (hatFlag("anwenden") && !(LEEREN_FREIGEGEBEN || freigabe)) halt(2, "REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (LEEREN_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
+  //  06.11 (relecture R6 tour 3, m-5) : la sauvegarde et le fichier de secours vont HORS du dépôt ; sans JOSAN_SICHERUNG_DIR, refus avant toute écriture.
+  if (hatFlag("anwenden")) { const fehlt = sicherungsOrdnerFehlt(); if (fehlt) halt(2, fehlt); }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) halt(2, "REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
   const welt = REF_NAME[weltKurz];
@@ -309,11 +312,18 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   //  et rc 1. Une trace qui manque : ÉCHEC rc 1, avec relecture et retour.
   const relecture = `Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}`;
   const retour = `Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`;
-  const spur = tabellenOk ? spurOk : spurFehl;
+  const spur0 = tabellenOk ? spurOk : spurFehl;
+  const spur = { ...spur0, details: spur0.details.replace("photo à venir", `photo ${photoKey}`) };
   try {
-    await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, { ...spur, details: spur.details.replace("photo à venir", `photo ${photoKey}`) },
+    await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, spur,
       { schonGetan: `La semaine EST vidée${tabellenOk ? "" : " (KV seulement, les tables NE le sont PAS)"} ; photo ${photoKey}. ${relecture}. ${retour}` });
-  } catch (e) { halt(1, e && e.message ? e.message : String(e)); }
+  } catch (e) {
+    //  06.11 (relecture R6 tour 3, m-6) : le même fichier de secours que woche-ersetzen (hors du dépôt, recopié par R6 --aus-secours).
+    const fehler = e && e.message ? e.message : String(e);
+    try { secoursSchreiben({ weltKurz, ts, werkzeug: WERKZEUG, akteur: akteurId, photo: photoKey, fehler, spuren: [spur] }); }
+    catch (x) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${x && x.message ? x.message : x}). Trace attendue : ${spur.id} ${spur.aktion}`); }
+    halt(1, `ÉCHEC : la semaine EST vidée, mais sa trace au Verlauf manque (fichier de secours ci-dessus). ${relecture}. ${retour}`);
+  }
   console.log(`\nFait. ${relecture}`);
   console.log(retour);
   if (!tabellenOk) halt(1, "Les tables ne suivent pas le KV : voir ATTENTION ci-dessus. La trace posée au Verlauf le dit (woche_geleert_tabellen_nicht).");

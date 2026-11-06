@@ -85,7 +85,8 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";
+import { secoursSchreiben, sicherungsOrdnerFehlt } from "../lib/verlaufSecours.mjs";   // relecture R6 tour 3 (m-5)   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
@@ -299,6 +300,8 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   const pruefenTs = argOf("pruefen");
   if (pruefenTs && (hatFlag("anwenden") || argOf("wiederherstellen") || lesenAus)) { console.error("REFUS : --pruefen ne fait que lire ; --anwenden, --wiederherstellen et --lesen-aus y sont interdits. Rien n'est lu."); process.exit(2); }
   if (hatFlag("anwenden") && !(ANWENDEN_FREIGEGEBEN || freigabe)) { console.error("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (ANWENDEN_FREIGEGEBEN = false). Rien n'est lu ni écrit."); process.exit(2); }
+  //  06.11 (relecture R6 tour 3, m-5) : les sauvegardes et le fichier de secours vont HORS du dépôt ; sans JOSAN_SICHERUNG_DIR, refus avant toute écriture.
+  if (hatFlag("anwenden")) { const fehlt = sicherungsOrdnerFehlt(); if (fehlt) { console.error(fehlt); process.exit(2); } }
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) { console.error("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut."); process.exit(2); }
   const welt = REF_NAME[weltKurz];
@@ -547,44 +550,53 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   const rp = jsonOderNull((await lesen(welt, photoKey) || {}).value);
   if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"]) || zuSchreiben.some((z) => !rp.schluessel[z.key])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);
-  //  La fiche d'abord : une case qui nommerait une fiche absente serait le
-  //  « Kein Mitarbeiter » que ce geste doit éviter. Seule la liste change,
-  //  le reste du blob part tel qu'il a été lu.
-  if (neueFiches.length) {
-    try {
-      await schreiben(welt, "app:stammdaten", JSON.stringify({ ...sd, mitarbeiter: mitarbeiterAlphabetisch([...mitarbeiter, ...neueFiches]) }), sdRoh.version);
+  //  06.11 (relecture R6 tour 3, MAJ-1) : APRÈS la photo, TOUT chemin de sortie
+  //  passe par la même fin — les traces de ce qui EST écrit (fiches créées
+  //  comprises), sinon le fichier de secours ; la relecture ; le rapport ; PUIS
+  //  rc 1. Une écriture qui échoue (CAS en collision : l'app a écrit entre la
+  //  vérification et l'écriture) n'arrête plus l'outil avant ses traces.
+  const geschrieben = { fiches: false, woche: false, recal: [] };
+  let abbruch = null;
+  const fehlerText = (e) => (e && e.message ? e.message : String(e));
+  try {
+    //  La fiche d'abord : une case qui nommerait une fiche absente serait le
+    //  « Kein Mitarbeiter » que ce geste doit éviter. Seule la liste change,
+    //  le reste du blob part tel qu'il a été lu.
+    if (neueFiches.length) {
+      try { await schreiben(welt, "app:stammdaten", JSON.stringify({ ...sd, mitarbeiter: mitarbeiterAlphabetisch([...mitarbeiter, ...neueFiches]) }), sdRoh.version); }
+      catch (e) { throw new Error(`ÉCHEC sur app:stammdaten, rien d'autre n'est écrit : ${fehlerText(e)}`); }
+      geschrieben.fiches = true;
       console.log(`  · app:stammdaten : ${neueFiches.map((f) => `« ${f.name} » (${f.id})`).join(", ")} créée(s)`);
-    } catch (e) { console.error(`ÉCHEC sur app:stammdaten, rien d'autre n'est écrit : ${e && e.message ? e.message : e}`); process.exit(1); }
-  }
-  try { await schreiben(welt, key, JSON.stringify(kompakt), jetzt.version); console.log(`  · ${key} remplacée`); }
-  catch (e) { console.error(`ÉCHEC : ${e && e.message ? e.message : e}`); process.exit(1); }
-  await tabellenNachziehen(welt, tag, kompakt, akteurId);
-  //  OKT-UMSCHLÜSSELN : la sauvegarde « beiseite » d'abord (rien ne quitte sa
-  //  clé avant d'être gardé ailleurs), puis chaque magasin, en compare-and-swap.
-  const recalGeschrieben = [];
-  for (const z of reihenfolge) {
-    try {
-      if (lesVersion[z.key]) await schreiben(welt, z.key, JSON.stringify(z.neu), lesVersion[z.key].version);
-      else await anlegen(welt, z.key, JSON.stringify(z.neu));
-      recalGeschrieben.push(z.key); console.log(`  · ${z.key} recalée`);
-    } catch (e) {
-      console.error(`ÉCHEC sur ${z.key} : ${e && e.message ? e.message : e}\n  La semaine EST écrite ; recalées : ${recalGeschrieben.join(", ") || "aucune"}.\n  Retour : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`);
-      process.exit(1);
     }
-  }
+    try { await schreiben(welt, key, JSON.stringify(kompakt), jetzt.version); }
+    catch (e) { throw new Error(`ÉCHEC sur ${key} : ${fehlerText(e)}${geschrieben.fiches ? ` — les ${neueFiches.length} fiche(s) SONT créées` : ""}`); }
+    geschrieben.woche = true;
+    console.log(`  · ${key} remplacée`);
+    await tabellenNachziehen(welt, tag, kompakt, akteurId);
+    //  OKT-UMSCHLÜSSELN : la sauvegarde « beiseite » d'abord (rien ne quitte sa
+    //  clé avant d'être gardé ailleurs), puis chaque magasin, en compare-and-swap.
+    for (const z of reihenfolge) {
+      try {
+        if (lesVersion[z.key]) await schreiben(welt, z.key, JSON.stringify(z.neu), lesVersion[z.key].version);
+        else await anlegen(welt, z.key, JSON.stringify(z.neu));
+      } catch (e) { throw new Error(`ÉCHEC sur ${z.key} : ${fehlerText(e)}\n  La semaine EST écrite ; recalées : ${geschrieben.recal.join(", ") || "aucune"}.`); }
+      geschrieben.recal.push(z.key); console.log(`  · ${z.key} recalée`);
+    }
+  } catch (e) { abbruch = fehlerText(e); console.error(abbruch); }
+  const recalGeschrieben = geschrieben.recal;
 
   //  Les traces PAR LA PORTE DE L'APP (read_from.verlauf = tables : le Verlauf
-  //  se lit dans event_log), éprouvées avant l'écriture. Si l'une manque quand
-  //  même : la trace COMPLÈTE part dans un fichier de secours (hors dépôt) et
-  //  s'imprime ; la relecture et le rapport se font QUAND MÊME, puis rc 1.
+  //  se lit dans event_log), éprouvées avant l'écriture — celles de ce qui EST
+  //  écrit. Si l'une manque quand même : la trace COMPLÈTE (sans nom) part dans
+  //  un fichier de secours hors du dépôt, que R6 recopie (--aus-secours) ; la
+  //  relecture et le rapport se font QUAND MÊME, puis rc 1.
+  const spurenEcht = !abbruch ? spuren : verlaufSpuren({ neueFiches: geschrieben.fiches ? neueFiches : [], woche: geschrieben.woche, tag, klassor, ausKlassor, vorher, nachher, photoKey, recal, geplant: recalGeschrieben });
   let spurFehler = null;
-  try { for (const e of spuren) await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, e, { schonGetan: `La semaine EST écrite ; photo ${photoKey}.` }); }
-  catch (e) { spurFehler = e && e.message ? e.message : String(e); }
+  try { for (const e of spurenEcht) await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, e, { schonGetan: `${geschrieben.woche ? "La semaine EST écrite" : "La semaine n'est PAS écrite"} ; photo ${photoKey}.` }); }
+  catch (e) { spurFehler = fehlerText(e); }
   if (spurFehler) {
-    const notfall = sicherungZiel(`VERLAUF-SECOURS-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
-    writeFileSync(notfall, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, akteur: akteurId, photo: photoKey, fehler: spurFehler, spuren }, null, 2), "utf8");
-    console.error(`${spurFehler}\n  La trace COMPLÈTE est gardée dans ${notfall} (à reposer par scripts/reparatur/r6-verlauf-nachtragen.mjs une fois copiée dans le journal, ou à la main) :`);
-    console.error(JSON.stringify(spuren, null, 2));
+    try { secoursSchreiben({ weltKurz, ts, werkzeug: WERKZEUG, akteur: akteurId, photo: photoKey, fehler: spurFehler, spuren: spurenEcht }); }
+    catch (e) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${fehlerText(e)}). Traces attendues (ids) : ${spurenEcht.map((x) => `${x.id} ${x.aktion}`).join(", ")}`); }
   }
 
   const nachLesen = await lesen(welt, key);
@@ -593,10 +605,16 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   const rapport = sicherungZiel(`WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
     vorher, nachher, kontrolle, entschieden, material, ohneFiche: aufgeloest.ohneFiche, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
-    tage, umschluesseln: { familien: recal.familien.map(({ neu: _n, ...f }) => ({ ...f, beiseite: f.beiseite.map(({ wert: _w, ...b }) => b) })), beiseiteKey: recal.beiseiteNeu ? recal.beiseiteKey : null, unbehandelt: recal.unbehandelt, geschrieben: recalGeschrieben },
+    tage, abbruch, geschrieben: { fiches: geschrieben.fiches, woche: geschrieben.woche, recal: recalGeschrieben }, spuren: spurenEcht.map((e) => ({ id: e.id, aktion: e.aktion })), spurFehler,
+    umschluesseln: { familien: recal.familien.map(({ neu: _n, ...f }) => ({ ...f, beiseite: f.beiseite.map(({ wert: _w, ...b }) => b) })), beiseiteKey: recal.beiseiteNeu ? recal.beiseiteKey : null, unbehandelt: recal.unbehandelt, geschrieben: recalGeschrieben },
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`);
+  if (abbruch) {
+    console.error(`ÉCHEC : l'écriture s'est arrêtée après la photo (${abbruch.split("\n")[0]}). Écrit : fiches ${geschrieben.fiches ? "oui" : "non"}, semaine ${geschrieben.woche ? "oui" : "non"}, recalées ${recalGeschrieben.length}/${reihenfolge.length}. `
+      + `Traces de ce qui est écrit : ${spurFehler ? "au fichier de secours (voir ci-dessus)" : `${spurenEcht.length} posée(s)`}. Relu et rapporté. Jouer le retour ci-dessus, ne PAS relancer l'écriture.`);
+    process.exit(1);
+  }
   if (spurFehler) { console.error("ÉCHEC : la semaine est écrite, relue et rapportée, mais sa trace au Verlauf manque (voir le fichier de secours ci-dessus)."); process.exit(1); }
   process.exit(0);
 }
@@ -604,19 +622,19 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
 //  La borne de la porte : ref ≤ 500 signes. La liste des clés recalées part
 //  dans details (complète) ; ref porte le compte et une empreinte courte.
 export const REF_GRENZE = 500;
-export function verlaufSpuren({ neueFiches, tag, klassor, ausKlassor, vorher, nachher, photoKey, recal, geplant }) {
+export function verlaufSpuren({ neueFiches, tag, klassor, ausKlassor, vorher, nachher, photoKey, recal, geplant, woche = true }) {
   const spuren = [];
   //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
   for (const f of neueFiches) spuren.push({ ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
     vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" });
-  spuren.push(verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: String(klassor).split(/[\\/]/).pop().slice(0, 200) },
+  if (woche) spuren.push(verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: String(klassor).split(/[\\/]/).pop().slice(0, 200) },
     details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
     grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
   if (geplant.length) {
     const sorted = [...geplant].sort();
     const ref = { tags: [tag], familien: sorted.length, hash: createHash("sha256").update(sorted.join("\n")).digest("hex").slice(0, 12) };
     spuren.push(verlaufEintrag({ aktion: "plan_positionen_umgeschluesselt", ref,
-      details: { schluessel: sorted, familien: recal.familien.filter((f) => f.neu !== undefined).map((f) => `${f.key} : ${f.verschoben.length} déplacée(s), ${f.beiseite.length} de côté`), photo: photoKey },
+      details: { schluessel: sorted, familien: recal.familien.filter((f) => f.neu !== undefined && sorted.includes(f.key)).map((f) => `${f.key} : ${f.verschoben.length} déplacée(s), ${f.beiseite.length} de côté`), photo: photoKey },
       grund: "okt-umschluesseln : les clés positionnelles suivent la personne, pas le rang", vorher: null, nachher: recal.beiseiteNeu ? recal.beiseiteKey : null }));
   }
   return spuren;
