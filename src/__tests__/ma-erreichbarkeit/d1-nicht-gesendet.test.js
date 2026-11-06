@@ -66,7 +66,7 @@ describe("D1 ② le renvoi : ces seules personnes, en un geste", () => {
 
 describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit à qui il renvoie", () => {
   it("PlanEdit calcule nichtGesendeteSchichten une fois, et la table du Kasten marque la cellule", () => {
-    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>nichtGesendeteSchichten\(/);
+    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>vw\.urlaubFreigaben===undefined\?new Map\(\):nichtGesendeteSchichten\(/);   // tour 4 (P3) : aucune marque tant que les urlaubFreigaben ne sont pas lues
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{ngS\}\/>/);
   });
   it("la carte de la grille de semaine porte la même marque", () => {

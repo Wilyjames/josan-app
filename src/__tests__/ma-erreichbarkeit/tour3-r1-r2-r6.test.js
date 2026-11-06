@@ -112,9 +112,13 @@ describe("R2 · une personne (maId) sous deux noms de cellule : UN message, tout
   it("renvoi : une fois envoyée sous ses deux noms, plus rien à envoyer ; un seul nom reçu → la personne a reçu", () => {
     const ws = { [wKey(TAG, "Jon Doe")]: "2026-11-05T10:00:00Z", [wKey(TAG, "John Doe")]: "2026-11-05T10:00:00Z", [wKey(TAG, "Max Muster")]: "2026-11-05T10:00:00Z" };
     expect(PS.planSendenLage({ week: W, waState: ws, stammdaten: STAMM }).zuSenden).toEqual([]);
-    // reçue sous « Jon Doe » seulement (lien wa.me d'avant) : la personne a reçu — pas de second message
+    // Tour 4 (P1, relecture du tour 3) — CORRIGÉ, ce n'est pas une borne relâchée :
+    // ce banc figeait « un seul nom reçu → la personne a reçu ». C'était faux :
+    // reçue sous « Jon Doe » seulement (le lien wa.me d'avant n'écrivait qu'un
+    // nom), la cellule « John Doe » du mardi n'a JAMAIS été envoyée. « Reçu » se
+    // juge par nom de cellule : la personne reste à envoyer (un seul message).
     const nurJon = { [wKey(TAG, "Jon Doe")]: "2026-11-05T10:00:00Z", [wKey(TAG, "Max Muster")]: "2026-11-05T10:00:00Z" };
-    expect(PS.planSendenLage({ week: W, waState: nurJon, stammdaten: STAMM }).zuSenden).toEqual([]);
+    expect(PS.planSendenLage({ week: W, waState: nurJon, stammdaten: STAMM }).zuSenden).toEqual(["John Doe"]);
   });
   it("sans maId commun (homonymes ma-1 / ma-2, même nom) : rien ne change — un nom, un message (comme avant)", async () => {
     const lage = PS.planSendenLage({ week: W, waState: {}, stammdaten: STAMM });

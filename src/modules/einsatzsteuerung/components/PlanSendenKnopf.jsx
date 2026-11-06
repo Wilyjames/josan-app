@@ -25,7 +25,7 @@ import { planAnAlleSenden, planSendenLage, versandUnvollstaendig } from "../plan
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
-  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null }) {
+  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) {
   // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
   // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
   // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
@@ -59,6 +59,16 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre
   //  en ambre, en toutes lettres — une couleur seule ne se lit pas.
+  //  LAUF 4 · tour 4 (P3) — tant que les urlaubFreigaben ne sont pas lues, le
+  //  compteur serait gonflé (un Urlaub n'écarte personne) : la ligne dit
+  //  « wird geprüft », sans chiffre ni bouton.
+  if (pruefung === "laedt") return (
+    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={null}>
+      <div className="geld-banner no-print reihe">
+        <b>📨 {tt("Plan senden")}</b>
+        <span className="fns" data-testid="plan-senden-pruefung">{tt("wird geprüft")}</span>
+      </div>
+    </DispoFalte>);
   const n = lage.zuSenden.length;
   //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
   //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
@@ -85,6 +95,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
             : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+        {pruefung === "fehler" && <span className="wchip red" data-testid="plan-senden-pruefung">⚠ {tt("Prüfung nicht möglich")}</span>}
         {ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"

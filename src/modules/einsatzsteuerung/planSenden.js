@@ -138,10 +138,13 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, ausser 
   const alle = planEmpfaenger(einsaetze);
   const mitFiche = alle.filter((n) => ficheFuer(stammdaten, n, einsaetze));
   const ws = waState || {};
-  //  l'heure d'envoi d'une personne : la PLUS ANCIENNE de ses noms de cellule
-  //  (un nom jamais envoyé n'en a pas ; aucun → jamais reçu).
-  const gesendetVon = (n) => namenVon(n).map((x) => ws[wKey(week && week.tag, x)]).filter(Boolean).sort()[0] || null;
-  const offen = mitFiche.filter((n) => !gesendetVon(n));
+  //  Tour 4 (P1) — « REÇU » SE JUGE PAR NOM DE CELLULE. Un nom de cellule qui
+  //  porte des Schichten et n'a pas d'heure d'envoi n'a rien reçu (le lien
+  //  wa.me d'avant n'écrivait qu'un nom : le mardi sous « John Doe » ne partait
+  //  jamais). La personne garde UN message, qui part dès qu'un de ses noms n'a
+  //  pas reçu (offen) ou a changé depuis SON envoi (veraltet).
+  const waVon = (x) => ws[wKey(week && week.tag, x)] || null;
+  const offen = mitFiche.filter((n) => namenVon(n).some((x) => !waVon(x)));
   // ------------------------------------------------------------
   //  24.10.2026, troisième ordre de Wilfrid sur le même geste : « il doit
   //  avoir un système d'assistance qui lui rappelle qu'une modification
@@ -168,11 +171,11 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, ausser 
       }
     });
   }
-  const veraltet = mitFiche.filter((n) => {
-    const gesendet = gesendetVon(n);
-    const stand = namenVon(n).map((x) => neuester.get(namensSchluessel(x))).filter(Boolean).sort().pop();
+  const veraltet = mitFiche.filter((n) => !offen.includes(n) && namenVon(n).some((x) => {
+    const gesendet = waVon(x);
+    const stand = neuester.get(namensSchluessel(x));
     return !!gesendet && !!stand && stand > gesendet;
-  });
+  }));
   return { einsaetze, alle, mitFiche, offen, veraltet, zuSenden: [...offen, ...veraltet] };
 }
 
@@ -261,6 +264,23 @@ export function personenKanon(einsaetze, stammdaten = null) {
   };
   return { eins, namenVon };
 }
+/** Tour 4 (P1) — les clés state:wa d'UNE personne : celles de TOUS ses noms
+ *  de cellule (même maId). Le lien wa.me n'écrivait que le nom choisi : le
+ *  reste de la semaine (« John Doe ») comptait comme jamais reçu. Deux
+ *  homonymes (un nom, deux maId) : seule la clé de ce nom — on ne marque pas
+ *  les cellules d'un autre. */
+export function waSchluesselDerPerson(week, eins, name) {
+  const tag = week && week.tag;
+  const k = wKey(tag, name);
+  const ids = new Set((eins || []).filter((e) => e && e.maId && wKey(tag, e.zellName || e.name) === k).map((e) => String(e.maId).trim()));
+  if (ids.size !== 1) return [k];
+  const [id] = ids;
+  //  une clé que partage un AUTRE maId (homonyme) n'est jamais écrite : on ne
+  //  déclare pas reçu le plan de quelqu'un d'autre
+  const fremd = new Set((eins || []).filter((e) => e && e.maId && String(e.maId).trim() !== id).map((e) => wKey(tag, e.zellName || e.name)));
+  return [...new Set([k, ...(eins || []).filter((e) => e && String(e.maId || "").trim() === id)
+    .map((e) => wKey(tag, e.zellName || e.name)).filter((x) => !fremd.has(x))])];
+}
 const zellSicht = (e) => (e && e.zellName ? { ...e, name: e.zellName } : e);
 
 /** Tour 2 (M3) — la fiche d'un destinataire : par le maId que ses Schichten
@@ -326,7 +346,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
-  if (!names.length) return false;
+  if (!names.length) { toast(tt("Niemand angesprochen"), "warn"); return false; }   //  Tour 4 (P3) : jamais un clic muet
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;

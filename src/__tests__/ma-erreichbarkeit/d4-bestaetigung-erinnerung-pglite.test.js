@@ -95,7 +95,7 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
   });
   it("droits : aucun EXECUTE pour anon ni authenticated", async () => {
     for (const rolle of ["anon", "authenticated"])
-      for (const f of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb)"])
+      for (const f of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb)"])
         expect((await eins(`select has_function_privilege($1, $2, 'execute') ok`, [rolle, f])).ok, `${rolle} · ${f}`).toBe(false);
     expect((await eins(`select prosecdef from pg_proc where proname = 'bestaetigung_erinnern'`)).prosecdef).toBe(true);
   });

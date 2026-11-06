@@ -44,6 +44,8 @@ export function useVerwaltung() {
       // un Urlaub (« offen », « abgelehnt », « freigegeben »). `undefined` tant que
       // la lecture n'a pas eu lieu : le plan ne sait pas encore, il n'écarte personne.
       urlaubFreigaben: q.data ? (daten.urlaubFreigaben || {}) : undefined,
+      // Tour 4 (P3) : « gelesen », « laedt » ou « fehler » — l'écran le dit au lieu d'un compteur gonflé.
+      urlaubFreigabenStand: q.data ? "gelesen" : q.isError ? "fehler" : "laedt",
       maFunktionen: daten.maFunktionen,
       medizinischZugriffe: daten.medizinischZugriffe,
       psaArtikel: daten.psaArtikel,

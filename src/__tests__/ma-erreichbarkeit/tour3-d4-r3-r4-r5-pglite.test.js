@@ -141,7 +141,7 @@ describe("S6 · la migration se rejoue, sans ouvrir de droit", () => {
     await spielen(db, f); await spielen(db, f);
     expect((await lauf("2026-11-06T12:00:00Z")).lauf).toBe("gelaufen");
     for (const rolle of ["anon", "authenticated"])
-      for (const fn of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb)", "public.ma_fristen_glocken(date)"])
+      for (const fn of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb, jsonb, jsonb)", "public.ma_fristen_glocken(date)"])
         expect((await eins(`select has_function_privilege($1,$2,'execute') ok`, [rolle, fn])).ok, `${rolle} · ${fn}`).toBe(false);
   });
 });
