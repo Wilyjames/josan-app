@@ -14,6 +14,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { maSchreiben } from "./_ps01-schreiben.js";
 
 const MA = "00000000-0000-4000-8000-00000000f501";
 const MAID = "ma-probe-1";
@@ -32,8 +33,8 @@ async function alsMa(fn) {
 }
 const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
 const conf2Lesen = async () => JSON.parse((await q("select value from public.app_state where key='state:conf2'"))[0].value);
-const schreibeConf2 = (wert) => alsMa(() => q("update public.app_state set value = $1 where key = 'state:conf2'", [JSON.stringify(wert)]));
-const schreibeConf = (wert) => alsMa(() => q("update public.app_state set value = $1 where key = 'state:conf'", [JSON.stringify(wert)]));
+const schreibeConf2 = (wert) => maSchreiben(db, alsMa, "state:conf2", wert);
+const schreibeConf = (wert) => maSchreiben(db, alsMa, "state:conf", wert);
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
