@@ -343,7 +343,11 @@ export class Spieler {
       }
     }
     const u = await uhrSetzen(e.page, g.uhr);
-    if (!u || !u.ok) return { ok: false, ursache: "sitzung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
+    // UNE HORLOGE QUI NE SE POSE PAS N'EST PAS UNE SESSION MORTE (défaut de
+    // 322d6cfe6) : la page ne montre pas le formulaire de connexion, c'est
+    // l'outillage de la page (addInitScript) qui manque. Sous « sitzung »,
+    // elle déclenchait une reconnexion qui ne pouvait rien y changer.
+    if (!u || !u.ok) return { ok: false, ursache: "umgebung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
     if (!schirm) return { ok: true, grund: "écran courant" };
     let ziel;
     try { ziel = schirmAdresse(schirm, g.tag, { profil }); } catch (err) { return { ok: false, ursache: "rezept", grund: err.message }; }

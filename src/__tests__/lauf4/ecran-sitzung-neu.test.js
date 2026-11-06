@@ -15,7 +15,10 @@
 //      rejoue le geste depuis l'état neuf, et la preuve le dit ;
 //    ③ une reconnexion qui échoue laisse le geste BLOCKED « sitzung », avec
 //      le motif de la porte — jamais un vert ;
-//    ④ jamais de reconnexion à blanc, ni pour une autre cause que la session.
+//    ④ jamais de reconnexion à blanc, ni pour une autre cause que la session ;
+//    ⑤ une horloge qui ne se pose pas n'est PAS une session morte : la page ne
+//      montre pas le formulaire de connexion, la cause est « umgebung », et
+//      personne n'est reconnecté (défaut de 322d6cfe6).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
@@ -116,6 +119,23 @@ describe("LAUF 4 · écran · la session morte se reconnecte une fois, puis le g
     expect(r.statut).toBe("BLOCKED");
     expect(r.ursache).not.toBe("sitzung");
     expect(appels).toEqual([]);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ l'horloge qui ne se pose pas : cause « umgebung », pas « sitzung », et aucune reconnexion", async () => {
+    const appels = [];
+    const b = buehne({ neuAnmelden: async (konto) => { appels.push(konto); return { konto, lebt: true, grund: "connecté" }; } });
+    // la session est VIVANTE (la maison est là, pas de formulaire) ; seule
+    // l'horloge manque à la page, comme un addInitScript qui n'a pas pris
+    const einrichten = b.spieler.einrichten.bind(b.spieler);
+    b.spieler.pool.einrichten = async (c, k) => { await einrichten(c, k); c.initScripts = c.initScripts.filter((x) => !/window\.__josanUhr\s*=/.test(x)); };
+    const r = await b.spieler.geste(GESTE);
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.ursache).toBe("umgebung");
+    expect(r.grund).toMatch(/horloge/);
+    expect(r.neuAngemeldet).toBeUndefined();
+    expect(appels).toEqual([]);
+    expect(b.browser.journal.filter((j) => j.tat === "click")).toEqual([]);
     await b.spieler.pool.alleSchliessen();
   });
 });
