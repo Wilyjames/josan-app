@@ -1,4 +1,4 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 23:38Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 23:50Z
 - 24 fenêtres de lot (nouvelles : B.css css-mobile, B.h2 h2-mineurs-reprise ; B.hotfix recyclé en sante-prod) : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
 - ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
 - PROCHAINES ÉTAPES (23:38Z) :
@@ -19,7 +19,7 @@
     - B.kvdroits (A10/A11 + rebase) ;
     - B.trig (kv_paritaet_lesen) ;
   - au repos, en attente de verdict : B.faul, B.notif, B.dispo, B.fuhrpark, B.notation, B.hotfix, B.css.
-- Fenêtres archivées : B.paie (23:38Z) ; B.stat, B.fuhrpark, B.r1 (23:08Z) ; B.notation (22:58Z) ; B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
+- Fenêtres archivées : B.df, B.rouges (23:50Z) ; B.paie (23:38Z) ; B.stat, B.fuhrpark, B.r1 (23:08Z) ; B.notation (22:58Z) ; B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
 - Règle droits-fuites (arbitrage de C, confirmé par B, 21:46Z) : diffusée à 14 fenêtres. Toutes attendent un verdict, ou un rebase sur la prod du train 23.
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
 - PRIO 0 paie : zf01, r1 (= ZF-06 = PS-06), kosten K02 et K03, lohn (L-B1), ps01, lohndroits.
