@@ -47,7 +47,7 @@ Cadre de la relecture :
 ### Majeur
 
 **MJ1 — Un faux négatif qui ne se solde jamais : le clic renvoie le plan à la même personne à chaque fois.**
-Fichiers : `src/modules/einsatzsteuerung/planSenden.js:296-307` (`waSchluesselSchreibbar`) et `planSenden.js:403` (in-app). Effets visibles en `PlanSendenKnopf.jsx:105-110` et `nichtGesendeteSchichten`.
+Fichiers : `src/modules/einsatzsteuerung/planSenden.js:297-306` (`waSchluesselSchreibbar`) et `planSenden.js:403` (in-app). Effets visibles en `PlanSendenKnopf.jsx:105-110` et `nichtGesendeteSchichten`.
 
 Scénario (sonde B, rejouée sur une semaine normale et sur une semaine à cheval) :
 - ma-7 a pour fiche « John Doe ». Il a « Jon Doe » le lundi et « John Doe » le mardi.
@@ -71,7 +71,7 @@ Piste de correction, à trancher par la coordination : une cellule qui ne peut p
   - L'in-app, qui traite les deux dans un même lot, solde le cas (`apres=[]`). C'est une limite assumée de la règle, mais elle n'est écrite nulle part.
   - Sur le fuzz : 794 mondes sur 1498 gardent une clé manquante après le wa.me de chaque destinataire. Ce chiffre vaut 0 sur 458f3af59.
 - **m2 — m-401 : le trou de la fenêtre de grâce** (sonde F2).
-  - Fichiers : `src/modules/verwaltung/urlaubFreigabenLesen.js:30-38` et `src/lib/sitzung-tot.js:126-146`.
+  - Fichiers : `src/modules/verwaltung/urlaubFreigabenLesen.js:30-41` et `src/lib/sitzung-tot.js:126-146`.
   - Après un refresh « sans effet », `sitzungTotMelden` ne lève plus le garde pendant 5 s (`sperreBis`). Un 401 en vol dans cette fenêtre est justement le cas que décrit le hotfix n°15.
   - Ce 401 passe par `storage.js:491` sans `leseFehlerMelden`. La lecture rend alors `{"stand":"gelesen","freigaben":{}}`, avec `garde=false` et `registre=false`.
 - **m3 — Silence des autres clés sur un 401** (sonde F3). `state:antraege`, lu par `abwesenheitsLeser`, et `state:conf2`, lu par `abgelehntLeser`, ne s'inscrivent nulle part. Le risque reste conservateur : personne n'est écarté, et l'écriture de `state:msgs` tombe de toute façon sur une session morte.
