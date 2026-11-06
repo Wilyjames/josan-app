@@ -33,7 +33,21 @@ export function standNormalisieren(roh) {
   const am = amNormalisieren(roh.am);
   if (!am) return null;
   const v = typeof roh.von === "string" ? roh.von.trim() : "";
+  // 06.11.2026 · hotfix Schicht a) — « une écriture du MA ne doit jamais
+  // cacher sa propre Schicht ». Le tampon posé par un Mitarbeiter le dit
+  // (`ma: true`) et garde la date du dernier changement du planificateur
+  // (`plan`, ou null s'il n'y en a pas) : c'est elle seule que lisent la
+  // visibilité et « veraltet » (`planAm`). `am` reste le dernier état (410 ①).
+  if (roh.ma === true) return { am, von: v || null, ma: true, plan: amNormalisieren(roh.plan) };
   return { am, von: v || null };
+}
+
+/** La date du dernier changement fait par le PLANIFICATEUR : `am`, sauf
+ *  quand le tampon vient d'un Mitarbeiter (alors `plan`, ou null). */
+export function planAm(roh) {
+  const st = standNormalisieren(roh);
+  if (!st) return null;
+  return st.ma ? st.plan : st.am;
 }
 
 /** Deux heures ISO comparées sur le temps, pas sur le texte (un « Z » et un

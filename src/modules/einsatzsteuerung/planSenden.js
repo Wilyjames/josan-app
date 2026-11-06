@@ -32,11 +32,11 @@ import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { wKey, wochenStatus } from "../bestaetigung/logic.js";
-import { amVergleich } from "../../lib/schichtStand.js"; import { berlinTagPlus } from "../../lib/dates.js";   //  06.11 hotfix : la Schicht ajoutée après l'envoi (weltFuerMa)
+import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlinTagPlus } from "../../lib/dates.js";   //  06.11 hotfix : la Schicht ajoutée après l'envoi (weltFuerMa)
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
-import { berlinTag, heuteIso } from "../../lib/dates.js";
+import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
@@ -89,6 +89,19 @@ export const planSendenEinsaetze = (week) =>
 //  (comptage en lecture seule), pas par une porte ouverte sans envoi.
 //  `monday` et `heute` restent dans la signature (huit appelants) ; le jour ne
 //  décide plus de rien ici.
+/**
+ *  06.11.2026 · hotfix Schicht c) (m1 du relecteur) — UNE CLOCHE DE SCHICHT
+ *  VERS UN MITARBEITER n'existe que si sa Schicht existe pour lui : semaine
+ *  envoyée (`state:wa`), ou semaine entièrement passée (variante b, lecture
+ *  seule). Semaine illisible → non (« aucune exception »). Fonction pure.
+ */
+export function glockeFuerMaGesendet({ tag, name, waState, heute }) {
+  if ((waState || {})[wKey(tag, name)]) return true;
+  const mo = montagVonWeekTag(tag);
+  if (!mo) return false;
+  return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());
+}
+
 export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
   void monday; void heute;
   return !!(waState || {})[wKey(tag, name)];
@@ -148,7 +161,9 @@ export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
   const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
   if (!gesendet) return !!montag && berlinTagPlus(montag, 6) < h;   //  (b) semaine passée : lecture seule
   const D = ((block && block.days) || [])[d];
-  const am = D && D.stand && D.stand.am;
+  //  hotfix Schicht a) : la date du PLANIFICATEUR — une écriture du
+  //  Mitarbeiter (`stand.ma`) ne cache jamais une Schicht.
+  const am = D && planAm(D.stand);
   if (!am) return true;
   const tagIso = montag ? berlinTagPlus(montag, d) : "";
   if (tagIso && tagIso < h) return true;   //  jour passé d'une semaine envoyée
@@ -227,7 +242,7 @@ export function planSendenLage({ week, waState, stammdaten, eins = null }) {
   for (const b of (week && week.blocks) || []) {
     if (!b || !Array.isArray(b.days)) continue;
     b.days.forEach((D, d) => {
-      const am = D && D.stand && D.stand.am;
+      const am = D && planAm(D.stand);   //  hotfix a) : pas la saisie du MA
       if (!am) return;
       for (const p of b.pers || []) {
         const z = (p.perDay || [])[d];
