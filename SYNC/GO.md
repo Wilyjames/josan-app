@@ -397,3 +397,11 @@ Le reste a été contrôlé et est conforme. Aucun autre élément ancré ni auc
   - À l'ancre 6234d4d5d : 184 NON_JUGEABLE avant, 0 maintenant.
   - Seuls des outils sont touchés (src/__tests__/lauf4, scripts/v10/lauf4/harmonie) ; le code de l'app n'est pas modifié.
   - Prévu pour le train 21 (B) et le train de A, avec la chaîne rejouée après fusion.
+- **04:30 Berlin, lot H3, tour 1** : 3 correctifs ACCEPTÉS par relecture adverse avec mutants :
+  - **coord/h3-fahrgemeinschaft @ ab3dc0fea** (poussé, 9 mutants sur 9) ;
+  - **coord/h3-appjsx-dup @ a74501605** (poussé ; correction dans duplikationSchreiben.js, App.jsx intouché) ;
+  - **coord/h3-verwaltung @ fc7d29458** (renforcé au tour 2 pour la lecture 401).
+  2 sont REJETÉS et partent au tour 2 (w34s8ina5) :
+  - **chat** : une lecture 401 (session morte) n'est pas vue par leseFehlerFuer, donc un fil peut être écrasé. On passe par frischGelesen.
+  - **backup** : kontrollen ⑦ passe au rouge, car une citation de backup.js:133 a été déplacée. Il faut aussi retirer le drapeau RUECKWEG quand le refus arrive avant toute écriture.
+  À la fin : assemblage de coord/h3 sur ca85b48a4, la suite, puis portage sur A et B.
