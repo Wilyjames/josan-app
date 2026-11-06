@@ -206,7 +206,7 @@ describe("S1 · ② EIN · la session Mitarbeiter ne lit que sa liste blanche", 
   });
   it("le Mitarbeiter garde ce qu'il écrit et ce que ses écrans lisent", () => {
     const ein = U.ein.ma.lesbar;
-    for (const k of ["app:ui", "plan:index", "state:hinweise", "state:brett", "state:brettack", "state:anschlaege", "state:unterkunft",
+    for (const k of ["app:ui", "plan:index", "state:brett", "state:brettack", "state:anschlaege",
       "state:abschluss", "state:lnanfragen", "state:sakrakanal", "geo:abc", "route:abc", "foto:anna-a",
       "state:chatindex",
       "state:fileindex", "state:nichtkonformitaeten", "state:notifstatus", "state:anschlag_lesungen", "state:dokumentregister",
@@ -215,6 +215,12 @@ describe("S1 · ② EIN · la session Mitarbeiter ne lit que sa liste blanche", 
   });
   it("DROITS-FUITES B1 (06.11.2026) : ce qu'il écrit sans le lire en entier — sa part « ma » (20261106120000)", () => {
     for (const name of ["ma", "ma2"]) for (const k of B1_SCHLUESSEL) {
+      expect(U.ein[name].lesbar[k], `${name} ${k}`).toBe(false);
+      expect(WEISS.eigen, k).toContain(k);
+    }
+  });
+  it("KV-DROITS (06.11.2026, 20261108100000) : unterkunft et hinweise — sa part « ma », plus la ligne entière", () => {
+    for (const name of ["ma", "ma2"]) for (const k of ["state:unterkunft", "state:hinweise"]) {
       expect(U.ein[name].lesbar[k], `${name} ${k}`).toBe(false);
       expect(WEISS.eigen, k).toContain(k);
     }

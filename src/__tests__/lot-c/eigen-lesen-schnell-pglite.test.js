@@ -38,6 +38,10 @@ KONTEN.mitarbeiter.ma = MA_ID; KONTEN.mitarbeiter.name = MA_NAME;
 
 const { werte: WERTE } = welt();
 WERTE["state:dispoprofiles"]["einsatzleiter@lotc.test"] = { name: "EL", tel: "0", geburtstag: "1970-01-01" };
+// KV-DROITS (06.11.2026, 20261108100000) : unterkunft et hinweise ont désormais une part « ma » — la Welt les porte.
+WERTE["state:hinweise"] = { "0_0": "Tor A", "0_1": GEHEIM_M2 };
+WERTE["state:unterkunft"] = { unterkuenfte: [{ id: "uk1", name: "Haus Nord", adresse: "Nordweg 1", kontakt: "0", kostenMonat: 900, belegungen: [
+  { id: "b1", maId: MA_ID, name: MA_NAME, von: "2026-11-01", bis: "2026-11-30" }, { id: "b2", maId: MA2_ID, name: MA2_NAME, notiz: GEHEIM_M2 }] }] };
 // DROITS-FUITES B1 (06.11.2026, 20261106120000) : sept clés ont désormais une part « ma » — la Welt les porte.
 {
   const k = (n) => `KW45_${String(n).toLowerCase()}`;
