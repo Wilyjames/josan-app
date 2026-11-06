@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- l'invite partage ses décisions pures avec son banc (comme QrCode.jsx) */
 // ============================================================
 //  PushEinladung — 03.11.2026 (Inhaber : « décide selon ton Vorschlag »).
 //
@@ -11,41 +12,85 @@
 //  Ein Knopf « Aktivieren » (derselbe Weg wie PushOptIn : subscribeToPush),
 //  ein « Später » (14 Tage Ruhe auf DIESEM Gerät). Kein Zwang, kein Dialog
 //  beim Laden : die Erlaubnis fragt der Browser erst nach dem Antippen.
+//
+//  06.11.2026 · rappels-push (P2 et relance, RAPPELS-PUSH/PLAN.md §4 quater) :
+//  le rythme vit dans einladungRhythmus.js — « Später » dégressif (lendemain,
+//  puis 7 jours, puis 30), une invite par jour tous endroits confondus, remise
+//  à zéro une fois abonné ; P2 : navigateur bloqué → une ligne qui explique,
+//  tous les 14 jours ; sur PC sans téléphone, la carte QR (PushAufsHandy) a la
+//  priorité et l'invite se retire.
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush } from "../push.js";
 import { iosOhneInstallation, installHinweisZeigen } from "../iosInstallation.js";   // E5 : iPhone ohne Installation
+import { SPAETER_KEY, einladungRuht as rhythmusRuht, spaeterMerken, zuruecksetzen, tagFrei, tagBelegen, verweigertRuht, verweigertMerken } from "../einladungRhythmus.js";
+import { istMobil, pushAbdeckungLesen } from "../pushAbdeckung.js";
 
-export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
-export const EINLADUNG_RUHE_TAGE = 14;
+export const EINLADUNG_RUHE_KEY = SPAETER_KEY;
 
-/** true, wenn « Später » auf diesem Gerät noch gilt. Nie ein Fehler (privates Fenster). */
-export function einladungRuht(jetzt = Date.now()) {
-  try {
-    const t = Number(window.localStorage.getItem(EINLADUNG_RUHE_KEY) || 0);
-    return t > 0 && jetzt - t < EINLADUNG_RUHE_TAGE * 864e5;
-  } catch { return false; }
-}
+/** true, wenn « Später » auf diesem Gerät noch gilt (Rhythmus : morgen, 7 Tage, 30 Tage). Nie ein Fehler. */
+export function einladungRuht(jetzt = Date.now()) { return rhythmusRuht(jetzt); }
 
 /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
 export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
 
+/** Sur PC (pas un téléphone) dont le compte n'a aucun téléphone abonné : la carte QR passe d'abord. */
+export const qrHatVorrang = (mobil, abdeckung) =>
+  !mobil && !!abdeckung && !!abdeckung.eigen && abdeckung.eigen.handy === false;
+
+/** Ce que montre l'invite : "einladung" | "verweigert" | null. Une seule par jour (frei), jamais avant la carte QR. */
+export function einladungArt({ status, ruht, verweigertRuht: vRuht, frei, qrHatVorrang: qr }) {
+  if (!frei || qr) return null;
+  if (status === "verweigert") return vRuht ? null : "verweigert";
+  return einladungZeigen(status, ruht) ? "einladung" : null;
+}
+
+/** P2 : le navigateur a bloqué. Une ligne qui explique, sans bouton qui insiste. */
+export function VerweigertZeile({ onOk }) {
+  return (
+    <aside className="push-einladung" data-anker="start.push-blockiert" aria-label={tt("Benachrichtigungen")}>
+      <span className="push-einladung-zeichen" aria-hidden="true">🔕</span>
+      <div className="push-einladung-text">
+        <b>{tt("Benachrichtigungen sind im Browser blockiert")}</b>
+        <span>{tt("Schloss-Symbol neben der Adresse → „Benachrichtigungen“ → „Erlauben“, dann die Seite neu laden.")}</span>
+      </div>
+      <div className="push-einladung-knoepfe">
+        <a className="push-einladung-ja" href="/download/" data-anker="start.push-blockiert.ja">{tt("So erlaubst du sie")}</a>
+        <button type="button" className="push-einladung-spaeter" onClick={onOk}>{tt("Ok")}</button>
+      </div>
+    </aside>
+  );
+}
 
 export default function PushEinladung({ toast = null }) {
+  const [mobil] = useState(() => istMobil());
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
   const [hinweis, setHinweis] = useState("");
   const [weg, setWeg] = useState(() => einladungRuht());
+  const [vRuht, setVRuht] = useState(() => verweigertRuht());
+  // Sur PC, on attend la réponse du serveur avant de décider (sinon l'invite clignote puis cède à la carte QR).
+  const [abdeckung, setAbdeckung] = useState(undefined);
 
   useEffect(() => {
-    if (weg) return undefined;
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setStatus(s); }, () => {});
+    if (!mobil) pushAbdeckungLesen().then((a) => { if (lebt) setAbdeckung(a); }, () => { if (lebt) setAbdeckung(null); });
     return () => { lebt = false; };
-  }, [weg]);
+  }, [mobil]);
+  useEffect(() => { if (status === "aktiv") zuruecksetzen(); }, [status]);
 
-  if (installHinweisZeigen(status, weg, iosOhneInstallation())) return (
+  const bereit = mobil || abdeckung !== undefined;
+  const frei = tagFrei("einladung");
+  const qr = qrHatVorrang(mobil, abdeckung);
+  const ios = bereit && frei && !qr && installHinweisZeigen(status, weg, iosOhneInstallation());
+  const art = bereit ? einladungArt({ status, ruht: weg, verweigertRuht: vRuht, frei, qrHatVorrang: qr }) : null;
+  const sichtbar = ios || !!art;
+  useEffect(() => { if (sichtbar) tagBelegen("einladung"); }, [sichtbar]);
+  useEffect(() => { if (art === "verweigert") verweigertMerken(); }, [art]);
+
+  if (ios) return (
     <aside className="push-einladung" data-anker="start.push-installieren" aria-label={tt("Benachrichtigungen")}>
       <span className="push-einladung-zeichen" aria-hidden="true">📲</span>
       <div className="push-einladung-text">
@@ -54,18 +99,14 @@ export default function PushEinladung({ toast = null }) {
       </div>
       <div className="push-einladung-knoepfe">
         <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
-        <button type="button" className="push-einladung-spaeter" onClick={() => {
-          try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster */ }
-          setWeg(true); }}>{tt("Später")}</button>
+        <button type="button" className="push-einladung-spaeter" onClick={() => { spaeterMerken(); setWeg(true); }}>{tt("Später")}</button>
       </div>
     </aside>
   );
-  if (!einladungZeigen(status, weg)) return null;
+  if (art === "verweigert") return <VerweigertZeile onOk={() => setVRuht(true)} />;
+  if (art !== "einladung") return null;
 
-  const spaeter = () => {
-    try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster : nur für jetzt */ }
-    setWeg(true);
-  };
+  const spaeter = () => { spaeterMerken(); setWeg(true); };
   const aktivieren = async () => {
     setBusy(true);
     try {
