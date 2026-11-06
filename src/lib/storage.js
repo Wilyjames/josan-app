@@ -319,7 +319,7 @@ export const istKollision=(e)=>!!(e&&e.kollision);
 //  reseau. Ce banc-la n'a pas ete joue ; ce commentaire ne promet donc rien
 //  sur lui.
 // ============================================================
-const nachKollision=new Set();
+const nachKollision=new Set(),leseOhneVersion=new Set();   // H2 · storage.js:492 (06.11.2026) : clés dont la DERNIÈRE lecture de cet onglet est tombée (hors session morte) — la valeur servie (miroir, MEM, repli) n'a pas de version lue ; levée par la lecture réussie suivante
 // §14.3 (Konzept Optimierung 08.08) : « conflit → Daten wurden
 // zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
 // Ce message n'arrive QU'APRÈS les dix reprises : dans la vie normale, la
@@ -465,7 +465,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
     if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
     try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
-      sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
+      sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
       if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       if(stand)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
@@ -489,7 +489,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
       if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(key,e);   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien »
-      versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+      if(!istSitzungTot(e))leseOhneVersion.add(key);versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
@@ -823,14 +823,14 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
     // rejuge devant le réseau, sur l'état que la file vient de produire :
     // même refus, même mise en file, même doctrine.
-    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
+    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else nachKollision.add(key);}if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
     try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
-      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
+      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){leseOhneVersion.delete(key);versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto){zeileBlobGeschrieben(key,json);zeileTextV(key,json,r&&r.version);zeileHerkunft(key,val,json,zeileUhr());zeileBeobachtet(key,json,true);}if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
@@ -841,7 +841,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
-      if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision
+      if(ausSpiegel&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
       if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
