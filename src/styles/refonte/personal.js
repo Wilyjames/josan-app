@@ -105,7 +105,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
 
 /* == écran : 57 Medizinische Unterlagen == */
 .rf-personal-med .sec-b>.hint:not(.orange){background:transparent;border:1px dashed var(--linie-stark);border-radius:12px;padding:12px 14px;font-size:12.5px}
-.rf-personal-med .kf-liste{gap:0;border:var(--bd);border-radius:14px;overflow:hidden;background:var(--flaeche)}
+.rf-personal-med .kf-liste{gap:0;border:var(--bd);border-radius:14px;background:var(--flaeche)}
 .rf-personal-med .kf-liste>.kf-item:not(.blau){border-left-color:transparent;padding:12px 18px}
 .rf-personal-med .kf-item-t{min-width:0;overflow-wrap:break-word}
 .rf-personal-med .kf-item-h .btn-ghost.sm{min-height:28px;border-radius:8px}

@@ -35,7 +35,7 @@ ${ROOT},.seg.rf-komm-volet{--rf-k-nacht:#1B2537;--rf-k-nacht-tx:#FFFFFF;--rf-k-p
 [data-theme=dark] ${ROOT},[data-theme=dark] .seg.rf-komm-volet{--rf-k-nacht:#2F3C57;--rf-k-nacht-tx:#FFFFFF;--rf-k-papier:#171D27;--rf-k-hell:#26221A;--rf-k-goldrand:#5A4A26;--rf-k-rand:#3A4656;--rf-k-leise:#9AA4B2;--rf-k-neu-tx:#A4AFBE;--rf-k-ok-rand:#2A4A34;--rf-k-seg-schatten:0 1px 2px rgba(0,0,0,.4)}
 
 /* == le jeu commun : cartes, en-têtes, tuiles, tableaux, pastilles, boutons, champs == */
-${SEC()}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};overflow:hidden}
+${SEC()}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
 ${SEC(">.sec-h")}{background:var(--flaeche);padding:14px 18px;gap:10px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich)}
 ${SEC(">.sec-h:after")}{display:none}
 ${SEC(">.sec-h>.sec-n")}{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:10px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
@@ -92,7 +92,7 @@ ${k(".seg2>button")}{min-height:30px;padding:0 12px;border:0;border-radius:8px;b
 ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:var(--rf-k-seg-schatten)}
 
 /* == 31 Mitteilungen : la file des Anfragen en une carte, des lignes de conversation == */
-.rf-komm-msgs .mz-schlange{gap:0;padding:0;border-radius:20px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:${SCHATTEN};overflow:hidden}
+.rf-komm-msgs .mz-schlange{gap:0;padding:0;border-radius:20px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:${SCHATTEN}}
 .rf-komm-msgs .mz-leiste{padding:12px 14px;gap:10px 16px;border-bottom:1px solid var(--linie-weich)}
 .rf-komm-msgs .mz-filter{gap:2px;padding:3px;border:1px solid var(--linie);border-radius:10px;background:var(--rf-k-papier)}
 .rf-komm-msgs .mz-filter-chip{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--tx-muted);font-size:13px;font-weight:600}
@@ -151,7 +151,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-tag.ok{background:var(--st-ok-fl);color:var(--st-ok)}
 .rf-komm-wa .wax-dot.ok{background:var(--st-ok)}
 .rf-komm-wa .wax-dot.ab{background:var(--st-gefahr)}
-.rf-komm-wa .wax-detail{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};overflow:hidden}
+.rf-komm-wa .wax-detail{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
 .rf-komm-wa .wax-dhead{padding:16px 18px;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--linie-weich)}
 .rf-komm-wa .wax-dname{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--tinte)}
 .rf-komm-wa .wax-dmeta{font-size:13px;font-weight:500;color:var(--tx-muted)}

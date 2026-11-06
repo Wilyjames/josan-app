@@ -179,7 +179,7 @@ ${k(".nk-d-grund", N)}{font-size:13px}
 ${k(".nk-paar dt,.nk-m-art,.nk-feld-l", N)}{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tx-muted)}
 ${k(".nk-paar dd", N)}{font-size:13px}
 ${k(".nk-fehlt-p", N)}{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:999px;background:var(--st-warn-fl);color:var(--st-warn);font-size:12px;font-weight:600}
-${k(".nk-m-liste", N)}{gap:0;border:1px solid var(--linie-weich);border-radius:14px;overflow:hidden}
+${k(".nk-m-liste", N)}{gap:0;border:1px solid var(--linie-weich);border-radius:14px}
 ${k(".nk-m", N)}{background:var(--rf-qm-hell);border:0;border-top:1px solid var(--linie-weich);border-radius:0;padding:10px 14px;font-size:13px}
 ${k(".nk-m-liste>.nk-m:first-child", N)}{border-top:0}
 ${k(".nk-m-s", N)}{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--st-warn-fl);color:var(--st-warn);font-size:12px;font-weight:600}
@@ -225,7 +225,7 @@ ${k(".amp-z.amp-z-da,.amp-stand.amp-stand-vorhanden", A)}{background:var(--st-ok
 ${k(".amp-z.amp-z-fehlt,.amp-stand.amp-stand-fehlt", A)}{background:var(--st-warn-fl);color:var(--st-warn)}
 ${k(".amp-z.amp-z-stumm,.amp-stand.amp-stand-nicht_gemessen", A)}{background:transparent;border:1px dashed var(--rf-qm-rahmen);color:var(--tx-muted);font-weight:500}
 ${k(".amp-herkunft,.amp-urteil", A)}{font-size:12px}
-${k(".amp-bs", A)}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;overflow:hidden}
+${k(".amp-bs", A)}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px}
 ${k(".amp-bs-kopf", A)}{padding:10px 14px;background:var(--rf-qm-hell);border:0;border-radius:0}
 ${k(".amp-bs-t", A)}{font-size:13px;font-weight:650;color:var(--tinte)}
 ${k(".amp-bs-inhalt", A)}{padding:4px 14px 14px}
@@ -254,7 +254,7 @@ const VERLAUF = `
 ${k(".kpis", V)}{gap:14px}
 ${k(".vlf-filter", V)}{gap:8px}
 ${k(".vlf-zahl", V)}{font-size:var(--fs-sm);color:var(--tx-muted)}
-${k(".dayblk", V)}{margin-top:12px;border:1px solid var(--linie-weich);border-radius:14px;overflow:hidden;background:var(--flaeche)}
+${k(".dayblk", V)}{margin-top:12px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche)}
 ${k(".dayname", V)}{margin:0;padding:10px 18px;background:var(--rf-qm-hell);border-bottom:1px solid var(--linie-weich);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
 ${k(".vlf-liste", V)}{gap:0;margin-top:0}
 ${k(".vlf-e", V)}{background:transparent;border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;padding:11px 18px}

@@ -180,7 +180,7 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-tutorial .tut-blatt-koerper{width:min(1100px,100%)}
 .rf-verwaltung-tutorial .tut-fortschritt{color:var(--rf-vw-gold-tx);font-size:12.5px;font-weight:600}
 .rf-verwaltung-tutorial .tut-beruf-karten>li{border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:none}
-.rf-verwaltung-tutorial .tut-gruppe{flex-shrink:0;gap:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten);overflow:hidden}
+.rf-verwaltung-tutorial .tut-gruppe{flex-shrink:0;gap:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--rf-vw-schatten)}
 .rf-verwaltung-tutorial .tut-zwischen{margin:0;padding:14px 18px;border-bottom:1px solid var(--linie-weich);font-size:16px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--tinte)}
 .rf-verwaltung-tutorial .tut-kap-liste{gap:0}
 .rf-verwaltung-tutorial .tut-kap{border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;padding:14px 18px;background:var(--flaeche)}

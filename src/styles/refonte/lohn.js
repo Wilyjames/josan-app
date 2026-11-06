@@ -29,7 +29,7 @@ const bloc = (S) => {
   const k = (sel) => pre(S, sel);
   return `
 /* — carte (.card v32 : rayon 20, filet --linie, ombre de carte) — */
-${k(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:var(--sh-2);overflow:hidden}
+${k(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:var(--sh-2)}
 /* — en-tête de carte (.sech v32) : plus de bandeau, un filet doux — */
 ${k(".sec>.sec-h")}{background:var(--flaeche);background-image:none;border-bottom:1px solid var(--linie-weich);column-gap:10px}
 ${k(".sec>.sec-h:after")}{display:none}
@@ -126,7 +126,7 @@ const abr = (() => {
 ${k(".lohn-form .lbl")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 ${k(".lohn-form .inp")}{border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte)}
 ${k(".lohn-form .btn-ghost.filebtn")}{border-radius:10px}
-${k(".dayblk")}{margin:0 0 12px;border:1px solid var(--linie);border-radius:14px;overflow:hidden}
+${k(".dayblk")}{margin:0 0 12px;border:1px solid var(--linie);border-radius:14px}
 ${k(".dayname")}{background:var(--grund);font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--tx-muted);padding:10px 12px;margin:0;border-bottom:1px solid var(--linie)}
 ${k(".dayblk>.drow")}{padding:10px 12px;border-bottom:1px solid var(--linie-weich);gap:12px;font-size:13px;align-items:center;flex-wrap:wrap}
 ${k(".dayblk>.drow:last-child")}{border-bottom:0}

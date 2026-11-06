@@ -115,7 +115,7 @@ ${W}>.empty{background:var(--flaeche);border:1px dashed var(--linie-stark);borde
 ${W}>.empty>.empty-grund{font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted)}
 ${W}>.lnw-akte-fehlt{background:var(--st-warn-fl);color:var(--st-warn);border:0;border-left:3px solid var(--st-warn);border-radius:12px;padding:10px 18px}
 /* la carte de la Vorbereitung : fond carte, rayon 20, ombre de carte, en-tête .sech */
-${V}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SH_KARTE};padding:0 0 16px;gap:14px;overflow:hidden}
+${V}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SH_KARTE};padding:0 0 16px;gap:14px}
 ${V}>*{margin-left:18px;margin-right:18px}
 ${V}>.lnwv-kopf{margin:0;padding:14px 18px;border-bottom:1px solid var(--linie-weich);background:transparent}
 ${V}>.lnwv-kopf>.lnwv-titel{font-size:16px;font-weight:650;letter-spacing:-.01em;color:var(--tinte);margin:0}
@@ -148,7 +148,7 @@ ${V} .lnwv-p-zahlen>.wchip.slate{background:var(--st-neutral-fl);color:var(--st-
 ${V} .lnwv-periode .lnwv-quelle{font-size:12px;color:var(--tx-muted)}
 ${V} .lnwv-warn-zeile{background:var(--st-warn-fl);color:var(--tinte);border:0;border-left:3px solid var(--st-warn);border-radius:8px;padding:8px 12px;font-size:12.5px;margin:0}
 /* « Noch zu ergänzen » (PflichtOffen) : carte à bord or, en-tête lavé d'or, lignes .f */
-${V} ${ANK("lnw.pflicht-offen")}{border:1px solid color-mix(in srgb,var(--akzent) 45%,var(--linie));border-radius:14px;overflow:hidden;background:var(--flaeche)}
+${V} ${ANK("lnw.pflicht-offen")}{border:1px solid color-mix(in srgb,var(--akzent) 45%,var(--linie));border-radius:14px;background:var(--flaeche)}
 ${V} ${ANK("lnw.pflicht-offen")}>.lnwv-warn-zeile{background:var(--akzent-weich);color:var(--tinte);border:0;border-bottom:1px solid var(--linie-weich);border-radius:0;padding:12px 18px;font-size:13px}
 ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen{margin:0;padding:0;list-style:none}
 ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{margin:0;padding:10px 18px;border:0;border-top:1px solid var(--linie-weich);border-left:3px solid var(--st-gefahr);border-radius:0;background:transparent;font-size:13px}

@@ -146,7 +146,7 @@ ${C} .mwk-punkt{width:7px;height:7px}
 ${C} .mwk-tag.heute .mwk-knopf{border-color:var(--rf-ma-gold);background:var(--rf-ma-heute-fl)}
 ${C} .mwk-tag.heute :is(.mwk-datum,.mwk-kurz,.mwk-zeit){background:transparent;box-shadow:none;color:var(--rf-ma-gold-tx)}
 /* rappels : une carte de rangées de 52 px (.row48 de la planche) */
-${C} .ma-erinnerungen{border:1px solid var(--linie);border-radius:18px;background:var(--flaeche);overflow:hidden;box-shadow:none}
+${C} .ma-erinnerungen{border:1px solid var(--linie);border-radius:18px;background:var(--flaeche);box-shadow:none}
 ${C} .ma-erinnerungen .wecker-row{gap:0;margin:0}
 ${C} .ma-erinnerungen :is(.btn-ics,.btn-notif,.autochip){display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:0 18px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--tinte);font-size:14px;font-weight:600;text-align:left}
 ${C} .ma-erinnerungen :is(.btn-notif,.autochip){border-top:1px solid var(--linie-weich)}

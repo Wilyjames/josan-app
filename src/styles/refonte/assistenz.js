@@ -77,7 +77,7 @@ ${LAGE} .sx-live::after{border-color:var(--rfa-ok)}
 
 ${LAGE} .sx-raster{gap:20px}
 /* la carte (.card) : 20 px, filet chaud, ombre douce ; l'en-tête (.sech) porte son filet */
-${unter(LAGE, ".sx-karte,.sx-ziele,.sx-mehr")}{${KARTE};padding:0;overflow:hidden}
+${unter(LAGE, ".sx-karte,.sx-ziele,.sx-mehr")}{${KARTE};padding:0}
 ${unter(LAGE, ".sx-heute,.sx-held")}{box-shadow:var(--rfa-schatten)}
 ${LAGE} .sx-karte-kopf{gap:10px;min-height:0;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
 ${unter(LAGE, ".sx-h,.sx-ziele>.lage-h")}{gap:10px;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
@@ -163,7 +163,7 @@ ${LAGE} .sx-mehr-wer{font-size:var(--fs-md);color:var(--rfa-leise)}
 ${LAGE} .sx-mehr-inhalt{padding:0 20px 20px}
 
 /* ==== 02 · JOSAN-ASSISTENT : le fil sur papier, la question en bulle de nuit, la réponse en carte ==== */
-${ASSI}{${KARTE};max-width:none;gap:14px;padding:0 24px;background:var(--rfa-papier);overflow:hidden}
+${ASSI}{${KARTE};max-width:none;gap:14px;padding:0 24px;background:var(--rfa-papier)}
 ${ASSI} .ja-buehne{gap:10px;margin:0 -24px;padding:16px 20px;background:var(--rfa-karte)}
 ${ASSI} .ja-marke-gross{width:40px;height:40px;border:0;border-radius:12px;background:var(--rfa-nacht);color:var(--rfa-gold);font-size:var(--fs-md)}
 ${ASSI} .ja-titel{font-size:17px;font-weight:650;letter-spacing:0;line-height:1.3;color:var(--rfa-tinte)}
@@ -207,7 +207,7 @@ ${KAT}{gap:16px}
 ${KAT} .kat-titel{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rfa-tinte)}
 ${KAT} .kat-sub{font-size:var(--fs-md);color:var(--rfa-leise)}
 ${KAT} .kat-suche{min-height:44px;padding:0 16px;border:1px solid var(--rfa-knopf);border-radius:12px;background:var(--rfa-karte);color:var(--rfa-tinte)}
-${KAT} .kat-gruppe{${KARTE};gap:0;overflow:hidden}
+${KAT} .kat-gruppe{${KARTE};gap:0}
 ${KAT} .kat-gruppe-titel{margin:0;padding:14px 18px;border-bottom:1px solid var(--rfa-weich);font-size:17px;font-weight:650;color:var(--rfa-tinte)}
 ${KAT} .kat-liste{gap:0}
 ${KAT} .kat-zeile{align-items:center;gap:12px;padding:12px 18px;border:0;border-radius:0;background:var(--rfa-karte)}

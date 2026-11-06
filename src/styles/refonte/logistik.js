@@ -28,7 +28,7 @@ export const REFONTE_LOGISTIK_CSS = `
 [data-theme=dark] .rf-log{--rf-l-nacht:#2F3C57;--rf-l-nacht-tx:#FFFFFF;--rf-l-papier:#171D27;--rf-l-hell:#26221A;--rf-l-goldrand:#5A4A26;--rf-l-rand:#3A4656;--rf-l-neu-tx:#A4AFBE;--rf-l-seg-schatten:0 1px 2px rgba(0,0,0,.4)}
 
 /* == le jeu commun : cartes, en-têtes, tableaux, pastilles, boutons, champs == */
-${l(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};overflow:hidden}
+${l(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN}}
 ${l(".sec>.sec-h")}{background:var(--flaeche);padding:14px 18px;gap:10px;min-height:0;align-items:center;border-bottom:1px solid var(--linie-weich)}
 ${l(".sec>.sec-h:after")}{display:none}
 ${l(".sec>.sec-h>.sec-n")}{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:10px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-md)}
@@ -69,7 +69,7 @@ ${l(".uk-karte:hover")}{border:1px solid var(--linie);box-shadow:none}
 ${l(".uk-name")}{font-weight:650;color:var(--tinte)}
 
 /* == 38 Unterkunft : « Neue Anfragen », Entscheidung, Bedarf == */
-${d(".ukb-anfragen", UK)}{margin:0;padding:0;gap:0;border:1px solid var(--linie);border-radius:20px;background:var(--flaeche);box-shadow:${SCHATTEN};overflow:hidden}
+${d(".ukb-anfragen", UK)}{margin:0;padding:0;gap:0;border:1px solid var(--linie);border-radius:20px;background:var(--flaeche);box-shadow:${SCHATTEN}}
 ${d(".ukb-anfragen>.ukb-anfragen-kopf", UK)}{padding:14px 18px;border-bottom:1px solid var(--linie-weich)}
 ${d(".ukb-anfragen .ukb-anfragen-titel", UK)}{font-size:16px;font-weight:650;letter-spacing:0;color:var(--tinte)}
 ${d(".ukb-anfragen>.ukb-anfragen-liste", UK)}{padding:16px 18px;gap:12px}
