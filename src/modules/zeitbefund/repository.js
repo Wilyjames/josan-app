@@ -67,7 +67,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   // 01.10.2026 · décisions 40 et 41 : la porte du Nachtrag et la pièce par
   // le dépôt existant — règles pures, prouvées sans magasin.
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
-  belegNorm } from "./abrechnung.js";
+  belegNorm, letzteAbrechnung } from "./abrechnung.js";
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -488,7 +488,9 @@ const _roh = {
       && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
       return { id, ist: vorher, quelle, schon: true };
     await spiegelEintrag("state:ist", k, wert);
+    let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
+      schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
@@ -500,8 +502,35 @@ const _roh = {
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal, pause, grund: clean(grund) || null, ...(stempel ? { geprueft: true } : {}), ...(ma ? { mitarbeiter: true } : {}) } });
+    // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
+    // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
+    // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
+    if (wert && wert.st === "offen") {
+      try {
+        await notificationsRepository.sende({
+          an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
+          id: "ist-abweichung:" + k,
+          titel: `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`,
+          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${v || "—"}–${b || "—"}`,
+          ziel: { view: "durchfuehrung" },
+        });
+      } catch (e) { console.warn("[zeitbefund] notification", e); }
+    }
+    // 06.11.2026 · ZF-03 — UN IST CORRIGÉ APRÈS LE DÉCOMPTE SE TAISAIT. La paie reste au décompte (222),
+    // mais le Lohn-Manager doit savoir que la proposition a bougé : une cloche par case (id déterministe,
+    // une seconde correction remplace la première). Best-effort — une cloche muette n'annule pas l'Ist.
+    if (schonAbgerechnet) {
+      try {
+        await notificationsRepository.sende({
+          an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
+          id: "ist-nach-abrechnung:" + id,
+          titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
+          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
+        });
+      } catch (e) { console.warn("[zeitbefund] notification", e); }
+    }
     invalidiere();
-    return { id, ist: wert, quelle };
+    return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}) };
   },
 
   // ============================================================
