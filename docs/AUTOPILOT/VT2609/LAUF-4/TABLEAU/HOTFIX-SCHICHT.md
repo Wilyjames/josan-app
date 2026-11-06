@@ -20,3 +20,10 @@ Branche `coord/hotfix-schicht`, base `0da52d588` (= prod, `k3/deploy-t21`). Brie
   semaine ISO ; la démo n'a pas de `state:wa` (l'employé démo ne voit rien avant
   « Plan senden ») ; merge-tree vs ma-erreichbarkeit : 1 conflit hérité de la base
   (`src/__tests__/audit-schirm-rendu.test.js`, présent aussi entre 0da52d588 et elle).
+
+**06.11 · RPC (coord/hotfix-schicht-rpc, depuis 44bf4ae53)** · migration
+`20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql` (numéro réservé par le
+coordinateur, posée par lui) : `schicht_bestaetigbar_fuer_ma` (même règle que le client :
+envoyé ET pas daté après l'envoi, jour passé excepté) et `woche_bestaetigen` à l'identique
++ ce filtre. Banc PGlite `hotfix-0611-rpc-woche-pglite` : parité JS↔SQL (14 cas × 7 jours),
+RPC rouge sans le fichier / vert avec, joué ×2 ; 7/7 mutants SQL tués.
