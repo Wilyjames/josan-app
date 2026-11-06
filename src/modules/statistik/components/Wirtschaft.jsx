@@ -43,6 +43,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
+import { BefundRueckwege } from "./BefundRueckwege.jsx";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
@@ -714,6 +715,8 @@ function WirtschaftInhalt({ ctx }) {
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>
                   </>}
+                  <BefundRueckwege befund={b} akteur={akteur} drole={drole}
+                    schreibRechte={ctx.schreibRechte} ruf={ruf} />
                 </div>
               </li>
             ))}
