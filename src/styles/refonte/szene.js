@@ -19,7 +19,7 @@
 //  ⑤ la rangee compacte d une Zentrale (data-kompakt, au-dessus d un module
 //    qui porte sa propre scene) devient la Ressort-Leiste de Band.dc.html :
 //    une bande de 56 px, le nom du Ressort en or, les modules en pilules ;
-//  ⑥ telephone : les onglets defilent sur une ligne, rien ne deborde.
+//  ⑥ telephone : les Bereiche passent a la ligne, rien ne deborde.
 // La largeur de bord a bord suit le padding de .content (styles.js : 10/14/26/30/36/44 px,
 // haut 10/16/22 px) : deux jetons locaux --sz-x / --sz-o, redits aux memes paliers.
 // Couleurs : les valeurs EXACTES du canvas, posees une fois en jetons locaux --rf-* (comme side.js), puis --fs-* :
@@ -131,13 +131,13 @@ ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .ln-card-t{color:var(--rf-nac
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .mod-bereich-zahl{background:var(--navy);color:var(--nacht-creme)}
 
 /* ⑤ la Ressort-Leiste (Zentrale compacte) */
-${ZK}{display:flex;flex-direction:row;align-items:center;gap:2px;min-height:56px;padding:0 var(--sz-x);overflow:hidden}
+${ZK}{display:flex;flex-direction:row;align-items:center;gap:2px;min-height:56px;padding:11px var(--sz-x);overflow:hidden}
 ${ZK}::before,${ZK}::after{content:none;display:none}
 ${ZK}>.zentrale-kopf{display:flex;align-items:center;flex:none;gap:0;height:34px;margin-right:4px;padding:0 12px 0 4px;border-right:1px solid var(--rf-nacht-linie)}
 ${ZK} .zentrale-ic,${ZK} .zentrale-ueber,${ZK} .zentrale-satz{display:none}
 ${ZK} .zentrale-text{display:block;min-width:0}
 ${ZK} .zentrale-titel{margin:0;font-size:13px;font-weight:650;letter-spacing:0;line-height:1.2;color:var(--rf-gold);white-space:nowrap;text-shadow:none}
-${ZK} .zentrale-glieder{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;flex:1 1 auto;margin:0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+${ZK} .zentrale-glieder{display:flex;flex-wrap:wrap;align-items:center;gap:2px;min-width:0;flex:1 1 auto;margin:0;padding:0;overflow:visible}
 ${ZK} .zentrale-glieder::-webkit-scrollbar{display:none}
 ${ZK} .zentrale-glied{display:inline-flex;flex-direction:row;flex:none;align-items:center;gap:6px;min-height:34px;height:34px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:var(--rf-creme);box-shadow:none;white-space:nowrap;cursor:pointer}
 ${ZK} .zentrale-glied::before{content:none;display:none}
@@ -173,12 +173,14 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${MK} .mod-kopf-ring{align-items:flex-start;text-align:left}
   ${MK} .mod-kopf-aktionen{flex:1 1 auto;justify-content:flex-end}
   ${MK} .mod-kopf-aktionen>button{white-space:normal;text-align:center}
-  ${ZB} .zentrale-glieder,${MB}{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-  ${MB}{margin-left:calc(-1 * var(--sz-x));margin-right:calc(-1 * var(--sz-x))}
-  ${ZB} .zentrale-glieder::-webkit-scrollbar,${MB}::-webkit-scrollbar{display:none}
+  ${ZB} .zentrale-glieder{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  ${MB}{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;margin-left:calc(-1 * var(--sz-x));margin-right:calc(-1 * var(--sz-x));padding-left:16px;padding-right:16px}
+  ${ZB} .zentrale-glieder::-webkit-scrollbar{display:none}
   ${ZB} .zentrale-glied,${MB} .mod-bereich{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;scroll-snap-align:start;white-space:nowrap}
+  ${MB} .mod-bereich{flex:0 1 auto;max-width:100%}
   ${ZB} .zentrale-glied-t,${MB} .mod-bereich .ln-card-t{white-space:nowrap;font-size:12.5px}
-  ${ZK}{min-height:50px}
+  ${ZK}{min-height:50px;padding-top:8px;padding-bottom:8px}
+  ${ZK} .zentrale-glieder{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   ${ZK}>.zentrale-kopf{padding-right:8px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -187,7 +189,8 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 @media print{
   ${MK}{margin:0 0 12px;background:none;color:inherit;border-bottom:1px solid var(--linie)}
   ${MK}::before{display:none}
-  ${MK} .mod-kopf-titel,${MK} .mod-kopf-ring b{color:inherit}
+  ${MK} .mod-kopf-titel,${MK} .mod-kopf-ring b,${MK} .mod-kopf-satz,${MK} .mod-kopf-ueber,${MK} .mod-kopf-ring span,${MK} .mod-kopf-kurz{color:inherit}
+  ${MK} .mod-kopf-kurz{border-color:currentColor}
 }
 /* TÉLÉPHONE AU DOIGT : les modules de la bande et les gestes de la tête de module font 40 px. */
 @media (max-width:620px) and (pointer:coarse){${ZK} .zentrale-glied{min-height:40px;height:40px}${ZK}>.zentrale-kopf{height:40px}${MK} .mod-kopf-aktionen>button{min-height:40px}}

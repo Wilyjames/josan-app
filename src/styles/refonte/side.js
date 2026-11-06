@@ -19,7 +19,7 @@
 // ☰) chaque cible garde ses 44 px : les hauteurs de la maquette (32, 34, 40 px)
 // ne valent qu'au bureau (≥ 1021 px).
 export const REFONTE_SIDE_CSS = `
-.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-zahl:#DCE3EC;
+.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:#A0ABBC;--rf-nacht-zahl:#DCE3EC;
  color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
 [data-theme=dark] .side.no-print{background:var(--navy)}
 .side.no-print,.side.no-print.open{border-radius:0!important}.side.no-print .side-brand{border-radius:0!important}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
@@ -102,7 +102,7 @@ export const REFONTE_SIDE_CSS = `
 .side .side-foot .ui-tgl .fs-wert{min-width:46px;color:var(--rf-nacht-text);font-size:13px;font-weight:600}
 .side .side-foot .lang-sel.lang-sel{border:1px solid var(--rf-nacht-linie);border-radius:9px;background:transparent}
 .side .side-foot .lang-sel .jw-knopf{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:9px;color:var(--rf-nacht-text);font-size:13px;font-weight:600}
-.side .side-foot .lang-sel .jw-knopf::before{content:attr(title);flex:0 0 auto;color:var(--rf-nacht-leise);font-family:var(--jf);font-size:12.5px;font-weight:400}
+.side .side-foot .lang-sel .jw-knopf::before{content:attr(title);flex:0 0 auto;color:var(--rf-nacht-etikett);font-family:var(--jf);font-size:12.5px;font-weight:400}
 .side .side-foot .lang-sel .jw-knopf:hover:not(:disabled){background:var(--rf-nacht-hoch)}
 .side .side-foot .lang-sel .jw-knopf.jw-knopf{justify-content:space-between;width:100%}
 .side .side-foot .lang-sel .jw-wert{flex:1 1 auto;min-width:0;margin-left:auto;text-align:right}
