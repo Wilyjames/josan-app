@@ -101,7 +101,15 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     const m = String((b && b.datum) || "").slice(0, 7);
     if (b && b.maId && m && (!abMonat[b.maId] || m < abMonat[b.maId])) abMonat[b.maId] = m;
   }
+  // ST-05 (LAUF 4) : la date de la DERNIÈRE édition (`k.ts`, réécrit par konditionSetzen à chaque
+  // modif) n'est pas une date d'effet. Si la fiche porte un `eintritt`, le fixe court depuis l'entrée
+  // — comme la paie (bueroLohnMonat → bueroFixAnteil prorate entrée/sortie). Sans eintritt : l'ancienne borne.
+  const eintrittMonat = {};
+  for (const ma of ((sd && sd.mitarbeiter) || [])) {
+    if (ma && ma.id && /^\d{4}-\d{2}-\d{2}$/.test(String(ma.eintritt || ""))) eintrittMonat[ma.id] = String(ma.eintritt).slice(0, 7);
+  }
   for (const [maId, k] of Object.entries(bueroKonfig || {})) {
+    if (eintrittMonat[maId]) { abMonat[maId] = eintrittMonat[maId]; continue; }
     const m = String((k && k.ts) || "").slice(0, 7);
     if (m && (!abMonat[maId] || m < abMonat[maId])) abMonat[maId] = m;
   }
@@ -219,8 +227,8 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2 : l'Ist par le Zeitbefund + la porte de la paie, quand l'appelant les a   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
@@ -288,8 +296,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES)
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES)
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 
