@@ -1,0 +1,35 @@
+# PS01-CONF2 — juge du contenu de state:conf2 / state:conf (audit PS-01)
+
+Lot B.ps01 · branche `coord/ps01-conf2` (base a1f95e4a4) · relecteur C.aud-plan.
+
+## Décisions (autonomie §0)
+- **Lieu** : le juge va dans `conf2_vorbei_garde()` (trg_15y_conf2_vorbei, hotfix 03.11), recréée ; PAS dans
+  `app_state_ma_eigene_garde` (trg_15) — elle reste intacte (moins de collision avec B.trig, droits-fuites, ma-erreichbarkeit).
+  Le déclencheur trg_15y_conf2_vorbei et sa WHEN ne bougent pas.
+- **150600 non réutilisée** : `schicht_antwort_richter` juge `zuweisungen` (source_key + uuid, envoi du plan) ; la prod écrit le KV.
+  Pas de dépendance à une migration non posée.
+- **Fin de Schicht** : au PLAN (`plan:week:<tag>`, d[d][0]) ; la plus tôt de plan et snaps. Sans plan : le snap, puis le tag
+  (sans plan, weekEinsaetze est vide : rien n'est payé). Sans heure : fin du lendemain (§3.4 dans son esprit).
+- **Heure de réponse** : ts borné à [now − 24 h, now] — exigence hors ligne (Wortlaut l.24 « zone blanche ») gardée un jour ;
+  au-delà un ts antidaté ne vaut rien. Résidu connu : un MA peut antidater de 24 h au plus.
+- **Changement réel** : tout sauf `quelle` ; `ts` seulement s'il recule (sinon la v1 gagnerait). Ordre : vorbei, procuration, motif.
+- **Matérialisation v1** (materialisiereLegacy) admise : clé absente de conf2, entrée « bestaetigt », ts = state:conf[clé] en base.
+- **v1 (state:conf)** : poser/changer admis au MA seulement si conf2[clé] a ≥ 1 Schicht, toutes « bestaetigt » (= projection onLegacy).
+  Retirer : libre. Résidu connu : si l'écriture v1 arrive AVANT celle de conf2 (files séparées hors ligne), elle est refusée ;
+  sans effet sur la paie (conf2 porte déjà les entrées).
+- **Bancs d'autres lots ajustés** (données passées par accident, pas un chiffre remonté) : s1-ma-parcours et w4 rls-schreiben
+  (lundi de la semaine KW43 → semaine à venir ; w4 : v1 sans conf2 = `nein`, puis `ok` quand conf2 est verte),
+  lot-g app-state-ausloeser (variante « eigen » du MA : sa clé réécrite (ts), plus une Schicht passée sans motif).
+
+## État
+- 07.11 · RENDU 1 : migration 20261107180000, bancs ps01 (28 verts), audit C (8 verts, 6 rouges avant), 26 fichiers conf/conf2 (502 verts),
+  8 mutants SQL tués.
+- 07.11 · VERDICT C.aud-plan : ACCEPTÉ (6efc6c983), m1 antidatage ≤ 24 h.
+- 07.11 · RENDU 1b : les bancs ps01 écrivent par le chemin réel de l'arbre (`_ps01-schreiben.js` : update REST, ou
+  app_state_eigen_schreiben si la ligne est cachée par droits-fuites B1). droits-fuites : objets touchés = AUCUN
+  (ni app_state_ma_*, ni eigen_schreiben, ni projektion) ; arbre ce17d6730 + d772bf88e + ce lot :
+  droits-fuites/ + glocke-zwei-masken EXIT=0 (190/190) APRÈS 2 lignes de données dans b1-ma-eigene-zeilen
+  (lundi KW45 → semaine à venir ; conf2 de Bert « ok » → « bestaetigt » pour la v1) — sans elles EXIT=1 (1 rouge, refus voulu PS-01).
+  Ces 2 lignes sont portées par ce lot au rebase sur le train 24. Sonde zz-rv-t5 « t4 » : ENOENT sur un fichier du
+  scratchpad d'une autre session (indépendant du lot) ; zz-rv-t5-r24 vert.
+- 07.11 · REBASE sur le train 23 (origin/k3/deploy-t23 @ 4c2e0cfca) → branche coord/ps01-conf2-t23 (pas de force-push sur coord/ps01-conf2). 27 fichiers PGlite conf/conf2 + ps01 : EXIT=0 (536/536). À poser par A : 20261107180000.

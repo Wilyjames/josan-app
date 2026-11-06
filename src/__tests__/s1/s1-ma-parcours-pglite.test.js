@@ -13,7 +13,7 @@ import { baseAufbauen, setzen, aendern, eigenAendern, eigenLesen, schreiben, U }
 
 const zelle = (name, id) => ["SAKRA", name, "", "", id];
 const leer = () => ["", "", "", "", ""];
-const WOCHE = { tag: "KW43", monday: "2026-10-19T00:00:00.000Z", blocks: [
+const WOCHE = { tag: "KW43", monday: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + 8 - (new Date().getUTCDay() || 7))).toISOString() /* PS-01 (07.11.2026) : une semaine À VENIR — la garde lit la fin de la Schicht au plan */, blocks: [
   { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [], p: [[leer(), zelle("Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()]] },
   { a: "Baustelle B", rn: "", t: ["", "B", "", "", "", "", ""], d: [], m: [], p: [[leer(), zelle("Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] }] };
 
