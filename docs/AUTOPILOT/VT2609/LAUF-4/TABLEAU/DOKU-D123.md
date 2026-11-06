@@ -1,0 +1,35 @@
+# DOKU-D123 — lot B.doku (LAUF 4), suite de l'audit AUDIT-dokumente (C.aud-doku, b836187de)
+
+## État
+- 06.11.2026 — D-2 corrigé (migration 20261107115000, non posée) ; D-1 garde livrée (src/modules/ln/speicherFreigabe.js), App.jsx en attente du JETON (demandé à A) ; D-3 non traité (reste nommé, it.fails).
+
+## Décisions (règle 3 : Wortlaut d'abord)
+- D-2 : Wortlaut 197 ③ — les montants du Lohnbuch vont à la Geschäftsführung et à l'Administrator ; le Teamleiter reçoit la variante sans montants. Un `file:doku-*` est « de paie » si son entrée porte `betraege = true` OU `abteilungId = 'lohn'` (ancienne règle gardée pour les entrées sans le champ), hors `variante = 'ohneBetraege'`. Droit : la ligne `#lohndateien`, inchangée. Seule définition antérieure : 20261027040400 ; coord/droits-fuites ne la redéfinit pas (vérifié).
+- D-1 : un binaire ne part que si tout ce qui le désigne dans `state:ln` (fileId, `dateiPapierkorb.fileId`) est libéré par le même geste. Les LN libérés sont marqués `freigegeben` même si le binaire reste (un voisin le tient).
+- D-1, écart : si un effacement échoue, freigebenWoche ne marque plus aucun LN (avant : ceux d'avant l'échec). Hypothèse la plus sûre.
+- D-3 : optionnel, laissé ; le banc le tient en `it.fails` (10 profils).
+- Bancs de l'audit repris dans src/__tests__/doku-d123/ ; A3 : D-2 et D-3 séparés, témoins ajoutés (lohn lit Chronik/Unternehmensbuch, Teamleiter lit ohneBetraege et Fuhrparkbuch).
+
+## Bancs
+- a3-dokuarchiv-lohnbuch-betraege-pglite : rouge 8 (D-2) avant, vert après (22 verts, 10 it.fails D-3). Mutants : M1 sans betraege (8 rouges), M2 sans garde variante (1), M3 « or true » (rouge), M4 droit ouvert (18).
+- a2-speicher-woche-geteilte-datei : rouge sur le geste d'origine ; 5 verts + 1 ROUGE (contrôle de source App.jsx) tant que le JETON n'est pas posé ; 6/6 avec le correctif ci-dessous (joué en local). Mutants module : 4/4 tués.
+- App.jsx avec le correctif : 22520 lignes (inchangé).
+
+## JETON App.jsx demandé (3 remplacements, aucune ligne ajoutée)
+```diff
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 8c9f76450..602c90838 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -420 +420 @@ import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; im
+-import { useMaLnOffen } from "../modules/ln/hooks.js"; import { maZielTab } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
++import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
+@@ -14891,2 +14891,2 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
+-    try{for(const x of list){await dateiEntfernen(x.rec.fileId);
+-      ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}}catch(e){fehler=e;}
++    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */
++      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}
+@@ -14914 +14914 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
+-    const ns={...lnState};for(const x of lnAll){await dateiEntfernen(x.rec.fileId);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
++    const ns={...lnState};for(const id of lnFreigabeDateien(lnState,lnAll.map(x=>x.k)).entfernen)await dateiEntfernen(id);/* doku-d123 D-1 */for(const x of lnAll){ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
+```
