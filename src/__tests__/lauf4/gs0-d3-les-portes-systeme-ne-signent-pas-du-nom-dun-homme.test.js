@@ -83,15 +83,15 @@ describe("LAUF 4 · GS-0 · D3 ③ les portes système ne signent pas du nom d'u
     expect(ligne.akteur).not.toBe(PERSONNE.name);
   });
 
-  it("② aucun doublon : la porte ÉCRIT (le marqueur de version) et ne trace RIEN", async () => {
+  it("② aucun doublon : la porte n'ÉCRIT rien (H3, 06.11.2026) et ne trace RIEN", async () => {
     await S.sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "t1", name: "Führerschein", pflicht: false }], maDokumente: [] });
     const avant = await journal();
     const r = await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
     expect(r.zusammengefuehrt).toBe(0);
-    // l'écriture a bien eu lieu : le marqueur est posé
+    // H3 : rien à fondre, rien à réécrire — le magasin n'est pas touché (plus de marqueur posé à vide)
     const S2 = await S.sGet(VERWALTUNG_KEY, {});
-    expect(+S2.dokumentTypenDublettenVersion).toBeGreaterThanOrEqual(1);
-    // et le journal n'a pas bougé — « il a écrit, il n'a rien tracé »
+    expect(S2.dokumentTypenDublettenVersion).toBeUndefined();
+    // et le journal n'a pas bougé — « il n'a rien écrit, il n'a rien tracé »
     expect(await journal()).toEqual(avant);
   });
 

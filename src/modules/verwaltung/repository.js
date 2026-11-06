@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { sitzungTotSchonGemeldet } from "../../lib/sitzung-tot.js";   // H3 (06.11.2026) : une lecture tombée n'est pas un magasin vide — même ligne (fichier cité par numéro)
 import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
@@ -486,7 +486,7 @@ export const DOKUMENT_TYPEN_STANDARD = [...DOKUMENT_TYPEN_BASIS, ...PRUEFUNGSSCH
 // ---------- n°403 : la Personalakte, à part ----------
 /** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
 const SENSIBEL = ["dateiId", "fname", "notiz"];
-const LEERE_AKTE = () => ({ dokumente: {}, medizinischZugriffe: [] });
+const LEERE_AKTE = () => ({ dokumente: {}, medizinischZugriffe: [] }); /* H3 (06.11.2026) — UNE LECTURE TOMBÉE N'EST PAS UN MAGASIN VIDE. `sGet` ne lève jamais : lecture tombée (réseau, 5xx, délai, session morte), il rend le miroir, la mémoire ou le repli (`null`). Réécrire la clé ENTIÈRE sur cette base écrasait la Verwaltung ou la Personalakte (fichiers, journal des accès médicaux). Un geste qui ÉCRIT refuse donc quand sa lecture n'a pas été confirmée par le serveur ; rien n'est écrit, la donnée reste, le refus se dit. */ const ungelesen = (key) => !!leseFehlerFuer(key) || sitzungTotSchonGemeldet() || !frischGelesen(key); /* H3 tour 2 : un 401 pendant la Schonfrist ne laisse ni Lesefehler ni session déclarée morte — seule la version absente (`frischGelesen` faux) dit que la lecture n'a pas abouti au serveur */ const lesefehlerFehler = (key, geste) => { const e = new Error(`Lesefehler: ${key} konnte nicht gelesen werden — „${geste}“ wurde nicht ausgeführt, nichts wurde geschrieben. Bitte erneut laden.`); e.lesefehler = key; return e; }; function lesefehlerAbweisen(key, geste) { if (ungelesen(key)) throw lesefehlerFehler(key, geste); } /** H3 : la Personalakte AVANT une écriture — `LEERE_AKTE()` seulement quand le serveur a confirmé l'absence (pas de ligne) ; lecture tombée ou valeur illisible → refus, jamais une Akte vide réécrite. */ async function akteZumSchreiben(geste) { let A; try { A = await sGet(PERSONALAKTE_KEY, null); } catch { throw lesefehlerFehler(PERSONALAKTE_KEY, geste); } lesefehlerAbweisen(PERSONALAKTE_KEY, geste); if (A == null) return LEERE_AKTE(); if (typeof A !== "object") throw lesefehlerFehler(PERSONALAKTE_KEY, geste); return { ...A, dokumente: A.dokumente && typeof A.dokumente === "object" ? A.dokumente : {}, medizinischZugriffe: Array.isArray(A.medizinischZugriffe) ? A.medizinischZugriffe : [] }; }
 /** Rend la Personalakte, ou null quand elle est hors de portée (RLS : la ligne
  *  n'est simplement pas rendue — pas un 401, pas une session morte). */
 async function akteLesen() {
@@ -537,11 +537,11 @@ const kv = {
    *  montage de l'écran Verwaltung (rôles habilités) ; la migration SQL fait le
    *  même geste côté serveur pour ce qui dormait déjà en production. */
   async personalakteTrennen() {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); lesefehlerAbweisen(VERWALTUNG_KEY, "personalakteTrennen");   // H3
     const sensibleDocs = (S.maDokumente || []).filter((d) => d && (SENSIBEL.some((k) => d[k] != null) || (d.pruefung && d.pruefung.notiz != null)));
     const zugriffe = Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [];
     if (!sensibleDocs.length && !zugriffe.length) return { verschoben: 0 };
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await akteZumSchreiben("personalakteTrennen");   // H3 : LEERE_AKTE seulement sur absence confirmée
     const dokumente = { ...A.dokumente };
     for (const d of sensibleDocs) {
       const teil = {};
@@ -823,7 +823,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.maDokumente.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await akteZumSchreiben("dokumentSpeichern");   // H3 : LEERE_AKTE seulement sur absence confirmée
     // BUGS-947 · S205-2 — LE VIEUX « GEPRÜFT » SURVIVAIT AU DOCUMENT QU'IL
     // AVAIT CONTRÔLÉ. `ohneSensibles(alt)` reporte TOUT ce qui n'est pas
     // sensible, `pruefung` comprise : remplacer le fichier (nouveau `dateiId`)
@@ -979,7 +979,7 @@ const kv = {
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
     // Le sensible part AVEC la pièce : fichier, nom de fichier, note de
     // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await akteZumSchreiben("dokumentEndgueltigLoeschen");   // H3 : LEERE_AKTE seulement sur absence confirmée
     const dokumente = { ...(A.dokumente || {}) };
     const sensibelWeg = !!dokumente[id];
     const dateiId = clean((dokumente[id] || {}).dateiId) || null;
@@ -1284,7 +1284,7 @@ const kv = {
     const pruefung = { status, wer: clean(akteur) || null, am: new Date().toISOString() };
     // n°403 : le motif du contrôle est une note — il suit le fichier, dans la Personalakte.
     const pruefungNotiz = clean(notiz) || null;
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await akteZumSchreiben("dokumentPruefen");   // H3 : LEERE_AKTE seulement sur absence confirmée
     // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT RE-SIGNE N'EST
     // PAS UNE DECISION (la regle de checkinKorrigieren) : meme statut, meme
     // note, et le second clic rend le verdict deja pose — pas de nouvelle
@@ -1399,7 +1399,7 @@ const kv = {
    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
   async standardTypenSicherstellen() {
-    let S = norm(await sGet(VERWALTUNG_KEY, null));
+    let S = norm(await sGet(VERWALTUNG_KEY, null)); lesefehlerAbweisen(VERWALTUNG_KEY, "standardTypenSicherstellen");   // H3 : pas de semis sur un catalogue qui n'a pas été lu
     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
     const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
@@ -1704,7 +1704,7 @@ const kv = {
   //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
   //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
   async dokumentTypenDublettenZusammenfuehren() {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); lesefehlerAbweisen(VERWALTUNG_KEY, "dokumentTypenDublettenZusammenfuehren");   // H3
     if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
     const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
     const maDoks = Array.isArray(S.maDokumente) ? S.maDokumente : [];
@@ -1742,7 +1742,7 @@ const kv = {
           geloeschtGrund: `Dublette — zusammengeführt mit ${neu.id}` }))];
       fusionen.push({ name: neu.name, behalten: neu.id, entfernt: andere.map((t) => t.id), pflicht, dokumenteUmgehaengt: umgehaengt });
     }
-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
+    if (!fusionen.length) return { zusammengefuehrt: 0, fusionen };   /* H3 : rien à fondre, rien à réécrire */ await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
       dokumentTypenDublettenVersion: DOKUMENT_TYPEN_DUBLETTEN_VERSION });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     if (fusionen.length) await spure({ aktion: "dokumenttypen_dubletten_zusammengefuehrt", akteur: "Systemmigration", details: { fusionen } });
@@ -1765,7 +1765,7 @@ const kv = {
     };
     // n°403 : le journal des accès médicaux vit dans la Personalakte, et le
     // fichier qu'on ouvre aussi — un rôle qui ne la lit pas n'ouvre rien.
-    const A = (await akteLesen()) || LEERE_AKTE();
+    const A = await akteZumSchreiben("medizinischOeffnen");   // H3 : LEERE_AKTE seulement sur absence confirmée
     const s = A.dokumente[dokumentId] || {};
     await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
     // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
