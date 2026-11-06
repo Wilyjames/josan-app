@@ -57,9 +57,9 @@ html,body{overscroll-behavior-y:none}
   background-color:#0C1826;
   background-image:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#9AA6B5}
 #boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease;max-width:100%;padding:0 12px;box-sizing:border-box}
-#boot0 .b0logo{height:64px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
-  box-shadow:0 24px 56px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
-  animation:b0float 2.8s ease-in-out infinite}
+#boot0 .b0logo{display:block;width:200px;height:auto;overflow:visible;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));animation:b0float 2.8s ease-in-out infinite}   /* 06.11 design : le trait or, plus la pastille blanche */
+#boot0 .b0logo path{stroke-dasharray:1;stroke-dashoffset:1;animation:b0draw 3.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b0draw{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@media (prefers-reduced-motion:reduce){#boot0 .b0logo path{animation:none;stroke-dashoffset:0}}
 #boot0 .b0mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 #boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:6px;padding-left:6px}
 #boot0 .b0mark i{color:#C29A4B;font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
@@ -75,7 +75,7 @@ html,body{overscroll-behavior-y:none}
 <!-- 04.11.2026 · Inhaber : « l'app doit ignorer les systèmes de traduction automatique … la seule langue sur l'app c'est l'allemand ». translate="no" + notranslate + meta google : Chrome/Google Translate, Edge, Safari et Samsung Internet ne réécrivent plus le DOM (ce qui cassait la mise en page et React). -->
 <body translate="no" class="notranslate">
 <div id="root"><div id="boot0"><div class="b0c">
-  <img class="b0logo" src="/logo.png" alt="Josan Cockpit"/>
+  <svg class="b0logo" viewBox="24 76 560 236" width="200" height="84" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan-Bahnbetrieb"><defs><linearGradient id="b0g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="584" y2="0"><stop offset="0" stop-color="#C29A4B" stop-opacity=".4"/><stop offset=".14" stop-color="#F3E3B8"/><stop offset=".42" stop-color="#D9B36A"/><stop offset=".72" stop-color="#C29A4B"/><stop offset="1" stop-color="#A9823D" stop-opacity="0"/></linearGradient></defs><g stroke="url(#b0g)"><path pathLength="1" d="M580 150 C 460 130, 330 120, 250 127 C 175 135, 118 167, 92 199 C 81 214, 92 227, 118 225 L 580 186" stroke-width="8"/><path pathLength="1" d="M206 106 C 290 86, 400 88, 490 112" stroke-width="6"/><path pathLength="1" d="M134 168 C 150 150, 172 142, 204 140 L 192 160 C 172 162, 152 166, 134 168 Z" stroke-width="6"/><path pathLength="1" d="M232 158 C 330 141, 450 143, 580 160" stroke-width="5.5"/><path pathLength="1" d="M188 190 C 300 167, 430 163, 580 174" stroke-width="5.5"/><path pathLength="1" d="M84 242 C 220 232, 400 214, 580 196" stroke-width="7"/><path pathLength="1" d="M36 264 L 330 227" stroke-width="5.5"/><path pathLength="1" d="M58 286 L 440 232" stroke-width="5.5"/><path pathLength="1" d="M180 302 L 580 214" stroke-width="6.5"/></g></svg>
   <div class="b0mark"><b>JOSAN</b><i>COCKPIT</i></div>
   <div class="b0bar"><span></span></div>
   <div class="b0sub">wird geladen</div>

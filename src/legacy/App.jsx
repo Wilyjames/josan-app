@@ -28,7 +28,7 @@ import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
-import { LOGO } from "../lib/logo.js";
+import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx";   // 06.11 design : le logo au trait (barre, chargement, portail)
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
@@ -3033,7 +3033,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onVerlassen={()=>setKundenSperre(null)}/></div>;
   if(!loaded)return<div className="boot"><AppStil css={css}/>
     <div className="boot-c">
-      <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
+      <LinienLogo farbe="gold" breite={200} animiert="schleife" className="boot-logo"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
       <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/>
@@ -5260,7 +5260,7 @@ function Dispo(props){
           la trouvait trop serree. L'image garde son texte de remplacement
           (« Josan-Bahnbetrieb »), donc rien ne se perd pour un lecteur
           d'ecran. */}
-      <div className="side-brand"><LogoChip h={44}/>
+      <div className="side-brand"><LinienLogo farbe="weissgold" breite={136} mitSchrift/>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>{/* REFONTE 11.2026 (canvas v32) : la recherche globale existante (Ctrl/⌘ K), aussi dans la barre */}<button type="button" className="side-suche no-print" data-anker="menue-suche" title={tt("Suche in der ganzen App")} aria-label={tt("Suche aus dem Menü öffnen")} onClick={()=>{setMenuOpen(false);setSucheOpen(true);}}><LinienIcon name="suche" size={16}/><span>{tt("Suchen …")}</span><kbd aria-hidden="true">{typeof navigator!=="undefined"&&/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘K":"Ctrl K"}</kbd></button>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour chaque profil. */}
@@ -19788,7 +19788,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
     <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
     <header className="mahead">
-      <div className="mahead-l"><LogoChip h={24}/>
+      <div className="mahead-l"><LinienLogo farbe="weissgold" mini breite={48}/>
         {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
         <div>{(()=>{const h=new Date().getHours();
           return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
