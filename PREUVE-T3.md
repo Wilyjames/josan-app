@@ -285,3 +285,73 @@ Arbre fusionné, ordre réel 140200 → 120000…120500 → 140300 (`sondes/zz-r
 4. Ma-2 (cloche J−30 à l'einsatzleiter) reste à trancher avant `waechter_uhr`.
 
 Ces corrections ne touchent que des tests : il suffira d'une relecture du delta.
+
+---
+
+# Contre-relecture T4 (règle VITESSE, delta seul) — 2026-11-06
+
+Cibles :
+- lot `coord/droits-fuites` **082aefc7d..d62f27259** : cumulé `95edcffe260a` ; d62f27259 seul `dc8a4f932f52` = annoncé ✓ ;
+- kit `coord/droits-fuites-pose` **784798b3c..14141a87b** : delta depuis 74355e997 `f2bb9cf6771b` = annoncé ✓.
+
+Arbre fusionné jetable : 14141a87b fusionnée avec 140300 d772bf88e, sans conflit ; les migrations du lot y sont identiques à d62f27259. Pas de prod, pas de staging.
+
+## Verdicts
+
+| Cible | Tête | Verdict |
+|---|---|---|
+| Lot | d62f27259 | **REJETÉ** — Ma-4 (SQL de droits), Ma-5 (train rouge), Ma-6 (texte EL) |
+| Kit | 14141a87b | **ACCEPTÉ** pour son propre delta (K-1, mi-K1, mi-K2). À resynchroniser quand le lot sera corrigé (md5 et contrôle 9). |
+| 140300 | d772bf88e | **ACCEPTÉ** (Z-1), inchangé. Son banc n'est rouge qu'à cause de Ma-5. |
+
+## Ce qui est fermé
+
+- **Ma-3** : `k4/fit-bereinigen-glocke` passe **6/6** sur l'arbre fusionné (fixture `bleibt:1` en `nachricht`).
+- **K-1** : kit-pose, matrix-16, b3, b4 et k4 sont verts sur l'arbre fusionné. `DF_ROT=1` est de nouveau jouable : b3 et b4 donnent 48 rouges attendus, sans erreur de construction.
+- **mi-K1** : en PGlite (requête simple à plusieurs instructions), `lectureSeule("insert … returning n")` → **25006**, 0 ligne écrite. `select 1; delete …` → 25006. Une lecture rend son résultat (`letztesErgebnis`).
+  - **Non vérifié contre l'API réelle**, puisque la règle interdit toute connexion. C'est au coordinateur de faire une seule fois cet essai en staging, par exemple sur une table jetable.
+- **mi-K2** : le contrôle 10 vérifie les 7 greffes.
+- **120510, conforme sur le chemin nominal** :
+  - type médical → « Ein Nachweis… » pour l'EL ;
+  - `erinnerungen_select` = l'ancienne condition ET le masque, donc la policy n'ouvre rien de plus ; c'est la seule policy de lecture de la table (20260717100000:297) ;
+  - garde : allumage avec le correctif → ok ; repère retiré → **P0001**.
+- Mutants (`sondes/t4/mut-t4.log`, b3 + b4) : **4/5 tués**.
+  - Tués : N1 (le texte EL nomme toujours le type), N2 (`erinnerungen_select` sans masque), N3 (garde sans raise), N4 (relance d'une pièce purgée rendue visible).
+  - Survivant : N5 (mi-1 sans le motif `dokument-zurueck-%`), équivalent car le `typ dokument_wiederhergestellt` le couvre.
+
+## Constats
+
+**Ma-4 (SQL de droits) — un type sans catégorie dans le KV devient « non médical » côté SQL : 120510 ①②, et B-1, fuient.**
+- Le KV juge médical un type sans catégorie : c'est la règle de planbar, « non classés », et MU11 a été tué.
+- Le miroir écrit pourtant `'sonstiges'` quand la catégorie manque ou est inconnue (`20261027030500:244-248`).
+- `typ_frei` (120510 ①) et `audit_med_verdeckt` (120500, utilisé par ② et B-1) prennent « catégorie nommée ≠ medizinisch » pour libre. Ils fuient donc.
+- Mesuré (`sondes/t4/t4.json`) :
+  - `kv_spiegel_angleichen` crée « OHNEKAT-Attest » en `sonstiges` ;
+  - l'EL reçoit « **OHNEKAT-Attest läuft in 30 Tagen ab.** » ;
+  - TL, EL et QM voient sa relance dans `erinnerungen` (2 rangs au lieu de 1) ;
+  - le TL lit son audit `ma_dokumente`.
+- Correctif : juger « libre » d'après la catégorie **du KV** (`app_state_verwaltung_frei_typen`, ou la catégorie brute gardée par le miroir dans `dokument_typen.daten`), et non d'après l'enum et sa valeur par défaut.
+- Je reconnais que ce trou de B-1 m'avait échappé au T3.
+
+**Ma-5 (train rouge) — la correction K-1 de d62f27259 casse le banc d'anrufen.**
+- `_basis.js` met désormais 140300 dans `DF_ALLE`.
+- `anrufen/glocke-zwei-masken-pglite.test.js:65` joue `DF_ALLE` comme « droits-fuites », ce qui pose 140300 trop tôt. L'étape « après 120500 SEUL » échoue alors (`:105`) : **6/7**.
+- Avec l'ancien `DF_ALLE` : **7/7**.
+- Correctif : deux exports séparés, par exemple `DF_ALLE` = le lot et `DF_OHNE` = le lot plus 140300 pour les mondes « sans le lot ».
+
+**Ma-6 (texte EL, règle stricte) — la catégorie fuit par élimination.**
+- Un type libre est nommé, un type médical est remplacé par « Ein Nachweis » : l'EL sait donc que la pièce est médicale ou non classée.
+- Le jour J, s'il s'agit d'une Voraussetzung, `dokument_planbar` lui donne la personne.
+- Correctif : un texte unique pour l'EL, quel que soit le type, ou aucune cloche à l'EL.
+
+**mi-T4 — la garde se contente d'un repère.**
+- Mesuré : en gardant le commentaire « DROITS-FUITES Ma-2 » et en remettant `r.typ_name` dans le texte EL, l'allumage passe (`ok`).
+- Une redéfinition ultérieure, pendant que l'horloge tourne, ne la redéclenche pas non plus.
+- Ne bloque pas une fois Ma-6 corrigé (texte unique) ; à durcir si possible.
+
+## Ce qu'il faut pour accepter le lot
+
+1. Corriger Ma-4 : la catégorie KV dans 120510 ① et ②, et dans `audit_med_verdeckt`. Ajouter un banc avec un type sans catégorie passé par le miroir.
+2. Corriger Ma-5 : séparer `DF_ALLE` de « sans le lot + 140300 », puis rejouer `anrufen/glocke-zwei-masken` sur l'arbre fusionné.
+3. Corriger Ma-6 : un texte EL unique.
+4. Le kit reprend ensuite le lot (md5 et contrôle 9) ; je relis seulement ce delta.

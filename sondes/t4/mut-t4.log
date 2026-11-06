@@ -1,0 +1,6 @@
+N1 texte EL nomme toujours le type | Tests  1 failed | 62 passed (63)
+N2 erinnerungen_select sans masque | Tests  2 failed | 61 passed (63)
+N3 garde sans raise | Tests  1 failed | 62 passed (63)
+N4 relance d'une pièce purgée visible | Tests  1 failed | 62 passed (63)
+N5 mi-1 sans dokument-zurueck | Tests  63 passed (63)
+FIN
