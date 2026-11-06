@@ -23,6 +23,6 @@
 | B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12, K15, K16, K18 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
 | B.ln | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
 | B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4, K13 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
-| B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
+| B.unterkunft (ARCHIVÉE 21:49Z) | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 : tout ACCEPTÉ, 4a3414d09 (base 598374f7a, patch-id ea0a946b9218) | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
 | B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom, A10, A11 | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
