@@ -22,4 +22,15 @@ describe("K10 Belegung geändert × cloche du MA", () => {
     expect(glocken.some((t) => t.includes("2026-12-09") || t.includes("09.12")),
       `ROUGE : le MA ne lit que ${JSON.stringify(glocken)}`).toBe(true);
   });
+  it("K10b tagSetzen : le MA déplacé vers une autre maison est prévenu", async () => {
+    const a = await unterkunftRepository.anlegen({ name: "Haus Alpha", ort: "Speyer", plaetze: 4 }, "Dispo");
+    const b = await unterkunftRepository.anlegen({ name: "Haus Beta", ort: "Speyer", plaetze: 4 }, "Dispo");
+    const ida = (a && a.id) || a, idb = (b && b.id) || b;
+    await unterkunftRepository.belegen(ida, { maId: "ma-test", name: "Test Fahrer", von: "2026-12-07", bis: "2026-12-11" }, "Dispo");
+    await unterkunftRepository.tagSetzen({ maId: "ma-test", name: "Test Fahrer", datum: "2026-12-09", unterkunftId: idb }, "Dispo");
+    const S = await unterkunftRepository.liste();
+    expect(S.find((x) => x.id === idb).belegungen.length, "témoin : le MA est bien posé chez Beta").toBe(1);
+    const glocken = (await notificationsRepository.list({ art: "ma", id: "ma-test" })).map((n) => `${n.titel} | ${n.text}`);
+    expect(glocken.some((t) => t.includes("Haus Beta")), `ROUGE : le MA ne lit que ${JSON.stringify(glocken.filter((t) => t.includes("Haus")))}`).toBe(true);
+  });
 });
