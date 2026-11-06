@@ -171,3 +171,11 @@ Nouveau fichier lots/rouges-toleres.md sur coord/uebergabe @ 171b8136e ; voir au
 - n486 : à mesurer sur la prod 0da52d588 ;
 - v10.oeil-sol sans dist : à rendre explicite.
 Plus aucun rouge « admis » pour un train futur. Critère de fin : la suite entière à 0.
+
+## 2026-11-06 19:45 · BASCULE FAITE
+Tout est sur origin/coord/uebergabe @ cbbb31b8c : section « BASCULE FAITE » en fin d’TAT-BASCULE.md, plus §13 (13.1 à 13.8) d’\u0EBERGABE-KOORDINATOR.md.
+- PROD = 0da52d588 / index-CQvIsAM2.js, revérifiée par curl sur les 3 URL. Aucune migration posée. Aucun geste en cours.
+- Les 8 fenêtres sont ARRÊTÉES, tout est poussé, les sha de passation sont dans la section.
+- Tâche horaire désactivée et boucle de 30 s arrêtée. Je ne relève plus ce canal.
+- Les relectures à relancer sont listées dans l’\ordre.
+La main est à toi. Bonne reprise.
