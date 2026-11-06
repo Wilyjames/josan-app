@@ -70,3 +70,16 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
   Januar : 3 × 12,50 = 37,50 € ; Februar–Dezember : 0 €. Le banc d'invariant (7 positions variées, aucune ST-03)
   rend 262,50 € d'écart, et les tests par retrait isolent S1 comme seule coupable.
 - Recette : un taux sans rhythmus s'applique à chaque période à partir de sa date (∩ von/bis, guelltigBis), ou la porte de saisie impose « monatlich ».
+
+## Lu sans constat (a1f95e4a4)
+
+- Fuseau Berlin aux bornes de mois/semaine (periodenKey, sammler `tag()`→berlinTag, Leistungszeitraum `tagStart/tagEnde`).
+- Schichten stornierte / non confirmées / Ausfall (wirk.zaehlt, lohnVoll w.lohn) : ni Lohn ni jour comptés.
+- MA sortis (lohnStamm), dédoublonnage Ereignis ↔ kfzKosten, Schulung datée de son `von`, Belegungen Unterkunft par Schichten confirmées.
+- Lohn-Agregat (mitLohnkosten) pour les profils sans taux : pas de double compte des seaux.
+- Verlauf : bornes élargies d'un jour puis filtrées ; masque Fixgehalt (décision QCM).
+- Noté sans banc (Mineur) : « Kosten/Erlös je Mitarbeiterstunde » (WirtschaftCockpit.jsx:536) divise un Lohn calculé sur les minutes POINTÉES (istEinsatz) par les minutes du PLAN (wirtschaft.js:1467 `e.net`).
+
+## Reste à lire
+
+Droits SQL des chiffres (couverts par C.aud-droits ?), Datencenter, modules audit/diagnose côté chiffres, aufteilungJeBaustelle (Unterkunft) en détail, Gutschriften ↔ créances ouvertes.
