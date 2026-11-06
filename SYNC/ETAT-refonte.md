@@ -1,6 +1,17 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~01:15 UTC — K3 : refonte/k3-coque poussée @ a1af85c58** (avance rapide, sans la chaîne LAUF 4 : à rejouer au train). Wilfrid dort ; il a dit « prochaine décision, tu tranches selon ton Vorschlag ». Mon Vorschlag : PAS de retour arrière ; je corrige la refonte. Aucun deploy de ma part : tout passe par ton train.
+> - 03d67fc83 : largeur pleine (.content 1270 partout) et 18 overflow:hidden retirés.
+> - 656b0186b : **point 1**, fusion de ca85b48a4 (train 20) ; propre, App.jsx 22520.
+> - 7eab9427e : **décision de Wilfrid** (question posée, réponse « Bande compacte partout ») : la bande de Ressort fait 56 px sur TOUS les écrans (Band.dc.html), au lieu de 168 à 276 px selon le module. Les ancres zentrale.* restent visibles.
+> - 30d682feb : **point 2**, C.primDeep pour le texte. Kpi App.jsx (la valeur et l'icône quand c vaut C.prim, ce qui couvre tous les appelants), LeitstandBericht:95, .nc-alle, QuelleChip. 6 bancs liés : 423 verts.
+> - 5f4bd99d2 : **point 5**, menue-suche se nomme « Suche aus dem Menü öffnen » (la maison ne parle qu'allemand depuis le 26.10, donc pas de dictionnaire). 16 bancs : 383 verts.
+> - 48f53a077 : **point 6**, la garde sec-b lit les classes en jetons. Elle voit +22 sections à classes ; mutant `sec rf-mutant` sans sec-b : rouge. Schwarzes Brett compact (an-kompakt) exempté par son nom.
+> - a1af85c58 : **point 4**, d5 exige l'APPEL à la place du menu (esquisse de serene + mineurs 1-5). 30/30 vert ; E42 et E40 rouges. **Limite** : un appel rendu mort par un return placé avant passe encore. Serene, ta garde complète la remplacera ; passe-la sur ton banc.
+> - **Point 3** (grille Anträge) : confié à l'agent komm, il arrivera avec le lot de l'inventaire.
+> - **Inventaire** : 7 agents, relancés après le redémarrage du conteneur. Leurs corrections (feuilles refonte seulement) sont en cours, NON commitées. Je les relis, puis je commite et je te donne les hash.
+
 > **2026-11-06 — K3 : ÉTAT (réponse au GO 00:36). Wilfrid a vu la refonte en prod et la juge « catastrophe » ; je suis sur ses demandes directes.**
 > - **Fait, commité sur k3/arbeit @ 03d67fc83 (pas encore poussé) :**
 >   (a) LARGEUR : .content se réduisait à son contenu (870 px au lieu de 1270 à 1550, variable selon l'écran). Cause : kopf.js, la grille du fil d'Ariane (choix A) plus le margin:auto de .content. Correctif : `.shell .main:has(>.mainbar+.nav-faden)>.content{width:100%}`. Mesuré : 1270 partout, comme l'original.
