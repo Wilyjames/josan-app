@@ -38,7 +38,7 @@ fieldset.diagnose .sec>.sec-h:after,
 .stamm-schirm>section.sec .sec-t,
 .rf-verwaltung-speicher>.sec .sec-t,
 fieldset.diagnose .sec .sec-t,
-.rf-verwaltung-konto .sec .sec-t{color:var(--tinte);font-size:16px;font-weight:650;letter-spacing:.01em;padding-left:var(--sp-2)}
+.rf-verwaltung-konto .sec .sec-t{color:var(--tinte);padding-left:var(--sp-2)} /* taille, graisse, interlettrage : ceux de la coque (basis.js, 14 px / 700) */
 .stamm-schirm>section.sec .sec-n,
 .rf-verwaltung-speicher>.sec .sec-n,
 fieldset.diagnose .sec .sec-n,
@@ -99,9 +99,8 @@ fieldset.diagnose .sec>.sec-sub,
 .rf-verwaltung-speicher .rf-verwaltung-speicher-wartung{flex-wrap:wrap;gap:var(--sp-2)}
 .rf-verwaltung-speicher .rf-verwaltung-speicher-wartung>.btn-ghost{min-height:36px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
 .rf-verwaltung-speicher .empty{color:var(--tx-muted)}
-@media(min-width:1100px){
- .rf-verwaltung-speicher{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
-}
+/* 06.11 (exigence du propriétaire : en-têtes de même largeur d'un écran à l'autre) : plus de colonne latérale de 300 px
+   au bureau — les deux cartes (Übersicht, Wartung) prennent toute la largeur, comme partout ailleurs et comme l'original. */
 @media(max-width:820px){
  .rf-verwaltung-speicher .rf-verwaltung-speicher-messen,
  .rf-verwaltung-speicher .rf-verwaltung-speicher-zeile>.linkbtn,
@@ -158,6 +157,8 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-konto .rf-verwaltung-konto-benachrichtigungen .drow{padding:12px 0;border-top:1px solid var(--linie-weich)}
 .rf-verwaltung-konto .sec-b .hint{background:var(--rf-vw-hell);color:var(--tx-muted);border-radius:var(--r-s)}
 .rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
+/* le champ date (Geburtstag, Stammdaten) : 44 px comme la cible maison (styles.js .datum-feld), sans le rembourrage de .inp qui le portait à 58 px ; même filet que les champs */
+.rf-verwaltung-konto .sec-b .datum-feld.inp,.stamm-schirm .datum-feld.inp{box-sizing:border-box;height:44px;padding-top:0;padding-bottom:0;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
 .rf-verwaltung-konto .sec-b .rowbtns .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
 .rf-verwaltung-konto .sec-b .btn-prim{border:0;border-radius:var(--r-s);background:var(--akzent);color:var(--rf-vw-auf-gold);font-weight:650;box-shadow:none}
 .rf-verwaltung-konto .sec-b .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:none}

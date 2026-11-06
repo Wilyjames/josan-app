@@ -66,7 +66,7 @@ ${C}{background:var(--grund)}
 ${C} :is(.sec,.card,.sx-karte,.chat-abt,.antr-list,.ma-an-item,.lma,.notfall,.mam-liste){background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;box-shadow:var(--rf-ma-schatten)}
 ${C} .sec>.sec-h{min-height:0;padding:12px 14px;gap:8px;border-bottom:1px solid var(--linie-weich);background:transparent}
 ${C} .sec>.sec-h:after{display:none}
-${C} .sec>.sec-h .sec-t{color:var(--tinte);font-size:15px;font-weight:650;letter-spacing:0;text-transform:none;text-shadow:none}
+${C} .sec>.sec-h .sec-t{color:var(--tinte);text-shadow:none} /* taille, graisse, casse : ceux de la coque (basis.js) */
 ${C} .sec>.sec-sub{padding:12px 14px 0;color:var(--tx-muted);font-size:12px}
 ${C} .sec>.sec-b{padding:12px 14px 14px}
 
@@ -107,27 +107,29 @@ ${C} .sx-tun-verb{font-size:14px;font-weight:650;color:var(--tinte)}
 ${C} .sx-tun-sub{font-size:12px;color:var(--tx-muted)}
 ${C} .sx-tun-n{font-size:18px;font-weight:700;color:var(--tinte)}
 ${C} .sx-tun-zeile>svg:last-child{color:var(--rf-ma-chevron)}
-/* les sept jours : une rangée de tuiles de 92 px qui défile (.m-day de la planche), à toute largeur */
-${C} .sx-woche .sx-tage{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-${C} .sx-woche .sx-tag{display:flex;flex:none;width:92px;min-height:0;box-shadow:none;flex-direction:column;align-items:stretch;gap:2px;padding:8px 10px;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche)}
+/* les sept jours : les tuiles de 92 px (.m-day de la planche), en grille qui passe à la ligne
+   (inventaire 06.11 : plus de rangée qui défile hors écran ni de lieu coupé par « … » — le texte entier, comme l'original) */
+${C} .sx-woche .sx-tage{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;padding-bottom:2px}
+${C} .sx-woche .sx-tag{display:flex;width:auto;min-width:0;min-height:0;box-shadow:none;flex-direction:column;align-items:stretch;gap:2px;padding:8px 10px;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche)}
 ${C} .sx-woche .sx-tag:first-child{border-top:1px solid var(--linie)}
 ${C} .sx-woche .sx-tag-heute{border-color:var(--rf-ma-gold);background:var(--rf-ma-heute-fl)}
 ${C} .sx-woche .sx-tag .sx-tag-kopf,${C} .sx-woche .sx-tag-heute .sx-tag-kopf{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:4px;padding:0;background:transparent}
 ${C} .sx-woche .sx-tag-nr{font-size:17px;font-weight:700;letter-spacing:-.02em}
 ${C} .sx-woche .sx-tag-wt{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
 ${C} .sx-woche .sx-tag-heute .sx-tag-wt{color:var(--rf-ma-gold-tx)}
-${C} .sx-woche .sx-tag-schicht{display:block;padding:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--tx-muted)}
-${C} .sx-woche .sx-tag-schicht>*{display:inline}
-${C} .sx-woche .sx-tag-schicht>*+*{margin-left:4px}
+${C} .sx-woche .sx-tag-schicht{display:block;padding:0;min-width:0;white-space:normal;overflow-wrap:break-word;font-size:11px;color:var(--tx-muted)}
+/* l'heure puis le lieu, chacun sur sa ligne : « 06:00 » et « Mannheim Strecke » ne se collent plus en un seul mot coupé */
+${C} .sx-woche .sx-tag-schicht>*{display:block}
+${C} .sx-woche .sx-tag-schicht>.sx-tag-offen{display:inline-block}
 ${C} .sx-woche .sx-tag-offen{display:inline-block;position:static;margin:0 0 1px 4px;vertical-align:middle}
-${C} .sx-woche .sx-tag-zeit,${C} .sx-woche .sx-tag-ort,${C} .sx-woche .sx-tag-frei{font-size:11px;font-weight:400;color:var(--tx-muted);white-space:nowrap;-webkit-line-clamp:unset}
+${C} .sx-woche .sx-tag-zeit,${C} .sx-woche .sx-tag-ort,${C} .sx-woche .sx-tag-frei{font-size:11px;font-weight:400;color:var(--tx-muted);white-space:normal;overflow-wrap:break-word;-webkit-line-clamp:unset}
 ${C} .sx-woche .sx-tag-frei{color:var(--st-ok);font-weight:600}
 
 /* == 76 · Plan (version validée c32f2cf6) == */
 ${C} .next-card,${C} .next-card:is(.today,.d1,.d3),[data-theme=dark] ${C} .next-card{background:var(--rf-ma-held-rot);border:0;border-radius:18px;padding:18px 18px 16px;gap:10px;color:#FFFFFF;box-shadow:var(--rf-ma-schatten-plan)}
 ${C} .next-card::before,${C} .next-card::after{display:none}
 ${C} .next-card .next-top{gap:8px}
-${C} .next-card .next-kick{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rf-ma-held-gold);font-size:11px;font-weight:700;letter-spacing:.06em}
+${C} .next-card .next-kick{min-width:0;white-space:normal;overflow-wrap:break-word;color:var(--rf-ma-held-gold);font-size:11px;font-weight:700;letter-spacing:.06em}
 ${C} .next-card .next-count{background:transparent;border:1px solid var(--rf-ma-held-rand);color:#FFFFFF;font-size:12.5px;font-weight:600;padding:4px 9px}
 ${C} .next-card .next-main b{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#FFFFFF}
 ${C} .next-card .next-main span{font-size:15px;color:var(--rf-ma-held-text);font-weight:400}
@@ -184,5 +186,13 @@ ${C} .ma-mat-stats span{color:var(--tx-muted);font-size:11px;font-weight:400}
 
 /* == 80 · Anträge : tuiles de la planche (rayon 14, plus basses). Le fond crème des tuiles .kf-entry est
    est imposé (priorité forcée) par styles.js : les autres tuiles gardent le leur pour rester d'une seule famille. == */
-${C} .antr-btns>button{min-height:88px;padding:12px 6px;gap:6px;border-radius:14px;font-size:11.5px;font-weight:600;box-shadow:none}
+${C} .antr-btns>button{min-height:88px;padding:12px 6px;gap:6px;border-radius:14px;font-size:20px;box-shadow:none}
+/* le pictogramme garde sa taille (20 px, le carré de la planche) ; seul le libellé passe à 11,5 px et revient à la ligne */
+${C} .antr-btns>button>span{font-size:11.5px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:break-word}
+/* lignes « Leistungsnachweis fehlt … » : le texte entier, sur deux lignes s'il le faut (l'original le coupait par « … ») */
+${C} .warn-zeile-t{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+${C} .mwk-aktion-text small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+/* Chat · cartes « An eine Abteilung schreiben » : le nom long (Lohnbuchhaltung) passe à la ligne dans sa carte au lieu de déborder sur la pastille */
+${C} .chat-abt-karte .cak-txt{min-width:0}
+${C} .chat-abt-karte .cak-txt>b{overflow-wrap:break-word;hyphens:auto}
 `;
