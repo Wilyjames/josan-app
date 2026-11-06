@@ -2820,9 +2820,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "ma-antrag-status",
-     "zustand": "beantragt",
-     "ankerQuelle": "src/legacy/App.jsx:21556"
+     "anker": "mitarbeiter-krank",
+     "zustand": "beantragt"
     },
     {
      "profil": "einsatzleiter",
@@ -3365,9 +3364,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "ma-antrag-status",
-     "zustand": "beantragt",
-     "ankerQuelle": "src/legacy/App.jsx:21556"
+     "anker": "mitarbeiter-urlaub",
+     "zustand": "beantragt"
     },
     {
      "profil": "einsatzleiter",

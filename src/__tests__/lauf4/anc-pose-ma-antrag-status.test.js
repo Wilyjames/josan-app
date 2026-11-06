@@ -50,9 +50,53 @@ describe("ANC · ma-antrag-status : le chip d'état de l'Antrag du Mitarbeiter",
         expect(l.profil).toBe("mitarbeiter");
         expect(l.schirm).toBe("ma-tab:antr");
         const werte = JSON.stringify((g.erwartet || {}).werte || []);
-        expect(/beantragt|eingereicht|genehmigt/.test(String(l.zustand || "")) || /"wert":"genehmigt"/.test(werte)).toBe(true);
+        expect(/eingereicht|genehmigt/.test(String(l.zustand || "")) || /"wert":"genehmigt"/.test(werte)).toBe(true);
       }
     }
-    expect(n).toBe(42);
+    // 42 portées par la décision B, moins les 12 qui attendaient un état hors
+    // statut, rendues à leur nom d'origine à la relecture (tour 5).
+    expect(n).toBe(30);
+  });
+
+  // Relecture (tour 5) : le chip rend tt(a.status), et a.status ne prend que
+  // les valeurs des groupes de la vue antr (App.jsx:13500). Une lecture portée
+  // sur ce chip ne peut attendre que l'une d'elles — la sienne (zustand/wert),
+  // ou, sans état propre, celle(s) que le geste attend (erwartet.werte[].wert).
+  // Rouge avant la relecture (12 lectures attendaient « beantragt »), vert après.
+  it("aucune lecture sur ma-antrag-status n'attend un état hors des statuts réels d'un Antrag", () => {
+    const ligne = Z.find((l) => l.includes("const groups=[[\"eingereicht\""));
+    expect(ligne).toBeTruthy();
+    const statuts = [...ligne.matchAll(/\["([a-z_]+)","/g)].map((m) => m[1]);
+    expect(statuts).toEqual(["eingereicht", "in_pruefung", "rueckfrage", "genehmigt", "abgelehnt", "storniert"]);
+    const hors = [];
+    for (const f of readdirSync(DREHBUCH)) {
+      const j = JSON.parse(readFileSync(join(DREHBUCH, f), "utf8"));
+      for (const g of j.gesten || []) for (const l of g.lesen || []) {
+        if (l.anker !== "ma-antrag-status") continue;
+        const propre = l.zustand ?? l.wert;
+        const attendus = propre != null ? [propre]
+          : ((g.erwartet || {}).werte || []).map((w) => w.wert).filter((w) => w != null);
+        expect(attendus.length).toBeGreaterThan(0);
+        for (const a of attendus) if (!statuts.includes(String(a))) hors.push(`${g.id} → ${a}`);
+      }
+    }
+    expect(hors).toEqual([]);
+  });
+
+  it("les décisions mitarbeiter-krank / mitarbeiter-urlaub ne donnent pas « beantragt » pour un état lu", () => {
+    const sig = readFileSync(resolve(process.cwd(), "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3.json"), "utf8");
+    const trouve = (o, k) => {
+      if (!o || typeof o !== "object") return null;
+      if (o[k] && typeof o[k] === "object" && "motif" in o[k]) return o[k];
+      for (const v of Object.values(o)) { const r = trouve(v, k); if (r) return r; }
+      return null;
+    };
+    const j = JSON.parse(sig);
+    for (const k of ["mitarbeiter-krank", "mitarbeiter-urlaub"]) {
+      const d = trouve(j, k);
+      expect(d).toBeTruthy();
+      expect(d.anker).toEqual(["ma-antrag-status"]);
+      expect(d.motif).not.toMatch(/beantragt/);
+    }
   });
 });
