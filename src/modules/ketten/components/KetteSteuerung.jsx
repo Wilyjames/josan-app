@@ -48,7 +48,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
           <div className="kf-lt-akt" style={{ marginTop: 6 }}>
             <button type="button" className="btn-danger sm" data-anker="kette.abbrechen-bestaetigen"
               disabled={laeuft || !fertig}
-              onClick={async () => { await onAbbrechen(grund.trim()); setOffen(false); setGrund(""); }}>
+              onClick={async () => { const ok = await onAbbrechen(grund.trim()); if (ok !== false) { setOffen(false); setGrund(""); } }}>
               {tt(STEUER_WORT.abbrechenJa)}</button>
             <button type="button" className="btn-ghost sm" data-anker="kette.abbrechen-zurueck"
               onClick={() => { setOffen(false); setGrund(""); }}>{tt(STEUER_WORT.nein)}</button>
@@ -72,7 +72,7 @@ export function SchrittWiederholen({ code, laeuft = false, onWiederholen }) {
       <div className="kf-lt-akt" style={{ marginTop: 6 }}>
         <button type="button" className="btn-ghost sm" data-anker="kette.wiederholen-bestaetigen"
           disabled={laeuft}
-          onClick={async () => { await onWiederholen(code); setOffen(false); }}>{tt(STEUER_WORT.wiederholenJa)}</button>
+          onClick={async () => { const ok = await onWiederholen(code); if (ok !== false) setOffen(false); }}>{tt(STEUER_WORT.wiederholenJa)}</button>
         <button type="button" className="btn-ghost sm" data-anker="kette.wiederholen-zurueck"
           onClick={() => setOffen(false)}>{tt(STEUER_WORT.nein)}</button>
       </div>

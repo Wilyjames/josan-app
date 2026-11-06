@@ -138,15 +138,21 @@ export default function ErsatzKetteHost({
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
   const [laeuft, setLaeuft] = useState(false);
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return;
+    if (laeuft) return false;
     setLaeuft(true);
-    try { await fn(...a); } finally { setLaeuft(false); }
+    // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
+    try { return await fn(...a); }
+    catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
+    finally { setLaeuft(false); }
   } : null);
 
+  // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
+  // reste alors ouverte, motif gardé).
   const nachGeste = async (r) => {
-    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
+    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
     if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+    return true;
   };
 
   const id = kette ? kette.id : null;

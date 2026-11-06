@@ -103,16 +103,16 @@ beforeEach(async () => {
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); setDemo(false); });
 
 describe("fn-kette · ② qui voit les boutons, et sur quel état", () => {
-  it("Disposition seulement : einsatzleiter, master, chefin — pas les autres", () => {
-    for (const r of ["einsatzleiter", "master", "chefin"]) expect(darfKetteSteuern(r), r).toBe(true);
-    for (const r of ["teamleiter", "lohn", "verwaltung", "kraftstoff", "mitarbeiter", "", null, undefined]) expect(darfKetteSteuern(r), String(r)).toBe(false);
+  it("le domaine « kette » de la matrice : einsatzleiter, master, chefin, teamleiter — pas les autres", () => {
+    for (const r of ["einsatzleiter", "master", "chefin", "teamleiter"]) expect(darfKetteSteuern(r), r).toBe(true);
+    for (const r of ["lohn", "verwaltung", "kraftstoff", "mitarbeiter", "", null, undefined]) expect(darfKetteSteuern(r), String(r)).toBe(false);
   });
   it("« Kette abbrechen » : visible sur une chaîne en cours, jamais sur une terminée ou déjà interrompue", async () => {
     const { k } = await ketteMitFehlschlag();
     const peindre = (kette, drole = DROLE) => renderToStaticMarkup(createElement(KetteAbbrechen, { kette, drole, onAbbrechen: () => {} }));
     expect(peindre(k)).toContain('data-anker="kette.abbrechen"');
     expect(peindre(k)).toContain(STEUER_WORT.abbrechen);
-    expect(peindre(k, "teamleiter"), "rôle non autorisé").not.toContain("kette.abbrechen");
+    expect(peindre(k, "lohn"), "rôle non autorisé").not.toContain("kette.abbrechen");
     const fertig = { ...k, schritte: k.schritte.map((s) => ({ ...s, stand: "erledigt" })) };
     expect(ketteAbbrechbar(fertig)).toBe(false);
     expect(peindre(fertig)).not.toContain('data-anker="kette.abbrechen"');
@@ -136,7 +136,7 @@ describe("fn-kette · ② qui voit les boutons, et sur quel état", () => {
     expect(html).toContain(STEUER_WORT.wiederholen);
     expect(html, "le motif d'échec vient de la porte").toContain("kette.fehlgeschlagen");
     expect(peindre({ ...k, abgebrochen: { grund: "x" } })).toBe("");
-    expect(peindre(k, "teamleiter"), "rôle non autorisé").toBe("");
+    expect(peindre(k, "lohn"), "rôle non autorisé").toBe("");
     const alleErledigt = { ...k, schritte: k.schritte.map((s) => ({ ...s, stand: "erledigt" })) };
     expect(peindre(alleErledigt)).toBe("");
   });
@@ -271,6 +271,7 @@ describe("fn-kette · ⑥ la liste des étapes se peint enfin, et un seul « Wie
     const html = renderToStaticMarkup(createElement(ErsatzVorbereitenListe, { vorschau: entpackt, onJa: () => {} }));
     expect(html).toContain('data-anker="kette.schritte"');
     expect(html).toContain('data-anker="kette.schritt-plan_ersetzen"');
+    expect((html.match(/data-anker="kette\.schritt-/g) || []).length, "les 6 ancres d'étape").toBe(6);
     // et nourrie avec l'objet NON déballé (l'ancien défaut), elle reste vide
     expect(renderToStaticMarkup(createElement(ErsatzVorbereitenListe, { vorschau: v, onJa: () => {} }))).not.toContain('data-anker="kette.schritte"');
   });
@@ -296,5 +297,60 @@ describe("fn-kette · ⑦ le droit est dans la porte abbrechen", () => {
     expect((await sGet("state:eventlog", [])).length).toBe(nLog);
     const ok = await K.abbrechen({ ketteId: ID, grund: "Absage", von: VON, drole: "chefin" });
     expect(ok.art).toBe("abgebrochen");
+  });
+});
+
+describe("fn-kette · ⑧ le droit « kette » (écran ET porte) et l'exception de la porte", () => {
+  it("un teamleiter est accepté, à l'écran comme à la porte", async () => {
+    const { k } = await ketteMitFehlschlag();
+    expect(renderToStaticMarkup(createElement(KetteAbbrechen, { kette: k, drole: "teamleiter", onAbbrechen: () => {} }))).toContain('data-anker="kette.abbrechen"');
+    const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Tim", drole: "teamleiter" });
+    expect(r.art).toBe("abgebrochen");
+  });
+  it("avec Stammdaten kette=[master,chefin], l'Einsatzleiter ne voit pas le bouton ET la porte le refuse", async () => {
+    const { k } = await ketteMitFehlschlag();
+    setSchreibRechteAktuell({ kette: ["master", "chefin"] });
+    expect(darfKetteSteuern("einsatzleiter")).toBe(false);
+    expect(renderToStaticMarkup(createElement(KetteAbbrechen, { kette: k, drole: "einsatzleiter", onAbbrechen: () => {} }))).toBe("");
+    const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
+    // La session (le Wächter du magasin) est un master ; le profil AGISSANT passé à la porte est l'Einsatzleiter.
+    setVerlaufAkteur({ name: "Mia Master", drole: "master" });
+    const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Mia Master", drole: "einsatzleiter" });
+    expect(r.refus.code).toBe("falsche_rolle");
+    expect(r.refus.bereich).toBe("kette");
+    // et le magasin lui-même refuse l'écriture à une session Einsatzleiter (garde existante)
+    setVerlaufAkteur({ name: VON, drole: DROLE });
+    await expect(K.abbrechen({ ketteId: ID, grund: "Absage", von: VON, drole: "einsatzleiter" })).rejects.toThrow(/Keine Berechtigung/);
+    expect(JSON.stringify(await sGet(KETTEN_KEY, null))).toBe(avant);
+    expect(darfKetteSteuern("chefin")).toBe(true);
+  });
+  it("drole null est refusé à la porte, rien n'est écrit", async () => {
+    await ketteMitFehlschlag();
+    setVerlaufAkteur(null);
+    const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
+    const nLog = (await sGet("state:eventlog", [])).length;
+    const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: null, drole: null });
+    expect(r.refus.code).toBe("falsche_rolle");
+    expect(JSON.stringify(await sGet(KETTEN_KEY, null))).toBe(avant);
+    expect((await sGet("state:eventlog", [])).length).toBe(nLog);
+  });
+  it("la porte lève une exception : les gestes rendent un refus nommé, jamais une exception", async () => {
+    const { k } = await ketteMitFehlschlag();
+    const orig = { a: K.abbrechen, w: K.schrittWiederholen };
+    K.abbrechen = async () => { throw new Error("Speicher nicht erreichbar"); };
+    K.schrittWiederholen = async () => { throw new Error("Speicher nicht erreichbar"); };
+    try {
+      const a = await abbrechenGeste({ kette: k, grund: "Absage", bestaetigt: true, von: VON, drole: DROLE });
+      const w = await wiederholenGeste({ kette: k, schritt: "bestaetigung_anfordern", bestaetigt: true, von: VON, drole: DROLE });
+      for (const r of [a, w]) { expect(r.refus.code).toBe("tor_fehler"); expect(r.refus.text).toContain("Speicher nicht erreichbar"); }
+    } finally { K.abbrechen = orig.a; K.schrittWiederholen = orig.w; }
+  });
+  it("l'écran garde la boîte ouverte, avec le motif, après un refus", () => {
+    const src = readFileSync(join(SRC, "modules/ketten/components/KetteSteuerung.jsx"), "utf8");
+    expect(src).toMatch(/const ok = await onAbbrechen\(grund\.trim\(\)\); if \(ok !== false\) \{ setOffen\(false\); setGrund\(""\); \}/);
+    expect(src).toMatch(/const ok = await onWiederholen\(code\); if \(ok !== false\) setOffen\(false\)/);
+    const host = readFileSync(join(SRC, "modules/ketten/components/ErsatzKetteHost.jsx"), "utf8");
+    expect(host, "un refus rend false").toMatch(/if \(!sag\(r\)\) \{[^}]*return false; \}/);
+    expect(host, "l'exception de la porte est dite par un catch").toMatch(/catch \(e\) \{ return sag\(\{ refus: \{ code: "tor_fehler"/);
   });
 });

@@ -16,12 +16,13 @@ import { schrittWiederholbar } from "../../lib/ketten/kette.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Qui pilote une chaîne : ceux qui écrivent le plan (Einsatzleiter, Master,
- *  Chefin) — la MÊME matrice que la porte (`darfBereichFuer`, bereich « plan »),
- *  surcharge des Stammdaten comprise. Sans profil connu : personne. */
+/** Qui pilote une chaîne : le domaine « kette » de la matrice (roles.js,
+ *  « Handlungsketten »), surcharge des Stammdaten comprise. C'est le même
+ *  prédicat que la porte `abbrechen` (`darfKetteAbbrechen`). Sans profil :
+ *  personne. */
 export function darfKetteSteuern(drole) {
   const d = txt(drole);
-  return !!d && darfSchreiben("plan", d, schreibRechteAktuell());
+  return !!d && darfSchreiben("kette", d, schreibRechteAktuell());
 }
 
 /** « Kette abbrechen » : seulement sur une chaîne EN COURS ou BLOQUÉE — au
@@ -46,6 +47,11 @@ export function schrittWiederholbarAnzeige(kette, code) {
 
 const refus = (code, text) => ({ refus: { code, text } });
 
+/** Une exception de la porte devient un refus NOMMÉ : l'écran la dit, il ne
+ *  la laisse jamais passer en silence. */
+const ausnahme = (e) => refus("tor_fehler", String((e && e.message) || e) || "Die Tür hat den Vorgang nicht angenommen.");
+const sicher = async (fn) => { try { return await fn(); } catch (e) { return ausnahme(e); } };
+
 /** Ce que le « Ja, Kette abbrechen » appelle. → la réponse de la porte, ou un
  *  `{ refus }` nommé (jamais une exception, jamais un silence). */
 export async function abbrechenGeste({ kette, grund, bestaetigt, von = null, drole = null } = {}) {
@@ -53,7 +59,7 @@ export async function abbrechenGeste({ kette, grund, bestaetigt, von = null, dro
   if (!kette || !kette.id) return refus("kette_unbekannt", "Diese Kette steht nicht im Register.");
   if (!darfKetteSteuern(drole)) return refus("falsche_rolle", "Dieses Profil darf diese Kette nicht abbrechen.");
   if (!ketteAbbrechbar(kette)) return refus("nicht_abbrechbar", "Nur eine laufende oder blockierte Kette lässt sich abbrechen.");
-  return kettenRepository.abbrechen({ ketteId: kette.id, grund: txt(grund), von, drole });
+  return sicher(() => kettenRepository.abbrechen({ ketteId: kette.id, grund: txt(grund), von, drole }));
 }
 
 /** Ce que le « Ja, Schritt wiederholen » appelle. */
@@ -63,5 +69,5 @@ export async function wiederholenGeste({ kette, schritt, bestaetigt, von = null,
   if (!kette || !kette.id) return refus("kette_unbekannt", "Diese Kette steht nicht im Register.");
   if (!darfKetteSteuern(drole)) return refus("falsche_rolle", "Dieses Profil darf diesen Schritt nicht wiederholen.");
   if (!schrittWiederholbarAnzeige(kette, schritt)) return refus("nichts_zu_wiederholen", "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.");
-  return kettenRepository.schrittWiederholen({ ketteId: kette.id, schritt, von, drole, woche, darfEingeplant });
+  return sicher(() => kettenRepository.schrittWiederholen({ ketteId: kette.id, schritt, von, drole, woche, darfEingeplant }));
 }
