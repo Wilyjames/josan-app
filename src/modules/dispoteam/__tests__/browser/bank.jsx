@@ -12,6 +12,8 @@ import DispoTeamPanel from "../../components/DispoTeamPanel.jsx";
 import { schreibtEmpfangen } from "../../praesenzSpeicher.js";
 import { setDemo, sSet } from "../../../../lib/storage.js";
 import { NACHRICHTEN_KEY } from "../../logic.js";
+import { gruppeLaden } from "../../gruppeSpeicher.js";
+import { GRUPPE_ID } from "../../gruppe.js";
 
 setDemo(true);   // KEIN Netz : alles im Speicher des Tabs (MEM)
 
@@ -76,7 +78,7 @@ function Buehne() {
   window.__bank.liste = liste;
   return (
     <Profiler id="fenster" onRender={onRender}>
-      <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={praesenz} start={szene === "liste" || szene === "status" ? "" : BEN.email}
+      <DispoTeamPanel ich={ICH} dispoProfiles={prof} dispoMsgs={liste} praesenz={praesenz} start={szene === "liste" || szene === "status" ? "" : szene === "gruppe" || szene === "gruppe-info" ? GRUPPE_ID : BEN.email}
         onListe={setListe} konten={null} toast={() => {}} setDispoProfiles={(v) => { setProf(v); return true; }} />
     </Profiler>
   );
@@ -91,5 +93,19 @@ await sSet(NACHRICHTEN_KEY, msgs);
   v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
   let bin = ""; b.forEach((x) => { bin += String.fromCharCode(x); });
   await sSet("file:bank-audio-1", { name: "sprachnachricht.wav", type: "audio/wav", data: "data:audio/wav;base64," + btoa(bin) }); }
+// Die Gruppe « Dispo » (erfunden) : Ben, Clara, Dora und Ida ; ein Faden von heute.
+{ const v = (n, p, z, g) => ({ n, p, z, g });
+  await sSet("demo:dispogruppe", { stumm: {}, reaktionen: [{ n: "g2", p: "k-0", e: "👍" }, { n: "g2", p: "k-1", e: "👍" }],
+    nachrichten: [
+      { id: "g1", von: "k-0", ts: heute(8, 2), inhalt: { text: "Morgen alle Teams um 7 Uhr an Tor 3." } },
+      { id: "g2", von: "k-ida", ts: heute(8, 10), inhalt: { text: "Danke Ben, ich sage es der Frühschicht." } },
+      { id: "g3", von: "k-1", ts: heute(8, 14), inhalt: { text: "Ich bringe die Schlüssel mit 🔑", zitat: { id: "g1", von: "k-0", name: "Ben Bauer", text: "Morgen alle Teams um 7 Uhr an Tor 3." } } },
+      { id: "g4", von: "k-ida", ts: heute(9, 40), inhalt: { text: "Bitte bis Mittag die Stunden eintragen." } },
+    ],
+    vermerke: [v("g1", "k-0", heute(8, 2), heute(8, 2)), v("g1", "k-ida", heute(8, 3), heute(8, 9)), v("g1", "k-1", heute(8, 4), heute(8, 12)), v("g1", "k-2", heute(8, 5), null),
+      v("g2", "k-ida", heute(8, 10), heute(8, 10)), v("g2", "k-0", heute(8, 11), heute(8, 12)), v("g2", "k-1", heute(8, 11), heute(8, 13)), v("g2", "k-2", heute(8, 20), heute(8, 21)),
+      v("g3", "k-1", heute(8, 14), heute(8, 14)), v("g3", "k-ida", heute(8, 15), null), v("g3", "k-0", heute(8, 15), heute(8, 17)), v("g3", "k-2", heute(8, 30), heute(8, 31)),
+      v("g4", "k-ida", heute(9, 40), heute(9, 40)), v("g4", "k-0", heute(9, 41), heute(9, 45)), v("g4", "k-1", heute(9, 42), null)] });
+  await gruppeLaden(ICH, profile); }
 if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");   // der Speicher hält, was das Fenster zeigt (gelesen, Reaktion : über den Unterschied)
 createRoot(document.getElementById("root")).render(<QueryClientProvider client={queryClient}><Buehne /></QueryClientProvider>);

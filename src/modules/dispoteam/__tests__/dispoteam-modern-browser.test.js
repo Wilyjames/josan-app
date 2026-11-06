@@ -105,9 +105,13 @@ describe("Teil 4 · im Browser", () => {
     // Sprachnachricht (Branchement) : 390 px, hell und dunkel — Eingabe, Blase, Zeilen-Vorschau.
     for (const theme of ["hell", "dunkel"]) {
       const t = theme === "dunkel" ? "&theme=dark" : "";
-      for (const [name, param] of [["audio-eingabe-blase", "szene=haken"], ["audio-vorschau", "szene=liste"]]) {
+      for (const [name, param, tun] of [["audio-eingabe-blase", "szene=haken"], ["audio-vorschau", "szene=liste"],
+        // Gruppe « Dispo » : Liste mit der angehefteten Gruppe, der Faden, das Blatt « Gelesen von ».
+        ["gruppe-liste", "szene=liste"], ["gruppe-faden", "szene=gruppe"],
+        ["gruppe-gelesen-von", "szene=gruppe", async (p) => { await p.click('[data-msg-id="g4"] .dt-haken'); }]]) {
         const page = await oeffnen(param + t, 390, 844);
         await page.waitForTimeout(400);
+        if (tun) { await tun(page); await page.waitForTimeout(300); }
         await page.screenshot({ path: path.join(FOTOS, "mobil-390-" + name + "-" + theme + ".png") });
         await page.close();
       }

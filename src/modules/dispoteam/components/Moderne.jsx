@@ -22,16 +22,17 @@ export function useLangDruck(f, ms = 500) {
 }
 
 /** 4.1 · Der Haken einer MEINER Nachrichten ; Hover oder Appui long : die Quittung. */
-export function Haken({ m, kollege, lokal = null, onNochmal }) {
+export function Haken({ m, kollege, lokal = null, onNochmal, stand: standVorgabe = null, info: infoVorgabe = null }) {
   const [offen, setOffen] = useState(false);
-  const stand = hakenStand(m, kollege, lokal);
+  // 06.11 · Gruppe : Stand und « Gelesen von … » kommen von außen (gruppeHaken / gruppeInfo).
+  const stand = lokal === "wartet" || lokal === "fehler" ? lokal : standVorgabe || hakenStand(m, kollege, lokal);
   const druck = useLangDruck(() => setOffen((x) => !x));
   if (stand === "fehler") return (
     <span className="dt-haken dt-haken-fehler" data-haken="fehler">
       <DtIcon name="warn" groesse={14} /><button type="button" className="dt-nochmal" onClick={onNochmal}>{tt("erneut senden")}</button>
     </span>
   );
-  const info = stand === "wartet" ? tt("In der Warteschlange") : quittungText(m, kollege);
+  const info = stand === "wartet" ? tt("In der Warteschlange") : infoVorgabe != null ? infoVorgabe : quittungText(m, kollege);
   return (
     <span className={"dt-haken dt-haken-" + stand} data-haken={stand} title={info} role="img" aria-label={tt(HAKEN_WORT[stand]) + (info ? " — " + info : "")}
       tabIndex={0} {...druck} onClick={() => setOffen((x) => !x)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffen((x) => !x); } }}>

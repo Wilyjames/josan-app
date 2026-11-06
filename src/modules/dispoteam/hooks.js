@@ -24,6 +24,7 @@ import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
 import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen } from "./praesenzSpeicher.js";
 import { AKTIV_GRENZE_MS } from "./modern.js";
+import { gruppeLaden, gruppeMelderSetzen } from "./gruppeSpeicher.js";
 import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast, istTestkonto } from "./logic.js";
 
 /** Die Präsenz lesen (alle Schirme teilen denselben Speicher des Tabs). */
@@ -107,7 +108,9 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
           .on("presence", { event: "join" }, k.sync)
           .on("presence", { event: "leave" }, k.sync)
           // 06.11 · Teil 4.5 : « schreibt… » — Broadcast im selben Kanal, kein neuer.
-          .on("broadcast", { event: "schreibt" }, (e) => schreibtEmpfangen(e && e.payload));
+          .on("broadcast", { event: "schreibt" }, (e) => schreibtEmpfangen(e && e.payload))
+          // 06.11 · Gruppe « Dispo » : jemand hat geschrieben (oder vermerkt) — neu lesen, im selben Kanal.
+          .on("broadcast", { event: "gruppe" }, () => { gruppeLaden(); });
         const status = kanalStatusLeser(PRAESENZ_KANAL);
         kanal.subscribe((s, err) => {
           status(s, err);
@@ -116,6 +119,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
             versuche = 0;
             k.bereit = true;
             schreibtSenderSetzen((an) => kanal.send({ type: "broadcast", event: "schreibt", payload: { von: kontoId, an } }));
+            gruppeMelderSetzen(() => kanal.send({ type: "broadcast", event: "gruppe", payload: {} }));
             Promise.resolve(kanal.track(nutzlastRef.current)).catch((e) => console.warn("[dispoteam] Präsenz", e));
             return;
           }
@@ -123,6 +127,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
             // Abgewiesen : leerer Stapel, Kanal zu, eigener langsamer Neuversuch.
             kanalRef.current = null;
             schreibtSenderSetzen(null);
+            gruppeMelderSetzen(null);
             praesenzSetzen([]);
             schliessen(k);
             uhr = setTimeout(oeffnen, neuVersuchMs(versuche++));
@@ -138,6 +143,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
       const k = kanalRef.current;
       kanalRef.current = null;
       schreibtSenderSetzen(null);
+      gruppeMelderSetzen(null);
       praesenzLeeren();
       schliessen(k);
     };

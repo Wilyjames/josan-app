@@ -15,6 +15,9 @@ import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } fro
 import DtIcon from "./DtIcon.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { zuzustellen } from "../modern.js";
+import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
+import { gruppeUngelesen } from "../gruppe.js";
+import { istTestkonto } from "../logic.js";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
@@ -56,8 +59,18 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   }, [zuZustellen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
   // 06.11 (Relecture m5) : die Pastille zählt nur, was das Fenster auch zeigt (Kollegen des Verzeichnisses).
-  const summe = [...team.online, ...team.offline].reduce((a, k) => a + (k.ungelesen || 0), 0);
   const zu = useCallback(() => setOffen(null), []);
+  // 06.11 · Gruppe « Dispo » : gelesen beim Aufbau, wenn der Tab zurückkommt, und bei jedem Signal im Kanal.
+  const gruppe = useDispoGruppe();
+  useEffect(() => {
+    if (!email || istTestkonto(email)) return undefined;
+    gruppeLaden({ email, id: ich.kontoId, name: ichName }, dispoProfiles);
+    const sicht = () => { if (document.visibilityState === "visible") gruppeLaden(); };
+    document.addEventListener("visibilitychange", sicht);
+    return () => { document.removeEventListener("visibilitychange", sicht); gruppeLeeren(); };
+  }, [email, ich.kontoId]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gruppeNeu = gruppe.bereit ? gruppeUngelesen(gruppe.nachrichten, { email, id: ich.kontoId }) : 0;
+  const summe = [...team.online, ...team.offline].reduce((a, k) => a + (k.ungelesen || 0), 0) + gruppeNeu;   // die Gruppe zählt mit, auch stumm
   if (!email) return null;
   // 03.11 : la pastille verte dit COMBIEN sont là (Inhaber : « je ne vois pas les personnes en ligne »).
   const titel = team.online.length

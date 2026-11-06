@@ -30,6 +30,9 @@ import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
 import { audioNachricht } from "../audio/vertrag.js";
+import { GRUPPE_ID, gruppeHaken, gruppeInfo, gruppeUngelesen } from "../gruppe.js";
+import { useDispoGruppe } from "../gruppeSpeicher.js";
+import DispoGruppe from "./DispoGruppe.jsx";
 import { Haken, Reaktionen, ReaktionsLeiste, EmojiWahl, StatusWahl, StatusText, ZitatKarte, useLangDruck } from "./Moderne.jsx";
 
 /** 06.11 · Teil 4 : das Mikrofon in der Eingabe — die Sprachnachricht (Los
@@ -89,7 +92,26 @@ function Gruppe({ name, titel, zahl, live, children }) {
 // Baustelle, nie die ganze Kartei ; ich selbst nie. Ohne Adresse : sichtbar,
 // nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
 // sind schon geladen (logic.js teamGruppen).
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now(), reaktionen = {} }) {
+/** 06.11 · Die Gruppe « Dispo » : oben angeheftet, mit Pastille (auch stumm). */
+function GruppeZeile({ an, onWahl, info }) {
+  const v = info.letzte;
+  return (
+    <button type="button" className={"dt-zeile dt-gruppe-zeile" + (an ? " an" : "")} onClick={() => onWahl(GRUPPE_ID)} aria-current={an ? "true" : undefined} data-anker="dispoteam.gruppe.zeile">
+      <span className="dt-gruppe-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
+      <span className="dt-zeile-text">
+        <b className="dt-zeile-name">{tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
+        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || "") : tt("Die ganze Disposition")}</span>
+      </span>
+      <span className="dt-zeile-rechts">
+        {info.ungelesen > 0 && <span className="dt-zahl" aria-label={info.ungelesen + " " + tt("ungelesen")}>{info.ungelesen > 99 ? "99+" : info.ungelesen}</span>}
+        {info.stumm && <span className="dt-zeile-zeit" title={tt("stumm")}>🔕</span>}
+        {v && <span className="dt-zeile-zeit">{zeitLabel(v.ts)}</span>}
+      </span>
+    </button>
+  );
+}
+
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now(), reaktionen = {}, gruppeInfo: gInfo = null }) {
   const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl}
     status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null}
     reaktion={reaktionen[(k.id || "").toLowerCase()] || reaktionen[(k.email || "").toLowerCase()] || null} />;
@@ -104,6 +126,7 @@ export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () 
           onKeyDown={(e) => { if (e.key === "Escape" && suche) { e.preventDefault(); e.stopPropagation(); onSuche(""); } }} />
       </div>
       <div className="dt-zahl-mobil">{gruppen.zahlOnline} {tt("online")} · {gruppen.zahlTeam} {tt("im Team")}</div>
+      {gInfo && !suche.trim() && <GruppeZeile an={gewaehlt === GRUPPE_ID} onWahl={onWahl} info={gInfo} />}
       {sucht && gruppen.treffer === 0 && <p className="dt-keine">{tt("Niemand gefunden")}</p>}
       {gruppen.gespraeche.length > 0 && <Gruppe name="gespraeche" titel={tt("Gespräche")} zahl={gruppen.gespraeche.length}>{gruppen.gespraeche.map(zeile)}</Gruppe>}
       {(gruppen.online.length > 0 || !sucht) && <Gruppe name="online" titel={tt("Online")} zahl={gruppen.online.length} live={gruppen.zahlOnline > 0}>
@@ -148,7 +171,7 @@ function VerweisKarte({ v, quellen, onOeffnen }) {
 }
 const VERWEIS_WORT = { baustelle: "Baustelle", schicht: "Schicht", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", dokument: "Dokument" };
 
-const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt }) {
+export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null }) {
   const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
   const plan = geplant(m, jetzt);
@@ -165,6 +188,7 @@ const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h,
       {mehr && <EmojiWahl onWahl={reagieren} onZu={() => setMehr(false)} anker="dispoteam.reagieren.emojis" />}
       <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "") + (gross ? " dt-gross" : "")} data-art={art}
         {...(reagierbar ? druck : {})}>
+        {mitglieder && !mein && <b className="dt-autor" data-anker="dispoteam.gruppe.autor">{m.fromName || tt("Kollege")}</b>}
         {m.zitat && <ZitatKarte z={m.zitat} onZiel={h.onZitat} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
         {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
@@ -197,7 +221,9 @@ const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h,
         {plan && mein && <button type="button" className="dt-absagen" disabled={busy} onClick={() => onAbsagen(m)}>{tt("Erinnerung absagen")}</button>}
       </div>
       <Reaktionen m={m} ich={ich} onReagieren={h.onReagieren} />
-      <div className="dt-meta">{uhrzeit(m.ts)}{mein && !plan && <Haken m={m} kollege={kollege} lokal={lokal} onNochmal={() => h.onNochmal(m.id)} />}</div>
+      <div className="dt-meta">{uhrzeit(m.ts)}{mein && !plan && (mitglieder
+          ? <Haken m={m} lokal={lokal} stand={gruppeHaken(m, mitglieder)} info={tt(gruppeInfo(m, mitglieder).text || "Noch niemand sonst in der Gruppe")} onNochmal={() => h.onNochmal(m.id)} />
+          : <Haken m={m} kollege={kollege} lokal={lokal} onNochmal={() => h.onNochmal(m.id)} />)}</div>
     </div>
   );
 });
@@ -568,10 +594,15 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
-  const kollege = gewaehlt ? [...alle.gespraeche, ...alle.online, ...alle.team, ...alle.ehemalige].find((k) => k.email === gewaehlt) || null : null;
+  // 06.11 · Gruppe « Dispo »
+  const gruppe = useDispoGruppe();
+  const gInfo = useMemo(() => (gruppe.bereit ? { ungelesen: gruppeUngelesen(gruppe.nachrichten, { email: ich.email, id: ich.kontoId }),
+    letzte: gruppe.nachrichten[gruppe.nachrichten.length - 1] || null, stumm: gruppe.stumm } : null), [gruppe, ich.email, ich.kontoId]);
+  const inGruppe = gewaehlt === GRUPPE_ID && !!gInfo;
+  const kollege = gewaehlt && !inGruppe ? [...alle.gespraeche, ...alle.online, ...alle.team, ...alle.ehemalige].find((k) => k.email === gewaehlt) || null : null;
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={"modal dt-panel" + (kollege ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
+      <div className={"modal dt-panel" + (kollege || inGruppe ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
         <div className="modal-h dt-panel-h">
           <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
           <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
@@ -582,8 +613,10 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
           <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
             titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" />
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
-            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} /></aside>
-          {kollege
+            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} /></aside>
+          {inGruppe
+            ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} onZurueck={() => setGewaehlt("")} />
+            : kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
                 quellen={quellen} onVerweis={onVerweis} onReaktionenGesehen={onReaktionenGesehen} konten={kontenStand.konten}
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />

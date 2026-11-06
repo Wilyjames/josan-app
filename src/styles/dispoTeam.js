@@ -325,4 +325,12 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-msg.dt-blitz .dt-blase{outline:2px solid var(--akzent);outline-offset:2px}
 .dt-neu-unten{position:relative;align-self:center;display:inline-flex;align-items:center;gap:6px;margin:-48px 0 8px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--akzent-tx);font:inherit;font-size:var(--fs-xs);font-weight:650;cursor:pointer;box-shadow:0 8px 20px -14px color-mix(in srgb,var(--tinte) 50%,transparent)}
 [data-theme=dark] .dt-status-wahl,[data-theme=dark] .dt-emoji-wahl,[data-theme=dark] .dt-reakt-leiste,[data-theme=dark] .dt-reaktion,[data-theme=dark] .dt-tag span,[data-theme=dark] .dt-neu-unten{background:var(--flaeche-hoch)}
+/* 06.11.2026 · Gruppe « Dispo » */
+.dt-gruppe-ic{flex:0 0 auto;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--akzent) 18%,var(--flaeche));color:var(--akzent-tx)}
+.dt-g-kopf .dt-gruppe-ic{width:48px;height:48px;border-radius:14px}
+.dt-gruppe-zeile{border:1px solid color-mix(in srgb,var(--akzent) 28%,transparent);margin-bottom:8px}
+.dt-gruppe-marke{margin-left:6px;padding:1px 6px;border-radius:999px;font-size:var(--fs-3xs);font-weight:650;color:var(--akzent-tx);background:color-mix(in srgb,var(--akzent) 14%,var(--flaeche))}
+.dt-autor{font-size:var(--fs-xs);font-weight:700;color:var(--akzent-tx)}
+.dt-stumm{margin-left:auto;white-space:nowrap}
+.dt-gruppe-faden .dt-quittung-info{white-space:normal;max-width:min(320px,70vw)}
 `;
