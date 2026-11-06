@@ -6,7 +6,16 @@ Auditeur adverse, sous C. Rien corrigé. Bancs : `bancs/` (à copier sous `src/_
 
 | # | Gravité | Fichier:ligne | Constat | Banc |
 |---|---|---|---|---|
+| D-2 | **Bloquant — ALERTE paie/droits** | `supabase/migrations/20261027040400_app_state_lohn_betraege.sql:294` (`app_state_datei_urteil`) ; producteur `src/modules/dokumentation/repository.js:1040-1067, 1252, 1295` | Le PDF archivé d'une **Mitarbeiter-Chronik** ou d'un **Unternehmensbuch** tiré par la GF porte les montants de paie par personne (`betraege:true`), mais le juge serveur ne protège que `abteilungId = 'lohn'` : teamleiter, einsatzleiter, fuhrpark, qm lisent ces PDF (objet bucket ET ligne KV). | `bancs/a3-dokuarchiv-lohnbuch-betraege-pglite.test.js` ROUGE (8 cas) |
+| D-3 | Mineur (métadonnée) | `src/modules/dokumentation/archiv.js:166-175` (`archivFuer`) | Le masquage des entrées « avec montants » de l'archive n'existe qu'à l'écran : `state:dokumentationen` se lit entière (titres, n°, `fokus` = nom de la personne, `dateiId`) par les 10 profils sans paie testés. Le PDF du **Lohnbuch** lui-même reste protégé (témoin vert). | même banc, 10 cas ROUGES sur `dateiIdImArchiv` |
 | D-1 | **Bloquant** (perte de pièce) | `src/legacy/App.jsx:14891` (SpeicherView.freigebenWoche) ; cause `src/modules/ln/hooks.js:85,782` (perf-0311 `einmal:true`) | « Speicher freigeben » d'une semaine détruit (`dateiEntfernen`, irréversible) le binaire partagé par un LN d'une AUTRE semaine, encore non vérifié. | `bancs/a2-speicher-woche-geteilte-datei.test.js` ROUGE |
+
+## D-2 — ALERTE : PDF archivés avec montants de paie lisibles hors paie
+
+- **Règle serveur.** `app_state_datei_urteil` (20261027040400, l. 285-300) : un `file:doku-*` n'est « fichier de paie » que si une entrée de `state:dokumentationen` le désigne avec `abteilungId = 'lohn'` et `variante <> 'ohneBetraege'`. Sinon NULL → lecture générale (`app_state_lesbar` … `else true`), donc le bucket aussi (`kv_dateien_lesbar`).
+- **Producteur.** La Mitarbeiter-Chronik (`abteilungId 'mitarbeiter'`) et l'Unternehmensbuch (`'unternehmen'`) composent les autres livres, dont le Lohnbuch **avec** montants quand le lecteur les voit (`repository.js:1059-1061` : `buecher` et non `ohneGeld` pour master/chefin), puis s'archivent avec `betraege: true` (`repository.js:1252, 1295`) dans `file:doku-<uid>`.
+- **Scénario.** La Chefin archive « Mitarbeiter-Chronik Bert » (brut, abzüge, Grundlohn, Zuschläge de Bert). Le Teamleiter — qui a lui-même l'Abteilung « Mitarbeiter-Chronik » (`logic.js:273`) — lit `state:dokumentationen` (D-3), y trouve `dateiId`, et lit `file:doku-…` : il obtient le PDF avec les montants que la décision ③ / R33 lui refuse. Idem Einsatzleiter, Fuhrpark, QM (testés).
+- **Banc.** `bancs/a3-dokuarchiv-lohnbuch-betraege-pglite.test.js` — 8 ROUGES (`{objekt:1,kv:1}` attendu `{0,0}`), témoin lohn VERT. Non couvert par coord/droits-fuites (aucun `file:` dans son diff).
 
 ## D-1 — la libération de stockage par semaine détruit la pièce d'un LN voisin
 
