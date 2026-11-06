@@ -64,10 +64,10 @@ async function frischeListe() {
 
 /** La porte ne tient pas la plume : elle la passe a l'unique ecrivain et
  *  attend son verdict (n°119 — ce qui a des consequences attend de savoir). */
-async function durchSchreiber(schreibe, liste) {
+async function durchSchreiber(schreibe, liste, info) {
   if (typeof schreibe !== "function")
     throw new Error("Diese Tuer schreibt nie allein — der Schreiber fehlt");
-  return (await schreibe(liste)) !== false;
+  return (await schreibe(liste, info)) !== false;
 }
 
 /** Ce qu'on compare a l'etat frais : l'absence telle qu'elle occupe des jours. */
@@ -224,7 +224,13 @@ const kv = {
     const neu = { ...a, status: "storniert", zurueckGrund: String(grund).trim(), // Lot 12 : `grund` reste celui de l'Antrag
       zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
     const liste = frisch.map((x) => (x && x.id === id ? neu : x));
-    const ok = await durchSchreiber(schreibe, liste);
+    // M1 (relecture K3-t3) : l'écrivain reçoit CE QUE LA PORTE A LU, pour
+    // refuser une ligne que Dispo a tranchée entre-temps.
+    const ok = await durchSchreiber(schreibe, liste, { gelesen: a });
+    if (!ok) {
+      const jetztDa = (await frischeListe()).find((x) => x && x.id === id) || null;
+      if (jetztDa && !abwesenheitUnentschieden(jetztDa.status)) return nein({ entschieden: true });
+    }
     if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
       vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
       ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
@@ -240,11 +246,17 @@ const kv = {
  *  relit l'etat frais et on ne remplace QUE la ligne reprise. Ligne disparue :
  *  rien n'est ecrit (faux). Il vit ICI, dans le fichier de la porte : un ecrivain
  *  de `state:antraege` hors de ce fichier serait un chemin sans porte. */
-export const zeilenSchreiber = (id) => async (liste) => {
+export const zeilenSchreiber = (id) => async (liste, { gelesen = null } = {}) => {
   const zeile = (Array.isArray(liste) ? liste : []).find((x) => x && x.id === id);
   if (!zeile) return false;
   const l = await frischeListe();
-  if (!l.some((x) => x && x.id === id)) return false;
+  const frisch = l.find((x) => x && x.id === id);
+  if (!frisch) return false;
+  // M1 (relecture K3-t3) : une décision prise entre la lecture de la porte et
+  // cette écriture n'est JAMAIS écrasée — ni une ligne tranchée, ni une ligne
+  // dont le statut n'est plus celui que la porte a lu (Rückfrage posée).
+  if (!abwesenheitUnentschieden(frisch.status)) return false;
+  if (gelesen && String(frisch.status || "") !== String(gelesen.status || "")) return false;
   await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === id ? zeile : x)));
   return true;
 };

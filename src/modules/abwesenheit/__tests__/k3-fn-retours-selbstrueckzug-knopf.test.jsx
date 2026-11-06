@@ -182,6 +182,43 @@ describe("(a) l'écrivain ne perd rien : une ligne, sur l'état frais", () => {
   });
 });
 
+describe("(M1, relecture K3-t3) une décision Dispo simultanée n'est jamais écrasée", () => {
+  // Sonde R5 : la porte a lu « eingereicht » ; ENTRE sa lecture et l'écriture,
+  // Dispo tranche LA MÊME demande. L'écrivain doit refuser : la décision reste.
+  const dispoEntscheidet = (status, extra = {}) => async (liste, info) => {
+    const l = await magazin();
+    await sSet(ABWESENHEIT_KEY, l.map((x) => (x.id === "s-1" ? { ...x, status, entschiedenVon: "Dispo Muster", ...extra } : x)));
+    return zeilenSchreiber("s-1")(liste, info);
+  };
+  it("Dispo pose « genehmigt » pendant la reprise : rien d'écrasé, refus « entschieden », aucune trace", async () => {
+    await mit();
+    const r = await abwesenheitTor.zurueckziehen(direkt({ schreibe: dispoEntscheidet("genehmigt") }));
+    expect(r.ok).toBe(false);
+    expect(r.entschieden).toBe(true);
+    const z = (await magazin()).find((x) => x.id === "s-1");
+    expect(z.status).toBe("genehmigt");
+    expect(z.entschiedenVon).toBe("Dispo Muster");
+    expect(z.zurueckgezogenVon).toBeUndefined();
+    expect((await verlaufListe()).filter((e) => e.aktion === "antrag_zurueckgezogen")).toHaveLength(0);
+  });
+  it("Dispo pose une Rückfrage (encore ouverte, mais AUTRE que ce que la porte a lu) : refus, la Rückfrage reste", async () => {
+    await mit();
+    const r = await abwesenheitTor.zurueckziehen(direkt({ schreibe: dispoEntscheidet("rueckfrage") }));
+    expect(r.ok).toBe(false);
+    expect((await magazin()).find((x) => x.id === "s-1").status).toBe("rueckfrage");
+  });
+  it("l'écrivain seul, sans ce que la porte a lu : une ligne déjà tranchée n'est jamais remplacée", async () => {
+    await mit(antrag({ status: "abgelehnt" }));
+    expect(await zeilenSchreiber("s-1")([antrag({ status: "storniert" })])).toBe(false);
+    expect((await magazin())[0].status).toBe("abgelehnt");
+  });
+  it("sans concurrence, la reprise passe toujours", async () => {
+    await mit();
+    expect((await abwesenheitTor.zurueckziehen(direkt({ schreibe: zeilenSchreiber("s-1") }))).ok).toBe(true);
+    expect((await magazin())[0].status).toBe("storniert");
+  });
+});
+
 describe("(c) le Verlauf dit « Abwesenheit », jamais « krank »", () => {
   it("une Krankmeldung reprise : aucune trace de `krank` dans la ligne de Verlauf", async () => {
     await sSet(ABWESENHEIT_KEY, [antrag({ typ: "krank" })]);

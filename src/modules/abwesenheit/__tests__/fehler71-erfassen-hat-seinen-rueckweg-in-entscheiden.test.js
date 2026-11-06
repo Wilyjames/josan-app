@@ -72,7 +72,8 @@ function appelsDeZurueckziehen(src) {
   }
   const raus = [];
   for (const n of namen) {
-    const re = new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\s*(?:\\.\\s*zurueckziehen|\\[\\s*[\"']zurueckziehen[\"']\\s*\\])\\s*\\(", "g");
+    // `?.` compris (MRd) : `T?.zurueckziehen(`, `T.zurueckziehen?.(`, `T?.["zurueckziehen"]?.(`.
+    const re = new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\s*(?:\\??\\.\\s*zurueckziehen|(?:\\?\\.\\s*)?\\[\\s*[\"']zurueckziehen[\"']\\s*\\])\\s*(?:\\?\\.\\s*)?\\(", "g");
     for (const m of src.matchAll(re)) raus.push({ alias: n, at: m.index });
     for (const m of src.matchAll(new RegExp("\\{[^}]*\\bzurueckziehen\\b[^}]*\\}\\s*=\\s*" + n.replace(/\$/g, "\\$") + "\\b", "g")))
       raus.push({ alias: n, at: m.index, destrukturiert: true });
@@ -329,6 +330,11 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     expect(vu('import { abwesenheitTor } from "r"; const { zurueckziehen } = abwesenheitTor; zurueckziehen({});')).toBe(1);
     expect(vu('import { abwesenheitTor } from "r"; abwesenheitTor.zurueckziehen({});')).toBe(1);
     expect(vu('notificationsRepository.zurueckziehen("x"); const T = other; T.zurueckziehen(1);')).toBe(0);
+    // MRd (relecture K3-t3) : le chaînage optionnel est un appel aussi.
+    expect(vu('import { abwesenheitTor } from "r"; abwesenheitTor?.zurueckziehen({});')).toBe(1);
+    expect(vu('import { abwesenheitTor } from "r"; abwesenheitTor.zurueckziehen?.({});')).toBe(1);
+    expect(vu('import { abwesenheitTor as T } from "r"; T?.["zurueckziehen"]?.({});')).toBe(1);
+    expect(vu('notificationsRepository?.zurueckziehen("x");')).toBe(0);
   });
 
 });
