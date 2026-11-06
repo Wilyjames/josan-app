@@ -12,12 +12,14 @@ import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
   aufgabeVermerkt, dmGlocke, geplant, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, istVon, vorname,
 } from "./logic.js";
-import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke } from "./modern.js";
+import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke, reaktionGlockeId, meineReaktionen, meinSchluessel } from "./modern.js";
 
-/** 06.11 · Teil 4.4 : die Glocke einer Reaktion (« Reaktion von <Name>: 👍 ») soll
- *  OHNE Push gehen — das kann nur der Server (push_faellige_beanspruchen schiebt
- *  jede Zeile). Bis die Koordination entscheidet : AUS. */
-export const REAKTION_GLOCKE = false;
+/** 06.11 · Teil 4.4 — die Glocke einer Reaktion (« Reaktion von <Name>: 👍 »).
+ *  Entscheidung Wilfrid (06.11) : AN, und sie geht wie jede Glocke auch als Push
+ *  (die bestehende Kette ; ohne Push ginge es nur mit einer Änderung am Server).
+ *  EINE Zeile je (Nachricht, Reagierender) ; nur an den Autor ; nie an mich selbst ;
+ *  zurückgenommen, wenn ich keine Reaktion mehr auf der Nachricht habe. */
+export const REAKTION_GLOCKE = true;
 
 /** 06.11.2026 · Der Verlauf : WER hat WELCHE Art gesendet, beantwortet,
  *  abgehakt — nie der Text, nie die Antwort selbst. Best-effort. */
@@ -95,10 +97,20 @@ const _nachrichtenRoh = {
     const zus = await _nachrichtenRoh.uebernehmen(alt, neu);
     const vorher = ((alt.find((x) => x && x.id === id) || {}).reaktionen || {})[emoji] || [];
     const dazu = ((m.reaktionen || {})[emoji] || []).length > vorher.length;
-    if (REAKTION_GLOCKE && dazu && !istVon(m, ich)) {
+    if (REAKTION_GLOCKE && !istVon(m, ich)) {
       try {
-        const n = reaktionGlocke(m, emoji, m.fromId || kontoIdVon(praesenzJetzt(), m.from), vorname(ich && ich.name, ich && ich.email));
-        if (n) await notificationsRepository.sende(n);
+        const autor = m.fromId || kontoIdVon(praesenzJetzt(), m.from);
+        const von = meinSchluessel(ich);
+        const noch = meineReaktionen(m, ich);
+        if (autor && dazu) {
+          const n = reaktionGlocke(m, emoji, autor, vorname(ich && ich.name, ich && ich.email), von, ich);
+          if (n) await notificationsRepository.sende(n);   // dieselbe Id : ein anderes Emoji ersetzt (Upsert)
+        } else if (autor && !noch.length) {
+          await notificationsRepository.zurueckziehenAlle([reaktionGlockeId(m, von, autor)]);
+        } else if (autor && noch.length) {
+          const n = reaktionGlocke(m, noch[noch.length - 1], autor, vorname(ich && ich.name, ich && ich.email), von, ich);
+          if (n) await notificationsRepository.sende(n);
+        }
       } catch (e) { console.warn("[dispoteam] Glocke Reaktion", e); }
     }
     await spur("dispo_reaktion", id, { art: "reaktion" });

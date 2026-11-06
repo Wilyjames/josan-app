@@ -220,15 +220,61 @@ export function neueReaktionen(alt, neu, ich) {
   return aus;
 }
 
-/** Die Glocke einer Reaktion : « Reaktion von <Name>: 👍 » — nie der Text. */
-export function reaktionGlocke(m, emoji, kontoId, werName) {
+/** Die Id der Reaktions-Glocke : EINE je (Nachricht, Reagierender, Empfänger) —
+ *  ein anderes Emoji ersetzt sie (Upsert), nie eine zweite Zeile. */
+export const reaktionGlockeId = (m, von, kontoId) => "dm:" + clean(m && m.id) + ":reaktion:" + em(von) + ":konto:" + clean(kontoId);
+/** Die Glocke einer Reaktion : « Reaktion von <Name>: 👍 » — nie der Text, nur an
+ *  den AUTOR, nie an mich selbst. `von` : mein Schlüssel ; `kontoId` : das Konto des Autors. */
+export function reaktionGlocke(m, emoji, kontoId, werName, von = "", ich = null) {
   const k = clean(kontoId);
   if (!m || !m.id || !k || !clean(emoji)) return null;
+  if (ich && istVon(m, ich)) return null;                                     // meine eigene Nachricht
   return {
-    id: "dm:" + m.id + ":reaktion:" + clean(emoji) + ":konto:" + k, an: "konto:" + k, typ: "dispo_nachricht", prioritaet: "info",
+    id: reaktionGlockeId(m, von || "?", k), an: "konto:" + k, typ: "dispo_nachricht", prioritaet: "info",
     titel: "Reaktion von " + (clean(werName) || "Kollege") + ": " + clean(emoji),
     text: "Im Dispo-Team öffnen.", ziel: { dispoTeam: "" },
   };
+}
+/** Meine Reaktionen auf diese Nachricht (Emojis, Reihenfolge der Liste). */
+export function meineReaktionen(m, ich) {
+  const me = kennungen(ich);
+  return Object.entries(objekt(m && m.reaktionen)).filter(([, l]) => liste(l).map(em).some((x) => me.includes(x))).map(([e]) => e);
+}
+
+// ------------------------------------------------------------
+//  Die Vorschau der Liste : « 👍 auf deine Nachricht », solange ich den Faden
+//  nicht geöffnet habe. Gesehen merkt sich NUR dieses Gerät (keine Schreibung,
+//  kein Ungelesen in der Pastille).
+// ------------------------------------------------------------
+export const reaktionsMarke = (m, emoji, von) => clean(m && m.id) + "|" + clean(emoji) + "|" + em(von);
+/** { kennung des Reagierenden : emoji } — die jüngste ungesehene Reaktion je Kollege auf MEINE Nachrichten. */
+export function offeneReaktionen(msgs, ich, gesehen = new Set()) {
+  const me = kennungen(ich), aus = {};
+  for (const m of liste(msgs)) {
+    if (!m || !istVon(m, ich)) continue;
+    for (const [emoji, l] of Object.entries(objekt(m.reaktionen))) {
+      for (const von of liste(l).map(em)) if (!me.includes(von) && !gesehen.has(reaktionsMarke(m, emoji, von))) aus[von] = emoji;
+    }
+  }
+  return aus;
+}
+/** Alle Reaktions-Marken eines Fadens (beim Öffnen : gesehen). */
+export function reaktionsMarken(msgs) {
+  const aus = [];
+  for (const m of liste(msgs)) for (const [emoji, l] of Object.entries(objekt(m && m.reaktionen))) for (const von of liste(l)) aus.push(reaktionsMarke(m, emoji, von));
+  return aus;
+}
+
+/** 4.3 · Den Status schreiben — NUR den eigenen. Ein Versuch für jemand anderen
+ *  wird abgewiesen, BEVOR geschrieben wird. Rendet die Promise des Setters. */
+export function statusSpeichern({ dispoProfiles, ich, fuer, status, schreiben }) {
+  if (!ich || !em(ich.email) || em(fuer && fuer.email) !== em(ich.email)) throw new Error("Nur der eigene Status");
+  const neu = statusSetzen(dispoProfiles, ich, status);
+  const alle = objekt(dispoProfiles);
+  const geaendert = Object.keys(neu).filter((k) => neu[k] !== alle[k]);
+  if (!geaendert.length) throw new Error("Kein eigener Eintrag im Dispo-Verzeichnis");
+  if (geaendert.length !== 1 || em(neu[geaendert[0]] && neu[geaendert[0]].email) !== em(ich.email)) throw new Error("Nur der eigene Status");
+  return schreiben(neu);
 }
 
 const SEGMENTE = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("de", { granularity: "grapheme" }) : null;

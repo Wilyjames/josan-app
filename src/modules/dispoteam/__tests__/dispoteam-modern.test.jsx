@@ -19,7 +19,7 @@ import { NACHRICHTEN_KEY, nachrichtBauen, nachrichtenZusammenfuehren, praesenzNu
 import {
   zuzustellen, zugestelltSetzen, hakenStand, quittungText, aktivZustand, anwesenheit, AKTIV_GRENZE_MS,
   statusBauen, statusGueltig, statusSetzen, statusVon, STATUS_MAX, STATUS_SCHNELL, reaktionUmschalten, reaktionenListe,
-  neueReaktionen, reaktionGlocke, nurEmojis, tagTrenner, mitTagen, zitatBauen, schreibtGerade, SCHREIBT_TAKT_MS, SCHREIBT_AUS_MS,
+  neueReaktionen, reaktionGlocke, nurEmojis, offeneReaktionen, reaktionsMarken, statusSpeichern, tagTrenner, mitTagen, zitatBauen, schreibtGerade, SCHREIBT_TAKT_MS, SCHREIBT_AUS_MS,
 } from "../modern.js";
 import { EMOJIS, emojiSuche, EMOJI_GRUPPEN } from "../emojiTabelle.js";
 import { schreibtMelden, schreibtSenderSetzen, schreibtEmpfangen, schreibtJetzt, praesenzLeeren } from "../praesenzSpeicher.js";
@@ -151,6 +151,17 @@ describe("4.3 · Status-Text : 80 Zeichen, ein Emoji, eine Dauer, nur mein Eintr
     expect(statusSetzen(neu, { email: "ida@example.test" }, null).ida).not.toHaveProperty("status");
     expect(statusVon(neu, { email: "ben@example.test" })).toMatchObject({ text: "Pause" });
   });
+  it("statusSpeichern : der Status eines anderen wird abgewiesen, BEVOR geschrieben wird", () => {
+    const P = { ida: { email: "ida@example.test" }, ben: { email: "ben@example.test" } };
+    const schreiben = vi.fn(() => true);
+    expect(() => statusSpeichern({ dispoProfiles: P, ich: { email: "ida@example.test" }, fuer: { email: "ben@example.test" }, status: { text: "x" }, schreiben })).toThrow("Nur der eigene Status");
+    expect(() => statusSpeichern({ dispoProfiles: P, ich: { email: "zoe@example.test" }, fuer: { email: "zoe@example.test" }, status: { text: "x" }, schreiben })).toThrow();
+    expect(schreiben).not.toHaveBeenCalled();
+    statusSpeichern({ dispoProfiles: P, ich: { email: "ida@example.test" }, fuer: { email: "ida@example.test" }, status: { text: "Pause" }, schreiben });
+    const [neu] = schreiben.mock.calls[0];
+    expect(neu.ben).toBe(P.ben);
+    expect(neu.ida.status.text).toBe("Pause");
+  });
   it("Liste und Kopf zeigen den Status ; ein abgelaufener erscheint nicht", () => {
     const P = {
       ida: { email: "ida@example.test", name: "Ida Ich", drole: "einsatzleiter", id: "k-ida" },
@@ -191,18 +202,40 @@ describe("4.4 · Emojis und Reaktionen", () => {
     ]);
     expect((await sGet(NACHRICHTEN_KEY, []))[0].reaktionen["👍"].sort()).toEqual(["k-cy", "k-ida"]);
   });
-  it("die Glocke : « Reaktion von <Name>: 👍 », nie der Text ; ohne Push → AUS bis zur Entscheidung", async () => {
+  it("die Glocke : « Reaktion von <Name>: 👍 », nie der Text, nur an den Autor", () => {
     const m = an("a", BEN, IDA, { text: "geheim" });
-    const n = reaktionGlocke(m, "👍", "k-ben", "Ida");
+    const n = reaktionGlocke(m, "👍", "k-ben", "Ida", "k-ida", IDA);
     expect(n.titel).toBe("Reaktion von Ida: 👍");
+    expect(n.an).toBe("konto:k-ben");
     expect(JSON.stringify(n)).not.toContain("geheim");
+    expect(reaktionGlocke(m, "👍", "k-ben", "Ben", "k-ben", BEN), "auf die eigene Nachricht : nichts").toBe(null);
     expect(neueReaktionen([m], reaktionUmschalten([m], "a", "👍", IDA), BEN)).toHaveLength(1);
-    expect(REAKTION_GLOCKE).toBe(false);
-    const sende = vi.spyOn(notificationsRepository, "sende");
-    await sSet(NACHRICHTEN_KEY, [m]);
+    expect(REAKTION_GLOCKE).toBe(true);
+  });
+  it("eine Zeile je (Nachricht, Reagierender) : anderes Emoji ersetzt, Rücknahme zieht zurück, eigene Nachricht nichts", async () => {
+    const zeilen = async () => (await notificationsRepository.list({ art: "dispo", drole: "verwaltung", kontoId: "k-ben" })).filter((n) => String(n.id).includes(":reaktion:"));
+    await sSet(NACHRICHTEN_KEY, [an("a", BEN, IDA, { text: "geheim" }), an("b", IDA, BEN)]);
+    await dispoNachrichtenRepository.reagieren("a", "👍", { ...IDA, name: "Ida Ich" });
+    expect((await zeilen()).map((n) => n.titel)).toEqual(["Reaktion von Ida: 👍"]);
+    await dispoNachrichtenRepository.reagieren("a", "❤️", { ...IDA, name: "Ida Ich" });
+    expect((await zeilen()).map((n) => n.titel), "kein zweites Mal — ersetzt").toEqual(["Reaktion von Ida: ❤️"]);
+    await dispoNachrichtenRepository.reagieren("a", "❤️", IDA);
+    expect((await zeilen()).map((n) => n.titel), "noch 👍 : die Glocke zeigt sie").toEqual(["Reaktion von Ida: 👍"]);
     await dispoNachrichtenRepository.reagieren("a", "👍", IDA);
+    expect(await zeilen(), "keine Reaktion mehr : zurückgezogen").toEqual([]);
+    const sende = vi.spyOn(notificationsRepository, "sende");
+    await dispoNachrichtenRepository.reagieren("b", "👍", IDA);   // meine eigene Nachricht
     expect(sende).not.toHaveBeenCalled();
     sende.mockRestore();
+  });
+  it("die Liste zeigt « 👍 auf deine Nachricht », bis der Faden offen war — ohne Ungelesen", () => {
+    const P = { b: { email: BEN.email, id: BEN.id, name: "Ben Bau", drole: "verwaltung" } };
+    const msgs = [an("a", IDA, BEN, { text: "Plan steht", readBy: ["k-ida", "k-ben"], reaktionen: { "👍": ["k-ben"] } })];
+    expect(offeneReaktionen(msgs, IDA)).toEqual({ "k-ben": "👍" });
+    expect(offeneReaktionen(msgs, IDA, new Set(reaktionsMarken(msgs)))).toEqual({});
+    const html = mal(<DispoTeamPanel ich={{ ...IDA, kontoId: "k-ida", name: "Ida", drole: "einsatzleiter" }} dispoProfiles={P} dispoMsgs={msgs} praesenz={{}} konten={null} />);
+    expect(html).toContain("👍 auf deine Nachricht");
+    expect(html).not.toContain("class=\"dt-zahl\"");   // keine Pastille
   });
   it("1 bis 3 Emojis allein : groß", () => {
     expect(nurEmojis("👍")).toBe(true);

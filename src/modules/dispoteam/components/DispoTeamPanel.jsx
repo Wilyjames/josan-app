@@ -23,7 +23,7 @@ import {
   gruppenFiltern, anzeigeArt, aufgabeGueltig, nachrichtAlsAufgabe, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, statusSetzen, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -42,7 +42,7 @@ const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));   
 
 const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
 
-function KollegeZeile({ k, an, onWahl, status = null }) {
+function KollegeZeile({ k, an, onWahl, status = null, reaktion = null }) {
   const v = k.letzte;
   // 06.11 (Relecture m9) : die gewählte Zeile rollt in den Blick.
   const ref = useRef(null);
@@ -58,7 +58,8 @@ function KollegeZeile({ k, an, onWahl, status = null }) {
       <span className="dt-zeile-text">
         <b className="dt-zeile-name">{wer(k)}</b>
         <StatusText status={status} klasse="dt-zeile-status" />
-        {v ? <span className={"dt-zeile-profil dt-vorschau" + (k.ungelesen > 0 ? " dt-neu" : "")}>{vorschauText(v)}</span>
+        {reaktion ? <span className="dt-zeile-profil dt-vorschau dt-reaktion-neu" data-anker="dispoteam.reaktion.vorschau">{reaktion} {tt("auf deine Nachricht")}</span>
+          : v ? <span className={"dt-zeile-profil dt-vorschau" + (k.ungelesen > 0 ? " dt-neu" : "")}>{vorschauText(v)}</span>
           : <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>}
       </span>
       <span className="dt-zeile-rechts">
@@ -88,9 +89,10 @@ function Gruppe({ name, titel, zahl, live, children }) {
 // Baustelle, nie die ganze Kartei ; ich selbst nie. Ohne Adresse : sichtbar,
 // nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
 // sind schon geladen (logic.js teamGruppen).
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now() }) {
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt = Date.now(), reaktionen = {} }) {
   const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl}
-    status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null} />;
+    status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null}
+    reaktion={reaktionen[(k.id || "").toLowerCase()] || reaktionen[(k.email || "").toLowerCase()] || null} />;
   const sucht = !!suche.trim();
   let profil = null;
   return (
@@ -235,11 +237,14 @@ const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kolleg
   </Profiler>;
 });
 
-function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis }) {
+function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis, onReaktionenGesehen = () => {} }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const jetzt = useMemo(() => Date.now(), [dispoMsgs]);
   const msgs = useMemo(() => faden(dispoMsgs, ich, kollege, jetzt), [dispoMsgs, ich, kollege, jetzt]);
   const eintraege = useMemo(() => mitTagen(msgs, jetzt), [msgs, jetzt]);
+  // Der Faden ist offen : seine Reaktionen gelten als gesehen (nur dieses Gerät, keine Schreibung).
+  const marken = useMemo(() => reaktionsMarken(msgs).join("\n"), [msgs]);
+  useEffect(() => { if (marken) onReaktionenGesehen(marken.split("\n")); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [zitat, setZitat] = useState(null);
   const [emojiOffen, setEmojiOffen] = useState(false);
   const [ausstehend, setAusstehend] = useState([]);   // 4.1 : die lokale Warteschlange { m, zustand, eingabe }
@@ -526,17 +531,22 @@ const nichts = () => {};
 // 06.11.2026 · Die Quellen eines Verweises : `data` (App, schon geladen) und der
 // Cache von Fuhrpark und Dokumentregister — gelesen, nie abgefragt.
 const ausCache = (key, feld) => { try { const d = queryClient.getQueryData(key); return feld ? (d && Array.isArray(d[feld]) ? d[feld] : null) : (Array.isArray(d) ? d : null); } catch { return null; } };
+const GESEHEN_KEY = "josan.dispoteam.reaktionen.gesehen";
+function reaktionenGesehenLesen() { try { const l = JSON.parse(localStorage.getItem(GESEHEN_KEY) || "[]"); return new Set(Array.isArray(l) ? l : []); } catch { return new Set(); } }
+function reaktionenGesehenMerken(set) { try { localStorage.setItem(GESEHEN_KEY, JSON.stringify([...set].slice(-500))); } catch { /* privates Fenster */ } }
+
 /** 06.11 · Teil 4.3 : mein Status — NUR mein Eintrag in state:dispoprofiles (setDispoProfiles). */
 function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
   const [offen, setOffen] = useState(false);
   const jetzig = statusVon(dispoProfiles, { email: ich.email, id: ich.kontoId });
   const speichern = async (wahl) => {
     const status = wahl ? statusBauen(wahl) : null;
-    const neu = statusSetzen(dispoProfiles, ich, status);
-    if (neu === dispoProfiles || neu === (dispoProfiles || {})) { toast && toast(tt("Kein eigener Eintrag im Dispo-Verzeichnis"), "warn"); return; }
-    setOffen(false);
-    try { const ok = await setDispoProfiles(neu); if (ok === false) return; toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht")); }
-    catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
+    try {
+      // Nur MEIN Eintrag — statusSpeichern weist alles andere ab, bevor geschrieben wird.
+      const ok = await statusSpeichern({ dispoProfiles, ich, fuer: ich, status, schreiben: setDispoProfiles });
+      setOffen(false);
+      if (ok !== false) toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
+    } catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
   };
   return (
     <div className="dt-mein-status">
@@ -562,6 +572,10 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
     return () => { lebt = false; };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const onVerweis = (ziel) => { if (ziel && verweisOeffnen(ziel)) onClose(); };
+  // « 👍 auf deine Nachricht » in der Liste, bis der Faden offen war (nur dieses Gerät).
+  const [gesehen, setGesehen] = useState(() => reaktionenGesehenLesen());
+  const reaktionen = useMemo(() => offeneReaktionen(dispoMsgs, ich, gesehen), [dispoMsgs, ich, gesehen]);
+  const onReaktionenGesehen = (l) => setGesehen((alt) => { if (l.every((x) => alt.has(x))) return alt; const neu = new Set([...alt, ...l]); reaktionenGesehenMerken(neu); return neu; });
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const [suche, setSuche] = useState("");
@@ -588,10 +602,10 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
           <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
             titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" />
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
-            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} /></aside>
+            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} /></aside>
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
-                quellen={quellen} onVerweis={onVerweis}
+                quellen={quellen} onVerweis={onVerweis} onReaktionenGesehen={onReaktionenGesehen}
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />
             : <div className="dt-wahl-leer">
                 <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>
