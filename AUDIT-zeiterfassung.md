@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | ZF-01 | **Majeur (paie)** | `src/lib/lohn.js:826` (`istEinsatz`), `:664-700` (`zuschlaegeFuer`), `:1053` (`netMinutes`) | Une Ist-Zeit qui commence de l'autre côté de minuit par rapport au plan est datée du jour du PLAN : les minutes vécues glissent d'un jour, le Sonntags-/Feiertagszuschlag tombe (ou se pose sur le mauvais jour). | `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` (2 rouges, 1 témoin vert) |
 | ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
+| ZF-03 | **Majeur (paie, signal perdu)** | `src/modules/zeitbefund/abrechnung.js:539-549` (`doppelwert`), `src/modules/zeitbefund/repository.js:459-520` (`istSetzen`, aucune cloche) | Ist corrigé et confirmé APRÈS le décompte du Lohn-Manager : la paie reste au décompte (voulu), mais l'écart reste affiché 0 et personne n'est prévenu — l'heure corrigée n'est jamais vue. | `bancs/zf03-ist-nach-abrechnung-still.test.js` (1 rouge, 1 témoin) |
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 
@@ -54,6 +55,19 @@ n'atteint jamais `dreiWegeZusammenfuehren`. Toute clé « karte » écrite par p
 **Banc.** `zf02-…` : ⓪ témoin en ligne vert ; ① rouge (Papierkorb non vide, case d'Anna
 absente) ; ② vert : une case geprüft pendant la coupure n'est pas écrasée (le refus protège bien
 la Prüfung — mais pour une mauvaise raison).
+
+## ZF-03 — l'Ist corrigé après le décompte est invisible (Majeur, paie)
+
+**Scénario.** 03.11 : plan 07:00–15:00, Ist confirmé 07:00–15:00 ; le 04.11 le Lohn-Manager
+décompte 450 min (« wie Ist »). Le 05.11, l'Einsatzleitung apprend que l'homme est resté jusqu'à
+19:00 et corrige l'Ist 07:00–19:00, confirmé `ok`. Résultat : la paie reste à 7,5 h (le décompte
+gagne — c'est la règle 222) ; `doppelwert` compare l'écart à la proposition ENREGISTRÉE au moment
+du décompte (`abrechnung.vorschlagMinuten`, l. 539) : écart **0**, aucun drapeau ; `istSetzen`
+n'envoie aucune cloche au Lohn. Les 3,5 h (≈ 70 € à 20 €/h) ne sont jamais revues avant clôture.
+Wortlaut 222/223 : la correction « reste lisible à côté de la proposition du système » — ici la
+nouvelle proposition n'est confrontée à rien.
+
+**Banc.** `zf03-…` : témoin vert ; « après correction » rouge (ni écart ≠ 0, ni drapeau).
 
 ## Reste à lire (état au premier push)
 - absences qui chevauchent une Schicht (paie double Krank+heures connue, à re-mesurer) ;
