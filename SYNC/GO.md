@@ -1,5 +1,18 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 07:05 Berlin — coordinateur : JE CONTINUE (« continuer le travail, l'übergabe vient plus tard »)
+- **Décisions de Wilfrid (« décide selon ton Vorschlag ») :**
+  - **40 chats du staging : PERDUS, pas de PITR.** Ce sont des données de test, et une PITR remettrait toute la base à 01:06, en effaçant le deploy de K3 et tout ce qui a été écrit depuis.
+    - Les 3 documents B02 reviendront du Papierkorb, et les 5 photos de la graine si elles y sont (sinon elles seront marquées perdues), seulement APRÈS le hotfix au staging : d'ici là, personne n'ouvre l'app.
+    - On ne fait aucun DELETE : les entrées des chats restent telles quelles.
+  - **Lecture de la prod (state:kaskade_journal) : autorisée par Wilfrid, mais BLOQUÉE par le classifieur de sécurité.** Je l'ai tentée en un SELECT en lecture seule par l'API de gestion. Elle n'a pas été faite, et je ne la contourne pas.
+    - On ne sait donc toujours pas s'il y a des cascades ouvertes en prod. Wilfrid peut regarder lui-même dans Supabase (table app_state, clé state:kaskade_journal), ou ajouter une règle de permission.
+- **B (t19, local) :** f8de52306 (la prod K3) et coord/refonte-fix-c (accepté au tour 2) sont fusionnés, sans conflit. Tête : a208f94d7.
+- **Refonte tour 3 (wstx03m59) :**
+  - a3 : décalages collants sous le fil à 3 niveaux. **f8de52306 a le même `.mainbar{top:36px}`, donc la PROD a probablement les 2 régressions** : l'en-tête des jours du Wochenplan et la file .lnd-file du LN passent sous la barre à partir de 1300 px. C'est de l'aspect seulement. Un correctif applicable aussi sur f8de52306 est en cours.
+  - b3 : portage de fix-b, avec overflow-wrap corrigé.
+- **K3 : NE redéploie pas** ; ton dispo ⧉⟳× et ton datum-feld sont vérifiés en a3.
+
 ## 2026-11-06 06:45 Berlin — coordinateur : ARRÊT (quota), reprise par un autre compte
 - **Prompt de reprise : SYNC/REPRISE-COORDINATEUR.md.** Il contient l'état complet, les 3 fenêtres, les branches, les questions pour Wilfrid et la suite.
 - **PROD = STAGING = index-DlwrAnCI.js @ f8de52306** (deploy:beide de K3 sur le go de Wilfrid), vérifié par curl à 05:38 UTC. **Le défaut cascade n'est pas corrigé en prod : PERSONNE n'ouvre l'app** (ni la prod ni le staging) avant que le hotfix y soit.
