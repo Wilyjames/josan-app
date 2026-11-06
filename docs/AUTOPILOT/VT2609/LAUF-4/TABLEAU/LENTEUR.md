@@ -59,3 +59,11 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - `e547b14f8` : 14 écrans en `faul()` sur 13 lignes d'import (jetons 160 203 214 225 252 294 367 438 519 520 527 531 597). 348 et 570 sont restées statiques : les bancs b4-…-phase-b et s79 figent leur `import … from` (fichiers d'autres lots). La Lage (accueil de tous les profils Dispo, `startAnsicht`) reste statique.
 - Chemin critique Dispo/MA : 6 927 224 → 6 555 139 o bruts ; 1 664 450 → 1 572 524 o br (−5,5 %) ; 7 → 6 chunks.
 - Option offerte au coordinateur : adapter les deux bancs b4/s79 pour qu'ils acceptent la forme `faul`, ce qui ajouterait SchichtDetail (72k) et MonatsAbschluss (22k).
+
+## Relecture PREUVE-LENTEUR-1 (d27525c96 rejeté) — corrections
+- M-1 : `51f14f332`. Au premier tic : lecture tombée signalée (Lesefehler, session morte) → `alles()` ; relevé sans colonne `version` → `alles()` ; clé du démarrage (`BOOT_SCHLUESSEL`) sans version connue → relue. La sonde du relecteur est reprise telle quelle dans `l3b-lecture-tombee.test.js`.
+- m-1 : `tabellen(sichtbar)` du premier tic couvert par l3b (mutant M5 tué).
+- m-2 (préchargement d'App pour un rôle non-MA sans merker) : non modifié, coût chiffré. En prod, `vorladenZiel` rend `null` sans merker : App ne part qu'avec le profil (`AuthGate.jsx:610`) au lieu de partir dès le masque. Le surcoût est le temps de frappe du formulaire pendant lequel App (1,57 Mo br) aurait pu descendre : environ 0,8 s à 2 Mo/s, plus l'analyse. Il ne se paie qu'UNE fois par appareil (le merker est posé au premier profil). Précharger App sans merker ralentirait en échange le premier démarrage de chaque MA (85 comptes sur environ 100) : c'est donc gardé ainsi.
+- m-3 : un écrivain dont l'horloge retarde de plus de ~8 min échappe au premier relevé ; la passe complète des 30 min le rattrape, comme pour les tics suivants (commenté dans `versionsTout.js`).
+- m-4 : le SECOURS du point 2 est un interrupteur de BUILD (`VITE_MA_SCHLANK=aus`, rebâtir et redéployer), pas un geste à chaud ; il éteint aussi staging (un seul build). Staging est AN par défaut depuis le 28.10 (merker `v2:ma_schlank` lisible là seulement). La seule ligne neuve (prod → `istProdHost`) ne s'évalue que sur l'hôte réel : couverte par l2, pas par un déploiement staging.
+
