@@ -39,6 +39,8 @@
 --  ne lit pas new en DELETE ; les fusionner ne retire aucun appel.
 -- CONTRÔLE : après pose, total 53, par instruction 1, avec WHEN 50 (46 + 4).
 --  Le K1 du contrôle 07.11 (coord/hygiene-controle) attend 46 : à lire en conséquence.
+-- PROBE : dokumente_probe_wachen_angleichen() rejouée à la fin (copie LOT B des
+--  BEFORE UPDATE, contrôlée par dokumente_probe_paritaet).
 -- REJOUABLE : chaque déclencheur n'est refait que S'IL EXISTE (une base sans sa
 --  migration d'origine reste sans lui : les bancs « rouge sans X » le demandent) ;
 --  rejouée deux fois : même résultat.
@@ -163,3 +165,14 @@ do $do$ begin
       execute function public.schreib_quittung_setzen();
   end if;
 end $do$;
+
+-- La Probe des Wachen (LOT B, dokumente_wache_probe) trägt eine Kopie der
+-- BEFORE-UPDATE-Auslöser von app_state : sie folgt den neuen WHEN (wie
+-- 20261104095000), sonst meldet dokumente_probe_paritaet() « fehlt/zuviel ».
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;
