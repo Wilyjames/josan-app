@@ -117,8 +117,8 @@ assemblé par la fusion : R6 reste **Majeur (latent)**, sans dommage de paie con
 ## ÉTAT À LA PAUSE (22:15Z, ordre de C)
 | # | Gravité | État |
 |---|---|---|
-| R1 | Bloquant paie | correctif B.r1 0ad5b46ab ACCEPTÉ — clos quand A applique la migration 20261107137500 (staging puis prod) ; exposition prod 0 (R1-01/R1-02) |
-| R5 | Bloquant paie | même correctif, ACCEPTÉ (dupB) — même condition ; exposition R5-12 non reçue |
+| R1 | Bloquant paie | correctif B.r1 0ad5b46ab ACCEPTÉ côté app ; **la migration 20261107137500 est REFUSÉE par C.aud-zeit (ZF-06-g : droits, une Prüfung pourrait glisser sur la case d'un autre — cf. mon observation mineure)** : A ne la pose pas, r1 ne part pas au train tant qu'une nouvelle garde n'est pas acceptée par C.aud-zeit. Exposition prod 0 (R1-01/R1-02) |
+| R5 | Bloquant paie | même correctif, même blocage (garde serveur) ; exposition R5-12 non reçue |
 | R2 | Majeur Statistik | B.stat 00dbfb4fe ACCEPTÉ — clos à la pose de stat-kosten-app-r2.patch ; exposition prod 0 |
 | R3 | Majeur Kosten | B.stat 35f448e78 ACCEPTÉ |
 | R4 | Majeur latent paie | sans correctif ; prod 0 doublon (R4-11) |
