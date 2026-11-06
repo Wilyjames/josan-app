@@ -79,6 +79,29 @@ describe("H2-ter · file et comptes (§13.8 · 1, 2, 3, 6)", () => {
     expect(z && z.wartetAufBestaetigung, "visible, attend un geste").toBe(true);
   });
 
+  it("② geste : « Prüfen & senden » de B la signe B (qui l'assume) et l'envoie sous B, une fois", async () => {
+    welt.anmelden(null);
+    welt.wirf(TUNNEL());
+    await S.sSet(K, { kosten: 210 }).catch(() => {});
+    welt.heile();
+    welt.anmelden(B);
+    await S.ausstandSenden();
+    expect(S.ausstandBestaetigen(K)).toBe(true);
+    expect(platte(ls)[K].konto, "signée par le compte qui confirme").toBe(B);
+    await S.ausstandSenden();
+    expect(an(welt, K).map((s) => s.von)).toEqual([B]);
+  });
+
+  it("② témoin : un hôte SANS comptes (pas de kontoId — local, démo) garde le comportement d'avant", async () => {
+    delete welt.teamSpeicher.kontoId;
+    welt.wirf(TUNNEL());
+    await S.sSet(K, { kosten: 220 }).catch(() => {});
+    welt.heile();
+    expect(platte(ls)[K].geparkt, "pas garée").toBeUndefined();
+    await S.ausstandSenden();
+    expect(an(welt, K)).toHaveLength(1);
+  });
+
   it("③ entrée sans signature dans la file (storage.js:1021/1022) : pas rangée sous le compte connecté", async () => {
     ls.setItem("ausstand:schreiben", JSON.stringify({ [K]: { json: JSON.stringify({ kosten: 300 }), ts: Date.now() - 3600e3, grund: "netz" } }));
     S = await montieren(welt, ls);
@@ -114,5 +137,13 @@ describe("H2-ter · file et comptes (§13.8 · 1, 2, 3, 6)", () => {
     expect(ls.getItem("ausstand:papierkorb")).toContain("500");
     await S.ausstandSenden();
     expect(an(welt, K)).toHaveLength(0);
+  });
+});
+
+describe("H2-ter · phrases accordées (haltZeile, par tt)", () => {
+  it("konto_unbekannt", async () => {
+    const { haltZeile } = await import("../../lib/kollisionsText.js");
+    const z = haltZeile({ key: "state:buero", grund: "kollision", wartetAufBestaetigung: true, geparkt: { ursache: "konto_unbekannt" } });
+    expect(z.warum).toBe("Ohne angemeldetes Konto gespeichert — bitte prüfen");
   });
 });
