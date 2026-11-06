@@ -58,3 +58,10 @@ après suivi M3. Build 0. Porte 2 : 0. Porte 1 : 1, IDENTIQUE sur fe2e3affe (por
 210180/210229, héritée de ma-erreichbarkeit ; table refabriquée à la pose), 0 sur 6afe3fdfb. ESLint :
 seule `process` m3-zellname:14, héritée. App.jsx 22520, intouché. Base nommée a1f95e4a4 : absente
 d'origin à 06.11 ; rebase sur la prod du train 23 au sha de A.
+
+**06.11 · ronde relecture RPC (C.rel-rpc : RPC 6afe3fdfb et mi-5 9780c8c1d ACCEPTÉS avec mineurs, B.hotfix)** ·
+RPC `cb6f608ac` : K1 carte temps réel régénérée (w2-datenschicht P04) ; m-1 banc « clé KV présente mais
+vide » (150600:114), mutant M8 rouge. Bancs RPC 12 fichiers 141/141. mi-5 refusionné (conflit sur la carte
+fabriquée : régénérée sur l'arbre fusionné). m-3 (parité client par cellule/maId ↔ 150600 par nom de fiche) :
+LATENT, serveur plus strict, pas de fuite → reporté à une prochaine migration (169999 max, non posée), par
+analogie avec la règle « aucune exception » (le refus est le côté sûr). m-2 : juste, aucun geste.
