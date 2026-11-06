@@ -688,7 +688,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // arrete a 2026.
   // R3.3 : une Schicht du 31.12 vit aussi le 01.01 — l annee SUIVANTE compte.
   const fey=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null,sd),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1,sd):[])]);
-  const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
+  const res=[];const gel=gelebteMinuten(base,a,b0,brut,e.istTagVersatz);const ratio=Math.min(1,e.net/(gel.length||brut));
   // 04.11.2026 · LN-ABGLEICH (Entscheid 4) : in den Lohnnachweisen der Firma geht die GANZE Pause vom
   // Nacht-, Sonntags- bzw. Feiertagsteil ab (22:00–06:00, 45 min Pause → NZ 23–06 = 7 h − 0,75 = 6,25 h),
   // nicht anteilig. Ab `sd.pauseZuschlagAb` (sonst sd.lnAbgleichAb, Standard 01.09.2026) ; davor anteilig wie bisher.
@@ -817,14 +817,24 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 //    variante de graphie ferait SILENCIEUSEMENT tomber une Abrechnung reelle
 //    au profit du plan. Une perte d argent sans erreur, exactement la famille
 //    que ce lot repare.
+// 06.11.2026 · ZF-01 (audit Zeiterfassung, décision de A) — UNE IST-ZEIT APRÈS MINUIT EST DATÉE DU JOUR VÉCU.
+// Plan Sa 23:00–07:00, Ist 00:15–07:00 : l Ist COMMENCE le dimanche. Lu au jour du plan, il tombait sur
+// samedi 00:15 et le Sonntagszuschlag disparaissait (−6,25 h). Le début de l Ist se rattache au jour le
+// plus proche du début du plan : un écart de plus de 12 h vaut ±1 jour (`istTagVersatz`), porté par l Einsatz
+// jusqu à `gelebteMinuten` — les règles (barème, Stichtage) restent jugées au jour de la Schicht.
+export function istTagVersatz(planVon,istVon){const p=parseHM(planVon),s=parseHM(istVon);
+  if(!echteUhrzeit(p)||!echteUhrzeit(s))return 0;const d=s-p;return d<-720?1:d>720?-1:0;}
+const mitVersatz=(e,v)=>{if(!v){if(e&&e.istTagVersatz!=null){const{istTagVersatz:_x,...r}=e;return r;}return e;}return{...e,istTagVersatz:v};};
+const tagPlus=(datum,v)=>{if(!v||!datum)return datum;const d=revDate(datum);return d?isoDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()+v)):datum;};
 export function istEinsatz(e,istRec,datum){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
   if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
-    return{e:{...e,von:clean(istRec.von)||e.von,bis:clean(istRec.bis)||e.bis,
-      net:abr.minuten},ist:true,abrechnung:true};}
+    const von=clean(istRec.von)||e.von;
+    return{e:mitVersatz({...e,von,bis:clean(istRec.bis)||e.bis,net:abr.minuten},clean(istRec.von)?istTagVersatz(e.von,von):0),ist:true,abrechnung:true};}
   if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
-    const n=netMinutes(istRec.von,istRec.bis,datum||(e&&(e.date||e.datum))||null);   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag
-    if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
+    const v=istTagVersatz(e.von,istRec.von);
+    const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v));   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist
+    if(n>0)return{e:mitVersatz({...e,von:istRec.von,bis:istRec.bis,net:n},v),ist:true};}
   return{e,ist:false};}
 export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Wilfrid : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
 export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.schaetzung)&&konstatOffen(e,istRec,date))?KONSTAT_OFFEN:(e.wirk||statusWirkung(e.status));   // 04.11.2026 · AUD-D04-G2-006 : `opts.schaetzung` — une ESTIMATION (bandeau « Lohn ≈ » du Wochenplan) dit ce que la semaine va coûter : la porte D2 (constat de Durchführung en attente) retient la PAIE, pas le devis — mesuré « 118:30 h geplant · Lohn ≈ 0,00 € »
@@ -1377,12 +1387,13 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
  *  pour chacune, son heure d'horloge `t` (minutes depuis le minuit local) et
  *  le jour `d` qui la porte. Sans `base` exploitable : la lecture d'horloge
  *  d'avant, sur `brut` minutes. */
-export function gelebteMinuten(base,a,b0,brut){   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
-  const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut:null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};
-  const von=base?minutenSeitBasis(base,0,a):null;
-  const bis=base?minutenSeitBasis(base,b0<=a?1:0,b0):null;
+export function gelebteMinuten(base,a,b0,brut,versatz){   // ZF-01 (06.11.2026) : `versatz` — l Ist commence au jour VÉCU (±1 jour du plan, `istTagVersatz`) ; sans lui, rien ne bouge
+  const vt=versatz===1||versatz===-1?versatz:0;   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
+  const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut+(vt?"|"+vt:""):null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};
+  const von=base?minutenSeitBasis(base,vt,a):null;
+  const bis=base?minutenSeitBasis(base,vt+(b0<=a?1:0),b0):null;
   if(von==null||bis==null||bis<=von){let dk=null,dd=null;
-    for(let i=0;i<brut;i++){const tag=Math.floor((a+i)/1440);if(base&&tag!==dk){dk=tag;dd=new Date(base.getFullYear(),base.getMonth(),base.getDate()+tag);}
+    for(let i=0;i<brut;i++){const tag=vt+Math.floor((a+i)/1440);if(base&&tag!==dk){dk=tag;dd=new Date(base.getFullYear(),base.getMonth(),base.getDate()+tag);}
       out.push({t:(a+i)%1440,d:base?dd:null});}
     return merk();}
   const nullpunkt=new Date(base);nullpunkt.setHours(0,0,0,0);const q=new Date(0);let dk=null,dd=null;
