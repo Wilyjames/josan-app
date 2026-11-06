@@ -30,7 +30,13 @@ export function wochenFenster(idx, heute = today0(), { vorTage = 240, nachTage =
   const von = heute.getTime() - vorTage * 86400000;
   const bis = heute.getTime() + nachTage * 86400000;
   const sofort = [], spaeter = [];
+  // R4 (audit remontée, 06.11.2026) — UN TAG EN DOUBLE DANS plan:index (doublon de
+  // synchro) se lisait deux fois : la semaine était chargée deux fois, et la paie
+  // la comptait deux fois. Un tag ne vaut qu'une semaine : la première occurrence.
+  const vu = new Set();
   for (const tag of idx || []) {
+    if (vu.has(tag)) continue;
+    vu.add(tag);
     const e = tagEnde(tag);
     if (e && (e.getTime() < von || e.getTime() > bis)) spaeter.push(tag);
     else sofort.push(tag);
@@ -54,7 +60,7 @@ export function ordneNachIndex(idx, weeks) {
   for (const w of weeks || []) {
     if (w && w.tag != null && !byTag.has(w.tag)) byTag.set(w.tag, w);
   }
-  return (idx || []).map((t) => byTag.get(t)).filter(Boolean);
+  return [...new Set(idx || [])].map((t) => byTag.get(t)).filter(Boolean);   // R4 : un tag en double dans l'index ne range pas deux fois la même semaine
 }
 
 // ============================================================
