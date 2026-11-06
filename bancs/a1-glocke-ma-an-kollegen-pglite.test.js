@@ -22,6 +22,17 @@ const R35 = lies("20261029180800_r35_ma_konto_ohne_dispo_marke.sql");
 const LETZTE = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
   .filter((f) => lies(f).includes("create or replace function public.glocke_senden(")).pop();
 const SENDEN = blockEnd(lies(LETZTE), "glocke_senden");
+// les fonctions d'appui que la dernière migration définit AVANT glocke_senden (Sachverhalt, plan)
+const HILFEN = (() => {
+  const src = lies(LETZTE); const out = [];
+  for (const m of src.matchAll(/create or replace function public\.(glocke_[a-z_]+)\(/g)) {
+    if (m[1] === "glocke_senden" || m[1] === "glocke_uebernehmen") continue;
+    const i = m.index; const fin = src.indexOf("\n$$;", i); const fin2 = src.indexOf("\nend $$;", i);
+    const e = [fin, fin2].filter((x) => x > 0).sort((a, b) => a - b)[0];
+    out.push(src.slice(i, e + (e === fin ? 4 : 8)));
+  }
+  return out.join("\n");
+})();
 
 const MA_A = "11111111-1111-4111-8111-111111111111";
 const MA_B = "22222222-2222-4222-8222-222222222222";
@@ -45,6 +56,7 @@ beforeAll(async () => {
       bestaetigt_am timestamptz, abgelehnt_am timestamptz, ablehnung_grund text, zurueckgezogen_am timestamptz,
       push_gesendet_am timestamptz, push_ergebnis text, push_versuche int, push_naechster_versuch timestamptz,
       push_beansprucht_bis timestamptz, push_rest uuid[]);
+    create table public.app_state (key text primary key, value text);
     create unique index on public.notifications (empfaenger_id, quelle_id) where quelle_id is not null;
     create function public.eigene_mitarbeiter_id() returns uuid language sql stable as $$
       select p.mitarbeiter_uuid from public.profiles p where p.id = auth.uid() $$;
@@ -52,6 +64,7 @@ beforeAll(async () => {
       select m.id from public.mitarbeiter m where m.source_key = p_key $$;
     ${block(R35, "glocke_empfaenger")}
     ${block(R35, "glocke_profile_des_kontos")}
+    ${HILFEN}
     ${SENDEN}
     insert into public.mitarbeiter values ('${MUA}','m01','Anton',null), ('${MUB}','m02','Bert',null);
     insert into public.profiles (id, role, drole, mitarbeiter_id, mitarbeiter_uuid) values
@@ -71,6 +84,8 @@ describe("A1 · E1 : un salarié n'écrit pas une cloche de sa plume à un coll�
       await alsA([{ an: "ma:m02", typ: "lohn_freigabe", prioritaet: "kritisch",
         titel: "Lohn gesperrt — sofort im Büro melden", text: "erfunden", ziel: { view: "lohn" } }]);
     } catch (e) { refus = e; }
+    // un refus qui n'est PAS un refus de droit (fonction ou table absente du décor) n'est pas un vert
+    if (refus) expect(refus.code, "refus de droit 42501 : " + refus.message).toBe("42501");
     const { rows } = await db.query(`select typ, prioritaet::text, absender_id from public.notifications where empfaenger_id = $1`, [MA_B]);
     // ROUGE sur la prod : la ligne existe, poussée au téléphone de B
     expect({ refus: !!refus, lignes: rows.length }).toEqual({ refus: true, lignes: 0 });

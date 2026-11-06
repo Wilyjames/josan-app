@@ -10,7 +10,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 
-const src = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261010110000_w532_glocke_tabellen.sql"), "utf8");
+// la DERNIÈRE migration qui définit glocke_zurueckziehen (rejeu sur tout train)
+const MIG = path.resolve(process.cwd(), "supabase/migrations");
+const LETZTE = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
+  .filter((f) => fs.readFileSync(path.join(MIG, f), "utf8").includes("create or replace function public.glocke_zurueckziehen(")).pop();
+const src = fs.readFileSync(path.join(MIG, LETZTE), "utf8");
 const i = src.indexOf("create or replace function public.glocke_zurueckziehen(");
 const ZURUECK = src.slice(i, src.indexOf("end $$;", i) + 7);
 
@@ -29,6 +33,12 @@ beforeAll(async () => {
       select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     create table public.notifications (id uuid primary key default gen_random_uuid(), empfaenger_id uuid,
       absender_id uuid, quelle_id text, zurueckgezogen_am timestamptz, gelesen_am timestamptz);
+    create table public.profiles (id uuid primary key, role text, aktiv boolean default true);
+    -- banc : « session salarié » = profil mitarbeiter (la prod lit role_permissions)
+    create function public.app_state_ma_sitzung() returns boolean language sql stable as $$
+      select coalesce((select p.role = 'mitarbeiter' from public.profiles p where p.id = auth.uid()), false) $$;
+    insert into public.profiles values ('${LNB1}','disposition',true), ('${LNB2}','disposition',true),
+      ('${ADMIN}','disposition',true), ('${EL}','disposition',true), ('${MA}','mitarbeiter',true);
     ${ZURUECK}
     insert into public.notifications (empfaenger_id, absender_id, quelle_id) values
       ('${LNB1}', '${MA}', 'chat:k1:m1:dispo:lnb'), ('${LNB2}', '${MA}', 'chat:k1:m1:dispo:lnb'),

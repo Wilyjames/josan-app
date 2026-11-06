@@ -138,3 +138,10 @@ Verdict : **ACCEPTÉ, 2 réserves non bloquantes** (bus 20261106T210737Z → B.n
 ## Relecture du RENDU de B.glocke — coord/glocke-droits df41066dc (A1)
 
 Verdict : **ACCEPTÉ, 1 réserve résiduelle mineure**. Banc A1 rendu rejouable (dernière migration définissant `glocke_senden`) : prod ROUGE, branche VERTE. Contre-essai : `tausch_anfrage` kritisch + `ziel:{view:'lohn'}` → écrit `wichtig`, `ziel:{tab:'antr'}`. Résiduel : titre/texte libres sur les typ admis, `ma_notfall` kritisch vers tout `ma:` (pas le seul Sakra du jour) — mineur ouvert.
+
+## Relecture du RENDU de B.glocke — coord/glocke-droits b5dd804c5 (A1 révisé + A6)
+
+Verdict : **ACCEPTÉ — A1 et A6 clos**, réserve « ma_notfall vers tout ma: » levée (Sakra du Kasten du melder, le jour même, lu par le serveur).
+- Bancs A1 et A6 rendus **rejouables** : ils chargent la dernière définition de la RPC (et, pour A1, les fonctions `glocke_*` d'appui de la même migration) ; un refus ne compte que s'il est `42501` (le premier rejeu de A1 sur cette branche était un faux vert : fonction d'appui absente du décor → 42883).
+- prod a1f95e4a4 : A1 rouge, A6 ①② rouges · b5dd804c5 : 3/3 verts.
+- Contre-essai sans Sachverhalt (kritisch, « Lohn gesperrt ») : `ma_notfall`, `tausch_anfrage`, `chat_nachricht` → 42501.
