@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T11:14:07.574Z",
+ "erzeugtAm": "2026-11-06T13:15:49.380Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -9236,16 +9236,14 @@
   "baustelleCascade.verwaisteBaustellendatenBereinigen": {
    "modul": "lib",
    "datei": "src/lib/baustelleCascade.js",
-   "zeile": 2448,
+   "zeile": 3015,
    "art": "rpc",
    "tablesParRpc": {
-    "baustelle_tabellen_loeschen": [
+    "app_state_probe": [
      "app_state",
      "app_state_bereich_override",
      "app_state_ma_dateiautor",
      "app_state_signal",
-     "baustellen",
-     "baustellen_loeschungen",
      "dokumente_blob_stand",
      "dokumente_kopf_stand",
      "dokumente_kopf_weg",
@@ -9256,12 +9254,16 @@
      "kv_zeilen",
      "kv_zeilen_form",
      "kv_zeilen_fremd",
-     "notification_gelesen",
      "papierkorb",
      "plan_week_kopie_ersetzt",
      "rechte_katalog",
      "role_permissions",
      "schreib_quittungen"
+    ],
+    "baustelle_tabellen_loeschen": [
+     "baustellen",
+     "baustellen_loeschungen",
+     "notification_gelesen"
     ],
     "baustellen_loeschlauf_oeffnen": [
      "baustellen_loeschlaeufe"
@@ -9283,7 +9285,6 @@
    },
    "tablesParTrigger": [
     "agg_ma_stunden",
-    "app_state",
     "app_state_bereich_override",
     "app_state_ma_dateiautor",
     "app_state_signal",
@@ -9332,7 +9333,7 @@
     "state:notifv2"
    ],
    "kvNonResolu": [
-    "src/lib/baustelleCascade.js:745"
+    "src/lib/baustelleCascade.js:786"
    ],
    "navigateur": [
     "v2:planung:sync_fehler",
@@ -9342,121 +9343,122 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
-    "rpc composite : baustelle_tabellen_loeschen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, baustellen, baustellen_loeschungen, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
-    "une écriture dont le relevé ne résout pas la clef : src/lib/baustelleCascade.js:745"
+    "rpc composite : app_state_probe écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : baustelle_tabellen_loeschen écrit baustellen, baustellen_loeschungen, notification_gelesen",
+    "table atteinte seulement par un trigger : agg_ma_stunden, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
+    "une écriture dont le relevé ne résout pas la clef : src/lib/baustelleCascade.js:786"
    ],
    "preuves": {
     "kv:?": {
-     "ecrit": "src/lib/baustelleCascade.js:745",
+     "ecrit": "src/lib/baustelleCascade.js:786",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "src/lib/baustelleCascade.js#lotSchreiben@src/lib/baustelleCascade.js:1982"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "src/lib/baustelleCascade.js#lotSchreiben@src/lib/baustelleCascade.js:2369"
      ]
     },
     "kv:backup:admin_reset:latest": {
-     "ecrit": "src/lib/baustelleCascade.js:2484"
+     "ecrit": "src/lib/baustelleCascade.js:3060"
     },
     "kv:chat:konv:*": {
-     "ecrit": "src/lib/baustelleCascade.js:1486",
+     "ecrit": "src/lib/baustelleCascade.js:1789",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/baustelleCascade.js:1728",
+     "ecrit": "src/lib/baustelleCascade.js:2048",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ]
     },
     "kv:plan:week:*": {
      "ecrit": "src/data/repositories/planung.js:197",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499"
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079"
      ]
     },
     "kv:state:baustelle_delete_audit": {
-     "ecrit": "src/lib/baustelleCascade.js:2173",
+     "ecrit": "src/lib/baustelleCascade.js:2565",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ]
     },
     "kv:state:dateien_archiv": {
      "ecrit": "src/modules/dateien/repository.js:349",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "dateienRepository.baustelleArchivieren@src/lib/baustelleCascade.js:2067"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "dateienRepository.baustelleArchivieren@src/lib/baustelleCascade.js:2455"
      ]
     },
     "kv:state:dateien_status": {
      "ecrit": "src/modules/dateien/repository.js:350",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "dateienRepository.baustelleArchivieren@src/lib/baustelleCascade.js:2067"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "dateienRepository.baustelleArchivieren@src/lib/baustelleCascade.js:2455"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:112",
+      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:146",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:112",
+      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:146",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:112",
+      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:146",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/baustelleCascade.js:727",
+     "ecrit": "src/lib/baustelleCascade.js:768",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "src/lib/baustelleCascade.js#fileindexZeilenEntfernen@src/lib/baustelleCascade.js:1733"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "src/lib/baustelleCascade.js#fileindexZeilenEntfernen@src/lib/baustelleCascade.js:2054"
      ]
     },
     "kv:state:kaskade_journal": {
      "ecrit": "src/lib/kaskade-journal.js:150",
      "par": [
-      "src/lib/kaskade-journal.js#absichtSchreiben@src/lib/baustelleCascade.js:1046",
+      "src/lib/kaskade-journal.js#absichtSchreiben@src/lib/baustelleCascade.js:1294",
       "src/lib/kaskade-journal.js#journalSchreiben@src/lib/kaskade-journal.js:189"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:440",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "notificationsRepository.zurueckziehenAlle@src/lib/baustelleCascade.js:2034",
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "notificationsRepository.zurueckziehenAlle@src/lib/baustelleCascade.js:2422",
       "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1022"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:1017",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494",
-      "notificationsRepository.zurueckziehenAlle@src/lib/baustelleCascade.js:2034"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069",
+      "notificationsRepository.zurueckziehenAlle@src/lib/baustelleCascade.js:2422"
      ]
     },
     "lokal:v2:planung:sync_fehler": {
      "ecrit": "src/data/repositories/planung.js:182",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:868"
      ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:112",
+      "src/lib/verlauf.js#logEreignis@src/lib/baustelleCascade.js:146",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -9464,7 +9466,7 @@
     "tabelle:agg_ma_stunden": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9472,113 +9474,86 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:baustellen": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
+     "ecrit": "src/lib/baustelleCascade.js:2216",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "baustelle_tabellen_loeschen",
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:baustellen_loeschlaeufe": {
-     "ecrit": "src/lib/baustelleCascade.js:1866",
+     "ecrit": "src/lib/baustelleCascade.js:2223",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "baustellen_loeschlauf_oeffnen",
      "definieEn": "supabase/migrations/20260912400000_k6c_die_kaskade_konnte_die_tabellen_nie_erreichen.sql:39"
     },
     "tabelle:baustellen_loeschungen": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
+     "ecrit": "src/lib/baustelleCascade.js:2216",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "baustelle_tabellen_loeschen",
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:divergenz_marken": {
-     "ecrit": "src/lib/baustelleCascade.js:1939",
+     "ecrit": "src/lib/baustelleCascade.js:2313",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "divergenz_quelle_aufheben",
      "definieEn": "supabase/migrations/20261024230000_t11_divergenz_gezielt_aufheben.sql:143"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:erinnerungen": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9586,33 +9561,24 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:event_log": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:konversationen": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9620,65 +9586,50 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
+     "ecrit": "src/lib/baustelleCascade.js:2216",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "baustelle_tabellen_loeschen",
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:notifications": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
+     "ecrit": "src/lib/baustelleCascade.js:2216",
      "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
+      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:3069"
      ],
      "fonctionServeur": "baustelle_tabellen_loeschen",
      "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:plan_bloecke": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9686,17 +9637,14 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:plan_wochen": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9704,25 +9652,19 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:schicht_zeilen": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9732,7 +9674,7 @@
     "tabelle:schichten": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9740,17 +9682,14 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/lib/baustelleCascade.js:1872",
-     "par": [
-      "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen@src/lib/baustelleCascade.js:2494"
-     ],
-     "fonctionServeur": "baustelle_tabellen_loeschen",
-     "definieEn": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64"
+     "ecrit": "src/lib/baustelleCascade.js:923",
+     "fonctionServeur": "app_state_probe",
+     "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:tankbelege": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -9760,7 +9699,7 @@
     "tabelle:zuweisungen": {
      "ecrit": "src/data/repositories/planung.js:1557",
      "par": [
-      "planungRepository.writeWeek@src/lib/baustelleCascade.js:2499",
+      "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:862",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:535"
      ],
@@ -174443,9 +174382,10 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : plan_woche_schreiben écrit agg_ma_stunden, erinnerungen, konversationen, plan_bloecke, plan_wochen, schicht_zeilen, schichten, tankbelege, zuweisungen",
-    "rpc composite : baustelle_tabellen_loeschen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, baustellen, baustellen_loeschungen, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
-    "une écriture dont le relevé ne résout pas la clef : src/lib/baustelleCascade.js:745"
+    "rpc composite : app_state_probe écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : baustelle_tabellen_loeschen écrit baustellen, baustellen_loeschungen, notification_gelesen",
+    "table atteinte seulement par un trigger : agg_ma_stunden, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
+    "une écriture dont le relevé ne résout pas la clef : src/lib/baustelleCascade.js:786"
    ]
   },
   {
