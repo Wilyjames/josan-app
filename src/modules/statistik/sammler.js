@@ -66,6 +66,9 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const inventar = material.inventar || [];
   const bewegungen = material.bewegungen || [];
   const preisVon = new Map(inventar.map((a) => [a.id, zahl(a.preis)]));
+  // 06.11.2026 (AUDIT-KOSTEN K05) : le prix FIGÉ sur le mouvement au changement de prix
+  // (material/repository.js `preisEinfrieren`) fait foi ; sinon le prix actuel de l'article.
+  const preisDer = (x) => { const f = zahl(x && x.preis); return f > 0 ? f : (preisVon.get(x && x.artikelId) || 0); };
   const nameVon = new Map(inventar.map((a) => [a.id, a.name || "Artikel"]));
   const zurueck = rueckgabenJeSchluessel(bewegungen);
   const out = [];
@@ -90,7 +93,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
 
   for (const b of nachZeit) {
     if (!b || b.typ !== "ausgabe") continue;
-    const preis = preisVon.get(b.artikelId) || 0;
+    const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;
     const k = `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`;
     const offen = zurueck.get(k) || 0;
@@ -115,7 +118,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   for (const b of bewegungen) {
     if (!b || b.typ !== "rueckgabe") continue;
     if (clean(b.zustand).toLowerCase() !== "defekt") continue;
-    const preis = preisVon.get(b.artikelId) || 0;
+    const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(b.menge);
     if (!(menge > 0)) continue;
@@ -140,7 +143,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const mitAusgabe = new Set(bewegungen.filter((b) => b && b.typ === "ausgabe").map((b) => `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`));
   for (const r of material.rueckgaben || []) {
     if (!r || r.status !== "abgelehnt" || mitAusgabe.has(`${r.artikelId}|${clean(r.baustelle).toLowerCase()}`)) continue;
-    const preis = preisVon.get(r.artikelId) || 0;
+    const preis = preisDer(r);
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(r.menge);
     if (!(menge > 0)) continue;
