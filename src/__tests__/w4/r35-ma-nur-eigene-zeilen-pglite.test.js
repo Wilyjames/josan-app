@@ -283,8 +283,9 @@ describe("r35 · MA nur eigene Zeilen — Schreiben über die Projektion verlier
   });
 
   it("ln : der eigene Kasten ; die anderen Kästen bleiben", async () => {
-    await schreibt("state:ln", (w) => ({ ...w, "KW44|0|0": { ...w["KW44|0|0"], st: "neu" } }));
-    expect(await A.voll("state:ln")).toEqual({ ...WERTE["state:ln"], "KW44|0|0": { ...WERTE["state:ln"]["KW44|0|0"], st: "neu" } });
+    // LAUF 4 ln-l123 L-1 (20261107192500) : le MA ne pose que « hochgeladen » (garde de contenu state:ln).
+    await schreibt("state:ln", (w) => ({ ...w, "KW44|0|0": { ...w["KW44|0|0"], st: "hochgeladen" } }));
+    expect(await A.voll("state:ln")).toEqual({ ...WERTE["state:ln"], "KW44|0|0": { ...WERTE["state:ln"]["KW44|0|0"], st: "hochgeladen" } });
   });
 
   it("material : die eigene Rückgabe ; fremde Bewegungen behalten Person, Notiz ; Rückgaben, Journal, Entscheidungen bleiben", async () => {
