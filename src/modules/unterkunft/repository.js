@@ -470,6 +470,8 @@ const _roh = {
       vorher: `${b.von}→${b.bis || "offen"}${b.bett ? " · " + b.bett : ""}`,
       nachher: `${nb.von}→${nb.bis || "offen"}${nb.bett ? " · " + nb.bett : ""}`,
       details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null } });
+    // AUDIT-KOSTEN K10 — l'homme ne lisait que les ANCIENNES dates : sa cloche (même id) les remplace.
+    if (nb.maId && (nb.von !== b.von || (nb.bis || "") !== (b.bis || ""))) await meldeBelegungMa(u, nb, "Unterkunft geändert");
     // 04.09.2026, décision C1 : déplacer un séjour (dates OU lit) peut créer
     // le même chevauchement que la saisie initiale. Même avertissement, même
     // absence de refus — sinon le contrôle ne tiendrait que sur `belegen` et
@@ -535,6 +537,7 @@ const _roh = {
     // compte (leur cloche sonne, par la même fabrique que `belegen`).
     const wegBelegungen = [];
     const neuOhneKonto = [];
+    const mitKonto = []; // AUDIT-KOSTEN K10b : l'homme AVEC compte déplacé ne recevait aucune cloche
     const neu = alt.map((u) => {
       let belegungen = u.belegungen || [];
       // dans les AUTRES maisons : la journée s'en va — période d'un jour
@@ -563,9 +566,11 @@ const _roh = {
             // ============================================================
             if (b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
+            if (b.maId) mitKonto.push({ u, b: { ...b, von: morgen.toISOString().slice(0, 10) }, titel: "Unterkunft geändert" }); // K10b
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }
           aktionen.push({ aktion: "umgezogen", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}`, nachher: `${b.von}→${tagVorher(datum)}` });
+          if (b.maId) mitKonto.push({ u, b: { ...b, bis: tagVorher(datum) }, titel: "Unterkunft geändert" }); // K10b
           return [{ ...b, bis: tagVorher(datum) }];
         });
       }
@@ -574,13 +579,14 @@ const _roh = {
         const nb = { id: rid(), maId, name: name || "", von: datum, bis: datum };
         belegungen = [...belegungen, nb];
         aktionen.push({ aktion: "tag_gesetzt", haus: u.name });
-        if (!maId) neuOhneKonto.push({ u, b: nb });
+        if (!maId) neuOhneKonto.push({ u, b: nb }); else mitKonto.push({ u, b: nb, titel: "Unterkunft zugewiesen" }); // K10b
       }
       return belegungen === u.belegungen ? u : { ...u, belegungen };
     });
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: neu });
     await zieheBelegungOhneKontoZurueck(wegBelegungen);
     for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);
+    for (const { u, b, titel } of mitKonto) await meldeBelegungMa(u, b, titel);
     await logEreignis({ domaene: "unterkunft",
       aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt", akteur,
       ref: unterkunftId, details: { wer: name || maId, datum, schritte: aktionen } });
@@ -837,12 +843,13 @@ const _roh = {
     const offen = [];
     for (const u of alt)
       for (const b of u.belegungen || [])
-        if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+        if (b && b.maId === maId && (!b.bis || b.bis > ende)) offen.push({ u, b }); // AUDIT-KOSTEN K14 : un séjour DATÉ qui dépasse le départ se borne aussi
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
+    const kuenftig = (b) => tagVon(b) > ende; // K14 : il n'a pas eu lieu — il se retire (tracé), il ne se raccourcit pas à une nuit fantôme
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: kuenftig(b) ? tagVon(b) : bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
-      ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && b.maId === maId && !b.bis)
+      ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
             beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
             beendetAm: new Date().toISOString() }
@@ -851,7 +858,7 @@ const _roh = {
     for (const { u, b } of offen)
       await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
         ref: u.id, grund: "Mitarbeiter entfernt",
-        vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
+        vorher: `${tagVon(b)}→${b.bis || "offen"}`, nachher: kuenftig(b) ? "entfernt (künftig)" : `${tagVon(b)}→${bisFuer(b)}`,
         details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
           bett: b.bett || null, freiAb: bisFuer(b) } });
     invalidiere();
@@ -860,7 +867,7 @@ const _roh = {
       typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
       titel: "Bett frei — Mitarbeiter entfernt",
       text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
-        + ` frei ab ${bisFuer(b)}`).join(" · ")
+        + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
     return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
@@ -937,6 +944,11 @@ async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[unterkunft] notification", e); }
+}
+/** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
+async function meldeBelegungMa(u, b, titel) {
+  await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
+    titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${b.von} → ${b.bis || "offen"}.`, ziel: { view: "unterkunft" } });
 }
 
 /** ============================================================
@@ -1452,10 +1464,12 @@ const _vertraege = {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (patch && patch.status !== undefined && (clean(patch.status) === "Storniert") !== vertragStorniert(v)) throw new Error("Stornieren nur über „Stornieren“ (vor Beginn, mit Grund) — nicht über den Stift."); // AUDIT-KOSTEN K17
     const nv = vertragGeldNorm({ ...v, ...patch, id: v.id, unterkunftId: v.unterkunftId }); // LOT C ⑨⑩ (train 5) : « 900,00 » se range 900 — l'argent en nombre, comme anlegen le range
     const fehler = vertragFehler(nv);
     if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv, patch })) await monatSperrePruefen(m, "Vertrag ändern"); // VERROU ABSENT 23.10 : ce crayon change les DATES mais aussi le MONTANT, et `monatsKostenAm` lit betrag+nebenkosten pour CHAQUE mois recouvert — le coût d'un mois clos changeait sans que rien ne le demande
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-3 : le plan suit le loyer
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
       vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
       nachher: `${euro(nv.betrag)} · ${nv.von}→${nv.bis || "offen"}`,
@@ -1560,6 +1574,7 @@ const _vertraege = {
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
+    await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-2 : pas d'échéance après le terme
     invalidiere();
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
@@ -1637,6 +1652,33 @@ const _zahlungenNeu = {
     return z;
   },
 
+  /** AUDIT-KOSTEN F2-2/F2-3 — le plan suit le CONTRAT (n°253 : le terme et le
+   *  montant font autorité). Une échéance OUVERTE (rien versé, pas « In Klärung »,
+   *  mois non clos) hors du terme se retire, tracée ; dans le terme, son Soll
+   *  reprend betrag+nebenkosten, même payée d'avance (le Soll suit, l'Ist reste).
+   *  Une échéance déjà payée ne se retire jamais : l'argent encaissé reste lisible. */
+  async planAbgleichen(v, akteur) {
+    if (!v || !v.id) return;
+    const alt = await _zahlungenNeu.liste();
+    const von = String(v.von || "").slice(0, 7); const bis = String(v.bis || "").slice(0, 7);
+    const imTerm = { has: (m) => !!m && (!von || m >= von) && (!bis || m <= bis) };
+    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
+    const neu = []; const weg = []; const geaendert = [];
+    for (const z of alt) {
+      const eigen = z && z.vertragId === v.id && z.status !== "In Klärung";
+      let frei = eigen;
+      if (eigen) try { await monatSperrePruefen(z.monat, "Zahlungsplan abgleichen"); } catch (e) { if (!e || !e.monatGeschlossen) throw e; frei = false; }
+      if (frei && !(+z.betragIst > 0) && !imTerm.has(z.monat)) { weg.push(z); continue; }
+      if (frei && +z.betragSoll !== soll) { geaendert.push(z); neu.push({ ...z, betragSoll: soll }); continue; }
+      neu.push(z);
+    }
+    if (!weg.length && !geaendert.length) return;
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlungsplan_abgeglichen", akteur, ref: v.id,
+      details: { entfernt: weg.map((z) => z.monat), sollNeu: soll, angepasst: geaendert.map((z) => z.monat) } });
+    invalidiere();
+  },
+
   /** Le plan d'échéances d'un contrat, mois par mois jusqu'à `bisMonat` —
    *  idempotent grâce aux ids déterministes : les mois déjà plantés restent. */
   /** @rueckweg loeschen — une échéance du plan se retire. */
@@ -1644,6 +1686,7 @@ const _zahlungenNeu = {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
     if (!v) throw new Error("Vertrag nicht gefunden."); if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag hat keinen Zahlungsplan.");
     const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
+    await _zahlungenNeu.planAbgleichen(v, akteur); // AUDIT-KOSTEN F2-3 : « l'existante fait foi » sauf contre le contrat
     // LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE,
     // PAS LA SUITE. Mesure au code : `planen` refuse un mois clos (verrou du
     // mois, juste), et ce refus sortait de la boucle ; les mois OUVERTS qui
@@ -1769,6 +1812,21 @@ const _zahlungenNeu = {
     if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
     const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
     if (fehler) throw new Error(fehler);
+    // AUDIT-KOSTEN F2-4 — l'id d'une échéance de contrat NOMME son mois
+    // (uz:<v>:<mois>). Corriger le mois, c'est porter le VERSEMENT sur l'échéance
+    // du mois visé ; celle d'origine reste due (le contrat la réclame).
+    const zielId = z.vertragId && monat !== z.monat ? `uz:${z.vertragId}:${monat}` : null;
+    if (zielId) {
+      const ziel = alt.find((x) => x.id === zielId);
+      const nziel = ziel ? { ...ziel, betragIst: Math.round(((+ziel.betragIst || 0) + betragIst) * 100) / 100,
+        bezahltAm: bezahltAm || ziel.bezahltAm || "", korrigiertVon: nz.korrigiertVon, korrigiertGrund: nz.korrigiertGrund,
+        korrigiertTs: nz.korrigiertTs } : { ...nz, id: zielId, faelligAm: `${monat}-01` };
+      const quelle = { ...z, betragIst: 0, bezahltAm: "", korrigiertVon: nz.korrigiertVon,
+        korrigiertGrund: nz.korrigiertGrund, korrigiertTs: nz.korrigiertTs };
+      const rest = alt.filter((x) => x.id !== zielId).map((x) => (x.id === id ? quelle : x));
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.filter((x) => x.id !== id).concat(nziel) });
+      Object.assign(nz, nziel);
+    } else
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_korrigiert", akteur,
       grund: clean(grund), ref: id,
