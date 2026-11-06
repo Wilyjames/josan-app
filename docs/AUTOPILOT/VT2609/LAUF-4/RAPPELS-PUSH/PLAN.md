@@ -185,6 +185,39 @@ Constat (§4 bis) :
 - **Décision : pas de code.** L'archivage des comptes test passe par l'outil R8 (en relecture), joué par le coordinateur après le verdict. Il désactive 14 comptes test ; les 2 comptes communs master et chefin restent.
 - Conséquence pour P4 : rien à changer. `push_abo_erinnern` et `push_abdeckung` excluent déjà `@josan-test.invalid`.
 
+## 9. P2 et relance de l'invite (branche `coord/rappels-p2`, ordre du coordinateur 06.11 ~18:49)
+**Base** : `coord/rappels-p2` est créée à 0da52d588, puis avancée en avance rapide jusqu'à la tête de `coord/rappels-push` (16163a605). Le plafond « une par jour » doit couvrir la carte QR (P3), qui n'existe que là. Aucun commit étranger : uniquement 0da52d588 et les commits de rappels-push.
+
+**Livré** :
+- `src/modules/notifications/einladungRhythmus.js` (nouveau) :
+  - « Später » dégressif : 1 et 2 → lendemain (Berlin) ; 3 à 5 → 7 j ; 6 et plus → 30 j. Au plus 7 invites sur 30 jours (banc : 5 à 7) ;
+  - l'ancienne marque (horodatage du 03.11) vaut UN « Später » ;
+  - D5 de ma-erreichbarkeit intégré : une invite montrée se tait le reste du jour, sans compter comme « Später » ;
+  - remise à zéro une fois abonné ;
+  - plafond d'une invite par jour, tous endroits confondus (`tagFrei` / `tagBelegen`) ;
+  - P2 : une ligne tous les 14 jours si le navigateur a bloqué.
+- `PushEinladung.jsx` :
+  - le rythme, le plafond (« einladung »), D5 (l'épingle de ma-erreichbarkeit mot pour mot) ;
+  - P2 : `VerweigertZeile`, avec un lien « So erlaubst du sie » et « Ok », sans bouton d'activation ;
+  - sur PC sans téléphone, la carte QR a la priorité : l'invite attend la réponse du serveur, sans clignotement.
+- `PushAufsHandy.jsx` : prend le jour (« qr ») et respecte le plafond.
+- `startseiteFein.js` (2 lignes remplacées sur place) : les liens de `.push-einladung-knoepfe` ont la forme d'un bouton. Défaut déjà en prod : « So geht’s » de l'invite iPhone était un lien nu.
+- Bancs :
+  - `einladung-rhythmus` 21/21, rouge avant (module absent ; ancienne CSS) ; 18 mutants tués, M19 équivalent : `ART_KEY` n'est lu que si `SPAETER_KEY` existe, et chaque écriture de l'un réécrit l'autre ;
+  - `push-einladung-fusion` réécrit pour l'union : rouge sur rappels-p2 seul (6/9), vert sur l'union (9/9), 4 mutants tués.
+- Captures : `p2-mobil-390-{hell,dunkel}.png`.
+
+**UNION AU TRAIN : les lignes concernées, pour K3** (résultat prouvé dans un worktree jetable, rappels-p2 + ma-erreichbarkeit + dispoteam-modern, jamais poussé)
+- Fichier final complet : `RAPPELS-PUSH/PushEinladung.union.jsx.txt` (sha256 tronqué `6cd60b92f03bfb7c`, après la Relecture P2) ; diff contre rappels-p2 : `PushEinladung.union-vs-rappels-p2.diff`.
+- **× ma-erreichbarkeit** : 3 blocs en conflit, on prend **rappels-p2** dans les trois. Il faut ensuite SUPPRIMER les 3 lignes que git fusionne en silence : le commentaire « D5 : le jour se note… », `const sichtbar = !weg && (status === "inaktiv" || …);` et son `useEffect`. Elles existent déjà plus bas dans rappels-p2 ; sinon `sichtbar` est déclaré deux fois. Résultat : identique octet pour octet à rappels-p2.
+- **× dispoteam-modern** : 4 blocs.
+  1. `einladungRuht(jetzt, ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE)` avec `EINLADUNG_RUHE_TAGE = 0` : ruheTage 0 donne le rythme ; ruheTage > 0 donne la durée fixe sur sa clé.
+  2. La signature de dispoteam (`ruheKey, ruheTage, anker, titel, satz, klasse`), plus les états de rappels-p2 (`mobil`, `vRuht`, `abdeckung`). `weg` s'initialise par `einladungRuht(Date.now(), ruheKey, ruheTage)`.
+  3. et 4. Le bouton « Später » et `const spaeter` : on garde `onClick={spaeterGeste}`. Puis deux remplacements : `const wer = ruheTage > 0 ? "team" : "einladung";` et, dans `spaeterGeste`, si `ruheTage > 0` on écrit `ruheKey`, sinon `spaeterMerken()`.
+- **PIÈGE (Relecture P2), à faire par K3 au train** : après la fusion avec ma-erreichbarkeit, git réinjecte EN SILENCE, hors de tout bloc en conflit, 3 lignes : le commentaire « D5 : le jour se note… », `const sichtbar = !weg && (status === "inaktiv" || …);` et son `useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);`. Il faut les SUPPRIMER à la main. Il ne doit rester qu'UN `const sichtbar = !(ruheTage > 0) && (ios || art === "einladung");` et UN effet D5. Le banc `push-einladung-fusion` (« une seule fois le calcul de sichtbar ») le vérifie, et ESLint (`no-redeclare`) le signale aussi.
+- **M1 (Relecture P2)** : dans l'union, `const sichtbar = !(ruheTage > 0) && (ios || art === "einladung");`. Sans cela, la fenêtre Team, qui a SA clé, noterait le jour de l'accueil : la Lage se tairait, et un pas compterait dans son rythme. Banc vivant : `push-einladung-team-m1` (hooks rejoués ; rouge sur rappels-p2 seul, vert sur l'union, mutant tué).
+- `audit-schirm-rendu.test.js` : conflit déjà présent sur la base. Union : la ligne de ma-erreichbarkeit (`SchulungOrtFeld`, `NichtGesendetMarke`, `ErinnerungVermerk`) puis le bloc K3 `BefundRueckwege`/`DatencenterPlan`.
+- Sur l'union, verts : `einladung-rhythmus`, `hotfix-0311/push-einladung`, `ma-erreichbarkeit/d5-push-einladung`, `dispoteam-arten`, `push-aufs-handy` (58/58), et `push-einladung-fusion` (9/9).
 ## 10. Relecture de c7f509d98 : ACCEPTÉE (preuve coord/preuves-rappels 99db5e639), mineurs corrigés au-dessus
 - **m1** (filtre de rôle, `150350.sql:142`, mutant M3) : un compte actif `extern`, sans appareil et récent, ne reçoit rien. C'est dans le banc `push-abdeckung-pglite`, et le mutant meurt.
 - **m2** (repli « migration absente », `pushAbdeckung.js:21`, C5) : nouveau banc `push-abdeckung-repli` (6 tests).
@@ -234,3 +267,17 @@ Constat (§4 bis) :
   - `to_jsonb(...)::timestamptz` les lit dans le `TimeZone` de la session SQL. Sur Supabase, c'est UTC pour les rôles, pg_cron compris, donc la lecture est juste.
   - Avec un autre `TimeZone`, l'écart serait au plus de quelques heures, face à un seuil de 30 jours : au pire, un compte bascule un jour plus tôt ou plus tard. Ni cloche en trop ni chiffre faux de façon durable.
   - Si un jour il faut une lecture exacte : `(… ->> 'refreshed_at')::timestamp at time zone 'UTC'`. Ce serait une migration de plus, pas une retouche de 150351 une fois posée.
+
+## 12. Relecture P2, côté B (`coord/rappels-p2`) : M1, piège, n5 à n8
+- **M1 et piège** : voir §9 (union, plus le banc `push-einladung-team-m1`).
+- **n6, plafond commun (décision du coordinateur)** : un PAS, c'est un jour où l'invite s'est montrée OU a reçu « Später ». Jamais deux pas le même jour (Berlin).
+  - Le rythme 1/1/7/7/7/30 compte ces pas. Ignorée ou refusée, l'invite apparaît au plus 7 fois en 30 jours (bancs « toujours Später » et « toujours ignorée » : 5 à 7).
+  - `ART_KEY` est supprimée : elle n'a jamais été en prod.
+- **n5** : seule l'invite (activer, ou l'astuce iPhone) note un pas. La ligne « bloqué » ne touche plus au rythme : elle garde ses 14 jours. Tout affichage prend quand même le jour (plafond).
+- **n7** : `einladungEntscheid` est une fonction pure. Elle attend le serveur sur PC, respecte le plafond pour l'iPhone aussi, laisse passer la carte QR d'abord et applique la ligne « bloqué ». E3, E7, E9 et P6 sont épinglés et tués.
+- **n8** : la ligne « bloqué » dit comment débloquer SELON l'endroit :
+  - navigateur : symbole à gauche de l'adresse, cadenas ou réglages ;
+  - app Android installée : appui long sur l'icône → App-Info ;
+  - app iPhone installée : Réglages → Notifications → Josan Cockpit.
+  - Le lien `/download/`, qui n'expliquait rien, est retiré ; il reste « Ok ».
+- Mutants : 15 tués sur B (n5 1, n6 3, P6 1, E3, E7, E9, QR, plafond, n8 5), plus M1 sur l'union.

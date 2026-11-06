@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import { pushAbdeckungLesen, istMobil, handyRuht, handyRuheMerken, handyKarteZeigen, handyAdresse } from "../pushAbdeckung.js";
+import { tagFrei, tagBelegen } from "../einladungRhythmus.js";   // une invite par jour, tous endroits confondus
 
 //  `vorab` / `adresseVorab` : nur für den Banc und die Aufnahmen (kein DOM im Depot) —
 //  die App übergibt sie nie, dann fragt die Karte den Server.
@@ -26,7 +27,9 @@ export default function PushAufsHandy({ vorab = null, adresseVorab = "" }) {
   }, [vorab, mobil, ruht]);
 
   const adresse = adresseVorab || handyAdresse();
-  if (!adresse || !handyKarteZeigen({ mobil, ruht, abdeckung })) return null;
+  const sichtbar = !!adresse && tagFrei("qr") && handyKarteZeigen({ mobil, ruht, abdeckung });
+  useEffect(() => { if (sichtbar) tagBelegen("qr"); }, [sichtbar]);
+  if (!sichtbar) return null;
 
   return (
     <aside className="push-einladung push-handy" data-anker="start.push-handy" aria-label={tt("Benachrichtigungen aufs Handy")}>

@@ -1,0 +1,87 @@
+--- rappels-p2:PushEinladung.jsx
++++ union:PushEinladung.jsx
+@@ -34,8 +34,17 @@
+ 
+ export const EINLADUNG_RUHE_KEY = SPAETER_KEY;
+ 
+-/** true, wenn « Später » auf diesem Gerät noch gilt (Rhythmus : morgen, 7 Tage, 30 Tage). Nie ein Fehler. */
+-export function einladungRuht(jetzt = Date.now()) { return rhythmusRuht(jetzt); }
++// UNION (train, rappels-p2 × dispoteam-modern) : ruheTage = 0 (défaut) → le rythme
++// (lendemain, 7 j, 30 j ; D5) ; ruheTage > 0 → durée fixe sur SA clé (fenêtre Team : 7 jours).
++export const EINLADUNG_RUHE_TAGE = 0;
++/** true, wenn die Einladung auf diesem Gerät noch ruht. Nie ein Fehler (privates Fenster). */
++export function einladungRuht(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE) {
++  if (!(ruheTage > 0)) return rhythmusRuht(jetzt);
++  try {
++    const t = Number(window.localStorage.getItem(ruheKey) || 0);
++    return t > 0 && jetzt - t < ruheTage * 864e5;
++  } catch { return false; }
++}
+ export { einladungMerken };   // D5 (ma-erreichbarkeit) : montrée = tue le reste du jour
+ 
+ /** Die Einladung erscheint NUR für ein bereites Gerät ohne Abo, das nicht « Später » gesagt hat. */
+@@ -98,12 +107,17 @@
+   );
+ }
+ 
+-export default function PushEinladung({ toast = null }) {
++// 06.11.2026 · Dispo-Team (Koordination) : dieselbe Einladung im Fenster
++// « Team & Nachrichten », mit eigener Ruhe (7 Tage), eigenem Anker und
++// eigenem Satz. Ohne diese Props bleibt alles wie auf der Startseite.
++export default function PushEinladung({ toast = null, ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE,
++  anker = "start.push-einladung", titel = "Nichts mehr verpassen",
++  satz = "Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.", klasse = "" }) {
+   const [mobil] = useState(() => istMobil());
+   const [status, setStatus] = useState(null);
+   const [busy, setBusy] = useState(false);
+   const [hinweis, setHinweis] = useState("");
+-  const [weg, setWeg] = useState(() => einladungRuht());
++  const [weg, setWeg] = useState(() => einladungRuht(Date.now(), ruheKey, ruheTage));
+   const [vRuht, setVRuht] = useState(() => verweigertRuht());
+   // Sur PC, on attend la réponse du serveur avant de décider (sinon l'invite clignote puis cède à la carte QR).
+   const [abdeckung, setAbdeckung] = useState(undefined);
+@@ -116,16 +130,21 @@
+   }, [mobil]);
+   useEffect(() => { if (status === "aktiv") zuruecksetzen(); }, [status]);
+ 
+-  const wer = "einladung";   // l'endroit qui prend le jour (plafond) ; la fenêtre Team (dispoteam) dira "team" à l'union
++  const wer = ruheTage > 0 ? "team" : "einladung";   // l'endroit qui prend le jour (plafond) : la fenêtre Team, ou l'accueil
+   const frei = tagFrei(wer);
+   const { ios, art } = einladungEntscheid({ mobil, abdeckung, status, ruht: weg, verweigertRuht: vRuht, frei, iosOhne: iosOhneInstallation() });
+   //  D5 : le jour se note (un pas du rythme) quand l'INVITE se montre (activer, ou iPhone : installer) — pas la ligne « bloqué » (n5).
+-  const sichtbar = ios || art === "einladung";
++  //  Relecture P2 M1 : la fenêtre Team (ruheTage > 0) a SA clé ; elle ne note jamais le jour de l'accueil.
++  const sichtbar = !(ruheTage > 0) && (ios || art === "einladung");
+   useEffect(() => { if (sichtbar) einladungMerken(); }, [sichtbar]);
+   //  Plafond : tout affichage prend le jour (invite, iPhone, ligne « bloqué »).
+   useEffect(() => { if (ios || art) tagBelegen(wer); }, [ios, art, wer]);
+   useEffect(() => { if (art === "verweigert") verweigertMerken(); }, [art]);
+-  const spaeterGeste = () => { spaeterMerken(); setWeg(true); };
++  const spaeterGeste = () => {
++    if (ruheTage > 0) { try { window.localStorage.setItem(ruheKey, String(Date.now())); } catch { /* privates Fenster */ } }
++    else spaeterMerken();
++    setWeg(true);
++  };
+ 
+   if (ios) return (
+     <aside className="push-einladung" data-anker="start.push-installieren" aria-label={tt("Benachrichtigungen")}>
+@@ -159,15 +178,15 @@
+   };
+ 
+   return (
+-    <aside className="push-einladung" data-anker="start.push-einladung" aria-label={tt("Benachrichtigungen")}>
++    <aside className={"push-einladung" + (klasse ? " " + klasse : "")} data-anker={anker} aria-label={tt("Benachrichtigungen")}>
+       <span className="push-einladung-zeichen" aria-hidden="true">🔔</span>
+       <div className="push-einladung-text">
+-        <b>{tt("Nichts mehr verpassen")}</b>
+-        <span>{tt("Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.")}</span>
++        <b>{tt(titel)}</b>
++        {satz ? <span>{tt(satz)}</span> : null}
+         {hinweis ? <span className="push-einladung-hinweis" role="status">{hinweis}</span> : null}
+       </div>
+       <div className="push-einladung-knoepfe">
+-        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker="start.push-einladung.ja">
++        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker={anker + ".ja"}>
+           {busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>
+         <button type="button" className="push-einladung-spaeter" onClick={spaeterGeste} disabled={busy}>{tt("Später")}</button>
+       </div>
