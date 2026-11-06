@@ -18,6 +18,8 @@
 //  est posé dans une transaction annulée ensuite. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import process from "node:process";
+import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
