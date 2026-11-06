@@ -169,6 +169,9 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
   lignes `ist_zeiten` dans la même transaction que l'effacement de la rangée), ou faire
   reconnaître par la garde un DÉPLACEMENT pur (même contenu sous une autre clé) ; et ne pas effacer
   la rangée si la renumérotation n'a pas tenu.
+- **Rejoué sur 1205c11a6** (tête jugée par aud-plan / aud-remontee, « nurAnzeige ») : identique —
+  case simple verte, **case avec Meldung et case geprüft rouges (`gefallen: ["state:ist"]`)**.
+  REFUS MAINTENU.
 
 ### ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
 - Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
