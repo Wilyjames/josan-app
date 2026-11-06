@@ -191,9 +191,15 @@ async function schritt(db, s, wert) {
     try {
       if (s.art === "schreiben") {
         await q(db, "select set_config('request.jwt.claims', $1, true)", [claimsVon(s.konto)]);
+        const da = (await q(db, "select 1 from public.app_state where key = $1", [s.key])).length > 0;
         if (s.konto !== "dienst") await db.exec("set local role authenticated");
         const t0 = performance.now();
-        ergebnis = { ok: await q(db, "update public.app_state set value = $2, version = version + 1 where key = $1 returning key, version", [s.key, wert]) };
+        // DROITS-FUITES B1 (06.11.2026) : une ligne cachée à la session (part « ma » de state:conf/conf2) —
+        // le client écrit sur SA part (app_state_eigen_schreiben), trg_15 juge comme avant.
+        const verborgen = da && s.konto !== "dienst" && !(await q(db, "select 1 from public.app_state where key = $1", [s.key])).length;
+        ergebnis = { ok: verborgen
+          ? [(await q(db, "select $1::text as key, (public.app_state_eigen_schreiben($1, $2, null) ->> 'version')::bigint as version", [s.key, wert]))[0]]
+          : await q(db, "update public.app_state set value = $2, version = version + 1 where key = $1 returning key, version", [s.key, wert]) };
         ms = performance.now() - t0;
         await db.exec("reset role");
       } else if (s.art === "schicht_weg") {

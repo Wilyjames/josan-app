@@ -19,6 +19,7 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { verborgenFuer, teilAendern } from "../droits-fuites/_teil-schreiben.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -88,6 +89,9 @@ async function bauen(mitFix) {
   };
   /** Le geste du client (supabase.js set) : une case changée, CAS sur la version. */
   const ist = async (sub, k, wert) => {
+    // DROITS-FUITES B1 (06.11.2026) : la ligne cachée au Mitarbeiter, le client écrit sur SA part.
+    if (await verborgenFuer(db, (fn) => als(sub, fn), "state:ist"))
+      return teilAendern(db, (fn) => als(sub, fn), "state:ist", (t) => { const x = { ...(t || {}) }; if (wert === null) delete x[k]; else x[k] = wert; return x; });
     const vor = await voll();
     const neu = { ...vor.wert };
     if (wert === null) delete neu[k]; else neu[k] = wert;
