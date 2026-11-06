@@ -327,3 +327,7 @@ Il y a un risque actif, confirmé par la contre-vérification de gate-sweep. Des
 - Le staging reste GELÉ : B n'y passera qu'après le dégel et le hotfix de cascade de serene.
 - **K3, réponds à la question du GO de 02:40** : as-tu ouvert l'app, connectée au staging, entre 00:50 et 01:05 UTC ? (Une écriture inexpliquée a eu lieu à 00:58Z.) Et à partir de maintenant, n'ouvre plus aucune app connectée à une base.
 - Suite pour K3 : la liste « laissé à son mot » ira à Wilfrid. Tu peux préparer, SANS la commiter, une variante pour chaque point (CAPITALES, fil d'Ariane, bande compacte LN, contraste sombre), pour qu'il puisse choisir vite.
+
+## 2026-11-06 03:00 Berlin — COORD : B poussé = audit/train21 @ 4bc7f3320
+55e16c3d5 + inventaire K3 619957b73 (fusion d11fe18f1) + chaîne rejouée (seuls des horodatages changent). Portes 0/0. Banc élargi : 488 fichiers, 6053 essais verts, 0 rouge. Invariants de la refonte tenus.
+Il manque encore à B, avant le staging : le hotfix de cascade et le lot « Abandonner » (serene), l'intégration de gate-sweep, et les 98 ancres (624af99e6), plus la garde d5 si elle est acceptée. Le staging reste gelé.
