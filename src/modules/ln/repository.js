@@ -320,7 +320,7 @@ const _lnRepositoryRoh = {
     // Miroir tables : le sidecar v2kv doit refléter le rec v1 fraîchement
     // écrit, sinon la lecture tables rendrait l'état d'AVANT le dépôt.
     if (dualSchreiben()) spiegleLnRec(args.key, res.rec);
-    await meldeEingereicht(args, vorher);
+    if (!res.verweigert) await meldeEingereicht(args, vorher, res.rec);
     return res;
   },
 
@@ -333,6 +333,15 @@ const _lnRepositoryRoh = {
     if (!String((args && args.grund) || "").trim()) throw new Error("Grund ist Pflicht");
     const res = await kv.entfernen(args);
     if (!res.verweigert && dualSchreiben()) spiegleLnRec(args.key, null);
+    // LAUF 4 ln-l123 L-3 (audit-dokumente) — LE NACHWEIS RETIRÉ EMPORTE SA CLOCHE.
+    // `ln-eingereicht:<key>` pointait sur un LN qui n'existe plus (clic mort), et
+    // gardait son « lu » : le dépôt suivant, rigoureusement le même texte,
+    // arrivait muet chez le LN-Management. Le retrait l'efface (statut compris,
+    // `zurueckziehen`) ; best-effort, une cloche récalcitrante n'annule pas le retrait.
+    if (!res.verweigert && args && args.key) {
+      try { await notificationsRepository.zurueckziehen(`ln-eingereicht:${args.key}`); }
+      catch (e) { console.warn("[ln] Glocke zurückziehen", e); }
+    }
     return res;
   },
 };
@@ -360,7 +369,7 @@ const _lnRepositoryRoh = {
 //
 //  Best-effort : une cloche muette n'annule pas un dépôt (Wortlaut 2018).
 // ============================================================
-async function meldeEingereicht(args, vorher) {
+async function meldeEingereicht(args, vorher, rec = null) {
   try {
     const key = String((args && args.key) || "");
     const teile = key.split("|");
@@ -388,7 +397,10 @@ async function meldeEingereicht(args, vorher) {
         .filter(Boolean).join(" · "),
       // S-082 : le clic doit ouvrir CE Nachweis, pas la liste. `lnKey` porte
       // la ligne exacte ; `weekTag` la semaine à charger avant de la chercher.
-      ziel: { view: "ln", weekTag, bi, tag: d, lnKey: key },
+      // LAUF 4 ln-l123 L-3 — le DÉPÔT (son horodatage) dans le ziel : un nouveau
+      // fichier sur la même clé est un fait neuf, la cloche se rallume (la règle
+      // « à l'identique, rien ne change » compare texte et ziel, client et serveur).
+      ziel: { view: "ln", weekTag, bi, tag: d, lnKey: key, ...(rec && rec.ts ? { eingereichtAm: String(rec.ts) } : {}) },
     });
   } catch (e) { console.warn("[ln] Benachrichtigung LN-Management", e); }
 }
