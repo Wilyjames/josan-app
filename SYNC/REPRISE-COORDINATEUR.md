@@ -2,7 +2,9 @@
 1. **B = coord/train21-wip @ a208f94d7, poussé.** C'est le dernier état, et il passe avant le §3. Contenu : 58a20d623 + la fusion de refonte/k3-coque f8de52306 (la PROD) + la fusion de coord/refonte-fix-c (accepté). Fusions propres. Ni la chaîne ni le banc n'ont tourné sur cette tête.
    - **Pousse audit/train21 seulement après la chaîne, gate-sweep ERZEUGEN et un banc vert.**
 2. **Workflows coupés à l'arrêt, à RELANCER :**
-   - **Gate H3** : coord/h3-gate-gf1 466a6108f et coord/h3-gate-gf2 93da7819c sont poussés, mais leur vérification n'a pas rendu. Lance un relecteur adverse par branche (voir §3), puis cherry-pick -x dans coord/h3, coord/train-A et B.
+   - **Gate H3 : les DEUX branches sont ACCEPTÉES** par leur relecteur adverse (06:10 UTC) : coord/h3-gate-gf1 466a6108f et coord/h3-gate-gf2 93da7819c (backup à 15 aides sur 16, marge étroite). Ne relance PAS de vérification : fais directement le cherry-pick -x dans coord/h3, coord/train-A et B, puis gate-sweep ERZEUGEN.
+     - Lance ERZEUGEN avec le docs/ de HEAD, pas avec /home/user/josan-app/docs, qui date du train 18 (sinon un faux rouge STALE VERSION).
+     - Point à surveiller, qui ne fait tomber aucune garde : chatRepository.bloeckeVerschieben IDEMPOTENCE passe de ohne à rot. Cela vient des commits H3 du chat (e68a5b5d2, 4aac70102).
    - **Refonte tour 3**, partie de a208f94d7 :
      - a3 : décale tous les éléments collants (top non nul) sous le fil à 3 niveaux, à 1300 px et plus. La prod f8de52306 a `.mainbar{top:36px}`, et ces éléments passent dessous : l'en-tête des jours du Wochenplan (.wm-kopfzeile) et .lnd-file du LN.
        - Correctifs : `.shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.content .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px)}` et, sous le même sélecteur, `.lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px)}`, avec max-height réduit de 36 px.
