@@ -53,7 +53,7 @@ describe("PS-02 · refus puis modification : la nouvelle version est reposée", 
   });
 
   it("④ refus ancien SANS empreinte : reste un refus (on ne re-sollicite pas sur une version inconnue)", () => {
-    const { v, snap, ...alt } = REFUS;
+    const alt = { ...REFUS }; delete alt.v; delete alt.snap;
     expect(statusFuer(NACHHER, WEEK.monday, undefined, alt, true).st).toBe("abgelehnt");
   });
 
