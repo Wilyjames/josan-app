@@ -73,3 +73,11 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
   - L-B1 sous le Soll (64 h + 16 h Krank non payé, compte à 40 h) : même paie (1024 €) avec ou sans Krank ; le compte n'est plus entamé (Abbau 16 → 0). Conforme au n°104 (« reste DOCUMENTÉE … AZK-Ist — seul l'argent ne suit pas »). Décision de B (combler le Soll sans le dépasser) acceptée.
   - L-B2 Wartezeit à cheval (Eintritt 01.10, Krank 27-30.10) : 27-28 non payés, 29-30 payés = 160 € — VERT.
   - NOUVEAU L-m12 (Mineur, hors lot) : en Fixgehalt, un Krank pendant la Wartezeit garde le salaire entier (1600 € avec ou sans Krank) — même racine que L-m3.
+
+### coord/stat-kosten @ e360fbebc (B.stat) — VERDICT : ACCEPTÉ (L-M13, L-M14, L-M15)
+- bancs/audit-lohn-reste2-statistik-buero-abwesenheit : VERT 5/5 sur f71a6e5f5 ; aucun témoin rougi.
+### coord/stat-kosten @ f71a6e5f5 (B.stat) — VERDICT : REFUSÉ (L-M7, L-M12 incomplets)
+- `buildGeld` garde l'ancien comportement par défaut (Schicht non bestätigt comptée, Ist brut) : chaque appelant qui lit le Lohn doit passer `lohnZaehlt` ET `befund`.
+- Un appelant oublié : **src/legacy/App.jsx:17014 (FinanzenView, « Kosten & Erlöse »)** → `G.lohnBy` alimente le Lohn par jour/mois (l.17179, 17190, 17194) et le CSV (l.17235) : la Schicht non bestätigt y coûte encore 100 %, et l'Ist n'y suit pas le Zeitbefund. `befund` est déjà reçu en prop mais n'est pas passé.
+- Banc : rejeu/audit-lohn-rejeu-buildgeld-appelants.test.js — sur a1f95e4a4 ROUGE (5 appelants), sur f71a6e5f5 ROUGE (1 : App.jsx:17014). Doit être VERT.
+- Note : mes deux bancs d'origine (statistik-unbestaetigt, reste-statistik-ohne-abrechnung) recopiaient buildGeld à la main ; B les a réécrits avec un vrai appel à buildGeld — réécriture acceptée (la preuve est meilleure), le banc d'appelants ci-dessus ferme le trou.
