@@ -283,25 +283,7 @@ describe("(1) équivalence SQL ↔ deckung.js (tour 7)", () => {
   });
 });
 
-describe("(1) coût borné", () => {
-  it("350 cellules × 3000 antraege : le filtre en moins de 300 ms", async () => {
-    const T2 = "16.11-22.11.26";
-    const kasten = [];
-    for (let d = 0; d < 7; d++) { const z = []; for (let pi = 0; pi < 50; pi++) z.push([pi, zelle(`P ${d}-${pi}`, `p${pi}`)]); kasten.push([d, tagRoh(), z]); }
-    await woche(T2, "2026-11-16", kasten);
-    const wa = {}; for (let d = 0; d < 7; d++) for (let pi = 0; pi < 50; pi++) wa[`${T2}_p ${d}-${pi}`] = "2026-11-12T09:00:00.000Z";
-    const antr = []; for (let i = 0; i < 3000; i++) antr.push({ id: `a${i}`, typ: i % 2 ? "krank" : "urlaub", status: "genehmigt",
-      mitarbeiterId: i % 3 ? `x${i}` : "", name: `Niemand ${i}`, von: "2026-11-16", bis: "2026-11-22" });
-    antr.push(krank({ id: "treffer", mitarbeiterId: "p7", von: "2026-11-16", bis: "2026-11-22" }));
-    const sql = `select count(*)::int n from public.bestaetigung_offen_anwesend('2026-11-13T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, '{}'::jsonb) o where o.tag = '${T2}'`;
-    const p = [JSON.stringify(wa), JSON.stringify(antr)];
-    await q(sql, p);                                   // échauffement
-    const t0 = performance.now(); const r = await eins(sql, p); const ms = performance.now() - t0;
-    expect(r.n).toBe(350 - 7);                         // les 7 jours de p7 couverts
-    console.log(`[lot-d4] 350 × 3001 : ${ms.toFixed(0)} ms`);
-    expect(ms).toBeLessThan(300);
-  });
-});
+//  Tour 8 (m5) : le banc de coût vit à part — lot-d4-kosten-pglite.test.js, joué SANS parallélisme.
 
 describe("(2) « Letzte Erinnerung gesendet am … » — Dispo seulement", () => {
   it("Dispo : {ma_id, stufe, am} de la dernière cloche par personne ; rien d'autre", async () => {

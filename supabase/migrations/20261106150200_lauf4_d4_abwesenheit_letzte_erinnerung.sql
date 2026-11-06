@@ -70,23 +70,18 @@ revoke all on function public.bestaetigung_iso_tag(text) from public, anon, auth
 -- Tour 8 (m3) : String.prototype.trim — ALLE Leerzeichen und Zeilenenden (ECMAScript : TAB, LF, VT,
 --  FF, CR, SP, NBSP, U+1680, U+2000–U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF), nicht nur
 --  die ASCII-Leerzeichen von btrim.
+-- Motiv als Literal (Escapes der Regex-Engine \t, \uXXXX) : einmal kompiliert, nicht je Zeile gebaut (m5, Kosten)
 create or replace function public.bestaetigung_trim(p text)
 returns text
 language sql immutable set search_path = public, pg_temp as $$
-  select regexp_replace(coalesce(p, ''),
-    '^[' || chr(9) || chr(10) || chr(11) || chr(12) || chr(13) || chr(32) || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202)
-         || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']+|['
-         || chr(9) || chr(10) || chr(11) || chr(12) || chr(13) || chr(32) || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202)
-         || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']+$', '', 'g')
+  select regexp_replace(coalesce(p, ''), '^[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+|[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+$', '', 'g')
 $$;
 revoke all on function public.bestaetigung_trim(text) from public, anon, authenticated;
 
 create or replace function public.bestaetigung_name_norm(p text)
 returns text
 language sql immutable set search_path = public, pg_temp as $$
-  select public.namens_schluessel(regexp_replace(coalesce(p, ''),
-    '[' || chr(160) || chr(5760) || chr(8192) || '-' || chr(8202) || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279) || ']',
-    ' ', 'g'))
+  select public.namens_schluessel(regexp_replace(coalesce(p, ''), '[\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]', ' ', 'g'))
 $$;
 revoke all on function public.bestaetigung_name_norm(text) from public, anon, authenticated;
 
