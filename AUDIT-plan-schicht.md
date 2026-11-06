@@ -61,6 +61,9 @@ Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le pl
   - `planSenden.js:231` : `setWaState` n'est pas attendu. Un refus d'écriture de `state:wa` laisse la semaine verrouillée chez l'homme, alors que la Mitteilung et la cloche sont parties (même source, §a2.4).
 - **Garde « mois clos » côté client fail-open** sur une lecture ratée : `durchfuehrung/repository.js:167-168`, `:545-547` (« magasin illisible : on ne bloque pas »). Même motif que le `kaskadeLohnmonateGesperrt` déjà connu.
 
+- **Écartée.** Cloche MA « Bestätigen » (`legacy/App.jsx` ~19832) : la règle « vorbei » y est appliquée, et sur hotfix-schicht-rpc la vue MA lit `weltFuerMa` (cellules non envoyées masquées) ; elle ne confirme donc pas une version jamais envoyée.
+- **Écartée (lecture).** Statistique et paie : même porte (`wirk.zaehlt` ← `torBestaetigt` ; `zaehltMit` + `statusFuer` en mode « nur bestätigt »). Pas de divergence trouvée sans banc.
+
 ## Reste à lire
 
 `einsatzsteuerung` (logic.js 5 400 l., PlanungsPanel, SchichtDetail, zusatz/saat), `koordination` (TeamleiterBereich, GfCockpit), `ketten`, `projekte`, le Wochenplan d'App.jsx (PlanEdit, Freigabe, Pendeln), les RPC P2 `schicht_bestaetigen`/`woche_bestaetigen` (non appelées en prod : `dualSchreiben()` faux).
