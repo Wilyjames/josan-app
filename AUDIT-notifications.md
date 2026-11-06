@@ -15,6 +15,11 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 | A2 | **Majeur (pwa)** | public/sw.js:325 | Le laissez-passer `?frisch=` de la Versionswache est tombé DANS le commentaire de la ligne : le worker intercepte la requête « à côté de tout cache ». | `bancs/a2-sw-frisch-durchlassen.test.js` ROUGE |
 | A5 | **Majeur (systémique)** | src/modules/bestaetigung/repository.js:57-60 (+ ~34 sites `catch → console.warn`) | Aucune file de reprise pour les cloches : le magasin met une saisie hors ligne en Warteschlange, la cloche qui l'accompagne meurt dans la console. Cas réel : l'Absage d'un salarié arrive au plan, l'Einsatzleitung n'est jamais sonnée. | `bancs/a5-absage-glocke-verloren.test.js` ROUGE (sous `src/modules/bestaetigung/__tests__/audit-notif/`) |
 | A4 | **Majeur** | src/modules/notifications/components/NotificationBell.jsx:47-49, 128-134 | Le clic sur un push ouvre la cloche, pas « la partie correspondante » : l'id de `?notif=<id>` est lu puis jeté, l'avis visé n'est ni ouvert ni désigné. | recette ci-dessous |
+| A7 | **Majeur** | src/modules/koordination/repository.js:387-389 | Une Aufgabe RÉATTRIBUÉE (besitzerRolle changé sur une tâche existante) ne sonne pas chez le nouveau porteur : l'émission est sous `if (!alt && …)`. | `bancs/a7-aufgabe-umgehaengt-ohne-glocke.test.js` ROUGE (sous `src/modules/koordination/__tests__/audit-notif/`) |
+| A8 | Majeur (connu) | supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:60-72 | QCM Q-143 « cloches automatiques sans navigateur ouvert → tâche serveur » : `waechter_uhr.aktiv=false`, `uebernommen='{}'` ; aucune tâche cron ne lit `erinnerungen` (rappels Bestätigung). Les rappels n'existent que si un profil est en ligne. Suivi par `rappels-push` (train à venir) : à rejouer sur train 23. | recette : `select aktiv, uebernommen from waechter_uhr` ; `cron.job` sans job lisant `erinnerungen` |
+| A9 | Mineur | src/modules/dispoteam/nachrichtenRepository.js:31-37 | Message Dispo-Team à plusieurs comptes : la boucle d'émission est DANS le `try` — le 1er échec saute les destinataires suivants (même famille que A5). | recette : `sende` rejette au 1er appel → 1 tentative sur N |
+| A10 | Mineur | supabase/migrations/20261022223000_sim5_push_zustellung_zaehlt_und_nennt.sql (push_faellige_beanspruchen) + repository.js:2375 | Le push part même si l'avis a été LU dans l'app entre-temps (`gelesen_am` non regardé) ; un retrait (`zurueckgezogen_am`) ne ferme jamais la notification déjà affichée sur le téléphone (pas de message « close »/tag). Ex. : « Neue Schicht » reste sur l'écran verrouillé après le storno. | recette PGlite : ligne lue < 1 min → réclamée quand même |
+| A11 | Mineur | supabase/functions/push-dispatch/index.ts:252-258 | Résumé (≥3 avis) : si un appareil répond 429/5xx, `p_rest` est posé sur CHAQUE ligne du groupe → au tour suivant elles repartent `einzeln` : N vibrations au lieu d'un résumé (contraire au Lot E5 « pas de spam »). | recette : pushSammeln sur 3 lignes portant `rest` → 3 `einzeln` |
 
 ## A1 — glocke_senden : salarié → collègue, contenu libre
 
@@ -62,3 +67,45 @@ Cible : prod `a1f95e4a4` (train 22). Bancs dans `bancs/` : à copier sous
 - **Scénarios** : ① deux LNB et l'Admin reçoivent « Neue Nachricht: Baustelle X » ; LNB1 ouvre → LNB2 et l'Admin n'ont plus rien, sans l'avoir lu (push déjà parti, cloche vide). ② un salarié appelle `rpc('glocke_zurueckziehen', {p_ids:['zuweisung-status:m02:…:abgelehnt']})` (préfixe public dans le bundle, clé = maId:semaine:case) → l'Absage de m02 disparaît de la cloche de l'Einsatzleitung.
 - **Banc** : `bancs/a6-glocke-zurueckziehen-fuer-alle-pglite.test.js` — ① `{lnb2:0, admin:0}` (attendu 1/1) ; ② retrait accepté.
 - **Piste** : deux portes — « je solde MA cloche » (`empfaenger_id = auth.uid()`) pour les lecteurs, « je retire ce que J'AI émis » (`absender_id = auth.uid()`, ou Dispo avec droit) pour les émetteurs ; `raeumeFadenGlocken` doit appeler la première.
+
+## A7 — Aufgabe réattribuée sans cloche
+
+- **Wortlaut** 12 : « l'administration, le chef d'équipe, le GF peut attribuer des tâches à n'importe quel autre profil … et le dit profil doit pouvoir y répondre et s'organiser par rapport à la deadline ».
+- **Code** : `todoSpeichern` accepte `besitzerRolle` modifié sur une tâche existante (repository.js ~277 `uebernehmen("besitzerRolle")`) ; la cloche `aufgabeZugewiesenNotif` ne part que pour `!alt` (l.387). L'ancien porteur garde sa cloche (aucun retrait).
+- **Scénario** : la Chefin attribue « LN nachfassen » à l'Einsatzleitung, se reprend et la passe au LN-Management : LNB n'est jamais sonné, l'Einsatzleitung garde une cloche pour une tâche qui n'est plus la sienne.
+- **Banc** : témoin (1re attribution sonne chez einsatzleiter) vert ; réattribution → `nachher: 0` (attendu 1).
+
+## Matrice type × canal (prod a1f95e4a4)
+
+Canaux : **Cloche** (ligne `notifications`, compteur `zaehleUngelesen`, lu/accusé) · **Push** (push-dispatch, si abonné, < 6 h, `push_uhr.aktiv`) · **E-mail** · **Clic** (cloche → `onOpen(n.ziel)` ; push → `/?notif=` → A4).
+Le push suit la cloche pour TOUT type (aucun filtre par type côté serveur) : s'il y a ligne, il y a push. **E-mail : aucun envoi d'avis par e-mail n'existe (seule fonction e-mail : invitations `admin-accounts`) ; le Wortlaut ne le demande pas → « pas prévu ».**
+
+| Événement (typ) | Émetteur | Destinataire | Cloche | Push | E-mail | Clic | Constat |
+|---|---|---|---|---|---|---|---|
+| Schicht zugewiesen (`schicht_zuweisung`) | client, au « Plan senden » (planSenden.js) | `ma:<id>` | ok ; **perdu** si l'envoi échoue | suit | pas prévu | cloche ok / push → cloche seule | A3, A4, A5 |
+| Schicht avant « Plan senden » | client (App.jsx:8882) | `ma:<id>` | **muet voulu** (ordre 24.10) — non tracé au Verlauf | — | pas prévu | — | voulu |
+| Schicht geändert (`schicht_aenderung`, `schicht_uhrzeit_geaendert`) | client (`melde`, App.jsx) | `ma:<id>` | ok ; échec → Verlauf, pas de reprise | suit | pas prévu | idem | A5 |
+| Schicht storniert / Ausfall (`baustelle_storniert`) | client | `ma:<id>` | ok ; échec → pas de reprise ; trigger serveur retiré (E6) | suit ; le « Neue Schicht » déjà affiché reste | pas prévu | idem | A5, A10 |
+| Schicht entfernt (`schicht_entfernt`, kritisch) | client | `ma:<id>` | ok | suit (high) | pas prévu | idem | A5 |
+| Réponse MA bestätigt/abgelehnt/pendeln (`zuweisung_status`) | client MA | `dispo:einsatzleiter` (+ master, droles) | ok en ligne ; **perdu** hors ligne | suit | pas prévu | idem | **A5** ; retirable par un tiers **A6** |
+| Rappel « pas encore bestätigt » | — (table `erinnerungen` sans lecteur) | Einsatzplaner | **absent** sans navigateur | — | pas prévu | — | A8 (rappels-push) |
+| Chat de chantier (`chat_nachricht`) | client | `dispo:<profil>` + `ma:<id>` | ok ; **effacée chez tous** quand UN lecteur ouvre | suit | pas prévu | idem | **A6**, A5 |
+| Mitteilung Dispo → MA (`mitteilung`) | client | `ma:<id>` | ok | suit | pas prévu | idem | A5 |
+| Dispo-Team DM (`dispo_nachricht`) | client | `konto:<id>` | ok ; 1er échec saute les suivants | suit | pas prévu | idem | A9 |
+| Aufgabe zugewiesen (`aufgabe_zugewiesen`) | client (koordination) | `dispo:<profil>` | ok à la création ; **absente** à la réattribution | suit | pas prévu | idem | **A7** |
+| Aufgabe Erinnerung (`aufgabe_erinnerung`) | client (todo) | `dispo:<profil>` | ok ; réessai au passage suivant (buch) | suit | pas prévu | idem | — |
+| Todo serveur (`todo_zugewiesen`, trigger `trg_60_zuweisung`) | serveur | — | **pas de doublon** : les todos vivent en KV, la table n'est pas écrite | — | — | — | — |
+| Notfall MA (`ma_notfall`) | client MA | `ma:<Sakra>` / dispo | ok ; **ouvert vers tout `ma:`** | suit (high) | pas prévu | idem | **A1** |
+| Glocke libre MA → collègue (tout autre typ) | RPC directe | `ma:<autre>` | **accepté à tort** | suit | — | — | **A1** |
+| Fristen MA / Dokument-Ablauf / Unterweisung / Unterkunft | serveur (cron `ma-fristen-glocken`, `dokumente-ablauf`, `unterkunft-fristen-glocken`) | dispo / ma | ok sans navigateur | suit | pas prévu | idem | — (lus en surface) |
+| Tankbeleg-Mahnung, UK-Bedarf/Leerstand/Freigabe | client (Wächter) | profils | **seulement si un profil est en ligne** | suit | pas prévu | idem | A8 |
+| Push-Probe (`push_probe`) | client → RPC | soi (un appareil) | — | ok | — | — | — |
+
+Abonnement push : un appareil partagé change de propriétaire proprement (`push_geraet_eintragen` supprime la ligne de l'ancien compte), 10 appareils max par compte, désabonnement à la déconnexion (`pushAbmelden`), refus 403 → marque `abgelehnt_am` + réabonnement au chargement, 404/410 → purge. Pas de constat sur ce tronçon.
+
+## Reste à lire
+
+- `assistent` (relais `assistent_relais`, wache) et `gemeinsam` : non lus.
+- `NotificationCenter.jsx` (actions inline Bestätigen/Ablehnen côté MA, Wortlaut 122) : lu en surface.
+- Banc `notif-bout-en-bout` de B : à relire quand annoncé.
+- Rejouer A1–A11 sur le sha du train 23.
