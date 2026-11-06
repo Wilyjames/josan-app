@@ -132,9 +132,9 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
     const ruf = corps.indexOf("zeileEinsatzSpeicherNachziehen(tagW,bi,pi)");
     expect(ruf).toBeGreaterThan(0);
     expect(ruf).toBeLessThan(corps.indexOf("bestaetigungRepository.zeileEntfernt("));
-    expect(corps).toContain('setIst(zn["state:ist"],{durchTor:false})');
-    expect(corps).toContain('setAnwesen(zn["state:anwesen"],{durchTor:false})');
-    expect(corps).toContain('setPsaq(zn["state:psaq"])');
+    expect(corps).toContain('setIst(zn["state:ist"],{nurAnzeige:true})');
+    expect(corps).toContain('setAnwesen(zn["state:anwesen"],{nurAnzeige:true})');
+    expect(corps).toContain('setPsaq(zn["state:psaq"],{nurAnzeige:true})');
     expect(corps).toContain('if(z.gefallen.length)throw new Error("zeile-reindex: "+z.gefallen.join(","));');
     expect(APP).toMatch(/function PlanEdit\(\{[^)]*setIst,setAnwesen,setPsaq,/);
   });
@@ -161,7 +161,7 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
     expect(APP).toContain('...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2"),...ZEILE_EINSATZ_SPEICHER];');
     expect(APP).toContain('import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";');
     const a = APP.indexOf('if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);');
-    expect(APP.slice(a, a + 400)).toContain('if(neu["state:ist"])setIst(neu["state:ist"],{durchTor:false});if(neu["state:anwesen"])setAnwesen(neu["state:anwesen"],{durchTor:false});if(neu["state:psaq"])setPsaq(neu["state:psaq"]);');
+    expect(APP.slice(a, a + 400)).toContain('if(neu["state:ist"])setIst(neu["state:ist"],{nurAnzeige:true});if(neu["state:anwesen"])setAnwesen(neu["state:anwesen"],{nurAnzeige:true});if(neu["state:psaq"])setPsaq(neu["state:psaq"],{nurAnzeige:true});');
   });
 
   it("⑧ R5 (C.aud-remontee 3b479a4c0) · dupB(0) au milieu, liste de l'App : B garde ses 540 min", () => {
@@ -176,5 +176,19 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
     const neu = nachDuplikationReindexieren({ weekTag: TAG, wi: 0, speicher }, 0);
     const nachher = wo([kasten("AUD-K0", "Testa Alpha"), kasten("AUD-K0 (Kopie)", null), kasten("AUD-K1", "Testb Beta")]);
     expect(paie({ weeks: [nachher] }, neu["state:ist"])["Testb Beta"], "B payé sans son pointage ?").toBe(540);
+  });
+
+  it("⑨ m1 (C.aud-plan) · l'écran suit SANS seconde écriture : `nurAnzeige` coupe le miroir des trois setters", () => {
+    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const ist = APP.slice(APP.indexOf("const setIst=(v,opt)=>{"), APP.indexOf("const setVerf="));
+    expect(ist.indexOf("if(opt&&opt.nurAnzeige)return Promise.resolve(true);")).toBeGreaterThan(ist.indexOf("setIstS(n);"));
+    expect(ist.indexOf("if(opt&&opt.nurAnzeige)return")).toBeLessThan(ist.indexOf("istDurchZeitbefund("));
+    expect(APP).toContain('const setPsaq=(v,opt)=>{setPsaqS(v);if(opt&&opt.nurAnzeige)return;spiegelSchreiben("state:psaq",v);};');
+    const aw = APP.slice(APP.indexOf("const setAnwesen=(v,opt)=>{"), APP.indexOf('return spiegelSchreiben("state:anwesen",v);};'));
+    expect(aw).toContain("setAnwesenS(v);if(opt&&opt.nurAnzeige)return Promise.resolve(true);");
+    expect(aw.indexOf("nurAnzeige")).toBeLessThan(aw.indexOf("anwesenDurchZeitbefund("));
+    // plus aucun rafraîchissement d'écran qui réécrit (durchTor:false) dans les deux gestes
+    expect(APP).not.toContain('setIst(zn["state:ist"],{durchTor:false})');
+    expect(APP).not.toContain('setIst(neu["state:ist"],{durchTor:false})');
   });
 });

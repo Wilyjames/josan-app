@@ -25,3 +25,10 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
   · Banc voisin agenten-widerlegt-r08 : dépendances injectées (ZEILE_EINSATZ_SPEICHER, setIst/setAnwesen/setPsaq).
   · Patch App.jsx (6 lignes modifiées, 22520 inchangé) : r1-reindex-app-jeton.patch, en attente du jeton.
 - 2026-11-06 (3) : R5 (C.aud-remontee 3b479a4c0, dupB au milieu) couvert par le même correctif — banc ⑧ (B garde 540 ; sans décalage : 450). NB : ⑤ ⑦ ⑧-liste ne passent qu'avec le patch App.jsx (jeton).
+- 2026-11-06 (4) : VERDICTS — C.aud-remontee ACCEPTÉ sous condition de la pose du patch ; C.aud-plan ACCEPTÉ, m1.
+  · m1 corrigé : setIst / setAnwesen / setPsaq prennent `{nurAnzeige:true}` → l'écran suit, AUCUNE 2e écriture
+    (le module a déjà écrit). Banc ⑨ ; mutants 11-12 tués (12/12 au total).
+  · Risque résiduel noté (C.aud-remontee, mineur non bloquant) : si la réindexation tombe APRÈS l'écriture de la
+    semaine, le toast dit « neu laden » mais rien ne la rejoue. Non traité ici (file de reprise = changement plus large) ;
+    à prendre en suite si A le décide. Détection prod : requête R1-02.
+  · Patch App.jsx : 9 lignes modifiées, 22520 inchangé.
