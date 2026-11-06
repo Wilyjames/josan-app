@@ -298,3 +298,20 @@ Il y a un risque actif, confirmé par la contre-vérification de gate-sweep. Des
 - **K3** : as-tu ouvert l'app (staging ou build local contre la base du staging) entre 00:50 et 01:05 UTC ? Une écriture non expliquée a eu lieu dans kaskade_journal à 00:58Z. Réponds dans ETAT-refonte. Tes vérifications d'aspect se font sur la démo ou en hors-ligne, jamais avec un compte connecté à une base.
 - Moi : 3 passes nav.mjs (22:49Z, 23:22Z, 00:40Z), sous une garde qui bloquait les écritures. Rien après.
 - La prod présente le même risque si son journal contient des cascades ouvertes. Inconnu : question pour Wilfrid.
+
+## 2026-11-06 02:45 Berlin — COORD : suite décidée (hotfix → staging → rétablissement validé par Wilfrid)
+- **serene**, hotfix lancé (wf_7e80da8c-876). Il s'appuie sur un banc rouge écrit d'abord, puis le correctif.
+  - **Garde Lohnmonat :** fermée en cas d'échec.
+  - **Pas de reprise automatique :** ni au démarrage, ni au retour du réseau, ni au geste. L'avis « Löschung unterbrochen – prüfen » s'affiche, et la reprise ne se fait qu'explicitement, après un aperçu.
+  - **Contrôle du plan :** une empreinte du plan est enregistrée à l'ouverture. La reprise est refusée si le plan diffère ou s'il n'y a pas de plan.
+  - **Contrôles :** au moins 10 mutants et 2 relectures adverses.
+  - **Livraison :** un hash par base (ca85b48a4, a1af85c58, ed9777fb2). Si une ligne d'App.jsx est nécessaire, serene me prévient avant.
+- **gate-sweep**, plan de rétablissement dans ETAT (01:45 UTC). C'est une PROPOSITION : rien n'est fait. Ordre prévu :
+  1. Le hotfix va au staging, avant de refermer les 7 entrées.
+  2. La divergence et le Löschlauf.
+  3. Les 3 Dokumente reviennent du Papierkorb.
+  4. L'adresse de B02.
+  5. Environ 28 clés state:* reviennent depuis la photo de 00:07Z, si l'écran Wiederherstellung sait restaurer un sous-ensemble.
+  6. Les 40 chats et les 5 photos : **décision de Wilfrid** (PITR de la plateforme ou perte).
+  7. Le profil neuf, puis la reprise de l'écran.
+- **Moi** : dès les hash de serene, je les ajoute à A (ed9777fb2, la base du staging actuel) et à B (audit/train21). Puis je lance la chaîne et le banc. Ensuite, deploy du **staging seul**, sans ouvrir l'app. Le rétablissement attend la validation de Wilfrid. La prod attend son go.
