@@ -642,6 +642,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // muette ne se confond pas avec une dimension à zéro, et qu aucune
       // phrase ne porte de chiffre.
       "ketten/AufgabenKetteBlock",
+      "ketten/KetteSteuerung", // K3/fn-kette : « Kette abbrechen » sans chaîne en cours, sans onAbbrechen ou sans rôle Disposition ne peint rien (par dessein) ; NOURRI : modules/ketten/__tests__/fn-kette-abbrechen-wiederholen.test.js
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
