@@ -47,7 +47,7 @@ describe("H2-bis · 3 — journal des sorties de file", () => {
       expect(x.fp, "empreinte").toMatch(/^f-[0-9a-f]{16}-\d+$/);
       expect(x.konto, "compte haché").toMatch(/^k-[0-9a-f]{16}$/);
     }
-    const disque = JSON.stringify(zeile) + (P.ls.getItem("ausstand:journal") || "");
+    const disque = JSON.stringify(zeile) + (P.ls.getItem("ausstand:journal2") || "");
     expect(disque, "aucune valeur").not.toContain(GEHEIM);
     expect(disque, "aucun compte en clair").not.toContain(KONTO);
     const j = S.ausstandJournal();
@@ -69,7 +69,7 @@ describe("H2-bis · 3 — journal des sorties de file", () => {
     expect((await S.ausstandVerwerfen("state:y", "doppelt", "A")).ok).toBe(true);
     const ev = S.ausstandJournal().map((z) => z.ev + ":" + z.key);
     expect(ev).toEqual(expect.arrayContaining(["eingereiht:state:x", "ersetzt:state:x", "gesendet:state:x", "verworfen:state:y"]));
-    expect(P.ls.getItem("ausstand:journal"), "aucune valeur").not.toContain(GEHEIM);
+    expect(P.ls.getItem("ausstand:journal2"), "aucune valeur").not.toContain(GEHEIM);
   });
 
   it("③ relecture : une écriture en ligne journalise « eingereiht » AVANT l'envoi, puis « gesendet » ; en lignes ajoutées", async () => {
@@ -82,7 +82,7 @@ describe("H2-bis · 3 — journal des sorties de file", () => {
     const j = S.ausstandJournal();
     expect(j.filter((z) => z.ev === "eingereiht").length).toBe(60);
     expect(j.filter((z) => z.ev === "gesendet").length).toBe(60);
-    const roh = P.ls.getItem("ausstand:journal");
+    const roh = P.ls.getItem("ausstand:journal2");
     expect(roh[0], "lignes ajoutées, pas un tableau réécrit").not.toBe("[");
     expect(roh).not.toContain(GEHEIM);
   });

@@ -3,7 +3,7 @@ import { welt, platte } from "../h2/_fusion-welt.js";
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 async function laden(W, P) { vi.resetModules(); vi.doMock("../../lib/verlauf.js", () => ({ logEreignis: async () => {} })); const S = await import("../../lib/storage.js"); S.setDemo(false); window.storage = W.teamSpeicher; return S; }
 it("journal : perf et complétude", async () => {
-  const W = welt(), P = platte(); let n = 0; const set = P.ls.setItem; P.ls.setItem = (k, v) => { if (k === "ausstand:journal") n++; return set(k, v); };
+  const W = welt(), P = platte(); let n = 0; const set = P.ls.setItem; P.ls.setItem = (k, v) => { if (k === "ausstand:journal2") n++; return set(k, v); };
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal("window", { storage: W.teamSpeicher }); vi.stubGlobal("localStorage", P.ls);
   let S = await laden(W, P);

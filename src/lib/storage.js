@@ -1135,9 +1135,9 @@ function ausstandGrundSetzen(key,grund){
 /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
  *  une entrée retenue pour session morte se libère, et c'est l'appelant
  *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
-export function ausstandBestaetigen(key){schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité
+export function ausstandBestaetigen(key){
   const o=ausstandLesen();
-  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
+  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
   if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];void geparkt;ausstandSchreiben({...o,[key]:{...rest,grund:"bestaetigt",entschieden:true}});meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
@@ -1312,7 +1312,7 @@ export async function ausstandWiederherstellen(key,akteur){
   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
   const n={...korb};delete n[key];
-  korbSchreiben(n);
+  korbSchreiben(n);fileJournal("wiederhergestellt",key,ohneKorb,akteur||null);   // H2-bis tour 3 · m5
   return{ok:true,key};
 }
 
@@ -2233,7 +2233,7 @@ async function ausstandAutomatischSpur(aktion,key,eintrag,details,ganz=false){
   try{
     const{logEreignis}=await import("./verlauf.js");
     await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
-      vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":"beiseitegelegt",
+      vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":aktion==="ausstand_schleife_gestoppt"?"geparkt":"beiseitegelegt",
       details:spurDetailsFuer({key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details},ganz)});   // H2-bis · 4 : coupée sous 60 Kio (la table refuse au-delà de 64)
     return true;
   }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
@@ -2339,7 +2339,7 @@ async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serv
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
   if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
-  if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);schleifeZaehlen(key,eintrag);return r;}
+  if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);if(r==="gesendet")schleifeZaehlen(key,eintrag);return r;}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
 }
 const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
@@ -2396,8 +2396,8 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       json:meinsGewinnt?(typeof stand.value==="string"?stand.value:JSON.stringify(stand.value)):eintrag.json,
       seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
     if(!lokal){
-      const ganz=konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
-      if(!ganz||!(await spurBegrenzt(zeile,true))){
+      const ganz=konflikte.length<=200&&konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
+      if(ganz&&spurZuGross(zeile))return zurEntscheidungParken(key,eintrag,"spur_zu_gross");   /* H2-bis tour 3 · m1 : garée, jamais une boucle */ if(!ganz||!(await spurBegrenzt(zeile,true))){
         console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";}
       imVerlauf=true;
     }
@@ -3100,30 +3100,30 @@ function h2bisHaltZurueck(key,vor){
 //  le compte est haché. Un journal plein ou refusé (quota) ne bloque rien.
 //  Banc : src/__tests__/h2bis/h2bis-3-file-journal.test.js
 // ============================================================
-const FILE_JOURNAL_KEY="ausstand:journal";const FILE_JOURNAL_MAX=500;
+const FILE_JOURNAL_KEY="ausstand:journal2";const FILE_JOURNAL_MAX=500;   // tour 3 · m4 : CLÉ NEUVE — un onglet d'avant (tableau JSON) lisait les lignes comme [] et écrasait l'historique ; l'ancienne clé est ignorée
 function h2bisHash(t){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}return a.toString(16).padStart(8,"0")+b.toString(16).padStart(8,"0");}
 function fileKontoHash(k){return k?"k-"+h2bisHash("josan-konto:"+k):null;}
 function fileEmpreinte(json){return typeof json==="string"?"f-"+h2bisHash(json)+"-"+json.length:null;}
 // Relecture du coordinateur : « eingereiht » s'écrit AU DÉPÔT, avant l'envoi (un onglet qui meurt pendant la
-// requête laissait « gesendet » sans « eingereiht »). Pour que ce soit bon marché sur chaque écriture, le journal
-// est en LIGNES AJOUTÉES (une ligne JSON par mouvement) : ajouter = concaténer, sans relire ni réécrire tout le
-// JSON ; on ne recoupe à FILE_JOURNAL_MAX lignes que quand le texte dépasse FILE_JOURNAL_TEXT_MAX signes.
-const FILE_JOURNAL_TEXT_MAX=FILE_JOURNAL_MAX*400;
+// requête laissait « gesendet » sans « eingereiht »). Tour 3 · m4 : le journal est en LIGNES (une ligne JSON par
+// mouvement), JAMAIS plus de FILE_JOURNAL_MAX, et une écriture de saisie ne coûte qu'UNE lecture et UNE écriture :
+// les mouvements d'après l'envoi attendent en mémoire et partent avec la mise en file suivante (ou au plus tard
+// FILE_JOURNAL_FRIST_MS après, ou à pagehide) ; « eingereiht » et « ersetzt » vident la mémoire sur-le-champ.
+// Banc : src/__tests__/h2bis/h2bis-tour3.test.js (m4).
+const FILE_JOURNAL_SOFORT=new Set(["eingereiht","ersetzt"]);const FILE_JOURNAL_FRIST_MS=500;let fileJournalWartend="";let fileJournalUhr=null;
 function fileJournalRoh(){
-  try{const v=localStorage.getItem(FILE_JOURNAL_KEY);if(!v)return[];
-    if(v[0]==="[")return JSON.parse(v);   // forme d'avant (tableau)
-    const l=[];for(const t of v.split("\n")){if(!t)continue;try{l.push(JSON.parse(t));}catch{/* ligne coupée */}}return l;}
+  try{const v=(localStorage.getItem(FILE_JOURNAL_KEY)||"")+fileJournalWartend;if(!v)return[];
+    const l=[];for(const t of v.split("\n")){if(!t)continue;try{l.push(JSON.parse(t));}catch{/* ligne coupée */}}
+    return l.slice(-FILE_JOURNAL_MAX);}
   catch{return[];}
 }
 function fileJournal(ev,key,e,motiv){
   try{
     const z={ev,am:Date.now(),key:key==null?null:String(key),ts:(e&&Number.isFinite(e.ts))?e.ts:null,
       konto:fileKontoHash((e&&e.konto)||null),motiv:motiv!=null?String(motiv).slice(0,200):(e&&e.grund)||null,fp:fileEmpreinte(e&&e.json)};
-    let v=localStorage.getItem(FILE_JOURNAL_KEY)||"";
-    if(v[0]==="[")v=fileJournalRoh().map((x)=>JSON.stringify(x)+"\n").join("");
-    v+=JSON.stringify(z)+"\n";
-    if(v.length>FILE_JOURNAL_TEXT_MAX){const l=v.split("\n").filter(Boolean);v=l.slice(-FILE_JOURNAL_MAX).join("\n")+"\n";}
-    localStorage.setItem(FILE_JOURNAL_KEY,v);
+    fileJournalWartend+=JSON.stringify(z)+"\n";
+    if(FILE_JOURNAL_SOFORT.has(ev))fileJournalLeeren();
+    else if(!fileJournalUhr){fileJournalUhr=setTimeout(fileJournalLeeren,FILE_JOURNAL_FRIST_MS);if(fileJournalUhr&&typeof fileJournalUhr.unref==="function")fileJournalUhr.unref();}
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 function h2bisMerkJournal(key,vor,neu){
@@ -3195,3 +3195,23 @@ function spurDetailsFuer(d,ganz){
 // Bancs : src/__tests__/h2bis/zz-schleife-entschieden.test.js, h2bis-5-schleife.test.js
 function schleifeVergessen(key){try{const o=schleifeLesen();if(!Object.prototype.hasOwnProperty.call(o,key))return;delete o[key];localStorage.setItem(SCHLEIFE_KEY,JSON.stringify(o));}catch{/* quota : la borne garde son compte */}}
 function schleifeSpur(key,e){try{spurOhneWarten({aktion:"ausstand_schleife_gestoppt",key,eintrag:{grund:(e&&e.grund)||null,konto:(e&&e.konto)||null,ts:(e&&e.ts)||null},details:{motiv:"schleife",fusionen:SCHLEIFE_MAX,fp:fileEmpreinte(e&&e.json)}});}catch{/* la ligne attendra : spur-offen */}}
+// ============================================================
+//  H2-bis · TOUR 3 (06.11.2026) — ajouts de fin de fichier (les numéros de ligne de 57734cf9b restent).
+//  m1 : la trace ENTIÈRE d'une fusion sans copie locale dépasse la table (64 Kio) → l'entrée est garée sous
+//       `spur_zu_gross` (visible dans la Tafel), jamais comptée comme boucle.
+//  m4 : vidage du journal en mémoire — une lecture, une écriture, au plus FILE_JOURNAL_MAX lignes.
+//  Banc : src/__tests__/h2bis/h2bis-tour3.test.js
+// ============================================================
+function spurZuGross(z){const e=z.eintrag||{};return spurBytes({key:z.key,konto:e.konto||null,ts:e.ts||null,...z.details})>SPUR_TABELLE_GRENZE;}
+function fileJournalLeeren(){
+  if(fileJournalUhr){clearTimeout(fileJournalUhr);fileJournalUhr=null;}
+  if(!fileJournalWartend)return;
+  const neu=fileJournalWartend;fileJournalWartend="";
+  try{
+    let v=(localStorage.getItem(FILE_JOURNAL_KEY)||"")+neu;
+    let n=0;for(let i=v.indexOf("\n");i!==-1;i=v.indexOf("\n",i+1))n++;
+    if(n>FILE_JOURNAL_MAX){let i=-1;for(let k=n-FILE_JOURNAL_MAX;k>0;k--)i=v.indexOf("\n",i+1);v=v.slice(i+1);}
+    localStorage.setItem(FILE_JOURNAL_KEY,v);
+  }catch{/* quota : le journal ne retient jamais la file */}
+}
+if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="function")window.addEventListener("pagehide",fileJournalLeeren);
