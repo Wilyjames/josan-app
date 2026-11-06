@@ -226,6 +226,24 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
       return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
     return { ...E, st: "bestaetigt" };
   }
+  // ------------------------------------------------------------
+  //  07.11.2026 · PS-02 (audit plan-schicht) — UN REFUS VAUT POUR LA VERSION
+  //  REFUSÉE. Le refus (et le « pendeln ») porte désormais l'empreinte de la
+  //  Schicht qu'il refuse (kv.antwort). Si la Dispo la modifie ensuite, c'est
+  //  une NOUVELLE proposition (Wortlaut 558 ③ « ajoutées ou modifiées ») :
+  //  elle repart « offen » — demandée, renvoyée par « Plan senden », cloche.
+  //  Ici l'HEURE compte aussi : l'ordre du 22.10 (clause 553 et suivantes,
+  //  « ce qui a été bestätigt reste bestätigt ») protège une confirmation ;
+  //  un refus « zu früh » suivi d'un nouvel horaire est justement la question
+  //  à reposer. Un refus ancien sans empreinte reste un refus (on ne
+  //  re-sollicite pas un homme sur une version qu'on ne sait pas comparer).
+  // ------------------------------------------------------------
+  if ((E.st === "abgelehnt" || E.st === "pendeln") && E === eintrag && E.v != null && E.snap) {
+    const neu = schnappschuss(e, monday);
+    if (!gleicherFingerprint(fingerprint(neu), E.v) || normZeit(E.snap.u || "") !== normZeit(neu.u || ""))
+      return { st: "offen", ts: null, neueVersion: true, vorher: E.st, vorherTs: E.ts || null,
+        vorherGrund: E.grund || null, aenderungen: vergleicheSchnappschuss(E.snap, neu) };
+  }
   return E; // pendeln / abgelehnt (avec grund éventuel)
 }
 
@@ -474,7 +492,8 @@ export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt
           v: fingerprint(s.snap), snap: s.snap };
   const ts = jetzt.toISOString();
   const eintrag = { st: status, ts, quelle: "app", optimistisch: true };
-  if (status === "bestaetigt") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+  // PS-02 : comme kv.antwort — le refus et le « pendeln » portent la version qu'ils visent.
+  if (status === "bestaetigt" || status === "abgelehnt" || status === "pendeln") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
   if (status === "abgelehnt" && grund) eintrag.grund = grund;
   schichten[sKey(e)] = eintrag;
   return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };

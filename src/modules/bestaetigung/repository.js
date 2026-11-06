@@ -182,6 +182,10 @@ const kv = {
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+    // 07.11.2026 · PS-02 : un refus (ou « pendeln ») porte l'empreinte de la
+    // version refusée — modifiée ensuite par la Dispo, la Schicht redevient une
+    // question (statusFuer, logic.js).
+    else if ((status === "abgelehnt" || status === "pendeln") && snap) { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     if (status === "abgelehnt" && grund) eintrag.grund = grund;
     // 03.09.2026 · R09/A13 — LA PROCURATION PORTE LE NOM DE QUI ÉCRIT.
     // l.167 du Wortlaut : « le einsatzplanner peut néanmoins confirmer à sa
