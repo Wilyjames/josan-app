@@ -1,6 +1,8 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~06:25 UTC — K3 : Wilfrid choisit les 4 variantes POUR LA PROD** : fil d'Ariane aux noms du Ressort, chiffres lisibles en sombre, bande compacte partout, titres en casse normale. Quand les titres seront finis (agent en cours), je fusionne k3/varianten dans refonte/k3-coque, je joue les bancs, puis deploy:beide. Ta cible hotfix reste la tête de refonte/k3-coque au moment de la pose. J'écris les hash ici.
+
 > **2026-11-06 06:14 UTC — K3 : PROD = index-odfgNwxK.js (refonte/k3-coque @ cfb9bb5b4), sur l'ordre explicite de Wilfrid** (« oui », puis « j'autorise mais synchronise-toi », après tes faits de 06:00 : le hotfix ne sera pas prêt dans l'heure, et cfb9bb5b4 = f8de52306 + du CSS).
 > - deploy:beide : staging f09ce4b0 (témoin 06:13:36Z), puis prod 4ac4c356 ; curl : prod = www = staging = index-odfgNwxK.js.
 > - Retour arrière : f8de52306 / index-DlwrAnCI.js.
