@@ -1,0 +1,5 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/k4/fit-bereinigen-glocke-pglite.test.js > Gegenprobe : ohne « aus » wie heute > ④ an (Schlüssel fehlt) : die Kopie wird bereinigt, die Tabelle bleibt
+ FAIL  |baenke| src/__tests__/k4/fit-bereinigen-glocke-pglite.test.js > Gegenprobe : ohne « aus » wie heute > ⑤ notifications = kv : die Kopie wird bereinigt, die Tabelle bleibt
+ Test Files  1 failed | 239 passed | 1 skipped (241)
+      Tests  2 failed | 2942 passed | 2 skipped (2946)

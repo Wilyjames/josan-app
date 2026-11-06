@@ -10,7 +10,17 @@
   - aucune branche de lot modifiée, pas de stash, pas de PR.
 - Données inventées.
 
-## VERDICT : **ACCEPTÉ** (tête 082aefc7d), avec deux conditions de déploiement (§ Conditions)
+## TROIS VERDICTS (révision 2, après extension de la cible par le coordinateur)
+
+| Cible | Tête | Verdict |
+|---|---|---|
+| Lot droits-fuites | 082aefc7d | **REJETÉ pour le train** — révisé : la 1ʳᵉ version de cette preuve disait ACCEPTÉ. Le fond sécurité est accepté. Le seul motif est **Ma-3** : un banc du dépôt est rendu rouge par le lot. Le delta exigé ne touche qu'un test. |
+| Kit de pose | coord/droits-fuites-pose 784798b3c | **REJETÉ** : le script, les contrôles et la doc sont justes ; le banc du kit est rouge sur l'arbre fusionné avec 140300 (K-1). |
+| 140300 | coord/glocke-zwei-masken d772bf88e | **ACCEPTÉ**, sous une condition de train (Z-1). |
+
+Le détail se trouve dans les sections « Révision 2 » en fin de fichier. Ci-dessous, la relecture du lot telle que rendue en version 1 ; seuls mi-4 et la ligne gate-sweep sont corrigés.
+
+## Relecture du lot (version 1)
 
 Les six constats du T2 (B-1, B-2, B-3, M-1, M-2, M-3) sont fermés. Chacun est mesuré rouge sur la base et vert sur la tête. Aucun bloquant nouveau.
 
@@ -124,11 +134,12 @@ Aucun.
   - MV04 et MV11 sont quasi équivalents. MV04 : le préfiltre `aktion dokument_*` couvre le cas. MV11 : il faut un update qui change de MA, lu par une porteuse qui a `verlauf.select`.
   - **MV16** survit : on retire la clause porteuse de `ma_dokumente_meta` (`120300:49`), ajoutée au tour 3, et aucun banc ne bouge. Ce cas n'est pas testé. La clause est saine : `eigene_mitarbeiter_id()` = `profiles.mitarbeiter_uuid`, posé par trigger et non modifiable par le profil.
   - **MV14** survit : repli par le nom non borné au niveau du Block, `120000`. Le niveau cellule (MV13) est tué.
-- **mi-4 — artefact LAUF-4 périmé par le lot.**
-  - `kontrollen.mjs` à la tête réécrit `drehbuch/2026-11-26.kontrolle.json` : `clefQuelle sammelfreigabe.js:179 → 189`. Le décalage vient de +10 lignes du lot (8a6e3c8a1).
-  - Point fixe au 2ᵉ passage.
-  - `src/__tests__/lauf4/kontrollen.test.js` ① est **rouge à la tête** et **9/9 sur la base** d61b5c158.
+- **mi-4 — artefacts LAUF-4 périmés par le lot** (corrigé en révision 2).
+  - Le lot (8a6e3c8a1) ajoute 10 lignes à `sammelfreigabe.js`. `gate-sweep.json` cite encore l'ancienne ligne 145, au lieu de 155 ; les fichiers de jour en héritent.
+  - `kontrollen.test.js` ① est **rouge à la tête** et **9/9 sur la base** d61b5c158.
+  - Avec la chaîne dans l'ordre (`ERZEUGEN=1 TZ=Europe/Berlin` gate-sweep, puis kontrollen), on obtient `gate-sweep.json` +4/−4, 2 fichiers de jour modifiés, le point fixe au 1ᵉʳ passage, et `kontrollen.test.js` **9/9**.
   - La chaîne du train le refabrique. À ne pas attribuer au lot suivant.
+  - En version 1, j'avais lancé kontrollen sans régénérer le gate-sweep : 1 fichier, point fixe au 2ᵉ passage, test toujours rouge.
 - **mi-5 — horaire.** `eigen-lesen-schnell` passe seul (voir Affirmations du lot), mais il est rouge sous charge : `39.01 < 38.88` attendu, soit 0,3 % au-dessus du seuil.
 
 ## Affirmations du lot
@@ -137,7 +148,7 @@ Aucun.
 |---|---|---|
 | sim5-t6u est préexistant | Base d61b5c158 : 1 rouge sur 9 (⑨ « LES FICHIERS CITÉS NE BOUGENT PAS »). Tête : le même rouge sur 9. | **Confirmé** |
 | eigen-lesen-schnell n'est rouge que sous charge | Seul : base 24/24 ×2 (134,8 s / 133,6 s), tête 24/24 ×2 (121,7 s / 118,0 s). En parallèle de 3 bancs pglite et de la sonde de composition (4 cœurs) : tête **1 rouge** (`Summe der Parts / master : 39.01 ≥ 38.88`). | **Confirmé** |
-| Générer gate-sweep AVANT kontrollen | `kontrollen.mjs:51,434` lit `src/diagnose/gate-sweep.json` (`SWEEP_PFAD`) par défaut. `src/__tests__/gate-sweep.test.js:81` l'écrit (`ZIEL`). À la tête, la régénération laisse le fichier identique (md5 8fe3015f…) : sans effet pour CE lot, mais la dépendance est réelle. | **Confirmé** (ordre requis) |
+| Générer gate-sweep AVANT kontrollen | `kontrollen.mjs:51,434` lit `src/diagnose/gate-sweep.json` (`SWEEP_PFAD`) par défaut. `src/__tests__/gate-sweep.test.js:81` l'écrit (`ZIEL`), **seulement avec `ERZEUGEN=1`**. Sans cette variable, rien n'est écrit : c'était mon erreur de la version 1. Avec : `gate-sweep.json` passe de 145 à 155, puis kontrollen pose 2 fichiers de jour, et `kontrollen.test.js` ① passe de rouge à 9/9. Dans l'ordre inverse, ① reste rouge. | **Confirmé** (ordre requis, effet mesuré sur ce lot) |
 
 ## Migrations
 
@@ -176,3 +187,101 @@ Aucun.
 - `sondes/zz-rv-t3-compose.test.js` → `compose-t3.json` : 120500 × 140200, 140300 simulée, rollback dans les deux ordres, ordre des fichiers.
 - `sondes/zz-rv-t3-rejeu.test.js` : rejeu ×2, comparé clé par clé.
 - `sondes/mutants-t3.py` → `mutants.log` : 20 mutants, banc ciblé, fichier remis après chaque essai.
+
+---
+
+# Révision 2 — cible étendue par le coordinateur
+
+Cibles ajoutées :
+- le kit de pose `coord/droits-fuites-pose` (a362736a4, puis **784798b3c**) ;
+- 140300 `coord/glocke-zwei-masken` (8fc02b1cd, puis **d772bf88e**) ;
+- la question du rouge k4/fit-bereinigen-glocke ④⑤.
+
+Méthode :
+- arbre fusionné local et jetable : droits-fuites-pose fusionnée avec glocke-zwei-masken, sans conflit. Il contient 140200, 120000…120500 et 140300.
+- **jamais lancé contre une base réelle** : le script du kit a tourné contre des bouchons locaux, joints dans `sondes/kit-stubs/`.
+
+## Identité
+
+| commit | patch-id --stable (12) | annoncé |
+|---|---|---|
+| a362736a4 (kit, doc) | cca86d6a7c2c | ✓ |
+| 784798b3c (kit, script) | 7b50a06d405d | ✓ |
+| 8fc02b1cd (140300) | 9b9ed0dd588f | ✓ |
+| d772bf88e (140300, retour) | ca8c09ffd87f ; cumulé depuis 935734250 : **14225aec6b3c** | ✓ |
+
+## Lot droits-fuites — Ma-3 (nouveau) : le lot rend un banc du dépôt rouge
+
+- **k4/fit-bereinigen-glocke ④⑤ : le rouge VIENT de droits-fuites.**
+  - Base d61b5c158 : **6/6**. Tête 082aefc7d : **2 rouges sur 6**. Arbre fusionné, avec ou sans 140300 : 2 rouges sur 6.
+  - Mutant : on retire le seul trigger `trg_13_notifv2_ohne_stueck` (M-2, `120500:1036`), et le banc repasse **6/6**.
+- Cause :
+  - la fixture du banc (`src/__tests__/k4/fit-bereinigen-glocke-pglite.test.js:41`) met dans la copie `state:notifv2` une cloche `bleibt:1` de `typ: "dokument_ablauf"`, et s'attend à la retrouver (`:144`) ;
+  - M-2 (décision du coordinateur) retire désormais toute cloche d'une pièce de cette copie, donc la ligne n'y est plus.
+- Le comportement du lot est le bon ; la fixture encode l'ancienne règle. Le lot ne l'a pas adaptée et n'a pas signalé ce rouge.
+- **Classement : majeur de livraison** (le train serait rouge), aucun défaut de sécurité.
+- **Correctif attendu, sur le test seulement** : donner à `bleibt:1` un type qui n'est pas une pièce (ex. `nachricht`), ou attendre `[]` en le disant.
+- Balayage de régression : 241 fichiers de bancs touchant notifv2, les cloches, le journal, verwaltung, planbar et eigen_lesen (liste dans `sondes/suite-241-fichiers.txt` ; perf et schnell exclus).
+  - Base : **240/241 fichiers, 2943 tests verts**.
+  - Tête : **1 fichier rouge, k4 seul**, 2 tests.
+  - Rien d'autre n'est imputable au lot.
+
+## Kit de pose (784798b3c) — **REJETÉ** (banc), le fond est juste
+
+Mesuré :
+
+| Point | Résultat |
+|---|---|
+| Rien sans `--anwenden` | ✓ Bouchon de `migration-anwenden` : 7 appels, tous `anwenden:false`. Le vrai `migration-anwenden` sans `--anwenden` **lit** quand même le monde (`stand()`, un SELECT) : « ne fait rien » veut dire « n'écrit rien ». |
+| Arrêt au premier ≠ 0 | ✓ Avec un bouchon qui rend 3 sur 120300, les appels s'arrêtent à 120300 ; « ARRÊT : … Les suivantes ne partent pas. » ; rc 1 (`sondes/kit-poser-arret.log`). |
+| REFUS sans 140300 | ✓ Sur la branche du kit seule : « REFUS : 20261106140300 (anrufen) absente… », rc 1, avant tout appel au réseau (proxy rendu volontairement inaccessible). |
+| Contrôles = vraie lecture seule | ✓ `kontrollen` exécuté contre un bouchon `sql-mondes` = PGlite migrée, **chaque requête dans `BEGIN TRANSACTION READ ONLY`**. Toutes passent, 0 écart, 0 md5 en écart sur 36 fonctions (`sondes/kit-kontrollen-readonly.log`). Sorties : comptes et booléens seulement, aucune clé de personne. |
+| md5 attendu après fusion de 140300 | ✓ Régénéré sur l'arbre fusionné : 36/36 identiques, **sauf `glocke_meldungen`**, que le kit exclut quand 140300 est présente (`NACH_140300`, jugée par le contrôle 5). Les migrations de mae (120600, 150200, 150500) ne redéfinissent aucune fonction du lot. |
+| Ordre et rollback inverse | ✓ La table §4.2 (140300 → 120500 → … → 120000) est cohérente avec l'en-tête l.100 de 082aefc7d et avec l'en-tête de 140300. Elle est prouvée en PGlite : voir 140300 ci-dessous et Ma-1. |
+| Notschalter B1 | ✓ Banc du kit, sur sa branche : la part « ma » des 7 clés tombe, le reste tient. B2 : pas d'interrupteur sans DDL. Le kit le dit, ainsi que le prix (fuite rouverte pour le profil). |
+| §5, ordre de la chaîne | ✓ Confirmé (voir mi-4 corrigé). |
+
+**K-1 (bloquant pour le train) — le banc du kit, et matrix-16, sont rouges sur l'arbre fusionné avec 140300.**
+- Sur la branche du kit seule : kit-pose et matrix-16 donnent **14/14**. Sur l'arbre fusionné : **kit-pose 0/6** (`beforeAll` en échec, 6 ignorés) et **matrix-16 en échec**.
+- Cause : les deux bâtissent un monde « avant le lot » en sautant les 6 fichiers du lot (`kit-pose-pglite.test.js:33`, `matrix-16-pglite.test.js:90` `ohne: DF_ALLE`), mais **pas 140300**. Sa garde lève P0001 « exige 20261106120500 », comme elle le doit.
+- Le banc du kit affirme aussi `ohne140300 === true` (`:44`) et compare le md5 sans `mit140300`. Les deux deviennent faux dès que 140300 est dans l'arbre.
+- Même effet sur `DF_ROT=1`, qui ne peut plus construire sa base : la preuve « rouge sur la base » devient injouable.
+- Correctif attendu :
+  - `DF_ALLE` (`_basis.js`) et `LOT` (kit) sautent aussi 140300 quand elle est présente ;
+  - le banc du kit pose 140300 après 120500 si elle existe, avec `mit140300: true`.
+
+Mineurs du kit :
+- **mi-K1** : les contrôles passent par l'API de gestion, qui exécute en `postgres` sans transaction en lecture seule. Le SQL est en lecture seule (prouvé ci-dessus) mais ce n'est pas imposé. Préfixer `begin transaction read only;` coûte une ligne.
+- **mi-K2** : le md5 ne couvre pas les fonctions **greffées** : `verlauf_seite`, `verlauf_richtigstellungen`, `verlauf_zu_refs`, `app_state_ma_projektion`, `app_state_eigen_schreiben`, `event_log_partition_anlegen`. Le contrôle 4 ne voit que les policies. M-3 fait échouer la pose si un motif manque, mais ajouter « la greffe est présente » (`position('verlauf_med_verdeckt' in pg_get_functiondef(...))`) fermerait le contrôle après coup.
+
+## 140300 (d772bf88e) — **ACCEPTÉ**
+
+Arbre fusionné, ordre réel 140200 → 120000…120500 → 140300 (`sondes/zz-rv-t3-140300.test.js` → `glocke-140300.json`) :
+
+| Étape | Définition | MA | Lohn | Verwaltung |
+|---|---|---|---|---|
+| après 120500 | m6 ✗, ⑩ ✓ | **lit `anrufen_ma`** | lit `anrufen_ma`, pas la pièce | — |
+| après 140300 | **m6 ✓, ⑩ ✓**, search_path '' ✓, droits = authenticated + service_role | ni `anrufen_ma` ni pièce | `anrufen_ma` oui, pièce non | les deux |
+| rejeu ×2 (120500 + 140300) | 0 erreur ; **définition identique (md5)** ; même lecture | ✓ | ✓ | |
+| retour de 140300 seule (⑩ de 120500 rejoué) | m6 ✗, ⑩ ✓ (= l'en-tête de 140300) | lit `anrufen_ma` | | |
+| retour de droits-fuites (⑩ rejoué, puis `rollback-140300.sql`, puis drops de 120500) | **m6 ✓, ⑩ ✗** (= l.100 de 082aefc7d) | pas `anrufen_ma`, lit la pièce (attendu) | | |
+| **garde** : 140300 sans `glocke_ist_stueck` | **refus P0001** « exige 20261106120500… » ; **définition inchangée** (md5 égal) | | | |
+| ordre des fichiers (base neuve : 120500 → 140200 → 140300) | m6 ✓, ⑩ ✓ | ✓ | ✓ | |
+
+- `rollback-140300.sql` est **mot pour mot** la `glocke_meldungen` de 140200 (l.414-450) : `diff` vide.
+- Le banc d'anrufen `glocke-zwei-masken-pglite` et les autres bancs `anrufen/` passent sur l'arbre fusionné.
+- 140300 ferme aussi le trou de l'« ordre des fichiers » (Ma-1) : sur une base neuve, 140200 n'efface plus le masque médical, puisque 140300 passe après.
+
+**Z-1 (condition de train)** : la garde rend 140300 **inséparable** de droits-fuites.
+- Un arbre qui contient 140300 sans les 6 migrations du lot ne se rejoue plus (db-test, bancs, staging reconstruit).
+- Un banc qui saute le lot doit sauter 140300 : c'est le K-1 ci-dessus, à corriger côté droits-fuites ou kit, pas dans 140300.
+- La garde est juste : sans elle, la pose passerait et chaque lecture tomberait en 42883 (voir Ma-1, mauvais ordre).
+
+## Ce qu'il faut pour le train
+
+1. **Lot** : adapter la fixture k4 `fit-bereinigen-glocke` (Ma-3), sur le test seulement.
+2. **Kit / bancs** : `DF_ALLE` et `LOT` sautent 140300 quand elle est présente ; le banc du kit gère 140300 présente (K-1). Rejouer ensuite kit-pose, matrix-16 et `DF_ROT=1` sur l'arbre fusionné.
+3. Fusionner 140300 **avec** droits-fuites, jamais seule (Z-1). En prod : 140300 dans la même session, juste après 120500. Rollback : 140300 d'abord.
+4. Ma-2 (cloche J−30 à l'einsatzleiter) reste à trancher avant `waechter_uhr`.
+
+Ces corrections ne touchent que des tests : il suffira d'une relecture du delta.

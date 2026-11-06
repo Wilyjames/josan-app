@@ -1,0 +1,105 @@
+{
+ "apres120500": {
+  "def": {
+   "m6": false,
+   "med": true,
+   "sp": false,
+   "h": "358348e527",
+   "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  "ma": {
+   "anrufen_ma": true,
+   "med": false
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false
+  }
+ },
+ "apres140300": {
+  "def": {
+   "m6": true,
+   "med": true,
+   "sp": true,
+   "h": "a0520a9039",
+   "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": false
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false
+  },
+  "verwaltung": {
+   "anrufen_ma": true,
+   "med": true
+  }
+ },
+ "rejeu": {
+  "errs": [],
+  "memeDef": true,
+  "ma": {
+   "anrufen_ma": false,
+   "med": false
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false
+  }
+ },
+ "retour140300seule": {
+  "def": {
+   "m6": false,
+   "med": true,
+   "sp": false,
+   "h": "358348e527",
+   "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  "ma": {
+   "anrufen_ma": true,
+   "med": false
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false
+  }
+ },
+ "retourDroitsFuites": {
+  "def": {
+   "m6": true,
+   "med": false,
+   "sp": true,
+   "h": "4aac137145",
+   "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": true
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": true
+  }
+ },
+ "garde": "refus : 20261106140300_glocke_meldungen_zwei_masken.sql : 20261106140300 exige 20261106120500 (droits-fuites B2) : glocke_ist_stueck / glocke_med_ve",
+ "gardeRienChange": true,
+ "ordreFichiers": {
+  "def": {
+   "m6": true,
+   "med": true,
+   "sp": true,
+   "h": "a0520a9039",
+   "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": false
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false
+  }
+ }
+}

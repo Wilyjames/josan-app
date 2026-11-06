@@ -1,0 +1,32 @@
+1 registre droits-fuites : attendu 6 · obtenu 6
+2 objet public.app_state_ma_ist_sicht(text,jsonb,text,text) : attendu true · obtenu true
+2 objet public.app_state_eigene_ids() : attendu true · obtenu true
+2 objet public.glocke_zurueckziehen(text[]) : attendu true · obtenu true
+2 objet public.dokumente_vor_ganzer_geste(text,bigint) : attendu true · obtenu true
+2 objet public.med_detail_erlaubt() : attendu true · obtenu true
+2 objet public.team_kollege(uuid) : attendu true · obtenu true
+2 objet public.planbar_medizinisch(jsonb) : attendu true · obtenu true
+2 objet public.planbar_medizinisch_fenster(date) : attendu true · obtenu true
+2 objet public.med_maske() : attendu true · obtenu true
+2 objet public.med_stueck_verdeckt(text,text,text,text,boolean) : attendu true · obtenu true
+2 objet public.audit_med_verdeckt(jsonb) : attendu true · obtenu true
+2 objet public.glocke_ist_stueck(text,text) : attendu true · obtenu true
+2 objet public.glocke_med_verdeckt(text,text) : attendu true · obtenu true
+2 objet public.verlauf_med_verdeckt(text,text,jsonb,text) : attendu true · obtenu true
+2 objet public.notifv2_ohne_stueck() : attendu true · obtenu true
+2 ancienne planbar_medizinisch_fenster() absente : attendu true · obtenu true
+2 vue public.ma_dokumente_meta : attendu true · obtenu true
+2 vue public.team_kontakte : attendu true · obtenu true
+3 trigger trg_13_notifv2_ohne_stueck : attendu 1 · obtenu 1
+4 event_log_select masquées / toutes : attendu 14 · obtenu 14
+5 glocke_meldungen masque des pièces : attendu true · obtenu true
+5 glocke_zurueckziehen masque des pièces : attendu true · obtenu true
+5 glocke_meldungen m6 anrufen (après 140300) : attendu true · obtenu true
+6 eigen_spec part ma (7 clés) : attendu 7 · obtenu 7
+6 verwaltung part dispo : attendu 1 · obtenu 1
+6 lesematrix verwaltung = droit médical : attendu 1 · obtenu 1
+7 notifv2 cloches d'une pièce (hors demandes) : attendu 0 · obtenu 0
+7 notifv2 demandes dokument-angefordert (info) : attendu null · obtenu 0
+8 MA actives sans maId (info ; 0 après reliage) : attendu null · obtenu 0
+
+0 contrôle(s) en écart, 0 md5 en écart (36 fonctions).
