@@ -7,9 +7,10 @@
 //  sans quitter la cloche (bestaetigen/ablehnen/snooze) ou ouvre l'écran
 //  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { tt } from "../../../i18n.js";
 import { MA_MELDUNG_PRAEFIX } from "../maMeldung.js";
+import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
@@ -166,6 +167,22 @@ export function KontaktOeffnen({ n, onOeffnen }) {
     </div>
   );
 }
+// 06.11.2026 · LOT « anrufen-glocke » (partie B) — « 📞 <Name> anrufen ».
+// Le Melder vient du SERVEUR (anrufMa.js : clé sous Symbol, posée à la lecture
+// de la table), le numéro des Stammdaten de la Dispo (contexte). Rien n'est lu
+// dans le payload. Sans Stammdaten, fiche, nom ou numéro : rien.
+export function AnrufMelder({ n }) {
+  const ziel = anrufZiel(n, useContext(AnrufStammdaten));
+  if (!ziel) return null;
+  return (
+    <div className="nc-x nc-anrufen" data-testid="glocke.anrufen">
+      <a className="linkbtn" href={ziel.href}
+        onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        📞 {ziel.name} {tt("anrufen")}
+      </a>
+    </div>
+  );
+}
 
 function Anhaenge({ n }) {
   const [datei, setDatei] = useState(null);
@@ -257,6 +274,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
             est celui de la maison (`DateiVorschau`, le même que le Postfach
             et le Datencenter). Sans `dateien`, rien ne se monte.
             ============================================================ */}
+        <AnrufMelder n={n} />
         <KontaktOeffnen n={n} onOeffnen={onOeffnen} />
         <Anhaenge n={n} />
         {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
