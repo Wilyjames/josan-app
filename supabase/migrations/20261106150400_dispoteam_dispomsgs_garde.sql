@@ -22,7 +22,9 @@
 --     dispo_nachricht_reagieren(p_id, p_emoji)  nur MEIN Eintrag, nur Beteiligte ; '' = alle meine weg ;
 --     dispo_nachricht_feld(p_id, p_was, p_wert) 'antwort' (Empfänger einer Frage),
 --                                               'aufgabe_vermerkt' / 'aufgabe_erledigt' (Beteiligte),
---                                               'absagen' (der Absender, nur eine noch GEPLANTE Erinnerung).
+--                                               'absagen' (der Absender, nur eine noch GEPLANTE Erinnerung),
+--                                               'zuruecknehmen' (h2-bis : der Absender ; die Blase bleibt,
+--                                               geleert und markiert — kein Löschen).
 --   ③ Lesen : app_state_lesematrix ('state:dispomsgs', 'schreiben.nachrichten',
 --     scharf) — die 15 Dispo-Profile tragen das Recht (Prod), kein Mitarbeiter :
 --     MA, ohne Profil, deaktiviert lesen nicht, S1 AUS wie EIN.
@@ -325,7 +327,7 @@ declare
   v_jetzt text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
 begin
   select * into ich from public._dispo_nachricht_ich();
-  if p_was not in ('antwort', 'aufgabe_vermerkt', 'aufgabe_erledigt', 'absagen') then
+  if p_was not in ('antwort', 'aufgabe_vermerkt', 'aufgabe_erledigt', 'absagen', 'zuruecknehmen') then
     raise exception 'Änderung nicht möglich (%)', p_was using errcode = '22023';
   end if;
   v_l := public._dispo_nachrichten_lesen();
@@ -350,6 +352,14 @@ begin
         else
           if coalesce(m #>> '{aufgabe,id}', '') = '' then raise exception 'Keine Aufgabe' using errcode = '22023'; end if;
           m := jsonb_set(m, '{aufgabe}', (m -> 'aufgabe') || jsonb_build_object('status', 'erledigt', 'erledigtAm', v_jetzt));
+        end if;
+      elsif p_was = 'zuruecknehmen' then  -- h2-bis : nur der Absender ; geleert, markiert, nie gelöscht ; ein zweites Mal ändert nichts
+        if not public._dispo_nachricht_beteiligt(m, ich.o_id, ich.o_email, 'von') then
+          raise exception 'Keine Berechtigung — nur der Absender nimmt zurück' using errcode = '42501';
+        end if;
+        if coalesce((m ->> 'zurueckgezogen')::boolean, false) is false then
+          m := m || jsonb_build_object('text', '', 'titel', '', 'dateiId', null, 'dateiName', null, 'bezug', null,
+                                       'zurueckgezogen', true, 'zurueckgezogenAm', v_jetzt, 'zurueckgezogenVon', ich.o_email);
         end if;
       else  -- absagen : nur der Absender, nur eine noch geplante Erinnerung
         if not public._dispo_nachricht_beteiligt(m, ich.o_id, ich.o_email, 'von')

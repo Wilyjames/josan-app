@@ -61,9 +61,14 @@ describe("dispomsgs-garde · le diff devient des RPC", () => {
   });
   it("en mode serveur, uebernehmen passe par rpcAusDiff + dispoRpc, plus jamais sSet de la ligne", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/dispoteam/nachrichtenRepository.js"), "utf8");
-    const koerper = src.slice(src.indexOf("async uebernehmen("), src.indexOf("async zustellen("));
+    // 06.11 (port h2-bis) : l'écriture vit dans `schreiben` ; `uebernehmen` et chaque geste passent par elle.
+    const koerper = src.slice(src.indexOf("async function schreiben("), src.indexOf("const _nachrichtenRoh = {"));
     expect(koerper).toMatch(/rpcAusDiff\(/);
     expect(koerper).toMatch(/dispoRpc\(/);
+    expect(koerper.slice(koerper.indexOf("if (DEMO)"), koerper.indexOf("rpcAusDiff(")).match(/sSet\(/g) || []).toHaveLength(1);   // le seul sSet : la démo
+    const ueb = src.slice(src.indexOf("async uebernehmen("), src.indexOf("async zuruecknehmen("));
+    expect(ueb).toMatch(/await schreiben\(alt, neu, ich\)/);
+    expect(src.slice(src.indexOf("const _nachrichtenRoh = {"))).not.toMatch(/sSet\(NACHRICHTEN_KEY/);
     expect(src).not.toMatch(/KEINE Garde hier/);
   });
   it("les gestes RÉELS du client passent tous (aucun refus) : lu, zugestellt, réaction, réponse, tâche, Showroom", async () => {
@@ -91,5 +96,14 @@ describe("dispomsgs-garde · le diff devient des RPC", () => {
     const mE = { ...nachrichtBauen({ id: "e9", von: ICH, an: [ICH], text: "Kran", art: "erinnerung", sichtbarAb: "2099-01-01T07:00:00Z" }), id: "e9" };
     expect(rpcAusDiff([...ALT, mE], ALT, ICH)).toEqual([["dispo_nachricht_feld", { p_id: "e9", p_was: "absagen" }]]);
     expect(rpcAusDiff(ALT, [...ALT, mE], ICH)[0][0]).toBe("dispo_nachricht_senden");
+  });
+  it("h2-bis · zuruecknehmen : le message vidé et marqué par SON auteur → dispo_nachricht_feld « zuruecknehmen » ; par un autre → refus", async () => {
+    const { rpcAusDiff } = await garde();
+    const mein = { ...d1, from: ICH.email, fromId: ICH.id, to: [TOM.email], toIds: [TOM.id], dateiId: "f1", dateiName: "plan.pdf" };
+    const leer = { ...mein, text: "", titel: "", dateiId: null, dateiName: null, bezug: null, zurueckgezogen: true, zurueckgezogenAm: "2026-11-06T10:00:00Z", zurueckgezogenVon: ICH.email };
+    expect(rpcAusDiff([mein, d2], [leer, d2], ICH)).toEqual([["dispo_nachricht_feld", { p_id: "d1", p_was: "zuruecknehmen" }]]);
+    expect(() => rpcAusDiff([mein, d2], [leer, d2], TOM)).toThrow();
+    expect(() => rpcAusDiff(ALT, [{ ...d1, text: "", zurueckgezogen: true }, d2], ICH)).toThrow();   // pas le mien
+    expect(rpcAusDiff([leer, d2], [leer, d2], ICH)).toEqual([]);
   });
 });

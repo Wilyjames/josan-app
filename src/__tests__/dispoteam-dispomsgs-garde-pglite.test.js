@@ -194,6 +194,23 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     await zuruecksetzen();
   });
 
+  it("⑨ h2-bis · dispo_nachricht_feld « zuruecknehmen » : l'auteur seul ; la bulle reste, vidée et marquée", async () => {
+    await zuruecksetzen();
+    const d = { ...ALT[0], dateiId: "f1", dateiName: "plan.pdf", titel: "T" };
+    await q("update public.app_state set value = $1 where key = $2", [JSON.stringify([d, ALT[1]]), KEY]);
+    expect((await rpc(K.einsatzleiter, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')")).ok).toBe(false);   // destinataire
+    expect((await rpc(K.chefin, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')")).ok).toBe(false);          // tiers
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')")).ok).toBe(true);
+    const l = await liste();
+    expect(l.map((m) => m.id)).toEqual(["d1", "d2"]);
+    expect(l[0]).toMatchObject({ id: "d1", text: "", titel: "", dateiId: null, dateiName: null, zurueckgezogen: true, zurueckgezogenVon: K.teamleiter.email, from: K.teamleiter.email });
+    expect(l[0].zurueckgezogenAm).toBeTruthy();
+    const zweimal = await rpc(K.teamleiter, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')");
+    expect(zweimal.ok).toBe(true);
+    expect((await liste())[0].zurueckgezogenAm).toBe(l[0].zurueckgezogenAm);   // un second retrait ne change rien
+    await zuruecksetzen();
+  });
+
   it("⑧ service_role et la maintenance (sans JWT) écrivent toujours ; la migration se rejoue", async () => {
     await q("update public.app_state set value = $1 where key = $2", [JSON.stringify(ALT), KEY]);
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ role: "service_role" })]);

@@ -13,6 +13,7 @@
 //    meine Reaktion            → dispo_nachricht_reagieren { p_id, p_emoji }  ("" = alle meine weg)
 //    antwort / aufgabe         → dispo_nachricht_feld { p_id, p_was, p_wert }
 //    meine geplante Erinnerung weg → dispo_nachricht_feld { p_was: "absagen" }
+//    meine Nachricht zurückgenommen (h2-bis) → dispo_nachricht_feld { p_was: "zuruecknehmen" }
 // ============================================================
 import { kennungen, istVon, geplant, em } from "./logic.js";
 
@@ -43,6 +44,12 @@ export function rpcAusDiff(alt, neu, ich) {
     const v = a.get(id);
     if (!v) { senden.push(["dispo_nachricht_senden", { p_msg: ohne(m, SERVER_FELDER) }]); continue; }
     if (v === m) continue;
+    // h2-bis · RÜCKWEG : geleert und markiert — nur der Absender ; der Server leert selbst.
+    if (m.zurueckgezogen && !v.zurueckgezogen) {
+      if (!istVon(v, ich) || em(v.from) !== em(m.from) || em(v.fromId) !== em(m.fromId)) abweisen("Nur der Absender nimmt zurück");
+      felder.push(["dispo_nachricht_feld", { p_id: id, p_was: "zuruecknehmen" }]);
+      continue;
+    }
     if (!gleich(ohne(v, SERVER_FELDER), ohne(m, SERVER_FELDER)) || em(v.from) !== em(m.from) || em(v.fromId) !== em(m.fromId)) {
       abweisen("Eine Nachricht kann nicht geändert werden");
     }
