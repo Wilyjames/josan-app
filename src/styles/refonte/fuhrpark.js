@@ -51,7 +51,7 @@ ${k(".sec-h>.kf-chip,.sec-h .sec-act>.kf-chip")}{background:var(--st-neutral-fl)
 ${k(".hint:not(.rot):not(.orange):not(.gruen):not(.blau)")}{background:transparent;border:1px dashed var(--rf-fp-filet);border-radius:12px;padding:12px 14px;color:var(--tx-muted);font-size:12.5px;line-height:1.5;box-shadow:none}
 
 /* == lignes (.drow / .ev) : les .kf-item d'une liste == */
-${k(".kf-liste")}{gap:0;max-height:none;overflow:visible;padding-right:0}
+${k(".kf-liste")}{gap:0;max-height:62vh;overflow-y:auto;overscroll-behavior:auto;padding-right:0;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 ${k(".sec>.sec-b>.kf-liste")}{margin-left:-18px;margin-right:-18px}
 ${k(".kf-item:not(.rf-fuhrpark-form)")}{background:transparent;box-shadow:none;border-style:solid;border-width:1px 0 0 3px;border-top-color:var(--linie-weich);border-radius:0;padding:12px 18px 12px 15px;margin:0;gap:6px}
 ${k(".kf-item:not(.rf-fuhrpark-form):last-child")}{border-bottom:1px solid var(--linie-weich)}
