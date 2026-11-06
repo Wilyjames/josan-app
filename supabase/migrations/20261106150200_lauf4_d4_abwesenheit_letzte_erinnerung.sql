@@ -159,13 +159,48 @@ language sql stable security definer set search_path = public, pg_temp as $$
                where m.deleted_at is null and coalesce(m.source_key, '') <> ''
                  and public.namens_schluessel(m.name) = public.namens_schluessel(e.name) limit 1)) as ma_id
       from eff e
+  ), liste as (
+    -- Tour 9 (mi-1) : die Liste der beim Senden verwaisten Zellen (state:wa_ohne, von
+    --  bestaetigung_erinnern als « ohne:<wk> » übergeben) : Einträge « b<bi>:t<d>:p<pi>@<maId der Zelle> »
+    select substr(o.key, 6) as wk, split_part(x.eintrag, '@', 1) as pos,
+           case when position('@' in x.eintrag) > 0 then substr(x.eintrag, position('@' in x.eintrag) + 1) else '' end as mid,
+           exists (select 1 from eff c
+                    where c.wk = substr(o.key, 6) and 'b' || c.bi || ':t' || c.d || ':p' || c.pi = split_part(x.eintrag, '@', 1)
+                      and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = public.bestaetigung_trim(
+                            case when position('@' in x.eintrag) > 0 then substr(x.eintrag, position('@' in x.eintrag) + 1) else '' end)) as hier
+      from jsonb_each_text(p_wa) o(key, value), regexp_split_to_table(o.value, ',') x(eintrag)
+     where left(o.key, 5) = 'ohne:' and x.eintrag <> ''
+  ), gruppe as (
+    -- Tour 10 (mi-1, relecture T9) : DIESELBE Regel wie der Client (planSenden.js listeAufloesen).
+    --  Ein Eintrag, an dessen Stelle nicht mehr dieselbe Zelle (wk, maId) steht, wird über seinen
+    --  INHALT wiedergefunden : im selben Block, am selben Tag, unter derselben wk und derselben maId,
+    --  unter den Zellen, die nicht schon wörtlich gefunden sind — wenn es GENAU so viele sind wie
+    --  Einträge zu verorten.
+    select l.wk, regexp_replace(l.pos, ':p[^:]*$', '') as bt, public.bestaetigung_trim(l.mid) as mid, count(*) as n
+      from liste l where not l.hier group by 1, 2, 3
+  ), kand as (
+    select g.wk, g.bt, g.mid, g.n, c.bi, c.d, c.pi
+      from gruppe g
+      left join eff c on c.wk = g.wk and 'b' || c.bi || ':t' || c.d = g.bt
+                     and public.bestaetigung_trim(coalesce(c.ma_zelle, '')) = g.mid
+                     and not exists (select 1 from liste h where h.hier and h.wk = c.wk
+                                       and h.pos = 'b' || c.bi || ':t' || c.d || ':p' || c.pi)
+  ), veraltet as (
+    -- … sonst (mehrdeutig, unauffindbar : maId gesetzt, Zelle gelöscht) VERALTET : für dieses wk gilt
+    --  NICHTS als gesendet (keine Erinnerung, der Client sendet neu und schreibt die Liste neu)
+    select k.wk from kand k group by k.wk, k.bt, k.mid, k.n having count(k.pi) <> k.n
+  ), gelistet as (
+    select l.wk, l.pos from liste l where l.hier
+    union
+    select k.wk, 'b' || k.bi || ':t' || k.d || ':p' || k.pi from kand k where k.pi is not null
   ), offen as (
     select e.* from pers e
      where e.beginn > (p_jetzt at time zone 'Europe/Berlin')
        and public.kv_ts(p_wa ->> e.wk) is not null
-       -- Tour 8 (m1) : eine beim Senden verwaiste Zelle (ohne Empfänger, Liste « ohne:<wk> » des
-       --  Clients) hat NICHTS erhalten — sie ist nicht « gesendet », auch wenn wk geschrieben ist
-       and position(',' || ('b' || e.bi || ':t' || e.d || ':p' || e.pi) || ',' in ',' || coalesce(p_wa ->> ('ohne:' || e.wk), '') || ',') = 0
+       -- Tour 8 (m1) : eine beim Senden verwaiste Zelle hat NICHTS erhalten — sie ist nicht
+       --  « gesendet », auch wenn wk geschrieben ist ; tour 9 (mi-1) : eine veraltete Liste auch nicht
+       and not exists (select 1 from gelistet g where g.wk = e.wk and g.pos = 'b' || e.bi || ':t' || e.d || ':p' || e.pi)
+       and not exists (select 1 from veraltet v where v.wk = e.wk)
        and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
            not in ('bestaetigt', 'abgelehnt')
        and not coalesce(not (p_conf2 ? e.wk) and jsonb_typeof(p_conf -> e.wk) = 'string'
@@ -215,6 +250,7 @@ declare
   v_stunde int := extract(hour from (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin'))::int;
   v_wa jsonb; v_conf2 jsonb; v_conf jsonb; v_text text; v_antr jsonb; v_frei jsonb;
   v_antr_unlesbar boolean := false; v_frei_unlesbar boolean := false; v_ungueltig int := 0;
+  v_ohne jsonb; v_ohne_unlesbar boolean := false;
   x record; r jsonb; v_basis text; v_stufe int; v_alt int; v_tage int; v_n int; v_grund text;
   v_personen int := 0; v_erinnert int := 0; v_unver int := 0; v_zurueck int := 0; v_ohne_ma int := 0;
 begin
@@ -239,6 +275,18 @@ begin
       'unlesbar_7_tage', (select count(*)::int from public.event_log e
                            where e.typ = 'bestaetigung_erinnerung.quelle_unlesbar' and e.am >= now() - interval '7 days'));
   end;
+  -- Tour 9 (kv_spiegel.wa = « an ») : die Liste der beim Senden verwaisten Zellen lebt in
+  --  state:wa_ohne ({ <wk>: « b0:t2:p1,… » }), NICHT mehr in state:wa (der Spiegel kvs_wa machte
+  --  aus « ohne:<wk> » eine Zeile wochenplan_versand). Sie wird hier als « ohne:<wk> » in v_wa
+  --  gelegt : bestaetigung_offen (eine Signatur) liest sie wie bisher. Fehlt sie → leer ;
+  --  unlesbar oder kein Objekt → leer UND gesagt (ohne_liste_unlesbar), nie eine Ausnahme.
+  begin
+    select (select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g')::jsonb from public.app_state a where a.key = 'state:wa_ohne') into v_ohne;
+    if v_ohne is not null and jsonb_typeof(v_ohne) <> 'object' then v_ohne := null; v_ohne_unlesbar := true; end if;
+  exception when others then v_ohne := null; v_ohne_unlesbar := true;
+  end;
+  v_wa := (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(v_wa) x(k, v) where left(k, 5) <> 'ohne:')
+          || coalesce((select jsonb_object_agg('ohne:' || k, v) from jsonb_each(v_ohne) x(k, v) where jsonb_typeof(v) = 'string'), '{}'::jsonb);
   begin
     select coalesce((select regexp_replace(a.value, '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g')::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
     if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
@@ -309,7 +357,8 @@ begin
   perform set_config('josan.intern', '', true);
   return jsonb_build_object('lauf', 'gelaufen', 'personen', v_personen, 'erinnert', v_erinnert,
     'unveraendert', v_unver, 'zurueckgezogen', v_zurueck, 'ohne_ma', v_ohne_ma,
-    'abwesenheit_ungueltig', v_ungueltig, 'antraege_unlesbar', v_antr_unlesbar, 'freigaben_unlesbar', v_frei_unlesbar);
+    'abwesenheit_ungueltig', v_ungueltig, 'antraege_unlesbar', v_antr_unlesbar, 'freigaben_unlesbar', v_frei_unlesbar,
+    'ohne_liste_unlesbar', v_ohne_unlesbar);
 end $$;
 revoke all on function public.bestaetigung_erinnern(timestamptz) from public, anon, authenticated;
 comment on function public.bestaetigung_erinnern(timestamptz) is

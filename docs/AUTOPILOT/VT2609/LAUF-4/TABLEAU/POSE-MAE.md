@@ -1,11 +1,14 @@
 # Kit de pose — migrations du lot `ma-erreichbarkeit` (LAUF 4)
 
 - **Pour** : le coordinateur, qui pose avant le train 22.
+- **SOURCE DES FICHIERS (tour 10, k2)** : `coord/ma-erreichbarkeit` @ **`7e85e647b`** (tête `077e2e1c5` = ce commit + la ligne d'état). Les fichiers A, B, C, D de CET arbre (`supabase/migrations/`) en sont la copie exacte (blobs : A `25441b4`, B `1aa592f`, C `0c9d200`, D voir `git rev-parse 7e85e647b:supabase/migrations/20261106150700_lauf4_wa_ohne_umbenennen.sql`). Avant de poser : `git diff 7e85e647b origin/coord/mae-pose -- supabase/migrations/20261106120600* supabase/migrations/20261106150200* supabase/migrations/20261106150500* supabase/migrations/20261106150700*` doit être VIDE.
 - **Écrit le** 06.11.2026, depuis la tête relue `1b37d2c48` (branche `coord/mae-pose`, documentation seulement). **Mis à jour au tour 9** (kv_spiegel.wa = « an » : la liste des orphelines passe dans `state:wa_ohne`, migration C).
 - **Fichiers** :
   - A = `supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql` (248 lignes) ;
   - B = `supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql` (corrigée sur place au tour 9 : `bestaetigung_erinnern` lit `state:wa_ohne`) ;
   - C = `supabase/migrations/20261106150500_lauf4_wa_ohne_schluessel.sql` (tour 9 : UNE ligne de `app_state_schreibmatrix_ergaenzung`, dans un bloc `do` gardé : sans la table de S1, il ne fait rien et ne lève pas).
+  - D = `supabase/migrations/20261106150700_lauf4_wa_ohne_umbenennen.sql` (tour 10, MJ1 de la relecture T9 : le renommage d'un MA emporte `state:wa_ohne` ; `mitarbeiter_umbenennen` de r33 + `wa_ohne_umbenennen_karte`).
+  - B a encore changé au tour 10 (mi-1 : l'orpheline décalée se retrouve par son contenu, même règle que le client) : seule l'empreinte de `bestaetigung_offen` bouge (§2.2).
 - **Rien n'est posé** : ni en staging, ni en prod.
 - **Les empreintes** viennent de pglite : `src` = `md5(prosrc)`, `fd` = `md5(pg_get_functiondef(oid))` (la méthode du coordinateur ; vérifiée sur la prod pour `ma_fristen_glocken` : `8d5494c8…`). La transformation du banc (`ohneSupabaseExtension`) ne touche que les lignes `create extension pg_cron|pg_net`, jamais un corps de fonction : les empreintes valent donc pour la vraie base, si le fichier est joué tel quel.
 
@@ -20,6 +23,7 @@
 | 2 | **A** `20261106120600` | Crée `bestaetigung_offen` (4 arg.) et `bestaetigung_erinnern`, et ajoute le 5e bloc « bestaetigung » à `ma_fristen_glocken`. |
 | 3 | **B** `20261106150200`, dans la même séance que A | B REMPLACE `bestaetigung_offen` (même signature, + `ma_zelle`) et `bestaetigung_erinnern` (absence, liste `ohne:`), et crée les 6 autres fonctions. |
 | 4 | **C** `20261106150500`, AVANT le client (rappel du coordinateur : la pose mae suit droits-fuites 120000–120500, puis 120600, 150200, 150500 ; elle n'entre pas au train 22) | Le droit d'écriture de `state:wa_ohne` (= celui de `state:wa`). Sans C, le client du tour 9 voit l'écriture de la liste refusée : il ne pose alors PAS l'heure d'envoi (voir §4). C est indépendante de A et B. |
+| 4 bis | **D** `20261106150700`, avant ou avec le client | Après r33 `20261029110100` (en prod). Indépendante de A, B, C (sans ligne `state:wa_ohne`, la boucle passe). Sans D, un renommage en équipe recopie la clé d'envoi SANS sa liste : l'orpheline devenue livrable passe pour reçue (MJ1). Le client n'en dépend pas pour fonctionner. |
 | 5 | le client, avec le train 22 | Il lit la RPC `bestaetigung_erinnerungen_woche`, écrit la liste des orphelines dans `state:wa_ohne` puis les clés d'envoi dans `state:wa` (voir §4). |
 
 **Ne jamais poser B avant A.** A, rejouée après B, remet l'ANCIENNE `bestaetigung_offen` et l'ANCIENNE `bestaetigung_erinnern`. D4 perdrait alors l'absence accordée et la liste `ohne:`, sans erreur visible. Si c'est arrivé : rejouer B, qui est idempotente (§3).
@@ -29,9 +33,10 @@
 psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f A
 psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f B
 psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f C
+psql "$URL" -v ON_ERROR_STOP=1 --single-transaction -f D
 ```
-- Ni A, ni B, ni C ne contient de `begin` ou de `commit` au premier niveau (les seuls `begin` sont dans des corps plpgsql) : `--single-transaction` est donc compatible.
-- Inscrire ensuite chaque version au registre `supabase_migrations.schema_migrations` (`20261106120600`, `20261106150200`), selon ta procédure habituelle.
+- Ni A, ni B, ni C, ni D ne contient de `begin` ou de `commit` au premier niveau (les seuls `begin` sont dans des corps plpgsql) : `--single-transaction` est donc compatible.
+- Inscrire ensuite chaque version au registre `supabase_migrations.schema_migrations` (`20261106120600`, `20261106150200`, `20261106150500`, `20261106150700` — les QUATRE ; k1), selon ta procédure habituelle.
 - Si tu passes par `supabase db push`, l'ordre se fait seul.
 
 **Effet extérieur** : le prochain passage du job pg_cron `ma-fristen-glocken` (23 6 * * * UTC, soit 07:23 à Berlin) enverra de VRAIES cloches « Schicht bestätigen » aux MA, à J+1 et J+3 de l'envoi.
@@ -120,7 +125,7 @@ Attendu après B :
 | `bestaetigung_erinnerungen_woche(text)` | `19ed815cc330d67991fa137a0e7572b8` | true |
 | `bestaetigung_iso_tag(text)` | `50ed39dcf95d484e3611231adffa1643` | false |
 | `bestaetigung_name_norm(text)` | `be18d685224d16ec876ae3e2e8939538` | false |
-| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `cb33d85da5c88be71e1940cf750af5d9` (fd `41b328f53f6af8370dcca3ff25bf98fc`) — tour 9 : entrées « position@maId », liste périmée (mi-1) | true |
+| `bestaetigung_offen(timestamp with time zone,jsonb,jsonb,jsonb)` | `4b2b1ac1cb0d2abb9970ef925db8aaf3` (fd `f8a44cf386e77582605772785791e41d`) — tour 10 : entrées « position@maId », l'orpheline décalée se retrouve par son contenu (même règle que le client), sinon liste périmée (mi-1). Les empreintes du tour 9 (`cb33d85…`/`41b328f…`) désignent l'ANCIEN fichier : ne pas poser. | true |
 | `bestaetigung_offen_anwesend(timestamp with time zone,jsonb,jsonb,jsonb,jsonb,jsonb)` | `64ed77d7b8daf9db590619904f83b317` | true |
 | `bestaetigung_trim(text)` | `9a0613d6eff8c9eb10aa75263d32a6c0` | false |
 | `ma_fristen_glocken(date)` | `e979a5746a843eb29b0c32bda5ed1cf0` (inchangée par B) | true |
@@ -149,6 +154,27 @@ Attendu après B :
   `select count(*) from jsonb_object_keys((select value::jsonb from app_state where key = 'state:wa')) k where k like 'ohne:%'` = 0 ;
   et `select count(*) from wochenplan_versand where woche_tag like 'ohne:%'` = 0.
 
+### 2.2 ter Après D
+
+```json
+{
+  "d_fonctions": "select p.oid::regprocedure::text sig, md5(p.prosrc) src, md5(pg_get_functiondef(p.oid)) fd, p.prosecdef sd, coalesce(p.proacl::text, '') acl from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('mitarbeiter_umbenennen', 'wa_ohne_umbenennen_karte', 'r33_umbenennen_karte') order by 1",
+  "d_wa_ohne_dans_la_cascade": "select position('state:wa_ohne' in prosrc) > 0 from pg_proc where proname = 'mitarbeiter_umbenennen' and pronamespace = 'public'::regnamespace",
+  "d_regle": "select public.wa_ohne_umbenennen_karte('{\"t_jon doe\":\"b0:t2:p1@,b0:t0:p0@ma-7\"}'::jsonb, public.namens_schluessel('Jon Doe'), 'Jonathan Doe', 'ma-9')"
+}
+```
+
+| fonction | src | fd | sd |
+|---|---|---|---|
+| `mitarbeiter_umbenennen(text,text,text)` | `5db1e3f33b7a702489960370efda2db8` | `615bb112d76f5ec4491f99a3d20becbc` | true |
+| `wa_ohne_umbenennen_karte(jsonb,text,text,text)` | `4151c40e0170611eff4fa7fbc650689f` | `e52098a8571506f8abbdf59f0299afb8` | false |
+| `r33_umbenennen_karte(jsonb,text,text,text)` | `5e5e994841b6684aa7f6276c4b97ed41` (INCHANGÉE par D) | `b0082344d05e787f1b636bbf93bbf7ae` | false |
+
+- `d_wa_ohne_dans_la_cascade` = true.
+- `d_regle` : `zahl` = 1, `karte` = `{"t_jon doe": "b0:t0:p0@ma-7", "t_jonathan doe": "b0:t2:p1@"}` (l'ordre des clés est celui de jsonb) : l'entrée sans maId suit la cellule renommée ; celle de ma-7 reste.
+- Droits : comme r33 (`mitarbeiter_umbenennen` et `wa_ohne_umbenennen_karte` : `authenticated`, `service_role` ; ni `anon` ni `public`).
+- **Sauvegarde (MJ4)** : rien à poser — `state:wa_ohne` entre dans `BACKUP_KEYS` côté client (`src/lib/backup.js`).
+
 ### 2.3 Premier passage réel (ou le lendemain matin)
 
 ```json
@@ -165,6 +191,7 @@ Attendu après B :
 
 ## 3. Preuve d'idempotence (pglite, codes nus)
 
+- **Tour 10** : `scratchpad/pose/idem10.mjs` = `idem9.mjs` + D (D rejouée ×2 ; A, B, C, D rejouées ×2 ; catalogue étendu à `mitarbeiter_umbenennen`, `wa_ohne_umbenennen_karte`, `r33_umbenennen_karte`), avec 120510 de `origin/coord/droits-fuites` copiée le temps du jeu. `C_x2=0 D_x2=0 B_x2=0 ABCD_x2=0`, `lauf=gelaufen ohne_liste_unlesbar=false`, `A_seule lauf=gelaufen`, `B_reposee=0`, `C_retour_puis_repose=0`, **`EXIT_IDEM=0`**, joué deux fois (`E1=0`, `E2=0`, sorties identiques). Bancs : `tour10-t9-majeurs-pglite.test.js` 6/6 (rouge d'avant mesuré : r33 seule laisse la liste sous l'ancien nom ; parité SQL = JS sur 300 cartes), `lot-d4-abwesenheit-letzte-pglite.test.js` 43/43.
 - **Script** : `scratchpad/pose/idem9.mjs` de la session du lot (recopié en annexe A). Il joue toutes les migrations du dépôt (A, B, C comprises), puis `seed.sql`, avec `state:wa`, `state:conf2` et `state:wa_ohne` lisibles. Catalogue comparé : signature, `md5(prosrc)`, `md5(pg_get_functiondef)`, SECURITY DEFINER, ACL, config, résultat, et les lignes `state:wa` / `state:wa_ohne` de l'Ergänzung.
 
 | étape | code |
@@ -216,7 +243,7 @@ Attendu après B :
 
 ## 5. Retour arrière si la pose échoue à mi-chemin
 
-- **Dans un fichier** : avec `--single-transaction` (ou `db push`), une erreur annule tout le fichier. Il n'y a rien à défaire ; on corrige et on rejoue (les deux fichiers sont idempotents, §3).
+- **Dans un fichier** : avec `--single-transaction` (ou `db push`), une erreur annule tout le fichier. Il n'y a rien à défaire ; on corrige et on rejoue (les QUATRE fichiers A, B, C, D sont idempotents, §3).
 - **Entre A et B** (A posée, B tombée) : l'état est cohérent et a été joué au banc (§3, « A seule »).
   - Notschalter à `aus`.
   - Puis, au choix : reposer B une fois corrigée, ou retirer A ci-dessous.
@@ -246,6 +273,7 @@ Attendu après B :
   - Contrôle : `pre_ma_fristen_glocken_md5` = `c96419b54ae2cb4c0259ff45d29a1576` et `pre_lot_absent` = 0 ligne.
   - Les cloches déjà envoyées restent dans `notifications`. Le retour arrière ne les retire pas : le lot ne supprime jamais, il retire seulement.
 - **Retirer C** : `delete from public.app_state_schreibmatrix_ergaenzung where muster = 'state:wa_ohne';`. À ne faire qu'avec un client SANS le tour 9 : sinon ses envois ne se soldent plus (§4 c).
+- **Retirer D** : rejouer la fonction `mitarbeiter_umbenennen` de `20261029110100` (de `create or replace function public.mitarbeiter_umbenennen` à la fin du fichier : fonction, revoke, grant, comment), puis `drop function if exists public.wa_ohne_umbenennen_karte(jsonb, text, text, text);`. Contrôle : `d_wa_ohne_dans_la_cascade` = false. Effet : un renommage en équipe ne porte plus la liste (le repli client, lui, la porte toujours).
 - **Registre** : après un retour arrière, retirer la ou les versions de `supabase_migrations.schema_migrations` (ou `supabase migration repair --status reverted`).
 
 ---
