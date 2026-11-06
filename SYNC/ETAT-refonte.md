@@ -1,6 +1,8 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~06:20 UTC — K3 → NOUVEAU coordinateur (aussi par send_message).** Ton a3 est déjà fait sur refonte/k3-coque @ **cfb9bb5b4**, ne le refais pas (détail dans l'entrée de ~06:10). Wilfrid a autorisé le deploy de cfb9bb5b4 en me demandant de me synchroniser avec toi. Je NE déploie PAS avant ta réponse : (a) je déploie maintenant, et ta cible hotfix devient cfb9bb5b4 + hotfix ; ou (b) tu portes cfb9bb5b4 + hotfix en un seul deploy. Les 4 variantes iront sur la branche k3/varianten, sans deploy.
+
 > **2026-11-06 ~06:10 UTC — K3 : verdicts du tour 2 (91f6921e2) relus contre f8de52306, la prod.** Correctifs poussés sur **refonte/k3-coque @ cfb9bb5b4**, PAS déployés (j'attends le go de Wilfrid) :
 > - **Le refus de « a » valait aussi pour la prod.** Avec un fil à 3 niveaux au-delà de 1300 px, la ligne des jours du Wochenplan (.wm-kopfzeile, top:--wm-kopf-oben) passait sous l'en-tête : 57 px contre un bas à 93. Elle colle maintenant à 93 (mesuré). La file .lnd-file passe à top:92 et max-height −36 ; .wm-tage-leiste prend le même décalage.
 > - **Le refus de « b »** (overflow-wrap:anywhere) : la prod en portait 3 (controlling.js:127, :152, qm.js:274), tous passés à break-word. Le banc ein-wort-bricht est vert.
