@@ -392,3 +392,6 @@ réveillera.
 - Banc abfrage : scénarios ①②, a–g (PREUVE-B2) et ⑧ ; 11 tests. Banc serveur : 13 tests.
 - Prochain geste : attendre le verdict du tour 3. Ensuite, RENDU final et arrêt. Ordre du coordinateur à 17:23Z : ne plus rien faire de nouveau.
 - Tout poussé : `origin/coord/anrufen-glocke` = `935734250`, arbre propre.
+- 17:28Z, coordinateur : le RENDU du tour 3 est reçu, et `935734250` / `830cecf23a5d` sont vérifiés.
+  - La relecture adverse du tour 3 n'est PAS lancée, faute d'usage. **C'est au repreneur de la faire.**
+  - Le train 22 garde `03af31c40` tant que cette relecture n'est pas rendue.
