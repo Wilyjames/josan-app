@@ -32,3 +32,13 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
     semaine, le toast dit « neu laden » mais rien ne la rejoue. Non traité ici (file de reprise = changement plus large) ;
     à prendre en suite si A le décide. Détection prod : requête R1-02.
   · Patch App.jsx : 9 lignes modifiées, 22520 inchangé.
+- 2026-11-06 (5) : JETON A (20261106T214101Z-A-B_r1-h5fd) — App.jsx 607/6934/9482/9488 POSÉS, texte exact de la 1re DEMANDE.
+  · RESTE (extension demandée à A) : 2052/2082/2088 (`nurAnzeige`, m1), 8596/8616 (dupB, R5/ZF-06 bis) et 9482 en
+    `nurAnzeige` — r1-reindex-app-extension.patch. Jusque-là le banc r1-ist-gleitet ⑤⑦⑨ est ROUGE (attendu) :
+    NE PAS PRENDRE AU TRAIN avant l'extension.
+  · ZF-06 REFUSÉ par C.aud-zeit (garde serveur trg_15z refuse le déplacement d'une case avec meldung/geprueft) →
+    migration 20261107137500_r1_ist_garde_reine_verschiebung.sql : la garde reconnaît un DÉPLACEMENT PUR (case identique,
+    même semaine/jour, rangée du dessous qui remonte ou autre Kasten, source quittée). Banc pglite r1-zf06-garde-server
+    (repris de C.aud-zeit 808c762b0) : rouge sans migration (2/4), vert avec (8/8 dont copie/retouche/descente refusées) ;
+    mutants SQL 4/4 tués. Banc g2-ist-garde : son monde « sans la migration » saute aussi 20261107137500 (8/8).
+    APPLICATION de la migration : geste de A (staging puis prod).
