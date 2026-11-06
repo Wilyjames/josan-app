@@ -67,7 +67,7 @@ import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
@@ -191,6 +191,9 @@ async function main() {
   const alt = unpackWeek(jsonOderNull(jetzt.value) || {});
   const neu = unpackWeek(packWeek(ausKlassor.week));
   const entschieden = namenAnwenden(neu);
+  //  06.11.2026 (okt-entscheidungen) : le matériel décidé prend le nom et
+  //  l'identifiant du Lager ; le texte qui n'a pas de champ est gardé et dit.
+  const material = materialAnwenden(neu);
   //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
   //  case qui la nomme reçoive son identifiant par la règle commune.
   const neueFiches = fichenPlanen(mitarbeiter, uid);
@@ -230,6 +233,15 @@ async function main() {
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
+  console.log(`\n  NOMS SANS FICHE PAR DÉCISION (06.11), cases laissées telles que le classeur les écrit (${aufgeloest.ohneFiche.length}) :`);
+  for (const o of aufgeloest.ohneFiche) console.log(`    ! « ${o.roh} » × ${o.zellen}`);
+  const offenDecide = offen.filter((n) => istOffenBleiben(n.roh));
+  console.log(`\n  NOMS LAISSÉS OUVERTS PAR DÉCISION (06.11), sans fiche (${offenDecide.length}) :`);
+  for (const n of offenDecide) console.log(`    ! « ${n.roh} » × ${n.zellen}`);
+  console.log(`\n  MATÉRIEL RATTACHÉ AU LAGER (06.11) (${material.treffer.length}) :`);
+  for (const m2 of material.treffer) console.log(`    · Kasten ${m2.bi} : « ${m2.von} » → « ${m2.nach} » (${m2.artikelId})`);
+  console.log(`  TEXTE DU CLASSEUR GARDÉ, l'entrée matériel n'a pas de champ libre (${material.textGehalten.length}) :`);
+  for (const g of material.textGehalten) console.log(`    ! Kasten ${g.bi} : « ${g.name} » garde « ${g.rest} » dans son nom (${g.artikelId})`);
   console.log(`\n  TEXTES QUI NE SONT PAS DES NOMS, aucune fiche créée pour eux (${aufgeloest.keineNamen.length}) :`);
   for (const k of aufgeloest.keineNamen)
     console.log(`    ! « ${k.roh} » × ${k.zellen}${k.maId ? `   PORTE DÉJÀ LA FICHE ${k.maId} — à retirer par la main qui pose` : ""}`);
@@ -335,7 +347,7 @@ async function main() {
   console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
   const rapport = sicherungZiel(`WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
-    vorher, nachher, kontrolle, entschieden, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
+    vorher, nachher, kontrolle, entschieden, material, ohneFiche: aufgeloest.ohneFiche, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
     tage, umschluesseln: { familien: recal.familien.map(({ neu: _n, ...f }) => ({ ...f, beiseite: f.beiseite.map(({ wert: _w, ...b }) => b) })), beiseiteKey: recal.beiseiteNeu ? recal.beiseiteKey : null, unbehandelt: recal.unbehandelt, geschrieben: recalGeschrieben },
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
