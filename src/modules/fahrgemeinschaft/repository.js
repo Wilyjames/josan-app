@@ -20,7 +20,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
 // silence : son « durchgeführt » nourrit l'économie réelle de la Statistik.
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // H3 (06.11.2026) : la lecture TOMBÉE se demande à lib/leseFehler.js
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
 // 04.09.2026, constructeur B — la CORBEILLE de la Fahrt supprimée (règle du
@@ -51,12 +51,12 @@ const gleich = (x) => String(x || "").trim().toLowerCase();
  *  pouvoir SAUTER celles d'un mois clos, pas lever au premier venu. Même
  *  lecture, même indulgence devant l'inconnu (date illisible, magasin muet :
  *  « pas fermé »), deux usages. */
-async function monatGeschlossen(datum) {
+async function monatStand(datum) {   // H3 (06.11.2026) — TROIS états : true clos · false ouvert, lu sainement · null INCONNU (magasin levé, ou lecture de state:monatsabschluss tombée : son repli {} dirait « ouvert » sans le savoir)
   const m = String(datum || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(m)) return false;
-  try { return !!(await abschlussRepository.istGeschlossen(m)); }
-  catch { return false; }
-}
+  let zu; try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch (e) { console.warn("[fahrgemeinschaft] Monatsabschluss unlesbar", m, e); return null; }
+  return zu ? true : (leseFehlerFuer(ABSCHLUSS_KEY) ? null : false); }
+async function monatGeschlossen(datum) { return (await monatStand(datum)) === true; }   /* les GESTES : l'inconnu ne refuse pas (inchangé) */ async function monatFuerHintergrundZu(datum) { return (await monatStand(datum)) !== false; }   /* H3 : les écrivains de FOND (aktualitaetPruefen, stornoKaskade) — personne n'a demandé l'écriture, l'inconnu vaut CLOS */
 
 async function monatSperrePruefen(datum, was) {
   const m = String(datum || "").slice(0, 7);
@@ -1385,7 +1385,7 @@ const _fahrgemeinschaften = {
    *  Best-effort et jamais bloquant : un échec ici ne doit pas manger
    *  l'annulation elle-même. */
   async stornoKaskade({ datum, baustelle, eintraege = [] }, akteur) {
-    const alt = await _fahrgemeinschaften.liste();
+    const alt = await _fahrgemeinschaften.liste(); if (leseFehlerFuer(FAHRGN_KEY)) { console.warn("[fahrgemeinschaft] Storno-Kaskade übersprungen — Fahrgemeinschaften nicht sicher gelesen"); return []; }   // H3 : lecture tombée (miroir ou {}) → la clé ENTIÈRE n'est pas réécrite dessus
     const roh = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
     // BUGS-947 S133-6 : la cascade ne consultait AUCUNE garde de mois — elle
     // reecrivait donc le statut de Fahrgemeinschaften d un mois arrete. Elle
@@ -1393,7 +1393,7 @@ const _fahrgemeinschaften = {
     // ferme. Ce qu il contient reste tel qu il a ete arrete.
     const betroffen = [];
     for (const b of roh) {
-      if (await monatGeschlossen(b.fg && b.fg.datum)) continue;
+      if (await monatFuerHintergrundZu(b.fg && b.fg.datum)) continue;   // H3 : mois inconnu = clos
       betroffen.push(b);
     }
     if (!betroffen.length) return [];
@@ -1433,7 +1433,7 @@ const _fahrgemeinschaften = {
    *  d'AUJOURD'HUI. Problème trouvé → statut Problem + fiche + cloches
    *  ciblées à id déterministe (elles se remplacent, ne s'empilent pas). */
   async aktualitaetPruefen({ datum, eintraege = [], fahrzeuge = [], sperreFn = null, fuehrerscheine = null }, akteur) {
-    const alt = await _fahrgemeinschaften.liste();
+    const alt = await _fahrgemeinschaften.liste(); if (leseFehlerFuer(FAHRGN_KEY)) { console.warn("[fahrgemeinschaft] Aktualitätsprüfung übersprungen — Fahrgemeinschaften nicht sicher gelesen"); return []; }   // H3 : lecture tombée → rien n'est réécrit
     const befunde = [];
     let geaendert = false;
     const neu = [];
@@ -1444,7 +1444,7 @@ const _fahrgemeinschaften = {
       // exception emporterait les autres Fahrten avec elle) : il SAUTE la
       // pièce d'un mois payé, exactement comme les portes de ce module
       // refusent de la toucher.
-      if (await monatGeschlossen(fg.datum)) { neu.push(fg); continue; }
+      if (await monatFuerHintergrundZu(fg.datum)) { neu.push(fg); continue; }   // H3 : mois inconnu = clos
       const probleme = fgAktualitaet(fg, { eintraege, fahrzeuge, sperreFn, fuehrerscheine });
       if (!probleme.length) { neu.push(fg); continue; }
       geaendert = true;

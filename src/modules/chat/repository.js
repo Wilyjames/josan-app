@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
@@ -48,7 +48,7 @@ import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { sitzungTotSchonGemeldet } from "../../lib/sitzung-tot.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -1484,21 +1484,21 @@ const _chatRepositoryRoh = {
     });
     if (!moves.length) return 0;
     moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
-    for (const m of moves) {
-      const store = await sGet(CHAT_KONV_KEY(m.von), null);
-      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
-      await sSet(CHAT_KONV_KEY(m.von), null);
-    }
+    const unsicher = (k) => !!leseFehlerFuer(k) || !frischGelesen(k) || (!DEMO && sitzungTotSchonGemeldet()); const ungelesen = unsicher("state:chatindex") ? ["state:chatindex"] : []; const stores = []; // H3 · FAIL-CLOSED (détail sous l'index)
+    if (!ungelesen.length) for (const m of moves) { const k = CHAT_KONV_KEY(m.von); stores.push(await sGet(k, null)); if (unsicher(k)) { ungelesen.push(k); break; } } if (ungelesen.length) { try { await logEreignis({ domaene: "chat", aktion: "faeden_verschieben_abgelehnt", ref: weekTag, details: { weekTag, abBi, grund: "lesung_unsicher", schluessel: ungelesen.slice(0, 20) } }); } catch { /* le refus reste */ } console.warn("[chat] bloeckeVerschieben abgelehnt — Lesung unsicher:", ungelesen.length); return 0; }
+    for (let i = 0; i < moves.length; i++) if (stores[i] != null) await sSet(CHAT_KONV_KEY(moves[i].nach), stores[i]);
+    // copies d'abord (descendant : aucune collision), l'index ensuite, puis ne
+    // sont vidées que les clés lues, copiées, et qu'aucune copie n'a réoccupées.
     await sSet("state:chatindex", indexNeu);
-    // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
-    // tout »). Ce geste RENOMME des fils entiers : chaque conversation
-    // bi ≥ abBi change d'identité et suit une AUTRE Baustelle, et l'ancienne
-    // clé est mise à `null`. C'est la seule écriture du module qui puisse
-    // faire croire qu'un message a été dit sur un autre chantier — et elle se
-    // faisait sans un mot. Le journal nomme donc le décalage, sa semaine, son
-    // point de départ et le compte de fils emportés ; les paires von → nach
-    // sont bornées (les vingt premières) pour qu'une semaine large n'écrive
-    // pas une entrée de journal illisible.
+    const besetzt = new Set(moves.filter((m, i) => stores[i] != null).map((m) => m.nach));
+    for (let i = 0; i < moves.length; i++) if (stores[i] != null && !besetzt.has(moves[i].von)) await sSet(CHAT_KONV_KEY(moves[i].von), null);
+    // H3 (06.11.2026, tours 1-2) — tout est lu AVANT toute écriture ; chaque clé est jugée JUSTE APRÈS SA lecture : un 401
+    // passe par sitzungTotMelden (pas leseFehlerMelden) et une lecture réussie ensuite (même clé, ou la session) en efface
+    // la trace — `frischGelesen` (faux après TOUTE lecture tombée) la garde. Une lecture incertaine annule tout : ni copie,
+    // ni null, ni index. 03.09.2026 — dette des écritures muettes (n°158) : ce geste RENOMME des fils entiers (chaque fil
+    // bi ≥ abBi suit une AUTRE Baustelle, l'ancienne clé est vidée) — la seule écriture du module qui puisse faire croire
+    // qu'un message a été dit sur un autre chantier. Le journal nomme le décalage, sa semaine, son point de départ et le
+    // compte de fils emportés ; les paires von → nach sont bornées (les vingt premières) pour rester lisibles.
     await logEreignis({
       domaene: "chat", aktion: "faeden_verschoben", ref: weekTag,
       vorher: moves.map((m) => m.von).slice(0, 20).join(", "),
