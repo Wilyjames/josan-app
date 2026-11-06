@@ -9,5 +9,9 @@
  "r9_3_fichiers_temporaires": "select temp_files, temp_bytes, stats_reset from pg_stat_database where datname = current_database()",
  "r9_4_app_state_ecritures": "select n_tup_ins, n_tup_upd, n_tup_hot_upd, n_tup_del, n_live_tup, n_dead_tup, pg_total_relation_size('public.app_state') as octets_total, pg_relation_size('public.app_state') as octets_tas from pg_stat_user_tables where relid = 'public.app_state'::regclass",
  "r9_5_signal_ecritures": "select n_tup_ins, n_tup_upd, n_tup_del, n_live_tup from pg_stat_user_tables where relname = 'app_state_signal'",
- "r9_6_declencheurs_app_state": "select t.tgname, p.proname as fonction, (t.tgtype & 1) = 1 as par_ligne, pg_get_triggerdef(t.oid) like '% WHEN %' as avec_when from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.app_state'::regclass and not t.tgisinternal order by t.tgname"
+ "r9_6_declencheurs_app_state": "select t.tgname, p.proname as fonction, (t.tgtype & 1) = 1 as par_ligne, pg_get_triggerdef(t.oid) like '% WHEN %' as avec_when from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.app_state'::regclass and not t.tgisinternal order by t.tgname",
+ "r8_6_slots_logiques": "select slot_name, plugin, slot_type, active, pg_wal_lsn_diff(pg_current_wal_lsn(), confirmed_flush_lsn) as retard_octets from pg_replication_slots order by 1",
+ "r8_7_slots_decodage": "select slot_name, spill_txns, spill_bytes, stream_txns, stream_bytes, total_txns, total_bytes, stats_reset from pg_stat_replication_slots order by 1",
+ "r8_8_wal": "select wal_records, wal_fpi, wal_bytes, stats_reset from pg_stat_wal",
+ "r8_9_toast_app_state": "select pg_relation_size(reltoastrelid) as toast_octets from pg_class where oid = 'public.app_state'::regclass"
 }

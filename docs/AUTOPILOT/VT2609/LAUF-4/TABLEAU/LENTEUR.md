@@ -108,3 +108,17 @@ Contrainte : `pg_stat_statements` est absent en prod ; staging et prod sont inte
 
 ### Ordre proposé
 r8 + r9 (lecture seule, coordinateur) → 10 local (boot + MA, avant/après) → banc PGlite des déclencheurs (9) → leviers 8a/8b → 9 (migrations) → 8c à cadrer.
+
+## Point 8 — analyse après les chiffres prod (06.11 18:56Z), sans code
+- CORRECTION de mon plan : il n'y a PAS 13 abonnements `postgres_changes` par onglet. `tabellen_rt` (11 tables) est mort : `starteTabellenRealtime` n'est plus importé nulle part, et ses tables ont quitté la publication (migration 20261105030400). Par onglet, il reste 4 canaux sur UNE WebSocket :
+  - `app_state_rt` → `postgres_changes` sur `app_state_signal` (`supabase.js:514`), après la connexion ;
+  - `rechte_rt` → `postgres_changes` sur `role_permissions` (`rechte.js:148`), ouvert dès le chargement du module, même avant la connexion ;
+  - broadcast privé (`data/broadcast.js`) et présence `dispoteam` (`dispoteam/hooks.js:65`, Dispo seulement) : sans publication, hors du décodeur WAL.
+- Prod le confirme : publication = 2 tables ; 3 abonnements serveur (role_permissions 2, signal 1) au moment de la lecture.
+- Volumes (depuis le démarrage du cluster, `stats_reset` null) : signal 80 626 mises à jour ; role_permissions 1 425 insertions / 94 suppressions ; app_state 86 985 mises à jour (85 786 HOT), 61,5 Mo dont l'essentiel en TOAST.
+- Leviers du plan, chiffrés avec ces données :
+  - 8a (publication) : déjà minimale (2 tables) → gain nul, abandonné.
+  - 8b (`rechte_rt`) : ≈ 1 500 changements au total sur la vie de la base → l'évaluation par abonné est négligeable → gain non chiffrable, abandonné.
+  - 8c (signal en broadcast) : 80 k changements × abonnés présents (1 à quelques-uns) ; sans `pg_stat_statements`, ni le temps par changement ni la part de Realtime ne se mesurent → non proposé.
+- Hypothèse restante, à MESURER avant tout levier : le décodage logique lit TOUT le WAL, y compris les réécritures d'`app_state` (valeurs de centaines de Ko, TOAST), même si `app_state` n'est pas publiée. Si c'est le poste dominant, le levier n'est pas Realtime mais le volume WAL d'`app_state` : ne plus réécrire la copie KV entière à chaque écriture de ligne (mineur 3.9 de l'audit), ne plus réécrire `plan:praesenz:*` à l'identique (lot hygiène, prio 8). Requêtes ajoutées : r8_6 (slots et retard), r8_7 (`pg_stat_replication_slots` : octets décodés et débordés), r8_8 (`pg_stat_wal`), r8_9 (TOAST d'app_state). Deux lectures à 24 h d'intervalle donnent le débit WAL et la part décodée par le slot Realtime.
+- Constat annexe (aucune correction nécessaire) : `versionsTout` saute l'invalidation des racines chat/notifications quand `tabellen_rt` est « SUBSCRIBED ». Ce canal ne s'ouvre plus jamais, la condition est donc toujours fausse et le filet de 2 min les relit : comportement correct, code mort à nettoyer un jour.
