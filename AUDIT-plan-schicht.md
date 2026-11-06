@@ -105,3 +105,4 @@ Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le pl
 ## Relectures de correctifs
 
 - **PS-06 · lot r1-reindex (B.r1) · 145fb1cfc + patch App.jsx : ACCEPTÉ.** Banc PS-06 3/3 vert sur la tête. Réserve **m1** : les setters App.jsx (`durchTor:false`, `setPsaq`) réécrivent la clé entière juste après l'écriture du module, d'où une double écriture et un risque de fusion positionnelle en cas de collision.
+- **PS-06 · r1-reindex · 1205c11a6 : ACCEPTÉ, m1 levé** (`nurAnzeige` : écran seul, le magasin est déjà écrit sur les deux chemins). 29/29 verts, esbuild OK.
