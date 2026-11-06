@@ -26,62 +26,86 @@
 //  Les valeurs ne s'impriment pas (données personnelles) : ids et champs.
 //  Fonctions PURES : le banc les joue sans base.
 // ============================================================
-import { ficheAusZeile, ficheGleich } from "../../data/repositories/stammdatenTabellen.js";
+import { ficheAusZeile } from "../../data/repositories/stammdatenTabellen.js";
 
 /** La valeur telle que le journal de l'écran l'écrit (App.jsx, `mitarbeiter_geaendert`). */
 export const alsJournalText = (v) => (v == null || v === "" ? "—" : Array.isArray(v) ? (v.length ? String(v) : "—") : String(v));
 
 const AKTIV_AKTIONEN = { buero_fiche_geloescht: "false", buero_fiche_wiederhergestellt: "true" };
 
-/** Les champs de premier niveau où deux fiches diffèrent (sans `id`). */
-export function felderDiff(a, b) {
-  const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
-  keys.delete("id");
-  return [...keys].filter((k) => !ficheGleich((a || {})[k] ?? null, (b || {})[k] ?? null)).sort();
+//  06.11.2026 (coordinateur) — LA DÉCISION SUR EMPREINTES. Le fichier de
+//  l'essai à blanc ne rapatrie plus les valeurs (pin, naissance, téléphone
+//  d'urgence…) : --abfragen rend, par champ, deux EMPREINTES calculées par
+//  la base (`h` = md5 de la valeur jsonb, `jt` = md5 du texte que le journal
+//  écrirait) et, pour le journal, l'empreinte de `nachher`. La décision
+//  (`r2Entscheiden`) ne compare QUE des jetons : les mêmes règles tournent
+//  sur les empreintes (essai, plan) ou sur les valeurs (au moment d'écrire,
+//  relues par la même porte), et l'écriture exige que les deux décisions
+//  soient égales.
+
+const tri = (v) => (Array.isArray(v) ? v.map(tri)
+  : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, tri(v[k])])) : v);
+/** Le jeton d'une VALEUR (même rôle que les empreintes de la base). */
+export const wertToken = (v) => ({ h: JSON.stringify(tri(v === undefined ? null : v)), jt: alsJournalText(v) });
+export const WERT_LEER = wertToken(null);
+const felderToken = (fiche) => Object.fromEntries(Object.entries(fiche || {}).filter(([k]) => k !== "id").map(([k, v]) => [k, wertToken(v)]));
+/** Les lignes du journal en jetons : `nachherT` est le texte que l'écran
+ *  écrit ; la suppression/restauration du bureau dit « false »/« true ». */
+export function journalAusWerten(rows) {
+  return (rows || []).map((e) => {
+    const d = (e && e.payload && typeof e.payload === "object" ? (e.payload.details || e.payload) : null) || {};
+    return { id: e.id, am: e.am, aktion: e.aktion, ref_text: e.ref_text, feld: d.feld ?? null,
+      nachherT: AKTIV_AKTIONEN[e.aktion] || (e.nachher == null ? "—" : String(e.nachher)) };
+  });
 }
 
-/** La dernière ligne du journal qui dit la valeur d'un champ de cette fiche. */
+/** Les champs de premier niveau où deux jeux de jetons diffèrent (absent = null). */
+export function felderDiff(a, b, leer = WERT_LEER) {
+  const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+  keys.delete("id");
+  return [...keys].filter((k) => ((a || {})[k] || leer).h !== ((b || {})[k] || leer).h).sort();
+}
+/** Pour --pruefen et les bancs : deux FICHES (valeurs) diffèrent-elles, et où. */
+export const fichenDiff = (a, b) => felderDiff(felderToken(a), felderToken(b));
+
+/** La dernière ligne du journal (en jetons) qui dit la valeur d'un champ. */
 export function letzteAussage(journal, id, feld) {
   let best = null;
   for (const e of journal || []) {
     if (!e || String(e.ref_text) !== String(id)) continue;
-    const d = (e.payload && typeof e.payload === "object" ? (e.payload.details || e.payload) : null) || {};
-    let nachher = null;
-    if (e.aktion === "mitarbeiter_geaendert" && d.feld === feld) nachher = e.nachher;
-    else if (feld === "aktiv" && AKTIV_AKTIONEN[e.aktion]) nachher = AKTIV_AKTIONEN[e.aktion];
-    else continue;
+    if (!((e.aktion === "mitarbeiter_geaendert" && e.feld === feld) || (feld === "aktiv" && AKTIV_AKTIONEN[e.aktion]))) continue;
     const t = Date.parse(e.am instanceof Date ? e.am.toISOString() : e.am);
-    if (!best || t > best.t || (t === best.t && String(e.id) > String(best.id))) best = { t, id: e.id, aktion: e.aktion, nachher: nachher == null ? "—" : String(nachher) };
+    if (!best || t > best.t || (t === best.t && String(e.id) > String(best.id))) best = { t, id: e.id, aktion: e.aktion, nachher: e.nachherT };
   }
   return best;
 }
 
 /**
- * @param {object} p
- * @param {Array}  p.blob     sd.mitarbeiter
- * @param {Array}  p.zeilen   les lignes de stammdaten_fichen_lesen (avec fiche_version)
- * @param {Array}  p.journal  event_log domaene stammdaten { id, am, aktion, ref_text, nachher, payload }
+ * LE CŒUR, sur jetons.
+ * @param {Array} p.blob    [{ id, ohneName, felder: { champ: { h, jt } } }]
+ * @param {Array} p.zeilen  [{ id, version, felder }]
+ * @param {Array} p.journal [{ id, am, aktion, ref_text, feld, nachherT }]
+ * @param {{h, jt}} p.leer  le jeton d'un champ absent (= null)
  */
-export function r2Plan({ blob, zeilen, journal }) {
-  const B = new Map((Array.isArray(blob) ? blob : []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
-  const Z = new Map((Array.isArray(zeilen) ? zeilen : []).filter((r) => r && r.source_key).map((r) => [String(r.source_key), { fiche: ficheAusZeile(r), version: Number(r.fiche_version || 0) }]));
+export function r2Entscheiden({ blob, zeilen, journal, leer = WERT_LEER }) {
+  const B = new Map((blob || []).map((b) => [String(b.id), b]));
+  const Z = new Map((zeilen || []).map((z) => [String(z.id), z]));
   const faelle = [];
   for (const [id, b] of B) {
     const z = Z.get(id);
     if (!z) { faelle.push({ id, art: "beiseite", grund: "aucune ligne en table pour cette fiche (hors du cas R2)", felder: [] }); continue; }
-    //  On compare ce que la ligne PEUT porter : les champs que ficheAusZeile rend, plus les autres (weitere).
-    const felder = felderDiff(b, z.fiche);
+    const felder = felderDiff(b.felder, z.felder, leer);
     if (!felder.length) continue;
-    const ohneName = !(typeof b.name === "string" && b.name.trim());
+    const ohneName = !!b.ohneName;
     const urteile = felder.map((f) => {
       const a = letzteAussage(journal, id, f);
       if (!a) return { feld: f, seite: null, grund: "aucune ligne du journal ne nomme ce champ" };
-      const blobGleich = alsJournalText(b[f]) === a.nachher, zeileGleich = alsJournalText(z.fiche[f]) === a.nachher;
+      const blobGleich = ((b.felder || {})[f] || leer).jt === a.nachher, zeileGleich = ((z.felder || {})[f] || leer).jt === a.nachher;
       if (blobGleich === zeileGleich) return { feld: f, seite: null, am: a.t, grund: blobGleich ? "les deux côtés disent la valeur du journal" : "aucun côté ne dit la valeur du journal" };
       return { feld: f, seite: blobGleich ? "blob" : "zeile", am: a.t, ereignis: a.id };
     });
     const seiten = [...new Set(urteile.map((u) => u.seite))];
-    const basis = { id, felder, urteile, ohneName, blobFiche: b, zeileFiche: z.fiche, zeileVersion: z.version };
+    const basis = { id, felder, urteile, ohneName, zeileVersion: z.version };
     if (seiten.includes(null)) { faelle.push({ ...basis, art: "beiseite", grund: `indécidable : ${urteile.filter((u) => !u.seite).map((u) => `${u.feld} (${u.grund})`).join(" ; ")}` }); continue; }
     if (seiten.length > 1) { faelle.push({ ...basis, art: "beiseite", grund: `les champs ne font pas foi du même côté (${urteile.map((u) => `${u.feld}→${u.seite}`).join(", ")})` }); continue; }
     if (seiten[0] === "blob") {
@@ -94,6 +118,27 @@ export function r2Plan({ blob, zeilen, journal }) {
   for (const [id] of Z) if (!B.has(id)) faelle.push({ id, art: "beiseite", grund: "ligne sans fiche au blob (hors du cas R2)", felder: [] });
   return faelle;
 }
+
+/**
+ * La même décision sur les VALEURS (au moment d'écrire) ; chaque cas porte
+ * alors ses fiches (blobFiche, zeileFiche) pour l'écriture.
+ * @param {Array} p.blob    sd.mitarbeiter
+ * @param {Array} p.zeilen  les lignes (forme de stammdaten_fichen_lesen)
+ * @param {Array} p.journal event_log { id, am, aktion, ref_text, nachher, payload }
+ */
+export function r2Plan({ blob, zeilen, journal }) {
+  const BF = new Map((Array.isArray(blob) ? blob : []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const ZF = new Map((Array.isArray(zeilen) ? zeilen : []).filter((r) => r && r.source_key).map((r) => [String(r.source_key), { fiche: ficheAusZeile(r), version: Number(r.fiche_version || 0) }]));
+  const faelle = r2Entscheiden({
+    blob: [...BF].map(([id, m]) => ({ id, ohneName: !(typeof m.name === "string" && m.name.trim()), felder: felderToken(m) })),
+    zeilen: [...ZF].map(([id, z]) => ({ id, version: z.version, felder: felderToken(z.fiche) })),
+    journal: journalAusWerten(journal) });
+  return faelle.map((f) => (BF.has(f.id) && ZF.has(f.id) ? { ...f, blobFiche: BF.get(f.id), zeileFiche: ZF.get(f.id).fiche } : f));
+}
+
+/** Deux décisions disent-elles la même chose (cas, côté, champs) ? */
+export const entscheidungKern = (faelle) => (faelle || []).map((f) => ({ id: f.id, art: f.art, felder: f.felder, grund: f.grund }))
+  .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
 /** Le blob avec les fiches remplacées par celles des lignes (ordre gardé). */
 export function blobMitZeilen(sd, ersatz) {

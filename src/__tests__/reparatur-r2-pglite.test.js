@@ -12,12 +12,13 @@ import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
-import { main, R2_ABFRAGEN } from "../../scripts/reparatur/r2-stammdaten.mjs";
+import { main, R2_ABFRAGEN, R2_WERTE, ausHash } from "../../scripts/reparatur/r2-stammdaten.mjs";
 import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
-import { alsJournalText, letzteAussage } from "../lib/reparatur/r2Stammdaten.js";
+import { alsJournalText, letzteAussage, journalAusWerten, r2Entscheiden, r2Plan, entscheidungKern } from "../lib/reparatur/r2Stammdaten.js";
 
 const MASTER = "00000000-0000-4000-8000-00000000d201";
 let db, dir;
+const AK = `--akteur=${MASTER}`;
 const sql = async (_w, q) => (await db.query(q)).rows;
 const roh = async (q, p) => (await db.query(q, p)).rows;
 async function jouer(argv, opts) {
@@ -30,16 +31,19 @@ async function jouer(argv, opts) {
 }
 async function mitAenderung(aendern, fn) { await db.exec("begin"); try { await aendern(); return await fn(); } finally { await db.exec("rollback"); } }
 
+//  Des champs sensibles (inventés) : ils ne doivent jamais sortir dans le fichier d'essai.
+const GEHEIM = { pin: "4711", notfallTel: "0170-9999999", steuerklasse: "3", geburtstag: "1990-01-02", kontoId: "konto-8" };
 const ma = (id, name, extra = {}) => ({ id, name, funktionen: ["SAS"], aktiv: true, ...extra });
 //  Ce que la LIGNE porte (déposé par sd_fiche_ablegen, la porte de l'app).
 const LIGNE = [ma("f1", "Anna Probe"), ma("f2", "Bert Probe"), ma("f3", "Cora Probe"), ma("f4", "Dora Probe"),
-  ma("f5", "Emil Probe"), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe"), ma("f9", "Ida Probe")];
+  ma("f5", "Emil Probe"), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe", GEHEIM), ma("f9", "Ida Probe")];
 //  Puis les colonnes qu'on fait diverger, et ce que le BLOB porte.
 const ZEILE_UPDATES = [
   ["f1", "aktiv = false"], ["f2", "funktionen = '{SAS,HIBA}'"], ["f4", "aktiv = false"],
   ["f6", "funktionen = '{SAS,LOK}'"], ["f7", "aktiv = false, funktionen = '{SAS,HIBA}'"], ["f9", "funktionen = '{SAS,HIBA}'"]];
 const BLOB = [ma("f1", "Anna Probe"), ma("f2", "Bert Probe"), ma("f3", ""), ma("f4", "Dora Probe"),
-  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe"), ma("f9", "Ida Probe")];
+  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe", { ...GEHEIM, notizLeer: null }), ma("f9", "Ida Probe")];
+//  f8 : `kontoId` n'a pas de colonne (la ligne le garde dans `weitere`) ; `notizLeer: null` n'existe qu'au blob (absent = null).
 const J = (am, aktion, ref, nachher, feld) => ({ am, aktion, ref, nachher, feld });
 const JOURNAL = [
   J("2026-10-20T08:00:00Z", "buero_fiche_geloescht", "f1", "gelöscht"),                 // f1 : la ligne (inactive) fait foi
@@ -77,9 +81,38 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
   let ts;
   it("pur : le texte du journal, la dernière aussée par champ", () => {
     expect([alsJournalText(""), alsJournalText(["SAS", "HIBA"]), alsJournalText([]), alsJournalText(true)]).toEqual(["—", "SAS,HIBA", "—", "true"]);
-    const j = JOURNAL.map((x, i) => ({ id: String(i), am: x.am, aktion: x.aktion, ref_text: x.ref, nachher: x.nachher, payload: { details: x.feld ? { feld: x.feld } : {} } }));
+    const j = journalAusWerten(JOURNAL.map((x, i) => ({ id: String(i), am: x.am, aktion: x.aktion, ref_text: x.ref, nachher: x.nachher, payload: { details: x.feld ? { feld: x.feld } : {} } })));
     expect(letzteAussage(j, "f4", "aktiv")).toMatchObject({ aktion: "buero_fiche_wiederhergestellt", nachher: "true" });
     expect(letzteAussage(j, "f6", "funktionen")).toBe(null);
+  });
+
+  const entscheidungen = async () => {
+    const hash = r2Entscheiden(ausHash(await sql(null, R2_ABFRAGEN.blob), await sql(null, R2_ABFRAGEN.zeilen), await sql(null, R2_ABFRAGEN.journal)));
+    const sd = JSON.parse((await sql(null, R2_WERTE.blob))[0].value);
+    const werte = r2Plan({ blob: sd.mitarbeiter, zeilen: (await sql(null, R2_WERTE.zeilen)).map((x) => x.r), journal: await sql(null, R2_WERTE.journal) });
+    return { hash: entscheidungKern(hash), werte: entscheidungKern(werte) };
+  };
+  it("la décision sur EMPREINTES égale la décision sur VALEURS (tous les cas)", async () => {
+    const e = await entscheidungen();
+    expect(e.hash.length).toBe(8);
+    expect(e.hash).toEqual(e.werte);
+  });
+
+  it("le fichier d'essai (--abfragen) ne porte aucune valeur : ni nom, ni pin, ni téléphone", async () => {
+    const daten = {};
+    for (const [k, q] of Object.entries(R2_ABFRAGEN)) daten[k] = await sql(null, q);
+    const t = JSON.stringify(daten);
+    for (const geheim of ["4711", "0170-9999999", "1990-01-02", "Probe", "SAS", "HIBA"]) expect(t, geheim).not.toContain(geheim);
+    expect(daten.blob.find((b) => b.id === "f8").felder.pin.h).toMatch(/^[0-9a-f]{32}$/);
+  });
+
+  it("la décision des valeurs, relue au moment d'écrire, diffère des empreintes : refus, rien n'est écrit", async () => {
+    const tuer = async (w, q) => (/nachher, payload from public\.event_log/.test(q) ? [] : sql(w, q));
+    const vorher = await roh("select key, version from public.app_state order by key");
+    const r = await jouer(["--welt=staging", "--anwenden", AK], { sqlTuer: tuer, freigabe: true });
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/la décision sur les valeurs n'est pas celle des empreintes/);
+    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
   });
 
   it("--abfragen : lecture seule", async () => {
@@ -117,21 +150,21 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     const { journal: _j, ...ohne } = daten;
     const g = join(dir, "r2-trou.json"); writeFileSync(g, JSON.stringify(ohne));
     expect((await jouer(["--welt=staging", `--lesen-aus=${g}`])).text).toMatch(/« journal » manque/);
-    expect((await jouer(["--welt=staging", "--erwartet=6", "--anwenden"], { sqlTuer: sql, freigabe: true })).code).toBe(2);
-    const w = await jouer(["--welt=staging", `--lesen-aus=${f}`, "--anwenden"], { freigabe: true });
+    expect((await jouer(["--welt=staging", "--erwartet=6", "--anwenden", AK], { sqlTuer: sql, freigabe: true })).code).toBe(2);
+    const w = await jouer(["--welt=staging", `--lesen-aus=${f}`, "--anwenden", AK], { freigabe: true });
     expect(w.text).toMatch(/essai à blanc ; --anwenden et --pruefen y sont interdits/);
   });
 
   it("verrouillé dans le code : refus avant toute requête", async () => {
     const journal = [];
-    const r = await jouer(["--welt=staging", "--anwenden"], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
+    const r = await jouer(["--welt=staging", "--anwenden", AK], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
     expect(r.code).toBe(2);
     expect(journal).toEqual([]);
   });
 
   it("--anwenden (déverrouillé pour le banc) : la ligne de f4 reçoit le blob, le blob reçoit f1 f2 f3 ; f5 f6 f7 intactes", async () => {
     const vorher = { f5: [await blobFiche("f5"), await zeile("f5")], f6: [await blobFiche("f6"), await zeile("f6")], f7: [await blobFiche("f7"), await zeile("f7")], f9: [await blobFiche("f9"), await zeile("f9")] };
-    const r = await jouer(["--welt=staging", "--erwartet=8", "--anwenden"], { sqlTuer: sql, freigabe: true });
+    const r = await jouer(["--welt=staging", "--erwartet=8", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code, r.text).toBe(0);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];
     expect(await zeile("f4")).toMatchObject({ aktiv: true });
@@ -150,6 +183,11 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
       () => jouer(["--welt=staging", `--pruefen=${ts}`], { sqlTuer: sql }));
     expect(anders.code).toBe(1);
     expect(anders.text).toMatch(/f4 : blob et ligne divergent encore \[aktiv\]/);
+  });
+
+  it("après l'écriture aussi, empreintes et valeurs décident pareil", async () => {
+    const e = await entscheidungen();
+    expect(e.hash).toEqual(e.werte);
   });
 
   it("rejoué : il ne reste que les 4 fiches de côté", async () => {

@@ -13,25 +13,83 @@
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
-import { r3Plan, gleich } from "../../src/lib/reparatur/r3Dokumente.js";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { r3Plan, r3Entscheiden, entscheidungKern, gleich } from "../../src/lib/reparatur/r3Dokumente.js";
 
 const WERKZEUG = "r3-dokumente";
 const KEY = "state:dokumente";
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 
+//  La fenêtre du journal, et les écrasements qu'elle porte (une ligne par entrée).
+const FILT = (von, bis) => `aktion = 'ausstand_automatisch_zusammengefuehrt' and coalesce(ref_text, payload->>'ref', payload->'details'->>'key') = ${lit(KEY)} and am >= ${lit(von)}::timestamptz and am < ${lit(bis)}::timestamptz`;
+const UB = "coalesce(ev.payload->'details', ev.payload)->'ueberschrieben'";
+const UEBER = (von, bis) => `select ev.id as eid, ev.am, u.o, u.x->>'pfad' as pfad, u.x->>'vorher' as vorher, u.x->>'nachher' as nachher,
+    row_number() over (order by ev.am, ev.id, u.o) as rn
+  from public.event_log ev, jsonb_array_elements(case when jsonb_typeof(${UB}) = 'array' then ${UB} else '[]'::jsonb end) with ordinality u(x, o)
+  where ${FILT(von, bis).replace(/\b(aktion|ref_text|payload|am)\b/g, "ev.$1")}`;
+const PARSE = (t) => `(case when ${t} is null or right(${t}, 1) = '…' then null else (${t})::jsonb end)`;
+
+/** --abfragen : des FAITS (booléens, comptes), aucune valeur de fiche ni du journal. */
 export function r3Abfragen(von, bis) {
-  const filt = `aktion = 'ausstand_automatisch_zusammengefuehrt' and coalesce(ref_text, payload->>'ref', payload->'details'->>'key') = ${lit(KEY)} and am >= ${lit(von)}::timestamptz and am < ${lit(bis)}::timestamptz`;
-  const ub = "coalesce(ev.payload->'details', ev.payload)->'ueberschrieben'";
-  const ids = `select distinct substring(u->>'pfad' from '^\\[([^\\]]+)\\]') from public.event_log ev, jsonb_array_elements(case when jsonb_typeof(${ub}) = 'array' then ${ub} else '[]'::jsonb end) u where ${filt}`;
+  const fakten = `with recursive ev as (${UEBER(von, bis)}),
+  p as (select pfad, min(rn) as pos,
+      (array_agg(vorher order by rn))[1] as vorher, (array_agg(nachher order by rn desc))[1] as nachher,
+      substring(pfad from '^\\[([^\\]]+)\\]') as roh_id, coalesce(substring(pfad from '^\\[[^\\]]+\\](.*)$'), '') as rest
+    from ev group by pfad),
+  s as (select p.pfad, m.n, m.r[1] as k, m.r[2] as idk from p, regexp_matches(p.rest, '\\.([^.\\[\\]]+)|\\[([^\\]]+)\\]', 'g') with ordinality m(r, n)),
+  pg as (select p.*, (select count(*) from s where s.pfad = p.pfad) as nseg,
+      p.roh_id is not null and p.rest = coalesce((select string_agg(case when s.k is not null then '.' || s.k else '[' || s.idk || ']' end, '' order by s.n) from s where s.pfad = p.pfad), '') as gueltig
+    from p),
+  pid as (select pg.*, case when pg.gueltig then pg.roh_id else '?' || pg.pfad end as id from pg),
+  fi as (select distinct on (x.e->>'id') x.e->>'id' as id, x.e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) with ordinality x(e, o)
+      where a.key = ${lit(KEY)} and jsonb_typeof(x.e) = 'object' and x.e->>'id' in (select id from pid) order by x.e->>'id', x.o desc),
+  r as (select pid.pfad, 0::bigint as n, f.fiche as val, '{}'::text[] as ip, (f.fiche is not null) as da from pid left join fi f on f.id = pid.id where pid.gueltig
+    union all
+    select r.pfad, r.n + 1,
+      case when s.k is not null then (case when jsonb_typeof(r.val) = 'object' then r.val -> s.k end)
+        else (select a.e from jsonb_array_elements(case when jsonb_typeof(r.val) = 'array' then r.val else '[]'::jsonb end) with ordinality a(e, o) where jsonb_typeof(a.e) = 'object' and a.e->>'id' = s.idk order by a.o limit 1) end,
+      r.ip || case when s.k is not null then s.k
+        else (select (a.o - 1)::text from jsonb_array_elements(case when jsonb_typeof(r.val) = 'array' then r.val else '[]'::jsonb end) with ordinality a(e, o) where jsonb_typeof(a.e) = 'object' and a.e->>'id' = s.idk order by a.o limit 1) end,
+      case when s.k is not null then jsonb_typeof(r.val) = 'object' and r.val ? s.k
+        else exists (select 1 from jsonb_array_elements(case when jsonb_typeof(r.val) = 'array' then r.val else '[]'::jsonb end) a(e) where jsonb_typeof(a.e) = 'object' and a.e->>'id' = s.idk) end
+    from r join s on s.pfad = r.pfad and s.n = r.n + 1 where r.da),
+  e as (select pid.id, pid.pfad, pid.pos, ${PARSE("pid.vorher")} as vor, ${PARSE("pid.nachher")} as nach,
+      case when pid.vorher is null then 'null' when right(pid.vorher, 1) = '…' then 'coupee' else 'ok' end as vor_art,
+      fin.da, fin.val as jetzt, fin.ip, row_number() over (partition by pid.id order by pid.pos) as k
+    from pid left join lateral (select r.da, r.val, r.ip from r where r.pfad = pid.pfad and r.n = pid.nseg) fin on true where pid.gueltig),
+  v (id, k, doc) as (select f.id, 0::bigint, f.fiche from fi f
+    union all
+    select v.id, v.k + 1, case when e.vor_art <> 'ok' or not coalesce(e.da, false) then v.doc when cardinality(e.ip) = 0 then e.vor else jsonb_set(v.doc, e.ip, e.vor, false) end
+    from v join e on e.id = v.id and e.k = v.k + 1),
+  v2 as (select distinct on (id) id, doc from v order by id, k desc)
+  select pid.id,
+    (select f.fiche is not null from fi f where f.id = pid.id) is true as aktuell_da,
+    (select coalesce(jsonb_agg(jsonb_build_object('pfad', e.pfad, 'vor', e.vor_art, 'da', coalesce(e.da, false),
+        'gleich_vor', coalesce(e.vor_art = 'ok' and e.da and e.jetzt = e.vor, false),
+        'gleich_nach', coalesce(e.da and e.nach is not null and e.jetzt = e.nach, false)) order by e.k), '[]'::jsonb) from e where e.id = pid.id) as eintraege,
+    coalesce((select jsonb_typeof(v2.doc) = 'object' and v2.doc->>'id' = pid.id from v2 where v2.id = pid.id), false) as v2_ist_fiche,
+    exists (select 1 from public.ausgangsdokumente z where z.id = pid.id) as zeile_da,
+    coalesce((select z.daten = v2.doc from public.ausgangsdokumente z, v2 where z.id = pid.id and v2.id = pid.id), false) as zeile_hat_v2,
+    coalesce((select f.fiche = v2.doc from fi f, v2 where f.id = pid.id and v2.id = pid.id), false) as kv_hat_v2
+  from (select id, min(pos) as pos from pid group by id) pid order by pid.pos`;
   return {
-    ereignisse: `select id::text as id, am, rolle, payload from public.event_log where ${filt} order by am, id`,
+    ereignisse: `select id::text as id, am, rolle, case when jsonb_typeof(coalesce(payload->'details', payload)->'ueberschrieben') = 'array' then jsonb_array_length(coalesce(payload->'details', payload)->'ueberschrieben') else 0 end as eintraege from public.event_log where ${FILT(von, bis)} order by am, id`,
     version: `select version from public.app_state where key = ${lit(KEY)}`,
-    fichen: `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' in (${ids})`,
-    zeilen: `select id, version, updated_at, daten from public.ausgangsdokumente where id in (${ids}) order by id`,
-    akteur: "select id from public.profiles where role = 'disposition' and drole = 'master' and aktiv order by created_at nulls last, id limit 1",
+    fakten,
   };
 }
+/** Les VALEURS, lues en direct au seul moment d'écrire (jamais dans un fichier). */
+export function r3Werte(von, bis) {
+  const ids = `select distinct substring(u.pfad from '^\\[([^\\]]+)\\]') from (${UEBER(von, bis)}) u`;
+  return {
+    ereignisse: `select id::text as id, am, rolle, payload from public.event_log where ${FILT(von, bis)} order by am, id`,
+    fichen: `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' in (${ids})`,
+    zeilen: `select id, version, updated_at, daten from public.ausgangsdokumente where id in (${ids}) order by id`,
+  };
+}
+export const ausFakten = (rows) => rows.map((r) => ({ id: r.id, aktuellDa: r.aktuell_da === true, v2IstFiche: r.v2_ist_fiche === true,
+  zeileDa: r.zeile_da === true, zeileHatV2: r.zeile_hat_v2 === true, kvHatV2: r.kv_hat_v2 === true,
+  eintraege: (jsonOderNull(r.eintraege) || []).map((e) => ({ pfad: e.pfad, vor: e.vor, da: e.da === true, gleichVor: e.gleich_vor === true, gleichNach: e.gleich_nach === true })) }));
 const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
 
 async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
@@ -45,6 +103,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (lesenAus && (hatFlag("anwenden") || pruefen)) refus("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --pruefen y sont interdits. Rien n'est lu ni écrit.");
   if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
   if (hatFlag("anwenden") && !(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
+  const akteurId = (hatFlag("anwenden") || argOf("pruefen")) ? akteurArg(argOf) : null;
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
   const porte = porteOeffnen({ weltKurz, lesenAus, sqlTuer });
@@ -53,7 +112,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (pruefen) {
     const photoKey = `${PHOTO_PREFIX}r3:${pruefen}`;
     const p = await photoFuerPruefen(porte, photoKey);
-    const ak = await porte.abfrage("akteur", r3Abfragen("2000-01-01T00:00Z", "2000-01-01T00:00Z").akteur);
+    const ak = [{ id: await akteurPruefen(porte, akteurId) }];
     const ecarts = [];
     for (const f of (p.plan || []).filter((x) => x.art === "reposer")) {
       const kv = await porte.abfrage(`kv:${f.id}`, `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' = ${lit(f.id)}`);
@@ -75,25 +134,29 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   const Q = r3Abfragen(von, bis);
   const ereignisse = await porte.abfrage("ereignisse", Q.ereignisse);
   const ver = await porte.abfrage("version", Q.version);
-  const fichen = (await porte.abfrage("fichen", Q.fichen)).map((r) => jsonOderNull(r.fiche));
-  const zeilen = await porte.abfrage("zeilen", Q.zeilen);
-  const plan = r3Plan({ ereignisse, fichen, zeilen });
-  console.log(`\nR3 · monde « ${weltKurz} » · ${KEY} version ${ver[0] ? ver[0].version : "absente"} · journal ${von} → ${bis} : ${ereignisse.length} ligne(s) (${[...new Set(ereignisse.map((e) => e.rolle || "?"))].join(", ") || "aucune"})`);
+  const plan = r3Entscheiden(ausFakten(await porte.abfrage("fakten", Q.fakten)));
+  console.log(`\nR3 · monde « ${weltKurz} » · ${KEY} version ${ver[0] ? ver[0].version : "absente"} · journal ${von} → ${bis} : ${ereignisse.length} ligne(s) (${[...new Set(ereignisse.map((e) => e.rolle || "?"))].join(", ") || "aucune"}) · décision sur FAITS`);
   for (const f of plan) console.log(`  ${{ reposer: "+", rien: "=", beiseite: "!" }[f.art]} ${f.id} : ${f.art === "beiseite" ? "MISE DE CÔTÉ pour Wilfrid — " : ""}${f.grund}${f.pfade ? ` [${f.pfade.join(", ")}]` : ""}`);
   const erwartet = argOf("erwartet");
   if (erwartet && Number(erwartet) !== plan.length) refus(`REFUS : ${plan.length} fiche(s) nommée(s) par le journal, --erwartet=${erwartet}. Rien n'est écrit.`);
-  const zuSetzen = plan.filter((f) => f.art === "reposer");
-  if (!hatFlag("anwenden")) { console.log(`\n${zuSetzen.length} fiche(s) à reposer. Rien n'a été écrit. Ajouter --anwenden pour appliquer.`); return; }
-  if (!zuSetzen.length) { console.log("Rien à reposer."); return; }
+  const nSetzen = plan.filter((f) => f.art === "reposer").length;
+  if (!hatFlag("anwenden")) { console.log(`\n${nSetzen} fiche(s) à reposer. Rien n'a été écrit. Ajouter --anwenden pour appliquer.`); return; }
+  if (!nSetzen) { console.log("Rien à reposer."); return; }
   if (!ver[0]) refus(`REFUS : ${KEY} est absente.`);
 
   await sichtBeweisen(porte, { freigabe });
-  const ak = await porte.abfrage("akteur", Q.akteur);
-  if (!ak[0]) refus("REFUS : aucun profil disposition/master actif pour porter l'écriture. Rien n'est écrit.");
+  const ak = [{ id: await akteurPruefen(porte, akteurId) }];
+  //  LES VALEURS, relues maintenant par la même porte ; leur décision doit
+  //  être celle des faits, sinon rien n'est écrit.
+  const W = r3Werte(von, bis);
+  const wertePlan = r3Plan({ ereignisse: await porte.abfrage("werte:ereignisse", W.ereignisse),
+    fichen: (await porte.abfrage("werte:fichen", W.fichen)).map((r) => jsonOderNull(r.fiche)), zeilen: await porte.abfrage("werte:zeilen", W.zeilen) });
+  if (JSON.stringify(entscheidungKern(wertePlan)) !== JSON.stringify(entscheidungKern(plan))) refus("REFUS : la décision sur les valeurs n'est pas celle des faits (le monde a bougé, ou une valeur s'écrit autrement en jsonb). Rien n'est écrit.", 1);
+  const zuSetzen = wertePlan.filter((f) => f.art === "reposer");
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r3:${ts}`;
   await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz,
     grund: "R3 : fiches de state:dokumente écrasées par une fusion automatique, v2 reposée", von, bis, version: ver[0].version,
-    plan: plan.map((f) => ({ id: f.id, art: f.art, grund: f.grund, aktuell: f.aktuell || null, v2: f.v2 || null })) });
+    plan: wertePlan.map((f) => ({ id: f.id, art: f.art, grund: f.grund, aktuell: f.aktuell || null, v2: f.v2 || null })) });
   let version = Number(ver[0].version);
   const fertig = [];
   for (const f of zuSetzen) {

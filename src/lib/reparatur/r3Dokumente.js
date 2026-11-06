@@ -93,45 +93,77 @@ const lesbar = (s) => {
   try { return { ok: true, wert: JSON.parse(s) }; } catch { return { ok: false, grund: "valeur illisible au journal" }; }
 };
 
+//  06.11.2026 (coordinateur) — LA DÉCISION SUR FAITS. Le fichier de l'essai
+//  à blanc ne porte plus ni les fiches ni les valeurs du journal : la base
+//  rend, par fiche, des FAITS (booléens) — chaque chemin est-il lisible,
+//  présent, déjà remis, encore à la valeur qui a écrasé ; la v2 est-elle
+//  une fiche, la ligne la porte-t-elle, le KV la porte-t-il. `r3Entscheiden`
+//  décide sur ces faits ; `r3Plan` les calcule depuis les VALEURS (au
+//  moment d'écrire) et décide par le même cœur.
+
 /**
- * @param {object} p
+ * LE CŒUR, sur faits.
+ * @param {Array} fakten [{ id, aktuellDa, eintraege: [{ pfad, vor: "ok"|"null"|"coupee", da, gleichVor, gleichNach }],
+ *                          v2IstFiche, zeileHatV2, kvHatV2 }] ; `id` commence par « ? » si le chemin est illisible.
+ */
+export function r3Entscheiden(fakten) {
+  const out = [];
+  for (const f of fakten || []) {
+    const id = f.id;
+    if (String(id).startsWith("?")) { out.push({ id, art: "beiseite", grund: `chemin illisible au journal (${String(id).slice(1)})` }); continue; }
+    if (!f.aktuellDa) { out.push({ id, art: "beiseite", grund: "la fiche n'est plus dans state:dokumente : rien ne se repose sans recréer (décision de Wilfrid)" }); continue; }
+    let grund = null;
+    for (const e of f.eintraege || []) {
+      if (e.vor !== "ok") { grund = `${e.pfad} : ${e.vor === "coupee" ? "valeur coupée au journal (« … », plus de 20 000 signes)" : "valeur nulle au journal (absente de ce côté) : rien à remettre sans supprimer"}`; break; }
+      if (!e.da) { grund = `${e.pfad} : chemin absent de la fiche actuelle`; break; }
+      if (e.gleichVor) continue;   // déjà remis (outil rejoué) : rien à changer à ce chemin
+      if (!e.gleichNach) { grund = `${e.pfad} : changé depuis l'écrasement (la valeur actuelle n'est plus celle qui a écrasé) — on n'écrase pas une saisie`; break; }
+    }
+    if (grund) { out.push({ id, art: "beiseite", grund }); continue; }
+    if (!f.v2IstFiche) { out.push({ id, art: "beiseite", grund: "la v2 reconstruite n'est pas une fiche de cet id" }); continue; }
+    if (f.zeileHatV2) { out.push({ id, art: "rien", grund: "la ligne ausgangsdokumente porte déjà la v2" }); continue; }
+    if (f.kvHatV2) { out.push({ id, art: "rien", grund: "le KV porte déjà la v2" }); continue; }
+    out.push({ id, art: "reposer", grund: `v2 absente en ligne${f.zeileDa ? " (la ligne diffère)" : " (aucune ligne)"} : reposée par dokument_setzen`, pfade: (f.eintraege || []).map((e) => e.pfad) });
+  }
+  return out;
+}
+
+/** Deux décisions disent-elles la même chose ? */
+export const entscheidungKern = (plan) => (plan || []).map((f) => ({ id: f.id, art: f.art, grund: f.grund })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+/**
+ * La décision sur les VALEURS (au moment d'écrire) ; chaque cas « reposer »
+ * porte sa fiche actuelle et sa v2.
  * @param {Array}  p.ereignisse  lignes event_log { id, am, payload }
  * @param {Array}  p.fichen      les fiches ACTUELLES du KV nommées par le journal
  * @param {Array}  p.zeilen      lignes ausgangsdokumente { id, daten }
- * @returns {Array<{ id, art: "reposer"|"rien"|"beiseite", grund, v2?, aktuell? }>}
  */
 export function r3Plan({ ereignisse, fichen, zeilen }) {
   const je = ueberschriebenSammeln(ereignisse);
   const F = new Map((fichen || []).filter((f) => f && f.id).map((f) => [String(f.id), json(f)]));
   const Z = new Map((zeilen || []).map((z) => [String(z.id), json(z.daten)]));
-  const out = [];
+  const fakten = [], v2Von = new Map();
   for (const [id, liste] of je) {
-    if (id.startsWith("?")) { out.push({ id, art: "beiseite", grund: `chemin illisible au journal (${liste[0].pfad})` }); continue; }
+    if (id.startsWith("?")) { fakten.push({ id }); continue; }
     const aktuell = F.get(id);
-    if (!aktuell) { out.push({ id, art: "beiseite", grund: "la fiche n'est plus dans state:dokumente : rien ne se repose sans recréer (décision de Wilfrid)" }); continue; }
-    let v2 = aktuell, grund = null;
-    //  Un même chemin écrasé deux fois : on remonte au PREMIER `vorher`, et la
-    //  valeur actuelle doit être le DERNIER `nachher`.
-    const gesehen = new Set();
+    if (!aktuell) { fakten.push({ id, aktuellDa: false }); continue; }
+    //  Un même chemin écrasé deux fois : le PREMIER `vorher`, le DERNIER `nachher`.
     const zuletzt = new Map(liste.map((u) => [u.pfad, u.nachher]));
-    for (const u0 of liste) {
-      if (gesehen.has(u0.pfad)) continue;
-      gesehen.add(u0.pfad);
-      const u = { ...u0, nachher: zuletzt.get(u0.pfad) };
-      const vor = lesbar(u.vorher), nach = lesbar(u.nachher);
-      if (!vor.ok) { grund = `${u.pfad} : ${vor.grund}`; break; }
+    const gesehen = new Set(), eintraege = [];
+    let v2 = aktuell;
+    for (const u of liste) {
+      if (gesehen.has(u.pfad)) continue;
+      gesehen.add(u.pfad);
+      const vor = lesbar(u.vorher), nach = lesbar(zuletzt.get(u.pfad));
       const jetzt = wertAn(aktuell, u.weg);
-      if (!jetzt.da) { grund = `${u.pfad} : chemin absent de la fiche actuelle`; break; }
-      if (gleich(jetzt.wert, vor.wert)) continue;   // déjà remis (outil rejoué) : rien à changer à ce chemin
-      if (!nach.ok || !gleich(jetzt.wert, nach.wert)) { grund = `${u.pfad} : changé depuis l'écrasement (la valeur actuelle n'est plus celle qui a écrasé) — on n'écrase pas une saisie`; break; }
-      v2 = setzeAn(v2, u.weg, vor.wert);
-      if (v2 === null) { grund = `${u.pfad} : chemin non reposable`; break; }
+      const e = { pfad: u.pfad, vor: vor.ok ? "ok" : (u.vorher == null ? "null" : "coupee"), da: jetzt.da,
+        gleichVor: vor.ok && jetzt.da && gleich(jetzt.wert, vor.wert), gleichNach: nach.ok && jetzt.da && gleich(jetzt.wert, nach.wert) };
+      eintraege.push(e);
+      if (vor.ok && jetzt.da && v2 !== null) v2 = setzeAn(v2, u.weg, vor.wert);
     }
-    if (grund) { out.push({ id, art: "beiseite", grund }); continue; }
-    if (!v2 || typeof v2 !== "object" || String(v2.id) !== id) { out.push({ id, art: "beiseite", grund: "la v2 reconstruite n'est pas une fiche de cet id" }); continue; }
-    if (Z.has(id) && gleich(Z.get(id), v2)) { out.push({ id, art: "rien", grund: "la ligne ausgangsdokumente porte déjà la v2", v2, aktuell }); continue; }
-    if (gleich(aktuell, v2)) { out.push({ id, art: "rien", grund: "le KV porte déjà la v2", v2, aktuell }); continue; }
-    out.push({ id, art: "reposer", grund: `v2 absente en ligne${Z.has(id) ? " (la ligne diffère)" : " (aucune ligne)"} : reposée par dokument_setzen`, v2, aktuell, pfade: [...gesehen] });
+    const v2IstFiche = !!v2 && typeof v2 === "object" && !Array.isArray(v2) && String(v2.id) === id;
+    fakten.push({ id, aktuellDa: true, eintraege, v2IstFiche, zeileDa: Z.has(id), zeileHatV2: Z.has(id) && gleich(Z.get(id), v2), kvHatV2: gleich(aktuell, v2) });
+    v2Von.set(id, { v2, aktuell });
   }
-  return out;
+  return r3Entscheiden(fakten).map((f) => (v2Von.has(f.id) ? { ...f, ...v2Von.get(f.id) } : f));
 }

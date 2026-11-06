@@ -18,6 +18,7 @@ import { r1Plan } from "../lib/reparatur/r1Glocken.js";
 const MASTER = "00000000-0000-4000-8000-00000000d101";
 const KONTO = ["00000000-0000-4000-8000-00000000d111", "00000000-0000-4000-8000-00000000d112"];
 let db, dir;
+const AK = `--akteur=${MASTER}`;
 const sql = async (_w, q) => (await db.query(q)).rows;
 const roh = async (q, p) => (await db.query(q, p)).rows;
 const avis = (i, ma, am = "2026-11-02T15:39:0" + i + ".000Z") => ({ id: `uk-freigabe:e${i}`, ref: `e${i}`, an: `ma:${ma}`, typ: "unterkunft_freigegeben",
@@ -88,23 +89,48 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
     const c = await jouer([...ARGS, `--lesen-aus=${g}`]);
     expect(c.code).toBe(2);
     expect(c.text).toMatch(/« empfaenger » manque/);
-    const w = await jouer([...ARGS, `--lesen-aus=${f}`, "--anwenden"], { freigabe: true });
+    const w = await jouer([...ARGS, `--lesen-aus=${f}`, "--anwenden", AK], { freigabe: true });
     expect(w.code).toBe(2);
     expect(w.text).toMatch(/essai à blanc ; --anwenden et --pruefen y sont interdits\. Rien n'est lu ni écrit/);
   });
 
   it("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
     const journal = [];
-    const r = await jouer([...ARGS, "--anwenden"], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
+    const r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/verrouillé/);
     expect(journal).toEqual([]);
   });
 
+  it("--akteur : obligatoire, un uuid, un profil actif, jamais un compte de test", async () => {
+    const journal = [];
+    const tuer = async (w, q) => { journal.push(q); return sql(w, q); };
+    const ohne = await jouer([...ARGS, "--anwenden"], { sqlTuer: tuer, freigabe: true });
+    expect(ohne.code).toBe(2);
+    expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire/);
+    expect(journal).toEqual([]);
+    expect((await jouer([...ARGS, "--anwenden", "--akteur=wilfrid"], { sqlTuer: sql, freigabe: true })).text).toMatch(/n'est pas un uuid/);
+    const TEST = "00000000-0000-4000-8000-00000000d1e1", AUS = "00000000-0000-4000-8000-00000000d1e2";
+    const r = await mitAenderung(async () => {
+      await roh("insert into auth.users (id, email) values ($1, 'p-rolle-master@josan-test.invalid'), ($2, 'aus@r1.test')", [TEST, AUS]);
+      await roh("insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'p-rolle-master@josan-test.invalid', 'disposition', 'master', true), ($2, 'aus@r1.test', 'disposition', 'master', false)", [TEST, AUS]);
+    }, async () => ({
+      test: await jouer([...ARGS, "--anwenden", `--akteur=${TEST}`], { sqlTuer: sql, freigabe: true }),
+      aus: await jouer([...ARGS, "--anwenden", `--akteur=${AUS}`], { sqlTuer: sql, freigabe: true }),
+      fehlt: await jouer([...ARGS, "--anwenden", "--akteur=00000000-0000-4000-8000-00000000dead"], { sqlTuer: sql, freigabe: true }),
+      z: await zeilen() }));
+    expect([r.test.code, r.aus.code, r.fehlt.code]).toEqual([2, 2, 2]);
+    expect(r.test.text).toMatch(/compte de test \(@josan-test\.invalid\)/);
+    expect(r.aus.text).toMatch(/n'est pas actif/);
+    expect(r.fehlt.text).toMatch(/aucun profil/);
+    expect(r.z).toEqual([]);
+    expect((await roh("select count(*)::int n from public.app_state where key like 'backup:daten-reparatur:%'"))[0].n).toBe(0);
+  });
+
   it("un avis déjà en table : refus, rien n'est écrit", async () => {
     const r = await mitAenderung(async () => {
       await roh("insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, ziel, daten) values ($1, 'ma:ma-a', 'unterkunft_freigegeben', 'info', 'Unterkunft freigegeben', '{\"view\":\"unterkunft\"}', '{\"ref\":\"e3\"}')", [KONTO[0]]);
-    }, async () => { const x = await jouer([...ARGS, "--anwenden"], { sqlTuer: sql, freigabe: true }); return { ...x, z: await zeilen() }; });
+    }, async () => { const x = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: sql, freigabe: true }); return { ...x, z: await zeilen() }; });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/uk-freigabe:e3 .*DÉJÀ EN TABLE/);
     expect(r.text).toMatch(/1 avis existent déjà en table/);
@@ -112,7 +138,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
   });
 
   it("--erwartet qui ne colle pas : refus", async () => {
-    const r = await jouer(["--welt=staging", "--am=2026-11-02", "--erwartet=12", "--anwenden"], { sqlTuer: sql, freigabe: true });
+    const r = await jouer(["--welt=staging", "--am=2026-11-02", "--erwartet=12", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/3 avis trouvés, --erwartet=12/);
     expect(await zeilen()).toEqual([]);
@@ -128,7 +154,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
     await db.exec("create policy r1_alles on public.app_state to r1_sans_bypass using (true) with check (true)");
     await db.exec("set role r1_sans_bypass");
     let r;
-    try { r = await jouer([...ARGS, "--anwenden"], { sqlTuer: sql, freigabe: true }); }
+    try { r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: sql, freigabe: true }); }
     finally { await db.exec("reset role"); await db.exec("drop policy r1_alles on public.app_state"); }
     expect(r.code, r.text).toBe(2);
     expect(r.text).toMatch(/rôle r1_sans_bypass ne prouve pas/);
@@ -137,7 +163,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
   });
 
   it("--anwenden (déverrouillé pour le banc) : photo, puis les 3 avis par glocke_senden ; le KV n'est pas touché", async () => {
-    const r = await jouer([...ARGS, "--anwenden"], { sqlTuer: sql, freigabe: true });
+    const r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code, r.text).toBe(0);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];
     expect(await zeilen()).toEqual([
@@ -151,7 +177,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
   });
 
   it("rejoué : les avis sont en table, refus (jamais de doublon)", async () => {
-    const r = await jouer([...ARGS, "--anwenden"], { sqlTuer: sql, freigabe: true });
+    const r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/3 avis existent déjà en table/);
     expect(await zeilen()).toHaveLength(3);

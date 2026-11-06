@@ -125,3 +125,27 @@ export async function laufen(fn, argv, opts) {
 }
 
 export const zeitstempel = () => new Date().toISOString().replace(/[:.]/g, "-");
+
+// ------------------------------------------------------------
+//  06.11.2026 (coordinateur) — LE PROFIL QUI PORTE UNE ÉCRITURE DE
+//  RÉPARATION EST NOMMÉ, JAMAIS CHOISI. Avant : « le premier profil
+//  disposition/master actif », ce qui pouvait être un compte de test que
+//  Wilfrid va désactiver. Maintenant --akteur=<uuid> est obligatoire ; refus
+//  s'il manque, si le profil n'existe pas ou n'est pas actif, ou si c'est un
+//  compte de test (@josan-test.invalid).
+// ------------------------------------------------------------
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export function akteurArg(argOf) {
+  const a = argOf("akteur");
+  if (!a) refus("REFUS : --akteur=<uuid> est obligatoire pour écrire (le profil de Wilfrid, donné au lancement). Rien n'est lu ni écrit.");
+  if (!UUID.test(a)) refus(`REFUS : --akteur=${a} n'est pas un uuid. Rien n'est lu ni écrit.`);
+  return a.toLowerCase();
+}
+export async function akteurPruefen(porte, id) {
+  const r = await porte.abfrage("akteur", `select id::text as id, aktiv, email from public.profiles where id = ${lit(id)}::uuid`);
+  if (r.length !== 1) refus(`REFUS : aucun profil ${id}. Rien n'est écrit.`);
+  if (r[0].aktiv !== true) refus(`REFUS : le profil ${id} n'est pas actif. Rien n'est écrit.`);
+  if (/@josan-test\.invalid$/i.test(String(r[0].email || "").trim())) refus(`REFUS : le profil ${id} est un compte de test (@josan-test.invalid) ; une réparation ne le porte pas. Rien n'est écrit.`);
+  console.log(`  écriture portée par le profil ${id} (actif)`);
+  return id;
+}

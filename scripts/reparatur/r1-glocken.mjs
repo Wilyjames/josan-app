@@ -13,7 +13,7 @@
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { R1_TYP, r1Plan, r1Pruefen } from "../../src/lib/reparatur/r1Glocken.js";
 
 const WERKZEUG = "r1-glocken";
@@ -23,7 +23,6 @@ export const R1_ABFRAGEN = {
   notifv2: "select value, version from public.app_state where key = 'state:notifv2'",
   tabelle: `select id, quelle_id, an, typ, titel, text, ziel, daten->>'ref' as ref, gelesen_am, zurueckgezogen_am from public.notifications where typ = ${lit(R1_TYP)} order by created_at, id`,
   empfaenger: `select x.an, (select count(*) from public.glocke_empfaenger(x.an)) as n from (select distinct e->>'an' as an from public.app_state s, jsonb_array_elements(s.value::jsonb) e where s.key = 'state:notifv2' and jsonb_typeof(s.value::jsonb) = 'array' and e->>'typ' = ${lit(R1_TYP)}) x order by x.an`,
-  akteur: "select id from public.profiles where role = 'disposition' and drole = 'master' and aktiv order by created_at nulls last, id limit 1",
 };
 
 const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
@@ -35,6 +34,7 @@ async function r1(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (lesenAus && (hatFlag("anwenden") || pruefen)) refus("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --pruefen y sont interdits. Rien n'est lu ni écrit.");
   if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
   if (hatFlag("anwenden") && !(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
+  const akteurId = hatFlag("anwenden") ? akteurArg(argOf) : null;
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
   const porte = porteOeffnen({ weltKurz, lesenAus, sqlTuer });
@@ -79,8 +79,7 @@ async function r1(argv, { sqlTuer = null, freigabe = false } = {}) {
   //  revérifié absent juste avant (la porte de l'app ne double pas un avis
   //  à `quelle_id`, mais la preuve est demandée avant d'écrire).
   await sichtBeweisen(porte, { freigabe });
-  const ak = await porte.abfrage("akteur", R1_ABFRAGEN.akteur);
-  if (!ak[0]) refus("REFUS : aucun profil disposition/master actif pour porter l'envoi. Rien n'est écrit.");
+  const ak = [{ id: await akteurPruefen(porte, akteurId) }];
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r1:${ts}`;
   await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz,
     grund: "R1 : avis restés dans state:notifv2, réinjectés dans notifications", notifv2Version: kv[0] ? kv[0].version : null,
