@@ -225,7 +225,7 @@ describe("tour 3 · M-2 state:notifv2 : aucune cloche d'une pièce n'y est posé
   });
   it("le navigateur ne l'envoie pas (notifications/repository.js, sende)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/notifications/repository.js"), "utf8");
-    expect(src).toContain('if (/^dokument_(ablauf|geloescht|unklar|ungueltig)$/.test(String(neu.typ || "")) || /^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):/.test(String(neu.id || ""))) return neu;');
+    expect(src).toContain('if (/^dokument_(ablauf|geloescht|unklar|ungueltig|wiederhergestellt)$/.test(String(neu.typ || "")) || /^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):|^dokument-zurueck-/.test(String(neu.id || ""))) return neu;');
   });
 });
 

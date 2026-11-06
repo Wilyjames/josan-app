@@ -832,7 +832,7 @@ set search_path to 'public', 'pg_temp'
 as $$
 declare
   m text := public.med_maske();
-  v_dok text := (regexp_match(coalesce(p_quelle_id, ''), '^(?:dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):([^:]+)'))[1];
+  v_dok text := coalesce((regexp_match(coalesce(p_quelle_id, ''), '^(?:dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):([^:]+)'))[1], (regexp_match(coalesce(p_quelle_id, ''), '^dokument-zurueck-(.+)$'))[1]);   -- T3 mi-1 : dokument-zurueck-<id>
   v_typ text := (regexp_match(coalesce(p_quelle_id, ''), '^dokument-angefordert:[^:]*:([^:]+)'))[1];
 begin
   if m = 'V' then return false; end if;
@@ -850,8 +850,8 @@ returns boolean
 language sql
 immutable
 as $$
-  select coalesce(p_typ, '') in ('dokument_ablauf', 'dokument_geloescht', 'dokument_unklar', 'dokument_ungueltig', 'dokument_angefordert')
-      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):'
+  select coalesce(p_typ, '') in ('dokument_ablauf', 'dokument_geloescht', 'dokument_unklar', 'dokument_ungueltig', 'dokument_angefordert', 'dokument_wiederhergestellt')
+      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):' or coalesce(p_quelle_id, '') like 'dokument-zurueck-%'   -- T3 mi-1
 $$;
 revoke all on function public.glocke_ist_stueck(text, text) from public, anon;
 grant execute on function public.glocke_ist_stueck(text, text) to authenticated, service_role;

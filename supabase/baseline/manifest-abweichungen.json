@@ -127,6 +127,15 @@
       "policy:event_log_2027_06.event_log_select",
       "policy:event_log_default.event_log_select",
       "trigger:app_state.trg_13_notifv2_ohne_stueck"
+    ],
+    "20261106120510": [
+      "funktion:erinnerung_med_verdeckt(p_ref_tabelle text, p_ref_id uuid)",
+      "funktion:waechter_uhr_ma2_garde()",
+      "koerper:dokumente_ablauf_pruefen()",
+      "koerper:erinnerung_med_verdeckt(p_ref_tabelle text, p_ref_id uuid)",
+      "koerper:waechter_uhr_ma2_garde()",
+      "policy:erinnerungen.erinnerungen_select",
+      "trigger:waechter_uhr.trg_df_waechter_ma2_garde"
     ]
   }
 }
