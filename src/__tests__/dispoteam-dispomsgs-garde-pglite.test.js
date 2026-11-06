@@ -43,8 +43,11 @@ const KONTEN = Object.fromEntries([
   ["ohne_profil", { sub: uid(42), email: "ohne@garde.test" }],
   ["deaktiviert", { sub: uid(43), role: "disposition", drole: "master", aus: true, email: "aus@garde.test" }],
   ["test", { sub: uid(44), role: "disposition", drole: "teamleiter", email: "p-dispo@josan-test.invalid" }],
+  ["test_master", { sub: uid(45), role: "disposition", drole: "master", email: "p-master@josan-test.invalid" }],
 ]);
-const NICHT_DISPO = ["ma", "ohne_profil", "deaktiviert", "test"];
+const NICHT_DISPO = ["ma", "ohne_profil", "deaktiviert", "test", "test_master"];
+// MJ-C (reprise 3) : la voie bornée de la ligne entière — le master ACTIF, réel (restauration, reset, porte D9)
+const MASTER_WEG = ["master"];
 const KEY = "state:dispomsgs";
 const K = KONTEN;
 const ALT = [
@@ -95,9 +98,9 @@ afterAll(async () => { for (const d of Object.values(DBS)) await d.close(); });
 for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${welt.toUpperCase()}`, () => {
   beforeAll(() => { db = DBS[welt]; });
 
-  it("① l'écriture directe de la ligne est refusée à TOUS, la ligne reste identique", async () => {
+  it("① l'écriture directe de la ligne est refusée à TOUS (hors la voie master, ⑪), la ligne reste identique", async () => {
     const passe = [];
-    for (const [name, k] of Object.entries(KONTEN)) {
+    for (const [name, k] of Object.entries(KONTEN).filter(([n]) => !MASTER_WEG.includes(n))) {
       await zuruecksetzen();
       const r = await als(k, async () => { try { return (await db.query("update public.app_state set value = $1 where key = $2", [JSON.stringify(ANGRIFF), KEY])).affectedRows || 0; } catch { return 0; } });
       if (r > 0 || JSON.stringify(await liste()) !== JSON.stringify(ALT)) passe.push(name);
@@ -242,5 +245,30 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     // et un vrai teamleiter lit toujours state:dispomsgs, par app_state_lesbar comme par la policy
     const tl = await als(K.teamleiter, async () => ({ l: (await q("select public.app_state_lesbar($1) l", [KEY]))[0].l, n: (await q("select count(*)::int n from public.app_state where key = $1", [KEY]))[0].n }));
     expect(tl).toEqual({ l: true, n: 1 });
+  });
+
+  it("⑪ MJ-C : le master actif réel garde la voie de la ligne entière — restauration (upsert), reset ([]), porte D9 (kv_zeilen_setzen) ; master désactivé, compte test master, autres Dispo : refusés", async () => {
+    const NEU = [...ALT, { id: "r1", from: K.chefin.email, fromId: K.chefin.sub, to: [K.lohn.email], toIds: [K.lohn.sub], text: "aus der Sicherung", ts: "2026-11-05T09:00:00Z", readBy: [K.lohn.email], zugestellt: {} }];
+    const schreiben = (k, wert) => als(k, async () => { try { await q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [KEY, JSON.stringify(wert)]); return true; } catch (e) { return String(e.message); } });
+    // (1) restauration : la photo remplace la ligne
+    await zuruecksetzen();
+    expect(await schreiben(K.master, NEU)).toBe(true);
+    expect(JSON.stringify(await liste())).toBe(JSON.stringify(NEU));
+    // (2) reset « Dashboards zurücksetzen » : la ligne repart à []
+    expect(await schreiben(K.master, [])).toBe(true);
+    expect(await liste()).toEqual([]);
+    // (4) porte D9 : kv_zeilen_setzen écrit la ligne state:dispomsgs sous la session du master
+    await zuruecksetzen();
+    const d9 = await als(K.master, async () => { try { await q("select public.kv_zeilen_setzen($1, $2::jsonb, $3::jsonb)", [KEY, JSON.stringify({ r1: { wert: NEU[2], basis: null } }), "[]"]); return true; } catch (e) { return String(e.message); } });
+    expect(String(d9)).not.toMatch(/nur über die Gesten/);
+    // la voie est BORNÉE : qui d'autre écrit la ligne entière est refusé, la ligne ne bouge pas
+    await zuruecksetzen();
+    const passe = [];
+    for (const name of ["deaktiviert", "test_master", "chefin", "teamleiter", "ma", "ohne_profil"]) {
+      const r = await schreiben(K[name], ANGRIFF);
+      if (r === true || JSON.stringify(await liste()) !== JSON.stringify(ALT)) passe.push(name);
+      await zuruecksetzen();
+    }
+    expect(passe).toEqual([]);
   });
 });

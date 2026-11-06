@@ -11,7 +11,8 @@
 --     eine Sitzung authenticated/anon schreibt die Zeile state:dispomsgs
 --     NIE direkt — gleich welcher Weg (REST-Upsert, CAS, app_state_setzen_*,
 --     kv_eintraege_setzen). Nur die Funktionen unten (Merker der Transaktion
---     josan.dispomsgs_rpc) ; service_role und Wartung (ohne JWT) unverändert.
+--     josan.dispomsgs_rpc) ; service_role und Wartung (ohne JWT) unverändert ;
+--     MJ-C : der aktive echte Master (Wiederherstellung, Reset, Tür D9) auch.
 --     Kein DELETE der Zeile.
 --   ② die Gesten, SECURITY DEFINER, search_path '' , nur ein AKTIVES
 --     Dispo-Konto, kein Testkonto (public.ist_testkonto, 20261106140000) :
@@ -40,6 +41,7 @@
 --  ROLLBACK :
 --    drop trigger if exists trg_00_dispomsgs_garde on public.app_state;
 --    drop function if exists public.dispo_dispomsgs_garde();
+--    drop function if exists public._dispo_dispomsgs_master_weg();
 --    drop function if exists public.dispo_nachricht_feld(text, text, text);
 --    drop function if exists public.dispo_nachricht_reagieren(text, text);
 --    drop function if exists public.dispo_nachricht_vermerken(text[], text);
@@ -49,12 +51,33 @@
 --    drop function if exists public._dispo_nachricht_beteiligt(jsonb, uuid, text, text);
 --    drop function if exists public._dispo_nachricht_ich();
 --    delete from public.app_state_lesematrix where grundschluessel = 'state:dispomsgs' and notiz like '150400 %';
+--    delete from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten';
+--    delete from public.app_state_bereich_standard where bereich = 'nachrichten';
 --    app_state_lese_urteil : den Block « create or replace function public.app_state_lese_urteil »
 --      aus 20261031160500_c15_e19_chat_abteilungen.sql wieder einspielen, dann
 --    drop function if exists public._dispo_dispomsgs_testkonto_zu(text);
 -- ============================================================
 
 -- ① die Wache -------------------------------------------------
+-- MJ-C : der Master-Weg (Wiederherstellung, Reset, Tür D9). Wahr nur für das
+-- aktive Dispo-Konto der Sitzung mit drole 'master' oder 'master' in droles,
+-- kein Testkonto. DEFINER (liest profiles an RLS vorbei), sagt nur über sich selbst.
+create or replace function public._dispo_dispomsgs_master_weg()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles p
+     where p.id = auth.uid() and p.role = 'disposition' and coalesce(p.aktiv, false)
+       and (p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))
+       and coalesce(btrim(p.email), '') <> '' and not public.ist_testkonto(p.email));
+$$;
+revoke execute on function public._dispo_dispomsgs_master_weg() from public, anon;
+grant execute on function public._dispo_dispomsgs_master_weg() to authenticated;
+
 create or replace function public.dispo_dispomsgs_garde()
 returns trigger
 language plpgsql
@@ -73,6 +96,13 @@ begin
   end if;
   v_rolle := coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role',
                       nullif(current_setting('request.jwt.claim.role', true), ''), '');
+  -- MJ-C (reprise 3) : die EINE begrenzte Ausnahme — der aktive, echte Master
+  -- (drole/droles 'master', kein Testkonto) schreibt die ganze Zeile : Wieder-
+  -- herstellung (backup.js), Reset (dashboardsZuruecksetzen), Tür D9
+  -- (kv_zeilen_setzen). Sonst niemand ; anon nie.
+  if v_rolle = 'authenticated' and public._dispo_dispomsgs_master_weg() then
+    return case when tg_op = 'DELETE' then old else new end;
+  end if;
   if v_rolle in ('authenticated', 'anon') or current_user in ('authenticated', 'anon') then
     raise exception 'Keine Berechtigung — state:dispomsgs nur über die Gesten dispo_nachricht_* (20261106150400)'
       using errcode = '42501';
@@ -398,6 +428,24 @@ begin
   insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz)
   values ('state:dispomsgs', 'schreiben.nachrichten', true, '150400 Dispo-Team : Direktnachrichten nur für die Disposition (MA, ohne Profil, deaktiviert lesen nicht).')
   on conflict (grundschluessel) do update set permission = excluded.permission, scharf = true, notiz = excluded.notiz;
+end
+$do$;
+
+-- ④bis MJ-D : die Schreibmatrix folgt dem Code — torWache("nachrichten")
+-- (nachrichtenRepository.js, Port h2-bis) schreibt state:dispomsgs unter dem
+-- Bereich « nachrichten ». Ohne Wirkung auf die Wache (trg_00 schließt vorher).
+insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
+  ('state:dispomsgs', 'nachrichten')
+on conflict (grundschluessel, bereich) do nothing;
+do $do$
+begin
+  if to_regclass('public.app_state_bereich_standard') is not null then
+    -- roles.js SCHREIB_BEREICHE.nachrichten.standard = ALLE_PROFILE
+    insert into public.app_state_bereich_standard (bereich, drole)
+    select 'nachrichten', d from unnest(array['master', 'chefin', 'einsatzleiter', 'teamleiter', 'verwaltung', 'lohn', 'lnb',
+      'kraftstoff', 'fuhrpark', 'statistiker', 'projektmanager', 'unterkunft', 'fahrgemeinschaft', 'material', 'qm']) d
+    on conflict do nothing;
+  end if;
 end
 $do$;
 
