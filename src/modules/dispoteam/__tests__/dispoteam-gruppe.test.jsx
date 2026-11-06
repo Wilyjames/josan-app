@@ -13,7 +13,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import DispoTeamPanel from "../components/DispoTeamPanel.jsx";
-import { dispoGruppeRepository, stabileId, mitgliederAus, gruppeHaken, gruppeInfo, gruppeUngelesen, gruppeSchreibt, gruppeInhalt, GRUPPE_ID } from "../gruppe.js";
+import { dispoGruppeRepository, stabileId, mitgliederAus, gruppeHaken, gruppeInfo, gruppeUngelesen, gruppeSchreibt, gruppeInhalt, gruppeNormalisieren, GRUPPE_ID } from "../gruppe.js";
 import { gruppeSetzen, gruppeLeeren } from "../gruppeSpeicher.js";
 
 const mal = (el) => renderToStaticMarkup(<QueryClientProvider client={queryClient}>{el}</QueryClientProvider>);
@@ -60,6 +60,21 @@ describe("Gruppe « Dispo » · Logik", () => {
     expect(gruppeInhalt({ text: " hallo ", from: "x" })).toEqual({ text: "hallo" });
     expect(() => gruppeInhalt({ text: "x", art: "aufgabe" })).toThrow(/Gruppe/);
     expect(() => gruppeInhalt({ text: "" })).toThrow();
+  });
+  it("m5 : à la lecture, seules les clés du contenu passent — jamais reaktionen, zugestellt, gelesenAm, fromName factices", () => {
+    const r = gruppeNormalisieren({ mitglieder: [{ id: "k-tom", email: P.tom.email, name: "Tom Leiter" }], vermerke: [], reaktionen: [],
+      nachrichten: [{ id: "n1", von: "k-zz", ts: "2026-11-06T10:00:00Z", inhalt: { text: "hi", art: "verweis", verweis: { typ: "x" }, titel: "", zitat: null, audio: null,
+        reaktionen: { "👍": ["a@b.c"] }, zugestellt: { "k-eva": "t" }, gelesenAm: { "k-eva": "t" }, fromName: "Chef", readBy: ["x"], to: ["y"], gruppe: "z", fremd: 1 } }] });
+    const m = r.nachrichten[0];
+    expect(m.reaktionen).toBeUndefined();
+    expect(m.zugestellt).toBeUndefined();
+    expect(m.gelesenAm).toBeUndefined();
+    expect(m.fremd).toBeUndefined();
+    expect(m.fromName).not.toBe("Chef");
+    expect(m.readBy).toEqual([]);
+    expect(m.to).toEqual([]);
+    expect(m.gruppe).toBe(GRUPPE_ID);
+    expect([m.text, m.art, m.verweis]).toEqual(["hi", "verweis", { typ: "x" }]);
   });
 });
 

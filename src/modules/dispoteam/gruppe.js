@@ -37,6 +37,14 @@ export function mitgliederAus({ mitglieder = null, konten = null, dispoProfiles 
 }
 const schluesselVon = (m) => em(m && (m.id || m.email));
 
+// m5 : liste blanche du contenu (même liste que dispo_gruppe_senden, 20261106150100) — jamais Absender,
+// Vermerke, Reaktionen ou Name aus dem Inhalt.
+const INHALT_KEYS = Object.freeze(["text", "art", "titel", "verweis", "zitat", "audio"]);
+const inhaltKeys = (x) => {
+  const aus = {};
+  if (x && typeof x === "object") for (const k of INHALT_KEYS) if (x[k] !== undefined) aus[k] = x[k];
+  return aus;
+};
 /** Die Server-Antwort → Nachrichten in der Form der Direktnachrichten. */
 export function gruppeNormalisieren(roh, dispoProfiles = {}) {
   const r = roh && typeof roh === "object" ? roh : {};
@@ -53,10 +61,10 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
     (rr[x.e] = rr[x.e] || []).push(em(x.p));
   }
   const nachrichten = liste(r.nachrichten).filter((n) => n && n.id && !n.zurueckgezogen_am).map((n) => {
-    const i = n.inhalt && typeof n.inhalt === "object" ? n.inhalt : {};
+    const i = inhaltKeys(n.inhalt);
     const von = jeId.get(em(n.von));
     return {
-      ...i, id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, clean(i.fromName)),
+      ...i, id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, ""),
       to: [], ts: n.ts, readBy: [],
       ...(zugestellt[n.id] ? { zugestellt: zugestellt[n.id] } : {}), ...(gelesen[n.id] ? { gelesenAm: gelesen[n.id] } : {}),
       ...(reaktionen[n.id] ? { reaktionen: reaktionen[n.id] } : {}),

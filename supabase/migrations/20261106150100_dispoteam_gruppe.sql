@@ -172,7 +172,9 @@ begin
     raise exception 'In der Gruppe nicht möglich' using errcode = '22023';
   end if;
   insert into public.dispo_gruppe_nachrichten (id, von, inhalt)
-  values (p_id, ich, p_inhalt - 'from' - 'fromId' - 'von')   -- der Absender kommt NUR aus auth.uid()
+  -- m5 : liste blanche — der Absender kommt NUR aus auth.uid() ; Vermerke und Reaktionen NUR aus ihren Tabellen.
+  values (p_id, ich, (select coalesce(jsonb_object_agg(e.k, e.v), '{}'::jsonb) from jsonb_each(p_inhalt) as e(k, v)
+                       where e.k in ('text', 'art', 'titel', 'verweis', 'zitat', 'audio')))
   on conflict (id) do nothing
   returning true into v_neu;
   if not coalesce(v_neu, false) then

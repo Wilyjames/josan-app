@@ -192,4 +192,12 @@ describe("Gruppe « Dispo » (20261106150100)", () => {
     }
     expect(await q("select 1 from public.dispo_gruppe_reaktionen where nachricht_id = 's3'")).toEqual([]);
   });
+  it("m5 : liste blanche du contenu — reaktionen, zugestellt, gelesenAm, fromName, id, ts factices ne sont jamais stockés", async () => {
+    const roh = { text: "m5", art: "empfehlung", titel: "T", zitat: { id: "g1", name: "Tom", text: "z" },
+      reaktionen: { "👍": ["eva.einsatz@example.test"] }, zugestellt: { [EVA]: "2026-01-01" }, gelesenAm: { [EVA]: "2026-01-01" },
+      fromName: "Chef", id: "fremd", ts: "1999-01-01", readBy: ["x"], gruppe: "andere" };
+    await alsNutzer(TOM, () => q("select public.dispo_gruppe_senden('m5', $1::jsonb)", [JSON.stringify(roh)]));
+    const z = await un("select inhalt from public.dispo_gruppe_nachrichten where id = 'm5'");
+    expect(z.inhalt).toEqual({ text: "m5", art: "empfehlung", titel: "T", zitat: { id: "g1", name: "Tom", text: "z" } });
+  });
 });
