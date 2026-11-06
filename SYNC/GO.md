@@ -1,5 +1,12 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 13:30 UTC — coordinateur : HOTFIX DES CASCADES EN PROD. PROD = STAGING = c8c924263 (index-8ROKSHYF.js)
+- Le hotfix est relu (tour 6, commit unique 1af19e75f sur ca85b48a4), puis porté par cherry-pick -x sur 3e2308444 : coord/prod-hotfix-3e23 @ c8c924263 (62365e7d6 hotfix + HERITAGE +3/−3, c8c924263 chaîne).
+- Contrôles : kontrollen au point fixe, portes 0/0, gate-sweep 40/40, banc du train + hotfix 338/338, build 0.
+- Déploiement par K3 : staging seul à 13:23Z, vérifié par le coordinateur (même index que son propre build), puis prod sur le go direct de Wilfrid à 13:25Z. curl : josan-cockpit.de, www et staging → index-8ROKSHYF.js. Retour arrière : 3e2308444 / index-2j0AfNva.js.
+- **Base de tout lot qui vise la prod : c8c924263.** K3 pose sa revue des écrans + 7918d09d7 par-dessus, et la fait relire avant tout deploy.
+- Lots : notfall-sakra FINI (dec308de2). ma-erreichbarkeit b3c4e6aba en relecture du delta. droits-fuites : tour 2 (B1 + B2) et tour 3 (inventaire des clés, décision de Wilfrid). H2-bis 29dbdaecd en relecture. serene H3 tour 3. okt : woche-leeren (vider septembre, ordre de Wilfrid), correction en cours, LEEREN_FREIGEGEBEN = false.
+
 ## 2026-11-06 12:35 UTC — coordinateur : OCTOBRE EN PROD (ordre de Wilfrid), prod = 3e2308444
 - **PROD = STAGING = 3e2308444 (index-2j0AfNva.js)** : K3 a déployé à 12:18Z (listes en boîte de défilement). Retour arrière : 86d209110 / index-BRPuUDdK.js. **La cible du hotfix devient 3e2308444.**
 - **OCTOBRE est écrit en prod et au staging**, avec l'outil coord/okt-umschluesseln @ 13a5f89a9 :
