@@ -35,3 +35,10 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - 06.11 : plan envoyé ; ordre reçu : 2 → 3 → recul du rejeu → 1 → 6 ; 7 à H3 ; 5a après ma-erreichbarkeit T8 ; 5b archivage des lus > 90 j derrière interrupteur éteint ; 4 après h2-bis.
 - 06.11 : point 2 `22fa17d13` (MA schlank prod AN), point 3 `dd59e031d` (premier tic ciblé). Premier RENDU.
 - 06.11 : mineur rejeu `2afd68410` (recul 20 s → 5 min, lib/rejeuRecul.js). RECTIFICATIF merge-tree : le premier RENDU disait 0 partout (mauvais code de sortie lu). Réel : h2-bis 18 conflits et ma-erreichbarkeit 1 conflit, tous DÉJÀ présents entre la base 0da52d588 et ces branches ; mes commits n'ajoutent aucun fichier ni aucune zone de conflit (OfflineLeiste : la même zone unique, l. 71, imports). dispoteam-modern 0.
+
+## Point 6 — D2 (`state:dokumente`) : ce que la bascule changera, et ce qu'elle ne changera pas
+- Le code par fiche (`lib/dokument/einDokument.js`, portes `dokument_lesen` / `dokument_kette_lesen`) n'est branché que dans `DokumentAnsicht.jsx` et `MaDokument.jsx` (+ `useVersionenArchiv`, `befaehigungen`, `listenLeser`).
+- 12 fichiers lisent encore le CATALOGUE ENTIER (`dokumentAblage.liste()`) : PhaseCSchirme, GfCockpit (veille), maKatalog (repli), koepfe, nachweisPaketVorbereiten, ln/postfach, ln/menueQuellen… Ceux-là relisent toujours 3,25 Mo, quel que soit `read_from["kvs:dokumente"]`.
+- Donc : la bascule allège l'ouverture d'UNE fiche ; la relecture de 3,25 Mo à chaque écriture de document (requête `["dokumente"]` invalidée par `ablage.js:118`) reste tant qu'une vue liste est montée. Le vrai levier = faire lire aux listes les TÊTES (`dokumente_koepfe_stand_lesen` existe, rang 13 du top SQL) au lieu du catalogue : chantier à part, à cadrer.
+- Parité avant bascule : requêtes `d2_parite_comptes`, `d2_mode_serveur`, `d2_kv_spiegel_dokumente` (LENTEUR-requetes.json), comptes seulement. Critère proposé : `kv_sans_miroir = 0` et `contenu_different = 0` (sinon `dual` d'abord, qui compte les écarts sans rien gêner).
+
