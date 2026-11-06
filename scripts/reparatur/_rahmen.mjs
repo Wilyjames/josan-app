@@ -161,3 +161,29 @@ export async function akteurPruefen(porte, id, { testErlaubt = false } = {}) {
 export function relecture(skript, weltKurz, ts, { akteur = null, testkonto = false } = {}) {
   return `node scripts/reparatur/${skript} --welt=${weltKurz} --pruefen=${ts}${akteur ? ` --akteur=${akteur}` : ""}${akteur && testkonto ? " --testkonto-erlaubt" : ""}`;
 }
+
+/** Les droits d'un profil pour une porte de l'app (auth.uid()), dans la même requête. */
+export const claimsVon = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
+
+// ------------------------------------------------------------
+//  06.11 (relecture adverse du coordinateur, MAJEUR) — LA TRACE AU VERLAUF
+//  PASSE PAR LA PORTE DE L'APP. En prod et au staging, read_from.verlauf =
+//  tables : le Verlauf se lit dans event_log. Réécrire le texte de
+//  state:eventlog (fenêtre vive de 500, pleine en prod) jetait ce qui
+//  déborde et restait invisible à l'app. verlauf_anhaengen écrit event_log,
+//  au nom du profil --akteur, idempotente par l'id. La trace est RELUE ; si
+//  elle manque, l'outil sort en ÉCHEC (rc 1), en disant ce qui EST fait.
+// ------------------------------------------------------------
+export async function verlaufAnhaengen(porte, akteurId, eintrag, { schonGetan = "" } = {}) {
+  const e = { demo: false, ...eintrag };
+  const fehl = (warum) => refus(`ÉCHEC : la trace « ${e.aktion} » au Verlauf manque (${warum}).${schonGetan ? ` ${schonGetan}` : ""}`, 1);
+  let r;
+  try { r = await porte.schreiben(`${claimsVon(akteurId)} select public.verlauf_anhaengen(${lit(JSON.stringify([e]))}::jsonb) as r from c`); }
+  catch (x) { fehl(`verlauf_anhaengen : ${String(x && x.message ? x.message : x).slice(0, 200)}`); }
+  const d = jsonOderNull(r && r[0] ? r[0].r : null) || {};
+  if (Number(d.neu || 0) + Number(d.bereits || 0) < 1) fehl(`verlauf_anhaengen rend ${JSON.stringify(d)}`);
+  const z = await porte.abfrage("verlauf:relu", `select 1 from public.event_log where idempotenz_key = ${lit(`verlauf:${e.id}`)}`);
+  if (z.length !== 1) fehl("la ligne event_log ne se relit pas");
+  console.log(`  · trace « ${e.aktion} » au Verlauf (event_log, verlauf_anhaengen, relue)`);
+  return d;
+}

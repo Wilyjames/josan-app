@@ -16,12 +16,12 @@
 //    node scripts/reparatur/r4-loeschaudit.mjs --aufgeben --welt=staging --audits=<id,id> --grund="<motif>" --erwartet=2
 //    node scripts/reparatur/r4-loeschaudit.mjs --aufgeben --welt=staging --audits=… --grund=… --erwartet=2 --akteur=<uuid> --anwenden  (VERROUILLÉ)
 //    node scripts/reparatur/r4-loeschaudit.mjs --welt=staging --pruefen=<ts>
+//    node scripts/reparatur/r4-loeschaudit.mjs --welt=staging --zurueck=<ts> --akteur=<uuid> --anwenden   (retour, VERROUILLÉ)
+//  Un audit SANS cascade n'est abandonné que nommé AUSSI dans --ohne-kaskade=<id,…>.
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
-import { appStateCas } from "../dispo/woche-ersetzen.mjs";
-import { EVENTLOG_KEY, eventlogAnhaengen } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, claimsVon, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { r4Bericht, r4AufgebenPlan, auditMarkiert } from "../../src/lib/reparatur/r4Audit.js";
 
 const AUDIT_KEY = "state:baustelle_delete_audit";
@@ -38,8 +38,8 @@ export const R4_ABFRAGEN = {
 async function r4(argv, { sqlTuer = null, freigabe = false } = {}) {
   const { argOf, hatFlag } = argvLesen(argv);
   if (hatFlag("abfragen")) { console.log(JSON.stringify(R4_ABFRAGEN, null, 2)); return; }
-  const aufgeben = hatFlag("aufgeben"), pruefen = argOf("pruefen");
-  if (hatFlag("anwenden") && !aufgeben) refus("REFUS : R4 ne fait que lire ; seul l'abandon (--aufgeben) écrit. Rien n'est lu ni écrit.");
+  const aufgeben = hatFlag("aufgeben"), pruefen = argOf("pruefen"), zurueck = argOf("zurueck");
+  if (hatFlag("anwenden") && !aufgeben && !zurueck) refus("REFUS : R4 ne fait que lire ; seul l'abandon (--aufgeben) écrit. Rien n'est lu ni écrit.");
   const lesenAus = argOf("lesen-aus");
   if (lesenAus && (hatFlag("anwenden") || pruefen)) refus("REFUS : --lesen-aus est un essai à blanc ; --anwenden et --pruefen y sont interdits. Rien n'est lu ni écrit.");
   if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
@@ -49,6 +49,10 @@ async function r4(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
   const porte = porteOeffnen({ weltKurz, lesenAus, sqlTuer });
   if (pruefen) return aufgebenPruefen(porte, pruefen);
+  if (zurueck) {
+    if (!hatFlag("anwenden")) refus("REFUS : --zurueck écrit : il demande --akteur=<uuid> --anwenden. Rien n'est écrit.");
+    return aufgebenZurueck({ porte, ts: zurueck, hatFlag, freigabe, weltKurz, akteurId });
+  }
   if (aufgeben) return aufgebenLauf({ porte, argOf, hatFlag, freigabe, weltKurz, akteurId, lesenAus });
   if (lesenAus) console.log(`ESSAI À BLANC : toute lecture vient de ${lesenAus} ; aucune base n'est touchée.`);
   const wert = async (name) => {
@@ -90,7 +94,10 @@ const listeLesen = (r, name) => {
   if (r.length && !Array.isArray(v)) refus(`REFUS : ${name} n'est pas une liste. Rien n'est écrit.`);
   return { v: v || [], version: r[0] ? Number(r[0].version) : null };
 };
-const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
+//  Le miroir rest_kv_eintraege (kv_spiegel baustelle_delete_audit, allumé en prod et au staging, 06.11).
+const SPIEGEL_ZEILE = (id) => `select daten from public.rest_kv_eintraege where quelle = ${lit(AUDIT_KEY)} and teil = '' and eintrag_id = ${lit(id)}`;
+const spiegelLesen = async (porte) => { const r = await porte.abfrage("spiegel:an", "select public.kv_spiegel_an('baustelle_delete_audit') as an"); return !!(r[0] && r[0].an === true); };
+const zurueckBefehl = (weltKurz, ts, akteurId) => `Retour : node scripts/reparatur/r4-loeschaudit.mjs --welt=${weltKurz} --zurueck=${ts} --akteur=${akteurId} --anwenden`;
 const KASKADE_ZEILE = (id) => `select id::text as id, kaskade_id, offen, updated_at::text as stand, to_jsonb(k) - 'updated_at' - 'details' as rest, details from public.kaskaden k where id = ${lit(id)}::uuid`;
 
 //  L'ABANDON : le plan (essai à blanc par défaut), puis la marque.
@@ -103,9 +110,10 @@ async function aufgebenLauf({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
   const audit = listeLesen(await porte.abfrage("audit", R4_ABFRAGEN.audit), "audit");
   const journal = listeLesen(await porte.abfrage("journal", R4_ABFRAGEN.journal), "journal");
   const kaskaden = await porte.abfrage("kaskaden", R4_ABFRAGEN.kaskaden);
-  const plan = r4AufgebenPlan({ audit: audit.v, journal: journal.v, kaskaden, ids });
+  const ohneKaskade = String(argOf("ohne-kaskade") || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const plan = r4AufgebenPlan({ audit: audit.v, journal: journal.v, kaskaden, ids, ohneKaskade });
   console.log(`\nR4 · ABANDON · monde « ${weltKurz} » · ${AUDIT_KEY} version ${audit.version ?? "absente"} · ${ids.length} audit(s) nommé(s) · motif : ${grund}`);
-  for (const f of plan.faelle) console.log(`  ✗→✓ ${f.id} · cascade ${f.kaskade} · chantiers ${f.namen.join(", ") || "aucun"} (NON supprimés) · lignes kaskaden à marquer : ${f.kaskadenZeilen.join(", ") || "aucune"}`);
+  for (const f of plan.faelle) console.log(`  ✗→✓ ${f.id} · cascade ${f.kaskade || "AUCUNE (nommé dans --ohne-kaskade)"} · chantiers ${f.namen.join(", ") || "aucun"} (NON supprimés) · lignes kaskaden à marquer : ${f.kaskadenZeilen.join(", ") || "aucune"}${f.geteiltMit ? ` (la cascade est aussi celle de l'audit ouvert NON nommé ${f.geteiltMit.join(", ")} : ses lignes restent sans marque)` : ""}`);
   for (const id of plan.schon) console.log(`  = ${id} : déjà abandonné (rien à faire)`);
   for (const e of plan.fehler) console.log(`  ! ${e}`);
   if (plan.fehler.length) refus(`REFUS : ${plan.fehler.length} audit(s) nommé(s) ne se laissent pas abandonner (voir « ! »). Rien n'est écrit.`);
@@ -122,7 +130,11 @@ async function aufgebenLauf({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
   //  Deux audits d'une même cascade (prod : Bruchsal ×2, bca059c4) : la ligne est marquée UNE fois.
   const kIds = [...new Set(plan.faelle.flatMap((f) => f.kaskadenZeilen))];
   const kVorher = [];
-  for (const id of kIds) { const r = await porte.abfrage(`kaskade:${id}`, KASKADE_ZEILE(id)); if (r.length !== 1) refus(`REFUS : la ligne kaskaden ${id} ne se relit pas. Rien n'est écrit.`, 1); kVorher.push(r[0]); }
+  for (const id of kIds) {
+    const r = await porte.abfrage(`kaskade:${id}`, KASKADE_ZEILE(id));
+    if (r.length !== 1) refus(`REFUS : la ligne kaskaden ${id} ne se relit pas. Rien n'est écrit.`, 1);
+    kVorher.push(r[0]);
+  }
   //  Les chantiers nommés, COMPTÉS en table (même nom à la casse près : chaque ligne compte).
   const chantiers = chantiersZaehlen(await porte.abfrage("baustellen", R4_ABFRAGEN.baustellen), plan.faelle.flatMap((f) => f.namen));
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r4:${ts}`;
@@ -135,13 +147,22 @@ async function aufgebenLauf({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
   //  texte laisserait les lignes, que l'app lit, sans la marque. CAS PAR
   //  ENTRÉE (`alt` = l'entrée lue au plan) et contrôle *blob (aucune écriture
   //  à côté de la porte depuis la version lue). Seules les entrées nommées.
+  //  06.11 (relecture adverse) : juste avant d'écrire, les cascades nommées
+  //  sont relues — table (toute ligne de la kaskade_id, même neuve) ET
+  //  journal. Une cascade rouverte depuis le plan : rien n'est marqué.
+  const kids = [...new Set(plan.faelle.map((f) => f.kaskade).filter(Boolean))];
+  if (kids.length) {
+    const offenT = await porte.abfrage("vorher:offen", `select kaskade_id from public.kaskaden where offen and kaskade_id in (${kids.map(lit).join(", ")})`);
+    const offenJ = listeLesen(await porte.abfrage("vorher:journal", R4_ABFRAGEN.journal), "journal").v.filter((e) => e && e.offen && kids.includes(e.id));
+    if (offenT.length || offenJ.length) refus(`ARRÊT : cascade rouverte depuis le plan (${[...new Set([...offenT.map((x) => x.kaskade_id), ...offenJ.map((e) => e.id)])].join(", ")}). Rien n'est marqué. Photo ${photoKey}.`, 1);
+  }
   const zu = new Set(plan.faelle.map((f) => f.id));
   const neu = audit.v.map((a) => (a && zu.has(a.id) ? auditMarkiert(a, marke) : a));
   const aenderungen = [{ teil: "*blob", pruefen: true, basis_v: audit.version },
     ...audit.v.filter((a) => a && zu.has(a.id)).map((a) => ({ teil: "", id: a.id, alt: a, neu: JSON.stringify(auditMarkiert(a, marke)), basis_v: audit.version }))];
   let antwort;
   try {
-    const r = await porte.schreiben(`${claims(akteurId)} select public.kv_zeilen_setzen(${lit(AUDIT_KEY)}, ${lit(JSON.stringify(aenderungen))}::jsonb) as r from c`);
+    const r = await porte.schreiben(`${claimsVon(akteurId)} select public.kv_zeilen_setzen(${lit(AUDIT_KEY)}, ${lit(JSON.stringify(aenderungen))}::jsonb) as r from c`);
     antwort = jsonOderNull(r && r[0] ? r[0].r : null) || {};
   } catch (e) { refus(`ARRÊT : ${AUDIT_KEY} : kv_zeilen_setzen a échoué (${e && e.message ? e.message : e}). Rien n'est marqué. Photo ${photoKey}.`, 1); }
   if (!antwort.ok) refus(`ARRÊT : ${AUDIT_KEY} : kv_zeilen_setzen refuse (${JSON.stringify(antwort)}). Rien n'est marqué. Photo ${photoKey}.`, 1);
@@ -149,29 +170,26 @@ async function aufgebenLauf({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
   if (relu.version !== audit.version + 1 || !gleich(relu.v, neu)) refus(`ÉCHEC : ${AUDIT_KEY} ne se relit pas comme écrite (version ${relu.version}, attendue ${audit.version + 1}). Photo ${photoKey}.`, 1);
   for (const id of zu) {
     const z = await porte.abfrage(`relu:zeile:${id}`, `select daten from public.kv_zeilen where schluessel = ${lit(AUDIT_KEY)} and eintrag_id = ${lit(id)}`);
-    if (z.length !== 1 || !gleich(jsonOderNull(z[0].daten), neu.find((a) => a && a.id === id))) refus(`ÉCHEC : la ligne kv_zeilen de ${id} ne porte pas la marque. Photo ${photoKey}.`, 1);
+    if (z.length !== 1 || !gleich(jsonOderNull(z[0].daten), neu.find((a) => a && a.id === id))) refus(`ÉCHEC : la ligne kv_zeilen de ${id} ne porte pas la marque. Photo ${photoKey}. ${zurueckBefehl(weltKurz, ts, akteurId)}`, 1);
+  }
+  const spiegelAn = await spiegelLesen(porte);
+  if (spiegelAn) for (const id of zu) {
+    const z = await porte.abfrage(`relu:spiegel:${id}`, SPIEGEL_ZEILE(id));
+    if (z.length !== 1 || !gleich(jsonOderNull(z[0].daten), neu.find((a) => a && a.id === id))) refus(`ÉCHEC : le miroir rest_kv_eintraege de ${id} ne porte pas la marque. Photo ${photoKey}. ${zurueckBefehl(weltKurz, ts, akteurId)}`, 1);
   }
   console.log(`  · ${AUDIT_KEY} : ${zu.size} audit(s) marqué(s) « abandonné » par kv_zeilen_setzen (version ${relu.version}, texte ET lignes relus)`);
   //  ② les lignes kaskaden : la marque dans details, CAS sur updated_at, fermées seulement.
   for (const k of kVorher) {
     const r = await porte.schreiben(`update public.kaskaden set details = coalesce(details, '{}'::jsonb) || ${lit(JSON.stringify({ aufgegeben: marke }))}::jsonb
       where id = ${lit(k.id)}::uuid and updated_at = ${lit(k.stand)}::timestamptz and not offen returning id::text as id`);
-    if (!Array.isArray(r) || r.length !== 1) refus(`ARRÊT : la ligne kaskaden ${k.id} a bougé ou est ouverte (CAS). L'audit EST marqué. Photo ${photoKey}.`, 1);
+    if (!Array.isArray(r) || r.length !== 1) refus(`ARRÊT : la ligne kaskaden ${k.id} a bougé ou est ouverte (CAS). L'audit EST marqué. Photo ${photoKey}. ${zurueckBefehl(weltKurz, ts, akteurId)}`, 1);
     console.log(`  · kaskaden ${k.id} : marque details.aufgegeben`);
   }
-  //  ③ le Verlauf.
-  try {
-    const log = await porte.abfrage("eventlog", `select value, version from public.app_state where key = ${lit(EVENTLOG_KEY)}`);
-    if (!log.length) console.log(`ATTENTION : ${EVENTLOG_KEY} absente, la trace n'est pas posée.`);
-    else {
-      const liste = Array.isArray(jsonOderNull(log[0].value)) ? jsonOderNull(log[0].value) : [];
-      const neuLog = eventlogAnhaengen(liste, { id: `r4-aufgeben-${Date.parse(am)}`, ts: am, domaene: "planung", aktion: "baustelle_loeschung_aufgegeben",
-        akteurId, rolle: "Werkzeug · r4-loeschaudit --aufgeben", grund, ref: { audits: [...zu], kaskaden: kIds },
-        details: `${zu.size} audit(s) de suppression abandonné(s) : la suppression n'est PAS finie et ne le sera pas ; aucun chantier supprimé ; photo ${photoKey}`, demo: false }).neu;
-      await appStateCas(porte.roh, porte.welt, EVENTLOG_KEY, JSON.stringify(neuLog), log[0].version);
-      console.log("  · trace « baustelle_loeschung_aufgegeben » posée au Verlauf");
-    }
-  } catch (e) { console.log(`ATTENTION : la trace a échoué (${e && e.message ? e.message : e}). Les marques SONT posées.`); }
+  //  ③ le Verlauf, par la porte de l'app (event_log) ; relu ; sans lui : ÉCHEC.
+  await verlaufAnhaengen(porte, akteurId, { id: `r4-aufgeben-${Date.parse(am)}`, ts: am, domaene: "planung", aktion: "baustelle_loeschung_aufgegeben",
+    rolle: "Werkzeug · r4-loeschaudit --aufgeben", grund, ref: JSON.stringify({ audits: [...zu], kaskaden: kIds }),
+    details: `${zu.size} audit(s) de suppression abandonné(s) : la suppression n'est PAS finie et ne le sera pas ; aucun chantier supprimé ; photo ${photoKey}` },
+  { schonGetan: `Les marques SONT posées. Photo ${photoKey}. ${zurueckBefehl(weltKurz, ts, akteurId)}` });
   console.log(`\nFait : ${zu.size} audit(s) abandonné(s). Relecture : ${relecture("r4-loeschaudit.mjs", weltKurz, ts)}`);
 }
 
@@ -182,13 +200,20 @@ async function aufgebenPruefen(porte, ts) {
   const audit = listeLesen(await porte.abfrage("audit", R4_ABFRAGEN.audit), "audit");
   const baustellen = await porte.abfrage("baustellen", R4_ABFRAGEN.baustellen);
   const jetzt = chantiersZaehlen(baustellen, Object.keys(p.chantiers || {}));
+  const spiegelAn = await spiegelLesen(porte);
   const ecarts = [];
   for (const f of p.audits || []) {
     const a = audit.v.filter((x) => x && x.id === f.id);
     if (a.length !== 1) { ecarts.push(`${f.id} : ${a.length} entrée(s) d'audit`); continue; }
     if (!gleich(a[0], auditMarkiert(f.vorher, { am: p.am, von: p.von, grund: p.grund }))) ecarts.push(`${f.id} : l'entrée n'est pas celle d'avant + la marque`);
     const kv = await porte.abfrage(`zeile:${f.id}`, `select daten from public.kv_zeilen where schluessel = ${lit(AUDIT_KEY)} and eintrag_id = ${lit(f.id)}`);
-    if (kv.length && !gleich(jsonOderNull(kv[0].daten), a[0])) ecarts.push(`${f.id} : la ligne kv_zeilen ne suit pas`);
+    if (kv.length !== 1) ecarts.push(`${f.id} : aucune ligne kv_zeilen`);
+    else if (!gleich(jsonOderNull(kv[0].daten), a[0])) ecarts.push(`${f.id} : la ligne kv_zeilen ne suit pas`);
+    if (spiegelAn) {
+      const sp = await porte.abfrage(`spiegel:${f.id}`, SPIEGEL_ZEILE(f.id));
+      if (sp.length !== 1) ecarts.push(`${f.id} : aucune ligne du miroir rest_kv_eintraege`);
+      else if (!gleich(jsonOderNull(sp[0].daten), a[0])) ecarts.push(`${f.id} : le miroir rest_kv_eintraege ne suit pas`);
+    }
   }
   for (const [n, vor] of Object.entries(p.chantiers || {})) if ((jetzt[n] || 0) < vor) ecarts.push(`chantier « ${n} » : ${vor} ligne(s) en table à l'abandon, ${jetzt[n] || 0} maintenant`);
   for (const k of p.kaskaden || []) {
@@ -201,6 +226,49 @@ async function aufgebenPruefen(porte, ts) {
   console.log(`PRÜFUNG ${photoKey} (abandon) : ${ecarts.length} écart(s) (${(p.audits || []).length} audit(s), ${(p.kaskaden || []).length} ligne(s) kaskaden)`);
   for (const e of ecarts) console.log(`  ✗ ${e}`);
   if (ecarts.length) refus("", 1);
+}
+
+//  LE RETOUR (--zurueck=<ts>) : les marques de CETTE photo retirées. Une
+//  entrée d'audit qui porte encore exactement la marque reprend sa forme
+//  d'avant (porte de l'app, CAS par entrée) ; une ligne kaskaden dont
+//  details porte encore exactement la marque reprend son details d'avant
+//  (CAS sur updated_at). Ce qui a bougé depuis n'est PAS touché, et c'est dit.
+async function aufgebenZurueck({ porte, ts, hatFlag, freigabe, weltKurz, akteurId }) {
+  const photoKey = `${PHOTO_PREFIX}r4:${ts}`;
+  const p = await photoFuerPruefen(porte, photoKey);
+  await sichtBeweisen(porte, { freigabe });
+  await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
+  const marke = { am: p.am, von: p.von, grund: p.grund };
+  const audit = listeLesen(await porte.abfrage("audit", R4_ABFRAGEN.audit), "audit");
+  const zurueckA = [], fremd = [];
+  for (const f of p.audits || []) {
+    const a = audit.v.filter((x) => x && x.id === f.id);
+    if (a.length === 1 && gleich(a[0], auditMarkiert(f.vorher, marke))) zurueckA.push({ jetzt: a[0], vorher: f.vorher });
+    else if (a.length === 1 && gleich(a[0], f.vorher)) continue;
+    else fremd.push(`audit ${f.id}`);
+  }
+  if (zurueckA.length) {
+    const aenderungen = [{ teil: "*blob", pruefen: true, basis_v: audit.version },
+      ...zurueckA.map((x) => ({ teil: "", id: x.vorher.id, alt: x.jetzt, neu: JSON.stringify(x.vorher), basis_v: audit.version }))];
+    const r = await porte.schreiben(`${claimsVon(akteurId)} select public.kv_zeilen_setzen(${lit(AUDIT_KEY)}, ${lit(JSON.stringify(aenderungen))}::jsonb) as r from c`);
+    const e = jsonOderNull(r && r[0] ? r[0].r : null) || {};
+    if (!e.ok) refus(`ARRÊT : kv_zeilen_setzen refuse le retour (${JSON.stringify(e)}). Rien n'est retiré.`, 1);
+    console.log(`  · ${AUDIT_KEY} : ${zurueckA.length} audit(s) reprennent leur forme d'avant`);
+  }
+  for (const k of p.kaskaden || []) {
+    const r = await porte.abfrage(`kaskade:${k.id}`, KASKADE_ZEILE(k.id));
+    const d = r.length === 1 ? jsonOderNull(r[0].details) || {} : null;
+    if (!d || !gleich(d, { ...(k.details || {}), aufgegeben: marke })) { if (!(d && gleich(d, k.details || {}))) fremd.push(`kaskaden ${k.id}`); continue; }
+    const w = await porte.schreiben(`update public.kaskaden set details = ${k.details ? `${lit(JSON.stringify(k.details))}::jsonb` : "null"}
+      where id = ${lit(k.id)}::uuid and updated_at = ${lit(r[0].stand)}::timestamptz returning id::text as id`);
+    if (!Array.isArray(w) || w.length !== 1) fremd.push(`kaskaden ${k.id} (CAS)`);
+    else console.log(`  · kaskaden ${k.id} : marque retirée`);
+  }
+  await verlaufAnhaengen(porte, akteurId, { id: `r4-zurueck-${Date.parse(p.am)}`, ts: new Date().toISOString(), domaene: "planung", aktion: "baustelle_loeschung_aufgegeben_zurueck",
+    rolle: "Werkzeug · r4-loeschaudit --zurueck", grund: `retour de l'abandon (photo ${photoKey})`, ref: JSON.stringify({ photo: photoKey }),
+    details: `marques de la photo ${photoKey} retirées${fremd.length ? ` ; NON touchés (ont bougé depuis) : ${fremd.join(", ")}` : ""}` });
+  console.log(`\nRetour fait (photo ${photoKey}).${fremd.length ? ` NON touchés, ils ont bougé depuis : ${fremd.join(", ")}.` : ""}`);
+  if (fremd.length) refus("", 1);
 }
 
 export const main = (argv = process.argv.slice(2), opts) => laufen(r4, argv, opts);

@@ -75,10 +75,11 @@ export function r4Bericht({ audit, journal, kaskaden, baustellen }) {
 //  Une cascade encore OUVERTE (table ou journal) est un refus : la marque de
 //  l'audit n'arrêterait pas la reprise de l'app.
 // ============================================================
-export function r4AufgebenPlan({ audit, journal, kaskaden, ids }) {
+export function r4AufgebenPlan({ audit, journal, kaskaden, ids, ohneKaskade = [] }) {
   const A = Array.isArray(audit) ? audit : [];
   const J = Array.isArray(journal) ? journal.filter((e) => e && typeof e === "object") : [];
   const K = Array.isArray(kaskaden) ? kaskaden : [];
+  const genannt = new Set(ids);
   const faelle = [], fehler = [], schon = [];
   for (const id of ids) {
     const treffer = A.filter((a) => a && typeof a === "object" && a.id === id);
@@ -86,11 +87,24 @@ export function r4AufgebenPlan({ audit, journal, kaskaden, ids }) {
     const a = treffer[0];
     if (a.aufgegeben === true) { schon.push(id); continue; }
     if (a.tabellenOffen !== true) { fehler.push(`${id} : l'audit n'est pas ouvert (tabellenOffen ≠ true)`); continue; }
-    const zeilen = K.filter((k) => a.kaskade && k.kaskade_id === a.kaskade);
-    const offenT = zeilen.filter((k) => k.offen === true), offenJ = J.filter((e) => a.kaskade && e.id === a.kaskade && e.offen);
-    if (offenT.length || offenJ.length) { fehler.push(`${id} : la cascade ${a.kaskade} est encore OUVERTE (${offenT.length} ligne(s) kaskaden, ${offenJ.length} entrée(s) du journal) — la marque de l'audit n'arrêterait pas la reprise de l'app`); continue; }
     const namen = [...new Set([...(Array.isArray(a.baustellen) ? a.baustellen : []), ...(a.baustelle ? [a.baustelle] : [])].filter(Boolean))];
-    faelle.push({ id, kaskade: a.kaskade || null, namen, kaskadenZeilen: zeilen.filter((k) => !(k.aufgegeben === true || (k.details && typeof k.details === "object" && k.details.aufgegeben))).map((k) => k.id) });
+    //  06.11 (relecture adverse) : un audit SANS cascade n'a rien qu'on puisse
+    //  contrôler (ni table, ni journal) : refusé, sauf nommé dans --ohne-kaskade.
+    if (!a.kaskade) {
+      if (!ohneKaskade.includes(id)) { fehler.push(`${id} : l'audit ne nomme aucune cascade — rien à contrôler ; le nommer aussi dans --ohne-kaskade=${id} pour l'abandonner quand même`); continue; }
+      faelle.push({ id, kaskade: null, namen, kaskadenZeilen: [], ohneKaskade: true });
+      continue;
+    }
+    const zeilen = K.filter((k) => k.kaskade_id === a.kaskade);
+    const offenT = zeilen.filter((k) => k.offen === true), offenJ = J.filter((e) => e.id === a.kaskade && e.offen);
+    if (offenT.length || offenJ.length) { fehler.push(`${id} : la cascade ${a.kaskade} est encore OUVERTE (${offenT.length} ligne(s) kaskaden, ${offenJ.length} entrée(s) du journal) — la marque de l'audit n'arrêterait pas la reprise de l'app`); continue; }
+    //  06.11 (relecture adverse) : les lignes kaskaden ne sont marquées que si
+    //  la cascade n'appartient qu'à des audits NOMMÉS (ou déjà abandonnés). Un
+    //  audit ouvert NON nommé de la même cascade : ses lignes ne sont pas les
+    //  nôtres, elles restent sans marque, et c'est dit.
+    const geteilt = A.filter((x) => x && typeof x === "object" && x.kaskade === a.kaskade && x.tabellenOffen === true && x.aufgegeben !== true && !genannt.has(x.id)).map((x) => x.id);
+    const offeneZeilen = zeilen.filter((k) => !(k.aufgegeben === true || (k.details && typeof k.details === "object" && k.details.aufgegeben))).map((k) => k.id);
+    faelle.push({ id, kaskade: a.kaskade, namen, kaskadenZeilen: geteilt.length ? [] : offeneZeilen, ...(geteilt.length ? { geteiltMit: geteilt } : {}) });
   }
   return { faelle, fehler, schon };
 }
