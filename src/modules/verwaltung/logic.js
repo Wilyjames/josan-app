@@ -19,7 +19,7 @@ import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funkt
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
 // pur (aucun magasin, aucun réseau).
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
 import { einTagEineKategorie } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -351,7 +351,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  fonction à produire, mais son Bahnarzt reste dû.
 // ============================================================
 export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
-  einstellungen = null, jetzt = new Date()) {
+  einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
   // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
   // même jour posent la même question vingt fois.
   const paare = new Map();
@@ -361,12 +361,12 @@ export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
     const d = (e && e.datum) || jetzt;
     paare.set(`${fnSchluessel(fn)}§${isoDay(new Date(d)) || String(d)}`, { fn, d });
   }
-  if (!paare.size) return maPlanbar(maDokumente, dokumentTypen, [], jetzt, einstellungen);
+  if (!paare.size) return maPlanbar(maDokumente, dokumentTypen, [], jetzt, einstellungen, opt);
 
   const gesehen = new Set();
   const gruende = [];
   for (const { fn, d } of paare.values()) {
-    for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen).gruende) {
+    for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen, opt).gruende) {
       // n°483 : la clef de dédoublonnage suit l'ID du type quand il est là —
       // deux types portant le même nom sont deux papiers.
       const k = [g.typId || g.typName, g.ablaufAm || "", g.pruef || "", g.fehlt ? 1 : 0,
@@ -463,7 +463,7 @@ export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktion
     .map((m) => {
       const fn = funktionenVon(m, maFunktionen);
       const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
-      const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen);
+      const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen, { maId: m.id });   // B2 : la personne, pour le oui / non du serveur
       return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende,
         gesperrteFunktionen: p.gesperrteFunktionen || [], alleFunktionen: !!p.alleFunktionen };
     })
@@ -509,9 +509,9 @@ export const sperrChipText = (eintrag) => {
 /** L'état de chaque fonction d'un homme : `[{ funktion, label, planbar,
  *  gruende }]`, dans l'ordre de son registre. Une fonction que le catalogue
  *  ne connaît pas garde son écriture nue plutôt que de disparaître. */
-export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
+export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
   return funktionsSchluessel(funktionen).map((code) => {
-    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen);
+    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen, opt);
     return { funktion: code, label: funktionsLabel(code),
       planbar: p.planbar, gruende: p.gruende };
   });
@@ -524,7 +524,7 @@ export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new 
 // document disparaît, l'avis restait à la cloche avec la date d'avant : « bis
 // 2026-11-07 » pour un Schein valable jusqu'au 31.12. Rend les identifiants à
 // retirer — côté bureau et, pour le même document, chez le Mitarbeiter.
-export function veralteteAblaufMeldungen(ids, maDokumente) {
+export function veralteteAblaufMeldungen(ids, maDokumente, opt = null) { const unbekanntBleibt = !!(opt && opt.unbekanntBleibt);   // DROITS-FUITES B2 tour 2 : un profil qui ne lit pas le médical ne voit pas toutes les pièces — une pièce ABSENTE est un état inconnu, pas une pièce disparue
   const docs = new Map((maDokumente || []).map((d) => [String(d.id), d]));
   const weg = [];
   for (const raw of ids || []) {
@@ -533,7 +533,7 @@ export function veralteteAblaufMeldungen(ids, maDokumente) {
     if (!m) continue;
     const [, dokId, datum, stufe] = m;
     const d = docs.get(dokId);
-    if (!d || d.deletedAt || String(d.ablaufAm || "") !== datum) {
+    if ((!d && !unbekanntBleibt) || (d && (d.deletedAt || String(d.ablaufAm || "") !== datum))) {
       weg.push({ id, maId: `dok-ablauf-ma:${dokId}:${datum}:${stufe}`, mitarbeiterId: d ? d.mitarbeiterId : null });
     }
   }

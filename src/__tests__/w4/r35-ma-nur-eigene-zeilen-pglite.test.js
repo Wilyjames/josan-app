@@ -125,7 +125,9 @@ const zaehle = (wert) => {
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || !NACH_R35.some((m) => f === m)) await spielen(db, f);
+  // droits-fuites B2 (20261106120500) se greffe sur app_state_eigen_schreiben de r35 et LÈVE si le motif manque
+  // (tour 3, M-3) : le monde sans r35 la laisse de côté, comme r35.
+  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql" || f === "20261106120520_droits_fuites_probe_lotb_angleichen.sql" || f === "20261106140300_glocke_meldungen_zwei_masken.sql")) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

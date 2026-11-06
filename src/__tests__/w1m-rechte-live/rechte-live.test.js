@@ -44,7 +44,8 @@ describe("W1-m · 20-H1 · la Dispo suit la table", () => {
     expect(live).toMatch(/useSyncExternalStore\(rechteAbonnieren, rechteStand/);
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     const dispo = app.slice(app.indexOf("function Dispo(props){"), app.indexOf("const sitzung=dispoSitzung({drole,droleList:props.droleList"));
-    expect(dispo, "Dispo appelle useRechteStand() avant dispoSitzung").toMatch(/useRechteStand\(\);/);
+    // DROITS-FUITES B2 (06.11.2026) : la racine passe son profil (oui / non médical du serveur, verwaltung/medizinUrteil.js).
+    expect(dispo, "Dispo appelle useRechteStand(drole) avant dispoSitzung").toMatch(/useRechteStand\(drole\);/);
     expect(app).toMatch(/import \{ useRechteStand \} from "\.\.\/lib\/rechteLive\.js";/);
   });
 });

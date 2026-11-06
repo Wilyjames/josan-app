@@ -116,6 +116,13 @@ async function als(sub, fn) {
   }
 }
 /** Was das Profil vom Schlüssel sieht : die Zeile, sonst die Part (wie supabase.js). */
+/** DROITS-FUITES B2 : la valeur sans les pièces d'un type médical (ou non classé) ni le journal des accès médicaux. */
+const ohneMedizin = (w) => {
+  if (!w || !Array.isArray(w.maDokumente)) return w;
+  const frei = new Set((w.dokumentTypen || []).filter((t) => t && t.kategorie && t.kategorie !== "medizinisch").map((t) => t.id));
+  const { medizinischZugriffe, ...rest } = w; void medizinischZugriffe;
+  return { ...rest, maDokumente: w.maDokumente.filter((x) => !(x && typeof x === "object" && !frei.has(x.typId))) };
+};
 const sicht = (sub, key) => als(sub, async () => {
   const z = await q("select value from public.app_state where key = $1", [key]);
   if (z.length) return { ganz: true, wert: JSON.parse(z[0].value) };
@@ -181,11 +188,17 @@ describe("r35 · A4 Dispo-Projektion", () => {
         const s = await sicht(KONTO[d], k);
         let darf = MENUE[k].some((v) => m.includes(v));
         for (const a of AUSNAHME[k]) darf = darf || await recht(d, a);
+        // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE (pièces médicales comprises)
+        // seulement avec dokumente.medizinisch.select ; le menu et l'exception « abschluss » ouvrent la part sans le médical.
+        if (k === "state:verwaltung") darf = await recht(d, "dokumente.medizinisch.select");
         if (s.ganz !== darf) ohne.push(`${d}:${k}`);
       }
     }
     expect(ohne).toEqual([]);
-    for (const k of Object.keys(RECHT)) expect((await sicht(KONTO.lohn, k)).ganz, "lohn (Monatsabschluss) : " + k).toBe(true);
+    for (const k of Object.keys(RECHT)) expect((await sicht(KONTO.lohn, k)).ganz, "lohn (Monatsabschluss) : " + k).toBe(k !== "state:verwaltung");
+    // B2 : le Lohn (Monatsabschluss) garde dans la part de state:verwaltung tout ce qui n'est pas médical
+    const lohnVw = (await sicht(KONTO.lohn, "state:verwaltung")).wert;
+    for (const f of ["urlaubKonto", "urlaubVorlage", "psaArtikel", "kostenPositionen"]) expect(lohnVw, "lohn " + f).toHaveProperty(f);
   });
 
   it("② kein Schirm verliert ein gemessenes Feld (Projektion ⊇ Leser, vorher/nachher)", async () => {
@@ -193,7 +206,10 @@ describe("r35 · A4 Dispo-Projektion", () => {
     for (const [k, leser] of Object.entries(BEDARF)) for (const [d, pfade] of Object.entries(leser)) {
       const s = await sicht(KONTO[d], k);
       for (const p of pfade) {
-        const vor = JSON.stringify(kanon(flach(pfad(VORHER[d][k].wert, p))));
+        // DROITS-FUITES B2 : la pièce MÉDICALE quitte la lecture de qui n'a pas dokumente.medizinisch.select (décidé) ;
+        // tout le reste doit être là comme avant.
+        const vorWert = k === "state:verwaltung" && !(await recht(d, "dokumente.medizinisch.select")) ? ohneMedizin(VORHER[d][k].wert) : VORHER[d][k].wert;
+        const vor = JSON.stringify(kanon(flach(pfad(vorWert, p))));
         const nach = JSON.stringify(kanon(flach(pfad(s.wert, p))));
         if (vor !== nach) fehlt.push(`${d} ${k} ${p}: ${vor} → ${nach}`);
       }
@@ -203,11 +219,12 @@ describe("r35 · A4 Dispo-Projektion", () => {
 });
 
 describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
-  it("Gesundheit maskiert : Datei und Notiz eines medizinischen Dokuments, medizinischZugriffe", async () => {
+  it("Gesundheit : la pièce médicale n'est plus là du tout (DROITS-FUITES B2), medizinischZugriffe non plus", async () => {
     for (const d of ["kraftstoff", "statistiker", "lnb"]) {
       const v = (await sicht(KONTO[d], "state:verwaltung")).wert;
       const med = v.maDokumente.find((x) => x.id === "d-med"), fs = v.maDokumente.find((x) => x.id === "d-fs");
-      expect(med, d).toEqual({ id: "d-med", mitarbeiterId: "ma-2", typId: "t-med", ablaufAm: "2027-02-01", pruefung: { status: "ok" } });
+      // r35 retirait le fichier et la note ; B2 (décision de Wilfrid, 06.11.2026) retire la pièce entière.
+      expect(med, d).toBeUndefined();
       expect(fs.dateiId, d + " : ein Führerschein bleibt im Datencenter").toBe("file-fs");
       for (const f of ["medizinischZugriffe", "urlaubKonto", "urlaubVorlage", "psaArtikel", "psaBestellungen"]) expect(v, `${d} ${f}`).not.toHaveProperty(f);
     }
@@ -301,12 +318,17 @@ describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
     expect((await sicht(KONTO.einsatzleiter, "state:notation")).ganz).toBe(true);
     await setzen([{ rolle: "einsatzleiter", recht: "ansicht.notation", an: true }]);
     expect(await recht("einsatzleiter", "notation.daten_lesen")).toBe(true);
-    // gibt der Administrator « abschluss » einem Profil, liest es die drei Schlüssel ganz
+    // gibt der Administrator « abschluss » einem Profil, liest es die drei Schlüssel ganz — state:verwaltung
+    // seit DROITS-FUITES B2 ohne die medizinischen Stücke : die Part, aber mit allem anderen (Urlaubskonto …)
     expect((await sicht(KONTO.lnb, "state:verwaltung")).ganz).toBe(false);
+    expect((await sicht(KONTO.lnb, "state:verwaltung")).wert).not.toHaveProperty("urlaubKonto");
     await setzen([{ rolle: "ln_manager", recht: "schreiben.abschluss", an: true }]);
-    expect((await sicht(KONTO.lnb, "state:verwaltung")).ganz).toBe(true);
+    expect((await sicht(KONTO.lnb, "state:fuhrpark")).ganz).toBe(true);
+    expect((await sicht(KONTO.lnb, "state:verwaltung")).ganz).toBe(false);
+    expect((await sicht(KONTO.lnb, "state:verwaltung")).wert).toHaveProperty("urlaubKonto");
     await setzen([{ rolle: "ln_manager", recht: "schreiben.abschluss", an: false }]);
     expect((await sicht(KONTO.lnb, "state:verwaltung")).ganz).toBe(false);
+    expect((await sicht(KONTO.lnb, "state:verwaltung")).wert).not.toHaveProperty("urlaubKonto");
   });
 
   it("der Rückschnitt läuft einmal : ein Wiederholen nimmt nichts mehr (Guard)", async () => {

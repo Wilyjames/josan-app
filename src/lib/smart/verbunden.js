@@ -51,7 +51,7 @@ import { gleicherName, clean } from "../format.js";
 import { entscheidungenFuer } from "../entscheidungen.js";
 import { betrifftPerson, betrifftSchicht } from "../kompass.js";
 import { fileGelesen } from "../../modules/koordination/sichten.js";
-import { maPlanbar } from "../../modules/verwaltung/logic.js";
+import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonName, maIdAusDocs } from "../../modules/verwaltung/medizinUrteil.js";
 import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
@@ -169,7 +169,8 @@ function unterlagenDerPerson(welt, name) {
   const meine = (welt.maDokumente || []).filter((d) => d && gleicherName(d.maName || d.name, name));
   const funktionen = (welt.funktionenJePerson && welt.funktionenJePerson[name]) || [];
   const stand = maPlanbar(meine, welt.dokumentTypen, funktionen,
-    welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null);
+    welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null,
+    { maId: maIdVonName(welt.stammdaten, name) || maIdAusDocs(meine) });   // DROITS-FUITES B2 : la personne
   const eintraege = stand.gruende.map((g) => eintrag(
     g.fehlt ? "Voraussetzung fehlt"
       : g.ablaufAm ? "Nachweis abgelaufen"
