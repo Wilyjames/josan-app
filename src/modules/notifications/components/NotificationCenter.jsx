@@ -9,7 +9,7 @@
 // ============================================================
 import { useState, useContext } from "react";
 import { tt } from "../../../i18n.js";
-import { MA_MELDUNG_PRAEFIX } from "../maMeldung.js";
+import { istMaMeldung } from "../maMeldung.js";
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
@@ -154,7 +154,6 @@ function Ruecknahme({ n, onKorrigieren }) {
 //  Aucun champ du payload n'est lu : un `anrufen` forgé n'a aucun effet. Le
 //  clic ne se propage pas (la ligne entière est un bouton).
 // ============================================================
-export const istMaMeldung = (n) => String((n && n.id) || "").startsWith(MA_MELDUNG_PRAEFIX);
 export function KontaktOeffnen({ n, onOeffnen }) {
   if (!istMaMeldung(n) || typeof onOeffnen !== "function") return null;
   return (

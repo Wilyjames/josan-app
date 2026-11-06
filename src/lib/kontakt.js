@@ -42,8 +42,8 @@ export const ANRUF_MAX_ZIFFERN = 15;
 export const ANRUF_MAX_ZIFFERN_DE = 13;   // n1 : « 49 » compris
 export function anrufHref(tel) {
   // n2 : « (0171) … » — la parenthèse d'ouverture en tête ne cache que l'indicatif
-  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*(0[\d\s/.\-]*)\)/, "$1");
-  if (!s || /[^0-9\s+()/.\-]/.test(s) || s.indexOf("+", 1) !== -1) return "";
+  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*(0[\d\s/.-]*)\)/, "$1");
+  if (!s || /[^0-9\s+()/.-]/.test(s) || s.indexOf("+", 1) !== -1) return "";
   const z = s.replace(/\D/g, "");
   let d;
   if (s[0] === "+") d = z;

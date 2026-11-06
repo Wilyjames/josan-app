@@ -40,7 +40,8 @@ vi.mock("../../lib/storage.js", async (orig) => {
 });
 
 const { default: ContactActions } = await import("../../components/ContactActions.jsx");
-const { KontaktOeffnen, istMaMeldung } = await import("../../modules/notifications/components/NotificationCenter.jsx");
+const { KontaktOeffnen } = await import("../../modules/notifications/components/NotificationCenter.jsx");
+const { istMaMeldung } = await import("../../modules/notifications/maMeldung.js");
 const M = await import("../../modules/notifications/maMeldung.js");
 const { anrufHref } = await import("../../lib/kontakt.js");
 const { notificationsRepository } = await import("../../modules/notifications/repository.js");
