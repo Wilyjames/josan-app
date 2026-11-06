@@ -12,3 +12,15 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
 ## État
 - 2026-11-06 : lib + banc poussés ; DEMANDE de jeton App.jsx envoyée à A.
 - 2026-11-06 : patch App.jsx en attente de jeton rangé dans TABLEAU/r1-reindex-app-jeton.patch (App.jsx non touché sur la branche).
+- 2026-11-06 (2) : périmètre élargi (B : R1 + ZF-06 + ZF-06 bis + PS-06).
+  · Duplication d'un Kasten : `nachDuplikationReindexieren` décale aussi ist/anwesen/psaq (baustelleCascade.js).
+  · hinweise (`wi_bi`) et elkontrolle (`tag|bi|d`) ne portent PAS la rangée : rien à faire pour « Zeile löschen » ;
+    à la duplication ils étaient déjà décalés.
+  · Serveur : banc pglite r1-ist-spiegel-folgt — ist_zeiten suit (pos_idx + ma_name) quand la case porte son nom.
+    CONSTAT ouvert (it.fails, migration hors lot) : case sans maId/name → ist_zeiten garde le ma_name de l'ancien
+    occupant (`coalesce` dans kvs_ist). La paie lit le KV : pas d'effet paie mesuré.
+  · Défense adapter.js (refuser une case Ist au nom/maId différent) : NON PRISE — pas sûre (un renommage
+    laisse l'ancien nom dans l'Ist ; « abgerechnet als » diffère légitimement de qui a saisi ; la porte
+    istSetzen n'inscrit aucune identité, donc la défense couvrirait peu).
+  · Banc voisin agenten-widerlegt-r08 : dépendances injectées (ZEILE_EINSATZ_SPEICHER, setIst/setAnwesen/setPsaq).
+  · Patch App.jsx (6 lignes modifiées, 22520 inchangé) : r1-reindex-app-jeton.patch, en attente du jeton.

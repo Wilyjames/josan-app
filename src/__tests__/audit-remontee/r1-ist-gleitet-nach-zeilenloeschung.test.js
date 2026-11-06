@@ -20,6 +20,7 @@ import { dayDate } from "../../lib/dates.js";
 import { berechneLohnMonat } from "../../modules/lohn/logic.js";
 import { nachZeilenLoeschungReindexieren, ZEILE_EINSATZ_SPEICHER } from "../../lib/schichtSpeicher.js";
 import { zeileEinsatzSpeicherNachziehen } from "../../lib/zeileEinsatzNachziehen.js";
+import { nachDuplikationReindexieren } from "../../lib/baustelleCascade.js";
 
 const MAS = [
   { id: "x-a", name: "Testa Alpha", vertrag: "vollzeit_168" },
@@ -136,5 +137,30 @@ describe("R1 · Zeile löschen : l'Ist reste à son homme", () => {
     expect(corps).toContain('setPsaq(zn["state:psaq"])');
     expect(corps).toContain('if(z.gefallen.length)throw new Error("zeile-reindex: "+z.gefallen.join(","));');
     expect(APP).toMatch(/function PlanEdit\(\{[^)]*setIst,setAnwesen,setPsaq,/);
+  });
+
+  it("⑥ ZF-06 bis · Kasten dupliqué en bi+1 : ist/anwesen/psaq des Kästen suivants avancent d'un rang, la copie part vide", () => {
+    const karte = { [`${TAG}_0_1_0`]: "K0", [`${TAG}_1_1_0`]: "K1", [`${TAG}_2_3_4`]: "K2",
+      "KW38-2026_1_1_0": "autre-semaine", [`${TAG}1_1_0`]: "semaine-sans-séparateur", [`${TAG}_x_1_0`]: "fremd" };
+    const r = nachDuplikationReindexieren({ weekTag: TAG, speicher: { "state:ist": karte, "state:anwesen": karte, "state:psaq": karte } }, 0);
+    const erwartet = { [`${TAG}_0_1_0`]: "K0", [`${TAG}_2_1_0`]: "K1", [`${TAG}_3_3_4`]: "K2",
+      "KW38-2026_1_1_0": "autre-semaine", [`${TAG}1_1_0`]: "semaine-sans-séparateur", [`${TAG}_x_1_0`]: "fremd" };
+    for (const k of ZEILE_EINSATZ_SPEICHER) expect(r[k]).toEqual(erwartet);
+    // paie : B (Kasten 1) garde ses minutes quand le Kasten 0 est dupliqué devant lui
+    const k = (titel, namen) => ({ titles: [titel], days: [{ uhrzeit: "07:00-15:00", status: "Erfolgreich" }], pers: namen.map((n) => ({ perDay: [zelle(n)] })) });
+    const vor = { tag: TAG, monday: new Date(2026, 8, 7).toISOString(), blocks: [k("Nord", ["Testa Alpha"]), k("Süd", ["Testb Beta"])] };
+    const ist = { [`${TAG}_1_0_0`]: IST[`${TAG}_0_0_1`] };
+    const vorher = paie({ weeks: [vor] }, ist);
+    const nach = { ...vor, blocks: [vor.blocks[0], k("Nord", ["Testc Gamma"]), vor.blocks[1]] };
+    const nachher = paie({ weeks: [nach] }, nachDuplikationReindexieren({ weekTag: TAG, speicher: { "state:ist": ist } }, 0)["state:ist"]);
+    expect(nachher["Testb Beta"]).toBe(vorher["Testb Beta"]);
+  });
+
+  it("⑦ l'App passe ist/anwesen/psaq à la réindexation de la duplication et rafraîchit l'écran", () => {
+    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain('...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2"),...ZEILE_EINSATZ_SPEICHER];');
+    expect(APP).toContain('import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";');
+    const a = APP.indexOf('if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);');
+    expect(APP.slice(a, a + 400)).toContain('if(neu["state:ist"])setIst(neu["state:ist"],{durchTor:false});if(neu["state:anwesen"])setAnwesen(neu["state:anwesen"],{durchTor:false});if(neu["state:psaq"])setPsaq(neu["state:psaq"]);');
   });
 });
