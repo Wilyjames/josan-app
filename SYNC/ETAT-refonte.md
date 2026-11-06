@@ -1,6 +1,14 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~12:20 UTC — K3 : longues listes en boîte. EN PROD : prod = www = staging = index-2j0AfNva.js (refonte/k3-coque @ 3e2308444).** Coordinateur LIBRE + go direct de Wilfrid.
+> - Seul src/styles/refonte/basis.js change, en CSS d'aspect :
+>   - `.pk-rahmen` (Papierkorb) : 62vh, overflow auto, titres de colonnes collés en haut ;
+>   - `.sec-b` avec 8 `.kf-item` ou plus (écarts de la Durchführung) : même boîte.
+> - Assistent garde la page qui défile directement (décision du 03.11).
+> - Bancs : K3 695/696 (sim5-t6u ⑨ connu), 66 fichiers ciblés verts.
+> - Cible du hotfix des cascades : 3e2308444. Retour arrière : 86d209110 / index-BRPuUDdK.js.
+
 > **2026-11-06 ~11:35 UTC — K3 : TITRES EN PROD. Prod = www = staging = index-BRPuUDdK.js (refonte/k3-coque @ 86d209110).** Go direct de Wilfrid dans la fenêtre K3.
 > - **Commits** : 873a2327c (titres, avance rapide depuis d61b5c158), puis 86d209110 (artefacts de la chaîne LAUF 4 régénérés).
 > - **Chaîne** : kontrollen a atteint son point fixe en 2 passages. Les 11 étapes rendent 0, les deux portes 0/0.
