@@ -111,7 +111,10 @@ export function befehlDefinieren(name, def) {
     if (pruefFehler) { await ablehnungProtokollieren(d, ctx, "pruefen", pruefFehler); throw new BefehlFehler(name, "pruefen", pruefFehler); }
 
     // ③ ÉCRITURE — la seule étape autorisée à toucher un magasin
-    const ergebnis = await wert(d.schreiben, ctx);
+    //    LAUF 4 · D6 (tour 2) : un refus du magasin ou du serveur y est un refus du geste.
+    let ergebnis;
+    try { ergebnis = await wert(d.schreiben, ctx); }
+    catch (e) { await ablehnungProtokollieren(d, ctx, "schreiben", String((e && e.message) || e)); throw e; }
 
     // ④ IMPACTS — ce que l'acte touche, CALCULÉ ici et rendu à l'appelant.
     //    Un impact deviné plus tard par un écran est un second calcul.
@@ -148,9 +151,10 @@ export function befehlDefinieren(name, def) {
 //  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE REFUS SE JOURNALISE.
 //  Un refus ne se disait qu'en toast : personne ne savait que des Mitarbeiter
 //  butaient sur un geste. Une commande peut déclarer `ablehnung(ctx, schritt,
-//  text)` (facultatif, hors SCHRITTE) qui rend l'entrée de Verlauf du refus ;
-//  c'est à elle d'en exclure toute donnée personnelle. Best-effort : une trace
-//  qui échoue ne change jamais le refus.
+//  text)` (facultatif, hors SCHRITTE) qui rend l'entrée de Verlauf du refus,
+//  aux étapes rechte, pruefen ET schreiben ; c'est elle qui choisit sa charge
+//  utile (l'acteur, lui, est posé par le journal comme pour toute entrée).
+//  Best-effort : une trace qui échoue ne change jamais le refus.
 // ------------------------------------------------------------
 async function ablehnungProtokollieren(d, ctx, schritt, text) {
   if (typeof d.ablehnung !== "function") return;

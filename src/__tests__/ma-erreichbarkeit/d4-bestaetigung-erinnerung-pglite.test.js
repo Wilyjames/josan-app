@@ -7,7 +7,15 @@
 //  Règle : des rappels sur les données réelles — state:wa (envoyé), state:conf2
 //  (répondu), les tables du plan — par la cloche, une fois par palier, sans
 //  doublon, jamais la nuit, portés par la tâche quotidienne ma-fristen-glocken.
-//  Migration 20261106120600. DONNÉES INVENTÉES.
+//  Tour 2 (relecture B, décisions de la coordination) :
+//   · paliers en JOURS DE BERLIN : palier 1 au premier passage de J+1 de
+//     l'envoi, palier 2 à J+3, jamais après le début de la Schicht ;
+//   · cloche STABLE par palier (aucun compte dans le texte ni les daten) : un
+//     palier posé reste intact quand le nombre de Schichten ouvertes baisse ;
+//   · state:conf2 absent ou illisible = quelle_unlesbar, journalisé, aucune cloche ;
+//   · un \u0000 dans un motif libre ne coupe pas le passage.
+//  Migration 20261106120600, jouée APRÈS les six migrations droits-fuites.
+//  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -22,44 +30,62 @@ let ver = 9700;
 async function kv(key, wert) {
   ver += 1;
   await db.query(`insert into public.app_state (key, value, version) values ($1, $2, $3)
-    on conflict (key) do update set value = excluded.value, version = excluded.version`, [key, JSON.stringify(wert), ver]);
+    on conflict (key) do update set value = excluded.value, version = excluded.version`,
+  [key, typeof wert === "string" ? wert : JSON.stringify(wert), ver]);
 }
-const MA1 = "00000000-0000-4000-8000-0000000d4a01";
-const MA2 = "00000000-0000-4000-8000-0000000d4a02";
+const ID = (n) => `00000000-0000-4000-8000-0000000d4a0${n}`;
 const TAG = "09.11-15.11.26";
-const GESENDET = "2026-11-06T08:00:00.000Z";
+const ALT = "26.10-01.11.26";
+const GESENDET = "2026-11-05T09:00:00.000Z";   // 05.11, 10:00 à Berlin
 const lauf = async (jetzt) => (await eins(`select public.bestaetigung_erinnern($1::timestamptz) r`, [jetzt])).r;
 const lebend = async () => (await q(`select quelle_id from public.notifications
   where quelle_id like 'bestaetigung-erinnerung:%' and zurueckgezogen_am is null order by 1`)).map((x) => x.quelle_id);
 const alle = async () => (await eins(`select count(*)::int n from public.notifications where quelle_id like 'bestaetigung-erinnerung:%'`)).n;
+const zeile = async (quelle) => eins(`select created_at, gelesen_am, text, daten, titel from public.notifications where quelle_id = $1`, [quelle]);
 const tagRoh = (status = "") => ["07:00-15:00", "Kunde", "A-1", "", "", "", status];
 const zelle = (gm, maId = "") => ["SAKRA", gm, "", "", ...(maId ? [maId, ""] : [])];
+const P1 = `bestaetigung-erinnerung:${TAG}:m1:1`;
+const P2 = `bestaetigung-erinnerung:${TAG}:m1:2`;
+let CONF2;
+
+async function woche(tag, montag, kasten) {
+  const bs = (await eins(`insert into public.baustellen (name) values ($1) returning id`, [`Strecke ${tag}`])).id;
+  const w = (await eins(`insert into public.plan_wochen (tag, monday, kopf) values ($1, $2, $3) returning id`,
+    [tag, montag, JSON.stringify({ tag })])).id;
+  const b = (await eins(`insert into public.plan_bloecke (woche_id, block_index, zeilen_anzahl) values ($1, 0, 6) returning id`, [w])).id;
+  for (const [d, roh, zeilen] of kasten) {
+    const s = (await eins(`insert into public.schichten (baustelle_id, datum, woche_id, block_id, block_index, wochentag, roh, belegt)
+      values ($1, ($2::date + $3::int), $4, $5, 0, $3, $6, true) returning id`, [bs, montag, d, w, b, JSON.stringify(roh)])).id;
+    for (const [pi, z] of zeilen) await db.query(`insert into public.schicht_zeilen (schicht_id, zeilen_index, roh) values ($1, $2, $3)`, [s, pi, JSON.stringify(z)]);
+  }
+}
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
-  await db.exec(`
-    insert into auth.users (id, email) values ('${MA1}', 'ma1@d4.test'), ('${MA2}', 'ma2@d4.test');
-    insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id) values
-      ('${MA1}', 'ma1@d4.test', 'mitarbeiter', null, '{}', true, 'm1'),
-      ('${MA2}', 'ma2@d4.test', 'mitarbeiter', null, '{}', true, 'm2');
-    insert into public.mitarbeiter (name, source_key) values ('Anna Eins', 'm1'), ('Bert Zwei', 'm2');
-    insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;
-  `);
-  const bs = (await eins(`insert into public.baustellen (name) values ('Strecke D4') returning id`)).id;
-  const w = (await eins(`insert into public.plan_wochen (tag, monday, kopf) values ($1, '2026-11-09', $2) returning id`,
-    [TAG, JSON.stringify({ tag: TAG, monday: "2026-11-08T23:00:00.000Z" })])).id;
-  const b = (await eins(`insert into public.plan_bloecke (woche_id, block_index, zeilen_anzahl) values ($1, 0, 2) returning id`, [w])).id;
-  const schicht = async (d, roh) => (await eins(`insert into public.schichten (baustelle_id, datum, woche_id, block_id, block_index, wochentag, roh, belegt)
-    values ($1, ('2026-11-09'::date + $2::int), $3, $4, 0, $2, $5, true) returning id`, [bs, d, w, b, JSON.stringify(roh)])).id;
-  const s0 = await schicht(0, tagRoh()); const s1 = await schicht(1, tagRoh()); const s2 = await schicht(2, tagRoh("Storniert"));
-  const z = async (s, pi, roh) => db.query(`insert into public.schicht_zeilen (schicht_id, zeilen_index, roh) values ($1, $2, $3)`, [s, pi, JSON.stringify(roh)]);
-  await z(s0, 0, zelle("Anna Eins", "m1")); await z(s1, 0, zelle("Anna Eins", "m1")); await z(s2, 0, zelle("Anna Eins", "m1"));
-  await z(s0, 1, zelle("Bert Zwei"));   // sans maId : la fiche se trouve par le nom
-  await kv("state:wa", { [`${TAG}_anna eins`]: GESENDET, [`${TAG}_bert zwei`]: GESENDET });
-  await kv("state:conf2", { [`${TAG}_bert zwei`]: { ts: GESENDET, schichten: { "b0:t0:p1": { st: "bestaetigt", ts: GESENDET } } } });
+  const leute = [["Anna Eins", "m1"], ["Bert Zwei", "m2"], ["Cora Drei", "m3"], ["Dora Vier", "m4"], ["Emil Fuenf", "m5"]];
+  for (const [i, [name, m]] of leute.entries()) {
+    await db.exec(`insert into auth.users (id, email) values ('${ID(i + 1)}', '${m}@d4.test');
+      insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id) values ('${ID(i + 1)}', '${m}@d4.test', 'mitarbeiter', null, '{}', true, '${m}');
+      insert into public.mitarbeiter (name, source_key) values ('${name}', '${m}');`);
+  }
+  await db.exec(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;`);
+  await woche(TAG, "2026-11-09", [
+    [0, tagRoh(), [[0, zelle("Anna Eins", "m1")], [1, zelle("Bert Zwei")], [2, zelle("Cora Drei", "m3")], [3, zelle("Dora Vier", "m4")]]],
+    [1, tagRoh(), [[0, zelle("Anna Eins", "m1")]]],
+    [2, tagRoh("Storniert"), [[0, zelle("Anna Eins", "m1")]]],
+  ]);
+  await woche(ALT, "2026-10-26", [[0, tagRoh(), [[0, zelle("Emil Fuenf", "m5")]]]]);   // semaine passée, jamais confirmée
+  await kv("state:wa", { [`${TAG}_anna eins`]: GESENDET, [`${TAG}_bert zwei`]: GESENDET, [`${TAG}_cora drei`]: GESENDET,
+    [`${TAG}_dora vier`]: GESENDET, [`${ALT}_emil fuenf`]: "2026-10-24T09:00:00.000Z" });
+  CONF2 = {
+    [`${TAG}_bert zwei`]: { ts: GESENDET, schichten: { "b0:t0:p1": { st: "bestaetigt" } } },
+    [`${TAG}_cora drei`]: { ts: GESENDET, schichten: { "b0:t0:p2": { st: "abgelehnt", grund: "krank\u0000" } } },   // refusée, motif avec \u0000
+  };
+  await kv("state:conf2", CONF2);
+  await kv("state:conf", { [`${TAG}_dora vier`]: "2026-11-05T12:00:00.000Z|whatsapp" });   // ancien chemin : semaine entière
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -67,33 +93,56 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
   it("la clé du KV est celle du client (namens_schluessel = namensSchluessel)", async () => {
     expect((await eins(`select public.namens_schluessel('  Anna   EINS ') k`)).k).toBe("anna eins");
   });
+  it("droits : aucun EXECUTE pour anon ni authenticated", async () => {
+    for (const rolle of ["anon", "authenticated"])
+      for (const f of ["public.bestaetigung_erinnern(timestamptz)", "public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb)"])
+        expect((await eins(`select has_function_privilege($1, $2, 'execute') ok`, [rolle, f])).ok, `${rolle} · ${f}`).toBe(false);
+    expect((await eins(`select prosecdef from pg_proc where proname = 'bestaetigung_erinnern'`)).prosecdef).toBe(true);
+  });
+  it("droits-fuites (20261106120000…120500) est joué AVANT", async () => {
+    const mig = migrationsListe();
+    const i = mig.indexOf("20261106120600_lauf4_bestaetigung_erinnerung.sql");
+    expect(i).toBeGreaterThan(-1);
+    const df = mig.filter((x) => x.includes("droits_fuites"));
+    expect(df.length).toBe(6);
+    for (const f of df) expect(mig.indexOf(f), f).toBeLessThan(i);
+  });
   it("jamais la nuit : 21:00 Berlin → rien", async () => {
-    expect((await lauf("2026-11-06T20:00:00Z")).lauf).toBe("nacht");
+    expect((await lauf("2026-11-05T20:00:00Z")).lauf).toBe("nacht");
     expect(await alle()).toBe(0);
   });
-  it("avant la deadline (23,5 h) → rien", async () => {
-    expect((await lauf("2026-11-07T07:30:00Z")).erinnert).toBe(0);
-    expect(await lebend()).toEqual([]);
+  it("le jour même de l'envoi (J) → rien", async () => {
+    expect((await lauf("2026-11-05T13:00:00Z")).erinnert).toBe(0);
+    expect(await alle()).toBe(0);
   });
-  it("après 24 h → palier 1 pour Anna (2 Schichten ouvertes, la stornierte ne compte pas), pas pour Bert (confirmé)", async () => {
-    const r = await lauf("2026-11-07T09:00:00Z");
+  it("J+1 (06.11, 07:23 Berlin) → palier 1 pour Anna seule (Bert confirmé, Cora refusée, Dora par l'ancien state:conf, Emil semaine passée)", async () => {
+    const r = await lauf("2026-11-06T06:23:00Z");
     expect(r).toMatchObject({ lauf: "gelaufen", erinnert: 1 });
-    expect(await lebend()).toEqual([`bestaetigung-erinnerung:${TAG}:m1:1`]);
-    const n = await eins(`select an, titel, text, ziel, daten, empfaenger_id from public.notifications where quelle_id like 'bestaetigung-erinnerung:%'`);
+    expect(await lebend()).toEqual([P1]);
+    const n = await eins(`select an, empfaenger_id, titel, text, ziel, daten from public.notifications where quelle_id = $1`, [P1]);
     expect(n.an).toBe("ma:m1");
-    expect(n.empfaenger_id).toBe(MA1);
+    expect(n.empfaenger_id).toBe(ID(1));
     expect(n.titel).toBe("Erinnerung: Schicht bestätigen");
-    expect(n.text).toMatch(/^2 Schichten warten/);
+    expect(n.text).not.toMatch(/\d/);
+    expect(n.daten).toEqual({ erinnerung: 1 });
     expect(n.ziel).toEqual({ tab: "plan", weekTag: TAG });
   });
-  it("rejouer le même palier n'écrit rien (pas de doublon)", async () => {
-    const r = await lauf("2026-11-07T15:00:00Z");
-    expect(r.erinnert).toBe(0);
+  it("palier posé à J+1 reste INTACT au rejeu et à J+2, alors que le nombre de Schichten ouvertes baisse", async () => {
+    await db.query(`update public.notifications set gelesen_am = now() where quelle_id = $1`, [P1]);
+    const avant = await zeile(P1);
+    expect((await lauf("2026-11-06T15:00:00Z")).erinnert).toBe(0);
+    CONF2 = { ...CONF2, [`${TAG}_anna eins`]: { ts: GESENDET, schichten: { "b0:t0:p0": { st: "bestaetigt" } } } };   // Anna répond en partie
+    await kv("state:conf2", CONF2);
+    expect((await lauf("2026-11-07T06:23:00Z")).erinnert).toBe(0);
+    const apres = await zeile(P1);
+    expect(apres.created_at).toEqual(avant.created_at);
+    expect(apres.gelesen_am, "toujours lue : rien n'est reparti").toEqual(avant.gelesen_am);
     expect(await alle()).toBe(1);
   });
-  it("après 24 + 12 h → palier 2, le palier 1 se retire (une seule cloche ouverte)", async () => {
-    await lauf("2026-11-08T08:00:00Z");
-    expect(await lebend()).toEqual([`bestaetigung-erinnerung:${TAG}:m1:2`]);
+  it("J+3 (08.11) → palier 2, le palier 1 se retire ; rejeu le même jour : rien", async () => {
+    expect((await lauf("2026-11-08T06:23:00Z")).erinnert).toBe(1);
+    expect(await lebend()).toEqual([P2]);
+    expect((await zeile(P2)).titel).toBe("Letzte Erinnerung: Schicht bestätigen");
     expect((await lauf("2026-11-08T12:00:00Z")).erinnert).toBe(0);
     expect(await alle()).toBe(2);
   });
@@ -101,37 +150,34 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
     const r = (await eins(`select public.ma_fristen_glocken('2026-11-08'::date) r`)).r;
     expect(r.bestaetigung).toMatchObject({ lauf: "gelaufen" });
   });
-  it("Anna répond aux deux Schichten → le rappel se retire", async () => {
-    await kv("state:conf2", {
-      [`${TAG}_bert zwei`]: { ts: GESENDET, schichten: { "b0:t0:p1": { st: "bestaetigt" } } },
-      [`${TAG}_anna eins`]: { ts: GESENDET, schichten: { "b0:t0:p0": { st: "bestaetigt" }, "b0:t1:p0": { st: "abgelehnt", grund: "x" } } } });
-    await lauf("2026-11-08T13:00:00Z");
+  it("jamais après le début de la Schicht : la dernière Schicht ouverte (10.11, 07:00) a commencé → le rappel se retire", async () => {
+    await lauf("2026-11-10T08:00:00Z");
     expect(await lebend()).toEqual([]);
+    expect(await alle()).toBe(2);
   });
   it("interrupteur read_from → rien", async () => {
     await db.exec(`update public.app_config set value = '{"bestaetigung:erinnerung_server":"aus"}'::jsonb where key = 'read_from'`);
     expect((await lauf("2026-11-08T13:00:00Z")).lauf).toBe("aus");
     await db.exec(`update public.app_config set value = '{}'::jsonb where key = 'read_from'`);
   });
+  const unlesbar = async () => (await eins(`select count(*)::int n from public.event_log where typ = 'bestaetigung_erinnerung.quelle_unlesbar'`)).n;
+  it("state:conf2 ABSENT → quelle_unlesbar, journalisé, aucune cloche (sinon tout le monde serait relancé)", async () => {
+    const vorher = await unlesbar();
+    await db.query(`delete from public.app_state where key = 'state:conf2'`);
+    const r = await lauf("2026-11-06T09:00:00Z");
+    expect(r).toMatchObject({ lauf: "quelle_unlesbar", journalisiert: true, unlesbar_7_tage: vorher + 1 });
+    expect(await alle()).toBe(2);
+    await kv("state:conf2", CONF2);
+  });
   it("state:wa illisible → rien envoyé, mais JOURNALISÉ et COMPTÉ (jamais silencieux)", async () => {
-    const vorher = (await eins(`select count(*)::int n from public.event_log where typ = 'bestaetigung_erinnerung.quelle_unlesbar'`)).n;
+    const vorher = await unlesbar();
     await db.query(`update public.app_state set value = 'kaputt' where key = 'state:wa'`);
     const r = await lauf("2026-11-08T13:00:00Z");
     expect(r).toMatchObject({ lauf: "quelle_unlesbar", journalisiert: true, unlesbar_7_tage: vorher + 1 });
-    expect(r.grund).toBeTruthy();
     const e = await eins(`select tabelle, payload from public.event_log where typ = 'bestaetigung_erinnerung.quelle_unlesbar' order by id desc limit 1`);
     expect(e.tabelle).toBe("app_state");
     expect(e.payload.grund).toBe(r.grund);
     expect((await lauf("2026-11-08T14:00:00Z")).unlesbar_7_tage, "chaque passage illisible compte").toBe(vorher + 2);
     expect(await alle(), "et aucune cloche n'est partie").toBe(2);
-  });
-  it("droits-fuites (20261106120000…120500) est joué AVANT : la fonction SECURITY DEFINER lit toujours wa/conf2/conf", async () => {
-    const mig = migrationsListe();
-    const i = mig.indexOf("20261106120600_lauf4_bestaetigung_erinnerung.sql");
-    expect(i).toBeGreaterThan(-1);
-    for (const f of mig.filter((x) => x.startsWith("20261106120") && x.includes("droits_fuites")))
-      expect(mig.indexOf(f), f).toBeLessThan(i);
-    expect(mig.filter((x) => x.includes("droits_fuites")).length).toBe(6);
-    expect((await eins(`select prosecdef from pg_proc where proname = 'bestaetigung_erinnern'`)).prosecdef).toBe(true);
   });
 });

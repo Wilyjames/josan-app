@@ -12,14 +12,20 @@
 --
 -- DER LAUF — bestaetigung_erinnern(p_jetzt) : für jede Person mit Sendezeit
 --  (state:wa, Schlüssel <tag>_<namens_schluessel(name)>) und mindestens EINER
---  Schicht ab heute (Berlin), die weder bestätigt noch abgelehnt ist :
---    Stunden seit dem Senden ≥ deadline_bestaetigung_h                 → Stufe 1
---    ≥ deadline_bestaetigung_h + erinnerung_stufen_intervall_h          → Stufe 2
---  Kennung bestaetigung-erinnerung:<tag>:<maId>:<stufe>, an « ma:<maId> »
---  (e6_glocke_setzen : unverändert → nichts geschrieben, also kein Doppel).
+--  Schicht, die noch NICHT BEGONNEN hat (Datum + Beginn der Uhrzeit, Berlin)
+--  und weder bestätigt noch abgelehnt ist (bestaetigung_offen) :
+--  STUFEN IN BERLINER KALENDERTAGEN (Entscheid der Koordination, Tour 2 — der
+--  Takt läuft nur 06:23 UTC ; in Stunden übersprang ein Senden nach 07:23 die
+--  Stufe 1) : Stufe 1 ab dem Tag J+1 des Sendens, Stufe 2 ab J+3.
+--  Kennung bestaetigung-erinnerung:<tag>:<maId>:<stufe>, an « ma:<maId> ».
+--  TEXT UND DATEN SIND JE STUFE FEST (keine Anzahl) : e6_glocke_setzen findet
+--  am Folgetag dieselbe Zeile und schreibt NICHTS (sonst created_at = now,
+--  gelesen_am = null, Push erneut — Relecture B : 80 MA, erinnert 30 am Folgetag).
 --  Höchstens zwei Stufen ; Stufe 2 zieht Stufe 1 zurück (eine offene Glocke).
---  Alles beantwortet, Woche vorbei, oder NEU gesendet (Sendezeit nach der
---  Erinnerung) → Erinnerungen zurückgezogen (nicht gelöscht).
+--  Alles beantwortet, alle Schichten begonnen, oder NEU gesendet (Sendezeit
+--  nach der Erinnerung) → Erinnerungen zurückgezogen (nicht gelöscht).
+--  deadline_bestaetigung_h / erinnerung_stufen_intervall_h : von diesem Lauf
+--  NICHT gelesen (Tage statt Stunden, s. oben).
 --  NIE NACHTS : außerhalb 07:00–20:59 Berlin läuft nichts (lauf = nacht) ; der
 --  Takt ist ohnehin ma-fristen-glocken (23 6 * * * UTC = 07:23/08:23 Berlin).
 --
@@ -35,8 +41,12 @@
 -- QUELLEN : app_state state:wa, state:conf2, state:conf (wie 20261105040200 /
 --  050100 state:dokumente lesen) — SECURITY DEFINER : die Lese-Projektion der
 --  MA (droits-fuites, 20261106120000) betrifft diesen Lauf nicht.
---  Unlesbar → nichts (n°266), aber NIE still : event_log-Eintrag
---  « bestaetigung_erinnerung.quelle_unlesbar » und Zähler der letzten 7 Tage.
+--  state:wa ODER state:conf2 fehlt oder unlesbar → nichts (n°266 ; ohne conf2
+--  wäre jede Schicht « offen » und JEDER würde erinnert), aber NIE still :
+--  event_log-Eintrag « bestaetigung_erinnerung.quelle_unlesbar » und Zähler
+--  der letzten 7 Tage. state:conf (alt) fehlt → '{}' (er kann nur entlasten).
+--  \u0000 in einem freien Text (z. B. Ablehnungsgrund) : vor dem Cast entfernt
+--  (jsonb trägt kein \u0000 und würfe den ganzen Lauf um, vgl. 20261031124000).
 -- Notschalter ohne DDL : read_from["bestaetigung:erinnerung_server"] = "aus".
 --
 -- NICHT GEÄNDERT : erinnerungen_verarbeiten, die Tabelle zuweisungen, der
@@ -46,9 +56,57 @@
 -- ROLLBACK :
 --   20261105050100 (Abschnitt ma_fristen_glocken) erneut ausführen ;
 --   drop function if exists public.bestaetigung_erinnern(timestamptz);
+--   drop function if exists public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb);
 -- Bank : src/__tests__/ma-erreichbarkeit/d4-bestaetigung-erinnerung-pglite.test.js
 -- =============================================================================
 
+-- ---------------------------------------------------------------------------
+-- ① EINE Regel für « offen » : Erinnern UND Zurückziehen lesen dieselbe.
+-- ---------------------------------------------------------------------------
+create or replace function public.bestaetigung_offen(p_jetzt timestamptz, p_wa jsonb, p_conf2 jsonb, p_conf jsonb)
+returns table (tag text, wk text, name text, ma_id text, beginn timestamp)
+language sql stable security definer set search_path = public, pg_temp as $$
+  with zellen as (
+    select pw.tag, pb.block_index bi, s.wochentag d, z.zeilen_index pi,
+           (coalesce(pw.monday, (public.kv_ts(pw.kopf ->> 'monday') at time zone 'Europe/Berlin')::date) + s.wochentag)
+             + coalesce(make_time(least((m.t)[1]::int, 23), least((m.t)[2]::int, 59), 0), time '00:00') as beginn,
+           nullif(btrim(coalesce(z.roh ->> 2, '')), '') ab, nullif(btrim(coalesce(z.roh ->> 1, '')), '') gm,
+           nullif(btrim(coalesce(z.roh ->> 5, '')), '') ma_ab, nullif(btrim(coalesce(z.roh ->> 4, '')), '') ma_gm
+      from public.plan_wochen pw
+      join public.plan_bloecke pb on pb.woche_id = pw.id
+      join public.schichten s on s.block_id = pb.id
+      join public.schicht_zeilen z on z.schicht_id = s.id
+      left join lateral (select regexp_match(coalesce(s.roh ->> 0, ''), '^\s*(\d{1,2})[:.](\d{2})') t) m on true
+     where pw.deleted_at is null and coalesce(s.belegt, true)
+       and jsonb_typeof(s.roh) = 'array' and jsonb_typeof(z.roh) = 'array'
+       and (btrim(coalesce(s.roh ->> 0, '')) <> '' or btrim(coalesce(s.roh ->> 1, '')) <> '' or btrim(coalesce(s.roh ->> 2, '')) <> '')
+       and btrim(coalesce(s.roh ->> 6, '')) <> 'Storniert'
+       and btrim(coalesce(s.roh ->> 6, '')) !~* '^Ausfallschicht'
+  ), eff as (
+    select zl.tag, zl.bi, zl.d, zl.pi, zl.beginn, coalesce(zl.ab, zl.gm) as name,
+           case when zl.ab is not null then zl.ma_ab else zl.ma_gm end as ma_zelle,
+           zl.tag || '_' || public.namens_schluessel(coalesce(zl.ab, zl.gm)) as wk
+      from zellen zl where coalesce(zl.ab, zl.gm) is not null and zl.beginn is not null
+  )
+  select e.tag, e.wk, e.name,
+         coalesce(e.ma_zelle,
+           (select m.source_key from public.mitarbeiter m
+             where m.deleted_at is null and coalesce(m.source_key, '') <> ''
+               and public.namens_schluessel(m.name) = public.namens_schluessel(e.name) limit 1)) as ma_id,
+         e.beginn
+    from eff e
+   where e.beginn > (p_jetzt at time zone 'Europe/Berlin')                       -- nie nach Schichtbeginn
+     and public.kv_ts(p_wa ->> e.wk) is not null                                 -- gesendet
+     and coalesce(p_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
+         not in ('bestaetigt', 'abgelehnt')
+     and not coalesce(not (p_conf2 ? e.wk) and jsonb_typeof(p_conf -> e.wk) = 'string'
+                      and btrim(p_conf ->> e.wk) <> '', false)                    -- alte Wochen-Bestätigung
+$$;
+revoke all on function public.bestaetigung_offen(timestamptz, jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- ② Der Lauf
+-- ---------------------------------------------------------------------------
 create or replace function public.bestaetigung_erinnern(p_jetzt timestamptz default null)
 returns jsonb
 language plpgsql volatile security definer set search_path = public, pg_temp as $$
@@ -56,9 +114,8 @@ declare
   v_jetzt timestamptz := coalesce(p_jetzt, now());
   v_heute date := (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin')::date;
   v_stunde int := extract(hour from (coalesce(p_jetzt, now()) at time zone 'Europe/Berlin'))::int;
-  v_wa jsonb; v_conf2 jsonb; v_conf jsonb;
-  v_frist numeric; v_intervall numeric;
-  x record; r jsonb; v_basis text; v_stufe int; v_std numeric; v_n int; v_grund text;
+  v_wa jsonb; v_conf2 jsonb; v_conf jsonb; v_text text;
+  x record; r jsonb; v_basis text; v_stufe int; v_tage int; v_n int; v_grund text;
   v_personen int := 0; v_erinnert int := 0; v_unver int := 0; v_zurueck int := 0; v_ohne_ma int := 0;
 begin
   if coalesce((select c.value ->> 'bestaetigung:erinnerung_server' from public.app_config c where c.key = 'read_from'), 'an') = 'aus' then
@@ -68,16 +125,15 @@ begin
     return jsonb_build_object('lauf', 'nacht', 'stunde', v_stunde);
   end if;
   begin
-    select a.value::jsonb into strict v_wa from public.app_state a where a.key = 'state:wa';
+    -- \u0000 (die sechs Zeichen im JSON-Text) vor dem Cast entfernt : jsonb trägt es nicht.
+    select replace(a.value, '\u0000', '') into strict v_text from public.app_state a where a.key = 'state:wa';
+    v_wa := v_text::jsonb;
     if jsonb_typeof(v_wa) <> 'object' then raise exception 'state:wa ist kein Objekt'; end if;
-    select coalesce((select a.value::jsonb from public.app_state a where a.key = 'state:conf2'), '{}'::jsonb) into v_conf2;
+    select replace(a.value, '\u0000', '') into strict v_text from public.app_state a where a.key = 'state:conf2';
+    v_conf2 := v_text::jsonb;
     if jsonb_typeof(v_conf2) <> 'object' then raise exception 'state:conf2 ist kein Objekt'; end if;
-    select coalesce((select a.value::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
-    if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
   exception when others then
-    -- Coordination 06.11 : une source illisible n'est JAMAIS silencieuse — elle
-    -- est journalisée (event_log, typ bestaetigung_erinnerung.quelle_unlesbar)
-    -- et comptée (les 7 derniers jours, rendus avec le lauf).
+    -- NIE STILL : journalisiert (event_log) und gezählt (letzte 7 Tage).
     v_grund := left(sqlerrm, 300);
     perform public.log_event('bestaetigung_erinnerung.quelle_unlesbar', 'app_state', null,
       jsonb_build_object('grund', v_grund, 'stunde', v_stunde));
@@ -85,46 +141,17 @@ begin
       'unlesbar_7_tage', (select count(*)::int from public.event_log e
                            where e.typ = 'bestaetigung_erinnerung.quelle_unlesbar' and e.am >= now() - interval '7 days'));
   end;
-  select coalesce((select (c.value #>> '{}')::numeric from public.app_config c where c.key = 'deadline_bestaetigung_h'), 24) into v_frist;
-  select coalesce((select (c.value #>> '{}')::numeric from public.app_config c where c.key = 'erinnerung_stufen_intervall_h'), 12) into v_intervall;
+  begin
+    select coalesce((select replace(a.value, '\u0000', '')::jsonb from public.app_state a where a.key = 'state:conf'), '{}'::jsonb) into v_conf;
+    if jsonb_typeof(v_conf) <> 'object' then v_conf := '{}'::jsonb; end if;
+  exception when others then v_conf := '{}'::jsonb;
+  end;
 
   perform set_config('josan.intern', 'on', true);
-  -- ① die offenen Schichten ab heute, je (Woche, Person) — mit ihrer Sendezeit
   for x in
-    with zellen as (
-      select pw.tag, pb.block_index bi, s.wochentag d, z.zeilen_index pi,
-             coalesce(pw.monday, (public.kv_ts(pw.kopf ->> 'monday') at time zone 'Europe/Berlin')::date) + s.wochentag as datum,
-             nullif(btrim(coalesce(z.roh ->> 2, '')), '') ab, nullif(btrim(coalesce(z.roh ->> 1, '')), '') gm,
-             nullif(btrim(coalesce(z.roh ->> 5, '')), '') ma_ab, nullif(btrim(coalesce(z.roh ->> 4, '')), '') ma_gm
-        from public.plan_wochen pw
-        join public.plan_bloecke pb on pb.woche_id = pw.id
-        join public.schichten s on s.block_id = pb.id
-        join public.schicht_zeilen z on z.schicht_id = s.id
-       where pw.deleted_at is null and coalesce(s.belegt, true)
-         and jsonb_typeof(s.roh) = 'array' and jsonb_typeof(z.roh) = 'array'
-         and (btrim(coalesce(s.roh ->> 0, '')) <> '' or btrim(coalesce(s.roh ->> 1, '')) <> '' or btrim(coalesce(s.roh ->> 2, '')) <> '')
-         and btrim(coalesce(s.roh ->> 6, '')) <> 'Storniert'
-         and btrim(coalesce(s.roh ->> 6, '')) !~* '^Ausfallschicht'
-    ), eff as (
-      select tag, bi, d, pi, datum, coalesce(ab, gm) as name,
-             case when ab is not null then ma_ab else ma_gm end as ma_id,
-             tag || '_' || public.namens_schluessel(coalesce(ab, gm)) as wk
-        from zellen where coalesce(ab, gm) is not null and datum is not null
-    ), offen as (
-      select e.* from eff e
-       where e.datum >= v_heute
-         and public.kv_ts(v_wa ->> e.wk) is not null
-         and coalesce(v_conf2 #>> array[e.wk, 'schichten', 'b' || e.bi || ':t' || e.d || ':p' || e.pi, 'st'], 'offen')
-             not in ('bestaetigt', 'abgelehnt')
-         and not coalesce(not (v_conf2 ? e.wk) and jsonb_typeof(v_conf -> e.wk) = 'string' and btrim(v_conf ->> e.wk) <> '', false)
-    )
-    select o.tag, o.wk, min(o.name) as name, count(*)::int as n,
-           public.kv_ts(v_wa ->> o.wk) as gesendet,
-           coalesce(max(o.ma_id),
-             (select m.source_key from public.mitarbeiter m
-               where m.deleted_at is null and public.namens_schluessel(m.name) = public.namens_schluessel(min(o.name))
-                 and coalesce(m.source_key, '') <> '' limit 1)) as ma_id
-      from offen o group by o.tag, o.wk
+    select o.tag, o.wk, max(o.ma_id) as ma_id, public.kv_ts(v_wa ->> o.wk) as gesendet
+      from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf) o
+     group by o.tag, o.wk
   loop
     v_personen := v_personen + 1;
     if x.ma_id is null then v_ohne_ma := v_ohne_ma + 1; continue; end if;
@@ -133,15 +160,14 @@ begin
     update public.notifications n set zurueckgezogen_am = now()
      where n.zurueckgezogen_am is null and n.quelle_id like v_basis || '%' and n.created_at < x.gesendet;
     get diagnostics v_n = row_count; v_zurueck := v_zurueck + v_n;
-    v_std := extract(epoch from (v_jetzt - x.gesendet)) / 3600.0;
-    v_stufe := case when v_std >= v_frist + v_intervall then 2 when v_std >= v_frist then 1 else 0 end;
+    v_tage := v_heute - (x.gesendet at time zone 'Europe/Berlin')::date;
+    v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end;
     if v_stufe = 0 then continue; end if;
     r := public.e6_glocke_setzen('ma:' || x.ma_id, v_basis || v_stufe, 'bestaetigung_erinnerung', 'wichtig',
            case when v_stufe = 2 then 'Letzte Erinnerung: Schicht bestätigen' else 'Erinnerung: Schicht bestätigen' end,
-           case when x.n = 1 then 'Eine Schicht wartet noch auf deine Bestätigung — bitte im Plan bestätigen oder ablehnen.'
-                else x.n || ' Schichten warten noch auf deine Bestätigung — bitte im Plan bestätigen oder ablehnen.' end,
+           'Deine Schichten warten noch auf deine Bestätigung — bitte im Plan bestätigen oder ablehnen.',
            jsonb_build_object('tab', 'plan', 'weekTag', x.tag),
-           jsonb_build_object('erinnerung', v_stufe, 'offen', x.n));
+           jsonb_build_object('erinnerung', v_stufe));
     v_erinnert := v_erinnert + (r ->> 'geschrieben')::int;
     v_unver := v_unver + (r ->> 'unveraendert')::int;
     perform set_config('josan.intern', 'on', true);
@@ -152,33 +178,13 @@ begin
     end if;
   end loop;
 
-  -- ② erledigt : lebende Erinnerungen, deren (Woche, Person) keine offene Schicht mehr hat
+  -- ③ erledigt : lebende Erinnerungen, deren (Woche, Person) nichts Offenes mehr hat
   update public.notifications n set zurueckgezogen_am = now()
    where n.zurueckgezogen_am is null and n.typ = 'bestaetigung_erinnerung'
      and n.quelle_id like 'bestaetigung-erinnerung:%'
-     and not exists (
-       select 1
-         from public.plan_wochen pw
-         join public.plan_bloecke pb on pb.woche_id = pw.id
-         join public.schichten s on s.block_id = pb.id
-         join public.schicht_zeilen z on z.schicht_id = s.id
-        where pw.deleted_at is null and coalesce(s.belegt, true)
-          and n.quelle_id like 'bestaetigung-erinnerung:' || pw.tag || ':%'
-          and jsonb_typeof(s.roh) = 'array' and jsonb_typeof(z.roh) = 'array'
-          and (btrim(coalesce(s.roh ->> 0, '')) <> '' or btrim(coalesce(s.roh ->> 1, '')) <> '' or btrim(coalesce(s.roh ->> 2, '')) <> '')
-          and btrim(coalesce(s.roh ->> 6, '')) <> 'Storniert'
-          and btrim(coalesce(s.roh ->> 6, '')) !~* '^Ausfallschicht'
-          and coalesce(pw.monday, (public.kv_ts(pw.kopf ->> 'monday') at time zone 'Europe/Berlin')::date) + s.wochentag >= v_heute
-          and n.an = 'ma:' || coalesce(
-                case when nullif(btrim(coalesce(z.roh ->> 2, '')), '') is not null then nullif(btrim(coalesce(z.roh ->> 5, '')), '')
-                     else nullif(btrim(coalesce(z.roh ->> 4, '')), '') end,
-                (select m.source_key from public.mitarbeiter m where m.deleted_at is null
-                   and public.namens_schluessel(m.name) = public.namens_schluessel(coalesce(nullif(btrim(coalesce(z.roh ->> 2, '')), ''), nullif(btrim(coalesce(z.roh ->> 1, '')), '')))
-                   and coalesce(m.source_key, '') <> '' limit 1))
-          and public.kv_ts(v_wa ->> (pw.tag || '_' || public.namens_schluessel(coalesce(nullif(btrim(coalesce(z.roh ->> 2, '')), ''), nullif(btrim(coalesce(z.roh ->> 1, '')), ''))))) is not null
-          and coalesce(v_conf2 #>> array[pw.tag || '_' || public.namens_schluessel(coalesce(nullif(btrim(coalesce(z.roh ->> 2, '')), ''), nullif(btrim(coalesce(z.roh ->> 1, '')), ''))),
-                       'schichten', 'b' || pb.block_index || ':t' || s.wochentag || ':p' || z.zeilen_index, 'st'], 'offen')
-              not in ('bestaetigt', 'abgelehnt'));
+     and not exists (select 1 from public.bestaetigung_offen(v_jetzt, v_wa, v_conf2, v_conf) o
+                      where o.ma_id is not null
+                        and n.quelle_id like 'bestaetigung-erinnerung:' || o.tag || ':' || o.ma_id || ':%');
   get diagnostics v_n = row_count; v_zurueck := v_zurueck + v_n;
   perform set_config('josan.intern', '', true);
   return jsonb_build_object('lauf', 'gelaufen', 'personen', v_personen, 'erinnert', v_erinnert,
@@ -186,7 +192,7 @@ begin
 end $$;
 revoke all on function public.bestaetigung_erinnern(timestamptz) from public, anon, authenticated;
 comment on function public.bestaetigung_erinnern(timestamptz) is
-  'LAUF 4 · D4 (06.11.2026) : Erinnerung an offene Schicht-Bestätigungen aus den echten Daten (state:wa, state:conf2, Plan-Tabellen) — Stufe 1 ab deadline_bestaetigung_h, Stufe 2 ab + erinnerung_stufen_intervall_h, höchstens zwei, nie nachts (07–21 Berlin), Rückzug sobald beantwortet. Notschalter : read_from["bestaetigung:erinnerung_server"] = "aus".';
+  'LAUF 4 · D4 (06.11.2026, Tour 2) : Erinnerung an offene Schicht-Bestätigungen aus den echten Daten (state:wa, state:conf2, Plan-Tabellen) — Stufe 1 ab Berliner Tag J+1 des Sendens, Stufe 2 ab J+3, höchstens zwei, Text je Stufe fest, nie nach Schichtbeginn, nie nachts (07–21 Berlin), Rückzug sobald beantwortet ; wa/conf2 fehlend oder unlesbar → journalisiert, keine Glocke. Notschalter : read_from["bestaetigung:erinnerung_server"] = "aus".';
 
 -- ---------------------------------------------------------------------------
 -- Der Takt : ma_fristen_glocken mit einem fünften Block (sonst unverändert)

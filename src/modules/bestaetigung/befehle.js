@@ -60,9 +60,10 @@ const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
 // ------------------------------------------------------------
 //  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE MOTIF D'UN REFUS, EN CODE.
-//  Le texte du refus est traduit (tt) et peut nommer des personnes ; le
-//  journal ne garde que le code, reconnu sur la phrase-clé allemande ET sur sa
-//  traduction courante.
+//  Le texte du refus est traduit (tt) et peut nommer des personnes ; la charge
+//  utile ne garde que le code, reconnu sur la phrase-clé allemande ET sur sa
+//  traduction courante. L'acteur de l'entrée reste celui du journal d'audit
+//  (la personne qui fait le geste — décision de la coordination, tour 2).
 // ------------------------------------------------------------
 const MOTIVE = [
   ["schicht_vorbei", "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."],
@@ -76,7 +77,12 @@ const MOTIVE = [
 export function ablehnungsMotiv(schritt, text) {
   const t = String(text || "");
   for (const [code, satz] of MOTIVE) if (t === satz || t === tt(satz)) return code;
+  //  Tour 2 : les gardes du magasin (repository.js, antwortRechtFehler) écrivent
+  //  une phrase qui NOMME les personnes — on la reconnaît à son début.
+  if (t.startsWith("Nur die eigene Schicht")) return "andere_person";
+  if (t.startsWith("Keine Berechtigung")) return "keine_berechtigung";
   if (schritt === "rechte") return "keine_berechtigung";
+  if (schritt === "schreiben") return "schreiben_fehlgeschlagen";
   return "sonstiges";
 }
 const ablehnungsEintrag = ({ befehl, week, status, stellvertretend, drole }, schritt, text) => {
@@ -197,9 +203,9 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
     return null;
   },
 
-  //  LAUF 4 · D6 — le refus, journalisé sans donnée personnelle : un CODE de
-  //  motif, l'étape, le statut demandé, la semaine. Ni nom, ni maId, ni le
-  //  texte libre que la personne a tapé.
+  //  LAUF 4 · D6 — le refus, journalisé : la charge utile est un CODE de
+  //  motif, l'étape, le statut demandé, la semaine (ni le nom de la Schicht, ni
+  //  maId, ni le texte libre tapé) ; l'acteur est celui du journal d'audit.
   ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),
 
   schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
