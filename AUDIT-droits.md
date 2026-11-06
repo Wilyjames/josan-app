@@ -40,5 +40,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 - **Kosten de la statistique** (`state:statistik` : eigeneKosten, zuordnungen, kostenmodell) : `app_state_schreibbar` répond « oui » aux 15 rôles (domaine `meldungen`), mais la matrice par champ refuse l'écriture des coûts à Material, Fuhrpark et Kraftstoff (42501, valeur inchangée). Le Statistiker écrit. Conforme (`bancs/a8-…`, 4 verts). Matrice serveur 15 rôles × 10 clés : `mesures/schreibmatrix-prod.json` (`bancs/a7-…`).
 - **Relecture du correctif A1** (B.admin, `coord/admin-a1` d6da2a335) : **ACCEPTÉ**. Banc d'origine et voisins : 46 verts. Remarque : la garde lit `drole`/`droles`, pas `rolle`.
 
+- **Balayage systématique des règles KV MA** (demande de C) : voir `BALAYAGE-REGLES-KV.md`. 30 règles d'écriture sur 40 signalées par le classement automatique, 14 clés en lecture « offen ». Priorités : les projections décidées mais non faites (`state:unterkunft`, `state:lnanfragen`), `conf`/`conf2` (clé `<tag>_<nom>`), `state:ln` et `state:ist` (contenu libre sous une clé autorisée), index « anhaengen » sans auteur. Calibrage a9 : `antraege` par le nom ne laisse pas passer un homonyme (maId de l'entrée).
+
 ## Reste à lire
 roles.js ↔ role_permissions ↔ Wortlaut (matrice 16 rôles), stammdaten/verwaltung RPC d'écriture, app_state_lesbar « sonst offen » pour les clés hors liste droits-fuites, modules schale/navigation/smart.
