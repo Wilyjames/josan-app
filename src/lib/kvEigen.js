@@ -35,7 +35,9 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
   "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
   // Hotfix 03.11.2026 — Tankbeleg-Zuordnung : die Dispo liest die Zeile, der MA nur seine Belege (20261103160000)
-  "state:tankbelegzuordnung"]);
+  "state:tankbelegzuordnung",
+  // KV-DROITS 06.11.2026 — Unterkunft (ses séjours) et Hinweise (ses Kästen) : la décision de 20261103180000 (20261108100000)
+  "state:unterkunft", "state:hinweise"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);

@@ -305,7 +305,7 @@ describe("modules MA", () => {
   it("state:material : sa sortie ; l'inventaire non", async () => {
     const K = "state:material";
     await setzen(db, K, { inventar: [{ id: "i1", bestand: 10 }], bewegungen: [], audit: [] });
-    ok(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ x: 1 }] })));
+    ok(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ id: "au1", aktion: "material_nicht_erhalten_gemeldet", wer: "Anna Arndt" }] })));   // KV-DROITS (20261108100100) : une ligne de journal porte son auteur
     nein(await aendern(db, "anna", K, (m) => ({ ...m, inventar: [{ id: "i1", bestand: 999 }] })));
     nein(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [...m.bewegungen, { id: "b2", typ: "ausgabe", empfaengerId: "bert-b", wer: "Bert Brandt" }] })));
   });

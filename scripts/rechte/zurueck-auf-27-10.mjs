@@ -205,12 +205,16 @@ const gleich = (a, b) => stabil(a) === stabil(b);
 export const WEISSLISTE_FZ = Object.freeze(["id", "kennzeichen", "name", "typ", "verbrauch", "tuevBis", "status", "adac", "adacNummer", "adacBis", "sitze", "deletedAt", "createdAt"]);
 const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest.fremd_felder; return { ...rest, fremd: "voll", fremd_ohne: ["mitarbeiterId"] }; };
 
+export const KV_DROITS = Object.freeze(["state:unterkunft", "state:hinweise"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
 export function specOhneMa(k, v) {
   // 03.11.2026 (20261103160000, Audit : der MA las fremde Tankbeleg-Zuordnungen) : die MA-Teil-Spec von
   // state:tankbelegzuordnung ist KEINE der Projektionen 20261029180600/180700, die C1.b zurücknimmt — sie bleibt.
   if (k === "state:tankbelegzuordnung") return v;
+  // 06.11.2026 (KV-DROITS, 20261108100000, décision 20261103180000) : la part MA de ces deux clés ferme
+  // une lecture entière des séjours et des Hinweise d'autrui — pas une projection 20261029180600/180700.
+  if (KV_DROITS.includes(k)) return v;
   const s0 = v && v.spec;
   if (!s0 || typeof s0 !== "object" || Array.isArray(s0)) return v;
   const s = { ...s0 };
