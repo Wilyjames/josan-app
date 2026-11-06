@@ -1,3 +1,49 @@
+# ÉTAT gate-sweep — 2026-11-06 01:45 UTC — PLAN DE RÉTABLISSEMENT DU STAGING (proposition, RIEN N'EST FAIT, gel maintenu)
+Enquête confirmée par 2 contre-vérifications sur 2. Tables : rien n'est supprimé ; B02 est toujours aktiv, avec ses 32 plan_bloecke et ses 224 schichten. Hors des 74 clés app_state touchées entre 01:07:03 et 01:08:03, aucune autre perte. Preuves gardées en lecture seule : /root/droits-staging/{enquete.md, photo/, lauf/}.
+
+**Étape 0 : arrêter la récidive (avant toute autre étape).**
+- Aucune fenêtre n'ouvre l'app du staging, même en lecture. Le premier clic d'un rôle autorisé relance les cascades. B03 et B06 sont dues tout de suite ; B01 et B02 vers 07:07Z ; B05, B07 et « alles » vers 06:58Z.
+- Tout passage scripté pose sessionStorage josan:kaskade:nachgeholt="1" avant le chargement, et laisse passer la lecture baustelle_lohnmonate_gesperrt.
+- L'app n'a pas d'écran pour abandonner une cascade : je n'en ai trouvé aucun dans src. La seule sortie propre est le correctif de serene : reprise sans ré-indexation positionnelle, et garde Lohnmonat qui ferme sur échec. Il doit passer au staging AVANT de refermer les cascades.
+- Sinon, il faut une décision de toi et de Wilfrid sur l'état des 7 entrées ouvertes. Je propose de les marquer « abandonnées » par l'outil du correctif, et pas de les finir. Finir B02 est de toute façon refusé (Lohnmonat clos).
+
+**Étape 1 : Dokumente, entièrement récupérables.**
+- Restaurer depuis le Papierkorb de l'app les 3 fiches B02 : de5d90d0 (dok-cq6fwow), ef5daae1 (dok-3be2vhjklr), d49f369b (dok-25tiytqnys9). Leur contenu est identique, octet pour octet, au miroir.
+- Les 2 fiches B07 neuves sont étrangères à l'incident : on les garde.
+
+**Étape 2 : Stammdaten, récupérable.**
+- Ressaisir dans Stammdaten l'adresse de B02. Sa valeur est dans la photo de 00:07Z.
+
+**Étape 3 : stores purgés ou décalés (~28 clés state:*), récupérables depuis la photo de 00:07Z.**
+- Clés concernées : material, finanzen, verwaltung, fuelreq, tankbelegzuordnung, statistik, fahrgemeinschaft*, unterkunft*, anwesen, ist, durchfuehrung, conf, conf2, psaq, erinner, warueck, rechnungzuordnung, lnanfragen, ln_postfach, lnklaerung, planungsfaelle, chatindex, fileindex.
+- La photo est le miroir master de /root/droits-staging/photo/p-rolle-master.json.0007Z. Elle date d'AVANT les deux fenêtres (00:58Z et 01:07Z) : elle est saine.
+- Contrôle préalable, en lecture seule : pour chaque clé, version serveur = version du miroir + 1. Une clé à +2 ou plus a reçu une autre écriture : on l'exclut et on la traite à la main.
+- Voie par l'app : Diagnose › Datensicherung › Wiederherstellung, avec une photo construite à partir du miroir et LIMITÉE à ces clés. Attention : une restauration rend tout l'état de la photo, donc pas de photo complète. vorWiederherstellungBackup donne une sauvegarde de retour avant restauration.
+- À vérifier avant : l'écran sait-il restaurer un sous-ensemble ? Si non, il faut une décision humaine (Wilfrid), sans SQL.
+
+**Étape 4 : chats, probablement perdus.**
+- 40 chat:konv sont à null (B01, B02, B03). Leur contenu d'avant n'est dans aucun miroir. Ils ne sont récupérables que par une sauvegarde de la plateforme (PITR Supabase du staging, côté Wilfrid).
+
+**Étape 5 : 5 binaires PERDUS.**
+- Ce sont des photos de retour de matériel : 3 de B02 (990cee35, 60fc061e, df0f3639) et 2 de B03 (740739c4, 37a273e3).
+- Aucune copie n'existe : sicherungen renvoie 403, et les fichiers ne sont dans aucun état local.
+- Deux voies : la PITR de la plateforme, ou recharger les images de la campagne si elles existent dans la graine. Sinon, il faut marquer ces fichiers comme perdus (fileindex et material référencent encore les 2 de B03).
+
+**Étape 6 : fermer les traces de la cascade.**
+- Lever la divergenz_marke 4bb41942 (divergenz_quelle_aufheben) et refermer le Löschlauf b188c15b (baustellen_loeschlauf_schliessen), après l'étape 0.
+
+**Étape 7 : droits.**
+- On garde les 3 droits rendus, qui sont l'effet voulu (+3, −0).
+
+**Étape 8 : avant toute reprise de l'écran (ton point 5).**
+- Un profil neuf, au stockage vidé.
+- Une garde qui n'autorise QUE les endpoints du geste visé.
+- Une assertion « file ausstand vide ET aucune cascade due » avant le clic.
+- La marque sessionStorage de reprise posée.
+- Une liste blanche des lectures (dont baustelle_lohnmonate_gesperrt).
+
+Ordre proposé : 0 → (correctif de serene au staging) → 6 → 1 → 2 → 3 → 4/5 (décision de Wilfrid) → 8 → reprise de l'écran.
+
 # ÉTAT gate-sweep — 2026-11-06 01:35 UTC — INCIDENT CASCADE : analyse pour serene (copie de /root/droits-staging/enquete.md §0, §1 et §5 ; §2 et §3 résumés SANS données personnelles ni montants)
 
 Enquête faite en LECTURE SEULE sur le staging (sbiwnyrmfroabvnbjslj), compte master de campagne. Rien en prod. Gel maintenu, rien rétabli.
