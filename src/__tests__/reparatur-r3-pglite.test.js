@@ -84,6 +84,7 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     expect(von["dok-d"].grund).toMatch(/coupée/);
     const weg = r3Plan({ ereignisse: [{ id: "1", payload: { details: { ueberschrieben: UEBER.slice(0, 1) } } }], fichen: [], zeilen: [] });
     expect(weg[0]).toMatchObject({ id: "dok-a", art: "beiseite" });
+    expect(weg[0].grund).toMatch(/n'est plus dans state:dokumente/);
   });
 
   it("--abfragen : la fenêtre est obligatoire, les requêtes sont des lectures", async () => {

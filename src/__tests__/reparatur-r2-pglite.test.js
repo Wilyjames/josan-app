@@ -33,13 +33,13 @@ async function mitAenderung(aendern, fn) { await db.exec("begin"); try { await a
 const ma = (id, name, extra = {}) => ({ id, name, funktionen: ["SAS"], aktiv: true, ...extra });
 //  Ce que la LIGNE porte (déposé par sd_fiche_ablegen, la porte de l'app).
 const LIGNE = [ma("f1", "Anna Probe"), ma("f2", "Bert Probe"), ma("f3", "Cora Probe"), ma("f4", "Dora Probe"),
-  ma("f5", "Emil Probe"), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe")];
+  ma("f5", "Emil Probe"), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe"), ma("f9", "Ida Probe")];
 //  Puis les colonnes qu'on fait diverger, et ce que le BLOB porte.
 const ZEILE_UPDATES = [
   ["f1", "aktiv = false"], ["f2", "funktionen = '{SAS,HIBA}'"], ["f4", "aktiv = false"],
-  ["f6", "funktionen = '{SAS,LOK}'"], ["f7", "aktiv = false, funktionen = '{SAS,HIBA}'"]];
+  ["f6", "funktionen = '{SAS,LOK}'"], ["f7", "aktiv = false, funktionen = '{SAS,HIBA}'"], ["f9", "funktionen = '{SAS,HIBA}'"]];
 const BLOB = [ma("f1", "Anna Probe"), ma("f2", "Bert Probe"), ma("f3", ""), ma("f4", "Dora Probe"),
-  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe")];
+  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe"), ma("f9", "Ida Probe")];
 const J = (am, aktion, ref, nachher, feld) => ({ am, aktion, ref, nachher, feld });
 const JOURNAL = [
   J("2026-10-20T08:00:00Z", "buero_fiche_geloescht", "f1", "gelöscht"),                 // f1 : la ligne (inactive) fait foi
@@ -51,6 +51,7 @@ const JOURNAL = [
   //  f6 : aucune ligne du journal → indécidable
   J("2026-10-25T08:00:00Z", "mitarbeiter_geaendert", "f7", "SAS", "funktionen"),        // f7 : funktionen → blob…
   J("2026-10-25T09:00:00Z", "buero_fiche_geloescht", "f7", "gelöscht"),                 //      … aktiv → ligne : côtés mêlés
+  J("2026-10-26T08:00:00Z", "mitarbeiter_geaendert", "f9", "SAS,LOK", "funktionen"),    // f9 : aucun côté ne dit la valeur du journal
 ];
 const blobFiche = async (id) => JSON.parse((await roh("select value from public.app_state where key = 'app:stammdaten'"))[0].value).mitarbeiter.find((m) => m.id === id);
 const zeile = async (id) => (await roh("select name, aktiv, funktionen from public.mitarbeiter where source_key = $1", [id]))[0];
@@ -88,10 +89,10 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     for (const q of Object.values(f)) expect(nurLesend(q), q).toBe(true);
   });
 
-  it("le plan : 7 fiches divergent, sans nom comprises ; chacune avec sa source ; les valeurs ne s'impriment pas", async () => {
-    const r = await jouer(["--welt=staging", "--erwartet=7"], { sqlTuer: sql });
+  it("le plan : 8 fiches divergent, sans nom comprises ; chacune avec sa source ; les valeurs ne s'impriment pas", async () => {
+    const r = await jouer(["--welt=staging", "--erwartet=8"], { sqlTuer: sql });
     expect(r.code, r.text).toBe(0);
-    expect(r.text).toMatch(/FICHES QUI DIVERGENT : 7 \(dont 2 sans nom au blob, comptées\)/);
+    expect(r.text).toMatch(/FICHES QUI DIVERGENT : 8 \(dont 2 sans nom au blob, comptées\)/);
     expect(r.text).toMatch(/→ blob\s+f1 \[aktiv\]/);
     expect(r.text).toMatch(/→ blob\s+f2 \[funktionen\]/);
     expect(r.text).toMatch(/→ blob\s+f3 \[name\] \(sans nom au blob\)/);
@@ -99,6 +100,7 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     expect(r.text).toMatch(/! de côté f5 \[name\] \(sans nom au blob\) : le blob fait foi mais n'a pas de nom/);
     expect(r.text).toMatch(/! de côté f6 \[funktionen\] : indécidable : funktionen \(aucune ligne du journal/);
     expect(r.text).toMatch(/! de côté f7 \[aktiv, funktionen\] : les champs ne font pas foi du même côté/);
+    expect(r.text).toMatch(/! de côté f9 \[funktionen\] : indécidable : funktionen \(aucun côté ne dit la valeur du journal\)/);
     expect(r.text).not.toMatch(/f8/);
     expect(r.text).not.toMatch(/Probe/);
   });
@@ -128,15 +130,15 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
   });
 
   it("--anwenden (déverrouillé pour le banc) : la ligne de f4 reçoit le blob, le blob reçoit f1 f2 f3 ; f5 f6 f7 intactes", async () => {
-    const vorher = { f5: [await blobFiche("f5"), await zeile("f5")], f6: [await blobFiche("f6"), await zeile("f6")], f7: [await blobFiche("f7"), await zeile("f7")] };
-    const r = await jouer(["--welt=staging", "--erwartet=7", "--anwenden"], { sqlTuer: sql, freigabe: true });
+    const vorher = { f5: [await blobFiche("f5"), await zeile("f5")], f6: [await blobFiche("f6"), await zeile("f6")], f7: [await blobFiche("f7"), await zeile("f7")], f9: [await blobFiche("f9"), await zeile("f9")] };
+    const r = await jouer(["--welt=staging", "--erwartet=8", "--anwenden"], { sqlTuer: sql, freigabe: true });
     expect(r.code, r.text).toBe(0);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];
     expect(await zeile("f4")).toMatchObject({ aktiv: true });
     expect(await blobFiche("f1")).toMatchObject({ aktiv: false });
     expect(await blobFiche("f2")).toMatchObject({ funktionen: ["SAS", "HIBA"] });
     expect(await blobFiche("f3")).toMatchObject({ name: "Cora Probe" });
-    for (const id of ["f5", "f6", "f7"]) expect([await blobFiche(id), await zeile(id)], id).toEqual(vorher[id]);
+    for (const id of ["f5", "f6", "f7", "f9"]) expect([await blobFiche(id), await zeile(id)], id).toEqual(vorher[id]);
     expect(Number((await roh("select version from public.app_state where key = 'app:stammdaten'"))[0].version)).toBe(31);
   });
 
@@ -150,9 +152,9 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     expect(anders.text).toMatch(/f4 : blob et ligne divergent encore \[aktiv\]/);
   });
 
-  it("rejoué : il ne reste que les 3 fiches de côté", async () => {
+  it("rejoué : il ne reste que les 4 fiches de côté", async () => {
     const r = await jouer(["--welt=staging"], { sqlTuer: sql });
-    expect(r.text).toMatch(/FICHES QUI DIVERGENT : 3/);
-    expect(r.text).toMatch(/0 ligne\(s\) et 0 fiche\(s\) du blob à réécrire ; 3 de côté/);
+    expect(r.text).toMatch(/FICHES QUI DIVERGENT : 4/);
+    expect(r.text).toMatch(/0 ligne\(s\) et 0 fiche\(s\) du blob à réécrire ; 4 de côté/);
   });
 });
