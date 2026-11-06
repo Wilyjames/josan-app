@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T13:57:26.895Z",
+ "erzeugtAm": "2026-11-06T16:01:00.318Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,11 +13,11 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2877,
+  "ancresDansLeCode": 2909,
   "vues": 77,
   "ancresIntrouvables": 474,
-  "avecCandidate": 225,
-  "sansCandidate": 249,
+  "avecCandidate": 226,
+  "sansCandidate": 248,
   "lecturesConcernees": 1351,
   "lecturesTotales": 13593
  },
@@ -1431,32 +1431,32 @@
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 123
+    "zeile": 124
    },
    {
     "anker": "glocke.aktion-",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 256
+    "zeile": 283
    },
    {
     "anker": "glocke.aktion-snooze-24",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 268
+    "zeile": 295
    },
    {
     "anker": "glocke.entscheidung-aendern",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 80
+    "zeile": 81
    },
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 496
+    "zeile": 523
    },
    {
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 88
+    "zeile": 89
    },
    {
     "anker": "import-vorschau",
@@ -1719,19 +1719,49 @@
     "zeile": 83
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -1741,17 +1771,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -1791,22 +1821,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kontrolle.aktionen",
@@ -4103,32 +4148,32 @@
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 123
+    "zeile": 124
    },
    {
     "anker": "glocke.aktion-",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 256
+    "zeile": 283
    },
    {
     "anker": "glocke.aktion-snooze-24",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 268
+    "zeile": 295
    },
    {
     "anker": "glocke.entscheidung-aendern",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 80
+    "zeile": 81
    },
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 496
+    "zeile": 523
    },
    {
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 88
+    "zeile": 89
    },
    {
     "anker": "import-vorschau",
@@ -7625,19 +7670,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -7647,17 +7722,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -7697,22 +7772,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -8103,32 +8193,72 @@
    {
     "anker": "datencenter",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 413
+    "zeile": 424
+   },
+   {
+    "anker": "datencenter.auffaelligkeit",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.geparkt",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.geparkt-geraet",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.nur-geraet",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.plan",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 75
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.zurueckholen",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.zurueckstellen",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 77
    },
    {
     "anker": "datencenter.blick.dokumente",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 456
+    "zeile": 467
    },
    {
     "anker": "datencenter.blick.dossiers",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 457
+    "zeile": 468
    },
    {
     "anker": "datencenter.blick.situationen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 459
+    "zeile": 470
    },
    {
     "anker": "datencenter.blicke",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 452
+    "zeile": 463
+   },
+   {
+    "anker": "datencenter.deckung.plan",
+    "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
+    "zeile": 186
    },
    {
     "anker": "datencenter.dokument.",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 651
+    "zeile": 662
    },
    {
     "anker": "datencenter.dossiers",
@@ -8163,7 +8293,7 @@
    {
     "anker": "datencenter.fiche.anforderungen",
     "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
-    "zeile": 83
+    "zeile": 85
    },
    {
     "anker": "datencenter.fiche.geschlossen",
@@ -8178,7 +8308,7 @@
    {
     "anker": "datencenter.fiche.oeffnen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 690
+    "zeile": 701
    },
    {
     "anker": "datencenter.fiche.versionen",
@@ -8189,6 +8319,11 @@
     "anker": "datencenter.fiche.zeiger",
     "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
     "zeile": 57
+   },
+   {
+    "anker": "datencenter.fiche.zeiger-wiederoeffnen",
+    "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
+    "zeile": 79
    },
    {
     "anker": "datencenter.nachweis-paket",
@@ -8236,74 +8371,104 @@
     "zeile": 85
    },
    {
+    "anker": "datencenter.plan",
+    "datei": "src/modules/datencenter/components/DatencenterPlan.jsx",
+    "zeile": 14
+   },
+   {
+    "anker": "datencenter.plan.schliessen",
+    "datei": "src/modules/datencenter/components/DatencenterPlan.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "datencenter.plan.schritt",
+    "datei": "src/modules/datencenter/components/DatencenterPlan.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "datencenter.plan.schritt-ja",
+    "datei": "src/modules/datencenter/components/DatencenterPlan.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "datencenter.situationen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 86
+    "zeile": 103
+   },
+   {
+    "anker": "datencenter.situationen.auffaelligkeiten",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 60
    },
    {
     "anker": "datencenter.situationen.deckung",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 141
+    "zeile": 164
    },
    {
     "anker": "datencenter.situationen.ohne-zeiger",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 168
+    "zeile": 195
    },
    {
     "anker": "datencenter.situationen.quellen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 90
+    "zeile": 107
    },
    {
     "anker": "datencenter.stand.",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 672
+    "zeile": 683
    },
    {
     "anker": "datencenter.suche.gruende",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 659
+    "zeile": 670
    },
    {
     "anker": "datencenter.suche.stand",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 536
+    "zeile": 547
    },
    {
     "anker": "datencenter.suche.text-lesen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 547
+    "zeile": 558
    },
    {
     "anker": "datencenter.suche.volltext",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 518
+    "zeile": 529
    },
    {
     "anker": "datencenter.vorschlaege",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 113
+    "zeile": 134
    },
    {
     "anker": "datencenter.vorschlaege.suchen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 104
+    "zeile": 125
    },
    {
     "anker": "datencenter.vorschlag",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 115
+    "zeile": 136
    },
    {
     "anker": "datencenter.vorschlag.bestaetigen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 127
+    "zeile": 148
+   },
+   {
+    "anker": "datencenter.vorschlag.plan",
+    "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
+    "zeile": 152
    },
    {
     "anker": "datencenter.vorschlag.verwerfen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 129
+    "zeile": 150
    },
    {
     "anker": "lade.wache",
@@ -8430,352 +8595,352 @@
    {
     "anker": "wirtschaft.aktionen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 649
+    "zeile": 660
    },
    {
     "anker": "wirtschaft.baustelle-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 371
+    "zeile": 382
    },
    {
     "anker": "wirtschaft.befund",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 663
+    "zeile": 674
    },
    {
     "anker": "wirtschaft.befund.abschliessen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 715
+    "zeile": 726
    },
    {
     "anker": "wirtschaft.befund.anlegen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 651
+    "zeile": 662
    },
    {
     "anker": "wirtschaft.befund.aufgabe",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 686
+    "zeile": 697
    },
    {
     "anker": "wirtschaft.befund.aufgabe-id",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 690
+    "zeile": 701
    },
    {
     "anker": "wirtschaft.befund.besitzer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 629
+    "zeile": 640
    },
    {
     "anker": "wirtschaft.befund.form",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 621
+    "zeile": 632
    },
    {
     "anker": "wirtschaft.befund.frist",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 633
+    "zeile": 644
    },
    {
     "anker": "wirtschaft.befund.nachher",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 696
+    "zeile": 707
    },
    {
     "anker": "wirtschaft.befund.nachweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 638
+    "zeile": 649
    },
    {
     "anker": "wirtschaft.befund.titel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 625
+    "zeile": 636
    },
    {
     "anker": "wirtschaft.befund.ursache",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 639
+    "zeile": 650
    },
    {
     "anker": "wirtschaft.befund.wirkung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 678
+    "zeile": 689
    },
    {
     "anker": "wirtschaft.befunde",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 619
+    "zeile": 630
    },
    {
     "anker": "wirtschaft.befunde.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 658
+    "zeile": 669
    },
    {
     "anker": "wirtschaft.befunde.liste",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 660
+    "zeile": 671
    },
    {
     "anker": "wirtschaft.beitraege",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 430
+    "zeile": 441
    },
    {
     "anker": "wirtschaft.beitraege.doppelt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 432
+    "zeile": 443
    },
    {
     "anker": "wirtschaft.beitraege.ungedeckt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 458
+    "zeile": 469
    },
    {
     "anker": "wirtschaft.beitrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 440
+    "zeile": 451
    },
    {
     "anker": "wirtschaft.beitrag.vorschlagen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 450
+    "zeile": 461
    },
    {
     "anker": "wirtschaft.budget",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 539
+    "zeile": 550
    },
    {
     "anker": "wirtschaft.budget.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 544
+    "zeile": 555
    },
    {
     "anker": "wirtschaft.budget.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 541
+    "zeile": 552
    },
    {
     "anker": "wirtschaft.erloes",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 406
+    "zeile": 417
    },
    {
     "anker": "wirtschaft.erloes.eingegangen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 412
+    "zeile": 423
    },
    {
     "anker": "wirtschaft.erloes.erbracht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 413
+    "zeile": 424
    },
    {
     "anker": "wirtschaft.erloes.fakturiert",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 411
+    "zeile": 422
    },
    {
     "anker": "wirtschaft.erloes.forderung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 414
+    "zeile": 425
    },
    {
     "anker": "wirtschaft.erloes.nicht-zugeordnet",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 417
+    "zeile": 428
    },
    {
     "anker": "wirtschaft.kopf",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 362
+    "zeile": 373
    },
    {
     "anker": "wirtschaft.kosten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 419
+    "zeile": 430
    },
    {
     "anker": "wirtschaft.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 350
+    "zeile": 361
    },
    {
     "anker": "wirtschaft.luecke",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 390
+    "zeile": 401
    },
    {
     "anker": "wirtschaft.luecken",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 387
+    "zeile": 398
    },
    {
     "anker": "wirtschaft.reihen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 494
+    "zeile": 505
    },
    {
     "anker": "wirtschaft.reihen.achse",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 495
+    "zeile": 506
    },
    {
     "anker": "wirtschaft.reihen.achse-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 500
+    "zeile": 511
    },
    {
     "anker": "wirtschaft.reihen.ohne-datum",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 535
+    "zeile": 546
    },
    {
     "anker": "wirtschaft.reihen.ohne-tagesbezug",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 525
+    "zeile": 536
    },
    {
     "anker": "wirtschaft.reihen.punkt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 517
+    "zeile": 528
    },
    {
     "anker": "wirtschaft.reihen.tabelle",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 508
+    "zeile": 519
    },
    {
     "anker": "wirtschaft.schirm",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 348
+    "zeile": 359
    },
    {
     "anker": "wirtschaft.simulator",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 557
+    "zeile": 568
    },
    {
     "anker": "wirtschaft.simulator.abgelehnt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 609
+    "zeile": 620
    },
    {
     "anker": "wirtschaft.simulator.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 599
+    "zeile": 610
    },
    {
     "anker": "wirtschaft.simulator.fahrten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 572
+    "zeile": 583
    },
    {
     "anker": "wirtschaft.simulator.hinweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 558
+    "zeile": 569
    },
    {
     "anker": "wirtschaft.simulator.hotel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 562
+    "zeile": 573
    },
    {
     "anker": "wirtschaft.simulator.kosten-fahrt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 575
+    "zeile": 586
    },
    {
     "anker": "wirtschaft.simulator.naechte",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 566
+    "zeile": 577
    },
    {
     "anker": "wirtschaft.simulator.preis-nacht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 569
+    "zeile": 580
    },
    {
     "anker": "wirtschaft.simulator.re-betrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 593
+    "zeile": 604
    },
    {
     "anker": "wirtschaft.simulator.rechnen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 597
+    "zeile": 608
    },
    {
     "anker": "wirtschaft.simulator.rechnung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 589
+    "zeile": 600
    },
    {
     "anker": "wirtschaft.simulator.satz",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 577
+    "zeile": 588
    },
    {
     "anker": "wirtschaft.simulator.satz-alt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 584
+    "zeile": 595
    },
    {
     "anker": "wirtschaft.simulator.satz-neu",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 587
+    "zeile": 598
    },
    {
     "anker": "wirtschaft.simulator.schritt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 604
+    "zeile": 615
    },
    {
     "anker": "wirtschaft.simulator.stunden",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 581
+    "zeile": 592
    },
    {
     "anker": "wirtschaft.ungelesen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 130
+    "zeile": 132
    },
    {
     "anker": "wirtschaft.urteil",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 399
+    "zeile": 410
    },
    {
     "anker": "wirtschaft.vergleich",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 465
+    "zeile": 476
    },
    {
     "anker": "wirtschaft.vergleich.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 480
+    "zeile": 491
    },
    {
     "anker": "wirtschaft.vergleich.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 477
+    "zeile": 488
    },
    {
     "anker": "wirtschaft.vergleich.nenner",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 466
+    "zeile": 477
    },
    {
     "anker": "wirtschaft.vergleich.nenner-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 471
+    "zeile": 482
    },
    {
     "anker": "wirtschaft.vollstaendigkeit",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 380
+    "zeile": 391
    }
   ],
   "diagnose": [
@@ -8954,19 +9119,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -8976,17 +9171,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -9026,22 +9221,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -15094,19 +15304,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -15116,17 +15356,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -15166,22 +15406,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -23481,19 +23736,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -23503,17 +23788,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -23553,22 +23838,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -25104,19 +25404,49 @@
     "zeile": 9975
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.fenster",
@@ -25131,17 +25461,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -25186,22 +25516,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kraftstoff-postfach-entfernen",
@@ -26396,232 +26741,237 @@
    {
     "anker": "schicht-detail",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 264
+    "zeile": 265
    },
    {
     "anker": "schicht-detail.arbeit",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 580
+    "zeile": 582
    },
    {
     "anker": "schicht-detail.arbeit.feld",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 583
+    "zeile": 585
    },
    {
     "anker": "schicht-detail.badges",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "schicht-detail.bemerkungen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 612
+    "zeile": 614
    },
    {
     "anker": "schicht-detail.bemerkungen.hinzufuegen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 633
+    "zeile": 635
    },
    {
     "anker": "schicht-detail.bemerkungen.leer",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 615
+    "zeile": 617
    },
    {
     "anker": "schicht-detail.bemerkungen.neu",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 630
+    "zeile": 632
    },
    {
     "anker": "schicht-detail.bemerkungen.zeile",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 621
+    "zeile": 623
    },
    {
     "anker": "schicht-detail.eigentum",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 515
+    "zeile": 517
    },
    {
     "anker": "schicht-detail.eigentum.folge",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 531
+    "zeile": 533
    },
    {
     "anker": "schicht-detail.eigentum.stand",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 517
+    "zeile": 519
    },
    {
     "anker": "schicht-detail.einweisung",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 541
+    "zeile": 543
    },
    {
     "anker": "schicht-detail.einweisung.neu",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 566
+    "zeile": 568
    },
    {
     "anker": "schicht-detail.einweisung.pflicht",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 544
+    "zeile": 546
    },
    {
     "anker": "schicht-detail.einweisung.pflicht.umschalten",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 552
+    "zeile": 554
    },
    {
     "anker": "schicht-detail.einweisung.status",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 558
+    "zeile": 560
    },
    {
     "anker": "schicht-detail.einweisung.wahl.",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 570
+    "zeile": 572
    },
    {
     "anker": "schicht-detail.fehler",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "schicht-detail.hinweise",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 399
+    "zeile": 401
    },
    {
     "anker": "schicht-detail.hinweise.bestaetigen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 424
+    "zeile": 426
    },
    {
     "anker": "schicht-detail.hinweise.entfernen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 433
+    "zeile": 435
    },
    {
     "anker": "schicht-detail.hinweise.hinzufuegen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 482
+    "zeile": 484
    },
    {
     "anker": "schicht-detail.hinweise.kopie",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 440
+    "zeile": 442
    },
    {
     "anker": "schicht-detail.hinweise.kopie.abbrechen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 454
+    "zeile": 456
    },
    {
     "anker": "schicht-detail.hinweise.kopie.bestaetigen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 451
+    "zeile": 453
    },
    {
     "anker": "schicht-detail.hinweise.kopie.tag",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 446
+    "zeile": 448
    },
    {
     "anker": "schicht-detail.hinweise.kopieren",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 431
+    "zeile": 433
    },
    {
     "anker": "schicht-detail.hinweise.leer",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 402
+    "zeile": 404
    },
    {
     "anker": "schicht-detail.hinweise.neu",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 463
+    "zeile": 465
    },
    {
     "anker": "schicht-detail.hinweise.neu.kritisch",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 478
+    "zeile": 480
    },
    {
     "anker": "schicht-detail.hinweise.zeile",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 408
+    "zeile": 410
    },
    {
     "anker": "schicht-detail.kontakte",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 339
+    "zeile": 340
+   },
+   {
+    "anker": "schicht-detail.kontakte.anrufen",
+    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+    "zeile": 359
    },
    {
     "anker": "schicht-detail.kontakte.entfernen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 364
+    "zeile": 366
    },
    {
     "anker": "schicht-detail.kontakte.hinzufuegen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 384
+    "zeile": 386
    },
    {
     "anker": "schicht-detail.kontakte.leer",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 349
+    "zeile": 350
    },
    {
     "anker": "schicht-detail.kontakte.neu",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 372
+    "zeile": 374
    },
    {
     "anker": "schicht-detail.kontakte.plan-ap",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 342
+    "zeile": 343
    },
    {
     "anker": "schicht-detail.kontakte.zeile",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 354
+    "zeile": 355
    },
    {
     "anker": "schicht-detail.kopf",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 265
+    "zeile": 266
    },
    {
     "anker": "schicht-detail.kopf.schliessen",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "schicht-detail.phasec",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 293
+    "zeile": 294
    },
    {
     "anker": "schicht-detail.phasec.checkliste",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "schicht-detail.phasec.fehler",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 309
+    "zeile": 310
    },
    {
     "anker": "schicht-detail.phasec.kontrolle",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "sd-nachweis",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-    "zeile": 666
+    "zeile": 668
    },
    {
     "anker": "verbunden-gehzu",
@@ -27890,19 +28240,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -27912,17 +28292,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -27962,22 +28342,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -28703,352 +29098,352 @@
    {
     "anker": "wirtschaft.aktionen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 649
+    "zeile": 660
    },
    {
     "anker": "wirtschaft.baustelle-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 371
+    "zeile": 382
    },
    {
     "anker": "wirtschaft.befund",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 663
+    "zeile": 674
    },
    {
     "anker": "wirtschaft.befund.abschliessen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 715
+    "zeile": 726
    },
    {
     "anker": "wirtschaft.befund.anlegen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 651
+    "zeile": 662
    },
    {
     "anker": "wirtschaft.befund.aufgabe",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 686
+    "zeile": 697
    },
    {
     "anker": "wirtschaft.befund.aufgabe-id",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 690
+    "zeile": 701
    },
    {
     "anker": "wirtschaft.befund.besitzer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 629
+    "zeile": 640
    },
    {
     "anker": "wirtschaft.befund.form",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 621
+    "zeile": 632
    },
    {
     "anker": "wirtschaft.befund.frist",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 633
+    "zeile": 644
    },
    {
     "anker": "wirtschaft.befund.nachher",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 696
+    "zeile": 707
    },
    {
     "anker": "wirtschaft.befund.nachweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 638
+    "zeile": 649
    },
    {
     "anker": "wirtschaft.befund.titel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 625
+    "zeile": 636
    },
    {
     "anker": "wirtschaft.befund.ursache",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 639
+    "zeile": 650
    },
    {
     "anker": "wirtschaft.befund.wirkung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 678
+    "zeile": 689
    },
    {
     "anker": "wirtschaft.befunde",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 619
+    "zeile": 630
    },
    {
     "anker": "wirtschaft.befunde.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 658
+    "zeile": 669
    },
    {
     "anker": "wirtschaft.befunde.liste",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 660
+    "zeile": 671
    },
    {
     "anker": "wirtschaft.beitraege",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 430
+    "zeile": 441
    },
    {
     "anker": "wirtschaft.beitraege.doppelt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 432
+    "zeile": 443
    },
    {
     "anker": "wirtschaft.beitraege.ungedeckt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 458
+    "zeile": 469
    },
    {
     "anker": "wirtschaft.beitrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 440
+    "zeile": 451
    },
    {
     "anker": "wirtschaft.beitrag.vorschlagen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 450
+    "zeile": 461
    },
    {
     "anker": "wirtschaft.budget",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 539
+    "zeile": 550
    },
    {
     "anker": "wirtschaft.budget.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 544
+    "zeile": 555
    },
    {
     "anker": "wirtschaft.budget.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 541
+    "zeile": 552
    },
    {
     "anker": "wirtschaft.erloes",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 406
+    "zeile": 417
    },
    {
     "anker": "wirtschaft.erloes.eingegangen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 412
+    "zeile": 423
    },
    {
     "anker": "wirtschaft.erloes.erbracht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 413
+    "zeile": 424
    },
    {
     "anker": "wirtschaft.erloes.fakturiert",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 411
+    "zeile": 422
    },
    {
     "anker": "wirtschaft.erloes.forderung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 414
+    "zeile": 425
    },
    {
     "anker": "wirtschaft.erloes.nicht-zugeordnet",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 417
+    "zeile": 428
    },
    {
     "anker": "wirtschaft.kopf",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 362
+    "zeile": 373
    },
    {
     "anker": "wirtschaft.kosten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 419
+    "zeile": 430
    },
    {
     "anker": "wirtschaft.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 350
+    "zeile": 361
    },
    {
     "anker": "wirtschaft.luecke",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 390
+    "zeile": 401
    },
    {
     "anker": "wirtschaft.luecken",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 387
+    "zeile": 398
    },
    {
     "anker": "wirtschaft.reihen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 494
+    "zeile": 505
    },
    {
     "anker": "wirtschaft.reihen.achse",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 495
+    "zeile": 506
    },
    {
     "anker": "wirtschaft.reihen.achse-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 500
+    "zeile": 511
    },
    {
     "anker": "wirtschaft.reihen.ohne-datum",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 535
+    "zeile": 546
    },
    {
     "anker": "wirtschaft.reihen.ohne-tagesbezug",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 525
+    "zeile": 536
    },
    {
     "anker": "wirtschaft.reihen.punkt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 517
+    "zeile": 528
    },
    {
     "anker": "wirtschaft.reihen.tabelle",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 508
+    "zeile": 519
    },
    {
     "anker": "wirtschaft.schirm",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 348
+    "zeile": 359
    },
    {
     "anker": "wirtschaft.simulator",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 557
+    "zeile": 568
    },
    {
     "anker": "wirtschaft.simulator.abgelehnt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 609
+    "zeile": 620
    },
    {
     "anker": "wirtschaft.simulator.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 599
+    "zeile": 610
    },
    {
     "anker": "wirtschaft.simulator.fahrten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 572
+    "zeile": 583
    },
    {
     "anker": "wirtschaft.simulator.hinweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 558
+    "zeile": 569
    },
    {
     "anker": "wirtschaft.simulator.hotel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 562
+    "zeile": 573
    },
    {
     "anker": "wirtschaft.simulator.kosten-fahrt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 575
+    "zeile": 586
    },
    {
     "anker": "wirtschaft.simulator.naechte",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 566
+    "zeile": 577
    },
    {
     "anker": "wirtschaft.simulator.preis-nacht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 569
+    "zeile": 580
    },
    {
     "anker": "wirtschaft.simulator.re-betrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 593
+    "zeile": 604
    },
    {
     "anker": "wirtschaft.simulator.rechnen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 597
+    "zeile": 608
    },
    {
     "anker": "wirtschaft.simulator.rechnung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 589
+    "zeile": 600
    },
    {
     "anker": "wirtschaft.simulator.satz",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 577
+    "zeile": 588
    },
    {
     "anker": "wirtschaft.simulator.satz-alt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 584
+    "zeile": 595
    },
    {
     "anker": "wirtschaft.simulator.satz-neu",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 587
+    "zeile": 598
    },
    {
     "anker": "wirtschaft.simulator.schritt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 604
+    "zeile": 615
    },
    {
     "anker": "wirtschaft.simulator.stunden",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 581
+    "zeile": 592
    },
    {
     "anker": "wirtschaft.ungelesen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 130
+    "zeile": 132
    },
    {
     "anker": "wirtschaft.urteil",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 399
+    "zeile": 410
    },
    {
     "anker": "wirtschaft.vergleich",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 465
+    "zeile": 476
    },
    {
     "anker": "wirtschaft.vergleich.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 480
+    "zeile": 491
    },
    {
     "anker": "wirtschaft.vergleich.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 477
+    "zeile": 488
    },
    {
     "anker": "wirtschaft.vergleich.nenner",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 466
+    "zeile": 477
    },
    {
     "anker": "wirtschaft.vergleich.nenner-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 471
+    "zeile": 482
    },
    {
     "anker": "wirtschaft.vollstaendigkeit",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 380
+    "zeile": 391
    }
   ],
   "schulungen": [
@@ -29083,19 +29478,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -29105,17 +29530,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -29155,22 +29580,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -30283,352 +30723,352 @@
    {
     "anker": "wirtschaft.aktionen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 649
+    "zeile": 660
    },
    {
     "anker": "wirtschaft.baustelle-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 371
+    "zeile": 382
    },
    {
     "anker": "wirtschaft.befund",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 663
+    "zeile": 674
    },
    {
     "anker": "wirtschaft.befund.abschliessen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 715
+    "zeile": 726
    },
    {
     "anker": "wirtschaft.befund.anlegen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 651
+    "zeile": 662
    },
    {
     "anker": "wirtschaft.befund.aufgabe",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 686
+    "zeile": 697
    },
    {
     "anker": "wirtschaft.befund.aufgabe-id",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 690
+    "zeile": 701
    },
    {
     "anker": "wirtschaft.befund.besitzer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 629
+    "zeile": 640
    },
    {
     "anker": "wirtschaft.befund.form",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 621
+    "zeile": 632
    },
    {
     "anker": "wirtschaft.befund.frist",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 633
+    "zeile": 644
    },
    {
     "anker": "wirtschaft.befund.nachher",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 696
+    "zeile": 707
    },
    {
     "anker": "wirtschaft.befund.nachweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 638
+    "zeile": 649
    },
    {
     "anker": "wirtschaft.befund.titel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 625
+    "zeile": 636
    },
    {
     "anker": "wirtschaft.befund.ursache",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 639
+    "zeile": 650
    },
    {
     "anker": "wirtschaft.befund.wirkung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 678
+    "zeile": 689
    },
    {
     "anker": "wirtschaft.befunde",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 619
+    "zeile": 630
    },
    {
     "anker": "wirtschaft.befunde.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 658
+    "zeile": 669
    },
    {
     "anker": "wirtschaft.befunde.liste",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 660
+    "zeile": 671
    },
    {
     "anker": "wirtschaft.beitraege",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 430
+    "zeile": 441
    },
    {
     "anker": "wirtschaft.beitraege.doppelt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 432
+    "zeile": 443
    },
    {
     "anker": "wirtschaft.beitraege.ungedeckt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 458
+    "zeile": 469
    },
    {
     "anker": "wirtschaft.beitrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 440
+    "zeile": 451
    },
    {
     "anker": "wirtschaft.beitrag.vorschlagen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 450
+    "zeile": 461
    },
    {
     "anker": "wirtschaft.budget",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 539
+    "zeile": 550
    },
    {
     "anker": "wirtschaft.budget.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 544
+    "zeile": 555
    },
    {
     "anker": "wirtschaft.budget.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 541
+    "zeile": 552
    },
    {
     "anker": "wirtschaft.erloes",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 406
+    "zeile": 417
    },
    {
     "anker": "wirtschaft.erloes.eingegangen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 412
+    "zeile": 423
    },
    {
     "anker": "wirtschaft.erloes.erbracht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 413
+    "zeile": 424
    },
    {
     "anker": "wirtschaft.erloes.fakturiert",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 411
+    "zeile": 422
    },
    {
     "anker": "wirtschaft.erloes.forderung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 414
+    "zeile": 425
    },
    {
     "anker": "wirtschaft.erloes.nicht-zugeordnet",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 417
+    "zeile": 428
    },
    {
     "anker": "wirtschaft.kopf",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 362
+    "zeile": 373
    },
    {
     "anker": "wirtschaft.kosten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 419
+    "zeile": 430
    },
    {
     "anker": "wirtschaft.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 350
+    "zeile": 361
    },
    {
     "anker": "wirtschaft.luecke",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 390
+    "zeile": 401
    },
    {
     "anker": "wirtschaft.luecken",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 387
+    "zeile": 398
    },
    {
     "anker": "wirtschaft.reihen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 494
+    "zeile": 505
    },
    {
     "anker": "wirtschaft.reihen.achse",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 495
+    "zeile": 506
    },
    {
     "anker": "wirtschaft.reihen.achse-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 500
+    "zeile": 511
    },
    {
     "anker": "wirtschaft.reihen.ohne-datum",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 535
+    "zeile": 546
    },
    {
     "anker": "wirtschaft.reihen.ohne-tagesbezug",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 525
+    "zeile": 536
    },
    {
     "anker": "wirtschaft.reihen.punkt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 517
+    "zeile": 528
    },
    {
     "anker": "wirtschaft.reihen.tabelle",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 508
+    "zeile": 519
    },
    {
     "anker": "wirtschaft.schirm",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 348
+    "zeile": 359
    },
    {
     "anker": "wirtschaft.simulator",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 557
+    "zeile": 568
    },
    {
     "anker": "wirtschaft.simulator.abgelehnt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 609
+    "zeile": 620
    },
    {
     "anker": "wirtschaft.simulator.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 599
+    "zeile": 610
    },
    {
     "anker": "wirtschaft.simulator.fahrten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 572
+    "zeile": 583
    },
    {
     "anker": "wirtschaft.simulator.hinweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 558
+    "zeile": 569
    },
    {
     "anker": "wirtschaft.simulator.hotel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 562
+    "zeile": 573
    },
    {
     "anker": "wirtschaft.simulator.kosten-fahrt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 575
+    "zeile": 586
    },
    {
     "anker": "wirtschaft.simulator.naechte",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 566
+    "zeile": 577
    },
    {
     "anker": "wirtschaft.simulator.preis-nacht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 569
+    "zeile": 580
    },
    {
     "anker": "wirtschaft.simulator.re-betrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 593
+    "zeile": 604
    },
    {
     "anker": "wirtschaft.simulator.rechnen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 597
+    "zeile": 608
    },
    {
     "anker": "wirtschaft.simulator.rechnung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 589
+    "zeile": 600
    },
    {
     "anker": "wirtschaft.simulator.satz",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 577
+    "zeile": 588
    },
    {
     "anker": "wirtschaft.simulator.satz-alt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 584
+    "zeile": 595
    },
    {
     "anker": "wirtschaft.simulator.satz-neu",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 587
+    "zeile": 598
    },
    {
     "anker": "wirtschaft.simulator.schritt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 604
+    "zeile": 615
    },
    {
     "anker": "wirtschaft.simulator.stunden",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 581
+    "zeile": 592
    },
    {
     "anker": "wirtschaft.ungelesen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 130
+    "zeile": 132
    },
    {
     "anker": "wirtschaft.urteil",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 399
+    "zeile": 410
    },
    {
     "anker": "wirtschaft.vergleich",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 465
+    "zeile": 476
    },
    {
     "anker": "wirtschaft.vergleich.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 480
+    "zeile": 491
    },
    {
     "anker": "wirtschaft.vergleich.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 477
+    "zeile": 488
    },
    {
     "anker": "wirtschaft.vergleich.nenner",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 466
+    "zeile": 477
    },
    {
     "anker": "wirtschaft.vergleich.nenner-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 471
+    "zeile": 482
    },
    {
     "anker": "wirtschaft.vollstaendigkeit",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 380
+    "zeile": 391
    }
   ],
   "statzuord": [
@@ -30730,352 +31170,352 @@
    {
     "anker": "wirtschaft.aktionen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 649
+    "zeile": 660
    },
    {
     "anker": "wirtschaft.baustelle-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 371
+    "zeile": 382
    },
    {
     "anker": "wirtschaft.befund",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 663
+    "zeile": 674
    },
    {
     "anker": "wirtschaft.befund.abschliessen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 715
+    "zeile": 726
    },
    {
     "anker": "wirtschaft.befund.anlegen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 651
+    "zeile": 662
    },
    {
     "anker": "wirtschaft.befund.aufgabe",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 686
+    "zeile": 697
    },
    {
     "anker": "wirtschaft.befund.aufgabe-id",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 690
+    "zeile": 701
    },
    {
     "anker": "wirtschaft.befund.besitzer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 629
+    "zeile": 640
    },
    {
     "anker": "wirtschaft.befund.form",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 621
+    "zeile": 632
    },
    {
     "anker": "wirtschaft.befund.frist",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 633
+    "zeile": 644
    },
    {
     "anker": "wirtschaft.befund.nachher",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 696
+    "zeile": 707
    },
    {
     "anker": "wirtschaft.befund.nachweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 638
+    "zeile": 649
    },
    {
     "anker": "wirtschaft.befund.titel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 625
+    "zeile": 636
    },
    {
     "anker": "wirtschaft.befund.ursache",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 639
+    "zeile": 650
    },
    {
     "anker": "wirtschaft.befund.wirkung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 678
+    "zeile": 689
    },
    {
     "anker": "wirtschaft.befunde",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 619
+    "zeile": 630
    },
    {
     "anker": "wirtschaft.befunde.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 658
+    "zeile": 669
    },
    {
     "anker": "wirtschaft.befunde.liste",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 660
+    "zeile": 671
    },
    {
     "anker": "wirtschaft.beitraege",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 430
+    "zeile": 441
    },
    {
     "anker": "wirtschaft.beitraege.doppelt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 432
+    "zeile": 443
    },
    {
     "anker": "wirtschaft.beitraege.ungedeckt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 458
+    "zeile": 469
    },
    {
     "anker": "wirtschaft.beitrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 440
+    "zeile": 451
    },
    {
     "anker": "wirtschaft.beitrag.vorschlagen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 450
+    "zeile": 461
    },
    {
     "anker": "wirtschaft.budget",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 539
+    "zeile": 550
    },
    {
     "anker": "wirtschaft.budget.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 544
+    "zeile": 555
    },
    {
     "anker": "wirtschaft.budget.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 541
+    "zeile": 552
    },
    {
     "anker": "wirtschaft.erloes",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 406
+    "zeile": 417
    },
    {
     "anker": "wirtschaft.erloes.eingegangen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 412
+    "zeile": 423
    },
    {
     "anker": "wirtschaft.erloes.erbracht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 413
+    "zeile": 424
    },
    {
     "anker": "wirtschaft.erloes.fakturiert",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 411
+    "zeile": 422
    },
    {
     "anker": "wirtschaft.erloes.forderung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 414
+    "zeile": 425
    },
    {
     "anker": "wirtschaft.erloes.nicht-zugeordnet",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 417
+    "zeile": 428
    },
    {
     "anker": "wirtschaft.kopf",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 362
+    "zeile": 373
    },
    {
     "anker": "wirtschaft.kosten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 419
+    "zeile": 430
    },
    {
     "anker": "wirtschaft.leer",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 350
+    "zeile": 361
    },
    {
     "anker": "wirtschaft.luecke",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 390
+    "zeile": 401
    },
    {
     "anker": "wirtschaft.luecken",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 387
+    "zeile": 398
    },
    {
     "anker": "wirtschaft.reihen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 494
+    "zeile": 505
    },
    {
     "anker": "wirtschaft.reihen.achse",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 495
+    "zeile": 506
    },
    {
     "anker": "wirtschaft.reihen.achse-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 500
+    "zeile": 511
    },
    {
     "anker": "wirtschaft.reihen.ohne-datum",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 535
+    "zeile": 546
    },
    {
     "anker": "wirtschaft.reihen.ohne-tagesbezug",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 525
+    "zeile": 536
    },
    {
     "anker": "wirtschaft.reihen.punkt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 517
+    "zeile": 528
    },
    {
     "anker": "wirtschaft.reihen.tabelle",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 508
+    "zeile": 519
    },
    {
     "anker": "wirtschaft.schirm",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 348
+    "zeile": 359
    },
    {
     "anker": "wirtschaft.simulator",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 557
+    "zeile": 568
    },
    {
     "anker": "wirtschaft.simulator.abgelehnt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 609
+    "zeile": 620
    },
    {
     "anker": "wirtschaft.simulator.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 599
+    "zeile": 610
    },
    {
     "anker": "wirtschaft.simulator.fahrten",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 572
+    "zeile": 583
    },
    {
     "anker": "wirtschaft.simulator.hinweis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 558
+    "zeile": 569
    },
    {
     "anker": "wirtschaft.simulator.hotel",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 562
+    "zeile": 573
    },
    {
     "anker": "wirtschaft.simulator.kosten-fahrt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 575
+    "zeile": 586
    },
    {
     "anker": "wirtschaft.simulator.naechte",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 566
+    "zeile": 577
    },
    {
     "anker": "wirtschaft.simulator.preis-nacht",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 569
+    "zeile": 580
    },
    {
     "anker": "wirtschaft.simulator.re-betrag",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 593
+    "zeile": 604
    },
    {
     "anker": "wirtschaft.simulator.rechnen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 597
+    "zeile": 608
    },
    {
     "anker": "wirtschaft.simulator.rechnung",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 589
+    "zeile": 600
    },
    {
     "anker": "wirtschaft.simulator.satz",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 577
+    "zeile": 588
    },
    {
     "anker": "wirtschaft.simulator.satz-alt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 584
+    "zeile": 595
    },
    {
     "anker": "wirtschaft.simulator.satz-neu",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 587
+    "zeile": 598
    },
    {
     "anker": "wirtschaft.simulator.schritt",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 604
+    "zeile": 615
    },
    {
     "anker": "wirtschaft.simulator.stunden",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 581
+    "zeile": 592
    },
    {
     "anker": "wirtschaft.ungelesen",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 130
+    "zeile": 132
    },
    {
     "anker": "wirtschaft.urteil",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 399
+    "zeile": 410
    },
    {
     "anker": "wirtschaft.vergleich",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 465
+    "zeile": 476
    },
    {
     "anker": "wirtschaft.vergleich.ergebnis",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 480
+    "zeile": 491
    },
    {
     "anker": "wirtschaft.vergleich.kein",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 477
+    "zeile": 488
    },
    {
     "anker": "wirtschaft.vergleich.nenner",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 466
+    "zeile": 477
    },
    {
     "anker": "wirtschaft.vergleich.nenner-wahl",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 471
+    "zeile": 482
    },
    {
     "anker": "wirtschaft.vollstaendigkeit",
     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-    "zeile": 380
+    "zeile": 391
    }
   ],
   "todos": [
@@ -31233,6 +31673,41 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "todo.erinnerungen",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "todo.erinnerungen-abbrechen",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "todo.erinnerungen-bestaetigen",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "todo.erinnerungen-ergebnis",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 81
+   },
+   {
+    "anker": "todo.erinnerungen-fehler",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "todo.erinnerungen-schon",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "todo.erinnerungen-senden",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 57
    },
    {
     "anker": "todo.koordination.todo-loeschen",
@@ -32445,57 +32920,57 @@
    {
     "anker": "unterkunft.bedarf",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 238
+    "zeile": 241
    },
    {
     "anker": "unterkunft.bedarf.adressbuch",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 158
+    "zeile": 159
    },
    {
     "anker": "unterkunft.bedarf.baustellen-adressen",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 163
+    "zeile": 164
    },
    {
     "anker": "unterkunft.bedarf.geo-schalter",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 190
+    "zeile": 193
    },
    {
     "anker": "unterkunft.bedarf.kw",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 243
+    "zeile": 246
    },
    {
     "anker": "unterkunft.bedarf.legende",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 55
+    "zeile": 56
    },
    {
     "anker": "unterkunft.bedarf.naehe",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 106
+    "zeile": 107
    },
    {
     "anker": "unterkunft.bedarf.neu",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 162
+    "zeile": 163
    },
    {
     "anker": "unterkunft.bedarf.schnittstellen",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 185
+    "zeile": 188
    },
    {
     "anker": "unterkunft.bedarf.summe",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 242
+    "zeile": 245
    },
    {
     "anker": "unterkunft.bedarf.zuweisen",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 123
+    "zeile": 124
    },
    {
     "anker": "unterkunft.haeuser",
@@ -32595,17 +33070,17 @@
    {
     "anker": "unterkunft.neue-anfragen",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "unterkunft.neue-anfragen.n",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "unterkunft.neue-anfragen.oeffnen",
     "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "unterkunft.seg-adressen",
@@ -32840,19 +33315,49 @@
     "zeile": 3110
    },
    {
+    "anker": "kette.abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "kette.abbrechen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kette.abbrechen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "kette.abbrechen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "kette.abgebrochen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 163
+    "zeile": 171
    },
    {
     "anker": "kette.eigenes-ja",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 286
+    "zeile": 287
+   },
+   {
+    "anker": "kette.fehlgeschlagen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 92
    },
    {
     "anker": "kette.gesperrt",
@@ -32862,17 +33367,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 152
+    "zeile": 160
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 159
+    "zeile": 167
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 156
+    "zeile": 164
    },
    {
     "anker": "kette.kandidaten",
@@ -32912,22 +33417,37 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 303
+    "zeile": 304
    },
    {
     "anker": "kette.unumkehrbar",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 266
+    "zeile": 267
    },
    {
     "anker": "kette.vorschau",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
     "zeile": 95
+   },
+   {
+    "anker": "kette.wiederholen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kette.wiederholen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "kette.wiederholen-zurueck",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 76
    },
    {
     "anker": "kosten",
@@ -34487,7 +35007,7 @@
     "gestes": [
      "2026-11-28|verwaltung|funktion|verwaltung-bestaetigungen#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "bestaetigungen",
@@ -34561,7 +35081,19 @@
      "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-decider#v3",
      "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-zuruecknehmen#v3"
     ],
-    "ancresDeLaVue": 95
+    "ancresDeLaVue": 104,
+    "candidates": [
+     {
+      "anker": "kette.abbrechen-zurueck",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 53
+     },
+     {
+      "anker": "kette.wiederholen-zurueck",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 76
+     }
+    ]
    }
   },
   "chefin-fuel-annehmen": {
@@ -34622,12 +35154,12 @@
      {
       "anker": "wirtschaft.kosten",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 419
+      "zeile": 430
      },
      {
       "anker": "wirtschaft.simulator.kosten-fahrt",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 575
+      "zeile": 586
      }
     ]
    }
@@ -35117,7 +35649,7 @@
     "gestes": [
      "2026-11-28|master|ansicht-oeffnen|datencenter#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    },
    "datencenter › dossiers": {
     "gestes": [
@@ -35135,7 +35667,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    },
    "datencenter › dossiers": {
     "gestes": [
@@ -35151,7 +35683,7 @@
      "2026-11-27|verwaltung|funktion|verwaltung-dokument-endgueltig#v3",
      "2026-11-29|verwaltung|funktion|verwaltung-datencenter-pruefen#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    },
    "datencenter › fiche": {
     "gestes": [
@@ -35166,7 +35698,7 @@
     "gestes": [
      "2026-12-09|master|datencenter-nachweis-paket|dcnp-r1#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    }
   },
   "dcnp-r2": {
@@ -35174,7 +35706,7 @@
     "gestes": [
      "2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    }
   },
   "dcz-r1": {
@@ -35191,7 +35723,7 @@
     "gestes": [
      "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3"
     ],
-    "ancresDeLaVue": 46
+    "ancresDeLaVue": 61
    },
    "datencenter › zu-klaeren": {
     "gestes": [
@@ -35805,7 +36337,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 584,
+    "ancresDeLaVue": 594,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -35858,7 +36390,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 584,
+    "ancresDeLaVue": 594,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -36065,7 +36597,7 @@
      "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
      "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle"
     ],
-    "ancresDeLaVue": 36,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "einsatzleiter-todos-ziele-bericht",
@@ -36120,7 +36652,7 @@
      {
       "anker": "unterkunft.bedarf.zuweisen",
       "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
-      "zeile": 123
+      "zeile": 124
      }
     ]
    }
@@ -36932,8 +37464,13 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
+     {
+      "anker": "kette.fehlgeschlagen",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 92
+     },
      {
       "anker": "verwaltung.unterlagenkasten",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -37265,47 +37802,47 @@
      "2026-12-06|master|erfahrung-dunkel|master#v3",
      "2026-12-06|master|erfahrung-140|master#v3"
     ],
-    "ancresDeLaVue": 46,
+    "ancresDeLaVue": 61,
     "candidates": [
      {
       "anker": "datencenter",
       "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 413
+      "zeile": 424
      },
      {
-      "anker": "datencenter.blick.dokumente",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 456
+      "anker": "datencenter.auffaelligkeit",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 71
      },
      {
-      "anker": "datencenter.blick.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 457
+      "anker": "datencenter.auffaelligkeit.geparkt",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 86
      },
      {
-      "anker": "datencenter.blick.situationen",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 459
+      "anker": "datencenter.auffaelligkeit.geparkt-geraet",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 87
      },
      {
-      "anker": "datencenter.blicke",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 452
+      "anker": "datencenter.auffaelligkeit.nur-geraet",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 79
      },
      {
-      "anker": "datencenter.dokument.",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 651
+      "anker": "datencenter.auffaelligkeit.plan",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 75
      },
      {
-      "anker": "datencenter.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-      "zeile": 43
+      "anker": "datencenter.auffaelligkeit.zurueckholen",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 89
      },
      {
-      "anker": "datencenter.dossiers.deckung",
-      "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-      "zeile": 68
+      "anker": "datencenter.auffaelligkeit.zurueckstellen",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 77
      }
     ]
    },
@@ -37389,7 +37926,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "dokumente",
@@ -38216,7 +38753,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "medizinisch",
@@ -38328,7 +38865,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 584,
+    "ancresDeLaVue": 594,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -38577,7 +39114,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-schulung-anlegen",
@@ -38681,12 +39218,12 @@
      {
       "anker": "wirtschaft.kosten",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 419
+      "zeile": 430
      },
      {
       "anker": "wirtschaft.simulator.kosten-fahrt",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 575
+      "zeile": 586
      }
     ]
    },
@@ -38864,7 +39401,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "urlaub-anspruch",
@@ -39049,7 +39586,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 584,
+    "ancresDeLaVue": 594,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -39062,34 +39599,34 @@
       "zeile": 130
      },
      {
+      "anker": "kette.abbrechen",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 38
+     },
+     {
+      "anker": "kette.abbrechen-bestaetigen",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 49
+     },
+     {
+      "anker": "kette.abbrechen-grund",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 44
+     },
+     {
+      "anker": "kette.abbrechen-zurueck",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 53
+     },
+     {
+      "anker": "kette.abgebrochen",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 26
+     },
+     {
       "anker": "kette.dossier",
       "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-      "zeile": 329
-     },
-     {
-      "anker": "kette.dossier-oeffnen",
-      "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-      "zeile": 163
-     },
-     {
-      "anker": "kette.eigenes-ja",
-      "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-      "zeile": 286
-     },
-     {
-      "anker": "kette.fenster",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 12228
-     },
-     {
-      "anker": "kette.gesperrt",
-      "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-      "zeile": 172
-     },
-     {
-      "anker": "kette.host",
-      "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-      "zeile": 152
+      "zeile": 330
      }
     ]
    }
@@ -41473,7 +42010,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 36,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -42798,7 +43335,7 @@
      "2026-12-09|k10-master-schulungen#deckung",
      "2026-12-13|k10-verwaltung-schulungen#deckung"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-schulung-anlegen",
@@ -44253,12 +44790,12 @@
      {
       "anker": "wirtschaft.kosten",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 419
+      "zeile": 430
      },
      {
       "anker": "wirtschaft.simulator.kosten-fahrt",
       "datei": "src/modules/statistik/components/Wirtschaft.jsx",
-      "zeile": 575
+      "zeile": 586
      }
     ]
    }
@@ -45382,7 +45919,7 @@
      "2026-12-02|k10-material-todos#deckung",
      "2026-12-02|k10-einsatzleiter-todos#deckung"
     ],
-    "ancresDeLaVue": 36,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "einsatzleiter-todos-ziele-bericht",
@@ -45390,29 +45927,39 @@
       "zeile": 153
      },
      {
-      "anker": "todo.koordination.todo-loeschen",
-      "datei": "src/modules/todo/components/TodoEcke.jsx",
-      "zeile": 670
+      "anker": "todo.erinnerungen",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 53
      },
      {
-      "anker": "todo.koordination.todo-nachricht",
-      "datei": "src/modules/todo/components/TodoEcke.jsx",
-      "zeile": 415
+      "anker": "todo.erinnerungen-abbrechen",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 67
      },
      {
-      "anker": "todo.koordination.todo-nachricht-senden",
-      "datei": "src/modules/todo/components/TodoEcke.jsx",
-      "zeile": 418
+      "anker": "todo.erinnerungen-bestaetigen",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 74
      },
      {
-      "anker": "todo.koordination.todo-organisation",
-      "datei": "src/modules/todo/components/TodoEcke.jsx",
-      "zeile": 640
+      "anker": "todo.erinnerungen-ergebnis",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 81
      },
      {
-      "anker": "todo.koordination.todo-organisation-frist",
-      "datei": "src/modules/todo/components/TodoEcke.jsx",
-      "zeile": 639
+      "anker": "todo.erinnerungen-fehler",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 85
+     },
+     {
+      "anker": "todo.erinnerungen-schon",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 64
+     },
+     {
+      "anker": "todo.erinnerungen-senden",
+      "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+      "zeile": 57
      }
     ]
    }
@@ -45662,7 +46209,7 @@
      "2026-11-26|mitarbeiter|schicht-bestaetigen|M03-B01-1300#v3",
      "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "bestaetigungen",
@@ -45715,7 +46262,7 @@
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 46,
+    "ancresDeLaVue": 61,
     "candidates": [
      {
       "anker": "verwaltung-datencenter-anfordern",
@@ -45725,37 +46272,37 @@
      {
       "anker": "datencenter",
       "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 413
+      "zeile": 424
      },
      {
-      "anker": "datencenter.blick.dokumente",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 456
+      "anker": "datencenter.auffaelligkeit",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 71
      },
      {
-      "anker": "datencenter.blick.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 457
+      "anker": "datencenter.auffaelligkeit.geparkt",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 86
      },
      {
-      "anker": "datencenter.blick.situationen",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 459
+      "anker": "datencenter.auffaelligkeit.geparkt-geraet",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 87
      },
      {
-      "anker": "datencenter.blicke",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 452
+      "anker": "datencenter.auffaelligkeit.nur-geraet",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 79
      },
      {
-      "anker": "datencenter.dokument.",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 651
+      "anker": "datencenter.auffaelligkeit.plan",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 75
      },
      {
-      "anker": "datencenter.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-      "zeile": 43
+      "anker": "datencenter.auffaelligkeit.zurueckholen",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 89
      }
     ]
    }
@@ -45768,7 +46315,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -45821,7 +46368,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -45902,7 +46449,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
@@ -45955,7 +46502,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -46111,7 +46658,7 @@
      "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 104,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",

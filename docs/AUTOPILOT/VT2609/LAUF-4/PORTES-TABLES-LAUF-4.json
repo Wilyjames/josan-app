@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T13:57:23.343Z",
+ "erzeugtAm": "2026-11-06T16:00:55.884Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -55797,7 +55797,7 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:1032"
+     "ecrit": "src/lib/ketten/repository.js:1037"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -112119,7 +112119,7 @@
   "notificationsRepository.ablehnungGrundKorrigieren": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1874,
+   "zeile": 1929,
    "art": "service",
    "tablesDeService": [
     "notifications"
@@ -112136,7 +112136,7 @@
   "notificationsRepository.erinnern": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1842,
+   "zeile": 1897,
    "art": "service",
    "kvDeService": [
     "state:notifstatus",
@@ -112157,7 +112157,7 @@
   "notificationsRepository.letzteLesemarkierungZuruecknehmen": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1868,
+   "zeile": 1923,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_lesestand": [
@@ -112189,7 +112189,7 @@
   "notificationsRepository.markAlleGelesen": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1839,
+   "zeile": 1894,
    "art": "service",
    "kvDeService": [
     "state:notifstatus"
@@ -112206,7 +112206,7 @@
   "notificationsRepository.sende": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1980,
+   "zeile": 2035,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -112251,7 +112251,7 @@
   "notificationsRepository.sendeAlle": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 2028,
+   "zeile": 2083,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -112289,7 +112289,7 @@
   "notificationsRepository.zurueckziehen": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1887,
+   "zeile": 1942,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -112334,7 +112334,7 @@
   "notificationsRepository.zurueckziehenAlle": {
    "modul": "notifications",
    "datei": "src/modules/notifications/repository.js",
-   "zeile": 1909,
+   "zeile": 1964,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
