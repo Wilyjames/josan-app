@@ -69,7 +69,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
   const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // 04.11.2026 · AUD-D17-004
 
-  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
+  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker), sd }).summe) : 0;
 
   // les absences payées — par homme et par mois, la porte de la paie
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];

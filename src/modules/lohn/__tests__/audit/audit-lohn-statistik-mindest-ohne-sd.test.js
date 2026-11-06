@@ -10,6 +10,7 @@
 import { describe, it, expect } from "vitest";
 import { statusWirkung } from "../../../../lib/lohn.js";
 import { berechneLohnMonat, mindestAusGeld } from "../../logic.js";
+import { firmenSeaue } from "../../../statistik/firmenkosten.js";
 
 const NAME = "P-AUDIT-MIN";
 const SD = { mitarbeiter: [{ id: "m1", name: NAME, vertrag: "vollzeit_168" }], loehne: { m1: { std: 20 } },
@@ -25,7 +26,16 @@ describe("AUDIT · Aufstockung 8 h : Statistik = Paie", () => {
     expect(paieMindest).toBeGreaterThan(0);   // la paie verse le plancher (4 h × 20 € = 80 €)
     // ce que la Statistik reçoit de buildGeld : netBy / rateBy par Einsatz
     const G = { all: E, netBy: { k1: 240 }, rateBy: { k1: 20 } };
-    const stat = mindestAusGeld(G, {}).summe;
+    const stat = mindestAusGeld(G, { sd: SD }).summe;   // m7 : firmenSeaue passe désormais ses Stammdaten (la Statistik les a)
     expect(stat).toBe(paieMindest);   // ROUGE : 0 — la Statistik ne lit pas sd.mindestAusAb
+  });
+});
+
+// m7 (06.11.2026) : la porte de la Statistik elle-même — `firmenSeaue` passe ses Stammdaten.
+describe("m7 · firmenSeaue lit sd.mindestAusAb", () => {
+  it("le seau « mindest » de la Statistik = l'Aufstockung de la paie", () => {
+    const G = { all: E, netBy: { k1: 240 }, rateBy: { k1: 20 } };
+    const s = firmenSeaue({ geld: G, sd: SD, einsaetze: E, periode: "monat", anker: "2026-10-20" });
+    expect(s.mindest).toBe(80);
   });
 });
