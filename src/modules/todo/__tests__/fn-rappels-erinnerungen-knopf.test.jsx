@@ -70,3 +70,12 @@ describe("fn-rappels — Verhalten", async () => {
     expect(h).toContain('role="alert"');
   });
 });
+
+describe("fn-rappels — malt, sobald eine Aufgabe fällig ist (Audit-Schirm-Ausnahme)", async () => {
+  const Knopf = (await import("../components/ErinnerungenSenden.jsx")).default;
+  it("leer ohne fällige Aufgabe, gemalt mit einer fälligen", () => {
+    expect(renderToStaticMarkup(<Knopf todos={[]} drole="teamleiter" now={HEUTE} />)).toBe("");
+    expect(renderToStaticMarkup(<Knopf todos={[todo("f", "2026-11-06")]} drole="teamleiter" now={HEUTE} />))
+      .toContain("todo.erinnerungen-senden");
+  });
+});
