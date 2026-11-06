@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T17:28:03.972Z",
+ "erzeugtAm": "2026-11-06T18:53:49.802Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2909,
+  "ancresDansLeCode": 2918,
   "vues": 77,
   "ancresIntrouvables": 474,
   "avecCandidate": 226,
@@ -1431,32 +1431,32 @@
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 124
+    "zeile": 125
    },
    {
     "anker": "glocke.aktion-",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 283
+    "zeile": 300
    },
    {
     "anker": "glocke.aktion-snooze-24",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 295
+    "zeile": 312
    },
    {
     "anker": "glocke.entscheidung-aendern",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 81
+    "zeile": 82
    },
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 523
+    "zeile": 540
    },
    {
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 89
+    "zeile": 90
    },
    {
     "anker": "import-vorschau",
@@ -4148,32 +4148,32 @@
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 124
+    "zeile": 125
    },
    {
     "anker": "glocke.aktion-",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 283
+    "zeile": 300
    },
    {
     "anker": "glocke.aktion-snooze-24",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 295
+    "zeile": 312
    },
    {
     "anker": "glocke.entscheidung-aendern",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 81
+    "zeile": 82
    },
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 523
+    "zeile": 540
    },
    {
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
-    "zeile": 89
+    "zeile": 90
    },
    {
     "anker": "import-vorschau",
@@ -8193,72 +8193,77 @@
    {
     "anker": "datencenter",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 424
+    "zeile": 433
    },
    {
     "anker": "datencenter.auffaelligkeit",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 71
+    "zeile": 92
    },
    {
     "anker": "datencenter.auffaelligkeit.geparkt",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 86
+    "zeile": 110
    },
    {
     "anker": "datencenter.auffaelligkeit.geparkt-geraet",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 87
+    "zeile": 111
    },
    {
     "anker": "datencenter.auffaelligkeit.nur-geraet",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 79
+    "zeile": 103
    },
    {
     "anker": "datencenter.auffaelligkeit.plan",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 75
+    "zeile": 96
+   },
+   {
+    "anker": "datencenter.auffaelligkeit.ziel-zuordnen",
+    "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+    "zeile": 99
    },
    {
     "anker": "datencenter.auffaelligkeit.zurueckholen",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 89
+    "zeile": 113
    },
    {
     "anker": "datencenter.auffaelligkeit.zurueckstellen",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 77
+    "zeile": 101
    },
    {
     "anker": "datencenter.blick.dokumente",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 467
+    "zeile": 476
    },
    {
     "anker": "datencenter.blick.dossiers",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 468
+    "zeile": 477
    },
    {
     "anker": "datencenter.blick.situationen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 470
+    "zeile": 479
    },
    {
     "anker": "datencenter.blicke",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 463
+    "zeile": 472
    },
    {
     "anker": "datencenter.deckung.plan",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 186
+    "zeile": 192
    },
    {
     "anker": "datencenter.dokument.",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 662
+    "zeile": 671
    },
    {
     "anker": "datencenter.dossiers",
@@ -8293,12 +8298,12 @@
    {
     "anker": "datencenter.fiche.anforderungen",
     "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
-    "zeile": 85
+    "zeile": 88
    },
    {
     "anker": "datencenter.fiche.geschlossen",
     "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
-    "zeile": 70
+    "zeile": 73
    },
    {
     "anker": "datencenter.fiche.herkunft",
@@ -8308,7 +8313,7 @@
    {
     "anker": "datencenter.fiche.oeffnen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 701
+    "zeile": 710
    },
    {
     "anker": "datencenter.fiche.versionen",
@@ -8323,7 +8328,12 @@
    {
     "anker": "datencenter.fiche.zeiger-wiederoeffnen",
     "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
-    "zeile": 79
+    "zeile": 82
+   },
+   {
+    "anker": "datencenter.fiche.ziel-zuordnen",
+    "datei": "src/modules/datencenter/components/DokumentFiche.jsx",
+    "zeile": 60
    },
    {
     "anker": "datencenter.nachweis-paket",
@@ -8371,6 +8381,11 @@
     "zeile": 85
    },
    {
+    "anker": "datencenter.ohne-zeiger.ziel-zuordnen",
+    "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
+    "zeile": 214
+   },
+   {
     "anker": "datencenter.plan",
     "datei": "src/modules/datencenter/components/DatencenterPlan.jsx",
     "zeile": 14
@@ -8393,82 +8408,112 @@
    {
     "anker": "datencenter.situationen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 103
+    "zeile": 105
    },
    {
     "anker": "datencenter.situationen.auffaelligkeiten",
     "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-    "zeile": 60
+    "zeile": 81
    },
    {
     "anker": "datencenter.situationen.deckung",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 164
+    "zeile": 170
    },
    {
     "anker": "datencenter.situationen.ohne-zeiger",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 195
+    "zeile": 201
    },
    {
     "anker": "datencenter.situationen.quellen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 107
+    "zeile": 109
    },
    {
     "anker": "datencenter.stand.",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 683
+    "zeile": 692
    },
    {
     "anker": "datencenter.suche.gruende",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 670
+    "zeile": 679
    },
    {
     "anker": "datencenter.suche.stand",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 547
+    "zeile": 556
    },
    {
     "anker": "datencenter.suche.text-lesen",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 558
+    "zeile": 567
    },
    {
     "anker": "datencenter.suche.volltext",
     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-    "zeile": 529
+    "zeile": 538
    },
    {
     "anker": "datencenter.vorschlaege",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 134
+    "zeile": 140
    },
    {
     "anker": "datencenter.vorschlaege.suchen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 125
+    "zeile": 131
    },
    {
     "anker": "datencenter.vorschlag",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 136
+    "zeile": 142
    },
    {
     "anker": "datencenter.vorschlag.bestaetigen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 148
+    "zeile": 154
    },
    {
     "anker": "datencenter.vorschlag.plan",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 152
+    "zeile": 158
    },
    {
     "anker": "datencenter.vorschlag.verwerfen",
     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
-    "zeile": 150
+    "zeile": 156
+   },
+   {
+    "anker": "datencenter.zielwahl",
+    "datei": "src/modules/datencenter/components/ZielWahl.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "datencenter.zielwahl.plan",
+    "datei": "src/modules/datencenter/components/ZielWahl.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "datencenter.zielwahl.rolle",
+    "datei": "src/modules/datencenter/components/ZielWahl.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "datencenter.zielwahl.schliessen",
+    "datei": "src/modules/datencenter/components/ZielWahl.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "datencenter.zielwahl.ziel",
+    "datei": "src/modules/datencenter/components/ZielWahl.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "datencenter.zuordnen",
+    "datei": "src/modules/datencenter/components/DatencenterZuordnen.jsx",
+    "zeile": 32
    },
    {
     "anker": "lade.wache",
@@ -35649,7 +35694,7 @@
     "gestes": [
      "2026-11-28|master|ansicht-oeffnen|datencenter#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    },
    "datencenter › dossiers": {
     "gestes": [
@@ -35667,7 +35712,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    },
    "datencenter › dossiers": {
     "gestes": [
@@ -35683,7 +35728,7 @@
      "2026-11-27|verwaltung|funktion|verwaltung-dokument-endgueltig#v3",
      "2026-11-29|verwaltung|funktion|verwaltung-datencenter-pruefen#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    },
    "datencenter › fiche": {
     "gestes": [
@@ -35698,7 +35743,7 @@
     "gestes": [
      "2026-12-09|master|datencenter-nachweis-paket|dcnp-r1#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    }
   },
   "dcnp-r2": {
@@ -35706,7 +35751,7 @@
     "gestes": [
      "2026-12-09|master|datencenter-nachweis-paket|dcnp-r2#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    }
   },
   "dcz-r1": {
@@ -35723,7 +35768,7 @@
     "gestes": [
      "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3"
     ],
-    "ancresDeLaVue": 61
+    "ancresDeLaVue": 70
    },
    "datencenter › zu-klaeren": {
     "gestes": [
@@ -37802,47 +37847,47 @@
      "2026-12-06|master|erfahrung-dunkel|master#v3",
      "2026-12-06|master|erfahrung-140|master#v3"
     ],
-    "ancresDeLaVue": 61,
+    "ancresDeLaVue": 70,
     "candidates": [
      {
       "anker": "datencenter",
       "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 424
+      "zeile": 433
      },
      {
       "anker": "datencenter.auffaelligkeit",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 71
+      "zeile": 92
      },
      {
       "anker": "datencenter.auffaelligkeit.geparkt",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 86
+      "zeile": 110
      },
      {
       "anker": "datencenter.auffaelligkeit.geparkt-geraet",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 87
+      "zeile": 111
      },
      {
       "anker": "datencenter.auffaelligkeit.nur-geraet",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 79
+      "zeile": 103
      },
      {
       "anker": "datencenter.auffaelligkeit.plan",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 75
+      "zeile": 96
+     },
+     {
+      "anker": "datencenter.auffaelligkeit.ziel-zuordnen",
+      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
+      "zeile": 99
      },
      {
       "anker": "datencenter.auffaelligkeit.zurueckholen",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 89
-     },
-     {
-      "anker": "datencenter.auffaelligkeit.zurueckstellen",
-      "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 77
+      "zeile": 113
      }
     ]
    },
@@ -46262,7 +46307,7 @@
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
      "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 61,
+    "ancresDeLaVue": 70,
     "candidates": [
      {
       "anker": "verwaltung-datencenter-anfordern",
@@ -46272,37 +46317,37 @@
      {
       "anker": "datencenter",
       "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 424
+      "zeile": 433
      },
      {
       "anker": "datencenter.auffaelligkeit",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 71
+      "zeile": 92
      },
      {
       "anker": "datencenter.auffaelligkeit.geparkt",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 86
+      "zeile": 110
      },
      {
       "anker": "datencenter.auffaelligkeit.geparkt-geraet",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 87
+      "zeile": 111
      },
      {
       "anker": "datencenter.auffaelligkeit.nur-geraet",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 79
+      "zeile": 103
      },
      {
       "anker": "datencenter.auffaelligkeit.plan",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 75
+      "zeile": 96
      },
      {
-      "anker": "datencenter.auffaelligkeit.zurueckholen",
+      "anker": "datencenter.auffaelligkeit.ziel-zuordnen",
       "datei": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx",
-      "zeile": 89
+      "zeile": 99
      }
     ]
    }

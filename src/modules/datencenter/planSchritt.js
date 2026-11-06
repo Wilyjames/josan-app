@@ -38,8 +38,16 @@ const STAND_TEXT = {
 };
 
 export async function planSchrittAusfuehren({ plan, schritt, von = null, drole = "", neuBerechnen = null,
-  fragen = frage, ausfuehren = planAusfuehren }) {
+  fragen = frage, ausfuehren = planAusfuehren, register = registerRepository }) {
   if (!plan || !schritt) return { ausgefuehrt: false, stand: null, text: tt("Kein Schritt."), ton: "warn" };
+  // Rattacher : la pièce est RELUE avant même de poser la question — absente ou
+  // close, la question n'aurait pas d'objet.
+  if (schritt.tor === TOR.ZEIGER_SETZEN) {
+    let f;
+    try { f = await register.fuerWurzel(schritt.args && schritt.args.wurzel); } catch { f = null; }
+    if (!f) return { ausgefuehrt: false, stand: PLAN_STAND.VORBEDINGUNG, ton: "warn", text: tt("Das Dokument steht nicht im Register — nichts wurde geschrieben.") };
+    if (f.geloescht) return { ausgefuehrt: false, stand: PLAN_STAND.VORBEDINGUNG, ton: "warn", text: tt("Das Dokument ist gelöscht — keine Zuordnung mehr möglich.") };
+  }
   const braucheGrund = schritt.tor === TOR.ZEIGER_SCHLIESSEN && !String((schritt.args && schritt.args.grund) || "").trim();
   const antwort = await fragen({
     titel: tt("Schritt ausführen?"),

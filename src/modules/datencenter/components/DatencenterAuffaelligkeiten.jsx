@@ -8,14 +8,17 @@
 //  chaque ligne ouvre son plan (un oui par étape — rien ne part d'ici) et peut
 //  être REPORTÉE : le report revient à sa date ou sur un fait nouveau
 //  (`wiedervorlage`). Reporter ne ferme rien.
-//  Suite : report partagé = migration à venir (aujourd'hui le report est
-//  stocké par appareil, et l'écran le dit : « nur auf diesem Gerät »).
+//  Le report est PARTAGÉ entre appareils (table datencenter_zurueckstellungen,
+//  porte zurueckRepository.js) ; si la table manque encore, repli sur le report
+//  local et l'écran le dit (« nur auf diesem Gerät »). Lecture à l'ouverture,
+//  écriture sur un clic seulement.
 // ============================================================
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { planFuerAuffaelligkeit } from "../../../lib/dokument/aktionsplan.js";
-import { faktVon, ausgeblendet, zurueckLesen, zurueckSchreiben } from "../zurueckstellung.js";
+import { faktVon, ausgeblendet, zurueckLesen } from "../zurueckstellung.js";
+import * as zurueckTuer from "../zurueckRepository.js";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DE = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
@@ -28,8 +31,19 @@ const zuIso = (t) => {
 const plusTage = (heute, n) => { const d = new Date(heute + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschlaege = [], darfSchreiben = false,
-  onPlan, toast, heute, zurueckgestellt = null }) {
+  onPlan, onZuordnen = null, toast, heute, zurueckgestellt = null, tuer = zurueckTuer, modus: modusStart = "unbekannt" }) {
   const [rep, setRep] = useState(() => zurueckgestellt || zurueckLesen());
+  // "unbekannt" (vor der Antwort) und "lokal" (Tabelle fehlt) sagen beide « nur auf diesem Gerät » ; "geteilt" nur nach der Antwort des Servers.
+  const [modus, setModus] = useState(modusStart);
+  useEffect(() => {
+    if (zurueckgestellt) return undefined;
+    let aktiv = true;
+    tuer.reportLesen().then((e) => { if (aktiv && e) { setModus(e.modus); setRep(e.report || {}); } }).catch(() => {});
+    return () => { aktiv = false; };
+  }, [zurueckgestellt, tuer]);
+  const geteilt = modus === "geteilt";
+  const ortWort = geteilt ? tt("für alle Geräte geteilt")
+    : modus === "lokal" ? tt("nur auf diesem Gerät — der geteilte Report ist noch nicht verfügbar") : tt("nur auf diesem Gerät");
   const liste = auffaelligkeiten && Array.isArray(auffaelligkeiten.anomalien) ? auffaelligkeiten.anomalien : null;
   const sichtbar = liste ? liste.filter((a) => !ausgeblendet(rep[a.id], a, heute)) : [];
   const geparkt = liste ? liste.filter((a) => ausgeblendet(rep[a.id], a, heute)) : [];
@@ -39,21 +53,28 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
     const antwort = await frage({
       titel: tt("Auffälligkeit zurückstellen?"),
       text: tt(a.text),
-      details: tt("Nur auf diesem Gerät: sie kommt zurück am gewählten Tag oder sobald sich der Befund ändert. Geschlossen wird nichts."),
+      details: geteilt
+        ? tt("Für alle Geräte: sie kommt zurück am gewählten Tag oder sobald sich der Befund ändert. Geschlossen wird nichts.")
+        : tt("Nur auf diesem Gerät: sie kommt zurück am gewählten Tag oder sobald sich der Befund ändert. Geschlossen wird nichts."),
       eingabe: { label: tt("Zurückstellen bis (TT.MM.JJJJ)"), pflicht: true, vorgabe: plusTage(heute, 7) },
       gefahr: false, okLabel: tt("Zurückstellen"),
     });
     if (!antwort || !antwort.ok) return;
     const bis = zuIso(antwort.text);
     if (!bis || bis <= heute) { toast && toast(tt("Bitte ein Datum nach heute angeben, z. B. 31.12.2026."), "warn"); return; }
-    const neu = { ...rep, [a.id]: { bis, fakt: faktVon(a) } };
-    if (!zurueckSchreiben(neu)) { toast && toast(tt("Zurückstellen ist auf diesem Gerät nicht möglich."), "warn"); return; }
-    setRep(neu);
-    toast && toast(tt("Zurückgestellt — sie kommt zurück, wenn der Tag da ist oder sich etwas ändert."), "ok");
+    const fakt = faktVon(a);
+    const erg = await tuer.zurueckstellen({ id: a.id, bis, fakt });
+    if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
+    setModus(erg.modus);
+    setRep({ ...rep, [a.id]: { bis, fakt } });
+    toast && toast(tt("Zurückstellen gespeichert") + (erg.modus === "geteilt" ? " (" + tt("für alle Geräte geteilt") + ")" : " (" + tt("nur auf diesem Gerät") + ")")
+      + " — " + tt("sie kommt zurück, wenn der Tag da ist oder sich etwas ändert."), "ok");
   };
-  const zurueckholen = (a) => {
+  const zurueckholen = async (a) => {
+    const erg = await tuer.zurueckholen(a.id);
+    if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
     const neu = { ...rep }; delete neu[a.id];
-    zurueckSchreiben(neu); setRep(neu);
+    setRep(neu);
   };
 
   return (
@@ -74,9 +95,12 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
                 {darfSchreiben && <div className="dc-akt">
                   <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.plan"
                     onClick={() => plan(a)}>{tt("Plan ansehen")}</button>
+                  {onZuordnen && (a.art === "zeiger_ohne_ziel" || a.art === "ohne_zeiger") && a.wurzeln && a.wurzeln[0] &&
+                    <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.ziel-zuordnen"
+                      onClick={() => onZuordnen(a.wurzeln[0])}>{tt("Ziel zuordnen")}</button>}
                   <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckstellen"
                     onClick={() => zurueckstellen(a)}>{tt("Zurückstellen")}</button>
-                  <span className="hint" data-anker="datencenter.auffaelligkeit.nur-geraet">{tt("nur auf diesem Gerät")}</span>
+                  <span className="hint" data-anker="datencenter.auffaelligkeit.nur-geraet" data-modus={modus}>{ortWort}</span>
                 </div>}
               </li>
             ))}
@@ -84,7 +108,7 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
       {geparkt.length > 0 && <ul className="dc-liste">
         {geparkt.map((a) => (
           <li key={a.id} className="dc-zeile" data-anker="datencenter.auffaelligkeit.geparkt">
-            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {rep[a.id].bis} · <span data-anker="datencenter.auffaelligkeit.geparkt-geraet">{tt("nur auf diesem Gerät")}</span></div>
+            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {rep[a.id].bis} · <span data-anker="datencenter.auffaelligkeit.geparkt-geraet" data-modus={modus}>{ortWort}</span></div>
             {darfSchreiben && <div className="dc-akt">
               <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckholen"
                 onClick={() => zurueckholen(a)}>{tt("Zurückholen")}</button>

@@ -5577,7 +5577,7 @@ function Dispo(props){
           <KoordinationWaechter/><DispoTeamKopf account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
-          <NotificationBell who={glockeWer} toast={props.toast}
+          <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}><LinienIcon name="suche" size={18}/></button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
@@ -17400,7 +17400,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
           <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
           <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}
-        {rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
+        <div className="fin-bst-liste">{rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
           const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
@@ -17490,7 +17490,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   // n°278 : retirer une recette est un acte, pas un silence.
                   auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
-          </div>);})}
+          </div>);})}</div>
         {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}
       </Sec>
       </>);})()}

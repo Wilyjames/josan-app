@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfach } from "../postfach.js";
-import NotificationCenter from "./NotificationCenter.jsx";import PostfachWahl from "../../../components/PostfachWahl.jsx";
+import NotificationCenter from "./NotificationCenter.jsx"; import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
@@ -38,7 +38,7 @@ const GLOCKE = (
 const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
   && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true }) {
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
   //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
@@ -285,7 +285,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
           <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
-            <NotificationCenter
+            <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
               list={pf.liste || list} laedt={laedt || pf.laedt}
               onOeffnen={oeffne}
               onAktion={handleAktion}
@@ -293,7 +293,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
               onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
-              onClose={() => setOpen(false)} />
+              onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
           </div>
         </>
       )}

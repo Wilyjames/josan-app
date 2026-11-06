@@ -33,6 +33,7 @@ import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
+import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";   // 06.11.2026 · anrufen-glocke (B)
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -875,7 +876,7 @@ const kv = {
         id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
         created_at: new Date().toISOString(),
         prioritaet: "info",
-        ...n,
+        ...ohneAnrufFelder(n),   // 06.11.2026 · anrufen-glocke (B) : jamais dans state:notifv2
       };
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       let vorhandenGeaendert = false;
@@ -959,7 +960,7 @@ const kv = {
           id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
           created_at: new Date().toISOString(),
           prioritaet: "info",
-          ...n,
+          ...ohneAnrufFelder(n),   // anrufen-glocke (B)
         };
         if (n && n.id) {
           const vorhanden = aktuell.find((x) => x && x.id === n.id);
@@ -1186,8 +1187,13 @@ function gelesenFuer(z, profil) {
 export function zeileAlsMeldung(z, profil = null) {
   if (!z) return null;
   const daten = z.daten && typeof z.daten === "object" ? z.daten : {};
+  // 06.11.2026 · anrufen-glocke (B) : le Melder posé par le serveur ne revient
+  // pas à plat ; il passe sous un Symbol, que nul JSON (copie KV, payload) ne
+  // peut produire. `anrufen` (ancien champ à numéro) ne revient jamais.
+  const melder = melderAusDaten(daten);
   return {
-    ...daten,
+    ...ohneAnrufFelder(daten),
+    ...(melder ? { [ANRUFEN_MA]: melder } : {}),
     id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
     titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
     created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,

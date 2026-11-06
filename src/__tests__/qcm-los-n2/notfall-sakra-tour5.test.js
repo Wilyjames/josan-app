@@ -50,7 +50,6 @@ beforeEach(() => {
 });
 afterEach(() => { delete globalThis.localStorage; vi.restoreAllMocks(); });
 
-const gesendet = () => faux.aufrufe.filter((a) => a.nom === "glocke_senden").flatMap((a) => a.args.p_liste || []);
 const nie = () => new Promise(() => {});
 
 // ---- semaines-types ----
@@ -68,16 +67,6 @@ const schicht = (titel, tag, uhrzeit, sakra) => ({
 const HELFER = { maId: "ma-helfer", name: "Helfer Zwei" };
 const DIESE = (blocks) => ({ tag: "23.11-29.11.26", monday: MO(0).toISOString(), blocks });
 const VOR = (blocks) => ({ tag: "16.11-22.11.26", monday: MO(-1).toISOString(), blocks });
-const tore = (wochen, haengt = new Set()) => {
-  const gelesen = [];
-  return {
-    gelesen,
-    listWeeks: async () => wochen.map((w) => w.tag),
-    readWeek: (t) => { gelesen.push(t); return haengt.has(t) ? nie() : Promise.resolve(wochen.find((w) => w.tag === t)); },
-    sdLesen: async () => { throw new Error("nicht gebraucht"); },
-  };
-};
-const finden = (jetzt, tr, extra = {}) => S.notfallSakraFinden({ jetzt, akteur: HELFER, tore: tr, ...extra });
 
 
 const warte = (ms, wert) => new Promise((r) => setTimeout(() => r(wert), ms));

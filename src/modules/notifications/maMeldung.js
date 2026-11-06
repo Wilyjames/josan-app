@@ -33,6 +33,10 @@ import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.
 import { clean } from "../../lib/format.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
+/** Eine Glocke einer Meldung (Notfall, Problem, Absage) — an ihrer Id erkannt.
+ *  Hier und nicht in NotificationCenter.jsx : eine .jsx-Datei exportiert nur
+ *  Komponenten (react-refresh/only-export-components). */
+export const istMaMeldung = (n) => String((n && n.id) || "").startsWith(MA_MELDUNG_PRAEFIX);
 
 /** Die drei Wege: Glocken-Typ, Priorität und Titel. */
 export const MA_MELDUNG_ARTEN = Object.freeze({
