@@ -1,5 +1,6 @@
-// 06.11.2026 · lot lohn-buero (L-B5) — sortie le DERNIER jour du mois : le mois suivant n'a plus
-// d'Einsatz, l'Aufbau retenu reste dû et se verse quand même. Et deux mois après, plus rien. Données inventées (« P-End »).
+// 06.11.2026 · lot lohn-buero (L-B5 puis L-M17) — sortie le DERNIER jour du mois. Avec L-M17 (Schlussauszahlung),
+// l'Aufbau du mois de la sortie n'est plus retenu pour le mois d'après : il se paie AVEC le dernier salaire, et le
+// mois suivant ne verse rien (pas deux fois). Données inventées (« P-End »).
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung, netMinutes } from "../../../../lib/lohn.js";
 import { mitarbeiterEntfernen } from "../../../../lib/stammdaten.js";
@@ -15,12 +16,15 @@ const SD = normSd({ mitarbeiter: [{ id: "p-end", name: NAME, vertrag: "werkstude
 const weg = mitarbeiterEntfernen(SD, 0, "2026-09-30");
 const betrag = (monat) => { const a = [...azkAuszahlungJeMa({ monat, sd: weg, einsaetze: SEP }).values()][0]; return a ? a.betrag : 0; };
 
-describe("L-B5 : sorti le 30.09, l'Aufbau de septembre se verse en octobre", () => {
-  it("octobre (mois après la sortie) : +600 € à la paie de l'homme sorti", () => {
-    expect(betrag("2026-10")).toBe(600);
-    const lm = berechneLohnMonat({ einsaetze: [], sd: weg, konfig: {}, monat: "2026-10", azkAuszahlungJeMa: azkAuszahlungJeMa({ monat: "2026-10", sd: weg, einsaetze: SEP }) });
+describe("L-B5 + L-M17 : sorti le 30.09, l'Aufbau de septembre se paie EN septembre", () => {
+  it("septembre (mois de la sortie) : −600 € retenus, +600 € versés à la sortie → 0 net ; octobre : rien", () => {
+    const a = [...azkAuszahlungJeMa({ monat: "2026-09", sd: weg, einsaetze: SEP }).values()][0];
+    expect(a ? a.betrag : 0, "retenue et Schlussauszahlung s'annulent").toBe(0);
+    expect(betrag("2026-10")).toBe(0);
+    const lm = berechneLohnMonat({ einsaetze: SEP, sd: weg, konfig: {}, monat: "2026-09", azkAuszahlungJeMa: azkAuszahlungJeMa({ monat: "2026-09", sd: weg, einsaetze: SEP }) });
     const zeile = (lm.rows || []).find((r) => r && r.name === NAME) || {};
-    expect(zeile.azkAuszahlung || 0).toBe(600);
+    expect(zeile.grund, "les 120 h payées").toBe(1800);
+    expect(zeile.azkAuszahlung || 0).toBe(0);
   });
   it("novembre : plus rien (le registre ne paie pas deux fois)", () => {
     expect(betrag("2026-11")).toBe(0);

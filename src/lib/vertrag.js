@@ -99,8 +99,11 @@ export function vertragWechsel(ma, neu, ab) {
   if (!t || alt === nach) return patch;
   const d = new Date(t + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); const bis = d.toISOString().slice(0, 10);
   const vorher = verlaufVon(ma).filter((e) => e.bis < bis);
-  const verlauf = alt ? [...vorher, { bis, vertrag: alt }] : vorher;
-  return verlauf.length ? { ...patch, vertragVerlauf: verlauf } : patch;
+  // A.rel-paie (L-B4-W, 06.11) : DEUX gestes le même jour (clic corrigé). L'entrée qui finit déjà la veille FAIT FOI
+  // — le contrat passé ne change pas ; si le nouveau contrat est le sien, le changement est annulé (entrée retirée).
+  const meme = verlaufVon(ma).find((e) => e.bis === bis);
+  const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : alt ? [...vorher, { bis, vertrag: alt }] : vorher;
+  return verlauf.length ? { ...patch, vertragVerlauf: verlauf } : (ma && Array.isArray(ma.vertragVerlauf) && ma.vertragVerlauf.length ? { ...patch, vertragVerlauf: undefined } : patch);
 }
 
 /** Bloc 12 : « Tous les volumes doivent rester configurables. » Le catalogue

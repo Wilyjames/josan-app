@@ -28,6 +28,13 @@ describe("vertragWechsel : l'écriture datée", () => {
     const a = { vertrag: "vollzeit_168", ...vertragWechsel({ vertrag: "werkstudent_80" }, "vollzeit_168", "2026-11-15") };
     expect(vertragWechsel(a, "teilzeit_80", "2026-11-10").vertragVerlauf).toEqual([{ bis: "2026-11-09", vertrag: "vollzeit_168" }]);
   });
+  it("A.rel-paie (L-B4-W) : aller-retour le même jour → plus aucune trace, le Verlauf est vidé", () => {
+    const ws = { vertrag: "werkstudent_80" };
+    const a = { ...ws, ...vertragWechsel(ws, "vollzeit_168", "2026-11-15") };
+    const b = { ...a, ...vertragWechsel(a, "werkstudent_80", "2026-11-15") };
+    expect(b.vertrag).toBe("werkstudent_80");
+    expect(b.vertragVerlauf).toBeUndefined();
+  });
   it("rien ne change, ou date illisible : aucun Verlauf", () => {
     expect(vertragWechsel({ vertrag: "teilzeit_80" }, "teilzeit_80", "2026-11-01")).toEqual({ vertrag: "teilzeit_80" });
     expect(vertragWechsel({ vertrag: "teilzeit_80" }, "vollzeit_168", "")).toEqual({ vertrag: "vollzeit_168" });
