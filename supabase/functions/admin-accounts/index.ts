@@ -310,6 +310,30 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Die Rolle Administrator vergibt und entzieht nur der Administrator.", grund: "nur_administrator" }, 403);
     }
 
+    // ============================================================
+    //  AUDIT-DROITS A1 (06.11.2026) — LA MÊME DÉCISION, POUR LE COMPTE LUI-MÊME.
+    //  Sans cette garde, la Geschäftsführung (sans rechte.write) posait un mot
+    //  de passe de son choix sur le compte Administrator, se connectait avec,
+    //  et portait rechte.write ; ou elle le désactivait / le supprimait. Quand
+    //  la CIBLE porte master, resetPassword, setActive et delete exigent
+    //  rechte.write. resetPassword par e-mail seul : le compte est résolu par
+    //  l'e-mail (normalisé, comparé à tous les profils) AVANT le test.
+    // ============================================================
+    if (action === "resetPassword" || action === "setActive" || action === "delete") {
+      let ziele: any[] = [];
+      if (body.userId) {
+        const { data: z } = await admin.from("profiles").select("drole,droles").eq("id", body.userId).maybeSingle();
+        if (z) ziele = [z];
+      } else if (action === "resetPassword" && normalizeEmail(body.email)) {
+        const gesucht = normalizeEmail(body.email);
+        const { data: alle } = await admin.from("profiles").select("email,drole,droles");
+        ziele = (Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht);
+      }
+      const zielMaster = ziele.some((z: any) => [z?.drole, ...(Array.isArray(z?.droles) ? z.droles : [])].includes("master"));
+      if (zielMaster && !(await rechtFuer("rechte.write", meineRollen.includes("master"))))
+        return json({ error: "Das Konto des Administrators verwaltet nur der Administrator.", grund: "nur_administrator" }, 403);
+    }
+
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).
     // 06.08 (n°108) : + "projektmanager" — son absence faisait échouer
