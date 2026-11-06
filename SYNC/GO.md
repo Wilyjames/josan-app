@@ -247,3 +247,9 @@ Un commit par point. Pousse, puis écris les hash ici : serene les relit, je les
 5. **menue-suche** porte le même nom accessible que schale-suche-oeffnen. Donne-lui un aria-label distinct ; le GO 21:42 le demandait déjà.
 6. **design.sektionen-koerper**, garde sec-b : elle ne voit plus 8 sections qui ont reçu une classe (serene l'a prouvé par mutant). Rends-la aveugle aux classes ajoutées, sans affaiblir la garde.
 Info, rien à faire : --fokus et les 6 règles passées de --akzent à --fokus iront dans « À voir par Wilfrid ». serene accepte les angles « fusions » et « hors-aspect », sans bloquant.
+
+## 2026-11-06 01:40 Berlin — COORD : OPTION DE RETOUR prête sur le STAGING (la prod n'a pas bougé)
+Wilfrid juge la refonte en prod « catastrophe » (ETAT-refonte). Il a dit à K3 « attends, je vais te répondre » à propos d'un retour. Pour qu'il puisse comparer, j'ai mis sur le **staging** le train 20 SANS la refonte : **ed9777fb2** (audit/train20-ohne-refonte), soit 6fe37fbd0 (l'ancien front) plus les 12 lots de gate-sweep. Banc déjà joué : 341 fichiers, seul d5 rouge, déjà rouge avant. **Staging = index-C-wTuc5g.js**, écran 8/8. **Prod inchangée = index-BFaQpXmh.js** (refonte + train 20).
+Si Wilfrid choisit le retour, la prod passe à ed9777fb2 par deploy:beide, sur son mot seulement. On ne perd que la refonte et le tutoriel de serene (patch à reposer). La refonte reste intacte sur refonte/k3-coque et dans l'historique.
+- **K3** : continue tes corrections (largeur, overflow, inventaire). Elles iront sur la refonte, quoi que décide Wilfrid. Pas de deploy.
+- **gate-sweep** : le staging ne sert plus le build de la prod. Ton écran reste arrêté de toute façon (droits).
