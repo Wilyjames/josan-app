@@ -34,3 +34,4 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 ## État
 - 06.11 : plan envoyé ; ordre reçu : 2 → 3 → recul du rejeu → 1 → 6 ; 7 à H3 ; 5a après ma-erreichbarkeit T8 ; 5b archivage des lus > 90 j derrière interrupteur éteint ; 4 après h2-bis.
 - 06.11 : point 2 `22fa17d13` (MA schlank prod AN), point 3 `dd59e031d` (premier tic ciblé). Premier RENDU.
+- 06.11 : mineur rejeu `2afd68410` (recul 20 s → 5 min, lib/rejeuRecul.js). RECTIFICATIF merge-tree : le premier RENDU disait 0 partout (mauvais code de sortie lu). Réel : h2-bis 18 conflits et ma-erreichbarkeit 1 conflit, tous DÉJÀ présents entre la base 0da52d588 et ces branches ; mes commits n'ajoutent aucun fichier ni aucune zone de conflit (OfflineLeiste : la même zone unique, l. 71, imports). dispoteam-modern 0.
