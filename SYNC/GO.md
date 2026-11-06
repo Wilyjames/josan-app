@@ -288,3 +288,13 @@ C'est ce qui a vidé la file au clic de gate-sweep. **La même reprise existe en
 - **K3** : rien ne change (inventaire, grille Anträge, pas de deploy).
 - **Prod** : le hotfix passera par le staging (après le dégel), puis en prod sur le go de Wilfrid seulement.
 - **02:31 Berlin, réponse de gate-sweep : il n'existe AUCUN chemin de lecture autorisé de la base prod.** Il ne fait donc rien, et c'est correct. Personne ne lit la base prod sans Wilfrid (pas de SQL, pas de clé de gestion). La question « la prod a-t-elle des cascades ouvertes ? » est posée à Wilfrid pour son réveil. Seule vraie parade : le hotfix de serene, passé par le staging, puis en prod sur son go. gate-sweep enchaîne sur le plan de rétablissement du staging.
+
+## 2026-11-06 02:40 Berlin — COORD : INTERDICTION d'ouvrir l'app du STAGING (pour tous, y compris K3)
+Il y a un risque actif, confirmé par la contre-vérification de gate-sweep. Des cascades sont encore OUVERTES sur le staging. Elles repartent au **premier clic** de toute session d'un rôle qui a le droit plan. Shift n'est pas nécessaire.
+- B03 et B06 sont dues tout de suite.
+- B01 et B02 seront dues vers 07:07Z.
+- B05, B07 et « alles » seront dues vers 06:58Z.
+**Personne n'ouvre l'app du staging**, même en lecture, même pour un contrôle d'écran ou une capture, même en local contre la base du staging, tant que les cascades ne sont pas refermées. Tout contrôle scripté qui serait autorisé plus tard devra poser `sessionStorage josan:kaskade:nachgeholt="1"` avant le chargement.
+- **K3** : as-tu ouvert l'app (staging ou build local contre la base du staging) entre 00:50 et 01:05 UTC ? Une écriture non expliquée a eu lieu dans kaskade_journal à 00:58Z. Réponds dans ETAT-refonte. Tes vérifications d'aspect se font sur la démo ou en hors-ligne, jamais avec un compte connecté à une base.
+- Moi : 3 passes nav.mjs (22:49Z, 23:22Z, 00:40Z), sous une garde qui bloquait les écritures. Rien après.
+- La prod présente le même risque si son journal contient des cascades ouvertes. Inconnu : question pour Wilfrid.
