@@ -7521,8 +7521,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r6",
-     "ankerArt": "be"
+     "anker": "ln-unterwegs-papierkorb",
+     "ankerArt": "be",
+     "ankerQuelle": "src/components/UnterwegsLeiste.jsx:324"
     }
    ],
    "kontrollen": [],

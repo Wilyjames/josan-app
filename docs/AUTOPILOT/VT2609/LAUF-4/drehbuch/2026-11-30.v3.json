@@ -52,8 +52,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -128,8 +129,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -204,8 +206,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -280,8 +283,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -356,8 +360,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -432,8 +437,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -508,8 +514,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -584,8 +591,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -660,8 +668,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -736,8 +745,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -812,8 +822,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -888,8 +899,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -964,8 +976,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "anker": "bestaetigung.zeile",
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -1293,8 +1306,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1384,8 +1398,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1475,8 +1490,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1566,8 +1582,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1657,8 +1674,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1748,8 +1766,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1882,8 +1901,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -1973,8 +1993,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2064,8 +2085,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2155,8 +2177,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2246,8 +2269,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2337,8 +2361,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -2428,8 +2453,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "anker": "bestaetigung.zeile",
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     },
     {
      "profil": "einsatzleiter",
@@ -6251,8 +6277,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",
@@ -6325,8 +6352,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
-     "zustand": "genehmigt"
+     "anker": "ma-antrag-status",
+     "zustand": "genehmigt",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     },
     {
      "profil": "mitarbeiter",
@@ -9218,7 +9246,8 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft-entscheidung",
-     "anker": "ue-r2"
+     "anker": "unterkunft-entscheidung",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1309"
     },
     {
      "profil": "kraftstoff",
@@ -11327,7 +11356,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "kraftstoff-verbrauch-woche",
-     "anker": "kfv-r3"
+     "anker": "kraftstoff.verbrauch",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     },
     {
      "profil": "lohn",
@@ -11517,7 +11547,8 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "statistiker-defizit"
+     "anker": "wirtschaft.urteil",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:399"
     },
     {
      "profil": "statistiker",
@@ -12095,7 +12126,8 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "statistiker-defizit"
+     "anker": "wirtschaft.urteil",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:399"
     },
     {
      "profil": "gf",
@@ -12324,7 +12356,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "zeiterfassung",
-     "anker": "U-ZE-07"
+     "anker": "ze-detail",
+     "ankerQuelle": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1303"
     }
    ],
    "kontrollen": [],
@@ -16786,7 +16819,8 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "fuhrpark-protokoll-widerrufen"
+     "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"
     },
     {
      "profil": "fuhrpark",
@@ -16859,7 +16893,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen"
+     "anker": "bestaetigung.zeile",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     }
    ],
    "kontrollen": [

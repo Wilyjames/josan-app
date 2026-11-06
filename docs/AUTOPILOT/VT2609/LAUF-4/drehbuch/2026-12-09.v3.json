@@ -8782,8 +8782,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -8871,8 +8872,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
@@ -8883,8 +8885,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -8952,14 +8955,16 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
@@ -9047,8 +9052,9 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -9355,8 +9361,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -9437,8 +9444,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
@@ -9449,8 +9457,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -9511,14 +9520,16 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
@@ -9599,8 +9610,9 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -9657,8 +9669,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -9739,8 +9752,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
@@ -9751,8 +9765,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -9813,14 +9828,16 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
@@ -9901,8 +9918,9 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],

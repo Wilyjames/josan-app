@@ -1245,7 +1245,7 @@ export default function DiagnoseView(props) {
               read_from, appliqué à tous les navigateurs au prochain chargement
               (cache client 5 min). Retour sur KV = rollback immédiat. */}
           <div className="kf-lt-akt no-print dg-tools">
-            <button className="btn-ghost sm" disabled={rfBusy} onClick={rfLaden}>
+            <button className="btn-ghost sm" data-anker="master-lese-umschalter" disabled={rfBusy} onClick={rfLaden}>
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
               🩺 {tt("Bereitschaft prüfen")}</button>
@@ -1379,7 +1379,7 @@ export default function DiagnoseView(props) {
             ♻ {tt("Aus Datei wiederherstellen")}
             <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy} onChange={backupLaden} />
           </label>
-          {resetBackup && <button className="btn-ghost" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
+          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
           {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
               l'application et rechargeait la page : la mauvaise photo, le
               mauvais jour, et il n'existait plus aucun chemin en arriere. */}

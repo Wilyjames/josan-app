@@ -4140,8 +4140,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [
@@ -14813,8 +14814,9 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "fuhrpark-protokoll-widerrufen",
-     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen"
+     "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
+     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"
     }
    ],
    "kontrollen": [

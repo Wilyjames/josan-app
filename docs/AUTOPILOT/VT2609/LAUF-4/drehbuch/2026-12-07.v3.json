@@ -1690,9 +1690,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m01"
+     "konto": "p-vt2609-m01",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -1799,9 +1800,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m02"
+     "konto": "p-vt2609-m02",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2010,9 +2012,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2119,9 +2122,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2228,9 +2232,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m07"
+     "konto": "p-vt2609-m07",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2337,9 +2342,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m08"
+     "konto": "p-vt2609-m08",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2446,9 +2452,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m09"
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2741,9 +2748,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2850,9 +2858,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m11"
+     "konto": "p-vt2609-m11",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -2959,9 +2968,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m12"
+     "konto": "p-vt2609-m12",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3068,9 +3078,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m13"
+     "konto": "p-vt2609-m13",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3272,9 +3283,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m14"
+     "konto": "p-vt2609-m14",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -4293,8 +4305,9 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
-     "ankerArt": "be"
+     "anker": "fzfahrten",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [
@@ -5342,8 +5355,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5360,8 +5374,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5626,8 +5641,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5644,8 +5660,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -5894,8 +5911,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "hoch474-dokumente",
-     "ankerArt": "be"
+     "anker": "dokumente",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3110"
     },
     {
      "profil": "verwaltung",
@@ -5912,8 +5930,9 @@
     {
      "profil": "verwaltung",
      "schirm": "medizinisch",
-     "anker": "hoch474-medizinisch",
-     "ankerArt": "be"
+     "anker": "medizinisch",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104"
     }
    ],
    "kontrollen": [],
@@ -6457,9 +6476,10 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzfahrten",
-     "anker": "hoch474-fzfahrten",
+     "anker": "fzfahrten",
      "ankerArt": "be",
-     "was": "Effizienz Fahrzeug"
+     "was": "Effizienz Fahrzeug",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1933"
     }
    ],
    "kontrollen": [

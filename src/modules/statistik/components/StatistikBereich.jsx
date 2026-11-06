@@ -595,7 +595,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
             </button>
-            <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
+            <button className="btn warn" data-anker="statistiker-masse-ablehnen" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
               🚫 {busy ? tt("…") : tt("Alle ablehnen → pauschal")} ({offen.length})
             </button>
             {gewaehlt.length > 0 && <>

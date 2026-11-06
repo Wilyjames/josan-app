@@ -45,7 +45,7 @@
   },
   "chefin-rentab-defizit": {
    "proposition": "ancre-a-poser",
-   "motif": "Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
+   "motif": "[RE-SIGNÉ À LA MAIN, 2026-11-05, lot ANC, tour 1 (objection 2) : le passage à « resolu » vers pm-rentabilitaet est RETIRÉ pour ce lot, la décision revient à « ancre à poser ». Six citations woche3 lisent une cellule de la ligne d'un chantier (Erlös 30 600 € de B03, la Rechnung de B05, Kraftstoff 41,30 € et Material 0 € de B08) : elles sont portées une à une vers pm-rentabilitaet (StatistikBereich.jsx:1367), la ligne qui porte ces valeurs. RESTENT ICI, introuvables, deux lectures que cette ligne ne porte pas : « 11,0 h » (2026-12-16|statistiker|statistik-b03|B03 — la table n'a pas de colonne d'heures) et « U01 sur B08 » (2026-12-16|statistiker|unterkunft-dezember|B03-B08 — la cellule Unterkunft rend un montant ; le nom de l'Unterkunft ne se lit qu'après avoir déplié la Herkunft). ] Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
    "poser": {
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
     "komponente": "RentabilitaetTab",
@@ -816,13 +816,11 @@
    "vocabulaire": "fiche"
   },
   "lohn-klaerung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le bouton « Klaerung erforderlich » et la carte du cas cree.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "onglet Lohn automatisch / bloc Klaerung",
-    "quoi": "le bouton « Klaerung erforderlich » et la carte du cas cree"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/KlaerungTab.jsx:238), passée de « ancre à poser » à « resolu ».] L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le bouton « Klaerung erforderlich » et la carte du cas cree.",
+   "anker": [
+    "lohn-klaerung-anlegen"
+   ],
    "vocabulaire": "fiche"
   },
   "lohn-klaerung-fragen": {
@@ -834,13 +832,11 @@
    "vocabulaire": "fiche"
   },
   "lohn-klaerung-geklaert": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le geste « geklaert » et l'etat resultant.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "onglet Lohn automatisch / bloc Klaerung",
-    "quoi": "le geste « geklaert » et l'etat resultant"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/KlaerungTab.jsx:424), passée de « ancre à poser » à « resolu ».] L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le geste « geklaert » et l'etat resultant.",
+   "anker": [
+    "lohn-klaerung-geklaert"
+   ],
    "vocabulaire": "fiche"
   },
   "lohn-klaerung-freigeben": {
@@ -911,7 +907,7 @@
   },
   "lohn-verlauf-exports": {
    "proposition": "ancre-a-poser",
-   "motif": "Le Mitarbeiter-Verlauf de l'ecran `lohn` et ses trois exports (PDF Vorlage, Uebersicht, CSV) n'ont pas d'ancre : `LohnView` (App.jsx:13733-13827) n'en porte aucune, verifie par comptage.",
+   "motif": "[LOT ANC, tour 4, 2026-11-06 : la pose ANC de data-anker=\"lohn-verlauf-exports\" (barre des exports du Mitarbeiter-Verlauf, LohnBereich.jsx) est retirée : seules les poses de BOUTONS sont gardées (décision C du 05.11), et la valeur lue (« gleicher Monat ») ne se lit pas sur la barre. La citation reste introuvable sous son nom ; la décision revient à celle de 8da506a72.] Le Mitarbeiter-Verlauf de l'ecran `lohn` et ses trois exports (PDF Vorlage, Uebersicht, CSV) n'ont pas d'ancre : `LohnView` (App.jsx:13733-13827) n'en porte aucune, verifie par comptage.",
    "poser": {
     "datei": "src/legacy/App.jsx",
     "komponente": "LohnView",
@@ -1026,14 +1022,11 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-aufgabe-pruefung": {
-   "proposition": "ancre-a-poser",
-   "motif": "Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. Meme vue `todosall`, meme absence : « Abschliessen (geprueft) » et « Unzureichend » n'ont pas de surface dans AlleAufgaben. Une seule pose sert ce nom et chefin-aufgabe-pruefen.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "AlleAufgaben",
-    "von": 880,
-    "quoi": "les deux gestes de verification d'une tache et l'etat resultant"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-05, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:832), passée de « ancre à poser » à « resolu ».] Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. Meme vue `todosall`, meme absence : « Abschliessen (geprueft) » et « Unzureichend » n'ont pas de surface dans AlleAufgaben. Une seule pose sert ce nom et chefin-aufgabe-pruefen.",
+   "anker": [
+    "teamleiter-aufgabe-pruefung"
+   ],
    "vocabulaire": "fiche"
   },
   "teamleiter-ziel-pruefung": {

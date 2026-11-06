@@ -4426,8 +4426,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     },
     {
      "profil": "master",
@@ -4569,8 +4570,9 @@
     {
      "profil": "qm",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [
@@ -4662,14 +4664,16 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     },
     {
      "profil": "gf",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [
@@ -37509,8 +37513,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [

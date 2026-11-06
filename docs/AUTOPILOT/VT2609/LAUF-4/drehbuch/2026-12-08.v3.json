@@ -3691,9 +3691,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m03"
+     "konto": "p-vt2609-m03",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -3800,9 +3801,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -4087,9 +4089,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-status",
      "ankerArt": "be",
-     "konto": "p-vt2609-m05"
+     "konto": "p-vt2609-m05",
+     "ankerQuelle": "src/legacy/App.jsx:21556"
     }
    ],
    "kontrollen": [],
@@ -7214,14 +7217,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7338,8 +7343,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
@@ -7489,14 +7495,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7604,8 +7612,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
@@ -7749,14 +7758,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "hoch474-material",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     },
     {
      "profil": "material",
      "schirm": "matverfolgung",
-     "anker": "hoch474-matverfolgung",
-     "ankerArt": "be"
+     "anker": "matverfolgung",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:15613"
     }
    ],
    "kontrollen": [],
@@ -7864,8 +7875,9 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "hoch474-qmcockpit",
-     "ankerArt": "be"
+     "anker": "qmcockpit.tor",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:5709"
     },
     {
      "profil": "qm",
