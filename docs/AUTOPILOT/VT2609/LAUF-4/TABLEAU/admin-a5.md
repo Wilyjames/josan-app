@@ -1,0 +1,11 @@
+# admin-a5 — A5 (invite sur fiche ouverte), A6 (austritt), remarque (1) A1
+
+- Base : d6da2a335 (admin-a1 ACCEPTÉ). Fichiers : supabase/functions/admin-accounts/index.ts ; migrations 20261107135000 (A5 ②), 20261107135100 (A6).
+- A5 ① invite (role mitarbeiter) : 409 « akte_hat_konto » si un autre compte OUVERT porte la fiche (mitarbeiter_id ou uuid ma_von_source). Permis : même adresse, comptes jamais ouverts (ersetzt). Décision : un compte ouvert puis désactivé bloque aussi (réactiver par setActive).
+- A5 ② : C12 scharf reste un geste de A (LOS-D1). Choix : app_state_eigene_ids / app_state_eigener_name ne résolvent plus un compte sans uuid quand la fiche est tenue par un autre compte actif (uuid, ou même mitarbeiter_id plus ancien). Le premier compte garde son identité.
+- A6 : s2_profile_austritt_abgleichen + « role = mitarbeiter » (préventif, mesure prod demandée à A par C).
+- Remarque (1) A1 : cible jugée aussi par hat_recht_fuer(cible, rechte.write) ; erreur = master (refus).
+- Bancs : audit-droits 20/20 ; voisins admin-accounts 14 fichiers/147 ; voisins identité/S2 83 fichiers/1074 ; mutants 8/8.
+- Déploiement de l'edge function et pose des migrations : gestes de A.
+
+État 2026-11-06 : RENDU, en relecture chez C.aud-droits.
