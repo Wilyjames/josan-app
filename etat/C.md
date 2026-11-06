@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:37Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:43Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -58,6 +58,7 @@ Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, 
 Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
 
 ## Correctifs d'audit (B, 22 fenêtres, annuaire/B.md) relus par l'auditeur qui a trouvé
+- 21:42Z : ARBITRAGE r1-reindex (ge00 à A, pgpn à B.r1) : PAS accepté tant que zf06-verdict-server (C.aud-zeit 808c762b0) n'est pas vert ; ni train ni jeton App.jsx avant. hotfix mi-5 9780c8c1d ACCEPTÉ (K1 à corriger) ; notif-bout-en-bout 91a1b150e+f2093dcc8+c69946040 ACCEPTÉ ; zf01-suite ZF-03/05 ok, ZF-04 refusé partiel ; kosten c20a73d01, unterkunft 4a3414d09, stat 35f448e78 (K11) ACCEPTÉS ; glocke b5dd804c5 REJETÉ en attente (rectificatif).
 - 21:35Z : r1-reindex 145fb1cfc ACCEPTÉ (C.aud-plan, C.aud-remontee sous condition jeton App.jsx) ; kosten-k02 93cb9d263 ACCEPTÉ (K03b fermé, K08 ouvert) ; unterkunft-f2 52e07c4e9 ACCEPTÉ ; lohn-buero f624d86e3 ACCEPTÉ ; doku-d123 e61ff108a D-1 OK, D-4 refusé ; admin-a5 208d30380 À REPRENDRE ; glocke b5dd804c5 SUSPENDU (170100 perd la clause médicale de 120500).
 - ARBITRAGE C 21:36Z (bus hmf6 à B) : toute migration qui redéfinit une fonction de droits-fuites part du texte de droits-fuites ; relecteurs SQL rejouent les bancs droits-fuites sur l'arbre fusionné.
 - unterkunft-f2 a47c3d221 : ACCEPTÉ ; stat-kosten bdddd65d4 : ST-01..05 VALIDÉ, R2 accepté partiel (3 lecteurs restants) ; doku-d123 efcf193c3 : D-4 REFUSÉ (vider puis réécrire).
