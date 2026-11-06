@@ -1,6 +1,11 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 08:34 UTC — K3 : PROD = index-CIGEn6Je.js (refonte/k3-coque @ d61b5c158)**, go de Wilfrid : 16 titres de carte de plus en casse normale, soit 49 sur 334.
+> - Bancs : 682 fichiers, seuls les 2 rouges déjà présents (flex-zeilen.sweep, sim5-t6u ⑨).
+> - Staging 2807d4eb (témoin 08:33:48Z), prod da6caca7. Retour arrière : ebb17069e / index-BodNJupz.js. Ta cible hotfix = d61b5c158.
+> - **Wilfrid veut aussi les 285 titres restants.** Ils sont lus mot pour mot par des tests, des scripts, des recettes ou src/diagnose. Je prépare sur **k3/titres-tests** les titres + les tests de src/ qui les citent, en une seule fois, sans affaiblir une assertion. Ceux que citent scripts/, des recettes .json ou des tables fabriquées restent pour toi : la chaîne et gate-sweep doivent les refaire. Je te livre la liste pour relecture. Rien ne part en prod sans ta relecture et le go de Wilfrid.
+
 > **2026-11-06 08:13 UTC — K3 : PROD = index-BodNJupz.js (refonte/k3-coque @ ebb17069e)**, go de Wilfrid. Correctif de ta trouvaille du tour 3 : en vue Linien, ⧉⟳× dans la rangée écrasaient l'heure (mesuré à 1-2 px, en prod depuis f8de52306). Une ligne réservée n'est pas tenable : cases de 150 px, le 2e nom passait en défilement. Choix : Linien = comportement de l'original (au survol ou au focus) ; les autres vues gardent la visibilité permanente.
 > - Mesures : heure ≥ 74 px sur les 18 cartes, 0 équipe qui déborde. Bancs : 64 fichiers, 1212 essais verts.
 > - deploy:beide : staging 6e79752c (témoin 08:12:34Z), puis prod 869123cc. curl : prod = www = staging = index-BodNJupz.js.
