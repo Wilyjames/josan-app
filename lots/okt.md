@@ -22,7 +22,7 @@ Règles dures. Elles restent valables tant que la coordination ne les lève pas 
 ## 1. Identité
 
 - Branche : **`coord/okt-umschluesseln`**, créée depuis `refonte/k3-coque` (merge-base `cfb9bb5b4`).
-- Tête : **`9d71d4b25`**.
+- Tête : **`a1f8d7964`** (verrou ANWENDEN remis à false + banc des verrous, au-dessus de `9d71d4b25`, vérifié par la coordination elle-même ; patch-id `be0765d51893`).
 - Patch-id du dernier commit (`964aa767d..9d71d4b25`) : `248e57fb445c`. Plage en relecture `c680c7fa8..9d71d4b25` : `b0248d0661b1`. Plage entière `cfb9bb5b4..9d71d4b25` : `d61d389aafd5`.
 - État : `coord/sync-fenetres` @ `f33c1205c`.
 
@@ -95,7 +95,19 @@ Décisions, dans l'ordre :
 
 En staging, les 5 semaines d'octobre sont au même niveau (0 écart). Le vidage staging du 28.09 `--tage=0,1,2` est en `2026-11-06T14-12-27-777Z`.
 Les photos `woche-leeren` ont aussi le préfixe `backup:woche-ersetzen:` : woche-ersetzen `--wiederherstellen` sert de retour.
-R1 (avis `state:notifv2` → `glocke_senden`) : outil présent. **Pas joué à ma connaissance.** Vérifier qu'aucune photo `backup:daten-reparatur:r1:` n'existe en prod avant d'en parler.
+**R1 — non joué, et c'est voulu.**
+- **Ce que c'est :** `scripts/reparatur/r1-glocken.mjs` (logique `src/lib/reparatur/r1Glocken.js`, banc `src/__tests__/reparatur-r1-pglite.test.js`).
+- **Ce qu'il réparerait :** des avis de cloche `unterkunft_freigegeben` présents seulement dans le KV `state:notifv2`. Plus personne ne lit ce KV (`notifications:kv = aus`, la cloche lit la table `notifications`).
+- **Comment :** il les réinjecterait dans la table par la porte de l'app, `glocke_senden`, un avis par appel, sur le modèle `--am=2026-11-02 --erwartet=<n> --akteur=<uuid> --anwenden`.
+  - Il refuse si un avis existe déjà (`quelle_id`, ou typ+ref+an+ziel), et il revérifie chaque avis juste avant d'écrire.
+  - Le KV n'est pas touché.
+  - L'aperçu des destinataires passe par la règle de `glocke_empfaenger` en SQL pur (le rôle en lecture seule ne peut pas exécuter la fonction ; banc d'équivalence).
+- **Pourquoi il n'est pas joué :**
+  - Le constat de départ (« 12 avis du 02.11 16:39 seulement dans notifv2 ») était **faux** : il venait d'un compte de test qui, à cause de la RLS, ne voyait pas les notifications des autres.
+  - Plan prod en lecture seule (`4202e617b`) : 14 avis dans notifv2, **les 14 déjà en table** → 0 à réinjecter, et l'outil refuse `--erwartet=12`. Staging : 0 avis.
+  - La coordination a tranché à 10:40Z : « R1 est sans objet en prod. Garde l'outil tel quel, rien à faire. »
+  - Seule note ouverte : 2 de ces avis sont adressés à une fiche Mitarbeiter **sans compte**, donc personne ne les lit. Les lignes vont à `dispo:verwaltung`. C'est un fait de données, pas une réparation R1 ; la coordination décidera.
+- Aucune photo `backup:daten-reparatur:r1:` n'a été posée par ce lot.
 
 ## 4. Fait, pas encore relu
 
@@ -120,7 +132,7 @@ R1 (avis `state:notifv2` → `glocke_senden`) : outil présent. **Pas joué à m
 |---|---|---|
 | `REPARATUR_FREIGEGEBEN` | `scripts/reparatur/_rahmen.mjs:23` | **false** (R1–R6) |
 | `LEEREN_FREIGEGEBEN` | `scripts/dispo/woche-leeren.mjs:55` | **false** |
-| `ANWENDEN_FREIGEGEBEN` | `scripts/dispo/woche-ersetzen.mjs:111` | **true** (signal « lance octobre », jamais retiré ; à remettre à false si la coordination le dit) |
+| `ANWENDEN_FREIGEGEBEN` | `scripts/dispo/woche-ersetzen.mjs:111` | **false** (ouvert par « lance octobre » `0b847ad27`, remis à false sur signal `a1f8d7964`) |
 
 Procédure, quand le verrou est dans le dépôt :
 1. La coordination donne le signal par écrit (« <NOM> : déverrouille »).
@@ -128,7 +140,7 @@ Procédure, quand le verrou est dans le dépôt :
 3. La coordination joue l'écriture.
 4. Au signal suivant, un commit d'une ligne `X_FREIGEGEBEN = false`, push.
 
-Voir `18b38bdc6` et `dc7a03309` comme modèles. Les bancs du verrou sautent si le verrou est ouvert (`skipIf`).
+Voir `18b38bdc6` et `dc7a03309` comme modèles. **Banc** `src/__tests__/verrous-im-depot.test.js` : tout `*_FREIGEGEBEN` de `scripts/` est déclaré `const` au littéral `false`, liste exacte (ANWENDEN, LEEREN, REPARATUR) ; un commit qui en ouvre un rougit. Ouvrir un verrou dans le dépôt exige donc aussi de toucher ce banc : c'est voulu. Les bancs du verrou sautent si le verrou est ouvert (`skipIf`).
 **Consigne actuelle :** les verrous restent `false` dans le dépôt. **La coordination lève elle-même le verrou** pour ses écritures ; n'en change aucun sans signal écrit.
 
 ## 7. Pièges
@@ -194,7 +206,7 @@ Bancs principaux (un fichier à la fois, `npx vitest run <fichier>`) :
 
 ## 9. Arbre
 
-Arbre propre, tout est poussé : `coord/okt-umschluesseln` @ `9d71d4b25`, `coord/sync-fenetres` @ `f33c1205c`. Pas de stash, rien en local.
+Arbre propre, tout est poussé : `coord/okt-umschluesseln` @ `a1f8d7964`, `coord/sync-fenetres` @ `f33c1205c`. Pas de stash, rien en local.
 
 ## 10. Prochain geste
 
