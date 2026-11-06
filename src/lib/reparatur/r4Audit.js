@@ -30,7 +30,11 @@ export function r4Bericht({ audit, journal, kaskaden, baustellen }) {
   const B = new Map((Array.isArray(baustellen) ? baustellen : []).map((b) => [low(b.name), Number(b.bloecke) || 0]));
   const journalIds = new Set(J.map((e) => e.id));
 
-  const offen = A.filter((a) => a.tabellenOffen === true).map((a) => {
+  //  06.11 (décision du coordinateur) : un audit ABANDONNÉ (outil d'abandon)
+  //  n'est plus « ouvert » : il est listé à part, avec sa marque.
+  const aufgegeben = A.filter((a) => a.tabellenOffen === true && a.aufgegeben === true)
+    .map((a) => ({ id: a.id || null, kaskade: a.kaskade || null, am: a.aufgegebenAm || null, grund: a.aufgegebenGrund || null }));
+  const offen = A.filter((a) => a.tabellenOffen === true && a.aufgegeben !== true).map((a) => {
     const namen = [...new Set([...(Array.isArray(a.baustellen) ? a.baustellen : []), ...(a.baustelle ? [a.baustelle] : [])].filter(Boolean))];
     const nochDa = namen.filter((n) => B.has(low(n))).map((n) => ({ name: n, bloecke: B.get(low(n)) }));
     const zeilen = K.filter((k) => a.kaskade && k.kaskade_id === a.kaskade);
@@ -57,5 +61,38 @@ export function r4Bericht({ audit, journal, kaskaden, baustellen }) {
     urteil: k.offen ? "OUVERTE en table et absente du journal : la reprise ne la voit pas"
       : "fermée en table, hors de la fenêtre du journal (le journal ne garde que les ouvertes et les dernières fermées)",
   }));
-  return { offen, ohneBlob, auditZahl: A.length, journalZahl: J.length, kaskadenZahl: K.length };
+  return { offen, aufgegeben, ohneBlob, auditZahl: A.length, journalZahl: J.length, kaskadenZahl: K.length };
 }
+
+// ============================================================
+//  06.11.2026 (DÉCISION DU COORDINATEUR, R4) — L'ABANDON. On NE finit PAS la
+//  suppression de fsg-bruchsal (l'Excel d'octobre, écrit en prod, porte
+//  « ( FSG ) Bruchsal » le 12.10). Les audits ouverts nommés se CLOSENT par
+//  une MARQUE : `aufgegeben: true` + date + profil + motif sur l'entrée de
+//  l'audit (tabellenOffen reste ce qu'il est : les tables n'ont pas été
+//  vidées, et c'est vrai), et une marque `details.aufgegeben` sur les lignes
+//  kaskaden de la même cascade. AUCUNE suppression, aucun chantier touché.
+//  Une cascade encore OUVERTE (table ou journal) est un refus : la marque de
+//  l'audit n'arrêterait pas la reprise de l'app.
+// ============================================================
+export function r4AufgebenPlan({ audit, journal, kaskaden, ids }) {
+  const A = Array.isArray(audit) ? audit : [];
+  const J = Array.isArray(journal) ? journal.filter((e) => e && typeof e === "object") : [];
+  const K = Array.isArray(kaskaden) ? kaskaden : [];
+  const faelle = [], fehler = [], schon = [];
+  for (const id of ids) {
+    const treffer = A.filter((a) => a && typeof a === "object" && a.id === id);
+    if (treffer.length !== 1) { fehler.push(`${id} : ${treffer.length} entrée(s) d'audit portent cette id`); continue; }
+    const a = treffer[0];
+    if (a.aufgegeben === true) { schon.push(id); continue; }
+    if (a.tabellenOffen !== true) { fehler.push(`${id} : l'audit n'est pas ouvert (tabellenOffen ≠ true)`); continue; }
+    const zeilen = K.filter((k) => a.kaskade && k.kaskade_id === a.kaskade);
+    const offenT = zeilen.filter((k) => k.offen === true), offenJ = J.filter((e) => a.kaskade && e.id === a.kaskade && e.offen);
+    if (offenT.length || offenJ.length) { fehler.push(`${id} : la cascade ${a.kaskade} est encore OUVERTE (${offenT.length} ligne(s) kaskaden, ${offenJ.length} entrée(s) du journal) — la marque de l'audit n'arrêterait pas la reprise de l'app`); continue; }
+    const namen = [...new Set([...(Array.isArray(a.baustellen) ? a.baustellen : []), ...(a.baustelle ? [a.baustelle] : [])].filter(Boolean))];
+    faelle.push({ id, kaskade: a.kaskade || null, namen, kaskadenZeilen: zeilen.filter((k) => !(k.aufgegeben === true || (k.details && typeof k.details === "object" && k.details.aufgegeben))).map((k) => k.id) });
+  }
+  return { faelle, fehler, schon };
+}
+/** L'entrée d'audit marquée (le reste identique, à l'octet près des clés ajoutées). */
+export const auditMarkiert = (a, { am, von, grund }) => ({ ...a, aufgegeben: true, aufgegebenAm: am, aufgegebenVon: von, aufgegebenGrund: grund });
