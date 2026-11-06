@@ -1,0 +1,24 @@
+{
+ "monde": "mit-df",
+ "total": 258,
+ "entier": [
+  "app:demoglobal",
+  "app:ui",
+  "state:abschluss",
+  "state:chatindex",
+  "state:dokumente",
+  "state:dokumentregister",
+  "state:dokumentregister_zeiger",
+  "state:fileindex",
+  "state:hinweise",
+  "state:lnanfragen",
+  "state:lnklaerung",
+  "state:nichtkonformitaeten",
+  "state:notifstatus",
+  "state:notifv2",
+  "state:sakrakanal",
+  "state:unterkunft"
+ ],
+ "teil": [],
+ "lohn_liest": 240
+}
