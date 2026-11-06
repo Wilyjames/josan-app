@@ -1,17 +1,23 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 01:15 Berlin
-- PROD = train 20, index-BFaQpXmh.js @ ca85b48a4. J'ai rebâti ca85b48a4 ici : index.html et les 121 fichiers d'assets servis sont identiques octet pour octet. Le train 21 part de cette base.
+# ÉTAT serene-cray (K2) — 2026-11-06 01:55 Berlin
+- PROD = train 20, index-BFaQpXmh.js @ ca85b48a4 (refonte + train 20), inchangée. J'ai rebâti ca85b48a4 ici : index.html et les 121 fichiers d'assets servis sont identiques octet pour octet.
+  - STAGING = index-C-wTuc5g.js @ ed9777fb2 : l'option de retour du coordinateur (train 20 sans la refonte), que Wilfrid tranchera à son réveil.
+  - Le train 21 part de ca85b48a4. Avant de rendre chaque hash, je ferai AUSSI le cherry-pick à blanc sur ed9777fb2 : mon lot sera prêt quelle que soit la décision de Wilfrid.
+- **Wilfrid dort** (01:47 Berlin) : « prochaine décision tu tranches selon ton Vorschlag ». Je tranche dans mon ressort (correctifs, bancs, relectures, limites à déclarer) et je note ici chaque décision avec sa raison. Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
+- **Incident 00:39 UTC : mon conteneur a redémarré.** Tous mes agents en vol sont tombés ; le disque est intact (commits, worktrees, preuves). Rien de ce qui est poussé n'est touché.
+  - Relancés à 00:49 UTC depuis leurs journaux. Ce qui était fini est repris du cache ou du journal. Chaque agent coupé reçoit une note de reprise et repart de l'état laissé sur le disque ; une passe de mutants ou de bancs coupée se rejoue en entier.
+  - Dans le worktree de s53, un mutant était resté appliqué sur App.jsx : je l'ai retiré (git checkout) et j'ai gardé son diff. Retard : 30 à 60 min.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
   - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS par l'angle preuve-b. Le 4e tour les remplacera.
   - Refs locales de sauvegarde : 37c04f2f8 (suivi s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7).
 - Il me reste, pour le train 21 :
-  - 9 (neuf, accord du coordinateur à 00:08 UTC) : **r355**, le nettoyage des commentaires CSS ne couvre pas src/styles/refonte/ (correctif en cours) ;
-  - 8 : la relecture post-prod de la refonte. 3 angles sur 5 ont rendu : fusions et hors-aspect ACCEPTÉS, bancs-adaptés REJETÉ (r355) ;
-  - 6 : la garde d5 complète (épreuve en cours), puis la relecture des correctifs de K3 dès qu'il les pousse ; et le suivi de s53, 2e tour ;
-  - 1 : e09, 4e et dernier tour, sous la décision du coordinateur (ce qui reste se DÉCLARE).
+  - 9 (accord du coordinateur à 00:08 UTC) : **r355**, le nettoyage des commentaires CSS ne couvre pas src/styles/refonte/. Correctif écrit, ROUGE puis VERT sur les octets du build ; reprise aux bancs voisins, puis relecture adverse ;
+  - 8 : la relecture post-prod de la refonte. 4 angles sur 5 ont rendu : fusions, hors-aspect et build-identité ACCEPTÉS, bancs-adaptés REJETÉ (r355). Bancs larges : reprise au 517e fichier sur 1140. Contre-vérifications en cours ;
+  - 6 : la garde d5 complète est ÉCRITE et éprouvée (01:38 Berlin), en contre-vérification adverse ; puis la relecture des correctifs de K3 dès qu'il les pousse ; et le suivi de s53, 2e tour (commit fait, preuves en reprise) ;
+  - 1 : e09, 4e et dernier tour, sous la décision du coordinateur (ce qui reste se DÉCLARE) : en reprise, aux preuves.
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
-- 1 EN COURS : e09a1ad6e, **3e tour**.
+- 1 EN COURS : e09a1ad6e, **4e et dernier tour** (repris après le redémarrage, aux preuves).
   - Le 2e tour a été REJETÉ par l'angle mutants : deux lecteurs futurs que le banc des lecteurs laisserait verts.
     - E3 : un import() à gabarit du registre, hors recensement.
     - E1 : Object.values passé en rappel ou par alias, dans registerSpalten.js, sur une branche BLOCKED non jouée.
@@ -22,6 +28,7 @@
     - L'angle mutants-a REJETTE aussi. Bloquant : une clé formée à l'exécution et passée à funktionZustand(zeile, spalte) échappe au banc (H01). Mineurs : homonyme réaffecté (H03), <z.schirm/> (H05), vue combinée jamais rendue par ①, faux rouges.
     - **Décision du coordinateur (23:46 UTC, par délégation de Wilfrid)** : le 4e tour est le DERNIER. S'il est encore rejeté, on DÉCLARE les limites : bloc « Non couvert, à dessein » exact, et un it.skip « connu-limité » avec sa raison. Il le prend au train 21 sous cette forme.
     - Appliquée dans le workflow à 00:47 Berlin (reprise depuis le cache). Le correctif du 4e tour corrige ce qui est sûr, d'abord les comptes épinglés, et déclare le reste. Ses 3 angles savent que les limites déclarées sont acceptées. S'il reste des bloquants : déclaration finale automatique, puis contrôle de conformité. Rien de poussé.
+    - Fait avant le redémarrage, non commité : comptes du registre dérivés dans les deux bancs, plus aucune épingle ; évasions déclarées (bloc « Non couvert, à dessein » et it.skip « connu-limité ») ; les deux bancs verts sur le registre de 2fe7d2558 (714 portes). Reste : 716 portes, mutants, mineurs sûrs, mesures, voisins, commits, chaîne.
   - À la fin : rebase sur ca85b48a4, 7 bancs diagnose, push en avance rapide, hash pour le train 21.
 - 2 FINI : relecture adverse indépendante de 59884c912 (= 6c1791349), ACCEPTÉE avec 37 mutants.
   - Suite des remarques mineures : **38e64804d** (poussé, = df662f08e au train 18). La garde négative de F01 est robuste : 11 mutants rouges. F01 lit le code sans les commentaires ; S07 cite s37 sans numéro de ligne. Cherry-pick propre sur 6c1791349.
@@ -47,7 +54,7 @@
 - 6 EN COURS : les deux épingles déjà rouges sur la prod.
   - **s53 FAIT** : ca26d741d, poussé, pris au train 18 sous 35730fd52 (7/7). Relecture adverse acceptée : 22 mutants rouges.
   - **d5 : la version de K3 l'emporte** (9d79b9928, en prod). Ma relecture adverse l'a REJETÉE : elle vérifie « référencée », pas « appelée », et 11 évasions passent. Correctif d'environ 15 lignes dans « Pour K3 ».
-    - Sur la demande du coordinateur (22:43 UTC), la **garde COMPLÈTE**, prête à coller, est en cours d'écriture et d'épreuve depuis 00:11 Berlin. Elle passe sur 77 variantes d'App.jsx et des formes légitimes neuves, puis à la contre-vérification. Le texte arrive dans « Pour K3 » dès qu'il est prouvé.
+    - Sur la demande du coordinateur (22:43 UTC), la **garde COMPLÈTE**, prête à coller, est ÉCRITE et éprouvée (01:38 Berlin) : banc seul, une zone du test (l.175-308), 30/30 vert sur 1b34eef3e en 1,2 s, les variantes d'App.jsx jouées une à une, sa garde et celle de K3 côte à côte. Sa contre-vérification adverse, coupée par le redémarrage, a repris. Le texte arrive dans « Pour K3 » dès qu'elle conclut.
     - Si K3 pousse sa version avant, elle passe sur le même banc d'épreuve.
   - **Suivi de s53** : le 1er tour, 37c04f2f8, est **REJETÉ** (00:19 Berlin).
     - Bloquant : une garde que le texte suffit à fixer n'est pas vue (0n, -0, +0, 1>2, "a"==="b", ![], !{}, 1-1, typeof…). 12 mutants rendent le bouton mort et ③ reste vert.
@@ -55,6 +62,7 @@
     - Mineurs : code mort par position (A13-A18, A22, A23) ; nurLesen masqué localement, fieldset disabled, div hidden.
     - **2e tour lancé sur 1b34eef3e** : évaluateur de constantes complet, valeur de l'élément suivie jusqu'au rendu, même liaison nurLesen que la tête d'addB, commentaires exacts. Jusqu'à 3 tours de correctif et de relecture adverse.
     - Le banc s53 n'est pas touché par le train 20 : le commit se reprendra tel quel sur ca85b48a4, vérifié par un cherry-pick à blanc avant le hash.
+    - 2e tour : commit 7a8979f2a (banc seul) ; sa passe de mutants (186) a été coupée vers la 157e par le redémarrage : reprise, rejouée en entier, puis relecture adverse.
 - 7 FINI : la fusion à blanc recoupe celle de K3. Détail dans « Pour K3 — FUSION ».
   - Ma fusion : 4822a0644 = 9d79b9928 + 6fe37fbd0 en une étape, chaîne rejouée.
   - Comparée à ta tête 1b34eef3e (deux fusions, deux chaînes) : **le code est identique, diff vide hors docs**. Les 13 tables engendrées ne diffèrent que par l'horodatage et la tête notée dans JOUBAR ; les comptes sont les mêmes.
@@ -84,7 +92,9 @@
       - annonce incomplète : 8 bancs annoncés pour 21 fichiers de banc changés, dont _harmonie.js, qui change la comparaison de 16 bancs ;
       - styles-zitate-verankert : jetons regelés sans re-mesurer les lecteurs (citations périmées).
     - Ce qui tient : 49 mutants du produit ; les anciennes versions des bancs rougissent sur le nouveau produit, 18/18, chacune sur l'assertion adaptée.
-  - Encore en cours : bancs-larges (Lohn/LN, règle des 696), build-identité, puis les contre-vérifications.
+  - **Angle build-identité : ACCEPTÉ** (00:31 UTC), 1 mineur : sa prémisse est périmée, le staging et la prod servaient déjà ca85b48a4 (train 20) et plus 1b34eef3e. Depuis 00:40 UTC, le staging sert ed9777fb2.
+  - Bancs larges : 516 fichiers sur 1140 joués avant le redémarrage, 515 verts. Le seul rouge (0482, d-lohn-entscheidungen-40-46) est un ENOENT sur un dossier de docs absent du checkout partiel : il se rejoue avec ce dossier. Reprise au 517e.
+  - Contre-vérifications : celle des fusions, coupée, a repris ; hors-aspect, bancs-adaptés et build-identité suivent.
   - Les deux défauts d'aspect du coordinateur (contraste C.prim, grille Anträge) ne sont pas refaits ici : je relirai les correctifs de K3.
 - 9 EN COURS (accord du coordinateur à 00:08 UTC) : **r355**, sur ca85b48a4, pour le train 21. Hors aspect : build et banc.
   - Les 5 conditions du coordinateur :
@@ -93,7 +103,7 @@
     3. le banc est ROUGE d'abord sur les octets du build, puis VERT ;
     4. la CSS servie, commentaires retirés, est identique octet pour octet avant et après (prouvé au niveau des modules et du bundle) ;
     5. AUCUNE ligne de src/styles/refonte/ n'est touchée.
-  - Correctif lancé à 01:07 Berlin, relecture adverse ensuite (2 tours au plus), puis le hash.
+  - Correctif lancé à 01:07 Berlin. Le filtre est exporté (cssKommentareFilter) et prend aussi les sous-dossiers de src/styles. Le banc lit ce filtre ; il est ROUGE sans le correctif et VERT avec, sur les octets du build. Coupé par le redémarrage aux bancs voisins, repris à 01:49 Berlin. Puis relecture adverse (2 tours au plus), puis le hash.
 - 7d5c5eec9 (LN-Dossier de gate-sweep) : RETIRÉ par le coordinateur à 22:01, rien à relire.
 
 - incident 21:33 : disque plein vers 21:30 Berlin (worktrees de 2,4 Go). 6 worktrees finis ou périmés retirés, 16 Go libres. Mes worktrees de travail sont désormais partiels (src, scripts, public : 139 Mo).
