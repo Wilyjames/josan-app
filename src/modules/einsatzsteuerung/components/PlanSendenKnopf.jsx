@@ -25,7 +25,7 @@ import { planAnAlleSenden, planSendenLage, versandUnvollstaendig } from "../plan
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
-  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false }) {
+  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null }) {
   // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
   // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
   // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
@@ -36,8 +36,8 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
   // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
   const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
-  const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
-    [week, waState, data]);
+  const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten, ausser }),
+    [week, waState, data, ausser]);
   //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces
@@ -95,7 +95,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
-          {schonGesendet ? tt("An nicht Gesendete senden") : tt("Plan an alle senden")} ({n})</button>}
+          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
       </div>
     </DispoFalte>);
 }

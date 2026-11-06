@@ -38,7 +38,7 @@ const WA = { [wKey(TAG, "Anna Muster")]: GESENDET, [wKey(TAG, "Bernd Beispiel")]
 describe("D1 ① la règle par Schicht", () => {
   it("ajoutée après l'envoi (personne sans heure) et modifiée après l'envoi → nicht gesendet ; le reste non", () => {
     const ng = nichtGesendeteSchichten({ week: WEEK, waState: WA, stammdaten: STAMM });
-    expect([...ng].sort()).toEqual([`${TAG}_0_0_2`, `${TAG}_0_1_0`].sort());
+    expect([...ng.keys()].sort()).toEqual([`${TAG}_0_0_2`, `${TAG}_0_1_0`].sort());   // tour 2 : une Map id → motif
   });
   it("une semaine jamais envoyée ne marque rien case par case (la ligne Plan senden le dit)", () => {
     expect(nichtGesendeteSchichten({ week: WEEK, waState: {}, stammdaten: STAMM }).size).toBe(0);
@@ -67,15 +67,14 @@ describe("D1 ② le renvoi : ces seules personnes, en un geste", () => {
 describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit à qui il renvoie", () => {
   it("PlanEdit calcule nichtGesendeteSchichten une fois, et la table du Kasten marque la cellule", () => {
     expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>nichtGesendeteSchichten\(/);
-    expect(APP).toMatch(/data-nicht-gesendet="1"/);
-    expect(APP).toMatch(/\{tt\("nicht gesendet"\)\}/);
+    expect(APP).toMatch(/<NichtGesendetMarke grund=\{ngS\}\/>/);
   });
   it("la carte de la grille de semaine porte la même marque", () => {
-    expect(APP).toMatch(/ngVon=\{\(bi,d,pi\)=>nichtGesendet\.has\(/);
-    expect(APP).toMatch(/t\.ng&&<span/);
+    expect(APP).toMatch(/ngVon=\{\(bi,d,pi\)=>nichtGesendet\.get\(/);
+    expect(APP).toMatch(/<NichtGesendetMarke grund=\{t\.ng\}\/>/);
   });
   it("le bouton, quand la semaine a déjà été envoyée, dit qu'il ne renvoie qu'aux nicht Gesendeten", () => {
-    expect(KNOPF).toMatch(/tt\("An nicht Gesendete senden"\)/);
+    expect(KNOPF).toMatch(/tt\("Nicht gesendete Schichten senden"\)/);
     expect(KNOPF).toMatch(/versandUnvollstaendig\(/);
   });
   it("App.jsx garde exactement 22520 lignes", () => {

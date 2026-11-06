@@ -9,6 +9,7 @@
 //  le nom, par `gleicherName`, comme avant.
 // ============================================================
 import { clean, gleicherName } from "./format.js";
+import { maByName } from "./lohn.js";
 
 export function istMeineSchicht(e, me, name) {
   if (!e) return false;
@@ -16,4 +17,18 @@ export function istMeineSchicht(e, me, name) {
   const fiche = clean((me && me.id) || "");
   if (zelle && fiche) return zelle === fiche;
   return gleicherName(e.name, name);
+}
+
+//  Tour 2 (relecture A, bloquant 2) — LA FICHE DE LA SESSION. MA() prenait
+//  `maByName(sd, name)` : le PREMIER homonyme. La session ma-2 perdait sa
+//  cellule ma-2 et voyait celle de ma-1. La session connaît son maId
+//  (account.mitarbeiter_id) : il décide ; le nom n'est qu'un repli, quand la
+//  session n'en porte pas ou qu'il ne désigne aucune fiche.
+export function meineFiche(sd, name, maId) {
+  const id = clean(maId || "");
+  if (id) {
+    const f = ((sd && sd.mitarbeiter) || []).find((m) => m && clean(m.id || "") === id);
+    if (f) return f;
+  }
+  return maByName(sd, name);
 }

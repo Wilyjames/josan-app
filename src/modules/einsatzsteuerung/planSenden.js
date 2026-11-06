@@ -129,10 +129,12 @@ export function weltFuerMa(data, name, waState, heute) {
  *  (l'horloge des Bestätigungen, 07.10) — l'envoi in-app ET le lien wa.me
  *  la posent tous deux, une seule autorité.
  */
-export function planSendenLage({ week, waState, stammdaten, eins = null }) {
-  const einsaetze = eins || planSendenEinsaetze(week);
+export function planSendenLage({ week, waState, stammdaten, eins = null, ausser = null }) {
+  //  LAUF 4 · tour 2 (M2) : `ausser` = le même filtre que l'envoi (refus,
+  //  absence accordée) — le compteur ne promet plus ce que le clic n'enverra pas.
+  const einsaetze = (eins || planSendenEinsaetze(week)).filter((e) => !(ausser && ausser(e)));
   const alle = planEmpfaenger(einsaetze);
-  const mitFiche = alle.filter((n) => maByName(stammdaten, n));
+  const mitFiche = alle.filter((n) => ficheFuer(stammdaten, n, einsaetze));
   const ws = waState || {};
   const offen = mitFiche.filter((n) => !ws[wKey(week && week.tag, n)]);
   // ------------------------------------------------------------
@@ -180,21 +182,50 @@ export function planSendenLage({ week, waState, stammdaten, eins = null }) {
  *  Une semaine jamais envoyée ne marque rien case par case : elle est
  *  entièrement à envoyer, et la ligne « Plan senden » le dit déjà.
  */
-export function nichtGesendeteSchichten({ week, waState, stammdaten }) {
-  const out = new Set();
+export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = null }) {
+  //  Tour 2 (relecture A) : rend une Map id → « neu » (la personne n'a jamais
+  //  reçu cette semaine) | « geaendert » (le JOUR du Kasten — donc la Schicht ou
+  //  son équipe — a changé après son envoi : `stand` est tenu au grain du jour,
+  //  la marque le dit honnêtement) ; `ausser` écarte ce que l'envoi écarte (M2).
+  const out = new Map();
   if (!week || !week.tag) return out;
   const ws = waState || {};
   const praefix = `${week.tag}_`;
   if (!Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k])) return out;
-  for (const e of planSendenEinsaetze(week)) {
-    if (!e || !e.name || !maByName(stammdaten, e.name)) continue;
+  const einsaetze = planSendenEinsaetze(week).filter((e) => !(ausser && ausser(e)));
+  for (const e of einsaetze) {
+    if (!e || !e.name || !ficheFuer(stammdaten, e.name, einsaetze)) continue;
     const gesendet = ws[wKey(week.tag, e.name)];
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const am = D && D.stand && D.stand.am;
-    if (!gesendet || (am && am > gesendet)) out.add(`${week.tag}_${e.block}_${e.tag}_${e.pi}`);
+    const grund = !gesendet ? "neu" : (am && am > gesendet) ? "geaendert" : null;
+    if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
   }
   return out;
+}
+
+/** Tour 2 (M2) — le filtre de l'envoi, en prédicat synchrone : une Schicht
+ *  refusée (conf2 « abgelehnt ») ou couverte par une absence accordée. */
+export function planAusschluss({ statusMap = null, antraege = [], freigaben = null, monday = null } = {}) {
+  const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], freigaben, monday });
+  return (e) => !!e && (!!abw(e)
+    || !!(statusMap && typeof statusMap.get === "function" && (statusMap.get(e.id) || {}).st === "abgelehnt"));
+}
+
+/** Tour 2 (M3) — la fiche d'un destinataire : par le maId que ses Schichten
+ *  portent d'abord (une cellule « Jon Doe » + ma-7 est la fiche ma-7), par le
+ *  nom sinon. */
+function ficheFuer(stammdaten, name, einsaetze) {
+  const k = namensSchluessel(name);
+  const liste = (stammdaten && stammdaten.mitarbeiter) || [];
+  for (const e of einsaetze || []) {
+    const id = e && e.maId ? String(e.maId).trim() : "";
+    if (!id || namensSchluessel(e.name) !== k) continue;
+    const f = liste.find((m) => m && String(m.id || "").trim() === id);
+    if (f) return f;
+  }
+  return maByName(stammdaten, name);
 }
 
 /**
@@ -249,7 +280,9 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
-  names.forEach((n) => { const m = maByName(stammdaten, n); if (!m) { ohneStamm.push(n); return; }
+  const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
+  names.forEach((n) => { const m = ficheFuer(stammdaten, n, einsaetze); if (!m) { ohneStamm.push(n); return; }
+    if (m.name && namensSchluessel(m.name) !== namensSchluessel(n)) ficheName.set(n, m.name);
     add.push({ id: uid(), maId: m.id, name: n, from: "dispo", topic: "allgemein",
       //  Le plan part dans la langue de la FICHE, comme la relance du board.
       text: planNachricht(n, week, einsaetze, wi, hinweise, stammdaten, { sprache: m.sprache || "", wochen }),
@@ -265,7 +298,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (state:wa ne les porte pas) et le prochain clic les reprend.
   let waOk = true;
   try {
-    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); ficheName.forEach((f) => { ws[wKey(week.tag, f)] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
     const rw = await rueckmeldung(waZusage, "state:wa");
     waOk = !!(rw && rw.ok);
   } catch (e) { console.warn("[plan] state:wa", e); waOk = false; }
