@@ -5,6 +5,13 @@
 > - Aucun secret, aucun e-mail, aucun nom réel, aucun identifiant de modèle. Un profil se désigne par son uuid.
 > - Le bloc **PROMPT DE REPRISE** est au § 12.
 
+> **MISE À JOUR (06.11 ~19 h 55) — tour 4 R6, ist-maid et R7 RENDUS ; plan de clôture au § 13**
+> - Tour 4 R6 : `0aab5393e` (patch-id `a0420205c..0aab5393e` = `1d73e8b841f9`), mutants 21/21, en relecture (PREUVE-R6-T4).
+> - ist-maid : `coord/ist-maid` `674b44a8f` (patch-id `0da52d588..674b44a8f` = `fe03f4e9b8d0`), App.jsx :490/:2050 sous jeton, mutants 15/15 + 1/1.
+> - R7 : `coord/ist-maid-r7` `2014e9bf2` (patch-id `a0420205c..2014e9bf2` = `e7850f2de56a`), VERROUILLÉ, banc 10/10, mutants 10/10.
+> - Relecture groupée ist-maid + R7 en cours (coord/preuves-ist-maid). Mineurs R6 T3 : tous couverts par le tour 4 (n-1…n-4c), aucun reste.
+> - ETAT `7849dc0cb`.
+
 > **MISE À JOUR (06.11 ~19 h 35) — R6 FAIT, tour 4 en cours, mandat ist-maid ouvert**
 > - Coordination : **session_016ocQJaH35WqXWHrxctauHm** (remplace l'ancienne). Clause 548 levée par Wilfrid.
 > - **R6 tour 3 ACCEPTÉ** (preuve `eff331081`, PREUVE-R6-T3.md : 0 bloquant, 0 majeur, 4 mineurs).
@@ -468,3 +475,24 @@ Règles dures : ni prod, ni staging, ni base réelle en écriture, ni SQL à la 
 État : tête coord/okt-umschluesseln = a0420205c (tour 3 de la relecture R6, au-dessus de a1f8d7964, patch-id f09965ccdcb3), poussé ; mutants 24/24 morts ; RENDU envoyé ; ETAT 0b71b7ed0. Prochain geste : lire les messages de la coordination et attendre le verdict de la relecture a1f8d7964..a0420205c. Rejeté → corriger au-dessus (rouge sur le parent, vert, mutants, eslint, deux contrôles LAUF 4, push, ligne d'état, RENDU). Accepté → rien : la coordination joue R6 staging (21) puis prod (14). Aucun --anwenden de ta part.
 Fin des messages de commit : « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> » et « Claude-Session: https://claude.ai/code/session_01UVC4Suq5JXKNDi1vPkzwr2 ».
 ```
+
+## 13. PLAN CHIFFRÉ DE CLÔTURE (06.11 ~19 h 55)
+
+Ce qui reste avant que le lot okt soit clos. « Moi » = la fenêtre okt ; « coord » = la coordination.
+Coûts : temps de fenêtre estimé, et ordre de grandeur des tokens.
+
+| # | geste | qui | dépend de | coût | critère de fin |
+|---|---|---|---|---|---|
+| 1 | Verdict de la relecture R6 T4 (`a0420205c..0aab5393e`) | coord | — | — | ACCEPTÉ, ou liste de défauts |
+| 1b | Si rejeté : corrections au-dessus de `0aab5393e` (rouge, vert, mutants, eslint, 2 contrôles, push, ETAT, RENDU) | moi | 1 | 30–60 min, ~150 k | nouveau RENDU |
+| 2 | Verdict de la relecture groupée ist-maid (`674b44a8f`) + R7 (`2014e9bf2`) | coord | — | — | ACCEPTÉ, ou liste |
+| 2b | Si rejeté : corrections sur la branche concernée ; si la règle pure change, la recopier À L'IDENTIQUE sur l'autre branche et mettre à jour les empreintes sha256 des deux bancs d'identité | moi | 2 | 30–90 min, ~200 k | nouveau RENDU, les deux bancs d'identité verts |
+| 3 | Jouer R7 : staging (plan, `--erwartet`, `--anwenden`, `--pruefen`) puis prod (attendu : 106) | coord | 2 | ~15 min | `--pruefen` 0 écart dans les deux mondes ; verrou remis à false |
+| 4 | Contrôle d'après : rejouer `docs/IST-MAID/r7-comptage-ist-maid-sur.sql` en prod | coord (ou moi en lecture) | 3 | 5 min | `sicher` 0, `schon_maid` 106, `gesamt` 106 (ou plus, avec des cases neuves qui portent leur maId) |
+| 5 | Train : `coord/ist-maid` (code de l'app, App.jsx sous jeton) vers `v2-socle` | coord | 2 | selon le train | fusionné ; `coord/okt-umschluesseln` et `coord/ist-maid-r7` NE sont PAS fusionnés dans l'app (lignée des outils) |
+| 6 | Après le train : vérifier qu'une case Ist saisie dans l'app porte son maId (lecture prod d'une case du jour) | moi (lecture) | 5 + déploiement | 10 min, ~20 k | une case neuve avec `maId` |
+| 7 | Passation finale de ce fichier : tout « FAIT », têtes et patch-id finaux, verrous false | moi | 1, 3, 4 | 15 min, ~30 k | `lots/okt.md` à jour, ETAT posée |
+
+Ouvert, SANS action (décisions déjà prises) : R1 sans objet (2 avis vers une fiche sans compte) ; `production-factory-reset` fermé ; `staging-sol` staging seulement.
+Rien d'autre n'est en file pour okt. Si 1, 2, 3 et 4 sont verts, le lot est clos après 7 (et 6 dès que le déploiement a eu lieu).
+
