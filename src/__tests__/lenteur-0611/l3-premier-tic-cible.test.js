@@ -10,7 +10,7 @@
 //  30 min reste (horloges en retard, S060-2), comptée depuis ce premier tic.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { versionsTout, VERSIONS_TOUT_MAX_ZEILEN } from "../../lib/versionsTout.js";
+import { versionsTout, VERSIONS_TOUT_MAX_ZEILEN, BOOT_SCHLUESSEL } from "../../lib/versionsTout.js";
 import { aenderungsAbgleich } from "../../lib/echtzeitAbgleich.js";
 
 function welt({ bekannt } = {}) {
@@ -25,7 +25,9 @@ function welt({ bekannt } = {}) {
     storage: { aenderungenSeit: async () => w.zeilen.map((z) => ({ ...z })) },
     abgleich: aenderungsAbgleich({ jetztMs: () => w.uhr }),
     planifie: (c) => { if (c && c.key) w.gezielt.push(c.key); else w.alles++; },
-    bekannt: (k) => (w.bekannt.has(k) ? { da: true, v: w.bekannt.get(k) } : null),
+    // démarrage sain : chaque clé lue au démarrage a sa version (les lectures tombées : l3b-lecture-tombee)
+    bekannt: (k) => (w.bekannt.has(k) ? { da: true, v: w.bekannt.get(k) } : BOOT_SCHLUESSEL.includes(k) ? { da: true, v: 1 } : null),
+    gefallen: () => false,
     jetztMs: () => w.uhr,
   });
   return w;
