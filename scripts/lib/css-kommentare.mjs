@@ -9,8 +9,12 @@
 //  offener Kommentar über ein ${…} hinweg bleibt, wie er ist ; JS-Strings,
 //  Regex und alles außerhalb von Template-Strings werden nie angefasst.
 //  Banc : src/__tests__/r355-css-kommentare-build.test.js
+//  06.11.2026 · r355-2 : le filtre du plugin (cssKommentareFilter, en bas) prend
+//  src/styles/** à toute profondeur ; l'étape des blancs garde son périmètre.
 // ============================================================
 import { parseAst } from "vite";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const KOMMENTAR = /\/\*[\s\S]*?\*\//g;
 
@@ -89,15 +93,54 @@ export function cssLeerraumKuerzen(code) {
   return { code: aus, entfernt };
 }
 
-/** Vite : nur im Build, nur src/styles.js und src/styles/*.js (tablet.js … per ${…} eingefügt). */
+// 06.11.2026 · r355-2 (décision du coordinateur, 00:08 UTC) — LE FILTRE DU PLUGIN, SOUS SA SEULE FORME.
+// Mesuré sur la prod (ca85b48a4, stil-DMY4Xo0K.js) : l'ancien motif /\/src\/styles(\.js|\/[^/]+\.js)$/
+// ne prenait que src/styles.js et les fichiers posés directement dans src/styles ; les 19 fichiers du
+// sous-dossier refonte/ (branché par qualitaet.js) n'étaient jamais nettoyés : 188 commentaires CSS servis.
+// Le filtre est désormais exporté ; le plugin ci-dessous et le banc r355 emploient le même.
+//  · Il prend src/styles.js et tout fichier .js de src/styles, À TOUTE PROFONDEUR, et rien d'autre.
+//  · Il ne regarde que sous la racine de CE dépôt (celle de ce fichier, scripts/lib → ../..) : un dépôt
+//    cloné sous un dossier nommé …/src/styles/ ne fait pas transformer toute l'app ni node_modules.
+//  · L'étape des blancs (P18-Zusatz) garde son périmètre d'origine, src/styles.js et les fichiers posés
+//    directement dans src/styles : la CSS servie, commentaires retirés, reste identique octet pour
+//    octet (point 4 de la décision). L'étendre à refonte/ changerait des blancs servis : autre décision.
+const RACINE = (() => {
+  const r = fileURLToPath(new URL("../../", import.meta.url));
+  let echt = r;
+  try { echt = fs.realpathSync(r); } catch { echt = r; }
+  return echt.split("\\").join("/").replace(/\/$/, "");
+})();
+
+/** Le chemin d'un id de Vite sous la racine du dépôt (sans requête ?…, barres \ admises) ; null hors de la racine. */
+function sousRacine(id) {
+  const p = String(id).split("?")[0].split("\\").join("/");
+  return p.startsWith(RACINE + "/") ? p.slice(RACINE.length + 1) : null;
+}
+
+/** LE filtre du plugin : src/styles.js et tout fichier .js de src/styles, à toute profondeur (refonte/ compris).
+ *  `id` : l'identifiant de module que Vite passe à `transform` (chemin absolu). */
+export function cssKommentareFilter(id) {
+  const r = sousRacine(id);
+  return r !== null && /^src\/styles(?:\.js|\/(?:[^/]+\/)*[^/]+\.js)$/.test(r);
+}
+
+/** Le périmètre de l'étape des blancs, inchangé depuis P18-Zusatz : src/styles.js et les seuls fichiers .js
+ *  posés directement dans src/styles (pas les sous-dossiers). */
+export function cssLeerraumFilter(id) {
+  const r = sousRacine(id);
+  return r !== null && /^src\/styles(?:\.js|\/[^/]+\.js)$/.test(r);
+}
+
+/** Vite : seulement au build. Le plugin ne prend que ce que prend `cssKommentareFilter` : il en retire les
+ *  commentaires CSS ; puis, dans le seul périmètre de `cssLeerraumFilter`, les blancs (tablet.js … insérés par ${…}). */
 export function cssKommentarePlugin() {
   return {
     name: "josan-css-kommentare",
     apply: "build",
     transform(code, id) {
-      if (!/\/src\/styles(\.js|\/[^/]+\.js)$/.test(id.split("?")[0].split("\\").join("/"))) return null;
+      if (!cssKommentareFilter(id)) return null;
       const k = cssKommentareEntfernen(code);
-      const l = cssLeerraumKuerzen(k.code);
+      const l = cssLeerraumFilter(id) ? cssLeerraumKuerzen(k.code) : { code: k.code, entfernt: 0 };
       return k.entfernt + l.entfernt ? { code: l.code, map: null } : null;
     },
   };
