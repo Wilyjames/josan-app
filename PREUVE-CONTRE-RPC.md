@@ -72,7 +72,7 @@ Voir `mutants-contre-rpc.txt` et `mut-contre-rpc.sh`. Le témoin donne 50/50.
   `state:msgs` et `state:verwaltung`, et `zeitbefund` pour `state:wa`. La cause est le hotfix c)
   (`durchfuehrung/repository.js:33,463` lit `state:wa`). Correction : `node scripts/echtzeit-karte.mjs`,
   puis committer la carte. Cela ne bloque pas la pose SQL, mais ce banc fera tomber le train.
-- **m-1 · M8 survit** (clé KV présente mais vide), lignes 116–117 de 150600. Le code est correct
+- **m-1 · M8 survit** (clé KV présente mais vide), ligne 114 de 150600. Le code est correct
   (plus strict). Il manque seulement un banc.
 - **m-2 · Le juge passe deux fois** quand le MA passe par une RPC : `woche_bestaetigen` et
   `rpc_schicht_antwort` appellent `zuweisung_antwort_anwenden`, ce qui déclenche trg_05, alors que
