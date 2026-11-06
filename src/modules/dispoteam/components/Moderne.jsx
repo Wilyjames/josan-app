@@ -7,7 +7,7 @@ import { useLangDruck } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import DtIcon from "./DtIcon.jsx";
 import { EMOJI_GRUPPEN, emojiSuche, emojisDerGruppe, zuletztLesen, zuletztMerken } from "../emojiTabelle.js";
-import { hakenStand, quittungText, reaktionenListe, REAKTIONEN_SCHNELL, STATUS_SCHNELL, STATUS_DAUER, STATUS_MAX, statusZeile } from "../modern.js";
+import { hakenStand, quittungText, reaktionenListe, REAKTIONEN_SCHNELL, STATUS_SCHNELL, STATUS_DAUER, STATUS_MAX, statusZeile, zitatName } from "../modern.js";
 
 const HAKEN_WORT = { wartet: "Wird gesendet", fehler: "Nicht gesendet", gesendet: "Gesendet", zugestellt: "Zugestellt", gelesen: "Gelesen" };
 
@@ -118,11 +118,11 @@ export function StatusText({ status, klasse = "" }) {
 }
 
 /** 4.5 · Das Zitat in der Blase — klickbar : rollt zum Original. */
-export function ZitatKarte({ z, onZiel }) {
+export function ZitatKarte({ z, onZiel, ich = null }) {
   if (!z) return null;
   return (
     <button type="button" className="dt-zitat" onClick={() => onZiel(z.id)} data-anker={"dispoteam.zitat." + z.id}>
-      <b>{z.name || tt("Nachricht")}</b><span>{z.text}</span>
+      <b>{zitatName(z, ich) || tt("Nachricht")}</b><span>{z.text}</span>
     </button>
   );
 }

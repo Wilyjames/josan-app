@@ -6,7 +6,7 @@
 //  montiert (App.jsx, `Dispo`), also meldet sich nie eine Mitarbeiter-Sitzung. Sie hört auf
 //  `dispoteam:oeffnen` (Leiste der Kommunikation-Zentrale, Glocke).
 // ============================================================
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
@@ -14,7 +14,7 @@ import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
 import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
 import DtIcon from "./DtIcon.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
-import { zuzustellen } from "../modern.js";
+import { zuzustellen, zustellerBauen } from "../modern.js";
 import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
 import { gruppeUngelesen } from "../gruppe.js";
 import { istTestkonto } from "../logic.js";
@@ -47,15 +47,14 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich, uhr]);   // eslint-disable-line react-hooks/exhaustive-deps
   // 06.11 · Teil 4.1 : « zugestellt » — dieses Gerät hat sie bekommen (Laden oder Echtzeit).
   // EINE gebündelte Schreibung je Ankunft, nie eine je Nachricht ; nichts Neues → nichts.
-  const zustellung = useRef(false);
+  // M14 (relecture P4) : une écriture à la fois ; une arrivée pendant le vol est relancée après, jamais sautée.
+  const [zusteller] = useState(() => zustellerBauen(({ ich: wer, onListe: fertig }) => dispoNachrichtenRepository.zustellen(wer)
+    .then((r) => { if (r && r.gesetzt && r.liste && fertig) fertig(r.liste); })
+    .catch((e) => console.warn("[dispoteam] zugestellt", e))));
   const zuZustellen = useMemo(() => (email ? zuzustellen(dispoMsgs, { email, id: ich.kontoId }).join(",") : ""), [dispoMsgs, email, ich.kontoId]);
   useEffect(() => {
-    if (!zuZustellen || zustellung.current) return;
-    zustellung.current = true;
-    dispoNachrichtenRepository.zustellen({ email, id: ich.kontoId })
-      .then((r) => { if (r && r.gesetzt && r.liste && onListe) onListe(r.liste); })
-      .catch((e) => console.warn("[dispoteam] zugestellt", e))
-      .finally(() => { zustellung.current = false; });
+    if (!zuZustellen) return;
+    zusteller.anstossen({ ich: { email, id: ich.kontoId }, onListe });
   }, [zuZustellen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
   // 06.11 (Relecture m5) : die Pastille zählt nur, was das Fenster auch zeigt (Kollegen des Verzeichnisses).

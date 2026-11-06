@@ -25,7 +25,7 @@ import {
   gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -189,7 +189,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
       <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "") + (gross ? " dt-gross" : "")} data-art={art}
         {...(reagierbar ? druck : {})}>
         {mitglieder && !mein && <b className="dt-autor" data-anker="dispoteam.gruppe.autor">{m.fromName || tt("Kollege")}</b>}
-        {m.zitat && <ZitatKarte z={m.zitat} onZiel={h.onZitat} />}
+        {m.zitat && <ZitatKarte z={m.zitat} ich={ich} onZiel={h.onZitat} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
         {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
           {art === "erinnerung" && m.sichtbarAb && <span className="dt-art-zeit">{plan ? tt("geplant für") + " " : ""}{datumZeit(m.sichtbarAb)}</span>}</div>}
@@ -521,7 +521,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         </div>
         {offlineHinweis(kollege) && !(art === "erinnerung" && fuerMich) && <p className="dt-offline" data-anker="dispoteam.offline"><span className="dt-punkt-aus" aria-hidden="true" />{tt(offlineHinweis(kollege))}</p>}
         {zitat && <div className="dt-zitat-band" data-anker="dispoteam.zitat.band"><DtIcon name="antworten" groesse={16} />
-          <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitat.name || name}</b><span>{zitat.text}</span></span>
+          <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitatName(zitat, ich, name)}</b><span>{zitat.text}</span></span>
           <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
         {emojiOffen && <EmojiWahl onWahl={emojiEinfuegen} onZu={() => setEmojiOffen(false)} />}
         <div className="dt-eingabe">
@@ -636,7 +636,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
                 <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
                 {schnellwahl(alle).length > 0 && <div className="dt-schnell">{schnellwahl(alle).map((k) => (
                   <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>
-                    <TeamAvatar email={k.email} name={wer(k)} online={k.online} groesse="s" /><span>{wer(k)}</span>
+                    <TeamAvatar email={k.email} name={wer(k)} online={k.online} groesse="s" zustand={k.zustand} /><span>{wer(k)}</span>
                   </button>))}</div>}
               </div>}
         </div>

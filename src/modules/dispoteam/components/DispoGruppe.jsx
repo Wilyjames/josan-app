@@ -17,7 +17,7 @@ import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, GRUPPE_ID, GRUPPE
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useMinute } from "../hooks.js";
-import { mitTagen, zitatBauen } from "../modern.js";
+import { mitTagen, zitatBauen, zitatName } from "../modern.js";
 import { istVon, TEXT_MAX } from "../logic.js";
 
 const neueId = () => "dg-" + (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
@@ -109,7 +109,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
       </div>
       <div className="dt-composer">
         {zitat && <div className="dt-zitat-band" data-anker="dispoteam.zitat.band"><DtIcon name="antworten" groesse={16} />
-          <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitat.name}</b><span>{zitat.text}</span></span>
+          <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitatName(zitat, meinIch)}</b><span>{zitat.text}</span></span>
           <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
         {emojiOffen && <EmojiWahl onWahl={(e) => { setText(text + e); setEmojiOffen(false); }} onZu={() => setEmojiOffen(false)} />}
         <div className="dt-eingabe">

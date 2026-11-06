@@ -596,7 +596,8 @@ export function nachrichtenZusammenfuehren(server, alt, neu) {
     aus.push(vermerkeSetzen({ ...felder, readBy: vereinigt(m.readBy, mn.readBy) }, {
       zugestellt: zeitKartenVereinigen(m.zugestellt, mn.zugestellt),
       gelesenAm: zeitKartenVereinigen(m.gelesenAm, mn.gelesenAm),
-      reaktionen: reaktionenZusammenfuehren(m.reaktionen, ma ? ma.reaktionen : m.reaktionen, mn.reaktionen),
+      // m5 (relecture P4) : sans « alt », la base du diff est VIDE — on ajoute, on ne retire rien aux autres.
+      reaktionen: reaktionenZusammenfuehren(m.reaktionen, ma ? ma.reaktionen : {}, mn.reaktionen),
     }));
   }
   for (const m of n.values()) if (!a.has(m.id) && !sIds.has(m.id)) aus.push(m);   // neu

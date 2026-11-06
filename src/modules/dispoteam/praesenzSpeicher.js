@@ -75,3 +75,12 @@ export function schreibtMelden(an, jetzt = Date.now()) {
   try { Promise.resolve(sender(em(an))).catch(() => {}); } catch { /* best-effort */ }
   return true;
 }
+
+/** m6 (relecture P4) : un « schreibt » reçu ne compte que si `von` est une clé de présence du
+ *  canal (pas moi) et s'il s'adresse à moi ou à la Gruppe « Dispo ». */
+export function schreibtPruefen(p, praesenzStand, meinKonto) {
+  const von = em(p && p.von), an = em(p && p.an), ich = em(meinKonto);
+  if (!von || !an || !ich || von === ich) return false;
+  if (!Object.prototype.hasOwnProperty.call(praesenzStand || {}, von)) return false;
+  return an === ich || an === "gruppe:dispo";
+}

@@ -16,6 +16,7 @@
 //  4.5 « schreibt… », Zitat, Tagestrenner — KEIN Bearbeiten, KEIN Löschen.
 // ============================================================
 import { kennungen, em, uhrzeit, istVon, geplant, istTestkonto } from "./logic.js";
+import { personName } from "../../lib/roles.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -317,11 +318,38 @@ export const ZITAT_MAX = 120;
 export function zitatBauen(m) {
   if (!m || !clean(m.id)) return null;
   const text = clean(m.text) || clean(m.titel) || (m.dateiName ? "📎 " + clean(m.dateiName) : "") || (m.art === "audio" ? "🎤 Sprachnachricht" : "");
-  return { id: clean(m.id), von: em(m.fromId || m.from), name: clean(m.fromName), text: text.slice(0, ZITAT_MAX) };
+  // m3 (relecture P4) : jamais l'e-mail comme « von » — sans fromId, pas de citation.
+  if (!clean(m.fromId) || clean(m.fromId).includes("@")) return null;
+  return { id: clean(m.id), von: em(m.fromId), name: clean(m.fromName), text: text.slice(0, ZITAT_MAX) };
 }
 export function zitatNorm(z) {
-  if (!z || !clean(z.id)) return null;
+  if (!z || !clean(z.id) || !clean(z.von) || clean(z.von).includes("@")) return null;
   return { id: clean(z.id), von: em(z.von), name: clean(z.name).includes("@") ? "" : clean(z.name).slice(0, 80), text: clean(z.text).slice(0, ZITAT_MAX) };
+}
+
+/** m3 : le nom d'une citation — par la fonction de nom unique (personName), jamais une adresse ;
+ *  ma propre citation porte MON nom ; sinon le nom du collègue donné, sinon « Kollege ». */
+export function zitatName(z, ich = null, kollegeName = "") {
+  if (!z) return "";
+  if (ich && kennungen(ich).includes(em(z.von))) return personName(clean(ich.email), null, clean(ich.name));
+  const n = clean(z.name);
+  return n ? personName("", null, n) : clean(kollegeName) || "Kollege";
+}
+
+/** M14 (relecture P4) : une écriture à la fois ; une demande pendant le vol est relancée APRÈS (la dernière gagne). */
+export function zustellerBauen(lauf) {
+  let fliegt = false, nochmal = null;
+  const anstossen = (arg) => {
+    if (fliegt) { nochmal = { arg }; return; }
+    fliegt = true;
+    let p;
+    try { p = Promise.resolve(lauf(arg)); } catch { p = Promise.resolve(); }
+    p.catch(() => {}).finally(() => {
+      fliegt = false;
+      if (nochmal) { const n = nochmal; nochmal = null; anstossen(n.arg); }
+    });
+  };
+  return { anstossen };
 }
 
 const WOCHENTAG = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];

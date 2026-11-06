@@ -29,3 +29,97 @@ describe("M4 · statut côté serveur", () => {
     expect(rpc).toHaveBeenCalledTimes(1);
   });
 });
+
+// ---- mineurs P4 ------------------------------------------------------------
+import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import { EMOJIS, emojiSuche } from "../emojiTabelle.js";
+import { zitatBauen, zitatNorm, zitatName, statusVon, zustellerBauen } from "../modern.js";
+import { nachrichtenZusammenfuehren } from "../logic.js";
+import { schreibtPruefen } from "../praesenzSpeicher.js";
+import DispoTeamPanel from "../components/DispoTeamPanel.jsx";
+import { ZitatKarte } from "../components/Moderne.jsx";
+
+describe("m2 · emojis", () => {
+  it("aucun emoji en double ; « wasser » : des clés React uniques", () => {
+    const z = EMOJIS.map((x) => x.e);
+    expect(z.length).toBe(new Set(z).size);
+    const w = emojiSuche("wasser").map((x) => x.e);
+    expect(w).toContain("💧");
+    expect(w.length).toBe(new Set(w).size);
+  });
+});
+
+describe("m3 · citation", () => {
+  it("sans fromId : pas de citation (jamais d'e-mail stocké) ; avec : von = l'id", () => {
+    expect(zitatBauen({ id: "a", from: "tom.leiter@example.test", text: "x" })).toBeNull();
+    expect(zitatBauen({ id: "a", from: "tom.leiter@example.test", fromId: "k-tom", fromName: "Tom Leiter", text: "x" }).von).toBe("k-tom");
+    expect(zitatNorm({ id: "a", von: "tom.leiter@example.test", name: "Tom", text: "x" }), "une adresse comme von : refusée").toBeNull();
+  });
+  it("le nom passe par la fonction de nom unique ; ma propre citation porte MON nom", () => {
+    const ich = { email: "ida@example.test", kontoId: "k-ida", name: "Ida Ich" };
+    expect(zitatName({ von: "k-x", name: "max.muster@firma.example" }, ich)).toBe("Max Muster");
+    expect(zitatName({ von: "k-ida", name: "" }, ich, "Ben Bauer")).toBe("Ida Ich");
+    expect(zitatName({ von: "k-ben", name: "" }, ich, "Ben Bauer")).toBe("Ben Bauer");
+    const html = renderToStaticMarkup(<ZitatKarte z={{ id: "a", von: "k-x", name: "max.muster@firma.example", text: "x" }} ich={ich} onZiel={() => {}} />);
+    expect(html).toContain("Max Muster");
+    expect(html).not.toContain("@");
+  });
+});
+
+describe("m5 / mutant M4 · fusion des réactions", () => {
+  const base = { id: "r1", from: "a@example.test", fromId: "k-a", text: "x", ts: "2026-11-06T09:00:00.000Z", readBy: [] };
+  it("U1 : entre deux appareils, la réaction de l'autre reste (serveur {👍:[k-c]}, alt {}, neu {👍:[k-b]})", () => {
+    const aus = nachrichtenZusammenfuehren([{ ...base, reaktionen: { "👍": ["k-c"] } }], [base], [{ ...base, reaktionen: { "👍": ["k-b"] } }]);
+    expect(aus[0].reaktionen).toEqual({ "👍": ["k-c", "k-b"] });
+  });
+  it("U2 : un message absent d'alt ne retire pas les réactions des autres", () => {
+    const aus = nachrichtenZusammenfuehren([{ ...base, reaktionen: { "👍": ["k-c"] } }], [], [{ ...base, readBy: ["k-b"] }]);
+    expect(aus[0].reaktionen).toEqual({ "👍": ["k-c"] });
+  });
+});
+
+describe("m6 · « schreibt… » à la réception", () => {
+  it("von doit être une clé de présence, pas moi ; an = moi ou la Gruppe", () => {
+    const anw = { "k-ben": [{}], "k-ida": [{}] };
+    expect(schreibtPruefen({ von: "k-ben", an: "k-ida" }, anw, "k-ida")).toBe(true);
+    expect(schreibtPruefen({ von: "k-ben", an: "gruppe:dispo" }, anw, "k-ida")).toBe(true);
+    expect(schreibtPruefen({ von: "k-geist", an: "k-ida" }, anw, "k-ida"), "pas présent").toBe(false);
+    expect(schreibtPruefen({ von: "k-ida", an: "k-ida" }, anw, "k-ida"), "moi").toBe(false);
+    expect(schreibtPruefen({ von: "k-ben", an: "k-clara" }, anw, "k-ida"), "pas pour moi").toBe(false);
+  });
+});
+
+describe("m9 · la Schnellwahl montre « abwesend »", () => {
+  it("Clara abwesend : point orange dans la Schnellwahl", () => {
+    const P2 = { ...P, "clara@example.test": { email: "clara@example.test", name: "Clara Conrad", drole: "verwaltung", id: "k-clara" } };
+    const praesenz = { personen: [{ email: "clara@example.test", name: "Clara Conrad", kontoId: "k-clara", seit: "2026-11-06T08:00:00.000Z", zustand: "abwesend", abwesendSeit: "2026-11-06T09:00:00.000Z" }] };
+    const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><DispoTeamPanel ich={TOM} dispoProfiles={P2} dispoMsgs={[]} praesenz={praesenz} konten={null} /></QueryClientProvider>);
+    const s = html.slice(html.indexOf('class="dt-schnell"'));
+    expect(s).toContain("dt-punkt-weg");
+  });
+});
+
+describe("mutant M16 · statut lu tronqué à 80", () => {
+  it("un statut trop long au registre est lu à 80", () => {
+    const p = { "eva.einsatz@example.test": { ...P["eva.einsatz@example.test"], status: { text: "y".repeat(500), emoji: "☕", bis: null } } };
+    expect(statusVon(p, { email: "eva.einsatz@example.test" }).text).toBe("y".repeat(80));
+  });
+});
+
+describe("mutant M14 · zustellen : une arrivée pendant une écriture en vol n'est pas perdue", () => {
+  it("deuxième demande pendant le vol → relancée après", async () => {
+    let fertig;
+    const lauf = vi.fn(() => new Promise((f) => { fertig = f; }));
+    const z = zustellerBauen(lauf);
+    z.anstossen("eins");
+    z.anstossen("zwei");
+    expect(lauf).toHaveBeenCalledTimes(1);
+    fertig(); await new Promise((f) => setTimeout(f, 0));
+    expect(lauf).toHaveBeenCalledTimes(2);
+    expect(lauf.mock.calls[1][0]).toBe("zwei");
+    fertig(); await new Promise((f) => setTimeout(f, 0));
+    expect(lauf).toHaveBeenCalledTimes(2);
+  });
+});

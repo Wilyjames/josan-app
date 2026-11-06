@@ -277,7 +277,9 @@ describe("4.5 · schreibt…, Antworten, Tage — kein Bearbeiten, kein Löschen
     const o = an("o", BEN, IDA, { text: "Kommst du um 7?", fromName: "Ben Bau" });
     const r = nachrichtBauen({ id: "r", von: IDA, an: BEN, text: "Ja", zitat: zitatBauen(o) });
     expect(r.zitat).toEqual({ id: "o", von: "k-ben", name: "Ben Bau", text: "Kommst du um 7?" });
-    expect(nachrichtBauen({ id: "r2", von: IDA, an: BEN, text: "Ja", zitat: { id: "o", name: "x@example.test", text: "t" } }).zitat.name).toBe("");
+    expect(nachrichtBauen({ id: "r2", von: IDA, an: BEN, text: "Ja", zitat: { id: "o", von: "k-ben", name: "x@example.test", text: "t" } }).zitat.name).toBe("");
+    // m3 (relecture P4) : sans « von » (id du compte), pas de citation.
+    expect(nachrichtBauen({ id: "r3", von: IDA, an: BEN, text: "Ja", zitat: { id: "o", name: "Ben", text: "t" } }).zitat).toBeFalsy();
     const html = mal(<DispoTeamPanel ich={{ ...IDA, kontoId: "k-ida", name: "Ida", drole: "einsatzleiter" }} dispoProfiles={{ b: { email: BEN.email, id: BEN.id, name: "Ben" } }}
       dispoMsgs={[o, r]} praesenz={{}} start={BEN.email} konten={null} />);
     expect(html).toContain('data-anker="dispoteam.zitat.o"');

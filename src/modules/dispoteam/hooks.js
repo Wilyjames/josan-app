@@ -22,7 +22,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
-import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen } from "./praesenzSpeicher.js";
+import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen, schreibtPruefen } from "./praesenzSpeicher.js";
 import { AKTIV_GRENZE_MS } from "./modern.js";
 import { gruppeLaden, gruppeMelderSetzen } from "./gruppeSpeicher.js";
 import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast, istTestkonto } from "./logic.js";
@@ -115,7 +115,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
           .on("presence", { event: "join" }, k.sync)
           .on("presence", { event: "leave" }, k.sync)
           // 06.11 · Teil 4.5 : « schreibt… » — Broadcast im selben Kanal, kein neuer.
-          .on("broadcast", { event: "schreibt" }, (e) => schreibtEmpfangen(e && e.payload))
+          .on("broadcast", { event: "schreibt" }, (e) => { const p = e && e.payload; if (schreibtPruefen(p, kanal.presenceState(), kontoId)) schreibtEmpfangen(p); })
           // 06.11 · Gruppe « Dispo » : jemand hat geschrieben (oder vermerkt) — neu lesen, im selben Kanal.
           .on("broadcast", { event: "gruppe" }, () => { gruppeLaden(); });
         const status = kanalStatusLeser(PRAESENZ_KANAL);
