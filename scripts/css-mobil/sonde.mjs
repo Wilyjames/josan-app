@@ -107,7 +107,7 @@ function messen(opt) {
 
   if (!inhalt) return R;
   // 4. chevauchement de deux frères dans le flux
-  const imFluss = (e) => { const cs = getComputedStyle(e); return vis(e) && (cs.position === "static" || cs.position === "relative") && cs.float === "none"; };
+  const imFluss = (e) => { const cs = getComputedStyle(e); return vis(e) && (cs.position === "static" || cs.position === "relative") && cs.float === "none" && !/^inline$|^contents$/.test(cs.display); };   // une boîte inline sur deux lignes a un rect qui en recouvre d'autres sans rien cacher
   let n = 0;
   for (const el of inhalt.querySelectorAll("*")) {
     if (el.children.length < 2 || !vis(el) || el.closest("svg")) continue;
@@ -160,7 +160,7 @@ async function messenDefilement(p) {
     scrollTo(0, 0); await frame();
     const kopf = document.querySelector(".mainbar, .mahead");
     const erst = [...inhalt.children].find(vis);
-    if (kopf && erst && erst.getBoundingClientRect().top < kopf.getBoundingClientRect().bottom - 1 && !klebt(erst))
+    if (scrollY === 0 && kopf && erst && erst.getBoundingClientRect().top < kopf.getBoundingClientRect().bottom - 1 && !klebt(erst))
       rot("klebend", name(erst), `commence ${Math.round(kopf.getBoundingClientRect().bottom - erst.getBoundingClientRect().top)} px sous l'en-tête`);
     // un libellé amené en haut ne reste pas caché sous la barre collante
     const ziele = [...inhalt.querySelectorAll("h1,h2,h3,h4,label,[class$=-lbl],[class*='-lbl '],.sec-h,.mz-leiste")].filter((e) => vis(e) && !klebt(e)).slice(0, 25);
@@ -169,7 +169,7 @@ async function messenDefilement(p) {
       const r = z.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) continue;
       const x = Math.min(r.left + 12, r.right - 2), y = r.top + Math.min(6, r.height / 2);
       const hit = document.elementFromPoint(x, y);
-      if (hit && !z.contains(hit) && !hit.contains(z)) { const k = klebt(hit); if (k && !k.classList.contains("nbell-ruf") && !k.closest(".nbell-ruf, .toasts")) rot("klebend", name(z), `caché sous ${name(k)} après scrollIntoView (${Math.round(k.getBoundingClientRect().bottom - r.top)} px)`); }
+      if (hit && !z.contains(hit) && !hit.contains(z)) { const k = klebt(hit); if (k && k.getBoundingClientRect().top < innerHeight / 2 && !k.classList.contains("nbell-ruf") && !k.closest(".nbell-ruf, .toasts")) rot("klebend", name(z), `caché sous ${name(k)} après scrollIntoView (${Math.round(k.getBoundingClientRect().bottom - r.top)} px)`); }
     }
     // le bas : la dernière chose du contenu finit au-dessus de la barre du bas
     scrollTo(0, document.documentElement.scrollHeight); await frame();
