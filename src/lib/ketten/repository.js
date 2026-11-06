@@ -67,7 +67,7 @@ import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
-  basisSignatur, kettenVorschau, dossierAbschluss,
+  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN,
 } from "./kette.js";
 import {
   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
@@ -1029,7 +1029,7 @@ const _kettenRoh = {
     // matrice (roles.js « Handlungsketten »), surcharge des Stammdaten comprise,
     // comme l'écran (`darfKetteSteuern`). Un profil vide est REFUSÉ.
     if (!rolle || !darfSchreiben(KETTEN_BEREICH, rolle, schreibRechteAktuell()))
-      return schrittRefus("falsche_rolle", { bereich: KETTEN_BEREICH });
+      return schrittRefus("falsche_rolle", { bereich: KETTEN_BEREICH, text: KETTE_ABBRECHEN_VERBOTEN });
     const am = txt(jetzt) || new Date().toISOString();
     const neu = { ...k, geaendertAm: am,
       abgebrochen: { am, von: person || null, rolle: rolle || null, grund: txt(grund),
