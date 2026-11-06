@@ -74,6 +74,15 @@ Réponds à Wilfrid en français, court. Tu tranches toi-même ce qui va dans le
   - coord/refonte-fix-c @ f7ef06f3f (assistenz, material, kommunikation, logistik, fuhrpark, qm, verwaltung).
   - Le tour 1 avait été refusé : nouveaux hex (b, c), le fil à 3 niveaux recouvrait l'en-tête collant du Wochenplan (a), opacité 0.6 à 2.53:1 (a).
   - **Attention : f8de52306 de K3 corrige déjà les 3 majeurs** (fil collant, ⧉⟳×, datum-feld.leer), et ils recoupent refonte-fix-a. Avant toute fusion, compare les deux et garde une seule version de chaque correctif.
+- **Verdicts du tour 2 (wglymzkzg, reçus à 05:45 UTC) :**
+  - **c f7ef06f3f : ACCEPTÉ.** Il peut aller dans B, après comparaison avec f8de52306.
+    - Limite hors du groupe c : le survol de la règle maison hautDeGamme.js:123 reste pâle, 1.73:1.
+    - Rouges déjà présents à la base : p0.design-premium et v10.ein-wort-bricht.
+  - **a 406b96a19 : REFUSÉ.** Le Wochenplan et le contraste sont réglés, mais l'écran LN régresse : la file .lnd-file (styles.js:13418, top 56px) passe sous la mainbar (36..93 px) avec un fil à 3 niveaux, à 1300 px et plus.
+    - Correctif proposé, dans le bloc 3 niveaux de kopf.js : `.lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px)}`, et max-height réduit de 36 px.
+    - Rappel : f8de52306 de K3 a déjà corrigé ces majeurs. Compare d'abord.
+  - **b 7fba0fd3e : REFUSÉ.** szene.js, bloc téléphone : `overflow-wrap:anywhere` sur .mod-bereich .ln-card-t viole la règle maison de v10.ein-wort-bricht-nicht-in-der-mitte. Mets `overflow-wrap:break-word` ou retire la règle.
+  - Le détail complet n'est disponible que dans le journal de l'ancienne session : quand le conteneur est réclamé, il est perdu.
   - Si ces branches sont perdues : base-toi sur f8de52306 et refais seulement les défauts que K3 n'a pas couverts (liste des 10 défauts : SYNC/GO.md, entrée 03:45 et 04:33).
 - **Autres branches :** juge coord/juge-harmonie e7cd1af39 ; r355 coord/r355 a9320827b (CSS comments 230 → 0).
 - **SYNC** : branche coord/sync-fenetres. Fichiers : SYNC/GO.md (le dernier en haut), SYNC/ETAT-*.md, SYNC/AUDIT-PROD-ca85b48a4.md, ce fichier SYNC/REPRISE-COORDINATEUR.md.

@@ -1,4 +1,27 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 06:28 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 07:00 Berlin
+
+## BANDEAU 07:00 Berlin (06:00 UTC) — pour le NOUVEAU coordinateur
+- Le coordinateur s'est arrêté à 06:47 Berlin (quota épuisé). Wilfrid, à 06:55 : « continuer le travail, le übergabe vient plus tard ». **serene CONTINUE** et remet ce bandeau à jour à chaque étape. S'il a plus d'une heure, serene s'est arrêtée : reprendre avec SYNC/REPRISE-serene-cray.md.
+- PROD = STAGING = f8de52306 (refonte/k3-coque, deploy:beide de K3 à 05:30 UTC). Le défaut de la cascade y est toujours : le hotfix n'y est pas. Personne n'ouvre l'app.
+- L'ordre du coordinateur (06:47), et où j'en suis :
+  1. **HOTFIX** (2 relecteurs), puis vérifier qu'il se pose sur f8de52306.
+     - En cours : l'agent de FIN (Opus 5) finit la passe des voisins. À 06:47, 60 bancs étaient faits. 6 étaient rouges, tous dans vt-lns, tous pour la même raison : ENOENT sur docs/AUTOPILOT/VT-LNS/DATENSATZ.json, un fichier absent du worktree clairsemé. C'est un rouge d'environnement, pas un défaut du hotfix ; l'agent doit les rejouer avec ce fichier.
+     - Ensuite, dans l'ordre : le commit (les sources, les bancs, et la seule retouche d'ancre de INVARIANTEN-LAUF-4.json), le 1er relecteur, puis le 2e, indépendant.
+     - Le worktree d'aujourd'hui ne diffère du patch poussé (SYNC/REPRISE-serene/hotfix-ca85-W.patch) que par trois tables, remises comme à ca85 (LIENS-LAUF-4, LIENS-PLAN, drehbuch 27.11), selon la règle de 06:11. Les sources sont les mêmes.
+     - **Pose sur f8de52306, à blanc** (objets seulement) :
+       - ca85b48a4 est un ancêtre de f8de52306 ;
+       - les 24 fichiers du hotfix et les 24 que K3 a changés depuis ca85 (17 dans src/styles/refonte) sont disjoints ;
+       - git merge-tree : aucun conflit.
+       Après le commit, je referai ce contrôle sur le vrai commit. Puis je jouerai le banc du hotfix et ceux de la cascade sur f8de52306 + hotfix.
+  2. **e09 pour B** : LANCÉ à 05:55 UTC (wf_eb937259-9ff). Son agent tourne en Opus 5 (vérifié dans meta.json).
+     - Il part directement du vrai B, 58a20d623 (coord/train21-wip), et non plus de ma reconstitution 4447d2665. Celle-ci ne diffère de B que par 13 tables de docs/ ; src y est identique.
+     - Le déroulé : un correctif puis une relecture adverse, 2 tours au plus.
+     - Le livrable : un commit au-dessus de 58a20d623, la ref refs/serene/e09-b-fix, un patch.
+     - **DÉCISION 11** : je l'ai lancé sans attendre la fin de l'agent de FIN. Sa passe finale dure : 60 bancs sur plusieurs centaines. La machine a de la marge : 4 cœurs, charge 1,3. La priorité reste au hotfix : si la charge dépasse 3, je mets e09 en pause.
+  3. **d5#2** : garde:d5#2 (Opus 5) est en cours depuis 05:23 UTC.
+  4. **Mon recyclage** : après ces trois livraisons.
+- **Correction** : au point 2 de « Pour Wilfrid », la phrase « Cette session K2 tourne en Opus 5 » était fausse. C'est une erreur de mon nettoyage des identifiants (7272d489e) : la session tourne en Opus 5.5. La phrase est corrigée ci-dessous.
+
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -6,7 +29,7 @@
      - j'ai mis en pause le travail de priorité basse (générateur du tutoriel, train 22) ;
      - je garde le hotfix, d5, r355, s53 et e09.
   2. **CLAUSE 548 (« Sonnet 5 et Opus 5, jamais 5.5 »), signalée par la relecture regression#4 d'e09.**
-     - Cette session K2 tourne en claude-opus-5-5 : c'est le modèle avec lequel le coordinateur l'a créée (configured_model), et je ne peux pas le changer moi-même.
+     - Cette session K2 tourne en Opus 5.5 : c'est le modèle avec lequel le coordinateur l'a créée (configured_model, et le modèle servi d'après get_session), et je ne peux pas le changer moi-même.
      - Depuis le 25.10, 4480 commits de la flotte sont signés « Claude Opus 5.5 », contre 721 « Opus 5 », dont tout le train 21 et refonte/k3-coque.
      - La skill lauf4-lot le dit aussi : « Un modèle 5.5 : seulement Sonnet 5 ou Opus 5 (clause 548) ».
      - Pour mettre K2 en Opus 5 : choisis Opus 5 dans le menu de cette session. Rien ne se perd.
@@ -36,8 +59,8 @@
      - Mis en PAUSE à 03:36 UTC à cause de l'alerte de quota : il passe après le hotfix, d5 et r355, comme le coordinateur l'a ordonné.
      - Il n'avait encore rien produit. Son worktree propre a été retiré, ses notes gardées (scratchpad/tuto-gen/explore).
      - Il repartira en Opus 5.
-  9. (03:40 UTC) **clause 548 : chaque NOUVEL agent de mes workflows tourne en claude-opus-5.**
-     - Vérifié avant : un agent d'essai (wf_16c046e1-9cb) est servi par claude-opus-5, d'après le champ model de sa réponse.
+  9. (03:40 UTC) **clause 548 : chaque NOUVEL agent de mes workflows tourne en Opus 5.**
+     - Vérifié avant : un agent d'essai (wf_16c046e1-9cb) est servi par Opus 5, d'après le champ model de sa réponse.
      - Ses commits portent la trace vraie : Co-Authored-By: Claude Opus 5.
      - Les agents en cours finissent leur tâche : les couper perdrait le travail du hotfix.
      - Leurs suites basculent à la frontière : arrêt du workflow, script passé par scratchpad/bascule548.py (les agents finis restent identiques, donc servis par le cache), puis reprise.
@@ -58,7 +81,7 @@
      - Ensuite je RECYCLE (mon contexte est à 476 k tokens, au-delà des 300 k de lauf4-lot), avec une note de reprise ici.
      - Hotfix (P1) : un 2e relecteur INDÉPENDANT, en Opus 5, après l'acceptation du premier. C'est la seule exception au GO 04:42. Le GO tient malgré « ultracode », un réglage serveur actif sur nos deux sessions depuis 04:33 UTC : si le quota tombe, toute la flotte s'arrête.
      - Je l'ai écrit dans scratchpad/edit548-hotfix-v2.py, qui remplace la v1 et sera appliqué à la frontière, avant bascule548. À chaque tour, le premier relecteur couvre les deux angles. S'il n'a aucun bloquant, le 2e passe (relecture:independant#<tour>) : il ne voit pas son rapport et suit sa propre méthode. Un bloquant de l'un ou de l'autre ouvre la reprise.
-     - Essai à blanc sur une copie, avec des agents simulés. Les 5 scénarios donnent l'ordre attendu : les deux acceptent ; le 2e rejette puis accepte ; le 1er rejette ; le 2e rejette à chaque tour (arrêt au tour 3) ; le 2e meurt. hotfix:ca85 garde son modèle (cache) ; tous les autres tournent en claude-opus-5.
+     - Essai à blanc sur une copie, avec des agents simulés. Les 5 scénarios donnent l'ordre attendu : les deux acceptent ; le 2e rejette puis accepte ; le 1er rejette ; le 2e rejette à chaque tour (arrêt au tour 3) ; le 2e meurt. hotfix:ca85 garde son modèle (cache) ; tous les autres tournent en Opus 5.
   **GO 06:25 du coordinateur** : Wilfrid a choisi « staging puis prod » pour la refonte ; la cible est donc B. Mon hotfix, dans B et vérifié par 2 relecteurs, est la condition 3 sur 5 avant le staging. On n'ouvre l'app du staging qu'après le hotfix, et jamais avant la décision sur la restauration.
   **Hotfix, 05:04-05:15 UTC** :
      - hotfix:ca85 (Opus 5.5) s'est arrêté à 05:04 UTC AVANT son commit, pendant la passe finale des voisins (139 fichiers sur 493). Le correctif est écrit et prouvé, sans commit, dans scratchpad/hotfix/ca85/W (26 fichiers modifiés et 1 neuf) :
@@ -67,7 +90,7 @@
        - chaîne au point fixe, portes 0/0, comptes fixes tenus, App.jsx intouché ;
        - point 4 : non confirmé.
      - Sauvegardes de W : scratchpad/hotfix/ca85/sauvegarde-serene-0510/ (le diff binaire, rejouable sur ca85, et un tar des fichiers modifiés et du fichier neuf), plus essai/sauvegarde-fin*/ des agents de fin.
-     - Agent de FIN ajouté (hotfix:ca85-fin, en claude-opus-5, tâche wk2hjl5xz). Il finit la passe des voisins sur la même liste, chaque rouge comparé à la base ; il rejoue 4 bancs du registre et joue la chaîne une fois ; puis il fait UN commit, le ref refs/serene/hotfix-kaskade-ca85 et le patch. Viennent ensuite : le 1er relecteur, le 2e indépendant, l'abandon, les portages sur a1af et ed97.
+     - Agent de FIN ajouté (hotfix:ca85-fin, en Opus 5, tâche wk2hjl5xz). Il finit la passe des voisins sur la même liste, chaque rouge comparé à la base ; il rejoue 4 bancs du registre et joue la chaîne une fois ; puis il fait UN commit, le ref refs/serene/hotfix-kaskade-ca85 et le patch. Viennent ensuite : le 1er relecteur, le 2e indépendant, l'abandon, les portages sur a1af et ed97.
      - Réserve du coordinateur (06:11, précisée à 06:15) : le commit contient les sources et les bancs, plus la seule retouche de l'ancre KASKADE-NICHT-HALB dans INVARIANTEN-LAUF-4.json (+3 −3).
        - Raison : la chaîne ne refait pas cette ancre, et invarianten-register en dépend.
        - Ni LIENS-LAUF-4 ni LIENS-PLAN : la chaîne du train les refait.
@@ -91,7 +114,7 @@
   10. (05:23 UTC) **DÉCISION 10** : à partir du tour 2, les commits d5 gardent « Co-Authored-By: Claude Opus 5.5 » avant les deux lignes finales en Opus 5, comme pour le hotfix.
      - Raison : le tour 1 a tourné en Opus 5.5, avant la bascule. La clause 548 interdit de faire tourner un 5.5, pas d'écrire qu'il a tourné.
      - Les prompts des tours 1 sont inchangés (cache vérifié).
-     - garde:d5#2 est relancé à 05:23 UTC en claude-opus-5 (tâche w0zwfjt1s).
+     - garde:d5#2 est relancé à 05:23 UTC en Opus 5 (tâche w0zwfjt1s).
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ **49cd96fea** (poussé à 04:25 UTC, en avance rapide depuis ca26d741d, sans force). Plus rien en local qui ne soit poussé.
@@ -117,7 +140,7 @@
       - l'évasion E3 : une écriture dans le registre depuis un gestionnaire ;
       - la fausse promesse « une ligne du plugin changée rougit ici ».
     - regression ACCEPTE (03:31 UTC), avec 4 mineurs, dont la clause 548 (voir « Pour Wilfrid »).
-    - fix:declaration est FINI (04:16 UTC), avec les commits 44cedde81 et 7f3e3dd7d. **Première bascule 548 faite** : verif:declaration tourne en claude-opus-5, vérifié dans les réponses de l'API.
+    - fix:declaration est FINI (04:16 UTC), avec les commits 44cedde81 et 7f3e3dd7d. **Première bascule 548 faite** : verif:declaration tourne en Opus 5, vérifié dans les réponses de l'API.
       - C'est un contrôle de conformité ÉTROIT (diffs, les deux bancs changés, sans mutants, sans chaîne ni copie complète du dépôt), selon le GO 04:42.
       - Les 15 agents finis ont été servis par le cache.
     - Selon la décision de 23:46 UTC, le script passe ensuite seul au tour de DÉCLARATION (commentaire exact et it.skip « connu-limité »), puis à une vérification de conformité. Ces commits seront refaits ; rien n'est poussé avant. → FAIT : la vérification de conformité a conclu « declare-accepte » (04:21 UTC), avec 2 mineurs ; livré en 49cd96fea ;
@@ -1163,7 +1186,7 @@ index edebcbd11..04142a11d 100644
   - **49cd96fea** « test(diagnose) : ② de la projection, chaque ligne dans chaque mode… » : src/__tests__/perf-0511/diagnose-register-projektion.test.jsx (+357 −57).
   - Ce sont 44cedde81 et 7f3e3dd7d (faits sur 0da0cce40), reposés tels quels sur ca26d741d : range-diff « = », patch-id identiques (843d1c1f93fa, d8d2647409ca), arbre 1a8106fd0, le même que la cueillette à blanc. Les 3 commits de ca26d741d touchent 4 autres fichiers de test : aucun recouvrement.
   - Trace : « Co-Authored-By: Claude Opus 5.5 ». C'est la vraie, puisque fix:declaration a tourné avant la bascule 548.
-- Verdict du contrôle de conformité ÉTROIT (verif:declaration, en claude-opus-5, 04:21 UTC) : **declare-accepte**. Deux mineurs, non bloquants :
+- Verdict du contrôle de conformité ÉTROIT (verif:declaration, en Opus 5, 04:21 UTC) : **declare-accepte**. Deux mineurs, non bloquants :
   - la phrase « E1, E2, E3 traités au tour 3 » prête à confusion ;
   - le passage unique du connu-limité sans skip (sur copie) ne se rejoue pas tel quel.
 - Bancs, un fichier à la fois (TZ=Europe/Berlin, --maxWorkers=1), EXIT=0 partout :
