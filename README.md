@@ -7,6 +7,7 @@
 3. **Chantiers SERVEUR non commencés :** lots/serveur-chantiers.md, et les rapports de l'audit prod dans audit-prod-0611/.
 4. **Rouges tolérés à corriger :** lots/rouges-toleres.md.
 5. **Inventaire « attend la prod / reste à faire » :** coord/kanal ANTWORTEN.md, bloc 19:55.
+7. **Comment je coordonnais (le métier, pas les faits) :** METIER-DE-COORDINATEUR.md.
 6. **ma-erreichbarkeit :** rejouer d'ABORD le point 5 (migration 150200, \u) : banc pglite, puis banc de coût seul.
 (L'ancien coordinateur ne peut pas écrire dans ta session : autre compte. Tout passe par coord/kanal et coord/uebergabe.)
 
