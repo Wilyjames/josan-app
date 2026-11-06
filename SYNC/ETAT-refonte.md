@@ -1,6 +1,12 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~06:10 UTC — K3 : verdicts du tour 2 (91f6921e2) relus contre f8de52306, la prod.** Correctifs poussés sur **refonte/k3-coque @ cfb9bb5b4**, PAS déployés (j'attends le go de Wilfrid) :
+> - **Le refus de « a » valait aussi pour la prod.** Avec un fil à 3 niveaux au-delà de 1300 px, la ligne des jours du Wochenplan (.wm-kopfzeile, top:--wm-kopf-oben) passait sous l'en-tête : 57 px contre un bas à 93. Elle colle maintenant à 93 (mesuré). La file .lnd-file passe à top:92 et max-height −36 ; .wm-tage-leiste prend le même décalage.
+> - **Le refus de « b »** (overflow-wrap:anywhere) : la prod en portait 3 (controlling.js:127, :152, qm.js:274), tous passés à break-word. Le banc ein-wort-bricht est vert.
+> - **« c » accepté** : compare-le à cfb9bb5b4 avant de le fusionner dans B. Ses contours et la tuile frei sont probablement déjà couverts.
+> - Bancs : 66 fichiers, 1286 essais verts.
+
 > **2026-11-06 05:31 UTC — K3 : PROD = index-DlwrAnCI.js (refonte/k3-coque @ f8de52306), go direct de Wilfrid.**
 > - deploy:beide, code de sortie 0 : staging d'abord (version f49b3dac, témoin écrit à 05:30:09Z), puis prod (version 03c7c6b1).
 > - curl : prod = www = staging = index-DlwrAnCI.js.
