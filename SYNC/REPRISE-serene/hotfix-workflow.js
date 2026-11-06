@@ -13,10 +13,10 @@ export const meta = {
 }
 
 // BASCULE 548 (décision 9 de serene, 06.11) : les agents finis restent tels quels (cache) ;
-// chaque autre agent tourne en claude-opus-5, avec la trace vraie dans ses commits.
+// chaque autre agent tourne en Opus 5, avec la trace vraie dans ses commits.
 const FAITS_548 = new Set(["hotfix:ca85"])
-const NOTE_548 = "\n\nMODÈLE (clause 548 de Wilfrid : « Sonnet 5 et Opus 5, jamais 5.5 ») : tu tournes en Opus 5 (claude-opus-5). Tes commits finissent donc par ces deux lignes exactes, À LA PLACE de celles écrites plus haut :\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg\nUn worktree que ta mission te fait REPRENDRE (par exemple W du hotfix, avec du travail non commité), tu ne le retires JAMAIS avant ton commit. Si un worktree que ta mission te fait CRÉER existe déjà, c'est celui d'un agent arrêté à l'instant (bascule de modèle ou consigne neuve), sans faute de sa part : regarde s'il contient quelque chose (git status, git log) ; si oui, sauvegarde-le d'abord sous le scratchpad (diff et tar) ; puis retire-le et recrée le tien."
-const agent548 = (p, o = {}) => (FAITS_548.has(o.label) ? agent(p, o) : agent(p + NOTE_548, { ...o, model: 'claude-opus-5' }))
+const NOTE_548 = "\n\nMODÈLE (clause 548 de Wilfrid : « Sonnet 5 et Opus 5, jamais 5.5 ») : tu tournes en Opus 5 (Opus 5). Tes commits finissent donc par ces deux lignes exactes, À LA PLACE de celles écrites plus haut :\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg\nUn worktree que ta mission te fait REPRENDRE (par exemple W du hotfix, avec du travail non commité), tu ne le retires JAMAIS avant ton commit. Si un worktree que ta mission te fait CRÉER existe déjà, c'est celui d'un agent arrêté à l'instant (bascule de modèle ou consigne neuve), sans faute de sa part : regarde s'il contient quelque chose (git status, git log) ; si oui, sauvegarde-le d'abord sous le scratchpad (diff et tar) ; puis retire-le et recrée le tien."
+const agent548 = (p, o = {}) => (FAITS_548.has(o.label) ? agent(p, o) : agent(p + NOTE_548, { ...o, model: '<modèle Opus 5>' }))
 
 const S = args.scratch
 const BASE = args.base

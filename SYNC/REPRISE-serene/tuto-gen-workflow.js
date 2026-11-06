@@ -8,10 +8,10 @@ export const meta = {
 }
 
 // BASCULE 548 (décision 9 de serene, 06.11) : les agents finis restent tels quels (cache) ;
-// chaque autre agent tourne en claude-opus-5, avec la trace vraie dans ses commits.
+// chaque autre agent tourne en Opus 5, avec la trace vraie dans ses commits.
 const FAITS_548 = new Set([])
-const NOTE_548 = "\n\nMODÈLE (clause 548 de Wilfrid : « Sonnet 5 et Opus 5, jamais 5.5 ») : tu tournes en Opus 5 (claude-opus-5). Tes commits finissent donc par ces deux lignes exactes, À LA PLACE de celles écrites plus haut :\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg"
-const agent548 = (p, o = {}) => (FAITS_548.has(o.label) ? agent(p, o) : agent(p + NOTE_548, { ...o, model: 'claude-opus-5' }))
+const NOTE_548 = "\n\nMODÈLE (clause 548 de Wilfrid : « Sonnet 5 et Opus 5, jamais 5.5 ») : tu tournes en Opus 5 (Opus 5). Tes commits finissent donc par ces deux lignes exactes, À LA PLACE de celles écrites plus haut :\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg"
+const agent548 = (p, o = {}) => (FAITS_548.has(o.label) ? agent(p, o) : agent(p + NOTE_548, { ...o, model: '<modèle Opus 5>' }))
 
 const S = args.scratch
 const B = args.b

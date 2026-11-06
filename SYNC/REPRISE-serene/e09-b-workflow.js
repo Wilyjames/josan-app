@@ -9,7 +9,7 @@ export const meta = {
 
 const S = args.scratch
 const ESSAI = args.essai
-const MODELE = 'claude-opus-5'
+const MODELE = '<modèle Opus 5>'
 
 const REGLES = `Dépôt git /home/user/josan-app (app React/Vite). Les textes de l'app sont en ALLEMAND ; les commentaires, les bancs et les commits en français.
 INTERDITS ABSOLUS (règles du propriétaire) :
