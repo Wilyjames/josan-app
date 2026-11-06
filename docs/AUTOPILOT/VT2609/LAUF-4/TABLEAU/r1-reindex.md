@@ -42,3 +42,4 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
     (repris de C.aud-zeit 808c762b0) : rouge sans migration (2/4), vert avec (8/8 dont copie/retouche/descente refusées) ;
     mutants SQL 4/4 tués. Banc g2-ist-garde : son monde « sans la migration » saute aussi 20261107137500 (8/8).
     APPLICATION de la migration : geste de A (staging puis prod).
+- 2026-11-06 (6) : extension du jeton (A 20261106T215223Z-A-B_r1-w3su) POSÉE : 2052/2082/2088/8596/8616/9482. App.jsx = version finale ; r1-ist-gleitet vert. Migration 20261107137500 : posée par A après VERDICT ZF-06 de C.aud-zeit.
