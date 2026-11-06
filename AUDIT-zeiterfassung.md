@@ -95,7 +95,7 @@ pour un refus de droit définitif (`verweigertBeiseitelegen`) : `zusammenfuehren
 n'atteint jamais `dreiWegeZusammenfuehren`. Toute clé « karte » écrite par plusieurs mains
 (state:ist, et sans doute les autres clés MA à cases) a la même pente.
 
-**Banc.** `zf02-…` : ⓪ témoin en ligne vert ; ① rouge (Papierkorb non vide, case d'Anna
+**Banc.** `zf02-…` : ⓪ témoin en ligne vert ; ⓪ bis vert (EN LIGNE avec la case d'un autre déjà au serveur : la porte « Teil » fusionne — le défaut est propre au REJEU) ; ① rouge (Papierkorb non vide, case d'Anna
 absente) ; ② vert : une case geprüft pendant la coupure n'est pas écrasée (le refus protège bien
 la Prüfung — mais pour une mauvaise raison).
 
@@ -154,6 +154,13 @@ retiré) ; garde serveur geprüft/ok pour le MA (trg_15z, 20261104080000) ; MA h
 changement d'heure 25.10/29.03 (`netMinutes` avec date : 510 / 390 min pour 22–06) ; reprise
 d'une absence bureau rend les jours au compte.
 
-**Reste à lire** : `antraege` (Schichttausch après saisie d'Ist — même famille positionnelle que
-ZF-06, à mesurer), `pflichten`, `src/ma/MaSchlank.jsx` ligne par ligne, Sakra « nurHeute »
-côté porte (la porte n'impose pas le jour), RPC `kv_tabellen_lesen` pour `ist`/`zeitbefunde`.
+**Lu ensuite (2e passe)** : `antraege.tauschUmsetzen` n'a pas de garde de date — un Tausch inscrit
+après la Schicht réattribue la case ET son Ist au collègue ; décision (Wortlaut 226, « une seule
+donnée ») : la case décrit la Schicht réellement faite, l'Ist suit la case → pas de constat.
+`pflichten` = couverture documentaire du MA (hors heures). `src/ma/MaSchlank.jsx` = coquille de
+navigation, aucune écriture. Sakra « nurHeute » : seulement l'écran ; la porte et le serveur
+(« schicht_sakra ») laissent le Sakra écrire les cases de SES Schichten passées — conforme à
+l'ordre EXT-20 (« il doit écrire les entrées des MA qui étaient au chantier avec lui »).
+
+**Audit du domaine terminé** (1 B, 5 M, 5 m). Relève du bus pour les RENDUS de B : je rejoue
+chaque correctif sur mes bancs et j'envoie le VERDICT à B et A.

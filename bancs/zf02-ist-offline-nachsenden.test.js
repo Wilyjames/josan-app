@@ -89,6 +89,18 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
     expect(wert[K_MA] && wert[K_MA].von).toBe("06:00");
   }, 180000);
 
+  it("⓪ bis : EN LIGNE, la case d'un autre déjà au serveur, le MA écrit la sienne", async () => {
+    await serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "x" } });
+    ls.clear(); online(true);
+    const S1 = await tab();
+    const gesehen = (await S1.sGet(KEY, {})) || {};
+    let fehler = null;
+    await S1.sSet(KEY, { ...gesehen, [K_MA]: { von: "06:00", bis: "14:30", ts: "2026-11-03T15:00:00Z" } }).catch((e) => { fehler = String(e && e.message || e); });
+    const wert = await serverWert();
+    expect(fehler).toBe(null);
+    expect(wert[K_MA] && wert[K_MA].von).toBe("06:00");
+    expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");
+  }, 180000);
   it("① une case écrite par l'Einsatzleitung pendant la coupure survit au rejeu", async () => {
     await serverSetzen({});
     const { r, S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
