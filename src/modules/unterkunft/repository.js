@@ -843,12 +843,13 @@ const _roh = {
     const offen = [];
     for (const u of alt)
       for (const b of u.belegungen || [])
-        if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+        if (b && b.maId === maId && (!b.bis || b.bis > ende)) offen.push({ u, b }); // AUDIT-KOSTEN K14 : un séjour DATÉ qui dépasse le départ se borne aussi
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
+    const kuenftig = (b) => tagVon(b) > ende; // K14 : il n'a pas eu lieu — il se retire (tracé), il ne se raccourcit pas à une nuit fantôme
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: kuenftig(b) ? tagVon(b) : bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
-      ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && b.maId === maId && !b.bis)
+      ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
             beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
             beendetAm: new Date().toISOString() }
@@ -857,7 +858,7 @@ const _roh = {
     for (const { u, b } of offen)
       await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
         ref: u.id, grund: "Mitarbeiter entfernt",
-        vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
+        vorher: `${tagVon(b)}→${b.bis || "offen"}`, nachher: kuenftig(b) ? "entfernt (künftig)" : `${tagVon(b)}→${bisFuer(b)}`,
         details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
           bett: b.bett || null, freiAb: bisFuer(b) } });
     invalidiere();
@@ -866,7 +867,7 @@ const _roh = {
       typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
       titel: "Bett frei — Mitarbeiter entfernt",
       text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
-        + ` frei ab ${bisFuer(b)}`).join(" · ")
+        + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
     return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
