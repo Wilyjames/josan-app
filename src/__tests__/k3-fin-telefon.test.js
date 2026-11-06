@@ -5,22 +5,23 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { REFONTE_CONTROLLING_CSS } from "../styles/refonte/controlling.js";
 
-const racine = resolve(__dirname, "../..");
+const racine = resolve(fileURLToPath(new URL(".", import.meta.url)), "../..");
 const app = readFileSync(resolve(racine, "src/legacy/App.jsx"), "utf8").split("\n");
 const styles = readFileSync(resolve(racine, "src/styles.js"), "utf8").split("\n");
 
 /** Les règles de premier niveau (hors @media) et celles d un @media donné, lues à la main. */
 function regeln(css) {
   const out = [];
-  let i = 0, media = null, tiefe = 0, start = 0, sel = "";
+  let i = 0, media = null, tiefe = 0, start = 0;
   while (i < css.length) {
     const ch = css[i];
     if (ch === "{") {
       const kopf = css.slice(start, i).trim();
       if (kopf.startsWith("@media")) { media = kopf; tiefe = 1; start = i + 1; }
-      else { sel = kopf; const zu = css.indexOf("}", i); out.push({ media: tiefe ? media : null, sel, body: css.slice(i + 1, zu) }); i = zu; start = i + 1; }
+      else { const sel = kopf; const zu = css.indexOf("}", i); out.push({ media: tiefe ? media : null, sel, body: css.slice(i + 1, zu) }); i = zu; start = i + 1; }
     } else if (ch === "}") { if (tiefe) { tiefe = 0; media = null; } start = i + 1; }
     i++;
   }
