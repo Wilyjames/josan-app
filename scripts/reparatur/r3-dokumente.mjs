@@ -112,7 +112,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (pruefen) {
     const photoKey = `${PHOTO_PREFIX}r3:${pruefen}`;
     const p = await photoFuerPruefen(porte, photoKey);
-    const ak = [{ id: await akteurPruefen(porte, akteurId) }];
+    const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
     const ecarts = [];
     for (const f of (p.plan || []).filter((x) => x.art === "reposer")) {
       const kv = await porte.abfrage(`kv:${f.id}`, `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' = ${lit(f.id)}`);
@@ -137,7 +137,11 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   const plan = r3Entscheiden(ausFakten(await porte.abfrage("fakten", Q.fakten)));
   console.log(`\nR3 · monde « ${weltKurz} » · ${KEY} version ${ver[0] ? ver[0].version : "absente"} · journal ${von} → ${bis} : ${ereignisse.length} ligne(s) (${[...new Set(ereignisse.map((e) => e.rolle || "?"))].join(", ") || "aucune"}) · décision sur FAITS`);
   for (const f of plan) console.log(`  ${{ reposer: "+", rien: "=", beiseite: "!" }[f.art]} ${f.id} : ${f.art === "beiseite" ? "MISE DE CÔTÉ pour Wilfrid — " : ""}${f.grund}${f.pfade ? ` [${f.pfade.join(", ")}]` : ""}`);
+  for (const e of ereignisse) console.log(`    journal ${e.am instanceof Date ? e.am.toISOString() : e.am} · ${e.rolle || "?"} · ${e.eintraege} écrasement(s)`);
   const erwartet = argOf("erwartet");
+  //  06.11 (essai prod) : une fenêtre mal posée rendait 0 ligne. Zéro ligne
+  //  quand on en attend : refus nommé, pas « rien à faire ».
+  if (!ereignisse.length && (!erwartet || Number(erwartet) > 0)) refus(`REFUS : la fenêtre ${von} → ${bis} ne rend AUCUNE ligne du journal${erwartet ? ` alors que --erwartet=${erwartet}` : ""}. Vérifier l'heure (event_log.am est en UTC). Rien n'est écrit.`);
   if (erwartet && Number(erwartet) !== plan.length) refus(`REFUS : ${plan.length} fiche(s) nommée(s) par le journal, --erwartet=${erwartet}. Rien n'est écrit.`);
   const nSetzen = plan.filter((f) => f.art === "reposer").length;
   if (!hatFlag("anwenden")) { console.log(`\n${nSetzen} fiche(s) à reposer. Rien n'a été écrit. Ajouter --anwenden pour appliquer.`); return; }
@@ -145,7 +149,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (!ver[0]) refus(`REFUS : ${KEY} est absente.`);
 
   await sichtBeweisen(porte, { freigabe });
-  const ak = [{ id: await akteurPruefen(porte, akteurId) }];
+  const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
   //  LES VALEURS, relues maintenant par la même porte ; leur décision doit
   //  être celle des faits, sinon rien n'est écrit.
   const W = r3Werte(von, bis);

@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
-import { main, R1_ABFRAGEN } from "../../scripts/reparatur/r1-glocken.mjs";
+import { main, R1_ABFRAGEN, EMPFAENGER_REGEL } from "../../scripts/reparatur/r1-glocken.mjs";
 import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
 import { r1Plan } from "../lib/reparatur/r1Glocken.js";
 
@@ -62,6 +62,24 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
     expect(p.vorhanden).toEqual([{ id: "uk-freigabe:e2", an: "ma:ma-b", zeilen: [9] }]);
     expect(p.lot.map((n) => n.id)).toEqual(["uk-freigabe:e1", "uk-freigabe:e3"]);
     expect(p.lot[0]).not.toHaveProperty("created_at");
+  });
+
+  it("la règle des destinataires en SQL pur = public.glocke_empfaenger (le rôle read-only ne peut pas l'exécuter)", async () => {
+    await db.exec("begin");
+    try {
+      await roh("insert into auth.users (id, email) values ('00000000-0000-4000-8000-00000000d1a1', 'v@r1.test'), ('00000000-0000-4000-8000-00000000d1a2', 'w@r1.test'), ('00000000-0000-4000-8000-00000000d1a3', 'x@r1.test')");
+      await roh(`insert into public.profiles (id, email, role, drole, droles, mitarbeiter_id, aktiv) values
+        ('00000000-0000-4000-8000-00000000d1a1', 'v@r1.test', 'disposition', 'verwaltung', '{}', null, true),
+        ('00000000-0000-4000-8000-00000000d1a2', 'w@r1.test', 'lohn', 'lohn', '{verwaltung}', null, true),
+        ('00000000-0000-4000-8000-00000000d1a3', 'x@r1.test', 'mitarbeiter', null, '{}', 'ma-a', false)`);
+      const adressen = ["ma:ma-a", "ma:ma-b", "ma:ma-z", "ma:", "ma:*", "dispo", "dispo:verwaltung", "dispo:lohn", "dispo:master", "dispo:", `konto:${MASTER}`, `konto:${KONTO[1]}`, "konto:", "x", ""];
+      for (const an of adressen) {
+        const echt = Number((await roh("select count(*) n from public.glocke_empfaenger($1)", [an]))[0].n);
+        const regel = Number((await roh(`select count(*) n from public.profiles p where p.aktiv and ${EMPFAENGER_REGEL("$1::text")}`, [an]))[0].n);
+        expect([an, regel]).toEqual([an, echt]);
+      }
+    } finally { await db.exec("rollback"); }
+    for (const q of Object.values(R1_ABFRAGEN)) expect(q).not.toMatch(/glocke_empfaenger\s*\(/);
   });
 
   it("--abfragen : le fichier de requêtes, toutes en lecture seule", async () => {
@@ -118,12 +136,14 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
       test: await jouer([...ARGS, "--anwenden", `--akteur=${TEST}`], { sqlTuer: sql, freigabe: true }),
       aus: await jouer([...ARGS, "--anwenden", `--akteur=${AUS}`], { sqlTuer: sql, freigabe: true }),
       fehlt: await jouer([...ARGS, "--anwenden", "--akteur=00000000-0000-4000-8000-00000000dead"], { sqlTuer: sql, freigabe: true }),
-      z: await zeilen() }));
+      testErlaubt: await jouer([...ARGS, "--anwenden", `--akteur=${TEST}`, "--testkonto-erlaubt"], { sqlTuer: sql, freigabe: true }),
+      z: null }));
     expect([r.test.code, r.aus.code, r.fehlt.code]).toEqual([2, 2, 2]);
     expect(r.test.text).toMatch(/compte de test \(@josan-test\.invalid\)/);
     expect(r.aus.text).toMatch(/n'est pas actif/);
     expect(r.fehlt.text).toMatch(/aucun profil/);
-    expect(r.z).toEqual([]);
+    expect(r.testErlaubt.code, r.testErlaubt.text).toBe(0);
+    expect(r.testErlaubt.text).toMatch(/compte de test .*admis par --testkonto-erlaubt/);
     expect((await roh("select count(*)::int n from public.app_state where key like 'backup:daten-reparatur:%'"))[0].n).toBe(0);
   });
 

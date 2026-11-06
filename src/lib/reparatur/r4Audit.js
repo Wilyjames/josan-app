@@ -41,9 +41,13 @@ export function r4Bericht({ audit, journal, kaskaden, baustellen }) {
       versuche: a.wiederaufnahmeVersuche || 0, namen, nochDa, tabellenFertig,
       kaskadenZeilen: zeilen.map((k) => ({ id: k.id, offen: !!k.offen, versuche: k.versuche, beendet_am: iso(k.beendet_am) })),
       journal: imJournal.map((e) => ({ offen: !!e.offen, versuche: e.versuche || null, beendetAm: e.beendetAm || null })),
-      urteil: !namen.length ? "indécidable : l'audit ne nomme aucun chantier"
+      urteil: !namen.length ? "indécidable : l'audit ne nomme aucun chantier — DÉCISION HUMAINE"
         : tabellenFertig ? "la suppression est FINIE côté tables (aucun chantier nommé n'existe encore) ; la clôture de l'audit passe par la reprise de l'app après le hotfix"
-        : `la suppression n'est PAS finie côté tables : ${nochDa.map((x) => `${x.name} (${x.bloecke} bloc(s) de plan)`).join(", ")} ; la reprise de l'app la rejouera après le hotfix`,
+        //  06.11 (coordinateur) : après le hotfix, une reprise est REFUSÉE tant que
+        //  des Kästen sont encore planifiés — elle ne fermera pas ce cas.
+        : nochDa.some((x) => x.bloecke > 0)
+          ? `la suppression n'est PAS finie côté tables : ${nochDa.map((x) => `${x.name} (${x.bloecke} bloc(s) de plan)`).join(", ")} ; la reprise de l'app est refusée tant que des Kästen sont planifiés : DÉCISION HUMAINE — re-supprimer à la main dans l'app, ou abandonner (lot abandon)`
+          : `la suppression n'est PAS finie côté tables : ${nochDa.map((x) => `${x.name} (0 bloc de plan)`).join(", ")} ; aucun Kasten planifié : la reprise de l'app après le hotfix peut la finir`,
     };
   });
 

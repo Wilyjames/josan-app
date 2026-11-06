@@ -54,6 +54,22 @@ export const R2_ABFRAGEN = {
   stand: `select s.version, jsonb_typeof((s.value::jsonb) -> 'mitarbeiter') = 'array' as liste from public.app_state s where s.key = ${lit(KEY)}`,
   blob: `select f ->> 'id' as id, not (jsonb_typeof(f -> 'name') = 'string' and btrim(f ->> 'name') <> '') as ohne_name, ${FELDER("f")} as felder from public.app_state s, ${BLOB_LISTE} f where s.key = ${lit(KEY)} and jsonb_typeof(f) = 'object' and jsonb_typeof(f -> 'id') in ('string', 'number') order by 1`,
   zeilen: `select z.source_key as id, z.fiche_version as version, ${FELDER(`(${FICHE_AUS_ZEILE})`)} as felder from (select m.source_key, m.fiche_version, ${ZEILE} as r from public.mitarbeiter m where m.source_key is not null) z order by z.source_key`,
+  //  06.11 (essai prod) — LES COLONNES QUE LA FICHE NE PORTE PAS. Une ligne
+  //  née d'une fiche sans `aktiv` ou sans `funktionen` garde quand même une
+  //  valeur dans la colonne ; ficheAusZeile (comme l'écran) l'ignore, car le
+  //  champ n'est pas dans getragene_felder : pour l'app, blob et ligne
+  //  disent la même chose. Les lecteurs SQL de la colonne, eux, lisent autre
+  //  chose. Listées par id et par champ, sans valeur, non réparées. Valeur
+  //  neutre (= ce que l'écran suppose) : aktiv vrai, liste vide, setupOk faux.
+  spalten: `select z.source_key as id, c.feld, c.spalte from (select m.source_key, ${ZEILE} as r from public.mitarbeiter m where m.source_key is not null) z
+    cross join (values ${SPALTEN.map(([f, c]) => `(${lit(f)}, ${lit(c)})`).join(", ")}) c(feld, spalte)
+    join lateral (select f from public.app_state s, ${BLOB_LISTE} f where s.key = ${lit(KEY)} and jsonb_typeof(f) = 'object' and f ->> 'id' = z.source_key limit 1) b on true
+    where jsonb_typeof(z.r -> 'getragene_felder') = 'array' and not ((z.r -> 'getragene_felder') ? c.feld) and not (b.f ? c.feld)
+      and jsonb_typeof(z.r -> c.spalte) <> 'null'
+      and not (c.feld = 'aktiv' and z.r -> c.spalte = 'true'::jsonb)
+      and not (c.feld = 'setupOk' and z.r -> c.spalte = 'false'::jsonb)
+      and not (jsonb_typeof(z.r -> c.spalte) = 'array' and jsonb_array_length(z.r -> c.spalte) = 0)
+    order by 1, 2`,
   journal: `select id::text as id, am, aktion, ref_text, coalesce(payload -> 'details' ->> 'feld', payload ->> 'feld') as feld, case aktion when 'buero_fiche_geloescht' then md5('false') when 'buero_fiche_wiederhergestellt' then md5('true') else md5(coalesce(nachher, '—')) end as nachher_t from public.event_log where ${JOURNAL_WO} order by am, id`,
 };
 /** Les VALEURS, lues en direct au seul moment d'écrire (jamais dans un fichier). */
@@ -120,14 +136,21 @@ async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
     console.log(`  ${zeichen.padEnd(9)} ${f.id}${f.felder.length ? ` [${f.felder.join(", ")}]` : ""}${f.ohneName ? " (sans nom au blob)" : ""} : ${f.grund}`);
     for (const u of f.urteile || []) console.log(`      ${u.feld} : ${u.seite ? `fait foi : ${u.seite} (journal ${new Date(u.am).toISOString()})` : u.grund}`);
   }
+  const spalten = await porte.abfrage("spalten", R2_ABFRAGEN.spalten);
+  const spaltenJe = new Map();
+  for (const x of spalten) { if (!spaltenJe.has(x.id)) spaltenJe.set(x.id, []); spaltenJe.get(x.id).push(`${x.feld} (colonne ${x.spalte})`); }
+  console.log(`  COLONNES QUE LA FICHE NE PORTE PAS (hors getragene_felder, valeur non neutre) : ${spaltenJe.size} fiche(s)`);
+  for (const [id, l] of spaltenJe) console.log(`  ? ${id} [${l.join(", ")}] : l'app (ficheAusZeile, l'écran) lit la fiche SANS ce champ, comme le blob — pas de divergence pour l'app ; la colonne dit autre chose aux lecteurs SQL. Non réparée : décision (colonne à aligner, ou champ à porter au blob)`);
   const erwartet = argOf("erwartet");
-  if (erwartet && Number(erwartet) !== divergent.length) refus(`REFUS : ${divergent.length} fiche(s) divergent, --erwartet=${erwartet}. Rien n'est écrit.`);
+  const gezaehlt = new Set([...divergent.map((f) => f.id), ...spaltenJe.keys()]).size;
+  console.log(`  TOTAL (fiches qui divergent ∪ colonnes hors fiche) : ${gezaehlt}`);
+  if (erwartet && Number(erwartet) !== gezaehlt) refus(`REFUS : ${gezaehlt} fiche(s) au total (${divergent.length} divergent, ${spaltenJe.size} par colonne hors fiche), --erwartet=${erwartet}. Rien n'est écrit.`);
   const nZeile = faelle.filter((f) => f.art === "zeile_schreiben").length, nBlob = faelle.filter((f) => f.art === "blob_schreiben").length;
   if (!hatFlag("anwenden")) { console.log(`\n${nZeile} ligne(s) et ${nBlob} fiche(s) du blob à réécrire ; ${faelle.filter((f) => f.art === "beiseite").length} de côté. Rien n'a été écrit. Ajouter --anwenden pour appliquer.`); return; }
   if (!nZeile && !nBlob) { console.log("Rien à réécrire."); return; }
 
   await sichtBeweisen(porte, { freigabe });
-  const ak = [{ id: await akteurPruefen(porte, akteurId) }];
+  const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
   //  LES VALEURS, relues maintenant par la même porte ; la décision sur
   //  valeurs doit être celle des empreintes, sinon rien n'est écrit.
   const b = await porte.abfrage("werte:blob", R2_WERTE.blob);

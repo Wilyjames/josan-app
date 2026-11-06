@@ -141,11 +141,16 @@ export function akteurArg(argOf) {
   if (!UUID.test(a)) refus(`REFUS : --akteur=${a} n'est pas un uuid. Rien n'est lu ni écrit.`);
   return a.toLowerCase();
 }
-export async function akteurPruefen(porte, id) {
+//  06.11 (Wilfrid) : « utiliser n'importe quel profil, il y a les profils test
+//  également ». Un compte de test est admis SEULEMENT avec --testkonto-erlaubt,
+//  et c'est dit ; sans le drapeau, la règle du coordinateur tient.
+export async function akteurPruefen(porte, id, { testErlaubt = false } = {}) {
   const r = await porte.abfrage("akteur", `select id::text as id, aktiv, email from public.profiles where id = ${lit(id)}::uuid`);
   if (r.length !== 1) refus(`REFUS : aucun profil ${id}. Rien n'est écrit.`);
   if (r[0].aktiv !== true) refus(`REFUS : le profil ${id} n'est pas actif. Rien n'est écrit.`);
-  if (/@josan-test\.invalid$/i.test(String(r[0].email || "").trim())) refus(`REFUS : le profil ${id} est un compte de test (@josan-test.invalid) ; une réparation ne le porte pas. Rien n'est écrit.`);
+  const test = /@josan-test\.invalid$/i.test(String(r[0].email || "").trim());
+  if (test && testErlaubt) { console.log(`  ⚠ le profil ${id} est un compte de test (@josan-test.invalid), admis par --testkonto-erlaubt (décision de Wilfrid, 06.11)`); return id; }
+  if (test) refus(`REFUS : le profil ${id} est un compte de test (@josan-test.invalid) ; une réparation ne le porte pas sans --testkonto-erlaubt. Rien n'est écrit.`);
   console.log(`  écriture portée par le profil ${id} (actif)`);
   return id;
 }

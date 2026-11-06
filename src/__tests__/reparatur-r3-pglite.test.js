@@ -153,6 +153,16 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     expect(w.text).toMatch(/essai à blanc ; --anwenden et --pruefen y sont interdits/);
   });
 
+  it("une fenêtre qui ne rend aucune ligne du journal : refus nommé", async () => {
+    const r = await jouer(["--welt=staging", "--von=2026-10-30T06:00:00Z", "--bis=2026-10-30T07:00:00Z", "--erwartet=2"], { sqlTuer: sql });
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/ne rend AUCUNE ligne du journal alors que --erwartet=2/);
+    const ohne = await jouer(["--welt=staging", "--von=2026-10-30T06:00:00Z", "--bis=2026-10-30T07:00:00Z"], { sqlTuer: sql });
+    expect(ohne.code).toBe(2);
+    const ok = await jouer(ARGS, { sqlTuer: sql });
+    expect(ok.text).toMatch(/journal 2026-10-30T07:53:00\.000Z · administrator · 5 écrasement/);
+  });
+
   it("verrouillé dans le code ; --erwartet qui ne colle pas : refus", async () => {
     const journal = [];
     const r = await jouer([...ARGS, "--anwenden", AK], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });

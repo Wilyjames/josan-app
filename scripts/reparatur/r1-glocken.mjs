@@ -18,11 +18,26 @@ import { R1_TYP, r1Plan, r1Pruefen } from "../../src/lib/reparatur/r1Glocken.js"
 
 const WERKZEUG = "r1-glocken";
 
+/** La règle de public.glocke_empfaenger(p_an), copiée à l'identique (sans appel de fonction). */
+export const EMPFAENGER_REGEL = (an) => `(case
+       when ${an} like 'konto:%' and substr(${an}, 7) <> '' then p.id::text = substr(${an}, 7)
+       when ${an} = 'ma:*' then p.role = 'mitarbeiter'
+       when ${an} like 'ma:%' then p.mitarbeiter_id = substr(${an}, 4) and substr(${an}, 4) <> ''
+       when ${an} = 'dispo' then p.role = 'disposition'
+       when ${an} like 'dispo:%' and substr(${an}, 7) <> '' then
+         (coalesce(p.role, '') <> 'mitarbeiter' and (p.drole = substr(${an}, 7) or p.drole = 'master'))
+         or substr(${an}, 7) = any (coalesce(p.droles, '{}')) or 'master' = any (coalesce(p.droles, '{}'))
+       else false end) is true`;
 /** Les lectures, toutes nommées et statiques : le fichier de --abfragen. */
 export const R1_ABFRAGEN = {
   notifv2: "select value, version from public.app_state where key = 'state:notifv2'",
   tabelle: `select id, quelle_id, an, typ, titel, text, ziel, daten->>'ref' as ref, gelesen_am, zurueckgezogen_am from public.notifications where typ = ${lit(R1_TYP)} order by created_at, id`,
-  empfaenger: `select x.an, (select count(*) from public.glocke_empfaenger(x.an)) as n from (select distinct e->>'an' as an from public.app_state s, jsonb_array_elements(s.value::jsonb) e where s.key = 'state:notifv2' and jsonb_typeof(s.value::jsonb) = 'array' and e->>'typ' = ${lit(R1_TYP)}) x order by x.an`,
+  //  06.11 (essai prod) : le rôle read-only ne peut pas EXÉCUTER glocke_empfaenger
+  //  (42501). La même règle (20261029180800_r35_ma_konto_ohne_dispo_marke), en
+  //  SQL pur sur profiles ; banc d'équivalence dans reparatur-r1-pglite. Ce
+  //  compte n'est qu'un aperçu : l'écriture passe par glocke_senden, qui
+  //  appelle la vraie fonction.
+  empfaenger: `select x.an, (select count(*) from public.profiles p where p.aktiv and ${EMPFAENGER_REGEL("x.an")}) as n from (select distinct e->>'an' as an from public.app_state s, jsonb_array_elements(s.value::jsonb) e where s.key = 'state:notifv2' and jsonb_typeof(s.value::jsonb) = 'array' and e->>'typ' = ${lit(R1_TYP)}) x order by x.an`,
 };
 
 const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
@@ -79,7 +94,7 @@ async function r1(argv, { sqlTuer = null, freigabe = false } = {}) {
   //  revérifié absent juste avant (la porte de l'app ne double pas un avis
   //  à `quelle_id`, mais la preuve est demandée avant d'écrire).
   await sichtBeweisen(porte, { freigabe });
-  const ak = [{ id: await akteurPruefen(porte, akteurId) }];
+  const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r1:${ts}`;
   await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz,
     grund: "R1 : avis restés dans state:notifv2, réinjectés dans notifications", notifv2Version: kv[0] ? kv[0].version : null,

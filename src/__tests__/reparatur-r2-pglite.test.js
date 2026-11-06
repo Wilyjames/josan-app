@@ -14,6 +14,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 import { main, R2_ABFRAGEN, R2_WERTE, ausHash } from "../../scripts/reparatur/r2-stammdaten.mjs";
 import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
+import { ficheAusZeile } from "../data/repositories/stammdatenTabellen.js";
 import { alsJournalText, letzteAussage, journalAusWerten, r2Entscheiden, r2Plan, entscheidungKern } from "../lib/reparatur/r2Stammdaten.js";
 
 const MASTER = "00000000-0000-4000-8000-00000000d201";
@@ -32,6 +33,7 @@ async function jouer(argv, opts) {
 async function mitAenderung(aendern, fn) { await db.exec("begin"); try { await aendern(); return await fn(); } finally { await db.exec("rollback"); } }
 
 //  Des champs sensibles (inventés) : ils ne doivent jamais sortir dans le fichier d'essai.
+const F10 = { id: "f10", name: "Jan Probe" };
 const GEHEIM = { pin: "4711", notfallTel: "0170-9999999", steuerklasse: "3", geburtstag: "1990-01-02", kontoId: "konto-8" };
 const ma = (id, name, extra = {}) => ({ id, name, funktionen: ["SAS"], aktiv: true, ...extra });
 //  Ce que la LIGNE porte (déposé par sd_fiche_ablegen, la porte de l'app).
@@ -42,7 +44,7 @@ const ZEILE_UPDATES = [
   ["f1", "aktiv = false"], ["f2", "funktionen = '{SAS,HIBA}'"], ["f4", "aktiv = false"],
   ["f6", "funktionen = '{SAS,LOK}'"], ["f7", "aktiv = false, funktionen = '{SAS,HIBA}'"], ["f9", "funktionen = '{SAS,HIBA}'"]];
 const BLOB = [ma("f1", "Anna Probe"), ma("f2", "Bert Probe"), ma("f3", ""), ma("f4", "Dora Probe"),
-  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe", { ...GEHEIM, notizLeer: null }), ma("f9", "Ida Probe")];
+  ma("f5", ""), ma("f6", "Fritz Probe"), ma("f7", "Gina Probe"), ma("f8", "Hugo Probe", { ...GEHEIM, notizLeer: null }), ma("f9", "Ida Probe"), F10];
 //  f8 : `kontoId` n'a pas de colonne (la ligne le garde dans `weitere`) ; `notizLeer: null` n'existe qu'au blob (absent = null).
 const J = (am, aktion, ref, nachher, feld) => ({ am, aktion, ref, nachher, feld });
 const JOURNAL = [
@@ -71,6 +73,9 @@ beforeAll(async () => {
   await roh("insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'm@r2.test', 'disposition', 'master', true)", [MASTER]);
   for (const f of LIGNE) await roh("select public.sd_fiche_ablegen($1::jsonb, 'app')", [JSON.stringify(f)]);
   for (const [id, set] of ZEILE_UPDATES) await roh(`update public.mitarbeiter set ${set} where source_key = $1`, [id]);
+  //  f10 : une fiche SANS aktiv ni funktionen au blob ; sa ligne garde aktiv = false et des funktionen (cas de la prod, 06.11).
+  await roh("select public.sd_fiche_ablegen($1::jsonb, 'app')", [JSON.stringify(F10)]);
+  await roh("update public.mitarbeiter set aktiv = false, funktionen = '{SAS,HIBA,LOK}' where source_key = 'f10'");
   await roh("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 30) on conflict (key) do update set value = excluded.value, version = 30", [JSON.stringify({ mitarbeiter: BLOB, austritte: {} })]);
   for (const j of JOURNAL) await roh("insert into public.event_log (am, typ, domaene, aktion, ref_text, nachher, payload) values ($1, 'verlauf', 'stammdaten', $2, $3, $4, $5::jsonb)",
     [j.am, j.aktion, j.ref, j.nachher, JSON.stringify({ details: j.feld ? { feld: j.feld } : {} })]);
@@ -115,6 +120,13 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
   });
 
+  it("f10 : l'app lit la ligne comme le blob (ficheAusZeile ignore les colonnes hors getragene_felder)", async () => {
+    const row = (await sql(null, R2_WERTE.zeilen)).map((x) => x.r).find((r) => r.source_key === "f10");
+    expect(row.aktiv).toBe(false);
+    expect(row.funktionen).toEqual(["SAS", "HIBA", "LOK"]);
+    expect(ficheAusZeile(row)).toEqual(F10);
+  });
+
   it("--abfragen : lecture seule", async () => {
     const r = await jouer(["--abfragen"]);
     const f = JSON.parse(r.text.split("\n").slice(1).join("\n"));
@@ -123,7 +135,7 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
   });
 
   it("le plan : 8 fiches divergent, sans nom comprises ; chacune avec sa source ; les valeurs ne s'impriment pas", async () => {
-    const r = await jouer(["--welt=staging", "--erwartet=8"], { sqlTuer: sql });
+    const r = await jouer(["--welt=staging", "--erwartet=9"], { sqlTuer: sql });
     expect(r.code, r.text).toBe(0);
     expect(r.text).toMatch(/FICHES QUI DIVERGENT : 8 \(dont 2 sans nom au blob, comptées\)/);
     expect(r.text).toMatch(/→ blob\s+f1 \[aktiv\]/);
@@ -134,6 +146,9 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     expect(r.text).toMatch(/! de côté f6 \[funktionen\] : indécidable : funktionen \(aucune ligne du journal/);
     expect(r.text).toMatch(/! de côté f7 \[aktiv, funktionen\] : les champs ne font pas foi du même côté/);
     expect(r.text).toMatch(/! de côté f9 \[funktionen\] : indécidable : funktionen \(aucun côté ne dit la valeur du journal\)/);
+    expect(r.text).toMatch(/COLONNES QUE LA FICHE NE PORTE PAS .* : 1 fiche/);
+    expect(r.text).toMatch(/\? f10 \[aktiv \(colonne aktiv\), funktionen \(colonne funktionen\)\] : l'app \(ficheAusZeile, l'écran\) lit la fiche SANS ce champ/);
+    expect(r.text).toMatch(/TOTAL \(fiches qui divergent ∪ colonnes hors fiche\) : 9/);
     expect(r.text).not.toMatch(/f8/);
     expect(r.text).not.toMatch(/Probe/);
   });
@@ -164,7 +179,7 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
 
   it("--anwenden (déverrouillé pour le banc) : la ligne de f4 reçoit le blob, le blob reçoit f1 f2 f3 ; f5 f6 f7 intactes", async () => {
     const vorher = { f5: [await blobFiche("f5"), await zeile("f5")], f6: [await blobFiche("f6"), await zeile("f6")], f7: [await blobFiche("f7"), await zeile("f7")], f9: [await blobFiche("f9"), await zeile("f9")] };
-    const r = await jouer(["--welt=staging", "--erwartet=8", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
+    const r = await jouer(["--welt=staging", "--erwartet=9", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
     expect(r.code, r.text).toBe(0);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];
     expect(await zeile("f4")).toMatchObject({ aktiv: true });

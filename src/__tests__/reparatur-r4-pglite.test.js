@@ -57,7 +57,10 @@ describe("R4 · l'audit ouvert, lecture seule", { timeout: 600000 }, () => {
     expect(fertig.offen[0].urteil).toMatch(/FINIE côté tables.*reprise de l'app après le hotfix/);
     const nicht = r4Bericht({ audit: AUDIT, journal: JOURNAL, kaskaden: [], baustellen: [{ name: "probe ost", bloecke: 2 }] });
     expect(nicht.offen[0]).toMatchObject({ tabellenFertig: false, nochDa: [{ name: "Probe Ost", bloecke: 2 }] });
-    expect(nicht.offen[0].urteil).toMatch(/PAS finie.*Probe Ost \(2 bloc/);
+    expect(nicht.offen[0].urteil).toMatch(/PAS finie.*Probe Ost \(2 bloc.*DÉCISION HUMAINE — re-supprimer à la main dans l'app, ou abandonner \(lot abandon\)/);
+    expect(nicht.offen[0].urteil).not.toMatch(/la reprise la rejouera/);
+    const leer = r4Bericht({ audit: AUDIT, journal: JOURNAL, kaskaden: [], baustellen: [{ name: "Probe Ost", bloecke: 0 }] });
+    expect(leer.offen[0].urteil).toMatch(/0 bloc de plan.*aucun Kasten planifié : la reprise de l'app après le hotfix peut la finir/);
     const ohneName = r4Bericht({ audit: [{ id: "a", tabellenOffen: true, kaskade: KID }], journal: [], kaskaden: [], baustellen: [] });
     expect(ohneName.offen[0].tabellenFertig).toBe(false);
     expect(ohneName.offen[0].urteil).toMatch(/indécidable/);
