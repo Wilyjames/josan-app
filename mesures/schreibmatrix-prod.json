@@ -1,0 +1,251 @@
+{
+ "server": {
+  "master": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "S",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "S",
+   "state:lohnsaetze": "S",
+   "state:lohn": "S",
+   "state:finanzen": "S",
+   "state:statistik": "S"
+  },
+  "chefin": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "S",
+   "state:lohnsaetze": "S",
+   "state:lohn": "S",
+   "state:finanzen": "S",
+   "state:statistik": "S"
+  },
+  "teamleiter": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "S",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "einsatzleiter": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "S",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "S",
+   "state:statistik": "S"
+  },
+  "unterkunft": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "S",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "fahrgemeinschaft": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "statistiker": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "projektmanager": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "lohn": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "S",
+   "state:lohn": "S",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "kraftstoff": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "S",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "fuhrpark": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "verwaltung": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "S",
+   "app:stammdaten": "S",
+   "state:personalakte": "S",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "material": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "lnb": {
+   "state:dossiers": "S",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  },
+  "qm": {
+   "state:dossiers": "-",
+   "state:woerterbuch": "-",
+   "state:smart-bilanz": "S",
+   "state:verwaltung": "-",
+   "app:stammdaten": "-",
+   "state:personalakte": "-",
+   "state:lohnsaetze": "-",
+   "state:lohn": "-",
+   "state:finanzen": "-",
+   "state:statistik": "S"
+  }
+ },
+ "client_dossier": {
+  "master": {
+   "dossier": "?"
+  },
+  "chefin": {
+   "dossier": "?"
+  },
+  "teamleiter": {
+   "dossier": "?"
+  },
+  "einsatzleiter": {
+   "dossier": "?"
+  },
+  "unterkunft": {
+   "dossier": "?"
+  },
+  "fahrgemeinschaft": {
+   "dossier": "?"
+  },
+  "statistiker": {
+   "dossier": "?"
+  },
+  "projektmanager": {
+   "dossier": "?"
+  },
+  "lohn": {
+   "dossier": "?"
+  },
+  "kraftstoff": {
+   "dossier": "?"
+  },
+  "fuhrpark": {
+   "dossier": "?"
+  },
+  "verwaltung": {
+   "dossier": "?"
+  },
+  "material": {
+   "dossier": "?"
+  },
+  "lnb": {
+   "dossier": "?"
+  },
+  "qm": {
+   "dossier": "?"
+  }
+ },
+ "roles_exports": [
+  "maAnsichtSchreibrecht",
+  "darfMitarbeiterEinladen",
+  "DISPO_PLAN_SCHREIBT",
+  "MATERIAL_SCHREIBT",
+  "stammGruppeDarf",
+  "FUHRPARK_SCHREIBT",
+  "SCHREIB_BEREICHE",
+  "DARF_RECHTE_AENDERN",
+  "darfBetriebsregeln",
+  "SCHREIBRECHT_UNENTZIEHBAR",
+  "darfRechteAendern",
+  "darfDokumentRegel",
+  "schreibRollen",
+  "darfSchreiben",
+  "setSchreibRechteAktuell",
+  "schreibRechteAktuell",
+  "schreibRechteFehler",
+  "darfFuhrparkSchreiben"
+ ]
+}
