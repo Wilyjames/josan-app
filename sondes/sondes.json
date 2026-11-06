@@ -1,0 +1,593 @@
+{
+ "planbar": {
+  "master": "ok",
+  "chefin": "ok",
+  "teamleiter": "ok",
+  "einsatzleiter": "ok",
+  "unterkunft": "42501",
+  "fahrgemeinschaft": "42501",
+  "statistiker": "42501",
+  "projektmanager": "42501",
+  "lohn": "ok",
+  "kraftstoff": "42501",
+  "fuhrpark": "42501",
+  "verwaltung": "ok",
+  "material": "42501",
+  "lnb": "42501",
+  "qm": "ok",
+  "ma": "42501"
+ },
+ "fenster": {
+  "lo": [
+   "2026-09-22",
+   "ok"
+  ],
+  "hi": [
+   "2027-01-07",
+   "ok"
+  ],
+  "lo-1": [
+   "2026-09-21",
+   "22023"
+  ],
+  "hi+1": [
+   "2027-01-08",
+   "22023"
+  ]
+ },
+ "fensterJahr": [
+  {
+   "t": "2026-12-31",
+   "lo": "2026-11-01",
+   "hi": "2027-03-03"
+  },
+  {
+   "t": "2027-01-01",
+   "lo": "2026-11-17",
+   "hi": "2027-03-04"
+  },
+  {
+   "t": "2027-01-15",
+   "lo": "2026-12-01",
+   "hi": "2027-03-18"
+  },
+  {
+   "t": "2027-02-14",
+   "lo": "2026-12-31",
+   "hi": "2027-04-17"
+  },
+  {
+   "t": "2027-03-01",
+   "lo": "2027-01-15",
+   "hi": "2027-05-02"
+  },
+  {
+   "t": "2027-03-31",
+   "lo": "2027-02-01",
+   "hi": "2027-06-01"
+  },
+  {
+   "t": "2028-03-01",
+   "lo": "2028-01-16",
+   "hi": "2028-05-02"
+  }
+ ],
+ "glocke": {
+  "master": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "chefin": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "teamleiter": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "einsatzleiter": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "unterkunft": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "fahrgemeinschaft": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "statistiker": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "projektmanager": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "lohn": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "kraftstoff": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "fuhrpark": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "verwaltung": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "material": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "lnb": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "qm": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ],
+  "ma": [
+   "med-bert-g25",
+   "G25-Untersuchung",
+   "Diabetes",
+   "med-purged"
+  ]
+ },
+ "journal": {
+  "master": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ]
+  },
+  "chefin": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ]
+  },
+  "teamleiter": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ]
+  },
+  "einsatzleiter": {
+   "seite": [],
+   "direkt": []
+  },
+  "unterkunft": {
+   "seite": [],
+   "direkt": []
+  },
+  "fahrgemeinschaft": {
+   "seite": [],
+   "direkt": []
+  },
+  "statistiker": {
+   "seite": [],
+   "direkt": []
+  },
+  "projektmanager": {
+   "seite": [],
+   "direkt": []
+  },
+  "lohn": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": []
+  },
+  "kraftstoff": {
+   "seite": [],
+   "direkt": []
+  },
+  "fuhrpark": {
+   "seite": [],
+   "direkt": []
+  },
+  "verwaltung": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": []
+  },
+  "material": {
+   "seite": [],
+   "direkt": []
+  },
+  "lnb": {
+   "seite": [],
+   "direkt": []
+  },
+  "qm": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ]
+  },
+  "ma": {
+   "seite": [],
+   "direkt": []
+  }
+ },
+ "balayage": {
+  "master": {
+   "app_state": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ],
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "event_log": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "event_log_2026_11": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "chefin": {
+   "app_state": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ],
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "event_log": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "event_log_2026_11": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "teamleiter": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "event_log": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "event_log_2026_11": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "einsatzleiter": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "unterkunft": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "statistiker": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "projektmanager": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "lohn": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "kraftstoff": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "fuhrpark": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "verwaltung": {
+   "app_state": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ],
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "notifications": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "material": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "lnb": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "qm": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "event_log": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "event_log_2026_11": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged"
+   ],
+   "eigen:state:verwaltung": [
+    "G25-Untersuchung"
+   ]
+  },
+  "ma": {
+   "dokument_typen": [
+    "G25-Untersuchung"
+   ],
+   "eigen:state:verwaltung": [
+    "med-anna-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  }
+ },
+ "rejeu": {
+  "fehler": [],
+  "fonctionsIdentiques": false,
+  "policiesIdentiques": false
+ },
+ "definerSansSP": [],
+ "spDesFonctions": [
+  {
+   "proname": "app_state_eigen_schreiben",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "app_state_ma_ist_sicht",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "glocke_meldungen",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "med_maske",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "planbar_medizinisch",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "team_kollege",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  },
+  {
+   "proname": "verlauf_seite",
+   "prosecdef": true,
+   "proconfig": "{\"search_path=public, pg_temp\"}"
+  }
+ ],
+ "kvVerwaltung": [],
+ "ecriture": {
+  "lohn": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  },
+  "qm": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  },
+  "einsatzleiter": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  },
+  "teamleiter": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  },
+  "fuhrpark": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  },
+  "ma": {
+   "update": 0,
+   "eigenSchreiben": "ERR 42501",
+   "medNoch": [
+    "med-anna-g25",
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "2026-12-24"
+   ]
+  }
+ }
+}
