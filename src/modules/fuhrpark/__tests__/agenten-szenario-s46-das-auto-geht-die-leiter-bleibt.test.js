@@ -81,7 +81,9 @@ describe("S46 — la boite de suppression annonce CE QU'ELLE EMPORTE", () => {
     const u = fahrzeugKaskadeUmfang(kopie(), "FZ-412");
     expect(u.protokolle, "1 proces-verbal accroche au fourgon").toBe(1);
     expect(u.dokumente, "2 papiers au Fahrzeugpostfach").toBe(2);
-    expect(u.ereignisse, "la panne a 1 480,00 EUR").toBe(1);
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    expect(u.ereignisse, "la panne a 1 480,00 EUR ne part plus").toBe(0);
+    expect(u.kostenBleiben, "la panne a 1 480,00 EUR reste en Statistik").toBe(1);
     expect(u.zuordnungen).toBe(0);
     expect(u.kfzKosten).toBe(0);
     expect(u.versicherungen).toBe(0);
@@ -101,7 +103,7 @@ describe("S46 — la boite de suppression annonce CE QU'ELLE EMPORTE", () => {
     expect(texte, "l'emport doit se lire chiffre").toMatch(/\d/);
     expect(texte).toContain("1 Protokoll");
     expect(texte).toContain("2 Dokumente");
-    expect(texte).toContain("1 Ereignis");
+    expect(texte).toContain("1 Kosten-Posten bleibt");  // F1-2
     // Les zeros ne se recitent pas : on n'annonce pas ce qui n'existe pas.
     expect(texte).not.toContain("0 ");
     expect(texte).not.toContain("Versicherung");
@@ -127,7 +129,7 @@ describe("S46 — la boite de suppression annonce CE QU'ELLE EMPORTE", () => {
 
   it("l'ordre de lecture suit le tableau d'impact : protocoles, puis documents", () => {
     const zeilen = fahrzeugKaskadeZeilen(fahrzeugKaskadeUmfang(kopie(), "FZ-412"));
-    expect(zeilen.map((z) => z.schluessel)).toEqual(["protokolle", "dokumente", "ereignisse"]);
+    expect(zeilen.map((z) => z.schluessel)).toEqual(["protokolle", "dokumente"]);  // F1-2 : la panne chiffree reste
   });
 
   it("le texte passe par le traducteur injecte — il n'est jamais code en dur", () => {

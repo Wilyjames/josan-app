@@ -45,8 +45,11 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
     await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     const S = await sGet(FUHRPARK_KEY, null);
     expect(S.fahrzeuge, "le vehicule est parti").toEqual([]);
-    for (const feld of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen", "dokumente", "protokolle"])
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    for (const feld of ["zuordnungen", "dokumente", "protokolle"])
       expect(S[feld] || [], `${feld} : un orphelin survit a son parent`).toEqual([]);
+    expect(S.ereignisse.map((e) => e.id), "le constat a 1200 EUR reste compte").toEqual(["E1"]);
+    expect((S.fahrzeugeArchiv || []).length, "la fiche est archivee").toBe(1);
   });
 
   it("DEFAUT — la suppression du vehicule n'ecrit AUCUNE entree au Verlauf", async () => {

@@ -86,8 +86,9 @@ describe("R12 · A13 — la suppression du vehicule signe de sa propre main", ()
     const g = log[0].details && log[0].details.geloescht;
     expect(g, "details.geloescht est le proces-verbal du n°129").toBeTruthy();
     expect(g.kennzeichen).toBe("P-R12 1");
-    for (const [feld, n] of [["zuordnungen", 1], ["ereignisse", 1], ["kfzKosten", 1],
-      ["versicherungen", 1], ["dokumente", 1], ["protokolle", 1]])
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    for (const [feld, n] of [["zuordnungen", 1], ["ereignisse", 0], ["kfzKosten", 0],
+      ["versicherungen", 0], ["dokumente", 1], ["protokolle", 1], ["kostenBleiben", 3]])
       expect(g[feld], `${feld} : le compte doit etre celui du dossier`).toBe(n);
     expect(log[0].vorher, "le Kennzeichen survit a l'objet efface").toBe("P-R12 1");
   });

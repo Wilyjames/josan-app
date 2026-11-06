@@ -39,7 +39,7 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
+  fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js";
 
@@ -729,6 +729,16 @@ const kv = {
       datum: k.datum || isoDay(new Date()),
       ereignisId: k.ereignisId || null,
     };
+    // 06.11.2026 · LAUF 4, F1-1 (audit-kosten) — LE LIEN AU CONTRAT TRAVERSE.
+    // `statistik/hooks.js#kostenAusFuhrpark` ne compte pas une police deja
+    // payee au ledger (`bereitsGebucht` lit `kfzKosten[].versicherungId`) ;
+    // `felder` jetait ce lien, et 600 € de prime devenaient 1 200 €. Le lien
+    // n'est garde que s'il designe une police REELLE du MEME vehicule : un id
+    // faux ferait taire un vrai contrat (la faute inverse, un chiffre trop bas).
+    const vId = clean(k.versicherungId) || null;
+    const vOk = vId && (S.versicherungen || []).some((v) => v && v.id === vId
+      && (v.fahrzeugId || null) === felder.fahrzeugId);
+    if (vOk) felder.versicherungId = vId;
     const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
     // BUGS-947 S138-6 — ET LE MOIS D OU ELLE VIENT. Meme reproche que pour
     // l Ereignis : une ligne d argent d un mois arrete se laissait corriger,
@@ -846,6 +856,11 @@ const kv = {
       if(gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
     }
     const alt=v.id&&(S.versicherungen||[]).find((x)=>x.id===v.id);
+    // 06.11.2026 · LAUF 4, F1-3 (audit-kosten, tranche S59) — ET LE MOIS D'OU
+    // ELLE VIENT, comme l'Ereignis et la Kfz-Kosten (BUGS-947 S138-6). La
+    // garde du dessus ne lisait que le NOUVEAU `von` : une police de janvier
+    // clos, deplacee en novembre, emportait sa part de janvier.
+    if(alt) await monatsWache(alt.von||alt.datum,"Versicherung aus diesem Monat ändern");
     const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,clientRequestId:ruf,createdAt:new Date().toISOString()};
     await sSet(FUHRPARK_KEY,{...S,versicherungen:alt?(S.versicherungen||[]).map((x)=>x.id===neu.id?neu:x):[...(S.versicherungen||[]),neu]});
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7 : la couverture
@@ -933,8 +948,17 @@ const kv = {
     const jetztIso = new Date().toISOString();
     const geschlossen = new Set(zuSchliessen.map((a) => a.id));
     await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
-      zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
-      kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id),
+      // 06.11.2026 · LAUF 4, F1-2 (audit-kosten) — L'ARGENT D'HIER RESTE.
+      // La cascade effacait aussi kfzKosten, versicherungen et les Ereignisse
+      // chiffres : 1 200 € de janvier (mois clos) quittaient la Statistik
+      // avec la voiture vendue en novembre. Ces lignes restent ou elles sont
+      // (`fahrzeugKostenBleibt`), la fiche part dans `fahrzeugeArchiv` pour
+      // que le Kennzeichen se lise encore. On archive, on n'efface pas.
+      fahrzeugeArchiv:[...(S.fahrzeugeArchiv||[]),{...fz,archiviertAm:jetztIso,
+        archiviertVon:(typeof akteur==="string"?akteur:"")||null,archivGrund:clean(grund)}],
+      zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),
+      ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id||fahrzeugKostenBleibt("ereignisse",e)),
+      kfzKosten:S.kfzKosten,versicherungen:S.versicherungen||[],
       dokumente:(S.dokumente||[]).filter((d)=>d.fahrzeugId!==id),
       protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id),
       fahrzeugAnfragen:(S.fahrzeugAnfragen||[]).map((a)=>(a && geschlossen.has(a.id)
@@ -1021,6 +1045,9 @@ const kv = {
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
+    // 06.11.2026 · LAUF 4, F1-3 — une police dont la periode commence dans un
+    // mois clos porte une prime deja comptee : elle ne s'efface plus.
+    await monatsWache(alt.von || alt.datum, "Versicherung loeschen");
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
       // 18.10.2026 · train 4 — le motif exigé (l.988) traverse jusqu'à la ligne.
