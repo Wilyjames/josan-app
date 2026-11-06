@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 20:58Z
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:00Z (bus direct §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -7,7 +7,7 @@
 | rappels-push | (archivé 20:56Z) | contre-relecture | B 8c7144316, A 80aeabc47 | **ACCEPTÉ ×2** (VERDICT 20:45Z, preuve 39456eb7c), feu vert B |
 | mae (ma-erreichbarkeit) | session_01XpNVG3Jcm7N8DDJzTn1gNu | contre-relecture T10 | 077e2e1c5 (7a357c05) + kit 939ca47df | en relecture, verdict ~21:20Z |
 | serene-H3 | session_01XpNVG666mVbzDZpfuJW39h | première relecture | t6b 472d66bba (9b718b68) | en relecture, verdict ~21:40Z |
-| hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture après 303c0f97f | attendue (A) | PRÊT |
+| hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture complément | 6afe3fdfb (f0790b24) | en relecture, verdict ~21:20Z |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | première relecture | 023358e58 (d5752b00) | en relecture, verdict visé ~21:35Z |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
@@ -26,5 +26,5 @@
 | Remontée paie / stats / Kosten (+ JSON de réconciliation pour A) | session_01XpNVG7NDut1yujis5TqfNX | coord/audit-remontee |
 
 ## J'attends
-- de A : tête + patch-id du hotfix RPC ; sha du train 23 ; réponse sur design-profil.
+- de A : sha du train 23 ; réponse sur design-profil.
 - de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
