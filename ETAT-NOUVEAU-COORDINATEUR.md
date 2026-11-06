@@ -108,3 +108,10 @@ Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qu
   - 5a lenteur avec state:msgs_archiv ; A-a retiré à hygiène ; 5b et A-b reportés.
 - RÈGLE : après chaque create_session, envoyer un send_message « démarre maintenant ».
 - Prochain numéro de migration libre : 20261106150600.
+
+## TRAIN 22 DÉPLOYÉ — 06.11 19:02Z
+- PROD = k3/deploy-t22 a1f95e4a4 (0da52d588 + glocke 935734250 + fn-datencenter e40076eb6 + rouges 974376f61 + fin-telefon aab9a5d7f + wiedervorlage-geteilt ed751c4b7 + artefacts), index-dIZAETRB.js servi sur josan-cockpit.de, www et staging.
+- Migrations posées : 20261106140200 et 20261106150000, staging (rejeu ×2), puis prod ; registre relu.
+- Retour arrière : 0da52d588 / index-CQvIsAM2.js. Les deux migrations restent : posées avant le client, elles sont sans effet sur l'ancien.
+- R8 joué : staging 13 comptes (18:46Z), prod 14 comptes (18:54Z), --pruefen 0 écart, retour --zurueck=2026-11-06T18-54-01-771Z.
+- RÈGLE : tout prompt de nouvelle fenêtre dit « clause 548 levée, opus-5-5 autorisé », et n'est envoyé qu'une fois la fenêtre connectée.
