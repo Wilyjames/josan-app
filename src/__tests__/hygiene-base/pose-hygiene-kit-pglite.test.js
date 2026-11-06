@@ -20,6 +20,14 @@
 //   k4       une variante qui inscrirait 030100 : arrêtée ;
 //   k10      une inscription perdue : « absentes après la pose » ;
 //   k12      un fichier qui ne fait pas la même chose au second passage : « diffère ».
+//  3e passe (06.11) :
+//   L1       chaque requête de fichier (pose et ×2) commence par le lock_timeout ;
+//   L2       une erreur PENDANT la pose (2e fichier) : « VERSIONS POSÉES : <1er> », registre relu ;
+//   L3       une exception au second passage : même sortie, et pas de marque ;
+//   v10      ② sans --zweimal ne touche pas la marque (déjà vérifié dans ②) ;
+//   v9       une variante avec table de transition, une autre sans trg_39z : arrêtées ;
+//   v11      une variante qui touche la famille du journal : « a BOUGÉ » ;
+//   v14      une variante dont l'appel à blanc écrit dans archiv : arrêtée.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -30,7 +38,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_STANDARDRECHTE } from "../../../scripts/lib/migrations-bootstrap.mjs";
 import { DECOR, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
-import { MANIFEST, dateienLesen, poser, manifestHash, ZWEIMAL_PRAEFIX, STAGING_ZEUGE_SQL } from "../../../scripts/v10/hygiene-base/pose/pose-hygiene.mjs";
+import { MANIFEST, dateienLesen, poser, manifestHash, ZWEIMAL_PRAEFIX, STAGING_ZEUGE_SQL, LOCK_PRAEFIX } from "../../../scripts/v10/hygiene-base/pose/pose-hygiene.mjs";
 
 let db;
 const roh = async (q) => { const r = await db.exec(q); return r.length ? r[r.length - 1].rows : []; };
@@ -97,10 +105,18 @@ describe("kit de pose · hygiène base (2e version)", () => {
     expect(b.gesetzt).toEqual(VERSIONEN);
     expect(verkehr).toBeGreaterThan(5);   // le trafic a bien eu lieu pendant la pose
     for (const d of dateien) {
-      const mitRegister = gesendet.filter((q) => q.startsWith(d.text) && q.includes(`values ('${d.version}'`));
-      expect(mitRegister, `${d.version} : fichier + inscription en UNE requête`).toHaveLength(1);
-      expect(gesendet.filter((q) => q === d.text), `${d.version} : rejoué une fois`).toHaveLength(1);
+      const mitRegister = gesendet.filter((q) => q.startsWith(LOCK_PRAEFIX + d.text) && q.includes(`values ('${d.version}'`));
+      expect(mitRegister, `${d.version} : lock_timeout + fichier + inscription en UNE requête`).toHaveLength(1);
+      expect(gesendet.filter((q) => q === LOCK_PRAEFIX + d.text), `${d.version} : rejoué une fois, avec le lock_timeout`).toHaveLength(1);
     }
+    // L1 : toute requête qui porte un fichier commence par le préfixe
+    expect(LOCK_PRAEFIX).toBe("set local lock_timeout = '5s';\n");
+    const mitDatei = gesendet.filter((q) => dateien.some((d) => q.includes(d.text)));
+    expect(mitDatei).toHaveLength(2 * dateien.length);
+    for (const q of mitDatei) expect(q.startsWith("set local lock_timeout = '5s';")).toBe(true);
+    // le préfixe vaut dans la requête (transaction implicite) et n'en sort pas
+    expect((await roh(LOCK_PRAEFIX + "select current_setting('lock_timeout') as v"))[0].v).toBe("5s");
+    expect((await roh("select current_setting('lock_timeout') as v"))[0].v).toBe("0");
     expect(b.zweimalGespielt).toBe(dateien.length);
     expect(b.zweite.nachher).toEqual(b.erste.nachher);
     expect((await zeuge()).marke).toMatch(new RegExp("^" + ZWEIMAL_PRAEFIX + manifestHash()));
@@ -109,8 +125,12 @@ describe("kit de pose · hygiène base (2e version)", () => {
 
   it("② rejoué après les gestes 2 et 3 : tout est sauté, archiv non vide n'est pas un écart", async () => {
     await roh("select public.eventlog_kv_tage_archivieren(true); select public.speicher_befund_markieren(true);");
+    const marke1 = (await zeuge()).marke;
+    expect(marke1).toMatch(new RegExp("^" + ZWEIMAL_PRAEFIX));
     const b = await poser({ sql: roh, monde: "staging", dateien: dateienLesen() });
     expect(b.gesetzt).toEqual([]);
+    expect(b.marke, "v10 : sans --zweimal, pas de marque").toBeUndefined();
+    expect((await zeuge()).marke, "v10 : la marque du ① est intacte").toBe(marke1);
     expect(b.uebersprungen).toHaveLength(5);
     expect(b.erste.nachher.archiv_journal_n).toBeGreaterThan(0);
   });
@@ -172,5 +192,65 @@ describe("kit de pose · hygiène base (2e version)", () => {
     try {
       await expect(poser({ sql: roh, monde: "staging", dateien: [f], zweimal: true })).rejects.toThrow(/diffère après le second passage/);
     } finally { await aufraeumen("drop trigger if exists hyg_k12_trg on public.app_state; drop table if exists public.hyg_k12"); }
+  });
+
+  it("L2 : une erreur pendant la pose du 2e fichier : « VERSIONS POSÉES : <1er> », registre relu", async () => {
+    const d = dateienLesen()[1];
+    const eins = fake(d, "20261106150391", "select 1;");
+    const zwei = fake(d, "20261106150392", "select 1/0;");
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [eins, zwei] }))
+        .rejects.toThrow(/^VERSIONS POSÉES : 20261106150391 — registre relu : 20261106150391 — ÉCHEC pendant la pose de 20261106150392 : .*division/);
+      expect(await register()).toContain("20261106150391");
+      expect(await register()).not.toContain("20261106150392");
+    } finally { await aufraeumen("select 1"); }
+  });
+
+  it("L3 : une exception au second passage (--zweimal) : « VERSIONS POSÉES », registre relu, pas de marque", async () => {
+    const d = dateienLesen()[1];
+    const marke = (await zeuge()).marke;
+    const f = fake(d, "20261106150387", `do $l3$ begin
+      if to_regclass('public.hyg_l3') is null then create table public.hyg_l3 (x int);
+      else raise exception 'L3 second passage'; end if; end $l3$;`);
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [f], zweimal: true }))
+        .rejects.toThrow(/^VERSIONS POSÉES : 20261106150387 — registre relu — ÉCARTS : exception après la pose : .*L3 second passage/);
+      expect((await zeuge()).marke).toBe(marke);
+    } finally { await aufraeumen("drop table if exists public.hyg_l3"); }
+  });
+
+  it("v9 : une variante avec table de transition sur app_state, une autre sans trg_39z : arrêtées", async () => {
+    const d = dateienLesen()[4];
+    const mitTransition = fake(d, "20261106150393", "create trigger hyg_v9_trg after update on public.app_state referencing new table as neu for each statement execute function public.eventlog_stand_nachfuehren();");
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [mitTransition] })).rejects.toThrow(/app_state_transitionen=1 \(attendu 0\)/);
+    } finally { await aufraeumen("drop trigger if exists hyg_v9_trg on public.app_state"); }
+    const ohneNach = fake(d, "20261106150394", "drop trigger trg_39z_eventlog_stand_nach on public.app_state;");
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [ohneNach] })).rejects.toThrow(/c_nach=0 \(attendu 1\)/);
+    } finally { await aufraeumen(d.text); }
+    expect((await db.query("select count(*)::int n from pg_trigger where tgname = 'trg_39z_eventlog_stand_nach'")).rows[0].n).toBe(1);
+  });
+
+  it("v11 : une variante qui touche la famille du journal : « a BOUGÉ »", async () => {
+    const d = dateienLesen()[2];
+    const f = fake(d, "20261106150389", "update public.app_state set value = '[1,2]' where key = 'state:eventlog_archiv_tag_2026-10-20';");
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [f] })).rejects.toThrow(/la famille du journal a BOUGÉ : journal_h=/);
+    } finally { await aufraeumen("update public.app_state set value = '[1]' where key = 'state:eventlog_archiv_tag_2026-10-20'"); }
+  });
+
+  it("v14 : une variante dont l'appel à blanc écrit dans archiv : arrêtée", async () => {
+    const d = dateienLesen()[3];
+    const f = fake(d, "20261106150388", `create or replace function public.speicher_befund_markieren(p_anwenden boolean default false)
+      returns jsonb language plpgsql security definer set search_path = public, pg_temp as $v14$
+      begin
+        insert into archiv.speicher_befunde (objekt, motiv) values ('v14-' || clock_timestamp()::text, 'file_leer');
+        return jsonb_build_object('angewendet', false, 'motive', '{}'::jsonb);
+      end $v14$;`);
+    try {
+      await expect(poser({ sql: roh, monde: "staging", dateien: [f] })).rejects.toThrow(/l'appel à blanc a écrit dans archiv/);
+    } finally { await aufraeumen(d.text + "\n;\ndelete from archiv.speicher_befunde where objekt like 'v14-%'"); }
+    expect((await db.query("select count(*)::int n from archiv.speicher_befunde where objekt like 'v14-%'")).rows[0].n).toBe(0);
   });
 });

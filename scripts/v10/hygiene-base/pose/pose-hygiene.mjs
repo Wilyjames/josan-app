@@ -20,8 +20,10 @@
 //  ⑤ --zweimal (staging seulement) : les fichiers rejoués, ④ refait, état identique ;
 //     après succès, la marque ZWEIMAL est posée en commentaire du schéma archiv
 //     (staging seulement ; c'est une métadonnée, pas une donnée) ;
-//  ⑥ le registre est relu DANS TOUS LES CAS, même après un écart en ④ ou ⑤.
-//  Un écart après la pose arrête la chaîne avec « VERSIONS POSÉES : … » en tête.
+//  ⑥ le registre est relu DANS TOUS LES CAS, même après un écart ou une exception
+//     en ③, ④ ou ⑤. Toute erreur arrête la chaîne avec « VERSIONS POSÉES : … » en tête.
+//  Chaque requête de fichier commence par `set local lock_timeout = '5s'` (150330
+//  prend un AccessExclusiveLock sur app_state : on n'attend pas derrière le trafic).
 //  Production : refusée sans les cinq versions au registre du staging ET sans la
 //  marque ZWEIMAL de CE manifeste sur le staging. --zweimal y est refusé.
 //
@@ -44,6 +46,10 @@ export const MANIFEST = [
 export const NIE = ["20261105030100"];   // jamais par ce kit
 export const manifestHash = (m = MANIFEST) => createHash("sha256").update(m.map(([f, h]) => `${f}:${h}`).join("\n")).digest("hex").slice(0, 16);
 export const ZWEIMAL_PRAEFIX = "hygiene-pose zweimal ok ";
+// 3e passe (06.11) : les drop/create trigger de 150330 prennent un AccessExclusiveLock
+// sur app_state. Chaque requête de fichier (pose et ×2) attend 5 s au plus, puis échoue
+// sans rien poser (la requête est une seule transaction implicite).
+export const LOCK_PRAEFIX = "set local lock_timeout = '5s';\n";
 const REFS = { staging: "sbiwnyrmfroabvnbjslj", produktion: "uvtruhrykxkvjutbzkup" };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 
@@ -119,11 +125,23 @@ export async function poser({ sql, monde, dateien, zweimal = false, staging = nu
   const info = await eins(INFO_SQL);
   log(`VORHER journal ${streng.journal_n} clés ; ${dateienVorher.size} file:/foto: ; info ${JSON.stringify(info)}`);
 
-  const deja = new Set((await sql("select version from supabase_migrations.schema_migrations")).map((r) => String(r.version)));
+  const registerLesen = async () => new Set((await sql("select version from supabase_migrations.schema_migrations")).map((r) => String(r.version)));
+  const deja = await registerLesen();
   const bericht = { gesetzt: [], uebersprungen: [], hinweise: [] };
+  const gesetztText = () => bericht.gesetzt.join(", ") || "aucune (déjà au registre)";
   for (const d of dateien) {
     if (deja.has(d.version)) { log(`${d.version} déjà au registre : sautée`); bericht.uebersprungen.push(d.version); continue; }
-    await sql(`${d.text}\n;\ninsert into supabase_migrations.schema_migrations (version, name) values ('${d.version}', '${sqlText(d.name)}') on conflict do nothing;`);
+    try {
+      await sql(`${LOCK_PRAEFIX}${d.text}\n;\ninsert into supabase_migrations.schema_migrations (version, name) values ('${d.version}', '${sqlText(d.name)}') on conflict do nothing;`);
+    } catch (e) {
+      // 3e passe (06.11) : comme les contrôles, l'erreur sort avec la liste de ce qui est déjà posé.
+      let relu;
+      try {
+        const r = await registerLesen();
+        relu = `registre relu : ${dateien.filter((x) => r.has(x.version)).map((x) => x.version).join(", ") || "aucune du manifeste"}`;
+      } catch (e2) { relu = `registre NON relu (${e2.message})`; }
+      throw new Error(`VERSIONS POSÉES : ${bericht.gesetzt.join(", ") || "aucune"} — ${relu} — ÉCHEC pendant la pose de ${d.version} : ${e.message}`);
+    }
     log(`${d.version} POSÉE et inscrite, en une requête (${d.name})`);
     bericht.gesetzt.push(d.version);
   }
@@ -149,23 +167,25 @@ export async function poser({ sql, monde, dateien, zweimal = false, staging = nu
     log(`${etikett} · à blanc : journal ${JSON.stringify({ kv_schluessel: t.journal && t.journal.kv_schluessel })} · speicher ${JSON.stringify(t.speicher && t.speicher.motive)}`);
     return { nachher: n, trocken: t };
   };
-  bericht.erste = await pruefen("NACHHER");
-  if (zweimal && !fehler.length) {
-    for (const d of dateien) await sql(d.text);
-    bericht.zweimalGespielt = dateien.length;
-    log(`les ${dateien.length} fichiers rejoués une seconde fois`);
-    bericht.zweite = await pruefen("NACHHER ×2");
-    if (!fehler.length && JSON.stringify(bericht.zweite.nachher) !== JSON.stringify(bericht.erste.nachher)) {
-      fehler.push(`×2 : l'état diffère après le second passage : ${JSON.stringify(bericht.erste.nachher)} → ${JSON.stringify(bericht.zweite.nachher)}`);
+  try {   // 3e passe (06.11) : une exception ici (contrôle ou ×2) va aussi au registre relu
+    bericht.erste = await pruefen("NACHHER");
+    if (zweimal && !fehler.length) {
+      for (const d of dateien) await sql(LOCK_PRAEFIX + d.text);
+      bericht.zweimalGespielt = dateien.length;
+      log(`les ${dateien.length} fichiers rejoués une seconde fois`);
+      bericht.zweite = await pruefen("NACHHER ×2");
+      if (!fehler.length && JSON.stringify(bericht.zweite.nachher) !== JSON.stringify(bericht.erste.nachher)) {
+        fehler.push(`×2 : l'état diffère après le second passage : ${JSON.stringify(bericht.erste.nachher)} → ${JSON.stringify(bericht.zweite.nachher)}`);
+      }
     }
-  }
+  } catch (e) { fehler.push(`exception après la pose : ${e.message}`); }
   // ⑥ toujours
-  const reg = new Set((await sql("select version from supabase_migrations.schema_migrations")).map((r) => String(r.version)));
+  const reg = await registerLesen();
   const nicht = dateien.filter((d) => !reg.has(d.version)).map((d) => d.version);
   if (nicht.length) fehler.push(`registre : ${nicht.join(", ")} absentes après la pose`);
   if (NIE.some((v) => reg.has(v) && !deja.has(v))) fehler.push("registre : une version interdite (20261105030100) est apparue");
   if (fehler.length) {
-    throw new Error(`VERSIONS POSÉES : ${bericht.gesetzt.join(", ") || "aucune (déjà au registre)"} — registre relu — ÉCARTS : ${fehler.join(" | ")}`);
+    throw new Error(`VERSIONS POSÉES : ${gesetztText()} — registre relu — ÉCARTS : ${fehler.join(" | ")}`);
   }
   if (zweimal && monde === "staging") {
     await sql(`comment on schema archiv is '${sqlText(ZWEIMAL_PRAEFIX + mh + " " + new Date().toISOString())}'`);

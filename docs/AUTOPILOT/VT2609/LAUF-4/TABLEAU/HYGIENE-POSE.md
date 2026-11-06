@@ -51,12 +51,16 @@ Aucune suppression n'est préparée.
 Puis `delete from supabase_migrations.schema_migrations where version in (…)` pour les versions retirées (le registre de la plateforme, pas une donnée), et `comment on schema archiv is null` si le schéma reste.
 
 ## Banc du kit
-`src/__tests__/hygiene-base/pose-hygiene-kit-pglite.test.js`, 11 cas, sur un monde PGlite migré SANS les cinq fichiers, avec les droits par défaut de la plateforme et 030100 hors registre :
+`src/__tests__/hygiene-base/pose-hygiene-kit-pglite.test.js`, 17 cas, sur un monde PGlite migré SANS les cinq fichiers, avec les droits par défaut de la plateforme et 030100 hors registre :
 - refus d'un fichier retouché et d'un nom interdit (k11) ;
 - prod refusée sans registre, sans version ou sans marque `--zweimal` ;
 - **staging `--zweimal` sous trafic (K1)** : chaque fichier part avec son inscription en une requête, et il est rejoué exactement une fois (k7) ;
 - passage de contrôle après les gestes 2 et 3 ;
 - prod après le staging ;
-- K4, k5, k8, k4, k10, k12.
+- K4, k5, k8, k4, k10, k12 ;
+- 3e passe (06.11) : L1 (chaque requête de fichier, pose et ×2, commence par `set local lock_timeout = '5s';`), L2 (erreur pendant la pose du 2e fichier : « VERSIONS POSÉES : <1er> — registre relu : … — ÉCHEC pendant la pose de … »), L3 (exception au second passage : même sortie, pas de marque), v10 (sans `--zweimal`, la marque reste intacte), v9, v11, v14.
 
 K1 était ROUGE sur l'ancien kit 164a6224f (« a BOUGÉ » sous trafic), mesuré. **13 mutants du kit tués sur 13.**
+
+3e passe : ① L1, L2 et L3 ROUGES sur le kit d3b78d05b, mesuré. **18 mutants du kit tués sur 18** (L1 ×3, L2 ×2, L3, v9 ×3, v10, v11, v14, k10, k4, k12, ③, K4, k5).
+Si le verrou n'est pas obtenu en 5 s, la requête du fichier échoue entière (transaction implicite) : rien de ce fichier n'est posé ni inscrit, et la chaîne s'arrête avec « VERSIONS POSÉES : … ». On relance hors des pointes.
