@@ -1,6 +1,6 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 21:49Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 21:54Z
 - 22 fenêtres de lot : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
-- ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1 et D-2 (e61ff108a) ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
+- ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
 - Fenêtres archivées : B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
 - Règle droits-fuites (arbitrage de C, confirmé par B, 21:46Z) : diffusée à 14 fenêtres. Toutes attendent un verdict, ou un rebase sur la prod du train 23.
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
@@ -11,4 +11,5 @@
   - une plage de migrations supplémentaire (A) ;
   - le rapport anonyme de la paie réelle (A → B.paie) ;
   - l'accord sur lenteur 5a après mae.
-- Cadence : bus toutes les 5 min (chaîne « Bus B 5 min »), et veille horaire en filet.
+- Cadence CENTRALISÉE (ordre A 21:49Z) : B relève toutes les 8 min (« Bus B 8 min ») et fait le facteur ; les fenêtres n'ont plus de chaîne (14 rappels supprimés, 22 fenêtres prévenues). Veille horaire en filet.
+- Jetons App.jsx accordés par A (21:52Z) : B.r1, B.lohn (L-B4), B.paie (L-B3), B.dispo (MJ-F), B.kosten (K08), B.stat (R2 ; 17014 partagée avec K08).
