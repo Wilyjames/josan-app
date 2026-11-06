@@ -159,12 +159,12 @@ Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.*
 
 | # | État |
 |---|---|
-| A1 | ACCEPTÉ suspendu : à rejouer sur l'arbre fusionné droits-fuites + glocke-droits |
+| A1 | clos (glocke-droits 2baca2ca2, arbre fusionné 1170/1170) |
 | A2 | clos (notif-bout-en-bout P7) |
 | A3 | clos (notif-a3 c69946040, après mae) ; m-A3 ouvert |
 | A4 | clos (P6 + banc de comportement) |
 | A5 | clos (file warteschlange) ; m-A5 ouvert |
-| A6 | **REJETÉ en attente** : 170100 perd la clause médicale de droits-fuites 120500 (vu par C.rel-df) |
+| A6 | clos (2baca2ca2 : 170100 repart de 120500) — **condition de train** : avec droits-fuites + glocke-zwei-masken d772bf88e |
 | A7 | **ouvert** (DEMANDE à B) |
 | A8 | ouvert, connu (rappels-push) |
 | A9 | ouvert (mineur) |
@@ -187,3 +187,7 @@ Script : `bancs/fusion-rejeu.sh <ref-lot>` (git merge réel sur `origin/coord/dr
 | ce17d6730 + glocke-droits b5dd804c5 | 30 = les 28 + 2 de `glocke_zurueckziehen` (170100 perd la clause médicale de 120500) |
 
 Cause probable des 28 : droits-fuites n'est pas rebasé sur a1f95e4a4 ; `20261106140300_glocke_meldungen_zwei_masken` (prod) redéfinit `glocke_meldungen` après 120500, sans le masque médical des pièces (T3/T4). URGENT posé à A, C, C.rel-df.
+
+## Verdict 2baca2ca2 (21:55Z) — ACCEPTÉ sous condition de train
+
+Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-droits 2baca2ca2 : 71 fichiers, **1170/1170** (droits-fuites, A1/A6, bancs des lots). Sans zwei-masken, les 28 rouges médicaux de `glocke_meldungen` restent : glocke-droits ne passe qu'avec les deux.
