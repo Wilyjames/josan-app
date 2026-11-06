@@ -489,8 +489,11 @@ export function buildGeld(data,fin,opts){
   // « nur bestätigt »). Une Schicht que la paie ne compte pas coûte 0 € au chantier : ni Lohn, ni Zuschlag, ni
   // VMA, ni plancher 8 h (pas de `rateBy`). Sans prédicat (appelant d'avant) : rien ne change.
   const zaehltLohn=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
+  // AUDIT L-M12 : `O.befund` — la carte des Zeitbefunde de la paie (`istFuer` : décompte du Lohn-Manager > Ist « ok » > plan,
+  // Wortlaut 222/223). Sans carte : l'Ist brut d'avant.
+  const befundIst=O.befund&&typeof O.befund.istFuer==="function"?(e)=>O.befund.istFuer(e):null;
   all.forEach(e=>{if(zaehltLohn&&!zaehltLohn(e)){lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
-    const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
+    const L=lohnVoll(sd,e,e.date,befundIst?befundIst(e):istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
