@@ -23,7 +23,7 @@
 - D-3 (mineur, doku) : B.doku ne le prend PAS dans son lot. Il faudrait un filtre conditionnel par élément, qui touche app_state_eigen_schreiben (objet droits-fuites), et le PDF est déjà protégé par D-2 ; le banc a3 le tient en it.fails. Décision B : reporté à un lot à part après le train 24.
 - TRAIN 23 DÉPLOYÉ dcccbfb32 (22:24Z) : diffusé à 22:27Z aux 24 fenêtres. Rebase en cours, RENDU delta à A.rel-*.
 - Nouveau : kv_paritaet_lesen → B.trig ; S1 corrigé → B.hotfix ; B.ps01 recyclé (nouvelle session …LJj3xb783fAyEHPC5u).
-- Acceptés : h2-mineurs-reprise bb938cdec, lohn-buero d8ff85a06, paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
+- Acceptés : h2-mineurs-reprise bb938cdec, (lohn-buero : À REPRENDRE, arbitrage A), paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
 - J'attends de A : RIEN (point A 4gru, 23:00Z).
 - Prod : dcccbfb32 + hotfix-accueil 230b15964 (22:50Z).
 - Le train 24 attend B.df (droits-fuites-t23), lohn-buero repris, paie-reelle sur t23 et kv-droits.
