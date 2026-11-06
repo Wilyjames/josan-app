@@ -50,7 +50,7 @@ async function glocken(m, konten, opt) {
   let glocke = false;
   for (const konto of new Set([...konten].filter(Boolean))) {
     const n = dmGlocke(m, konto, opt);
-    if (n) { await notificationsRepository.sende(n); glocke = true; }
+    if (n) { try { await notificationsRepository.sende(n); glocke = true; } catch (e) { console.warn("[dispoteam] Glocke an", konto, e); } }   // A9 : ein Fehler überspringt die nächsten Empfänger nicht
   }
   return glocke;
 }
