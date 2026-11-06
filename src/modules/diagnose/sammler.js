@@ -125,6 +125,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan:assistent:",     // l'assistant : ordres, veilles, voix, retours
   "josan:tutorial:",      // le Tutorial : proposé une fois, progression
   "josan:smart:",         // SMART : les ajournements de cet appareil
+  "josan.datencenter.",   // Datencenter : les reports rangés sur CET appareil (modules/datencenter/zurueckstellung.js) ; couvre aussi la clé suivie du profil
   "statistik:",           // la Statistik : période et défizit choisis ici
   MERK_KEY,               // la navigation mémorisée (lib/navigation/merkliste.js)
   // Deux clés uniques dont la constante n'est pas exportée ; elles
