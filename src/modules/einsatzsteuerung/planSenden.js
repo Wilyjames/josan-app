@@ -334,12 +334,22 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  homme planifié — celui qui avait déjà son plan était redérangé.
   const empfangen = new Set(add.map((a) => a.maId));
   const avise = zuweisungAvise(einsaetze.filter((e) => e && empfangen.has(e.maId)), { wi });
+  //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
+  //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
+  //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
+  //  dans l'app manque, et la Dispo sait qui prévenir autrement.
+  const verloren = [];
   if (melde) {
     for (const avis of avise) {
-      try { await melde(avis); } catch (e) { console.warn("[plan] zuweisung", e); }
+      try { await melde(avis); } catch (e) { verloren.push(avis); console.warn("[plan] zuweisung", e); }
     }
   } else if (avise.length) {
-    try { await meldeAlle(avise); } catch (e) { console.warn("[plan] zuweisung", e); }
+    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }
+  }
+  if (verloren.length) {
+    const an = new Set(verloren.map((v) => String((v && v.an) || "")));
+    const wer = add.filter((a) => an.has("ma:" + a.maId)).map((a) => a.name);
+    toast(`${tt("Benachrichtigung in der App nicht zugestellt")}: ${verloren.length} ${tt("von")} ${avise.length}${wer.length ? ` (${wer.join(", ")})` : ""} — ${tt("die Mitteilung ist gesendet, bitte die Betroffenen direkt informieren")}`, "err");
   }
   return true;
   } finally { LAUFEND.delete(sperre); }
