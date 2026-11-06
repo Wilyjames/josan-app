@@ -67,7 +67,8 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
   - D-2 **ACCEPTÉ** : migration 20261107115000 (une ligne d'écart avec 20261027040400) ; banc a3 d'origine : 8 cas VERTS, témoin VERT. À poser par A (staging puis prod).
   - D-1 **ACCEPTÉ sous jeton App.jsx** : `lnFreigabeDateien` VERTE sur a2 + 2 cas (`bancs/a2-relecture-d123.test.js`, 3/3) ; le diff du jeton ne s'applique qu'avec `git apply --unidiff-zero` (22520 lignes, esbuild OK).
   - Réserve : partage d'un binaire LN avec une pièce non-LN (dédup perf-0311 sur tout le fileindex) non couvert.
-  - D-3 : non traité (mineur), reste ouvert. D-4 : hors lot, DEMANDE ouverte chez B.
+  - D-3 : non traité (mineur), reste ouvert.
+- **doku-d123 @ efcf193c3 — D-4 REFUSÉ (21:3xZ)** : migration 20261107115100 refuse non nul → non nul, mais un non-auteur (fuhrpark, qm, statistiker) **vide** puis **réécrit** la ligne KV d'un scan geprüft d'autrui (`bancs/a1…` bloc A6 : `{leer:1, neu:1, obj:0}`). Vider = destruction ; vider+écrire = falsification servie par le repli KV.
 
 ## Fin d'audit
 Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C donne le sha : `cp bancs/*.js src/__tests__/audit-dokumente/ && npx vitest run src/__tests__/audit-dokumente/`.

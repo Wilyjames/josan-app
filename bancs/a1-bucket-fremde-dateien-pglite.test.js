@@ -156,3 +156,20 @@ describe("A5 · écraser la pièce d'un AUTRE écran (preuve : scan de LN, PDF b
     expect(fremd).toEqual([]);
   });
 });
+
+describe("A6 · relecture D-4 : vider puis réécrire (deux gestes) ne contourne pas la garde", () => {
+  for (const d of ["fuhrpark", "qm", "statistiker"]) {
+    it(`${d} : null puis valeur fausse sur le scan LN geprüft d'autrui → refusé, et le vider seul aussi`, async () => {
+      await q("insert into public.app_state (key,value,version) values ('file:aud-ln-scan2',$1,1) on conflict do nothing", [WERT]);
+      await q("insert into storage.objects (bucket_id,name) values ('kv-dateien','file:aud-ln-scan2') on conflict do nothing");
+      const r = await probe(() => als(KONTO[d], async () => {
+        let leer = 0, neu = 0, obj = 0;
+        try { leer = (await q("update public.app_state set value=null, version=version+1 where key='file:aud-ln-scan2' returning key")).length; } catch { leer = 0; }
+        try { neu = (await q("update public.app_state set value=$1, version=version+1 where key='file:aud-ln-scan2' returning key", [BOESE])).length; } catch { neu = 0; }
+        try { obj = (await q("update storage.objects set metadata='{\"boese\":1}' where bucket_id='kv-dateien' and name='file:aud-ln-scan2' returning name")).length; } catch { obj = 0; }
+        return { leer, neu, obj };
+      }));
+      expect(r).toEqual({ leer: 0, neu: 0, obj: 0 });
+    });
+  }
+});
