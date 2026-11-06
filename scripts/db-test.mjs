@@ -709,17 +709,18 @@ const erwBaustellenM1 = await wert(
   [M1]
 );
 // DROITS-FUITES 06.11.2026 (20261106120400, décision du propriétaire) : les collègues de même Schicht
-// ou même Kasten (chantier × semaine), semaine en cours ± 1 (Berlin) — plus tout l'historique.
+// ou même Kasten (chantier × semaine), semaine en cours ± 1 (Berlin) — plus tout l'historique. Tour 2 / 3 :
+// ni Schicht storniert, ni zuweisung abgelehnt (les filtres de team_kollege).
 const erwMitarbeiterM1 = await wert(
   `with f as (select (date_trunc('week', (now() at time zone 'Europe/Berlin')::date) - interval '7 days')::date von,
                      (date_trunc('week', (now() at time zone 'Europe/Berlin')::date) + interval '13 days')::date bis)
    select count(distinct m.id) from public.mitarbeiter m
    where m.deleted_at is null and (m.id = $1
       or exists (select 1 from f
-                   join public.zuweisungen z1 on z1.mitarbeiter_id = $1
-                   join public.schichten s1 on s1.id = z1.schicht_id and s1.datum between f.von and f.bis
-                   join public.zuweisungen z2 on z2.mitarbeiter_id = m.id
-                   join public.schichten s2 on s2.id = z2.schicht_id and s2.datum between f.von and f.bis
+                   join public.zuweisungen z1 on z1.mitarbeiter_id = $1 and z1.status is distinct from 'abgelehnt'
+                   join public.schichten s1 on s1.id = z1.schicht_id and s1.datum between f.von and f.bis and s1.status is distinct from 'storniert'
+                   join public.zuweisungen z2 on z2.mitarbeiter_id = m.id and z2.status is distinct from 'abgelehnt'
+                   join public.schichten s2 on s2.id = z2.schicht_id and s2.datum between f.von and f.bis and s2.status is distinct from 'storniert'
                   where z1.schicht_id = z2.schicht_id
                      or (s1.baustelle_id = s2.baustelle_id and date_trunc('week', s1.datum) = date_trunc('week', s2.datum))))`,
   [M1]

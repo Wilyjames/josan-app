@@ -18,7 +18,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
-import { basisAufbauen, als, code, KONTEN, DF_ALLE } from "./_basis.js";
+import { basisAufbauen, als, code, KONTEN, DF_OHNE } from "./_basis.js";
 
 const BERICHT = process.env.DF_BERICHT || "";
 const B1 = ["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"];
@@ -87,7 +87,7 @@ async function messen(db) {
 }
 
 beforeAll(async () => {
-  DBS.vorher = await basisAufbauen({ ohne: DF_ALLE });
+  DBS.vorher = await basisAufbauen({ ohne: DF_OHNE });
   DBS.nachher = await basisAufbauen();
   for (const w of ["vorher", "nachher"]) { await saeen(DBS[w]); MX[w] = await messen(DBS[w]); }
   if (BERICHT) fs.writeFileSync(BERICHT, JSON.stringify(MX, null, 1));

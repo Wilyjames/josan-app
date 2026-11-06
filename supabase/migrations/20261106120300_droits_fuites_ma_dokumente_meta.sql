@@ -22,6 +22,22 @@
 --   puis les revoke/grant de 20261026200000_d03_views_rechte.sql.
 -- =============================================================================
 
+-- TOUR 3 (relecture T2, règle du coordinateur 06.11) : LE détail médical d'une pièce (typ_id médical,
+-- kategorie, ablauf_am, note de contrôle, nom du type) ne se lit que par la personne elle-même et par les
+-- rôles qui lisent déjà la pièce médicale dans Verwaltung — UNE fonction, réutilisée partout (cette vue,
+-- med_maske du journal et des cloches, l'audit d'event_log ; 20261106120500).
+create or replace function public.med_detail_erlaubt()
+returns boolean
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select not public.app_state_ma_sitzung() and coalesce(public.authorize('dokumente.medizinisch.select'), false)
+$$;
+revoke all on function public.med_detail_erlaubt() from public, anon;
+grant execute on function public.med_detail_erlaubt() to authenticated, service_role;
+
 create or replace view public.ma_dokumente_meta
 with (security_barrier = true) as
 select d.id, d.mitarbeiter_id, d.typ_id, t.name as typ_name, t.kategorie,
@@ -30,7 +46,8 @@ from public.ma_dokumente d
 join public.dokument_typen t on t.id = d.typ_id
 where d.deleted_at is null
   and public.authorize('dokumente.meta.select')
-  and (not public.dokument_ist_medizinisch(d.typ_id) or public.authorize('dokumente.medizinisch.select'));
+  and (not public.dokument_ist_medizinisch(d.typ_id) or public.med_detail_erlaubt()
+       or d.mitarbeiter_id = public.eigene_mitarbeiter_id());
 
 revoke insert, update, delete, truncate, references, trigger on public.ma_dokumente_meta from public, anon, authenticated;
 revoke select on public.ma_dokumente_meta from public, anon;

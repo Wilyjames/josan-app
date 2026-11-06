@@ -20,9 +20,16 @@ export const DF = {
   META: "20261106120300_droits_fuites_ma_dokumente_meta.sql",
   TEAM: "20261106120400_droits_fuites_team_kontakte.sql",
   B2: "20261106120500_droits_fuites_b2_verwaltung_medizin.sql",
+  MA2: "20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.sql",
 };
-/** Les migrations du lot (pour le banc rouge : DF_ROT=1 → la base sans elles). */
+/** Les 7 migrations du LOT seules (anrufen/glocke-zwei-masken les rejoue comme « droits-fuites »). */
 export const DF_ALLE = Object.values(DF);
+/** 140300 (anrufen, glocke_meldungen à deux masques) : sa garde EXIGE 120500 (Z-1), donc
+ *  tout monde « sans le lot » la saute aussi, quand elle est dans l'arbre (K-1). */
+export const DF_140300 = "20261106140300_glocke_meldungen_zwei_masken.sql";
+export const MIT_140300 = fs.existsSync(path.join(process.cwd(), "supabase/migrations", DF_140300));
+/** Un monde SANS le lot (banc rouge DF_ROT=1, « avant » de matrix-16) : le lot, plus 140300 si présente (T4, Ma-5). */
+export const DF_OHNE = [...DF_ALLE, ...(MIT_140300 ? [DF_140300] : [])];
 
 const uid = (i) => `00000000-0000-4000-8000-0000061106${String(i).padStart(2, "0")}`;
 export const DROLES = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",

@@ -398,7 +398,7 @@ export function machbarkeit({
   const planbarAm = (maId, code, nacht) => {
     const k = `${maId}|${code}|${nacht.iso}`;
     if (!planbarCache.has(k)) planbarCache.set(k,
-      maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd).planbar);
+      maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId }).planbar);   // DROITS-FUITES B2 : maId
     return planbarCache.get(k);
   };
   const arbzgVorher = new Map();

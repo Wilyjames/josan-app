@@ -19,6 +19,9 @@
 --  · un profil du bureau : inchangé. Il retire aussi les cloches qu'une MA
 --    a émises (une demande traitée : antraege « antrag: ») ; c'est le même
 --    sens que glocke_senden, qui ne retient que la MA.
+-- TOUR 2 (relecture B1 ④) : le critère n'est plus profiles.role = 'mitarbeiter' mais celui du reste du
+-- lot, app_state_ma_sitzung() — un profil Dispo SANS aucun droit (mesuré : il retirait une cloche du
+-- bureau chez EL et Lohn) est jugé comme une MA. (20261106120500 reprend la fonction avec ce critère.)
 -- Rien d'autre ne change : la valeur rendue (nombre de lignes retirées), un
 -- id inconnu ne retire rien et ne lève pas.
 --
@@ -48,7 +51,9 @@ begin
      set zurueckgezogen_am = now()
    where n.quelle_id = any (coalesce(p_ids, '{}'))
      and n.zurueckgezogen_am is null
-     and (v_rolle <> 'mitarbeiter' or n.absender_id = v_uid or n.empfaenger_id = v_uid);
+     -- TOUR 2 (relecture B1 ④) : le critère du lot — une session sans droit (Mitarbeiter, ou profil Dispo
+     -- sans aucun droit : app_state_ma_sitzung) ne retire que ce qu'elle a émis ou sa propre copie
+     and (not public.app_state_ma_sitzung() or n.absender_id = v_uid or n.empfaenger_id = v_uid);
   get diagnostics v_n = row_count;
   perform set_config('josan.intern', '', true);
   return v_n;

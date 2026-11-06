@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -868,8 +868,8 @@ const kv = {
     const medTyp = (S.dokumentTypen || []).find((t) => t.id === neu.typId) || null;
     const heikel = medTyp ? istMedizinisch(medTyp.kategorie) : false;
     await spure({ aktion: alt ? "dokument_geaendert" : "dokument_erfasst", ref: neu.id,
-      vorher: alt ? (alt.ablaufAm || "—") : null, nachher: neu.ablaufAm || "—",
-      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId,
+      vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
+      details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
         ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
     return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
@@ -2637,7 +2637,7 @@ const kv = {
     // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
-    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente);
+    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() });   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste
     // `zurueckziehenAlle` prend au plus 50 identifiants par appel : on découpe.
     const inPaketen = async (ids, was) => {
       for (let i = 0; i < ids.length; i += 50) {
