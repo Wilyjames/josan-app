@@ -1,23 +1,27 @@
-# Annuaire B (coordinateur des lots, session_013TyqLHg7pupmaGcFQaNCwD)
-| Adresse | Session | Lot | Branche | Relecteur C |
-|---|---|---|---|---|
-| B | session_013TyqLHg7pupmaGcFQaNCwD | coordination des lots | — | — |
-| B.faul | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (ACCEPTÉ 023358e58 ; mineurs m-1 à m-3 à suivre) | coord/faul-hors-ligne | C.rel-faul |
-| B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C |
-| B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout | coord/notif-bout-en-bout | C.aud-notif |
-| B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs | coord/srv-app-state-declencheurs | C |
-| B.doktet | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C (audit : C.aud-doku) |
-| B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 | branche du lot (d4ed6f18b) | C.rel-dt |
-| B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle | coord/paie-reelle | C (audit : C.aud-lohn) |
-| B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | hotfix-schicht mi5 + rondes RPC | coord/hotfix-schicht-mi5 | C.rel-rpc |
-| B.glocke | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke-droits (A1 glocke_senden ; A6 zurueckziehen si droits-fuites ne le couvre pas) | coord/glocke-droits | C.aud-notif |
-| B.ps01 | session_013TyqLEaDHgAYHoayUATAkb | ps01-conf2 (PS-01 PRIO 0, puis PS-02) | coord/ps01-conf2 | C.aud-plan |
-| B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | kosten (K02+K03 PRIO 0, puis K04, K05, K07, K08) | coord/kosten-k02 | C.aud-kosten |
-| B.zf01 | session_013TyqLJeUdZ39TkvoU3CXeY | zf01 (Ist après minuit, PRIO 0 paie) | coord/zf01 | C.aud-zeit |
-| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | lohn-buero (L-B1, Büro ×2, L-B2 Wartezeit, PRIO 0) | coord/lohn-buero | C.aud-lohn |
-| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | r1-reindex (Zeile löschen, PRIO 0, jeton App.jsx) | coord/r1-reindex | C.aud-remontee |
-| B.stat | session_013TyqLEgihTjrijvHhKfTB5 | stat-kosten (ST-01..05, R2) | coord/stat-kosten | C.aud-stat / C.aud-remontee |
-| B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | fuhrpark-f1 (F1-1..4) | coord/fuhrpark-f1 | C.aud-kosten |
-| B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | unterkunft-f2 (F2-1..4) | coord/unterkunft-f2 | C.aud-kosten |
-| B.admin | session_013TyqLEU8v6PGnVFxBw5C4S | admin-a1 (garde master admin-accounts) | coord/admin-a1 | C.aud-droits |
-| B.doku | session_013TyqLE9JqT1m1NrHHvvCzc | doku-d123 (D-1, D-2, D-3) | coord/doku-d123 | C.aud-doku |
+# Annuaire B (coordinateur des lots, session_013TyqLHg7pupmaGcFQaNCwD) — 21:15Z
+| Adresse | Session | Lot et contenu | Branche | Relecteur C | Migrations |
+|---|---|---|---|---|---|
+| B | session_013TyqLHg7pupmaGcFQaNCwD | coordination des lots | — | — | — |
+| B.faul | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
+| B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C | 130000-132499 |
+| B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
+| B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C | 100000-109999 |
+| B.doktet | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C / C.aud-doku | 110000-114999 |
+| B.doku | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
+| B.stat | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
+| B.notation | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
+| B.admin | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
+| B.r1 | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) ; puis R4 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
+| B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
+| B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
+| B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
+| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-M1, L-M2 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
+| B.zf01 | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
+| B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | hotfix-schicht mi5 + rondes RPC | coord/hotfix-schicht-mi5 | C.rel-rpc | 160000-169999 |
+| B.glocke | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
+| B.ps01 | session_013TyqLEaDHgAYHoayUATAkb | PS-01 (PRIO 0), PS-02, PS-05 ; propriétaire d'app_state_ma_eigene_garde | coord/ps01-conf2 | C.aud-plan | 180000-189999 |
+| B.kosten | session_013TyqLFAaWaHvzR4CP98Diu | K02 + K03 (PRIO 0) ; K01, K04, K05, K07, K08, K09, K12 | coord/kosten-k02 | C.aud-kosten | 190000-192499 |
+| B.ln | session_013TyqLJi9Pto5rqt4uzwPg4 | LN L-1, L-2, L-3 | coord/ln-l123 | C.aud-doku | 192500-194999 |
+| B.fuhrpark | session_013TyqLHGrr3ZKRQuEjbgvNN | F1-1..F1-4 | coord/fuhrpark-f1 | C.aud-kosten | 195000-197499 |
+| B.unterkunft | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
+Migrations : toutes en 20261107xxxxxx ; aucune pose (geste de A).
