@@ -34,4 +34,23 @@ describe("H2 · la décision sur une entrée garée passe par la fusion tracée"
     expect((S.ueberschriebeneWerte()[K] || []).length, "ce qui est remplacé est tracé").toBeGreaterThan(0);
     expect(S.ausstehendeSchreibungen().find((x) => x.key === K), "la décision a été exécutée").toBeUndefined();
   });
+  it("tour 7 · après la décision, l'envoi tombe (hors ligne) : l'écran sert la saisie décidée, comme ca85 (« bestaetigt »)", async () => {
+    const meins = { [`${W1}_3_1_0`]: "Popescu", [`${W1}_4_1_0`]: "Nowak (krank)", [`${W1}_5_1_0`]: "Yildiz ✓" };
+    W.legeAn(K, { [`${W1}_3_1_0`]: "Popescu", [`${W1}_4_1_0`]: "Nowak", [`${W1}_5_1_0`]: "Yildiz" });
+    await S.sGet(K, null);
+    W.wirf(NETZ());
+    await S.sSet(K, meins);
+    W.heile();
+    W.fremdSchreibt(K, { [`${W1}_3_1_0`]: "Nowak", [`${W1}_4_1_0`]: "Yildiz" }, Date.now() - 60_000);
+    await S.ausstandSenden();
+    expect(S.ausstandBestaetigen(K)).toBe(true);
+    W.wirf(NETZ());
+    await S.ausstandSenden();
+    expect(await S.sGet(K, null), "la saisie décidée est servie").toEqual(meins);
+    S.schreibungVormerken(K, meins);                                 // pagehide : la MÊME saisie
+    W.heile();
+    await S.ausstandSenden();
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === K), "la décision n'est pas annulée par le redépôt").toBeUndefined();
+    expect(W.wert(K)[`${W1}_3_1_0`]).toBe("Nowak");
+  });
 });
