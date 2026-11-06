@@ -9,3 +9,5 @@ Les six bancs rouges du train 23 contre la doctrine H2-ter de `src/lib/storage.j
 | n339 ⑲ | inventaire à déclarer | 9e appel `window.storage` = `teilFusion` (H2-ter · 4), sans attrapeur, appelé seulement dans le try du rejeu qui lit `istSitzungTot(e)` ; 8 → 9, plus trois épingles |
 
 État (06.11.2026) : les 6 bancs sont verts, ainsi que 56 fichiers voisins (338 tests). Portes 0/0, build 0, App.jsx à 22520 lignes. À rebaser sur la prod du train 23 dès que B donne le sha.
+
+État (06.11.2026, après le train 23) : la branche `coord/h2-mineurs-reprise-t24` part de la prod `dcccbfb32`. Elle porte le revert du revert `71271e12c` (soit h2-mineurs), puis les 3 commits de la reprise en cherry-pick -x. storage.js est identique à `bb938cdec`. Bancs : 61 fichiers et 362 tests verts, aucun rouge. Portes 0/0, build 0. Pour le train 24.
