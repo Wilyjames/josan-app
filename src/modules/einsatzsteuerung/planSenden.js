@@ -227,7 +227,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       text: planNachricht(n, week, einsaetze, wi, hinweise, stammdaten, { sprache: m.sprache || "", wochen }),
       ts: now, rd: true, rm: false }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
-  const r = await rueckmeldung(setMsgs((p) => [...(p || []), ...add]), "state:msgs"); if (!r.ok) return false;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
+  const r = await rueckmeldung(setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
@@ -276,3 +276,22 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();
+
+// ============================================================
+//  HYGIÈNE BASE · A-a (06.11.2026, décision du coordinateur) — state:msgs ne
+//  reçoit plus une Mitteilung IDENTIQUE à la DERNIÈRE que la Dispo a envoyée à ce
+//  même homme. Prod du 06.11 : 229 doublons (43 groupes même maId + même texte),
+//  67 Ko, recopiés par chaque « Plan senden » complet (relance).
+//  Seule la DERNIÈRE Mitteilung « dispo » de l'homme compte : un plan changé
+//  puis revenu repart, un message manuel entre-temps aussi. Les réponses de
+//  l'homme (from ≠ dispo) ne comptent pas. La relance garde sa cloche et son
+//  waState : seule la copie identique dans la liste disparaît.
+//  Banc : src/__tests__/hygiene-base/a-plan-senden-keine-gleiche-mitteilung.test.js
+// ============================================================
+export function msgsOhneGleicheWiederholung(alt, add) {
+  const liste = Array.isArray(alt) ? alt : [];
+  const letzte = new Map();
+  for (const m of liste) if (m && m.from === "dispo" && m.maId) letzte.set(m.maId, m.text);
+  const neu = (add || []).filter((a) => !(a && a.maId && letzte.has(a.maId) && letzte.get(a.maId) === a.text));
+  return neu.length ? [...liste, ...neu] : liste;
+}
