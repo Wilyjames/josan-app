@@ -137,3 +137,28 @@ Sur ordre de Wilfrid, « go tour 8 » envoyé à session_01UVC4Sv2yfRzuGE9wcGDXG
 - Il reste le RENDU final unique, puis la relecture complète 2cf3a1ca2 → tête.
 - Si sa note bouge encore : recopier la dernière version de ce fichier depuis origin/coord/dispoteam-modern.
 - Toutes les passations sont maintenant sur coord/uebergabe. Encore en vol : K3 t21 (condition c), les relectures K3-t3 et H2-bis T7, les mutants d'okt et le tour 8 de mae.
+
+## 2026-11-06 18:52 · PASSATION COMPLÈTE : toutes les fenêtres + le coordinateur (envoi demandé par Wilfrid)
+Tout est sur **origin/coord/uebergabe @ 0d56d1d42**. Ordre de lecture :
+1. **UEBERGABE-KOORDINATOR.md**, la passation du coordinateur. Commencer par §13 (état final 18:45, corrigé à 18:50) : prod, tableau des 8 fenêtres (session, tête, passation, prochain geste), relectures à relancer, interrupteurs, quoi recréer, demandes ouvertes de Wilfrid. Puis §0 à §12 : rôle, règles verbatim, lecture seule, migrations, jetons, patron, gabarit de relecture.
+2. **ETAT-BASCULE.md** : tes questions A à F, puis les mises à jour 17:30, 18:30 et 18:50.
+3. **lots/<lot>.md**, une passation détaillée par fenêtre, chacune avec son PROMPT DE REPRISE :
+   - k3.md 3d251818c+4d0b7d051 (552 l.) ;
+   - droits-fuites.md 8fa111f66 (372 l., avec lots/droits-fuites-mutanten/) ;
+   - ma-erreichbarkeit.md c0d4dcb9d (364 l., tour 8 en cours) ;
+   - h2-bis.md d1272a9a5 (276 l.) ;
+   - anrufen-glocke.md 45f5e5803 (397 l.) ;
+   - okt.md bb0ccb176 (455 l.) ;
+   - dispoteam-modern.md ee9b93434 (108 l., copie de sa note bdadb5e5a) ;
+   - serene-h3.md da257b33e (400 l., §14 ; matériel de relecture sur coord/sync-fenetres SYNC/REPRISE-serene/h3-t4-relecture/ bc01d0b60) ;
+   - dispoteam-alle, dispoteam-audio, notfall-sakra-A : CLOS.
+4. **relectures/README.md** (prompts des relectures à relancer), **KANAL.md**, **outils/lancer-ro.mjs**.
+
+**Fait nouveau : t21 EST EN PROD.** 0da52d588 / index-CQvIsAM2.js depuis 18:33. Le coordinateur l'a revérifié par curl sur staging, josan-cockpit.de et www. Retour arrière : 78c7a3e0d / index-BColqOPm.js.
+
+**Encore en vol dans l'ancien compte :**
+- tour 8 de ma-erreichbarkeit ;
+- mutants du tour 3 d'okt (14 morts sur 24) ;
+- relectures K3-t3 et H2-bis T7 (sous-agents du coordinateur ; si leur preuve manque à la bascule, les relancer).
+
+Tout le reste est arrêté et poussé. La bascule n'a lieu que sur l'ordre de Wilfrid dans TON compte.
