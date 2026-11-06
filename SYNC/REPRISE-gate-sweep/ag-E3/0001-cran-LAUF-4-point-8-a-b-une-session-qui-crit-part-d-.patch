@@ -1,0 +1,559 @@
+From 42bc60b254253f51229507fcc2f075e74c4da584 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:06:29 +0100
+Subject: [PATCH 1/4] =?UTF-8?q?=C3=A9cran=20LAUF=204=20:=20point=208=20(a)?=
+ =?UTF-8?q?(b)=20=E2=80=94=20une=20session=20qui=20=C3=A9crit=20part=20d'u?=
+ =?UTF-8?q?n=20=C3=A9tat=20neuf,=20et=20la=20reprise=20des=20cascades=20ne?=
+ =?UTF-8?q?=20part=20jamais=20d'un=20jeu?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Correctif de recette, sur l'enquête du 06.11 (trois passes de rueckgabe.mjs ont
+relancé des cascades de suppression de Baustelle ouvertes au journal).
+
+(a) Le pool d'un jeu réel (KontextPool, `schreibend`) refuse un état stocké qui
+porte une file (ausstand:schreiben, verlauf:offen, marque outbox, base
+IndexedDB outbox), cause « umgebung », sans ouvrir de contexte. Sinon l'état
+est réduit à la session et à l'affichage : ni miroir, ni file, ni IndexedDB.
+Un état relu qui porte une file n'est jamais réécrit sur disque. La caméra
+part d'un profil vidé, et la connexion (anmelden.mjs) n'enregistre pas un état
+né avec une file.
+
+(b) La marque josan:kaskade:nachgeholt="1" est le premier script d'init de
+chaque contexte (jeu, blanc, caméra, connexion) : kaskadenVormerken ne retient
+plus aucune reprise, le premier geste du jeu ne la lance plus.
+
+Bancs : ecran-schreibschutz (a)①–⑦ (b)①–③, rouges avant le correctif.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+---
+ scripts/v10/lauf4/ecran/anmelden.mjs          |   8 +
+ scripts/v10/lauf4/ecran/kamera.mjs            |   9 +-
+ scripts/v10/lauf4/ecran/konten.mjs            |  26 ++-
+ scripts/v10/lauf4/ecran/schreibschutz.mjs     | 139 ++++++++++++++
+ scripts/v10/lauf4/ecran/spielen.mjs           |  20 +-
+ .../lauf4/ecran-schreibschutz.test.js         | 176 ++++++++++++++++++
+ 6 files changed, 370 insertions(+), 8 deletions(-)
+ create mode 100644 scripts/v10/lauf4/ecran/schreibschutz.mjs
+ create mode 100644 src/__tests__/lauf4/ecran-schreibschutz.test.js
+
+diff --git a/scripts/v10/lauf4/ecran/anmelden.mjs b/scripts/v10/lauf4/ecran/anmelden.mjs
+index 50db7b1fa..5dea6fa72 100644
+--- a/scripts/v10/lauf4/ecran/anmelden.mjs
++++ b/scripts/v10/lauf4/ecran/anmelden.mjs
+@@ -48,6 +48,7 @@ import { stateDir, statePfad, stateBefund, stateSchreiben, kontoPruefen, kontoMa
+ import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
+ import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
+ import { gardeSetzen } from "./netz.mjs";
++import { NACHGEHOLT_QUELLE, stateUmgebung } from "./schreibschutz.mjs";
+ 
+ /** Les journaux de Playwright écriraient le texte tapé : refus nommé. */
+ export function journalGefahr(env = process.env) {
+@@ -94,12 +95,19 @@ export async function kontoAnmelden(browser, { konto, basis, dir, log = console.
+     if (!garde) {
+       return { konto: k, lebt: false, abgewiesen, grund: "connexion refusée : la garde réseau n'a pas pu être posée sur ce contexte (aucune route) ; une connexion sans garde n'écrit rien par marge, pas par garde" };
+     }
++    // POINT 8 (b) : taper le mot de passe est un geste réel ; la reprise des
++    // cascades ouvertes partirait de la connexion. La marque est posée avant.
++    if (typeof context.addInitScript === "function") await context.addInitScript(NACHGEHOLT_QUELLE);
+     const page = await context.newPage();
+     await page.goto(basis, { waitUntil: "domcontentloaded", timeout: 90000 });
+     const r = await porte(page, { karte: { konto: kontoMail(k), kurz: k }, sekunden: 45 });
+     const sagen = () => { if (abgewiesen.length) log(`  ${k} : ${abgewiesen.length} écriture(s) spontanée(s) arrêtée(s) par la garde — ${[...new Set(abgewiesen.map((x) => `${x.methode} ${x.pfad}`))].join(", ")}`); };
+     if (!r.lebt) { sagen(); return { konto: k, lebt: false, abgewiesen, grund: r.grund }; }
+     const state = await context.storageState();
++    // POINT 8 (a) : un état neuf qui naîtrait avec une file (une écriture
++    // spontanée avortée par la garde) n'est pas enregistré.
++    const u = stateUmgebung(state, originVon(basis));
++    if (!u.ok) { sagen(); return { konto: k, lebt: false, abgewiesen, grund: `état non écrit : ${u.grund}` }; }
+     const w = schreiben(statePfad(dir, k), state, originVon(basis));
+     log(`  ${k} : ${w.geschrieben ? "état écrit" : w.grund}`);
+     sagen();
+diff --git a/scripts/v10/lauf4/ecran/kamera.mjs b/scripts/v10/lauf4/ecran/kamera.mjs
+index 9c4c2f31a..1c677415a 100644
+--- a/scripts/v10/lauf4/ecran/kamera.mjs
++++ b/scripts/v10/lauf4/ecran/kamera.mjs
+@@ -20,7 +20,7 @@
+ //  Chrome lit le fichier une seule fois, au démarrage : une autre suite de QR
+ //  demande un autre lancement.
+ // ============================================================
+-import { readFileSync, mkdirSync, copyFileSync } from "node:fs";
++import { readFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
+ import { join } from "node:path";
+ import { schreibeY4M } from "../../kampagne/qr-video.mjs";
+ import { RACINE } from "../geste-schema.mjs";
+@@ -82,8 +82,13 @@ export function kameraFolien(geste) {
+  * Prépare le dossier de profil de la caméra et y écrit la vidéo. Rend
+  * { profilDir, y4m, args }. Le dossier vit sous la racine donnée (hors du dépôt).
+  */
+-export function kameraVorbereiten({ wurzel, konto, folien, schreiben = schreibeY4M, kopieren = copyFileSync, mkdir = mkdirSync }) {
++export function kameraVorbereiten({ wurzel, konto, folien, schreiben = schreibeY4M, kopieren = copyFileSync, mkdir = mkdirSync, entfernen = (p) => rmSync(p, { recursive: true, force: true }) }) {
+   const profilDir = join(wurzel, `kamera-${konto}`);
++  // POINT 8 (a), 06.11.2026 : UN PROFIL NEUF. Le contexte de la caméra est
++  // persistant ; son dossier gardait d'un geste à l'autre localStorage,
++  // sessionStorage et IndexedDB — donc la file de l'app, et la marque de
++  // reprise des cascades. Il est vidé avant chaque geste.
++  entfernen(profilDir);
+   mkdir(profilDir, { recursive: true });
+   const roh = join(wurzel, `kamera-${konto}.y4m`);
+   schreiben(roh, folien);
+diff --git a/scripts/v10/lauf4/ecran/konten.mjs b/scripts/v10/lauf4/ecran/konten.mjs
+index 45622ed8c..f52781a95 100644
+--- a/scripts/v10/lauf4/ecran/konten.mjs
++++ b/scripts/v10/lauf4/ecran/konten.mjs
+@@ -28,6 +28,7 @@
+ import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
+ import { join, resolve, relative, sep } from "node:path";
+ import { homedir } from "node:os";
++import { stateUmgebung, stateGereinigt } from "./schreibschutz.mjs";
+ import { fileURLToPath } from "node:url";
+ import { ALLE_ROLLEN, VT2609_KONTEN } from "../../oeil/rollen-konten.mjs";
+ import { sitzungBefund } from "../../gemeinsam.mjs";
+@@ -175,8 +176,13 @@ export function stateSchreiben(pfad, state, origin, { schreiben = writeFileSync,
+  * compte, jamais deux pour le même.
+  */
+ export class KontextPool {
+-  constructor({ browser, basisUrl, dir, kontenErlaubt = () => true, max = MAX_KONTEXTE, einrichten = async () => {}, log = () => {}, fs = {}, kontextOpts = {} }) {
++  constructor({ browser, basisUrl, dir, kontenErlaubt = () => true, max = MAX_KONTEXTE, einrichten = async () => {}, log = () => {}, fs = {}, kontextOpts = {}, schreibend = false }) {
+     this.kontextOpts = kontextOpts;      // ce que le jeu à blanc ajoute : serviceWorkers « block »
++    // POINT 8 (a), 06.11.2026 : un pool qui ÉCRIT (le jeu réel) n'ouvre jamais
++    // un contexte sur un état stocké tel quel. Une file héritée le fait
++    // refuser (« umgebung ») ; sinon l'état est réduit à la session et à
++    // l'affichage (schreibschutz.mjs, stateGereinigt).
++    this.schreibend = !!schreibend;
+     this.browser = browser;
+     this.basisUrl = basisUrl;
+     this.origin = originVon(basisUrl);
+@@ -198,11 +204,15 @@ export class KontextPool {
+     // UN CONTEXTE DONT LA PAGE A PLANTÉ NE SE REND PAS (journal du 26.11 :
+     // la même page morte servait geste après geste, chacun attendant 180 s).
+     // On le ferme et on en rouvre un, depuis l'état de session sur disque.
+-    const tot = da && (da.abgestuerzt || (da.page && typeof da.page.isClosed === "function" && da.page.isClosed()));
++    // POINT 8 (d) : un contexte EMPOISONNÉ (une écriture non déclarée y a été
++    // avortée, donc l'app l'a mise dans SA file) est jeté de même, sans que
++    // son état soit relu : sa file meurt avec lui, elle ne repart jamais.
++    const vergiftet = da && da.context && da.context.__lauf4 && da.context.__lauf4.vergiftet;
++    const tot = da && (da.abgestuerzt || vergiftet || (da.page && typeof da.page.isClosed === "function" && da.page.isClosed()));
+     if (tot) {
+       this.offen.delete(k);
+       try { await da.context.close(); } catch { /* déjà mort */ }
+-      this.log(`  contexte de ${k} planté : rouvert`);
++      this.log(`  contexte de ${k} ${vergiftet ? "empoisonné (écriture non déclarée avortée) : jeté sans relire son état, et" : "planté :"} rouvert`);
+     } else if (da) { da.zuletzt = ++this.takt; return da; }
+     while (this.offen.size >= this.max) await this.schliessen(this.aeltester());
+     const pfad = statePfad(this.dir, k);
+@@ -211,6 +221,11 @@ export class KontextPool {
+     try { state = JSON.parse(this.fs.lesen(pfad)); } catch (e) { throw Object.assign(new Error(`état de ${k} illisible : ${e.message}`), { ursache: "sitzung" }); }
+     const b = stateBefund(state, this.origin);
+     if (!b.ok) throw Object.assign(new Error(`état de ${k} sans session pour ${this.origin} : ${b.grund}`), { ursache: "sitzung" });
++    if (this.schreibend) {
++      const u = stateUmgebung(state, this.origin);
++      if (!u.ok) throw Object.assign(new Error(`état de ${k} refusé : ${u.grund}`), { ursache: u.ursache });
++      state = stateGereinigt(state, this.origin);
++    }
+     const context = await this.browser.newContext({ storageState: state, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 }, ...this.kontextOpts });
+     await this.einrichten(context, k);
+     const page = await context.newPage();
+@@ -231,7 +246,12 @@ export class KontextPool {
+   async sichern(konto) {
+     const e = this.offen.get(kontoPruefen(konto));
+     if (!e) return { geschrieben: false, grund: "contexte fermé" };
++    if (e.context && e.context.__lauf4 && e.context.__lauf4.vergiftet) return { geschrieben: false, grund: "contexte empoisonné : son état n'est pas relu (sa file ne doit pas survivre)" };
+     const state = await e.context.storageState();
++    // POINT 8 (a) : un état qui porte une file n'est jamais réécrit — le
++    // prochain jeu la renverrait. L'état d'avant reste sur disque.
++    const u = stateUmgebung(state, this.origin);
++    if (!u.ok) { this.log(`  ${e.konto} : état non réécrit, ${u.grund}`); return { geschrieben: false, grund: `état non réécrit : ${u.grund}` }; }
+     const r = (this.fs.stateSchreiben || stateSchreiben)(statePfad(this.dir, e.konto), state, this.origin);
+     if (!r.geschrieben) this.log(`  ${e.konto} : ${r.grund}`);
+     return r;
+diff --git a/scripts/v10/lauf4/ecran/schreibschutz.mjs b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+new file mode 100644
+index 000000000..9f4a5d34c
+--- /dev/null
++++ b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+@@ -0,0 +1,139 @@
++// ============================================================
++//  LAUF 4 · CORRECTIF DE RECETTE (point 8 de la coordination, 06.11.2026) ·
++//  LA GARDE DES JEUX QUI ÉCRIVENT.
++//
++//  L'ENQUÊTE (/root/droits-staging/enquete.md, lecture seule du staging) : trois
++//  passes scriptées d'une remise de droits ont, chacune, relancé une cascade de
++//  suppression de Baustelle restée ouverte au journal (`state:kaskade_journal`).
++//  La reprise attend le premier geste réel de la page (kaskadeNachholen.js), et
++//  ce geste a été une touche pressée pendant le chargement. La garde du script
++//  avortait ensuite la LECTURE `baustelle_lohnmonate_gesperrt`, faute de la
++//  reconnaître : le garde-fou de l'app laisse passer sur une erreur réseau, et
++//  la cascade a écrit. Les écritures avortées sont allées dans la file de la
++//  session (`ausstand:schreiben`), qui les a renvoyées dès que la garde a ouvert
++//  la vanne. Bilan : des données décalées, cinq binaires détruits.
++//
++//  CE MODULE DIT CE QU'UN JEU QUI ÉCRIT DOIT TENIR, point par point :
++//    (a) un état de session neuf : aucune file héritée. Un état stocké qui
++//        porte une file est REFUSÉ (cause « umgebung ») ; sinon il est
++//        réduit à la session et aux réglages d'affichage, et rien d'autre ;
++//    (b) la reprise des cascades marquée comme déjà faite AVANT le premier
++//        chargement, dans sessionStorage, là où l'app la lit ;
++//    (c) avant le premier clic qui écrit : la file de la page vide, et aucune
++//        entrée due au journal des cascades (lu par une lecture) ;
++//    (d) la garde réseau des jeux réels : pendant le geste, seules les
++//        écritures que la fiche déclare (`netz`) passent ; toute autre est
++//        avortée ET fait échouer le geste ; les lectures sont une liste
++//        blanche explicite, celle de la maison (src/lib/leseAufrufe.js) ;
++//    (e) un droit retiré est rendu le même jour, et le relevé de
++//        `role_permissions` du soir est comparé à celui du matin.
++//  Tout ce qui se juge ici est PUR ; ce qui touche une page ou un contexte
++//  reçoit ses dépendances (les bancs les jouent sur une doublure).
++// ============================================================
++import { KASKADE_NACHGEHOLT_KEY } from "../../../../src/lib/kaskadeNachholen.js";
++import { istLeseRpc, istLeseFunktion } from "../../../../src/lib/leseAufrufe.js";
++
++/** Une cause que le joueur pose lui-même : l'environnement du jeu n'est pas sain. */
++export const UMGEBUNG = "umgebung";
++
++// ------------------------------------------------------------
++//  (a) L'ÉTAT DE SESSION : AUCUNE FILE HÉRITÉE
++// ------------------------------------------------------------
++
++/** Les clefs de file de l'app (storage.js:931, outboxIdb.js:30-33, la file du Verlauf). */
++export const FILE_SCHLUESSEL = Object.freeze({
++  ausstand: "ausstand:schreiben",
++  verlaufOffen: "verlauf:offen",
++  outboxMarke: "ausstand:outbox-idb",
++  migriert: "ausstand:schreiben:migriert",
++});
++
++/** Ce qu'un état réduit garde : la session, et ce qui n'est qu'affichage ou identité de l'appareil. */
++export const BEHALTEN = Object.freeze([
++  /^sb-[a-z0-9]+-auth-token$/,
++  /^josan:letzteRolle$/,
++  /^josan_profil_offline$/,
++  /^josan:anzeige$/,
++  /^josan:tutorial:angeboten-seiten$/,
++  /^josan:planfolger:geraet:/,
++]);
++
++const nichtLeer = (roh) => {
++  if (roh === null || roh === undefined) return false;
++  const t = String(roh).trim();
++  if (!t || t === "null" || t === "{}" || t === "[]" || t === '""' || t === "0" || t === "false") return false;
++  try {
++    const v = JSON.parse(t);
++    if (Array.isArray(v)) return v.length > 0;
++    if (v && typeof v === "object") return Object.keys(v).length > 0;
++    return !!v;
++  } catch { return true; }   // illisible : on ne parie pas sur du vide
++};
++
++/**
++ * Les files trouvées dans une liste de clefs { name, value } (localStorage) et,
++ * s'il y en a, dans les bases IndexedDB de l'état. PURE.
++ * Rend [{ wo, schluessel }] — vide si aucune file.
++ */
++export function warteschlangenFunde(eintraege = [], indexedDB = null) {
++  const funde = [];
++  for (const e of eintraege || []) {
++    const n = String((e && e.name) || "");
++    if (n === FILE_SCHLUESSEL.ausstand && nichtLeer(e.value)) funde.push({ wo: "localStorage", schluessel: n });
++    else if (n === FILE_SCHLUESSEL.verlaufOffen && nichtLeer(e.value)) funde.push({ wo: "localStorage", schluessel: n });
++    else if (/outbox/i.test(n) && nichtLeer(e.value)) funde.push({ wo: "localStorage", schluessel: n });
++    else if (n === FILE_SCHLUESSEL.migriert && nichtLeer(e.value)) funde.push({ wo: "localStorage", schluessel: n });
++  }
++  for (const db of Array.isArray(indexedDB) ? indexedDB : []) {
++    const name = String((db && db.name) || "");
++    if (/outbox/i.test(name)) funde.push({ wo: "indexedDB", schluessel: name });
++  }
++  return funde;
++}
++
++/**
++ * (a) Un état stocké peut-il ouvrir une session QUI ÉCRIT ? Non s'il porte une
++ * file : elle partirait au premier minuteur de l'app (OfflineLeiste, 10 s), et
++ * ce qu'elle porte n'est l'acte d'aucun geste. Rend { ok, ursache?, grund, funde }.
++ */
++export function stateUmgebung(state, origin) {
++  const o = state && Array.isArray(state.origins) ? state.origins.find((x) => x && x.origin === origin) : null;
++  if (!o) return { ok: true, grund: "aucune origine à juger", funde: [] };
++  const funde = warteschlangenFunde(o.localStorage || [], o.indexedDB || null);
++  for (const x of state.origins) {
++    if (x === o) continue;
++    for (const f of warteschlangenFunde(x.localStorage || [], x.indexedDB || null)) funde.push({ ...f, origin: x.origin });
++  }
++  if (!funde.length) return { ok: true, grund: "aucune file dans l'état stocké", funde };
++  return {
++    ok: false, ursache: UMGEBUNG, funde,
++    grund: `l'état stocké porte une file (${funde.map((f) => `${f.wo}:${f.schluessel}`).join(", ")}) :`
++      + " une session qui écrit ne part jamais d'une file héritée — elle la renverrait au premier minuteur de l'app."
++      + " Vider la file dans l'app, ou réenregistrer l'état (README, étape 2)",
++  };
++}
++
++/**
++ * (a) L'état réduit d'une session qui écrit : la session et les réglages
++ * d'affichage, rien d'autre — ni miroir, ni file, ni IndexedDB, ni d'autre
++ * origine. Les champs de l'état autres que `origins` sont gardés tels quels
++ * (les cookies : l'app n'en pose pas, et une doublure y range son compte). PURE.
++ */
++export function stateGereinigt(state, origin) {
++  const o = (state && Array.isArray(state.origins) ? state.origins : []).find((x) => x && x.origin === origin);
++  const ls = ((o && o.localStorage) || []).filter((e) => BEHALTEN.some((r) => r.test(String((e && e.name) || ""))));
++  return { ...state, origins: o ? [{ origin, localStorage: ls.map((e) => ({ name: e.name, value: e.value })) }] : [] };
++}
++
++// ------------------------------------------------------------
++//  (b) LA REPRISE DES CASCADES NE PART JAMAIS D'UN JEU
++// ------------------------------------------------------------
++
++/**
++ * Le script d'init : la marque de reprise posée dans sessionStorage AVANT que
++ * l'app ne se charge (kaskadeNachholen.js : `schonNachgeholt()` lit cette
++ * clef, et `kaskadenVormerken` ne retient alors rien). Le texte est figé ici
++ * pour être joué tel quel par `addInitScript`, dans Chrome comme dans la doublure.
++ */
++export const NACHGEHOLT_QUELLE = `(() => { try { sessionStorage.setItem(${JSON.stringify(KASKADE_NACHGEHOLT_KEY)}, "1"); } catch (e) { /* sans disque de session : rien à poser */ } })();`;
++export { KASKADE_NACHGEHOLT_KEY };
+diff --git a/scripts/v10/lauf4/ecran/spielen.mjs b/scripts/v10/lauf4/ecran/spielen.mjs
+index b8272d1b4..8a6fe2c58 100644
+--- a/scripts/v10/lauf4/ecran/spielen.mjs
++++ b/scripts/v10/lauf4/ecran/spielen.mjs
+@@ -54,6 +54,7 @@ import { ankerImCode } from "./ankren-im-code.mjs";
+ import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
+ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
+ import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
++import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt } from "./schreibschutz.mjs";
+ 
+ /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
+ const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
+@@ -237,11 +238,17 @@ export class Spieler {
+     this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
+     this.netzHalt = null;                   // la raison pour laquelle le jeu à blanc a refusé de démarrer
+     this.kryptoHalt = null;                 // et celle pour laquelle un contexte sans WebCrypto n'est pas jouable
+-    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts });
++    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts, schreibend: !trocken });
+   }
+ 
+   /** Ce que chaque contexte reçoit avant sa première page. */
+   async einrichten(context, konto) {
++    // POINT 8 (b), 06.11.2026 : LE PREMIER SCRIPT DE CHAQUE CONTEXTE. La
++    // reprise des cascades ouvertes attend le premier geste réel de la page
++    // (kaskadeNachholen.js) ; un jeu en fait forcément un. La marque de la
++    // maison est donc posée AVANT tout chargement, et la reprise ne part
++    // jamais d'un jeu — à blanc comme au jeu réel.
++    await context.addInitScript(NACHGEHOLT_QUELLE);
+     await context.addInitScript(ZAEHLER_QUELLE);
+     await context.addInitScript(TOAST_QUELLE);
+     await context.addInitScript(uhrQuelle(versatzFuer(this.uhr || `${new Date().toISOString().slice(0, 10)}T06:00`)));
+@@ -741,9 +748,13 @@ export class Spieler {
+     if (!this.kameraStarten) throw Object.assign(new Error("caméra demandée, mais aucun lanceur de caméra n'est branché"), { ursache: "rezept" });
+     await this.pool.schliessen(konto);              // jamais deux contextes sur un compte
+     const pfad = statePfad(this.dir, konto);
+-    const state = JSON.parse(readFileSync(pfad, "utf8"));
++    let state = JSON.parse(readFileSync(pfad, "utf8"));
+     const b = stateBefund(state, originVon(this.basis));
+     if (!b.ok) throw Object.assign(new Error(`état de ${konto} sans session : ${b.grund}`), { ursache: "sitzung" });
++    // POINT 8 (a) : la caméra écrit comme les autres, donc même loi.
++    const u = stateUmgebung(state, originVon(this.basis));
++    if (!u.ok) throw Object.assign(new Error(`état de ${konto} refusé : ${u.grund}`), { ursache: u.ursache });
++    state = stateGereinigt(state, originVon(this.basis));
+     const prep = kameraVorbereiten({ wurzel: this.kameraWurzel, konto, folien: kameraFolien(g) });
+     const context = await this.kameraStarten(prep);
+     await context.setStorageState(state);
+@@ -760,7 +771,10 @@ export class Spieler {
+     const { konto, context } = this.sonder;
+     const s = (context.__lauf4 || {}).schreibungen || [];
+     this.sonderSchreibungen = (this.sonderSchreibungen || []).concat(s.map((x) => ({ konto, ...x })));
+-    try { stateSchreiben(statePfad(this.dir, konto), await context.storageState(), originVon(this.basis)); } catch { /* l'état garde sa version d'avant */ }
++    try {
++      const st = await context.storageState();
++      if (!(context.__lauf4 && context.__lauf4.vergiftet) && stateUmgebung(st, originVon(this.basis)).ok) stateSchreiben(statePfad(this.dir, konto), st, originVon(this.basis));
++    } catch { /* l'état garde sa version d'avant */ }
+     await context.close().catch(() => {});
+     this.sonder = null;
+   }
+diff --git a/src/__tests__/lauf4/ecran-schreibschutz.test.js b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+new file mode 100644
+index 000000000..2bbc5e30c
+--- /dev/null
++++ b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+@@ -0,0 +1,176 @@
++// ============================================================
++//  LAUF 4 · CORRECTIF DE RECETTE (point 8 de la coordination, 06.11.2026) —
++//  LA GARDE DES JEUX QUI ÉCRIVENT, SUR DOUBLURES (aucun navigateur, aucun réseau).
++//
++//  Né de l'enquête du 06.11 (/root/droits-staging/enquete.md) : trois passes
++//  scriptées d'une remise de droits ont relancé des cascades de suppression de
++//  Baustelle ouvertes au journal. Ce banc garde, point par point :
++//    (a) une session qui écrit part d'un état neuf ; un état stocké qui porte
++//        une file est refusé (« umgebung ») ;
++//    (b) la marque `josan:kaskade:nachgeholt` est posée avant tout chargement ;
++//    (c) avant le premier clic qui écrit : file vide, aucune cascade due ;
++//    (d) pendant le geste, seules les écritures déclarées par la fiche passent ;
++//    (e) un droit retiré est rendu le même jour, et role_permissions est
++//        comparé du matin au soir.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { mkdtempSync, existsSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import {
++  stateUmgebung, stateGereinigt, warteschlangenFunde, NACHGEHOLT_QUELLE, KASKADE_NACHGEHOLT_KEY,
++} from "../../../scripts/v10/lauf4/ecran/schreibschutz.mjs";
++import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
++import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
++import { kameraVorbereiten } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
++import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
++
++const BASIS = "http://lauf4.staging.localhost:4609";
++const MASTER = "p-rolle-master";
++
++/** Un état stocké comme celui du staging : session, miroirs, et (au choix) une file. */
++function stateMit(konto, extra = []) {
++  const s = fakeState(konto);
++  s.origins[0].localStorage.push(
++    { name: "spiegel:state:kaskade_journal", value: JSON.stringify([{ id: "baustelle_geloescht:b02", offen: true }]) },
++    { name: "josan:letzteRolle", value: "master" },
++    { name: "josan:rechte-stand", value: "{}" },
++    { name: "ausstand:schreiben", value: "{}" },
++    { name: "verlauf:offen", value: "[]" },
++    ...extra,
++  );
++  return s;
++}
++
++function buehne({ szenen = {}, states = {}, trocken = false, ...opts } = {}) {
++  const browser = new FakeBrowser({ szenen });
++  const fs = fakeStateFs(states);
++  const spieler = new Spieler({ browser, basis: BASIS, dir: "/tmp/lauf4-state-doublure", trocken, timeoutMs: 250, haltenMs: 0, log: () => {}, ...opts });
++  spieler.pool = new KontextPool({ browser, basisUrl: BASIS, dir: "/tmp/lauf4-state-doublure", fs, schreibend: !trocken, kontextOpts: spieler.kontextOpts, einrichten: (c, k) => spieler.einrichten(c, k) });
++  return { browser, spieler, fs };
++}
++
++describe("LAUF 4 · point 8 · (a) une session qui écrit part d'un état neuf", () => {
++  it("(a)① les files se reconnaissent : ausstand, verlauf:offen, outbox, IndexedDB — et le vide n'en est pas une", () => {
++    expect(warteschlangenFunde([{ name: "ausstand:schreiben", value: "{}" }, { name: "verlauf:offen", value: "[]" }])).toEqual([]);
++    expect(warteschlangenFunde([{ name: "ausstand:schreiben", value: JSON.stringify({ "state:material": { json: "{}" } }) }]))
++      .toEqual([{ wo: "localStorage", schluessel: "ausstand:schreiben" }]);
++    expect(warteschlangenFunde([{ name: "verlauf:offen", value: JSON.stringify([{ aktion: "x" }]) }]))
++      .toEqual([{ wo: "localStorage", schluessel: "verlauf:offen" }]);
++    expect(warteschlangenFunde([{ name: "ausstand:outbox-idb", value: "1" }])).toEqual([{ wo: "localStorage", schluessel: "ausstand:outbox-idb" }]);
++    expect(warteschlangenFunde([], [{ name: "josan-outbox", stores: [] }])).toEqual([{ wo: "indexedDB", schluessel: "josan-outbox" }]);
++    expect(warteschlangenFunde([{ name: "ausstand:schreiben", value: "{pas du json" }])).toHaveLength(1);   // illisible : on ne parie pas
++  });
++
++  it("(a)② l'état du staging (file vide) passe, et il est RÉDUIT : session et affichage, ni miroir ni file", () => {
++    const s = stateMit(MASTER);
++    expect(stateUmgebung(s, BASIS).ok).toBe(true);
++    const r = stateGereinigt(s, BASIS);
++    expect(r.konto).toBe(MASTER);
++    expect(r.origins).toHaveLength(1);
++    expect(r.origins[0].localStorage.map((e) => e.name).sort()).toEqual(["josan:letzteRolle", "sb-abcdefgh-auth-token"]);
++    expect(r.origins[0].indexedDB).toBe(undefined);
++  });
++
++  it("(a)③ un état qui porte une file est REFUSÉ par le pool d'un jeu qui écrit, cause « umgebung », sans contexte ouvert", async () => {
++    const plein = stateMit(MASTER, [{ name: "ausstand:schreiben", value: JSON.stringify({ "state:dokumente": { json: "[]", grund: "netz" } }) }]);
++    plein.origins[0].localStorage = plein.origins[0].localStorage.filter((e) => !(e.name === "ausstand:schreiben" && e.value === "{}"));
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: neueSzene() }, states: { [MASTER]: plein } });
++    await expect(spieler.pool.fuer(MASTER)).rejects.toMatchObject({ ursache: "umgebung" });
++    expect(browser.kontexte).toEqual([]);
++    // et le geste qui le demande est BLOCKED « umgebung », sans un clic
++    const g = { id: "2026-11-26|master|rechte-entzug|x|y#kontrolle", tag: "2026-11-26", uhr: "2026-11-26T20:47", akteur: { profil: "master", konto: MASTER }, tor: "rechte.schreibrechtSetzen", eingabe: {}, erwartet: { ergebnis: "ok" }, rezept: { schirm: "stamm", schritte: [{ klick: "x" }] }, lesen: [], kontrollen: [] };
++    const r = await spieler.geste(g);
++    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "umgebung"]);
++    expect(r.grund).toMatch(/porte une file.*ausstand:schreiben/s);
++    expect(browser.journal.map((j) => j.tat)).not.toContain("click");
++  });
++
++  it("(a)④ le pool d'un jeu qui écrit ouvre son contexte sur l'état RÉDUIT ; le jeu à blanc garde l'état tel quel", async () => {
++    const s = stateMit(MASTER);
++    const w = buehne({ szenen: { [MASTER]: neueSzene() }, states: { [MASTER]: s } });
++    await w.spieler.pool.fuer(MASTER);
++    const geladen = w.browser.kontexte[0].state.origins[0].localStorage.map((e) => e.name);
++    expect(geladen).not.toContain("spiegel:state:kaskade_journal");
++    expect(geladen).not.toContain("ausstand:schreiben");
++    expect(geladen).toContain("sb-abcdefgh-auth-token");
++    const t = buehne({ szenen: { [MASTER]: neueSzene() }, states: { [MASTER]: s }, trocken: true });
++    await t.spieler.pool.fuer(MASTER);
++    expect(t.browser.kontexte[0].state.origins[0].localStorage.map((e) => e.name)).toContain("spiegel:state:kaskade_journal");
++  });
++
++  it("(a)⑤ un état relu qui porte une file n'est JAMAIS réécrit sur disque (la file mourrait avec le contexte)", async () => {
++    const s = stateMit(MASTER);
++    const w = buehne({ szenen: { [MASTER]: neueSzene() }, states: { [MASTER]: s } });
++    const e = await w.spieler.pool.fuer(MASTER);
++    e.context.storageState = async () => stateMit(MASTER, [{ name: "verlauf:offen", value: JSON.stringify([{ a: 1 }]) }]);
++    const r = await w.spieler.pool.sichern(MASTER);
++    expect(r.geschrieben).toBe(false);
++    expect(r.grund).toMatch(/file/);
++    expect(w.fs.geschrieben).toEqual([]);
++  });
++
++  it("(a)⑥ la caméra part d'un profil NEUF : le dossier d'un geste d'avant est vidé", () => {
++    const wurzel = mkdtempSync(join(tmpdir(), "lauf4-kamera-"));
++    try {
++      const alt = join(wurzel, `kamera-${MASTER}`);
++      mkdirSync(join(alt, "Default", "IndexedDB"), { recursive: true });
++      writeFileSync(join(alt, "Default", "IndexedDB", "reste"), "file d'avant");
++      const p = kameraVorbereiten({ wurzel, konto: MASTER, folien: [], schreiben: (pfad) => writeFileSync(pfad, "y4m") });
++      expect(existsSync(join(alt, "Default", "IndexedDB", "reste"))).toBe(false);
++      expect(existsSync(p.y4m)).toBe(true);
++    } finally { rmSync(wurzel, { recursive: true, force: true }); }
++  });
++});
++
++describe("LAUF 4 · point 8 · (a)+(b) la connexion de la maison (anmelden.mjs), qui écrit l'état", () => {
++  it("(a)⑦ (b)③ la marque est posée avant la page de connexion, et un état né avec une file n'est pas enregistré", async () => {
++    const { kontoAnmelden } = await import("../../../scripts/v10/lauf4/ecran/anmelden.mjs");
++    const browser = new FakeBrowser({ szenen: { [MASTER]: neueSzene() } });
++    const ecrit = [];
++    const ok = await kontoAnmelden(browser, { konto: MASTER, basis: BASIS, dir: "/tmp/s", log: () => {}, porte: async () => ({ lebt: true, grund: "ok" }), schreiben: (p) => { ecrit.push(p); return { geschrieben: true }; } });
++    expect(ok.lebt).toBe(true);
++    expect(browser.kontexte[0].initScripts[0]).toBe(NACHGEHOLT_QUELLE);
++    expect(ecrit).toHaveLength(1);
++    const avecFile = await kontoAnmelden(browser, {
++      konto: MASTER, basis: BASIS, dir: "/tmp/s", log: () => {},
++      porte: async (page) => { page.context().storageState = async () => stateMit(MASTER, [{ name: "ausstand:outbox-idb", value: "1" }]); return { lebt: true, grund: "ok" }; },
++      schreiben: (p) => { ecrit.push(p); return { geschrieben: true }; },
++    });
++    expect(avecFile.lebt).toBe(false);
++    expect(avecFile.grund).toMatch(/état non écrit.*porte une file/s);
++    expect(ecrit).toHaveLength(1);
++  });
++});
++
++describe("LAUF 4 · point 8 · (b) la reprise des cascades ne part jamais d'un jeu", () => {
++  it("(b)① la marque est posée par addInitScript, AVANT tout autre script et avant la première page — à blanc comme au jeu", async () => {
++    expect(KASKADE_NACHGEHOLT_KEY).toBe("josan:kaskade:nachgeholt");
++    for (const trocken of [false, true]) {
++      const { browser, spieler } = buehne({ szenen: { [MASTER]: neueSzene() }, states: { [MASTER]: stateMit(MASTER) }, trocken });
++      const e = await spieler.pool.fuer(MASTER);
++      const ctx = browser.kontexte[0];
++      expect(ctx.initScripts[0]).toBe(NACHGEHOLT_QUELLE);
++      // et la page la lit, là où l'app la lit (kaskadeNachholen.js : schonNachgeholt)
++      expect(await e.page.evaluate((k) => sessionStorage.getItem(k), KASKADE_NACHGEHOLT_KEY)).toBe("1");
++      await spieler.pool.alleSchliessen();
++    }
++  });
++
++  it("(b)② l'app relit la marque : avec elle, `kaskadenVormerken` ne retient aucune reprise", async () => {
++    if (typeof globalThis.sessionStorage === "undefined") {
++      const m = new Map();
++      globalThis.sessionStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
++    }
++    const kn = await import("../../../src/lib/kaskadeNachholen.js");
++    kn._kaskadenNachholenVergessen();
++    // la marque, telle que le script d'init la pose
++    new Function(NACHGEHOLT_QUELLE)();
++    expect(sessionStorage.getItem(KASKADE_NACHGEHOLT_KEY)).toBe("1");
++    let lancé = 0;
++    expect(kn.kaskadenVormerken(() => { lancé += 1; })).toBe(false);
++    expect(kn.kaskadenGeste({ isTrusted: true })).toBe(null);
++    expect(lancé).toBe(0);
++    kn._kaskadenNachholenVergessen();
++  });
++});
+-- 
+2.43.0
+

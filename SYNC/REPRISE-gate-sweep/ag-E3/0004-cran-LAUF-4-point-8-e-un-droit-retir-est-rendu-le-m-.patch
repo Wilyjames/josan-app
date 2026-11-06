@@ -1,0 +1,364 @@
+From c06c001e24f8fee9803b7068d20ca2fea69218a3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:26:27 +0100
+Subject: [PATCH 4/4] =?UTF-8?q?=C3=A9cran=20LAUF=204=20:=20point=208=20(e)?=
+ =?UTF-8?q?=20=E2=80=94=20un=20droit=20retir=C3=A9=20est=20rendu=20le=20m?=
+ =?UTF-8?q?=C3=AAme=20jour,=20et=20role=5Fpermissions=20du=20soir=20se=20c?=
+ =?UTF-8?q?ompare=20au=20matin?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+tagSpielen joue chaque rechte-entzug avec SA rechte-rueckgabe (même jour,
+même objet), y compris quand un filtre (--nur, --liste, --ab, --bis…) l'a
+écartée : la remise est « forcée » et dite au journal. Un retrait sans remise
+au jour ne se joue pas (BLOCKED « rezept », sans clic). La remise ne s'attend
+plus à ses `nach` (les essais du droit retiré) : un essai BLOCKED ne laisse
+plus le droit retiré ; le `lies` de la fiche garde son clic. Un geste qui lève
+n'arrête plus le jour (BLOCKED « umgebung »), la remise suivante est jouée.
+
+Au jeu réel, dès qu'un geste du jour touche aux droits, role_permissions est
+relevé (GET, page par page, sous la session du Master) au début et à la fin du
+jour ; un écart ou un relevé illisible rend le jour ROUGE (exit 1) et le nomme.
+
+Bancs : ecran-schreibschutz (e)①–⑥, rouges avant le correctif.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+---
+ scripts/v10/lauf4/ecran/doublure.mjs          |  8 ++
+ scripts/v10/lauf4/ecran/schreibschutz.mjs     | 84 ++++++++++++++++
+ scripts/v10/lauf4/ecran/spielen.mjs           | 60 +++++++++++-
+ .../lauf4/ecran-schreibschutz.test.js         | 95 +++++++++++++++++++
+ 4 files changed, 242 insertions(+), 5 deletions(-)
+
+diff --git a/scripts/v10/lauf4/ecran/doublure.mjs b/scripts/v10/lauf4/ecran/doublure.mjs
+index eafb317f3..df62175d8 100644
+--- a/scripts/v10/lauf4/ecran/doublure.mjs
++++ b/scripts/v10/lauf4/ecran/doublure.mjs
+@@ -357,6 +357,14 @@ export class FakePage {
+           if (j && !Array.isArray(j) && j.status) return antwort(j.status, j.body || {});
+           return antwort(200, j === undefined || j === null ? [] : [{ value: j }]);
+         }
++        // et (point 8 (e)) la table des droits, page par page : `szene.rollenRechte`
++        // (une liste de { rolle, permission }, ou { status, body } pour une erreur).
++        if (u.pathname === "/rest/v1/role_permissions" && methode === "GET") {
++          const rr = page.szene.rollenRechte;
++          if (rr && !Array.isArray(rr) && rr.status) return antwort(rr.status, rr.body || {});
++          const ab = Number(u.searchParams.get("offset") || 0), n = Number(u.searchParams.get("limit") || 1000);
++          return antwort(200, (Array.isArray(rr) ? rr : []).slice(ab, ab + n));
++        }
+         return antwort(404, { message: "doublure : adresse inconnue" });
+       },
+     };
+diff --git a/scripts/v10/lauf4/ecran/schreibschutz.mjs b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+index 3a5452cc2..8c9221f06 100644
+--- a/scripts/v10/lauf4/ecran/schreibschutz.mjs
++++ b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+@@ -338,3 +338,87 @@ export async function schutzSetzen(context, { basis = null, erlaubt = () => null
+   });
+   return true;
+ }
++
++// ------------------------------------------------------------
++//  (e) UN DROIT RETIRÉ EST RENDU LE MÊME JOUR
++// ------------------------------------------------------------
++
++/** La porte des droits (kontrollen.mjs:84) et ses deux familles de geste. */
++export const RECHTE_TOR = "rechte.schreibrechtSetzen";
++export const RECHTE_ENTZUG = "rechte-entzug";
++export const RECHTE_RUECKGABE = "rechte-rueckgabe";
++
++/** La famille d'un geste, lue dans son id (« jour|profil|famille|objet… »). PURE. */
++export const familieVon = (g) => String((g && g.id) || "").split("|")[2] || null;
++const objektVon = (g) => String((g && g.id) || "").split("|").slice(3).join("|");
++const tagVon = (g) => String((g && g.id) || "").split("|")[0];
++
++/** Ce geste touche-t-il aux droits ? PURE. */
++export const istRechteGeste = (g) => !!g && (g.tor === RECHTE_TOR || [RECHTE_ENTZUG, RECHTE_RUECKGABE].includes(familieVon(g)));
++export const istRueckgabe = (g) => familieVon(g) === RECHTE_RUECKGABE;
++
++/** La remise d'un retrait : même jour, même objet (domaine|rôle). PURE. */
++export function rueckgabeFuer(entzug, plan) {
++  if (familieVon(entzug) !== RECHTE_ENTZUG) return null;
++  return (plan || []).find((g) => familieVon(g) === RECHTE_RUECKGABE && tagVon(g) === tagVon(entzug) && objektVon(g) === objektVon(entzug)) || null;
++}
++
++/**
++ * (e) LE JEU D'UN JOUR, droits compris. `plan` est le plan entier du jour,
++ * `gefiltert` ce que les filtres (--nur, --liste, --ab, --bis…) en gardent.
++ * Chaque retrait joué entraîne SA remise, qu'un filtre l'ait gardée ou non,
++ * à sa place dans le plan ; un retrait sans remise au même jour est nommé
++ * (il ne se joue pas). PURE. Rend { liste, erzwungen, ohneRueckgabe }.
++ */
++export function rechtePlan(plan, gefiltert) {
++  const drin = new Set((gefiltert || []).map((g) => g.id));
++  const erzwungen = [];
++  const ohneRueckgabe = new Set();
++  for (const g of gefiltert || []) {
++    if (familieVon(g) !== RECHTE_ENTZUG) continue;
++    const r = rueckgabeFuer(g, plan);
++    if (!r) { ohneRueckgabe.add(g.id); continue; }
++    if (!drin.has(r.id)) { drin.add(r.id); erzwungen.push(r.id); }
++  }
++  return { liste: (plan || []).filter((g) => drin.has(g.id)), erzwungen, ohneRueckgabe };
++}
++
++/** Le relevé du soir contre celui du matin (« permission|rolle »). PURE. */
++export function rechteVergleich(vor, nach) {
++  const a = new Set(vor || []), b = new Set(nach || []);
++  const plus = [...b].filter((x) => !a.has(x)).sort();
++  const minus = [...a].filter((x) => !b.has(x)).sort();
++  return { gleich: !plus.length && !minus.length, plus, minus };
++}
++
++/**
++ * LE RELEVÉ DE `role_permissions`, joué DANS la page, en lecture (GET, page
++ * par page), sous la session de la page. `arg` : { apikey, seite }.
++ * Rend { ok, liste?: ["permission|rolle"], grund? }.
++ */
++export async function rechteLesenInDerSeite(arg) {
++  let jeton = null;
++  try {
++    for (let i = 0; i < localStorage.length; i++) {
++      const k = localStorage.key(i);
++      if (/^sb-.+-auth-token$/.test(k || "")) { try { const o = JSON.parse(localStorage.getItem(k) || "{}"); const s = o.currentSession || o; jeton = (s && s.access_token) || jeton; } catch (e) { /* jeton illisible */ } }
++    }
++  } catch (e) { return { ok: false, grund: "stockage de la page illisible" }; }
++  const projekt = (typeof window !== "undefined" && window.__JOSAN_WELT__ && window.__JOSAN_WELT__.projekt) || null;
++  if (!projekt || !jeton || !arg || !arg.apikey) return { ok: false, grund: !projekt ? "adresse du projet absente de la page" : !jeton ? "aucun jeton de session" : "clé publique non vue dans le trafic" };
++  const seite = (arg && arg.seite) || 1000;
++  const liste = [];
++  try {
++    for (let ab = 0; ab < 100000; ab += seite) {
++      const url = `${String(projekt).replace(/\/+$/, "")}/rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=${ab}&limit=${seite}`;
++      const r = await fetch(url, { method: "GET", headers: { apikey: arg.apikey, authorization: `Bearer ${jeton}`, accept: "application/json" } });
++      if (!r.ok) return { ok: false, grund: `HTTP ${r.status}` };
++      const zeilen = await r.json();
++      if (!Array.isArray(zeilen)) return { ok: false, grund: "réponse qui n'est pas une liste" };
++      for (const z of zeilen) liste.push(`${z.permission}|${z.rolle}`);
++      if (zeilen.length < seite) break;
++    }
++  } catch (e) { return { ok: false, grund: `lecture coupée (${String(e && e.message || e)})` }; }
++  if (!liste.length) return { ok: false, grund: "aucune ligne visible : un relevé vide ne prouve rien" };
++  return { ok: true, liste: liste.sort() };
++}
+diff --git a/scripts/v10/lauf4/ecran/spielen.mjs b/scripts/v10/lauf4/ecran/spielen.mjs
+index ad856b586..82bdf7686 100644
+--- a/scripts/v10/lauf4/ecran/spielen.mjs
++++ b/scripts/v10/lauf4/ecran/spielen.mjs
+@@ -54,7 +54,8 @@ import { ankerImCode } from "./ankren-im-code.mjs";
+ import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
+ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
+ import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
+-import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt, vorSchreibLesen, vorSchreibUrteil, FILE_SCHLUESSEL, KASKADE_JOURNAL_KEY, schutzSetzen, netzDeklaration } from "./schreibschutz.mjs";
++import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt, vorSchreibLesen, vorSchreibUrteil, FILE_SCHLUESSEL, KASKADE_JOURNAL_KEY, schutzSetzen, netzDeklaration,
++  istRechteGeste, istRueckgabe, rechtePlan, rechteVergleich, rechteLesenInDerSeite } from "./schreibschutz.mjs";
+ 
+ /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
+ const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
+@@ -889,7 +890,11 @@ export class Spieler {
+     if (g.ecran && g.ecran.spielbar === false) return fertig({ statut: "SKIP", grund: `non jouable à l'écran : ${g.ecran.motif}` });
+     const konto = kontoPruefen(g.akteur.konto);
+     if (!this.kontenErlaubt(konto)) return fertig({ statut: "SKIP", grund: "compte joué par l'autre machine (--konten)" });
+-    if (!this.trocken) {
++    // POINT 8 (e) : UNE REMISE DE DROIT NE S'ATTEND PAS. Ses `nach` sont les
++    // essais du droit retiré ; qu'un seul soit BLOCKED ne doit jamais laisser
++    // le droit retiré au soir. Sa propre recette garde le clic (le `lies`
++    // « unchecked » de la fiche : une case déjà cochée n'est pas recliquée).
++    if (!this.trocken && !istRueckgabe(g)) {
+       const offen = vorgaengerOffen(g, statusParId, heuteIds);
+       if (offen) return fertig({ statut: "BLOCKED", ursache: "nach", klasse: klasseVon("nach"), grund: `le geste dont il dépend n'est pas vert : ${offen} (${statusParId.get(offen) || "non joué"})` });
+     }
+@@ -1103,6 +1108,22 @@ export class Spieler {
+     return datei;
+   }
+ 
++  /**
++   * POINT 8 (e) — LE RELEVÉ DE `role_permissions`, par une lecture, sous la
++   * session du compte qui joue les droits (le Master). Rend { ok, liste?, grund }.
++   */
++  async rechteStand(konto) {
++    let e;
++    try { e = await this.eintrag(konto); } catch (err) { return { ok: false, grund: `compte ${konto} : ${err.message}` }; }
++    if (!e.angekommen) {
++      const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
++      if (!a.ok) return { ok: false, grund: `arrivée de ${konto} : ${a.grund}` };
++      e.angekommen = true;
++    }
++    try { return await e.page.evaluate(rechteLesenInDerSeite, { apikey: (e.context.__lauf4 || {}).apikey || null }); }
++    catch (err) { return { ok: false, grund: `la page ne répond pas (${String((err && err.message) || err).slice(0, 120)})` }; }
++  }
++
+   /** Le geste de présence, dans chaque page ouverte, entre deux gestes. */
+   async praesenz() {
+     for (const p of this.pool.seiten()) await p.evaluate(PRAESENZ_QUELLE).catch(() => {});
+@@ -1121,11 +1142,28 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
+   const heuteIds = new Set(plan.map((g) => g.id));
+   const zaehler = {};
+   const herkunft = herkunftBlock({ paket: spieler.paket || null, maschine: spieler.maschine || null });
++  // POINT 8 (e) : chaque retrait de droit joué entraîne SA remise, le même
++  // jour, même hors des filtres ; un retrait sans remise ne se joue pas.
++  const rp = rechtePlan(plan, plan.filter(filter));
++  for (const id of rp.erzwungen) log(`  remise forcée : ${id} (son retrait est joué ce jour, le droit ne reste pas retiré)`);
++  // ET LE RELEVÉ DU MATIN, au jeu réel seulement, dès qu'un geste du jour touche aux droits.
++  const rechteKonto = (rp.liste.find(istRechteGeste) || {}).akteur;
++  const rechteGeprueft = !spieler.trocken && !!rechteKonto && typeof spieler.rechteStand === "function";
++  let rechte = null;
++  let rechteVor = null;
+   const takt = setInterval(() => { spieler.praesenz().catch(() => {}); }, PRAESENZ_TAKT_MS);
+   try {
+-    for (const g of plan.filter(filter)) {
++    if (rechteGeprueft) rechteVor = await spieler.rechteStand(rechteKonto.konto);
++    for (const g of rp.liste) {
+       if (fortsetzen && statusParId.get(g.id) === (spieler.trocken ? "ANKER_OK" : "PASS")) { zaehler.schon = (zaehler.schon || 0) + 1; continue; }
+-      const r = await spieler.geste(g, { statusParId, heuteIds });
++      let r;
++      if (rp.ohneRueckgabe.has(g.id) && !spieler.trocken) {
++        r = { statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: "retrait de droit sans remise au même jour (rechte-rueckgabe du même objet) : il ne se joue pas, le droit resterait retiré" };
++      } else {
++        // UN GESTE QUI LÈVE N'ARRÊTE PAS LE JOUR : la remise qui suit doit être jouée.
++        try { r = await spieler.geste(g, { statusParId, heuteIds }); }
++        catch (err) { r = { statut: "BLOCKED", ursache: "umgebung", klasse: "I", grund: `le geste a levé : ${String((err && err.message) || err).slice(0, 200)}` }; }
++      }
+       // D'OÙ VIENT CETTE PREUVE : calculé UNE fois pour le jour (la tête, la
+       // propreté de l'arbre, l'empreinte de l'exécuteur, le paquet servi), et
+       // posé sur chaque ligne, parce qu'une ligne se lit seule.
+@@ -1137,10 +1175,22 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
+     }
+   } finally {
+     clearInterval(takt);
++    // LE RELEVÉ DU SOIR, comparé à celui du matin, avant de tout refermer.
++    if (rechteGeprueft) {
++      const nach = await spieler.rechteStand(rechteKonto.konto).catch((err) => ({ ok: false, grund: String((err && err.message) || err) }));
++      if (!rechteVor || !rechteVor.ok || !nach.ok) {
++        rechte = { geprueft: true, gleich: false, plus: [], minus: [], grund: `relevé de role_permissions illisible (${!rechteVor || !rechteVor.ok ? `matin : ${(rechteVor && rechteVor.grund) || "?"}` : `soir : ${nach.grund}`}) : un relevé non lu ne vaut pas un relevé égal` };
++      } else {
++        const v = rechteVergleich(rechteVor.liste, nach.liste);
++        rechte = { geprueft: true, ...v, anzahl: { vor: rechteVor.liste.length, nach: nach.liste.length }, grund: v.gleich ? "role_permissions du soir = du matin" : `role_permissions a changé : +${v.plus.join(", ") || "∅"} −${v.minus.join(", ") || "∅"}` };
++      }
++      log(`  ${rechte.gleich ? "droits" : "ROUGE"} : ${rechte.grund}`);
++    }
+     await spieler.pool.alleSchliessen();
+   }
+   const gruen = new Set(["PASS", "SKIP", "ANKER_OK", "schon"]);
+   let exit = Object.keys(zaehler).every((k) => gruen.has(k)) ? 0 : 1;
++  if (rechte && !rechte.gleich) exit = 1;
+   // LA PREUVE DU JEU À BLANC : la liste des requêtes abandonnées, écrite à
+   // côté du BEWEIS. Une seule requête SORTIE malgré la garde fait rougir le
+   // jour, même si tous les gestes sont verts : ce qui est sorti est sorti.
+@@ -1159,7 +1209,7 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
+       if (!spieler.lesenOffen) exit = 1;
+     }
+   }
+-  return { zaehler, datei, exit, netz };
++  return { zaehler, datei, exit, netz, rechte };
+ }
+ 
+ /**
+diff --git a/src/__tests__/lauf4/ecran-schreibschutz.test.js b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+index d70587fc4..119171721 100644
+--- a/src/__tests__/lauf4/ecran-schreibschutz.test.js
++++ b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+@@ -397,3 +397,98 @@ describe("LAUF 4 · point 8 · (d) la garde des lectures ouvertes (connexion, --
+     expect(darfDurch("POST", `${SB}/rest/v1/rpc/baustelle_lohnmonate_gesperrt`, { basis: BASIS }).durch).toBe(false);
+   });
+ });
++
++// ------------------------------------------------------------
++//  (e) UN DROIT RETIRÉ EST RENDU LE MÊME JOUR, ET LE SOIR SE COMPARE AU MATIN
++// ------------------------------------------------------------
++const TAG = "2026-11-26";
++const RZELLE = "schreibrecht.anschlaege.projektmanager";
++const rg = (familie, uhr, extra = {}) => ({
++  id: `${TAG}|master|${familie}|anschlaege|projektmanager#kontrolle`, tag: TAG, uhr: `${TAG}T${uhr}`, quelle: "kontrolle",
++  akteur: { profil: "master", konto: MASTER }, tor: "rechte.schreibrechtSetzen",
++  eingabe: { bereich: "anschlaege", rolle: "projektmanager", zelle: RZELLE, an: familie === "rechte-rueckgabe" },
++  erwartet: { ergebnis: "ok" }, rezept: { schirm: "stamm", schritte: [{ klick: RZELLE }], netz: RECHTE_NETZ },
++  lesen: [], kontrollen: [], deckt: ["funktion:BE|master|master-schreibrecht-case"], text: familie, ...extra,
++});
++const ENTZUG = rg("rechte-entzug", "20:47");
++const DAZWISCHEN = {
++  id: `${TAG}|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle`, tag: TAG, uhr: `${TAG}T20:48`, quelle: "kontrolle",
++  akteur: { profil: "projektmanager", konto: "p-rolle-projektmanager" }, tor: "anschlaegeRepository.aendern", eingabe: {},
++  erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, rezept: { schirm: "msgs", schritte: [{ klick: "pm-aushang-suivi" }] },
++  lesen: [], kontrollen: ["LIVE RIGHT REMOVED"], nach: [ENTZUG.id], deckt: ["tor:anschlaegeRepository.aendern"], text: "essai",
++};
++const RUECKGABE = rg("rechte-rueckgabe", "20:49", { nach: [DAZWISCHEN.id] });
++const RECHTE = [{ rolle: "projektmanager", permission: "schreiben.anschlaege" }, { rolle: "lohn", permission: "schreiben.buero" }];
++
++describe("LAUF 4 · point 8 · (e) rechte-entzug suivi de sa rechte-rueckgabe, et role_permissions du soir = du matin", () => {
++  it("(e)① le plan pur : une remise filtrée est REMISE dans le jeu ; un retrait sans remise au jour est nommé", async () => {
++    const { rechtePlan, rechteVergleich } = await import("../../../scripts/v10/lauf4/ecran/schreibschutz.mjs");
++    const plan = [ENTZUG, DAZWISCHEN, RUECKGABE];
++    const p = rechtePlan(plan, [ENTZUG]);                       // --bis 20:47, par exemple
++    expect(p.liste.map((g) => g.id)).toEqual([ENTZUG.id, RUECKGABE.id]);
++    expect(p.erzwungen).toEqual([RUECKGABE.id]);
++    expect(p.ohneRueckgabe.size).toBe(0);
++    const q = rechtePlan([ENTZUG, DAZWISCHEN], [ENTZUG, DAZWISCHEN]);
++    expect([...q.ohneRueckgabe]).toEqual([ENTZUG.id]);
++    expect(rechtePlan(plan, [DAZWISCHEN]).liste.map((g) => g.id)).toEqual([DAZWISCHEN.id]);   // sans retrait joué, rien n'est forcé
++    expect(rechteVergleich(["a|x", "b|y"], ["b|y", "a|x"])).toMatchObject({ gleich: true, plus: [], minus: [] });
++    expect(rechteVergleich(["a|x", "b|y"], ["b|y", "c|z"])).toMatchObject({ gleich: false, plus: ["c|z"], minus: ["a|x"] });
++  });
++
++  async function jour({ gesten, filter, rueckgabeWirkt = true, kaputt = false }) {
++    const dir = mkdtempSync(join(tmpdir(), "lauf4-rechte-"));
++    const drehbuch = join(dir, "drehbuch");
++    mkdirSync(drehbuch);
++    writeFileSync(join(drehbuch, `${TAG}.kontrolle.json`), JSON.stringify({ tag: TAG, quelle: "kontrolle", gesten }));
++    const sz = masterSzene({ rollenRechte: RECHTE.map((x) => ({ ...x })) });
++    // LE MONDE DE LA DOUBLURE : le premier clic (le retrait) ôte le droit, le
++    // second (la remise) le rend — sauf si le banc dit que la remise n'agit pas,
++    // ou que la table devient illisible.
++    sz.anker[RZELLE][0].onClick = (s) => {
++      s.klicks = (s.klicks || 0) + 1;
++      if (s.klicks === 1) s.rollenRechte = s.rollenRechte.filter((x) => x.permission !== "schreiben.anschlaege");
++      if (s.klicks === 2 && rueckgabeWirkt) s.rollenRechte = RECHTE.map((x) => ({ ...x }));
++      if (kaputt) s.rollenRechte = { status: 403, body: { message: "permission denied" } };
++    };
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: sz }, states: { [MASTER]: stateMit(MASTER) } });
++    const { tagSpielen } = await import("../../../scripts/v10/lauf4/ecran/spielen.mjs");
++    const log = [];
++    const r = await tagSpielen({ tag: TAG, spieler, drehbuch, beweisDir: dir, log: (x) => log.push(x), filter: filter || (() => true), schreiben: () => {} });
++    rmSync(dir, { recursive: true, force: true });
++    return { r, log, browser, klicks: sz.klicks || 0 };
++  }
++
++  it("(e)② l'essai intermédiaire est BLOCKED (pas d'état pour son compte) : la remise est jouée QUAND MÊME, le jour est vert", async () => {
++    const { r, klicks } = await jour({ gesten: [ENTZUG, DAZWISCHEN, RUECKGABE] });
++    expect(r.zaehler).toMatchObject({ PASS: 2, BLOCKED: 1 });
++    expect(klicks).toBe(2);                                      // retrait ET remise
++    expect(r.rechte).toMatchObject({ geprueft: true, gleich: true });
++  });
++
++  it("(e)③ la remise hors du filtre (--bis) est jouée quand même le même jour", async () => {
++    const { r, klicks, log } = await jour({ gesten: [ENTZUG, DAZWISCHEN, RUECKGABE], filter: (g) => g.uhr <= `${TAG}T20:47` });
++    expect(klicks).toBe(2);
++    expect(r.zaehler).toMatchObject({ PASS: 2 });
++    expect(log.join("\n")).toMatch(/remise forcée.*rechte-rueckgabe/s);
++  });
++
++  it("(e)④ un retrait sans remise au même jour n'est PAS joué : BLOCKED « rezept », sans clic", async () => {
++    const { r, klicks } = await jour({ gesten: [ENTZUG, DAZWISCHEN] });
++    expect(klicks).toBe(0);
++    expect(r.zaehler.BLOCKED).toBe(2);
++  });
++
++  it("(e)⑤ role_permissions du soir diffère du matin : le jour est ROUGE, et l'écart est nommé", async () => {
++    const { r, log } = await jour({ gesten: [ENTZUG, DAZWISCHEN, RUECKGABE], rueckgabeWirkt: false });
++    expect(r.exit).toBe(1);
++    expect(r.rechte).toMatchObject({ geprueft: true, gleich: false, minus: ["schreiben.anschlaege|projektmanager"], plus: [] });
++    expect(log.join("\n")).toMatch(/ROUGE.*role_permissions.*schreiben\.anschlaege\|projektmanager/s);
++  });
++
++  it("(e)⑥ un relevé illisible ne vaut pas un relevé égal : ROUGE", async () => {
++    const { r } = await jour({ gesten: [ENTZUG, DAZWISCHEN, RUECKGABE], kaputt: true });
++    expect(r.exit).toBe(1);
++    expect(r.rechte).toMatchObject({ geprueft: true, gleich: false });
++    expect(r.rechte.grund).toMatch(/illisible.*403/);
++  });
++});
+-- 
+2.43.0
+

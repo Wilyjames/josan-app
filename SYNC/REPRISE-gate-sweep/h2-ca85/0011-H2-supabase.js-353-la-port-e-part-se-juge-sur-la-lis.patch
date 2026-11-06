@@ -1,0 +1,59 @@
+From 28d93fd7c20fe5509e144237709916748a2a1d67 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:16:10 +0100
+Subject: [PATCH 11/22] =?UTF-8?q?H2=20=C2=B7=20supabase.js:353=20:=20la=20?=
+ =?UTF-8?q?port=C3=A9e=20=C2=AB=20part=20=C2=BB=20se=20juge=20sur=20la=20l?=
+ =?UTF-8?q?iste=20locale=20des=20cl=C3=A9s,=20sans=20appel=20=C3=A0=20l'h?=
+ =?UTF-8?q?=C3=B4te=20pour=20les=20autres?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Suite du correctif précédent : ausstandMerken et teilUmfangPruefen
+demandaient teilSchluessel/alsTeilGelesen à window.storage pour TOUTE clé
+(banc h1-ohnegeste-netzfehler-dokument rouge : appels en trop sur l'hôte,
+et une réponse non booléenne prise pour « vrai »). La liste EIGEN_SCHLUESSEL
+(lib/kvEigen.js, sans dépendance) filtre d'abord ; alsTeilGelesen ne compte
+que s'il rend exactement true. Aucune ligne ajoutée.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 23ae1b9bc98d3b2968ef0685fd0b603a0dec173f)
+---
+ src/lib/storage.js | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 2bd446adb..361dc4d2c 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -3,7 +3,7 @@
+ // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
+ // était une session morte. Le fait est désormais LU. La règle de
+ // reconnaissance vit à côté, sans import, pour rester relisible.
+-import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
++import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js"; import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js";   // AUD-X-003 (04.11.2026) · H2 · supabase.js:353 : la liste des clés « à part », sans aller à l'hôte
+ import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+ 
+ // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
+@@ -359,7 +359,7 @@ function ausstandWert(key){
+   if(HALTEGRUENDE.has(e.grund)||e.grund===TEIL_UMFANG)return null;
+   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+   return e.json;
+-}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||e.teil===false||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key))return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
++}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||e.teil===false||!eigenSchluesselLokal(key)||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
+ 
+ // ============================================================
+ //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key))||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+-- 
+2.43.0
+

@@ -1,0 +1,136 @@
+From 58e19408854f9d6627c6966aab5f1bbd426154cd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:54:41 +0100
+Subject: [PATCH 13/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:1021=20:=20une?=
+ =?UTF-8?q?=20entr=C3=A9e=20de=20file=20sans=20signature=20part=20en=20qua?=
+ =?UTF-8?q?rantaine=20=C2=AB=20=3F=20=C2=BB,=20jamais=20sous=20le=20compte?=
+ =?UTF-8?q?=20connect=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+kontoAngleichen gardait les entrées sans marque dans la file active
+(« elle repart comme avant ») et le garde du rejeu ne sautait que les
+entrées marquées d'un autre compte : la saisie d'une page d'avant ou d'un
+dépôt sans compte partait sous la session et les droits de quiconque se
+connectait. Quand l'hôte sait dire qui (kontoId), l'entrée sans marque est
+désormais garée dans la case KONTO_UNBEKANNT d'ausstand:fremd, conservée et
+comptée par ausstehendeFremdeKonten ; le rejeu ne l'envoie pas, même si le
+disque refuse de la garer, ni quand personne n'est connecté. Sans kontoId :
+rien ne change. Banc : src/__tests__/h2/h2-1021-*.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit f1ef01a5227ed0a676c313f2efc178007759dcce)
+---
+ ...-unsignierte-eintraege-quarantaene.test.js | 54 +++++++++++++++++++
+ src/lib/storage.js                            | 11 ++--
+ 2 files changed, 60 insertions(+), 5 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-1021-unsignierte-eintraege-quarantaene.test.js
+
+diff --git a/src/__tests__/h2/h2-1021-unsignierte-eintraege-quarantaene.test.js b/src/__tests__/h2/h2-1021-unsignierte-eintraege-quarantaene.test.js
+new file mode 100644
+index 000000000..5ce9e52ab
+--- /dev/null
++++ b/src/__tests__/h2/h2-1021-unsignierte-eintraege-quarantaene.test.js
+@@ -0,0 +1,54 @@
++// ============================================================
++//  LOT H2 · storage.js:1021 (kontoAngleichen) — UNE ENTRÉE SANS SIGNATURE
++//  N'EST PAS « À CELUI QUI EST LÀ ».
++//
++//  Audit H2 [mineur] : `if(!kt||kt===id)continue;  // sans marque … elle repart
++//  comme avant` et le garde du rejeu `o[key].konto&&o[key].konto!==konto` :
++//  une entrée sans marque (ancienne page, pagehide sans compte) part sous la
++//  session et les droits de quiconque se connecte.
++//
++//  Règle tenue : sans marque, quand un compte est connecté et que l'hôte sait
++//  dire qui, l'entrée est mise en QUARANTAINE (case « ? »), conservée et
++//  visible ; le rejeu ne l'envoie pas — même si le disque refuse de la garer.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { stubWelt, stubLocalStorage, montieren, platte, B } from "./_file-konten-welt.js";
++
++const ALT = { "state:alt": { json: JSON.stringify({ a: 1, von: "page d'avant" }), ts: 1, grund: "netz" } };
++
++describe("H2 · storage.js:1021 — entrée sans signature", () => {
++  let welt, ls, S;
++  beforeEach(async () => {
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++    welt = stubWelt(); ls = stubLocalStorage();
++    ls.setItem("ausstand:schreiben", JSON.stringify(ALT));
++    S = await montieren(welt, ls);
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  it("① B se connecte : l'entrée sans marque ne part PAS sous B, elle est garée et comptée", async () => {
++    welt.anmelden(B);
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen, "rien ne part sous B").toHaveLength(0);
++    expect(r.gesendet).toBe(0);
++    expect(S.ausstehendeFremdeKonten(), "visible, sous le compte inconnu").toEqual([{ konto: "?", anzahl: 1 }]);
++    expect(JSON.stringify(platte(ls, "ausstand:fremd")), "conservée sur le disque").toContain("page d'avant");
++  });
++
++  it("② disque plein : la quarantaine ne s'écrit pas — le rejeu ne l'envoie pas pour autant", async () => {
++    ls.voll();
++    welt.anmelden(B);
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen, "rien ne part sous B").toHaveLength(0);
++    expect(r.fremd, "le fait est compté").toBe(1);
++    expect(JSON.stringify(platte(ls)), "l'entrée est toujours là").toContain("page d'avant");
++  });
++
++  it("③ personne de connecté : rien n'est envoyé non plus (pas de session, pas d'écriture)", async () => {
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen).toHaveLength(0);
++    expect(r.gesendet).toBe(0);
++    expect(JSON.stringify(platte(ls))).toContain("page d'avant");
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 1584aa9bd..dd7e2626a 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1018,8 +1018,9 @@ function kontoAngleichen(){
+   let fremdGeaendert=false,aktivGeaendert=false;
+   for(const k of Object.keys(aktiv)){
+     const kt=aktiv[k]&&aktiv[k].konto;
+-    if(!kt||kt===id)continue;      // sans marque = d'avant ce jour : elle repart comme avant
+-    fremd[kt]={...(fremd[kt]||{}),[k]:aktiv[k]};fremdGeaendert=true;
++    if(kt===id)continue;
++    const fach=kt||KONTO_UNBEKANNT;   // H2 · 1021 : sans marque = compte INCONNU → quarantaine « ? », jamais « à celui qui est là »
++    fremd[fach]={...(fremd[fach]||{}),[k]:aktiv[k]};fremdGeaendert=true;
+   }
+   const meins=fremd[id];
+   if(meins&&Object.keys(meins).length){
+@@ -1035,7 +1036,7 @@ function kontoAngleichen(){
+   if(fremdGeaendert&&!fremdSchreiben(fremd))return id;
+   if(fremdGeaendert)for(const k of Object.keys(aktiv)){
+     const kt=aktiv[k]&&aktiv[k].konto;
+-    if(kt&&kt!==id){delete aktiv[k];aktivGeaendert=true;}
++    if(kt!==id){delete aktiv[k];aktivGeaendert=true;}   // H2 · 1021 : la sans-marque aussi (garée juste au-dessus)
+   }
+   if(aktivGeaendert)ausstandSchreiben(aktiv);
+   letztesKonto=id;
+@@ -1052,7 +1053,7 @@ export function ausstehendeFremdeKonten(){
+   }
+   // Ce que le disque n'a pas pu garer reste visible là où il est.
+   for(const e of Object.values(ausstandLesen())){
+-    const kt=e&&e.konto;
++    const kt=e&&(e.konto||(kontoGefuehrt()?KONTO_UNBEKANNT:null));   // H2 · 1021 : la sans-marque non garée se dit sous « ? »
+     if(kt&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+1;
+   }
+   return Object.entries(zaehler).map(([konto,anzahl])=>({konto,anzahl}));
+@@ -1492,7 +1493,7 @@ async function ausstandSendenIntern(){
+     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
+     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
+     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
+-    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
++    if(o[key]&&(kontoGefuehrt()?o[key].konto!==konto||!konto:o[key].konto&&o[key].konto!==konto)){fremd++;continue;}   // H2 · 1021 : hôte qui sait dire qui → sans marque, ou personne de connecté = on n'envoie pas (fermé en cas de doute)
+     // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
+     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+-- 
+2.43.0
+

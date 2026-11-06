@@ -1,0 +1,571 @@
+From c7107546e2a9fd4f4e0cb1d6f6cbda38d949f252 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:22:58 +0100
+Subject: [PATCH 3/4] =?UTF-8?q?=C3=A9cran=20LAUF=204=20:=20point=208=20(d)?=
+ =?UTF-8?q?=20=E2=80=94=20au=20jeu=20r=C3=A9el,=20pendant=20un=20geste,=20?=
+ =?UTF-8?q?seules=20les=20=C3=A9critures=20que=20la=20fiche=20d=C3=A9clare?=
+ =?UTF-8?q?=20passent?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Nouvelle garde du jeu réel (schreibschutz.mjs, schutzSetzen) posée sur chaque
+contexte, service workers bloqués : tout est routé. Passent la copie figée,
+les lectures (GET, et en POST la liste blanche de la maison, istLeseRpc et
+LESE_FUNKTIONEN de src/lib/leseAufrufe.js — dont baustelle_lohnmonate_gesperrt
+— plus waechter_uhr_stand et verlauf_nutzung, STABLE au schéma), la porte des
+sessions, et pendant le geste les seules déclarations `netz` de sa fiche
+(rpc:, rest:, fn:, storage:, étoile finale). Toute autre écriture est avortée,
+fait ÉCHOUER le geste (FAIL « schreibschutz », classe I, même hors de tout
+geste) et empoisonne le contexte : son état n'est pas relu, il est jeté au
+prochain usage, la file de l'app meurt avec lui.
+
+La fiche rz-rechte-schreibrecht-setzen déclare rpc:rechte_setzen,
+rpc:glocke_senden, rpc:verlauf_anhaengen (relevé de l'enquête) ; pruefeRezept
+refuse une déclaration mal formée. La garde à lectures ouvertes (connexion,
+--lesen-durchlassen) reconnaît aussi la liste de la maison, sauf les chemins
+mesurés en écriture par M3.
+
+Bancs mis à jour à la nouvelle règle : ecran-spieler ⑧ quater et ecran-netz ⑥
+(« au jeu réel, rien n'est routé ») ; ecran-vergleich ⑦ connaît la lecture de
+src/lib/kaskadeNachholen.js (rouge depuis le point (a)(b)).
+Bancs : ecran-schreibschutz (d)①–⑧, rouges avant le correctif.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+---
+ scripts/v10/lauf4/ecran/netz.mjs              |  17 ++-
+ scripts/v10/lauf4/ecran/rezepte.mjs           |   4 +
+ .../rz-rechte-schreibrecht-setzen.json        |   6 +
+ scripts/v10/lauf4/ecran/schreibschutz.mjs     | 110 +++++++++++++++
+ scripts/v10/lauf4/ecran/spielen.mjs           |  50 ++++++-
+ scripts/v10/lauf4/ecran/ursache.mjs           |   7 +-
+ src/__tests__/lauf4/ecran-netz.test.js        |   9 +-
+ .../lauf4/ecran-schreibschutz.test.js         | 126 ++++++++++++++++++
+ src/__tests__/lauf4/ecran-spieler.test.js     |   9 +-
+ src/__tests__/lauf4/ecran-vergleich.test.js   |   5 +-
+ 10 files changed, 329 insertions(+), 14 deletions(-)
+
+diff --git a/scripts/v10/lauf4/ecran/netz.mjs b/scripts/v10/lauf4/ecran/netz.mjs
+index 5d4413592..7fd39b8d1 100644
+--- a/scripts/v10/lauf4/ecran/netz.mjs
++++ b/scripts/v10/lauf4/ecran/netz.mjs
+@@ -33,8 +33,10 @@
+ //  (POST /rest/v1/rpc/plan_woche_lesen est une lecture, 36 appels mesurés par
+ //  M3 sur dix gestes). Ce mode est noté dans la preuve : il n'est pas scellé.
+ //
+-//  Cette garde ne vit QU'À BLANC. Au jeu réel, rien n'est routé : les gestes
+-//  doivent écrire.
++//  Cette garde-ci ne vit QU'À BLANC (et à la connexion, en mode lectures
++//  ouvertes). Depuis le 06.11.2026 (point 8 (d)), le jeu réel a la SIENNE :
++//  schreibschutz.mjs, qui laisse passer pendant un geste les seules écritures
++//  que sa fiche déclare.
+ // ============================================================
+ 
+ import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+@@ -42,6 +44,8 @@ import { join, dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { RACINE } from "../geste-schema.mjs";
+ import { geheimnisSpur } from "./beweis.mjs";
++import { istLeseRpc } from "../../../../src/lib/leseAufrufe.js";
++import { LESE_ZUSATZ } from "./schreibschutz.mjs";
+ 
+ /** Les hôtes de la base (le mode non scellé, et le banc de M3). */
+ export const istBasisHost = (host) => /(^|\.)supabase\.co$/i.test(String(host || "").toLowerCase());
+@@ -88,7 +92,14 @@ export function darfDurch(methode, url, { basis = null, lesenOffen = false } = {
+     if (LESE_METHODEN.includes(m)) return ouvert(`${m} ne peut rien écrire`);
+     if (/^\/auth\/v1\//.test(u.pathname)) return ouvert("la porte des sessions, sans laquelle le jeton ne se rafraîchit plus");
+     const rpc = /^\/rest\/v1\/rpc\/([A-Za-z0-9_]+)$/.exec(u.pathname);
+-    if (rpc && LESEN_MUSTER.some((r) => r.test(rpc[1]))) return ouvert(`${rpc[1]} est une lecture faite en ${m}`);
++    // POINT 8 (d), 06.11.2026 : la liste de la MAISON fait foi, pas seulement la
++    // règle des noms. `baustelle_lohnmonate_gesperrt` (une lecture, LESE_RPCS)
++    // ne suit pas la règle : avortée, elle laissait passer la cascade
++    // (kaskadeLohnmonateGesperrt rend [] sur une erreur réseau). Un chemin que
++    // M3 a MESURÉ en écriture (GEMESSENE_SCHREIBPFADE) reste fermé ici quoi
++    // qu'en dise la liste : ce mode ne s'ouvre que vers le plus prudent.
++    const hausLesung = rpc && (istLeseRpc(rpc[1]) || LESE_ZUSATZ.includes(rpc[1])) && !GEMESSENE_SCHREIBPFADE.includes(u.pathname);
++    if (rpc && (LESEN_MUSTER.some((r) => r.test(rpc[1])) || hausLesung)) return ouvert(`${rpc[1]} est une lecture faite en ${m}`);
+     return { durch: false, grund: `${m} ${u.pathname} : écriture arrêtée par la garde du jeu à blanc`, ziel: o };
+   }
+   return { durch: false, grund: `${m} ${u.pathname} vers ${o} : arrêtée par la garde, seule la copie figée répond à blanc`, ziel: o };
+diff --git a/scripts/v10/lauf4/ecran/rezepte.mjs b/scripts/v10/lauf4/ecran/rezepte.mjs
+index 623a665c4..405108620 100644
+--- a/scripts/v10/lauf4/ecran/rezepte.mjs
++++ b/scripts/v10/lauf4/ecran/rezepte.mjs
+@@ -37,6 +37,7 @@
+ //  absent : c'est pourquoi ce dossier naît VIDE, et chaque famille y entre
+ //  avec sa note d'origine.
+ // ============================================================
++import { netzFehler } from "./schreibschutz.mjs";
+ import { readdirSync, readFileSync, existsSync } from "node:fs";
+ import { zitiertePfade } from "./schritte.mjs";
+ import { join, dirname } from "node:path";
+@@ -52,6 +53,9 @@ export function pruefeRezept(r, datei = "") {
+   if (!/^[a-z0-9][a-z0-9_-]{0,60}$/i.test(String(r.familie || ""))) nenne(`familie invalide : ${r.familie}`);
+   if (!Array.isArray(r.schritte) || !r.schritte.length) nenne("schritte est une liste non vide");
+   for (const k of ["braucht", "toren"]) if (r[k] !== undefined && !Array.isArray(r[k])) nenne(`${k} est une liste`);
++  // POINT 8 (d), 06.11.2026 : les écritures que la fiche DÉCLARE (`netz`) sont
++  // les seules que la garde du jeu réel laisse passer pendant son geste.
++  for (const x of netzFehler(r.netz)) nenne(x);
+   if (!r.anmerkung) nenne("anmerkung absente : un gabarit dit d'où viennent ses ancres (la recette de la maison, fichier:ligne)");
+   return f;
+ }
+diff --git a/scripts/v10/lauf4/ecran/rezepte/rz-rechte-schreibrecht-setzen.json b/scripts/v10/lauf4/ecran/rezepte/rz-rechte-schreibrecht-setzen.json
+index 72b13e1b9..357efb70d 100644
+--- a/scripts/v10/lauf4/ecran/rezepte/rz-rechte-schreibrecht-setzen.json
++++ b/scripts/v10/lauf4/ecran/rezepte/rz-rechte-schreibrecht-setzen.json
+@@ -8,6 +8,12 @@
+   "toren": [
+     "rechte.schreibrechtSetzen"
+   ],
++  "netz": [
++    "rpc:rechte_setzen",
++    "rpc:glocke_senden",
++    "rpc:verlauf_anhaengen"
++  ],
++  "netzAnmerkung": "POINT 8 (d), 06.11.2026 : les SEULES écritures que la garde du jeu réel laisse passer pendant ce geste. Relevées par l'enquête du 06.11 (/root/droits-staging/enquete.md, § « Les écritures des journaux, une par une ») sur trois remises réelles : `rechte_setzen` (l'effet voulu du clic), `glocke_senden` (les cloches « Schreibrecht geändert/erhalten » qu'il pose) et `verlauf_anhaengen` (la ligne schreibrechte_geaendert). Tout le reste vu ce jour-là venait de la reprise d'une cascade ou de la file : ce gabarit ne le déclare pas, et la garde l'avorte en faisant échouer le geste.",
+   "schritte": [
+     {
+       "geh": "stamm"
+diff --git a/scripts/v10/lauf4/ecran/schreibschutz.mjs b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+index 06ba0bc31..3a5452cc2 100644
+--- a/scripts/v10/lauf4/ecran/schreibschutz.mjs
++++ b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+@@ -228,3 +228,113 @@ export function vorSchreibUrteil(befund) {
+   }
+   return { ok: true, grund: `file vide, ${(j.liste || []).length} entrée(s) au journal, aucune due` };
+ }
++
++// ------------------------------------------------------------
++//  (d) LA GARDE RÉSEAU DES JEUX RÉELS
++// ------------------------------------------------------------
++
++/**
++ * Les lectures faites en POST que la liste de la maison ne nomme pas, et qui
++ * sont STABLE au schéma (lues dans supabase/migrations le 06.11.2026) : la
++ * montre et le compteur d'usage, qui partent pendant n'importe quel geste.
++ * Toute autre lecture en POST passe par `istLeseRpc` (src/lib/leseAufrufe.js,
++ * « die EINE Stelle, an der die Maison sagt, welcher POST nur liest ») — dont
++ * `baustelle_lohnmonate_gesperrt`, la lecture que la garde de rueckgabe.mjs
++ * avortait.
++ */
++export const LESE_ZUSATZ = Object.freeze(["waechter_uhr_stand", "verlauf_nutzung"]);
++
++/** La forme d'une déclaration d'écriture d'une fiche : « rpc:nom », « rest:table », « fn:nom », « storage:bucket », avec au plus une étoile finale. */
++export const NETZ_MUSTER = /^(rpc|rest|fn|storage):[a-z0-9][a-z0-9_.-]*\*?$/i;
++
++/** Ce qu'une adresse vise, dans la forme des déclarations. PURE. */
++export function netzZiel(url) {
++  let u;
++  try { u = new URL(String(url)); } catch { return null; }
++  const p = u.pathname;
++  let m;
++  if ((m = /^\/rest\/v1\/rpc\/([A-Za-z0-9_]+)\/?$/.exec(p))) return { art: "rpc", name: m[1], ziel: `rpc:${m[1]}`, host: u.host, pfad: p };
++  if ((m = /^\/rest\/v1\/([A-Za-z0-9_]+)\/?$/.exec(p))) return { art: "rest", name: m[1], ziel: `rest:${m[1]}`, host: u.host, pfad: p };
++  if ((m = /^\/functions\/v1\/([A-Za-z0-9_-]+)\/?$/.exec(p))) return { art: "fn", name: m[1], ziel: `fn:${m[1]}`, host: u.host, pfad: p };
++  if ((m = /^\/storage\/v1\/object\/(?:(?:public|sign|authenticated)\/)?([A-Za-z0-9_.-]+)\//.exec(p))) return { art: "storage", name: m[1], ziel: `storage:${m[1]}`, host: u.host, pfad: p };
++  if (/^\/auth\/v1\//.test(p)) return { art: "auth", name: null, ziel: "auth", host: u.host, pfad: p };
++  return { art: "autre", name: null, ziel: null, host: u.host, pfad: p };
++}
++
++/** Les écritures qu'une fiche (un gabarit, ou le `rezept` d'un geste) déclare. PURE. */
++export function netzDeklaration(fiche) {
++  const n = fiche && fiche.netz;
++  return Array.isArray(n) ? n.filter((x) => typeof x === "string" && NETZ_MUSTER.test(x)) : [];
++}
++
++/** Les fautes d'une déclaration (pour pruefeRezept). PURE. */
++export function netzFehler(netz) {
++  if (netz === undefined) return [];
++  if (!Array.isArray(netz)) return ["netz est une liste"];
++  return netz.filter((x) => typeof x !== "string" || !NETZ_MUSTER.test(x))
++    .map((x) => `netz : « ${String(x)} » n'est pas une déclaration (rpc:nom, rest:table, fn:nom, storage:bucket ; une étoile finale au plus)`);
++}
++
++const passtDeklaration = (ziel, decl) => decl.some((d) => {
++  const s = String(d);
++  return s.endsWith("*") ? ziel.startsWith(s.slice(0, -1)) : ziel === s;
++});
++
++/**
++ * (d) LE JUGE D'UNE REQUÊTE, au jeu réel. PURE.
++ * `erlaubt` : les déclarations de la fiche du geste en cours, ou `null` hors
++ * de tout geste (rien n'est alors déclaré). Rend { durch, art, grund, ziel }
++ * avec art ∈ kopie | lokal | lesen | sitzung | erklaert | verstoss.
++ */
++export function schutzUrteil(methode, url, { basis = null, erlaubt = null, body = null } = {}) {
++  const m = String(methode || "GET").toUpperCase();
++  let u;
++  try { u = new URL(String(url)); } catch { return { durch: false, art: "verstoss", grund: "adresse illisible : ce qui ne se lit pas ne part pas", ziel: null }; }
++  if (!/^https?:$/.test(u.protocol)) return { durch: true, art: "lokal", grund: `${u.protocol} ne sort pas de la machine`, ziel: null };
++  let basisOrigin = null;
++  try { basisOrigin = basis ? new URL(String(basis)).origin : null; } catch { basisOrigin = null; }
++  if (basisOrigin && u.origin === basisOrigin) return { durch: true, art: "kopie", grund: "la copie figée, servie en local", ziel: null };
++  const z = netzZiel(u.href);
++  if (["GET", "HEAD", "OPTIONS"].includes(m)) return { durch: true, art: "lesen", grund: `${m} ne peut rien écrire`, ziel: z && z.ziel };
++  const basisHost = /(^|\.)supabase\.co$/i.test(u.hostname);
++  if (basisHost && z) {
++    if (z.art === "auth") return { durch: true, art: "sitzung", grund: "la porte des sessions (jeton)", ziel: "auth" };
++    if (z.art === "rpc" && (istLeseRpc(z.name) || LESE_ZUSATZ.includes(z.name))) return { durch: true, art: "lesen", grund: `${z.name} est une lecture de la liste blanche (leseAufrufe.js)`, ziel: z.ziel };
++    if (z.art === "fn") {
++      let b = body;
++      if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
++      if (istLeseFunktion(z.name, b)) return { durch: true, art: "lesen", grund: `${z.name} : action de lecture déclarée (LESE_FUNKTIONEN)`, ziel: z.ziel };
++    }
++    const decl = Array.isArray(erlaubt) ? erlaubt : [];
++    if (z.ziel && passtDeklaration(z.ziel, decl)) return { durch: true, art: "erklaert", grund: `${z.ziel} est déclarée par la fiche du geste`, ziel: z.ziel };
++  }
++  return {
++    durch: false, art: "verstoss", ziel: z && z.ziel,
++    grund: erlaubt === null
++      ? `${m} ${u.pathname} vers ${u.host} : écriture hors de tout geste`
++      : `${m} ${u.pathname} vers ${u.host} : écriture non déclarée par la fiche du geste (${(erlaubt || []).join(", ") || "aucune déclaration"})`,
++  };
++}
++
++/**
++ * Pose la garde sur un contexte du jeu réel. Elle route TOUT. `erlaubt()` rend
++ * les déclarations du geste en cours (ou null) ; `melde(note)` reçoit chaque
++ * écriture avortée — jamais une valeur, jamais un en-tête. Rend true si la
++ * garde est posée (un contexte sans `route` le dit).
++ */
++export async function schutzSetzen(context, { basis = null, erlaubt = () => null, melde = () => {} } = {}) {
++  if (!context || typeof context.route !== "function") return false;
++  await context.route("**/*", async (route) => {
++    const req = route.request();
++    let body = null;
++    try { body = typeof req.postData === "function" ? req.postData() : null; } catch { body = null; }
++    const url = req.url();
++    const u = schutzUrteil(req.method(), url, { basis, erlaubt: erlaubt(), body });
++    if (u.durch) { await route.continue(); return; }
++    let host = null, pfad = String(url).slice(0, 120);
++    try { const x = new URL(String(url)); host = x.host; pfad = x.pathname; } catch { /* adresse illisible */ }
++    try { melde({ methode: String(req.method() || "GET").toUpperCase(), host, pfad, ziel: u.ziel, grund: u.grund }); } catch { /* la note ne fait jamais passer la requête */ }
++    await route.abort("blockedbyclient");
++  });
++  return true;
++}
+diff --git a/scripts/v10/lauf4/ecran/spielen.mjs b/scripts/v10/lauf4/ecran/spielen.mjs
+index c12a90f5d..ad856b586 100644
+--- a/scripts/v10/lauf4/ecran/spielen.mjs
++++ b/scripts/v10/lauf4/ecran/spielen.mjs
+@@ -54,7 +54,7 @@ import { ankerImCode } from "./ankren-im-code.mjs";
+ import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
+ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
+ import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
+-import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt, vorSchreibLesen, vorSchreibUrteil, FILE_SCHLUESSEL, KASKADE_JOURNAL_KEY } from "./schreibschutz.mjs";
++import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt, vorSchreibLesen, vorSchreibUrteil, FILE_SCHLUESSEL, KASKADE_JOURNAL_KEY, schutzSetzen, netzDeklaration } from "./schreibschutz.mjs";
+ 
+ /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
+ const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
+@@ -235,7 +235,14 @@ export class Spieler {
+     // qu'aucune route ne la voie. `serviceWorkers: "block"` ramène tout le
+     // trafic dans la page, où la garde le juge. Au jeu réel, rien n'est
+     // bloqué : le service worker fait partie de l'app qu'on mesure.
+-    this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
++    // POINT 8 (d), 06.11.2026 : AU JEU RÉEL AUSSI. La garde du jeu réel route
++    // tout, et une garde qu'un service worker contourne n'est pas une garde.
++    this.kontextOpts = { serviceWorkers: "block" };
++    // LA GARDE DU JEU RÉEL : les déclarations de la fiche du geste en cours
++    // (null hors de tout geste), et les écritures qu'elle a avortées.
++    this.schutzGeste = null;
++    this.erlaubteZiele = null;
++    this.schutzVerstoesse = [];
+     this.netzHalt = null;                   // la raison pour laquelle le jeu à blanc a refusé de démarrer
+     this.kryptoHalt = null;                 // et celle pour laquelle un contexte sans WebCrypto n'est pas jouable
+     this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts, schreibend: !trocken });
+@@ -305,6 +312,23 @@ export class Spieler {
+       });
+       this.log(`  ${konto} : garde réseau scellée (seule ${mien} répond)${this.lesenOffen ? ", lectures de la base laissées passer sur demande" : ""}, service workers bloqués`);
+     }
++    // POINT 8 (d), 06.11.2026 — LA GARDE DU JEU RÉEL. Pendant un geste, seules
++    // passent les écritures que sa fiche déclare (`netz`) ; les lectures sont
++    // la liste blanche de la maison ; hors de tout geste, aucune écriture. Une
++    // écriture avortée EMPOISONNE le contexte : l'app l'a mise dans sa file, et
++    // ce contexte est jeté sans relire son état — la file ne repart jamais.
++    if (!this.trocken) {
++      const posee = await schutzSetzen(context, {
++        basis: this.basis,
++        erlaubt: () => this.erlaubteZiele,
++        melde: (note) => {
++          context.__lauf4.vergiftet = true;
++          this.schutzVerstoesse.push({ konto, geste: this.schutzGeste, ...note });
++        },
++      });
++      if (!posee) throw Object.assign(new Error(`le contexte de ${konto} n'accepte pas de route : au jeu réel, la garde des écritures ne peut pas être posée — le jeu ne démarre pas`), { ursache: "umgebung" });
++      context.__lauf4.schutz = true;
++    }
+     context.on("request", (req) => {
+       try {
+         const u = new URL(req.url());
+@@ -910,6 +934,10 @@ export class Spieler {
+     catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message, ...((err.ursache || "sitzung") === "sitzung" ? { sitzungTot: konto } : {}) }); }
+     this.schreibungenEinsammeln();      // ce qui précède ce geste ne lui appartient pas
+     this.notizenEinsammeln();           // et les avis perdus d'avant non plus
++    // POINT 8 (d) : la fenêtre du geste s'ouvre — ce que SA fiche déclare passe.
++    const fiche = rezeptFuerGeste(g, this.katalog);
++    this.erlaubteZiele = [...new Set([...netzDeklaration(fiche && fiche.rezept), ...netzDeklaration(g.rezept)])];
++    this.schutzGeste = g.id;
+ 
+     const assertions = [];
+     let lu = null, verbot = null, aktionsFehler = null, aktionsGelesen = [];
+@@ -974,6 +1002,21 @@ export class Spieler {
+     }
+     const schreibungen = this.schreibungenEinsammeln();
+     for (const k of new Set([konto, ...gelesen.map((x) => x.konto).filter(Boolean)])) await this.pool.sichern(k).catch(() => {});
++    // POINT 8 (d) : la fenêtre se ferme ; une écriture avortée fait ÉCHOUER le
++    // geste, quelle que soit la suite — et celles d'avant le geste (aucune
++    // fiche ne les déclarait) aussi : elles ont eu lieu dans cette session.
++    this.erlaubteZiele = null;
++    this.schutzGeste = null;
++    const verstoesse = this.schutzVerstoesse.splice(0);
++    if (verstoesse.length && !this.trocken) {
++      const liste = verstoesse.map((v) => `${v.methode} ${v.pfad}${v.geste === g.id ? "" : " (hors de tout geste)"} [${v.konto}]`).join(", ");
++      aktionsFehler = {
++        ursache: "schreibschutz", klasse: klasseVon("schreibschutz"), statut: "FAIL",
++        grund: `${verstoesse.length} écriture(s) non déclarée(s) par la fiche avortée(s) par la garde : ${liste}`
++          + ` — la fiche déclare ${JSON.stringify(netzDeklaration(fiche && fiche.rezept).concat(netzDeklaration(g.rezept)))} ; le contexte est jeté, sa file ne repart pas`
++          + (aktionsFehler ? ` ; et avant cela : ${aktionsFehler.grund}` : ""),
++      };
++    }
+ 
+     // LA PORTE D : avant de rendre un PASS, le joueur exige la trace mesurée
+     // du geste. Un geste sans faute d'action mais sans trace n'est pas vert.
+@@ -996,6 +1039,7 @@ export class Spieler {
+       ...(aktionsFehler && aktionsFehler.sitzungTot && aktionsFehler.ursache === "sitzung" ? { sitzungTot: aktionsFehler.sitzungTot } : {}),
+       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+       bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
++      ...(verstoesse.length ? { schreibschutz: verstoesse.map((v) => ({ konto: v.konto, methode: v.methode, host: v.host, pfad: v.pfad, ziel: v.ziel, imGeste: v.geste === g.id })) } : {}),
+       avis_ohne_empfaenger: avis.anzahl, webcrypto: e && "webcrypto" in e ? e.webcrypto : null,
+       ...this.blindErklaeren(g),
+     });
+@@ -1219,7 +1263,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
+     // de campagne est là ; sinon le geste reste BLOCKED « sitzung », comme avant.
+     neuAnmelden: !trocken && kampagneCoffreVorhanden().da ? (konto) => kontoAnmelden(browser, { konto, basis, dir }) : null,
+     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {
+-      ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
++      ...startOpts, args: kArgs, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
+     }),
+   });
+   // L'IDENTITÉ DU PAQUET SERVI, POSÉE SUR LE JOUEUR, pour que chaque ligne de
+diff --git a/scripts/v10/lauf4/ecran/ursache.mjs b/scripts/v10/lauf4/ecran/ursache.mjs
+index 38102260a..8f0239fe1 100644
+--- a/scripts/v10/lauf4/ecran/ursache.mjs
++++ b/scripts/v10/lauf4/ecran/ursache.mjs
+@@ -43,7 +43,12 @@ export const URSACHEN = Object.freeze(["sitzung", "schirm", "schicht", "objekt",
+ // du geste qui ne se pose pas dans la page (uhrSetzen) est aussi `umgebung` —
+ // l'outillage de la page manque, la session n'est pas morte, et seule une
+ // session morte (le formulaire de connexion à l'écran) se reconnecte.
+-const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", umgebung: "I", "verlauf-archiv": "I", objekt: "M", welt: "M", wert: "ecart" };
++// `schreibschutz` (point 8 (d), 06.11.2026) : une écriture que la fiche du
++// geste ne déclare pas a été avortée par la garde du jeu réel. FAIL et non
++// BLOCKED — quelque chose a VOULU écrire ce que personne n'a demandé —, classe
++// I : la garde ne sait pas, seule, si c'est l'app (une cascade) ou la fiche
++// (une écriture qu'elle aurait dû déclarer).
++const KLASSE = { schreibschutz: "I", sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", umgebung: "I", "verlauf-archiv": "I", objekt: "M", welt: "M", wert: "ecart" };
+ 
+ /**
+  * La cause d'un échec, à partir du relevé de la page (voir `befundQuelle`).
+diff --git a/src/__tests__/lauf4/ecran-netz.test.js b/src/__tests__/lauf4/ecran-netz.test.js
+index a02016ba3..a62363448 100644
+--- a/src/__tests__/lauf4/ecran-netz.test.js
++++ b/src/__tests__/lauf4/ecran-netz.test.js
+@@ -173,11 +173,14 @@ describe("LAUF 4 · K9 · la garde réseau du jeu à blanc", () => {
+       ["GET", "/rest/v1/app_state", false],
+     ]);
+     expect(zeilen[1].grund).toBe("SORTIE MALGRÉ LA GARDE");
+-    // au jeu réel, rien n'est routé : le service worker fait partie de l'app qu'on mesure
++    // POINT 8 (d), 06.11.2026 : au jeu réel AUSSI, tout est routé (la garde des
++    // écritures, schreibschutz.mjs) et les service workers sont bloqués — une
++    // garde qu'un service worker contourne n'est pas une garde
+     const j = bauen(false, new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene() } }));
+     const je = await j.pool.fuer("p-rolle-lohn");
+-    expect(je.context.opts.serviceWorkers).toBe(undefined);
+-    expect(je.context.routen).toEqual([]);
++    expect(je.context.opts.serviceWorkers).toBe("block");
++    expect(je.context.routen).toHaveLength(1);
++    expect(je.context.routen[0].filtre).toBe("**/*");
+   });
+ 
+   it("⑦ la preuve se refait sans navigateur : la garde jugée sur les adresses que l'APP construit", () => {
+diff --git a/src/__tests__/lauf4/ecran-schreibschutz.test.js b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+index 9194b1e32..d70587fc4 100644
+--- a/src/__tests__/lauf4/ecran-schreibschutz.test.js
++++ b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+@@ -271,3 +271,129 @@ describe("LAUF 4 · point 8 · (c) l'essai interdit aussi", () => {
+     }
+   });
+ });
++
++// ------------------------------------------------------------
++//  (d) LA GARDE RÉSEAU DES JEUX RÉELS
++// ------------------------------------------------------------
++const SB = "https://sbiwnyrmfroabvnbjslj.supabase.co";
++const RECHTE_NETZ = ["rpc:rechte_setzen", "rpc:glocke_senden", "rpc:verlauf_anhaengen"];
++
++describe("LAUF 4 · point 8 · (d) pendant le geste, seules les écritures que la fiche déclare passent", () => {
++  it("(d)① le juge : la copie, les lectures en liste blanche, la porte des sessions, les déclarées — et rien d'autre", async () => {
++    const { schutzUrteil } = await import("../../../scripts/v10/lauf4/ecran/schreibschutz.mjs");
++    const j = (m, u, erlaubt = RECHTE_NETZ, body = null) => { const r = schutzUrteil(m, u, { basis: BASIS, erlaubt, body }); return `${r.durch ? "passe" : "STOP"}:${r.art}`; };
++    expect(j("GET", `${BASIS}/assets/index.js`)).toBe("passe:kopie");
++    expect(j("GET", `${SB}/rest/v1/app_state?select=value&key=eq.state:kaskade_journal`)).toBe("passe:lesen");
++    // LA LECTURE QUE LA GARDE DE rueckgabe.mjs AVORTAIT, et qui a désarmé le garde-fou de l'app
++    expect(j("POST", `${SB}/rest/v1/rpc/baustelle_lohnmonate_gesperrt`)).toBe("passe:lesen");
++    expect(j("POST", `${SB}/rest/v1/rpc/baustelle_lohnmonate_gesperrt`, null)).toBe("passe:lesen");   // hors geste aussi
++    expect(j("POST", `${SB}/rest/v1/rpc/plan_woche_lesen`)).toBe("passe:lesen");
++    expect(j("POST", `${SB}/rest/v1/rpc/verlauf_seite`)).toBe("passe:lesen");
++    expect(j("POST", `${SB}/rest/v1/rpc/waechter_uhr_stand`)).toBe("passe:lesen");
++    expect(j("POST", `${SB}/functions/v1/admin-accounts`, RECHTE_NETZ, JSON.stringify({ action: "list" }))).toBe("passe:lesen");
++    expect(j("POST", `${SB}/functions/v1/admin-accounts`, RECHTE_NETZ, JSON.stringify({ action: "invite" }))).toBe("STOP:verstoss");
++    expect(j("POST", `${SB}/auth/v1/token?grant_type=refresh_token`)).toBe("passe:sitzung");
++    expect(j("POST", `${SB}/rest/v1/rpc/rechte_setzen`)).toBe("passe:erklaert");
++    expect(j("POST", `${SB}/rest/v1/rpc/rechte_setzen`, null)).toBe("STOP:verstoss");                 // hors geste : rien n'est déclaré
++    expect(j("POST", `${SB}/rest/v1/rpc/glocke_zurueckziehen`)).toBe("STOP:verstoss");                // glocke_* seulement si déclaré
++    expect(j("POST", `${SB}/rest/v1/rpc/glocke_zurueckziehen`, ["rpc:glocke_*"])).toBe("passe:erklaert");
++    expect(j("POST", "https://nominatim.openstreetmap.org/search")).toBe("STOP:verstoss");
++    expect(j("GET", "https://fonts.googleapis.com/css2")).toBe("passe:lesen");
++    expect(j("POST", "pas une adresse")).toBe("STOP:verstoss");
++  });
++
++  it("(d)② la passe buero/lohn du 06.11, rejouée sur la fiche des droits : chaque écriture de la cascade est arrêtée", async () => {
++    const { schutzUrteil } = await import("../../../scripts/v10/lauf4/ecran/schreibschutz.mjs");
++    const kaskade = [
++      ["POST", "/rest/v1/rpc/baustellen_loeschlauf_oeffnen"], ["POST", "/rest/v1/rpc/baustelle_tabellen_loeschen"],
++      ["POST", "/rest/v1/rpc/divergenz_setzen"], ["POST", "/rest/v1/rpc/dokumente_entfernen"], ["POST", "/rest/v1/rpc/d9_index_setzen"],
++      ["POST", "/rest/v1/rpc/kv_zeilen_setzen"], ["PATCH", "/rest/v1/app_state?key=eq.state:anwesen"], ["POST", "/rest/v1/app_state"],
++      ["POST", "/storage/v1/object/kv-dateien/file:990cee35"], ["DELETE", "/storage/v1/object/kv-dateien/file:990cee35"],
++    ];
++    for (const [m, p] of kaskade) expect(schutzUrteil(m, `${SB}${p}`, { basis: BASIS, erlaubt: RECHTE_NETZ }).art, `${m} ${p}`).toBe("verstoss");
++    for (const p of ["/rest/v1/rpc/rechte_setzen", "/rest/v1/rpc/glocke_senden", "/rest/v1/rpc/verlauf_anhaengen"])
++      expect(schutzUrteil("POST", `${SB}${p}`, { basis: BASIS, erlaubt: RECHTE_NETZ }).art, p).toBe("erklaert");
++  });
++
++  it("(d)③ la fiche des droits déclare ses écritures, et une déclaration mal formée refuse le gabarit", async () => {
++    const { katalogLesen, pruefeRezept } = await import("../../../scripts/v10/lauf4/ecran/rezepte.mjs");
++    const { netzDeklaration } = await import("../../../scripts/v10/lauf4/ecran/schreibschutz.mjs");
++    const kat = katalogLesen();
++    expect(kat.fehler).toEqual([]);
++    expect(netzDeklaration(kat.rezepte.get("rz-rechte-schreibrecht-setzen"))).toEqual(RECHTE_NETZ);
++    const basis = { familie: "rz-x", schritte: [{ klick: "a" }], anmerkung: "banc" };
++    expect(pruefeRezept({ ...basis, netz: ["rpc:x"] })).toEqual([]);
++    expect(pruefeRezept({ ...basis, netz: "rpc:x" }).join(" ")).toMatch(/netz est une liste/);
++    expect(pruefeRezept({ ...basis, netz: ["rechte_setzen"] }).join(" ")).toMatch(/netz.*rechte_setzen/);
++    expect(pruefeRezept({ ...basis, netz: ["rest:*"] }).join(" ")).toMatch(/netz.*rest:\*/);
++  });
++
++  const zelle = "schreibrecht.anschlaege.projektmanager";
++  const szeneMitKlick = (schreiben) => masterSzene({
++    anker: { [zelle]: [{ tag: "input", attrs: { type: "checkbox" }, onClick: (sz, page) => { for (const [m, p] of schreiben) page.context().anfrageSpielen(m, `${SB}${p}`).then((aus) => { (sz.aus = sz.aus || []).push([p, aus]); }); } }] },
++  });
++  const G = { ...GESTE_SCHREIBT, rezept: { ...GESTE_SCHREIBT.rezept, netz: RECHTE_NETZ } };
++
++  it("(d)④ le jeu réel pose la garde (service workers bloqués) ; seules les écritures déclarées passent, et le geste est vert", async () => {
++    const sz = szeneMitKlick([["POST", "/rest/v1/rpc/rechte_setzen"], ["POST", "/rest/v1/rpc/glocke_senden"], ["POST", "/rest/v1/rpc/baustelle_lohnmonate_gesperrt"]]);
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: sz }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(G);
++    const ctx = browser.kontexte[0];
++    expect(ctx.routen).toHaveLength(1);
++    expect(ctx.opts).toMatchObject({ serviceWorkers: "block" });
++    expect(r.grund).toBe("");
++    expect(r.statut).toBe("PASS");
++    expect(sz.aus).toEqual([["/rest/v1/rpc/rechte_setzen", "continue"], ["/rest/v1/rpc/glocke_senden", "continue"], ["/rest/v1/rpc/baustelle_lohnmonate_gesperrt", "continue"]]);
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(d)⑤ une écriture que la fiche ne déclare pas est AVORTÉE, fait échouer le geste (FAIL), et sa file ne survit pas", async () => {
++    const sz = szeneMitKlick([["POST", "/rest/v1/rpc/rechte_setzen"], ["POST", "/rest/v1/rpc/baustelle_tabellen_loeschen"], ["PATCH", "/rest/v1/app_state?key=eq.state:anwesen"]]);
++    const { browser, spieler, fs } = buehne({ szenen: { [MASTER]: sz }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(G);
++    expect(sz.aus).toEqual([["/rest/v1/rpc/rechte_setzen", "continue"], ["/rest/v1/rpc/baustelle_tabellen_loeschen", "abort"], ["/rest/v1/app_state?key=eq.state:anwesen", "abort"]]);
++    expect([r.statut, r.ursache, r.klasse]).toEqual(["FAIL", "schreibschutz", "I"]);
++    expect(r.grund).toMatch(/non déclarée.*POST \/rest\/v1\/rpc\/baustelle_tabellen_loeschen.*PATCH \/rest\/v1\/app_state/s);
++    expect(r.schreibschutz.map((x) => x.pfad)).toEqual(["/rest/v1/rpc/baustelle_tabellen_loeschen", "/rest/v1/app_state"]);
++    // le contexte est empoisonné : son état n'est pas relu, et il est jeté au prochain usage
++    expect(fs.geschrieben).toEqual([]);
++    const avant = browser.kontexte.length;
++    await spieler.eintrag(MASTER);
++    expect(browser.kontexte.length).toBe(avant + 1);
++    expect(browser.kontexte[avant - 1].geschlossen).toBe(true);
++    await spieler.pool.alleSchliessen();
++    expect(fs.geschrieben).toHaveLength(1);              // le contexte NEUF, lui, se relit
++  });
++
++  it("(d)⑥ hors de tout geste, rien n'est déclaré : l'écriture spontanée est avortée et le geste suivant échoue en la nommant", async () => {
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene() }, states: { [MASTER]: stateMit(MASTER) } });
++    const e = await spieler.eintrag(MASTER);
++    expect(await e.context.anfrageSpielen("POST", `${SB}/rest/v1/rpc/rechte_setzen`)).toBe("abort");
++    expect(await e.context.anfrageSpielen("POST", `${SB}/rest/v1/rpc/baustelle_lohnmonate_gesperrt`)).toBe("continue");
++    const r = await spieler.geste(G);
++    expect([r.statut, r.ursache]).toEqual(["FAIL", "schreibschutz"]);
++    expect(r.grund).toMatch(/POST \/rest\/v1\/rpc\/rechte_setzen \(hors de tout geste\)/);
++    expect(browser.kontexte[0].geschlossen).toBe(true);     // le contexte empoisonné a été jeté avant le geste
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(d)⑦ sans route possible, le jeu réel ne démarre pas (pas par promesse)", async () => {
++    const sansRoute = { origin: BASIS, newContext: async () => ({ addInitScript: async () => {}, on: () => {} }) };
++    const fs = fakeStateFs({ [MASTER]: stateMit(MASTER) });
++    const spieler = new Spieler({ browser: sansRoute, basis: BASIS, dir: "/tmp/s", timeoutMs: 200, haltenMs: 0, log: () => {} });
++    spieler.pool = new KontextPool({ browser: sansRoute, basisUrl: BASIS, dir: "/tmp/s", fs, schreibend: true, kontextOpts: spieler.kontextOpts, einrichten: (c, k) => spieler.einrichten(c, k) });
++    await expect(spieler.pool.fuer(MASTER)).rejects.toMatchObject({ ursache: "umgebung" });
++  });
++});
++
++describe("LAUF 4 · point 8 · (d) la garde des lectures ouvertes (connexion, --lesen-durchlassen) reconnaît la liste de la maison", () => {
++  it("(d)⑧ baustelle_lohnmonate_gesperrt est une LECTURE pour darfDurch aussi : la garde ne désarme plus le garde-fou de l'app", async () => {
++    const { darfDurch } = await import("../../../scripts/v10/lauf4/ecran/netz.mjs");
++    for (const rpc of ["baustelle_lohnmonate_gesperrt", "verlauf_seite", "glocke_meldungen", "waechter_uhr_stand"])
++      expect(darfDurch("POST", `${SB}/rest/v1/rpc/${rpc}`, { basis: BASIS, lesenOffen: true }).durch, rpc).toBe(true);
++    for (const rpc of ["baustelle_tabellen_loeschen", "glocke_senden", "rechte_setzen"])
++      expect(darfDurch("POST", `${SB}/rest/v1/rpc/${rpc}`, { basis: BASIS, lesenOffen: true }).durch, rpc).toBe(false);
++    // la garde scellée du jeu à blanc ne change pas : une seule origine répond
++    expect(darfDurch("POST", `${SB}/rest/v1/rpc/baustelle_lohnmonate_gesperrt`, { basis: BASIS }).durch).toBe(false);
++  });
++});
+diff --git a/src/__tests__/lauf4/ecran-spieler.test.js b/src/__tests__/lauf4/ecran-spieler.test.js
+index f8a1a5d8c..38216343d 100644
+--- a/src/__tests__/lauf4/ecran-spieler.test.js
++++ b/src/__tests__/lauf4/ecran-spieler.test.js
+@@ -505,7 +505,7 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
+     expect(await voletOeffnen({}, { anker: "x" })).toEqual({ ok: true, grund: "aucun volet nommé" });
+   });
+ 
+-  it("⑧ quater un rabattement n'est pas une arrivée, et la garde réseau ne vit qu'à blanc", async () => {
++  it("⑧ quater un rabattement n'est pas une arrivée, et la garde réseau scellée ne vit qu'à blanc (le jeu réel a la sienne)", async () => {
+     // mesure du lot M3 : pfad=/vorschuss sous master, l'app a montré le Wochenplan
+     const b = buehne({ szenen: szenen() });
+     const e = await b.spieler.eintrag("p-rolle-einsatzleiter");
+@@ -516,8 +516,11 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
+     expect(refus.grund).toContain("Nicht freigegeben");
+     expect(await ankommen(e.page, BASIS, "/plan/kw48-2026")).toMatchObject({ ok: true });
+     expect(await ankommen(e.page, BASIS, "/")).toMatchObject({ ok: true });
+-    // au jeu réel, aucune garde réseau : les gestes doivent écrire
+-    expect(b.browser.kontexte[0].routen).toEqual([]);
++    // POINT 8 (d), 06.11.2026 : au jeu réel AUSSI une garde réseau — les gestes
++    // écrivent, mais seulement ce que leur fiche déclare (schreibschutz.mjs)
++    expect(b.browser.kontexte[0].routen).toHaveLength(1);
++    expect(b.browser.kontexte[0].__lauf4.schutz).toBe(true);
++    expect(await b.browser.kontexte[0].anfrageSpielen("PATCH", "https://abcdefgh.supabase.co/rest/v1/app_state")).toBe("abort");
+     await b.spieler.pool.alleSchliessen();
+     const t = buehne({ szenen: szenen(), trocken: true });
+     await t.spieler.eintrag("p-vt2609-m03");
+diff --git a/src/__tests__/lauf4/ecran-vergleich.test.js b/src/__tests__/lauf4/ecran-vergleich.test.js
+index fec7084ea..d57edce95 100644
+--- a/src/__tests__/lauf4/ecran-vergleich.test.js
++++ b/src/__tests__/lauf4/ecran-vergleich.test.js
+@@ -161,8 +161,11 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle",
+     // src/lib/leseAufrufe.js (relecture de 90a3900d3) : la liste de la maison des POST
+     // qui ne font que lire (sans import, que des tables et deux prédicats) — verbot.mjs
+     // s'en sert pour ne pas compter une lecture comme écriture du clic.
++    // src/lib/kaskadeNachholen.js (point 8 (b), 06.11.2026) : le NOM de la marque de
++    // reprise des cascades (KASKADE_NACHGEHOLT_KEY), que schreibschutz.mjs pose avant
++    // tout chargement — un module sans import, une constante et trois fonctions.
+     expect([...ausSrc].sort()).toEqual([
+-      "src/lib/leseAufrufe.js", "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
++      "src/lib/kaskadeNachholen.js", "src/lib/leseAufrufe.js", "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
+     ]);
+ 
+     // ET LA RÈGLE VAUT QUAND MÊME : ce qui a agi sur le verdict est lisible
+-- 
+2.43.0
+

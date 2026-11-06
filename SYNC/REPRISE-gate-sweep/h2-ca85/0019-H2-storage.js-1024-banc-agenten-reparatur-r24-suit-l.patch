@@ -1,0 +1,67 @@
+From b6886abb4f9efb722e93726722934d6c953e5452 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 05:54:11 +0100
+Subject: [PATCH 19/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:1024=20:=20banc?=
+ =?UTF-8?q?=20agenten-reparatur-r24=20suit=20le=20nouveau=20contrat=20de?=
+ =?UTF-8?q?=20la=20file=20par=20compte?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+④ et ⑤ : au retour de A, sa saisie reste garée et visible sous A, et
+repart sur son geste geparkteZurueckholen() (H2 · 1024). ⑦ inversé exprès
+(H2 · 1021) : une entrée d'avant sans marque ne repart plus « pour qui que
+ce soit », elle est en quarantaine « ? », conservée et comptée.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit b00e4c9d4125e5a0a923f5239b0c19e7d9a53138)
+---
+ .../agenten-reparatur-r24-warteschlange-konto.test.js  | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js b/src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js
+index 2535a2856..eaa37f0b7 100644
+--- a/src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js
++++ b/src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js
+@@ -134,6 +134,9 @@ describe("R24 · A10⑧ — le téléphone qui passe de main en main", () => {
+     // A reprend son téléphone.
+     await window.storage.sitzungBeenden();
+     welt.anmelden(A);
++    // H2 · storage.js:1024 (06.11.2026) : le retour ne remet rien en file tout seul — le geste de A, oui.
++    expect(S.ausstehendeFremdeKonten(), "garée, visible, sous A").toEqual([{ konto: A, anzahl: 1 }]);
++    expect(S.geparkteZurueckholen(), "le geste de A").toBe(1);
+     expect(S.ausstehendeSchreibungen(), "sa saisie l'attendait").toHaveLength(1);
+     expect(S.ausstehendeFremdeKonten(), "et plus rien n'est étranger").toEqual([]);
+ 
+@@ -168,6 +171,7 @@ describe("R24 · A10⑧ — le téléphone qui passe de main en main", () => {
+ 
+     // …et A, lui, la retrouve entière au sien.
+     welt.anmelden(A);
++    expect(S2.geparkteZurueckholen(), "H2 · 1024 : le geste de A la reprend").toBe(1);
+     const rA = await S2.ausstandSenden();
+     expect(rA.gesendet).toBe(1);
+     expect(JSON.parse(welt.schreibungen[0].v)).toEqual({ P1: 18 });
+@@ -204,7 +208,7 @@ describe("R24 · A10⑧ — les bords : personne, l'ancien monde, et le disque p
+     expect((await S.ausstandSenden()).gesendet, "elle repart, comme avant").toBe(1);
+   });
+ 
+-  it("⑦ une entrée d'AVANT ce jour (sans marque) repart pour qui que ce soit", async () => {
++  it("⑦ une entrée d'AVANT ce jour (sans marque) ne repart sous PERSONNE : quarantaine « ? », conservée et visible (H2 · storage.js:1021, 06.11.2026)", async () => {
+     await monter();
+     ls.setItem("ausstand:schreiben", JSON.stringify({
+       "state:alt": { json: JSON.stringify({ a: 1 }), ts: 1, grund: "netz" },
+@@ -213,7 +217,9 @@ describe("R24 · A10⑧ — les bords : personne, l'ancien monde, et le disque p
+     const S2 = await import("../storage.js");
+     S2.setDemo(false);
+     welt.anmelden(B);
+-    expect((await S2.ausstandSenden()).gesendet, "rien n'est bloqué rétroactivement").toBe(1);
++    expect((await S2.ausstandSenden()).gesendet, "elle ne part pas sous B").toBe(0);
++    expect(welt.schreibungen).toHaveLength(0);
++    expect(S2.ausstehendeFremdeKonten(), "garée sous le compte inconnu").toEqual([{ konto: "?", anzahl: 1 }]);
+   });
+ 
+   it("⑧ un hôte dont `kontoId` jette ne fait tomber aucune écriture", async () => {
+-- 
+2.43.0
+

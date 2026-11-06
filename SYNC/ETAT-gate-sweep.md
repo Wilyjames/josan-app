@@ -1,3 +1,7 @@
+# ÉTAT gate-sweep — 2026-11-06 05:50 UTC : ARRÊT (quota). REPRISE → SYNC/REPRISE-gate-sweep/PROMPT-DE-REPRISE.md
+- H2 h2-ca85 @ 184beff2d (22 commits, LOCAL) sauvé en patches dans SYNC/REPRISE-gate-sweep/h2-ca85/. La suite complète et les relectures ne sont PAS faites.
+- E3 (a)…(e) (4 commits, pas poussés) dans ag-E3/ ; les 98 ancres dans anc64-train21.bundle.
+
 # ÉTAT gate-sweep — 2026-11-06 05:30 UTC (quota en alerte : H2 seulement)
 - Le gel du staging est respecté. L'écran reste arrêté.
 - **H2 assemblé** : h2-ca85 @ 184beff2d (worktree /root/h2), 22 commits au-dessus de ca85b48a4, aucune fusion. La suite complète tourne (vitest dans /root/h2), avec 1 relecture par grappe. Les worktrees des grappes sont retirés ; leurs branches restent.

@@ -1,0 +1,385 @@
+From 7e92a1e0a3c3a97b4595ef12557da5e060f8d62a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:11:41 +0100
+Subject: [PATCH 2/4] =?UTF-8?q?=C3=A9cran=20LAUF=204=20:=20point=208=20(c)?=
+ =?UTF-8?q?=20=E2=80=94=20avant=20le=20premier=20clic=20qui=20=C3=A9crit,?=
+ =?UTF-8?q?=20la=20file=20de=20la=20page=20est=20vide=20et=20aucune=20casc?=
+ =?UTF-8?q?ade=20n'est=20due?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Avant le premier pas qui écrit (et avant le clic direct d'un essai interdit),
+le joueur lit dans la page les clefs de file (ausstand:schreiben,
+verlauf:offen, outbox) et, par un GET sur app_state sous la session de la
+page, le journal state:kaskade_journal. Une file, une entrée due (jugée comme
+wiederaufnahmeFaellig de l'app, recopiée et tenue égale par un banc) ou un
+journal illisible : BLOCKED « umgebung », sans clic. Un essai interdit retenu
+ainsi n'est jamais pris pour un refus de l'app.
+
+La doublure apprend le fetch de la page (passé par les routes du contexte) et
+le stockage initial d'une scène ; le banc rz-el-schicht d'ecran-spieler donne
+la clé publique que la lecture exige.
+
+Bancs : ecran-schreibschutz (c)①–⑦, rouges avant le correctif.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+---
+ scripts/v10/lauf4/ecran/doublure.mjs          | 24 ++++-
+ scripts/v10/lauf4/ecran/schreibschutz.mjs     | 91 +++++++++++++++++
+ scripts/v10/lauf4/ecran/spielen.mjs           | 41 +++++++-
+ .../lauf4/ecran-schreibschutz.test.js         | 97 +++++++++++++++++++
+ src/__tests__/lauf4/ecran-spieler.test.js     |  5 +-
+ 5 files changed, 253 insertions(+), 5 deletions(-)
+
+diff --git a/scripts/v10/lauf4/ecran/doublure.mjs b/scripts/v10/lauf4/ecran/doublure.mjs
+index 699aa1040..eafb317f3 100644
+--- a/scripts/v10/lauf4/ecran/doublure.mjs
++++ b/scripts/v10/lauf4/ecran/doublure.mjs
+@@ -327,6 +327,8 @@ export class FakePage {
+     const store = new Map();
+     const session = new Map();
+     if (this.szene.jeton) store.set("sb-abcdefgh-auth-token", JSON.stringify({ access_token: "jeton-doublure", refresh_token: "r", expires_at: 4102444800 }));
++    // 06.11.2026 (point 8) : ce que la page porte déjà dans son stockage (une file, un miroir).
++    for (const [k, v] of Object.entries(this.szene.lokal || {})) store.set(k, String(v));
+     const fenster = new EventTarget();
+     const sandbox = {
+       Date, Error, String, Number, Math, JSON, Object, Array, Set, Map, Promise, RegExp, Event, EventTarget, console,
+@@ -339,6 +341,24 @@ export class FakePage {
+       PopStateEvent: class extends Event { constructor(t, i) { super(t); this.state = i && i.state; } },
+       localStorage: { get length() { return store.size; }, key: (i) => [...store.keys()][i] ?? null, getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) },
+       sessionStorage: { getItem: (k) => (session.has(k) ? session.get(k) : null), setItem: (k, v) => session.set(k, String(v)) },
++      // 06.11.2026 (point 8 (c)) : le `fetch` de la page, qui passe par les
++      // routes du contexte comme dans Chrome. Il ne sert qu'UNE adresse — la
++      // ligne du journal des cascades (`szene.kaskadeJournal` : une liste, ou
++      // { status, body } pour une réponse d'erreur ; absent = aucune ligne).
++      fetch: async (url, opts = {}) => {
++        const methode = String(opts.method || "GET").toUpperCase();
++        page.journal.push({ konto: page.context_.konto, tat: "fetch", methode, url: String(url) });
++        const aus = await page.context_.anfrageSpielen(methode, String(url), { headers: opts.headers || {} });
++        if (aus === "abort") throw new TypeError("Failed to fetch");
++        const antwort = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => JSON.parse(JSON.stringify(body)), text: async () => JSON.stringify(body) });
++        const u = new URL(String(url));
++        if (u.pathname === "/rest/v1/app_state" && u.searchParams.get("key") === "eq.state:kaskade_journal") {
++          const j = page.szene.kaskadeJournal;
++          if (j && !Array.isArray(j) && j.status) return antwort(j.status, j.body || {});
++          return antwort(200, j === undefined || j === null ? [] : [{ value: j }]);
++        }
++        return antwort(404, { message: "doublure : adresse inconnue" });
++      },
+     };
+     Object.defineProperty(sandbox, "document", { get: () => dokumentBauen(page.szene, page) });
+     sandbox.__JOSAN_WELT__ = Object.freeze({ umgebung: "staging", projekt: this.szene.projekt });
+@@ -489,9 +509,9 @@ export class FakeContext {
+    * abandonnée ÉCHOUE (`requestfailed`). C'est par là que le joueur mesure ce
+    * qui est sorti malgré la garde.
+    */
+-  async anfrageSpielen(methode, url) {
++  async anfrageSpielen(methode, url, { headers = {}, body = null } = {}) {
+     const u = new URL(url);
+-    const anfrage = { url: () => url, method: () => methode, headers: () => ({}) };
++    const anfrage = { url: () => url, method: () => methode, headers: () => ({ ...headers }), postData: () => body };
+     let aus = null;
+     for (const { filtre, gardien } of this.routen) {
+       const passt = typeof filtre === "function" ? filtre(u)
+diff --git a/scripts/v10/lauf4/ecran/schreibschutz.mjs b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+index 9f4a5d34c..06ba0bc31 100644
+--- a/scripts/v10/lauf4/ecran/schreibschutz.mjs
++++ b/scripts/v10/lauf4/ecran/schreibschutz.mjs
+@@ -137,3 +137,94 @@ export function stateGereinigt(state, origin) {
+  */
+ export const NACHGEHOLT_QUELLE = `(() => { try { sessionStorage.setItem(${JSON.stringify(KASKADE_NACHGEHOLT_KEY)}, "1"); } catch (e) { /* sans disque de session : rien à poser */ } })();`;
+ export { KASKADE_NACHGEHOLT_KEY };
++
++// ------------------------------------------------------------
++//  (c) AVANT LE PREMIER CLIC QUI ÉCRIT
++// ------------------------------------------------------------
++
++/** La clef du journal des cascades (kaskade-journal.js:43) et son repos (:102). */
++export const KASKADE_JOURNAL_KEY = "state:kaskade_journal";
++export const KASKADE_ABKLINGZEIT_MS = 6 * 60 * 60 * 1000;
++
++/**
++ * Cette intention serait-elle REJOUÉE maintenant ? La décision de l'app,
++ * mot pour mot (kaskade-journal.js, `wiederaufnahmeFaellig`) — recopiée ici
++ * parce que le module de l'app tire storage.js, et tenue égale par un banc
++ * (ecran-schreibschutz (c)①). PURE.
++ */
++export function kaskadeFaellig(eintrag, jetzt = Date.now(), abklingzeit = KASKADE_ABKLINGZEIT_MS) {
++  if (!eintrag || !eintrag.offen) return false;
++  if (!((+eintrag.wiederaufnahmen || 0) > 0)) return true;
++  const t = Date.parse(eintrag.letzteWiederaufnahmeAm || "");
++  if (!Number.isFinite(t)) return true;
++  if (t > jetzt) return true;
++  return (jetzt - t) >= abklingzeit;
++}
++
++/** Les entrées dues d'un journal. PURE. */
++export const kaskadenFaellig = (liste, jetzt = Date.now(), abklingzeit = KASKADE_ABKLINGZEIT_MS) =>
++  (Array.isArray(liste) ? liste : []).filter((e) => kaskadeFaellig(e, jetzt, abklingzeit));
++
++/**
++ * LA LECTURE D'AVANT LE CLIC, jouée DANS la page (par son texte : elle ne cite
++ * rien du module). Deux choses, et rien n'y écrit :
++ *   · les clefs de file de la page (localStorage) ;
++ *   · le journal des cascades, par un GET sur `app_state` avec la session de
++ *     la page — la même que celle de l'app, donc la même visibilité : une
++ *     ligne que cette session ne voit pas, l'app ne la rejoue pas non plus.
++ * `arg` : { namen, key, apikey }. Rend { eintraege, jetzt, journal: { ok, liste?, grund? } }.
++ */
++export async function vorSchreibLesen(arg) {
++  const namen = (arg && arg.namen) || [];
++  const eintraege = [];
++  let jeton = null;
++  try {
++    for (let i = 0; i < localStorage.length; i++) {
++      const k = localStorage.key(i);
++      if (!k) continue;
++      if (namen.includes(k) || /outbox/i.test(k)) eintraege.push({ name: k, value: localStorage.getItem(k) });
++      if (/^sb-.+-auth-token$/.test(k)) { try { const o = JSON.parse(localStorage.getItem(k) || "{}"); const s = o.currentSession || o; jeton = (s && s.access_token) || jeton; } catch (e) { /* jeton illisible */ } }
++    }
++  } catch (e) { return { eintraege: null, jetzt: Date.now(), journal: { ok: false, grund: `stockage de la page illisible (${String(e && e.message || e)})` } }; }
++  const jetzt = Date.now();
++  const projekt = (typeof window !== "undefined" && window.__JOSAN_WELT__ && window.__JOSAN_WELT__.projekt) || null;
++  if (!projekt) return { eintraege, jetzt, journal: { ok: false, grund: "adresse du projet absente de la page (__JOSAN_WELT__)" } };
++  if (!jeton) return { eintraege, jetzt, journal: { ok: false, grund: "aucun jeton de session dans la page" } };
++  if (!arg || !arg.apikey) return { eintraege, jetzt, journal: { ok: false, grund: "clé publique non vue dans le trafic de la page" } };
++  try {
++    const url = `${String(projekt).replace(/\/+$/, "")}/rest/v1/app_state?select=value&key=eq.${encodeURIComponent(arg.key)}`;
++    const r = await fetch(url, { method: "GET", headers: { apikey: arg.apikey, authorization: `Bearer ${jeton}`, accept: "application/json" } });
++    if (!r.ok) return { eintraege, jetzt, journal: { ok: false, grund: `HTTP ${r.status}` } };
++    const zeilen = await r.json();
++    if (!Array.isArray(zeilen)) return { eintraege, jetzt, journal: { ok: false, grund: "réponse qui n'est pas une liste de lignes" } };
++    if (!zeilen.length) return { eintraege, jetzt, journal: { ok: true, liste: [], grund: "aucune ligne visible pour cette session" } };
++    let v = zeilen[0] && zeilen[0].value;
++    if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { return { eintraege, jetzt, journal: { ok: false, grund: "valeur du journal illisible" } }; } }
++    if (v !== null && v !== undefined && !Array.isArray(v)) return { eintraege, jetzt, journal: { ok: false, grund: "le journal n'est pas une liste" } };
++    return { eintraege, jetzt, journal: { ok: true, liste: v || [] } };
++  } catch (e) { return { eintraege, jetzt, journal: { ok: false, grund: `lecture coupée (${String(e && e.message || e)})` } }; }
++}
++
++/**
++ * (c) LE JUGEMENT D'AVANT LE CLIC. PURE. `befund` est ce que `vorSchreibLesen`
++ * rend. Rend { ok, ursache?, grund, faellig? }.
++ */
++export function vorSchreibUrteil(befund) {
++  const b = befund || {};
++  if (!Array.isArray(b.eintraege)) return { ok: false, ursache: UMGEBUNG, grund: `avant le premier clic qui écrit : ${(b.journal && b.journal.grund) || "la page ne se lit pas"} — on ne clique pas` };
++  const funde = warteschlangenFunde(b.eintraege);
++  if (funde.length) {
++    return { ok: false, ursache: UMGEBUNG, grund: `avant le premier clic qui écrit : la page porte une file (${funde.map((f) => f.schluessel).join(", ")}) ; elle partirait avec le geste — on ne clique pas` };
++  }
++  const j = b.journal || {};
++  if (!j.ok) return { ok: false, ursache: UMGEBUNG, grund: `avant le premier clic qui écrit : le journal des cascades (${KASKADE_JOURNAL_KEY}) est illisible (${j.grund || "?"}) ; un journal non lu ne vaut pas un journal vide — on ne clique pas` };
++  const faellig = kaskadenFaellig(j.liste, Number.isFinite(b.jetzt) ? b.jetzt : Date.now());
++  if (faellig.length) {
++    return {
++      ok: false, ursache: UMGEBUNG, faellig: faellig.map((e) => e.id || null),
++      grund: `avant le premier clic qui écrit : ${faellig.length} cascade(s) due(s) au journal (${faellig.map((e) => e.id || "?").join(", ")}) ;`
++        + " l'app la rejouerait au premier geste — fermer ou abandonner ces intentions dans l'app (décision humaine), on ne clique pas",
++    };
++  }
++  return { ok: true, grund: `file vide, ${(j.liste || []).length} entrée(s) au journal, aucune due` };
++}
+diff --git a/scripts/v10/lauf4/ecran/spielen.mjs b/scripts/v10/lauf4/ecran/spielen.mjs
+index 8a6fe2c58..c12a90f5d 100644
+--- a/scripts/v10/lauf4/ecran/spielen.mjs
++++ b/scripts/v10/lauf4/ecran/spielen.mjs
+@@ -54,7 +54,7 @@ import { ankerImCode } from "./ankren-im-code.mjs";
+ import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
+ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
+ import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
+-import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt } from "./schreibschutz.mjs";
++import { NACHGEHOLT_QUELLE, stateUmgebung, stateGereinigt, vorSchreibLesen, vorSchreibUrteil, FILE_SCHLUESSEL, KASKADE_JOURNAL_KEY } from "./schreibschutz.mjs";
+ 
+ /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
+ const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt", "umgebung", "verlauf-archiv"]);
+@@ -374,10 +374,28 @@ export class Spieler {
+     return ursacheBenennen(b);
+   }
+ 
++  /**
++   * POINT 8 (c), 06.11.2026 — AVANT LE PREMIER CLIC QUI ÉCRIT : la file de la
++   * page est vide, et le journal des cascades (lu par un GET, sous la session
++   * de la page) n'a aucune entrée due. Sinon BLOCKED « umgebung », sans clic :
++   * le geste emporterait avec lui ce qu'aucun geste n'a demandé.
++   */
++  async vorSchreibPruefen(e) {
++    let befund;
++    try {
++      befund = await e.page.evaluate(vorSchreibLesen, {
++        namen: Object.values(FILE_SCHLUESSEL), key: KASKADE_JOURNAL_KEY,
++        apikey: (e.context && e.context.__lauf4 && e.context.__lauf4.apikey) || null,
++      });
++    } catch (err) { befund = { eintraege: null, journal: { ok: false, grund: `la page ne répond pas (${String((err && err.message) || err).slice(0, 120)})` } }; }
++    return vorSchreibUrteil(befund);
++  }
++
+   /** Les pas d'un geste. Rend { ok, ursache?, grund, log, gelesen }. */
+   async schritteSpielen(e, g, schritte) {
+     const log = [];
+     const gelesen = [];
++    let vorGeprueft = false;
+     // LES MESURES DU GESTE (`miss … als`), citées par les pas suivants
+     // (« ${mess.nom} ») : elles vivent le temps d'UN geste.
+     const mess = {};
+@@ -409,6 +427,14 @@ export class Spieler {
+         log.push({ i, art, anker: s[art], trocken: "offert, non joué" });
+         return { ok: true, grund: `à blanc : arrêt au premier pas qui agit (${art} ${s[art] || ""})`, log, gelesen, gestoppt: i };
+       }
++      if (!this.trocken && !vorGeprueft && schreibt(s)) {
++        const v = await this.vorSchreibPruefen(e);
++        vorGeprueft = true;
++        if (!v.ok) {
++          log.push({ i, art, anker: typeof s[art] === "string" ? s[art] : null, ok: false, grund: v.grund });
++          return { ok: false, ursache: v.ursache, schritt: i, grund: `pas ${i} (${art}) non joué : ${v.grund}`, log, gelesen, mess };
++        }
++      }
+       let r;
+       try {
+         if (art === "geh") r = await this.zumSchirm(e, s.geh, g);
+@@ -603,7 +629,18 @@ export class Spieler {
+       ui = { verweigert: null, art: "werte-fehlen", motif: `l'action est offerte (« ${String(angebot).slice(0, 80)} »), mais le geste ne porte pas les valeurs que le gabarit cite pour la jouer : ${luecken.join(", ")}` };
+     } else {
+       await toastsHolen(e.page);
+-      const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
++      let r;
++      if (pas.length) r = await this.schritteSpielen(e, g, pas);
++      else {
++        // POINT 8 (c) : le clic direct de l'essai interdit écrit s'il passe.
++        const v = await this.vorSchreibPruefen(e);
++        if (!v.ok) return { ok: false, ursache: v.ursache, grund: v.grund };
++        r = await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
++      }
++      // UN CLIC RETENU PAR LA GARDE N'EST PAS UN REFUS DE L'APP : son motif
++      // n'est pas un message de l'écran, et le prendre pour tel ferait un
++      // refus « prouvé » d'un geste qui n'a pas été tenté.
++      if (r && !r.ok && r.ursache === "umgebung") return { ok: false, ursache: r.ursache, grund: r.grund };
+       // LE BOUTON GRIS DE L'ACTION ELLE-MÊME est le refus que l'écran oppose
+       // (« GRIS → la règle de la porte s'applique », verbot.mjs) : le bouton
+       // d'envoi du motif de refus d'une Schicht (SchichtBestaetigung.jsx:170)
+diff --git a/src/__tests__/lauf4/ecran-schreibschutz.test.js b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+index 2bbc5e30c..9194b1e32 100644
+--- a/src/__tests__/lauf4/ecran-schreibschutz.test.js
++++ b/src/__tests__/lauf4/ecran-schreibschutz.test.js
+@@ -174,3 +174,100 @@ describe("LAUF 4 · point 8 · (b) la reprise des cascades ne part jamais d'un j
+     kn._kaskadenNachholenVergessen();
+   });
+ });
++
++// ------------------------------------------------------------
++//  (c) AVANT LE PREMIER CLIC QUI ÉCRIT
++// ------------------------------------------------------------
++const GESTE_SCHREIBT = {
++  id: "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
++  tag: "2026-11-26", uhr: "2026-11-26T20:47",
++  akteur: { profil: "master", konto: MASTER },
++  tor: "rechte.schreibrechtSetzen",
++  eingabe: { zelle: "schreibrecht.anschlaege.projektmanager", vorher: "checked" },
++  erwartet: { ergebnis: "ok" },
++  rezept: { schirm: "stamm", schritte: [{ klick: "schreibrecht.anschlaege.projektmanager" }] },
++  lesen: [], kontrollen: [],
++};
++const masterSzene = (extra = {}) => neueSzene({
++  menue: ["stamm"],
++  anker: { "schreibrecht.anschlaege.projektmanager": [{ tag: "input", attrs: { type: "checkbox" }, onClick: (sz) => { sz.geklickt = (sz.geklickt || 0) + 1; } }] },
++  ...extra,
++});
++const offen = (id, extra = {}) => ({ id, art: "baustelle_geloescht", ziele: ["VT2609-B02 Mannheim"], offen: true, ...extra });
++
++describe("LAUF 4 · point 8 · (c) avant le premier clic qui écrit : file vide, aucune cascade due", () => {
++  it("(c)① « due » se juge comme l'app la juge (kaskade-journal.js, wiederaufnahmeFaellig)", async () => {
++    const { kaskadenFaellig, kaskadeFaellig } = await import("../../../scripts/v10/lauf4/ecran/schreibschutz.mjs");
++    const { wiederaufnahmeFaellig } = await import("../../../src/lib/kaskade-journal.js");
++    const jetzt = Date.parse("2026-11-26T19:47:00Z");
++    const faelle = [
++      null, {}, { offen: false }, offen("a"), offen("b", { wiederaufnahmen: 0 }),
++      offen("c", { wiederaufnahmen: 2, letzteWiederaufnahmeAm: "2026-11-26T18:00:00Z" }),
++      offen("d", { wiederaufnahmen: 2, letzteWiederaufnahmeAm: "2026-11-26T10:00:00Z" }),
++      offen("e", { wiederaufnahmen: 1, letzteWiederaufnahmeAm: "2026-11-27T03:30:00Z" }),
++      offen("f", { wiederaufnahmen: 1, letzteWiederaufnahmeAm: "pas une date" }),
++    ];
++    for (const f of faelle) expect(kaskadeFaellig(f, jetzt), JSON.stringify(f)).toBe(wiederaufnahmeFaellig(f, jetzt));
++    expect(kaskadenFaellig(faelle, jetzt).map((e) => e.id)).toEqual(["a", "b", "d", "e", "f"]);
++  });
++
++  it("(c)② une cascade DUE au journal : BLOCKED « umgebung », et pas un clic", async () => {
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ kaskadeJournal: [offen("baustelle_geloescht:vt2609-b02-mannheim")] }) }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(GESTE_SCHREIBT);
++    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "umgebung"]);
++    expect(r.grund).toMatch(/cascade.*due.*baustelle_geloescht:vt2609-b02-mannheim/s);
++    expect(browser.journal.map((j) => j.tat)).not.toContain("click");
++    // le journal a été LU (une lecture GET), jamais écrit
++    expect(browser.journal.filter((j) => j.tat === "fetch").map((j) => j.methode)).toEqual(["GET"]);
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(c)③ une file dans la page (ausstand:schreiben non vide) : BLOCKED « umgebung », et pas un clic", async () => {
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ lokal: { "ausstand:schreiben": JSON.stringify({ "state:material": { json: "{}", grund: "netz" } }) } }) }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(GESTE_SCHREIBT);
++    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "umgebung"]);
++    expect(r.grund).toMatch(/file.*ausstand:schreiben/s);
++    expect(browser.journal.map((j) => j.tat)).not.toContain("click");
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(c)④ un journal qui ne se lit pas ne vaut pas un journal vide : BLOCKED « umgebung », pas un clic", async () => {
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ kaskadeJournal: { status: 503, body: { message: "indisponible" } } }) }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(GESTE_SCHREIBT);
++    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "umgebung"]);
++    expect(r.grund).toMatch(/journal des cascades.*illisible.*503/s);
++    expect(browser.journal.map((j) => j.tat)).not.toContain("click");
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(c)⑤ file vide, cascades fermées ou au repos : le clic part, et le geste est vert", async () => {
++    const journal = [offen("x", { offen: false }), offen("y", { wiederaufnahmen: 1, letzteWiederaufnahmeAm: "2026-11-26T19:00:00Z" })];
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ kaskadeJournal: journal }) }, states: { [MASTER]: stateMit(MASTER) } });
++    const r = await spieler.geste(GESTE_SCHREIBT);
++    expect(r.grund).toBe("");
++    expect(r.statut).toBe("PASS");
++    expect(browser.journal.filter((j) => j.tat === "click")).toHaveLength(1);
++    await spieler.pool.alleSchliessen();
++  });
++
++  it("(c)⑥ le jeu à blanc ne lit rien : il ne clique pas, la garde n'a rien à juger", async () => {
++    const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ kaskadeJournal: [offen("z")] }) }, states: { [MASTER]: stateMit(MASTER) }, trocken: true });
++    const r = await spieler.geste(GESTE_SCHREIBT);
++    expect(r.statut).toBe("ANKER_OK");
++    expect(browser.journal.filter((j) => j.tat === "fetch")).toEqual([]);
++    await spieler.pool.alleSchliessen();
++  });
++});
++
++describe("LAUF 4 · point 8 · (c) l'essai interdit aussi", () => {
++  it("(c)⑦ un essai interdit retenu par la garde n'est PAS un refus prouvé : BLOCKED « umgebung », sans clic", async () => {
++    const g = { ...GESTE_SCHREIBT, id: "2026-11-26|projektmanager|recht-entzogen|x#kontrolle", akteur: { profil: "projektmanager", konto: MASTER }, erwartet: { ergebnis: "refus", motif: "Kein Schreibrecht" } };
++    for (const rezept of [{ schirm: "stamm", schritte: [{ klick: "schreibrecht.anschlaege.projektmanager" }] }, { schirm: "stamm", anker: ["schreibrecht.anschlaege.projektmanager"] }]) {
++      const { browser, spieler } = buehne({ szenen: { [MASTER]: masterSzene({ kaskadeJournal: [offen("baustelle_geloescht:b01")] }) }, states: { [MASTER]: stateMit(MASTER) } });
++      const r = await spieler.geste({ ...g, rezept });
++      expect([r.statut, r.ursache], JSON.stringify(rezept)).toEqual(["BLOCKED", "umgebung"]);
++      expect(browser.journal.map((j) => j.tat)).not.toContain("click");
++      await spieler.pool.alleSchliessen();
++    }
++  });
++});
+diff --git a/src/__tests__/lauf4/ecran-spieler.test.js b/src/__tests__/lauf4/ecran-spieler.test.js
+index 31b5d9433..f8a1a5d8c 100644
+--- a/src/__tests__/lauf4/ecran-spieler.test.js
++++ b/src/__tests__/lauf4/ecran-spieler.test.js
+@@ -672,7 +672,10 @@ describe("⑫ rz-el-schicht sur un Kasten réutilisé : la ligne ajoutée, et el
+     const rezept = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "..", "scripts", "v10", "lauf4", "ecran", "rezepte", "rz-el-schicht.json"), "utf8"));
+     const schritte = schritteAufloesen(rezept.schritte, EINGABE);
+     expect(pruefeSchritte(schritte, EINGABE)).toEqual([]);
+-    const r = await spieler.schritteSpielen({ page }, { eingabe: EINGABE }, schritte);
++    // POINT 8 (c), 06.11.2026 : avant le premier pas qui écrit, le joueur lit la
++    // file de la page et le journal des cascades sous la clé publique vue dans
++    // le trafic — ce banc appelle `schritteSpielen` sans `einrichten`, il la donne.
++    const r = await spieler.schritteSpielen({ page, context: { __lauf4: { apikey: sz.apikey } } }, { eingabe: EINGABE }, schritte);
+     return { r, st, journal: browser.journal };
+   }
+ 
+-- 
+2.43.0
+

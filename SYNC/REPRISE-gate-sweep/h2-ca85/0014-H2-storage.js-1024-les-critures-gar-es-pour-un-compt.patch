@@ -1,0 +1,198 @@
+From 4fded5fdf83f306be7ae37f932998b79af86e26a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:59:11 +0100
+Subject: [PATCH 14/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:1024=20:=20les?=
+ =?UTF-8?q?=20=C3=A9critures=20gar=C3=A9es=20pour=20un=20compte=20ne=20rev?=
+ =?UTF-8?q?iennent=20plus=20seules=20en=20file=20=C3=A0=20son=20retour?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+kontoAngleichen recopiait ausstand:fremd[id] dans la file active dès que
+le compte revenait sur l'appareil, et le minuteur de 10 s les envoyait :
+des saisies vieilles de semaines repartaient sans âge, sans regard, sans
+geste. Elles restent désormais garées, conservées et comptées sous leur
+compte par ausstehendeFremdeKonten ; seul le geste explicite
+geparkteZurueckholen() les reprend, pour le compte connecté uniquement
+(jamais la case « ? » ni celle d'un autre), sans rien jeter (une clé déjà
+occupée dans la file active laisse l'entrée garée).
+Banc : src/__tests__/h2/h2-1024-*. Banc existant vt10f-g8 ⑥ adapté : le
+retour de T04 n'envoie plus rien, son geste le fait (contrat changé exprès).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 1cb45fa37f520e06a551ac40cad46b5c2aef188b)
+---
+ ...24-geparkt-nie-automatisch-zurueck.test.js | 71 +++++++++++++++++++
+ ...vt10f-g8-offline-account-isolation.test.js |  7 +-
+ src/lib/storage.js                            | 40 ++++++++---
+ 3 files changed, 107 insertions(+), 11 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-1024-geparkt-nie-automatisch-zurueck.test.js
+
+diff --git a/src/__tests__/h2/h2-1024-geparkt-nie-automatisch-zurueck.test.js b/src/__tests__/h2/h2-1024-geparkt-nie-automatisch-zurueck.test.js
+new file mode 100644
+index 000000000..9d1fc6c0e
+--- /dev/null
++++ b/src/__tests__/h2/h2-1024-geparkt-nie-automatisch-zurueck.test.js
+@@ -0,0 +1,71 @@
++// ============================================================
++//  LOT H2 · storage.js:1024 (kontoAngleichen) — CE QUI EST GARÉ POUR UN
++//  COMPTE NE REVIENT JAMAIS TOUT SEUL DANS LA FILE ACTIVE.
++//
++//  Audit H2 [à vérifier] : `const meins=fremd[id]; … aktiv[k]=e; … delete
++//  fremd[id]` — au retour du compte A (des jours plus tard), ses entrées
++//  garées sont remises en file active et rejouées par le minuteur, sans âge,
++//  sans regard, sans geste.
++//
++//  Règle tenue : elles restent GARÉES, conservées et visibles
++//  (`ausstehendeFremdeKonten`), et ne reviennent que par un geste explicite
++//  (`geparkteZurueckholen`). Le geste ne jette rien : une clé déjà occupée
++//  dans la file active laisse l'entrée garée.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { stubWelt, stubLocalStorage, montieren, platte, TUNNEL, A, B } from "./_file-konten-welt.js";
++
++describe("H2 · storage.js:1024 — retour du compte garé", () => {
++  let welt, ls, S;
++  beforeEach(async () => {
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++    welt = stubWelt(); ls = stubLocalStorage();
++    S = await montieren(welt, ls);
++    // A saisit hors ligne, puis B prend la tablette : la saisie de A est garée.
++    welt.anmelden(A);
++    welt.wirf(TUNNEL());
++    await S.sSet("state:ist", { stunden: 8, von: "A, il y a trois semaines" });
++    await window.storage.sitzungBeenden();
++    welt.heile();
++    welt.anmelden(B);
++    await S.ausstandSenden();
++    expect(platte(ls, "ausstand:fremd")[A], "garée pour A").toBeTruthy();
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  it("① A revient : RIEN ne repart tout seul, l'entrée reste garée et visible", async () => {
++    welt.anmelden(A);
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen, "aucune écriture automatique au retour de A").toHaveLength(0);
++    expect(r.gesendet).toBe(0);
++    expect(platte(ls, "ausstand:fremd")[A]["state:ist"].json, "conservée sur le disque").toContain("trois semaines");
++    expect(S.ausstehendeFremdeKonten(), "visible").toEqual([{ konto: A, anzahl: 1 }]);
++  });
++
++  it("② le geste explicite de A la remet en file — elle part alors, sous A", async () => {
++    welt.anmelden(A);
++    await S.ausstandSenden();
++    expect(S.geparkteZurueckholen(), "une entrée reprise").toBe(1);
++    const r = await S.ausstandSenden();
++    expect(r.gesendet).toBe(1);
++    expect(welt.schreibungen.map((s) => s.von)).toEqual([A]);
++    expect(S.ausstehendeFremdeKonten()).toEqual([]);
++  });
++
++  it("③ le geste ne jette rien : une clé déjà occupée dans la file laisse l'entrée garée", async () => {
++    welt.anmelden(A);
++    welt.wirf(TUNNEL());
++    await S.sSet("state:ist", { stunden: 9, von: "A, aujourd'hui" });
++    expect(S.geparkteZurueckholen()).toBe(0);
++    expect(platte(ls)["state:ist"].json).toContain("aujourd'hui");
++    expect(platte(ls, "ausstand:fremd")[A]["state:ist"].json, "l'ancienne reste garée, pas écrasée").toContain("trois semaines");
++  });
++
++  it("④ le geste ne prend jamais la quarantaine « ? » ni la case d'un autre", async () => {
++    welt.anmelden(A);
++    expect(S.geparkteZurueckholen()).toBe(1);
++    welt.anmelden(B);
++    expect(S.geparkteZurueckholen(), "B n'a rien à lui").toBe(0);
++  });
++});
+diff --git a/src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js b/src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js
+index 9b283db6d..b3924222f 100644
+--- a/src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js
++++ b/src/__tests__/vt10f/g8/vt10f-g8-offline-account-isolation.test.js
+@@ -127,7 +127,7 @@ describe("§5 · Offline/Account-Isolation — le téléphone de chantier, T04 p
+     expect(S2.ausstehendeFremdeKonten()).toEqual([{ konto: KONTO_T04, anzahl: 1 }]);
+   });
+ 
+-  it("⑥ T04 revient sur le même téléphone — SA saisie part enfin, signée de lui", async () => {
++  it("⑥ T04 revient sur le même téléphone — SA saisie part enfin, signée de lui, sur SON geste", async () => {
+     welt.wirf(TUNNEL());
+     await S.sSet("state:fuelreq", { euro: 87.45, von: "T04" });
+     await window.storage.sitzungBeenden();
+@@ -136,6 +136,11 @@ describe("§5 · Offline/Account-Isolation — le téléphone de chantier, T04 p
+     await S.ausstandBeimStart(); // T01 : rien à envoyer
+ 
+     welt.connecter(KONTO_T04);   // T04 reprend le téléphone
++    // H2 · storage.js:1024 (06.11.2026) : le retour ne remet RIEN en file tout
++    // seul — la saisie reste garée et visible jusqu'au geste explicite de T04.
++    expect((await S.ausstandSenden()).gesendet, "rien ne part sans le geste").toBe(0);
++    expect(S.ausstehendeFremdeKonten()).toEqual([{ konto: KONTO_T04, anzahl: 1 }]);
++    expect(S.geparkteZurueckholen(), "le geste de T04 reprend sa saisie").toBe(1);
+     const r = await S.ausstandSenden();
+ 
+     expect(r.gesendet, "la saisie de T04 part enfin, sous son propre retour").toBe(1);
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index dd7e2626a..c7987cbef 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1022,15 +1022,9 @@ function kontoAngleichen(){
+     const fach=kt||KONTO_UNBEKANNT;   // H2 · 1021 : sans marque = compte INCONNU → quarantaine « ? », jamais « à celui qui est là »
+     fremd[fach]={...(fremd[fach]||{}),[k]:aktiv[k]};fremdGeaendert=true;
+   }
+-  const meins=fremd[id];
+-  if(meins&&Object.keys(meins).length){
+-    for(const [k,e] of Object.entries(meins)){
+-      const da=aktiv[k];
+-      // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
+-      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=e;aktivGeaendert=true;}
+-    }
+-    delete fremd[id];fremdGeaendert=true;
+-  }
++  // H2 · 1024 : ce qui est garé pour CE compte n'est PAS remis en file tout
++  // seul à son retour (des jours après, sans âge ni regard) : il reste garé et
++  // visible, et ne revient que par le geste `geparkteZurueckholen` (fin du fichier).
+   // Le dépôt est écrit AVANT le retrait : si le disque refuse, rien ne sort de
+   // la file active — donc rien n'est perdu, et le garde du rejeu suffit.
+   if(fremdGeaendert&&!fremdSchreiben(fremd))return id;
+@@ -1049,7 +1043,7 @@ export function ausstehendeFremdeKonten(){
+   const zaehler={};
+   for(const [kt,eintraege] of Object.entries(fremdLesen())){
+     const n=eintraege?Object.keys(eintraege).length:0;
+-    if(n&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+n;
++    if(n)zaehler[kt]=(zaehler[kt]||0)+n;
+   }
+   // Ce que le disque n'a pas pu garer reste visible là où il est.
+   for(const e of Object.values(ausstandLesen())){
+@@ -3000,3 +2994,29 @@ function zurEntscheidungParken(key,eintrag,ursache){
+ // ============================================================
+ const KONTO_UNBEKANNT="?";
+ function kontoGefuehrt(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
++// ============================================================
++//  LOT H2 · storage.js:1024 (06.11.2026) — LE RETOUR D'UN COMPTE NE REMET
++//  RIEN EN FILE TOUT SEUL.
++//  `kontoAngleichen` recopiait `ausstand:fremd[id]` dans la file active dès
++//  que le compte revenait, et le minuteur l'envoyait : des saisies vieilles de
++//  semaines repartaient sans que personne les relise. Elles restent garées
++//  (comptées par `ausstehendeFremdeKonten`, sous leur compte) ; ce geste
++//  EXPLICITE les reprend pour le compte connecté, et lui seul — jamais la case
++//  « ? », jamais celle d'un autre. Il ne jette rien : une clé déjà occupée dans
++//  la file active laisse l'entrée garée. Rendu : le nombre d'entrées reprises.
++// ============================================================
++export function geparkteZurueckholen(){
++  const id=kontoAngleichen();
++  if(!id||id===KONTO_UNBEKANNT)return 0;
++  const fremd={...fremdLesen()};
++  const meins=fremd[id];
++  if(!meins||!Object.keys(meins).length)return 0;
++  const aktiv={...ausstandLesen()};
++  const rest={};let n=0;
++  for(const [k,e] of Object.entries(meins)){if(aktiv[k])rest[k]=e;else{aktiv[k]=e;n++;}}
++  if(!n)return 0;
++  if(!ausstandSchreiben(aktiv))return 0;   // la file n'a pas pris : rien ne sort du dépôt
++  if(Object.keys(rest).length)fremd[id]=rest;else delete fremd[id];
++  if(!fremdSchreiben(fremd)){/* le dépôt n'a pas pu être allégé : l'entrée est aux deux endroits, rien n'est perdu ; la file active fait foi */}
++  return n;
++}
+-- 
+2.43.0
+

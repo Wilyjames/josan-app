@@ -1,0 +1,162 @@
+From 60dd01139b6bc969f8d8d1ce666b2e0bdf6039c4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:41:32 +0100
+Subject: [PATCH 09/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:484=20:=20la=20s?=
+ =?UTF-8?q?aisie=20servie=20depuis=20la=20file=20garde=20sa=20base,=20la?=
+ =?UTF-8?q?=20version=20fra=C3=AEche=20ne=20passe=20plus=20le=20CAS?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+sGet (et sGetViele) posaient la version neuve du serveur puis rendaient la
+valeur en file : le geste suivant écrivait « file + modification » sur
+cette version, le CAS passait et la clé entière remplaçait ce qu'un autre
+avait écrit pendant l'attente. Désormais, quand la version lue n'est pas
+celle sur laquelle la saisie en file a été composée (erw), ou que la ligne
+existe sans base notée, la saisie est GARÉE (« kollision », conservée,
+visible), la version lue n'est pas posée et nachKollision reste armé : le
+geste suivant est gardé avec elle (garde n°428) au lieu d'écraser. La
+valeur en file reste servie (S10). Même version : inchangé ; entrée
+« bestaetigt » : la personne a tranché, inchangé.
+Banc : src/__tests__/h2/h2-wartend-cas-484.test.js.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 6a851dff312eee1413a9c422ddb6e7441e970ec2)
+---
+ src/__tests__/h2/h2-wartend-cas-484.test.js | 71 +++++++++++++++++++++
+ src/lib/storage.js                          | 16 ++---
+ 2 files changed, 79 insertions(+), 8 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-wartend-cas-484.test.js
+
+diff --git a/src/__tests__/h2/h2-wartend-cas-484.test.js b/src/__tests__/h2/h2-wartend-cas-484.test.js
+new file mode 100644
+index 000000000..68a3c12ff
+--- /dev/null
++++ b/src/__tests__/h2/h2-wartend-cas-484.test.js
+@@ -0,0 +1,71 @@
++// ============================================================
++//  H2 · storage.js:484 (06.11.2026) — `sGet` POSE LA VERSION FRAÎCHE DU
++//  SERVEUR MAIS REND LA VALEUR EN FILE : LE GESTE SUIVANT PASSE LE CAS.
++//
++//  Une saisie attend en file (« netz » : tunnel, rechargement) avec la version
++//  sur laquelle elle a été composée (`erw`). Pendant ce temps un collègue
++//  écrit. Au retour, la lecture réussit : `versionen` prend la version NEUVE,
++//  et `sGet` rend… la valeur en file (S10, la personne revoit sa saisie). Le
++//  lire-modifier-écrire suivant part donc avec « file + modification » sur la
++//  version neuve : le CAS passe, la clé entière est remplacée, le travail du
++//  collègue disparaît sans un mot. La détection de collision de la file est
++//  contournée (son `erw` est remplacé par la version fraîche au dépôt).
++//
++//  Attendu (fermé en cas d'échec) : quand la version lue n'est PAS celle sur
++//  laquelle la saisie en file a été composée, la saisie est GARÉE
++//  (« kollision », conservée, visible) et le geste suivant ne peut pas
++//  l'écrire par-dessus — il est gardé avec elle. Même règle par `sGetViele`.
++//  Personne n'a écrit entre-temps : rien ne change (témoin).
++//  Vrai supabase.js + vrai storage.js ; createClient feint. DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { DB, dbLeeren, uhrAm, weltAufbauen, laden, zeile, fremdSchreiben, datei } from "./_lecture-welt.js";
++vi.mock("@supabase/supabase-js", async () => (await import("./_lecture-welt.js")).supabaseDoublure());
++
++const K = "state:h2_wartend";
++const BASIS = { eintraege: [{ id: "a" }] };
++const WARTET = { eintraege: [{ id: "a" }, { id: "ich" }] };              // composé sur v3, en file
++const KOLLEGE = { eintraege: [{ id: "a" }, { id: "kollege" }] };         // v4, écrit pendant l'attente
++let S, ls;
++beforeEach(async () => {
++  vi.resetModules(); dbLeeren();
++  ({ ls } = weltAufbauen(vi));
++  DB.rows.set(K, { value: JSON.stringify(BASIS), version: 3, updated_at: uhrAm() });
++  ls.set("spiegel:" + K, JSON.stringify(WARTET)); ls.set("spiegelstand:" + K, JSON.stringify({ da: true, v: 3 }));
++  ls.set("ausstand:schreiben", JSON.stringify({ [K]: { json: JSON.stringify(WARTET), ts: Date.now() - 60000, grund: "netz", konto: "konto-1", erw: { da: true, v: 3 } } }));
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++async function geste(lesen) {
++  const gelesen = await lesen();
++  let fehler = null;
++  try { await S.sSet(K, { eintraege: [...gelesen.eintraege, { id: "ich2" }] }); } catch (e) { fehler = e; }
++  return { gelesen, fehler };
++}
++const ids = (w) => w.eintraege.map((e) => e.id);
++
++describe("H2 · storage.js:484 — valeur en file servie, version fraîche posée", () => {
++  for (const [name, lesen] of [["sGet", () => S.sGet(K, { eintraege: [] })], ["sGetViele", async () => (await S.sGetViele([K], { eintraege: [] }))[K]]]) {
++    it(`${name} : un collègue a écrit pendant l'attente — rien n'écrase sa ligne, la saisie reste garée en file`, async () => {
++      fremdSchreiben(K, KOLLEGE);                                   // v4
++      ({ S } = await laden());
++      const { gelesen, fehler } = await geste(lesen);
++      expect(ids(gelesen)).toEqual(["a", "ich"]);                   // la saisie en file est revue (S10)
++      expect(zeile(K).version).toBe(4);
++      expect(zeile(K).wert).toEqual(KOLLEGE);                       // la ligne du collègue est intacte
++      expect(fehler && fehler.kollision).toBe(true);
++      const e = (datei(ls, "ausstand:schreiben") || {})[K];
++      expect(e && e.grund).toBe("kollision");                       // GARÉE, conservée
++      expect(ids(JSON.parse(e.json))).toEqual(["a", "ich", "ich2"]); // les deux saisies y sont
++    });
++
++    it(`${name} témoin : personne n'a écrit — la saisie part sur v3, la file se vide`, async () => {
++      ({ S } = await laden());
++      const { fehler } = await geste(lesen);
++      expect(fehler).toBe(null);
++      expect(zeile(K).version).toBe(4);
++      expect(ids(zeile(K).wert)).toEqual(["a", "ich", "ich2"]);
++      expect(datei(ls, "ausstand:schreiben") || {}).toEqual({});
++    });
++  }
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 796698650..be0d44d94 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -359,7 +359,7 @@ function ausstandWert(key){
+   if(HALTEGRUENDE.has(e.grund))return null;
+   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+   return e.json;
+-}
++}function wartendBasisVerloren(key,stand){if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé
+ 
+ // ============================================================
+ //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+@@ -467,12 +467,12 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
+     try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
+       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
+       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
+-      if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+-      if(stand)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
++      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
++      if(stand&&!basisWeg)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
+       // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
+       // elle porte l'état d'avant notre propre écriture.
+-      if(frisch)nachKollision.delete(key);
++      if(frisch&&!basisWeg)nachKollision.delete(key);
+       // 05.09.2026 (soir) · S10 — CE QUI ATTEND ENCORE DE PARTIR EST CE QUE
+       // LA PERSONNE DOIT REVOIR. Sans cette ligne, la moitié de la promesse
+       // P8 restait due : la frappe n'était plus PERDUE (elle est en file), et
+@@ -480,7 +480,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
+       // porte encore l'état d'AVANT, et il le sert avec l'aplomb du frais.
+       // Le rejeu la remettrait quelques secondes plus tard ; entre les deux,
+       // on aurait montré à quelqu'un que sa saisie n'existe pas.
+-      const wartend=ausstandWert(key);
++      const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);
+       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
+       if(r&&r.value!=null){abwesend.delete(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
+       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant · LOT H : retenue absente (abwesendGilt)
+@@ -539,9 +539,9 @@ export async function sGetViele(rohKeys,fb){
+     catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
+     teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
+       const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);
+-      if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
+-      if(frisch)nachKollision.delete(key);
+-      const wartend=ausstandWert(key);
++      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
++      if(frisch&&!basisWeg)nachKollision.delete(key);
++      const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
+       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
+       if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});
+-- 
+2.43.0
+

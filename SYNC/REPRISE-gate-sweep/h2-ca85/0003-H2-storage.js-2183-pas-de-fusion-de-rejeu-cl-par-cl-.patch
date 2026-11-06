@@ -1,0 +1,121 @@
+From f00f1f7a9a02cd96df2927c78469c8a15fb8d21b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:37:29 +0100
+Subject: [PATCH 03/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:2183=20:=20pas?=
+ =?UTF-8?q?=20de=20fusion=20de=20rejeu=20cl=C3=A9=20par=20cl=C3=A9=20sur?=
+ =?UTF-8?q?=20les=20cl=C3=A9s=20positionnelles=20D6?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+state:ist / anwesen / psaq / hinweise / elkontrolle portent l'index du
+Kasten dans la clé (D6_POSITIONS_SCHLUESSEL). La fusion de rejeu les
+fusionnait clé par clé sans les gardes D6 : après une ré-indexation de
+cascade, la saisie écrasait l'entrée voisine décalée ou naissait à un
+index libéré. Ces clés rejoignent l'ensemble garé : si le contenu du
+serveur a bougé depuis la lecture de départ, rien n'est écrit, l'entrée
+est garée pour une décision explicite, conservée et visible.
+
+Banc : src/__tests__/h2/fusion-2183-positionsschluessel.test.js
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 9192aca1e3caa3e37a43d66d965a507c992ec049)
+---
+ .../fusion-2183-positionsschluessel.test.js   | 60 +++++++++++++++++++
+ src/lib/storage.js                            |  6 +-
+ 2 files changed, 63 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/h2/fusion-2183-positionsschluessel.test.js
+
+diff --git a/src/__tests__/h2/fusion-2183-positionsschluessel.test.js b/src/__tests__/h2/fusion-2183-positionsschluessel.test.js
+new file mode 100644
+index 000000000..b1ef9d0f3
+--- /dev/null
++++ b/src/__tests__/h2/fusion-2183-positionsschluessel.test.js
+@@ -0,0 +1,60 @@
++// ============================================================
++//  H2 · storage.js:2183 — la fusion de rejeu travaillait CLÉ PAR CLÉ sur les
++//  clés d'app_state dont l'index du Kasten est DANS LA CLÉ
++//  (state:ist / anwesen / psaq / hinweise / elkontrolle, D6_POSITIONS_SCHLUESSEL),
++//  sans les gardes D6 (positionsGeste). Après une ré-indexation de cascade côté
++//  serveur, la saisie de l'appareil :
++//   · écrasait l'entrée VOISINE décalée sous le même index ;
++//   · naissait à un index libéré (mauvais Kasten, ou aucun).
++//  Attendu : rien n'est écrit, l'entrée est GARÉE pour une décision explicite.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { welt, platte, ladeStorage, NETZ } from "./_fusion-welt.js";
++import { D6_POSITIONS_SCHLUESSEL } from "../../lib/umzug/d6Ziele.js";
++
++let W, P, S;
++beforeEach(async () => {
++  W = welt(); P = platte(); S = await ladeStorage(W, P);
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "info").mockImplementation(() => {});
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++const W1 = "05.10.26";
++const avant = { [`${W1}_3_1_0`]: "Popescu", [`${W1}_4_1_0`]: "Nowak", [`${W1}_5_1_0`]: "Yildiz" };
++const server = { [`${W1}_3_1_0`]: "Nowak", [`${W1}_4_1_0`]: "Yildiz" };      // cascade : Kasten 3 retiré, 4 → 3, 5 → 4
++
++describe("H2 · storage.js:2183 · pas de fusion clé par clé sur les clés positionnelles", () => {
++  for (const K of D6_POSITIONS_SCHLUESSEL) {
++    it(`${K} : saisie sur l'ancien index après ré-indexation → garée, le serveur intact`, async () => {
++      const meins = { ...avant, [`${W1}_4_1_0`]: "Nowak (krank)", [`${W1}_5_1_0`]: "Yildiz ✓" };
++      W.legeAn(K, avant);
++      await S.sGet(K, null);
++      W.wirf(NETZ());
++      await S.sSet(K, meins);
++      W.heile();
++      W.fremdSchreibt(K, server, Date.now() - 60_000);
++      const r = await S.ausstandSenden();
++      expect(r.gesendet, "rien n'est parti").toBe(0);
++      expect(W.wert(K), "ni l'entrée décalée écrasée, ni une naissance à l'index libéré").toEqual(server);
++      const e = S.ausstehendeSchreibungen().find((x) => x.key === K);
++      expect(e && e.grund, "garée").toBe("kollision");
++      expect(e.geparkt, "garée, cause dite").toBeTruthy();
++      expect(e.wartetAufBestaetigung, "visible").toBe(true);
++      expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].json, "conservée entière").toBe(JSON.stringify(meins));
++    });
++  }
++
++  it("témoin : le serveur n'a PAS bougé dans son contenu (seule la version) → la saisie part", async () => {
++    const K = "state:anwesen";
++    const meins = { ...avant, [`${W1}_4_1_0`]: "Nowak (krank)" };
++    W.legeAn(K, avant);
++    await S.sGet(K, null);
++    W.wirf(NETZ());
++    await S.sSet(K, meins);
++    W.heile();
++    W.fremdSchreibt(K, avant, Date.now() - 60_000);           // réécrit à l'identique
++    expect((await S.ausstandSenden()).gesendet).toBe(1);
++    expect(W.wert(K)).toEqual(meins);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 65785aee2..e6ce47790 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -2959,15 +2959,15 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
+ //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
+ //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
+ // ============================================================
+-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT } from "./umzug/d6Ziele.js";
+-const H2_POSITIONELL=new Set([...H2_D6_WERT]);
++import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js";
++const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
+ const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
+ const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
+ function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
+ /** La cause qui interdit la fusion automatique, ou null. */
+ function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
+   if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
+-  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 : index du Kasten dans la valeur
++  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici
+   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
+   return null;
+ }
+-- 
+2.43.0
+

@@ -1,0 +1,204 @@
+From 81f531c88b5a88d0982ef4658b86ace5bc011bd8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:32:33 +0100
+Subject: [PATCH 12/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:1114=20:=20une?=
+ =?UTF-8?q?=20saisie=20d=C3=A9pos=C3=A9e=20sans=20compte=20connu=20part=20?=
+ =?UTF-8?q?en=20quarantaine,=20jamais=20sous=20le=20compte=20suivant?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Quand l'hôte sait dire qui est connecté (kontoId) mais que personne ne
+l'est, ausstandMerken marque l'entrée KONTO_UNBEKANNT (« ? ») et garde le
+compte d'une entrée précédente (vorKonto). kontoAngleichen la gare, le
+garde du rejeu ne l'envoie sous personne, ausstehendeFremdeKonten la
+compte. Sans kontoId : rien ne change. Banc : src/__tests__/h2/h2-1114-*.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 1f486b9bd8df1e055448ba80925d9d898a9cc202)
+---
+ src/__tests__/h2/_file-konten-welt.js         | 62 +++++++++++++++++
+ ...ohne-konto-nie-unter-dem-naechsten.test.js | 67 +++++++++++++++++++
+ src/lib/storage.js                            | 18 ++++-
+ 3 files changed, 146 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/h2/_file-konten-welt.js
+ create mode 100644 src/__tests__/h2/h2-1114-ohne-konto-nie-unter-dem-naechsten.test.js
+
+diff --git a/src/__tests__/h2/_file-konten-welt.js b/src/__tests__/h2/_file-konten-welt.js
+new file mode 100644
+index 000000000..421b6fb24
+--- /dev/null
++++ b/src/__tests__/h2/_file-konten-welt.js
+@@ -0,0 +1,62 @@
++// ============================================================
++//  LOT H2 · grappe « file-comptes » — la doublure commune des bancs.
++//  Tout en mémoire : un magasin d'équipe piloté (KV + identité de session),
++//  un localStorage feint, et le module storage.js monté à neuf. Aucun réseau.
++// ============================================================
++import { vi } from "vitest";
++
++export const TUNNEL = () => new TypeError("Failed to fetch");
++export const RLS = () => Object.assign(new Error("new row violates row-level security policy"), { code: "42501", status: 403 });
++export const A = "u-aaaa-h2";
++export const B = "u-bbbb-h2";
++
++/** Un magasin d'équipe : `kontoId()` dit qui est connecté, `set` note sous QUEL compte il écrit. */
++export function stubWelt() {
++  const lager = new Map();
++  const schreibungen = [];
++  let wirft = null;
++  let konto = null;
++  let rls = null;
++  const teamSpeicher = {
++    kontoId() { return konto; },
++    async get(k) { if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
++    async set(k, v, erw) {
++      if (wirft) throw wirft;
++      if (rls && rls(k, konto)) throw RLS();
++      schreibungen.push({ k, v, erw, von: konto }); lager.set(k, v); return { version: 2 };
++    },
++    async sitzungBeenden() { konto = null; },
++    subscribe() { return () => {}; },
++  };
++  return {
++    lager, schreibungen, teamSpeicher,
++    wirf: (e) => { wirft = e; }, heile: () => { wirft = null; },
++    anmelden: (id) => { konto = id; },
++    /** fn(key, konto) → true = le serveur refuse (RLS). null = tout passe. */
++    rlsSetzen: (fn) => { rls = fn; },
++  };
++}
++
++export function stubLocalStorage() {
++  const m = new Map();
++  let voll = false;
++  return {
++    getItem: (k) => (m.has(k) ? m.get(k) : null),
++    setItem: (k, v) => { if (voll) throw new Error("QuotaExceededError"); m.set(k, String(v)); },
++    removeItem: (k) => m.delete(k),
++    voll: (b = true) => { voll = b; },
++    _m: m,
++  };
++}
++
++/** Monte storage.js à neuf sur ce disque et ce magasin. */
++export async function montieren(welt, ls, fenster = {}) {
++  vi.stubGlobal("window", fenster); vi.stubGlobal("localStorage", ls);
++  vi.resetModules();
++  const S = await import("../../lib/storage.js");
++  S.setDemo(false);
++  window.storage = welt.teamSpeicher;
++  return S;
++}
++
++export const platte = (ls, k = "ausstand:schreiben") => JSON.parse(ls.getItem(k) || "{}");
+diff --git a/src/__tests__/h2/h2-1114-ohne-konto-nie-unter-dem-naechsten.test.js b/src/__tests__/h2/h2-1114-ohne-konto-nie-unter-dem-naechsten.test.js
+new file mode 100644
+index 000000000..82946c542
+--- /dev/null
++++ b/src/__tests__/h2/h2-1114-ohne-konto-nie-unter-dem-naechsten.test.js
+@@ -0,0 +1,67 @@
++// ============================================================
++//  LOT H2 · storage.js:1114 (ausstandMerken) — UNE SAISIE DÉPOSÉE SANS COMPTE
++//  CONNU NE PART JAMAIS SOUS LE COMPTE SUIVANT.
++//
++//  Audit H2 [majeur] : `if(konto)o[key].konto=konto;` — pendant la fenêtre
++//  sans session (après `sitzungBeenden`, avant INITIAL_SESSION), l'entrée
++//  naît sans marque ; et une entrée de A re-déposée dans cette fenêtre perd
++//  la sienne. Au login de B, le rejeu l'envoie sous l'identité de B.
++//
++//  Règle tenue ici : l'entrée est mise en QUARANTAINE (compte inconnu),
++//  conservée et visible, jamais rejouée sous un autre compte.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { stubWelt, stubLocalStorage, montieren, platte, TUNNEL, A, B } from "./_file-konten-welt.js";
++
++describe("H2 · storage.js:1114 — dépôt sans compte connu", () => {
++  let welt, ls, S;
++  beforeEach(async () => {
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++    welt = stubWelt(); ls = stubLocalStorage();
++    S = await montieren(welt, ls);
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  it("① saisie tapée sur une session morte : B se connecte, RIEN ne part sous B, la saisie reste visible", async () => {
++    welt.anmelden(A);
++    await window.storage.sitzungBeenden();       // la fenêtre sans compte
++    welt.wirf(TUNNEL());
++    await S.sSet("state:tankbeleg", { euro: 87.45, von: "A, session morte" });
++
++    welt.heile();
++    welt.anmelden(B);
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.von === B), "aucune écriture sous B").toHaveLength(0);
++    expect(r.gesendet).toBe(0);
++    // conservée : elle est quelque part sur le disque, et elle se dit
++    const alles = JSON.stringify([platte(ls), platte(ls, "ausstand:fremd")]);
++    expect(alles).toContain("session morte");
++    expect(S.ausstehendeFremdeKonten().reduce((n, x) => n + x.anzahl, 0), "visible comme garée").toBe(1);
++  });
++
++  it("② l'entrée de A re-déposée dans la fenêtre sans compte ne perd pas sa garde", async () => {
++    welt.anmelden(A);
++    welt.wirf(TUNNEL());
++    await S.sSet("state:tankbeleg", { euro: 1, von: "A" });
++    expect(platte(ls)["state:tankbeleg"].konto).toBe(A);
++
++    await window.storage.sitzungBeenden();
++    await S.sSet("state:tankbeleg", { euro: 2, von: "A, re-déposé sans compte" });
++
++    welt.heile();
++    welt.anmelden(B);
++    await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.von === B), "la saisie de A ne fuit pas vers B").toHaveLength(0);
++    expect(JSON.stringify([platte(ls), platte(ls, "ausstand:fremd")])).toContain("re-déposé sans compte");
++  });
++
++  it("③ un hôte qui ne sait pas dire QUI (pas de kontoId) : rien ne change, la file repart comme avant", async () => {
++    delete welt.teamSpeicher.kontoId;
++    welt.wirf(TUNNEL());
++    await S.sSet("state:tankbeleg", { euro: 5 });
++    expect(platte(ls)["state:tankbeleg"].konto).toBeUndefined();
++    welt.heile();
++    expect((await S.ausstandSenden()).gesendet).toBe(1);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 361dc4d2c..1584aa9bd 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1111,7 +1111,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+   const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+-  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
++  if(konto)o[key].konto=konto;else if(kontoGefuehrt()){const v=ausstandLesen()[key];o[key].konto=KONTO_UNBEKANNT;if(v&&v.konto&&v.konto!==KONTO_UNBEKANNT)o[key].vorKonto=v.konto;}/* H2 · 1114 : hôte qui SAIT dire qui (kontoId) mais personne de connu → quarantaine, jamais le compte suivant (fin du fichier) */{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+ }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
+ // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
+@@ -2983,3 +2983,19 @@ function zurEntscheidungParken(key,eintrag,ursache){
+   meldeSchreiben(key);
+   return"offen";
+ }
++
++// ============================================================
++//  LOT H2 · storage.js:1114 (06.11.2026) — UNE SAISIE SANS COMPTE CONNU EST EN
++//  QUARANTAINE, JAMAIS « AU SUIVANT ».
++//  Quand l'hôte sait dire qui est connecté (`window.storage.kontoId`) mais que
++//  personne ne l'est (session morte, avant INITIAL_SESSION, onglet sans
++//  session), l'entrée était déposée SANS marque — et le rejeu l'envoyait sous
++//  le compte qui se connectait ensuite. Elle porte désormais la marque
++//  `KONTO_UNBEKANNT` : `kontoAngleichen` la gare (case « ? » de
++//  `ausstand:fremd`), le garde du rejeu ne l'envoie sous personne,
++//  `ausstehendeFremdeKonten` la compte. Le compte d'une entrée précédente de
++//  la même clé est gardé à côté (`vorKonto`), pour le dire. Sans `kontoId`
++//  (mode local, hôte ancien) : rien ne change.
++// ============================================================
++const KONTO_UNBEKANNT="?";
++function kontoGefuehrt(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
+-- 
+2.43.0
+

@@ -1,0 +1,187 @@
+From a494f056b3367bb7c30038a3fa17788cb3f16f82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:42:46 +0100
+Subject: [PATCH 21/22] =?UTF-8?q?H2=20=C2=B7=20src/data/repositories/planu?=
+ =?UTF-8?q?ng.js:1520=20:=20planRejeuErneut=20ferme=20la=20garde=20=C2=AB?=
+ =?UTF-8?q?=20=C3=BCberholt=20=C2=BB=20si=20la=20lecture=20=C3=A9choue?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Au retour du réseau, une lecture du KV qui levait (catch muet) ou que sGet
+maquillait en copie de l'appareil laissait partir la semaine retenue aux
+tables sans comparaison. Désormais, sans lecture fraîche du serveur
+(frischGelesen) ou avec une entrée illisible, rien ne part : l'entrée reste
+« netz », intacte, et se retente. Une lecture fraîche qui ne trouve plus la
+semaine dans le KV la dit « überholt » (gardée, visible, jamais jetée).
+
+Banc : src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit e47a234dd052e014b9e42cae16d854ebb0d0330b)
+---
+ ...lanung-1520-rejeu-erneut-ueberholt.test.js | 119 ++++++++++++++++++
+ .../__tests__/k1-offline-plan-konto.test.js   |   2 +-
+ src/data/repositories/planung.js              |   6 +-
+ 3 files changed, 123 insertions(+), 4 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js
+
+diff --git a/src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js b/src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js
+new file mode 100644
+index 000000000..0f7aab4b6
+--- /dev/null
++++ b/src/__tests__/h2/h2-planung-1520-rejeu-erneut-ueberholt.test.js
+@@ -0,0 +1,119 @@
++// ============================================================
++//  H2 · src/data/repositories/planung.js:1520 — `planRejeuErneut` (au retour
++//  du réseau, « online ») : LA GARDE « überholt » SE FERME QUAND LA LECTURE
++//  ÉCHOUE.
++//
++//  Au socle ca85b48a4 (ROUGE) : `try { jetzt = await sGet(...) } catch {}` —
++//  une lecture qui lève laisse `jetzt` à null et la comparaison est sautée ;
++//  une lecture ratée que `sGet` maquille en copie de l'appareil (miroir,
++//  version oubliée) compare la semaine retenue à… elle-même. Dans les deux
++//  cas la vieille semaine part aux tables.
++//  Avec le correctif (VERT) : sans lecture FRAÎCHE du serveur (`frischGelesen`),
++//  rien ne part, l'entrée reste « netz », intacte, et se retente au prochain
++//  retour du réseau ; une lecture fraîche qui ne trouve plus la semaine dans
++//  le KV la dit « überholt » (gardée, visible, jamais jetée).
++//  Doublures en mémoire de supabase (rpc) et de storage.js (sGet,
++//  frischGelesen). Aucun réseau.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++
++const faux = vi.hoisted(() => ({ aufrufe: [], antworten: {}, sGet: null, frisch: null }));
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: async (nom, args) => {
++      faux.aufrufe.push({ nom, args });
++      const a = faux.antworten[nom];
++      if (a && a.__error) return { data: null, error: a.__error };
++      return { data: typeof a === "function" ? a(args) : a, error: null };
++    },
++  },
++}));
++vi.mock("../../lib/storage.js", async (orig) => {
++  const o = await orig();
++  return {
++    ...o,
++    sGet: (...a) => (faux.sGet ? faux.sGet(...a) : o.sGet(...a)),
++    frischGelesen: (...a) => (faux.frisch ? faux.frisch(...a) : o.frischGelesen(...a)),
++  };
++});
++
++import * as P from "../../data/repositories/planung.js";
++import { packWeek, emptyBlock } from "../../lib/woche.js";
++
++const TAG = "09.11-15.11.26";
++const KEIN_NETZ = { message: "TypeError: Failed to fetch", details: "", hint: "", code: "" };
++function woche(titel) {
++  const b = emptyBlock();
++  b.titles[0] = titel;
++  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
++  return { tag: TAG, monday: new Date(2026, 10, 9).toISOString(), blocks: [b] };
++}
++const ALT = packWeek(woche("Alt"));
++const GEHALTEN = JSON.stringify(packWeek(woche("Offline gehalten")));
++const gelesen = { struktur: "s", bloecke: ["h"] };
++let store;
++const geschrieben = () => faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben");
++
++async function halten() {
++  faux.antworten.plan_woche_lesen = { __error: KEIN_NETZ };
++  await P.rejeuInDieTabellen("plan:week:" + TAG, GEHALTEN).catch(() => {});
++  expect(P.planRejeuOffen().map((x) => x.grund)).toEqual(["netz"]);
++  faux.antworten.plan_woche_lesen = { woche: ALT, gelesen };
++  faux.antworten.plan_woche_schreiben = (a) => ({ ok: true, woche: a.p_woche, gelesen });
++  faux.aufrufe = [];
++}
++
++beforeEach(() => {
++  store = {};
++  globalThis.localStorage = {
++    getItem: (k) => (k === P.FLAG_KEY ? "tables" : store[k] ?? null),
++    setItem: (k, v) => { store[k] = String(v); },
++    removeItem: (k) => { delete store[k]; },
++  };
++  faux.aufrufe = []; faux.antworten = {}; faux.sGet = null; faux.frisch = null;
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "error").mockImplementation(() => {});
++});
++afterEach(() => { delete globalThis.localStorage; vi.restoreAllMocks(); });
++
++describe("H2 · planung.js:1520 — planRejeuErneut : garde « überholt » fermée en cas d'échec", () => {
++  it("① la lecture du KV LÈVE au retour du réseau → rien ne part, l'entrée reste « netz »", async () => {
++    await halten();
++    faux.sGet = async () => { throw new Error("Lesefrist abgelaufen"); };
++    faux.frisch = () => false;
++    expect(await P.planRejeuErneut({ nurNetz: true })).toBe(0);
++    expect(geschrieben(), "une lecture ratée n'autorise aucune écriture").toHaveLength(0);
++    const offen = P.planRejeuOffen();
++    expect(offen.map((x) => [x.tag, x.grund])).toEqual([[TAG, "netz"]]);
++    expect(JSON.parse(store[P.PLAN_REJEU_OFFEN_KEY])[TAG].json, "la saisie reste sur l'appareil").toBe(GEHALTEN);
++  });
++
++  it("② la lecture échoue et sGet rend la copie de l'APPAREIL (pas fraîche) → rien ne part", async () => {
++    await halten();
++    faux.sGet = async () => JSON.parse(GEHALTEN);   // le miroir : la semaine retenue elle-même
++    faux.frisch = () => false;                      // versions.delete : rien n'est venu du serveur
++    expect(await P.planRejeuErneut({ nurNetz: true })).toBe(0);
++    expect(geschrieben()).toHaveLength(0);
++    expect(P.planRejeuOffen().map((x) => x.grund)).toEqual(["netz"]);
++  });
++
++  it("③ lecture fraîche, mais le KV ne porte plus aucune semaine → « überholt », gardée, rien n'écrit", async () => {
++    await halten();
++    faux.sGet = async () => null;
++    faux.frisch = () => true;
++    expect(await P.planRejeuErneut({ nurNetz: true })).toBe(0);
++    expect(geschrieben()).toHaveLength(0);
++    const [e] = P.planRejeuOffen();
++    expect(e.grund).toBe("ueberholt");
++    expect(JSON.parse(store[P.PLAN_REJEU_OFFEN_KEY])[TAG].json).toBe(GEHALTEN);
++  });
++
++  it("④ lecture fraîche qui porte encore la semaine → elle part (le chemin normal reste ouvert)", async () => {
++    await halten();
++    faux.sGet = async () => JSON.parse(GEHALTEN);
++    faux.frisch = () => true;
++    expect(await P.planRejeuErneut({ nurNetz: true })).toBe(1);
++    expect(geschrieben()).toHaveLength(1);
++    expect(P.planRejeuOffen()).toEqual([]);
++  });
++});
+diff --git a/src/data/__tests__/k1-offline-plan-konto.test.js b/src/data/__tests__/k1-offline-plan-konto.test.js
+index eba62a78f..eed68d9a0 100644
+--- a/src/data/__tests__/k1-offline-plan-konto.test.js
++++ b/src/data/__tests__/k1-offline-plan-konto.test.js
+@@ -59,7 +59,7 @@ beforeEach(async () => {
+   // Das Hostfenster : `kontoId` ist die Quelle der Warteschlange (storage.js `kontoJetzt`).
+   vi.stubGlobal("window", {
+     localStorage: ls,
+-    storage: { kontoId: () => konto },
++    storage: { kontoId: () => konto, get: async (k) => (store[k] != null ? { value: store[k], version: 1 } : null) },   // H2 · planung.js:1520 : la garde « überholt » exige une lecture FRAÎCHE du KV — la doublure sert le KV « serveur » (sans `get`, la lecture levait et seule la copie de l'appareil répondait)
+     addEventListener(n, f) { if (n === "online") onlineHoerer.push(f); },
+     removeEventListener() {},
+   });
+diff --git a/src/data/repositories/planung.js b/src/data/repositories/planung.js
+index c1079a9ed..01de1226b 100644
+--- a/src/data/repositories/planung.js
++++ b/src/data/repositories/planung.js
+@@ -1516,9 +1516,9 @@ export async function planRejeuErneut({ nurNetz = false } = {}) {
+     // La semaine retenue ne repart que si la copie KV la porte encore : une
+     // écriture plus récente (d'ici ou d'ailleurs) ne se fait pas écraser par
+     // une fassung périmée — elle est dite « überholt » (Befund 5).
+-    let jetzt = null, meine = null;
+-    try { jetzt = await sGet("plan:week:" + tag, null); meine = JSON.parse(e.json); } catch { /* illisible : on retente tel quel */ }
+-    if (jetzt && meine && !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }
++    let jetzt = null, meine = null, frisch = false;   // H2 · planung.js:1520 — FERMÉ EN CAS D'ÉCHEC : sans lecture fraîche du serveur, rien ne part
++    try { meine = JSON.parse(e.json); jetzt = await sGet("plan:week:" + tag, null); frisch = frischGelesen("plan:week:" + tag); } catch { frisch = false; /* lecture ratée ou entrée illisible : l'entrée reste telle quelle, gardée, et se retente au prochain retour du réseau */ }
++    if (!frisch || !meine) continue; if (!jetzt || !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }   // copie de l'appareil (miroir) ≠ preuve ; KV sans semaine = « überholt », gardée, visible
+     if (!rejeuMeins(e)) continue;   // le compte a changé pendant la lecture : rien ne part sous le mauvais compte
+     if (await rejeuInDieTabellen("plan:week:" + tag, e.json)) durch++;
+   }
+-- 
+2.43.0
+

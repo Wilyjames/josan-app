@@ -1,0 +1,56 @@
+From b40da4aa89a0bb71478a4243b17753ffd49f52c1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 05:54:11 +0100
+Subject: [PATCH 18/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:1114=20:=20bancs?=
+ =?UTF-8?q?=20ext33-s03=20et=20w4/r34=20=E2=80=94=20l'adaptateur=20r=C3=A9?=
+ =?UTF-8?q?el=20y=20conna=C3=AEt=20d=C3=A9sormais=20un=20compte?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Ces deux bancs jouent le vrai supabase.js sans jamais annoncer de session
+(getSession null, ou G.sub posé après INITIAL_SESSION) : kontoId() restait
+null. Depuis H2 · 1114, une saisie déposée sans compte connu part en
+quarantaine « ? » et n'est rejouée sous personne ; les bancs annoncent donc
+un compte, ce qu'ils prouvent (quittance, une écriture par geste) est inchangé.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 4e1545880618df6ecba3af8007c7e558cf5def90)
+---
+ .../w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js     | 2 ++
+ src/lib/__tests__/ext33-s03-schreib-quittung.test.js            | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/__tests__/w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js b/src/__tests__/w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js
+index 4a8e28394..ca8003fb1 100644
+--- a/src/__tests__/w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js
++++ b/src/__tests__/w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js
+@@ -89,9 +89,11 @@ beforeAll(async () => {
+   vi.spyOn(console, "warn").mockImplementation(() => {});
+   vi.spyOn(console, "log").mockImplementation(() => {});
+   vi.spyOn(console, "info").mockImplementation(() => {});
++  G.sub = KS;   // H2 · 1114 (06.11.2026) : l'adaptateur connaît un compte (INITIAL_SESSION) — sans lui, la file garde en quarantaine « ? » au lieu de rejouer
+   await import("../../supabase.js");
+   S = await import("../../lib/storage.js");
+   S.setDemo(false);
++  await new Promise((r) => setTimeout(r, 5));
+ }, 300000);
+ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
+ 
+diff --git a/src/lib/__tests__/ext33-s03-schreib-quittung.test.js b/src/lib/__tests__/ext33-s03-schreib-quittung.test.js
+index 63a16d6bc..5e75697bd 100644
+--- a/src/lib/__tests__/ext33-s03-schreib-quittung.test.js
++++ b/src/lib/__tests__/ext33-s03-schreib-quittung.test.js
+@@ -77,7 +77,7 @@ vi.mock("@supabase/supabase-js", () => ({
+     },
+     auth: {
+       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+-      getSession: async () => ({ data: { session: null } }),
++      getSession: async () => ({ data: { session: { user: { id: "u-ext33-s03" } } } }),   // H2 · 1114 (06.11.2026) : un compte connu — sans lui, la file garde (quarantaine « ? ») au lieu de rejouer
+       refreshSession: async () => ({ data: { session: null }, error: null }),
+       signOut: async () => ({}),
+     },
+-- 
+2.43.0
+

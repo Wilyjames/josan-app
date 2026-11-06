@@ -1,0 +1,41 @@
+From 112df295a9db87785ceddcc2036d75cdb613cd85 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 05:30:01 +0100
+Subject: [PATCH 17/22] =?UTF-8?q?H2=20=C2=B7=20storage.js:888=20:=20banc?=
+ =?UTF-8?q?=20perf-0311/geste-lesungen=20suit=20la=20mise=20de=20c=C3=B4t?=
+ =?UTF-8?q?=C3=A9=20du=20refus=20sans=20empreinte=20de=20droits?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Sans table de droits connue, un refus de la porte de la ligne n'est plus
+retenté : il est mis de côté au Papierkorb, conservé avec son motif
+« verweigert ». Le banc lit l'entrée dans la file OU au Papierkorb ; ce qu'il
+prouve (un seul envoi, motif du refus, jamais « netz ») est inchangé.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit c7c9dd11b2c5d9b87f2ae473b9a76579c6c5b5e5)
+---
+ src/__tests__/perf-0311/geste-lesungen.test.js | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/__tests__/perf-0311/geste-lesungen.test.js b/src/__tests__/perf-0311/geste-lesungen.test.js
+index 46dc7949e..5acd1829a 100644
+--- a/src/__tests__/perf-0311/geste-lesungen.test.js
++++ b/src/__tests__/perf-0311/geste-lesungen.test.js
+@@ -221,7 +221,10 @@ describe("Zusatz ④ — la porte de la ligne refuse (42501) : plus de rejeu san
+     tuerAn = true;
+     for (let i = 0; i < 4; i++) await S.ausstandSenden();
+     expect(versuche).toBe(1);
+-    const e = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}")[KEY];
++    // H2 · storage.js:888 (06.11.2026) : sans empreinte de droits connue, le refus n'est plus retenté —
++    // il est mis de côté au Papierkorb (conservé, visible), avec son motif ; jamais renvoyé comme « netz ».
++    const korb = JSON.parse(localStorage.getItem("ausstand:papierkorb") || "{}")[KEY];
++    const e = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}")[KEY] || (Array.isArray(korb) ? korb[korb.length - 1] : korb);
+     expect(e && e.grund).toBe("verweigert");
+   });
+ });
+-- 
+2.43.0
+
