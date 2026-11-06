@@ -1,0 +1,6 @@
+CHAINE=0
+PORTE1=0
+invariant refus-motif-vide : 0 violation sur 7487 gestes
+PORTE2=0
+      Tests  40 passed (40)
+GATE=0
