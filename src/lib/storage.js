@@ -2098,17 +2098,17 @@ export async function sGetBereich(rohPraefix, von, bis) { werteKontoAngleichen()
 const AUSSTAND_BASIS_KEY="ausstand:basis";
 const AUSSTAND_UEBERSCHRIEBEN_KEY="ausstand:ueberschrieben";
 const BASIS_GRENZE=1500000;   // au-delà, la lecture de départ ne tient pas avec la file sur le disque
-let basisCache=null;
+let basisCache=null;let basisRoh;let basisAufPlatte=true;   // H2-bis · 1 : comme la file (H2 · 934), le texte du disque derrière la copie
 function basisLesen(){
-  if(basisCache)return basisCache;
-  try{const v=localStorage.getItem(AUSSTAND_BASIS_KEY);basisCache=v?JSON.parse(v):{};}
+  if(basisCache&&!plattePruefen(AUSSTAND_BASIS_KEY,basisRoh,basisAufPlatte))return basisCache;   // H2-bis · 1 : un autre onglet a changé les bases → relues
+  try{const v=localStorage.getItem(AUSSTAND_BASIS_KEY);basisRoh=v;basisCache=v?JSON.parse(v):{};}
   catch{basisCache={};}
   return basisCache;
 }
 function basisSchreiben(o){
   basisCache=o;
-  try{localStorage.setItem(AUSSTAND_BASIS_KEY,JSON.stringify(o));return true;}
-  catch{return false;/* quota : la fusion retombera sur « ta saisie entière » */}
+  try{const t=JSON.stringify(o);localStorage.setItem(AUSSTAND_BASIS_KEY,t);basisRoh=t;basisAufPlatte=true;return true;}
+  catch{basisAufPlatte=false;return false;/* quota : la fusion retombera sur « ta saisie entière » */}
 }
 /** La clé a-t-elle DÉJÀ une saisie en file ? (lu juste avant `ausstandMerken`). */
 function ausstandHat(key){return !!ausstandLesen()[key];}
