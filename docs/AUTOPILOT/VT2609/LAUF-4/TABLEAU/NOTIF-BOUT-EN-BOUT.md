@@ -4,3 +4,4 @@
 - 06.11 · tour 2 : P3 rejeu (banc 5/5) ; P7 sorti du commit groupé puis remis dans son commit à part (ac315e5a6), banc 5/5 (copie en cache refusée) ; merge-tree avec faul-hors-ligne 023358e58 : 0. Décision e-mail : aucun lot (INVENTAIRE §Décision).
 - 06.11 · tour 3 : D1 (indicateur Dispo + RPC 20261107120100) et A5 (file de reprise), bancs rouges d'abord, mutants 12/12. A3 sur coord/notif-a3 (4/4 mutants). Q4 sans cron, Q6 demandé à A.
 - 06.11 · tour 3b : réserves de C.aud-notif levées. R1 : banc de comportement p6-tieflink-verhalten (6/6, rouge 3/5 sur la cloche d'avant, mutants 4/4). R2 : un kritisch lu mais non accusé sonne encore (p3 6/6, mutants 2/2).
+- 06.11 · tour 4 : A12 (paie), A7 et A11 corrigés, banc rouge d'abord ; mutants 13 tués sur 15, 2 équivalents déclarés.

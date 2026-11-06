@@ -75,3 +75,12 @@ Pas d'e-mail pour les avis, et pas de lot à part. Raisons, tirées du Wortlaut 
 | Visibilité Dispo de l'injoignable | ✗ | ✓ D1 |
 | Cloche émise hors réseau | ✗ perdue (console.warn) | ✓ rejouée (A5) |
 | Plan senden : cloche perdue | ⚠ muette | ✓ toast err nominatif (A3, branche à part) |
+
+## Tour 4 (06.11) — audit C.aud-notif : A12, A7, A11
+| Défaut | Avant | Après | Banc |
+|---|---|---|---|
+| A12 PAIE : la cloche groupée « Plan senden » se soldait à la 1re Schicht ; les Schichten 2..N restaient offen sans rappel | ✗ | ✓ la cloche porte ses Schichten (ziel.schichten, planStille.js) et ne tombe qu'à la dernière réponse (schichtenGlockenErledigen relit state:conf2 ; si la lecture échoue, la cloche reste). Le texte dit « N Schichten » | a12-sammelglocke-erste-schicht (audit) + a12-sammelglocke-zu-ende (7) |
+| A7 : une Aufgabe réattribuée ne sonnait pas chez le nouveau porteur | ✗ | ✓ elle sonne chez le nouveau et se retire chez l'ancien (id stable aufgabe-zugewiesen:<id>:<rolle>). Une tâche close ne sonne pas | a7 (audit) + a7-alte-glocke-geht (4) |
+| A11 : un résumé push en échec (429/5xx) repartait en N pushes | ✗ | ✓ regroupé de nouveau par appareils manqués | a11-sammel-nach-fehler (5) |
+Hors lot : A9 (dispoteam) → B.dispo. A10, 2e moitié (retrait non propagé au téléphone) : ouvert.
+Limites : l'ancienne cloche d'une Aufgabe émise AVANT ce correctif n'a pas d'id stable et ne peut pas être retirée. push-dispatch n'est vérifié que par transpilation (pas de deno ici).

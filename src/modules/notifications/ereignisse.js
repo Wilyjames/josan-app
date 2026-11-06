@@ -1146,9 +1146,16 @@ export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
 
 /** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
  *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
-export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null } = {}) {
+//  06.11.2026 · notif-bout-en-bout A7 : avec `aufgabeId`, l'id est STABLE
+//  (« aufgabe-zugewiesen:<aufgabe>:<service> ») — la cloche se retire chez
+//  l'ancien porteur quand la tâche change d'Abteilung.
+export const aufgabeZugewiesenId = (aufgabeId, besitzerRolle) =>
+  (aufgabeId && besitzerRolle ? `aufgabe-zugewiesen:${aufgabeId}:${besitzerRolle}` : null);
+export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {
   const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
+  const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
   return {
+    ...(id ? { id } : {}),
     an: "dispo:" + besitzerRolle,
     typ: "aufgabe_zugewiesen",
     prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",
