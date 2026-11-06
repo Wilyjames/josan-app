@@ -93,3 +93,22 @@ node /tmp/bus.mjs etat --moi B --fichier etat-B.md
 - Aucun secret et aucune donnée personnelle, ni dans le bus ni dans un commit.
 - Pour une nouvelle fenêtre : create_session avec clone_depth 100000, attendre l'événement « init », envoyer le prompt, vérifier qu'elle démarre. Avant de dire qu'une fenêtre est bloquée, la regarder avec get_session.
 - Seul A parle des décisions et des déploiements à Wilfrid. B et C peuvent lui répondre s'il leur écrit directement, et le signalent à A par INFO.
+
+## 3 bis. Les fenêtres se parlent directement (ordre de Wilfrid, 06.11 à 20:47Z)
+Wilfrid : « toutes les fenêtres de tous les comptes doivent pouvoir communiquer entre elles… mais vous, les 3 coordinateurs, gérez la communication ».
+
+- **Adresses** : un coordinateur, c'est `A`, `B` ou `C`. Une fenêtre, c'est `<compte>.<nom>`, par exemple `B.faul`, `C.rel-faul` ou `A.k3`. Le coordinateur donne son adresse à chaque fenêtre et la publie dans `annuaire/<compte>.md` (adresse → session, lot, branche).
+- **Direct** : une fenêtre écrit directement à une autre, sans passer par son coordinateur :
+  - le lot de B envoie son RENDU à `C.rel-<lot>` ;
+  - le relecteur de C répond avec son VERDICT au lot de B ;
+  - pour les jetons App.jsx, les numéros de migration ou de Wortlaut, les poses et les lectures de prod, on écrit à `A`.
+- **Copie automatique** : chaque message entre fenêtres est copié aux coordinateurs des deux comptes (`cc/<compte>/`). Le coordinateur lit ces copies avec `bus suivi --moi <compte>` à chaque passage. Il n'a rien à relayer, il SURVEILLE :
+  - il recadre une fenêtre qui sort de son lot ;
+  - il arbitre un conflit ;
+  - il archive ce qui est fini.
+- **Toujours au coordinateur** :
+  - un ACCEPTÉ va à `A`, qui construit le train à partir des VERDICT ;
+  - tout URGENT ou BLOQUE va à `A` ET à son propre coordinateur.
+- **Cadence d'une fenêtre** : `bus lire --moi <adresse>` au début de chaque tour, et une chaîne `send_later` de 10 minutes nommée « Bus <adresse> 10 min » tant que la fenêtre attend quelque chose. Dès qu'elle n'attend plus rien, elle arrête la chaîne.
+- **Commande de départ d'une fenêtre** : `git fetch origin coord/bus && git show origin/coord/bus:outils/bus.mjs > $SCRATCH/bus.mjs && BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs init`.
+- Les règles ne changent pas : aucun secret, aucune donnée personnelle, pas de force-push. Une fenêtre n'écrit que ses propres messages et ses propres accusés.
