@@ -14,6 +14,7 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 | ST-04 | Majeur | src/modules/statistik/logic.js:1103-1124 (+ formulaire StatistikBereich.jsx:1700) | Coût pauschal « nach Umsatz » AVEC Leistungszeitraum (le formulaire offre von/bis pour umsatzanteil) : le moteur le répartit « pro Kopf & Tag » sans le dire — la règle choisie est ignorée | bancs/audit-st-04-umsatz-mit-leistungszeitraum.test.js (ROUGE : Nord 300 / Süd 100 au lieu de 100 / 300) |
 | ST-05 | Majeur (PAIE→Kosten) | src/modules/statistik/firmenkosten.js:100-111 (abMonat ← bueroKonfig.ts) ; ts réécrit à chaque modif : src/modules/lohn/buero.js:654 | Fixgehalt Büro : la Statistik ne le compte qu'à partir du mois de la DERNIÈRE modification de la condition. Une modif en novembre efface Jan–Okt du seau « Büro » (Jahr/Quartal/Monat) alors que la paie les verse | bancs/audit-st-05-buero-fixgehalt-ab-letzter-aenderung.test.js (ROUGE : paie Q3 9000 €, Statistik 0 €) |
 | ST-06 | Majeur | src/modules/statistik/logic.js:868-874 (positionenDerPeriode : satz filtré par datum) + :890 (positionBetragCt) | Eigene Kosten au TAUX (€/Einsatztag) « einmalig » : vue Jahr = taux × TOUS les jours de l'année (même avant la date), vue Monat/Woche = seulement la période qui contient la date → Σ 12 mois ≠ Jahr | bancs/audit-st-06-invariant-monate-gleich-jahr.test.js (ROUGE : Jahr 18 023,29 € / Σ mois 17 760,79 €, écart 262,50 € = 21 jours × 12,50 €) |
+| ST-07 | Majeur | src/lib/geld.js:337-343 (boucle registre : `forderungen.push({...r})` / `rechnungen.push(netto)` sans l'avoir) ; preuve geld.js:121-144 | Gutschrift sur facture IMPAYÉE : `gutschriftenMindern` la déclare « schon abgezogen », mais la créance ouverte (Forderung) et le facturé de la série gardent le montant brut → Wirtschaft « fakturiert / offene Forderungen / Prognose » surestimés de l'avoir | bancs/audit-st-07-gutschrift-mindert-forderung-nicht.test.js (2 ROUGES : 1000 au lieu de 700) |
 
 ## ST-01 — Tankbeleg multi-chantier : tout sur le premier
 
@@ -70,6 +71,15 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
   Januar : 3 × 12,50 = 37,50 € ; Februar–Dezember : 0 €. Le banc d'invariant (7 positions variées, aucune ST-03)
   rend 262,50 € d'écart, et les tests par retrait isolent S1 comme seule coupable.
 - Recette : un taux sans rhythmus s'applique à chaque période à partir de sa date (∩ von/bis, guelltigBis), ou la porte de saisie impose « monatlich ».
+
+## ST-07 — Gutschrift sur facture impayée : la Forderung ne baisse pas
+
+- Scénario : RE-1 1000 € netto, rien encaissé ; avoir GS-1 −300 € « Gutschrift zu RE-1 ».
+- Résultat : la preuve `gutschriften` dit 300 € « schonAbgezogen » (le manque l'explique), l'Erlös reste 0 (juste).
+  Mais la ligne GS-1 est sautée (`istGutschrift → return`) et RE-1 part en `forderungen` avec `offen: 1000` et en `rechnungen` avec `netto: 1000`.
+  `erloesStufenJeBaustelle` (wirtschaft.js:1305) affiche donc « fakturiert » et « offene Forderungen » à 1000 € ; la prognose compte 1000 € à venir.
+- Hypothèse notée : le registre garde `offen` brut sur la facture d'origine (la Gutschrift est une ligne à part) — c'est ce que la règle « schon abgezogen » suppose elle-même.
+- Recette : appliquer `schonAbgezogen` de chaque avoir à `offen`/`netto` de sa facture d'origine (forderungen + rechnungen).
 
 ## Lu sans constat (a1f95e4a4)
 
