@@ -3,7 +3,7 @@
 |---|---|---|---|---|---|
 | B | session_013TyqLHg7pupmaGcFQaNCwD | coordination des lots | — | — | — |
 | B.faul | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
-| B.rouges | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
+| B.rouges (ARCHIVÉE 23:50Z ; be445206d ACCEPTÉ) | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
 | B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
 | B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
 | B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
@@ -30,4 +30,4 @@ Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 | B.h2 (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : h2-mineurs-reprise-t24 0b1af0b3a) | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
 
 PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
-| B.df | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
+| B.df (ARCHIVÉE 23:50Z ; 91bd8d7e3 ACCEPTÉ, tête du train 24) | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
