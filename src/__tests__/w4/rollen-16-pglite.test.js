@@ -138,7 +138,9 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LSM e–– e–– e–– L–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
+  // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : la ligne entière seulement avec dokumente.medizinisch.select ;
+  // teamleiter, einsatzleiter, lohn et qm lisent la part « dispo » (tout sauf le médical) et écrivent par elle.
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM eS– eS– e–– e–– e–– e–– e–– LSM eSM e–– e–– e–– e–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",

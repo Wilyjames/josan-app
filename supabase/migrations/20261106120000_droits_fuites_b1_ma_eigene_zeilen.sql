@@ -241,9 +241,11 @@ on conflict (grundschluessel) do update
 -- ⑤ LA PORTE DES LIGNES (kv_zeilen_setzen, SECURITY INVOKER) ------------------
 -- Le client ne la prend jamais pour une clé lue en part (src/lib/storage.js
 -- zeileEigen). La seconde sûreté du serveur (v2i, 20261101565000) ne valait que
--- pour les lots D9 / ZEILE-A ; elle vaut désormais aussi pour toute ligne cachée
--- à la session Mitarbeiter (app_state_zeile_nur_teil → app_state_ma_verborgen) : { ok:false, grund:'aus',
--- eigen:true }, rien n'est écrit, le client prend la part. Le corps de la porte
+-- pour les lots D9 / ZEILE-A ; elle vaut désormais aussi pour les SEPT clés de ce
+-- fichier quand elles sont cachées à la session Mitarbeiter (app_state_zeile_nur_teil
+-- → app_state_ma_verborgen) : { ok:false, grund:'aus', eigen:true }, rien n'est écrit,
+-- le client prend la part. Les autres clés à part MA (state:material …) gardent
+-- la réponse d'avant (« verweigert ») : mesuré, k1/umzug-u4-material-pglite (f). Le corps de la porte
 -- est celui de la base (pg_get_functiondef), une seule condition change ; si la
 -- condition n'est pas trouvée exactement une fois : NOTICE, la porte reste telle quelle.
 -- La porte est SECURITY INVOKER : le juge, DEFINER, rend seulement « cette ligne est cachée à ta session MA ».
@@ -254,7 +256,9 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-  select coalesce(public.app_state_ma_verborgen(p_key), false);
+  select public.app_state_grundschluessel(p_key) in ('state:ist', 'state:conf', 'state:conf2', 'state:verf',
+                                                      'state:wa', 'state:qualis', 'state:durchfuehrung')
+     and coalesce(public.app_state_ma_verborgen(p_key), false);
 $$;
 revoke all on function public.app_state_zeile_nur_teil(text) from public, anon;
 grant execute on function public.app_state_zeile_nur_teil(text) to authenticated, service_role;

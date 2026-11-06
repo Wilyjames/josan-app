@@ -19,6 +19,7 @@ export const DF = {
   DOKGESTE: "20261106120200_droits_fuites_dokumente_vor_ganzer_geste.sql",
   META: "20261106120300_droits_fuites_ma_dokumente_meta.sql",
   TEAM: "20261106120400_droits_fuites_team_kontakte.sql",
+  B2: "20261106120500_droits_fuites_b2_verwaltung_medizin.sql",
 };
 /** Les migrations du lot (pour le banc rouge : DF_ROT=1 → la base sans elles). */
 export const DF_ALLE = Object.values(DF);

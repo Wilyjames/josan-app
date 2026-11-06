@@ -529,7 +529,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // d'etre sur la voie le 20.11. Juger a aujourd'hui le laisserait planifier,
   // et ne bloquerait qu'au moment ou il est trop tard pour replanifier.
   // Effet a assumer : planifier loin devient plus severe qu'avant.
-  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten);
+  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
       // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —

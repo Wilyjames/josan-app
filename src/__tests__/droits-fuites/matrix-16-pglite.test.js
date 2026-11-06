@@ -5,7 +5,10 @@
 //  « nachher » avec. Pour chaque rôle :
 //    · les sept clés de B1 : app_state_lesbar, la ligne par la REST, la part ;
 //    · ma_dokumente_meta (pièce médicale / ordinaire), team_kontakte,
-//      dokumente_vor_ganzer_geste, glocke_zurueckziehen sur une cloche du bureau.
+//      dokumente_vor_ganzer_geste, glocke_zurueckziehen sur une cloche du bureau ;
+//    · B2 : state:verwaltung — la ligne REST, la pièce médicale (REST ou part),
+//      la pièce ordinaire, les congés et les coûts (ce que le profil lit, par
+//      l'une ou l'autre voie).
 //  Ce qui doit tenir : aucune lecture d'un profil Dispo ne change sur les sept
 //  clés ; la MA perd la ligne entière et garde sa part ; les vues ne retirent
 //  que ce que la décision retire.
@@ -48,6 +51,10 @@ async function saeen(db) {
   await q("insert into public.dokument_typen (id, name, kategorie) values ($1, 'G25', 'medizinisch'), ($2, 'Erste Hilfe', 'sonstiges')", [T.med, T.frei]);
   await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $3, $4, current_date + 90), ($2, $3, $5, current_date + 90)", [D.med, D.frei, M.anna, T.med, T.frei]);
   await q("insert into public.app_state (key, value, version) values ('state:dokumente', '[]', 1) on conflict (key) do nothing");
+  await q("insert into public.app_state (key, value, version) values ('state:verwaltung', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({
+    dokumentTypen: [{ id: "vt-med", name: "G25", kategorie: "medizinisch", pflicht: true }, { id: "vt-frei", name: "SiPo", kategorie: "schein" }],
+    maDokumente: [{ id: "vd-med", mitarbeiterId: "anna-a", typId: "vt-med", ablaufAm: "2027-01-01" }, { id: "vd-frei", mitarbeiterId: "anna-a", typId: "vt-frei" }],
+    urlaubKonto: { "anna-a": { anspruch: 30 } }, kostenPositionen: [{ id: "vk" }] })]);
   await db.exec("set session_replication_role = origin");
 }
 
@@ -67,6 +74,11 @@ async function messen(db) {
       o.meta_frei = (await q("select count(*)::int n from public.ma_dokumente_meta where id = $1", [D.frei]))[0].n;
       o.team = (await q("select count(*)::int n from public.team_kontakte"))[0].n;
       o.geste = await code(db.query("select public.dokumente_vor_ganzer_geste('state:dokumente', 1)"));
+      const vwRest = (await q("select value from public.app_state where key = 'state:verwaltung'")).map((x) => x.value).join("");
+      const vwTeil = ((await q("select public.app_state_eigen_lesen('state:verwaltung') r"))[0].r || {}).value || "";
+      const vw = vwRest || vwTeil;
+      o.vw = { rest: vwRest ? "R" : "–", med: vw.includes("vd-med") ? 1 : 0, frei: vw.includes("vd-frei") ? 1 : 0,
+        urlaub: vw.includes("urlaubKonto") ? 1 : 0, kosten: vw.includes("kostenPositionen") ? 1 : 0 };
       o.rechte = (await q("select public.authorize('dokumente.medizinisch.select') m, public.authorize('mitarbeiter.select') s, public.authorize('dokumente.meta.select') d"))[0];
       return o;
     });
@@ -93,6 +105,24 @@ describe("Matrice 16 rôles · les sept clés de B1", () => {
       expect(MX.vorher.ma[k], `vorher ${k}`).toMatch(/^LR/);
       expect(MX.nachher.ma[k], `nachher ${k}`).toBe("––e");
     }
+  });
+});
+
+describe("Matrice 16 rôles · B2, state:verwaltung", () => {
+  it("la pièce médicale : seulement avec dokumente.medizinisch.select (ligne entière) ; plus aucun autre profil", () => {
+    for (const n of Object.keys(KONTEN)) {
+      if (n === "ma") continue;
+      expect(MX.nachher[n].vw.med, n).toBe(MX.nachher[n].rechte.m ? 1 : 0);
+      expect(MX.nachher[n].vw.rest, n).toBe(MX.nachher[n].rechte.m ? "R" : "–");
+    }
+  });
+  it("aucune lecture légitime perdue : pièce ordinaire, congés, coûts — ce que chaque profil lisait, il le lit", () => {
+    for (const n of Object.keys(KONTEN)) for (const k of ["frei", "urlaub", "kosten"]) {
+      expect(MX.nachher[n].vw[k], `${n} ${k}`).toBe(MX.vorher[n].vw[k]);
+    }
+  });
+  it("la MA lit toujours sa propre pièce (la part « ma », inchangée)", () => {
+    expect(MX.nachher.ma.vw.med).toBe(MX.vorher.ma.vw.med);
   });
 });
 

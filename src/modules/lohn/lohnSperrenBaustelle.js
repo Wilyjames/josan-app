@@ -39,7 +39,7 @@ export function lohnSperrenBaustelle({ einsaetze = [], sd = null, maDokumente = 
   for (const { m, name, eins } of jePerson.values()) {
     if (!m) { out.push({ name, gruende: [OHNE_AKTE_GRUND] }); continue; }
     const docs = (maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
-    const p = maPlanbarFuerEinsaetze(docs, dokumentTypen || [], eins, sd, jetzt);
+    const p = maPlanbarFuerEinsaetze(docs, dokumentTypen || [], eins, sd, jetzt, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     if (p && !p.planbar) out.push({ name, gruende: (p.gruende || []).map(sperrGrundText) });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name, "de"));
