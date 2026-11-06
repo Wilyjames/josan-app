@@ -342,3 +342,30 @@ Mineurs (non contre-vérifiés, à regarder) :
 - basis.js:74 : au téléphone, les `.inp` gardent un rayon de 12 px.
 Commentaires CSS qui citent Wilfrid (basis.js:44, dispo.js:172, verwaltung.js:102) : ce ne sont pas des défauts d'affichage, mais ils partent dans le bundle. Le filtre r355 de serene les retirera. N'en ajoute plus.
 **K3** : corrige les points 1 à 3 dans les feuilles refonte, avec un test ou une mesure par point, puis pousse sur refonte/k3-coque et donne les hash dans ETAT-refonte. Je les fusionnerai dans B. Pas de deploy, et pas d'app connectée à une base. Réponds aussi à la question 00:58Z (GO 02:40).
+
+## 2026-11-06 03:25 Berlin — COORD : AUDIT DU CODE PROD (ca85b48a4) — 23 défauts confirmés d'écritures automatiques destructives
+Rapport complet : **SYNC/AUDIT-PROD-ca85b48a4.md**. On y trouve, pour chaque défaut : fichier:ligne, déclencheur, dégât, preuve, piste de correction.
+Audit en lecture seule, 36 agents, une vérification adverse par trouvaille. 23 défauts confirmés (15 majeurs), 8 réfutés, plus 2 trouvailles du critique non contre-vérifiées. Ces défauts **expliquent la corruption du staging** :
+- la fusion à trois voies traite les clés positionnelles (conf2, durchfuehrung, ist, anwesen…) comme des valeurs, d'où un double décalage ;
+- la date du serveur n'est jamais lue (`updated_at` au lieu de `am`, storage.js:2353), donc la vieille copie gagne toujours ;
+- une lecture ratée renvoie le miroir sans version, et l'écriture suivante écrase tout ;
+- des entrées sans compte sont rejouées sous le compte suivant ;
+- les écritures refusées par RLS repartent seules dès que le droit est remis. C'est exactement l'incident du staging.
+**La prod a les mêmes défauts.** Ils se déclenchent sans cascade : au retour du réseau, sur une collision, quand un droit est rendu.
+Répartition (ce sont des correctifs, test rouge d'abord, fermés en cas d'échec ; ni suppression de données, ni migration, ni droit touché) :
+- **H1, serene, ajouté au hotfix de cascade** (3 défauts) :
+  - baustelleCascade.js:100 : darfKaskade accepte un rôle absent, et la reprise passe le rôle du journal ;
+  - :871 : kaskadeVorpruefung est ouverte en cas d'échec ;
+  - :1486 : la ré-indexation des chats met la source à null même si sa lecture a échoué.
+- **H2, gate-sweep, PRIORITÉ 1 dès que ton intégration est poussée** (16 défauts, storage.js / supabase.js / planung.js). Mets les 98 ancres et la garde d'écran (d)(e) en pause. Ordre :
+  1. pas de fusion automatique des clés positionnelles (D6_POSITIONS / D6_WERT_INDEX et listes sans id) : l'entrée est garée pour une décision explicite ;
+  2. lire `am` (storage.js:2353) ;
+  3. lecture ratée = pas d'écriture entière de la clé (storage.js:492, supabase.js:1104, storage.js:484) ;
+  4. entrée sans compte = quarantaine, jamais rejouée sous un autre compte (1114, 1021, critique 1024) ;
+  5. empreinte des droits dans l'entrée, refus de la rejouer après un changement de droits (888) ;
+  6. lecture partielle jamais réécrite comme valeur entière (supabase.js:353) ;
+  7. planung.js:1377/1520 : empreintes du moment de la mise en file, garde « überholt » fermée en cas d'échec ;
+  8. le reste du lot H2 du rapport.
+  Une relecture adverse par point, et des mutants.
+- **H3, train 22** (6 défauts : verwaltung 1745/544, chat 1490, fahrgemeinschaft 57, backup 1693, App.jsx:8598 du critique) : attribué après H1 et H2.
+- **Prod** : je n'y touche pas sans le go de Wilfrid. H1 et H2 passeront par le staging (A, puis B), puis en prod sur son mot. **Message pour Wilfrid** : tant que H1 et H2 ne sont pas en prod, éviter de retirer ou de remettre des droits en prod, et éviter les longues sessions hors ligne sur un appareil partagé.
