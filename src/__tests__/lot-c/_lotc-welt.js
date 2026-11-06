@@ -141,7 +141,7 @@ export function welt(saat = 31103) {
   W["state:tankbelegzuordnung"] = Object.fromEntries(Array.from({ length: 30 }, (_, k) => [`fb${k}`, { kasten: `K${k}`, wer: name((k % 4) + 1) }]));
   // --- LAUF 4 ln-l123 L-2 : Kanal SAKRA, LN-Klärung, LN-Anfragen (Parts des MA) ----
   W["state:sakrakanal"] = { messages: Array.from({ length: 60 }, (_, k) => ({ id: `sk${k}`, ts: `2026-11-0${1 + (k % 5)}T08:${String(k % 60).padStart(2, "0")}:00Z`,
-    vonName: k % 5 === 0 ? name(1) : "LN-Management", vonId: k % 5 === 0 ? mid(1) : "", vonRolle: k % 5 === 0 ? "sakra" : "lnb",
+    vonName: k % 5 === 0 && k % 4 !== 1 ? name(1) : "LN-Management", vonId: k % 5 === 0 && k % 4 !== 1 ? mid(1) : "", vonRolle: k % 5 === 0 && k % 4 !== 1 ? "sakra" : "lnb",
     text: k % 4 === 1 ? GEHEIM_M2 : `Kanal ${k}`, gelesenVon: [],
     ...(k % 4 === 1 ? { an: { id: mid(2), name: name(2) } } : k % 4 === 2 ? { anListe: [{ id: mid(1), name: name(1) }] } : {}) })) };
   W["state:lnklaerung"] = wochen.slice(0, 4).flatMap((tag, w) => Array.from({ length: 8 }, (_, bi) => ({ id: `kl${w}-${bi}`,
