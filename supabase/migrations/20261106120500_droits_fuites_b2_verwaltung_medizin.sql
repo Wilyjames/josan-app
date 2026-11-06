@@ -97,7 +97,7 @@
 --     public.app_state_verwaltung_dispo_sicht(jsonb), public.app_state_verwaltung_med_eintraege(jsonb, text[]),
 --     public.app_state_verwaltung_frei_typen(jsonb),
 --     public.app_state_js_wahr(jsonb), public.app_state_js_tag(jsonb);
---   rejouer glocke_zurueckziehen de 20261106120100, glocke_meldungen de 20261026230400, verlauf_seite de
+--   (140300 d'anrufen posée ? la défaire d'abord) ; rejouer glocke_zurueckziehen de 20261106120100, glocke_meldungen de 20261106140200 (m6 d'anrufen ; sans 140200 : de 20261026230400), verlauf_seite de
 --   20261103177500, verlauf_richtigstellungen / verlauf_zu_refs de 20261103177600, la policy event_log_select
 --   (authorize('verlauf.select')) sur event_log et ses partitions, event_log_partition_anlegen de 20260717000003.
 -- =============================================================================
