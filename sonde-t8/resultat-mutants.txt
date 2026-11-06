@@ -1,0 +1,11 @@
+M8a_MK_tiroir_catch_muet : TUÉ par h2bis-tour8.test.js
+M8b_bandeau_kollege_muet : TUÉ par h2bis-tour8.test.js
+M8c_tiroir_kollege_parle_fichier : TUÉ par h2bis-tour8.test.js
+M8d_mic_rappel_retire : TUÉ par h2bis-tour8.test.js
+M8e_mic_rappel_pour_kollege_seul : TUÉ par h2bis-tour8.test.js
+M8f_bandeau_datei_muet : SURVIT
+M8g_tiroir_sans_err : TUÉ par h2bis-tour8.test.js
+M8h_tiroir_kollege_texte_faux : TUÉ par h2bis-tour8.test.js
+M8i_bandeau_kollege_phrase_fichier : TUÉ par h2bis-tour8.test.js
+M8j_bandeau_inverse_gestes : TUÉ par h2bis-tour7.test.js
+FIN

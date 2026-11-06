@@ -1,0 +1,106 @@
+{
+ "datei": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 1,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": "🗑Version des Kollegen behalten?× state:t7 Deine Version ist als Datei gesichert. Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pfli",
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": {
+   "dl": 1,
+   "meldung": "Kein NetzDeine Eingaben werden gespeichert und später gesendet.Du siehst zuletzt geladene Daten.Eingabe verworfen — sie liegt im Papierkorb. | Eingabe verworfen — sie liegt im Papierkorb.",
+   "boite": null,
+   "file": false,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.4502709759587521",
+   "FAILED /assets/supabase-DY8ITKql.js",
+   "FAILED /assets/supabase-DY8ITKql.js"
+  ]
+ },
+ "kollege": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": "🗑Version des Kollegen behalten?× state:t7 Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pflicht) AbbrechenVersion des Kollegen beha",
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": {
+   "dl": 0,
+   "meldung": "Kein NetzDeine Eingaben werden gespeichert und später gesendet.Du siehst zuletzt geladene Daten.Eingabe verworfen — sie liegt im Papierkorb. | Eingabe verworfen — sie liegt im Papierkorb.",
+   "boite": null,
+   "file": false,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.018916920953541805",
+   "FAILED /assets/supabase-DY8ITKql.js",
+   "FAILED /assets/supabase-DY8ITKql.js"
+  ]
+ },
+ "kollege_echec": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": "🗑Version des Kollegen behalten?× state:t7 Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pflicht) AbbrechenVersion des Kollegen beha",
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": 1
+  },
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.9361606166232608"
+  ]
+ },
+ "datei_echec_apres_fichier": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 1,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": "🗑Version des Kollegen behalten?× state:t7 Deine Version ist als Datei gesichert. Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden. Grund (Pfli",
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": {
+   "dl": 1,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": 1
+  },
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.05295667816756078"
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "datei": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": null,
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.02145702042420128",
+   "FAILED /assets/ausstandDatei-ChsgakBJ.js"
+  ]
+ },
+ "kollege": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": null,
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.7483222445791018",
+   "FAILED /assets/ausstandDatei-ChsgakBJ.js"
+  ]
+ },
+ "kollege_echec": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": null,
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.42126881749897804",
+   "FAILED /assets/ausstandDatei-ChsgakBJ.js"
+  ]
+ },
+ "datei_echec_apres_fichier": {
+  "sw": true,
+  "reseauCoupe": false,
+  "vor": {
+   "dl": 0,
+   "meldung": "Kein Netz1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.Du siehst zuletzt geladene Daten.1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wird ",
+   "boite": null,
+   "file": true,
+   "err": null,
+   "log": [],
+   "panne": null
+  },
+  "nach": null,
+  "netz": [
+   "FAILED /assets/__sonde_inexistant.js?x=0.8559484596391976",
+   "FAILED /assets/ausstandDatei-ChsgakBJ.js"
+  ]
+ }
+}
