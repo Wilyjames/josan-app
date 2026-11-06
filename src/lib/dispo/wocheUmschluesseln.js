@@ -90,7 +90,7 @@ const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "
 const tagVon = (m) => (m && /^\d$/.test(t(m.tag)) ? Number(m.tag) : null);
 
 /** Une copie du Kasten réduite aux jours `behalten` (les autres vidés). */
-function kastenTeil(b, behalten) {
+export function kastenTeil(b, behalten) {
   const k = kopie(b);
   //  Le titre EFFECTIF d'un jour gardé ne change pas : un Kasten qui ne
   //  portait son titre qu'au lundi le garde sur ses jours actifs gardés.
