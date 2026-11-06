@@ -70,3 +70,7 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
   - K02b (Beleg 40 €, fehlendes Geld, puis Nachreichen +5 €) : VERT (dette ≤ 50 €).
   - **K03b ROUGE** : Rückzahlung de 50 € encore OFFEN → Beleg tardif 40 € accepté (−10 au konto) → Rückzahlung soldée « zurückgezahlt » 50 € → saldo −10 €. L'homme a rendu tout ce qu'il a reçu et doit encore 10 €, qui partent au Lohnabzug. La garde ne regarde que `status === "erledigt"`.
 - Attendu (décision de l'auditeur, même analogie (24)/W34 que B) : refuser aussi le dépôt quand une Rückzahlung `offen` existe sur l'Anfrage (le manager rouvre/annule d'abord), ou ramener la Rückzahlung ouverte au reste (`rueckforderungBetrag`). Refuser est le plus sûr.
+
+### kosten-k02 @ 6cf716d4d (B.kosten, décision A « Beleg gardé sans différence ») — K01/K02/K04 ACCEPTÉS, K03 À COMPLÉTER
+- Rejoués sur 6cf716d4d : k01, k02, k03 VERTS ; k02-rueckweg-rejeu (lot) VERT ; k04-doku-verdrahtung (lot) ROUGE sur a1f95e4a4, VERT ici — remplacement de mon k04 accepté (mon banc comparait deux appels de la fonction pure, rouge par construction).
+- **K03b toujours ROUGE** : Rückzahlung de 50 € encore `offen` → Beleg tardif 40 € → différence −10 posée → Rückzahlung soldée 50 € → saldo −10. La garde lit `storno_vorschuss` OU Rückzahlung `erledigt` ; une Rückzahlung `offen` est aussi une avance déjà réclamée en entier. Attendu : traiter `offen` comme `erledigt` (differenzGesperrt) — ou réduire la Rückzahlung ouverte du montant justifié.
