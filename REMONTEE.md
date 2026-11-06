@@ -98,3 +98,8 @@ abwesenheit/ext09-urlaub-lohn-genau-einmal → hébergement conservé au centime
 (Lohn-Manager) : la garde serveur refuse à l'Einsatzleitung la réécriture de ces cases, la
 renumérotation tombe, et le décalage R1 reste précisément sur les pointages contrôlés.
 Règle pour toute tête suivante de B.r1 : rejouer r1r5v-verdict + zf06-verdict-server avant d'accepter.
+
+| Constat | Correctif | Verdict | Preuve |
+|---|---|---|---|
+| R3 | B.stat · coord/stat-kosten 35f448e78 | **ACCEPTÉ.** L'estimation ne se tait que dans les mois du réel (`echteKraftstoffMonate`) : septembre garde 40 €, octobre = 60 € réels (pas 60 + 30), année = 100 €. | bancs/r3 (mon banc d'origine) 3/3 vert ; bancs/verdicts/r3v-verdict.test.js 3/3 ; voisins `src/modules/statistik/__tests__/` + r3b + r2b : 103 fichiers / 899 tests verts. |
+| R2 (suite) | B.stat · 35f448e78 + `TABLEAU/stat-kosten-app-r2.patch` (jeton) | **ACCEPTÉ pour GfCockpit, Cockpit (trend) et les Firmenergebnisse de FinanzenView ; R2 reste OUVERT pour 2 lecteurs** : le `buildGeld` propre à FinanzenView (`App.jsx:17014`, lu l.17179/17190/17194/17558 — Lohn par semaine/mois) n'a toujours ni `befund` ni porte ; `dokumentation/repository.js:780` idem. | patch `git apply --check` OK, esbuild App.jsx OK ; r2v 4/4. |
