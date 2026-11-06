@@ -56,7 +56,7 @@ function klammernPaarig(s) {
 }
 export function anrufHref(tel) {
   // n2 : « (0171) … » — la parenthèse d'ouverture en tête ne cache que l'indicatif
-  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*([\d\s/.-]*)\)/, "$1");
+  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*(\d[\d\s/.-]*)\)/, "$1");   // n4 (tour 3) : la paire de tête n'est jamais vide
   if (!s || /[^0-9\s+()/.-]/.test(s) || s.indexOf("+", 1) !== -1 || !klammernPaarig(s)) return "";
   const z = s.replace(/\D/g, "");
   let d;

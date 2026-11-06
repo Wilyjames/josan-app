@@ -27,6 +27,9 @@ const MA1   = "00000000-0000-4000-8000-0000a4100003";
 const MA2   = "00000000-0000-4000-8000-0000a4100004";
 const MA3   = "00000000-0000-4000-8000-0000a4100005";   // fiche supprimée
 const MA4   = "00000000-0000-4000-8000-0000a4100006";   // mitarbeiter_id ≠ source_key
+const INAKTIV = "00000000-0000-4000-8000-0000a4100007"; // bureau, profil inactif (S1)
+const OHNE_ROLLE = "00000000-0000-4000-8000-0000a4100008"; // profil sans rôle (S2)
+const FREMD = "00000000-0000-4000-8000-0000a4100009";   // compte sans profil (S5)
 
 let db, M1, M2, M3, M4;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -50,7 +53,8 @@ beforeAll(async () => {
   M4 = await wert("insert into public.mitarbeiter (id, source_key, name) values (gen_random_uuid(), 'MA-A04', 'Vierter Mann') returning id");
   await db.exec(`insert into auth.users (id, email) values
     ('${DISPO}', 'leitung@beispiel.de'), ('${MA1}', 'ma1@beispiel.de'), ('${MA2}', 'ma2@beispiel.de'),
-    ('${MA3}', 'ma3@beispiel.de'), ('${MA4}', 'ma4@beispiel.de');`);
+    ('${MA3}', 'ma3@beispiel.de'), ('${MA4}', 'ma4@beispiel.de'),
+    ('${INAKTIV}', 'alt@beispiel.de'), ('${OHNE_ROLLE}', 'ohne@beispiel.de'), ('${FREMD}', 'fremd@beispiel.de');`);
   await db.query(`insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
       ($1, 'leitung@beispiel.de', 'disposition', 'einsatzleiter', '{}', true, null, null),
       ($2, 'ma1@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-A01', $4),
@@ -60,6 +64,14 @@ beforeAll(async () => {
       ($1, 'ma3@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-A03', $3),
       ($2, 'ma4@beispiel.de', 'mitarbeiter', null, '{}', true, 'MA-FALSCH', $4)`,
     [MA3, MA4, M3, M4]);
+  await db.query(`insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
+      ($1, 'alt@beispiel.de', 'disposition', 'einsatzleiter', '{}', false, null, null)`, [INAKTIV]);
+  // S2 : un profil SANS rôle — si le schéma refuse un rôle nul, on le pose sans contrainte, le temps du banc
+  await db.exec("alter table public.profiles alter column role drop not null").catch(() => {});
+  await db.exec("alter table public.profiles disable trigger user").catch(() => {});
+  await db.query(`insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id, mitarbeiter_uuid) values
+      ($1, 'ohne@beispiel.de', null, null, '{}', true, null, null)`, [OHNE_ROLLE]);
+  await db.exec("alter table public.profiles enable trigger user").catch(() => {});
 }, 300000);
 
 afterAll(async () => { if (db) await db.close(); });
@@ -155,7 +167,7 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
 
   it("S12 bis — une ligne posée par le serveur garde son Melder quand la copie KV la reprend", async () => {
     await als(MA1);
-    await senden([meldung("s12b")]);
+    await senden([meldung("s12b", { alt: "weg" })]);   // S8 : une clé ancienne que la copie KV ne porte plus
     await db.query("select set_config('request.jwt.claims', '', false)");
     const kv = [{ id: "s12b", an: "dispo:einsatzleiter", typ: "ma_notfall", prioritaet: "kritisch", titel: "🚨 Notfall-Standort",
       text: "Standort", ziel: { view: "msgs" }, anrufen_ma: "MA-A02", dateien: ["f2"] }];
@@ -178,6 +190,23 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
     const ma = await lesen();
     expect(ma.length).toBe(1);                         // la lecture elle-même ne change pas
     expect(ma[0].daten).toEqual({ dateien: ["f3"] });
+  });
+
+  it("m6 bis (S1, S2, S5) — inactif, sans rôle, sans profil : pas de Melder", async () => {
+    await als(MA1);
+    await senden([meldung("m6b", { dateien: ["f4"] })]);
+    const lesen = async () => (await q("select quelle_id, daten from public.glocke_meldungen(null) where quelle_id = 'm6b'"));
+    await als(DISPO);
+    expect((await lesen())[0].daten).toEqual({ dateien: ["f4"], anrufen_ma: "MA-A01" });   // le témoin
+    for (const [wer, sub] of [["S1 bureau inactif", INAKTIV], ["S2 sans rôle", OHNE_ROLLE], ["S5 sans profil", FREMD]]) {
+      await als(sub);
+      const z = await lesen();
+      for (const x of z) expect(x.daten, wer).toEqual({ dateien: ["f4"] });
+    }
+    // au moins un des trois lit la ligne : sinon le banc ne prouverait rien
+    let gelesen = 0;
+    for (const sub of [INAKTIV, OHNE_ROLLE, FREMD]) { await als(sub); gelesen += (await lesen()).length; }
+    expect(gelesen).toBeGreaterThan(0);
   });
 
   it("les trois fonctions gardent leur forme : SECURITY DEFINER, search_path vide, mêmes signatures, mêmes droits", async () => {

@@ -192,6 +192,9 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
     // m5 : les parenthèses vont par paires, jamais vides
     ["0171) 1234567", ""], ["(0171))) 1234567", ""], ["0171 () 1234567", ""], ["((0171)) 1234567", ""],
     ["0171 1234567)", ""], ["0171 (1234567", ""], ["+49 (171 1234567", ""],
+    // tour 3 : K9 parenthèses imbriquées, n4 paire vide en tête
+    ["((0171) 1234567", ""], ["0171 ((123) 4567", ""], ["0171 ((123)) 4567", ""],
+    ["()0171 1234567", ""], ["() 0171 1234567", ""], ["(   )0171 1234567", ""],
   ])("%j → %j", (ein, aus) => { expect(anrufHref(ein)).toBe(aus); });
   it("n3 — le commentaire de ContactActions décrit la règle d'aujourd'hui", () => {
     const src = fs.readFileSync("src/components/ContactActions.jsx", "utf8");
