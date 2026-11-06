@@ -133,6 +133,7 @@ Wilfrid : « les fenêtres ne doivent écrire que quand c'est nécessaire… pas
 - Invariants App.jsx 22520 / roles.js 1901 / styles.js 21440.
 - Pas de main, pas de PR, pas de force-push, pas de stash, pas de commentaire GitHub.
 - Aucun secret et aucune donnée personnelle, ni dans le bus ni dans un commit.
+- Une fenêtre qui a fini (dernier RENDU ou VERDICT, plus d étape suivante) est ARCHIVÉE au passage suivant, après sa passation (Wilfrid, 21:20Z).
 - Pour une nouvelle fenêtre : create_session avec clone_depth 100000, attendre l'événement « init », envoyer le prompt, vérifier qu'elle démarre. Avant de dire qu'une fenêtre est bloquée, la regarder avec get_session.
 - Seul A parle des décisions et des déploiements à Wilfrid. B et C peuvent lui répondre s'il leur écrit directement, et le signalent à A par INFO.
 
