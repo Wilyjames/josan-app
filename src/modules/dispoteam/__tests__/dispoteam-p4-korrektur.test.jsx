@@ -147,16 +147,16 @@ describe("m7 · après dispo_status_setzen, mon statut local suit tout de suite"
 });
 
 describe("m-b · le panneau passe la vue locale à meinStatusSpeichern (m7 branché)", () => {
-  it("mode serveur : rpc = dispoRpc et lokal pose { basis, sicht } ; démo : pas de rpc", async () => {
-    const { meinStatusAufruf } = await import("../components/DispoTeamPanel.jsx");
-    const { dispoRpc } = await import("../nachrichtenRepository.js");
-    const setLokal = vi.fn(), setDispoProfiles = vi.fn();
-    const a = meinStatusAufruf({ dispoProfiles: P, ich: TOM, status: null, setDispoProfiles, setLokal, demo: false });
-    expect(a.rpc).toBe(dispoRpc);
-    expect(a.schreiben).toBe(setDispoProfiles);
+  it("mode serveur : la RPC et lokal → { basis, sicht } ; branché dans le panneau", async () => {
+    const { meinStatusAufruf } = await import("../modern.js");
+    const setLokal = vi.fn(), setDispoProfiles = vi.fn(), rpc = vi.fn();
+    const a = meinStatusAufruf({ dispoProfiles: P, ich: TOM, status: null, setDispoProfiles, setLokal, rpc });
+    expect([a.rpc, a.schreiben]).toEqual([rpc, setDispoProfiles]);
     expect(typeof a.lokal).toBe("function");
     a.lokal({ x: 1 });
     expect(setLokal).toHaveBeenCalledWith({ basis: P, sicht: { x: 1 } });
-    expect(meinStatusAufruf({ dispoProfiles: P, ich: TOM, status: null, setDispoProfiles, setLokal, demo: true }).rpc).toBeNull();
+    const fs = await import("node:fs");
+    const panel = fs.readFileSync(new URL("../components/DispoTeamPanel.jsx", import.meta.url), "utf8");
+    expect(panel).toMatch(/meinStatusSpeichern\(meinStatusAufruf\(\{[^}]*setLokal, rpc: DEMO \? null : dispoRpc \}\)\)/);
   });
 });

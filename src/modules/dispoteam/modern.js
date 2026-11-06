@@ -296,6 +296,11 @@ export async function meinStatusSpeichern({ dispoProfiles, ich, status, schreibe
   return antwort;
 }
 
+/** m-b : die Argumente, mit denen das Panel (MeinStatus) meinStatusSpeichern ruft — im Server-Modus
+ *  mit der RPC UND der lokalen Sicht (m7). Gebankt (dispoteam-p4-korrektur). */
+export const meinStatusAufruf = ({ dispoProfiles, ich, status, setDispoProfiles, setLokal, rpc = null }) =>
+  ({ dispoProfiles, ich, status, schreiben: setDispoProfiles, rpc, lokal: (v) => setLokal({ basis: dispoProfiles, sicht: v }) });
+
 const SEGMENTE = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("de", { granularity: "grapheme" }) : null;
 const BILD = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
 /** Eine Nachricht aus 1 bis 3 Emojis (und Leerraum) → groß. */

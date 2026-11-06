@@ -25,7 +25,7 @@ import {
   gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -589,11 +589,6 @@ const GESEHEN_KEY = "josan.dispoteam.reaktionen.gesehen";
 function reaktionenGesehenLesen() { try { const l = JSON.parse(localStorage.getItem(GESEHEN_KEY) || "[]"); return new Set(Array.isArray(l) ? l : []); } catch { return new Set(); } }
 function reaktionenGesehenMerken(set) { try { localStorage.setItem(GESEHEN_KEY, JSON.stringify([...set].slice(-500))); } catch { /* privates Fenster */ } }
 
-/** m-b : die Argumente, mit denen das Panel meinStatusSpeichern ruft — im Server-Modus mit
- *  dispoRpc UND der lokalen Sicht (m7), in der Demo ohne RPC. Gebankt (dispoteam-p4-korrektur). */
-export const meinStatusAufruf = ({ dispoProfiles, ich, status, setDispoProfiles, setLokal, demo = DEMO }) =>
-  ({ dispoProfiles, ich, status, schreiben: setDispoProfiles, rpc: demo ? null : dispoRpc, lokal: (v) => setLokal({ basis: dispoProfiles, sicht: v }) });
-
 /** 06.11 · Teil 4.3 : mein Status — NUR mein Eintrag in state:dispoprofiles (setDispoProfiles). */
 function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
   const [offen, setOffen] = useState(false);
@@ -605,7 +600,7 @@ function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
     const status = wahl ? statusBauen(wahl) : null;
     try {
       // Nur MEIN Eintrag — statusSpeichern weist alles andere ab, bevor geschrieben wird.
-      const ok = await meinStatusSpeichern(meinStatusAufruf({ dispoProfiles, ich, status, setDispoProfiles, setLokal }));
+      const ok = await meinStatusSpeichern(meinStatusAufruf({ dispoProfiles, ich, status, setDispoProfiles, setLokal, rpc: DEMO ? null : dispoRpc }));
       setOffen(false);
       if (ok !== false) toast && toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
     } catch (e) { toast && toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
