@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T20:15:51.502Z",
+ "erzeugtAm": "2026-11-06T20:33:20.050Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -1439,6 +1439,11 @@
     "zeile": 29
    },
    {
+    "anker": "fz-prot-ma-unbekannt",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 141
+   },
+   {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 125
@@ -1727,6 +1732,31 @@
     "anker": "josan-warum-text",
     "datei": "src/modules/smart/components/JosanBand.jsx",
     "zeile": 83
+   },
+   {
+    "anker": "katalog",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "katalog-gesperrt",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "katalog-leer",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 99
+   },
+   {
+    "anker": "katalog-oeffnen",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "katalog-suche",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 86
    },
    {
     "anker": "kette.abbrechen",
@@ -2299,6 +2329,51 @@
     "zeile": 19
    },
    {
+    "anker": "lage-ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 246
+   },
+   {
+    "anker": "lage-ma-dimension",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 274
+   },
+   {
+    "anker": "lage-ma-dimension-oeffnen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 277
+   },
+   {
+    "anker": "lage-ma-grund",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "lage-ma-horizont",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "lage-ma-nachweis",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "lage-ma-offen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "lage-ma-punkt",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "lage-ma-stumm",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 248
+   },
+   {
     "anker": "ln-unterwegs",
     "datei": "src/components/UnterwegsLeiste.jsx",
     "zeile": 232
@@ -2544,6 +2619,56 @@
     "zeile": 276
    },
    {
+    "anker": "lohn.buero-personal",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "lohn.buero-personal.form",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 231
+   },
+   {
+    "anker": "lohn.buero-personal.geloescht",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "lohn.buero-personal.leer",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 200
+   },
+   {
+    "anker": "lohn.buero-personal.loeschen",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "lohn.buero-personal.nur-verwaltung",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "lohn.buero-personal.satz-ab",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 259
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen.feldsperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 197
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen.wer",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 191
+   },
+   {
     "anker": "ma-antrag-zurueckgezogen",
     "datei": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx",
     "zeile": 30
@@ -2669,6 +2794,11 @@
     "zeile": 157
    },
    {
+    "anker": "ma.einsatzbereich",
+    "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
+    "zeile": 37
+   },
+   {
     "anker": "ma.nk-erklaerung",
     "datei": "src/modules/audit/components/MaNkErklaerungen.jsx",
     "zeile": 71
@@ -2702,6 +2832,51 @@
     "anker": "ma.nk-erklaerungen-ungelesen",
     "datei": "src/modules/audit/components/MaNkErklaerungen.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "mat.abgleich",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 100
+   },
+   {
+    "anker": "mat.abgleich.artikel",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "mat.abgleich.ergebnis",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "mat.abgleich.namen",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 172
+   },
+   {
+    "anker": "mat.abgleich.namen-unbekannt",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 211
+   },
+   {
+    "anker": "mat.abgleich.namensgruppe",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "mat.abgleich.ohne-artikel",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "mat.abgleich.vereinheitlichen",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "mat.abgleich.zeile",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 113
    },
    {
     "anker": "menue-eintrag-",
@@ -2771,7 +2946,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 379
+    "zeile": 383
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -3377,6 +3552,91 @@
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
     "zeile": 120
+   },
+   {
+    "anker": "start.ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 170
+   },
+   {
+    "anker": "start.ma.alles",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 207
+   },
+   {
+    "anker": "start.ma.countdown",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "start.ma.heute",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "start.ma.kw",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "start.ma.mehr",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 254
+   },
+   {
+    "anker": "start.ma.naechste",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 181
+   },
+   {
+    "anker": "start.ma.ohne-plan",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "start.ma.stand",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "start.ma.tag",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 223
+   },
+   {
+    "anker": "start.ma.tun",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "start.ma.woche",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "start.ma.woche.zahl",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 217
+   },
+   {
+    "anker": "start.push-einladung",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "start.push-einladung.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "start.push-installieren",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "start.push-installieren.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 56
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -4416,6 +4676,31 @@
     "zeile": 83
    },
    {
+    "anker": "katalog",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "katalog-gesperrt",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "katalog-leer",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 99
+   },
+   {
+    "anker": "katalog-oeffnen",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "katalog-suche",
+    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
+    "zeile": 86
+   },
+   {
     "anker": "kundenmodus",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 81
@@ -4459,6 +4744,51 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "lage-ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 246
+   },
+   {
+    "anker": "lage-ma-dimension",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 274
+   },
+   {
+    "anker": "lage-ma-dimension-oeffnen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 277
+   },
+   {
+    "anker": "lage-ma-grund",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "lage-ma-horizont",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "lage-ma-nachweis",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "lage-ma-offen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "lage-ma-punkt",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "lage-ma-stumm",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 248
    },
    {
     "anker": "ln-unterwegs",
@@ -4646,6 +4976,56 @@
     "zeile": 329
    },
    {
+    "anker": "lohn.buero-personal",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "lohn.buero-personal.form",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 231
+   },
+   {
+    "anker": "lohn.buero-personal.geloescht",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "lohn.buero-personal.leer",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 200
+   },
+   {
+    "anker": "lohn.buero-personal.loeschen",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "lohn.buero-personal.nur-verwaltung",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "lohn.buero-personal.satz-ab",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 259
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen.feldsperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 197
+   },
+   {
+    "anker": "lohn.buero-personal.umstellen.wer",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 191
+   },
+   {
     "anker": "ma-antrag-zurueckgezogen",
     "datei": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx",
     "zeile": 30
@@ -4776,6 +5156,11 @@
     "zeile": 157
    },
    {
+    "anker": "ma.einsatzbereich",
+    "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
+    "zeile": 37
+   },
+   {
     "anker": "ma.nk-erklaerung",
     "datei": "src/modules/audit/components/MaNkErklaerungen.jsx",
     "zeile": 71
@@ -4811,6 +5196,51 @@
     "zeile": 44
    },
    {
+    "anker": "mat.abgleich",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 100
+   },
+   {
+    "anker": "mat.abgleich.artikel",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "mat.abgleich.ergebnis",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "mat.abgleich.namen",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 172
+   },
+   {
+    "anker": "mat.abgleich.namen-unbekannt",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 211
+   },
+   {
+    "anker": "mat.abgleich.namensgruppe",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "mat.abgleich.ohne-artikel",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "mat.abgleich.vereinheitlichen",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "mat.abgleich.zeile",
+    "datei": "src/modules/material/components/LagerAbgleich.jsx",
+    "zeile": 113
+   },
+   {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
     "zeile": 1146
@@ -4823,7 +5253,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 379
+    "zeile": 383
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -5274,6 +5704,91 @@
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
     "zeile": 120
+   },
+   {
+    "anker": "start.ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 170
+   },
+   {
+    "anker": "start.ma.alles",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 207
+   },
+   {
+    "anker": "start.ma.countdown",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "start.ma.heute",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "start.ma.kw",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "start.ma.mehr",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 254
+   },
+   {
+    "anker": "start.ma.naechste",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 181
+   },
+   {
+    "anker": "start.ma.ohne-plan",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "start.ma.stand",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "start.ma.tag",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 223
+   },
+   {
+    "anker": "start.ma.tun",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "start.ma.woche",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "start.ma.woche.zahl",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 217
+   },
+   {
+    "anker": "start.push-einladung",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "start.push-einladung.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "start.push-installieren",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "start.push-installieren.ja",
+    "datei": "src/modules/notifications/components/PushEinladung.jsx",
+    "zeile": 56
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -6962,31 +7477,6 @@
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 786
-   },
-   {
-    "anker": "katalog",
-    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
-    "zeile": 70
-   },
-   {
-    "anker": "katalog-gesperrt",
-    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
-    "zeile": 88
-   },
-   {
-    "anker": "katalog-leer",
-    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
-    "zeile": 99
-   },
-   {
-    "anker": "katalog-oeffnen",
-    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
-    "zeile": 119
-   },
-   {
-    "anker": "katalog-suche",
-    "datei": "src/modules/smart/components/KatalogSchirm.jsx",
-    "zeile": 86
    },
    {
     "anker": "katalog.tor",
@@ -10019,6 +10509,11 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
    },
    {
     "anker": "teamleiter-praesenz-kontrolle",
@@ -19426,6 +19921,11 @@
     "zeile": 813
    },
    {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
+   },
+   {
     "anker": "lm-volet-zeit",
     "datei": "src/legacy/App.jsx",
     "zeile": 16678
@@ -21202,51 +21702,6 @@
     "zeile": 19
    },
    {
-    "anker": "lage-ma",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 246
-   },
-   {
-    "anker": "lage-ma-dimension",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 274
-   },
-   {
-    "anker": "lage-ma-dimension-oeffnen",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 277
-   },
-   {
-    "anker": "lage-ma-grund",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 297
-   },
-   {
-    "anker": "lage-ma-horizont",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "lage-ma-nachweis",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "lage-ma-offen",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 59
-   },
-   {
-    "anker": "lage-ma-punkt",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "lage-ma-stumm",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 248
-   },
-   {
     "anker": "lage-ma.tor",
     "datei": "src/legacy/App.jsx",
     "zeile": 19961
@@ -22032,91 +22487,6 @@
     "zeile": 164
    },
    {
-    "anker": "start.ma",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 170
-   },
-   {
-    "anker": "start.ma.alles",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 207
-   },
-   {
-    "anker": "start.ma.countdown",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 150
-   },
-   {
-    "anker": "start.ma.heute",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 183
-   },
-   {
-    "anker": "start.ma.kw",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 173
-   },
-   {
-    "anker": "start.ma.mehr",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 254
-   },
-   {
-    "anker": "start.ma.naechste",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 181
-   },
-   {
-    "anker": "start.ma.ohne-plan",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 212
-   },
-   {
-    "anker": "start.ma.stand",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 176
-   },
-   {
-    "anker": "start.ma.tag",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 223
-   },
-   {
-    "anker": "start.ma.tun",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 201
-   },
-   {
-    "anker": "start.ma.woche",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 214
-   },
-   {
-    "anker": "start.ma.woche.zahl",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 217
-   },
-   {
-    "anker": "start.push-einladung",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 85
-   },
-   {
-    "anker": "start.push-einladung.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 93
-   },
-   {
-    "anker": "start.push-installieren",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "start.push-installieren.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 56
-   },
-   {
     "anker": "vorlage-unterschrift",
     "datei": "src/components/VorlageUnterschrift.jsx",
     "zeile": 64
@@ -22249,6 +22619,11 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
    },
    {
     "anker": "ma-anwesenheit-",
@@ -23210,51 +23585,6 @@
     "anker": "mat-volet-woche",
     "datei": "src/legacy/App.jsx",
     "zeile": 15616
-   },
-   {
-    "anker": "mat.abgleich",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 100
-   },
-   {
-    "anker": "mat.abgleich.artikel",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 101
-   },
-   {
-    "anker": "mat.abgleich.ergebnis",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 118
-   },
-   {
-    "anker": "mat.abgleich.namen",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 172
-   },
-   {
-    "anker": "mat.abgleich.namen-unbekannt",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 211
-   },
-   {
-    "anker": "mat.abgleich.namensgruppe",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 183
-   },
-   {
-    "anker": "mat.abgleich.ohne-artikel",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 153
-   },
-   {
-    "anker": "mat.abgleich.vereinheitlichen",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 188
-   },
-   {
-    "anker": "mat.abgleich.zeile",
-    "datei": "src/modules/material/components/LagerAbgleich.jsx",
-    "zeile": 113
    },
    {
     "anker": "mat.baustelle",
@@ -26981,67 +27311,67 @@
    {
     "anker": "planung.ablehnen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 550
+    "zeile": 566
    },
    {
     "anker": "planung.adressen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 604
+    "zeile": 620
    },
    {
     "anker": "planung.adressen-baustellen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 614
+    "zeile": 630
    },
    {
     "anker": "planung.adressen-erfassen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 608
+    "zeile": 624
    },
    {
     "anker": "planung.adressen-personen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 621
+    "zeile": 637
    },
    {
     "anker": "planung.alle-uebernehmen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 586
+    "zeile": 602
    },
    {
     "anker": "planung.alternativen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 561
+    "zeile": 577
    },
    {
     "anker": "planung.baustelle-vorschlagen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 461
+    "zeile": 477
    },
    {
     "anker": "planung.einstellungen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 600
+    "zeile": 616
    },
    {
     "anker": "planung.ersatz",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 399
+    "zeile": 415
    },
    {
     "anker": "planung.ersatz-kosten",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 405
+    "zeile": 421
    },
    {
     "anker": "planung.ersatz-vorschlagen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 395
+    "zeile": 411
    },
    {
     "anker": "planung.ersetzen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 411
+    "zeile": 427
    },
    {
     "anker": "planung.fairness",
@@ -27056,42 +27386,42 @@
    {
     "anker": "planung.frei-einplanen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 490
+    "zeile": 506
    },
    {
     "anker": "planung.frei-geworden",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 482
+    "zeile": 498
    },
    {
     "anker": "planung.kasten-anlegen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 337
+    "zeile": 353
    },
    {
     "anker": "planung.kasten-oeffnen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 467
+    "zeile": 483
    },
    {
     "anker": "planung.matrix",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 649
+    "zeile": 665
    },
    {
     "anker": "planung.matrix-paare",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 652
+    "zeile": 668
    },
    {
     "anker": "planung.matrix-quellen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 664
+    "zeile": 680
    },
    {
     "anker": "planung.matrix-ursachen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 658
+    "zeile": 674
    },
    {
     "anker": "planung.panel",
@@ -27101,82 +27431,82 @@
    {
     "anker": "planung.reihenfolge",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 632
+    "zeile": 648
    },
    {
     "anker": "planung.reiter",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 350
+    "zeile": 366
    },
    {
     "anker": "planung.reiter-",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 355
+    "zeile": 371
    },
    {
     "anker": "planung.satz",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 315
+    "zeile": 331
    },
    {
     "anker": "planung.satz-antwort",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 325
+    "zeile": 341
    },
    {
     "anker": "planung.satz-fehlt",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 334
+    "zeile": 350
    },
    {
     "anker": "planung.satz-feld",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 316
+    "zeile": 332
    },
    {
     "anker": "planung.satz-lesen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 321
+    "zeile": 337
    },
    {
     "anker": "planung.satz-verwerfen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 341
+    "zeile": 357
    },
    {
     "anker": "planung.schicht-vorschlagen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 386
+    "zeile": 402
    },
    {
     "anker": "planung.tag-vorschlagen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 509
+    "zeile": 525
    },
    {
     "anker": "planung.tiroir",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 303
+    "zeile": 319
    },
    {
     "anker": "planung.tiroir-oeffnen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 283
+    "zeile": 299
    },
    {
     "anker": "planung.tiroir-schleier",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 302
+    "zeile": 318
    },
    {
     "anker": "planung.tiroir-schliessen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 307
+    "zeile": 323
    },
    {
     "anker": "planung.uebernehmen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 548
+    "zeile": 564
    },
    {
     "anker": "planung.variante",
@@ -27206,32 +27536,32 @@
    {
     "anker": "planung.verantwortung",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 672
+    "zeile": 688
    },
    {
     "anker": "planung.verantwortung-antwort",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 697
+    "zeile": 713
    },
    {
     "anker": "planung.verantwortung-lesen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 675
+    "zeile": 691
    },
    {
     "anker": "planung.verantwortung-oeffnen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 688
+    "zeile": 704
    },
    {
     "anker": "planung.verantwortung-schicken",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 692
+    "zeile": 708
    },
    {
     "anker": "planung.verantwortung-zeile",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 684
+    "zeile": 700
    },
    {
     "anker": "planung.vergleich",
@@ -27241,37 +27571,37 @@
    {
     "anker": "planung.vorschlag",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 505
+    "zeile": 521
    },
    {
     "anker": "planung.vorschlag-gruende",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 543
+    "zeile": 559
    },
    {
     "anker": "planung.vorschlag-kopf",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 524
+    "zeile": 540
    },
    {
     "anker": "planung.vorschlag-leer",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 572
+    "zeile": 588
    },
    {
     "anker": "planung.vorschlag-name",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 540
+    "zeile": 556
    },
    {
     "anker": "planung.vorschlag-umfang",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 519
+    "zeile": 535
    },
    {
     "anker": "planung.vorschlag-zeile",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 531
+    "zeile": 547
    },
    {
     "anker": "planung.was-waere-wenn",
@@ -27301,32 +27631,32 @@
    {
     "anker": "planung.woche-vorschlagen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 271
+    "zeile": 287
    },
    {
     "anker": "planung.zuruecknehmen",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 556
+    "zeile": 572
    },
    {
     "anker": "planung.zutun",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 362
+    "zeile": 378
    },
    {
     "anker": "planung.zutun-",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 377
+    "zeile": 393
    },
    {
     "anker": "planung.zutun-filter",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 426
+    "zeile": 442
    },
    {
     "anker": "planung.zutun-tag",
     "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
-    "zeile": 438
+    "zeile": 454
    },
    {
     "anker": "planung.zwilling",
@@ -30997,56 +31327,6 @@
     "anker": "loehne-nur-lesen",
     "datei": "src/legacy/App.jsx",
     "zeile": 14071
-   },
-   {
-    "anker": "lohn.buero-personal",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
-   },
-   {
-    "anker": "lohn.buero-personal.form",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
-   },
-   {
-    "anker": "lohn.buero-personal.geloescht",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
-   },
-   {
-    "anker": "lohn.buero-personal.leer",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
-   },
-   {
-    "anker": "lohn.buero-personal.loeschen",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
-   },
-   {
-    "anker": "lohn.buero-personal.nur-verwaltung",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
-   },
-   {
-    "anker": "lohn.buero-personal.satz-ab",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
-   },
-   {
-    "anker": "lohn.buero-personal.umstellen",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
-   },
-   {
-    "anker": "lohn.buero-personal.umstellen.feldsperre",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
-   },
-   {
-    "anker": "lohn.buero-personal.umstellen.wer",
-    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
    },
    {
     "anker": "ma.einsatzbereich",
@@ -36622,7 +36902,7 @@
      "2026-11-29|gf|funktion|chefin-lohn-export#v3",
      "2027-01-06|lohn|datev-dezember|export#regression"
     ],
-    "ancresDeLaVue": 95,
+    "ancresDeLaVue": 96,
     "candidates": [
      {
       "anker": "lohn-monat-sonderfall",
@@ -37190,7 +37470,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 109,
+    "ancresDeLaVue": 110,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -38692,7 +38972,7 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 127,
+    "ancresDeLaVue": 128,
     "candidates": [
      {
       "anker": "ma-schicht-adresse",
@@ -39480,7 +39760,7 @@
      "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
      "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
     ],
-    "ancresDeLaVue": 128,
+    "ancresDeLaVue": 118,
     "candidates": [
      {
       "anker": "verwaltung-stamm-mitarbeiter-entfernen",
@@ -39496,11 +39776,6 @@
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
       "zeile": 19301
-     },
-     {
-      "anker": "lohn.buero-personal.nur-verwaltung",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 233
      },
      {
       "anker": "stamm.kraftstoff-parameter-lesend",
@@ -39521,6 +39796,11 @@
       "anker": "stammdaten.fiche-luecken",
       "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
       "zeile": 17
+     },
+     {
+      "anker": "stammdaten.funktionen",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 19425
      }
     ]
    }

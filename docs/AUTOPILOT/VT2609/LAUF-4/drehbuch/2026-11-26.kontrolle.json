@@ -5804,7 +5804,7 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1679",
+     "zeile": "src/data/repositories/planung.js:1680",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -6116,7 +6116,7 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1679",
+     "zeile": "src/data/repositories/planung.js:1680",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {

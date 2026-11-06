@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T20:15:48.221Z",
+ "erzeugtAm": "2026-11-06T20:33:16.630Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -9464,7 +9464,7 @@
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9551,7 +9551,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9576,7 +9576,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9627,7 +9627,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9642,7 +9642,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9662,7 +9662,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9672,7 +9672,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9687,7 +9687,7 @@
      "definieEn": "supabase/migrations/20261028020500_r32_schreibprobe.sql:27"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -9697,7 +9697,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:3079",
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
@@ -115467,7 +115467,7 @@
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:1679"
+     "ecrit": "src/data/repositories/planung.js:1680"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -115768,7 +115768,7 @@
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:1679"
+     "ecrit": "src/data/repositories/planung.js:1680"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -116114,7 +116114,7 @@
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116123,7 +116123,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116132,7 +116132,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116141,7 +116141,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116150,7 +116150,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116159,7 +116159,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:baustellen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116168,7 +116168,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116177,7 +116177,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116186,7 +116186,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116195,7 +116195,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116204,7 +116204,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116213,7 +116213,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116222,7 +116222,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116231,7 +116231,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:event_log": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116240,7 +116240,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116249,7 +116249,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116258,7 +116258,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116267,7 +116267,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116276,7 +116276,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116285,7 +116285,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116294,7 +116294,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116303,7 +116303,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116312,7 +116312,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116321,7 +116321,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116330,7 +116330,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116339,7 +116339,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116348,7 +116348,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116357,7 +116357,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116366,7 +116366,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116375,7 +116375,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
@@ -116384,7 +116384,7 @@
      "definieEn": "supabase/migrations/20261030340000_ext21_papierkorb_plan.sql:261"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:1559",
+     "ecrit": "src/data/repositories/planung.js:1560",
      "par": [
       "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:863",
       "src/data/repositories/planung.js#_d9PlanRpc@src/data/repositories/planung.js:536"
