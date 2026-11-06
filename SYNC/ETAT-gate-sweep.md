@@ -1,3 +1,10 @@
+# ÉTAT gate-sweep — 2026-11-06 05:30 UTC (quota en alerte : H2 seulement)
+- Le gel du staging est respecté. L'écran reste arrêté.
+- **H2 assemblé** : h2-ca85 @ 184beff2d (worktree /root/h2), 22 commits au-dessus de ca85b48a4, aucune fusion. La suite complète tourne (vitest dans /root/h2), avec 1 relecture par grappe. Les worktrees des grappes sont retirés ; leurs branches restent.
+- À la remise : fusion sans rebase dans claude/epic-hamilton-bfiuy1, push, puis la liste exacte des commits au coordinateur (pour les cherry-pick -x vers A ; B par fusion).
+- GO 06:25 Berlin lu : la cible est B.
+- **Disque** : 9,8 Go.
+
 # ÉTAT gate-sweep — 2026-11-06 04:58 UTC (quota en alerte : H2 seulement)
 - Le gel du staging est respecté. L'écran reste arrêté.
 - **H2** (wattdg6r8, ca85b48a4 seulement) : fusion 6 commits, lecture 5, file-comptes 8, planung 2. h2-ca85 n'est pas encore assemblé. Les agents travaillent encore : leur journal a bougé il y a moins de 6 min.
