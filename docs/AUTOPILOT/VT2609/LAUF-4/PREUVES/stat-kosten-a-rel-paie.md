@@ -7,3 +7,8 @@ Verdict : ACCEPTÉ.
 - 17014 est posée SUR celle de K08 (stK/fuE intacts) ; FinanzenView reçoit befund (prop, défaut null) ; useLohnPforte rend null tant que rien n'est lu (jamais de porte fermée par défaut).
 - Retouche du banc (exclut les .test.js hors __tests__) : acceptée ; K08 les a d'ailleurs déplacés (07d2d4a6e).
 - Condition de train : stat-kosten se fusionne APRÈS kosten-k02 CORRIGÉ. Sa fusion c3b3a3977 porte f0e46f4ed, dont le repli K08b est À REPRENDRE (voir coord/preuves-kosten-k02-a). Ce verdict ne couvre pas le code de K08.
+
+## Delta du train 23 : 3c4a8236c — ACCEPTÉ
+- Contre 8720754d6 : les bancs audit-kosten sont déplacés (par K02) ; GfCockpit et StatistikBereich ont été changés par le train 23 ; App.jsx garde les lignes accordées (R2 + K08).
+- merge-tree 3c4a8236c × kosten-k02 be5af704e : 0. Fusion jouée : lohn/audit + audit-kosten + rel-paie + statistik → EXIT=0 (127 fichiers, 962/962).
+- Condition maintenue : se fusionner APRÈS kosten-k02 be5af704e.
