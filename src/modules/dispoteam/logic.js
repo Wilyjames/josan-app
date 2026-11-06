@@ -603,6 +603,8 @@ export function dmGlocke(m, kontoId, { art = null, wer: werName = null } = {}) {
     titel: (GLOCKE_TITEL[a] || GLOCKE_TITEL.nachricht) + wer,
     text: "Im Dispo-Team öffnen, um sie zu lesen.",
     ziel: { dispoTeam: a === "antwort" ? em(m.antwort && m.antwort.von) : em(m.from) },
+    // 06.11 · Teil C : eine Erinnerung klingelt erst ab `sichtbarAb` — die Uhr (push-uhr) liefert sie dann.
+    ...(a !== "antwort" && m.sichtbarAb ? { sichtbarAb: m.sichtbarAb } : {}),
   };
 }
 

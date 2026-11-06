@@ -135,14 +135,26 @@ describe("die sechs Arten — je ein Banc", () => {
     expect(panel(EVA, [zukunft], TOM.email)).not.toContain('data-anker="dispoteam.nachricht.r3"');
   });
 
-  it("Erinnerung absagen : nur der Absender, nur solange geplant ; keine Glocke vor der Zeit", async () => {
+  it("Erinnerung (Teil C) : die Glocke ist sofort beim Server geplant (sichtbarAb), in der Glocke erst zur Zeit ; absagen zieht sie zurück", async () => {
     const zukunft = new Date(Date.now() + 864e5).toISOString();
     const r = await dispoNachrichtenRepository.senden({ id: "r4", von: TOM, an: anEva, art: "erinnerung", text: "x", sichtbarAb: zukunft });
-    expect(r.glocke).toBe(false);
+    expect(r.glocke).toBe(true);
+    const roh = (await notificationsRepository.meldungenVomTyp(["dispo_nachricht"])).find((n) => n.id === "dm:r4:konto:k-eva");
+    expect(roh).toMatchObject({ sichtbarAb: zukunft, titel: "Erinnerung von Tom" });
+    const beiEva = () => notificationsRepository.list({ art: "dispo", drole: "einsatzleiter", kontoId: "k-eva" });
+    expect((await beiEva()).some((n) => n.id === "dm:r4:konto:k-eva")).toBe(false);   // vor der Zeit : nicht in der Glocke
     expect((await dispoNachrichtenRepository.erinnerungAbsagen("r4", EVA)).gesetzt).toBe(false);
     const a = await dispoNachrichtenRepository.erinnerungAbsagen("r4", TOM);
     expect(a.gesetzt).toBe(true);
     expect((await sGet(NACHRICHTEN_KEY, [])).some((m) => m.id === "r4")).toBe(false);
+    expect((await notificationsRepository.meldungenVomTyp(["dispo_nachricht"])).some((n) => n.id === "dm:r4:konto:k-eva")).toBe(false);
+  });
+
+  it("Erinnerung (Teil C) : nach der Zeit erscheint die Glocke", async () => {
+    const r = await dispoNachrichtenRepository.senden({ id: "r5", von: TOM, an: anEva, art: "erinnerung", text: "x", sichtbarAb: new Date(Date.now() - 60000).toISOString() });
+    expect(r.glocke).toBe(true);
+    const l = await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter", kontoId: "k-eva" });
+    expect(l.some((n) => n.id === "dm:r5:konto:k-eva")).toBe(true);
   });
 });
 

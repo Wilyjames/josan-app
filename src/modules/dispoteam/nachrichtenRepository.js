@@ -18,6 +18,8 @@ import {
 async function spur(aktion, ref, details) {
   try { await ohneWarten(logEreignis({ domaene: "dispoteam", aktion, ref, details })); } catch { /* Verlauf best-effort */ }
 }
+/** Die Konten der Empfänger : toIds, sonst die Präsenz. */
+const konten = (m) => { const p = praesenzJetzt(); return [...(m.toIds || []), ...(m.to || []).map((an) => kontoIdVon(p, an))]; };
 /** Die Glocke an die Konten (toIds, sonst Präsenz). Rendet true, wenn eine ging. */
 async function glocken(m, konten, opt) {
   let glocke = false;
@@ -44,9 +46,9 @@ const _nachrichtenRoh = {
     try {
       // Über das Konto adressiert (toIds, aus state:dispoprofiles) : die Glocke
       // findet den Empfänger auch, wenn er gerade nicht verbunden ist.
-      // 06.11 : eine GEPLANTE Erinnerung klingelt nicht jetzt (Teil C : die Uhr).
-      const praesenz = praesenzJetzt();
-      if (!geplant(m)) glocke = await glocken(m, [...(m.toIds || []), ...m.to.map((an) => kontoIdVon(praesenz, an))]);
+      // 06.11 · Teil C : eine GEPLANTE Erinnerung geht JETZT an den Server, mit
+      // `sichtbarAb` — Glocke und Push erst zur Zeit (Spalte sichtbar_ab, push-uhr).
+      glocke = await glocken(m, konten(m));
     } catch (e) { console.warn("[dispoteam] Glocke", e); }   // die Glocke ist best-effort : die Nachricht steht
     await spur("dispo_nachricht_gesendet", m.id, { art: m.art || "nachricht", dringend: !!m.dringend });
     return { nachricht: m, liste, glocke };
@@ -95,6 +97,11 @@ const _nachrichtenRoh = {
     const m = alt.find((x) => x && x.id === id);
     if (!m || !geplant(m) || !istVon(m, ich)) return { gesetzt: false, liste: alt };
     const zus = await _nachrichtenRoh.uebernehmen(alt, alt.filter((x) => x !== m));
+    // Teil C : die geplante Glocke zieht der bestehende Rückzug zurück (notify, aktion zurueckziehen).
+    try {
+      const ids = [...new Set(konten(m).filter(Boolean))].map((k) => dmGlocke(m, k)).filter(Boolean).map((n) => n.id);
+      if (ids.length) await notificationsRepository.zurueckziehenAlle(ids);
+    } catch (e) { console.warn("[dispoteam] Glocke zurückziehen", e); }
     await spur("dispo_erinnerung_abgesagt", id, { art: "erinnerung" });
     return { gesetzt: true, liste: zus };
   },
