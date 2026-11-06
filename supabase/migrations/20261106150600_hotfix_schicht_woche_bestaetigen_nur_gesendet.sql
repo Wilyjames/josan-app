@@ -36,12 +36,16 @@
 --    clients : seule la RPC l'appelle) ;
 --  · public.woche_bestaetigen(int, int, text) — RECRÉÉE À L'IDENTIQUE de
 --    20260717100001, avec le seul filtre ② de plus dans sa requête.
--- NON TOUCHÉ : schicht_bestaetigen/_ablehnen/_pendeln, zuweisung_antwort_anwenden,
+--  · public.rpc_schicht_antwort(…) — RECRÉÉE À L'IDENTIQUE, plus le même juge
+--    pour « bestaetigt » (schicht_bestaetigen y passe : un appel API direct sur
+--    une Schicht cachée est refusé, 42501). Décision du coordinateur, 06.11.
+-- NON TOUCHÉ : schicht_bestaetigen/_ablehnen/_pendeln (délèguent), zuweisung_antwort_anwenden,
 --  les tables, les policies, les déclencheurs. Aucune donnée écrite, AUCUN DELETE.
 -- ORDRE : pose AVANT ou APRÈS le client hotfix, indifféremment (le client ne
 --  propose déjà que des Schichten envoyées ; ce fichier ferme la porte serveur).
 -- REJOUABLE : create or replace, grants/revokes idempotents.
--- ROLLBACK : rejouer le bloc 4) de 20260717100001 (woche_bestaetigen d'origine),
+-- ROLLBACK : rejouer les blocs 3) et 4) de 20260717100001 (rpc_schicht_antwort et
+--  woche_bestaetigen d'origine),
 --  puis `drop function public.schicht_bestaetigbar_fuer_ma(text, uuid, date);`.
 -- Banc : src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js
 --  (parité JS ↔ SQL sur la même matrice, RPC rouge avant / vert après, ×2).
@@ -198,3 +202,78 @@ end $$;
 
 revoke all on function public.woche_bestaetigen(int, int, text) from public, anon;
 grant execute on function public.woche_bestaetigen(int, int, text) to authenticated, service_role;
+
+-- -----------------------------------------------------------------------------
+-- rpc_schicht_antwort — le cœur des RPC unitaires (schicht_bestaetigen /
+-- _ablehnen / _pendeln, qui lui délèguent en une ligne). À L'IDENTIQUE de
+-- 20260717100001 §3, plus UN bloc : pour « bestaetigt », le même juge que
+-- woche_bestaetigen. schicht_bestaetigen (une ligne SQL) n'a pas à être recréée :
+-- elle passe par ici. Refus et pendeln : inchangés (hors de l'ordre).
+-- -----------------------------------------------------------------------------
+create or replace function public.rpc_schicht_antwort(
+  p_zuweisung  uuid,
+  p_status     public.zuweisung_status,
+  p_grund      text,
+  p_request_id text,
+  p_rpc_name   text
+) returns jsonb
+language plpgsql
+security definer set search_path = public, pg_temp
+as $$
+declare
+  v_ma uuid := public.eigene_mitarbeiter_id();
+  z record;
+  v_ev bigint;
+begin
+  if v_ma is null then
+    raise exception 'Kein Mitarbeiter-Profil für diesen Account' using errcode = '42501';
+  end if;
+
+  select z2.id, z2.status, z2.bestaetigte_version, z2.mitarbeiter_id, s.status as schicht_status
+    into z
+    from public.zuweisungen z2
+    join public.schichten s on s.id = z2.schicht_id
+    where z2.id = p_zuweisung
+    for update of z2;
+  if not found or z.mitarbeiter_id is distinct from v_ma then
+    raise exception 'Zuweisung nicht gefunden oder gehört nicht zum eigenen Konto' using errcode = '42501';
+  end if;
+  if p_status = 'bestaetigt' and not public.schicht_zaehlt(z.schicht_status) then
+    raise exception 'Schicht ist storniert/ausgefallen — Bestätigung nicht möglich';
+  end if;
+  -- 06.11.2026 (hotfix Schicht) : une Schicht que le MA ne voit pas (non envoyée,
+  -- ou datée après l'envoi) ne se confirme pas, même par un appel API direct.
+  if p_status = 'bestaetigt' and not public.schicht_bestaetigbar_fuer_ma(
+       (select s2.source_key from public.zuweisungen z3 join public.schichten s2 on s2.id = z3.schicht_id
+         where z3.id = p_zuweisung), v_ma) then
+    raise exception 'Schicht noch nicht gesendet — Bestätigung nicht möglich' using errcode = '42501';
+  end if;
+
+  -- Gate d'idempotence (event_log/event_idempotenz, même transaction).
+  if p_request_id is not null then
+    v_ev := public.log_event(
+      'rpc.' || p_rpc_name, 'zuweisungen', p_zuweisung,
+      jsonb_build_object('status', p_status, 'grund', p_grund, 'request_id', p_request_id),
+      'rpc:' || p_rpc_name || ':' || p_request_id
+    );
+    if v_ev is null then
+      return jsonb_build_object(
+        'bereits_verarbeitet', true,
+        'zuweisung_id', p_zuweisung,
+        'status', z.status,
+        'bestaetigte_version', z.bestaetigte_version
+      );
+    end if;
+  else
+    perform public.log_event(
+      'rpc.' || p_rpc_name, 'zuweisungen', p_zuweisung,
+      jsonb_build_object('status', p_status, 'grund', p_grund)
+    );
+  end if;
+
+  return public.zuweisung_antwort_anwenden(p_zuweisung, p_status, p_grund, 'app', now(), null)
+         || jsonb_build_object('bereits_verarbeitet', false);
+end $$;
+
+revoke execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_status, text, text, text) from public;
+grant execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_status, text, text, text) to service_role;

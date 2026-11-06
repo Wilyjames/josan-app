@@ -163,11 +163,22 @@ describe("② la RPC woche_bestaetigen ne confirme que le visible", () => {
 });
 
 describe("③ la forme du fichier", () => {
-  it("search_path fixé sur les deux fonctions ; aucun DELETE ; le juge n'a pas d'EXECUTE client", () => {
-    expect((SQL.match(/security definer set search_path = public, pg_temp/g) || []).length).toBe(2);
+  it("search_path fixé sur les trois fonctions ; aucun DELETE ; le juge n'a pas d'EXECUTE client", () => {
+    expect((SQL.match(/security definer set search_path = public, pg_temp/g) || []).length).toBe(3);
     expect(SQL).not.toMatch(/^\s*delete\s/im);
     expect(SQL).toMatch(/revoke all on function public\.schicht_bestaetigbar_fuer_ma\(text, uuid, date\) from public, anon, authenticated;/);
     expect(SQL).toMatch(/grant execute on function public\.woche_bestaetigen\(int, int, text\) to authenticated, service_role;/);
+    //  grants de rpc_schicht_antwort remis à l'identique (interne : service_role seul)
+    expect(SQL).toMatch(/revoke execute on function public\.rpc_schicht_antwort\(uuid, public\.zuweisung_status, text, text, text\) from public;\ngrant execute on function public\.rpc_schicht_antwort\(uuid, public\.zuweisung_status, text, text, text\) to service_role;/);
+  });
+  it("rpc_schicht_antwort est l'originale plus UN bloc", () => {
+    const alt = fs.readFileSync(path.join(MIG, "20260717100001_p2_bestaetigung_rpcs.sql"), "utf8");
+    const koerper = (s) => s.slice(s.indexOf("create or replace function public.rpc_schicht_antwort("))
+      .split("end $$;")[0].replace(/\s*--[^\n]*/g, "").replace(/\s+/g, " ");
+    const block = /if p_status = 'bestaetigt' and not public\.schicht_bestaetigbar_fuer_ma\([^;]*;\s*end if;/;
+    const neu = koerper(SQL);
+    expect(neu).toMatch(block);
+    expect(neu.replace(block, "").replace(/\s+/g, " ")).toBe(koerper(alt).replace(/\s+/g, " "));
   });
   it("la RPC est l'originale plus UNE condition", () => {
     const alt = fs.readFileSync(path.join(MIG, "20260717100001_p2_bestaetigung_rpcs.sql"), "utf8");
@@ -176,4 +187,44 @@ describe("③ la forme du fichier", () => {
     const neu = koerper(SQL).replace(" and public.schicht_bestaetigbar_fuer_ma(s.source_key, v_ma)", "");
     expect(neu).toBe(koerper(alt));
   });
+});
+
+describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", () => {
+  const ws = { [wKey(TAG, "Anna Muster")]: ENVOI };
+  const zuweisung = async (db, d) => (await db.query(`select z.id from public.zuweisungen z join public.schichten s on s.id = z.schicht_id
+    where s.source_key = $1`, [`plan:${TAG}:b0:t${d}`])).rows[0].id;
+  const direkt = (db, d) => alsMa(db, async () => db.query("select public.schicht_bestaetigen($1) as r", [await zuweisung(db, d)]));
+  it("SANS le fichier : mardi (ajouté après l'envoi) se confirme quand même — le défaut", async () => {
+    const db = await welt({ mitFix: false });
+    await setzeWa(db, ws);
+    await direkt(db, 1);
+    expect(await bestaetigtTage(db)).toEqual([1]);
+  }, 120000);
+  it("AVEC le fichier : mardi refusé (42501), lundi confirmé ; semaine non envoyée : refusé", async () => {
+    const db = await welt();
+    await setzeWa(db, ws);
+    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
+    await direkt(db, 0);
+    expect(await bestaetigtTage(db)).toEqual([0]);
+    await setzeWa(db, {});
+    await expect(direkt(db, 2)).rejects.toThrow(/noch nicht gesendet/);
+  }, 120000);
+  it("refuser et « pendeln » restent possibles (hors de l'ordre) : seule la confirmation est gardée", async () => {
+    const db = await welt();
+    await setzeWa(db, {});
+    await alsMa(db, async () => db.query("select public.schicht_pendeln($1)", [await zuweisung(db, 3)]));
+    expect((await db.query("select count(*)::int n from public.zuweisungen where status = 'pendeln'")).rows[0].n).toBe(1);
+  }, 120000);
+  it("cas mae : une clé « ohne: » dans state:wa, ou une liste dans state:wa_ohne, n'ouvre JAMAIS la confirmation", async () => {
+    const db = await welt();
+    await setzeWa(db, { [`ohne:${wKey(TAG, "Anna Muster")}`]: "" });
+    await db.query(`insert into public.app_state (key, value) values ('state:wa_ohne', $1)
+      on conflict (key) do update set value = excluded.value`, [JSON.stringify({ [wKey(TAG, "Anna Muster")]: "" })]);
+    await expect(direkt(db, 0)).rejects.toThrow(/noch nicht gesendet/);
+    const r = await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46) as r"));
+    expect(r.rows[0].r.bestaetigt_anzahl).toBe(0);
+    for (let d = 0; d < 7; d++) {
+      expect((await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2) as ok", [`plan:${TAG}:b0:t${d}`, MA])).rows[0].ok).toBe(false);
+    }
+  }, 120000);
 });
