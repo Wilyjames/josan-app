@@ -52,11 +52,18 @@ function sync() {
 function pousser(msg) {
   git(["add", "-A"]);
   git(["commit", "-q", "--no-verify", "-m", msg]);
-  for (let i = 0; i < 5; i++) {
+  // Beaucoup de fenêtres écrivent en même temps : chacune n'écrit que ses propres
+  // fichiers, donc le rebase réussit toujours ; on espace les essais au hasard
+  // (attente exponentielle avec gigue) pour que les pushes ne se percutent plus.
+  const dormir = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  for (let i = 0; i < 12; i++) {
     try { git(["push", "-q", "origin", `HEAD:${BRANCHE}`]); return; }
-    catch { git(["pull", "-q", "--rebase", "origin", BRANCHE]); }
+    catch {
+      dormir(Math.min(8000, 300 * 2 ** Math.min(i, 5)) * (0.5 + Math.random()));
+      try { git(["pull", "-q", "--rebase", "origin", BRANCHE]); } catch { /* réessaie au tour suivant */ }
+    }
   }
-  fail("push impossible après 5 essais");
+  fail("push impossible après 12 essais (le message est commité localement : relance la même commande plus tard)");
 }
 function entete(txt) {
   const m = txt.match(/^---\n([\s\S]*?)\n---/); const h = {};
