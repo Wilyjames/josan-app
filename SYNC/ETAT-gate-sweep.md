@@ -1,3 +1,16 @@
+# ÉTAT gate-sweep — 2026-11-06 02:52 UTC
+- Le gel du staging est respecté : aucune écriture, l'app n'a pas été ouverte. L'écran reste arrêté.
+- **H2, PRIORITÉ 1** (wfgyvq8ts, base ca85b48a4) : 4 grappes, chacune dans son worktree, avec banc rouge d'abord et correctif fermé en cas d'échec.
+  - fusion (2205, 2183, 2353, 2374, 819) : 6 commits.
+  - lecture (492, 484, supabase 1104/353) : 4 commits.
+  - file-comptes (1114, 1021, 1024, 888, 934) et planung (1377, 1520) : en cours.
+  - Viennent ensuite l'assemblage h2-ca85 avec la suite complète, 4 relectures adverses avec mutants, puis le portage à blanc sur A (ed9777fb2) et B (4bc7f3320), un hash par base.
+- **Intégration de ma branche** (wt-int) : la suite tourne sur c2cad9724, puis 3 relectures, puis push sur claude/epic-hamilton-bfiuy1.
+- **En PAUSE** (commits gardés) :
+  - 98 ancres : ag-A64, de 624af99e6 à 5c0be0027 ;
+  - garde d'écran : ag-E3, 42bc60b25 et 7e92a1e0a, points (a) à (c).
+- **Disque** : 5,1 Go. Le nettoyage de /tmp partagé (~3 Go de traces et de temporaires) a été refusé par la garde de ma session.
+
 # ÉTAT gate-sweep — 2026-11-06 02:20 UTC
 - GEL du staging respecté : aucune écriture, aucune ouverture de l'app. L'écran reste arrêté. GO lu jusqu'à 03:05 Berlin (B = audit/train21 @ 4bc7f3320).
 - **Pour B, ce qui manque de mon côté** : l'intégration gate-sweep et les 98 ancres.
