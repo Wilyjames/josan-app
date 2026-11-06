@@ -1,3 +1,21 @@
+# ÉTAT gate-sweep — 2026-11-06 07:30 UTC : H2 TOUR 2 (local h2-t2 @ 2efe503db), relectures du tour 2 en cours
+- Décision du coordinateur appliquée. h2-t2 = ca85b48a4 + 17 commits du tour 1 repris par cherry-pick -x + 5 correctifs du tour 2. RIEN sur epic-hamilton.
+- **Retirés de H2 (⑤ ⑥, retour au comportement de ca85)** : 50210212c (1114), 79072620a (1021), d196f7cac (1024), 586b83565 et ccd2c4f76 (leurs bancs). Le bloc 1114/1024 de e9db783a9 est retiré à la reprise ; le banc helper _file-konten-welt.js est gardé.
+- **Défauts OUVERTS pour le train 22** (geste d'écran, jeton App.jsx, validation de Wilfrid) :
+  - storage.js:1024 (kontoAngleichen, `const meins=fremd[id]`) : au retour d'un compte, ses écritures garées repartent seules en file, sans âge ni regard. Il faut un geste explicite qui les reprenne.
+  - storage.js:1113 (ausstandMerken, signature `konto`) : une saisie déposée sans compte connu n'est pas signée, et le rejeu l'envoie sous le compte suivant (1114).
+  - storage.js:1022 (kontoAngleichen, entrée sans signature) : elle est rangée sous le compte connecté (1021).
+  - Il ne faut pas de quarantaine « ? » tant qu'aucun geste ne permet d'en sortir.
+- **Corrigés au tour 2** (pour chacun, banc ROUGE puis VERT) :
+  - ⑦ planung.js:1380, démarrage à froid hors ligne (banc 1377 ④) ;
+  - ② storage.js:1399, champ geparkt (R24 de nouveau 9/9) ;
+  - ① storage.js:1107, redépôt d'une entrée garée (fusion-geparkt-gleiche-saisie) ;
+  - ③④ storage.js:362, teil_umfang (h2-teil-umfang-353-tour2, 3/3).
+- **Épingle sim5-t6s ⑨** : les 4 chemins de collision de la grappe lecture sont énumérés (rouge 6≠2 sur h2, vert sur ca85 nu). À valider.
+- **Bancs ciblés** : 36 fichiers (tous les h2, r24 a2/a7, sim5, ext33-s03, w4/r34, vt10f-g8, k1 material, n428, n429, geste-lesungen) VERTS, plus k1-offline-plan kaltstart/rejeu/konto VERTS.
+- **Mineurs déclarés, non corrigés** : bancs qui ne prouvent rien (888 ④, 934 ③, 1021 ②), fusion `||stand.am` mort, garage positionnel trop large (2970), motif « kollision » posé par zurEntscheidungParken (2980), supabase.js:419 (collision sans ligne), ordre mémoire/disque de _h2BasisSpeicher (planung.js:1799).
+- Relectures du tour 1 : SYNC/REPRISE-gate-sweep/relectures-h2-tour1.json.
+
 # ÉTAT gate-sweep — 2026-11-06 06:45 UTC : H2 BLOQUÉ, RIEN FUSIONNÉ, RIEN POUSSÉ sur epic-hamilton
 - h2-ca85 remonté (local, /home/user/h2) : 23 commits sur ca85b48a4, 0 fusion, patch-id identiques aux 22+1 patches. Tête locale b884d1b64 (= 149d7478c d'origine). merge-tree sur epic-hamilton 3c3577d6a : 0 conflit.
 - **Nouveau rouge dû à H2** : src/modules/pwa/__tests__/agenten-axe-r24-a2-die-ziffer-durch-den-tunnel.test.js, 2/9 (A13⑤ le champ `geparkt` ajouté au contrat de ausstehendeSchreibungen ; A10⑧ le contrat 1024). VERT 9/9 sur ca85b48a4 nu.
