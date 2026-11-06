@@ -60,7 +60,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Planung (Wochenplan) <sub>plan:week:x</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSMᵗ | Ls· |
 | Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | eSM | eSM | eS– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
-| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LSM | e–– | e–– | e–– | L–Mᵗ | e–· |
+| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | eS– | eS– | e–– | e–– | e–– | e–– | e–– | LSM | eSM | e–– | e–– | e–– | e–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
 | Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
@@ -79,8 +79,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Statistik & Kosten <sub>state:statistik</sub> | LsM | LsM | LsM | Ls– | Ls– | Ls– | LsM | Ls– | Ls– | Ls– | Ls– | Ls– | Ls– | LsMᵗ | Ls– | L–· |
 | Finanzen (Erlöse) <sub>state:finanzen</sub> | LSM | LSM | L–M | LS– | L–– | L–– | L–M | L–– | L–– | L–– | L–– | L–– | L–– | L–– | L–– | ––· |
 | Anträge & Abwesenheiten <sub>state:antraege</sub> | LSM | LSM | eSM | eSM | eSM | eSM | eS– | eS– | eS– | eSM | eSM | eS– | eS– | eS– | eSM | es· |
-| Durchführung <sub>state:durchfuehrung</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LSMᵗ | Ls· |
-| WhatsApp-Rückmeldungen <sub>state:wa</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
+| Durchführung <sub>state:durchfuehrung</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LSMᵗ | es· |
+| WhatsApp-Rückmeldungen <sub>state:wa</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | es· |
 | Nachrichten <sub>state:msgs</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | es· |
 | Benachrichtigungen (Glocke) <sub>state:notifv2</sub> | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
 | Koordination & Aufgaben <sub>state:koordination</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | L–· |
@@ -88,7 +88,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Berichte <sub>–</sub> | L–M | L–M | L–– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––Mᵗ | ––· |
 | Entscheidungen <sub>state:statistik_entscheidungen</sub> | LSM | LSM | LS– | L–– | L–– | L–– | LS– | L–– | L–– | L–– | L–– | L–– | L–– | L–– | L–M | L–· |
 | Dateien & Datencenter <sub>state:datencenter</sub> | LSM | LSM | LSM | LSM | L–M | L–M | L–M | LSM | LSM | LSM | LSM | L–M | LSM | L–M | L–M | L–· |
-| Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
+| Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | es· |
 | Diagnose / Sicherungen <sub>backup:x</sub> | LSM | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––· |
 
 > r35 (27.10.2026, Migration 20261029180500, Release 3.5) — A4: notation, fuhrpark und verwaltung liest ganz nur, wer das Menü hat (*.daten_lesen auf die Menü-Inhaber zurückgeschnitten, Kopplung Menü ⇒ Recht über `ansicht_rechte`). Ohne Menü: `e` = die benannte Dispo-Projektion (ganzer Wert minus Kosten ohne Statistik-/Cockpit-Menü, Gesundheit, Urlaubskonto, PSA). Benannte Ausnahmen am Recht (Lesezeile `a|b`): `schreiben.durchfuehrung` (bucht Bewertungen in notation) und `schreiben.abschluss` (Monatsabschluss archiviert alle Bücher) — heute nur lohn.
@@ -470,3 +470,9 @@ qm wie der Statistiker.
 - Beim Umdrehen auf `it` ändert sich zusätzlich:
   - ③ ohne `qm:statkosten state:lohnkosten` (aus `A12_KV` streichen);
   - ② Lohnkosten qm `––M` ⇒ `L–M`.
+
+**DROITS-FUITES (06.11.2026).** B1 (20261106120000) : le Mitarbeiter lit `state:ist`, `conf`, `conf2`, `verf`, `wa`,
+`qualis` et `durchfuehrung` par sa part (« e »), plus la ligne entière. B2 (20261106120500, décision de Wilfrid) :
+`state:verwaltung` entière seulement avec `dokumente.medizinisch.select` (administrator, geschaeftsfuehrung,
+verwaltung) ; les autres profils Dispo lisent la part « dispo », sans aucune pièce médicale, et la
+planifiabilité médicale se demande au serveur (`planbar_medizinisch`).

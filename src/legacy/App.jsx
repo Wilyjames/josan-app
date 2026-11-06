@@ -4033,7 +4033,7 @@ function Dispo(props){
   // est RENDU passe par `dispoSitzung`, qui confronte ce choix à la liste
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
-  useRechteStand();const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
+  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)

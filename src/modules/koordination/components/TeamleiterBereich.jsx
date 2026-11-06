@@ -40,7 +40,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
-import { nichtPlanbar } from "../../verwaltung/logic.js";
+import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
@@ -110,7 +110,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
   // son compte, seulement l'échéance de relance, qui ne sert pas ici.
   const ub = useUnbestaetigt(week);
 
-  return useMemo(() => {
+  const medTakt = medizinStand(); return useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait le calcul
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
@@ -155,7 +155,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt]);
+  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt]);
 }
 
 // ============================================================
