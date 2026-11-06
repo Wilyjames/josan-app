@@ -112,6 +112,28 @@ describe("H2-ter · file et comptes (§13.8 · 1, 2, 3, 6)", () => {
     expect(an(welt, K)).toHaveLength(1);
   });
 
+  // h2-mineurs-reprise (S10-KONF2) : la MÊME saisie, déjà signée par A au
+  // dépôt pré-réseau, est redéposée par le catch alors que la session est
+  // tombée (kontoId null). Elle n'est pas « déposée sans compte connu » : son
+  // compte EST connu, c'est A. La garer `konto_unbekannt` la ferait signer
+  // par le compte suivant au « Prüfen & senden » — le contraire de ② .
+  it("② bis : la MÊME saisie signée A, redéposée quand la session tombe, garde la signature de A — jamais attribuée au suivant", async () => {
+    welt.anmelden(A);
+    const setVor = welt.teamSpeicher.set;
+    welt.teamSpeicher.set = async () => { welt.anmelden(null); throw TUNNEL(); };   // la session meurt pendant la requête
+    await S.sSet(K, { kosten: 230, von: "A" }).catch(() => {});
+    welt.teamSpeicher.set = setVor;
+    expect(platte(ls)[K].konto, "la signature du dépôt survit au redépôt").toBe(A);
+    expect(platte(ls)[K].geparkt, "son compte est connu : pas garée konto_unbekannt").toBeUndefined();
+    welt.anmelden(B);
+    await S.ausstandSenden();
+    expect(an(welt, K), "rien ne part sous B").toHaveLength(0);
+    welt.anmelden(A);
+    await S.ausstandSenden();
+    const z = S.ausstehendeSchreibungen().find((x) => x.key === K);
+    expect(z, "conservée pour A").toBeTruthy();
+  });
+
   it("③ entrée sans signature dans la file (storage.js:1021/1022) : pas rangée sous le compte connecté", async () => {
     ls.setItem("ausstand:schreiben", JSON.stringify({ [K]: { json: JSON.stringify({ kosten: 300 }), ts: Date.now() - 3600e3, grund: "netz" } }));
     S = await montieren(welt, ls);
