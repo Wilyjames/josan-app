@@ -372,3 +372,23 @@ puis RENDU avec sha, patch-id depuis a569f7168 et depuis la tête relue, rouges,
 S'il est ACCEPTÉ → RENDU final et arrête-toi. S'il n'est pas arrivé → ne fais rien ; un message te
 réveillera.
 ```
+
+---
+
+## 13. MISE À JOUR 06.11 ~17:30 UTC — À LIRE AVANT TOUT LE RESTE
+
+- **Tour 2 `03af31c40` : ACCEPTÉ** (PREUVE-B2.md, `483ef2a40`, sur origin/coord/preuves-anrufen), sans bloquant ni majeur. Il part au **train 22**, avec la migration 140200 posée AVANT le client.
+- **Tour 3**, non bloquant pour le train (décision 17:20Z). Il est FAIT et poussé :
+  - tête `935734250`, au-dessus de 03af31c40 ;
+  - patch-id `830cecf23a5d…` depuis 03af31c40, `1c2f40ecaccf…` depuis a569f7168 ;
+  - RENDU envoyé ; **pas encore relu**. Si le tour 3 n'est pas accepté au train 22, c'est 03af31c40 qui part.
+- Contenu de la file du tour 3 :
+  - **n1** `glockeTeilen` (hooks.js) : replaceEqualDeep + recopie du Symbol, à la place de `structuralSharing:false`. 50 relectures identiques donnent 0 notification et gardent la même référence.
+  - **n2** `glockeTeilen` est aussi posée en défaut (`setQueryDefaults(["notifications"])`) : un autre lecteur aux options par défaut garde le Symbol.
+  - **n3** bancs K3 (glockeVorab, clone JSON), S1/S2/S5 (glocke_meldungen : inactif, sans rôle, sans profil), S8 (fusion inversée de glocke_uebernehmen), K9 (parenthèses imbriquées). Tous les mutants sont tués.
+  - **n4** la paire de parenthèses de tête n'est jamais vide (« ()0171 … » ne donne pas de bouton).
+  - **n5** le commentaire du stichtag est remis sur `select`, et les lignes du TABLEAU sont corrigées. Les deux défauts cosmétiques du §9.8 sont donc RÉGLÉS.
+  - **n6** un compte test en rôle disposition reçoit `anrufen_ma` : **limite ACCEPTÉE** (une clé, pas un numéro ; les comptes test seront bannis). Ne pas dépendre de `ist_testkonto` (migration d'un autre lot).
+- Banc abfrage : scénarios ①②, a–g (PREUVE-B2) et ⑧ ; 11 tests. Banc serveur : 13 tests.
+- Prochain geste : attendre le verdict du tour 3. Ensuite, RENDU final et arrêt. Ordre du coordinateur à 17:23Z : ne plus rien faire de nouveau.
+- Tout poussé : `origin/coord/anrufen-glocke` = `935734250`, arbre propre.
