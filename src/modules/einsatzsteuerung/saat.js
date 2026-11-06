@@ -386,7 +386,7 @@ export function saatIst(weekTag, bi) {
     const bisNeu = `${String(fin.getHours()).padStart(2, "0")}:${String(fin.getMinutes()).padStart(2, "0")}`;
     for (let pi = 0; pi < 3; pi++) {
       if (!clean(bloc.pers[pi].perDay[d].gemeldet)) continue;
-      ist[`${weekTag}_${bi}_${d}_${pi}`] = { von, bis: bisNeu, st: "ok", quelle: "saat" };
+      ist[`${weekTag}_${bi}_${d}_${pi}`] = { von, bis: bisNeu, st: "ok", quelle: "saat", ...(clean(bloc.pers[pi].perDay[d].maId) ? { maId: clean(bloc.pers[pi].perDay[d].maId) } : {}) };   // ist-maid : la case porte le maId de sa cellule
     }
   }
   return ist;
