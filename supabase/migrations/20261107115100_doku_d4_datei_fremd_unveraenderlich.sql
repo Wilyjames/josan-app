@@ -7,8 +7,13 @@
 -- RÈGLE (brief B, 06.11) : un file:* existant ne se réécrit que par son auteur, ou par
 -- le droit qui couvre tout (sonder.vollzugriff). Les écrans déposent toujours sous une
 -- id neuve (uid(), relevé des appels saveFile) : aucune réécriture légitime n'est perdue.
---   · Vider une pièce (value -> null : dateiEntfernen, Speicher freigeben, Art. 17)
---     reste régi par les droits d'écriture actuels : ce n'est pas une falsification.
+--   · Les TROIS transitions d'une ligne existante sont jugées (VERDICT C.aud-doku
+--     20261106T212636Z : « vider puis réécrire » contournait la première version) :
+--       non nul -> autre non nul, et null -> non nul : auteur ou Vollzugriff ;
+--       non nul -> null (vider : détruit la preuve à lui seul) : auteur, Vollzugriff,
+--       ou une porte nommée : schreiben.verwaltung (Speicher freigeben, purge Art. 17,
+--       Urlaubsvorlage : administrator, geschaeftsfuehrung, verwaltung), ou lohn.write
+--       pour un fichier de paie (app_state_datei_urteil non nul : Lohnabrechnungen).
 --   · Réécrire avec la MÊME valeur (reprise d'un envoi) passe.
 --   · La session Mitarbeiter a déjà sa garde (trg_15_app_state_ma_eigene,
 --     kv_dateien_ma_urteil) : elle n'est pas jugée ici une deuxième fois.
@@ -18,7 +23,9 @@
 -- AUTEUR : la table app_state_ma_dateiautor (key, profil) reçoit aussi les dépôts des
 -- sessions bureau. Ses lecteurs actuels sont tous liés à une session MA et à son
 -- auth.uid() : une ligne d'un profil bureau n'y change rien.
--- RESTE NOMMÉ : les pièces déposées AVANT cette migration par un profil bureau n'ont pas
+-- RESTE NOMMÉ : la cascade de suppression d'une Baustelle (baustelleCascade, branche
+-- « speicher ») lancée par un profil sans porte échoue sur les pièces d'autrui ; elle le
+-- dit (zweigFiel). Les pièces déposées AVANT cette migration par un profil bureau n'ont pas
 -- d'auteur noté : seul Vollzugriff les réécrit (un renvoi du même contenu passe côté KV ;
 -- côté bucket, une reprise « nachholen » d'une telle pièce est refusée, le KV reste la source).
 --
@@ -27,7 +34,8 @@
 --   drop trigger if exists trg_16_d4_datei_autor on public.app_state;
 --   drop function if exists public.d4_datei_fremd_trg(), public.d4_datei_autor_trg();
 --   rejouer kv_dateien_schreibbar de 20261030360100 l. 90-104 ;
---   drop function if exists public.kv_dateien_fremd_urteil(text), public.app_state_datei_umschreibbar(text);
+--   drop function if exists public.kv_dateien_fremd_urteil(text), public.app_state_datei_leeren_erlaubt(text),
+--     public.app_state_datei_umschreibbar(text);
 
 create or replace function public.app_state_datei_umschreibbar(p_key text)
 returns boolean
@@ -55,7 +63,26 @@ grant execute on function public.app_state_datei_umschreibbar(text) to authentic
 comment on function public.app_state_datei_umschreibbar(text) is
   'doku-d123 D-4 (07.11.2026) : un file:* existant ne se réécrit que par son auteur (app_state_ma_dateiautor) ou sonder.vollzugriff ; true hors file:, hors session utilisateur, et en session MA (garde trg_15).';
 
--- ① KV : refuser la réécriture d'une valeur non nulle par une AUTRE valeur non nulle.
+-- Vider une pièce existante : l'auteur, Vollzugriff, ou une porte nommée.
+create or replace function public.app_state_datei_leeren_erlaubt(p_key text)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+begin
+  if public.app_state_datei_umschreibbar(p_key) then return true; end if;
+  if public.authorize('schreiben.verwaltung') then return true; end if;
+  return public.authorize('lohn.write') and public.app_state_datei_urteil(p_key) is not null;
+end;
+$$;
+revoke all on function public.app_state_datei_leeren_erlaubt(text) from public, anon;
+grant execute on function public.app_state_datei_leeren_erlaubt(text) to authenticated, service_role;
+comment on function public.app_state_datei_leeren_erlaubt(text) is
+  'doku-d123 D-4 (07.11.2026) : vider (value -> null) un file:* existant : auteur, Vollzugriff, schreiben.verwaltung, ou lohn.write pour un fichier de paie.';
+
+-- ① KV : les trois transitions d'une ligne existante.
 create or replace function public.d4_datei_fremd_trg()
 returns trigger
 language plpgsql
@@ -63,8 +90,12 @@ security definer
 set search_path to 'public', 'pg_temp'
 as $$
 begin
-  if old.value is not null and new.value is not null and new.value is distinct from old.value
-     and not public.app_state_datei_umschreibbar(old.key) then
+  if new.value is not distinct from old.value then return new; end if;
+  if new.value is null then
+    if not public.app_state_datei_leeren_erlaubt(old.key) then
+      raise exception 'D-4 : % ne se vide que par son auteur ou une porte nommée', old.key using errcode = '42501';
+    end if;
+  elsif not public.app_state_datei_umschreibbar(old.key) then
     raise exception 'D-4 : % ne se réécrit que par son auteur', old.key using errcode = '42501';
   end if;
   return new;
@@ -104,8 +135,8 @@ create trigger trg_16_d4_datei_autor
   execute function public.d4_datei_autor_trg();
 
 -- ③ bucket : la même règle pour l'objet (le contenu de l'objet ne se voit pas depuis la
--- policy : on juge sur la ligne KV). Objet d'une pièce sans ligne KV (dépôt neuf) ou vidée
--- (miroir de dateiEntfernen) : inchangé. Sinon : auteur ou Vollzugriff.
+-- policy : on juge sur la ligne KV). Objet sans ligne KV (dépôt neuf) : inchangé. Ligne
+-- vidée (miroir de dateiEntfernen) : qui pouvait la vider. Sinon : auteur ou Vollzugriff.
 create or replace function public.kv_dateien_fremd_urteil(p_name text)
 returns boolean
 language plpgsql
@@ -118,7 +149,8 @@ declare
 begin
   if coalesce(public.app_state_grundschluessel(p_name), '') not like 'file:%' then return true; end if;
   select a.value is not null into v_da from public.app_state a where a.key = p_name;
-  if not found or not v_da then return true; end if;
+  if not found then return true; end if;
+  if not v_da then return public.app_state_datei_leeren_erlaubt(p_name); end if;
   return public.app_state_datei_umschreibbar(p_name);
 end;
 $$;
