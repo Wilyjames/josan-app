@@ -35,3 +35,37 @@ F. Déploiement : relecture adverse, puis deploy:beide (staging AVANT prod), cur
 - Après un update (une Schicht changée ou ajoutée, puis renvoyée par Plan senden), la barre ne propose QUE les `neue`, pas toute la semaine.
 - La barre ne prend que des Schichten ENVOYÉES (state:wa) et non confirmées, jamais une Schicht du passé non envoyée (point A).
 - Bancs : semaine envoyée → un geste confirme tout ; update → seul l'update est proposé ; une Schicht non envoyée n'est jamais prise.
+
+## PASSATION (06.11, ~20:35Z) — fenêtre hotfix → relecture compte C, puis compte B
+### Têtes (lues après push)
+- `coord/hotfix-schicht` **72179e4e3** — client. 3d9565d99 ACCEPTÉ (preuve 41cd6a833), part au train 23
+  sans le RPC. 72179e4e3 = + BEFUNDE banc-spielen ② (décision du coordinateur).
+  Au-dessus de 44bf4ae53 : a) bde3901ea tampon MA `{am,von,ma:true,plan}` + `planAm` (sa saisie ne cache
+  rien) ; b)+d) 25c077ee7 mode update = offen seulement, `best.faellige = wochenplanListe` ;
+  c) 06629459c `glockeFuerMaGesendet` garde « Schicht erfasst » ; e) 3d9565d99 TABLEAU 2 conflits.
+- `coord/hotfix-schicht-rpc` **78f9659d4** — client fusionné + R7' 374e0cf05 (conf2 → mode update aussi
+  quand la semaine est déjà confirmée) + union-hooks.diff régénéré + b609c13e2 : migration
+  20261106150600 COMPLÉTÉE avant pose (non posée nulle part) : `schicht_sicht_fuer_ma`
+  (ok/nach_versand/nie_gesendet), `schicht_antwort_richter` (après le gate d'idempotence),
+  déclencheur `trg_05_status_richter` (UPDATE direct PostgREST), KV fait foi, espaces Unicode,
+  `planAm` côté SQL. Bancs : `hotfix-0611-rpc-relecture-pglite` 14/14 (rouge 9/14 avant),
+  `hotfix-0611-rpc-woche-pglite` 26/26. patch-id --stable 303c0f97f..78f9659d4 : afe87ffd3af4.
+- `coord/hotfix-schicht-mi5` fe2e3affe (maId par cellule, base x-mae 369a4ab3f) — PAS ENCORE RENDU ;
+  il ne contient NI a) NI b) NI c) NI R7' : le refusionner avec hotfix-schicht-rpc avant le RENDU.
+- `coord/hotfix-schicht-x-mae` 369a4ab3f — union hooks.js avec ma-erreichbarkeit (périmée depuis b)/R7').
+
+### Reste
+1. Mutants SQL de la complétion (S4…S12, mut-rpc3 dans un worktree) : S1–S3 tués ; voir RENDU. S10
+   (« le déclencheur juge aussi autrui ») n'a pas de banc dispo-pour-autrui : à ajouter si survivant.
+2. mi5 : refusion + bancs `hotfix-0611-mi5-maid`, puis RENDU (jetons App 19537/20006 accordés sur mi5).
+3. 150600 : posée par le coordinateur seulement (staging avant prod). Rollback dans l'en-tête.
+
+### Pièges
+- Lignes citées par numéro : `durchfuehrung/repository.js` (fiches Gate Sweep, kontrollen.test ①) et
+  `data/repositories/planung.js` (lot-a-planung, d9) — toute garde se pose SUR une ligne existante.
+- Les mutants PGlite réécrivent la migration en place (~3 min chacun) : les jouer dans un worktree,
+  jamais committer pendant qu'ils tournent.
+- Le monde VT2609 n'envoie jamais le plan : toute règle « rien avant Plan senden » y fait taire des
+  cloches (banc-spielen BEFUNDE). Ne pas toucher au monde sans décision.
+- Les cloches de test vivent hors de MEM : un maId par cas.
+- RÈGLE VITESSE : jamais la suite entière ; bancs + tests qui importent les fichiers touchés.
