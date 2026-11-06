@@ -5,11 +5,11 @@
 // ============================================================
 import { alsGelesenVorStichtag } from "./stichtag.js";
 import { useEffect, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, replaceEqualDeep } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { kanalZustand } from "../../lib/kanalstatus.js";
-import { notificationsRepository, notifKey } from "./repository.js";
+import { notificationsRepository, notifKey } from "./repository.js"; import { ANRUFEN_MA } from "./anrufMa.js";   // anrufen-glocke (B) tour 3
 import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js"; import { erinnerungMarkieren } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -97,6 +97,36 @@ export function glockeHorcherSetzen(qc = queryClient) {
   glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } glockeHorcher = null; };
   return glockeHorcher;
 }
+// ------------------------------------------------------------
+//  06.11.2026 · anrufen-glocke tour 3 (n1, n2 de PREUVE-B2) — LE PARTAGE
+//  STRUCTUREL GARDE LE MELDER.
+//  `replaceEqualDeep` (le partage par défaut de TanStack) reconstruit un avis
+//  changé avec `Object.keys` : la clé du Melder, sous Symbol (anrufMa.js),
+//  tombait. `structuralSharing: false` (tour 2) la gardait, mais chaque
+//  relecture identique rendait un `data` neuf (coque Dispo et cloche
+//  re-rendues). `glockeTeilen` garde le partage et recopie le Symbol : un
+//  avis dont les clés ET le Melder sont égaux garde sa référence ; sinon on
+//  prend l'avis neuf, Symbol compris.
+//  n2 : posé AUSSI en défaut de requête sur la racine ["notifications"]
+//  (setQueryDefaults) : un autre lecteur de la même clé, avec les options
+//  par défaut, ne fait plus tomber le Symbol.
+// ------------------------------------------------------------
+export function glockeTeilen(alt, neu) {
+  const r = replaceEqualDeep(alt, neu);
+  if (!Array.isArray(r) || !Array.isArray(neu)) return r;
+  let anders = false;
+  const aus = r.map((x, i) => {
+    const n = neu[i];
+    if (x === n || !n || typeof n !== "object" || !x || typeof x !== "object") return x;
+    if (x[ANRUFEN_MA] === n[ANRUFEN_MA]) return x;
+    anders = true;
+    return n;
+  });
+  return anders ? aus : r;
+}
+try { queryClient.setQueryDefaults(["notifications"], { structuralSharing: glockeTeilen }); }
+catch (e) { console.warn("[glocke] structuralSharing par défaut non posé", e); }   // bancs avec un queryClient factice
+
 /** Les options de LA requête de la cloche — une seule clé par destinataire,
  *  partagée par la cloche, la coque Dispo et l'assistant. */
 export function glockeAbfrage(who) {
@@ -106,6 +136,9 @@ export function glockeAbfrage(who) {
     queryKey: ["notifications", key],
     queryFn: () => glockeGeteiltLesen(key, () => notificationsRepository.list(who)),
     select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
+    // 06.11.2026 · anrufen-glocke : M1 (tour 2) puis n1 (tour 3) — le partage
+    // structurel qui garde la clé du Melder (voir `glockeTeilen`).
+    structuralSharing: glockeTeilen,
     enabled: !!who,
     // Wortlaut 526 ② — voir `glockeNetzIntervall` plus haut.
     refetchOnWindowFocus: true,

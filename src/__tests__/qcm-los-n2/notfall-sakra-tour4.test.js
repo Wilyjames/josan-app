@@ -52,7 +52,6 @@ beforeEach(() => {
 });
 afterEach(() => { delete globalThis.localStorage; vi.restoreAllMocks(); });
 
-const gesendet = () => faux.aufrufe.filter((a) => a.nom === "glocke_senden").flatMap((a) => a.args.p_liste || []);
 const nie = () => new Promise(() => {});
 
 // ---- semaines-types ----
