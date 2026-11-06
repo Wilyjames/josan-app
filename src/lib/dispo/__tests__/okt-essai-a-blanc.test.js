@@ -231,4 +231,60 @@ describe("étape 5 : les lectures ne devinent pas", () => {
     const datei = /est gardée dans (\S+) :/.exec(text)[1];
     expect(JSON.parse(readFileSync(datei, "utf8")).spuren.map((e) => e.aktion)).toEqual(["plan_woche_zurueckgespielt"]);
   });
+  //  Tour 5 (relecture R6 T4) : n5-1 retour partiel ; n5-2 clé écrite depuis la photo.
+  const retourWelt = ({ photo, jetzt, scheitert = null }) => {
+    const log = { updates: [], posts: [] };
+    let n = 0;
+    const tuer = async (_w, q) => {
+      if (/from public\.profiles where id = /.test(q)) return [{ id: AKTEUR, aktiv: true, email: "probe@josan.example" }];
+      if (/^do \$verlauf_probe\$/.test(q.trim())) throw new Error("staging 400: ERROR: P0001: VERLAUF_PROBE_OK_ANNULE");
+      if (/select public\.verlauf_anhaengen/.test(q)) { log.posts.push(q); return [{ r: { neu: 1, bereits: 0 } }]; }
+      if (/from public\.event_log where idempotenz_key/.test(q)) return [{ x: 1 }];
+      if (/^update public\.app_state/.test(q)) { n += 1; if (n === scheitert) return []; log.updates.push(q); return [{ key: "x" }]; }
+      if (/^do \$okt_probe\$/.test(q)) throw new Error("staging 400: ERROR: P0001: OKT_PROBE_OK");
+      if (/backup:woche-ersetzen:T5/.test(q)) return [{ value: photo, version: 1 }];
+      for (const [k, v] of Object.entries(jetzt)) if (q.includes(`'${k}'`)) return [v];
+      return [];
+    };
+    return { tuer, log };
+  };
+  const ZWEI = { schluessel: { "state:aaa": { value: { a: 1 }, version: 4 }, "state:bbb": { value: { b: 1 }, version: 7 } } };
+
+  it("tour 5 (n5-1) · retour sur 2 clés, la 2e écriture échoue : la 1re remise est TRACÉE comme partielle (abbruch), rc 1", async () => {
+    const w = retourWelt({ photo: ZWEI, jetzt: { "state:aaa": { value: { a: 2 }, version: 5 }, "state:bbb": { value: { b: 2 }, version: 8 } }, scheitert: 2 });
+    const r = await jouer(["--welt=prod", "--wiederherstellen=T5", "--anwenden", `--akteur=${AKTEUR}`], { sqlTuer: w.tuer, freigabe: true });
+    const text = r.out.join("\n");
+    expect(r.code, text).toBe(1);
+    expect(w.log.updates.length).toBe(1);
+    expect(w.log.posts.length, "la remise partielle a sa trace").toBe(1);
+    const post = w.log.posts[0];
+    expect(post).toMatch(/"schluessel":\["state:aaa"\]/);
+    expect(post, "pas tracée comme complète").not.toMatch(/"schluessel":\["state:aaa","state:bbb"\]/);
+    expect(post).toMatch(/"abbruch":"ÉCHEC du retour sur state:bbb/);
+    expect(post).toMatch(/INTERROMPU/);
+    expect(post).toMatch(/"geplant":2/);
+    expect(text).toMatch(/Remises : state:aaa \(trace posée au Verlauf\)\. La photo backup:woche-ersetzen:T5 reste/);
+  });
+
+  it("tour 5 (n5-2) · une clé écrite depuis la photo (version > photo + 1) : ATTENTION, REFUS sans --trotz-neuerer-version, rien n'est écrit ; avec le drapeau : remise", async () => {
+    const jetzt = { "state:aaa": { value: { a: 2 }, version: 5 }, "state:bbb": { value: { b: 3 }, version: 9 } };
+    const plan = retourWelt({ photo: ZWEI, jetzt });
+    const p = await jouer(["--welt=prod", "--wiederherstellen=T5"], { sqlTuer: plan.tuer, freigabe: true });
+    expect(p.code).toBe(0);
+    expect(p.out.join("\n")).toMatch(/ATTENTION : state:bbb est à la version 9, la photo à 7 : 1 écriture\(s\) APRÈS la nôtre ; le retour les effacerait/);
+    expect(p.out.join("\n")).not.toMatch(/ATTENTION : state:aaa/);
+    for (const flag of ["--anwenden", "--probe"]) {
+      const w = retourWelt({ photo: ZWEI, jetzt });
+      const r = await jouer(["--welt=prod", "--wiederherstellen=T5", flag, `--akteur=${AKTEUR}`], { sqlTuer: w.tuer, freigabe: true });
+      expect(r.code, flag).toBe(2);
+      expect(r.out.join("\n")).toMatch(/REFUS : 1 clé\(s\) écrite\(s\) depuis la photo .*--trotz-neuerer-version.*Rien n'est écrit/);
+      expect(w.log.updates).toEqual([]);
+      expect(w.log.posts).toEqual([]);
+    }
+    const ok = retourWelt({ photo: ZWEI, jetzt });
+    const r = await jouer(["--welt=prod", "--wiederherstellen=T5", "--anwenden", "--trotz-neuerer-version", `--akteur=${AKTEUR}`], { sqlTuer: ok.tuer, freigabe: true });
+    expect(r.code, r.out.join("\n")).toBe(0);
+    expect(ok.log.updates.length).toBe(2);
+    expect(ok.log.posts.length).toBe(1);
+  });
 });

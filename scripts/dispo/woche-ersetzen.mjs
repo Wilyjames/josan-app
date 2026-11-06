@@ -243,6 +243,9 @@ async function wiederherstellen(welt, weltKurz, ts) {
   //  base dans un essai à blanc, et seulement ensuite écrit.
   console.log(`PLAN DE RETOUR depuis ${key} :`);
   const schritte = [];
+  //  Tour 5 (n5-2) : une clé écrite DEPUIS notre écriture (version > photo + 1) — le retour
+  //  effacerait ce que l'app y a posé après nous. ATTENTION, et un drapeau explicite exigé.
+  const neuer = [];
   for (const { key: k } of schreibReihenfolge(Object.keys(p.schluessel).map((k2) => ({ key: k2 })))) {
     const v = p.schluessel[k];
     //  Une clé que l'écriture a CRÉÉE (la sauvegarde « beiseite ») n'a pas
@@ -258,7 +261,13 @@ async function wiederherstellen(welt, weltKurz, ts) {
     else if (v.nurWoche) wert = JSON.stringify(wocheZurueckspielen({ tag: v.nurWoche, key: k, jetzt: jsonOderNull(jetzt.value), photo: jsonOderNull(wert), wi: Number.isInteger(v.wi) ? v.wi : -1 }));
     const gleich = JSON.stringify(jsonOderNull(wert)) === JSON.stringify(jsonOderNull(jetzt.value));
     console.log(`  · ${k} (version ${jetzt.version}) ${gleich ? "déjà au contenu d'avant : réécrite à l'identique" : `reviendrait au contenu de la version ${v.version}${v.nurWoche ? ` pour la semaine ${v.nurWoche} seulement` : ""}`}${k.startsWith("plan:week:") ? ", et plan_wochen/plan_bloecke avec elle" : ""}`);
+    if (Number(jetzt.version) > Number(v.version) + 1) neuer.push({ key: k, jetzt: Number(jetzt.version), photo: Number(v.version), teil: Array.isArray(v.ersetzungen) || !!v.nurWoche });
     schritte.push({ key: k, value: wert, version: jetzt.version });
+  }
+  for (const n of neuer) console.error(`ATTENTION : ${n.key} est à la version ${n.jetzt}, la photo à ${n.photo} : ${n.jetzt - n.photo - 1} écriture(s) APRÈS la nôtre${n.teil ? " (le retour ne remet que la part recalée, le reste est gardé)" : " ; le retour les effacerait"}.`);
+  if (neuer.length && (hatFlag("anwenden") || hatFlag("probe")) && !hatFlag("trotz-neuerer-version")) {
+    console.error(`REFUS : ${neuer.length} clé(s) écrite(s) depuis la photo (voir ATTENTION). Relire, puis rejouer avec --trotz-neuerer-version pour remettre quand même. Rien n'est écrit.`);
+    process.exit(2);
   }
   if (!hatFlag("anwenden") && !hatFlag("probe")) { console.log("Rien n'est écrit. Ajouter --probe pour l'essai à blanc côté serveur, --anwenden pour appliquer."); process.exit(0); }
   const pr = await probeLaufen(SQL, welt, schritte);
