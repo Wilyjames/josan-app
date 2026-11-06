@@ -41,6 +41,10 @@ export const REFONTE_BASIS_CSS = `
    centré) le gonflait à 102 px de haut dans toute l'app. Le champ garde la forme d'un champ. */
 .shell .datum-feld.leer{padding:11px 12px;text-align:left;line-height:normal}
 .shell .datum-feld.leer:not(.inp){border:0;border-radius:0;background:none}
+/* 06.11 (exigence de Wilfrid : « tous les textes s'adaptent à la largeur ») : la description d'un Bereich
+   (LN, modules) était coupée à 2 lignes, puis 1, avec « … » (zentraleV2.js:76 et :166). Elle s'affiche
+   entière et passe à la ligne. Au téléphone, la maison la retire toujours (lnModul.js:29), inchangé. */
+.shell .mod-bereich-unter,.shell .ln-bereich-unter{-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
 
 .shell .kpi{display:flex;flex-direction:column;border-color:var(--linie);background:var(--flaeche)}
 .shell .kpi>.kl{order:-1;margin:0 0 var(--sp-2);font-weight:600;letter-spacing:.09em;color:var(--tx-muted)}
