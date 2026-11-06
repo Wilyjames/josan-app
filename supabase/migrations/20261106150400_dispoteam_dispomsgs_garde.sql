@@ -233,7 +233,9 @@ begin
   -- Was der Server setzt, nie der Client : Absender, Vermerke, Reaktionen, Antwort, Aufgabe.
   v_m := (p_msg - 'from' - 'fromId' - 'fromName' - 'readBy' - 'gelesenAm' - 'zugestellt' - 'reaktionen' - 'antwort' - 'aufgabe')
       || jsonb_build_object('id', v_id, 'from', ich.o_email, 'fromId', ich.o_id::text, 'readBy', '[]'::jsonb, 'zugestellt', '{}'::jsonb)
-      || case when ich.o_name is not null then jsonb_build_object('fromName', ich.o_name) else '{}'::jsonb end
+      || case when ich.o_name is null then '{}'::jsonb   -- m-d : ein Name, der eine Adresse ist, wird nie fromName
+              when strpos(ich.o_name, '@') > 0 then jsonb_build_object('fromName', public.dispo_anzeige_vorname(ich.o_name, ich.o_email))
+              else jsonb_build_object('fromName', ich.o_name) end
       || case when coalesce(p_msg ->> 'ts', '') = '' then jsonb_build_object('ts', to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')) else '{}'::jsonb end;
   perform public._dispo_nachrichten_schreiben(v_l || jsonb_build_array(v_m));
   return v_m;
@@ -395,7 +397,10 @@ begin
           raise exception 'Keine Berechtigung — nur der Absender nimmt zurück' using errcode = '42501';
         end if;
         if coalesce((m ->> 'zurueckgezogen')::boolean, false) is false then
-          m := m || jsonb_build_object('text', '', 'titel', '', 'dateiId', null, 'dateiName', null, 'bezug', null,
+          -- m-c : auch Sprachnachricht, Zitat, Verweis, Reaktionen gehen — nichts Zurückgenommenes bleibt lesbar
+          m := (m - 'audio' - 'zitat' - 'verweis' - 'reaktionen')
+               || case when m ->> 'art' = 'audio' then '{"art": "nachricht"}'::jsonb else '{}'::jsonb end
+               || jsonb_build_object('text', '', 'titel', '', 'dateiId', null, 'dateiName', null, 'bezug', null,
                                        'zurueckgezogen', true, 'zurueckgezogenAm', v_jetzt, 'zurueckgezogenVon', ich.o_email);
         end if;
       else  -- absagen : nur der Absender, nur eine noch geplante Erinnerung

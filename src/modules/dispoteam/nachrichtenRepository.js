@@ -140,7 +140,7 @@ const _nachrichtenRoh = {
     if (!m) return { verboten: "unbekannt" };
     if (!istVon(m, ich)) return { verboten: "nicht_absender" };
     if (m.zurueckgezogen) return { gesetzt: false, liste: alt };
-    const leer = { ...m, text: "", titel: "", dateiId: null, dateiName: null, bezug: null,
+    const leer = { ...m, ...(m.art === "audio" ? { art: "nachricht" } : {}), audio: null, zitat: null, verweis: null, reaktionen: {}, text: "", titel: "", dateiId: null, dateiName: null, bezug: null,   // m-c : wie der Server (150400), nichts bleibt lesbar
       zurueckgezogen: true, zurueckgezogenAm: new Date().toISOString(), zurueckgezogenVon: em((ich && ich.email) || ich) || null };
     const zus = await schreiben(alt, alt.map((x) => (x === m ? leer : x)), ich);
     await spure({ aktion: "dispo_nachricht_zurueckgenommen", ref: m.id, details: { art: m.art || "nachricht", datei: !!m.dateiId }, grund: clean(grund), vorher: String(String(m.text || "").length), nachher: "0" });

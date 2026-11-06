@@ -13,7 +13,7 @@
 //     reste vidée, la cloche du destinataire part.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
@@ -90,6 +90,14 @@ describe("RÜCKWEG — zuruecknehmen", () => {
     expect((await glocken()).length, "la cloche du destinataire est retirée").toBe(0);
     expect((await R.zuruecknehmen("dm-4", ANNIE, { grund: "nochmal" })).gesetzt).toBe(false);
     expect((await zeilen()).filter((x) => x.aktion === "dispo_nachricht_zurueckgenommen").length).toBe(1);
+  });
+  it("m-c : une note vocale retirée n'est plus récupérable — audio, citation, renvoi, réactions partent, art n'est plus audio", async () => {
+    await R.senden(nachricht("dm-6"));
+    const [m0] = await sGet(NACHRICHTEN_KEY, []);
+    await sSet(NACHRICHTEN_KEY, [{ ...m0, art: "audio", audio: { dateiId: "a-1", dauer: 3 }, zitat: { id: "x", text: "alt" }, verweis: { art: "baustelle", id: "b1" }, reaktionen: { "👍": ["x@y.test"] } }]);
+    expect((await R.zuruecknehmen("dm-6", ANNIE, { grund: "falsch" })).gesetzt).toBe(true);
+    const m = (await sGet(NACHRICHTEN_KEY, []))[0];
+    expect([m.audio || null, m.zitat || null, m.verweis || null, Object.keys(m.reaktionen || {}).length, m.art]).toEqual([null, null, null, 0, "nachricht"]);
   });
   it("sans motif, ou par un autre que l'absender : refus nommé, rien n'est écrit", async () => {
     await R.senden(nachricht("dm-5"));

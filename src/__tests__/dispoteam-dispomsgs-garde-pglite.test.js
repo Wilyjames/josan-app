@@ -121,6 +121,17 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     expect([n1.from, n1.fromId]).toEqual([K.teamleiter.email, K.teamleiter.sub]);
     expect(n1.readBy).toEqual([]);
     expect(n1.zugestellt || {}).toEqual({});
+    // m-a (Q14) : ce que le serveur pose, jamais le client — réactions, réponse, tâche venues du client tombent
+    const mitFeldern = { id: "n2", to: [K.einsatzleiter.email], toIds: [K.einsatzleiter.sub], text: "mit Feldern",
+      reaktionen: { "👍": [K.chefin.email] }, readBy: [K.chefin.email], antwort: { wert: "ja", von: K.chefin.email }, aufgabe: { id: "t-x" } };
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_senden($1::jsonb)", [JSON.stringify(mitFeldern)])).ok).toBe(true);
+    const n2 = (await liste()).find((m) => m.id === "n2");
+    expect([n2.reaktionen, n2.antwort, n2.aufgabe, n2.readBy]).toEqual([undefined, undefined, undefined, []]);
+    // m-d : un nom de profil qui est une adresse ne devient pas fromName tel quel
+    await q("update public.profiles set name = 'eva.x@firma.test' where id = $1", [K.teamleiter.sub]);
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_senden($1::jsonb)", [JSON.stringify({ id: "n3", to: [K.lohn.email], text: "Name" })])).ok).toBe(true);
+    await q("update public.profiles set name = null where id = $1", [K.teamleiter.sub]);
+    expect(String((await liste()).find((m) => m.id === "n3").fromName || "")).not.toMatch(/@/);
     expect((await rpc(K.teamleiter, "select public.dispo_nachricht_senden($1::jsonb)", [JSON.stringify({ ...forge, text: "Ersatz" })])).ok).toBe(false);
     expect((await rpc(K.chefin, "select public.dispo_nachricht_senden($1::jsonb)", [JSON.stringify({ id: "d1", to: [K.lohn.email], text: "über d1" })])).ok).toBe(false);
     expect((await liste()).find((m) => m.id === "d1").text).toBe("Tor 3 morgen 7 Uhr");
@@ -199,7 +210,7 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
 
   it("⑨ h2-bis · dispo_nachricht_feld « zuruecknehmen » : l'auteur seul ; la bulle reste, vidée et marquée", async () => {
     await zuruecksetzen();
-    const d = { ...ALT[0], dateiId: "f1", dateiName: "plan.pdf", titel: "T" };
+    const d = { ...ALT[0], dateiId: "f1", dateiName: "plan.pdf", titel: "T", art: "audio", audio: { dateiId: "a1", dauer: 4 }, zitat: { id: "d0", name: "x", text: "alt" }, verweis: { art: "baustelle", id: "b1" }, reaktionen: { "👍": [K.einsatzleiter.email] } };
     await q("update public.app_state set value = $1 where key = $2", [JSON.stringify([d, ALT[1]]), KEY]);
     expect((await rpc(K.einsatzleiter, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')")).ok).toBe(false);   // destinataire
     expect((await rpc(K.chefin, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')")).ok).toBe(false);          // tiers
@@ -208,6 +219,9 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     expect(l.map((m) => m.id)).toEqual(["d1", "d2"]);
     expect(l[0]).toMatchObject({ id: "d1", text: "", titel: "", dateiId: null, dateiName: null, zurueckgezogen: true, zurueckgezogenVon: K.teamleiter.email, from: K.teamleiter.email });
     expect(l[0].zurueckgezogenAm).toBeTruthy();
+    // m-c (R4) : une note vocale retirée n'est plus récupérable — ni audio, ni citation, ni renvoi, ni réactions
+    expect([l[0].audio, l[0].zitat, l[0].verweis, l[0].reaktionen]).toEqual([undefined, undefined, undefined, undefined]);
+    expect(l[0].art).not.toBe("audio");
     const zweimal = await rpc(K.teamleiter, "select public.dispo_nachricht_feld('d1', 'zuruecknehmen')");
     expect(zweimal.ok).toBe(true);
     expect((await liste())[0].zurueckgezogenAm).toBe(l[0].zurueckgezogenAm);   // un second retrait ne change rien

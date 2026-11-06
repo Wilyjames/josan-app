@@ -145,3 +145,18 @@ describe("m7 · après dispo_status_setzen, mon statut local suit tout de suite"
     expect(lokal2).not.toHaveBeenCalled();
   });
 });
+
+describe("m-b · le panneau passe la vue locale à meinStatusSpeichern (m7 branché)", () => {
+  it("mode serveur : rpc = dispoRpc et lokal pose { basis, sicht } ; démo : pas de rpc", async () => {
+    const { meinStatusAufruf } = await import("../components/DispoTeamPanel.jsx");
+    const { dispoRpc } = await import("../nachrichtenRepository.js");
+    const setLokal = vi.fn(), setDispoProfiles = vi.fn();
+    const a = meinStatusAufruf({ dispoProfiles: P, ich: TOM, status: null, setDispoProfiles, setLokal, demo: false });
+    expect(a.rpc).toBe(dispoRpc);
+    expect(a.schreiben).toBe(setDispoProfiles);
+    expect(typeof a.lokal).toBe("function");
+    a.lokal({ x: 1 });
+    expect(setLokal).toHaveBeenCalledWith({ basis: P, sicht: { x: 1 } });
+    expect(meinStatusAufruf({ dispoProfiles: P, ich: TOM, status: null, setDispoProfiles, setLokal, demo: true }).rpc).toBeNull();
+  });
+});
