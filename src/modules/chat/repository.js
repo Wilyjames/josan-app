@@ -28,7 +28,7 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   dispoChatRollen, istBaustellenFaden,
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
-  baustelleFragmentIds , abteilungChatRolleFehler } from "./logic.js";
+  baustelleFragmentIds , abteilungChatRolleFehler, vonNameAnzeige } from "./logic.js";
 import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
@@ -494,7 +494,7 @@ const kv = {
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_bearbeitet",
-      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      akteur: (alt.vonName && alt.vonName !== "—") ? (vonNameAnzeige(alt.vonName) || null) : null,   // 06.11 (M2) : nie die Adresse
       ref: konvId, vorher: String(String(alt.text || "").length),
       nachher: String(neuText.length),
       details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,
@@ -532,7 +532,7 @@ const kv = {
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_zurueckgenommen",
-      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      akteur: (alt.vonName && alt.vonName !== "—") ? (vonNameAnzeige(alt.vonName) || null) : null,   // 06.11 (M2) : nie die Adresse
       ref: konvId, grund: clean(grund) || null,
       vorher: String(String(alt.text || "").length), nachher: "0",
       details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,

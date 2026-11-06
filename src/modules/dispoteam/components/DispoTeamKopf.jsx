@@ -31,7 +31,8 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   }, []);
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
-  const summe = Object.values(ungelesen).reduce((a, b) => a + b, 0);
+  // 06.11 (Relecture m5) : die Pastille zählt nur, was das Fenster auch zeigt (Kollegen des Verzeichnisses).
+  const summe = [...team.online, ...team.offline].reduce((a, k) => a + (k.ungelesen || 0), 0);
   const zu = useCallback(() => setOffen(null), []);
   if (!email) return null;
   // 03.11 : la pastille verte dit COMBIEN sont là (Inhaber : « je ne vois pas les personnes en ligne »).
