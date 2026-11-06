@@ -39,6 +39,8 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 - `state:fuelreq` : fuite (pas perte) des deux listes `doppelVersuche`/`doppelFreigaben`.
 
 ## Fausses pistes écartées
+- TVA : aucun module du domaine ne distingue brut/net (Tankbelege, loyers, Kfz-Kosten) ; le Wortlaut ne dit rien de la TVA. Décision de l'auditeur : le BRUT est cohérent avec la règle écrite de sammler.js (« l'argent réellement sorti ») — pas un constat. À rouvrir seulement si la maison décide de compter la Vorsteuer.
+- `belegPruefen`/`pruefungWiederOeffnen` : droits injectés par hooks.js:231/236 (`entscheidung`/`revision`), monatsTor sur le mois de l'Anfrage ; montant re-booké par `verbuchtDifferenz` sans doublon.
 - `belegverlustErfassen` rejoué deux fois sur la même transaction : refusé par la limite mensuelle (plausibilitaet.js:222) avec les règles standard (banc vert, retiré). À revoir seulement si `belegverlustProMonat` > 1.
 - Material (`kostenAusMaterial`, sammler.js:65-138) : storno = retour compensatoire (net 0), retour « defekt » compté une fois, transfert A→B non doublé. Unterkunft : Verträge/Zahlungen sous `torWache("unterkunft")` ; mois clos gardé sur planen/erfassen/korrigieren/loeschen.
 - Fuhrpark : toutes les portes d'écriture ont `fuhrparkRechtFehler` + `torWache("fuhrpark")` (repository.js:1689) ; idempotence `clientRequestId` sur ereignis/kfzKosten/versicherung ; Ereignis+Kfz-Kosten liés par `ereignisId` dédupliqués (sammler.js:403) ; monatsWache ancien+nouveau mois sur ereignis/kfzKosten/panneStatusSetzen ; arrondi mensuel Versicherung juste.
