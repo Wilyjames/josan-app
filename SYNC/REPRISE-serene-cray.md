@@ -180,6 +180,8 @@ Tout ce qui n'existait que dans le conteneur de serene est poussé dans **SYNC/R
 
 ## 4. Les 3 autres fenêtres (d'après SYNC/, à 05:40 UTC)
 
+> **Plus récent que ce §4 (écrit à 06:40)** : chaque fenêtre a poussé depuis son propre état, sur coord/sync-fenetres. Le coordinateur : SYNC/REPRISE-COORDINATEUR.md. gate-sweep : SYNC/REPRISE-gate-sweep/ (H2 sur f8de52306). K3 : SYNC/ETAT-refonte.md (les défauts des verdicts a/b, aussi en prod, corrigés @ cfb9bb5b4, pas déployé). Lis-les d'abord : ils priment sur ce §4.
+
 ### Coordinateur (session_01CJuqpoX8JHaJHyDkj4sHAG) — SYNC/GO.md
 
 - **GO 06:25 Berlin** : choix de Wilfrid (rapporté par K3), « staging puis prod » pour les corrections de la refonte, avec B pour cible. B partira au staging quand 5 conditions seront réunies :
