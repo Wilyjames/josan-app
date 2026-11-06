@@ -26,3 +26,5 @@
 | B.unterkunft (ARCHIVÉE 21:49Z) | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 : tout ACCEPTÉ, 4a3414d09 (base 598374f7a, patch-id ea0a946b9218) | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
 | B.kvdroits | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom, A10, A11 | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
+| B.css | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
+| B.h2 | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
