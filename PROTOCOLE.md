@@ -6,6 +6,25 @@ Ordre de Wilfrid, 06.11.2026 :
 - « le déploiement passe uniquement par un seul compte, le tien » ;
 - « chaque compte a 1 coordinateur de ses fenêtres ».
 
+## 0. AUTONOMIE TOTALE (ordre de Wilfrid, 06.11 à 20:53Z) — elle passe AVANT tout le reste
+Wilfrid : « rien ne doit plus passer par moi, tout doit se faire de façon automatique. Chaque fenêtre a le droit de choisir à ma place, aussi longtemps que ça va dans ce que j'ai demandé. S'il y a quelque chose à décider, regardez mon Wortlaut ; si ce n'y est pas, tranchez selon mon Wortlaut. Tu restes le coordinateur des 2 autres coordinateurs. Par ordre d'autorité : A, B, C. »
+
+- **Personne ne demande plus rien à Wilfrid.** Une décision se prend ainsi :
+  1. on cherche dans docs/ANFORDERUNGEN-WORTLAUT.md ;
+  2. si elle n'y est pas, on tranche dans l'esprit du Wortlaut ;
+  3. on écrit la décision et sa raison (numéro de clause, ou « par analogie avec … ») dans le RENDU, le VERDICT ou l'état.
+- **Chaque fenêtre décide elle-même** dans son lot. Elle ne remonte à son coordinateur que ce qui sort de son lot ou touche un autre lot.
+- **Autorité : A > B > C.** En cas de désaccord, c'est le plus haut qui tranche. A coordonne B et C. Une décision de A s'impose à B et à C, une décision de B s'impose à C.
+- **Seul A parle à Wilfrid,** et seulement pour l'informer, jamais pour lui demander une permission. Exception : quelque chose que lui seul possède, par exemple un fichier qu'il n'a pas encore fourni.
+- **Les règles fixes de Wilfrid restent des décisions déjà prises :**
+  - aucun secret ni aucune donnée personnelle dans le dépôt, le bus ou un message ;
+  - pas de DELETE en prod, on archive ;
+  - staging toujours avant prod ;
+  - toute correction de paie passe par l'app ;
+  - on ne monte jamais une borne de banc ;
+  - pas de main, pas de PR, pas de force-push, pas de stash ;
+  - le déploiement passe par A seul.
+
 ## 1. Les trois comptes
 
 | Compte | Coordinateur | Rôle | Seul à pouvoir |
