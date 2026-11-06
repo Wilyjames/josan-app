@@ -108,6 +108,20 @@ describe("Teil 4 · im Browser", () => {
     await page.close();
   }, 60000);
 
+  it("⑦ C5 (relecture finale m2) : GROUPE, onglet caché → pas lu ; retour visible → lu à ce moment", async () => {
+    const page = await oeffnen("szene=gruppe");
+    const sicht = (z) => page.evaluate((z) => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => z }); document.dispatchEvent(new Event("visibilitychange")); }, z);
+    await page.waitForTimeout(400);
+    await sicht("hidden");
+    await page.evaluate(() => window.__bank.gruppeNeu("gv1"));
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.__bank.gruppeGelesen("gv1")), "caché : pas de « gelesen » dans le groupe").toBe(false);
+    await sicht("visible");
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.__bank.gruppeGelesen("gv1")), "visible : lu maintenant").toBe(true);
+    await page.close();
+  }, 60000);
+
   it("⑤ M2 (relecture P4) : 1000 messages, 5 changements de présence → 0 rendu du fil", async () => {
     const page = await oeffnen("szene=haken&n=1000&p=40");
     await page.waitForTimeout(500);

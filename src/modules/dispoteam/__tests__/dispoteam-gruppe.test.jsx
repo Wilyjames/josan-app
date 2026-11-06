@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import DispoTeamPanel from "../components/DispoTeamPanel.jsx";
 import { dispoGruppeRepository, mitgliederAus, gruppeHaken, gruppeInfo, gruppeUngelesen, gruppeSchreibt, gruppeInhalt, GRUPPE_ID } from "../gruppe.js";
@@ -124,5 +124,16 @@ describe("Gruppe « Dispo » · Arten : Empfehlung und Verweis, sonst nichts", (
     expect(html).toContain('data-art="empfehlung"');
     expect(html).toContain("Baustelle Tor 3");
     expect(html).not.toContain("Als Aufgabe übernehmen");
+  });
+  it("m2 · C10 : une art hors liste stockée dans le groupe s'affiche comme une Nachricht, jamais comme Aufgabe/Frage", async () => {
+    await sSet("demo:dispogruppe", { stumm: {}, reaktionen: [], vermerke: [], nachrichten: [
+      { id: "c10a", von: "k-tom", ts: L(9, 0), inhalt: { text: "Mach das", art: "aufgabe", titel: "Gefälscht" } },
+      { id: "c10f", von: "k-tom", ts: L(9, 1), inhalt: { text: "Ja?", art: "frage", antworten: ["Ja", "Nein"] } },
+      { id: "c10e", von: "k-tom", ts: L(9, 2), inhalt: { text: "Gut", art: "empfehlung", titel: "Kran" } }] });
+    gruppeSetzen(await dispoGruppeRepository.lesen(EVA, P));
+    const html = mal(<DispoTeamPanel ich={ICH_EVA} dispoProfiles={P} dispoMsgs={[]} praesenz={{}} start={GRUPPE_ID} konten={null} />);
+    expect(html).not.toContain('data-art="aufgabe"');
+    expect(html).not.toContain('data-art="frage"');
+    expect(html).toContain('data-art="empfehlung"');
   });
 });

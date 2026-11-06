@@ -178,4 +178,18 @@ describe("Gruppe « Dispo » (20261106150100)", () => {
     expect(titel).toEqual(faelle.map((f) => f[3]));
     expect(titel.join(" ")).not.toContain("@");
   });
+  it("m2 · S3 : un « zugestellt » tardif n'efface jamais « gelesen »", async () => {
+    await alsNutzer(TOM, () => q("select public.dispo_gruppe_senden('s3', '{\"text\":\"s3\"}'::jsonb)"));
+    await alsNutzer(EVA, () => q("select public.dispo_gruppe_vermerken(array['s3'], true)"));
+    const vorher = (await un("select gelesen_am from public.dispo_gruppe_vermerke where nachricht_id = 's3' and profil = $1", [EVA])).gelesen_am;
+    expect(vorher).toBeTruthy();
+    await alsNutzer(EVA, () => q("select public.dispo_gruppe_vermerken(array['s3'], false)"));
+    expect((await un("select gelesen_am from public.dispo_gruppe_vermerke where nachricht_id = 's3' and profil = $1", [EVA])).gelesen_am).toEqual(vorher);
+  });
+  it("m2 · S8 : un non-membre ne réagit pas (MA, ehemalig, compte test)", async () => {
+    for (const wer of [MAX, ALT, TEST]) {
+      await expect(alsNutzer(wer, () => q("select public.dispo_gruppe_reagieren('s3', '👍')")), wer).rejects.toThrow(/Berechtigung/);
+    }
+    expect(await q("select 1 from public.dispo_gruppe_reaktionen where nachricht_id = 's3'")).toEqual([]);
+  });
 });

@@ -111,5 +111,13 @@ await sSet(NACHRICHTEN_KEY, msgs);
       v("g3", "k-1", heute(8, 14), heute(8, 14)), v("g3", "k-ida", heute(8, 15), null), v("g3", "k-0", heute(8, 15), heute(8, 17)), v("g3", "k-2", heute(8, 30), heute(8, 31)),
       v("g4", "k-ida", heute(9, 40), heute(9, 40)), v("g4", "k-0", heute(9, 41), heute(9, 45)), v("g4", "k-1", heute(9, 42), null)] });
   await gruppeLaden(ICH, profile); }
+// 06.11 (relecture finale m2, C5) : un message de groupe qui arrive, et MON vermerk « gelesen ».
+window.__bank.gruppeNeu = async (id) => {
+  const d = await sGet("demo:dispogruppe", null), jetzt = new Date().toISOString();
+  await sSet("demo:dispogruppe", { ...d, nachrichten: [...d.nachrichten, { id, von: "k-0", ts: jetzt, inhalt: { text: "Ist jemand da?" } }],
+    vermerke: [...d.vermerke, { n: id, p: "k-0", z: jetzt, g: jetzt }] });
+  await gruppeLaden(ICH, profile);
+};
+window.__bank.gruppeGelesen = async (id) => { const d = await sGet("demo:dispogruppe", null); return !!(d && d.vermerke.some((x) => x.n === id && x.p === ICH.kontoId && x.g)); };
 if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");   // der Speicher hält, was das Fenster zeigt (gelesen, Reaktion : über den Unterschied)
 createRoot(document.getElementById("root")).render(<QueryClientProvider client={queryClient}><Buehne /></QueryClientProvider>);
