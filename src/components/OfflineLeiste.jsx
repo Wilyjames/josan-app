@@ -13,6 +13,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
+import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
 import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
@@ -185,15 +186,18 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // quand quelque chose est réellement parti (`gesendet > 0`) — un tunnel
     // qui dure ou un rejeu déjà en route (`schonUnterwegs`) ne touchent pas
     // à ce qu'un geste précédent a établi.
+    const recul = rejeuRecul();   // LENTEUR 06.11 : 20 s, 40 s… 5 min après un rejeu sans envoi (lib/rejeuRecul.js)
     const automatischSenden = async () => {
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
       const liste = ausstehendeSchreibungen();
-      if (!liste.some((x) => !x.wartetAufBestaetigung)) return;
+      if (!liste.some((x) => !x.wartetAufBestaetigung)) { recul.ergebnis({ offen: 0 }); return; }   // file vidée (geste, online) : le recul repart de zéro
+      if (!recul.darf()) return;
       try {
         const r = await ausstandSenden();
+        recul.ergebnis(r);
         zaehlen();
         if (sitzungTotBeimGeste(r) || (r && r.gesendet > 0)) setNichtGesendet(sitzungTotBeimGeste(r));
-      } catch { /* toujours coupé — le bandeau reste */ }
+      } catch (e) { recul.ergebnis(e); /* toujours coupé — le bandeau reste */ }
     };
     const autoTimer = setInterval(automatischSenden, 10000);
     return () => {
