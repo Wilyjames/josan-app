@@ -329,3 +329,33 @@ commentaire GitHub, sous-agents, artefacts fabriqués posés.
 Pied de commit : les lignes Co-Authored-By et Claude-Session que ton environnement donne.
 Si la file est vide : écris RENDU et arrête-toi.
 ```
+
+---
+
+## 11. MISE À JOUR 17:23Z — verdict du tour 7 et file du tour 8
+
+**`cb83d208b` (tour 7) : REJETÉ pour 1 majeur.** Preuve : `origin/coord/preuves-mae-t4`, `PREUVE-T7.md` (commit `6bbc9d639`).
+
+Ce qui tient :
+- B1' : 0 sur 1999 mondes ;
+- le scénario Jon/John Doe annoncé ;
+- b) 401 en grâce ;
+- d) mutants ;
+- App.jsx ;
+- m7 (déclaration `ErinnerungVermerk` dans audit-schirm-rendu) : réparation jugée légitime.
+
+**FILE DU TOUR 8**, en commits au-dessus de `cb83d208b`, dans cet ordre :
+
+1. **MJ1' (majeur)**, `planSenden.js:308-312` : une cellule dont le maId ne pointe vers AUCUNE fiche est « ohne Akte ».
+   - Décision : `zelleHatEmpfaenger` résout le destinataire EXACTEMENT comme `ficheFuer` (planSenden.js, fonction privée près de `planAnAlleSenden`), par UNE seule fonction partagée. La présence d'un maId ne suffit pas.
+   - Rouge exigé : ma-7 et une cellule au maId `ma-alt` sans fiche ; 3 clics → 1 seul envoi. Fuzz : 0 monde qui renvoie.
+2. **m2** : se règle par la même fonction partagée. Une cellule livrée par le maId d'une cellule voisine (`ficheFuer` cherche par nom une cellule voisine qui a un maId avec fiche) n'est plus « nicht zustellbar ».
+3. **m1** : une cellule qui GAGNE un destinataire après l'envoi (on lui pose un maId ou une fiche) redevient « à envoyer ». La clé déjà écrite ne doit pas couvrir quelqu'un qui n'a rien reçu. Rouge : scénario ma-9 (voir PREUVE-T7).
+4. **m3** (SQL, migration 150200, à corriger SUR PLACE) : trim de TOUS les blancs Unicode, comme `String.trim` (par regexp, pas `btrim`), et `collate "C"` sur les comparaisons de texte (von, bis, iso). Rouges : mitarbeiterId « \tm7 », et NBSP avant `von`.
+5. **m4** : bancs qui tuent N9 et N10 (câblage de `sitzungsLesung` dans `abwesenheitsLeser` l.489 et `abgelehntLeser` l.502) et S9 (voir PREUVE-T7).
+6. **m5** : on ne monte JAMAIS la borne de 300 ms. Sortir le banc de coût dans un fichier à part, joué sans parallélisme (par ex. `npx vitest run <fichier> --no-file-parallelism`). Un rouge de charge, s'il y en a un, doit être déclaré.
+7. **m6** : `curKey` (App.jsx:12873) est préexistant, on n'y touche pas.
+
+Ensuite : patron habituel (§10), puis RENDU avec sha, patch-id, rouges et mutants.
+
+**État au moment de cette mise à jour** : `origin/coord/ma-erreichbarkeit` = `cb83d208b`, arbre propre, rien de commencé pour le tour 8. L'usage était presque épuisé.
