@@ -31,6 +31,8 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
+| `code-servi.mjs` | Les ancres du code que la copie figée SERT (révision de `LAUF-4/CODE-SERVI.json`, ou `--code-servi <rev>`) : littéraux et préfixes bâtis, lus par `git grep`. La couverture minimale n'y prend que des gestes dont l'ancre d'action est servie |
+| `couverture-minimale.mjs` | L'ensemble minimal de gestes jouables qui touche chaque cellule du registre et chaque fonction une fois, dépendances `nach` comprises : `LAUF-4/ECRAN-COUVERTURE-MINIMALE.json`, joué par `spielen.mjs --tag <jour> --liste <ce fichier>` |
 
 ## Le premier jeu sur le PC
 
@@ -195,6 +197,10 @@ Les pas :
 | `{ "zeichne": "<ancre>" }` | Un trait, pour une signature sur canvas | n'agit pas à blanc |
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
+
+**Un pas peut porter une condition**, lue dans la page juste avant lui : `"wenn": "<ancre>"` (le pas ne se joue que si l'ancre montre un élément visible) ou `"wennNicht": "<ancre>"` (seulement si elle n'en montre aucun). C'est une lecture : elle se lit aussi à blanc, avec jusqu'à 4 s d'attente pour ne pas prendre une page encore en chargement pour une absence. Un pas sauté s'écrit au journal du geste (`uebersprungen`), avec l'ancre et ce qui a été lu. Usage : `rz-el-schicht` ouvre la ligne du chantier si elle existe (`wenn`) et ne pose un Kasten neuf que sinon (`wennNicht`) — décision de Wilfrid du 05.11, plus aucun jumeau. Les deux clefs sur un même pas, ou une condition sans ancre, sont refusées par `pruefeSchritte`.
+
+**Un pas peut mesurer** (05.11.2026) : `{ "miss": "<ancre>", "als": "<nom>" }` retient le nombre d'éléments visibles de l'ancre ; avec `"attr": "data-zeile"`, la plus grande valeur numérique de cet attribut parmi eux. Les pas suivants citent la mesure par `${mess.<nom>}` (ou `$mess.<nom>` entier). Avec `"soll"` (un nombre ou une mesure) et `"plus"` (un entier), la mesure est EXIGÉE et attendue jusqu'au délai. C'est une lecture : jouée aussi à blanc. Une mesure citée avant d'être prise est une faute de `pruefeSchritte` ; une mesure absente au jeu (pas sauté) est un rouge `rezept`. `rz-el-schicht` s'en sert pour viser la ligne que « + Mitarbeiter » vient d'ajouter (une ligne de plus, `data-zeile` la plus grande) et exiger une ligne de cet homme de plus qu'avant, au lieu de se satisfaire d'une ancienne ligne du Kasten réutilisé.
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
 
@@ -411,9 +417,18 @@ L'ancre se cherche sous `[data-anker]`, `[data-testid]` et `#id` (`selektorVon` 
 
 Un geste qui attend un refus (`erwartet.ergebnis: "refus"`) se joue d'abord par l'interface : l'action doit être absente, désactivée, ou refusée avec son motif (toast `err` ou `warn`, ancre `-refus`). Pour le mauvais acteur (`WRONG ACTOR`) ou quand `eingabe.basis` est posé, la même écriture part ensuite vers la base, avec le jeton lu dans la page et la clé publique vue dans son trafic, par un client de requête hors de toute trace. Elle part avec `Prefer: tx=rollback` ; si la base laisse passer (classe C), le BEWEIS dit si l'annulation a été honorée. Un `DELETE` ne part que si l'annulation a été constatée sur cette base, ou avec `--basis-loeschen`.
 
+### Ce que le journal du 26.11 a changé
+
+- Les pas d'un essai interdit se résolvent comme ceux du passage. Sans les valeurs que le gabarit cite, chaque sélecteur à trou se réduit à sa famille (`familienAufloesen`) : on juge si l'écran OFFRE l'action, on ne la joue pas (« werte-fehlen »).
+- Le bouton gris du DERNIER pas qui écrit, ou la validation grise d'une boîte de question, est le refus « aktion-deaktiviert » — seulement pour un MISSING REASON, ou quand son title (aria à défaut) dit le motif attendu ; sinon non concluant, « aktion-deaktiviert-ohne-motif ».
+- Seule l'écriture de la porte compte comme écriture du clic (`torGeschrieben`) ; la coque qui tourne en fond (jeton, cloche, montre, usage) n'en est pas une. Une basis spécifique compte aussi ses écritures jumelles RÉELLES, table fermée `BASIS_ALIASE` (plan_woche_schreiben → plan_woche_schreiben_zeile, planung.js:1556-1559) ; une écriture étrangère ne compte pas. PAS /functions/v1/admin-accounts pour admin_accounts_invite : la liste des comptes (leseAufrufe.js:45) part par le même POST et le fil ne garde pas le corps — un tel clic reste non concluant. Sur le chemin générique (sans basis, ou basis `app_state`), les lectures déclarées par la maison dans `src/lib/leseAufrufe.js` (`istLeseRpc` : règle des noms, LESE_RPCS, VOLATILE_LESER ; et toute Edge-Funktion de LESE_FUNKTIONEN, faute de corps dans le fil) ne comptent pas comme écriture : un clic qui ne lance que `admin-accounts list` ou `eigene_mitarbeiter_id` donne geklickt-ohne-schreiben, pas « angenommen ».
+- Le motif attendu se compare tirets ramenés à « - » et gabarits `{nom}` lus comme des trous (`motifPasst`).
+- La cloche s'ouvre par son panneau (`schale-glocke-panel`) et une valeur en chaîne s'y lit « contenu dans ».
+- Une ligne du Verlauf absente de la fenêtre vive est cherchée dans l'archive (« Archiv einblenden »), mais une ligne trouvée SEULEMENT là est non concluante : BLOCKED « verlauf-archiv » (l'archive porte tout l'historique du même code, rien ne prouve que ce geste a écrit). Chaque lecteur « verlauf-zeile » commence sur la vue SANS archive (« Archiv ausblenden » cliqué s'il est présent, l'état `mitArchiv` survivant d'un lecteur à l'autre sans remount) et la replie après l'avoir lue ; un repli impossible est BLOCKED « verlauf-archiv ». Le bouton se teste et se clique par un LOCALISATEUR : `:has-text` évalué dans la page lève (SyntaxError), et une lecture `document.querySelectorAll` le prenait pour « 0 élément ». Pour la même raison, `ankerLesen`, `sichtbarDa`, `messen`, `befundLesen` et le témoin de portée trouvent leurs éléments par `locator(sel).evaluateAll(…)`. La doublure est fidèle : son API du DOM lève sur `:has-text`, `:text`, `:visible`, `>>` ; seuls ses localisateurs les comprennent.
+
 ## La cause d'un rouge
 
-Le joueur relit la page dans l'ordre et rend la première cause qui manque : `sitzung` (formulaire de connexion, jeton absent, file hors ligne), `schirm` (adresse refusée, Profil wählen non traversé), `schicht` (feuille JosanWahl ouverte, fenêtre par-dessus, avertissement de fin de session, voile de chargement), `objekt` (ancre absente, invisible, sans le texte attendu), puis `wert` (tout est là, la valeur diffère). Les quatre premières et `rezept`, `nach` font un `BLOCKED` (classe I ou M) ; `wert` fait un `FAIL`, que le comparateur classe A ou B.
+Le joueur relit la page dans l'ordre et rend la première cause qui manque : `sitzung` (formulaire de connexion, jeton absent, file hors ligne), `schirm` (adresse refusée, Profil wählen non traversé), `schicht` (feuille JosanWahl ouverte, fenêtre par-dessus, avertissement de fin de session, voile de chargement), `objekt` (ancre absente, invisible, sans le texte attendu), puis `wert` (tout est là, la valeur diffère). Le joueur pose aussi `umgebung` : la page Chrome a planté (« Target crashed », ressources de la machine) ; l'arrivée s'arrête au premier plantage et le contexte est rouvert au geste suivant. Les quatre premières, `umgebung`, `rezept` et `nach` font un `BLOCKED` (classe I ou M) ; `wert` fait un `FAIL`, que le comparateur classe A ou B.
 
 ## Les options du joueur
 

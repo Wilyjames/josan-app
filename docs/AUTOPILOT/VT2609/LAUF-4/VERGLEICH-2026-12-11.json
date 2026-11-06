@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "57584d26410bb0c886734d89868657173c1ea3eb",
-    "kopfKurz": "57584d264",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "b87b735558a477c6f14a06821e5e1ef61e769a9a",
+    "kopfKurz": "b87b73555",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-11T22:59:00.000Z"
@@ -14,7 +12,7 @@
   "erzeugt": "2026-12-11T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-11.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-11.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -2509,11 +2507,11 @@
       "id": "2026-12-11|statistiker|wirkung-refus|B04#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €))"
+        "motif": "relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €))"
       },
       "ecran": null,
       "orakel": {
@@ -2567,11 +2565,11 @@
       "id": "2026-12-11|statistiker|defizit-lesen|B04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+        "motif": "7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -3087,11 +3085,11 @@
       "id": "2026-12-11|gf|wochenbilanz|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 89 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 102 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 102 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "89 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+        "motif": "102 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 102 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3128,11 +3126,11 @@
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -3159,11 +3157,11 @@
       "id": "2026-12-11|projektmanager|projekt-lesen|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)"
+        "motif": "2 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -3245,11 +3243,11 @@
       "id": "2026-12-11|master|verlauf-tag|2026-12-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)",
+      "motif": "le monde ne porte pas l'objet du geste : 496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
+        "motif": "496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 496 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
       },
       "ecran": null,
       "orakel": {

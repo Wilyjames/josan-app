@@ -115,7 +115,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
     // en place) : il porte les 44 px au pouce sur les lignes cliquables du
     // panneau et le repli des tuiles de chiffres à 360 px.
-    <section className="sec lohn-pruef">
+    <section data-anker="lohn-pruefassistent" className="sec lohn-pruef">
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />

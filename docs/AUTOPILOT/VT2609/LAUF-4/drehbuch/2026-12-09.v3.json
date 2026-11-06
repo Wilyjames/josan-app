@@ -25,7 +25,9 @@
     "von": "08:00",
     "bis": "15:10",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 400 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 400 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -69,21 +71,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -115,7 +103,9 @@
     "von": "08:00",
     "bis": "15:20",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 410 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 410 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Emre Kaya"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -159,21 +149,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -205,7 +181,9 @@
     "von": "08:00",
     "bis": "15:09",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -249,21 +227,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -295,7 +259,9 @@
     "von": "08:00",
     "bis": "12:54",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 294 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 294 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Oliver Grant"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -339,21 +305,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -385,7 +337,9 @@
     "von": "08:00",
     "bis": "15:09",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Lukas Brandt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -429,21 +383,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -463,19 +403,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 200 ARB, de 08:00 à 16:02 (Ausgleich dérivé, 452 minutes nettes (cellule H))",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
+   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 200 HELFER, de 08:00 à 16:02 (Ausgleich dérivé, 452 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m06",
     "baustelle": "B02",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "08:00",
     "bis": "16:02",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 452 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 452 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Andrei Popescu"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -519,21 +461,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -565,7 +493,9 @@
     "von": "08:00",
     "bis": "14:14",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 344 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 344 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Kamil Nowak"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -609,21 +539,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -655,7 +571,9 @@
     "von": "08:00",
     "bis": "15:40",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 430 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 430 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Léa Martin"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -699,21 +617,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -745,7 +649,9 @@
     "von": "08:00",
     "bis": "14:40",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mehmet Yıldız"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -789,21 +695,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -835,7 +727,9 @@
     "von": "08:00",
     "bis": "09:07",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 67 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 67 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Tobias Reim"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -879,21 +773,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -925,7 +805,9 @@
     "von": "08:00",
     "bis": "14:40",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Sarah Collins"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -969,21 +851,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1015,7 +883,9 @@
     "von": "08:00",
     "bis": "16:00",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 450 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Ioana Dumitru"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1059,21 +929,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1105,7 +961,9 @@
     "von": "08:00",
     "bis": "14:37",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 367 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 367 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Piotr Zieliński"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1149,21 +1007,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1293,7 +1137,9 @@
     "von": "08:00",
     "bis": "14:03",
     "datum": "2026-12-09",
-    "fall": "Ausgleich dérivé, 333 minutes nettes (cellule H)"
+    "fall": "Ausgleich dérivé, 333 minutes nettes (cellule H)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Stefan Huber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1337,21 +1183,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schritte": [
-     {
-      "geh": "plan"
-     },
-     {
-      "klick": "wochenplan.karte",
-      "nav": true
-     },
-     {
-      "klick": ".btn-addp"
-     }
-    ]
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1763,7 +1595,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
    "text": "M06 confirme sa Schicht sur VT2609-B02 Mannheim, 08:00-16:02",
    "tor": "bestaetigungRepository.antwort",
    "torOrt": "src/modules/bestaetigung/repository.js:303",
@@ -4548,7 +4380,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
    "text": "M06 fait son Check-in sur VT2609-B02 Mannheim à 08:00 (« 📍 Ich bin vor Ort »)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
    "torOrt": "src/modules/antraege/repository.js:1616",
@@ -5613,7 +5445,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6118,7 +5950,7 @@
     {
      "profil": "teamleiter",
      "schirm": "dokumentation",
-     "anker": "teamleiter-postfach",
+     "anker": "postfach",
      "ankerArt": "be"
     },
     {
@@ -6151,7 +5983,7 @@
    "rezept": {
     "familie": "rz-dok-lohn-senden",
     "anker": [
-     "teamleiter-postfach",
+     "postfach",
      "chefin-lohn-export",
      "master-lupe-datei"
     ],
@@ -6742,7 +6574,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -6974,7 +6806,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7056,7 +6888,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7340,7 +7172,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7422,7 +7254,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7504,7 +7336,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -7569,7 +7401,7 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "amp-r1",
+     "anker": "auditmappe.schirm",
      "ankerArt": "be"
     }
    ],
@@ -7898,7 +7730,7 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "amp-r2",
+     "anker": "auditmappe.version",
      "ankerArt": "be"
     }
    ],
@@ -8062,7 +7894,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8144,7 +7976,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8226,7 +8058,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8308,7 +8140,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8794,7 +8626,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8876,7 +8708,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8950,8 +8782,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -8968,7 +8801,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9033,26 +8866,28 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -9114,25 +8949,27 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -9209,14 +9046,15 @@
     {
      "profil": "statistiker",
      "schirm": "statkosten",
-     "anker": "hoch474-statkosten",
+     "anker": "statkosten",
      "ankerArt": "be"
     },
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -9311,7 +9149,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
    "text": "M06 pose son Feierabend à 16:02 (statut de présence 🏁)",
    "tor": null,
    "knopf": "src/legacy/App.jsx:20341-20345 « 🏁 feierabend » (span.anw-btns)",
@@ -9348,7 +9186,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9523,8 +9361,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -9541,7 +9380,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9599,26 +9438,28 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -9673,25 +9514,27 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -9761,14 +9604,15 @@
     {
      "profil": "statistiker",
      "schirm": "statkosten",
-     "anker": "hoch474-statkosten",
+     "anker": "statkosten",
      "ankerArt": "be"
     },
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -9825,8 +9669,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "hoch474-plan",
-     "ankerArt": "be"
+     "anker": "plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:12201"
     },
     {
      "profil": "einsatzleiter",
@@ -9843,7 +9688,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "cockpit",
-     "anker": "hoch474-cockpit",
+     "anker": "cockpit",
      "ankerArt": "be"
     }
    ],
@@ -9901,26 +9746,28 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-heute",
-     "anker": "hoch474-ma-heute",
+     "anker": "lage-ma.tor",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-plan",
-     "anker": "hoch474-ma-plan",
-     "ankerArt": "be"
+     "anker": "ma-plan",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:20785"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-stunden",
-     "anker": "hoch474-ma-stunden",
+     "anker": "mitarbeiter-stunden",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma-antr",
-     "anker": "hoch474-ma-antr",
-     "ankerArt": "be"
+     "anker": "ma-antr",
+     "ankerArt": "be",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "kontrollen": [],
@@ -9975,25 +9822,27 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzliste",
-     "anker": "hoch474-fzliste",
+     "anker": "fzliste",
      "ankerArt": "be"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzzuord",
-     "anker": "hoch474-fzzuord",
-     "ankerArt": "be"
+     "anker": "fzzuord",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "hoch474-fzprotokoll",
-     "ankerArt": "be"
+     "anker": "fzprotokoll",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2323"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "hoch474-fzkosten",
+     "anker": "fzkosten",
      "ankerArt": "be"
     }
    ],
@@ -10063,14 +9912,15 @@
     {
      "profil": "statistiker",
      "schirm": "statkosten",
-     "anker": "hoch474-statkosten",
+     "anker": "statkosten",
      "ankerArt": "be"
     },
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "hoch474-defizit",
-     "ankerArt": "be"
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "be",
+     "ankerQuelle": "src/modules/statistik/components/StatistikBereich.jsx:2125"
     }
    ],
    "kontrollen": [],
@@ -10119,13 +9969,13 @@
     {
      "profil": "master",
      "schirm": "assistent",
-     "anker": "heute-r1",
+     "anker": "assistent.befehl",
      "ankerArt": "be"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "assistent",
-     "anker": "hoch474-assistent",
+     "anker": "assistent.tor",
      "ankerArt": "be",
      "konto": "p-vt2609-m01"
     }
@@ -10157,7 +10007,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
-   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
+   "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
    "text": "L'Einsatzleitung constate la Schicht de M06 sur VT2609-B02 Mannheim (08:00-16:02) : durchgeführt",
    "tor": "durchfuehrungRepository.setzen",
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
@@ -11420,7 +11270,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcnp-r1",
+     "anker": "datencenter.nachweis-paket.stand",
      "ankerArt": "be"
     }
    ],
@@ -11850,7 +11700,7 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcnp-r2",
+     "anker": "datencenter.nachweis-paket.vorbereiten",
      "ankerArt": "be"
     }
    ],
@@ -11866,7 +11716,7 @@
    },
    "rezept": {
     "anker": [
-     "dcnp-r2"
+     "datencenter.nachweis-paket.vorbereiten"
     ]
    }
   },
@@ -12003,7 +11853,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
-     "anker": "dokument-ansicht",
+     "anker": "dokument.schirm",
      "ankerArt": "data-anker"
     }
    ],

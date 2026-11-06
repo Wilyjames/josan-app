@@ -1,0 +1,10 @@
+{
+  "familie": "tor-fuhrparkRepository-zuordnen",
+  "schirm": "fzzuord",
+  "braucht": ["fahrzeugId", "mitarbeiterId"],
+  "toren": ["fuhrparkRepository.zuordnen"],
+  "schritte": [
+    { "waehle": "[data-anker=\"fuhrpark-zuordnen-sofort\"][data-id=\"${eingabe.fahrzeugId}\"] .jw-knopf", "wert": "$eingabe.mitarbeiterId" }
+  ],
+  "anmerkung": "Relu sur le commit DÉPLOYÉ 1b043f71b (git show 1b043f71b:src/modules/fuhrpark/components/FuhrparkBereich.jsx). Écran fzzuord = ZuordnungTab (:2321, fonction :1475), une ZuordnungKarte par véhicule (:1491-1496, zuordnen={fp.zuordnen} :1494 ; fp.zuordnen = fpRoh.zuordnen :2224). Dans la carte (ZuordnungKarte :699), le bloc « Aktueller Fahrer (sofort) » porte la clef du véhicule : <div className=\"kf-lt-form no-print\" data-anker=\"fuhrpark-zuordnen-sofort\" data-id={f.id}> (:885) ; il ne contient qu'UNE JosanWahl (:887-891, options value=m.id :775-777, data-wert : src/modules/gemeinsam/JosanWahl.jsx:217 ; bouton .jw-knopf :232). Le CHOIX EST L'ACTION : onChange → tuZuordnen(e.target.value) (:888, :779) → zuordnen({fahrzeugId:f.id, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId:f.mitarbeiterId}) (:786) — mitarbeiterName, akteur et erwartetMaId sont pris par l'écran, pas saisis. eingabe.fahrzeugId (vt2609-fz-02) et mitarbeiterId (m10, m09) sont réels (monde VT2609 : src/__tests__/vt2609/welt/datensatz.json, fahrzeugZuordnung). DOUTE NOMMÉ : si la porte réclame un motif (seconde voiture, :787-793, periodeGrundKlaeren ouvre une frage), le gabarit ne la répond pas — aucun des gestes visés ne porte de grund — et le geste reste rouge sur la boîte ouverte, jamais vert. Le formulaire « Neue Periode » de la même carte (:895-915) n'est pas touché."
+}

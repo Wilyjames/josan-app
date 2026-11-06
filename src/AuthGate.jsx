@@ -1143,7 +1143,7 @@ export default function AuthGate() {
           {tt("Planung · Sicherheit · Team — alles im Blick.")}
         </p>
 
-        <form onSubmit={login} className="jg-in3" style={formStyle}>
+        <form data-anker="mitarbeiter-connexion" onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
             <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
             <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>

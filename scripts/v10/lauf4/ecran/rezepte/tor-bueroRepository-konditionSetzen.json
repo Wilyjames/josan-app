@@ -1,0 +1,46 @@
+{
+  "familie": "tor-bueroRepository-konditionSetzen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "maId",
+    "monat",
+    "patch"
+  ],
+  "toren": [
+    "bueroRepository.konditionSetzen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".kf-lt .sec-h input[type=\"month\"]",
+      "wert": "$eingabe.monat"
+    },
+    {
+      "waehle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Mitarbeiter\") .jw-knopf",
+      "wert": "$eingabe.maId"
+    },
+    {
+      "waehle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Modus\") .jw-knopf",
+      "wert": "$eingabe.patch.modus"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Fix €/Monat\") input",
+      "wert": "$eingabe.patch.fixgehalt"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Soll/Tag\") input",
+      "wert": "$eingabe.patch.stundenTag"
+    },
+    {
+      "fuelle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Zahlungskonditionen / Notiz\") input",
+      "wert": "$eingabe.patch.notiz"
+    },
+    {
+      "klick": ".uk-karte:has-text(\"Büro-Konditionen\") .fakt button:has-text(\"Speichern\")"
+    }
+  ],
+  "anmerkung": "Lu au commit déployé 1b043f71b (même chemin que tor-bueroRepository-konditionEntfernen.json, dont les numéros de ligne citaient une autre révision ; ceux-ci sont ceux du commit déployé). Onglet Büro : src/modules/lohn/components/LohnBereich.jsx:2769-2776 (div.lohn-bar > div.seg2, bouton tt(\"Büro\")). Mois affiché : BueroTab.jsx:507-509 (div.kf-lt > section.sec > div.sec-h) et MonatFeld :553 (src/components/MonatFeld.jsx:39-41 rend <input type=\"month\">) ; la porte reçoit ce mois (konditionSetzen(…, wer, monat), BueroTab.jsx:454-467). Carte des Konditionen : div.uk-karte BueroTab.jsx:558-600, titre « Büro-Konditionen — Fixgehalt & Soll-Stunden » :559, rendue si darfBuchen ; Mitarbeiter JosanWahl :563-566 (options value=m.id → data-wert, choisi par eingabe.maId ; kWahl :498-503 ne fait que charger la carte) ; Modus JosanWahl :568-571 (valeurs « stunden » / « fix » = eingabe.patch.modus) ; « Fix €/Monat » :573-575 ; « Soll/Tag » :576-578 ; « Zahlungskonditionen / Notiz » :585-586 ; bouton « Speichern » dans .fakt :587-588 → konditionSpeichern :451-469 → bueroRepository.konditionSetzen(kForm.maId, {modus, fixgehalt, stundenTag, stundenWoche, stundenMonat, notiz}, wer, monat) (:454). LIMITE : les pas citent patch.fixgehalt, patch.stundenTag et patch.notiz ; une variante dont le patch n'en porte qu'une partie (2026-11-26|gf|veraltet sans fixgehalt ni notiz, 2026-11-26|lohn|rueckweg sans stundenTag ni notiz) est refusée par le juge, la valeur manquante nommée, au lieu d'écrire une condition incomplète. Variantes qm falscher-akteur et lohn recht-entzogen : carte absente (darfBuchen faux), refus constaté ; monat-zu : la porte refuse par wennOffen."
+}

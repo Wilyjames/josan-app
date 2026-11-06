@@ -1,0 +1,35 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-bewerten",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "schwere",
+    "wesentlich",
+    "begruendung"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.bewerten"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.bewerten\"]",
+      "nav": true
+    },
+    {
+      "waehle": "nk.panel.schwere",
+      "wert": "$eingabe.schwere"
+    },
+    {
+      "waehle": ":root:has([data-anker=\"nk.filter.offen\"][aria-pressed=\"${eingabe.wesentlich}\"]) [data-anker=\"nk.panel.wesentlich\"]",
+      "wert": "ja"
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.begruendung\"] textarea",
+      "wert": "$eingabe.begruendung"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier nk.dossier/data-nk (:321-322) ; bouton nk.geste.bewerten (:453-458, rendu tant que !geschlossen && !n.bewertung) → panel « bewerten » (:593-620) : JosanWahl dans nk.panel.schwere (:601-606, value=s de NK_SCHWERE → data-wert = eingabe.schwere), JosanWahl dans nk.panel.wesentlich (:607-613, options value « ja »/« nein »), textarea dans nk.panel.begruendung (:614-617) ; nk.panel.senden (:570-572, kannSenden = schwere && wesentlich) → onPorte(\"bewerten\", {id, schwere, wesentlich: wesentlich === \"ja\", begruendung}) (:598-600). LE BOOLÉEN : eingabe.wesentlich est true/false et l'option est « ja »/« nein » ; aucun pas ne traduit un booléen, donc le pas vise « ja » SOUS UNE GARDE : la liste n'est trouvée que si le bouton de filtre nk.filter.offen (:229-244, aria-pressed={filter === f.code}, filtre par défaut « offen » :139, celui où le dossier ouvert est rendu) porte aria-pressed égal à eingabe.wesentlich, c'est-à-dire seulement si wesentlich vaut true. Un geste à wesentlich=false échoue donc nommément (liste absente) au lieu de choisir « ja » : jamais un faux vert. Les gestes de cette porte au Drehbuch portent tous wesentlich=true."
+}

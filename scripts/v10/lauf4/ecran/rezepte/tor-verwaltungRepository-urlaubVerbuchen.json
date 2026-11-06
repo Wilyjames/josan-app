@@ -1,0 +1,10 @@
+{
+  "familie": "tor-verwaltungRepository-urlaubVerbuchen",
+  "schirm": "antr",
+  "braucht": ["antragId"],
+  "toren": ["verwaltungRepository.urlaubVerbuchen"],
+  "schritte": [
+    { "klick": ".antrag-row[data-anker=\"teamleiter-antrag-urlaub\"][data-id=\"${eingabe.antragId}\"] .antrag-btns button.ok:has-text(\"Genehmigen\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b. src/legacy/App.jsx (écran Anträge) : ligne d'Antrag <div className=\"antrag-row\" data-anker=\"teamleiter-antrag-urlaub\" data-id={a.id} data-typ={a.typ}> :13534 (data-id = l'id de l'Antrag, porté tel quel par eingabe.antragId, ex. vt2609-urlaub-m15-2026-11-30) ; bouton <button className=\"ok\"> « Genehmigen » (typ urlaub ; « Bestätigen » pour krank) :13595, rendu pour st eingereicht/in_pruefung/rueckfrage et darfEntscheiden(a.typ) (:13589) → setStatus(a.id,\"genehmigt\") (:13369) → abwesenheitWirkung (:13437) → src/modules/abwesenheit/wirkung.js:202/210 urlaubGenehmigtWirkung → :73 verwaltungRepository.urlaubVerbuchen({maId: m.id, antragId: a.id, von: a.von, bis, art, feiertage, akteur}) ; maId/von/bis sont lus sur l'Antrag, jamais saisis. DOUTE : si le solde passe sous zéro, le bouton ouvre d'abord la question « Urlaubskonto geht ins Minus » (:13595, okLabel « Trotzdem genehmigen ») — ce gabarit ne la répond pas ; le joueur le dira (boîte ouverte) au lieu de cliquer au hasard. Si l'Antrag est déjà genehmigt, le bouton n'est pas rendu (refus d'écran, pas d'écriture)."
+}

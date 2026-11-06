@@ -1,0 +1,28 @@
+{
+  "familie": "tor-materialRepository-bewegungLoeschen",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.bewegungLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"material.journal.liste\"] tr[data-material-key=\"${eingabe.id}\"] [data-anker=\"material.material.bewegung-loeschen\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund der Löschung (wird mit Ihrem Namen protokolliert)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Bouton 🗑 data-anker=\"material.material.bewegung-loeschen\" src/modules/material/components/MaterialVerfolgung.jsx:1581 (rendu si admin||darfStorno) → journalLoeschen src/modules/material/components/MaterialVerfolgung.jsx:515-533 : frage(eingabe label \"Grund der Löschung (wird mit Ihrem Namen protokolliert)\" pflicht, :525, pas de mot) → mat.bewegungLoeschen(b.id, wer, a.text) src/modules/material/components/MaterialVerfolgung.jsx:533 → hooks.js:76 → materialRepository.bewegungLoeschen. Limite : eingabe.id est aujourd'hui un libellé « {id de …} » dans le Drehbuch, pas l'id réel : tant qu'il n'est pas résolu, la ligne n'est pas trouvée et le geste échoue sans rien écrire."
+}

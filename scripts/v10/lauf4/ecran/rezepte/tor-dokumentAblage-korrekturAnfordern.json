@@ -1,0 +1,47 @@
+{
+  "familie": "tor-dokumentAblage-korrekturAnfordern",
+  "schirm": "ln",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "dokumentAblage.korrekturAnfordern"
+  ],
+  "schritte": [
+    {
+      "geh": "ln"
+    },
+    {
+      "klick": "ln.bereich-eingang",
+      "nav": true
+    },
+    {
+      "klick": "ln-volet-postfach",
+      "nav": true
+    },
+    {
+      "warte": "ln-postfach.sichten"
+    },
+    {
+      "klick": "ln-postfach.sicht-zeitraum",
+      "nav": true
+    },
+    {
+      "fuelle": "ln-postfach.suche",
+      "wert": "$eingabe.id"
+    },
+    {
+      "klick": "[data-anker=\"ln-postfach.zeile\"] [data-anker=\"ln-postfach.korrektur\"]",
+      "nav": true
+    },
+    {
+      "fuelle": "[data-anker=\"ln-postfach.pruef-dialog\"][data-art=\"korrektur\"] [data-anker=\"ln-postfach.korrektur-text\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"ln-postfach.pruef-dialog\"][data-art=\"korrektur\"] [data-anker=\"ln-postfach.korrektur-senden\"]"
+    }
+  ],
+  "anmerkung": "Lu au commit déployé 1b043f71b. Chemin commun : vue « ln » (geh, parce que les gestes de cette porte nomment parfois un autre écran de départ, ex. « plan ») ; onglet Postfach [data-anker=\"ln-volet-postfach\"] (src/modules/ln/components/LnManagementView.jsx:1226-1227, rend LnPostfach :1286-1289) ; [data-anker=\"ln-postfach.sichten\"] (src/modules/ln/components/LnPostfach.jsx:848) ; vue « Nach Zeitraum » [data-anker=\"ln-postfach.sicht-zeitraum\"] (:853), qui rend TOUS les dossiers (Zeile, :1021 et :1029), alors que « Zu tun » ne rend que ceux qui ont une prochaine action (:954) ; recherche [data-anker=\"ln-postfach.suche\"] (:873), filtrée par filtern() (src/modules/ln/postfach.js:1079-1082) sur [baustelle, anr, kunde, nummer, id, akte] — l'id du dossier est dok.wurzel || dok.id (postfach.js:469), donc l'id du document du geste (eingabe.id) isole SA ligne : la ligne [data-anker=\"ln-postfach.zeile\"] (LnPostfach.jsx:554-555) ne porte aucun attribut d'id au commit déployé, c'est la recherche qui la désigne. Mesuré dans le Drehbuch : « dok-vt2609-ln-b01-kw48 » n'est le préfixe d'aucun autre id. Si eingabe.id est une version ultérieure (wurzel ≠ id), la recherche ne rend rien et le geste s'arrête en rouge nommé, sans écrire. Les variantes falscher-akteur jouent les mêmes pas (onglet absent ou bouton grisé par rechte.*.darf : le joueur constate le refus). Porte : LnPostfach.jsx:692-700 : [data-anker=\"ln-postfach.korrektur\"] ouvre LnPruefDialog (art korrektur, état local) ; onKorrektur → dokumentAblage.korrekturAnfordern(pruefDialog.dokumentId, { von: wer, grund }) (:700). Dialogue src/modules/ln/components/LnPruefDialog.jsx:71 [data-anker=\"ln-postfach.pruef-dialog\"][data-art=\"korrektur\"], textarea [data-anker=\"ln-postfach.korrektur-text\"] (:79), bouton [data-anker=\"ln-postfach.korrektur-senden\"] (:84, grisé si le texte est vide — un MISSING REASON grund \"\" s'y arrête, c'est le refus attendu). LIMITE : si le réglage « Korrektur-Gründe als Auswahlliste » est actif (grundListe, :72-75), le textarea n'est pas rendu et le geste s'arrête en rouge nommé (champ absent). La seconde porte de l'écran (DokumentAnsicht.jsx:1109 dokument.korrektur-anfordern) n'est pas jouée : aucun chemin du commit déployé n'ouvre la Dokument-Ansicht d'un id donné pour un profil de bureau. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LES CINQ BEREICHE CACHENT LES ONGLETS DES AUTRES. Depuis le 03.11 l'écran ln porte cinq cartes de Bereich (src/modules/ln/components/LnBereiche.jsx:21, data-anker `ln.bereich-<id>`, clic → onWahl(ersterReiter(id)), src/modules/ln/lnBereiche.js:14-28) et la barre d'onglets porte data-ln-gruppe=bereichVon(seg) (src/modules/ln/components/LnManagementView.jsx:1198) : tout onglet d'un autre groupe y est display:none (src/styles/lnModul.js:24-28). L'écran s'ouvre sur seg « zeitraum » (LnManagementView.jsx:132), groupe « zuordnung » : l'onglet visé était « présent mais invisible ». Le pas qui ouvre le Bereich parent passe donc AVANT l'onglet, par son ancre ; quand l'onglet visé est le PREMIER de son Bereich (zeitraum, lnw, rechnung), le clic sur le Bereich l'ouvre seul et le libellé traduit de l'onglet n'est plus visé. Ancre présente dans les deux copies figées (LnManagementView-*.js)."
+}

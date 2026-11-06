@@ -1,0 +1,63 @@
+{
+  "familie": "tor-unterkunftRepository-anlegen",
+  "schirm": "unterkunft",
+  "braucht": [
+    "daten"
+  ],
+  "toren": [
+    "unterkunftRepository.anlegen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"unterkunft.seg-haeuser\"]",
+      "nav": true
+    },
+    {
+      "warte": "unterkunft.haeuser.neu"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Name\") input",
+      "wert": "$eingabe.daten.name"
+    },
+    {
+      "waehle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Typ\") .jw",
+      "wert": "$eingabe.daten.typ"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Adresse\") input",
+      "wert": "$eingabe.daten.adresse"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Baustelle\") input",
+      "wert": "$eingabe.daten.baustelle"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"km\") input",
+      "wert": "$eingabe.daten.entfernungKm"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Plätze\") input",
+      "wert": "$eingabe.daten.plaetze"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"€/Monat\") input",
+      "wert": "$eingabe.daten.kostenMonat"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Vertrag von\") input",
+      "wert": "$eingabe.daten.vertragsBeginn"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"bis\") input",
+      "wert": "$eingabe.daten.vertragsEnde"
+    },
+    {
+      "fuelle": "[data-anker=\"unterkunft.haeuser.neu\"] label:has-text(\"Kontakt\") input",
+      "wert": "$eingabe.daten.kontakt"
+    },
+    {
+      "klick": "unterkunft.haeuser.neu.anlegen"
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b. Onglet « 🏠 Unterkünfte » data-anker=\"unterkunft.seg-haeuser\" (src/modules/unterkunft/components/UnterkunftBereich.jsx:299, setSeg) → UnterkunftHaeuser. Carte « + Neue Unterkunft » data-anker=\"unterkunft.haeuser.neu\" (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:843, rendue si darfIchSchreiben) → <UkFelder id=\"neu\"> (:112-160) : label Name/input (:117-118), Typ/JosanWahl className=inp → div.jw (:119-123, options UNTERKUNFT_TYPEN, value = le mot), Adresse (:124-125), Baustelle input list (:126-127, texte libre), km ZahlFeld (:129-130), Plätze input number (:131-132), €/Monat ZahlFeld (:133-134), Vertrag von / bis DatumFeld = <input> (:135-138 ; src/components/DatumFeld.jsx:115), Kontakt (Tel./E-Mail) (:143-144). Libellés visés en sous-chaîne, vérifiés sans collision dans la carte (« bis » et « Vertrag von » sont deux labels distincts, « km » n'est que le label :129 — le bouton « km berechnen » n'est pas un label). Bouton data-anker=\"unterkunft.haeuser.neu.anlegen\" (:848) → anlegen() (:254-262) → unterkunftMitVertragAnlegen(form, akteur) → unterkunftRepository.anlegen(form, akteur) (src/modules/unterkunft/anlegenMitVertrag.js:107 ; il pose aussi le bail quand vertragsBeginn est donné, :49). braucht = [\"daten\"] (fehlendeWerte ne lit que la tête du chemin, rezepte.mjs:96-104) ; les dix sous-champs sont cités par les pas, donc pruefeSchritte refuse AVANT le premier clic une variante qui en porte moins (gf|veraltet : name/adresse/plaetze/kostenMonat seulement ; ohne-* : sans typ/baustelle/kontakt) est REFUSÉE par le juge (clef nommée) au lieu d'être jouée avec des champs laissés au hasard — choix voulu, un formulaire partiellement rempli écrirait d'autres données que le geste."
+}

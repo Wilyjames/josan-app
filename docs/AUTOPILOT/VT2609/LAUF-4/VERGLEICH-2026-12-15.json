@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "57584d26410bb0c886734d89868657173c1ea3eb",
-    "kopfKurz": "57584d264",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "984fdec8c64c43ba69d44c9f72314b9d68c4dd07",
+    "kopfKurz": "984fdec8c",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-15T22:59:00.000Z"
@@ -14,7 +12,7 @@
   "erzeugt": "2026-12-15T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-15.jsonl",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-15.jsonl",
     "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
@@ -633,11 +631,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 499 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 499 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 470 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 470 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "499 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 499 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "470 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 470 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, aufgabe_status_geaendert) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1461,11 +1459,11 @@
       "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 10.12 bis 10.12 » (états vus : Defizit, Gewinn)) ; ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-N1 → B03 » (états vus : offen)) ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « 1 400,00 € B03 » (montants vus : -10656,50 €, 0,00 €, 10656,50 €))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 10.12 bis 10.12 » (états vus : Defizit, Gewinn)) ; ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-N1 → B03 » (états vus : offen)) ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « 1 400,00 € B03 » (montants vus : -10.656,50 €, 0,00 €, 10.656,50 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : rentab (8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 10.12 bis 10.12 » (états vus : Defizit, Gewinn)) ; ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-N1 → B03 » (états vus : offen)) ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « 1 400,00 € B03 » (montants vus : -10656,50 €, 0,00 €, 10656,50 €))"
+        "motif": "relecture en échec : rentab (8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 10.12 bis 10.12 » (états vus : Defizit, Gewinn)) ; ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-N1 → B03 » (états vus : offen)) ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « 1 400,00 € B03 » (montants vus : -10.656,50 €, 0,00 €, 10.656,50 €))"
       },
       "ecran": null,
       "orakel": {
@@ -1550,11 +1548,11 @@
       "id": "2026-12-15|statistiker|statistik-final|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « Erlös 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « keine Kosten nach 10.12 »",
+      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « Erlös 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « keine Kosten nach 10.12 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « Erlös 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « keine Kosten nach 10.12 »"
+        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « Erlös 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, -1.863,00 €, 1.863,00 €, -1.462,76 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « keine Kosten nach 10.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -1602,11 +1600,11 @@
       "id": "2026-12-15|projektmanager|rentab-lesen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
+      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1708,11 +1706,11 @@
       "id": "2026-12-15|gf|rentab-lesen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « keine Maßnahme » (états vus : Defizit) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
+      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « keine Maßnahme » (états vus : Defizit) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « keine Maßnahme » (états vus : Defizit) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+        "motif": "8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « keine Maßnahme » (états vus : Defizit) ; 8 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2.103,00 €, 0,00 €, 2.103,00 €, 2,00 €, -1.863,00 €, 1.863,00 €)"
       },
       "ecran": null,
       "orakel": {

@@ -1,0 +1,27 @@
+{
+  "familie": "tor-materialRepository-bewegungenLeeren",
+  "schirm": "matverfolgung",
+  "braucht": [
+    "grund"
+  ],
+  "toren": [
+    "materialRepository.bewegungenLeeren"
+  ],
+  "schritte": [
+    {
+      "klick": "material.verfolgung-tab-journal",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"chefin-material-admin\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund für das Zurücksetzen (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Vue « matverfolgung » = MatVerfolgungStandalone (src/legacy/App.jsx:5737 → :15395-15410, admin=istAdmin(drole), darfStorno=darfSchreiben(\"material\",…)). Onglet Journal : TABS src/modules/material/components/MaterialVerfolgung.jsx:819-826, bouton data-anker=\"material.verfolgung-tab-\"+k src/modules/material/components/MaterialVerfolgung.jsx:833 (nav), section src/modules/material/components/MaterialVerfolgung.jsx:1264 ; table data-anker=\"material.journal.liste\" src/modules/material/components/MaterialVerfolgung.jsx:1281 ; chaque ligne <tr data-material-key={b.id}> src/modules/material/components/MaterialVerfolgung.jsx:1285 (id de la Bewegung). Boîte de question : src/components/Bestaetigen.jsx:115-118 (input.inp.frage-voll aria-label=tt(eingabe.label)) ; le mot éventuel (:121-130, placeholder=wort) est tapé par le pas bestaetige (spielen.mjs bestaetigen). Bouton « Material-Dashboard zurücksetzen » data-anker=\"chefin-material-admin\" src/modules/material/components/MaterialVerfolgung.jsx:1277 (bloc Administrator-Werkzeuge, rendu seulement si admin, :1276) → journalLeeren src/modules/material/components/MaterialVerfolgung.jsx:537-555 : frage(eingabe label \"Grund für das Zurücksetzen (Pflicht)\" :548, wort ZURÜCKSETZEN :549, tapé par bestaetige) → mat.bewegungenLeeren(wer, a.text) src/modules/material/components/MaterialVerfolgung.jsx:555 → hooks.js:77 → materialRepository.bewegungenLeeren. Un profil non admin (einsatzleiter) ne voit pas le bouton : refus par l'interface."
+}

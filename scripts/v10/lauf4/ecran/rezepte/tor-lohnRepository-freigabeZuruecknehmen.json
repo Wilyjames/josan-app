@@ -1,0 +1,14 @@
+{
+  "familie": "tor-lohnRepository-freigabeZuruecknehmen",
+  "schirm": "lohnauto",
+  "braucht": ["mitarbeiterId", "monat", "grund"],
+  "toren": ["lohnRepository.freigabeZuruecknehmen"],
+  "schritte": [
+    { "klick": ".lohn-bar .seg2 button:has-text(\"Lohn-Monat\")", "nav": true },
+    { "lies": ".mp .mp-l[title=\"${eingabe.monat}\"]" },
+    { "klick": "button[data-anker=\"lohn-freigabe-zurueck\"][data-id=\"${eingabe.mitarbeiterId}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:src/modules/lohn/components/LohnBereich.jsx), sur le patron de tor-lohnRepository-freigeben (même ligne, même idiome, même garde de mois). L'ANCRE D'ACTION : <button data-anker=\"lohn-freigabe-zurueck\" data-testid=\"chefin-lohn-freigabe-zurueck\" data-id={lohnMaId(sd, A.name)}> (LohnBereich.jsx:1405, rendu si darfFreigeben && frei), lohnMaId = lohnFreigabeId (:157) qui rend l'id du vivant, la forme même de eingabe.mitarbeiterId (« m01 »). Le clic appelle onFreigabeZurueck → freigabeZurueck(A.name) (:1233, :817-828) : frage() avec eingabe { label « Grund (Pflicht) », pflicht, mehrzeilig } (:820) → textarea.inp.frage-voll (src/components/Bestaetigen.jsx:111), okLabel « Zurücknehmen » ; puis lohnRepository.freigabeZuruecknehmen({ monat: mk, mitarbeiterId: maIdVon(name), grund, … }) (:824). LA GARDE DE MOIS (pas 1) : le mois qui part est celui de l'écran (monat: mk), affiché dans <span className=\"mp-l\" title={mk}> (:1093) ; le `lies` fait échouer le geste AVANT tout clic si l'écran n'est pas sur eingabe.monat (le 2026-12-03, l'écran atterrit en décembre alors que monat-zu demande « 2026-11 ») — même raisonnement que tor-lohnRepository-freigeben, et il n'écrit jamais le mauvais mois. Les gestes qui nomment l'homme par maId ou « M01 » (t8-8, freigabe-nach-abschluss) sont refusés « exige des valeurs », jamais joués à moitié. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : L'ONGLET N'EST PAS RÉOUVERT QUAND L'ÉCRAN EST DÉJÀ LÀ. LohnBereich garde son onglet dans un état local (src/modules/lohn/components/LohnBereich.jsx:2643, seg) ; quand le geste d'avant a laissé le compte lohn sur lohnauto, l'arrivée rend « schon » (trace 2026-11-26_lohn_passage_lohnRepository.freigeben : la page était déjà sur /lohnauto, onglet Büro du geste précédent) et rien ne se remonte : .mp .mp-l n'existe que dans MonatTab (:1089-1093), monté seulement pour seg « monat » (:2787). Le premier pas ouvre donc l'onglet « Lohn-Monat » (:2772, bouton SANS ancre : visé par son libellé dans la seule barre .lohn-bar, pour ne pas attraper l'entrée de menu du même nom, :1079-1082). Navigation seule, il n'écrit rien."
+}

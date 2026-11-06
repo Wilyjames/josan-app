@@ -24,7 +24,7 @@ export default function StellungnahmeBanner({ baustelle, mitarbeiter = [] }) {
       else if (stand.status === "offen") zuKlaeren.push(name);
     }
   return (
-    <div className="k2-strip st-banner">
+    <div data-anker="einsatzleiter-plan-stellungnahme-banner" className="k2-strip st-banner">
       <span className="k2-ic">⚠</span>
       <div className="st-banner-b">
         <b>{tt("Offene Stellungnahme")}: {offen[0].betreff}</b>

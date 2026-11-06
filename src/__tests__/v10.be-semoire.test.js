@@ -1192,7 +1192,7 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
     expect(STORAGE, "file: est hors miroir ET hors file")
       .toMatch(/const SPIEGEL_AUS=\(k\)=>k\.startsWith\("file:"\)/);
     expect(STORAGE, "la mise en file sort d office pour un binaire")
-      .toMatch(/function ausstandMerken\(key,json,grund="netz"(?:,erwartung=undefined)?\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);   // W2 P06 (26.10.2026) : l'attente entre dans le même dépôt
+      .toMatch(/function ausstandMerken\(key,json,grund="netz"(?:,erwartung=undefined)?(?:,vorab=false)?\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);   // W2 P06 (26.10.2026) : l'attente entre dans le même dépôt
     expect(STORAGE, "et l echec d ecriture d un binaire JETTE au lieu d attendre")
       .toMatch(/if\(SPIEGEL_AUS\(key\)\)\{console\.warn\("\[storage\] Datei nicht gesendet[^)]*\);throw e;\}/);
     // W2 P09 (26.10.2026) : la garde reste AU SERVEUR, mais sans rapatrier le

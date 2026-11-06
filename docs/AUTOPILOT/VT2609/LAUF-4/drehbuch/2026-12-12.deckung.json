@@ -119,7 +119,7 @@
    "text": "Projektmanager essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "einsatzleiter-durch-alle-bestaetigen"
+     "df.alle-bestaetigen"
     ]
    }
   },
@@ -328,7 +328,7 @@
    "text": "Verwaltung essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -797,7 +797,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
    },
    "deckt": [
     "ansicht:datencenter",
@@ -809,12 +809,12 @@
    "text": "Materialwirtschaft essaie datencenterRepository.bearbStatusSetzen depuis « Datencenter » : refusé.",
    "rezept": {
     "anker": [
-     "verwaltung-datencenter-pruefen"
+     "pruef-speichern"
     ],
     "schirm": "datencenter",
     "quelle": "fiche BE|verwaltung|verwaltung-datencenter-pruefen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
     "ankerVorschlag": [
-     "verwaltung-datencenter-pruefen"
+     "pruef-speichern"
     ]
    }
   },
@@ -889,7 +889,7 @@
    "text": "Statistiker essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },
@@ -1149,7 +1149,7 @@
    "text": "Qualitätsmanagement essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
    "rezept": {
     "anker": [
-     "U-ZE-06"
+     "ze-abschluss"
     ]
    }
   },
@@ -1422,7 +1422,7 @@
    "text": "Einsatzleitung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "kontrolle-vorbereiten-r8"
+     "kontrolle.freigeben"
     ]
    }
   },

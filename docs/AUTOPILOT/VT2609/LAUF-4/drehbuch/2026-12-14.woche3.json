@@ -134,7 +134,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "wert": "0 offen",
      "zustand": "aucune escalade"
     },
@@ -233,7 +233,7 @@
     {
      "profil": "statistiker",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "wert": "estimation 180,00 €, sans Baustelle"
     },
     {
@@ -246,7 +246,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "KA-VT 2603 wieder einsatzbereit",
      "konto": "p-vt2609-m11"
     }
@@ -1378,7 +1378,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "MA-VT 2602 übernommen",
      "konto": "p-vt2609-m09"
     },
@@ -3890,7 +3890,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "zustand": "même répartition"
     }
    ],
@@ -4400,7 +4400,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
-     "anker": "einsatzleiter-brett-publier",
+     "anker": "pm-aushang-veroeffentlichen",
      "zustand": "lisible"
     }
    ],
@@ -5066,7 +5066,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "aucun cran"
     },
     {
@@ -5148,7 +5148,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     },
     {
      "profil": "gf",
@@ -5347,7 +5347,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "konto": "p-vt2609-m13"
     },
     {

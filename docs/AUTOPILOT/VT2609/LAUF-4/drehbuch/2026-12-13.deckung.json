@@ -253,7 +253,7 @@
    "text": "Fahrgemeinschaft essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },
@@ -356,7 +356,7 @@
    "text": "Verwaltung essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },
@@ -908,7 +908,7 @@
    "text": "LN-Management essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },

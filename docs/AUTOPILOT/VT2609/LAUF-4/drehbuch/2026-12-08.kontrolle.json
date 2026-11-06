@@ -4,423 +4,9 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
-   "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:00",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
-   "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:182",
-   "eingabe": {
-    "id": "lehre:ln:1p45fvv",
-    "grund": "",
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:lehren"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-    "quelle": null
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    }
-   ],
-   "kontrollen": [
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "MISSING REASON",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:183",
-     "erwartung": "sans motif : refus avec sa phrase",
-     "ergebnis": "refus",
-     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
-     "quelle": null
-    }
-   ],
-   "deckt": [
-    "kontrolle:lehrenRepository.lehreSchliessen|MISSING REASON",
-    "tor:lehrenRepository.lehreSchliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marco Lenz tente lehrenRepository.lehreSchliessen sans motif : refus (la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source)",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "erfahrung.lehre-schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
-   },
-   "funktion": [
-    "U|erfahrung-karte|erf-r4"
-   ]
-  },
-  {
-   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-   "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:01",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
-   "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:182",
-   "eingabe": {
-    "id": "lehre:ln:1p45fvv",
-    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:lehren"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "lehre_geschlossen"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "lehre_geschlossen"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:246",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:193",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Diese Lehre ist schon geschlossen.",
-      "quelle": "src/lib/erfahrung/lehren.js:101"
-     },
-     "gelesen": "un seul événement geschlossen, une seule ligne lehre_geschlossen et une seule cloche (id stable avec le rang)"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:199",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouée sur une leçon déjà close, la porte refuse schon_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/lib/erfahrung/repository.js:193"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:200",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "lehre_geschlossen",
-     "quelle": "src/lib/erfahrung/repository.js:200"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:203",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter"
-     ]
-    }
-   ],
-   "deckt": [
-    "kontrolle:lehrenRepository.lehreSchliessen|GOOD ACTOR",
-    "kontrolle:lehrenRepository.lehreSchliessen|DOUBLE CLICK",
-    "kontrolle:lehrenRepository.lehreSchliessen|IDEMPOTENCE",
-    "kontrolle:lehrenRepository.lehreSchliessen|AUDIT",
-    "kontrolle:lehrenRepository.lehreSchliessen|NOTIFICATION",
-    "tor:lehrenRepository.lehreSchliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marco Lenz : la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source (lehrenRepository.lehreSchliessen), passage du geste",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "erfahrung.lehre-schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
-   },
-   "funktion": [
-    "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
-   "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:02",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
-   "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:182",
-   "eingabe": {
-    "id": "lehre:ln:1p45fvv",
-    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
-    "von": "Qualitätsmanagement",
-    "drole": "qm",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:lehren"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:246",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "erfahrung"
-    }
-   ],
-   "deckt": [
-    "kontrolle:lehrenRepository.lehreSchliessen|WRONG ACTOR",
-    "tor:lehrenRepository.lehreSchliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchliessen : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "erfahrung.lehre-schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
-   },
-   "funktion": [
-    "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "qm"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
-   "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:03",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
-   "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:182",
-   "eingabe": {
-    "id": "lehre:ln:1p45fvv",
-    "grund": "LAUF 4, essai : second onglet, même clôture",
-    "von": "Bettina Rau",
-    "drole": "chefin",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Diese Lehre ist schon geschlossen.",
-    "quelle": "src/lib/erfahrung/lehren.js:101",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:lehren",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:199"
-     },
-     {
-      "was": "état final",
-      "wert": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:199",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "Diese Lehre ist schon geschlossen.",
-     "quelle": "src/lib/erfahrung/lehren.js:101",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:199"
-     },
-     "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
-    }
-   ],
-   "deckt": [
-    "kontrolle:lehrenRepository.lehreSchliessen|STALE VERSION/CAS",
-    "tor:lehrenRepository.lehreSchliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "erfahrung.lehre-schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
-   },
-   "funktion": [
-    "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:00",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -581,7 +167,7 @@
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:05",
+   "uhr": "2026-12-08T18:01",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -678,7 +264,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:06",
+   "uhr": "2026-12-08T18:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -782,7 +368,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:07",
+   "uhr": "2026-12-08T18:03",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -923,7 +509,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:08",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -1000,7 +586,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:09",
+   "uhr": "2026-12-08T18:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1075,6 +661,420 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "grund": "",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:183",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen|MISSING REASON",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz tente lehrenRepository.lehreSchliessen sans motif : refus (la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source)",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:07",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_geschlossen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "lehre_geschlossen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:246",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:193",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diese Lehre ist schon geschlossen.",
+      "quelle": "src/lib/erfahrung/lehren.js:101"
+     },
+     "gelesen": "un seul événement geschlossen, une seule ligne lehre_geschlossen et une seule cloche (id stable avec le rang)"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:199",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur une leçon déjà close, la porte refuse schon_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
+     "quelle": "src/lib/erfahrung/repository.js:193"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:200",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_geschlossen",
+     "quelle": "src/lib/erfahrung/repository.js:200"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:203",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:teamleiter"
+     ]
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen|GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreSchliessen|DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreSchliessen|IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreSchliessen|AUDIT",
+    "kontrolle:lehrenRepository.lehreSchliessen|NOTIFICATION",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source (lehrenRepository.lehreSchliessen), passage du geste",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:08",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+    "von": "Qualitätsmanagement",
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:246",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen|WRONG ACTOR",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchliessen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:09",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "grund": "LAUF 4, essai : second onglet, même clôture",
+    "von": "Bettina Rau",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Lehre ist schon geschlossen.",
+    "quelle": "src/lib/erfahrung/lehren.js:101",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:lehren",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
+     },
+     {
+      "was": "état final",
+      "wert": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:199",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Diese Lehre ist schon geschlossen.",
+     "quelle": "src/lib/erfahrung/lehren.js:101",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:lehren",
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
+     },
+     "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen|STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {
@@ -1512,8 +1512,8 @@
    "tor": "koordinationRepository.berichtAnlageEntfernen",
    "torOrt": "src/modules/koordination/repository.js:1994",
    "eingabe": {
-    "id": "vt2609-bericht-einsatzleiter-02",
-    "anlageId": "file-vt2609-lage-b05",
+    "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
+    "anlageId": "file-vt2609-tankbelege-kw48",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
@@ -1599,7 +1599,7 @@
    "tor": "koordinationRepository.berichtArchivieren",
    "torOrt": "src/modules/koordination/repository.js:1983",
    "eingabe": {
-    "id": "vt2609-bericht-fuhrpark-01",
+    "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -1653,10 +1653,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-bericht-archivieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren » ; ancre non trouvée dans le code : « chefin-bericht-archivieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:994 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-archivieren",
@@ -1684,7 +1684,7 @@
    "tor": "koordinationRepository.berichtGelesen",
    "torOrt": "src/modules/koordination/repository.js:1988",
    "eingabe": {
-    "id": "vt2609-bericht-material-01",
+    "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
@@ -1790,7 +1790,7 @@
     {
      "profil": "teamleiter",
      "schirm": "koord",
-     "anker": "chefin-bericht-loeschen"
+     "anker": "koordination.koordination.bericht-loeschen"
     }
    ],
    "kontrollen": [
@@ -1823,10 +1823,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtLoeschen : refus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
-     "chefin-bericht-loeschen"
+    "anker": [
+     "koordination.koordination.bericht-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen » ; ancre non trouvée dans le code : « chefin-bericht-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:995 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
@@ -1946,7 +1946,7 @@
    "tor": "koordinationRepository.berichtStatusSetzen",
    "torOrt": "src/modules/koordination/repository.js:1987",
    "eingabe": {
-    "id": "vt2609-bericht-lohn-01",
+    "id": "<id du Bericht « Tageslage 26.11. Lohn »>",
     "status": "in_bearbeitung",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
@@ -2033,7 +2033,7 @@
    "tor": "koordinationRepository.berichtWiederherstellen",
    "torOrt": "src/modules/koordination/repository.js:1984",
    "eingabe": {
-    "id": "vt2609-bericht-fuhrpark-01",
+    "id": "<id du Bericht « Tagesbericht 26.11. »>",
     "grund": "Bericht ist noch in Bearbeitung",
     "rolle": "teamleiter",
     "basis": {
@@ -2088,10 +2088,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
    "rezept": {
     "schirm": "berichte",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-bericht-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen » ; ancre non trouvée dans le code : « chefin-bericht-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfCockpit.jsx:1031 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen »"
    },
    "funktion": [
     "BE|gf|chefin-bericht-wiederherstellen",
@@ -2141,7 +2141,14 @@
     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [],
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen",
+     "ort": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    }
+   ],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -2167,10 +2174,13 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
+    "spielbar": true
    },
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAblehnen : ansicht « entscheidungen », chemin « Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé) »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
@@ -2534,7 +2544,7 @@
    "tor": "koordinationRepository.todoLoeschen",
    "torOrt": "src/modules/koordination/repository.js:1975",
    "eingabe": {
-    "id": "vt2609-aufg-lohn-01",
+    "id": "<id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)>",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
     "basis": {
      "art": "rest",
@@ -2588,10 +2598,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) » ; ancre non trouvée dans le code : « teamleiter-aufgabe-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
@@ -2618,7 +2628,7 @@
    "tor": "koordinationRepository.todoNachricht",
    "torOrt": "src/modules/koordination/repository.js:1973",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01",
+    "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "von": "teamleiter",
     "text": "Bitte die Bestätigung von M04 bis Montag nachreichen.",
     "basis": {
@@ -2639,7 +2649,7 @@
     {
      "profil": "teamleiter",
      "schirm": "todosall",
-     "anker": "teamleiter-aufgabe-kommentare",
+     "anker": "koordination.koordination.todo-nachricht",
      "ort": "Alle Aufgaben › 💬 Kommentare"
     }
    ],
@@ -2673,10 +2683,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoNachricht : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "teamleiter-aufgabe-kommentare"
+    "anker": [
+     "koordination.koordination.todo-nachricht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare » ; ancre non trouvée dans le code : « teamleiter-aufgabe-kommentare » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-kommentare"
@@ -2703,7 +2713,7 @@
    "tor": "koordinationRepository.todoOrganisation",
    "torOrt": "src/modules/koordination/repository.js:1968",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01",
+    "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung), posée par todoSpeichern>",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -2723,7 +2733,7 @@
     {
      "profil": "teamleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
     }
    ],
@@ -2757,16 +2767,17 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisation : refus",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
-     "einsatzleiter-todos-meine-aufgaben"
+    "anker": [
+     "todo.koordination.todo-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle",
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2787,7 +2798,7 @@
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
    "torOrt": "src/modules/koordination/repository.js:1969",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01",
+    "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung), posée par todoSpeichern>",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2840,16 +2851,17 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
    "rezept": {
     "schirm": "ueberwachung",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren » ; ancre non trouvée dans le code : « teamleiter-aufgabe-organisation » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1731 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-organisation"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle",
+    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2870,7 +2882,7 @@
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
    "torOrt": "src/modules/koordination/repository.js:1971",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01",
+    "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "chefin",
     "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt",
     "basis": {
@@ -2891,7 +2903,7 @@
     {
      "profil": "teamleiter",
      "schirm": "ueberwachung",
-     "anker": "chefin-organisation-zuruecknehmen",
+     "anker": "teamleiter-aufgabe-organisation-zurueck",
      "ort": "Überwachung › Organisation zurücknehmen"
     }
    ],
@@ -2925,10 +2937,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
    "rezept": {
     "schirm": "ueberwachung",
-    "ankerVorschlag": [
-     "chefin-organisation-zuruecknehmen"
+    "anker": [
+     "teamleiter-aufgabe-organisation-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen » ; ancre non trouvée dans le code : « chefin-organisation-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen »"
    },
    "funktion": [
     "BE|gf|chefin-organisation-zuruecknehmen",
@@ -2956,7 +2968,7 @@
    "tor": "koordinationRepository.todoPruefungAufheben",
    "torOrt": "src/modules/koordination/repository.js:1972",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-02",
+    "id": "<id de la tâche « LN abgelehnt: VT2609-B04 » (Einsatzleitung)>",
     "titel": "Bestätigung von M04 ausstehend",
     "wer": "chefin",
     "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
@@ -3106,10 +3118,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-aufgabe-zuweisen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen » ; ancre non trouvée dans le code : « teamleiter-aufgabe-zuweisen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1021 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-zuweisen",
@@ -3137,7 +3149,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1967",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01",
+    "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erledigt",
     "rolle": "teamleiter",
     "basis": {
@@ -3158,7 +3170,7 @@
     {
      "profil": "teamleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "anker": "todo.koordination.todo-organisation",
      "ort": "Meine Aufgaben › ✓ Erledigt"
     }
    ],
@@ -3192,10 +3204,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoStatus : refus",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
-     "einsatzleiter-todos-meine-aufgaben"
+    "anker": [
+     "todo.koordination.todo-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
@@ -3225,7 +3237,7 @@
    "tor": "koordinationRepository.zielRueckmelden",
    "torOrt": "src/modules/koordination/repository.js:1978",
    "eingabe": {
-    "id": "vt2609-ziel-einsatzleiter-01",
+    "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "wer": "einsatzleiter",
     "notiz": "Alle kritischen Schichten der Woche sind bestätigt.",
     "basis": {
@@ -3310,7 +3322,7 @@
    "tor": "koordinationRepository.zielStatus",
    "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
-    "id": "vt2609-ziel-einsatzleiter-01",
+    "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
     "wer": "Marco Lenz",
     "rolle": "teamleiter",
@@ -3366,10 +3378,10 @@
    "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
    "rezept": {
     "schirm": "ziele",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-ziel-pruefung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) » ; ancre non trouvée dans le code : « teamleiter-ziel-pruefung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-ziel-pruefung",
@@ -3609,78 +3621,9 @@
    ]
   },
   {
-   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
-   "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:41",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
-   "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:182",
-   "eingabe": {
-    "id": "lehre:ln:1p45fvv",
-    "grund": "LAUF 4, essai M2 : Clôture le 04.12",
-    "von": "Marco Lenz",
-    "drole": "teamleiter",
-    "jetzt": "2026-12-04T09:00:00.000Z"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "ln",
-     "anker": "erfahrung.lehre-schliessen",
-     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lehrenRepository.lehreSchliessen",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois"
-    }
-   ],
-   "deckt": [
-    "kontrolle:lehrenRepository.lehreSchliessen|CLOSED MONTH",
-    "tor:lehrenRepository.lehreSchliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchliessen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "erfahrung.lehre-schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
-   },
-   "funktion": [
-    "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:42",
+   "uhr": "2026-12-08T18:41",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3758,7 +3701,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:43",
+   "uhr": "2026-12-08T18:42",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3808,6 +3751,75 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:43",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "grund": "LAUF 4, essai M2 : Clôture le 04.12",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen|CLOSED MONTH",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchliessen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {

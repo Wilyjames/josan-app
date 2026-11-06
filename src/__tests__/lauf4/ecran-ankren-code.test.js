@@ -50,3 +50,18 @@ describe("LAUF 4 · K9 · les ancres que l'app porte vraiment", () => {
     expect(ankerImCode("", ankrenImCode())).toBe(null);
   });
 });
+
+describe("26.11 · la fiche fgVorschlagRepository.speichern vise l'ancre que l'app pose", () => {
+  it("fg.analyse (FgVorschlaege.jsx:251), jamais l'ancien nom fg-analyse, dans les gestes du 26.11", async () => {
+    const { readFileSync } = await import("node:fs");
+    const racine = new URL("../../../", import.meta.url);
+    const jsx = readFileSync(new URL("src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", racine), "utf8");
+    expect(jsx).toContain('data-anker="fg.analyse"');
+    expect(jsx).not.toContain('data-anker="fg-analyse"');
+    const d = JSON.parse(readFileSync(new URL("docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.kontrolle.json", racine), "utf8"));
+    const g = d.gesten.find((x) => x.id === "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle");
+    const namen = [...(g.lesen || []).map((l) => l.anker), ...((g.rezept && g.rezept.anker) || [])];
+    expect(namen).toContain("fg.analyse");
+    expect(namen).not.toContain("fg-analyse");
+  });
+});

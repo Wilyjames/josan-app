@@ -221,7 +221,10 @@ describe("Zusatz ④ — la porte de la ligne refuse (42501) : plus de rejeu san
     tuerAn = true;
     for (let i = 0; i < 4; i++) await S.ausstandSenden();
     expect(versuche).toBe(1);
-    const e = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}")[KEY];
+    // H2 · storage.js:888 (06.11.2026) : sans empreinte de droits connue, le refus n'est plus retenté —
+    // il est mis de côté au Papierkorb (conservé, visible), avec son motif ; jamais renvoyé comme « netz ».
+    const korb = JSON.parse(localStorage.getItem("ausstand:papierkorb") || "{}")[KEY];
+    const e = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}")[KEY] || (Array.isArray(korb) ? korb[korb.length - 1] : korb);
     expect(e && e.grund).toBe("verweigert");
   });
 });

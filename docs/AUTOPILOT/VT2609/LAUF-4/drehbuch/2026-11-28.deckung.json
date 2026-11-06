@@ -240,7 +240,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma/antr",
-     "anker": "ma/antr"
+     "anker": "ma-antr",
+     "ankerQuelle": "src/legacy/App.jsx:21508"
     }
    ],
    "deckt": [
@@ -323,7 +324,7 @@
    "text": "Statistiker essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -864,7 +865,7 @@
    "text": "Teamleiter essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -1153,7 +1154,7 @@
    "text": "Unterkunft essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "teamleiter-entscheidung-umsetzen"
+     "entscheidung.status-weiter"
     ]
    }
   },

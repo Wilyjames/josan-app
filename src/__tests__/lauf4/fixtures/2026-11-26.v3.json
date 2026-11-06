@@ -102,7 +102,7 @@
           "profil": "einsatzleiter",
           "schirm": "wochenplan",
           "anker": "wochenplan.zeile",
-          "wert": "13:00-19:00",
+          "wert": "20:00-23:00",
           "ref": {
             "maId": "m03",
             "baustelle": "B01"

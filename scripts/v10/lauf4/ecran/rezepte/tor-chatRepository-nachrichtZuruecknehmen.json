@@ -1,0 +1,29 @@
+{
+  "familie": "tor-chatRepository-nachrichtZuruecknehmen",
+  "schirm": "ma/chat",
+  "braucht": [
+    "konvId",
+    "nachrichtId",
+    "grund"
+  ],
+  "toren": [
+    "chatRepository.nachrichtZuruecknehmen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"ma-chat.fil.${eingabe.konvId}\"]",
+      "nav": true
+    },
+    {
+      "klick": "div.chatwrap[data-id=\"${eingabe.konvId}\"] [data-anker=\"ma-chat.nachricht-zurueckziehen.${eingabe.nachrichtId}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Onglet Chat du Mitarbeiter (ma/chat) = MaChatSchichten. Carte du fil de Baustelle : button data-anker={\"ma-chat.fil.\"+s.id} src/modules/chat/components/MaChatSchichten.jsx:260 → oeffneGruppe src/modules/chat/components/MaChatSchichten.jsx:134-142 → konvId = chatRepository.schichtKonvId(s), qui rend s.id sous le backend app_state (src/modules/chat/repository.js:596 ; sous le backend tables, un uuid :886-892 — les gestes visent app_state, basis.filter chat:konv:*, donc konvId = s.id). Fil ouvert : div.chatwrap data-id={aktiv.konvId} (data-anker=\"mitarbeiter-chat-schicht\" selon le fil) src/modules/chat/components/MaChatSchichten.jsx:464 ; visé par sa classe et son data-id pour couvrir les deux sortes de fil (Schicht et Abteilung, :212 même ancre de carte ma-chat.fil.<konvId>). 🗑 data-anker={\"ma-chat.nachricht-zurueckziehen.\"+m.id} src/modules/chat/components/MaChatSchichten.jsx:550-551 (rendu si korrigierbar) → zieheZurueck src/modules/chat/components/MaChatSchichten.jsx:358-368 : frage(titel « Nachricht zurückziehen? », eingabe label tt(\"Grund (Pflicht)\") pflicht :365, pas de mot ; src/components/Bestaetigen.jsx:115-118 aria-label=tt(label)) → konv.zuruecknehmen(nachrichtId, a.text) → src/modules/chat/hooks.js:61-62 → chatRepository.nachrichtZuruecknehmen."
+}
