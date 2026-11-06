@@ -1,0 +1,381 @@
+{
+ "pruefen": {
+  "alerts": 1
+ },
+ "verarb": 1,
+ "verarb2": 1,
+ "notifAll": [
+  {
+   "typ": "dokument_ablauf",
+   "titel": "Dokument läuft ab",
+   "text": "AUDITG25 läuft in 30 Tagen ab.",
+   "quelle_id": "bc399e80-0d54-459b-9eba-b183694ee5d7",
+   "an": "dispo:verwaltung",
+   "drole": "verwaltung"
+  },
+  {
+   "typ": "dokument_ablauf",
+   "titel": "Dokument läuft ab",
+   "text": "AUDITG25 läuft in 30 Tagen ab.",
+   "quelle_id": "aca4be81-bd2f-4137-b66f-72dfd775aaf7",
+   "an": "dispo:einsatzleiter",
+   "drole": "einsatzleiter"
+  }
+ ],
+ "master": {
+  "notif": [],
+  "glocke": [
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   },
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   }
+  ],
+  "erinn": [
+   {
+    "typ": "dokument_ablauf",
+    "ref_tabelle": "ma_dokumente",
+    "naechste_am": "2026-11-05",
+    "stufe": 3
+   }
+  ],
+  "evl": [
+   {
+    "typ": "dokument_typen.insert",
+    "tabelle": "dokument_typen",
+    "aktion": null,
+    "payload": {
+     "id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "name": "AUDITG25",
+     "aktiv": true,
+     "daten": null,
+     "pflicht": false,
+     "kategorie": "medizinisch",
+     "created_at": "2026-11-06T19:47:36.096+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.096+01:00",
+     "warnung_tage": [
+      30,
+      7
+     ],
+     "geloescht_von": null,
+     "retention_tage": null,
+     "geloescht_grund": null,
+     "voraussetzung_fuer_funktionen": []
+    }
+   },
+   {
+    "typ": "ma_dokumente.insert",
+    "tabelle": "ma_dokumente",
+    "aktion": null,
+    "payload": {
+     "id": "8e522820-a3a5-4281-9d87-b9beac961fce",
+     "daten": null,
+     "notiz": null,
+     "status": "laeuft_ab",
+     "typ_id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "datei_id": null,
+     "ablauf_am": "2026-12-06",
+     "created_at": "2026-11-06T19:47:36.098+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.098+01:00",
+     "pruefung_am": null,
+     "pruefung_wer": null,
+     "geloescht_von": null,
+     "ausgestellt_am": null,
+     "mitarbeiter_id": "503496fe-896e-4d2f-8fcd-be43a1374d3d",
+     "pruefung_status": null,
+     "archiviert_grund": null
+    }
+   },
+   {
+    "typ": "dokument.ablauf_warnung",
+    "tabelle": "ma_dokumente",
+    "aktion": null,
+    "payload": {
+     "tage": 30,
+     "ablauf_am": "2026-12-06"
+    }
+   }
+  ]
+ },
+ "chefin": {
+  "notif": [],
+  "glocke": [
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   },
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   }
+  ],
+  "erinn": [
+   {
+    "typ": "dokument_ablauf",
+    "ref_tabelle": "ma_dokumente",
+    "naechste_am": "2026-11-05",
+    "stufe": 3
+   }
+  ],
+  "evl": [
+   {
+    "typ": "dokument_typen.insert",
+    "tabelle": "dokument_typen",
+    "aktion": null,
+    "payload": {
+     "id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "name": "AUDITG25",
+     "aktiv": true,
+     "daten": null,
+     "pflicht": false,
+     "kategorie": "medizinisch",
+     "created_at": "2026-11-06T19:47:36.096+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.096+01:00",
+     "warnung_tage": [
+      30,
+      7
+     ],
+     "geloescht_von": null,
+     "retention_tage": null,
+     "geloescht_grund": null,
+     "voraussetzung_fuer_funktionen": []
+    }
+   },
+   {
+    "typ": "ma_dokumente.insert",
+    "tabelle": "ma_dokumente",
+    "aktion": null,
+    "payload": {
+     "id": "8e522820-a3a5-4281-9d87-b9beac961fce",
+     "daten": null,
+     "notiz": null,
+     "status": "laeuft_ab",
+     "typ_id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "datei_id": null,
+     "ablauf_am": "2026-12-06",
+     "created_at": "2026-11-06T19:47:36.098+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.098+01:00",
+     "pruefung_am": null,
+     "pruefung_wer": null,
+     "geloescht_von": null,
+     "ausgestellt_am": null,
+     "mitarbeiter_id": "503496fe-896e-4d2f-8fcd-be43a1374d3d",
+     "pruefung_status": null,
+     "archiviert_grund": null
+    }
+   },
+   {
+    "typ": "dokument.ablauf_warnung",
+    "tabelle": "ma_dokumente",
+    "aktion": null,
+    "payload": {
+     "tage": 30,
+     "ablauf_am": "2026-12-06"
+    }
+   }
+  ]
+ },
+ "teamleiter": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [
+   {
+    "typ": "dokument_ablauf",
+    "ref_tabelle": "ma_dokumente",
+    "naechste_am": "2026-11-05",
+    "stufe": 3
+   }
+  ],
+  "evl": [
+   {
+    "typ": "dokument_typen.insert",
+    "tabelle": "dokument_typen",
+    "aktion": null,
+    "payload": {
+     "id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "name": "AUDITG25",
+     "aktiv": true,
+     "daten": null,
+     "pflicht": false,
+     "kategorie": "medizinisch",
+     "created_at": "2026-11-06T19:47:36.096+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.096+01:00",
+     "warnung_tage": [
+      30,
+      7
+     ],
+     "geloescht_von": null,
+     "retention_tage": null,
+     "geloescht_grund": null,
+     "voraussetzung_fuer_funktionen": []
+    }
+   }
+  ]
+ },
+ "einsatzleiter": {
+  "notif": [
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab.",
+    "ref_tabelle": "ma_dokumente",
+    "ref": true
+   }
+  ],
+  "glocke": [],
+  "erinn": [
+   {
+    "typ": "dokument_ablauf",
+    "ref_tabelle": "ma_dokumente",
+    "naechste_am": "2026-11-05",
+    "stufe": 3
+   }
+  ],
+  "evl": []
+ },
+ "unterkunft": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "fahrgemeinschaft": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "statistiker": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "projektmanager": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "lohn": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "kraftstoff": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "fuhrpark": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "verwaltung": {
+  "notif": [
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab.",
+    "ref_tabelle": "ma_dokumente",
+    "ref": true
+   }
+  ],
+  "glocke": [
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   },
+   {
+    "typ": "dokument_ablauf",
+    "text": "AUDITG25 läuft in 30 Tagen ab."
+   }
+  ],
+  "erinn": [],
+  "evl": []
+ },
+ "material": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "lnb": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ },
+ "qm": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [
+   {
+    "typ": "dokument_ablauf",
+    "ref_tabelle": "ma_dokumente",
+    "naechste_am": "2026-11-05",
+    "stufe": 3
+   }
+  ],
+  "evl": [
+   {
+    "typ": "dokument_typen.insert",
+    "tabelle": "dokument_typen",
+    "aktion": null,
+    "payload": {
+     "id": "3b8b2e47-23ea-4dba-8676-236bc261d332",
+     "name": "AUDITG25",
+     "aktiv": true,
+     "daten": null,
+     "pflicht": false,
+     "kategorie": "medizinisch",
+     "created_at": "2026-11-06T19:47:36.096+01:00",
+     "created_by": null,
+     "deleted_at": null,
+     "kv_version": null,
+     "source_key": null,
+     "updated_at": "2026-11-06T19:47:36.096+01:00",
+     "warnung_tage": [
+      30,
+      7
+     ],
+     "geloescht_von": null,
+     "retention_tage": null,
+     "geloescht_grund": null,
+     "voraussetzung_fuer_funktionen": []
+    }
+   }
+  ]
+ },
+ "ma": {
+  "notif": [],
+  "glocke": [],
+  "erinn": [],
+  "evl": []
+ }
+}

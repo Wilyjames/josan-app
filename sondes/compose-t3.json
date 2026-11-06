@@ -1,0 +1,91 @@
+{
+ "prod_apres140200": {
+  "m6": true,
+  "med": false
+ },
+ "prod_apres120500": {
+  "def": {
+   "m6": false,
+   "med": true
+  },
+  "ma": {
+   "anrufen_ma": true,
+   "med": false,
+   "n": 1
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false,
+   "n": 1
+  }
+ },
+ "prod_apres140300": {
+  "def": {
+   "m6": true,
+   "med": true
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": false,
+   "n": 1
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": false,
+   "n": 1
+  }
+ },
+ "rollback_bon_ordre": {
+  "def": {
+   "m6": true,
+   "med": false
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": true,
+   "n": 2
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": true,
+   "n": 2
+  }
+ },
+ "mauvais_ddl": "ok : DROP accepté (plpgsql, aucune dépendance)",
+ "mauvais_lecture": {
+  "def": {
+   "m6": true,
+   "med": true
+  },
+  "ma": "ERR 42883 function public.glocke_ist_stueck(text, text) does not exist",
+  "lohn": "ERR 42883 function public.glocke_ist_stueck(text, text) does not exist",
+  "verwaltung": "ERR 42883 function public.glocke_ist_stueck(text, text) does not exist"
+ },
+ "fichiers_120500_puis_140200": {
+  "def": {
+   "m6": true,
+   "med": false
+  },
+  "ma": {
+   "anrufen_ma": false,
+   "med": true,
+   "n": 2
+  },
+  "lohn": {
+   "anrufen_ma": true,
+   "med": true,
+   "n": 2
+  }
+ },
+ "sans140200_rollback": {
+  "def": {
+   "m6": false,
+   "med": false
+  },
+  "ma": {
+   "anrufen_ma": true,
+   "med": true,
+   "n": 2
+  }
+ }
+}

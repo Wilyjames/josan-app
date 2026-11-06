@@ -1,0 +1,394 @@
+{
+ "glocke": {
+  "master": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "chefin": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "teamleiter": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "einsatzleiter": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "unterkunft": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "fahrgemeinschaft": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "statistiker": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "projektmanager": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "lohn": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "kraftstoff": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "fuhrpark": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "verwaltung": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "material": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "lnb": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "qm": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  },
+  "ma": {
+   "med": [
+    "med-bert-g25",
+    "G25-Untersuchung",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "2026-10-01",
+    "Gutachten-Lunge",
+    "AUDITG25"
+   ],
+   "frei": 1,
+   "n": 15
+  }
+ },
+ "journal": {
+  "master": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "ZZAUDIT",
+    "AUDITG25"
+   ],
+   "freiSeite": 1
+  },
+  "chefin": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "ZZAUDIT",
+    "AUDITG25"
+   ],
+   "freiSeite": 1
+  },
+  "teamleiter": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "ZZAUDIT",
+    "AUDITG25"
+   ],
+   "freiSeite": 1
+  },
+  "einsatzleiter": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "unterkunft": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "fahrgemeinschaft": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "statistiker": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "projektmanager": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "lohn": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [],
+   "freiSeite": 1
+  },
+  "kraftstoff": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "fuhrpark": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "verwaltung": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [],
+   "freiSeite": 1
+  },
+  "material": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "lnb": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  },
+  "qm": {
+   "seite": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken"
+   ],
+   "direkt": [
+    "med-bert-g25",
+    "Diabetes",
+    "med-purged",
+    "MEDX",
+    "Ruecken",
+    "ZZAUDIT",
+    "AUDITG25"
+   ],
+   "freiSeite": 1
+  },
+  "ma": {
+   "seite": [],
+   "direkt": [],
+   "freiSeite": 0
+  }
+ }
+}

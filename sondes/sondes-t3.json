@@ -1,0 +1,155 @@
+{
+ "pruefen": {
+  "alerts": 1
+ },
+ "rejeuPolVor": [
+  {
+   "tablename": "event_log",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_07",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_08",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_09",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_10",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_11",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_12",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_01",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_02",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_03",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_04",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_05",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_06",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_default",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  }
+ ],
+ "rejeu": {
+  "fehler": [],
+  "fonctions": false,
+  "policies": false,
+  "triggers": true
+ },
+ "rejeuPol": [
+  {
+   "tablename": "event_log",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_07",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_08",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_09",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_10",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_11",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2026_12",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_01",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_02",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_03",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_04",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_05",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_2027_06",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  },
+  {
+   "tablename": "event_log_default",
+   "policyname": "event_log_select",
+   "h": "4bea279d9e66faf0d8ee953f181335a6"
+  }
+ ]
+}
