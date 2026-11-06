@@ -1,0 +1,118 @@
+// ============================================================
+//  R6 — LES TRACES PERDUES (06.11.2026, demande du coordinateur après le
+//  constat d'okt). Décision : src/lib/reparatur/r6Verlauf.js. Cadre : ./_rahmen.mjs.
+//
+//  En prod et au staging read_from.verlauf = tables : le Verlauf de l'app se
+//  lit dans event_log. Des outils ont réécrit le TEXTE de state:eventlog
+//  (woche-leeren, woche-ersetzen ; corrigés le 06.11) : ces traces n'existent
+//  pas pour l'app. R6 les recopie dans event_log PAR LA PORTE DE L'APP
+//  (verlauf_anhaengen, au nom du profil --akteur ; l'akteur d'origine reste
+//  dans payload.akteur_client), une par entrée, relue. Idempotente par l'id :
+//  une trace déjà présente (event_idempotenz « verlauf:<id> ») n'est jamais
+//  recopiée. RIEN n'est supprimé ni réécrit dans state:eventlog.
+//
+//  Sources : state:eventlog, ses tranches (state:eventlog_tag_*) et ses
+//  archives (state:eventlog_archiv, _archiv_tag_*) ; la base ne rend QUE les
+//  entrées sans trace. La sortie n'imprime aucun contenu : id courte, aktion, jour.
+//
+//  USAGE
+//    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod                         (essai à blanc : le plan)
+//    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --erwartet=14 --akteur=<uuid> --anwenden   (VERROUILLÉ)
+//    node scripts/reparatur/r6-verlauf-nachtragen.mjs --welt=prod --pruefen=<ts>
+// ============================================================
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { r6Plan, r6Zaehlen, kurzId } from "../../src/lib/reparatur/r6Verlauf.js";
+
+const WERKZEUG = "r6-verlauf-nachtragen";
+//  Les clés du journal en texte (la même liste que verlauf_uebernahme_aus_kv).
+const QUELLEN = `(a.key = 'state:eventlog' or a.key = 'state:eventlog_archiv' or a.key like 'state:eventlog\\_tag\\_%' or a.key like 'state:eventlog\\_archiv\\_tag\\_%')`;
+const LISTE = "jsonb_array_elements(case when a.value ~ '^\\s*\\[' then a.value::jsonb else '[]'::jsonb end)";
+const FEHLT = (x) => `not exists (select 1 from public.event_idempotenz i where i.idempotenz_key = 'verlauf:' || (${x} ->> 'id'))`;
+//  Les MÊMES tests que verlauf_anhaengen (20261026200700), faits par la base.
+export const R6_ABFRAGEN = {
+  fehlend: `select a.key, x as e,
+      coalesce((x ->> 'id') ~ '^[A-Za-z0-9_-]{4,64}$', false) as id_ok,
+      coalesce((x ->> 'aktion') ~ '^[A-Za-z0-9_.:-]{1,120}$', false) as aktion_ok,
+      (length(coalesce(x ->> 'ref', '')) > 500 or length(coalesce(x ->> 'vorher', '')) > 4000 or length(coalesce(x ->> 'nachher', '')) > 4000
+        or length(coalesce(x ->> 'grund', '')) > 4000 or octet_length(coalesce(x -> 'details', 'null'::jsonb)::text) > 65536) as zu_lang
+    from public.app_state a, ${LISTE} x
+    where ${QUELLEN} and jsonb_typeof(x) = 'object' and ${FEHLT("x")}
+    order by a.key`,
+  quellen: `select a.key, count(*) as n from public.app_state a, ${LISTE} x where ${QUELLEN} group by a.key order by a.key`,
+};
+const SPUR = (id) => `select l.aktion, l.akteur::text as akteur from public.event_log l where l.idempotenz_key = ${lit(`verlauf:${id}`)}`;
+const NOCH_DA = (key, id) => `select 1 from public.app_state a, ${LISTE} x where a.key = ${lit(key)} and x ->> 'id' = ${lit(id)}`;
+
+async function r6(argv, { sqlTuer = null, freigabe = false, jetzt = () => new Date() } = {}) {
+  const { argOf, hatFlag } = argvLesen(argv);
+  const pruefen = argOf("pruefen");
+  if (argOf("lesen-aus")) refus("REFUS : R6 n'a pas de --lesen-aus : l'essai à blanc est le plan par défaut, en lecture seule. Rien n'est lu ni écrit.");
+  if (pruefen && hatFlag("anwenden")) refus("REFUS : --pruefen ne fait que lire.");
+  if (hatFlag("anwenden") && !(REPARATUR_FREIGEGEBEN || freigabe)) refus("REFUS : --anwenden est verrouillé dans le code jusqu'au signal du coordinateur (REPARATUR_FREIGEGEBEN = false). Rien n'est lu ni écrit.");
+  const akteurId = hatFlag("anwenden") ? akteurArg(argOf) : null;
+  const weltKurz = argOf("welt");
+  if (!["prod", "staging"].includes(weltKurz)) refus("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut.");
+  const porte = porteOeffnen({ weltKurz, lesenAus: null, sqlTuer });
+  if (pruefen) return r6Pruefen(porte, pruefen);
+
+  const quellen = await porte.abfrage("quellen", R6_ABFRAGEN.quellen);
+  const roh = (await porte.abfrage("fehlend", R6_ABFRAGEN.fehlend)).map((z) => ({ ...z, e: jsonOderNull(z.e) }));
+  const plan = r6Plan(roh, { jetzt: jetzt() });
+  const gesamt = quellen.reduce((n, q) => n + Number(q.n || 0), 0);
+  console.log(`\nR6 · monde « ${weltKurz} » · ${quellen.length} clé(s) du journal en texte, ${gesamt} entrée(s) · SANS trace dans event_log : ${roh.length} (aucun contenu imprimé)`);
+  for (const [k, n] of r6Zaehlen(plan.zu)) console.log(`  + ${String(n).padStart(4)} × ${k}`);
+  const jeKey = {};
+  for (const x of plan.zu) jeKey[x.key] = (jeKey[x.key] || 0) + 1;
+  for (const [k, n] of Object.entries(jeKey)) console.log(`    dans ${k} : ${n}`);
+  const alt = plan.zu.filter((x) => x.alt);
+  if (alt.length) console.log(`  ⓘ ${alt.length} entrée(s) de plus de 35 jours : la porte les date de maintenant (am), le ts d'origine reste dans payload.ts_client`);
+  for (const b of plan.beiseite) console.log(`  ! de côté ${kurzId(b.id)} (${b.aktion ?? "?"}, ${b.key}) : ${b.grund}`);
+  for (const f of plan.fehler) console.log(`  ! ${f}`);
+  if (plan.fehler.length) refus(`REFUS : ${plan.fehler.length} id(s) à deux contenus (voir « ! »). Rien n'est écrit.`);
+  const erwartet = argOf("erwartet");
+  if (!erwartet) { if (hatFlag("anwenden")) refus(`REFUS : --erwartet=<n> est obligatoire pour écrire (${plan.zu.length} trace(s) à recopier). Rien n'est écrit.`); }
+  else if (Number(erwartet) !== plan.zu.length) refus(`REFUS : ${plan.zu.length} trace(s) à recopier, --erwartet=${erwartet}. Rien n'est écrit.`);
+  if (!hatFlag("anwenden")) { console.log(`\n${plan.zu.length} trace(s) à recopier dans event_log ; ${plan.beiseite.length} de côté. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${plan.zu.length} --akteur=<uuid> --anwenden pour appliquer.`); return; }
+  if (!plan.zu.length) { console.log("Rien à recopier."); return; }
+
+  await sichtBeweisen(porte, { freigabe });
+  await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
+  const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r6:${ts}`;
+  //  La photo : QUELLES traces, d'où (le contenu reste dans sa clé : rien n'y est retiré).
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz, von: akteurId,
+    grund: "R6 : traces écrites dans le texte de state:eventlog, absentes de event_log (que l'app lit) ; recopiées par verlauf_anhaengen",
+    eintraege: plan.zu.map((x) => ({ id: x.id, aktion: x.aktion, ts: x.ts, key: x.key, keys: x.keys })), beiseite: plan.beiseite.map((b) => ({ id: b.id, key: b.key, grund: b.grund })) });
+  let neu = 0, bereits = 0;
+  const fertig = [];
+  for (const x of plan.zu) {
+    const d = await verlaufAnhaengen(porte, akteurId, x.e, { schonGetan: `Recopiées : ${fertig.length}/${plan.zu.length}. Photo ${photoKey}. Rejouer est sans risque (idempotent par l'id).` });
+    neu += Number(d.neu || 0); bereits += Number(d.bereits || 0);
+    fertig.push(x.id);
+  }
+  console.log(`\nFait : ${neu} trace(s) recopiée(s)${bereits ? `, ${bereits} déjà présente(s) entre-temps (non recopiées)` : ""} ; state:eventlog n'est pas touché. Relecture : ${relecture("r6-verlauf-nachtragen.mjs", weltKurz, ts)}`);
+}
+
+//  --pruefen : chaque trace de la photo existe dans event_log (par sa clé
+//  d'idempotence) ; la source n'a pas été retirée (dit, pas un écart : la
+//  rotation du journal en texte peut la déplacer).
+async function r6Pruefen(porte, ts) {
+  const photoKey = `${PHOTO_PREFIX}r6:${ts}`;
+  const p = await photoFuerPruefen(porte, photoKey);
+  const ecarts = [];
+  let weg = 0;
+  for (const x of p.eintraege || []) {
+    const l = await porte.abfrage(`spur:${kurzId(x.id)}`, SPUR(x.id));
+    if (l.length !== 1) ecarts.push(`${kurzId(x.id)} (${x.aktion}) : ${l.length} ligne(s) event_log, attendue 1`);
+    else if (l[0].aktion !== x.aktion) ecarts.push(`${kurzId(x.id)} : la ligne event_log porte une autre aktion`);
+    if (!(await porte.abfrage(`quelle:${kurzId(x.id)}`, NOCH_DA(x.key, x.id))).length) weg += 1;
+  }
+  if (weg) console.log(`  ⓘ ${weg} entrée(s) ne sont plus dans leur clé d'origine (rotation du journal en texte ; R6 n'y retire rien) — pas un écart`);
+  console.log(`PRÜFUNG ${photoKey} : ${ecarts.length} écart(s) (${(p.eintraege || []).length} trace(s) recopiée(s))`);
+  for (const e of ecarts) console.log(`  ✗ ${e}`);
+  if (ecarts.length) refus("", 1);
+}
+
+export const main = (argv = process.argv.slice(2), opts) => laufen(r6, argv, opts);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main().then((c) => process.exit(c));

@@ -175,7 +175,9 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       //  Rien d'autre n'a bougé : versions et valeurs, à part la semaine vidée.
       const nach = await stand();
       expect(nach.filter((x) => x.key !== `plan:week:${B}`)).toEqual(vorher.filter((x) => x.key !== `plan:week:${B}`));
-      expect((await wert("state:eventlog")).map((e) => e.aktion)).toEqual(["woche_geleert"]);
+      //  06.11 (R6) : la trace PAR LA PORTE (verlauf_anhaengen → event_log, que l'app lit) ; le texte de state:eventlog n'est PAS réécrit.
+      expect((await roh("select aktion from public.event_log where aktion = 'woche_geleert'")).map((e) => e.aktion)).toEqual(["woche_geleert"]);
+      expect(await wert("state:eventlog")).toEqual([]);
       const ts = photoTs(r.text);
       const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
       expect(p.text).toMatch(/0 écart/);
@@ -295,6 +297,15 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : plan:week:07\.09-13\.09\.26 ne se relit pas comme écrite/);
       expect(await tabellen(B)).toEqual(tab);
+    });
+  });
+
+  it("R6 · la trace au Verlauf (verlauf_anhaengen) ne se pose pas : ÉCHEC rc 1, la semaine EST vidée et c'est dit avec la relecture", async () => {
+    await inTx(async () => {
+      const faux = async (w, q) => (/select public\.verlauf_anhaengen/.test(q) ? [{ r: { neu: 0, bereits: 0 } }] : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(1);
+      expect(r.text).toMatch(/ÉCHEC : la trace « woche_geleert » au Verlauf manque .*La semaine EST vidée ; photo backup:woche-ersetzen:\S+\. Relecture : node scripts\/dispo\/woche-leeren\.mjs --welt=staging --pruefen=/);
     });
   });
 

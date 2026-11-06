@@ -90,7 +90,8 @@ import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
-import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { verlaufAnhaengen, verlaufPorte } from "../reparatur/_rahmen.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen, schreibReihenfolge } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
@@ -560,25 +561,29 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
     }
   }
 
-  try {
-    const log = await lesen(welt, EVENTLOG_KEY);
-    if (!log) console.log(`ATTENTION : ${EVENTLOG_KEY} absente, la trace n'est pas posée.`);
-    else {
-      const eintrag = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
-        details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
-        grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
-      let log2 = Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [];
-      //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
-      for (const f of neueFiches) log2 = eventlogAnhaengen(log2, { ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
-        vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" }).neu;
-      log2 = eventlogAnhaengen(log2, eintrag).neu;
-      if (recalGeschrieben.length) log2 = eventlogAnhaengen(log2, verlaufEintrag({ aktion: "plan_positionen_umgeschluesselt", ref: { tags: [tag], schluessel: recalGeschrieben },
-        details: recal.familien.filter((f) => f.neu !== undefined).map((f) => `${f.key} : ${f.verschoben.length} déplacée(s), ${f.beiseite.length} de côté`).join(" ; ") + ` ; photo ${photoKey}`,
-        grund: "okt-umschluesseln : les clés positionnelles suivent la personne, pas le rang", vorher: null, nachher: recal.beiseiteNeu ? recal.beiseiteKey : null })).neu;
-      await schreiben(welt, EVENTLOG_KEY, JSON.stringify(log2), log.version);
-      console.log("  · trace posée au Verlauf");
-    }
-  } catch (e) { console.log(`ATTENTION : la trace a échoué (${e && e.message ? e.message : e}). La semaine EST écrite.`); }
+  //  06.11 (R6, relecture du coordinateur) : les traces PAR LA PORTE DE L'APP —
+  //  read_from.verlauf = tables, le Verlauf se lit dans event_log ; réécrire le
+  //  texte de state:eventlog les rendait invisibles. verlauf_anhaengen, une par
+  //  entrée, au nom du profil master qui écrit les tables, relue ; une trace qui
+  //  manque : ÉCHEC rc 1 (la semaine EST écrite, et c'est dit avec le retour).
+  {
+    const retour = `La semaine EST écrite ; photo ${photoKey}. Retour : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`;
+    const spuren = [];
+    //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
+    for (const f of neueFiches) spuren.push({ ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
+      vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" });
+    spuren.push(verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
+      details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
+      grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
+    if (recalGeschrieben.length) spuren.push(verlaufEintrag({ aktion: "plan_positionen_umgeschluesselt", ref: { tags: [tag], schluessel: recalGeschrieben },
+      details: recal.familien.filter((f) => f.neu !== undefined).map((f) => `${f.key} : ${f.verschoben.length} déplacée(s), ${f.beiseite.length} de côté`).join(" ; ") + ` ; photo ${photoKey}`,
+      grund: "okt-umschluesseln : les clés positionnelles suivent la personne, pas le rang", vorher: null, nachher: recal.beiseiteNeu ? recal.beiseiteKey : null }));
+    try {
+      const ak = (await SQL(welt, planTabellenSaetze(tag, kompakt, "-").akteur))[0];
+      if (!ak || !ak.id) throw new Error(`ÉCHEC : aucun profil master actif pour poser la trace au Verlauf. ${retour}`);
+      for (const e of spuren) await verlaufAnhaengen(verlaufPorte(SQL, welt), ak.id, e, { schonGetan: retour });
+    } catch (e) { console.error(e && e.message ? e.message : e); process.exit(1); }
+  }
 
   const nachLesen = await lesen(welt, key);
   const kontrolle = wocheZaehlen(jsonOderNull(nachLesen && nachLesen.value));

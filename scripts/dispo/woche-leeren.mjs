@@ -43,7 +43,8 @@ import { sicherungZiel } from "../lib/sicherungAblage.mjs";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { unpackWeek } from "../../src/lib/woche.js";
 import { ohneStand } from "../../src/lib/planStand.js";
-import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { verlaufAnhaengen, verlaufPorte } from "../reparatur/_rahmen.mjs";
 import { tageLesen, EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN, WERT_FAMILIEN } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../../src/lib/dispo/wocheLeeren.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
@@ -291,18 +292,16 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
     if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
     else console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${r.code}). Le KV l'est.`);
   } catch (e) { console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${e && e.message ? e.message : e}). Le KV l'est.`); }
+  //  06.11 (R6, relecture du coordinateur) : la trace PAR LA PORTE DE L'APP —
+  //  read_from.verlauf = tables, le Verlauf se lit dans event_log ; réécrire le
+  //  texte de state:eventlog la rendait invisible. verlauf_anhaengen, au nom du
+  //  profil master qui écrit les tables, relue ; manque : ÉCHEC rc 1.
   try {
-    const log = await lesen(EVENTLOG_KEY);
-    if (!log) console.log(`ATTENTION : ${EVENTLOG_KEY} absente, la trace n'est pas posée.`);
-    else {
-      const liste = Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [];
-      const neuLog = eventlogAnhaengen(liste, verlaufEintrag({ aktion: "woche_geleert", ref: { tags: [tag], tage },
-        details: `${tag} vidée (${tage.map((d) => TAGNAME[d]).join(", ")}) : ${vor.reduce((n, x) => n + x.schichten, 0)} → ${nach.reduce((n, x) => n + x.schichten, 0)} Schichten ; le plan seulement ; photo ${photoKey}`,
-        grund: GRUND, vorher: `${tag}:${vor.reduce((n, x) => n + x.schichten, 0)}`, nachher: `${tag}:${nach.reduce((n, x) => n + x.schichten, 0)}` })).neu;
-      await appStateCas(SQL, welt, EVENTLOG_KEY, JSON.stringify(neuLog), log.version);
-      console.log("  · trace « woche_geleert » posée au Verlauf");
-    }
-  } catch (e) { console.log(`ATTENTION : la trace a échoué (${e && e.message ? e.message : e}). La semaine EST vidée.`); }
+    await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, verlaufEintrag({ aktion: "woche_geleert", ref: { tags: [tag], tage },
+      details: `${tag} vidée (${tage.map((d) => TAGNAME[d]).join(", ")}) : ${vor.reduce((n, x) => n + x.schichten, 0)} → ${nach.reduce((n, x) => n + x.schichten, 0)} Schichten ; le plan seulement ; photo ${photoKey}`,
+      grund: GRUND, vorher: `${tag}:${vor.reduce((n, x) => n + x.schichten, 0)}`, nachher: `${tag}:${nach.reduce((n, x) => n + x.schichten, 0)}` }),
+    { schonGetan: `La semaine EST vidée ; photo ${photoKey}. Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}` });
+  } catch (e) { halt(1, e && e.message ? e.message : String(e)); }
   console.log(`\nFait. Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
   if (!tabellenOk) halt(1, "Les tables ne suivent pas le KV : voir ATTENTION ci-dessus.");

@@ -146,6 +146,17 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     ts = /Photo backup:woche-ersetzen:(\S+) écrite/.exec(r.text)[1];
     expect((await wert("state:ist"))[`${TAG}_0_0_1`]).toEqual({ von: "06:00", bis: "15:00" });
     expect((await wert(`backup:okt-umschluesseln:${TAG}`)).eintraege.length).toBeGreaterThan(0);
+    //  06.11 (R6) : les traces PAR LA PORTE (verlauf_anhaengen → event_log, que l'app lit), au nom du profil master ;
+    //  le texte de state:eventlog n'est PAS réécrit.
+    const ev = await roh("select aktion, akteur::text as akteur from public.event_log where aktion in ('mitarbeiter_angelegt', 'plan_woche_ersetzt', 'plan_positionen_umgeschluesselt') order by am, aktion");
+    expect([...new Set(ev.map((e) => e.aktion))].sort()).toEqual(["mitarbeiter_angelegt", "plan_positionen_umgeschluesselt", "plan_woche_ersetzt"]);
+    expect(ev.filter((e) => e.aktion === "plan_woche_ersetzt")).toHaveLength(1);
+    //  Une trace « mitarbeiter_angelegt » PAR fiche créée (le plan les compte).
+    const neu = Number(/FICHES MITARBEITER À CRÉER \((\d+)\)/.exec(r.text)[1]);
+    expect(neu).toBeGreaterThan(0);
+    expect(ev.filter((e) => e.aktion === "mitarbeiter_angelegt")).toHaveLength(neu);
+    expect(new Set(ev.map((e) => e.akteur))).toEqual(new Set([MASTER]));
+    expect(await roh("select 1 from public.app_state where key = 'state:eventlog'")).toEqual([]);
   });
 
   it("--pruefen juste après : 0 écart, et il n'écrit rien", async () => {

@@ -174,6 +174,8 @@ export const claimsVon = (id) => `with c as materialized (select set_config('req
 //  au nom du profil --akteur, idempotente par l'id. La trace est RELUE ; si
 //  elle manque, l'outil sort en ÉCHEC (rc 1), en disant ce qui EST fait.
 // ------------------------------------------------------------
+/** Une porte minimale pour verlaufAnhaengen, depuis une fonction SQL (welt, q) des outils hors cadre (scripts/dispo). */
+export const verlaufPorte = (sqlFn, welt) => ({ schreiben: (q) => sqlFn(welt, q), abfrage: async (_name, q) => sqlFn(welt, q) });
 export async function verlaufAnhaengen(porte, akteurId, eintrag, { schonGetan = "" } = {}) {
   const e = { demo: false, ...eintrag };
   const fehl = (warum) => refus(`ÉCHEC : la trace « ${e.aktion} » au Verlauf manque (${warum}).${schonGetan ? ` ${schonGetan}` : ""}`, 1);
