@@ -10260,8 +10260,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
+     "anker": "bestaetigung.zeile",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
     }
    ],
    "kontrollen": [
@@ -16032,8 +16033,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kfv-r3",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
+     "anker": "kraftstoff.verbrauch",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
     }
    ],
    "kontrollen": [

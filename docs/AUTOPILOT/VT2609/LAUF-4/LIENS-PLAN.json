@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T01:45:10.095Z",
+ "erzeugtAm": "2026-11-06T01:56:14.452Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 52,
   "lectures": 13783,
-  "ancresIntrouvables": 224
+  "ancresIntrouvables": 223
  },
  "parJour": {
   "2026-11-26": {
@@ -128516,7 +128516,6 @@
   ],
   "fuhrpark-protokoll-widerrufen": [
    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
-   "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -128742,14 +128741,6 @@
    "2026-11-27|mitarbeiter|funktion|kfa-r2#v3",
    "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3"
   ],
-  "kfv-r3": [
-   "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-   "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-   "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-   "2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-   "2026-11-30|qm|falscher-akteur|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-   "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle"
-  ],
   "lohn-abzuege-vorschuss": [
    "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
    "2026-11-26|gf|vorschuss-entscheiden|M14#v3",
@@ -128858,12 +128849,12 @@
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3"
   ],
   "mitarbeiter-schicht-bestaetigen": [
-   "2026-11-26|mitarbeiter|ohne-grund|bestaetigungRepository.antwort#kontrolle",
-   "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
-   "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle"
+   "2026-11-26|einsatzleiter|vorschlag-annehmen|kw49#v3",
+   "2026-11-26|mitarbeiter|cloche-lesen|M04#v3",
+   "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
+   "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
+   "2026-11-27|einsatzleiter|tag-duplizieren|B03#v3",
+   "2026-11-28|master|funktion|befehl-r1#v3"
   ],
   "mitarbeiter-unterkunft": [
    "2026-11-26|unterkunft|funktion|uh-r4#v3",
