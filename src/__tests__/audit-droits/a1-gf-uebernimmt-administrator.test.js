@@ -137,3 +137,10 @@ describe("A1 · compléments du lot admin-a1", () => {
     expect((await rufe(w, "JWT-GF", { action: "delete", userId: TL })).status).toBe(200);
   });
 });
+
+describe("A1 · remarque (1) du verdict (admin-a5)", () => {
+  it("cible sans drole master mais portant rechte.write (ligne ancienne) → 403 pour la GF", async () => {
+    const w = neueWelt(); const a = w.profiles.find((p) => p.id === ADMIN); a.drole = "chefin"; a.droles = ["chefin"];
+    expect((await rufe(w, "JWT-GF", { action: "setActive", userId: ADMIN, aktiv: false })).status).toBe(403);
+  });
+});
