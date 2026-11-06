@@ -28,3 +28,5 @@
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 | B.css | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
 | B.h2 | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
+
+PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
