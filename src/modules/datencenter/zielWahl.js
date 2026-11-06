@@ -11,12 +11,30 @@
 // ============================================================
 import { ZEIGER_ROLLEN } from "../../lib/dokument/register.js";
 import { planFuerZuordnung } from "../../lib/dokument/aktionsplan.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
+/** Les mois (AAAA-MM) qu'une semaine du plan touche : celui du lundi et celui
+ *  du dimanche (une semaine à cheval en a deux). Sans lundi lisible : aucun.
+ *  t5 (relecture K3-t4) : `monday` est le minuit LOCAL du lundi écrit en ISO
+ *  (addWeek, App.jsx:2598) — « 2026-05-31T22:00Z » pour le lundi 01.06. Le
+ *  jour se lit donc en jour de BERLIN (berlinTag), jamais en UTC. */
+export function kastenMonate(w) {
+  const mo = w && w.monday ? berlinTag(w.monday) : "";
+  if (!mo) return [];
+  const so = berlinTagPlus(mo, 6);
+  return [...new Set([mo.slice(0, 7), String(so || mo).slice(0, 7)])];
+}
+
 /** Les cibles connues : `[{ art, id, label, key }]`. Une source absente n'en
- *  fabrique aucune. */
-export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null } = {}) {
+ *  fabrique aucune.
+ *  K3 t4 (relecture K3-t3) : `monatZu(AAAA-MM)` dit si un mois est clos. Une
+ *  Baustelle d'un mois clos reste proposée — le Zeiger va au registre, aucun
+ *  chiffre du mois n'est écrit — mais elle porte `monatZu: true` et la mention
+ *  « Monat abgeschlossen » : la couverture d'un mois clos change, l'humain le
+ *  voit avant de choisir. Sans `monatZu` : `monatZu: null`, aucune mention. */
+export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null, monatZu = null } = {}) {
   const out = [];
   for (const p of Array.isArray(personen) ? personen : []) {
     if (p && txt(p.id) && txt(p.name)) out.push({ art: "person", id: txt(p.id), label: txt(p.name) });
@@ -31,7 +49,9 @@ export function zielKandidaten({ personen = null, fahrzeuge = null, weeks = null
       const titel = b && Array.isArray(b.titles) ? txt(b.titles.find(Boolean)) : "";
       if (!titel) return;
       const anr = (b && Array.isArray(b.days) ? b.days : []).map((d) => txt(d && d.anr)).find(Boolean) || "";
-      out.push({ art: "kasten", id: `${txt(w.tag)}|${bi}`, label: `${titel}${anr ? " · " + anr : ""} (${txt(w.tag)})` });
+      const zu = typeof monatZu === "function" ? kastenMonate(w).some((m) => !!monatZu(m)) : null;
+      out.push({ art: "kasten", id: `${txt(w.tag)}|${bi}`, monatZu: zu,
+        label: `${titel}${anr ? " · " + anr : ""} (${txt(w.tag)})${zu ? " — Monat abgeschlossen" : ""}` });
     });
   }
   return out.map((k) => ({ ...k, key: `${k.art}:${k.id}` }));
