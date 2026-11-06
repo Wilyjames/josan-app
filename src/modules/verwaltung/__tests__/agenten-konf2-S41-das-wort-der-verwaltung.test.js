@@ -149,7 +149,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
   beforeEach(async () => {
     lager = new Map(); wirft = null; setKeys = [];
     const teamSpeicher = {
-      async get(k) { if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
+      async get(k) { /* H3 (06.11.2026) : ici c'est l'ÉCRITURE qui est refusée ; une LECTURE tombée fait désormais refuser le geste avant toute écriture (banc h3-mount-pflege-schreibt-nicht-nach-lesefehler) */ return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
       async set(k, v) { setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
       sitzungBeenden() {}, subscribe() { return () => {}; },
     };
