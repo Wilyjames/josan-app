@@ -7,6 +7,51 @@
 
 ---------------------------------------------------------------------------------------------------------------
 
+## 0000. ÉTAT AU 06.11 ~21:45 Berlin — H3 FINI (RENDU final), POINT 7 ÉTAPES 1 ET 4 LIVRÉES — prime sur tout le reste
+
+### Têtes
+- **H3 tour 6 bis** : patchs `coord/sync-fenetres:SYNC/REPRISE-serene/h3-t6b-1..5-*` (commit 8f7e9ac35), base d61b5c158,
+  arbre **5c90a1105463a4da34654edd8164f7ca05fdd165**. patch-id --stable (12) : verwaltung 417b9d17c7fa · chat+backup
+  d71cae3f8a3a · FG 2c935d482a4e · portes 4bc895a597c8 · épingle dbd983b2a558. Reconstruire : §8.1 avec `grep '/h3-t6b-[0-9]'`.
+  (Les `h3-t6-*` sans « b » = tour 6 avant les mineurs de sa relecture : périmés.)
+- **Point 7** : patchs `SYNC/REPRISE-serene/p7-lenteur-1..2-*` sur `origin/coord/lenteur` **4940c13b4** (arbre 124d5f070).
+  Étape 1 : `lib/bootFrist.js` + ladeplan.js l.13/223/226 + `BOOT_FRISTEN` en fin (zust, lohn) ; délai 8 s, ÉTEINT d'usine
+  (`BOOT_FRIST_AB_WERK = false`). Étape 4 : `lib/bootSchreiber.js` + banc de recensement (74 lignes, 108 appels, 0
+  window.storage.set). Bancs : point7-etape1-boot-frist (8, 6 rouges sur 4940c13b4), point7-etape4-recensement-ecrivains (4).
+
+### Verdicts
+- t6 (relecture adverse, 2 agents, consignes et verdicts dans `SYNC/REPRISE-serene/h3-t6-relecture/`) : verwaltung
+  ACCEPTÉ, chat+backup ACCEPTÉ, 2 mineurs chacun. t6 bis : 3 fermés (Freigabe décidée non écrasée A6 ; sortie d'usine
+  partielle dite au journal et à la cloche, global.js l.921/929/938/939 ; câblage DiagnoseView l.1075 épinglé R6 ;
+  notes l.753/755/756 mesurées). 1 DÉCLARÉ : fenêtre d'une microtâche entre la fin de sGet et h3L (démontrée seulement
+  avec un faux réseau qui rend deux réponses dans la même tâche) — la fermer demande de relever l'issue DANS sGet (storage.js).
+- Récapitulatif : t1 4 rejets ; t2 FG accepté ; t3 verwaltung+portes acceptés ; t4 FG+portes acceptés ; t5 verwaltung
+  accepté, chat+backup rejeté ; t6 les deux acceptés → les 4 grappes ACCEPTÉES.
+
+### Codes bruts (tête t6 bis)
+Bancs de la grappe 17/17 = 0 (`h3-t6-auteur/bancs-t6.txt`). Voisins : chat+backup 62 fichiers / 1000 cas, verwaltung 126 /
+2044, werksReset+DiagnoseView 83 / 1406 — 0 rouge (r25-r26 ⑥ : délai sous charge, vert seul, rouge aussi sur t5 sous
+charge). CHAINE=0 PORTE1=0 PORTE2=0 (0/7487) GATE=0 (40/40). Preuves : branche `coord/preuves-serene-h3` (= 8f7e9ac35).
+
+### Ce qui reste
+1. Relecture des livraisons de ce RENDU : chez le compte C (ordre du coordinateur), la ronde suivante chez le compte B.
+2. Point 7 étapes 2 (verrou d'écriture des clés en retard : 1 ligne storage.js APRÈS h2-bis, puis allumer
+   `bootFristSetzen({ aktiv: true })`) et 3 (jeton App.jsx 1517/1636 : poser la valeur tardive `bootSpaetAnkunft(name)`
+   par le même setter AVANT de lever le verrou). Texte du refus décidé : tt("Daten werden noch geladen – bitte kurz warten
+   und erneut versuchen"). Limite étape 1 : le repli est celui de BOOT_ZUSTAND, pas le miroir (le miroir demande storage.js).
+3. Le mineur déclaré de backup (microtâche) si le coordinateur le veut : option dans sGet (storage.js).
+4. d5#2 gelé ; e09 pour B : rien.
+
+### Pièges neufs
+- Disque : 6 worktrees complets + ceux des relecteurs = disque plein (ENOSPC → « no tests » faux rouges). Retirer les
+  worktrees finis ; relancer un « no tests ».
+- Le commit 1 (verwaltung) appelle `sammleBackup({ h3Notiz })` qui n'existe qu'au commit 2 : seul, il retombe sur le
+  jugement en fin de photo (t5) — voulu, sans perte.
+- `bootVorab(lesungen, fristen = BOOT_FRISTEN)` : BOOT_FRISTEN est défini en fin de ladeplan.js (appel au boot, pas au
+  chargement du module).
+
+---------------------------------------------------------------------------------------------------------------
+
 ## 000. VERDICTS DU TOUR 5 (arrivés 06.11 ~20:10) — prime sur §00 pour la Tâche 1
 - verwaltung (1e96664c9) : **ACCEPTÉ**, 5 mineurs (verdict-verwaltung.json). Le mineur 4 (unterkunft, finanzen,
   dokumentationen, fuelreq, koordination encore réécrits depuis {} dans werksReset, global.js:798-849, préexistant) est
