@@ -3,6 +3,36 @@
 Bancs : copier `bancs/*.test.js` dans `src/__tests__/audit-remontee/` puis
 `TZ=Europe/Berlin npx vitest run src/__tests__/audit-remontee/<fichier>`.
 
+## Carte des chemins (prod a1f95e4a4)
+
+Vérité = KV `app_state` (clé `state:*`, valeur JSON). Les tables relationnelles
+`agg_ma_stunden`, `agg_kosten_baustelle`, `agg_kraftstoff`, `zuweisungen` ne sont
+lues par AUCUN écran (migrations 20261104060000, 20261104100000, 20261105010300) :
+paie, Statistik et Kosten sont calculées dans le navigateur à partir du KV.
+Les tables `*_kv_eintraege` / `ist_zeiten` / `lohnkosten_kv_perioden` sont des
+miroirs (trg_95_kv_spiegel, interrupteur `app_config.kv_spiegel.<domaine>`),
+relus seulement si `app_config.read_from["kvs:<domaine>"]` ≠ kv.
+
+| Saisie | Écriture | Paie (lohn) | Statistik / Kosten |
+|---|---|---|---|
+| Heures plan (chef) | `plan:week:<tag>` → `lib/woche.js:794` weekEinsaetze (id `tag_bi_d_pi`) → `allEinsaetze` (woche.js:959), date `dayDate` | `modules/lohn/logic.js:288` berechneLohnMonat ← `LohnBereich.jsx:454` ; filtre `zaehltMit` (l.184 : nur bestätigt, bisTag), `konstatOffen` (lib/lohn.js:829) | `lib/geld.js:488` `lohnVoll` par Einsatz ← `StatistikBereich.jsx:266` buildGeld → `statistik/logic.js:1289` rentabilitaetJeBaustelle |
+| Heures Ist (MA, pointage) | `state:ist` clé `tag_bi_d_pi` (miroir `ist_zeiten`, kvs_ist) | `zeitbefund/leser.js:150` istFuer → `adapter.js` `zb.ist = I[e.id]` → `lib/lohn.js:820` istEinsatz | `geld.js:488` `istMap[e.id]` BRUT (R2) |
+| Décompte Lohn-Manager | `state:zeitbefunde` korrekturen art « abrechnung » | `zeitbefund/abrechnung.js:746` istMitAbrechnung — prime sur l'Ist | **ignoré** (R2) |
+| Bestätigung | `state:conf2` (clé position `b:t:p`) | `statusMapAlle` (lohn/logic.js:165) en mode nur bestätigt | **ignoré** (R2) |
+| Absences (Urlaub, Krank, UP…) | `state:antraege` (miroir antraege_kv_eintraege) | `lohn/nachweis.js:1152` kategorienAusDaten → `kategorienJeMa` → berechneLohnMonat l.~420 (katBetrag au Grundlohn) | seau « kategorien » (firmenkosten.js) |
+| Kraftstoff | `state:fuelreq` (anfragen, belege, lohnabzuege…) + `state:fuelwk` | Lohnabzüge : `abzuegeJeMitarbeiter` (logic.js:741) → `mitAbzuegen` | `statistik/sammler.js:244` kostenAusKraftstoff (Vorschuss + Belegdifferenz) ; `fuelBy` (geld.js) |
+| Hébergement | `state:unterkunft*` | — | `sammler.js:478` kostenAusUnterkunft ← `statistik/hooks.js:182` |
+| Lohnkosten pour comptes sans taux | `state:lohnkosten` déposé à l'ouverture (`statistik/lohnkosten.js:222`, photo datée `_ts`) | — | `mitLohnkosten` (lohnkosten.js:291) |
+| Ligne supprimée (Zeile löschen) | `App.jsx:9471` splice ; réindexe conf2 + durchfuehrung seulement | **Ist décalé** (R1) | idem |
+
+## reconciliation-prod.json
+
+11 requêtes SELECT (CTE), lecture seule, agrégats par mois, aucun nom ni
+identifiant de personne en sortie. Testé : `bancs/r0-reconciliation-prod-pglite.test.js`
+(toutes les migrations, transaction READ ONLY, cas sain = 0 écart, fautes injectées
+= écart visible) — 12/12 vert. Régénération : `node bancs/gen-reconciliation.mjs reconciliation-prod.json`.
+M-00 d'abord : les parités miroir (M-03/06/07/08) n'ont de sens que pour un domaine dont le miroir est « an ».
+
 ## Constats
 
 | # | Gravité | Constat | Fichier:ligne | Banc |
