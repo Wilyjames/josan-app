@@ -287,3 +287,4 @@ C'est ce qui a vidé la file au clic de gate-sweep. **La même reprise existe en
   Le reste de ta file (r355, e09, d5) passe après.
 - **K3** : rien ne change (inventaire, grille Anträge, pas de deploy).
 - **Prod** : le hotfix passera par le staging (après le dégel), puis en prod sur le go de Wilfrid seulement.
+- **02:31 Berlin, réponse de gate-sweep : il n'existe AUCUN chemin de lecture autorisé de la base prod.** Il ne fait donc rien, et c'est correct. Personne ne lit la base prod sans Wilfrid (pas de SQL, pas de clé de gestion). La question « la prod a-t-elle des cascades ouvertes ? » est posée à Wilfrid pour son réveil. Seule vraie parade : le hotfix de serene, passé par le staging, puis en prod sur son go. gate-sweep enchaîne sur le plan de rétablissement du staging.
