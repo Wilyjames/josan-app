@@ -1,0 +1,4 @@
+ps01-avec.log:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ps01-avec.log:      Tests  7 failed | 2 passed (9)
+ps01-sans.log:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ps01-sans.log:      Tests  7 failed | 2 passed (9)

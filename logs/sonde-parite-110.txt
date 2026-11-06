@@ -1,0 +1,122 @@
+OPS 110 refus AVANT 49 appels AVANT 1094 APRÈS 211
+anna:state:msgs → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:file:a1 → ok
+anna:file:demo-b → ok
+anna:plan:week:2026-W47 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:plan:praesenz:2026-W47 → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+anna:state:conf2 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:state:ist → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:demo:state:ist → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:state:material → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:demo:state:material → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:state:sonstige_antraege → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:demo:state:sonstige_antraege → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:app:stammdaten → 42501:Keine Berechtigung — die Verwaltung entscheidet über d
+anna:demo:app:stammdaten → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anna:state:lohnsaetze → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+anna:demo:state:lohnsaetze → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+anna:state:qualis → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+dispo:state:msgs → ok
+dispo:file:a1 → ok
+dispo:file:demo-b → ok
+dispo:plan:week:2026-W47 → ok
+dispo:plan:praesenz:2026-W47 → ok
+dispo:state:conf2 → ok
+dispo:state:ist → 42501:Keine Berechtigung — die Meldung von Sakra/Team bleibt
+dispo:demo:state:ist → 42501:Keine Berechtigung — die Meldung von Sakra/Team bleibt
+dispo:state:material → ok
+dispo:demo:state:material → ok
+dispo:state:sonstige_antraege → 42501:new row violates row-level security policy for table "
+dispo:demo:state:sonstige_antraege → 42501:new row violates row-level security policy for table "
+dispo:app:stammdaten → 42501:Schreibrechte ändert nur, wer das Recht „Rechte ändern
+dispo:demo:app:stammdaten → 42501:Schreibrechte ändert nur, wer das Recht „Rechte ändern
+dispo:state:lohnsaetze → 42501:new row violates row-level security policy for table "
+dispo:demo:state:lohnsaetze → 42501:new row violates row-level security policy for table "
+dispo:state:qualis → ok
+service:state:msgs → ok
+service:file:a1 → ok
+service:file:demo-b → ok
+service:plan:week:2026-W47 → ok
+service:plan:praesenz:2026-W47 → ok
+service:state:conf2 → ok
+service:state:ist → ok
+service:demo:state:ist → ok
+service:state:material → ok
+service:demo:state:material → ok
+service:state:sonstige_antraege → ok
+service:demo:state:sonstige_antraege → ok
+service:app:stammdaten → 42501:Keine Berechtigung — die Verwaltung entscheidet über d
+service:demo:app:stammdaten → ok
+service:state:lohnsaetze → ok
+service:demo:state:lohnsaetze → ok
+service:state:qualis → ok
+none:state:msgs → ok
+none:file:a1 → ok
+none:file:demo-b → ok
+none:plan:week:2026-W47 → ok
+none:plan:praesenz:2026-W47 → ok
+none:state:conf2 → ok
+none:state:ist → ok
+none:demo:state:ist → ok
+none:state:material → ok
+none:demo:state:material → ok
+none:state:sonstige_antraege → ok
+none:demo:state:sonstige_antraege → ok
+none:app:stammdaten → ok
+none:demo:app:stammdaten → ok
+none:state:lohnsaetze → ok
+none:demo:state:lohnsaetze → ok
+none:state:qualis → ok
+anna_definer:app:stammdaten → ok
+claims_null:app:stammdaten → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+claims_sans_role:app:stammdaten → 42501:new row violates row-level security policy for table "
+anon:app:stammdaten → 42501:permission denied for table app_state
+faux_service:app:stammdaten → 42501:new row violates row-level security policy for table "
+claims_casses:app:stammdaten → 22P02:invalid input syntax for type json
+anna_definer:state:ist → ok
+claims_null:state:ist → ok
+claims_sans_role:state:ist → ok
+anon:state:ist → 42501:permission denied for table app_state
+faux_service:state:ist → ok
+claims_casses:state:ist → 22P02:invalid input syntax for type json
+anna_definer:state:lohnsaetze → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+claims_null:state:lohnsaetze → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+claims_sans_role:state:lohnsaetze → 42501:Keine Berechtigung — diesen Speicher schreibt das Mita
+anon:state:lohnsaetze → 42501:permission denied for table app_state
+faux_service:state:lohnsaetze → 42501:new row violates row-level security policy for table "
+claims_casses:state:lohnsaetze → 22P02:invalid input syntax for type json
+anna_definer:plan:week:2026-W47 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+claims_null:plan:week:2026-W47 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+claims_sans_role:plan:week:2026-W47 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+anon:plan:week:2026-W47 → 42501:permission denied for table app_state
+faux_service:plan:week:2026-W47 → ok
+claims_casses:plan:week:2026-W47 → 22P02:invalid input syntax for type json
+anna_definer:file:a1 → ok
+claims_null:file:a1 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+claims_sans_role:file:a1 → ok
+anon:file:a1 → 42501:permission denied for table app_state
+faux_service:file:a1 → ok
+claims_casses:file:a1 → 22P02:invalid input syntax for type json
+anna_definer:state:conf2 → ok
+claims_null:state:conf2 → ok
+claims_sans_role:state:conf2 → ok
+anon:state:conf2 → 42501:permission denied for table app_state
+faux_service:state:conf2 → ok
+claims_casses:state:conf2 → 22P02:invalid input syntax for type json
+anna:rename msgs→stammdaten → ok
+dispo:rename file→demo → ok
+anna:kopf-intent → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+dispo:kopf-non-json → ok
+dispo:kopf-valeur → ok
+anna:version+5 → 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur e
+R1 ma_eigene: WHEN sur current_user → SURVIT
+R2 ma_eigene: role = authenticated exigé → claims_null:app:stammdaten: 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (app:stammdaten: die Stammdaten sind nicht in der e ≠ 42501:new row violates row-level security policy for table "app_state" | claims_null:state:lohnsaetze: 42501:Keine Berechtigung — diesen Speicher schreibt das Mitarbeiterkonto nicht (state:lohnsaetze) ≠ 42501:new row violates row-level security policy for table "app_state"
+R3 ma_eigene: plan:% exclu → anna:plan:week:2026-W47: 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (plan:week:2026-W47: eine Planwoche legt das Mitarb ≠ ok | anna:plan:praesenz:2026-W47: 42501:Keine Berechtigung — diesen Speicher schreibt das Mitarbeiterkonto nicht (plan:praesenz:2026-W47) ≠ 42501:new row violates row-level security policy for table "app_state"
+R4 ma_eigene: file:% exclu → claims_null:file:a1: 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (file:a1: fremde Datei) ≠ 42501:new row violates row-level security policy for table "app_state" | claims_sans_role:file:a1: ok ≠ 42501:new row violates row-level security policy for table "app_state"
+R5 ma_eigene: INSERT oublié → anna:state:msgs: 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: neuer Eintrag gehört nicht zum eigenen ≠ ok | anna:plan:week:2026-W47: 42501:Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (plan:week:2026-W47: eine Planwoche legt das Mitarb ≠ ok
+R6 teilrecht: state:% seulement → SURVIT
+R7 schreibrechte: sous claims seulement → SURVIT
+R8 ma_tausch renommé (ordre) → SURVIT
+R9 ist: demo: seul jugé par la clé réelle → dispo:demo:state:ist: 42501:Keine Berechtigung — die Meldung von Sakra/Team bleibt, korrigiert wird daneben (k) ≠ ok | table app_state
+R10 feldprojektion: WHEN auth.uid() → SURVIT
+GAIN ms msgs AVANT 3183 APRÈS 3223 | plan AVANT 3000 APRÈS 3108

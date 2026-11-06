@@ -1,0 +1,7 @@
+     × mutant R1 ma_eigene: WHEN sur current_user : tué 3056ms
+     × mutant R6 teilrecht: state:% seulement : tué 2670ms
+     × mutant R7 schreibrechte: sous claims seulement : tué 2612ms
+     × mutant R8 ma_tausch renommé (ordre) : tué 2644ms
+     × mutant R10 feldprojektion: WHEN auth.uid() : tué 2685ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 10 passed (15)

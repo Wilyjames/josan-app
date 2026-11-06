@@ -1,0 +1,2 @@
+lint-tete.log:✖ 185 problems (165 errors, 20 warnings)
+lint-base.log:✖ 181 problems (161 errors, 20 warnings)
