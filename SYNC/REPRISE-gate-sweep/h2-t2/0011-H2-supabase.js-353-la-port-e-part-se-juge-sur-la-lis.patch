@@ -1,7 +1,7 @@
 From 17b26727cab35831a07dd2e4e495897170dd2bfc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 6 Nov 2026 04:16:10 +0100
-Subject: [PATCH 11/30] =?UTF-8?q?H2=20=C2=B7=20supabase.js:353=20:=20la=20?=
+Subject: [PATCH 11/32] =?UTF-8?q?H2=20=C2=B7=20supabase.js:353=20:=20la=20?=
  =?UTF-8?q?port=C3=A9e=20=C2=AB=20part=20=C2=BB=20se=20juge=20sur=20la=20l?=
  =?UTF-8?q?iste=20locale=20des=20cl=C3=A9s,=20sans=20appel=20=C3=A0=20l'h?=
  =?UTF-8?q?=C3=B4te=20pour=20les=20autres?=

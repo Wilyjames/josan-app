@@ -1,0 +1,68 @@
+From fa2b28d086a4429c0397ec29dd5033e44f15db5e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 09:44:09 +0100
+Subject: [PATCH 32/32] =?UTF-8?q?H2=20=C2=B7=20storage.js:1112=20:=20retou?=
+ =?UTF-8?q?r=20=C3=A0=20la=20r=C3=A8gle=20819=20du=20tour=201=20=E2=80=94?=
+ =?UTF-8?q?=20la=20marque=20vorab=20ne=20survit=20pas=20au=20catch=20r?=
+ =?UTF-8?q?=C3=A9seau?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 tour 3 (file-comptes), bloquant : le report de vorab au
+redépôt de la même saisie (tour 2) faisait garer TOUTE écriture hors ligne
+dont la base manque (valeur au-delà de BASIS_GRENZE, disque plein), même
+quand la lecture de départ avait abouti. Cela contredit la règle de ca85 que
+tient urgence-2210 ③ (« ta saisie part entière, la valeur remplacée est
+gardée » dans ueberschriebeneWerte) : ROUGE sur h2, VERT sur ca85b48a4.
+La marque vorab redevient celle du tour 1 : elle ne reste que si la page meurt
+pendant la requête (le catch réseau la retire). Le banc fusion-819 ③ du tour 2
+est retiré avec elle. urgence-2210 : 17/18 → 18/18 ; fusion-819 ①② verts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ src/__tests__/h2/fusion-819-vorab-depot.test.js | 15 ---------------
+ src/lib/storage.js                              |  2 +-
+ 2 files changed, 1 insertion(+), 16 deletions(-)
+
+diff --git a/src/__tests__/h2/fusion-819-vorab-depot.test.js b/src/__tests__/h2/fusion-819-vorab-depot.test.js
+index d0a27b488..c1d2a241f 100644
+--- a/src/__tests__/h2/fusion-819-vorab-depot.test.js
++++ b/src/__tests__/h2/fusion-819-vorab-depot.test.js
+@@ -61,19 +61,4 @@ describe("H2 · storage.js:819 · dépôts pré-réseau et pagehide", () => {
+     expect(e.wartetAufBestaetigung, "visible").toBe(true);
+     expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].json, "conservée entière").toBe(JSON.stringify({ km: 1250, farbe: "weiss" }));
+   });
+-  it("③ tour 2 · dépôt pré-réseau, puis l'erreur RÉSEAU redépose la même saisie : la marque vorab reste, rejeu sans base → garé", async () => {
+-    W.legeAn(K, { km: 1000, farbe: "weiss", halter: "Nowak" }, T0);
+-    await S.sGet(K, null);
+-    P.voll("ausstand:basis");                                        // la lecture de départ ne tient pas sur le disque
+-    W.wirf(NETZ());
+-    await S.sSet(K, { km: 1250, farbe: "weiss", halter: "Nowak" }).catch(() => {});
+-    W.heile();
+-    expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].vorab, "la marque du dépôt pré-réseau survit au redépôt du catch").toBe(true);
+-    S = await ladeStorage(W, P);                                     // rechargement : la base n'a vécu qu'en mémoire
+-    W.fremdSchreibt(K, { km: 1000, farbe: "blau", halter: "Nowak" }, T0 + 30_000);
+-    const r = await S.ausstandSenden();
+-    expect(r.gesendet, "rien n'est parti").toBe(0);
+-    expect(W.wert(K), "la couleur du bureau n'est pas écrasée").toEqual({ km: 1000, farbe: "blau", halter: "Nowak" });
+-    expect(S.ausstehendeSchreibungen().find((x) => x.key === K).geparkt, "garée").toBeTruthy();
+-  });
+ });
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index efc81a957..61c7a7811 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab||(vor&&vor.vorab&&vor.json===json))o[key].vorab=true;/* H2 · 819 tour 2 : le redépôt de la MÊME saisie (catch réseau de sSet) garde la marque du dépôt pré-réseau */if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+-- 
+2.43.0
+

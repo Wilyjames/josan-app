@@ -1,7 +1,7 @@
 From d0c7638c47630732849ad43f70be19fc8215ed20 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 6 Nov 2026 03:40:11 +0100
-Subject: [PATCH 08/30] =?UTF-8?q?H2=20=C2=B7=20storage.js:492=20:=20une=20?=
+Subject: [PATCH 08/32] =?UTF-8?q?H2=20=C2=B7=20storage.js:492=20:=20une=20?=
  =?UTF-8?q?lecture=20tomb=C3=A9e=20n'ouvre=20plus=20une=20=C3=A9criture=20?=
  =?UTF-8?q?enti=C3=A8re=20sans=20version?=
 MIME-Version: 1.0
