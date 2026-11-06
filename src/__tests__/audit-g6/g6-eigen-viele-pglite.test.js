@@ -52,14 +52,26 @@ describe("AUD-BACK-G6-017 · app_state_eigen_viele_lesen", () => {
     await q("rollback to savepoint s");
   });
   it("② moins de la moitié du temps (64 clés de 600 ko)", async () => {
-    const mal = async (fn) => {
-      const t = [];
-      for (let i = 0; i < 3; i++) { const a = performance.now(); await q(`select public.${fn}($1) ? 'leer:0' n`, [KEYS]); t.push(performance.now() - a); }
-      return Math.min(...t);
-    };
-    const alt = await mal("g6_alt_viele_lesen");
-    const neu = await mal("app_state_eigen_viele_lesen");
-    process.stdout.write(`AUD-BACK-G6-017 Messung : alt ${alt.toFixed(0)} ms, neu ${neu.toFixed(0)} ms\n`);
-    expect(neu).toBeLessThan(alt / 2);
+    // 06.11.2026 (lot rouges-charge, point 3) — LA MESURE, PAS LE RATIO.
+    // Avant : trois passages d'alt, PUIS trois de neu, le minimum de chaque.
+    // Seul, vert (alt ≈ 200 ms, neu ≈ 55 ms). Dans la suite entière, rouge :
+    // la charge des autres workers vient par à-coups, et un à-coup qui couvre
+    // toute la série neu sans toucher la série alt donne neu > alt / 2 sans
+    // que le code y soit pour rien. Maintenant : des PAIRES entrelacées (alt
+    // puis neu, neu puis alt, en alternance), le rapport neu / alt de chaque
+    // paire, et la MÉDIANE des rapports. Les deux mesures d'une paire voient
+    // la même charge ; un à-coup ne fausse qu'une minorité de paires, que la
+    // médiane écarte. Le seuil est le même : neu < alt / 2.
+    const einmal = async (fn) => { const a = performance.now(); await q(`select public.${fn}($1) ? 'leer:0' n`, [KEYS]); return performance.now() - a; };
+    const PAARE = 7;
+    const alt = [], neu = [], rapport = [];
+    for (let i = 0; i < PAARE; i++) {
+      if (i % 2 === 0) { alt.push(await einmal("g6_alt_viele_lesen")); neu.push(await einmal("app_state_eigen_viele_lesen")); }
+      else { neu.push(await einmal("app_state_eigen_viele_lesen")); alt.push(await einmal("g6_alt_viele_lesen")); }
+      rapport.push(neu[i] / alt[i]);
+    }
+    const median = (xs) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
+    process.stdout.write(`AUD-BACK-G6-017 Messung : alt ${median(alt).toFixed(0)} ms, neu ${median(neu).toFixed(0)} ms (Mediane), neu/alt je Paar ${rapport.map((r) => r.toFixed(2)).join(" ")}\n`);
+    expect(median(rapport), "neu < alt / 2, médiane des paires entrelacées").toBeLessThan(1 / 2);
   });
 });

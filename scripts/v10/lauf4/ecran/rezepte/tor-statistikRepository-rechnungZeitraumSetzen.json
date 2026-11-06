@@ -1,0 +1,13 @@
+{
+  "familie": "tor-statistikRepository-rechnungZeitraumSetzen",
+  "schirm": "rentab",
+  "braucht": ["nr", "von", "bis"],
+  "toren": ["statistikRepository.rechnungZeitraumSetzen"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"LEISTUNGSZEITRAUM (VORSCHLAG)\")) .sec-h button:has-text(\"anzeigen\")", "nav": true },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"LEISTUNGSZEITRAUM (VORSCHLAG)\")) tr:has(td.b:text-is(\"${eingabe.nr}\")) .zr-cell > span:first-child input", "wert": "$eingabe.von" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"LEISTUNGSZEITRAUM (VORSCHLAG)\")) tr:has(td.b:text-is(\"${eingabe.nr}\")) .zr-cell > span:last-child input", "wert": "$eingabe.bis" },
+    { "klick": "section.sec:has(.sec-t:has-text(\"LEISTUNGSZEITRAUM (VORSCHLAG)\")) tr:has(td.b:text-is(\"${eingabe.nr}\")) button.btn.ok:has-text(\"Übernehmen\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/statistik/components/StatistikBereich.jsx, RechnungZeitraumVorschlag (:743, monté par la vue Rentabilität :1235). Le panneau naît REPLIÉ à l'écran (useState(!!offenVorgabe) :749, « aucun appelant d'écran ne la passe » :748) : premier pas = le bouton bascule « anzeigen ▾ » de l'en-tête (:850, nav : il ne fait que déplier). Section .sec-t « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » :847. Ligne de la Rechnung visée par sa cellule <td className=\"b\">{r.nr}</td> :872 (eingabe.nr, ex. RE-VT2609-9003, égalité exacte par :text-is) ; les deux DatumFeld de la cellule .zr-cell :877-881 (von = premier enfant, bis = dernier ; le span .zr-sep est au milieu ; l'input date est l'enfant direct du span de DatumFeld, src/components/DatumFeld.jsx:114-121) ; bouton « ✓ Übernehmen » btn ok sm :893, rendu si darf && !ov (aucune période déjà posée, ce que la passage dit par vorher:null, akzeptiert:true) → uebernehmen(r) :785-795 → statistikRepository.rechnungZeitraumSetzen({nr, von: ent.von ?? isoTag(r.von), bis: ent.bis ?? isoTag(r.bis), akteur, drole, vorher}) :792. Les dates saisies passent par le brouillon (setE, :774) que uebernehmen lit. DOUTE : si une période est déjà posée (ov), le bouton devient « Änderung übernehmen » (:896-899) et ce gabarit ne le vise pas — refus d'écran, pas d'écriture."
+}

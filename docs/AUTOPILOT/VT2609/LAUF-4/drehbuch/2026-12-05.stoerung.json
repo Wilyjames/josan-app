@@ -146,12 +146,12 @@
     "schirm": "stamm",
     "schritte": [
      {
-      "klick": "master-schreibrecht-case"
+      "klick": "schreibrecht."
      }
     ],
     "quelle": "fiche BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
     "ankerVorschlag": [
-     "master-schreibrecht-case"
+     "schreibrecht."
     ]
    }
   },

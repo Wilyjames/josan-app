@@ -178,7 +178,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           BOUTON — le geste ne change pas, seul son habit s'aligne. */}
       <div className="ki-status" data-lbl={tt("Status")}>
         {!z.istStandard && darf && (
-          <button className="wchip ki-reset" disabled={busy}
+          <button data-anker="statistiker-kostenmodell-standard" className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={aufStandard}>↺ {tt("Standard")}</button>
         )}

@@ -1,0 +1,3309 @@
+{
+ "revision": "40211a70b",
+ "domaine": "controlling",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/legacy/App.jsx",
+  "src/modules/statistik/components/DatevEinstellungen.jsx",
+  "src/modules/statistik/components/KostenInventar.jsx",
+  "src/modules/statistik/components/KundenAuswertung.jsx",
+  "src/modules/statistik/components/StatistikBereich.jsx",
+  "src/modules/statistik/components/Wirtschaft.jsx",
+  "src/modules/statistik/components/WirtschaftCockpit.jsx"
+ ],
+ "perimetre": {
+  "module": [
+   "src/modules/statistik/** (hors __tests__) — composants : StatistikBereich.jsx, Wirtschaft.jsx, WirtschaftCockpit.jsx, KundenAuswertung.jsx, KostenInventar.jsx (0 ancre), DatevEinstellungen.jsx (0 ancre) ; les .js (logic, sammler, firmenkosten, wirtschaft, befunde, entscheidungen, repository…) ne rendent rien",
+   "src/modules/rechnung*, src/modules/wirtschaft*, src/modules/kosten* : n'existent pas à 40211a70b (git ls-tree)"
+  ],
+  "app": [
+   "src/legacy/App.jsx 3450 : groupe de menu STATISTIK (rentab « Rentabilität je Baustelle », statzuord « Kosten-Zuordnung », statkosten « Kostenmodell », defizit « Wirtschaft ») — entrées rendues par la coque (menue-eintrag-${id}, relevé COQUE)",
+   "src/legacy/App.jsx 3445 : groupe STEUERUNG › finanzen « Kosten & Erlöse »",
+   "src/legacy/App.jsx 5894 : view===\"finanzen\" → <FinanzenView>",
+   "src/legacy/App.jsx 5912-5915 : [\"statzuord\",\"rentab\",\"statkosten\",\"defizit\"].includes(view) → <StatistikBereich> (lazy, App.jsx:682)",
+   "src/legacy/App.jsx 16937-17636 : LineChart, StackBars, BstManuell (Rechnungs-Register manuel), FinanzenView (onglets baustellen / blick / zeit / renta / bericht / daten)"
+  ],
+  "montage": [
+   "StatistikBereich.jsx:2070 st.laedt → squelette (aucune ancre)",
+   "StatistikBereich.jsx:2088 view statzuord → <KostenInventar> + <ZuordnungTab> (0 ancre nommée : recettes en CSS)",
+   "StatistikBereich.jsx:2113 view rentab → <WirtschaftCockpit> (+ <BaustellenDetail> quand offenRow) + <RentabilitaetTab> (+ <RechnungZeitraumVorschlag>, <DatevEinstellungen>, <KraftstoffModusPastille>, <NachtragErloesStreifen>, <KundenAuswertung>)",
+   "StatistikBereich.jsx:2117 view statkosten → <KostenTab> (0 ancre nommée)",
+   "StatistikBereich.jsx:2125 view defizit → <div data-anker=\"statistik.wirtschaft\"> <Wirtschaft> + <ErloesSchirm> (module ln, relevé LN)",
+   "StatistikBereich.jsx:2129 tout autre view → <RentabilitaetTab>",
+   "DefizitTab (StatistikBereich.jsx:1871) : plus monté depuis le 27.10.2026, 0 ancre"
+  ],
+  "schirme": [
+   "rentab",
+   "statzuord",
+   "statkosten",
+   "defizit",
+   "finanzen"
+  ],
+  "horsPerimetre": [
+   "Verwaltung › Kosten (view kosten, VerwaltungBereich) : relevé PERSONAL",
+   "Fuhrpark › Kfz-Kosten (fzkosten) : relevé FUHRPARK",
+   "ErloesSchirm / RechnungAbgleich / rechnungRepository (module ln) : relevé LN",
+   "Zahlen-Cockpit (gfcockpit, koordination/GfCockpit.jsx), Entscheidungen, Berichte : relevé KOORDINATION",
+   "Cockpit (view cockpit, App.jsx:6223) et Monat & Statistik (view monat, App.jsx:12527) : groupe STEUERUNG hors liste du domaine, non relevés ici",
+   "fahrgemeinschaft › statistik (FgStatistik) : relevé FUHRPARK ; erfahrung.statistik* (ErfahrungAbschnitt) : hors domaine"
+  ]
+ },
+ "zaehlung": {
+  "ankerEintraege": 102,
+  "ankerNamenDistinkt": 100,
+  "statisch": 92,
+  "dynamisch": 10,
+  "gabarite": [
+   "${anker} (Betrag)",
+   "${anker} (StufenKarte)",
+   "${anker}.beleg (StufenKarte)",
+   "${anker}.beleg-betrag (StufenKarte)",
+   "${anker}.herkunft (StufenKarte)",
+   "${anker}.herkunft-schalter (StufenKarte)",
+   "${anker}.schaetzung (StufenKarte)",
+   "${anker}.vorbehalt (StufenKarte)",
+   "entscheidung.${e.id}",
+   "statistik.rentabilitaet.herkunft-${sp}"
+  ],
+  "konkreteNamen": 126,
+  "abgeleitet": 2,
+  "nachArt": {
+   "data-anker": 88,
+   "data-testid": 8,
+   "prop:anker": 6
+  },
+  "nachDatei": {
+   "src/modules/statistik/components/StatistikBereich.jsx": 7,
+   "src/modules/statistik/components/KundenAuswertung.jsx": 1,
+   "src/modules/statistik/components/WirtschaftCockpit.jsx": 12,
+   "src/modules/statistik/components/Wirtschaft.jsx": 79,
+   "src/legacy/App.jsx": 3
+  },
+  "nachSchirm": {
+   "rentab › Rentabilität je Baustelle": 6,
+   "defizit": 1,
+   "rentab › Rentabilität je Kunde": 1,
+   "rentab › Wirtschafts-Cockpit": 3,
+   "rentab › Wirtschafts-Cockpit › Baustelle": 9,
+   "defizit › Wirtschaft › Erlöse in drei Stufen": 8,
+   "defizit › Wirtschaft": 71,
+   "finanzen › baustellen": 1,
+   "finanzen › renta": 1,
+   "finanzen › daten": 1
+  },
+  "rezepte": 8,
+  "rezepteAlleVorhanden": 8,
+  "rezepteOhneAnker": 7,
+  "drehbuchLesen": 722,
+  "drehbuchAnkerDistinkt": 54,
+  "fehlend": 27,
+  "fehlendZitate": 539
+ },
+ "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b (data-anker/data-testid/data-geste littéraux, expressions, props rendus, tables gelées), ou instance concrète d'un gabarit du domaine (StufenKarte/Betrag, herkunft-${sp}, JosanWahl .blatt), ou résolution ANKER-RESOLUTION-LAUF3.json, ou préfixe d'une ancre calculée du code prolongé d'un seul mot",
+ "anker": [
+  {
+   "anker": "statistik.rentabilitaet.herkunft-${sp}",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 982,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<button> {wert} {auf?\"▾\":\"▸\"}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "!(!(r.herkunft||[]).some(h=>h.spalte===sp)) (sonst früher return)"
+   ],
+   "dynamisch": true,
+   "gabarit": "statistik.rentabilitaet.herkunft-${sp}",
+   "attribute": {
+    "type": "button",
+    "aria-expanded": "auf"
+   },
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "statistik.rentabilitaet.herkunft-kraftstoff",
+    "statistik.rentabilitaet.herkunft-unterkunft",
+    "statistik.rentabilitaet.herkunft-sonstige"
+   ]
+  },
+  {
+   "anker": "renta-ohne-lohn",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 1319,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<div> ⚠ <b>{tt(\"Ohne Lohnkosten — die Marge ist unvollständig.\")}</b>{\" \"} {tt(\"Die Lohnd…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "lohnUnbekannt&&!!res.zeilen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "renta-kleine-gruppe-hinweis",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 1322,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<div> ⚠ {tt(KLEINE_GRUPPE_HINWEIS)} — {tt(\"die Lohnsumme der mit ⚠ markierten Baustellen …",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "!lohnUnbekannt&&res.zeilen.some(r=>r.kleineGruppe)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "renta-aus-agregat",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 1328,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<div> ℹ {tt(\"Lohnkosten aus der hinterlegten Summe je Baustelle\")} {} {agregatTs?\" (\"+ber…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "ausAgregat&&!!res.zeilen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "renta-kleine-gruppe",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 1371,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<span> ⚠",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "!!res.zeilen.length",
+    "je Element von res.zeilen",
+    "!lohnUnbekannt&&r.kleineGruppe"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "statistik.rentabilitaet.herkunft",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 1414,
+   "schirm": "rentab › Rentabilität je Baustelle",
+   "komponente": "RentabilitaetTab",
+   "element": "<div> <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith(\"|unterkunft\")?\"Unterkunft\"…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2113-2115 ; Rückfall :2129)",
+    "herkunftZeile"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "statistik.wirtschaft",
+   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+   "zeile": 2125,
+   "schirm": "defizit",
+   "komponente": "StatistikBereich",
+   "element": "<div> <Wirtschaft ctx={ctx}/><ErloesSchirm data={data}rechnreg={rechnreg}fin={fin}drole={…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\" (StatistikBereich.jsx:2125)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "renta-je-kunde",
+   "datei": "src/modules/statistik/components/KundenAuswertung.jsx",
+   "zeile": 28,
+   "schirm": "rentab › Rentabilität je Kunde",
+   "komponente": "KundenAuswertung",
+   "element": "<div> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"👥\")}</span> <span classN…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "[Montage] RentabilitaetTab StatistikBereich.jsx:1427",
+    "!(!zeilen.length) (sonst früher return)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "statistiker-alarme",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 363,
+   "schirm": "rentab › Wirtschafts-Cockpit",
+   "komponente": "WirtschaftCockpit",
+   "element": "<div> <span className={\"wchip \"+(a.prio===\"wichtig\"?\"red\":\"amber\")}> {a.baustelle||tt(\"ge…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2114)",
+    "alarme.length>0||doppel.length>0",
+    "je Element von alarme"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "a.baustelle"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "statistiker-wirtschaftsregeln-aendern",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 462,
+   "schirm": "rentab › Wirtschafts-Cockpit",
+   "komponente": "WirtschaftCockpit",
+   "element": "<button> ✏ {tt(\"Regeln ändern\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2114)",
+    "!regelForm",
+    "darfRegeln"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "statistiker-wirtschaftsregeln-reset",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 463,
+   "schirm": "rentab › Wirtschafts-Cockpit",
+   "komponente": "WirtschaftCockpit",
+   "element": "<button> ↺ {tt(\"Auf Standard zurücksetzen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\" (StatistikBereich.jsx:2114)",
+    "!regelForm",
+    "darfRegeln"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft-cockpit.erloes-stufen",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 717,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<div> <span>✅ {tt(\"Erlöse eingegangen\")}: <b>{betragWort(stufen.eingegangen)}</b></span> …",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "statistiker-entscheidung-vorschlagen",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 756,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> + {tt(\"Entscheidung vorschlagen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "darfVorschlagen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "entscheidung.${e.id}",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 763,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<div> <div className=\"uk-kopf\"> <b className=\"uk-name\">{e.massnahme}</b> <span className=…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine"
+   ],
+   "dynamisch": true,
+   "gabarit": "entscheidung.${e.id}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": []
+  },
+  {
+   "anker": "entscheidung.status-weiter",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 801,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> → {tt(nextStatus(e.status))}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine",
+    "darfEntscheiden||darfVorschlagen",
+    "darfEntscheiden",
+    "[\"In Prüfung\",\"Entschieden\",\"In Umsetzung\",\"Umgesetzt\"].includes(nextStatus(e.status))"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "e.id",
+    "data-wert": "nextStatus(e.status)"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "entscheidung.wirkung",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 805,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> 📏 {tt(\"Wirkung erfassen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine",
+    "darfEntscheiden||darfVorschlagen",
+    "darfEntscheiden",
+    "![\"Abgelehnt\",\"Wirkung bestätigt\",\"Ohne Wirkung\"].includes(e.status)",
+    "[\"In Umsetzung\",\"Umgesetzt\"].includes(e.status)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "e.id"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "entscheidung.ablehnen",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 806,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> ✗ {tt(\"Ablehnen (mit Grund)\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine",
+    "darfEntscheiden||darfVorschlagen",
+    "darfEntscheiden",
+    "![\"Abgelehnt\",\"Wirkung bestätigt\",\"Ohne Wirkung\"].includes(e.status)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "e.id",
+    "data-wert": "Abgelehnt"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "entscheidung.ablehnung-aufheben",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 809,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> ↩ {tt(\"Ablehnung aufheben (mit Grund)\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine",
+    "darfEntscheiden||darfVorschlagen",
+    "darfEntscheiden",
+    "e.status===\"Abgelehnt\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "e.id",
+    "data-wert": "In Prüfung"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "entscheidung.wirkung-korrigieren",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 812,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<button> ✏ {tt(\"Messung korrigieren\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)",
+    "je Element von meine",
+    "darfEntscheiden||darfVorschlagen",
+    "darfEntscheiden",
+    "[\"Wirkung bestätigt\",\"Ohne Wirkung\"].includes(e.status)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "e.id"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "statistiker-simulation",
+   "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+   "zeile": 891,
+   "schirm": "rentab › Wirtschafts-Cockpit › Baustelle",
+   "komponente": "BaustellenDetail",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🧪\")}</span> <span cl…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"rentab\"",
+    "offenRow && pilot.rows enthält offenRow (WirtschaftCockpit.jsx:437-440)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 70,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "Betrag",
+   "element": "<span> {tt(betragWort(p))}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile",
+    "[Montage] StufenKarte offen, je Beleg (Wirtschaft.jsx:117)"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.beleg-betrag",
+    "wirtschaft.erloes.eingegangen.beleg-betrag",
+    "wirtschaft.erloes.erbracht.beleg-betrag",
+    "wirtschaft.erloes.forderung.beleg-betrag",
+    "wirtschaft.erloes.nicht-zugeordnet.beleg-betrag"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 84,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<div> <div className=\"wis-stufe-kopf\"> <span className=\"wis-stufe-titel\">{tt(summe.titel|…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert",
+    "wirtschaft.erloes.eingegangen",
+    "wirtschaft.erloes.erbracht",
+    "wirtschaft.erloes.forderung",
+    "wirtschaft.erloes.nicht-zugeordnet"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.schaetzung",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 93,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<div> {tt(\"Geschätzt\")}: {euro(summe.schaetzung)} — {tt(\"kein fester Erlös\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417",
+    "!summe.fest&&summe.schaetzung>0"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.schaetzung",
+   "attribute": {},
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.schaetzung",
+    "wirtschaft.erloes.eingegangen.schaetzung",
+    "wirtschaft.erloes.erbracht.schaetzung",
+    "wirtschaft.erloes.forderung.schaetzung",
+    "wirtschaft.erloes.nicht-zugeordnet.schaetzung"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.vorbehalt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 97,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<div> {tt(summe.vorbehalt)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417",
+    "summe.vorbehalt"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.vorbehalt",
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.vorbehalt",
+    "wirtschaft.erloes.eingegangen.vorbehalt",
+    "wirtschaft.erloes.erbracht.vorbehalt",
+    "wirtschaft.erloes.forderung.vorbehalt",
+    "wirtschaft.erloes.nicht-zugeordnet.vorbehalt"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.herkunft-schalter",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 101,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<button> {offen?\"▾\":\"▸\"} {teile.length} {tt(\"Belege\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.herkunft-schalter",
+   "attribute": {
+    "type": "button",
+    "aria-expanded": "offen"
+   },
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.herkunft-schalter",
+    "wirtschaft.erloes.eingegangen.herkunft-schalter",
+    "wirtschaft.erloes.erbracht.herkunft-schalter",
+    "wirtschaft.erloes.forderung.herkunft-schalter",
+    "wirtschaft.erloes.nicht-zugeordnet.herkunft-schalter"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.herkunft",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 107,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<ul> <li className=\"wis-formel\">{tt(\"Formel\")}: {tt(summe.formel||\"\")}</li> {teile.length…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417",
+    "offen"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.herkunft",
+   "attribute": {},
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.herkunft",
+    "wirtschaft.erloes.eingegangen.herkunft",
+    "wirtschaft.erloes.erbracht.herkunft",
+    "wirtschaft.erloes.forderung.herkunft",
+    "wirtschaft.erloes.nicht-zugeordnet.herkunft"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.beleg",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 113,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<li> <span className=\"wis-beleg-art\">{tt(t.art||\"Beleg\")}</span> <span className=\"wis-bel…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417",
+    "offen",
+    "je Element von teile"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.beleg",
+   "attribute": {
+    "data-beleg-art": "t.art",
+    "data-beleg-id": "t.id||\"\""
+   },
+   "wie": "ausdruck",
+   "art": "data-anker",
+   "konkreteInstanzen": [
+    "wirtschaft.erloes.fakturiert.beleg",
+    "wirtschaft.erloes.eingegangen.beleg",
+    "wirtschaft.erloes.erbracht.beleg",
+    "wirtschaft.erloes.forderung.beleg",
+    "wirtschaft.erloes.nicht-zugeordnet.beleg"
+   ],
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "${anker}.beleg-betrag",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 117,
+   "schirm": "defizit › Wirtschaft › Erlöse in drei Stufen",
+   "komponente": "StufenKarte",
+   "element": "<Betrag>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "zeile (Wirtschaft.jsx:347)",
+    "[Montage] je <StufenKarte> Wirtschaft.jsx:411-417",
+    "offen",
+    "je Element von teile"
+   ],
+   "dynamisch": true,
+   "gabarit": "${anker}.beleg-betrag",
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker",
+   "konkreteInstanzen": "datenabhängig",
+   "hinweis": "Renderer : le nom est posé par l'appelant (prop anker), instances listées"
+  },
+  {
+   "anker": "wirtschaft.ungelesen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 130,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "Wirtschaft",
+   "element": "<div> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\" (StatistikBereich.jsx:2125-2126)",
+    "!ctx||!ctx.rentab||!ctx.rentab.res||!ctx.rentab.geld"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.schirm",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 348,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <section className=\"sec\"><div className=\"sec-b\"> <div className=\"empty\"data-anker=\"…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "!zeile"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.leer",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 350,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <span className=\"empty-ic\"aria-hidden=\"true\">🔎</span> {tt(\"Keine Baustellen mit Ak…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "!zeile"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.schirm",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 359,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {} <div className=\"wis-kopf\"data-anker=\"wirtschaft.kopf\"> <div className=\"wis-kopf-…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.kopf",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 362,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <div className=\"wis-kopf-zeile\"> <h2 className=\"wis-titel\">{tt(\"Wirtschaft\")}</h2> …",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.baustelle-wahl",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 371,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<JosanWahl> {zeilen.map(z=><option key={z.baustelle}value={z.baustelle}>{z.baustelle}</op…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut auf <JosanWahl> (weitergereicht)",
+   "art": "data-anker",
+   "abgeleitet": [
+    "wirtschaft.baustelle-wahl.blatt"
+   ]
+  },
+  {
+   "anker": "wirtschaft.vollstaendigkeit",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 380,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <span className=\"wis-voll-zahl\">{prozent(voll.prozent)}</span> <span className=\"wis…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.luecken",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 387,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<ul> {voll.luecken.map((l,i)=><li key={l.art+i}className={l.sperrt?\"wis-sperrt\":\"\"}data-a…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "voll.luecken.length>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.luecke",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 390,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<li> {l.sperrt?\"⛔\":\"•\"} {tt(l.text)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "voll.luecken.length>0",
+    "je Element von voll.luecken"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-luecke-art": "l.art"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.urteil",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 399,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <b>{tt(urteil.wort)}</b> <span>{tt(urteil.satz)}</span>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status",
+    "data-urteil": "urteil.urteil"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.erloes",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 406,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Erlöse in drei Stufen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.erloes.fakturiert",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 411,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<StufenKarte>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "wirtschaft.erloes.eingegangen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 412,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<StufenKarte>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "wirtschaft.erloes.erbracht",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 413,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<StufenKarte>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "wirtschaft.erloes.forderung",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 414,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<StufenKarte>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "wirtschaft.erloes.nicht-zugeordnet",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 417,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<StufenKarte>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "stufen.nichtZugeordnet&&stufen.nichtZugeordnet.teile.length>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "prop:anker",
+   "art": "prop:anker"
+  },
+  {
+   "anker": "wirtschaft.kosten",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 419,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <span>{tt(\"Kosten\")}</span><b>{euro(zeile.kosten)}</b> <span>{tt(\"Ergebnis\")}</span…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.beitraege",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 430,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Wer trägt die Lücke\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.beitraege.doppelt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 432,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<p> {euro(beitraege.doppeltVermieden)} {tt(\"wurden NICHT zweimal gezählt — derselbe Euro …",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "beitraege.doppeltVermieden>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.beitrag",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 440,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<li> <span className={\"wis-art wis-art-\"+b.art}> {tt(b.art===\"bestaetigt\"?\"Bestätigte Urs…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "je Element von beitraege.rang"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-beitrag-art": "b.art"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.beitrag.vorschlagen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 450,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(\"Als Befund\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "je Element von beitraege.rang"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.beitraege.ungedeckt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 458,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {euro(beitraege.ungedeckt)} {tt(\"der Lücke sind durch nichts erklärt.\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "beitraege.ungedeckt!=null&&beitraege.ungedeckt>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.vergleich",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 465,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Vergleichbare Referenz\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.vergleich.nenner",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 466,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {VERGLEICH_NENNER.map(n=><button key={n}type=\"button\"className={\"chip-pick wis-chip…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.vergleich.nenner-wahl",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 471,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(NENNER_WORT[n])}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "je Element von VERGLEICH_NENNER"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button",
+    "aria-pressed": "n===nenner",
+    "data-nenner": "n"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.vergleich.kein",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 477,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {tt(vergleich.grund)} — {tt(\"ohne belastbare Basis wird hier nichts verglichen.\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!vergleich.vergleichbar"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.vergleich.ergebnis",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 480,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <div><span>{tt(\"Diese Baustelle\")}</span><b>{euro(vergleich.eigen)}</b></div> <div>…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(!vergleich.vergleichbar)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 494,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Verlauf\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.achse",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 495,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {REIHEN_ACHSEN.map(a=><button key={a}type=\"button\"className={\"chip-pick wis-chip\"+(…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.achse-wahl",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 500,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(a===\"kw\"?\"nach KW\":\"nach Monat\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "je Element von REIHEN_ACHSEN"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button",
+    "aria-pressed": "a===achse",
+    "data-achse": "a"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.tabelle",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 508,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<table> <thead><tr> <th>{tt(achse===\"kw\"?\"KW\":\"Monat\")}</th> <th className=\"num\">{tt(\"Erl…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(serie.punkte.length===0)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.punkt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 517,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<tr> <td>{/^\\d{4}-\\d{2}$/.test(p.key)?`${p.key.slice(5)}.${p.key.slice(0,4)}`:p.key}</td>…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(serie.punkte.length===0)",
+    "je Element von serie.punkte"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-punkt": "p.key"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.ohne-tagesbezug",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 525,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<tr> <td>{tt(\"ohne Tagesbezug\")}</td> <td className=\"num\">{euro(serie.ohneDatumSumme.fakt…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(serie.punkte.length===0)",
+    "serie.ohneDatum>0&&serie.ohneDatumSumme"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.reihen.ohne-datum",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 535,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {serie.ohneDatum} {tt(\"Bewegungen ohne Datum — sie stehen in keiner Periode.\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "serie.ohneDatum>0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.budget",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 539,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Budget des Projekts\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.budget.kein",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 541,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {tt(budget?budget.grund:\"Kein Projekt für diese Baustelle\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!budget||budget.zustand!==\"gemessen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.budget.ergebnis",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 544,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <div><span>{tt(\"Budget\")}</span><b>{euro(budget.budget)}</b></div> <div><span>{tt(\"…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(!budget||budget.zustand!==\"gemessen\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 557,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Szenario\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.hinweis",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 558,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<p> {tt(\"Szenario — es wird nichts gebucht: kein Lohn, keine Rechnung, keine Kostenpositi…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.hotel",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 562,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<fieldset> <legend>{tt(\"Hotelnächte statt Fahrten\")}</legend> <label className=\"field\"><s…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.naechte",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 566,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.preis-nacht",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 569,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.fahrten",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 572,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.kosten-fahrt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 575,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.satz",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 577,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<fieldset> <legend>{tt(\"Stundensatz ändert sich\")}</legend> <label className=\"field\"><spa…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.stunden",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 581,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.satz-alt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 584,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.satz-neu",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 587,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.rechnung",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 589,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<fieldset> <legend>{tt(\"Fehlende Rechnung kommt\")}</legend> <label className=\"field\"><spa…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.re-betrag",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 593,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.rechnen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 597,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(\"Szenario rechnen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.ergebnis",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 599,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <div><span>{tt(\"Vorher\")}</span><b>{euro(szErgebnis.vorher.ergebnis)}</b></div> <di…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "szErgebnis"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "status"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.schritt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 604,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<li> {tt(s.label)} — <span className=\"wis-formel\">{s.formel}</span> → {euro(s.ergebnis)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "szErgebnis",
+    "je Element von szErgebnis.schritte"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.simulator.abgelehnt",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 609,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<li> {tt(s.art||\"Szenario\")}: {tt(s.grund)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "szErgebnis",
+    "je Element von szErgebnis.abgelehnt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befunde",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 619,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<h3> {tt(\"Befunde und Aufgaben\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.form",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 621,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <label className=\"field\"><span>{tt(\"Titel\")}</span> <GeduldigesFeld value={form.tit…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.titel",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 625,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "ankerName": "wirtschaft.befund.titel"
+   },
+   "wie": "attribut auf <GeduldigesFeld> (weitergereicht)",
+   "art": "data-anker",
+   "auch": "prop:ankerName :623"
+  },
+  {
+   "anker": "wirtschaft.befund.besitzer",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 629,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<JosanWahl> {BESITZER.map(r=><option key={r}value={r}>{tt(r)}</option>)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut auf <JosanWahl> (weitergereicht)",
+   "art": "data-anker",
+   "abgeleitet": [
+    "wirtschaft.befund.besitzer.blatt"
+   ]
+  },
+  {
+   "anker": "wirtschaft.befund.frist",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 633,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<DatumFeld>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut auf <DatumFeld> (weitergereicht)",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.nachweis",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 638,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "ankerName": "wirtschaft.befund.nachweis"
+   },
+   "wie": "attribut auf <GeduldigesFeld> (weitergereicht)",
+   "art": "data-anker",
+   "auch": "prop:ankerName :636"
+  },
+  {
+   "anker": "wirtschaft.befund.ursache",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 639,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <span className={\"wis-art wis-art-\"+formKandidat.ursacheArt}> {tt(formKandidat.ursa…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.aktionen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 649,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> <button type=\"button\"className=\"btn wis-knopf\"onClick={anlegen}disabled={!!formFehl…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.anlegen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 651,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(\"Befund anlegen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button",
+    "disabled": "!!formFehler"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befunde.leer",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 658,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {tt(\"Noch kein Befund auf dieser Baustelle.\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "befunde.length===0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befunde.liste",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 660,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<ul> {befunde.map(b=><li key={b.id}className={\"wis-befund wis-b-\"+b.status}data-anker=\"wi…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 663,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<li> <div className=\"wis-befund-kopf\"> <span className={\"wis-art wis-art-\"+b.ursacheArt}>…",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-befund-status": "b.status"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.wirkung",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 678,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<div> {tt(b.wirkung.satz)}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde",
+    "b.wirkung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.aufgabe",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 686,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(\"Aufgabe anlegen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde",
+    "!b.aufgabeId&&b.status!==\"zurueckgenommen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.aufgabe-id",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 690,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<span> {tt(\"Aufgabe\")} {b.aufgabeId}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde",
+    "b.aufgabeId"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.nachher",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 696,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<input>",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde",
+    "b.status!==\"abgeschlossen\"&&b.status!==\"zurueckgenommen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "wirtschaft.befund.abschliessen",
+   "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+   "zeile": 715,
+   "schirm": "defizit › Wirtschaft",
+   "komponente": "WirtschaftInhalt",
+   "element": "<button> {tt(\"Abschließen\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5912 view∈{statzuord,rentab,statkosten,defizit} → <StatistikBereich>",
+    "!st.laedt (StatistikBereich.jsx:2070, sonst Skelett)",
+    "view===\"defizit\"",
+    "ctx.rentab.res && ctx.rentab.geld (Wirtschaft.jsx:130)",
+    "zeile (Wirtschaft.jsx:347, sonst wirtschaft.leer)",
+    "!(befunde.length===0)",
+    "je Element von befunde",
+    "b.status!==\"abgeschlossen\"&&b.status!==\"zurueckgenommen\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "type": "button",
+    "disabled": "zahlAusDe(nachher[b.id])==null"
+   },
+   "wie": "attribut",
+   "art": "data-anker"
+  },
+  {
+   "anker": "bst-renta-statistik",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 17429,
+   "schirm": "finanzen › baustellen",
+   "komponente": "FinanzenView",
+   "element": "<button> {tt(\"Kosten & Gewinn\")} {\" → \"}{tt(\"Statistik\")}",
+   "bedingung": [
+    "[Montage] App.jsx:5894 view===\"finanzen\" → <FinanzenView>",
+    "tab===\"baustellen\"",
+    "je Element von rowsB",
+    "zurStatistik"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "finanzen-rentabilitaet-in-der-statistik",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 17545,
+   "schirm": "finanzen › renta",
+   "komponente": "FinanzenView",
+   "element": "<div> <span style={{flex:1}}>{tt(\"Gewinn und Marge je Baustelle, Kunde und Zeitraum rechn…",
+   "bedingung": [
+    "[Montage] App.jsx:5894 view===\"finanzen\" → <FinanzenView>",
+    "tab===\"renta\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  },
+  {
+   "anker": "finanzen-ausgaben-nur-lesen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 17605,
+   "schirm": "finanzen › daten",
+   "komponente": "FinanzenView",
+   "element": "<div> {tt(\"Nur noch lesen — neue Ausgaben werden dort erfasst, wo sie entstehen; die Stat…",
+   "bedingung": [
+    "[Montage] App.jsx:5894 view===\"finanzen\" → <FinanzenView>",
+    "tab===\"daten\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "data-testid",
+   "art": "data-testid"
+  }
+ ],
+ "konkreteNamen": {
+  "statistik.rentabilitaet.herkunft-kraftstoff": "src/modules/statistik/components/StatistikBereich.jsx:982 (instanz von statistik.rentabilitaet.herkunft-${sp})",
+  "statistik.rentabilitaet.herkunft-unterkunft": "src/modules/statistik/components/StatistikBereich.jsx:982 (instanz von statistik.rentabilitaet.herkunft-${sp})",
+  "statistik.rentabilitaet.herkunft-sonstige": "src/modules/statistik/components/StatistikBereich.jsx:982 (instanz von statistik.rentabilitaet.herkunft-${sp})",
+  "renta-ohne-lohn": "src/modules/statistik/components/StatistikBereich.jsx:1319",
+  "renta-kleine-gruppe-hinweis": "src/modules/statistik/components/StatistikBereich.jsx:1322",
+  "renta-aus-agregat": "src/modules/statistik/components/StatistikBereich.jsx:1328",
+  "renta-kleine-gruppe": "src/modules/statistik/components/StatistikBereich.jsx:1371",
+  "statistik.rentabilitaet.herkunft": "src/modules/statistik/components/StatistikBereich.jsx:1414",
+  "statistik.wirtschaft": "src/modules/statistik/components/StatistikBereich.jsx:2125",
+  "renta-je-kunde": "src/modules/statistik/components/KundenAuswertung.jsx:28",
+  "statistiker-alarme": "src/modules/statistik/components/WirtschaftCockpit.jsx:363",
+  "statistiker-wirtschaftsregeln-aendern": "src/modules/statistik/components/WirtschaftCockpit.jsx:462",
+  "statistiker-wirtschaftsregeln-reset": "src/modules/statistik/components/WirtschaftCockpit.jsx:463",
+  "wirtschaft-cockpit.erloes-stufen": "src/modules/statistik/components/WirtschaftCockpit.jsx:717",
+  "statistiker-entscheidung-vorschlagen": "src/modules/statistik/components/WirtschaftCockpit.jsx:756",
+  "entscheidung.status-weiter": "src/modules/statistik/components/WirtschaftCockpit.jsx:801",
+  "entscheidung.wirkung": "src/modules/statistik/components/WirtschaftCockpit.jsx:805",
+  "entscheidung.ablehnen": "src/modules/statistik/components/WirtschaftCockpit.jsx:806",
+  "entscheidung.ablehnung-aufheben": "src/modules/statistik/components/WirtschaftCockpit.jsx:809",
+  "entscheidung.wirkung-korrigieren": "src/modules/statistik/components/WirtschaftCockpit.jsx:812",
+  "statistiker-simulation": "src/modules/statistik/components/WirtschaftCockpit.jsx:891",
+  "wirtschaft.erloes.fakturiert.beleg-betrag": "src/modules/statistik/components/Wirtschaft.jsx:70 (instanz von ${anker})",
+  "wirtschaft.erloes.eingegangen.beleg-betrag": "src/modules/statistik/components/Wirtschaft.jsx:70 (instanz von ${anker})",
+  "wirtschaft.erloes.erbracht.beleg-betrag": "src/modules/statistik/components/Wirtschaft.jsx:70 (instanz von ${anker})",
+  "wirtschaft.erloes.forderung.beleg-betrag": "src/modules/statistik/components/Wirtschaft.jsx:70 (instanz von ${anker})",
+  "wirtschaft.erloes.nicht-zugeordnet.beleg-betrag": "src/modules/statistik/components/Wirtschaft.jsx:70 (instanz von ${anker})",
+  "wirtschaft.erloes.fakturiert": "src/modules/statistik/components/Wirtschaft.jsx:84 (instanz von ${anker})",
+  "wirtschaft.erloes.eingegangen": "src/modules/statistik/components/Wirtschaft.jsx:84 (instanz von ${anker})",
+  "wirtschaft.erloes.erbracht": "src/modules/statistik/components/Wirtschaft.jsx:84 (instanz von ${anker})",
+  "wirtschaft.erloes.forderung": "src/modules/statistik/components/Wirtschaft.jsx:84 (instanz von ${anker})",
+  "wirtschaft.erloes.nicht-zugeordnet": "src/modules/statistik/components/Wirtschaft.jsx:84 (instanz von ${anker})",
+  "wirtschaft.erloes.fakturiert.schaetzung": "src/modules/statistik/components/Wirtschaft.jsx:93 (instanz von ${anker}.schaetzung)",
+  "wirtschaft.erloes.eingegangen.schaetzung": "src/modules/statistik/components/Wirtschaft.jsx:93 (instanz von ${anker}.schaetzung)",
+  "wirtschaft.erloes.erbracht.schaetzung": "src/modules/statistik/components/Wirtschaft.jsx:93 (instanz von ${anker}.schaetzung)",
+  "wirtschaft.erloes.forderung.schaetzung": "src/modules/statistik/components/Wirtschaft.jsx:93 (instanz von ${anker}.schaetzung)",
+  "wirtschaft.erloes.nicht-zugeordnet.schaetzung": "src/modules/statistik/components/Wirtschaft.jsx:93 (instanz von ${anker}.schaetzung)",
+  "wirtschaft.erloes.fakturiert.vorbehalt": "src/modules/statistik/components/Wirtschaft.jsx:97 (instanz von ${anker}.vorbehalt)",
+  "wirtschaft.erloes.eingegangen.vorbehalt": "src/modules/statistik/components/Wirtschaft.jsx:97 (instanz von ${anker}.vorbehalt)",
+  "wirtschaft.erloes.erbracht.vorbehalt": "src/modules/statistik/components/Wirtschaft.jsx:97 (instanz von ${anker}.vorbehalt)",
+  "wirtschaft.erloes.forderung.vorbehalt": "src/modules/statistik/components/Wirtschaft.jsx:97 (instanz von ${anker}.vorbehalt)",
+  "wirtschaft.erloes.nicht-zugeordnet.vorbehalt": "src/modules/statistik/components/Wirtschaft.jsx:97 (instanz von ${anker}.vorbehalt)",
+  "wirtschaft.erloes.fakturiert.herkunft-schalter": "src/modules/statistik/components/Wirtschaft.jsx:101 (instanz von ${anker}.herkunft-schalter)",
+  "wirtschaft.erloes.eingegangen.herkunft-schalter": "src/modules/statistik/components/Wirtschaft.jsx:101 (instanz von ${anker}.herkunft-schalter)",
+  "wirtschaft.erloes.erbracht.herkunft-schalter": "src/modules/statistik/components/Wirtschaft.jsx:101 (instanz von ${anker}.herkunft-schalter)",
+  "wirtschaft.erloes.forderung.herkunft-schalter": "src/modules/statistik/components/Wirtschaft.jsx:101 (instanz von ${anker}.herkunft-schalter)",
+  "wirtschaft.erloes.nicht-zugeordnet.herkunft-schalter": "src/modules/statistik/components/Wirtschaft.jsx:101 (instanz von ${anker}.herkunft-schalter)",
+  "wirtschaft.erloes.fakturiert.herkunft": "src/modules/statistik/components/Wirtschaft.jsx:107 (instanz von ${anker}.herkunft)",
+  "wirtschaft.erloes.eingegangen.herkunft": "src/modules/statistik/components/Wirtschaft.jsx:107 (instanz von ${anker}.herkunft)",
+  "wirtschaft.erloes.erbracht.herkunft": "src/modules/statistik/components/Wirtschaft.jsx:107 (instanz von ${anker}.herkunft)",
+  "wirtschaft.erloes.forderung.herkunft": "src/modules/statistik/components/Wirtschaft.jsx:107 (instanz von ${anker}.herkunft)",
+  "wirtschaft.erloes.nicht-zugeordnet.herkunft": "src/modules/statistik/components/Wirtschaft.jsx:107 (instanz von ${anker}.herkunft)",
+  "wirtschaft.erloes.fakturiert.beleg": "src/modules/statistik/components/Wirtschaft.jsx:113 (instanz von ${anker}.beleg)",
+  "wirtschaft.erloes.eingegangen.beleg": "src/modules/statistik/components/Wirtschaft.jsx:113 (instanz von ${anker}.beleg)",
+  "wirtschaft.erloes.erbracht.beleg": "src/modules/statistik/components/Wirtschaft.jsx:113 (instanz von ${anker}.beleg)",
+  "wirtschaft.erloes.forderung.beleg": "src/modules/statistik/components/Wirtschaft.jsx:113 (instanz von ${anker}.beleg)",
+  "wirtschaft.erloes.nicht-zugeordnet.beleg": "src/modules/statistik/components/Wirtschaft.jsx:113 (instanz von ${anker}.beleg)",
+  "wirtschaft.ungelesen": "src/modules/statistik/components/Wirtschaft.jsx:130",
+  "wirtschaft.schirm": "src/modules/statistik/components/Wirtschaft.jsx:348",
+  "wirtschaft.leer": "src/modules/statistik/components/Wirtschaft.jsx:350",
+  "wirtschaft.kopf": "src/modules/statistik/components/Wirtschaft.jsx:362",
+  "wirtschaft.baustelle-wahl": "src/modules/statistik/components/Wirtschaft.jsx:371",
+  "wirtschaft.baustelle-wahl.blatt": "src/modules/gemeinsam/JosanWahl.jsx:212 (abgeleitet von wirtschaft.baustelle-wahl)",
+  "wirtschaft.vollstaendigkeit": "src/modules/statistik/components/Wirtschaft.jsx:380",
+  "wirtschaft.luecken": "src/modules/statistik/components/Wirtschaft.jsx:387",
+  "wirtschaft.luecke": "src/modules/statistik/components/Wirtschaft.jsx:390",
+  "wirtschaft.urteil": "src/modules/statistik/components/Wirtschaft.jsx:399",
+  "wirtschaft.erloes": "src/modules/statistik/components/Wirtschaft.jsx:406",
+  "wirtschaft.kosten": "src/modules/statistik/components/Wirtschaft.jsx:419",
+  "wirtschaft.beitraege": "src/modules/statistik/components/Wirtschaft.jsx:430",
+  "wirtschaft.beitraege.doppelt": "src/modules/statistik/components/Wirtschaft.jsx:432",
+  "wirtschaft.beitrag": "src/modules/statistik/components/Wirtschaft.jsx:440",
+  "wirtschaft.beitrag.vorschlagen": "src/modules/statistik/components/Wirtschaft.jsx:450",
+  "wirtschaft.beitraege.ungedeckt": "src/modules/statistik/components/Wirtschaft.jsx:458",
+  "wirtschaft.vergleich": "src/modules/statistik/components/Wirtschaft.jsx:465",
+  "wirtschaft.vergleich.nenner": "src/modules/statistik/components/Wirtschaft.jsx:466",
+  "wirtschaft.vergleich.nenner-wahl": "src/modules/statistik/components/Wirtschaft.jsx:471",
+  "wirtschaft.vergleich.kein": "src/modules/statistik/components/Wirtschaft.jsx:477",
+  "wirtschaft.vergleich.ergebnis": "src/modules/statistik/components/Wirtschaft.jsx:480",
+  "wirtschaft.reihen": "src/modules/statistik/components/Wirtschaft.jsx:494",
+  "wirtschaft.reihen.achse": "src/modules/statistik/components/Wirtschaft.jsx:495",
+  "wirtschaft.reihen.achse-wahl": "src/modules/statistik/components/Wirtschaft.jsx:500",
+  "wirtschaft.reihen.tabelle": "src/modules/statistik/components/Wirtschaft.jsx:508",
+  "wirtschaft.reihen.punkt": "src/modules/statistik/components/Wirtschaft.jsx:517",
+  "wirtschaft.reihen.ohne-tagesbezug": "src/modules/statistik/components/Wirtschaft.jsx:525",
+  "wirtschaft.reihen.ohne-datum": "src/modules/statistik/components/Wirtschaft.jsx:535",
+  "wirtschaft.budget": "src/modules/statistik/components/Wirtschaft.jsx:539",
+  "wirtschaft.budget.kein": "src/modules/statistik/components/Wirtschaft.jsx:541",
+  "wirtschaft.budget.ergebnis": "src/modules/statistik/components/Wirtschaft.jsx:544",
+  "wirtschaft.simulator": "src/modules/statistik/components/Wirtschaft.jsx:557",
+  "wirtschaft.simulator.hinweis": "src/modules/statistik/components/Wirtschaft.jsx:558",
+  "wirtschaft.simulator.hotel": "src/modules/statistik/components/Wirtschaft.jsx:562",
+  "wirtschaft.simulator.naechte": "src/modules/statistik/components/Wirtschaft.jsx:566",
+  "wirtschaft.simulator.preis-nacht": "src/modules/statistik/components/Wirtschaft.jsx:569",
+  "wirtschaft.simulator.fahrten": "src/modules/statistik/components/Wirtschaft.jsx:572",
+  "wirtschaft.simulator.kosten-fahrt": "src/modules/statistik/components/Wirtschaft.jsx:575",
+  "wirtschaft.simulator.satz": "src/modules/statistik/components/Wirtschaft.jsx:577",
+  "wirtschaft.simulator.stunden": "src/modules/statistik/components/Wirtschaft.jsx:581",
+  "wirtschaft.simulator.satz-alt": "src/modules/statistik/components/Wirtschaft.jsx:584",
+  "wirtschaft.simulator.satz-neu": "src/modules/statistik/components/Wirtschaft.jsx:587",
+  "wirtschaft.simulator.rechnung": "src/modules/statistik/components/Wirtschaft.jsx:589",
+  "wirtschaft.simulator.re-betrag": "src/modules/statistik/components/Wirtschaft.jsx:593",
+  "wirtschaft.simulator.rechnen": "src/modules/statistik/components/Wirtschaft.jsx:597",
+  "wirtschaft.simulator.ergebnis": "src/modules/statistik/components/Wirtschaft.jsx:599",
+  "wirtschaft.simulator.schritt": "src/modules/statistik/components/Wirtschaft.jsx:604",
+  "wirtschaft.simulator.abgelehnt": "src/modules/statistik/components/Wirtschaft.jsx:609",
+  "wirtschaft.befunde": "src/modules/statistik/components/Wirtschaft.jsx:619",
+  "wirtschaft.befund.form": "src/modules/statistik/components/Wirtschaft.jsx:621",
+  "wirtschaft.befund.titel": "src/modules/statistik/components/Wirtschaft.jsx:625",
+  "wirtschaft.befund.besitzer": "src/modules/statistik/components/Wirtschaft.jsx:629",
+  "wirtschaft.befund.besitzer.blatt": "src/modules/gemeinsam/JosanWahl.jsx:212 (abgeleitet von wirtschaft.befund.besitzer)",
+  "wirtschaft.befund.frist": "src/modules/statistik/components/Wirtschaft.jsx:633",
+  "wirtschaft.befund.nachweis": "src/modules/statistik/components/Wirtschaft.jsx:638",
+  "wirtschaft.befund.ursache": "src/modules/statistik/components/Wirtschaft.jsx:639",
+  "wirtschaft.aktionen": "src/modules/statistik/components/Wirtschaft.jsx:649",
+  "wirtschaft.befund.anlegen": "src/modules/statistik/components/Wirtschaft.jsx:651",
+  "wirtschaft.befunde.leer": "src/modules/statistik/components/Wirtschaft.jsx:658",
+  "wirtschaft.befunde.liste": "src/modules/statistik/components/Wirtschaft.jsx:660",
+  "wirtschaft.befund": "src/modules/statistik/components/Wirtschaft.jsx:663",
+  "wirtschaft.befund.wirkung": "src/modules/statistik/components/Wirtschaft.jsx:678",
+  "wirtschaft.befund.aufgabe": "src/modules/statistik/components/Wirtschaft.jsx:686",
+  "wirtschaft.befund.aufgabe-id": "src/modules/statistik/components/Wirtschaft.jsx:690",
+  "wirtschaft.befund.nachher": "src/modules/statistik/components/Wirtschaft.jsx:696",
+  "wirtschaft.befund.abschliessen": "src/modules/statistik/components/Wirtschaft.jsx:715",
+  "bst-renta-statistik": "src/legacy/App.jsx:17429",
+  "finanzen-rentabilitaet-in-der-statistik": "src/legacy/App.jsx:17545",
+  "finanzen-ausgaben-nur-lesen": "src/legacy/App.jsx:17605"
+ },
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-befundRepository-befundAnlegen.json",
+   "familie": "tor-befundRepository-befundAnlegen",
+   "schirm": "defizit",
+   "toren": [
+    "befundRepository.befundAnlegen"
+   ],
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "wirtschaft.baustelle-wahl",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "wirtschaft.beitrag.vorschlagen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "wirtschaft.befund.besitzer",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "wirtschaft.befund.frist",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "wirtschaft.befund.nachweis",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "wirtschaft.befund.anlegen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-entscheidungRepository-vorschlagen.json",
+   "familie": "tor-entscheidungRepository-vorschlagen",
+   "schirm": "rentab",
+   "toren": [
+    "entscheidungRepository.vorschlagen"
+   ],
+   "anker": [],
+   "schritteNurCss": 12,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnkostenRepository-hinterlegen.json",
+   "familie": "tor-lohnkostenRepository-hinterlegen",
+   "schirm": "rentab",
+   "toren": [
+    "lohnkostenRepository.hinterlegen"
+   ],
+   "anker": [],
+   "schritteNurCss": 0,
+   "geh": [
+    "rentab"
+   ],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-statistikRepository-eigeneKostenSpeichern.json",
+   "familie": "tor-statistikRepository-eigeneKostenSpeichern",
+   "schirm": "statkosten",
+   "toren": [
+    "statistikRepository.eigeneKostenSpeichern"
+   ],
+   "anker": [],
+   "schritteNurCss": 7,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-statistikRepository-rechnungZeitraumSetzen.json",
+   "familie": "tor-statistikRepository-rechnungZeitraumSetzen",
+   "schirm": "rentab",
+   "toren": [
+    "statistikRepository.rechnungZeitraumSetzen"
+   ],
+   "anker": [],
+   "schritteNurCss": 4,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-statistikRepository-rechnungZeitraumZuruecksetzen.json",
+   "familie": "tor-statistikRepository-rechnungZeitraumZuruecksetzen",
+   "schirm": "rentab",
+   "toren": [
+    "statistikRepository.rechnungZeitraumZuruecksetzen"
+   ],
+   "anker": [],
+   "schritteNurCss": 3,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-wirtschaftRegelnRepository-setzen.json",
+   "familie": "tor-wirtschaftRegelnRepository-setzen",
+   "schirm": "rentab",
+   "toren": [
+    "wirtschaftRegelnRepository.setzen"
+   ],
+   "anker": [],
+   "schritteNurCss": 4,
+   "geh": [],
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-wirtschaftRegelnRepository-zuruecksetzen.json",
+   "familie": "tor-wirtschaftRegelnRepository-zuruecksetzen",
+   "schirm": "rentab",
+   "toren": [
+    "wirtschaftRegelnRepository.zuruecksetzen"
+   ],
+   "anker": [],
+   "schritteNurCss": 3,
+   "geh": [],
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 722,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), gesten[].lesen[] dont l'écran (rentab, statzuord, statkosten, defizit, finanzen, wirtschaft) ou l'ancre est du domaine",
+  "aufDomaenenAnker": 164,
+  "aufDomaenenSchirmAndereAnker": 558,
+  "jeSchirm": {
+   "rentab": 273,
+   "finanzen": 125,
+   "statzuord": 114,
+   "statkosten": 78,
+   "defizit (Wirtschaft)": 59,
+   "defizit": 56,
+   "defizit › wirtschaft": 10,
+   "wirtschaft": 3,
+   "statzuord (Kosten-Zuordnung)": 3,
+   "monat": 1
+  },
+  "jeDatei": {
+   "2026-11-26.deckung.json": 1,
+   "2026-11-26.kontrolle.json": 37,
+   "2026-11-26.v3.json": 55,
+   "2026-11-27.deckung.json": 1,
+   "2026-11-27.kontrolle.json": 13,
+   "2026-11-27.v3.json": 36,
+   "2026-11-28.kontrolle.json": 16,
+   "2026-11-28.v3.json": 41,
+   "2026-11-29.kontrolle.json": 20,
+   "2026-11-29.v3.json": 57,
+   "2026-11-30.kontrolle.json": 44,
+   "2026-11-30.v3.json": 72,
+   "2026-12-01.stoerung.json": 2,
+   "2026-12-01.v3.json": 43,
+   "2026-12-02.deckung.json": 2,
+   "2026-12-02.v3.json": 11,
+   "2026-12-03.deckung.json": 2,
+   "2026-12-03.kontrolle.json": 13,
+   "2026-12-03.stoerung.json": 3,
+   "2026-12-03.v3.json": 29,
+   "2026-12-04.kontrolle.json": 9,
+   "2026-12-04.v3.json": 10,
+   "2026-12-05.v3.json": 7,
+   "2026-12-06.deckung.json": 1,
+   "2026-12-06.v3.json": 13,
+   "2026-12-07.deckung.json": 2,
+   "2026-12-07.stoerung.json": 6,
+   "2026-12-07.v3.json": 29,
+   "2026-12-08.deckung.json": 1,
+   "2026-12-08.stoerung.json": 4,
+   "2026-12-08.v3.json": 19,
+   "2026-12-09.deckung.json": 1,
+   "2026-12-09.stoerung.json": 2,
+   "2026-12-09.v3.json": 20,
+   "2026-12-10.deckung.json": 1,
+   "2026-12-10.woche3.json": 11,
+   "2026-12-11.deckung.json": 1,
+   "2026-12-11.stoerung.json": 2,
+   "2026-12-11.woche3.json": 16,
+   "2026-12-12.stoerung.json": 1,
+   "2026-12-12.woche3.json": 1,
+   "2026-12-14.stoerung.json": 4,
+   "2026-12-14.woche3.json": 16,
+   "2026-12-15.woche3.json": 15,
+   "2026-12-16.deckung.json": 1,
+   "2026-12-16.stoerung.json": 6,
+   "2026-12-16.woche3.json": 24,
+   "2027-01-06.regression.json": 1
+  },
+  "parAnker": {
+   "statistiker-vorschlag-entscheiden": {
+    "anzahl": 91,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-pilotage": {
+    "anzahl": 88,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-rentab-analysieren": {
+    "anzahl": 80,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.kosten": {
+    "anzahl": 47,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "chefin-rentab-defizit": {
+    "anzahl": 43,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistik.wirtschaft": {
+    "anzahl": 34,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-remontees": {
+    "anzahl": 28,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statzuord": {
+    "anzahl": 28,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "pm-rentabilitaet": {
+    "anzahl": 26,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "rentab": {
+    "anzahl": 18,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-leistungszeitraum": {
+    "anzahl": 15,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "erloes-schirm": {
+    "anzahl": 13,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "statistiker-kostenmodell-aendern": {
+    "anzahl": 12,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-entscheidung-vorschlagen": {
+    "anzahl": 11,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-finanzen-rechnung": {
+    "anzahl": 10,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-entscheidung-korrigieren": {
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-defizit": {
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "hoch474-rentab": {
+    "anzahl": 9,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-eigene-kosten-erfassen": {
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-wirtschaftsregeln-reset": {
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-eigene-kosten-wiederherstellen": {
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "entscheidung.status-weiter": {
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-kostenmodell-standard": {
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-wirtschaftsregeln-aendern": {
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-eigene-kosten-loeschen": {
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.befund.abschliessen": {
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "wirtschaft.befund.anlegen": {
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-masse-ablehnen": {
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-alle-zuruecksetzen": {
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statistiker-leistungszeitraum-reset": {
+    "anzahl": 6,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.befund.aufgabe": {
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "wirtschaft.erloes": {
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-periode": {
+    "anzahl": 5,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "statkosten": {
+    "anzahl": 5,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "finanzen": {
+    "anzahl": 4,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.budget": {
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-simulation": {
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "hoch474-statzuord": {
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "hoch474-defizit": {
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.erloes.fakturiert": {
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "prop"
+   },
+   "wirtschaft.urteil": {
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-alarme": {
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "statistiker-rentab-export": {
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   "wirtschaft.vollstaendigkeit": {
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "schale-glocke-panel": {
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "wirtschaft.befunde.liste": {
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "tutorial.leiste": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "tutorial.halo": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "tutorial.stand": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "tutorial.ende": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false,
+    "wie": "attribut"
+   },
+   "wirtschaft.simulator.ergebnis": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "wirtschaft.befunde": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "wirtschaft.luecken": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   },
+   "wirtschaft.befund": {
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true,
+    "wie": "attribut"
+   }
+  }
+ },
+ "fehlend": [
+  {
+   "anker": "statistiker-vorschlag-entscheiden",
+   "zitiertVon": {
+    "drehbuch": 91
+   },
+   "gesamt": 91,
+   "schirme": {
+    "statzuord": 70,
+    "statkosten": 18,
+    "statzuord (Kosten-Zuordnung)": 3
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-pilotage",
+   "zitiertVon": {
+    "drehbuch": 88
+   },
+   "gesamt": 88,
+   "schirme": {
+    "finanzen": 85,
+    "rentab": 3
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-rentab-analysieren",
+   "zitiertVon": {
+    "drehbuch": 80
+   },
+   "gesamt": 80,
+   "schirme": {
+    "rentab": 80
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "chefin-rentab-defizit",
+   "zitiertVon": {
+    "drehbuch": 43
+   },
+   "gesamt": 43,
+   "schirme": {
+    "rentab": 42,
+    "defizit": 1
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-remontees",
+   "zitiertVon": {
+    "drehbuch": 28
+   },
+   "gesamt": 28,
+   "schirme": {
+    "statkosten": 26,
+    "statzuord": 2
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statzuord",
+   "zitiertVon": {
+    "drehbuch": 28
+   },
+   "gesamt": 28,
+   "schirme": {
+    "statzuord": 7,
+    "finanzen": 21
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "pm-rentabilitaet",
+   "zitiertVon": {
+    "drehbuch": 26
+   },
+   "gesamt": 26,
+   "schirme": {
+    "rentab": 26
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "rentab",
+   "zitiertVon": {
+    "drehbuch": 18
+   },
+   "gesamt": 18,
+   "schirme": {
+    "rentab": 18
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-leistungszeitraum",
+   "zitiertVon": {
+    "drehbuch": 15
+   },
+   "gesamt": 15,
+   "schirme": {
+    "rentab": 13,
+    "finanzen": 2
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-kostenmodell-aendern",
+   "zitiertVon": {
+    "drehbuch": 12
+   },
+   "gesamt": 12,
+   "schirme": {
+    "statkosten": 4,
+    "statzuord": 8
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-finanzen-rechnung",
+   "zitiertVon": {
+    "drehbuch": 10
+   },
+   "gesamt": 10,
+   "schirme": {
+    "finanzen": 10
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-entscheidung-korrigieren",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9,
+   "schirme": {
+    "rentab": 8,
+    "defizit": 1
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-defizit",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9,
+   "schirme": {
+    "defizit": 9
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "hoch474-rentab",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9,
+   "schirme": {
+    "rentab": 9
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-eigene-kosten-erfassen",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8,
+   "schirme": {
+    "statkosten": 8
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-eigene-kosten-wiederherstellen",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8,
+   "schirme": {
+    "statkosten": 8
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-kostenmodell-standard",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8,
+   "schirme": {
+    "statzuord": 7,
+    "statkosten": 1
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-eigene-kosten-loeschen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7,
+   "schirme": {
+    "statkosten": 7
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-masse-ablehnen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7,
+   "schirme": {
+    "statzuord": 7
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-alle-zuruecksetzen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7,
+   "schirme": {
+    "statzuord": 7
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-leistungszeitraum-reset",
+   "zitiertVon": {
+    "drehbuch": 6
+   },
+   "gesamt": 6,
+   "schirme": {
+    "rentab": 6
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-periode",
+   "zitiertVon": {
+    "drehbuch": 5
+   },
+   "gesamt": 5,
+   "schirme": {
+    "rentab": 4,
+    "statkosten": 1
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statkosten",
+   "zitiertVon": {
+    "drehbuch": 5
+   },
+   "gesamt": 5,
+   "schirme": {
+    "statkosten": 5
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "finanzen",
+   "zitiertVon": {
+    "drehbuch": 4
+   },
+   "gesamt": 4,
+   "schirme": {
+    "finanzen": 4
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "hoch474-statzuord",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3,
+   "schirme": {
+    "statzuord": 3
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "hoch474-defizit",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3,
+   "schirme": {
+    "defizit": 3
+   },
+   "naechsterImCode": null
+  },
+  {
+   "anker": "statistiker-rentab-export",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2,
+   "schirme": {
+    "rentab": 2
+   },
+   "naechsterImCode": null
+  }
+ ],
+ "angrenzend": [
+  {
+   "anker": "erloes-schirm",
+   "ort": "src/modules/ln/components/ErloesSchirm.jsx:82",
+   "warum": "monté dans defizit (StatistikBereich.jsx:2126), propriétaire LN"
+  },
+  {
+   "anker": "erloes-schicht-${s.key}",
+   "ort": "src/modules/ln/components/ErloesSchirm.jsx:102",
+   "warum": "idem (dynamique)"
+  },
+  {
+   "anker": "erloes-geldeingang-je-baustelle",
+   "ort": "src/modules/ln/components/ErloesSchirm.jsx:120",
+   "warum": "idem"
+  },
+  {
+   "anker": "menue-eintrag-${id} (rentab, statzuord, statkosten, defizit, finanzen)",
+   "ort": "src/legacy/App.jsx:5358",
+   "warum": "porte des écrans du domaine, rendue par la coque (relevé COQUE)"
+  },
+  {
+   "anker": "toast (data-testid)",
+   "ort": "coque",
+   "warum": "lecture des refus des écrans du domaine"
+  },
+  {
+   "anker": "machbarkeit.wirtschaft",
+   "ort": "src/modules/projekte/components/MachbarkeitPanel.jsx:359",
+   "warum": "nom voisin, écran projekte"
+  }
+ ]
+}

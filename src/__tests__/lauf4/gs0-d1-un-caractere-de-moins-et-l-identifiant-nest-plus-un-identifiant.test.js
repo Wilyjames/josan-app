@@ -114,12 +114,18 @@ describe("LAUF 4 · GS-0 · D1 ① un caractère de moins et l'identifiant n'est
     expect(kanonisch({ wurzel: douze })).toEqual({ wurzel: "<id>" });  // canonisé
   });
 
-  it("④ le contrôle compare bien DEUX EXÉCUTIONS, et un chiffre manquant est l'autre sortie", () => {
+  // 05.11.2026 (banc, 18e08856d) — RÉPARÉ DANS LE JUGE : la référence n'est
+  // plus `k.nach` (l'appel PRINCIPAL, un autre tirage) mais UN appel REJOUÉ
+  // depuis `k.vor` sous la MÊME graine que les deux appels en vol. Deux
+  // exécutions, un seul hasard : un id tiré au hasard ne rougit plus seul.
+  it("④ RÉPARÉ : le contrôle compare deux exécutions SOUS LA MÊME GRAINE, et un chiffre manquant reste l'autre sortie", () => {
     const p = readFileSync(PRUEFER, "utf8");
     const i = p.indexOf('async "DOUBLE CLICK"');
-    const corps = p.slice(i, i + 1200);
+    const corps = p.slice(i, i + 3200);
     expect(corps).toContain("await zustandSetzen(k.vor);");
-    expect(corps).toContain("abweichung(k.nach, nach)");   // l'état d'UN appel contre celui de DEUX
+    expect(corps).toContain("const SEED = 0x5eed2609;");
+    expect((corps.match(/mitZufall\(SEED,/g) || []).length).toBe(2);   // la référence ET le double appel
+    expect(corps).toContain('ref.ergebnis === "ok" ? abweichung(einmal, nach)'); // UN appel rejoué contre DEUX
     // la porte frappe son id avec uid(), et la maison le fait partout
     expect(readFileSync(ABLAGE, "utf8")).toContain('id: "dok-" + uid()');
     // seconde sortie : base-36 sans aucun chiffre, que `ID_WERT` exige

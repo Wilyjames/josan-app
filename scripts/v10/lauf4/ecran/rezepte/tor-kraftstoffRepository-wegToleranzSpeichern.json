@@ -1,0 +1,31 @@
+{
+  "familie": "tor-kraftstoffRepository-wegToleranzSpeichern",
+  "schirm": "fuel",
+  "braucht": [
+    "wegToleranzProzent"
+  ],
+  "toren": [
+    "kraftstoffRepository.wegToleranzSpeichern"
+  ],
+  "schritte": [
+    {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+    },
+    {
+      "klick": "kraftstoff.reiter-einstellungen",
+      "nav": true
+    },
+    {
+      "warte": "kraftstoff.einstellungen-weg-toleranz"
+    },
+    {
+      "fuelle": "kf-einst-weg-toleranz-feld",
+      "wert": "$eingabe.wegToleranzProzent"
+    },
+    {
+      "klick": "kraftstoff.einstellungen-weg-toleranz-speichern"
+    }
+  ],
+  "anmerkung": "Lu à 1b043f71b. Même chemin que tor-kraftstoffRepository-verbrauchRegelnSpeichern : onglet extérieur data-anker=kraftstoff.leitstand (src/legacy/App.jsx:15045, setSeg) puis l'onglet ⚙ du Leitstand data-anker=kraftstoff.reiter-einstellungen (src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:152, rend KraftstoffEinstellungen :177), qui monte WegToleranzEinstellung (src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx:77). Dans src/modules/kraftstoff/components/WegToleranzEinstellung.jsx : bloc data-anker=kraftstoff.einstellungen-weg-toleranz (:49) ; champ ZahlFeld id=kf-einst-weg-toleranz-feld (:59-61, l'id est posée sur l'<input type=text> de src/components/ZahlFeld.jsx:46 ; id unique dans src/), accepte la virgule et un dixième ; bouton data-anker=kraftstoff.einstellungen-weg-toleranz-speichern (:63-65, disabled sans droit kraftstoff, champ vide ou invalide) → speichern() → kraftstoffRepository.wegToleranzSpeichern({wegToleranzProzent: wert, akteur: wer, rolle: drole, schreibRechte}) (:33-39) ; refus en toast err (:44). Aucun objet à viser : un seul réglage pour toute la maison. akteur/rolle/schreibRechte viennent de la session, pas de l'eingabe. Variante gf|veraltet : le profil chefin a le droit (darfSchreiben), même pas."
+}

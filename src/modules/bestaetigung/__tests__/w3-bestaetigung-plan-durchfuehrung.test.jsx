@@ -174,8 +174,8 @@ describe("W3b · Mitarbeiter en sombre : ce qui se lit, se lit", () => {
   });
   it("« Freie Tage » et les soldes verts de Stunden suivent le jeton du thème (C.green = 2,9:1 en sombre)", () => {
     expect(CSS).toContain(".fs-l{font-size:var(--fs-sm);font-weight:900;color:var(--green)}");
-    expect(APP).toContain('color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"');
-    expect(APP).toContain('style={{color:saldo>=0?"var(--green)":C.red}}');
+    expect(APP).toContain('color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"');
+    expect(APP).toContain('style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}');
   });
   it("Notfall : le titre se lit en sombre, et « 112 » est blanc sur rouge (il était vert foncé, 2,1:1)", () => {
     expect(CSS).toContain("[data-theme=dark] .notfall b{color:var(--tx-body)}");

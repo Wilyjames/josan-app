@@ -39,7 +39,7 @@ describe("WIRTSCHAFTS-ALARME ▸ Öffnen — une ouverture qui se voit", () => {
   });
 
   it("la ligne du Pilotage porte data-baustelle et se laisse focaliser (tabIndex -1)", () => {
-    expect(jsx).toMatch(/<tr key=\{r\.baustelle\} style=\{\{ cursor: "pointer" \}\} data-baustelle=\{r\.baustelle\} tabIndex=\{-1\}/);
+    expect(jsx).toMatch(/<tr (?:data-anker="[^"]*" )?key=\{r\.baustelle\} style=\{\{ cursor: "pointer" \}\} data-baustelle=\{r\.baustelle\} tabIndex=\{-1\}/);
   });
 
   it("le saut ne lit pas l'horloge pendant le rendu (compteur, jamais Date.now)", () => {

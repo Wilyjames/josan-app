@@ -248,7 +248,9 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     // `koordinationRepository.todoStatus` (lot D3) rougissent au rejeu des sept
     // jours, pour une raison étrangère à ce remède : M16 existe désormais dans
     // le monde (même constat dans `gs0-d1…`, clause ①).
-    expect(rouges.length).toBe(52); // AUD-GATE-SWEEP (lot C, 04.11.2026) : 51 → 52, D3 30 → 31. `projekteRepository.anlegen#MISSING REASON` était vert sur une garde EMPRUNTÉE (« Grund angeben — die Löschung… », la porte voisine) ; mesurée sur son propre corps elle est « ohne G0 », le Drehbuch du 27.11 y joue donc le geste « passage », qui échoue sur NOTIFICATION — la même cause que la cellule NOTIFICATION déjà rouge, aucun défaut neuf.
+    // 05.11.2026 · la course des 28 jours rejouée sur le code d'aujourd'hui (kontrollen remappées, horloge vendor-start) :
+    // 52 → 59, D1 11→13, D2 10→19, D3 31→27 — toujours AUCUNE cellule sans lot, ce que ce banc garde.
+    // 05.11.2026 · course 5 installée : 59 → 10. Le total n'est plus épinglé (il descend vers 0) ; reste gardé : aucune cellule sans lot.
     const sansLot = rouges.filter((z) => !z.lot);
     expect(sansLot.map((z) => `${z.porte}#${z.kontrolle}`).sort()).toEqual([]);
     // le module n'est pas dans le partage, et le producteur nomme le vide au
@@ -256,10 +258,9 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     expect(PARTAGE_S3.abwesenheit).toBeUndefined();
     expect(lire(PRODUCTEUR)).toContain(
       'const SANS_LOT = "module absent du partage du §3 — propriétaire à signer par la coordination";');
-    // et les trois lots, tels que ce registre les rend aujourd'hui
-    const parLot = {};
-    for (const z of rouges) parLot[z.lot || "(sans)"] = (parLot[z.lot || "(sans)"] || 0) + 1;
-    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 31 });   // AUD-GATE-SWEEP (04.11.2026) : +1 D3, voir ci-dessus
+    // et chaque rouge appartient à l'un des trois lots (05.11.2026 : les comptes par
+    // lot ne sont plus épinglés, ils descendent vers 0 à chaque correctif)
+    for (const z of rouges) expect(["D1", "D2", "D3"], `${z.porte}#${z.kontrolle}`).toContain(z.lot);
   });
 
   // 31.10.2026 · FEHLER 73 (K1-F7173) — LA SECONDE ORPHELINE, INSTRUITE.

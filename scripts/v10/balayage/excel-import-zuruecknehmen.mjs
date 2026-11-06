@@ -73,6 +73,7 @@
 //  Le parseur de l'app tire i18n.js, qui laisse un minuteur vivant : le
 //  processus se termine donc par un exit explicite.
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
@@ -536,6 +537,7 @@ const main = async () => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("excel-import-zuruecknehmen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   // i18n.js (tiré par le parseur) laisse un minuteur vivant : on sort explicitement.
   main().then((code) => process.exit(code), (e) => { console.log(`ROUGE · ${e.message}`); process.exit(1); });
 }

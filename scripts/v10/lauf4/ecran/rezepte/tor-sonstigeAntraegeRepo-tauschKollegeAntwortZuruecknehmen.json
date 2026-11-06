@@ -1,0 +1,21 @@
+{
+  "familie": "tor-sonstigeAntraegeRepo-tauschKollegeAntwortZuruecknehmen",
+  "schirm": "antr",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen"
+  ],
+  "schritte": [
+    {
+      "fuelle": "[data-anker=\"antrag.kollege-antwort-grund\"][data-id=\"${eingabe.id}\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"antrag.kollege-antwort-zuruecknehmen\"][data-id=\"${eingabe.id}\"]"
+    }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b (git show 1b043f71b:src/modules/antraege/components/SonstigeAntraegeBereich.jsx). Vue bureau « antr », carte AntragKarte (data-anker={\"antrag.\" + a.id}, :168). Bloc « LA PAROLE DU COLLÈGUE SE REPREND » (:276-293, div.antrag-kollege-antwort :278), rendu si a.typ === \"tausch\" && a.kollegeAntwort && pas umgesetzt/genehmigt, et seulement si kannBearbeiten(drole, a.typ) : textarea data-anker=\"antrag.kollege-antwort-grund\" data-id={a.id} (:287), bouton data-anker=\"antrag.kollege-antwort-zuruecknehmen\" data-id={a.id} (:289), disabled tant que le motif est vide (:289-290 — les variantes ohne-grund portent grund \"\" : le clic trouve un bouton inactif, c'est le refus attendu). Le bouton appelle kollegeAntwortZurueck (:151-159) → sa.tauschKollegeAntwortZuruecknehmen({ id: a.id, grund: notiz, akteur: drole, rolle: drole }) (:154), sans frage(). eingabe.id est réel (« vt2609-av-m09-tausch », « vt2609-av-m13-tausch-0412 »). NOM DU FICHIER RACCOURCI (« Repo » pour « Repository ») : rezepte.mjs:52 borne familie à 61 caractères, et tor-sonstigeAntraegeRepository-tauschKollegeAntwortZuruecknehmen en compte 65 ; l'appariement se fait par « toren », qui garde le nom entier de la porte."
+}

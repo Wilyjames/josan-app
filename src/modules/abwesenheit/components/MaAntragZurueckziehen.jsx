@@ -1,0 +1,62 @@
+// ============================================================
+//  06.11.2026 · K3/fn-retours — « ANTRAG ZURÜCKZIEHEN » : le Mitarbeiter
+//  reprend SA demande d'absence tant que personne n'a tranché
+//  (`abwesenheitTor.zurueckziehen`, FEHLER 71). Monté par `MaAntraege`
+//  (App.jsx, une seule ligne) pour chaque demande de l'homme.
+//
+//  · N'EXISTE que derrière `read_from["abwesenheit:selbstrueckzug"] = "an"`
+//    (éteint par défaut) ; seulement sur une demande NON tranchée, jamais en
+//    vue empruntée (`nurLesen`). `schalter:` n'est pas passé : la décision
+//    reste à `read_from`.
+//  · Deux étapes avant l'écriture : la question, puis « Ja, zurücknehmen »
+//    avec un motif obligatoire.
+//  · Le mois clos est refusé PAR LA PORTE (texte nommé) ; les refus du
+//    serveur (droit, ligne d'un autre, déjà tranchée) sont affichés nommés.
+//  · La porte écrit par `sSet` de la clé (comme `schreibe: "direkt"`) ; la
+//    ligne se peint ensuite « zurückgezogen » sans attendre le rechargement.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+import { schalterAn } from "../../../data/backendFlag.js";
+import { berlinDatum } from "../../../lib/dates.js";
+import { abwesenheitTor, zeilenSchreiber, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
+import { abwesenheitUnentschieden } from "../logic.js";
+
+export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false }) {
+  const [weg, setWeg] = useState(false);
+  let an;
+  try { an = schalterAn(SELBSTRUECKZUG_SCHALTER) === true; } catch { an = false; }
+  if (weg) return <span className="hint" data-anker="ma-antrag-zurueckgezogen">{tt("zurückgezogen")}</span>;
+  if (!an || nurLesen || !antrag || !abwesenheitUnentschieden(antrag.status)) return null;
+  const meld = (t, art) => { if (toast) toast(t, art); };
+  const los = async () => {
+    try {
+      const ja = await frage({
+        titel: tt("Antrag zurückziehen?"),
+        text: `${tt(antrag.typ === "krank" ? "Krankmeldung" : "Urlaub")}${antrag.von ? ` · ${berlinDatum(antrag.von)}→${berlinDatum(antrag.bis || antrag.von)}` : ""}`,
+        gefahr: true, okLabel: tt("Weiter"),
+      });
+      if (!ja) return;
+      const z = await frage({
+        titel: tt("Wirklich zurücknehmen?"), gefahr: true,
+        eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true },
+        okLabel: tt("Ja, zurücknehmen"),
+      });
+      const grund = z && z.ok ? String(z.text || "").trim() : "";
+      if (!grund) return;
+      const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: zeilenSchreiber(antrag.id) });
+      if (r.ok) { setWeg(true); meld(tt("Antrag zurückgezogen")); return; }
+      if (r.aus) meld(tt("Das Zurückziehen ist nicht freigeschaltet"), "err");
+      else if (r.monatZu) meld(r.monatZu, "err");
+      else if (r.fehlt) meld(tt("Dieser Antrag existiert nicht mehr"), "err");
+      else if (r.fremd) meld(tt("Dieser Antrag gehört nicht dir"), "err");
+      else if (r.entschieden) meld(tt("Über diesen Antrag ist schon entschieden"), "err");
+      else meld(tt("Zurückziehen fehlgeschlagen"), "err");
+    } catch (e) { meld(tt((e && e.message) || "Zurückziehen fehlgeschlagen"), "err"); }
+  };
+  return (
+    <button type="button" className="btn-ghost sm" data-anker="ma-antrag-zurueckziehen" onClick={los}>
+      ↩ {tt("Antrag zurückziehen")}</button>
+  );
+}
