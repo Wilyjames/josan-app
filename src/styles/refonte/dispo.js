@@ -177,7 +177,19 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .wm-card .wm-dup,.shell .wm-card .wm-del{opacity:1}
  /* vue Linien : la maison les fait flotter PAR-DESSUS le pied de la carte (wochenplan.js:271), donc sur
     « 2/3 bestätigt » et ⚠. Visibles en permanence, ils y auraient pris le clic (relecture du coordinateur,
-    GO 03:05). Ils restent donc DANS la rangée, comme au toucher (wochenplan.js:285), à 24 px. */
- .shell .wm .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm .wm-linien .wm-card .wm-k1 .wm-del,.shell .wm .wm-linien .wm-card .wm-k1 .wm-ztag{display:inline-flex;position:static;box-shadow:none;flex:none}
+    GO 03:05). */
+ .shell .wm .wm-linien .wm-card .wm-k1 .wm-dup,.shell .wm .wm-linien .wm-card .wm-k1 .wm-del{display:inline-flex;box-shadow:none}
+}
+/* 06.11 (correctif a3) : DANS la rangée de l'heure (position:static), les trois gestes de 24 px n'y tenaient
+   pas : l'heure tombait à 0 px de large à 1440, 1100 et 800 px, × sortait de la carte (1440) et ⟳ × en
+   étaient rognés (1100, 800), la rangée grandissait de 6 px et le pied sortait de la case en Übersicht.
+   Ils gardent la place que la maison leur donne (wochenplan.js : en bas à droite, 5 / 33 / 61 px du bord),
+   mais dans une ligne réservée sous l'heure, et la case grandit d'autant (24 + 4 px) : l'équipe et le pied
+   gardent leur hauteur. */
+@media screen and (min-width:621px) and (hover:hover){
+ .shell .wm .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:178px}
+ .shell .wm.wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:150px}
+ .shell .wm.wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
+ .shell .wm .wm-linien .wm-card .wm-k1{position:relative;padding-bottom:31px}
 }
 `;
