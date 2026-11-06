@@ -274,7 +274,11 @@ describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
   });
 
   it("der Mitarbeiter behält seine Part (MA-Projektion unverändert)", async () => {
-    for (const k of Object.keys(RECHT)) expect(await sicht(MA, k), k).toEqual(VORHER.ma[k]);
+    // notation-brett 07.11.2026 (20261107132500, N-3 Wortlaut 32) : le barème `regeln` quitte la part MA de
+    // state:notation ; le reste de sa part est inchangé.
+    const ohneRegeln = (k, v) => (k === "state:notation" && v && v.wert
+      ? { ...v, wert: Object.fromEntries(Object.entries(v.wert).filter(([f]) => f !== "regeln")) } : v);
+    for (const k of Object.keys(RECHT)) expect(await sicht(MA, k), k).toEqual(ohneRegeln(k, VORHER.ma[k]));
   });
 
   it("③ Kopplung : Menü vergeben ⇒ ganz lesbar ; Menü entziehen ⇒ nur noch Projektion", async () => {
