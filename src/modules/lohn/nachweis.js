@@ -437,21 +437,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // dans l'Ist serait circulaire.
   const azkKategorien = R2(zeilen
     .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && upRegelNeu(sd, z.datum || monat) && katLohn.je.up && !katLohn.je.up.bezahlt))   // QCM W1I.5 : la Schulung ne se crédite que si elle est du temps de travail PAYÉ (B3 : Vollzeit) · B-05 (K1E-16) : seulement à partir du Stichtag `sd.upRegelAb` ; avant, toute UP reste dans l'Ist
-    .reduce((s, z) => s + z.std, 0));
-  // 06.11.2026 · AUDIT L-B1 (décision A, 20261106T205849Z-A-B-7h5o, point 4) — LE KRANK NON PAYÉ NE CRÉE PAS D'AUFBAU.
-  // Mesuré : Werkstudent 80 h travaillées (= Soll) + 16 h Krank non payé (n°64) → Ist 96 → Aufbau 16 h
-  // « einbehalten » en octobre (−240 €), versé en novembre (+240 €) : le Krank non payé finissait payé,
-  // décalé d'un mois, et le mois de la maladie amputé. azkFolgemonat.js : « Ist = Arbeit + BEZAHLTE Abwesenheiten ».
-  // n°104 reste vrai : une heure non payée COMBLE le Soll (Lili, 15 h + 8 h Krank → Ist 23, pas 15),
-  // elle ne le DÉPASSE jamais. Le plafond se pose plus bas, quand le Soll est connu (`azkIstMitSoll`).
-  const katBezahltAm = (z) => { const zk = zeitKategorie(z.als); return !!(zk && zk.bezahlt && absenzBezahlt(sd, ma, zk.id, z.datum)); };   // la règle même de kategorienLohn (lib/lohn.js), ligne par ligne
-  const azkKatUnbezahlt = R2(zeilen
-    .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && upRegelNeu(sd, z.datum || monat) && katLohn.je.up && !katLohn.je.up.bezahlt)
-      && !katBezahltAm(z))
-    .reduce((s, z) => s + z.std, 0));
-  const azkIstBasis = R2(einsatzStd + azkKategorien - azkKatUnbezahlt);
-  const azkIstMitSoll = (soll) => R2(azkIstBasis + (Number.isFinite(+soll) && +soll > 0 ? Math.min(azkKatUnbezahlt, Math.max(0, +soll - azkIstBasis)) : azkKatUnbezahlt));
-  const azkIstStunden = R2(einsatzStd + azkKategorien);
+    .reduce((s, z) => s + z.std, 0)); const katBezahltAm = (z) => { const zk = zeitKategorie(z.als); return !!(zk && zk.bezahlt && absenzBezahlt(sd, ma, zk.id, z.datum)); }, azkKatUnbezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && upRegelNeu(sd, z.datum || monat) && katLohn.je.up && !katLohn.je.up.bezahlt) && !katBezahltAm(z)).reduce((s, z) => s + z.std, 0)), azkIstBasis = R2(einsatzStd + azkKategorien - azkKatUnbezahlt);   // 06.11.2026 · AUDIT L-B1 (décision A 20261106T205849Z-A-B-7h5o, pt 4) — LE KRANK NON PAYÉ NE CRÉE PAS D'AUFBAU. Mesuré : Werkstudent 80 h (= Soll) + 16 h Krank non payé (n°64) → Ist 96 → Aufbau 16 h « einbehalten » (−240 € en octobre, +240 € en novembre) : le Krank non payé finissait payé, décalé d'un mois (azkFolgemonat.js : « Ist = Arbeit + BEZAHLTE Abwesenheiten »). n°104 reste vrai : une heure non payée COMBLE le Soll (Lili 15 h + 8 h Krank → Ist 23), elle ne le DÉPASSE jamais (`azkIstMitSoll`, la même règle de paie que kategorienLohn ligne par ligne)
+  const azkIstStunden = R2(einsatzStd + azkKategorien), azkIstMitSoll = (soll) => R2(azkIstBasis + (Number.isFinite(+soll) && +soll > 0 ? Math.min(azkKatUnbezahlt, Math.max(0, +soll - azkIstBasis)) : azkKatUnbezahlt));
   // n°230 : chaque `summe` ci-dessous est une LIGNE D'ARGENT (une Lohnart du
   // mois). Son arrondi ne s'écrit plus ici : il vit dans
   // `lib/lohn.js#geldLinie`, la même autorité que lit la porte de la paie.
