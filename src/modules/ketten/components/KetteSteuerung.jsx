@@ -48,6 +48,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
           <div className="kf-lt-akt" style={{ marginTop: 6 }}>
             <button type="button" className="btn-danger sm" data-anker="kette.abbrechen-bestaetigen"
               disabled={laeuft || !fertig}
+              title={laeuft ? tt("Wird gerade ausgeführt …") : !fertig ? tt(STEUER_WORT.grundFehlt) : ""}
               onClick={async () => { const ok = await onAbbrechen(grund.trim()); if (ok !== false) { setOffen(false); setGrund(""); } }}>
               {tt(STEUER_WORT.abbrechenJa)}</button>
             <button type="button" className="btn-ghost sm" data-anker="kette.abbrechen-zurueck"
