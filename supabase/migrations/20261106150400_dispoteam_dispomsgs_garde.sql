@@ -116,6 +116,13 @@ drop trigger if exists trg_00_dispomsgs_garde on public.app_state;
 create trigger trg_00_dispomsgs_garde before insert or update or delete on public.app_state
   for each row execute function public.dispo_dispomsgs_garde();
 
+-- c15-38-10 ④ (reprise 3) : keine Funktion in public für anon. ist_testkonto (140000) und
+-- dispo_anzeige_vorname (150100) erbten EXECUTE über PUBLIC ; authenticated/service_role behalten es.
+revoke execute on function public.ist_testkonto(text) from public, anon;
+revoke execute on function public.dispo_anzeige_vorname(text, text) from public, anon;
+grant execute on function public.ist_testkonto(text) to authenticated, service_role;
+grant execute on function public.dispo_anzeige_vorname(text, text) to authenticated, service_role;
+
 -- ② Hilfen (intern) ------------------------------------------
 create or replace function public._dispo_nachricht_ich(out o_id uuid, out o_email text, out o_name text)
 language plpgsql
