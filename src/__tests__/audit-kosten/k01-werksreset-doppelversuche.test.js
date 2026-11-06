@@ -1,7 +1,7 @@
 // AUDIT-KOSTEN K01 — werksReset laisse les saisies doppelVersuche / doppelFreigaben dans state:fuelreq.
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo, sGet, sSet, setGlobalDemo } from "../lib/storage.js";
-import { werksReset } from "../modules/demo/global.js";
+import { MEM, setDemo, sGet, sSet, setGlobalDemo } from "../../lib/storage.js";
+import { werksReset } from "../../modules/demo/global.js";
 
 beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 

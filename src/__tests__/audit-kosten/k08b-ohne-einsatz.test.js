@@ -3,7 +3,7 @@
 // va dans la ligne « Kraftstoff ohne Einsatz » de la carte, dans sa période. Total = Statistik.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, imZeitraum, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
+import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, imZeitraum, OHNE_EINSATZ } from "../../modules/statistik/finanzenKraftstoff.js";
 
 const E = (id, baustelle, tag, net) => ({ id, baustelle, date: new Date(tag + "T08:00:00"), net });
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -36,7 +36,7 @@ describe("K08b — jamais perdue", () => {
     expect(imZeitraum("2026-11-09", { mode: "woche", montag: "2026-11-02" })).toBe(false);
   });
   it("la carte Finanzen range la ligne dans ses quatre tables", () => {
-    const src = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+    const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     const fv = src.slice(src.indexOf("function FinanzenView("), src.indexOf("function FinanzenView(") + 40000);
     expect((fv.match(/ohneEinsatzEinbuchen\(agg\(/g) || []).length, "byTag, byBst, byFn, byKunde").toBe(4);
   });

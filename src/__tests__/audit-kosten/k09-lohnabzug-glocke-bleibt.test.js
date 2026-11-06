@@ -2,9 +2,9 @@
 // kraftstoff/repository.js:1834-1840) n'est jamais retirée : après confirmation (ou refus),
 // la Lohnbuchhaltung garde une demande d'action déjà tranchée.
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../lib/storage.js";
-import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
-import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { kraftstoffRepository } from "../../modules/kraftstoff/repository.js";
+import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 
 const MA = { id: "ma-test", name: "Test Fahrer" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });

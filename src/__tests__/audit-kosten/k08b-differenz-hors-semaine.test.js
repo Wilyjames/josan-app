@@ -3,8 +3,8 @@
 // Prüfung (décision 33) et la Rückzahlung du jour où elle est soldée : sans Einsatz du chantier
 // cette semaine-là, la correction se perd → Finanzen montre l'avance brute, la Statistik le net.
 import { describe, it, expect } from "vitest";
-import { kostenAusKraftstoff } from "../modules/statistik/sammler.js";
-import { kraftstoffJeEinsatz } from "../modules/statistik/finanzenKraftstoff.js";
+import { kostenAusKraftstoff } from "../../modules/statistik/sammler.js";
+import { kraftstoffJeEinsatz } from "../../modules/statistik/finanzenKraftstoff.js";
 
 describe("K08b", () => {
   it("Beleg 75 € contrôlé deux semaines après la Schicht : Finanzen = Statistik = 75 €", () => {

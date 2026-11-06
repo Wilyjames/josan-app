@@ -1,9 +1,9 @@
 // AUDIT-KOSTEN K02 — « fehlendes Geld » gebucht, danach kommt der Tankbeleg doch :
 // la dette est comptée deux fois (storno_vorschuss + tankbeleg_differenz).
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../lib/storage.js";
-import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
-import { _resetDemo } from "../modules/notifications/repository.js";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { kraftstoffRepository } from "../../modules/kraftstoff/repository.js";
+import { _resetDemo } from "../../modules/notifications/repository.js";
 
 const MA = { id: "ma-test", name: "Test Fahrer" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
