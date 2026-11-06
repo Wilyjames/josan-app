@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T23:11:56.968Z",
+ "erzeugtAm": "2026-11-06T00:51:31.094Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,12 +13,12 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2877,
+  "ancresDansLeCode": 2885,
   "vues": 77,
-  "ancresIntrouvables": 474,
-  "avecCandidate": 225,
-  "sansCandidate": 249,
-  "lecturesConcernees": 1351,
+  "ancresIntrouvables": 436,
+  "avecCandidate": 196,
+  "sansCandidate": 240,
+  "lecturesConcernees": 1199,
   "lecturesTotales": 13593
  },
  "parVue": {
@@ -8408,6 +8408,11 @@
     "zeile": 734
    },
    {
+    "anker": "statistiker-masse-ablehnen",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 598
+   },
+   {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 869
@@ -8823,6 +8828,16 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "master-backup-rueckgaengig",
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "zeile": 1382
+   },
+   {
+    "anker": "master-lese-umschalter",
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "zeile": 1248
    }
   ],
   "dokumentation": [
@@ -15057,6 +15072,11 @@
     "zeile": 44
    },
    {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 832
+   },
+   {
     "anker": "teamleiter-aufgabe-statut",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1006
@@ -18319,6 +18339,11 @@
     "zeile": 1201
    },
    {
+    "anker": "lohn-buero-pruefen",
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "zeile": 915
+   },
+   {
     "anker": "lohn-export-datev",
     "datei": "src/modules/lohn/components/LohnBereich.jsx",
     "zeile": 1117
@@ -18332,6 +18357,16 @@
     "anker": "lohn-freigeben",
     "datei": "src/modules/lohn/components/LohnBereich.jsx",
     "zeile": 1393
+   },
+   {
+    "anker": "lohn-klaerung-anlegen",
+    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+    "zeile": 238
+   },
+   {
+    "anker": "lohn-klaerung-geklaert",
+    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+    "zeile": 424
    },
    {
     "anker": "lohn-konfig-auto",
@@ -19246,6 +19281,11 @@
     "anker": "ma-antrag-kraftstoff",
     "datei": "src/legacy/App.jsx",
     "zeile": 21510
+   },
+   {
+    "anker": "ma-antrag-status",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21556
    },
    {
     "anker": "ma-antrag-urlaub",
@@ -28681,6 +28721,11 @@
     "zeile": 734
    },
    {
+    "anker": "statistiker-masse-ablehnen",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 598
+   },
+   {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 869
@@ -30261,6 +30306,11 @@
     "zeile": 734
    },
    {
+    "anker": "statistiker-masse-ablehnen",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 598
+   },
+   {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 869
@@ -30706,6 +30756,11 @@
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 734
+   },
+   {
+    "anker": "statistiker-masse-ablehnen",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 598
    },
    {
     "anker": "statistiker-simulation",
@@ -31502,6 +31557,11 @@
     "zeile": 44
    },
    {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 832
+   },
+   {
     "anker": "teamleiter-aufgabe-statut",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1006
@@ -31747,6 +31807,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 832
    },
    {
     "anker": "teamleiter-aufgabe-statut",
@@ -33611,6 +33676,11 @@
     "zeile": 44
    },
    {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 832
+   },
+   {
     "anker": "teamleiter-aufgabe-statut",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 1006
@@ -33639,31 +33709,11 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "U-BK-03": {
-   "lohnauto › buero-kalender": {
-    "gestes": [
-     "2026-11-27|lohn|buero-kalender-lesen|november#v3",
-     "2026-11-28|lohn|funktion|U-BK-03#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "U-BK-04": {
    "lohnauto › buero-kalender": {
     "gestes": [
      "2026-11-28|lohn|funktion|U-BK-03#v3",
      "2026-12-02|lohn|buero-kalender-lesen|november#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "U-BK-05": {
-   "lohnauto › buero-kalender": {
-    "gestes": [
-     "2026-11-26|lohn|funktion|lohn-buero-abschluss#v3",
-     "2026-11-28|lohn|funktion|U-BK-05#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -33689,28 +33739,10 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "U-ZE-07": {
-   "zeiterfassung": {
-    "gestes": [
-     "2026-11-30|einsatzleiter|funktion|U-ZE-07#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "U-ZE-08": {
    "zeiterfassung": {
     "gestes": [
      "2026-11-30|mitarbeiter|funktion|U-ZE-08#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "U-ZE-09": {
-   "zeiterfassung": {
-    "gestes": [
-     "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -33959,58 +33991,6 @@
     ]
    }
   },
-  "assistent.antwort": {
-   "assistent": {
-    "gestes": [
-     "2026-11-27|master|assistent-zahlen|10-fragen#v3",
-     "2026-11-27|master|assistent-vorlesen|antwort#v3",
-     "2026-11-28|master|verbunden-dossier|fakten#v3"
-    ],
-    "ancresDeLaVue": 106,
-    "candidates": [
-     {
-      "anker": "assistent.relais-antwort",
-      "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-      "zeile": 704
-     },
-     {
-      "anker": "assistent.auftraege",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 53
-     },
-     {
-      "anker": "assistent.auftraege.leer",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 71
-     },
-     {
-      "anker": "assistent.auftraege.ungelesen",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 69
-     },
-     {
-      "anker": "assistent.auftraege.wartet",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 64
-     },
-     {
-      "anker": "assistent.auftraege.zahl",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 57
-     },
-     {
-      "anker": "assistent.auftrag",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 80
-     },
-     {
-      "anker": "assistent.auftrag.annehmen",
-      "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-      "zeile": 97
-     }
-    ]
-   }
-  },
   "baustellen-checkliste-r1": {
    "baustellen-checkliste": {
     "gestes": [
@@ -34036,15 +34016,6 @@
    "baustellen-checkliste": {
     "gestes": [
      "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r3#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "baustellen-checkliste-r4": {
-   "baustellen-checkliste": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r4#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -34101,15 +34072,6 @@
    "bericht-leser": {
     "gestes": [
      "2026-11-29|teamleiter|funktion|bl-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "bl-r2": {
-   "bericht-leser": {
-    "gestes": [
-     "2026-11-29|teamleiter|funktion|bl-r2#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -34234,7 +34196,7 @@
      "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
      "2026-12-14|teamleiter|aufgabe-pruefen|M16-unterweisung#woche3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "bericht-leser-aufgabe",
@@ -34265,6 +34227,11 @@
       "anker": "bericht-leser-aufgabe-zeile",
       "datei": "src/modules/koordination/components/BerichtLeser.jsx",
       "zeile": 532
+     },
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
      },
      {
       "anker": "teamleiter-aufgabe-statut",
@@ -34384,7 +34351,7 @@
      "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
      "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -34617,7 +34584,7 @@
      "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
      "2026-12-14|fuhrpark|ereignisse-lesen|KA-VT2603#woche3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -34646,7 +34613,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -34730,7 +34697,7 @@
     "gestes": [
      "2026-11-28|gf|funktion|chefin-lohn-freigeben#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-freigabe-zurueck",
@@ -34781,7 +34748,7 @@
      "2026-11-26|lohn|funktion|lohn-monat-ouvrir#v3",
      "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -34916,7 +34883,7 @@
      "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
      "2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle"
     ],
-    "ancresDeLaVue": 49
+    "ancresDeLaVue": 50
    }
   },
   "chefin-pruefung-aufheben": {
@@ -34924,35 +34891,22 @@
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-pruefung-aufheben",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 870
+     },
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
      }
     ]
    }
   },
   "chefin-rentab-defizit": {
-   "defizit": {
-    "gestes": [
-     "2026-11-28|master|ansicht-oeffnen|defizit#v3"
-    ],
-    "ancresDeLaVue": 89,
-    "candidates": [
-     {
-      "anker": "statistik.rentabilitaet.herkunft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft-",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
-     }
-    ]
-   },
    "entscheidungen": {
     "gestes": [
      "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
@@ -34979,7 +34933,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -35050,7 +35004,7 @@
      "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-zuweisen#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-loeschen#v3"
     ],
-    "ancresDeLaVue": 49
+    "ancresDeLaVue": 50
    }
   },
   "chefin-vorschuss": {
@@ -35082,7 +35036,7 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-anlegen#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-pruefung#v3"
     ],
-    "ancresDeLaVue": 49
+    "ancresDeLaVue": 50
    }
   },
   "data-uw-stand": {
@@ -35186,21 +35140,6 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "dcz-r2": {
-   "datencenter": {
-    "gestes": [
-     "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3"
-    ],
-    "ancresDeLaVue": 46
-   },
-   "datencenter › zu-klaeren": {
-    "gestes": [
-     "2026-12-04|master|datencenter-zu-klaeren|dcz-r2#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "dcz-r3": {
    "datencenter › zu-klaeren": {
     "gestes": [
@@ -35216,7 +35155,7 @@
      "2026-11-27|k10-statistiker-defizit#deckung",
      "2026-12-10|k10-gf-defizit#deckung"
     ],
-    "ancresDeLaVue": 89
+    "ancresDeLaVue": 90
    }
   },
   "dg-sicherung": {
@@ -35224,7 +35163,7 @@
     "gestes": [
      "2026-12-12|master|datensicherung|vollbackup#woche3"
     ],
-    "ancresDeLaVue": 9
+    "ancresDeLaVue": 11
    }
   },
   "dokument-ansicht": {
@@ -35268,15 +35207,6 @@
    "dokument-ansicht": {
     "gestes": [
      "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r12#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "dokument-ansicht-r13": {
-   "dokument-ansicht": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r13#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -35462,15 +35392,6 @@
    "dokument-ansicht": {
     "gestes": [
      "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r8#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "dokument-ansicht-r9": {
-   "dokument-ansicht": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r9#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -35696,7 +35617,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -35984,59 +35905,6 @@
       "anker": "bau-postfach.checkliste",
       "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
       "zeile": 1267
-     }
-    ]
-   }
-  },
-  "einsatzleiter-praesenz-kontrolle": {
-   "durchfuehrung": {
-    "gestes": [
-     "2026-11-26|teamleiter|funktion|teamleiter-praesenz-kontrolle#v3",
-     "2026-11-28|mitarbeiter|funktion|mitarbeiter-checkin#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-klaerung-ln#v3",
-     "2026-11-29|mitarbeiter|funktion|mitarbeiter-anwesenheit#v3"
-    ],
-    "ancresDeLaVue": 107,
-    "candidates": [
-     {
-      "anker": "einsatzleiter-durch-klaerung-ln",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 423
-     },
-     {
-      "anker": "einsatzleiter-durch-klaerung-lohn",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 452
-     },
-     {
-      "anker": "einsatzleiter-durch-zuruecknehmen",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 587
-     },
-     {
-      "anker": "einsatzleiter-plan-semaine-naviguer",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 3409
-     },
-     {
-      "anker": "ze-chip-praesenz",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1207
-     },
-     {
-      "anker": "ze-praesenz-grund",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1225
-     },
-     {
-      "anker": "ze-praesenz-grund-hinweis",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1237
-     },
-     {
-      "anker": "ze-praesenz-wahl",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1213
      }
     ]
    }
@@ -36605,15 +36473,6 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "fav-r2": {
-   "nav-favoriten": {
-    "gestes": [
-     "2026-11-28|einsatzleiter|funktion|fav-r2#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "fuhrpark-ereignis-loeschen": {
    "fzereignis": {
     "gestes": [
@@ -36724,9 +36583,9 @@
    "fzprotokoll": {
     "gestes": [
      "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
-     "2026-11-26|fuhrpark|protokoll-unterschreiben|F-VT2601-M03#v3",
-     "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
-     "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle"
+     "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle",
+     "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
+     "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
     "ancresDeLaVue": 63,
     "candidates": [
@@ -36948,7 +36807,7 @@
      "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
      "2026-11-29|teamleiter|falscher-akteur|dokumentation-schwellen#v3"
     ],
-    "ancresDeLaVue": 9
+    "ancresDeLaVue": 11
    }
   },
   "heute-r1": {
@@ -37259,56 +37118,6 @@
    }
   },
   "hoch474-datencenter": {
-   "datencenter": {
-    "gestes": [
-     "2026-12-06|master|erfahrung-375|master#v3",
-     "2026-12-06|master|erfahrung-dunkel|master#v3",
-     "2026-12-06|master|erfahrung-140|master#v3"
-    ],
-    "ancresDeLaVue": 46,
-    "candidates": [
-     {
-      "anker": "datencenter",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 413
-     },
-     {
-      "anker": "datencenter.blick.dokumente",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 456
-     },
-     {
-      "anker": "datencenter.blick.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 457
-     },
-     {
-      "anker": "datencenter.blick.situationen",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 459
-     },
-     {
-      "anker": "datencenter.blicke",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 452
-     },
-     {
-      "anker": "datencenter.dokument.",
-      "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-      "zeile": 651
-     },
-     {
-      "anker": "datencenter.dossiers",
-      "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-      "zeile": 43
-     },
-     {
-      "anker": "datencenter.dossiers.deckung",
-      "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-      "zeile": 68
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-datencenter#v3"
@@ -37318,14 +37127,6 @@
    }
   },
   "hoch474-defizit": {
-   "defizit": {
-    "gestes": [
-     "2026-12-09|statistiker|erfahrung-375|statistiker#v3",
-     "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
-     "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
-    ],
-    "ancresDeLaVue": 89
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-defizit#v3"
@@ -37341,7 +37142,7 @@
      "2026-12-06|master|erfahrung-dunkel|master#v3",
      "2026-12-06|master|erfahrung-140|master#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "diagnose.dispo-praesenz",
@@ -37383,56 +37184,6 @@
    }
   },
   "hoch474-dokumente": {
-   "dokumente": {
-    "gestes": [
-     "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
-     "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
-     "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
-    ],
-    "ancresDeLaVue": 95,
-    "candidates": [
-     {
-      "anker": "dokumente",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 3110
-     },
-     {
-      "anker": "verwaltung-dokument-entfernen-retour",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1434
-     },
-     {
-      "anker": "verwaltung-dokument-pruefen",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1386
-     },
-     {
-      "anker": "verwaltung-radare-dokumente",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 296
-     },
-     {
-      "anker": "verwaltung.dokument",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1358
-     },
-     {
-      "anker": "verwaltung.dokument-anfordern",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 181
-     },
-     {
-      "anker": "verwaltung.dokument-form",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1324
-     },
-     {
-      "anker": "verwaltung.dokument-geprueft",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1397
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-26|mitarbeiter|funktion|hoch474-dokumente#v3"
@@ -37541,21 +37292,6 @@
    }
   },
   "hoch474-fuel": {
-   "fuel": {
-    "gestes": [
-     "2026-12-06|kraftstoff|erfahrung-375|kraftstoff#v3",
-     "2026-12-06|kraftstoff|erfahrung-dunkel|kraftstoff#v3",
-     "2026-12-06|kraftstoff|erfahrung-140|kraftstoff#v3"
-    ],
-    "ancresDeLaVue": 70,
-    "candidates": [
-     {
-      "anker": "fuel",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15039
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-fuel#v3"
@@ -37583,25 +37319,6 @@
    }
   },
   "hoch474-fzfahrten": {
-   "fzfahrten": {
-    "gestes": [
-     "2026-12-07|fuhrpark|t10-8-fahrzeugpostfach|KL-VT2607#v3",
-     "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3"
-    ],
-    "ancresDeLaVue": 63,
-    "candidates": [
-     {
-      "anker": "fuhrpark-fahrten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1984
-     },
-     {
-      "anker": "fzfahrten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1933
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3"
@@ -37687,46 +37404,6 @@
    }
   },
   "hoch474-fzprotokoll": {
-   "fzprotokoll": {
-    "gestes": [
-     "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
-     "2026-12-09|fuhrpark|erfahrung-dunkel|fuhrpark#v3",
-     "2026-12-09|fuhrpark|erfahrung-140|fuhrpark#v3"
-    ],
-    "ancresDeLaVue": 63,
-    "candidates": [
-     {
-      "anker": "fp.protokoll-unterschrift",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1254
-     },
-     {
-      "anker": "fuhrpark-protokoll-papier-hochladen",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1344
-     },
-     {
-      "anker": "fuhrpark-protokoll-unterschreiben",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1343
-     },
-     {
-      "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1257
-     },
-     {
-      "anker": "fz-prot-ma-unbekannt",
-      "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-      "zeile": 140
-     },
-     {
-      "anker": "fzprotokoll",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 2323
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-29|mitarbeiter|funktion|hoch474-fzprotokoll#v3"
@@ -37754,21 +37431,6 @@
    }
   },
   "hoch474-fzzuord": {
-   "fzzuord": {
-    "gestes": [
-     "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
-     "2026-12-09|fuhrpark|erfahrung-dunkel|fuhrpark#v3",
-     "2026-12-09|fuhrpark|erfahrung-140|fuhrpark#v3"
-    ],
-    "ancresDeLaVue": 63,
-    "candidates": [
-     {
-      "anker": "fzzuord",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 2321
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-29|mitarbeiter|funktion|hoch474-fzzuord#v3"
@@ -37817,7 +37479,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -37885,21 +37547,6 @@
    }
   },
   "hoch474-loehne": {
-   "loehne": {
-    "gestes": [
-     "2026-12-06|lohn|erfahrung-375|lohn#v3",
-     "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
-     "2026-12-06|lohn|erfahrung-140|lohn#v3"
-    ],
-    "ancresDeLaVue": 31,
-    "candidates": [
-     {
-      "anker": "loehne-nur-lesen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 14071
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-loehne#v3"
@@ -37933,56 +37580,6 @@
    }
   },
   "hoch474-lohnauto": {
-   "lohnauto": {
-    "gestes": [
-     "2026-12-06|lohn|erfahrung-375|lohn#v3",
-     "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
-     "2026-12-06|lohn|erfahrung-140|lohn#v3"
-    ],
-    "ancresDeLaVue": 116,
-    "candidates": [
-     {
-      "anker": "chefin-lohn-abzuege",
-      "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-      "zeile": 127
-     },
-     {
-      "anker": "lohn-abschluss-erzwungen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 334
-     },
-     {
-      "anker": "lohn-abschluss-monatsende",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 439
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-bestaetigen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 451
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-grund",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 448
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-sicherung",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 472
-     },
-     {
-      "anker": "lohn-abschluss-schliessen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 332
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-26|mitarbeiter|funktion|hoch474-lohnauto#v3"
@@ -37992,52 +37589,9 @@
    }
   },
   "hoch474-lohnmonat": {
-   "lohnmonat": {
-    "gestes": [
-     "2026-12-06|lohn|erfahrung-375|lohn#v3",
-     "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
-     "2026-12-06|lohn|erfahrung-140|lohn#v3"
-    ],
-    "ancresDeLaVue": 94,
-    "candidates": [
-     {
-      "anker": "lohn-monat-sonderfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 16895
-     },
-     {
-      "anker": "lohn.betrag_hinweis",
-      "datei": "src/modules/lohn/components/LohnBetragHinweis.jsx",
-      "zeile": 20
-     },
-     {
-      "anker": "lohnmonat",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 16663
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-lohnmonat#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "hoch474-ma-antr": {
-   "ma-antr": {
-    "gestes": [
-     "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
-     "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3",
-     "2026-12-09|mitarbeiter|erfahrung-140|mitarbeiter#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "ma-tab:antr": {
-    "gestes": [
-     "2026-11-29|mitarbeiter|funktion|hoch474-ma-antr#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -38079,24 +37633,6 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "hoch474-ma-plan": {
-   "ma-plan": {
-    "gestes": [
-     "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
-     "2026-12-09|mitarbeiter|erfahrung-dunkel|mitarbeiter#v3",
-     "2026-12-09|mitarbeiter|erfahrung-140|mitarbeiter#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "ma-tab:plan": {
-    "gestes": [
-     "2026-11-28|mitarbeiter|funktion|hoch474-ma-plan#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "hoch474-ma-profil": {
    "ma-tab:profil": {
     "gestes": [
@@ -38127,56 +37663,6 @@
    }
   },
   "hoch474-material": {
-   "material": {
-    "gestes": [
-     "2026-12-08|material|erfahrung-375|material#v3",
-     "2026-12-08|material|erfahrung-dunkel|material#v3",
-     "2026-12-08|material|erfahrung-140|material#v3"
-    ],
-    "ancresDeLaVue": 162,
-    "candidates": [
-     {
-      "anker": "chefin-material-admin",
-      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-      "zeile": 1277
-     },
-     {
-      "anker": "mat-verbrauchsart-",
-      "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
-      "zeile": 64
-     },
-     {
-      "anker": "mat-verbrauchsart-ungelesen",
-      "datei": "src/modules/material/components/MaterialVerbrauchsart.jsx",
-      "zeile": 58
-     },
-     {
-      "anker": "mat-volet-abgleich",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15629
-     },
-     {
-      "anker": "mat-volet-ausgabe-rueckgabe",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15630
-     },
-     {
-      "anker": "mat-volet-bestand",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15618
-     },
-     {
-      "anker": "mat-volet-verbrauch",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15624
-     },
-     {
-      "anker": "mat-volet-woche",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 15616
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-28|mitarbeiter|funktion|hoch474-material#v3"
@@ -38186,21 +37672,6 @@
    }
   },
   "hoch474-matverfolgung": {
-   "matverfolgung": {
-    "gestes": [
-     "2026-12-08|material|erfahrung-375|material#v3",
-     "2026-12-08|material|erfahrung-dunkel|material#v3",
-     "2026-12-08|material|erfahrung-140|material#v3"
-    ],
-    "ancresDeLaVue": 97,
-    "candidates": [
-     {
-      "anker": "material.verfolgung-tab-",
-      "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-      "zeile": 833
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3"
@@ -38210,31 +37681,6 @@
    }
   },
   "hoch474-medizinisch": {
-   "medizinisch": {
-    "gestes": [
-     "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
-     "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
-     "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
-    ],
-    "ancresDeLaVue": 95,
-    "candidates": [
-     {
-      "anker": "medizinisch",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 3104
-     },
-     {
-      "anker": "verwaltung-medizinisch-hochladen",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 2566
-     },
-     {
-      "anker": "verwaltung-medizinisch-oeffnen",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 2631
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-26|mitarbeiter|funktion|hoch474-medizinisch#v3"
@@ -38322,56 +37768,6 @@
    }
   },
   "hoch474-plan": {
-   "plan": {
-    "gestes": [
-     "2026-12-09|einsatzleiter|erfahrung-375|einsatzleiter#v3",
-     "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
-     "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
-    ],
-    "ancresDeLaVue": 584,
-    "candidates": [
-     {
-      "anker": "wochenplan.zeile-hoch",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6819
-     },
-     {
-      "anker": "assistent.plan-satz",
-      "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-      "zeile": 743
-     },
-     {
-      "anker": "assistent.plan-satz-oeffnen",
-      "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-      "zeile": 744
-     },
-     {
-      "anker": "einsatzleiter-plan-kasten-poser",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 11141
-     },
-     {
-      "anker": "einsatzleiter-plan-material-auto",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 10574
-     },
-     {
-      "anker": "einsatzleiter-plan-schicht-supprimer",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6712
-     },
-     {
-      "anker": "einsatzleiter-plan-semaine-naviguer",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 3409
-     },
-     {
-      "anker": "plan",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 12201
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-plan#v3"
@@ -38381,56 +37777,6 @@
    }
   },
   "hoch474-postfach": {
-   "postfach": {
-    "gestes": [
-     "2026-12-06|lnb|erfahrung-375|lnb#v3",
-     "2026-12-06|lnb|erfahrung-dunkel|lnb#v3",
-     "2026-12-06|lnb|erfahrung-140|lnb#v3"
-    ],
-    "ancresDeLaVue": 121,
-    "candidates": [
-     {
-      "anker": "bau-postfach-ln",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 1341
-     },
-     {
-      "anker": "bau-postfach.akte",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 1264
-     },
-     {
-      "anker": "bau-postfach.checkliste",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 1267
-     },
-     {
-      "anker": "bau-postfach.foto-datei",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 639
-     },
-     {
-      "anker": "bau-postfach.foto-entfernen.",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 1475
-     },
-     {
-      "anker": "bau-postfach.foto-hochladen",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 641
-     },
-     {
-      "anker": "bau-postfach.foto-notiz",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 636
-     },
-     {
-      "anker": "bau-postfach.foto.",
-      "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "zeile": 1465
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-postfach#v3"
@@ -38508,21 +37854,6 @@
    }
   },
   "hoch474-qmcockpit": {
-   "qmcockpit": {
-    "gestes": [
-     "2026-12-08|qm|erfahrung-375|qm#v3",
-     "2026-12-08|qm|erfahrung-dunkel|qm#v3",
-     "2026-12-08|qm|erfahrung-140|qm#v3"
-    ],
-    "ancresDeLaVue": 52,
-    "candidates": [
-     {
-      "anker": "qmcockpit.tor",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 5709
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-qmcockpit#v3"
@@ -38548,7 +37879,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -38615,19 +37946,6 @@
    }
   },
   "hoch474-showroom": {
-   "showroom": {
-    "gestes": [
-     "2026-11-29|master|demo-daten|showroom#v3"
-    ],
-    "ancresDeLaVue": 1,
-    "candidates": [
-     {
-      "anker": "showroom",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 18213
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3"
@@ -38637,21 +37955,6 @@
    }
   },
   "hoch474-speicher": {
-   "speicher": {
-    "gestes": [
-     "2026-12-06|master|erfahrung-375|master#v3",
-     "2026-12-06|master|erfahrung-dunkel|master#v3",
-     "2026-12-06|master|erfahrung-140|master#v3"
-    ],
-    "ancresDeLaVue": 1,
-    "candidates": [
-     {
-      "anker": "speicher",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 14930
-     }
-    ]
-   },
    "telefon-hochformat-474": {
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|hoch474-speicher#v3"
@@ -38676,7 +37979,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -38705,7 +38008,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 89
+    "ancresDeLaVue": 90
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -38738,7 +38041,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -38999,7 +38302,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 49
+    "ancresDeLaVue": 50
    }
   },
   "iv-r1": {
@@ -39160,33 +38463,6 @@
    "kraftstoff-verbrauch-woche": {
     "gestes": [
      "2026-11-30|kraftstoff|funktion|kfv-r2#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "kfv-r3": {
-   "fuel": {
-    "gestes": [
-     "2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-     "2026-11-30|qm|falscher-akteur|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-     "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
-     "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle"
-    ],
-    "ancresDeLaVue": 70
-   },
-   "kraftstoff-verbrauch-woche": {
-    "gestes": [
-     "2026-11-30|kraftstoff|funktion|kfv-r3#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "ko-r1": {
-   "stammdaten-kombinationen": {
-    "gestes": [
-     "2026-11-29|verwaltung|funktion|ko-r1#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -39536,7 +38812,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -39596,7 +38872,7 @@
      "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
      "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.abzugStornieren#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-abzuege-kraftstoff-storno",
@@ -39649,7 +38925,7 @@
      "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn.buero.offen-nach-abschluss",
@@ -39702,12 +38978,17 @@
      "2026-11-26|qm|falscher-akteur|bueroRepository.bearbeiten#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.bearbeiten#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn.buero.bearbeiten",
       "datei": "src/modules/lohn/components/BueroTab.jsx",
       "zeile": 798
+     },
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
      },
      {
       "anker": "lohn.buero-hinweis",
@@ -39738,11 +39019,6 @@
       "anker": "lohn.buero-personal.loeschen",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
       "zeile": 276
-     },
-     {
-      "anker": "lohn.buero-personal.nur-verwaltung",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 233
      }
     ]
    }
@@ -39755,8 +39031,13 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
+     },
      {
       "anker": "lohn.buero-hinweis",
       "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
@@ -39791,11 +39072,6 @@
       "anker": "lohn.buero-personal.nur-verwaltung",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
       "zeile": 233
-     },
-     {
-      "anker": "lohn.buero-personal.satz-ab",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 259
      }
     ]
    }
@@ -39808,8 +39084,13 @@
      "2026-11-26|gf|veraltet|bueroRepository.eintragen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.eintragen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
+     },
      {
       "anker": "lohn.buero-hinweis",
       "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
@@ -39844,11 +39125,6 @@
       "anker": "lohn.buero-personal.nur-verwaltung",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
       "zeile": 233
-     },
-     {
-      "anker": "lohn.buero-personal.satz-ab",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 259
      }
     ]
    }
@@ -39861,8 +39137,13 @@
      "2026-11-26|gf|veraltet|bueroRepository.konditionSetzen#kontrolle",
      "2026-11-26|gf|veraltet|bueroRepository.konditionSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
+     },
      {
       "anker": "lohn.buero-hinweis",
       "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
@@ -39897,76 +39178,8 @@
       "anker": "lohn.buero-personal.nur-verwaltung",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
       "zeile": 233
-     },
-     {
-      "anker": "lohn.buero-personal.satz-ab",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 259
      }
     ]
-   }
-  },
-  "lohn-buero-pruefen": {
-   "lohnauto": {
-    "gestes": [
-     "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
-     "2026-11-26|qm|falscher-akteur|bueroRepository.monatPruefen#kontrolle",
-     "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
-     "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle"
-    ],
-    "ancresDeLaVue": 116,
-    "candidates": [
-     {
-      "anker": "lohn.buero.pruefen",
-      "datei": "src/modules/lohn/components/BueroTab.jsx",
-      "zeile": 724
-     },
-     {
-      "anker": "lohn-pruef-beifahrer",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 132
-     },
-     {
-      "anker": "lohn-pruef-beifahrer-frei",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 136
-     },
-     {
-      "anker": "lohn-pruef-beifahrer-geschlossen",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 134
-     },
-     {
-      "anker": "lohn-pruef-beifahrer-offen",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 137
-     },
-     {
-      "anker": "lohn-pruef-gedaechtnis",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 314
-     },
-     {
-      "anker": "lohn-pruef-gedaechtnis-stumm",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 317
-     },
-     {
-      "anker": "lohn-pruef-gruppierung",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 184
-     }
-    ]
-   },
-   "lohnauto (lecture)": {
-    "gestes": [
-     "2026-12-03|gf|buero-pruefen|M01#v3",
-     "2026-12-03|gf|buero-pruefen|M02#v3",
-     "2026-12-03|gf|buero-pruefen|M04#v3",
-     "2026-12-03|gf|buero-pruefen|M05#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "lohn-buero-pruefung-aufheben": {
@@ -39977,12 +39190,17 @@
      "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
      "2026-11-26|qm|falscher-akteur|bueroRepository.pruefungAufheben#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn.buero.pruefung-aufheben",
       "datei": "src/modules/lohn/components/BueroTab.jsx",
       "zeile": 713
+     },
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
      },
      {
       "anker": "lohn-pruef-beifahrer",
@@ -40013,75 +39231,8 @@
       "anker": "lohn-pruef-gedaechtnis-stumm",
       "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
       "zeile": 317
-     },
-     {
-      "anker": "lohn-pruef-gruppierung",
-      "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-      "zeile": 184
      }
     ]
-   }
-  },
-  "lohn-klaerung-anlegen": {
-   "lohnauto": {
-    "gestes": [
-     "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.anlegen#kontrolle",
-     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle",
-     "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.anlegen#kontrolle",
-     "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle"
-    ],
-    "ancresDeLaVue": 116,
-    "candidates": [
-     {
-      "anker": "chefin-lohn-abzuege",
-      "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-      "zeile": 127
-     },
-     {
-      "anker": "lohn-abschluss-erzwungen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 334
-     },
-     {
-      "anker": "lohn-abschluss-monatsende",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 439
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-bestaetigen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 451
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-grund",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 448
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-sicherung",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 472
-     },
-     {
-      "anker": "lohn-abschluss-schliessen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 332
-     }
-    ]
-   },
-   "lohnauto › Klärung": {
-    "gestes": [
-     "2026-12-03|lohn|klaerungen-lesen|2026-11#v3",
-     "2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3",
-     "2026-12-05|einsatzleiter|ausfall|M13#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "lohn-klaerung-fragen": {
@@ -40092,8 +39243,18 @@
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fragen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fragen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
+     {
+      "anker": "lohn-klaerung-anlegen",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 238
+     },
+     {
+      "anker": "lohn-klaerung-geklaert",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 424
+     },
      {
       "anker": "chefin-lohn-abzuege",
       "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
@@ -40123,16 +39284,6 @@
       "anker": "lohn-abschluss-oeffnen-grund",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
       "zeile": 448
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-sicherung",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 472
-     },
-     {
-      "anker": "lohn-abschluss-schliessen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 332
      }
     ]
    }
@@ -40145,12 +39296,22 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-freigabe-zurueck",
       "datei": "src/modules/lohn/components/LohnBereich.jsx",
       "zeile": 1405
+     },
+     {
+      "anker": "lohn-klaerung-anlegen",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 238
+     },
+     {
+      "anker": "lohn-klaerung-geklaert",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 424
      },
      {
       "anker": "lohn-pruef-beifahrer-frei",
@@ -40176,16 +39337,6 @@
       "anker": "chefin-lohn-abzuege",
       "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
       "zeile": 127
-     },
-     {
-      "anker": "lohn-abschluss-erzwungen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 334
-     },
-     {
-      "anker": "lohn-abschluss-monatsende",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
      }
     ]
    }
@@ -40198,12 +39349,22 @@
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-freigeben",
       "datei": "src/modules/lohn/components/LohnBereich.jsx",
       "zeile": 1393
+     },
+     {
+      "anker": "lohn-klaerung-anlegen",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 238
+     },
+     {
+      "anker": "lohn-klaerung-geklaert",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 424
      },
      {
       "anker": "lohn-pruef-beifahrer-frei",
@@ -40229,78 +39390,8 @@
       "anker": "lohn-abschluss-oeffnen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
       "zeile": 439
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-bestaetigen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 451
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-grund",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 448
      }
     ]
-   }
-  },
-  "lohn-klaerung-geklaert": {
-   "lohnauto": {
-    "gestes": [
-     "2026-11-26|lohn|klaerung-anlegen|M04#v3",
-     "2026-11-29|lohn|passage|lohnKlaerungRepository.geklaert#kontrolle",
-     "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.geklaert#kontrolle",
-     "2026-11-29|gf|veraltet|lohnKlaerungRepository.geklaert#kontrolle"
-    ],
-    "ancresDeLaVue": 116,
-    "candidates": [
-     {
-      "anker": "chefin-lohn-abzuege",
-      "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-      "zeile": 127
-     },
-     {
-      "anker": "lohn-abschluss-erzwungen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 334
-     },
-     {
-      "anker": "lohn-abschluss-monatsende",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 325
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 439
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-bestaetigen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 451
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-grund",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 448
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-sicherung",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 472
-     },
-     {
-      "anker": "lohn-abschluss-schliessen",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 332
-     }
-    ]
-   },
-   "lohnauto › Klärung": {
-    "gestes": [
-     "2026-12-04|lohn|klaerung-geklaert|2026-11#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "lohn-klaerung-verwerfen": {
@@ -40311,8 +39402,18 @@
      "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fallVerwerfen#kontrolle",
      "2026-11-29|gf|veraltet|lohnKlaerungRepository.fallVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
+     {
+      "anker": "lohn-klaerung-anlegen",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 238
+     },
+     {
+      "anker": "lohn-klaerung-geklaert",
+      "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+      "zeile": 424
+     },
      {
       "anker": "lohn.buero-personal.umstellen.wer",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
@@ -40342,16 +39443,6 @@
       "anker": "lohn-abschluss-oeffnen-bestaetigen",
       "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
       "zeile": 451
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-grund",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 448
-     },
-     {
-      "anker": "lohn-abschluss-oeffnen-sicherung",
-      "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-      "zeile": 472
      }
     ]
    }
@@ -40364,7 +39455,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-corbeille#v3",
      "2026-11-28|lohn|funktion|U-BK-02#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn.buero.offen-nach-abschluss",
@@ -40375,6 +39466,11 @@
       "anker": "lohn.buero.offen-nach-abschluss-summe",
       "datei": "src/modules/lohn/components/BueroTab.jsx",
       "zeile": 883
+     },
+     {
+      "anker": "lohn-buero-pruefen",
+      "datei": "src/modules/lohn/components/BueroTab.jsx",
+      "zeile": 915
      },
      {
       "anker": "lohn-nachweis-azk",
@@ -40400,11 +39496,6 @@
       "anker": "lohn.buero-personal",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
       "zeile": 175
-     },
-     {
-      "anker": "lohn.buero-personal.form",
-      "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 231
      }
     ]
    },
@@ -40427,7 +39518,7 @@
      "2026-11-30|qm|falscher-akteur|lohnRepository.nachweisErzeugt#kontrolle",
      "2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kontrolle"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-nachweis-azk",
@@ -40520,7 +39611,7 @@
     "gestes": [
      "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-nachweis-azk",
@@ -40571,7 +39662,7 @@
      "2026-11-26|lohn|funktion|lohn-pruefassistent#v3",
      "2026-12-01|lohn|pruefassistent-lesen|tankgeld#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "lohn-pruef-beifahrer",
@@ -40700,7 +39791,7 @@
     "gestes": [
      "2026-11-26|lohn|funktion|lohn-suche-globale#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -40771,16 +39862,6 @@
     "gestes": [
      "2026-11-29|einsatzleiter|nav-lupe|sahin#v3",
      "2026-11-29|einsatzleiter|funktion|lupe-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "lupe-r2": {
-   "nav-lupe": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|nav-lupe|sahin#v3",
-     "2026-11-29|einsatzleiter|funktion|lupe-r2#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -40857,16 +39938,6 @@
    "wochenplan-material": {
     "gestes": [
      "2026-11-28|einsatzleiter|funktion|ma-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "ma/antr": {
-   "ma/antr": {
-    "gestes": [
-     "2026-11-28|k10-mitarbeiter-tache-mitarbeiter-woche-ln-sakra-bereich#deckung",
-     "2026-11-29|k10-mitarbeiter-tache-mitarbeiter-woche-stellungnahme-erklaerung#deckung"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -41034,7 +40105,7 @@
      "2026-11-26|master|funktion|master-demo-globale-off#v3",
      "2026-11-26|master|funktion|master-auto-pruefungen#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
@@ -41045,6 +40116,16 @@
       "anker": "dg.pruefungen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 228
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41054,8 +40135,13 @@
     "gestes": [
      "2026-11-27|master|funktion|master-backup-herunterladen#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
@@ -41065,6 +40151,11 @@
       "anker": "lade.wache",
       "datei": "src/components/LadeWache.jsx",
       "zeile": 19
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41077,12 +40168,22 @@
      "2026-11-27|mitarbeiter|falscher-akteur|backup.backupWiederherstellen#kontrolle",
      "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41092,28 +40193,22 @@
     "gestes": [
      "2026-11-27|master|funktion|master-lupe-datei#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
-     }
-    ]
-   }
-  },
-  "master-backup-rueckgaengig": {
-   "diagnose": {
-    "gestes": [
-     "2026-11-27|master|funktion|master-dashboards-zuruecksetzen#v3",
-     "2026-11-27|master|funktion|master-baustellen-waisen#v3"
-    ],
-    "ancresDeLaVue": 9,
-    "candidates": [
+     },
      {
-      "anker": "dg.master-schalter",
+      "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
+      "zeile": 1248
      }
     ]
    }
@@ -41126,12 +40221,22 @@
      "2026-11-27|master|veraltet|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
      "2026-11-27|master|veraltet|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41144,12 +40249,22 @@
      "2026-11-27|mitarbeiter|falscher-akteur|backup.dashboardsZuruecksetzen#kontrolle",
      "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41162,12 +40277,22 @@
      "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle",
      "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41180,12 +40305,22 @@
      "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
      "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41201,33 +40336,27 @@
     "ancresDeLaVue": 6
    }
   },
-  "master-lese-umschalter": {
-   "diagnose": {
-    "gestes": [
-     "2026-11-26|master|funktion|master-lese-umschalter#v3",
-     "2026-11-26|master|funktion|master-v2-rollen#v3"
-    ],
-    "ancresDeLaVue": 9,
-    "candidates": [
-     {
-      "anker": "dg.master-schalter",
-      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
-     }
-    ]
-   }
-  },
   "master-lupe-datei": {
    "diagnose": {
     "gestes": [
      "2026-11-27|master|funktion|master-lupe-datei#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    },
@@ -41268,12 +40397,22 @@
      "2026-12-09|master|t14-6-gatesweep-couverture-ecran|fin#v3",
      "2026-12-13|master|diagnose-sonntag|KW01-2027#woche3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41283,12 +40422,22 @@
     "gestes": [
      "2026-11-27|master|funktion|master-lupe-warteschlange#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    },
@@ -41354,12 +40503,22 @@
      "2026-11-27|mitarbeiter|falscher-akteur|backup.adminProtokolleLoeschen#kontrolle",
      "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41409,12 +40568,22 @@
     "gestes": [
      "2026-11-26|master|funktion|master-v2-rollen#v3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41427,12 +40596,22 @@
      "2026-11-26|master|funktion|master-lese-umschalter#v3",
      "2026-12-11|master|diagnose-morgen|warnungen#woche3"
     ],
-    "ancresDeLaVue": 9,
+    "ancresDeLaVue": 11,
     "candidates": [
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
       "zeile": 1086
+     },
+     {
+      "anker": "master-backup-rueckgaengig",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1382
+     },
+     {
+      "anker": "master-lese-umschalter",
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 1248
      }
     ]
    }
@@ -41689,18 +40868,6 @@
     ]
    }
   },
-  "mitarbeiter-cloche": {
-   "ma-tab:heute": {
-    "gestes": [
-     "2026-11-26|mitarbeiter|cloche-lesen|M04#v3",
-     "2026-11-26|einsatzleiter|bestaetigung-erinnern|kw48#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-decider#v3",
-     "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r14#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "mitarbeiter-connexion": {
    "ma/heute › ma": {
     "gestes": [
@@ -41858,7 +41025,7 @@
      "2026-11-26|statistiker|falscher-akteur|kraftstoffRepository.einreichen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|kraftstoffRepository.einreichen#kontrolle"
     ],
-    "ancresDeLaVue": 39,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "kraftstoff.meine-anfragen",
@@ -41916,10 +41083,10 @@
    },
    "ma-tab:antr": {
     "gestes": [
-     "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3",
-     "2026-11-27|gf|abwesenheit-entscheiden|krank-M10#v3",
      "2026-11-27|mitarbeiter|au-fehlt-lesen|M10#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3"
+     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3",
+     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3",
+     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-au-fehlt#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -42033,20 +41200,18 @@
   "mitarbeiter-schicht-bestaetigen": {
    "ma-tab:plan": {
     "gestes": [
-     "2026-11-26|einsatzleiter|schicht-setzen|M01-B05-1300#v3",
-     "2026-11-26|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
-     "2026-11-26|einsatzleiter|schicht-setzen|M03-B01-1300#v3",
-     "2026-11-26|einsatzleiter|schicht-setzen|M04-B01-0600#v3"
+     "2026-11-26|mitarbeiter|cloche-lesen|M04#v3",
+     "2026-11-26|einsatzleiter|vorschlag-annehmen|kw49#v3",
+     "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
+     "2026-11-27|einsatzleiter|tag-duplizieren|B03#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    },
    "ma:plan": {
     "gestes": [
-     "2026-11-26|mitarbeiter|ohne-grund|bestaetigungRepository.antwort#kontrolle",
-     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
-     "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle"
+     "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
     "ancresDeLaVue": 126,
     "candidates": [
@@ -42170,9 +41335,7 @@
    "ma-tab:antr": {
     "gestes": [
      "2026-11-26|teamleiter|funktion|teamleiter-antrag-urlaub#v3",
-     "2026-11-26|mitarbeiter|antrag-urlaub|M02#v3",
-     "2026-11-27|verwaltung|funktion|verwaltung-urlaub-vorlage#v3",
-     "2026-11-30|mitarbeiter|abwesenheit-urlaub|M15#v3"
+     "2026-11-27|verwaltung|funktion|verwaltung-urlaub-vorlage#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -42196,7 +41359,7 @@
      "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragStellen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.antragStellen#kontrolle"
     ],
-    "ancresDeLaVue": 39,
+    "ancresDeLaVue": 40,
     "candidates": [
      {
       "anker": "mitarbeiter-checkin",
@@ -42240,21 +41403,10 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "nav-r1": {
-   "navigation": {
-    "gestes": [
-     "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3",
-     "2026-11-29|einsatzleiter|funktion|nav-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "nav-r2": {
    "navigation": {
     "gestes": [
-     "2026-11-28|mitarbeiter|link-fremd-oeffnen|kasten#v3",
-     "2026-11-29|einsatzleiter|funktion|nav-r2#v3"
+     "2026-11-28|mitarbeiter|link-fremd-oeffnen|kasten#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -42305,24 +41457,6 @@
    "nk-register": {
     "gestes": [
      "2026-12-01|master|funktion|nk-r3#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "nk-r4": {
-   "nk-register": {
-    "gestes": [
-     "2026-12-01|master|funktion|nk-r4#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "nk-r5": {
-   "nk-register": {
-    "gestes": [
-     "2026-12-01|master|funktion|nk-r5#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -42543,22 +41677,6 @@
     ]
    }
   },
-  "pm-pdf-export": {
-   "projekte": {
-    "gestes": [
-     "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
-     "2026-11-29|projektmanager|funktion|pm-pdf-export#v3"
-    ],
-    "ancresDeLaVue": 40,
-    "candidates": [
-     {
-      "anker": "projekte.nachtrag-pdf",
-      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1122
-     }
-    ]
-   }
-  },
   "pm-postfach-lecture": {
    "postfach": {
     "gestes": [
@@ -42618,7 +41736,7 @@
      "2026-11-27|projektmanager|leistungszeitraum-setzen|B01#v3",
      "2026-11-27|projektmanager|abweichungen-lesen|7-projekte#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -42775,7 +41893,7 @@
      "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
      "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -42833,16 +41951,6 @@
     "gestes": [
      "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
      "2026-11-29|einsatzleiter|funktion|wp-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "sd-r2": {
-   "schicht-detail": {
-    "gestes": [
-     "2026-11-27|einsatzleiter|schicht-zusatz|B01-M04#v3",
-     "2026-11-28|einsatzleiter|funktion|sd-r2#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -42913,7 +42021,7 @@
      "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
      "2026-11-30|qm|falscher-akteur|statistikRepository.zuordnungenZuruecksetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -42941,6 +42049,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -42949,11 +42062,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -42975,59 +42083,6 @@
     ]
    }
   },
-  "statistiker-defizit": {
-   "defizit": {
-    "gestes": [
-     "2026-11-26|statistiker|funktion|statistiker-pilotage#v3",
-     "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
-     "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3",
-     "2026-11-27|statistiker|funktion|statistiker-defizit#v3"
-    ],
-    "ancresDeLaVue": 89,
-    "candidates": [
-     {
-      "anker": "statistik.rentabilitaet.herkunft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft-",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
-     },
-     {
-      "anker": "statistik.wirtschaft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2125
-     },
-     {
-      "anker": "statistiker-alarme",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 363
-     },
-     {
-      "anker": "statistiker-entscheidung-vorschlagen",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 734
-     },
-     {
-      "anker": "statistiker-simulation",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 869
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-aendern",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
-     }
-    ]
-   }
-  },
   "statistiker-eigene-kosten-erfassen": {
    "statkosten": {
     "gestes": [
@@ -43036,7 +42091,7 @@
      "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43064,6 +42119,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43072,11 +42132,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43089,7 +42144,7 @@
      "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
      "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43117,6 +42172,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43125,11 +42185,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43142,7 +42197,7 @@
      "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
      "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenWiederherstellen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43170,6 +42225,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43178,11 +42238,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43192,7 +42247,7 @@
     "gestes": [
      "2026-12-08|gf|b04-massnahme-verfolgen|B04#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "entscheidung.wirkung-korrigieren",
@@ -43243,7 +42298,7 @@
      "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
      "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.korrigieren#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "entscheidung.wirkung-korrigieren",
@@ -43314,7 +42369,7 @@
      "2026-12-03|statistiker|umlage-aufteilen|kostenmodell#v3",
      "2026-12-07|statistiker|kostenmodell-aendern|modell#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43347,14 +42402,14 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -43365,7 +42420,7 @@
      "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
      "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43398,14 +42453,14 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43415,7 +42470,7 @@
     "gestes": [
      "2026-12-07|statistiker|kostenmodell-standard|modell#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43443,6 +42498,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43451,11 +42511,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -43466,7 +42521,7 @@
      "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
      "2026-11-29|gf|veraltet|statistikRepository.kostenmodellZuruecksetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43494,6 +42549,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43502,11 +42562,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43526,7 +42581,7 @@
      "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumSetzen#kontrolle",
      "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43554,6 +42609,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43562,11 +42622,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43579,7 +42634,7 @@
      "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
      "2026-11-29|statistiker|ohne-s3|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistiker-wirtschaftsregeln-reset",
@@ -43612,67 +42667,14 @@
       "zeile": 734
      },
      {
-      "anker": "statistiker-simulation",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 869
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-aendern",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 462
-     }
-    ]
-   }
-  },
-  "statistiker-masse-ablehnen": {
-   "statzuord": {
-    "gestes": [
-     "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenEntscheiden#kontrolle",
-     "2026-11-30|statistiker|passage|statistikRepository.zuordnungenEntscheiden#kontrolle",
-     "2026-11-30|qm|falscher-akteur|statistikRepository.zuordnungenEntscheiden#kontrolle",
-     "2026-11-30|gf|veraltet|statistikRepository.zuordnungenEntscheiden#kontrolle"
-    ],
-    "ancresDeLaVue": 89,
-    "candidates": [
-     {
-      "anker": "entscheidung.ablehnen",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 784
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft",
+      "anker": "statistiker-masse-ablehnen",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1414
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft-",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 982
-     },
-     {
-      "anker": "statistik.wirtschaft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2125
-     },
-     {
-      "anker": "statistiker-alarme",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 363
-     },
-     {
-      "anker": "statistiker-entscheidung-vorschlagen",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 734
+      "zeile": 598
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-aendern",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 462
      }
     ]
    }
@@ -43701,7 +42703,7 @@
      "2026-12-07|statistiker|rentab-export|fenster#v3",
      "2027-01-06|lohn|dezember-abschluss|2026-12#regression"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43729,6 +42731,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43737,11 +42744,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -43749,7 +42751,7 @@
     "gestes": [
      "2026-12-12|unterkunft|vertrag-beenden|U03#woche3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43777,6 +42779,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43785,11 +42792,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43810,7 +42812,7 @@
      "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
      "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43838,6 +42840,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43846,11 +42853,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -43916,7 +42918,7 @@
      "2026-11-26|verwaltung|funktion|verwaltung-psa-bestellung-loeschen-retour#v3",
      "2026-11-27|verwaltung|funktion|verwaltung-kosten-erfassen#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43944,6 +42946,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -43952,11 +42959,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -43965,7 +42967,7 @@
      "2026-12-15|unterkunft|uebersicht|U01-U04#woche3",
      "2026-12-15|statistiker|statistik-final|B03#woche3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43993,6 +42995,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -44001,11 +43008,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -44018,7 +43020,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
      "2026-11-26|lnb|funktion|lnb-rechnung-abgleich#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -44046,6 +43048,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -44054,11 +43061,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -44069,7 +43071,7 @@
      "2026-11-29|statistiker|funktion|statistiker-rentab-export#v3",
      "2026-12-07|statistiker|rentab-export|fenster#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -44097,6 +43099,11 @@
       "zeile": 734
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -44105,11 +43112,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    }
@@ -44137,7 +43139,7 @@
      "2026-11-28|kraftstoff|beleg-pruefen|nr8#v3",
      "2026-11-28|kraftstoff|beleg-pruefen|nr9#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistiker-entscheidung-vorschlagen",
@@ -44165,6 +43167,11 @@
       "zeile": 363
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -44173,11 +43180,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -44188,7 +43190,7 @@
      "2026-11-27|verwaltung|funktion|verwaltung-kosten-erfassen#v3",
      "2026-11-27|verwaltung|funktion|verwaltung-verpflegung-baustelle#v3"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "statistiker-entscheidung-vorschlagen",
@@ -44216,6 +43218,11 @@
       "zeile": 363
      },
      {
+      "anker": "statistiker-masse-ablehnen",
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 598
+     },
+     {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 869
@@ -44224,11 +43231,6 @@
       "anker": "statistiker-wirtschaftsregeln-aendern",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
       "zeile": 462
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-reset",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 463
      }
     ]
    },
@@ -44248,7 +43250,7 @@
      "2026-12-03|k10-master-statkosten#deckung",
      "2026-12-09|k10-gf-statkosten#deckung"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -44269,22 +43271,13 @@
      "2026-12-02|k10-master-statzuord#deckung",
      "2026-12-08|k10-gf-statzuord#deckung"
     ],
-    "ancresDeLaVue": 89
+    "ancresDeLaVue": 90
    }
   },
   "tasten-r1": {
    "nav-tasten": {
     "gestes": [
      "2026-11-28|einsatzleiter|funktion|tasten-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "tasten-r2": {
-   "nav-tasten": {
-    "gestes": [
-     "2026-11-28|einsatzleiter|funktion|tasten-r2#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -44298,8 +43291,13 @@
      "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
      "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -44346,8 +43344,13 @@
      "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
      "2026-11-29|gf|veraltet|koordinationRepository.todoLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -44394,8 +43397,13 @@
      "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
      "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -44439,111 +43447,12 @@
     "gestes": [
      "2026-11-28|gf|funktion|chefin-organisation-zuruecknehmen#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
-      "anker": "teamleiter-aufgabe-statut",
+      "anker": "teamleiter-aufgabe-pruefung",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1006
-     },
-     {
-      "anker": "bericht-leser-aufgabe",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 521
-     },
-     {
-      "anker": "bericht-leser-aufgabe-neu",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 538
-     },
-     {
-      "anker": "bericht-leser-aufgabe-unbekannt",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 525
-     },
-     {
-      "anker": "bericht-leser-aufgabe-verweis",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 556
-     },
-     {
-      "anker": "bericht-leser-aufgabe-wahl",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 544
-     },
-     {
-      "anker": "bericht-leser-aufgabe-zeile",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 532
-     }
-    ]
-   }
-  },
-  "teamleiter-aufgabe-pruefung": {
-   "todosall": {
-    "gestes": [
-     "2026-11-29|gf|funktion|chefin-aufgabe-pruefen#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-todos-meine-aufgaben#v3",
-     "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
-     "2026-12-08|teamleiter|aufgabe-erledigt|aufgabe#v3"
-    ],
-    "ancresDeLaVue": 49,
-    "candidates": [
-     {
-      "anker": "teamleiter-aufgabe-statut",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1006
-     },
-     {
-      "anker": "bericht-leser-aufgabe",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 521
-     },
-     {
-      "anker": "bericht-leser-aufgabe-neu",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 538
-     },
-     {
-      "anker": "bericht-leser-aufgabe-unbekannt",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 525
-     },
-     {
-      "anker": "bericht-leser-aufgabe-verweis",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 556
-     },
-     {
-      "anker": "bericht-leser-aufgabe-wahl",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 544
-     },
-     {
-      "anker": "bericht-leser-aufgabe-zeile",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 532
-     },
-     {
-      "anker": "koordination.koordination.todo-pruefung-aufheben",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 870
-     }
-    ]
-   }
-  },
-  "teamleiter-aufgabe-pruefung-aufheben": {
-   "todosall": {
-    "gestes": [
-     "2026-11-28|gf|funktion|chefin-pruefung-aufheben#v3",
-     "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3"
-    ],
-    "ancresDeLaVue": 49,
-    "candidates": [
-     {
-      "anker": "koordination.koordination.todo-pruefung-aufheben",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 870
+      "zeile": 832
      },
      {
       "anker": "teamleiter-aufgabe-statut",
@@ -44591,8 +43500,13 @@
      "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -44686,7 +43600,7 @@
     "gestes": [
      "2026-11-28|gf|funktion|chefin-bericht-archivieren#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -44739,7 +43653,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-berichte-lesen#v3",
      "2026-11-28|gf|funktion|chefin-bericht-wiederherstellen#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "bericht-leser-gelesen",
@@ -44845,7 +43759,7 @@
      "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.statusSetzen#kontrolle",
      "2026-11-27|gf|veraltet|entscheidungRepository.statusSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 89,
+    "ancresDeLaVue": 90,
     "candidates": [
      {
       "anker": "entscheidung.",
@@ -44890,8 +43804,13 @@
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -44938,7 +43857,7 @@
      "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -44959,6 +43878,11 @@
       "anker": "koordination.koordination.todo-pruefung-aufheben",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 870
+     },
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
      },
      {
       "anker": "teamleiter-aufgabe-statut",
@@ -45180,8 +44104,13 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3",
      "2026-11-29|gf|funktion|chefin-ziel-pruefen#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45195,8 +44124,13 @@
     "gestes": [
      "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45211,8 +44145,13 @@
      "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45305,8 +44244,13 @@
      "2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle",
      "2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45323,8 +44267,13 @@
      "2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle",
      "2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "teamleiter-aufgabe-statut",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45341,8 +44290,13 @@
      "2026-11-27|einsatzleiter|falscher-akteur|koordinationRepository.zielStatus#kontrolle",
      "2026-11-27|teamleiter|veraltet|koordinationRepository.zielStatus#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-pruefung",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 832
+     },
      {
       "anker": "koordination.koordination.todo-pruefung-aufheben",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -45360,15 +44314,6 @@
    "josan-tiroir": {
     "gestes": [
      "2026-11-28|master|funktion|tiroir-r1#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "tiroir-r2": {
-   "josan-tiroir": {
-    "gestes": [
-     "2026-11-28|master|funktion|tiroir-r2#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -45424,7 +44369,7 @@
      "2026-11-29|k10-master-todosall#deckung",
      "2026-12-03|k10-gf-todosall#deckung"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 50,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -45463,23 +44408,13 @@
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
-  "ue-r2": {
-   "unterkunft-entscheidung": {
-    "gestes": [
-     "2026-11-30|unterkunft|funktion|ue-r2#v3",
-     "2026-12-01|unterkunft|entscheidung-festhalten|B02#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
   "ueberwachung": {
    "ueberwachung": {
     "gestes": [
      "2026-11-29|k10-teamleiter-ueberwachung#deckung",
      "2026-12-04|k10-gf-ueberwachung#deckung"
     ],
-    "ancresDeLaVue": 49
+    "ancresDeLaVue": 50
    }
   },
   "uh-r1": {
@@ -45498,16 +44433,6 @@
    "unterkunft-haeuser": {
     "gestes": [
      "2026-11-27|unterkunft|funktion|uu-r2#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "uh-r3": {
-   "unterkunft-haeuser": {
-    "gestes": [
-     "2026-11-26|unterkunft|funktion|uh-r3#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-aendern#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -45640,15 +44565,6 @@
    "ma-tab:heute": {
     "gestes": [
      "2026-12-05|mitarbeiter|ln-unterwegs|uw-r5#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   }
-  },
-  "uw-r6": {
-   "ma-tab:heute": {
-    "gestes": [
-     "2026-12-05|mitarbeiter|ln-unterwegs|uw-r6#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -46179,7 +45095,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 119,
     "candidates": [
      {
       "anker": "bk-summe",
@@ -46236,7 +45152,7 @@
      "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
      "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle"
     ],
-    "ancresDeLaVue": 89
+    "ancresDeLaVue": 90
    },
    "wirtschaft": {
     "gestes": [
