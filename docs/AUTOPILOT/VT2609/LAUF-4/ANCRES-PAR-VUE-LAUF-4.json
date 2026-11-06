@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-05T22:27:44.457Z",
+ "erzeugtAm": "2026-11-05T23:11:56.968Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -8335,32 +8335,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 763
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 806
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 809
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 801
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 805
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 812
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -8405,12 +8405,12 @@
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 756
+    "zeile": 734
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 891
+    "zeile": 869
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -8425,7 +8425,7 @@
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 717
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -28608,32 +28608,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 763
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 806
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 809
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 801
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 805
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 812
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -28678,12 +28678,12 @@
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 756
+    "zeile": 734
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 891
+    "zeile": 869
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -28698,7 +28698,7 @@
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 717
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -30188,32 +30188,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 763
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 806
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 809
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 801
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 805
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 812
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -30258,12 +30258,12 @@
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 756
+    "zeile": 734
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 891
+    "zeile": 869
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -30278,7 +30278,7 @@
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 717
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -30635,32 +30635,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 763
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 806
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 809
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 801
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 805
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 812
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -30705,12 +30705,12 @@
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 756
+    "zeile": 734
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 891
+    "zeile": 869
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -30725,7 +30725,7 @@
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 717
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -42938,12 +42938,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43008,12 +43008,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43061,12 +43061,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43114,12 +43114,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43167,12 +43167,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43197,37 +43197,37 @@
      {
       "anker": "entscheidung.wirkung-korrigieren",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 812
+      "zeile": 790
      },
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "entscheidung.",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 763
+      "zeile": 741
      },
      {
       "anker": "entscheidung.ablehnen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 806
+      "zeile": 784
      },
      {
       "anker": "entscheidung.ablehnung-aufheben",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 809
+      "zeile": 787
      },
      {
       "anker": "entscheidung.status-weiter",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 801
+      "zeile": 779
      },
      {
       "anker": "entscheidung.wirkung",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 805
+      "zeile": 783
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43248,37 +43248,37 @@
      {
       "anker": "entscheidung.wirkung-korrigieren",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 812
+      "zeile": 790
      },
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "entscheidung.",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 763
+      "zeile": 741
      },
      {
       "anker": "entscheidung.ablehnen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 806
+      "zeile": 784
      },
      {
       "anker": "entscheidung.ablehnung-aufheben",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 809
+      "zeile": 787
      },
      {
       "anker": "entscheidung.status-weiter",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 801
+      "zeile": 779
      },
      {
       "anker": "entscheidung.wirkung",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 805
+      "zeile": 783
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43344,12 +43344,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-reset",
@@ -43395,12 +43395,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-reset",
@@ -43440,12 +43440,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43491,12 +43491,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43551,12 +43551,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43609,12 +43609,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43637,7 +43637,7 @@
      {
       "anker": "entscheidung.ablehnen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 806
+      "zeile": 784
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -43662,12 +43662,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43726,12 +43726,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43774,12 +43774,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43835,12 +43835,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43941,12 +43941,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -43990,12 +43990,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -44043,12 +44043,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -44094,12 +44094,12 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -44142,7 +44142,7 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -44167,7 +44167,7 @@
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -44193,7 +44193,7 @@
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
@@ -44218,7 +44218,7 @@
      {
       "anker": "statistiker-simulation",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 891
+      "zeile": 869
      },
      {
       "anker": "statistiker-wirtschaftsregeln-aendern",
@@ -44850,37 +44850,37 @@
      {
       "anker": "entscheidung.",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 763
+      "zeile": 741
      },
      {
       "anker": "entscheidung.ablehnen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 806
+      "zeile": 784
      },
      {
       "anker": "entscheidung.ablehnung-aufheben",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 809
+      "zeile": 787
      },
      {
       "anker": "entscheidung.status-weiter",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 801
+      "zeile": 779
      },
      {
       "anker": "entscheidung.wirkung",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 805
+      "zeile": 783
      },
      {
       "anker": "entscheidung.wirkung-korrigieren",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 812
+      "zeile": 790
      },
      {
       "anker": "statistiker-entscheidung-vorschlagen",
       "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 756
+      "zeile": 734
      }
     ]
    }

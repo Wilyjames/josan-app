@@ -12973,9 +12973,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1648)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1648",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -13036,9 +13036,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai M2 : Ersatzfahrzeug vt2609-fz-02 ab Montag"
@@ -13102,9 +13102,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1660)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1670)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1660",
+   "torOrt": "src/modules/fuhrpark/repository.js:1670",
    "eingabe": {
     "maId": "m04",
     "maName": "Oliver Grant",
@@ -13168,9 +13168,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "adac",
@@ -13237,9 +13237,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1658)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1658",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -13304,9 +13304,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1673)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m02",
@@ -13381,9 +13381,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1604)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1614)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1604",
+   "torOrt": "src/modules/fuhrpark/repository.js:1614",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -13451,9 +13451,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m09",
@@ -13517,9 +13517,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1635)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1645)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1635",
+   "torOrt": "src/modules/fuhrpark/repository.js:1645",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-03"
@@ -13580,9 +13580,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1634)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1644)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1634",
+   "torOrt": "src/modules/fuhrpark/repository.js:1644",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -22142,9 +22142,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:175)",
    "tor": "dossierRepository.entscheiden",
-   "torOrt": "src/modules/smart/dossierRepository.js:168",
+   "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22207,9 +22207,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:280)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:273",
+   "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22270,9 +22270,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:201)",
    "tor": "dossierRepository.loesungBestaetigen",
-   "torOrt": "src/modules/smart/dossierRepository.js:194",
+   "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22334,9 +22334,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:259)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:252",
+   "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -22642,7 +22642,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -22783,9 +22783,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 16,
@@ -26324,9 +26324,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1672)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1662",
+   "torOrt": "src/modules/fuhrpark/repository.js:1672",
    "eingabe": {
     "id": "<id d'une pièce du Postfach>",
     "grund": "LAUF 4, essai M2 : mauvais document déposé"
@@ -26387,9 +26387,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1618)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1628)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1618",
+   "torOrt": "src/modules/fuhrpark/repository.js:1628",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -26451,9 +26451,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1655)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1665)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1655",
+   "torOrt": "src/modules/fuhrpark/repository.js:1665",
    "eingabe": {
     "id": "vt2609-vs-lauf4-m",
     "grund": "LAUF 4, essai M2 : Police saisie par erreur"
@@ -26514,9 +26514,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1636)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1646)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1636",
+   "torOrt": "src/modules/fuhrpark/repository.js:1646",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai M2 : période saisie par erreur"
@@ -28790,9 +28790,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:218)",
    "tor": "dossierRepository.wiederOeffnen",
-   "torOrt": "src/modules/smart/dossierRepository.js:211",
+   "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28995,9 +28995,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai M2 : retour au standard après la clôture de novembre"

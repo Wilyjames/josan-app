@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -101,7 +101,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const [busy, setBusy] = useState(false); const laeuftRef = useRef(false);   // 26.10 : verrou d'ENTRÉE, pris avant la boîte de confirmation (motif de LeitstandRueckzahlungen)
   // Le motif de la révision — Pflicht, comme celui du Monatsabschluss rouvert.
   const [revGrund, setRevGrund] = useState("");
-  const [revBetrag, setRevBetrag] = useState(a.betragFreigegeben != null ? String(a.betragFreigegeben) : "");
+  const [revBetrag, setRevBetrag] = useState(a.betragFreigegeben != null ? String(a.betragFreigegeben) : ""); const revStandRef = useRef(null);   // LOT 10 (05.11.2026) : la version LUE à l'ouverture de la correction, rendue à la porte (garde CAS)
   // n°139 : une Anfrage peut porter PLUSIEURS documents. Le patron est celui
   // des Belege (`LeitstandBelege:81`) : la liste si elle existe, sinon le
   // fichier unique des anciennes demandes.
@@ -248,7 +248,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent, schwelleBereit }))) return; // RELECTURE LOT C : collee a la ligne existante, rien ne bouge
     setBusy(true);
     try {
-      const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
+      const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund, stand: revStandRef.current ?? freigabeStand(a) });
       toast && toast("✎ " + tt("Freigegeben") + " " + euro(r && r.betragNeu != null ? r.betragNeu : b));
       setModus(null); setRevGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -447,7 +447,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               <button className="btn-ghost sm" onClick={() => setModus("revision")}>
                 ↩ {tt("Entscheidung zurücknehmen")}</button>}
             {a.status === "angenommen" && korrigieren &&
-              <button className="btn-ghost sm" onClick={() => setModus("revision")}>
+              <button className="btn-ghost sm" onClick={() => { revStandRef.current = freigabeStand(a); setModus("revision"); }}>
                 ✎ {tt("Freigegeben")} — {tt("Korrigieren")}</button>}
           </>}
           {modus === "revision" && <div className="kf-lt-form">

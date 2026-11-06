@@ -210,7 +210,7 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     expect(r.ok).toBe(true);
     const l = await magazin();
     expect(l.map((x) => x.id), "une marque, jamais une suppression").toEqual(["s-1"]);
-    expect(l[0]).toMatchObject({ status: "storniert", grund: "Termin hat sich erledigt",
+    expect(l[0]).toMatchObject({ status: "storniert", zurueckGrund: "Termin hat sich erledigt", // Lot 12 : son champ, `grund` intact
       zurueckgezogenVon: "adem kılıç", zurueckgezogenAm: "2026-10-31T09:00:00.000Z" });
     expect(abwesenheitUeberschneidung(l, urlaub("s-2")), "plus aucun jour occupe").toBeNull();
     const spur = (await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_zurueckgezogen");

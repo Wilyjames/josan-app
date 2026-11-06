@@ -386,12 +386,22 @@ const kv = {
    *  période ouverte (= conducteur courant) → met à jour mitarbeiterId ; bis fixé
    *  = période bornée ajoutée à l'historique sans toucher le courant. */
   async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur, grund,
-                                    rolle = null, schreibRechte = null }) {
+                                    rolle = null, schreibRechte = null, clientRequestId = null }) {
     // S45 (05.09.2026) — la Zuordnung PAR PÉRIODE garde le même droit que la
     // Zuordnung immédiate : ce sont les deux moitiés du même geste.
     const rfP = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfP) throw new Error(rfP);
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 05.11.2026 (LAUF 4, lot 11, Drehbuch 11.12) — UN DOUBLE ENVOI N'EST PAS
+    // DEUX PÉRIODES. Deux appels en vol (sérialisés par `seriellesRepository`)
+    // ou un rejeu posaient une seconde période qui fermait la première à son
+    // `von`. L'envoi porte sa clef (`clientRequestId`, l'idiome de la maison :
+    // `panneMelden`, `ereignisSpeichern`) : une clef déjà vue rend le résultat
+    // du premier envoi, sans rien écrire ni tracer. Deux envois DÉLIBÉRÉS
+    // portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && (S.zuordnungen || []).find((z) => z && z.clientRequestId === ruf);
+    if (gleicherRuf) return { fahrzeugId: gleicherRuf.fahrzeugId, mitarbeiterId: gleicherRuf.mitarbeiterId || null };
     // 02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule
     // le même jour, sans refus ni motif » : ce dépôt ne vérifiait QUE le permis,
     // le créneau déjà pris n'était jamais lu. DOSSIER R12 §IV : « UNE gagne avec
@@ -416,7 +426,7 @@ const kv = {
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
       { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
         von: vonIso, bis: bisIso, ...(clean(grund) ? { grund: clean(grund) } : {}),
-        ...herkunftFelder(akteur) });
+        ...(ruf ? { clientRequestId: ruf } : {}), ...herkunftFelder(akteur) });
     // AUDIT 06.08 (JOSAN-P1-037) — `alterMaId` était passé à `null` EN DUR.
     // `zuordnen` (l. 173), lui, passe bien `f.mitarbeiterId`. Le conducteur
     // précédent n'était donc jamais prévenu quand l'affectation se faisait PAR
@@ -1126,7 +1136,7 @@ const kv = {
     const alt = (S.dokumente || []).find((d) => d.id === id) || null;
     if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
-    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id,
+    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id, grund: clean(a.grund),
       vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
       dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,

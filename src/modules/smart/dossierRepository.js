@@ -154,11 +154,18 @@ const roh = {
     const probe = dossierAufschieben(alt, id, { bis, grund, wer, rolle, jetzt: now, version });
     if (probe.refus) return probe;
     const d = alt.find((x) => x && x.id === id);
+    // Lot D1 (LAUF 4) — LE DOSSIER D'ABORD, LE REPORT ENSUITE. Deux onglets
+    // qui reportent le même dossier : la collision de l'onglet périmé se
+    // révèle à `sSet(DOSSIER_KEY)`, le geste se rejoue (mitWiederholung) et
+    // la relecture le refuse sur la version. Écrit avant, son report restait
+    // dans state:koordination. Le report ne s'écrit donc qu'une fois le
+    // dossier écrit ; si la porte refuse alors, le dossier reprend la liste
+    // lue (`alt`) : ni report de trop, ni dossier qui prétend un report.
+    await sSet(DOSSIER_KEY, probe.liste);
     try {
       await koordinationRepository.entscheidungVertagen({ ...faktArgs(d), bis, grund: clean(grund), wer,
         abdruck: faktAbdruck(d.fakt || {}) });
-    } catch (e) { return tuerRefus(e); }
-    await sSet(DOSSIER_KEY, probe.liste);
+    } catch (e) { await sSet(DOSSIER_KEY, alt); return tuerRefus(e); }
     await spure({ aktion: "dossier_aufgeschoben", akteur: wer, rolle, ref: id, grund: clean(grund),
       vorher: d.stand, nachher: DOSSIER_STAND.AUFGESCHOBEN, details: { faktId: d.faktId, bis } });
     return probe;

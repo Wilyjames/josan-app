@@ -2095,3 +2095,16 @@ export function zuordnungMitStatus(rec) {
   if (ZUORDNUNG_STATUS.includes(rec.status)) return rec;
   return { ...rec, status: istZuordnungFreigegeben(rec) ? "freigegeben" : "vorschlag" };
 }
+
+/** 05.11.2026 · LOT 10 — LA VERSION LUE D'UNE FREIGABE (garde CAS de
+ *  `freigabeKorrigieren`). Drehbuch 02.12, cas-sitzung-b : une session qui a
+ *  lu la carte AVANT la correction d'une autre ne doit pas écraser en
+ *  silence. La version = le montant libéré ET le nombre de corrections déjà
+ *  tracées : un montant revenu à l'identique (A → B → A) ne blanchit pas une
+ *  lecture périmée. L'écran la prend quand il ouvre la révision ; la porte la
+ *  recalcule sur le magasin et refuse si elles diffèrent. */
+export function freigabeStand(a) {
+  if (!a) return null;
+  const betrag = a.betragFreigegeben == null ? "-" : String(rund2(a.betragFreigegeben));
+  return betrag + "#" + (Array.isArray(a.revisionen) ? a.revisionen.length : 0);
+}

@@ -706,7 +706,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const [pBis, setPBis] = useState("");
   const [editId, setEditId] = useState(null);   // période en cours d'édition
   const [eVon, setEVon] = useState("");
-  const [eBis, setEBis] = useState("");
+  const [eBis, setEBis] = useState("");   const pRufRef = useRef(null), pRuf = () => (pRufRef.current = pRufRef.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));   // Lot 11 (05.11.2026) : la clef de CET envoi de période, frappée au premier clic, gardée jusqu'au succès (idiome `ereignisSpeichern`)
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
   const eintraege = historieVon(zuordnungen, f.id);
   const offene = eintraege.find((z) => !z.bis);
@@ -813,7 +813,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
-      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur, ...(k.grund ? { grund: k.grund } : {}) });
+      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur, ...(k.grund ? { grund: k.grund } : {}), clientRequestId: pRuf() }); pRufRef.current = null;
       toast && toast("✓ " + tt("Periode gespeichert"));
       setPeriodeOffen(false); setPMa(""); setPBis("");
     } catch (e) { toast && toast(tt(e.message), "err"); }

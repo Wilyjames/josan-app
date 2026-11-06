@@ -50,7 +50,7 @@ import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
-import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
+import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -2024,7 +2024,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     <span className="grow" />
                     <span className="fns">{tt("eingereicht")}: {a.erstellt ? berlinZeit(a.erstellt) : "—"}</span>
                   </div>
-                  {a.grund && <div className="kf-item-g">💬 {a.grund}</div>}
+                  {(({ grund: g, rueckzug: rz }) => <>{g && <div className="kf-item-g">💬 {g}</div>}{rz && <div className="kf-item-g">↩ {tt("vom Mitarbeiter zurückgezogen")}: {rz}</div>}</>)(antragGruende(a)) /* Lot 12 : le motif du retrait a son champ (`zurueckGrund`) */}
                   {/* La DOCUMENTATION de la décision : quand — le qui/pourquoi
                        complet vit au Verlauf (antrag_genehmigt/abgelehnt). */}
                   {a.entschieden &&

@@ -4344,7 +4344,7 @@ function Dispo(props){
       if(clean(D.status)==="Storniert")continue;
       if(isX(D.ln))continue;
       if(box&&box.bestaetigt)continue;
-      const rec=(props.lnState||{})[lnKey(week.tag,bi,d)];
+      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
   // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
