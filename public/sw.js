@@ -391,7 +391,6 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co. if (url.searchParams.has("frisch")) return;   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du serveur, jamais une copie
-  try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
   // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
   // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
   // le serveur répond `index.html` (200, text/html). On enregistrait donc du
@@ -399,6 +398,7 @@ self.addEventListener("fetch", (e) => {
   // toujours, bien après la correction. Une réponse dont le TYPE ne
   // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
   const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
+  try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
   // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
   // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
   // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
