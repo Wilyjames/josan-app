@@ -150,3 +150,10 @@ A = prod `0da52d588` (ma_schlank aus) ; B = `4940c13b4` (ma_schlank an, comme en
 - Coût pour les rendre tous disponibles hors ligne (en plus du démarrage et de B-1) : 51 fichiers, 541 953 o br.
 - Ceux qui comptent pour un MA hors ligne (rendus dans MA / MaAntraege / MaChat) : 14 — MaNkErklaerungen, MaStellungnahme, KraftstoffBereich, SakraLnBereich, MaDokument, KundenModusSperre (déjà dans geteilt-spaet, couvert par B-1), SakraMappe, MaChatSchichten, MaAbweichungMelden, AssistentFrage, MeineUnterschriften, MaSonstigeAntraege, MaAnschlaege, MaterialMaBereich : 13 fichiers, 104 819 o br. Dont AssistentFrage (53 815), SakraMappe (6 606), MaAbweichungMelden (2 139) déjà chargés au démarrage du MA (boot-zeit) → reste ≈ 42 Ko br.
 - Proposition pour le lot à part : étendre faulVorladen à la liste MA (≈ 42 Ko br au repos) ; les 44 écrans Dispo restent à la demande.
+- CONTRAINTE B-1bis (relecture T3, acceptée en ad4ddf8e8 sur coord/lenteur) pour ce lot à part :
+  - précharger par `fetch()` des URL de chunks, JAMAIS par `import()` : un import tombé émet `vite:preloadError` → `hartNeuLaden` efface les caches josan-cockpit-* → l'app ne s'ouvre plus hors ligne ;
+  - les URL viennent du build : ajouter les chemins à `FAUL_ZIELE` (src/lib/faulVorladen.js) ; le plugin scripts/lib/faul-karte.mjs écrit le chunk qui CONTIENT chaque écran + la fermeture de ses imports + CSS (build en erreur si un écran n'a pas de chunk) ;
+  - ne pas partir hors ligne (attendre `online`, replanifier au repos), jamais si `connection.saveData` ;
+  - `installiereChunkNeuladung` ne recharge jamais hors ligne (src/lib/neuladung.js) — ne pas défaire ;
+  - bancs à garder verts : lenteur-0611/l1b, l1c ; scripts/lenteur/faul-offline.mjs et scripts/lenteur/sonde-coupure.mjs (coupure juste après la connexion) ; borne SW MAX_ASSETS 140 (132 fichiers au build actuel) ;
+  - surveiller : `faul()` reste dans App.jsx (jeton par ligne), et un écran déplacé dans la fermeture statique de AuthGate ferait grossir le démarrage (chunk-plan HÜLLE, mesuré +63 ko br).
