@@ -85,4 +85,13 @@ describe("H2-bis · 6 — Warteschlange & Papierkorb", () => {
     expect(html).not.toContain(GEHEIM);
     vi.unstubAllGlobals();
   });
+
+  it("⑥ relecture : « Wiederherstellen » seulement sur l'entrée que le rétablissement prend (la dernière de la clé, du compte connecté)", () => {
+    const d = disque();
+    const korb = { "state:k": [{ json: "1", ts: 1, konto: ICH, verworfenGrund: "a" }, { json: "2", ts: 2, konto: ICH, verworfenGrund: "b" }],
+      "state:z": [{ json: "3", ts: 3, konto: ICH, verworfenGrund: "c" }, { json: "4", ts: 4, konto: ANDERE, verworfenGrund: "d" }] };
+    const p = { getItem: (k) => (k === "ausstand:papierkorb" ? JSON.stringify(korb) : d.getItem(k)) };
+    const z = warteschlangeBild(p, ICH).zeilen.filter((x) => x.quelle === "ausstand:papierkorb");
+    expect(z.filter((x) => x.wiederherstellbar).map((x) => x.key + ":" + x.ts)).toEqual(["state:k:2"]);
+  });
 });

@@ -71,4 +71,10 @@ describe("H2-bis · 3 — journal des sorties de file", () => {
     expect(ev).toEqual(expect.arrayContaining(["eingereiht:state:x", "ersetzt:state:x", "gesendet:state:x", "verworfen:state:y"]));
     expect(P.ls.getItem("ausstand:journal"), "aucune valeur").not.toContain(GEHEIM);
   });
+
+  it("③ relecture (perf) : une écriture en ligne qui part aussitôt n'écrit rien au journal", async () => {
+    await laden();
+    for (let i = 0; i < 60; i++) await S.sSet("state:w" + (i % 7), { i });
+    expect(P.ls.getItem("ausstand:journal"), "aucune ligne : rien n'est resté en file").toBeNull();
+  });
 });

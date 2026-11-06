@@ -47,4 +47,13 @@ describe("H2-bis · 2 — R retenue, S nouvelle, collision", () => {
     expect(file[K] && file[K].json, "R est en file").toBe(R);
     expect((S.papierkorbListen()[K] || []).map((e) => e.json), "et pas en double au Papierkorb").not.toContain(R);
   });
+
+  it("relecture : une écriture SANS GESTE (dépôt d'ouverture) qui tombe au réseau ne fait pas disparaître R", async () => {
+    W.legeAn(K, { w: "serveur v1" });
+    await S.sGet(K, null);
+    W.wirf(new TypeError("Failed to fetch"));
+    await S.sSet(K, { w: "calcul d'ouverture" }, { ohneGeste: true }).catch(() => {});
+    const file = JSON.parse(P.ls.getItem("ausstand:schreiben") || "{}");
+    expect(file[K] && file[K].json, "R est toujours en file").toBe(R);
+  });
 });

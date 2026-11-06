@@ -34,9 +34,13 @@ export function warteschlangeBild(platte, konto) {
     zeilen.push({ quelle: "ausstand:schreiben", key, ts: zahl(e.ts), grund: motiv(e.grund || "netz", e.geparkt && e.geparkt.ursache), groesse: groesse(e.json) });
   }
   const korb = lies(() => platte.getItem("ausstand:papierkorb"), {});
-  for (const key of Object.keys(korb)) for (const e of liste(korb[key])) {
-    if (!meins(e, konto)) continue;
-    zeilen.push({ quelle: "ausstand:papierkorb", key, ts: zahl(e.ts), am: zahl(e.verworfenAm), grund: motiv(e.verworfenGrund, !e.verworfenGrund && e.grund), groesse: groesse(e.json), wiederherstellbar: true });
+  for (const key of Object.keys(korb)) {
+    const l = liste(korb[key]);
+    l.forEach((e, i) => {
+      if (!meins(e, konto)) return;
+      // ausstandWiederherstellen(key) rétablit la DERNIÈRE entrée de la clé : le bouton n'est que sur elle
+      zeilen.push({ quelle: "ausstand:papierkorb", key, ts: zahl(e.ts), am: zahl(e.verworfenAm), grund: motiv(e.verworfenGrund, !e.verworfenGrund && e.grund), groesse: groesse(e.json), wiederherstellbar: i === l.length - 1 });
+    });
   }
   const fremd = lies(() => platte.getItem("ausstand:fremd"), {});
   const fach = konto && fremd[konto] && typeof fremd[konto] === "object" ? fremd[konto] : {};

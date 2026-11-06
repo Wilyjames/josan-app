@@ -11,7 +11,7 @@
 //  Wortlaut est le document de Wilfrid, lui seul le numérote).
 //  Logique : ../warteschlange.js · Banc : src/__tests__/h2bis/h2bis-6-warteschlange-diagnose.test.js
 // ============================================================
-import { useState } from "react";
+import { memo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import * as storage from "../../../lib/storage.js";
 import { QUELLEN, warteschlangeBild, warteschlangeExport, warteschlangeRejeu } from "../warteschlange.js";
@@ -28,7 +28,7 @@ function herunterladen({ dateiname, inhalt }) {
   } catch (e) { console.warn("[diagnose] export", e); }
 }
 
-export default function WarteschlangeTafel() {
+function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Diagnose se redessine à chaque source arrivée)
   const [stand, setStand] = useState(0);
   const [laeuft, setLaeuft] = useState(null);
   const konto = storage.kontoAktuell();
@@ -72,3 +72,5 @@ export default function WarteschlangeTafel() {
     </section>
   );
 }
+const TafelGemerkt = memo(TafelInhalt);
+export default function WarteschlangeTafel() { return <TafelGemerkt />; }

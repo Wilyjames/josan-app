@@ -50,4 +50,17 @@ describe("H2-bis · 5 — borne contre la boucle", () => {
     expect(fusionen(), "la fusion a eu lieu une fois, au retour du réseau").toBe(1);
     expect(JSON.parse(P.ls.getItem("ausstand:schreiben") || "{}")[K], "et l'entrée est partie").toBeUndefined();
   });
+
+  it("relecture : une entrée garée « schleife » que l'utilisateur confirme repart, elle n'est pas regarée", async () => {
+    for (let i = 0; i < 8; i++) { W.fremdSchreibt(K, { a: 1, b: "server " + i }); zurueck(); await S.ausstandSenden(); }
+    expect(JSON.parse(P.ls.getItem("ausstand:schreiben"))[K].geparkt.ursache).toBe("schleife");
+    { const o = JSON.parse(P.ls.getItem("ausstand:schreiben")); o[K].erw = { da: true, v: 1 }; P.ls.setItem("ausstand:schreiben", JSON.stringify(o)); }   // une version attendue périmée : la décision passera par la fusion
+    expect(S.ausstandBestaetigen(K), "la décision est prise").toBe(true);
+    W.fremdSchreibt(K, { a: 1, b: "server encore" });
+    await S.ausstandSenden();
+    await S.spurNachholen();
+    const e = JSON.parse(P.ls.getItem("ausstand:schreiben") || "{}")[K];
+    expect(e && e.geparkt && e.geparkt.ursache, "pas regarée par la borne").not.toBe("schleife");
+    expect(e, "la saisie confirmée est partie").toBeUndefined();
+  });
 });
