@@ -207,6 +207,7 @@ export function zeitText(ts) {
  *  les dispose à sa façon sans réécrire la règle. */
 const KONTO_URSACHE = {
   konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
+  konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
 };
 export function haltZeile(eintrag) {
   const e = eintrag || {};
