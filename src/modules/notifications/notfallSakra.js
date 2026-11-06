@@ -65,6 +65,19 @@ export function tagInWoche(week, jetzt = new Date()) {
 //     nichts gelesen ; sonst mit Frist (`STAMMDATEN_FRIST_MS`).
 // ============================================================
 export const STAMMDATEN_FRIST_MS = 3000;
+/** Tour 4 (m2) : chaque lecture de semaine a son délai court. Une semaine qui
+ *  ne répond pas ne mange pas les 8 s de la recherche entière. */
+export const WOCHE_FRIST_MS = 3000;
+/** Le lundi, la nuit du dimanche n'est cherchée qu'AVANT midi (minute 720,
+ *  exclue) : une Nachtschicht est finie à midi. */
+export const VORWOCHE_BIS_MINUTE = 720;
+
+/** Le jour de semaine (0 = lundi … 6 = dimanche) d'un jour berlinois nu. */
+function wochentag(tagX) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tagX || ""));
+  if (!m) return null;
+  return (new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() + 6) % 7;
+}
 
 const minuten = (hhmm) => {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
@@ -79,8 +92,11 @@ export function abstandZurSchicht(e, jetztMin) {
   const bis0 = minuten(e && e.bis);
   if (von == null || bis0 == null || jetztMin == null) return Number.MAX_SAFE_INTEGER;
   const bis = bis0 <= von ? bis0 + 1440 : bis0;
-  if (jetztMin >= von && jetztMin <= bis) return 0;
-  return jetztMin < von ? von - jetztMin : jetztMin - bis;
+  // Tour 4 : une seule expression, bornes INCLUSES (06:00 pile pour une
+  // nuit 22:00-06:00 rend 0). Le test « <= » à la borne était un mutant
+  // équivalent (hors borne, la distance y vaut aussi 0) ; il n'y a plus de
+  // comparaison à muter, et le banc « 06:00 pile » tient la borne.
+  return Math.max(0, von - jetztMin, jetztMin - bis);
 }
 
 /** Die Minute des Tages in Berlin, oder `null`. */
@@ -98,7 +114,10 @@ function berlinMinute(jetzt) {
  *  Abend. Vom Vortag zählt nur eine Schicht, die gerade läuft. */
 function aufloesen({ week, tag, wer, sd, jetzt, vortag = null }) {
   const d = Number(tag);
-  if (!week || !wer || !Number.isInteger(d) || d < 0 || d > 6) return null;
+  // Tour 4 (m1) : `week` peut manquer (semaine en cours absente de
+  // l'annuaire) — la nuit de la veille compte alors seule.
+  if (!wer || !Number.isInteger(d) || d < 0 || d > 6) return null;
+  if (!week && !vortag) return null;
   const jm = berlinMinute(jetzt);
   const kandidaten = [];
   const sammeln = (w, t, laeuftNurNachts) => {
@@ -112,6 +131,11 @@ function aufloesen({ week, tag, wer, sd, jetzt, vortag = null }) {
       kandidaten.push({ week: w, eins, e, d: t, abst });
     }
   };
+  // L'ORDRE COMPTE, et il est voulu : d'abord les Schichten du jour, puis la
+  // nuit de la veille. À égalité — la nuit 22:00-06:00 qui finit à 06:00 pile
+  // et la Schicht du jour qui commence à 06:00, toutes deux « en cours » —
+  // c'est le Sakra du JOUR qui gagne : la relève a eu lieu, c'est lui qui est
+  // sur place à partir de cette minute.
   sammeln(week, d, false);
   if (vortag) sammeln(vortag.week, Number(vortag.tag), true);
   if (!kandidaten.length) return null;
@@ -175,7 +199,7 @@ const echteTore = {
  *
  *  Ohne Sitzung wird keine Tür angefasst: ohne Akteur gibt es keinen Melder,
  *  also auch keine Schicht, in der man suchen könnte. */
-export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null, sdFrist = STAMMDATEN_FRIST_MS } = {}) {
+export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = null, sdFrist = STAMMDATEN_FRIST_MS, wocheFrist = WOCHE_FRIST_MS } = {}) {
   const wer = akteur === undefined ? verlaufAkteur() : akteur;
   if (!wer || (!clean(wer.maId) && !clean(wer.name))) return null;
   const t = tore || echteTore;
@@ -189,23 +213,31 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
       const mo = berlinTag(montagVonWeekTag(x));
       return mo && tagX >= mo && tagX <= berlinTagPlus(mo, 6);
     });
+    const lies = (tagX) => mitFrist(t.readWeek(tagX), wocheFrist, "Notfall-Woche");
+    // Tour 4 (m1, m2) : la semaine en cours peut manquer — on ne sort plus :
+    // la nuit de la veille peut encore être en cours. Chaque lecture a son délai.
     const tag = wocheVon(heute);
-    if (!tag) return null;
-    const week = await t.readWeek(tag);
-    const d = tagInWoche(week, jetzt);
+    let week = null;
+    let d = wochentag(heute);
+    if (tag) {
+      try { week = await lies(tag); }
+      catch (e) { console.warn("[ma] Notfall-Sakra Woche", e); }
+      if (week) { const dw = tagInWoche(week, jetzt); if (dw == null) week = null; else d = dw; }
+    }
     if (d == null) return null;
-    // Tour 3 : die Nacht von gestern. Am Montag liegt der Sonntag in der
-    // Vorwoche — sie wird nur am Vormittag gelesen (eine Nachtschicht ist
-    // mittags vorbei), und ihr Fehlen hält nichts auf.
+    // Die Nacht von gestern. Am Montag liegt der Sonntag in der Vorwoche —
+    // sie wird nur vor `VORWOCHE_BIS_MINUTE` gelesen, und ihr Fehlen (oder
+    // ihr Schweigen) hält nichts auf.
     let vortag = null;
-    if (d > 0) vortag = { week, tag: d - 1 };
-    else if ((berlinMinute(jetzt) ?? 1440) < 720) {
+    if (d > 0) { if (week) vortag = { week, tag: d - 1 }; }
+    else if ((berlinMinute(jetzt) ?? 1440) < VORWOCHE_BIS_MINUTE) {
       const vorTag = wocheVon(berlinTagPlus(heute, -1));
       if (vorTag) {
-        try { vortag = { week: await t.readWeek(vorTag), tag: 6 }; }
+        try { const vw = await lies(vorTag); if (vw) vortag = { week: vw, tag: 6 }; }
         catch (e) { console.warn("[ma] Notfall-Sakra Vorwoche", e); }
       }
     }
+    if (!week && !vortag) return null;
     const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt, vortag });
     if (!r || !r.braucheSd) return r;
     // Der Rückweg über den Namen : die Stammdaten, mit Frist. Scheitert die
