@@ -11480,9 +11480,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1658)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1658",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -11545,7 +11545,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11553,7 +11553,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1049",
+     "zeile": "src/modules/fuhrpark/repository.js:1059",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11563,7 +11563,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1056",
+     "zeile": "src/modules/fuhrpark/repository.js:1066",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",
@@ -11573,7 +11573,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1062",
+     "zeile": "src/modules/fuhrpark/repository.js:1072",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fuehrerschein_gesetzt",
@@ -11634,9 +11634,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1658)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1658",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -11674,7 +11674,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -11724,9 +11724,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1658)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1658",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "eingabe": {
     "maId": "m12",
     "nummer": "F-2609-4412",
@@ -11775,7 +11775,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1056",
+     "zeile": "src/modules/fuhrpark/repository.js:1066",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -11821,9 +11821,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1673)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -11902,7 +11902,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11910,7 +11910,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1235",
+     "zeile": "src/modules/fuhrpark/repository.js:1245",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11920,7 +11920,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1236",
+     "zeile": "src/modules/fuhrpark/repository.js:1246",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même procès-verbal en écrit un second (id neuf, nouvelle ligne de Verlauf, nouvel avis) : la porte n'est pas idempotente",
@@ -11930,7 +11930,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1290",
+     "zeile": "src/modules/fuhrpark/repository.js:1300",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_uebernommen",
@@ -11940,7 +11940,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1303",
+     "zeile": "src/modules/fuhrpark/repository.js:1313",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -11995,9 +11995,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1673)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -12044,7 +12044,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -12095,9 +12095,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1673)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -12155,7 +12155,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1283",
+     "zeile": "src/modules/fuhrpark/repository.js:1293",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -12202,9 +12202,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m03",
@@ -12272,9 +12272,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -12335,7 +12335,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12417,9 +12417,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -12456,7 +12456,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -12506,9 +12506,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m06",
@@ -18574,7 +18574,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:225",
+     "zeile": "src/modules/ln/dossierRepository.js:229",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18582,7 +18582,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:152",
+     "zeile": "src/modules/ln/dossierRepository.js:156",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18592,7 +18592,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:160",
+     "zeile": "src/modules/ln/dossierRepository.js:164",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même phase sur la même clé ne réécrit rien (retour unveraendert:true) : ni seconde ligne de Verlauf, ni seconde cloche",
@@ -18602,7 +18602,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:162",
+     "zeile": "src/modules/ln/dossierRepository.js:166",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_phase_gesetzt",
@@ -18612,7 +18612,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:170",
+     "zeile": "src/modules/ln/dossierRepository.js:174",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -18694,7 +18694,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:225",
+     "zeile": "src/modules/ln/dossierRepository.js:229",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -18791,7 +18791,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:160",
+     "zeile": "src/modules/ln/dossierRepository.js:164",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -27193,9 +27193,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1800)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1842)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1800",
+   "torOrt": "src/modules/notifications/repository.js:1842",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27259,7 +27259,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27267,7 +27267,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:744",
+     "zeile": "src/modules/notifications/repository.js:786",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27277,7 +27277,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:229",
+     "zeile": "src/modules/notifications/repository.js:271",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotent : chaque appel repousse de nouveau la Frist (maintenant + stunden), remet g à null et ajoute une ligne de Verlauf ; la cloche reste unique et b est conservé",
@@ -27287,7 +27287,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:765",
+     "zeile": "src/modules/notifications/repository.js:807",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_erinnerung",
@@ -27355,9 +27355,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1800)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1842)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1800",
+   "torOrt": "src/modules/notifications/repository.js:1842",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27395,7 +27395,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -27444,9 +27444,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1800)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1842)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1800",
+   "torOrt": "src/modules/notifications/repository.js:1842",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27497,7 +27497,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:745",
+     "zeile": "src/modules/notifications/repository.js:787",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: {key}",
@@ -27542,9 +27542,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1797)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1839)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1797",
+   "torOrt": "src/modules/notifications/repository.js:1839",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27605,7 +27605,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27613,7 +27613,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:473",
+     "zeile": "src/modules/notifications/repository.js:515",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27623,7 +27623,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:478",
+     "zeile": "src/modules/notifications/repository.js:520",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, plus aucune cloche non lue : offen.length vaut 0, retour sans écriture ni ligne de Verlauf",
@@ -27633,7 +27633,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:491",
+     "zeile": "src/modules/notifications/repository.js:216",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_alle_gelesen",
@@ -27691,9 +27691,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1797)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1839)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1797",
+   "torOrt": "src/modules/notifications/repository.js:1839",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27729,7 +27729,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -27778,9 +27778,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1797)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1839)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1797",
+   "torOrt": "src/modules/notifications/repository.js:1839",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27827,7 +27827,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:479",
+     "zeile": "src/modules/notifications/repository.js:521",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -27870,9 +27870,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1980)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1980",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -27930,7 +27930,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27938,7 +27938,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1968",
+     "zeile": "src/modules/notifications/repository.js:2010",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27948,7 +27948,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:278",
+     "zeile": "src/modules/notifications/repository.js:320",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "réémission à l'identique : aucune écriture, la cloche garde son âge réel (created_at d'origine) ; un contenu changé la remplace, efface l'accusé de l'ancienne (statusVergessen) et écrit notification_geaendert",
@@ -27958,7 +27958,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:886",
+     "zeile": "src/modules/notifications/repository.js:928",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_gesendet",
@@ -27968,7 +27968,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1938",
+     "zeile": "src/modules/notifications/repository.js:1980",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -28012,9 +28012,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1980)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1980",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -28054,7 +28054,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -28097,9 +28097,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1980)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1980",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
@@ -28145,7 +28145,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:849",
+     "zeile": "src/modules/notifications/repository.js:891",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
@@ -28184,9 +28184,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1986)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1986",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "liste": [
      {
@@ -28288,7 +28288,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28296,7 +28296,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2013",
+     "zeile": "src/modules/notifications/repository.js:2055",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -28306,7 +28306,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:923",
+     "zeile": "src/modules/notifications/repository.js:965",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "lot rejoué à l'identique : aucune écriture (geaendert reste faux), les cloches gardent leur âge réel, aucune seconde ligne de Verlauf",
@@ -28316,7 +28316,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:939",
+     "zeile": "src/modules/notifications/repository.js:981",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_gesendet",
@@ -28326,7 +28326,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1986",
+     "zeile": "src/modules/notifications/repository.js:2028",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -28372,9 +28372,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1986)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1986",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "liste": [
      {
@@ -28444,7 +28444,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -28487,9 +28487,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1986)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1986",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "liste": [
      {
@@ -28537,7 +28537,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:932",
+     "zeile": "src/modules/notifications/repository.js:974",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
@@ -29953,7 +29953,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30091,7 +30091,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -30666,9 +30666,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30726,7 +30726,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30734,7 +30734,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:379",
+     "zeile": "src/modules/statistik/entscheidungen.js:387",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30744,7 +30744,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:382",
+     "zeile": "src/modules/statistik/entscheidungen.js:390",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_geaendert",
@@ -30814,9 +30814,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30853,7 +30853,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -30903,9 +30903,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -30954,7 +30954,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:381",
+     "zeile": "src/modules/statistik/entscheidungen.js:389",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -39858,7 +39858,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -39954,7 +39954,7 @@
      "porte": "entscheidungRepository.vorschlagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -45650,9 +45650,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1622)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1632)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1622",
+   "torOrt": "src/modules/fuhrpark/repository.js:1632",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -45699,7 +45699,7 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1622",
+     "zeile": "src/modules/fuhrpark/repository.js:1632",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45707,7 +45707,7 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:985",
+     "zeile": "src/modules/fuhrpark/repository.js:995",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -45717,7 +45717,7 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:994",
+     "zeile": "src/modules/fuhrpark/repository.js:1004",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
@@ -45793,9 +45793,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1665)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1675)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1665",
+   "torOrt": "src/modules/fuhrpark/repository.js:1675",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
@@ -45863,7 +45863,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1679",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45871,7 +45871,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1347",
+     "zeile": "src/modules/fuhrpark/repository.js:1357",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -45881,7 +45881,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1345",
+     "zeile": "src/modules/fuhrpark/repository.js:1355",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un PV déjà révoqué, la porte le rend tel quel (« idempotent, pas de trace pour un non-geste ») : aucune seconde ligne de Verlauf, aucun second avis",
@@ -45891,7 +45891,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1381",
+     "zeile": "src/modules/fuhrpark/repository.js:1391",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_protokoll_widerrufen",
@@ -45901,7 +45901,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1388",
+     "zeile": "src/modules/fuhrpark/repository.js:1398",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -47630,9 +47630,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:190)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:190",
+   "torOrt": "src/modules/ln/dossierRepository.js:194",
    "eingabe": {
     "key": "23.11-29.11.26|1|3",
     "akteur": "Carla Ihde",
@@ -47668,7 +47668,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:193",
+     "zeile": "src/modules/ln/dossierRepository.js:197",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -47703,9 +47703,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:190)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:190",
+   "torOrt": "src/modules/ln/dossierRepository.js:194",
    "eingabe": {
     "key": "23.11-29.11.26|1|3",
     "akteur": "Carla Ihde",
@@ -47766,7 +47766,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:225",
+     "zeile": "src/modules/ln/dossierRepository.js:229",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47774,7 +47774,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:202",
+     "zeile": "src/modules/ln/dossierRepository.js:206",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -47789,7 +47789,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:207",
+     "zeile": "src/modules/ln/dossierRepository.js:211",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un dossier sans phase, la porte relit l'état et refuse (rien n'est réécrit, aucune seconde ligne de Verlauf)",
@@ -47799,7 +47799,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:209",
+     "zeile": "src/modules/ln/dossierRepository.js:213",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_phase_zurueck",
@@ -47809,7 +47809,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:213",
+     "zeile": "src/modules/ln/dossierRepository.js:217",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -47863,9 +47863,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:190)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:190",
+   "torOrt": "src/modules/ln/dossierRepository.js:194",
    "eingabe": {
     "key": "23.11-29.11.26|1|3",
     "akteur": "Qualitätsmanagement",
@@ -47901,7 +47901,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:225",
+     "zeile": "src/modules/ln/dossierRepository.js:229",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -47948,9 +47948,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:190)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:190",
+   "torOrt": "src/modules/ln/dossierRepository.js:194",
    "eingabe": {
     "key": "23.11-29.11.26|2|3",
     "akteur": "Bettina Rau",
@@ -47997,7 +47997,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:207",
+     "zeile": "src/modules/ln/dossierRepository.js:211",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -55148,9 +55148,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1826)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1868)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1826",
+   "torOrt": "src/modules/notifications/repository.js:1868",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -55187,7 +55187,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:512",
+     "zeile": "src/modules/notifications/repository.js:222",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
@@ -55222,9 +55222,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1826)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1868)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1826",
+   "torOrt": "src/modules/notifications/repository.js:1868",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -55286,7 +55286,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -55294,7 +55294,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:520",
+     "zeile": "src/modules/notifications/repository.js:230",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -55309,7 +55309,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:528",
+     "zeile": "src/modules/notifications/repository.js:570",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le lot est déjà rendu : la porte refuse (bereits zurückgenommen), aucune seconde écriture ni seconde ligne de Verlauf",
@@ -55319,7 +55319,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:531",
+     "zeile": "src/modules/notifications/repository.js:234",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_lesemarkierung_zurueckgenommen",
@@ -55395,9 +55395,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1826)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1868)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1826",
+   "torOrt": "src/modules/notifications/repository.js:1868",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -55434,7 +55434,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Lesemarkierung zum Zurücknehmen",
@@ -55481,9 +55481,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1826)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1868)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1826",
+   "torOrt": "src/modules/notifications/repository.js:1868",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -55533,7 +55533,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:529",
+     "zeile": "src/modules/notifications/repository.js:571",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
@@ -55578,9 +55578,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:1917)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:1917",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -55632,7 +55632,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -55640,7 +55640,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1922",
+     "zeile": "src/modules/notifications/repository.js:1964",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -55650,7 +55650,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1919",
+     "zeile": "src/modules/notifications/repository.js:1961",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -55737,9 +55737,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1845)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1887)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1845",
+   "torOrt": "src/modules/notifications/repository.js:1887",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
    },
@@ -55784,7 +55784,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -55792,7 +55792,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:790",
+     "zeile": "src/modules/notifications/repository.js:832",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -55802,7 +55802,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:789",
+     "zeile": "src/modules/notifications/repository.js:831",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la cloche n'est plus dans state:notifv2 : { entfernt: 0 }, aucune écriture, aucune ligne de Verlauf",
@@ -55812,7 +55812,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:815",
+     "zeile": "src/modules/notifications/repository.js:857",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_zurueckgezogen",
@@ -55892,9 +55892,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1845)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1887)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1845",
+   "torOrt": "src/modules/notifications/repository.js:1887",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -55921,7 +55921,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -55964,9 +55964,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1845)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1887)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1845",
+   "torOrt": "src/modules/notifications/repository.js:1887",
    "eingabe": {
     "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
     "_zweitesOnglet": {
@@ -55999,7 +55999,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:790",
+     "zeile": "src/modules/notifications/repository.js:832",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
@@ -56038,9 +56038,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1867)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1909)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1867",
+   "torOrt": "src/modules/notifications/repository.js:1909",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -56085,7 +56085,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -56093,7 +56093,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1878",
+     "zeile": "src/modules/notifications/repository.js:1920",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -56103,7 +56103,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:993",
+     "zeile": "src/modules/notifications/repository.js:1035",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_zurueckgezogen",
@@ -56192,9 +56192,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1867)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1909)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1867",
+   "torOrt": "src/modules/notifications/repository.js:1909",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -56225,7 +56225,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2071",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -56268,9 +56268,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1867)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1909)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1867",
+   "torOrt": "src/modules/notifications/repository.js:1909",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m01:23.11-29.11.26:0:3"
@@ -56305,7 +56305,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:975",
+     "zeile": "src/modules/notifications/repository.js:1017",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
@@ -56490,7 +56490,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -56640,7 +56640,7 @@
      "porte": "entscheidungRepository.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:355",
+     "zeile": "src/modules/statistik/entscheidungen.js:363",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
@@ -57218,9 +57218,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "",
@@ -57254,7 +57254,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:404",
+     "zeile": "src/modules/statistik/entscheidungen.js:412",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.",
@@ -57292,9 +57292,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -57354,7 +57354,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -57362,7 +57362,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:408",
+     "zeile": "src/modules/statistik/entscheidungen.js:416",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -57377,7 +57377,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:412",
+     "zeile": "src/modules/statistik/entscheidungen.js:420",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_zurueckgesetzt",
@@ -57387,7 +57387,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:417",
+     "zeile": "src/modules/statistik/entscheidungen.js:425",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -57449,9 +57449,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Ruben Alt",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -57485,7 +57485,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:429",
+     "zeile": "src/modules/statistik/entscheidungen.js:437",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -57535,9 +57535,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Bettina Rau",
     "grund": "LAUF 4, essai : second onglet, même retour au standard",
@@ -57584,7 +57584,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:410",
+     "zeile": "src/modules/statistik/entscheidungen.js:418",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
@@ -57632,9 +57632,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:411)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:403",
+   "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -66670,9 +66670,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1658)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1658",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -66761,9 +66761,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1663)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1673)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1663",
+   "torOrt": "src/modules/fuhrpark/repository.js:1673",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -66861,9 +66861,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1634)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1634",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -67964,9 +67964,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:374)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:366",
+   "torOrt": "src/modules/statistik/entscheidungen.js:374",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
