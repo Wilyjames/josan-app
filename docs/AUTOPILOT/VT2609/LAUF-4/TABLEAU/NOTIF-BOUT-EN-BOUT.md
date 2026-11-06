@@ -2,3 +2,4 @@
 - 06.11 · INVENTAIRE livré (sans code) : NOTIF-BOUT-EN-BOUT/INVENTAIRE.md + comptages-prod.sql. Attente du feu vert pour les bancs P3/P7/P6/E2'.
 - 06.11 · tour 1 : P3, P6 et P7 corrigés avec un banc rouge d'abord. 14/14 verts, voisins 40 + 10 + 3 fichiers verts, mutants 10/10, portes 0/0, ESLint 0, build 0. E2' attend Q1.
 - 06.11 · tour 2 : P3 rejeu (banc 5/5) ; P7 sorti du commit groupé puis remis dans son commit à part (ac315e5a6), banc 5/5 (copie en cache refusée) ; merge-tree avec faul-hors-ligne 023358e58 : 0. Décision e-mail : aucun lot (INVENTAIRE §Décision).
+- 06.11 · tour 3 : D1 (indicateur Dispo + RPC 20261107120100) et A5 (file de reprise), bancs rouges d'abord, mutants 12/12. A3 sur coord/notif-a3 (4/4 mutants). Q4 sans cron, Q6 demandé à A.

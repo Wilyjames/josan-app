@@ -33,7 +33,26 @@ import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
-import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";   // 06.11.2026 · anrufen-glocke (B)
+import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+
+/** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
+ *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
+let nachholenLaeuft = null;
+export function glockenNachholen() {
+  if (DEMO) return Promise.resolve(null);
+  if (nachholenLaeuft) return nachholenLaeuft;
+  nachholenLaeuft = (async () => {
+    if (!warteschlangeAnzahl()) return null;
+    const uid = await eigeneId();
+    if (!uid) return null;
+    const supabase = await sb();
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) });
+    if (r.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    return r;
+  })().finally(() => { nachholenLaeuft = null; });
+  return nachholenLaeuft;
+}
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -1523,7 +1542,13 @@ const tables = {
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
     tabelleGeaendert();
-    if (error) throw new Error("glocke_senden: " + error.message);
+    if (error) {
+      // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
+      // nachgespielt (glockenNachholen) ; eine Abweisung des Servers nie.
+      if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
+      throw new Error("glocke_senden: " + error.message);
+    }
+    if (warteschlangeAnzahl()) glockenNachholen().catch(() => {});
     return data || { geschrieben: 0, empfaenger: 0 };
   },
   /** R3.4 P2 — glocke_senden À BLANC (20261029160400, une lecture) : les clefs
