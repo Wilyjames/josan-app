@@ -18,4 +18,5 @@ Liste : 20 fichiers, 1 473 745 o br, dont les chunks de démarrage que le MA té
 - `src/__tests__/faul-hors-ligne/sw-ma-vorrat.test.js` (10 cas, code livré).
 
 ## État
+- 06.11 (2) : branchement déplacé (`PLAN.plugin`, l. 4 et 31 de vite.config.js) pour ne pas toucher les lignes de ad4ddf8e8 ; `git merge-tree ad4ddf8e8` sans conflit. Tête : offline 0 (13/13), coupure 0, build 0, ESLint 0. Arbre fusionné avec ad4ddf8e8 : offline 0 (13/13), coupure 0 (40/40 gardées).
 - 06.11 : a1f95e4a4 offline EXIT=1 (3/13), coupure EXIT=0 ; après correctif offline EXIT=0 (13/13), coupure EXIT=0 ; unitaire EXIT=0 ; mutants M1 onLine, M2 saveData, M3 fermeture, M4 install (unitaire + navigateur), M5 effacement, M6 CSS : tous EXIT=1 (tués). Portes liens 0, refus 0, ESLint 0, build prod 0. RENDU.
