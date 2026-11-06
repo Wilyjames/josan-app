@@ -665,7 +665,18 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0
+        {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
+            Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
+        {qB.isError && qB.data !== undefined &&
+          <p className="wis-hinweis" role="alert" data-anker="wirtschaft.befunde.veraltet">
+            {tt("Neu laden fehlgeschlagen — die Liste zeigt den zuletzt gelesenen Stand.")}</p>}
+        {qB.isError && qB.data === undefined
+          ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
+            {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
+          : qB.isPending
+          ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
+            {tt("Befunde werden geladen …")}</div>
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
@@ -727,7 +738,8 @@ function WirtschaftInhalt({ ctx }) {
                   </>}
                   <BefundRueckwege befund={b} akteur={akteur} drole={drole}
                     schreibRechte={ctx.schreibRechte} ruf={ruf}
-                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])} />
+                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])}
+                    monatLaedt={/^\d{4}-\d{2}$/.test(clean(b.monat)) && qZu.isPending} />
                 </div>
               </li>
             ))}

@@ -286,7 +286,7 @@ describe("fn-kette · ⑥ la liste des étapes se peint enfin, et un seul « Wie
 });
 
 describe("fn-kette · ⑦ le droit est dans la porte abbrechen", () => {
-  it("un profil sans le domaine « plan » reçoit falsche_rolle, rien n'est écrit ni journalisé", async () => {
+  it("un profil sans le domaine « kette » reçoit falsche_rolle, rien n'est écrit ni journalisé", async () => {
     await ketteMitFehlschlag();
     const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
     const nLog = (await sGet("state:eventlog", [])).length;
@@ -298,6 +298,29 @@ describe("fn-kette · ⑦ le droit est dans la porte abbrechen", () => {
     const ok = await K.abbrechen({ ketteId: ID, grund: "Absage", von: VON, drole: "chefin" });
     expect(ok.art).toBe("abgebrochen");
   });
+  it("le refus de la porte parle d'interrompre la CHAÎNE, pas de valider une étape", async () => {
+    await ketteMitFehlschlag();
+    const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Max", drole: "lohn" });
+    expect(r.refus.text).toBe("Dieses Profil darf diese Kette nicht abbrechen.");
+    expect(r.refus.text).not.toMatch(/Schritt/);
+  });
+  it("abbrechen SANS drole est refusé, même quand la session porte un profil qui pilote les chaînes", async () => {
+    await ketteMitFehlschlag();
+    setVerlaufAkteur({ name: "Mia Master", drole: "master" });
+    const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
+    const nLog = (await sGet("state:eventlog", [])).length;
+    for (const drole of [null, undefined, ""]) {
+      const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Mia Master", drole });
+      expect(r.refus && r.refus.code, `drole ${drole}`).toBe("falsche_rolle");
+    }
+    const ohne = await K.abbrechen({ ketteId: ID, grund: "Absage" });
+    expect(ohne.refus && ohne.refus.code, "aucun drole passé").toBe("falsche_rolle");
+    expect(JSON.stringify(await sGet(KETTEN_KEY, null))).toBe(avant);
+    expect((await sGet("state:eventlog", [])).length).toBe(nLog);
+    const ok = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Mia Master", drole: "master" });
+    expect(ok.art).toBe("abgebrochen");
+  });
+
 });
 
 describe("fn-kette · ⑧ le droit « kette » (écran ET porte) et l'exception de la porte", () => {
@@ -345,10 +368,9 @@ describe("fn-kette · ⑧ le droit « kette » (écran ET porte) et l'exception 
       for (const r of [a, w]) { expect(r.refus.code).toBe("tor_fehler"); expect(r.refus.text).toContain("Speicher nicht erreichbar"); }
     } finally { K.abbrechen = orig.a; K.schrittWiederholen = orig.w; }
   });
-  it("l'écran garde la boîte ouverte, avec le motif, après un refus", () => {
-    const src = readFileSync(join(SRC, "modules/ketten/components/KetteSteuerung.jsx"), "utf8");
-    expect(src).toMatch(/const ok = await onAbbrechen\(grund\.trim\(\)\); if \(ok !== false\) \{ setOffen\(false\); setGrund\(""\); \}/);
-    expect(src).toMatch(/const ok = await onWiederholen\(code\); if \(ok !== false\) setOffen\(false\)/);
+  // « la boîte reste ouverte » : prouvé par le rendu dans fn-kette-boite-ouverte-rendu.test.jsx ;
+  // l'HÔTE, lui, doit rendre false sur un refus et dire l'exception de la porte (M-1, relecture k3/mineurs).
+  it("l'hôte rend false sur un refus, et dit l'exception de la porte par un catch", () => {
     const host = readFileSync(join(SRC, "modules/ketten/components/ErsatzKetteHost.jsx"), "utf8");
     expect(host, "un refus rend false").toMatch(/if \(!sag\(r\)\) \{[^}]*return false; \}/);
     expect(host, "l'exception de la porte est dite par un catch").toMatch(/catch \(e\) \{ return sag\(\{ refus: \{ code: "tor_fehler"/);
