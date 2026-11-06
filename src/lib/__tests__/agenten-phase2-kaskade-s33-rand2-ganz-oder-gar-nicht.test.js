@@ -30,6 +30,19 @@
 //
 //  La coupure est simulee sur le NOM de la clef, en memoire (MEM/DEMO), sans
 //  reseau — meme montage que le banc R08 du 03.09.
+//
+//  HOTFIX 06.11.2026 (incident staging, nuit du 05 au 06.11) — LE PAVÉ
+//  CI-DESSUS ÉTAIT FAUX SUR UN POINT, ET C'EST CELUI QUI A MORDU. « Le Kasten
+//  encore là se réindexe une fois » supposait que quelqu'un réécrirait ensuite
+//  la semaine : la reprise (`wiederaufnahme:true`) ne l'écrit pas. Sur une
+//  semaine qui porte encore les Kästen, chaque reprise renumérotait de
+//  nouveau (ist/anwesen décalés, conf du Kasten suivant vidé). La reprise ne
+//  part donc plus d'elle-même (barre : un avis ; reprise : un clic, après son
+//  aperçu) et, tant que le Kasten est planifié, elle ne rejoue RIEN (2 bis ;
+//  tour 3 : pas même `tabellen`, dont le serveur retire aussi la ligne
+//  plan_bloecke) ; tout se refait par le GESTE HUMAIN, qui rejoint la même
+//  intention et la ferme. « Entière ou nulle » tient toujours — par ce geste.
+//  Ce banc est ADAPTÉ en conséquence : ② ③ ③ bis ④ ⑥ ⑧ (voir chacun).
 // ============================================================
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -39,7 +52,12 @@ let PANNE_SUR_CLEF = null;
 let PANNE_PRAEFIX = null;
 vi.mock("../storage.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, sSet: async (key, val) => {
+  // HOTFIX 06.11.2026 : `{ ...echt }` FIGEAIT `DEMO` à false pour les modules qui l'importent —
+  //  ce banc, qui dit `setDemo(true)`, jouait la cascade HORS démo et sans client, et ne passait
+  //  que parce que le verrou des mois clos et la sonde rendaient `[]` sans client. Tous deux sont
+  //  désormais fail-closed hors DEMO (incident staging, point 1 ; H1.2) : le getter rend au banc
+  //  le monde qu'il déclare.
+  return { ...echt, get DEMO() { return echt.DEMO; }, sSet: async (key, val) => {
     const k = String(key);
     if ((PANNE_SUR_CLEF && k === PANNE_SUR_CLEF) || (PANNE_PRAEFIX && k.startsWith(PANNE_PRAEFIX)))
       throw new Error("Netzabbruch: " + k);
@@ -48,7 +66,8 @@ vi.mock("../storage.js", async (orig) => {
 });
 
 const { MEM, sGet, sSet, setDemo } = await import("../storage.js");
-const { baustellenLoeschplan, baustelleSidecarsLoeschen, baustelleKaskadenWiederaufnehmen,
+const { baustellenLoeschplan, baustelleSidecarsLoeschen, kaskadeWiederaufnahmeVorschau, baustelleKaskadeWiederaufnehmen,
+  KASKADE_WIEDERAUFNAHME_ZU, KASKADE_WIEDERAUFNAHME_POSITIONEN, KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT,
   KASKADE_ART_BAUSTELLE, KASKADE_ZWEIGE, BAUSTELLE_DELETE_AUDIT_KEY } = await import("../baustelleCascade.js");
 const { KASKADE_JOURNAL_KEY, kaskadeId, offeneKaskaden, offeneZweige, alleZweigeDa,
   absichtSchreiben, zweigErledigt, zweigGescheitert, absichtSchliessen } = await import("../kaskade-journal.js");
@@ -80,6 +99,10 @@ const verlaufCodes = async (code) =>
 const materialMarke = async () => !!(((await sGet("state:material", {})).bewegungen || [])
   .find((b) => b.id === "m1") || {}).baustelleEntfallen;
 const lohnIds = async () => (await sGet("state:lohn", [])).map((x) => x.id);
+/** HOTFIX 06.11.2026 — la reprise est un GESTE : l'aperçu, puis la reprise avec CET aperçu. */
+const MASTER = { name: "Nina Brandt", drole: "master" };
+const vorschau = (w = weeks()) => kaskadeWiederaufnahmeVorschau(KID, { weeks: w, akteur: MASTER });
+const nachholen = (v, w = weeks()) => baustelleKaskadeWiederaufnehmen(KID, { vorschau: v, weeks: w, akteur: MASTER });
 
 describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seule fois", () => {
   beforeEach(() => {
@@ -109,78 +132,91 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
     expect(offen[0].ziele).toEqual([ZIEL]);
   });
 
-  it("② LA REPRISE rejoue ce qui manque, ferme l'intention, et le DIT au Verlauf", async () => {
+  it("② LA REPRISE DEMANDÉE refuse tant que le Kasten est planifié ; le GESTE refait rejoue tout, ferme l'intention, et le Verlauf le DIT", async () => {
     await sol();
     PANNE_PRAEFIX = "chat:konv:";
     await baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert", drole: "master" })
       .catch(() => {});
 
     PANNE_PRAEFIX = null;              // le reseau revient
-    const raus = await baustelleKaskadenWiederaufnehmen(weeks());
+    // HOTFIX 06.11.2026, tour 3 : le Kasten est encore planifié — la reprise ne
+    // rejoue RIEN, pas même `tabellen` (le serveur retire aussi la ligne
+    // plan_bloecke, la semaine relue des tables se compacte) : refus nommé.
+    const v = await vorschau();
+    expect(v.erlaubt, "Kasten encore planifié : aucune reprise").toBe(false);
+    expect(String(v.grund)).toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    expect(String(v.grund), "le refus conseille le geste de la planification").toContain("bitte dort neu löschen");
+    const nein = await nachholen({ ...v, erlaubt: true, marke: "m1:0000000000000000" }).then(() => null, (x) => x);
+    expect(nein && nein.message, "la reprise refuse, nommée").toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    expect(await verlaufCodes("kaskade_wiederaufgenommen"), "aucune reprise tracée").toHaveLength(0);
+    expect(await lohnIds(), "le lot n'a PAS été rejoué").toEqual(["l1", "l2"]);
 
-    expect(raus, "une cascade reprise").toHaveLength(1);
-    expect(raus[0].id).toBe(KID);
-    expect(raus[0].offen, "elle n'est plus ouverte").toBe(false);
+    // LE GESTE HUMAIN, refait : il rejoint la même intention et finit tout.
+    await baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert", drole: "master" });
     expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE), "le journal n'a plus rien a rattraper").toEqual([]);
     // Le travail est REELLEMENT fait : la purge du chantier a eu lieu.
     expect(await lohnIds(), "le voisin reste, la ligne du chantier supprime part").toEqual(["l2"]);
     expect(await materialMarke(), "et la sortie encore dehors est marquee (S77)").toBe(true);
     expect(await sGet("state:chatindex", ["da"]), "le fil du Kasten supprime a quitte l'index").toEqual([]);
-    // n158 : une reprise est un acte, elle a un auteur et un resultat.
-    const spuren = await verlaufCodes("kaskade_wiederaufgenommen");
-    expect(spuren, "une ligne, une seule").toHaveLength(1);
-    expect(spuren[0].nachher).toBe("vollstaendig");
-    expect(spuren[0].details.nachgeholt, "elle nomme ce qu'elle a rattrape").toEqual(KASKADE_ZWEIGE);
-    // L'intention fermee reste lisible, et elle porte ses cinq branches.
+    // L'intention fermee reste lisible, et elle porte ses six branches.
     const zu = (await journal()).find((x) => x.id === KID);
     expect(zu.offen).toBe(false);
     expect(alleZweigeDa(zu)).toBe(true);
   });
 
-  it("③ DOUBLE REPRISE : la seconde ne fait RIEN — aucun effet double", async () => {
+  it("③ DOUBLE REPRISE : une fois l'intention fermée, la reprise ne fait RIEN — aucun effet double", async () => {
     await sol();
     PANNE_PRAEFIX = "chat:konv:";
     await baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert", drole: "master" })
       .catch(() => {});
     PANNE_PRAEFIX = null;
-    await baustelleKaskadenWiederaufnehmen(weeks());
+    await baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert", drole: "master" });
 
     const audits = (await sGet(BAUSTELLE_DELETE_AUDIT_KEY, [])).length;
     const material = JSON.stringify((await sGet("state:material", {})).bewegungen);
     const journalVorher = JSON.stringify(await journal());
 
-    const zweiteRunde = await baustelleKaskadenWiederaufnehmen(weeks());
-
-    expect(zweiteRunde, "plus rien d'ouvert : la reprise ne trouve rien a reprendre").toEqual([]);
+    const v = await vorschau();
+    expect(v.erlaubt, "plus rien d'ouvert : l'aperçu ne trouve rien a reprendre").toBe(false);
+    expect(v.grund).toBe(KASKADE_WIEDERAUFNAHME_ZU);
+    const e = await nachholen(v).then(() => null, (x) => x);
+    expect(e && e.message, "et la reprise refuse, nommée").toBe(KASKADE_WIEDERAUFNAHME_ZU);
     expect((await sGet(BAUSTELLE_DELETE_AUDIT_KEY, [])).length, "pas un audit de plus").toBe(audits);
-    expect(await verlaufCodes("kaskade_wiederaufgenommen"), "pas une trace de plus").toHaveLength(1);
+    expect(await verlaufCodes("kaskade_wiederaufgenommen"), "pas une trace de plus").toHaveLength(0);
     expect(JSON.stringify((await sGet("state:material", {})).bewegungen),
       "le magasin n'a pas bouge d'un octet — pas meme la date de la marque").toBe(material);
     expect(JSON.stringify(await journal()), "le journal non plus").toBe(journalVorher);
   });
 
-  it("③ bis — DEUX REPRISES SIMULTANEES (l'ecran qui remonte et le reseau qui revient) n'en font qu'une", async () => {
+  it("③ bis — DEUX REPRISES SIMULTANEES (deux clics sur le même aperçu) n'en font qu'une", async () => {
     await sol();
-    PANNE_PRAEFIX = "chat:konv:";
-    await baustelleSidecarsLoeschen(plan(), { wer: "Nina Brandt", grund: "storniert", drole: "master" })
+    // HOTFIX 06.11.2026, tour 3 : une reprise ne court que si la Baustelle n'a
+    // plus aucun Kasten planifié — ici une suppression par NOM, semaine sans
+    // le Kasten, coupée dans le lot.
+    const ohneKasten = () => [{ tag: "KW38", blocks: [block(NACHBAR)] }];
+    const namensPlan = baustellenLoeschplan(ohneKasten(), { baustellen: [ZIEL] });
+    expect(namensPlan.refs, "aucun Kasten : rien de positionnel").toHaveLength(0);
+    PANNE_SUR_CLEF = "state:material";
+    await baustelleSidecarsLoeschen(namensPlan, { wer: "Nina Brandt", grund: "storniert", drole: "master" })
       .catch(() => {});
-    PANNE_PRAEFIX = null;
+    PANNE_SUR_CLEF = null;
 
-    const [a, b] = await Promise.all([
-      baustelleKaskadenWiederaufnehmen(weeks()),
-      baustelleKaskadenWiederaufnehmen(weeks()),
-    ]);
+    // HOTFIX 06.11.2026 : deux clics sur le même aperçu (le bouton, puis le
+    // même bouton) : une seule reprise court, la seconde attend la première.
+    const v = await vorschau(ohneKasten());
+    expect(v.erlaubt, String(v.grund)).toBe(true);
+    const [a, b] = await Promise.all([nachholen(v, ohneKasten()), nachholen(v, ohneKasten())]);
 
     // Les deux appels rendent le MEME resultat : le second a attendu le
     // premier au lieu de rejouer par-dessus lui.
-    expect(a.map((x) => x.id)).toEqual([KID]);
-    expect(b.map((x) => x.id)).toEqual([KID]);
-    expect((await sGet(BAUSTELLE_DELETE_AUDIT_KEY, [])).length, "une seule cascade rejouee").toBe(1);
+    expect(b, "la même promesse, le même résultat").toBe(a);
+    const reprisen = (await sGet(BAUSTELLE_DELETE_AUDIT_KEY, [])).filter((x) => x.wiederaufnahme);
+    expect(reprisen, "une seule cascade rejouee").toHaveLength(1);
+    expect(reprisen[0].wiederaufnahmeVersuche, "un seul essai, pas deux").toBe(1);
     expect(await verlaufCodes("kaskade_wiederaufgenommen"), "une seule trace").toHaveLength(1);
-    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE)).toEqual([]);
   });
 
-  it("④ COUPURE DANS LE LOT : seule la branche `speicher` manque, et c'est la seule rejouee", async () => {
+  it("④ COUPURE DANS LE LOT : seule la branche `speicher` manque — et, Kasten encore planifié, la reprise REFUSE de la rejouer", async () => {
     await sol();
     PANNE_SUR_CLEF = "state:material";   // le refus mesure de K-1690, ici en coupure
 
@@ -198,9 +234,14 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
     expect(await lohnIds(), "ses voisins du lot, eux, sont bien partis").toEqual(["l2"]);
 
     PANNE_SUR_CLEF = null;
-    await baustelleKaskadenWiederaufnehmen(weeks());
-    expect(await materialMarke(), "la reprise l'a fait").toBe(true);
-    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE)).toEqual([]);
+    // HOTFIX 06.11.2026 (2 bis) : ses voisins du lot sont DÉJÀ renumérotés et la
+    // semaine porte encore le Kasten — rejouer le lot décalerait une seconde
+    // fois. C'est exactement le dégât de l'incident : la reprise refuse.
+    const v = await vorschau();
+    expect(v.erlaubt, "la reprise renumérotait une seconde fois : refusée").toBe(false);
+    expect(v.grund, "nommée").toContain(KASKADE_WIEDERAUFNAHME_POSITIONEN);
+    expect(await materialMarke(), "et rien n'est rejoué en douce").toBe(false);
+    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE), "l'intention reste ouverte").toHaveLength(1);
   });
 
   it("⑤ deux tentatives du meme geste n'ouvrent qu'UNE intention (identifiant deterministe)", async () => {
@@ -214,7 +255,7 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
     expect(offen[0].versuche, "et elle compte les essais").toBe(2);
   });
 
-  it("⑥ la reprise NE REJOUE PAS la reindexation : le Kasten deja parti ne laisse que des purges", async () => {
+  it("⑥ le Kasten deja parti : le plan n'est plus celui de l'ouverture, la reprise refuse — rien ne glisse", async () => {
     await sol();
     // Une decision de Durchfuehrung sur le Kasten VOISIN d'index 0 : si la
     // reindexation se rejouait, elle glisserait une seconde fois.
@@ -225,15 +266,20 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
 
     // L'ecran a fini par ecrire le plan : le Kasten supprime n'y est plus.
     const nachher = [{ tag: "KW38", blocks: [block(NACHBAR)] }];
-    await baustelleKaskadenWiederaufnehmen(nachher);
-
-    expect(await materialMarke(), "les purges, elles, se rejouent").toBe(true);
+    // HOTFIX 06.11.2026 : l'empreinte notée à l'ouverture ne tient plus — on ne
+    // sait plus ce que le lot interrompu allait faire : refus nommé, et
+    // l'intention reste ouverte (l'outil d'abandon est un lot séparé).
+    const v = await vorschau(nachher);
+    expect(v.erlaubt).toBe(false);
+    expect(v.grund).toContain(KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT);
+    const e = await nachholen(v, nachher).then(() => null, (x) => x);
+    expect(e && e.message, "la reprise refuse aussi").toContain(KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT);
     expect((await sGet("state:durchfuehrung", {}))["KW38_x"].schichten,
       "le voisin n'a pas glisse une seconde fois").toEqual({ "b0:t1": { st: "nicht" } });
-    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE)).toEqual([]);
+    expect(await offeneKaskaden(KASKADE_ART_BAUSTELLE), "rien n'est fermé de force").toHaveLength(1);
   });
 
-  it("⑧ KETTE — la reprise est CABLEE, pas seulement ecrite (la lecon du Fuhrpark G8 et du n°166)", () => {
+  it("⑧ KETTE — la reprise est CABLEE au bouton de l'avis, et le montage ne fait que LIRE (la lecon du Fuhrpark G8 et du n°166)", () => {
     // Une porte sans appelant ne protege personne : la maison l'a mesure deux
     // fois (la cascade Fuhrpark de l'Austritt, ecrite et jamais appelee ; la
     // file d'ecritures que personne ne rouvrait au demarrage). Ce banc lit le
@@ -241,13 +287,16 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
     // precedente a laisse a moitie.
     const LEISTE = readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-    expect(LEISTE, "la porte est importee")
-      .toMatch(/import\s*\{[^}]*baustelleKaskadenWiederaufnehmen[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
-    const effekt = (LEISTE.match(/useEffect\(\(\) => \{[\s\S]*?\}, \[\]\);/) || [""])[0];
-    expect(effekt, "l'appel est DANS l'effet de montage — le demarrage")
-      .toMatch(/baustelleKaskadenWiederaufnehmen\(\)/);
-    expect(effekt, "et le retour du reseau la rappelle")
+    expect(LEISTE, "les portes sont importees")
+      .toMatch(/import\s*\{[^}]*offeneKaskadenHinweise[^}]*baustelleKaskadeWiederaufnehmen[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
+    const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
+    expect(effekt, "l'effet de montage LIT les cascades ouvertes — le demarrage")
+      .toMatch(/offeneKaskadenHinweise\(\)/);
+    expect(effekt, "et n'en rejoue aucune").not.toMatch(/Wiederaufnehm/);
+    expect(effekt, "et le retour du reseau relit l'avis")
       .toMatch(/addEventListener\("online"/);
+    expect(LEISTE, "la reprise part d'un clic, après l'aperçu")
+      .toMatch(/const kaskadePruefen = async[\s\S]*?kaskadeWiederaufnahmeVorschau\([\s\S]*?frage\([\s\S]*?baustelleKaskadeWiederaufnehmen\(/);
   });
 
   it("⑦ le journal lui-meme : une branche qui retombe PERD sa marque, et l'intention refuse de se fermer", async () => {
