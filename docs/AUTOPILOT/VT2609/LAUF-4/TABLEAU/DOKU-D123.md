@@ -10,6 +10,8 @@
 
 - 06.11.2026 (4) — VERDICT C 20261106T212636Z : D-4 REFUSÉ (vider puis réécrire). Corrigé : les trois transitions sont jugées ; vider = auteur, Vollzugriff, schreiben.verwaltung, ou lohn.write sur un fichier de paie ; remplir une clé vidée = auteur ou Vollzugriff ; bucket d'une ligne vidée = qui pouvait la vider. Bloc A6 de C repris (gestes sous savepoint). a1 39/39 ; 42 fichiers, 468 verts. Mutants D-4 : 7/7 tués.
 
+- 06.11.2026 (5) — FINI. VERDICT C.aud-doku 20261106T214631Z sur 290fb2b83 : D-1, D-2, D-4 ACCEPTÉS ; D-3 ouvert (mineur). Règle droits-fuites : aucun objet de la liste C.rel-df touché ; arbre fusionné 290fb2b83 + ce17d6730 + d772bf88e : droits-fuites/ + sondes t5 + anrufen = 193/193, sortie t5 identique à la référence. Fusion avec coord/lohn-droits (153100 redéfinit datei_urteil après 115000) : doku-d123 vert. Pose 20261107115000 et 20261107115100 : staging puis prod, par A.
+
 ## Décisions (règle 3 : Wortlaut d'abord)
 - D-2 : Wortlaut 197 ③ — les montants du Lohnbuch vont à la Geschäftsführung et à l'Administrator ; le Teamleiter reçoit la variante sans montants. Un `file:doku-*` est « de paie » si son entrée porte `betraege = true` OU `abteilungId = 'lohn'` (ancienne règle gardée pour les entrées sans le champ), hors `variante = 'ohneBetraege'`. Droit : la ligne `#lohndateien`, inchangée. Seule définition antérieure : 20261027040400 ; coord/droits-fuites ne la redéfinit pas (vérifié).
 - D-1 : un binaire ne part que si tout ce qui le désigne dans `state:ln` (fileId, `dateiPapierkorb.fileId`) est libéré par le même geste. Les LN libérés sont marqués `freigegeben` même si le binaire reste (un voisin le tient).
