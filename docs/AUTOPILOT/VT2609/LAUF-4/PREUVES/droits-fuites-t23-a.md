@@ -35,3 +35,13 @@ Hors lot : rechte/rollen-inventar-wache est aussi rouge sur la prod t23 nue (mes
   droits-fuites + anrufen + kv-droits = 19 fichiers, 348/348, EXIT=0. kv-droits-a11 avec KVD_ROT=1 : 3 rouges / 7 (il mord).
 - Train : les 7 conflits de liste client (kvEigen.js, w4-kv-eigen-adapter, s1-ma-parcours, s1-rls-fermer, lot-c,
   rechte/zurueck-auf-27-10 ×2) se résolvent par UNION (même méthode que C.aud-droits 220621Z, 210/210). Non refaits ici.
+
+## Contre-relecture — tête 52372d546 (B.df, après mon À REPRENDRE)
+- B.df corrige de son côté : migration neuve 20261107124500 (le même rappel de dokumente_probe_wachen_angleichen,
+  gardé) + entrée « ausstehend » au manifeste ; harnais r35 et w4-reihenfolge corrigés. MON 120520 DEVIENT INUTILE
+  (ne pas l'appliquer) : seule reste utile, du patch droits-fuites-t23-correctif.patch, la ligne de h2/_h2-welt.js.
+- 1200xx toujours identiques à ce17d6730.
+- Arbre 52372d546 + d772bf88e : droits-fuites + anrufen + r35 + w4-reihenfolge + lot-b + h2 = 61 fichiers ;
+  59 verts, 2 ROUGES : h2/verlauf-lese-index-perf et h2/verlauf-tueren-domaenen-perf (zeitbaenke). Cause : le harnais
+  h2/_h2-welt.js saute 120500 et rejoue 140300 (« 140300 exige 120500 »). Avec la ligne de
+  droits-fuites-t23-h2-welt.patch : 10/10.

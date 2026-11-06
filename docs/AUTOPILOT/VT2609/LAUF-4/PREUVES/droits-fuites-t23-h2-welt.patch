@@ -1,0 +1,13 @@
+diff --git a/src/__tests__/h2/_h2-welt.js b/src/__tests__/h2/_h2-welt.js
+index 8547323fb..8813952b1 100644
+--- a/src/__tests__/h2/_h2-welt.js
++++ b/src/__tests__/h2/_h2-welt.js
+@@ -22,7 +22,7 @@ export const N = 9000;
+ export async function h2Welt(ohne) {
+   // droits-fuites B2 (20261106120500) greffe le masquage médical sur verlauf_seite / verlauf_zu_refs APRÈS H2 :
+   // dans ce monde, H2 se rejoue sur la fassung d'avant elle — sans B2, que H2 ne connaît pas (sa garde md5).
+-  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql"] });
++  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql"] });
+   const q = async (sql, p) => (await db.query(sql, p)).rows;
+   for (const [i, r] of ROLLEN.entries()) {
+     const ma = r === "mitarbeiter";
