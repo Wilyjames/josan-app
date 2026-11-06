@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 05:52 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 06:28 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -59,6 +59,39 @@
      - Hotfix (P1) : un 2e relecteur INDÉPENDANT, en Opus 5, après l'acceptation du premier. C'est la seule exception au GO 04:42. Le GO tient malgré « ultracode », un réglage serveur actif sur nos deux sessions depuis 04:33 UTC : si le quota tombe, toute la flotte s'arrête.
      - Je l'ai écrit dans scratchpad/edit548-hotfix-v2.py, qui remplace la v1 et sera appliqué à la frontière, avant bascule548. À chaque tour, le premier relecteur couvre les deux angles. S'il n'a aucun bloquant, le 2e passe (relecture:independant#<tour>) : il ne voit pas son rapport et suit sa propre méthode. Un bloquant de l'un ou de l'autre ouvre la reprise.
      - Essai à blanc sur une copie, avec des agents simulés. Les 5 scénarios donnent l'ordre attendu : les deux acceptent ; le 2e rejette puis accepte ; le 1er rejette ; le 2e rejette à chaque tour (arrêt au tour 3) ; le 2e meurt. hotfix:ca85 garde son modèle (cache) ; tous les autres tournent en claude-opus-5.
+  **GO 06:25 du coordinateur** : Wilfrid a choisi « staging puis prod » pour la refonte ; la cible est donc B. Mon hotfix, dans B et vérifié par 2 relecteurs, est la condition 3 sur 5 avant le staging. On n'ouvre l'app du staging qu'après le hotfix, et jamais avant la décision sur la restauration.
+  **Hotfix, 05:04-05:15 UTC** :
+     - hotfix:ca85 (Opus 5.5) s'est arrêté à 05:04 UTC AVANT son commit, pendant la passe finale des voisins (139 fichiers sur 493). Le correctif est écrit et prouvé, sans commit, dans scratchpad/hotfix/ca85/W (26 fichiers modifiés et 1 neuf) :
+       - banc neuf de 60 tests : 52 rouges et 8 témoins sur ca85, 60 verts avec le correctif ;
+       - 40/40 mutants rouges, et les 18 bancs adaptés verts ;
+       - chaîne au point fixe, portes 0/0, comptes fixes tenus, App.jsx intouché ;
+       - point 4 : non confirmé.
+     - Sauvegardes de W : scratchpad/hotfix/ca85/sauvegarde-serene-0510/ (le diff binaire, rejouable sur ca85, et un tar des fichiers modifiés et du fichier neuf), plus essai/sauvegarde-fin*/ des agents de fin.
+     - Agent de FIN ajouté (hotfix:ca85-fin, en claude-opus-5, tâche wk2hjl5xz). Il finit la passe des voisins sur la même liste, chaque rouge comparé à la base ; il rejoue 4 bancs du registre et joue la chaîne une fois ; puis il fait UN commit, le ref refs/serene/hotfix-kaskade-ca85 et le patch. Viennent ensuite : le 1er relecteur, le 2e indépendant, l'abandon, les portages sur a1af et ed97.
+     - Réserve du coordinateur (06:11, précisée à 06:15) : le commit contient les sources et les bancs, plus la seule retouche de l'ancre KASKADE-NICHT-HALB dans INVARIANTEN-LAUF-4.json (+3 −3).
+       - Raison : la chaîne ne refait pas cette ancre, et invarianten-register en dépend.
+       - Ni LIENS-LAUF-4 ni LIENS-PLAN : la chaîne du train les refait.
+       - Ni le drehbuch 27.11 : c'est un fichier de gate-sweep. Sa citation baustelleCascade.js:2484 → :2827 passe par le coordinateur.
+       - La chaîne et les portes sont jouées pour la preuve, et leur résultat va dans le message de commit.
+       - La même règle vaut pour la reprise, les relecteurs, l'abandon, les portages et leur vérification.
+     - Trace, validée par le coordinateur à 06:11 : le commit garde « Co-Authored-By: Claude Opus 5.5 » (le code) juste avant les deux lignes finales en Opus 5 (la fin).
+     - Incident évité : ma note de bascule disait de retirer un worktree « déjà existant », ce qui pouvait viser W et son travail non commité.
+       - L'agent de fin a été arrêté avant tout dégât ; W est vérifié identique à la sauvegarde.
+       - La note est corrigée, dans le script et dans scratchpad/bascule548.py.
+       - L'agent de fin a été relancé deux fois, pour les consignes de 06:11 puis de 06:15. hotfix:ca85 est resté servi par le cache : son prompt est vérifié identique.
+  **d5, 04:54-05:23 UTC** :
+     - garde:d5#1 (Opus 5.5) a fait deux commits, qui ne changent que src/__tests__/d5-menue-kette.test.js :
+       - 6395daadb sur a1af85c58 (ref refs/serene/d5-garde-a1af) ; posé à blanc sur 4bc7f3320, il est PROPRE (arbre 20210e55b) ;
+       - cb0c9283e sur ed9777fb2. Le rouge d'origine sur ed97 vient de d5a15be1d, 61 commits plus tôt.
+     - relecture:d5#1 (Opus 5) l'a REJETÉE, avec trois bloquants réels :
+       - ③ prouve que <Dispo> est créé et atteint, jamais qu'il est rendu ;
+       - ⑤ voit mal les branches mortes (un cas après un break, le catch d'un try) ;
+       - de nouveaux faux rouges apparaissent sur des refactors légitimes.
+       Son 4e bloquant (la ligne Opus 5.5) n'en est pas un : voir la décision 10.
+  10. (05:23 UTC) **DÉCISION 10** : à partir du tour 2, les commits d5 gardent « Co-Authored-By: Claude Opus 5.5 » avant les deux lignes finales en Opus 5, comme pour le hotfix.
+     - Raison : le tour 1 a tourné en Opus 5.5, avant la bascule. La clause 548 interdit de faire tourner un 5.5, pas d'écrire qu'il a tourné.
+     - Les prompts des tours 1 sont inchangés (cache vérifié).
+     - garde:d5#2 est relancé à 05:23 UTC en claude-opus-5 (tâche w0zwfjt1s).
   Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
 - Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ **49cd96fea** (poussé à 04:25 UTC, en avance rapide depuis ca26d741d, sans force). Plus rien en local qui ne soit poussé.
