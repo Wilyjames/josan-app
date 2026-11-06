@@ -1,3 +1,58 @@
+# ÉTAT gate-sweep — 2026-11-06 11:05 UTC : H2 LIVRÉ — claude/epic-hamilton-bfiuy1 @ 57734cf9b (avance rapide depuis 3c3577d6a, sans force)
+- Fusion SANS rebase de h2-t2 (778f66ef5, base ca85b48a4) dans epic-hamilton. On y trouve aussi CLAUSE 541 (a0cc2762b). App.jsx : 22520 lignes.
+- **Relectures adverses avec mutants, sur le diff seul** :
+  - planung ACCEPTÉE au tour 3 ;
+  - lecture et file-comptes ACCEPTÉES au tour 4 ;
+  - fusion ACCEPTÉE au tour 8.
+  - Rapports : SYNC/REPRISE-gate-sweep/relectures-h2-tour*.json.
+- **Bancs ciblés sur l'arbre fusionné** : 56 fichiers. Tous verts, sauf lauf4/liens ⑦⑨ (rouge attendu, les tables se refont à la pose). La suite complète n'a pas été lancée : elle se fait à l'assemblage, chez le coordinateur.
+- **OUVERTS pour le train 22** (geste d'écran, jeton App.jsx, validation de Wilfrid) :
+  - storage.js:1024 (retour d'un compte), :1113/1114 (saisie sans compte connu), :1022/1021 (entrée sans signature) ;
+  - supabase.js:353 : une part lue avant un changement de droits peut être réécrite comme valeur entière (le mécanisme teil_umfang a été retiré : sans sortie à l'écran) ;
+  - la paire state:dispomsgs|nachrichten du semis : c'est un droit, Wilfrid décide.
+- **Mineurs déclarés** : h2GleicheIndizes (une ré-indexation qui garde le jeu de chemins) ; zurEntscheidungParken pose « kollision » sur un « verweigert » ; « Prüfen & senden » n'est atteignable que hors ligne (OfflineLeiste) ; korbAnhaengen sans plafond ; quelques bancs qui ne prouvent rien (vorab de schreibungVormerken, garde 2986, ).
+- **LISTE EXACTE des 37 commits (sans les fusions)**, 3c3577d6a..57734cf9b, dans l'ordre. Les 36 premiers sont H2, à reprendre en cherry-pick -x vers A ; le dernier (a0cc2762b) est CLAUSE 541 :
+```
+ee438f1ac H2 · storage.js:2353 : la fusion automatique lit l'heure du serveur sous `am`
+37cb68a1e H2 · storage.js:2205 : la fusion à trois voies ne tranche plus seule les données positionnelles
+21462b130 H2 · storage.js:2183 : pas de fusion de rejeu clé par clé sur les clés positionnelles D6
+e90c5544c H2 · storage.js:2374 : sans lecture de départ, plus d'union des listes d'id hors journal
+503380357 H2 · storage.js:819 : dépôts pré-réseau et pagehide — l'heure de la décision, et garés sans base
+98c1485b6 H2 · storage.js:2205 (suite) : une saisie garée remplacée par une nouvelle va au Papierkorb
+55cb7f586 H2 · supabase.js:1104 : l'écriture sans version connue ne pose plus son CAS sur la version relue
+d0c7638c4 H2 · storage.js:492 : une lecture tombée n'ouvre plus une écriture entière sans version
+1615a3882 H2 · storage.js:484 : la saisie servie depuis la file garde sa base, la version fraîche ne passe plus le CAS
+c34265b29 H2 · supabase.js:353 : une part lue avant un changement de droits n'est plus écrite comme valeur entière
+17b26727c H2 · supabase.js:353 : la portée « part » se juge sur la liste locale des clés, sans appel à l'hôte pour les autres
+5ef138c75 H2 · storage.js:888 : un refus de droit ne repart plus tout seul quand les droits changent
+f444daa34 H2 · storage.js:934 : un onglet périmé ne rejoue plus ni ne ramène ce qu'un autre onglet a écarté
+3d4920b0d H2 · storage.js:888 : banc perf-0311/geste-lesungen suit la mise de côté du refus sans empreinte de droits
+1cde7a3ea H2 · src/data/repositories/planung.js:1377 : le rejeu écrit avec les empreintes de la mise en file
+9887c2255 H2 · src/data/repositories/planung.js:1520 : planRejeuErneut ferme la garde « überholt » si la lecture échoue
+e9f212ffb H2 · storage.js:888 : banc ③ — la doublure de l'hôte répond alsTeilGelesen comme supabase.js:223
+b0774c105 H2 · assemblage storage.js:484 × 888 : une entrée déjà retenue garde son motif
+e4aadd8ae H2 · planung.js:1380 : une semaine déposée sans aucune lecture (démarrage à froid hors ligne) repart comme sur ca85
+3054c4ab7 H2 · storage.js:1399 : le champ geparkt n'apparaît que sur une entrée garée (banc R24 A13⑤ de nouveau vert)
+0593e4ab8 H2 · storage.js:1107 : la même saisie redéposée sur une entrée garée la laisse garée
+80b8bda3f H2 · storage.js:362 : teil_umfang seulement pour une part LUE, jamais par-dessus un refus
+2efe503db H2 · banc sim5-t6s ⑨ : les quatre chemins de collision ajoutés par la grappe lecture sont énumérés
+a0cc2762b CLAUSE 541 seiten-abdeckung : le témoin se prouve sur un cas construit, plus sur des données vides
+d2aad27ed H2 · storage.js:491 et be-semoire : un seul istSitzungTot par attrapeur ; la signature de ausstandMerken porte vorab
+405333f8f H2 · storage.js:826 : la garde 492 ne s'applique qu'à une écriture posée sur le miroir servi
+f18ee8e5b H2 · supabase.js:419/1117 et storage.js:844 : un refus « lecture tombée » ne vide plus la file
+7e61ea3df H2 · storage.js:1112 : une part garée « teil_umfang » redéposée telle quelle reste garée
+23267fad7 H2 · storage.js:1112 : le redépôt de la même saisie garde la marque vorab du dépôt pré-réseau
+0a783b1ab H2 · storage.js:1501 : la garde 934 passe avant la garde 888 au rejeu
+79363922d H2 · planung.js:1791 : l'échappatoire « sans lecture » ne vaut que si aucune lecture n'a abouti
+2c107f52c H2 · retrait du lot supabase.js:353 (teil_umfang) : comportement de ca85, défaut déclaré OUVERT pour le train 22
+fa2b28d08 H2 · storage.js:1112 : retour à la règle 819 du tour 1 — la marque vorab ne survit pas au catch réseau
+5331f0c9f H2 · storage.js:2974 : une clé positionnelle n'est garée que si ses index ont bougé
+635abdc1c H2 · storage.js:1112 et 1138 : Papierkorb plein, la nouvelle saisie entre quand même ; la décision efface geparkt
+8f928f9c6 H2 · storage.js:1138 : décider sur une entrée garée passe par la fusion tracée de ca85, jamais un upsert aveugle
+778f66ef5 H2 · storage.js:1141 : la décision sur une entrée garée pose « bestaetigt » comme ca85, et survit au redépôt
+```
+- **Suite** : H2-bis (la file d'écritures), puis E3. Les ancres passent à une autre fenêtre.
+
 # ÉTAT gate-sweep — 2026-11-06 08:40 UTC : h2-t2 @ 405333f8f (local, patches dans REPRISE-gate-sweep/h2-t2/), relectures du tour 2 relancées
 - Les rouges de la suite du coordinateur (sur l'ancien h2) sont rejoués un par un sur h2-t2 et comparés à ca85b48a4 :
   - v10.be-semoire, n339 ⑲, szenario.17, S41 ⑤⑨⑩ : rouges dus à H2, CORRIGÉS (d2aad27ed, 405333f8f) ;
