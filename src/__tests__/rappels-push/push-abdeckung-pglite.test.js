@@ -226,6 +226,29 @@ describe("P4 ⑤⑥ interrupteur, droits, cron, rejouable", () => {
     expect(new Date(r.n).toISOString()).toBe("2026-11-05T08:00:00.000Z");   // sans session : last_sign_in_at
     expect((await un("select has_function_privilege('authenticated', 'public.push_letzte_aktivitaet(uuid)', 'execute') as x")).x).toBe(false);
   });
+  it("m3 (Relecture n1) : plusieurs sessions → la plus récente ; refreshed_at seul ou updated_at seul suffit", async () => {
+    await alsServer();
+    //  Comptes sans profil ni auth.users : seules leurs sessions parlent (last_sign_in_at = null).
+    const ZWEI = id(20), NUR_REFRESH = id(21), NUR_UPDATE = id(22);
+    await db.exec(`insert into auth.sessions (user_id, created_at, updated_at, refreshed_at) values
+      ('${ZWEI}', '2026-08-01T08:00:00', '2026-09-01T08:00:00', '2026-09-01T08:00:00'),
+      ('${ZWEI}', '2026-08-01T08:00:00', '2026-11-04T08:00:00', '2026-11-04T08:00:00'),
+      ('${NUR_REFRESH}', '2026-08-01T08:00:00', '2026-09-01T08:00:00', '2026-11-03T08:00:00'),
+      ('${NUR_UPDATE}', '2026-08-01T08:00:00', '2026-11-02T08:00:00', null)`);
+    const r = await un(`select public.push_letzte_aktivitaet('${ZWEI}') as z, public.push_letzte_aktivitaet('${NUR_REFRESH}') as r,
+      public.push_letzte_aktivitaet('${NUR_UPDATE}') as u`);
+    expect(new Date(r.z).toISOString(), "la plus récente des deux sessions (max, pas min)").toBe("2026-11-04T08:00:00.000Z");
+    expect(new Date(r.r).toISOString(), "refreshed_at frais, updated_at ancien").toBe("2026-11-03T08:00:00.000Z");
+    expect(new Date(r.u).toISOString(), "updated_at frais, refreshed_at null").toBe("2026-11-02T08:00:00.000Z");
+    await db.exec(`delete from auth.sessions where user_id in ('${ZWEI}', '${NUR_REFRESH}', '${NUR_UPDATE}')`);
+  });
+  it("m3 (Relecture n3) : push_letzte_aktivitaet est security definer, search_path figé", async () => {
+    const f = await un(`select prosecdef as d, proconfig as c from pg_proc where oid = 'public.push_letzte_aktivitaet(uuid)'::regprocedure`);
+    expect(f.d).toBe(true);
+    expect(f.c).toEqual(["search_path=public, pg_temp"]);
+    const text = fs.readFileSync(path.join(MIG, AKTIV), "utf8");
+    expect(text).toMatch(/function public\.push_letzte_aktivitaet\(p_uid uuid\)\nreturns timestamptz\nlanguage plpgsql\nstable\nsecurity definer\nset search_path = public, pg_temp\nas \$\$/);
+  });
   it("la migration deux fois (150350 puis 150351) : même état", async () => {
     await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
     await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, AKTIV), "utf8")));
@@ -239,7 +262,13 @@ describe("P4 ⑦ retour en arrière complet (Relecture m4)", () => {
     const vorher = (await un("select count(*)::int as n from public.notifications where typ = 'push_fehlt'")).n;
     expect(vorher).toBeGreaterThan(0);
     await alsServer();
+    //  Relecture n2 : une cloche déjà retirée garde SA date (le rollback ne réécrit que les ouvertes).
+    const schonWeg = await q(`select id, zurueckgezogen_am::text as z from public.notifications
+      where typ = 'push_fehlt' and zurueckgezogen_am is not null order by id`);
+    expect(schonWeg.length).toBeGreaterThan(0);
     await db.exec(fs.readFileSync(ROLLBACK, "utf8"));
+    expect(await q(`select id, zurueckgezogen_am::text as z from public.notifications
+      where id = any($1::uuid[]) order by id`, [schonWeg.map((g) => g.id)])).toEqual(schonWeg);
     const r = await un(`select count(*)::int as n, count(*) filter (where zurueckgezogen_am is null)::int as offen
       from public.notifications where typ = 'push_fehlt'`);
     expect(r).toEqual({ n: vorher, offen: 0 });
