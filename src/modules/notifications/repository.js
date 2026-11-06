@@ -1193,6 +1193,8 @@ export function zeileAlsMeldung(z, profil = null) {
     created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
+    // 06.11 (relecture P2C, mn4) : die Spalte zählt, auch wenn `daten` leer ist (Weg notify).
+    ...(z.sichtbar_ab ? { sichtbarAb: z.sichtbar_ab } : {}),
   };
 }
 

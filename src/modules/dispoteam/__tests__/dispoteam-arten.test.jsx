@@ -85,7 +85,7 @@ describe("die sechs Arten — je ein Banc", () => {
     expect((await koordinationRepository.uebersicht()).todos.filter((x) => x.clientRequestId === "dm-aufg-a1")).toHaveLength(1);
     let r = await dispoNachrichtenRepository.aufgabeVermerken("a1", t.id);
     expect(r.liste.find((m) => m.id === "a1").aufgabe).toMatchObject({ id: t.id, status: "offen" });
-    r = await dispoNachrichtenRepository.aufgabeErledigt("a1");
+    r = await dispoNachrichtenRepository.aufgabeErledigt("a1", EVA);   // 06.11 (P2C mn10) : nur Empfänger oder Geber
     expect(r.liste.find((m) => m.id === "a1").aufgabe.status).toBe("erledigt");
     expect(panel(TOM, r.liste, EVA.email)).toContain("erledigt");
   });
@@ -140,7 +140,7 @@ describe("die sechs Arten — je ein Banc", () => {
     const r = await dispoNachrichtenRepository.senden({ id: "r4", von: TOM, an: anEva, art: "erinnerung", text: "x", sichtbarAb: zukunft });
     expect(r.glocke).toBe(true);
     const roh = (await notificationsRepository.meldungenVomTyp(["dispo_nachricht"])).find((n) => n.id === "dm:r4:konto:k-eva");
-    expect(roh).toMatchObject({ sichtbarAb: zukunft, titel: "Erinnerung von Tom" });
+    expect(roh).toMatchObject({ sichtbarAb: zukunft, titel: "Erinnerung von Tom Leiter" });   // 06.11 (P2C MJ1) : der volle Name
     const beiEva = () => notificationsRepository.list({ art: "dispo", drole: "einsatzleiter", kontoId: "k-eva" });
     expect((await beiEva()).some((n) => n.id === "dm:r4:konto:k-eva")).toBe(false);   // vor der Zeit : nicht in der Glocke
     expect((await dispoNachrichtenRepository.erinnerungAbsagen("r4", EVA)).gesetzt).toBe(false);
@@ -225,14 +225,14 @@ describe("A · Push : jede Art erzeugt eine dispo_nachricht, kurzer Titel, Dring
   it("die Titel", () => {
     const basis = { id: "n", from: TOM.email, fromName: "Tom Leiter" };
     const titel = (art, opt) => dmGlocke({ ...basis, art }, "k-eva", opt).titel;
-    expect(titel(undefined)).toBe("Neue Nachricht von Tom");
-    expect(titel("frage")).toBe("Neue Frage von Tom");
-    expect(titel("aufgabe")).toBe("Neue Aufgabe von Tom");
-    expect(titel("empfehlung")).toBe("Neue Empfehlung von Tom");
-    expect(titel("verweis")).toBe("Neuer Verweis von Tom");
-    expect(titel("erinnerung")).toBe("Erinnerung von Tom");
+    expect(titel(undefined)).toBe("Neue Nachricht von Tom Leiter");
+    expect(titel("frage")).toBe("Neue Frage von Tom Leiter");
+    expect(titel("aufgabe")).toBe("Neue Aufgabe von Tom Leiter");
+    expect(titel("empfehlung")).toBe("Neue Empfehlung von Tom Leiter");
+    expect(titel("verweis")).toBe("Neuer Verweis von Tom Leiter");
+    expect(titel("erinnerung")).toBe("Erinnerung von Tom Leiter");
     expect(titel("frage", { art: "antwort", wer: "Eva" })).toBe("Antwort von Eva");
-    expect(titel("umfrage2027")).toBe("Neue Nachricht von Tom");
+    expect(titel("umfrage2027")).toBe("Neue Nachricht von Tom Leiter");
     const n = dmGlocke({ ...basis, art: "frage", text: "geheim", dringend: true }, "k-eva");
     expect(n).toMatchObject({ typ: "dispo_nachricht", an: "konto:k-eva", prioritaet: "kritisch" });
     expect(JSON.stringify(n)).not.toContain("geheim");

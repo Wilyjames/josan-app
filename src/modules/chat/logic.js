@@ -29,7 +29,7 @@ import { maByName } from "../../lib/lohn.js";
 // 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, nameAusEmail, nameSauber, dispoName } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, nameAusEmail, nameSauber, dispoName, personName } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
@@ -459,9 +459,8 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 export function dispoIch(email, dispoProfiles) {
   const e = clean(email);
   if (!e) return null;
-  const p = (dispoProfiles || {})[e.toLowerCase()];
-  const name = clean(p && p.name);
-  return { id: dpAvatarId(e), name: nameSauber(name) || nameAusEmail(e) || "Kollege" };   // 06.11 : jamais l'e-mail (nameSauber : un nom avec @ est vide)
+  // 06.11 (relecture P2C, B1) : LA fonction des noms — jamais l'e-mail, jamais une adresse de fonction (« Gemeinsames Konto »).
+  return { id: dpAvatarId(e), name: personName(e, dispoProfiles) };
 }
 
 /** 06.11.2026 (relecture M2) : le nom d'un message ancien. Depuis S61 (05.09),

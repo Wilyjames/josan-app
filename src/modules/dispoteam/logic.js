@@ -1,5 +1,5 @@
 import { vorStichtag } from "../notifications/stichtag.js";
-import { nameAusEmail, nameSauber } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
+import { nameAusEmail, nameSauber, personName } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
 import { adresseBauen } from "../../lib/navigation/adresse.js";
 import { audioFehler, audioText } from "./audio/vertrag.js";   // 06.11.2026 · Sprachnachricht (Los dispoteam-audio, BRANCHEMENT.md)
 import { zeitKartenVereinigen, reaktionenZusammenfuehren, zustandVereinigen, zitatNorm } from "./modern.js";   // 06.11.2026 · Teil 4   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
@@ -90,12 +90,11 @@ export function initialen(name, email = "") {
   return s.toUpperCase();
 }
 
-/** Der Vorname — für die Glocke : « Neue Nachricht von Annie ». Nie die Adresse. */
+/** Der Name für Glocke und Push : 06.11 (relecture P2C, MJ1) der VOLLE Name —
+ *  « Neue Nachricht von Anna Meier ». Über LA Funktion der Namen (roles.js
+ *  personName) : nie die Adresse, nie eine Funktionsadresse (« Gemeinsames Konto »). */
 export function vorname(name, email = "") {
-  // 06.11 (relecture M4) : ein Vorname, der eine Initiale ist, ist keiner — dann der ganze Anzeigename.
-  const voll = nameSauber(name) || nameAusEmail(email) || nameAusEmail(clean(name)) || "Kollege";
-  const v = voll.split(/\s+/)[0];
-  return v.endsWith(".") ? voll : v;
+  return personName(clean(email), null, clean(name));
 }
 
 /** 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails ; tous ceux de la
@@ -103,7 +102,10 @@ export function vorname(name, email = "") {
  *  Name → aus der Adresse (nameAusEmail) → Profil → « Kollege ». NIE die Adresse. */
 export function anzeigeName(k, profilName = () => "") {
   const n = clean(k && k.name);
-  return nameSauber(n) || nameAusEmail(k && k.email) || nameAusEmail(n) || clean(profilName(k && k.drole)) || "Kollege";
+  // 06.11 (relecture P2C, B1) : LA Funktion der Namen ; ohne Name und ohne Adresse (nur im Kanal) das Profil.
+  if (!nameSauber(n) && !clean(k && k.email) && !nameAusEmail(n)) return clean(profilName(k && k.drole)) || "Kollege";
+  const voll = personName(clean(k && k.email), null, n);
+  return voll === "Kollege" ? clean(profilName(k && k.drole)) || voll : voll;   // m1 : im Fenster lieber das Profil als « Kollege »
 }
 
 // ------------------------------------------------------------
@@ -469,10 +471,10 @@ export function sichtbarFuer(m, ich, jetzt = Date.now()) {
 }
 /** Die Art, wie der Schirm sie zeigt : unbekannt → « nachricht » ; eine Aufgabe
  *  von jemandem, der keine geben darf → « nachricht » (Abwehr beim Lesen). */
-export function anzeigeArt(m, dispoProfiles = {}) {
+export function anzeigeArt(m, dispoProfiles = {}, konten = null) {
   const a = (m && m.art) || "nachricht";
   if (!NACHRICHT_ARTEN.includes(a)) return "nachricht";
-  if (a === "aufgabe" && !aufgabeGueltig(m, dispoProfiles)) return "nachricht";
+  if (a === "aufgabe" && !aufgabeGueltig(m, dispoProfiles, konten)) return "nachricht";
   return a;
 }
 /** Das Profil des Absenders im Register (über Adresse oder Konto). */
@@ -481,8 +483,15 @@ export function profilVon(dispoProfiles, m) {
   return Object.values(dispoProfiles || {}).find((p) => p && von.some((k) => k === em(p.email) || k === em(p.id || p.kontoId))) || null;
 }
 /** Darf der Absender dieser Aufgabe Aufgaben geben ? (Register, nie die Nachricht selbst.) */
-export function aufgabeGueltig(m, dispoProfiles = {}) {
+export function aufgabeGueltig(m, dispoProfiles = {}, konten = null) {
   if (!m || m.art !== "aufgabe") return false;
+  // 06.11 (relecture P2C, mn1) : liegt die SERVER-Lesung vor (dispo_team_konten), zählt NUR sie —
+  // das Register und `from` schreibt der Client. Ein aktives Konto mit Geber-Profil, sonst keine Aufgabe.
+  if (Array.isArray(konten)) {
+    // Mit Konto (fromId) gilt NUR das Konto — eine zusätzlich gefälschte Adresse zählt nicht.
+    const k = em(m.fromId) ? konten.find((x) => x && em(x.id) === em(m.fromId)) : konten.find((x) => x && em(x.email) === em(m.from));
+    return !!k && k.aktiv !== false && darfAufgabeGeben(k.drole);
+  }
   const p = profilVon(dispoProfiles, m);
   return !!p && darfAufgabeGeben(p.drole);
 }

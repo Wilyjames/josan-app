@@ -216,11 +216,11 @@ describe("4.4 · Emojis und Reaktionen", () => {
     const zeilen = async () => (await notificationsRepository.list({ art: "dispo", drole: "verwaltung", kontoId: "k-ben" })).filter((n) => String(n.id).includes(":reaktion:"));
     await sSet(NACHRICHTEN_KEY, [an("a", BEN, IDA, { text: "geheim" }), an("b", IDA, BEN)]);
     await dispoNachrichtenRepository.reagieren("a", "👍", { ...IDA, name: "Ida Ich" });
-    expect((await zeilen()).map((n) => n.titel)).toEqual(["Reaktion von Ida: 👍"]);
+    expect((await zeilen()).map((n) => n.titel)).toEqual(["Reaktion von Ida Ich: 👍"]);
     await dispoNachrichtenRepository.reagieren("a", "❤️", { ...IDA, name: "Ida Ich" });
-    expect((await zeilen()).map((n) => n.titel), "kein zweites Mal — ersetzt").toEqual(["Reaktion von Ida: ❤️"]);
-    await dispoNachrichtenRepository.reagieren("a", "❤️", IDA);
-    expect((await zeilen()).map((n) => n.titel), "noch 👍 : die Glocke zeigt sie").toEqual(["Reaktion von Ida: 👍"]);
+    expect((await zeilen()).map((n) => n.titel), "kein zweites Mal — ersetzt").toEqual(["Reaktion von Ida Ich: ❤️"]);
+    await dispoNachrichtenRepository.reagieren("a", "❤️", { ...IDA, name: "Ida Ich" });
+    expect((await zeilen()).map((n) => n.titel), "noch 👍 : die Glocke zeigt sie").toEqual(["Reaktion von Ida Ich: 👍"]);
     await dispoNachrichtenRepository.reagieren("a", "👍", IDA);
     expect(await zeilen(), "keine Reaktion mehr : zurückgezogen").toEqual([]);
     const sende = vi.spyOn(notificationsRepository, "sende");

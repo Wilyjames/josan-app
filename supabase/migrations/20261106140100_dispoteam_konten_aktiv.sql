@@ -16,22 +16,11 @@
 --
 --  06.11.2026 (Regel Wilfrid, vorrangig) : KEIN Testkonto der Produktion in
 --  der Nachrichtenwelt. Testkonten = Adressen @josan-test.invalid (16 in der
---  Prod, alle aktiv). EINE Definition : public.ist_testkonto(email) — auch
+--  Prod, alle aktiv). EINE Definition : public.ist_testkonto(email) (20261106140000) — auch
 --  die Gruppe « Dispo » (20261106150100) benutzt sie. Ein Testkonto steht in
 --  keiner Liste, und ein Testkonto, das sich anmeldet, liest niemanden.
 -- ============================================================
-create or replace function public.ist_testkonto(p_email text)
-returns boolean
-language sql
-immutable
-set search_path = ''
-as $$
-  select lower(btrim(coalesce(p_email, ''))) like '%@josan-test.invalid';
-$$;
-grant execute on function public.ist_testkonto(text) to authenticated, service_role;
-comment on function public.ist_testkonto(text) is
-  '06.11.2026 · Testkonto der Produktion (@josan-test.invalid) — nie in der Dispo-Nachrichtenwelt (Liste, Gruppe, Push).';
-
+-- public.ist_testkonto(email) : definiert in 20261106140000 (dort schon gebraucht).
 create or replace function public.dispo_team_konten()
 returns table (id uuid, email text, drole text, aktiv boolean)
 language sql

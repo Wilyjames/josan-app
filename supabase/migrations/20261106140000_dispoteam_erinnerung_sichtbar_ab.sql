@@ -34,6 +34,20 @@ comment on column public.notifications.sichtbar_ab is
 -- ② Aus `daten.sichtbarAb` (glocke_senden). Ein Insert ohne den Schlüssel
 -- behält, was notification_upsert gesetzt hat ; eine Änderung von `daten`,
 -- die den Schlüssel verliert, macht die Glocke wieder « sofort ».
+-- 06.11.2026 (Regel Wilfrid) : Testkonto der Produktion — EINE Definition, auch
+-- von 20261106140100 (dispo_team_konten) und 20261106150100 (Gruppe) benutzt.
+create or replace function public.ist_testkonto(p_email text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select lower(btrim(coalesce(p_email, ''))) like '%@josan-test.invalid';
+$$;
+grant execute on function public.ist_testkonto(text) to authenticated, service_role;
+comment on function public.ist_testkonto(text) is
+  '06.11.2026 · Testkonto der Produktion (@josan-test.invalid) — nie in der Dispo-Nachrichtenwelt (Liste, Gruppe, Push).';
+
 create or replace function public.notifications_sichtbar_ab_aus_daten()
 returns trigger
 language plpgsql
@@ -41,6 +55,16 @@ set search_path = ''
 as $$
 begin
   if new.daten is not null and jsonb_typeof(new.daten) = 'object' and new.daten ? 'sichtbarAb' then
+    -- 06.11.2026 (relecture P2C, MJ3) : NUR ein aktives Dispo-Konto (kein Testkonto)
+    -- plant. Jeder andere Absender (ein MA, der 300 Glocken an « dispo » für 3 Uhr
+    -- legt) : sofort geliefert, wie eine Glocke ohne Zeit.
+    if not exists (select 1 from public.profiles a
+                    where a.id = coalesce(new.absender_id, auth.uid())
+                      and a.role = 'disposition' and coalesce(a.aktiv, false)
+                      and not public.ist_testkonto(a.email)) then
+      new.sichtbar_ab := null;
+      return new;
+    end if;
     begin
       new.sichtbar_ab := nullif(btrim(new.daten ->> 'sichtbarAb'), '')::timestamptz;
     exception when others then
@@ -246,6 +270,9 @@ begin
      set push_gesendet_am = now(), push_ergebnis = 'ohne_abo'
    where n.push_gesendet_am is null
      and n.empfaenger_id is not null
+     -- 06.11 (relecture P2C, mn3) : eine geplante erst zur Zeit schließen — wer bis dahin
+     -- ein Gerät einrichtet, bekommt sie noch.
+     and (n.sichtbar_ab is null or n.sichtbar_ab <= now())
      and not exists (select 1 from public.push_subscriptions s where s.profile_id = n.empfaenger_id);
 
   select exists (

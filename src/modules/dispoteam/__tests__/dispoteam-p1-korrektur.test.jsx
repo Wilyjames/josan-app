@@ -96,7 +96,7 @@ describe("M4 · die Glocke nennt nie nur eine Initiale", () => {
   it("« Neue Nachricht von P. Nom »", () => {
     expect(dmGlocke({ id: "x", from: "p.nom@example.test", fromName: "P. Nom" }, "k").titel).toBe("Neue Nachricht von P. Nom");
     expect(dmGlocke({ id: "x", from: "p.nom@example.test", fromName: "p.nom@example.test" }, "k").titel).toBe("Neue Nachricht von P. Nom");
-    expect(dmGlocke({ id: "x", from: "anna.meier@example.test", fromName: "Anna Meier" }, "k").titel).toBe("Neue Nachricht von Anna");
+    expect(dmGlocke({ id: "x", from: "anna.meier@example.test", fromName: "Anna Meier" }, "k").titel).toBe("Neue Nachricht von Anna Meier");   // 06.11 (P2C MJ1) : der VOLLE Name
   });
 });
 

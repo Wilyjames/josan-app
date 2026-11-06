@@ -31,7 +31,17 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     window.addEventListener(OEFFNEN_EREIGNIS, f);
     return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
   }, []);
-  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
+  // 06.11 (relecture P2C, mn6) : eine Erinnerung, die fällig wird, zählt AB IHRER Zeit — eine Uhr
+  // auf die nächste geplante Zeit (keine Minutenuhr), dann wird neu gezählt.
+  const [uhr, setUhr] = useState(0);
+  useEffect(() => {
+    const jetzt = Date.now();
+    const naechste = (Array.isArray(dispoMsgs) ? dispoMsgs : []).map((m) => Date.parse((m && m.sichtbarAb) || "")).filter((t) => Number.isFinite(t) && t > jetzt).sort((x, y) => x - y)[0];
+    if (!naechste) return undefined;
+    const t = setTimeout(() => setUhr((x) => x + 1), Math.min(naechste - jetzt + 500, 2147483000));
+    return () => clearTimeout(t);
+  }, [dispoMsgs, uhr]);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich, uhr]);   // eslint-disable-line react-hooks/exhaustive-deps
   // 06.11 · Teil 4.1 : « zugestellt » — dieses Gerät hat sie bekommen (Laden oder Echtzeit).
   // EINE gebündelte Schreibung je Ankunft, nie eine je Nachricht ; nichts Neues → nichts.
   const zustellung = useRef(false);

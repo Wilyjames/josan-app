@@ -160,10 +160,10 @@ describe("Empfehlung → Aufgabe, Glocke", () => {
   });
   it("die Glocke geht nur an konto:<id>, ohne den Text ; ohne Konto keine Glocke", () => {
     const g = dmGlocke(e, "k-thierry");
-    expect(g).toMatchObject({ an: "konto:k-thierry", titel: "Neue Empfehlung von Annie", ziel: { dispoTeam: "annie@josan.app" } });
+    expect(g).toMatchObject({ an: "konto:k-thierry", titel: "Neue Empfehlung von Annie Kunz", ziel: { dispoTeam: "annie@josan.app" } });   // 06.11 (P2C MJ1) : der volle Name
     expect(JSON.stringify(g)).not.toContain("Lücken");
     expect(dmGlocke(e, "")).toBe(null);
-    expect(dmGlocke({ ...e, art: undefined }, "k").titel).toBe("Neue Nachricht von Annie");
+    expect(dmGlocke({ ...e, art: undefined }, "k").titel).toBe("Neue Nachricht von Annie Kunz");
   });
   it("Initialen, Vorname, Zeit", () => {
     expect(initialen("Annie Kunz")).toBe("AK");

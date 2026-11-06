@@ -6,11 +6,12 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { koordinationRepository } from "../koordination/repository.js";
 import { praesenzJetzt } from "./praesenzSpeicher.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
-  aufgabeVermerkt, dmGlocke, geplant, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, istVon, vorname,
+  aufgabeVermerkt, nachrichtAlsAufgabe, dmGlocke, kennungen, geplant, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, istVon, vorname,
 } from "./logic.js";
 import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke, reaktionGlockeId, meineReaktionen, meinSchluessel } from "./modern.js";
 
@@ -46,10 +47,11 @@ const _nachrichtenRoh = {
    *  für einen Eintrag ohne id, aus dem Kanal der Präsenz (praesenzSpeicher.js).
    *  Rendet { nachricht, liste, glocke }. */
   async senden(eingabe) {
-    const m = nachrichtBauen(eingabe);
+    const { aufgabeFuer = null, ...rest } = eingabe || {};
+    const m = nachrichtBauen(rest);
     const alt = await lies();
-    const liste = alt.some((x) => x && x.id === m.id) ? alt : [...alt, m];
-    if (liste !== alt) await sSet(NACHRICHTEN_KEY, liste);
+    // 06.11 (relecture P2C, mn2) : der Unterschied (eine Nachricht mehr), nie die ganze Liste aus diesem Bild.
+    const liste = alt.some((x) => x && x.id === m.id) ? alt : await _nachrichtenRoh.uebernehmen(alt, [...alt, m]);
     let glocke = false;
     try {
       // Über das Konto adressiert (toIds, aus state:dispoprofiles) : die Glocke
@@ -59,6 +61,15 @@ const _nachrichtenRoh = {
       glocke = await glocken(m, konten(m));
     } catch (e) { console.warn("[dispoteam] Glocke", e); }   // die Glocke ist best-effort : die Nachricht steht
     await spur("dispo_nachricht_gesendet", m.id, { art: m.art || "nachricht", dringend: !!m.dringend });
+    // 06.11 (relecture P2C, MJ2) : die Aufgabe entsteht EINMAL, HIER, beim Senden, durch den Geber
+    // (koordinationRepository, clientRequestId « dm-aufg-<id> » : idempotent). Der Empfänger legt nie eine an.
+    if (m.art === "aufgabe" && aufgabeFuer) {
+      try {
+        const t = await koordinationRepository.todoSpeichern(nachrichtAlsAufgabe(m, aufgabeFuer));
+        const v = await _nachrichtenRoh.aufgabeVermerken(m.id, t && t.id);
+        return { nachricht: m, liste: v.liste, glocke, aufgabe: t };
+      } catch (e) { console.warn("[dispoteam] Aufgabe beim Senden", e); return { nachricht: m, liste, glocke, aufgabeFehler: true }; }
+    }
     return { nachricht: m, liste, glocke };
   },
   /** Meinen gelesen-Vermerk auf diese Ids setzen. `ich` : Adresse oder { email, id }. */
@@ -67,8 +78,7 @@ const _nachrichtenRoh = {
     // 06.11 : die Antworten auf meine Fragen in diesem Faden gelten als gesehen.
     const neu = gelesenSetzen(kollege ? antwortenGesehen(alt, ich, kollege) : alt, ich, ids);
     if (neu.every((m, i) => m === alt[i])) return { gesetzt: false, liste: alt };
-    await sSet(NACHRICHTEN_KEY, neu);
-    return { gesetzt: true, liste: neu };
+    return { gesetzt: true, liste: await _nachrichtenRoh.uebernehmen(alt, neu) };   // mn2 : der Unterschied
   },
   /** Der Showroom (App.jsx `setDispoMsgs`) : der Unterschied alt → neu auf
    *  die frische Serverliste. Rendet die zusammengeführte Liste. */
@@ -131,8 +141,13 @@ const _nachrichtenRoh = {
     return { gesetzt: true, liste: zus };
   },
   /** 06.11 · Der Empfänger hakt die Aufgabe ab — der Absender sieht es in der Blase. */
-  async aufgabeErledigt(id) {
+  async aufgabeErledigt(id, wer = null) {
     const alt = await lies();
+    // 06.11 (relecture P2C, mn10) : nur der Empfänger oder der Geber hakt ab.
+    const m = alt.find((x) => x && x.id === id);
+    if (!m || !wer || !(istVon(m, wer) || [...(m.toIds || []), ...(m.to || [])].map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
+      return { gesetzt: false, liste: alt };
+    }
     const zus = await _nachrichtenRoh.uebernehmen(alt, aufgabeErledigtSetzen(alt, id));
     await spur("dispo_aufgabe_erledigt", id, { art: "aufgabe" });
     return { gesetzt: true, liste: zus };

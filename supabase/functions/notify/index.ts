@@ -374,7 +374,8 @@ const behandeln = async (req: Request): Promise<Response> => {
       return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
     }
 
-    const sichtbarRoh = clean(b?.sichtbarAb);
+    // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
+    const sichtbarRoh = absender.role === "disposition" ? clean(b?.sichtbarAb) : "";
     const sichtbarAb = sichtbarRoh && Number.isFinite(Date.parse(sichtbarRoh)) ? new Date(sichtbarRoh).toISOString() : null;
     let n = 0;
     for (const p of empfaenger || []) {

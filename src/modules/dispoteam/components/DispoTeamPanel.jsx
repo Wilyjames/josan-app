@@ -20,7 +20,7 @@ import { dispoKontenLesen } from "../kontenLeser.js";
 import {
   teamListe, teamGruppen, anzeigeName, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
   istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
-  gruppenFiltern, anzeigeArt, aufgabeGueltig, nachrichtAlsAufgabe, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
+  gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, statusSpeichern, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, mitTagen, schreibtGerade } from "../modern.js";
@@ -227,17 +227,17 @@ const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undef
 
 /** 06.11 · Teil 4 : der Faden, MEMOISIERT — eine Taste in der Eingabe malt ihn nicht neu
  *  (Banc : 1000 Nachrichten, 40 Profile, < 16 ms je Taste). */
-const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h }) {
+const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) {
   return <Profiler id="dispoteam.faden" onRender={fadenGemessen}>
     {eintraege.map(({ tag, m }) => [
       tag && <div key={"t:" + m.id} className="dt-tag" role="separator" data-anker="dispoteam.tag"><span>{tt(tag)}</span></div>,
-      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} />,
+      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles, konten)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} />,
     ])}
     {ausstehend.map((a) => <Blase key={a.m.id} m={a.m} mein kollege={kollege} art="nachricht" jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} lokal={a.zustand} />)}
   </Profiler>;
 });
 
-function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis, onReaktionenGesehen = () => {} }) {
+function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bezug, go, onZurueck, quellen, onVerweis, onReaktionenGesehen = () => {}, konten = null }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const jetzt = useMemo(() => Date.now(), [dispoMsgs]);
   const msgs = useMemo(() => faden(dispoMsgs, ich, kollege, jetzt), [dispoMsgs, ich, kollege, jetzt]);
@@ -281,7 +281,6 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   // Das Feld wächst mit dem Text (eine Zeile bis höchstens sechs) — nie ein Rollbalken für drei Wörter.
   useEffect(() => { const ta = taRef.current; if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 144) + "px"; }, [text]);
   const markiert = useRef(new Set());
-  const angelegt = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
   // 06.11 · Teil 4 (perf) : nur, wenn die Liste sich bewegt — nie je Taste.
@@ -296,20 +295,8 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
       .then((r) => { if (r && r.liste) onListe(r.liste); })
       .catch((e) => { offen.forEach((id) => markiert.current.delete(id)); console.warn("[dispoteam] gelesen", e); });
   }, [offenSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // 06.11 : eine Aufgabe an mich — derselbe Weg wie die Empfehlung (koordinationRepository),
-  // und NUR, wenn der Absender sie geben darf ; sonst vermerkt (aufgabe_abgelehnt), nichts angelegt.
-  const aufgabenAlle = useMemo(() => msgs.filter((m) => m.art === "aufgabe" && !istVon(m, ich) && !(m.aufgabe && m.aufgabe.id)), [msgs, ich]);
-  const aufgabenNeu = aufgabenAlle.filter((m) => !angelegt.current.has(m.id));
-  useEffect(() => {
-    for (const m of aufgabenNeu) {
-      angelegt.current.add(m.id);
-      if (!aufgabeGueltig(m, dispoProfiles)) { dispoNachrichtenRepository.aufgabeAbgelehnt(m.id).catch(() => {}); continue; }
-      koordinationRepository.todoSpeichern(nachrichtAlsAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null, dispoProfiles }))
-        .then((t) => dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id))
-        .then((r) => { if (r && r.liste) onListe(r.liste); })
-        .catch((e) => { angelegt.current.delete(m.id); console.warn("[dispoteam] Aufgabe", e); });
-    }
-  }, [aufgabenNeu.map((m) => m.id).join(",")]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // 06.11 (relecture P2C, MJ2) : die Aufgabe entsteht EINMAL, beim Senden, durch den Geber
+  // (dispoNachrichtenRepository.senden) — der Empfänger legt nie eine an.
   // 4.5 : unten bleiben, wenn ich unten war (oder selbst schrieb) — sonst « ↓ neue Nachrichten ».
   const zumEnde = () => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); untenRef.current = true; setNeuUnten(false); };
   const letzteVonMir = msgs.length > 0 && istVon(msgs[msgs.length - 1], ich);
@@ -378,6 +365,8 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
         verweis: art === "verweis" || mitVerweis ? verweis : null,
         sichtbarAb: art === "erinnerung" ? erinTag + "T" + (erinZeit || "08:00") : "",
         dringend, kontext: art === "erinnerung" && fuerMich ? kollege.email : "",
+        // MJ2 : die Aufgabe für den Empfänger, angelegt vom Geber in senden().
+        ...(art === "aufgabe" ? { aufgabeFuer: { drole: kollege.drole, name: wer(kollege), vonDrole: ich.drole || null, dispoProfiles } } : {}),
       };
       const d = datei;
       setAusstehend((l) => [...l, { m: { id: eingabe.id, from: ich.email, fromId: ich.kontoId, text: t || (d ? "📎 " + d.name : titel), ts: new Date().toISOString(), art: art === "nachricht" ? undefined : art }, zustand: "wartet", eingabe, datei: d }]);
@@ -385,17 +374,8 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
       untenRef.current = true;
       const r = await abschicken(eingabe, d);
       if (!r) return;
-      // 06.11 (Koordination) : die Aufgabe entsteht BEIM SENDEN, durch den Geber, für den Empfänger
-      // (besitzerRolle + besitzerName, quelle « zugewiesen ») — derselbe koordinationRepository-Weg.
-      // Scheitert es, legt sie der Empfänger beim Öffnen an (Rückfall unten).
-      if (art === "aufgabe" && r && r.nachricht) {
-        try {
-          const t = await koordinationRepository.todoSpeichern(nachrichtAlsAufgabe(r.nachricht, { drole: kollege.drole, name: wer(kollege),
-            vonDrole: ich.drole || null, dispoProfiles }));
-          const v = await dispoNachrichtenRepository.aufgabeVermerken(r.nachricht.id, t && t.id);
-          if (v && v.liste) onListe(v.liste);
-        } catch (e) { console.warn("[dispoteam] Aufgabe beim Senden", e); }
-      }
+      // 06.11 (relecture P2C, MJ2) : die Aufgabe hat senden() schon angelegt (Geber, einmal).
+      if (r.aufgabeFehler) toast && toast(tt("Nachricht gesendet — die Aufgabe wurde nicht angelegt"), "warn");
     } catch (e) {
       toast && toast(tt((e && e.message) || "Nicht gesendet"), "err");
     } finally { setBusy(false); }
@@ -416,7 +396,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const onAntwort = (m, wert) => mit(() => dispoNachrichtenRepository.antworten(m.id, wert, { email: ich.email, id: ich.kontoId, name: ich.name }), "Antwort nicht gesendet");
   const onErledigt = (m) => mit(async () => {
     await koordinationRepository.todoStatus({ id: m.aufgabe.id, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null });
-    return dispoNachrichtenRepository.aufgabeErledigt(m.id);
+    return dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId });
   }, "Nicht abgehakt");
   const onAbsagen = (m) => mit(() => dispoNachrichtenRepository.erinnerungAbsagen(m.id, { email: ich.email, id: ich.kontoId }), "Nicht abgesagt");
 
@@ -474,7 +454,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
           <p>{tt("Schreib das erste Wort, stell eine Frage, verweise auf eine Baustelle oder setz eine Erinnerung — nur ihr beide seht dieses Gespräch.")}</p>
         </div>}
-        <FadenListe eintraege={eintraege} ausstehend={ausstehend} ich={ich} kollege={kollege} dispoProfiles={dispoProfiles} quellen={quellen} busy={busy} jetzt={jetzt} h={h} />
+        <FadenListe eintraege={eintraege} ausstehend={ausstehend} ich={ich} kollege={kollege} dispoProfiles={dispoProfiles} quellen={quellen} busy={busy} jetzt={jetzt} h={h} konten={konten} />
         <div ref={endeRef} />
       </div>
       {neuUnten && <button type="button" className="dt-neu-unten" onClick={zumEnde} data-anker="dispoteam.neu-unten"><DtIcon name="runter" groesse={14} />{tt("neue Nachrichten")}</button>}
@@ -605,7 +585,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
             <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} /></aside>
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} dispoProfiles={dispoProfiles} onListe={onListe} toast={toast} bezug={bezug}
-                quellen={quellen} onVerweis={onVerweis} onReaktionenGesehen={onReaktionenGesehen}
+                quellen={quellen} onVerweis={onVerweis} onReaktionenGesehen={onReaktionenGesehen} konten={kontenStand.konten}
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />
             : <div className="dt-wahl-leer">
                 <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>

@@ -150,6 +150,33 @@ describe("Dispo-Team · Erinnerung : sichtbar_ab", () => {
     expect(src.split("into v_faellig")[0].split("select exists").pop()).toMatch(/sichtbar_ab is null or n\.sichtbar_ab <= now\(\)/);
   });
 
+  // 06.11 (relecture P2C, MJ3) : nur die Disposition plant. Ein MA, der an « dispo » für +24 h legt : sofort, keine geplante Zeile.
+  it("MJ3 · ein MA plant nichts : seine Glocke an die Disposition mit +24 h ist SOFORT (keine Zeile mit sichtbar_ab)", async () => {
+    const MA = "00000000-0000-4000-8000-0000000000e5";
+    await alsServer();
+    await db.exec(`insert into auth.users (id, email) values ('${MA}', 'mia.ma@example.test') on conflict do nothing;
+      insert into public.profiles (id, email, role, aktiv) values ('${MA}', 'mia.ma@example.test', 'mitarbeiter', true) on conflict (id) do nothing;`);
+    const vorher = Number((await un("select count(*) as c from public.notifications where sichtbar_ab is not null")).c);
+    await als(MA);
+    await senden([{ id: "ma:plan:1", an: "dispo", typ: "info", prioritaet: "info", titel: "Hallo", sichtbarAb: new Date(Date.now() + 864e5).toISOString() }]);
+    await alsServer();
+    expect(Number((await un("select count(*) as c from public.notifications where sichtbar_ab is not null")).c)).toBe(vorher);
+    const z = await q("select sichtbar_ab from public.notifications where quelle_id = 'ma:plan:1'");
+    expect(z.every((x) => x.sichtbar_ab === null)).toBe(true);
+  });
+
+  // mn3 : eine geplante Glocke an jemanden OHNE Gerät wird erst zur Zeit « ohne_abo » geschlossen.
+  it("mn3 · geplant, Empfänger ohne Gerät : die Uhr schließt sie nicht vor der Zeit", async () => {
+    await als(EVA);
+    await senden([{ id: "dm:r9:konto:tom", an: "konto:" + TOM, typ: "dispo_nachricht", prioritaet: "wichtig", titel: "Erinnerung von Eva",
+      sichtbarAb: new Date(Date.now() + 864e5).toISOString() }, { id: "dm:n9:konto:tom", an: "konto:" + TOM, typ: "dispo_nachricht", prioritaet: "wichtig", titel: "Neue Nachricht von Eva" }]);
+    await alsServer();
+    await db.exec("update public.push_uhr set aktiv = true where id = 1");
+    await un("select public.push_uhr_ticken() as r");
+    expect((await zeile("dm:r9:konto:tom")).push_ergebnis).toBeNull();
+    expect((await zeile("dm:n9:konto:tom")).push_ergebnis).toBe("ohne_abo");
+  });
+
   it("⑤ die Migration zweimal : derselbe Zustand", async () => {
     await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
     expect(Number((await un("select count(*) as c from pg_proc where proname in ('notification_upsert', 'notification_upsert_geplant')")).c)).toBe(2);

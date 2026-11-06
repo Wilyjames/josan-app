@@ -21,7 +21,8 @@
 export const VOLL_ALLE_MS = 10 * 60_000;
 export const UEBERLAPP_MS = 2 * 60_000;   // une transaction lente peut valider après notre curseur
 export const SEITE = 1000;
-export const SPALTEN = "id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund";
+// 06.11.2026 (relecture P2C, mn4) : + sichtbar_ab (Migration 20261106140000 — VOR diesem Client einspielen).
+export const SPALTEN = "id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund,sichtbar_ab";
 
 const zeit = (iso) => { const t = Date.parse(iso || ""); return Number.isFinite(t) ? t : NaN; };
 /** L'ordre du serveur : created_at décroissant, puis id croissant. */
