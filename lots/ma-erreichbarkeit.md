@@ -1,5 +1,8 @@
 # Passation — lot `ma-erreichbarkeit` (LAUF 4, josan-app) — 06.11.2026, version détaillée
 
+> **06.11 ~20:45Z — LIRE D'ABORD §12 (tour 10, RENDU 15).** Les §9, §10 et §11 décrivent le tour 8 et sont dépassés.
+
+
 Ce fichier suffit pour reprendre le lot sans rien demander. Le §10 est le prompt prêt à coller.
 Heures : celles des commits sont en Europe/Berlin (+01:00) ; celles des messages du coordinateur sont en UTC (Z).
 Données des bancs : toujours inventées (« Jon Doe », « Max Muster »… ne sont pas des personnes réelles).
@@ -380,3 +383,57 @@ Ensuite : patron habituel (§10), puis RENDU avec sha, patch-id, rouges et mutan
   6. ligne d'état dans TABLEAU ;
   7. RENDU tour 8 (sha, patch-id, rouges sur cb83d208b : tour8 10 ✗ et plus ; mutants : MJ1' 1, m1 7, m3 3, m4 3 ; codes).
 - Lignes App.jsx touchées au tour 8 : 74 (import `waEintraege` au lieu de `waSchluesselZuSchreiben`) et 13024 (`waEintraege(week,eins,cur,data.stammdaten,t,waState)`).
+
+---
+
+## 12. MISE À JOUR — tour 10 (06.11, ~20:45Z) : état, têtes, migrations, reste, pièges
+
+### État
+- **Tour 8** : ACCEPTÉ (PREUVE-T8 `18edee888`). **Tour 9** (`410ca576f`) : REJETÉ, 4 majeurs (PREUVE-T9 sur `coord/preuves-mae-t4` `5e213defb`) ; kit `b79dcdc80` ACCEPTÉ (3 mineurs k1–k3).
+- **Tour 10 RENDU 15** : MJ1–MJ4, mi-1, mi-7 et k1–k3 fermés. Contre-relecture du delta `410ca576f..077e2e1c5` chez le compte C ; la ronde suivante chez le compte B.
+
+### Têtes
+| branche | tête | contenu |
+|---|---|---|
+| `coord/ma-erreichbarkeit` | **`077e2e1c5`** (code `7e85e647b` + ligne d'état) | patch-id `git diff-tree -p 410ca576f 077e2e1c5 \| git patch-id --stable` = `7a357c0563f3fc8d1ae5bdf621290e994a1d29af` |
+| `coord/mae-pose` | **`939ca47df`** | kit : A/B/C/D = blobs de `7e85e647b` (vérifié : diff vide) ; registre des quatre versions ; §2.2 ter (D) |
+| `coord/mae-posenote` | **`b12579557`** | note de pose, encart tour 10 en tête |
+| `coord/preuves-mae-t4` | `5e213defb` | PREUVE-T9 + sondes (relecteur, ne pas écrire) |
+
+### Ce que fait le tour 10
+- **MJ1, renommage → `state:wa_ohne`.** La règle suit les CELLULES (`waOhneKarteUmhaengen`, `src/lib/bugs947/umbenennen.js`). Une entrée « pos@ » ou « pos@<id renommé> » passe sous le nom neuf et QUITTE l'ancien ; une entrée d'une autre maId reste ; si la clé neuve existe, elle reçoit l'union. La recopie aveugle de la liste entière (karteUmhaengen) ne suffit pas : l'ancienne liste devient périmée par la règle mi-1, et John est renvoyé.
+  - Branchements : `umbenennenPlan({waOhne})` (champ seulement s'il est passé, sinon `l16-x11` rougit sur `zahlen`), porte `waOhneUmhaengen(alt,neu,id)` (planSenden.js).
+  - Repli démo/hors ligne App.jsx:3050 (jeton accordé) : la LISTE d'abord, la clé neuve de `state:wa` seulement après (refus → rien ne bouge, Jonathan reste « à envoyer »).
+  - Migration **D `20261106150700`** : `mitarbeiter_umbenennen` de r33 + forme `'ohne'` → `wa_ohne_umbenennen_karte` (parité SQL=JS sur 300 cartes au banc).
+- **MJ2.** `waGesendet` et `planAnAlleSenden` jugent DANS la mise à jour fonctionnelle de `state:wa_ohne`, sur la liste que `waOhneSchreiben` vient de relire. `frischGelesen` faux → `false`, rien d'écrit. `fn` qui rend la liste lue telle quelle → pas d'écriture.
+- **MJ3.** La porte liens tombait à cause d'un alias local `const sSet = …` dans `waOhneSchreiben`. `setzerBereich("sSet")` rattachait la ligne à `unterwegsMappe.fileAblegen`. L'alias est retiré (imports statiques `sGet, sSet, frischGelesen`).
+- **MJ4.** `"state:wa_ohne"` est posée sur la ligne de `"state:eventlog_stand"`, sans ligne ajoutée : 8 lignes ajoutées décalaient `src/lib/backup.js:873` cité par LIENS-PLAN, et la porte repassait à 1.
+- **mi-1.** 150200 : CTE `liste(hier)`, `gruppe`, `kand`, `veraltet`, `gelistet`, la même règle que `listeAufloesen`. L'empreinte de `bestaetigung_offen` est maintenant `4b2b1ac1…`/`f8a44cf3…`.
+- **mi-7.** `useQuery(…, queryClient)` avec le client de `data/queryClient.js`, sans try/catch.
+
+### Migrations du lot (RIEN n'est posé ; pose = coordinateur seulement)
+Ordre : droits-fuites 120000…120500, 120510 → A `120600` → B `150200` → C `150500` → D `150700` → client.
+- C `150500` : une ligne Ergänzung `state:wa_ohne` (même droit que `state:wa`), bloc `do` gardé.
+- D `150700` : indépendante de A, B et C ; après r33 (en prod). Sans elle, un renommage en équipe perd la liste.
+- Rejeu ×2 : `scratchpad/pose/idem10.mjs` (avec 120510 copiée puis retirée) → `EXIT_IDEM=0` deux fois.
+
+### Bancs (codes nus, tour 10)
+- `tour10-t9-majeurs.test.js` 13/13 et `tour10-t9-majeurs-pglite.test.js` 6/6 ; `lot-d4-abwesenheit-letzte-pglite` 43/43 ; coût seul (`--no-file-parallelism`) 0.
+- Voisins : 71 fichiers (1213), 54 fichiers WhatsAppExport/echtzeitKarte/state:wa (1095), 61 fichiers App.jsx/umbenennen (926), tous verts.
+- 16 mutants sur 16 tués (`scratchpad/mut10/mut10.py`).
+- Portes et outils : liens 0, refus 0, gate-sweep 40/40, build 0, `echtzeit-karte --check` 0, ESLint 0. App.jsx : 22520 lignes (74, 3050).
+
+### Ce qui reste
+- Attendre le verdict de la contre-relecture (compte C).
+- Mineurs T9 non traités : mi-2 (grille PlanEdit, `useMemo` sans la liste) et mi-3 (`state:wa_ohne` fermée au MA par S1 seul, à ajouter à « verbergen »). mi-4 : U4 et Q2 survivent (bénins), U1 et Q4 sont équivalents.
+- mi-5 et mi-6 : déclarés et transmis au hotfix.
+- Conflit connu avec `coord/hygiene-base` sur planSenden.js : résolution écrite dans PREUVE-T9 (garder la fin de mae ENTIÈRE et la ligne A-a de `setMsgs`).
+
+### Pièges (en plus du §8)
+- **Fichiers fabriqués.** Ne jamais commiter `docs/` ni `src/diagnose/gate-sweep.json` ; faire `git checkout -- docs/ src/diagnose/gate-sweep.json` après la chaîne. La ligne d'état s'ajoute APRÈS ce checkout.
+- **Lignes citées par les tables.** Une ligne ajoutée dans un fichier cité par LIENS-PLAN (ex. `backup.js:873`) rougit la porte liens : préférer un remplacement pur.
+- **Alias locaux.** Ne pas nommer une variable locale `sSet` ou `sGet` : liens la prend pour un setter.
+- **Bancs qui passent par le vrai storage.** En tour2a, le vrai storage est en mode équipe sans serveur, donc la lecture tombe et le geste refuse. Il faut injecter `setWaOhne`.
+- **Lancement en arrière-plan.** Un `find` vide donné à vitest joue TOUTE la suite. C'est arrivé au tour 9 (50 517 essais, aucun verdict) : vérifier la liste avant de lancer.
+- **Règle VITESSE.** Jouer les bancs du lot et les voisins directs, jamais la suite entière.
+
