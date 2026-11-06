@@ -104,7 +104,7 @@ const Kpi = KpiKachel;
 function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
-  return <span className="wchip" style={{ background: C.primPale, color: C.prim }}
+  return <span className="wchip" style={{ background: C.primPale, color: C.primDeep }}
     title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
 }
 function ContactActions({ tel, mail }) {

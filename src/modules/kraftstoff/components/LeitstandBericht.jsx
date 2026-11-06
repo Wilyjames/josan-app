@@ -92,7 +92,7 @@ export default function LeitstandBericht({ lt }) {
       </div>
 
       <div className="kpis" style={{ margin: "10px 0 14px" }}>
-        <Kpi l={"🛠 " + tt("Baustellen (mit Schicht)")} v={euro(summe.baustellen.freigegeben)} c={C.prim}
+        <Kpi l={"🛠 " + tt("Baustellen (mit Schicht)")} v={euro(summe.baustellen.freigegeben)} c={C.primDeep}
           sub={`${summe.baustellen.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.baustellen.vorschlag)}`} />
         <Kpi l={"⭐ " + tt("Besonderheiten")} v={euro(summe.besonderheiten.freigegeben)} c={C.amber}
           sub={`${summe.besonderheiten.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.besonderheiten.vorschlag)}`} />
