@@ -230,3 +230,19 @@ Tout est dans lots/hotfix-schicht-sichtbarkeit.md sur coord/uebergabe @ 9ce34d36
 
 ## 2026-11-06 20:15 · CORRECTION DE WILFRID sur le hotfix : confirmation à la SEMAINE, pas au mois
 Le point (D) devient : « bestätigen toute la semaine » d'un geste, puis seulement l'update après un changement. Le geste existe (GanzeWocheLeiste.jsx, onAlle et neue) mais il est coupé dans le plan du MA (sammeln={false}, 03.11) : vérifier qu'il est atteignable, sinon le rétablir. Détail dans lots/hotfix-schicht-sichtbarkeit.md @ 066678a69.
+
+## 2026-11-06 20:20 · ORDRE DE WILFRID : AUDIT de toutes les fonctions enlevées depuis le changement de présentation (priorité 2, juste après le hotfix Schicht)
+Wilfrid : « lance un audit pour savoir toutes les fonctions qui ont été enlevées depuis le changement de présentation ».
+- **Fenêtre de l'audit :** du début de la refonte de novembre jusqu'à la prod.
+  - Premier commit de design : c8b1e0f02 (03.11 08:47, « LN : finition premium »), base be62c5417.
+  - Puis Design-Haut 8b37fc629 (03.11), « DESIGN PLAN » du 03.11 (GanzeWocheLeiste sammeln={false}), src/styles/refonte et la coque K3 (05.11, 8a8b22ce2…).
+  - Jusqu'à 0da52d588 (prod).
+  - Élargir à la refonte « Atelier » du 15.07 (3f27f71a6 et suivants) seulement si le temps le permet, et le dire.
+- **Méthode :**
+  1. `git diff --stat be62c5417 0da52d588 -- src`, puis lister les composants, boutons, data-anker et props SUPPRIMÉS ou rendus inertes : `sammeln={false}`, `void x;`, `return data;`, `&&false`, conditions toujours fausses, onClick retirés, écrans plus montés.
+  2. Pour chaque ancre `data-anker` présente à be62c5417 et absente à 0da52d588 : où est passée la fonction ?
+  3. Croiser avec les ORDRES DE WILFRID cités dans src/ et docs/ : chaque ordre a-t-il encore son geste visible en prod ?
+  4. `git log -S` pour l'auteur, la date et le motif.
+- **Rendu :** un tableau « fonction | où elle était (be62c5417) | état en prod | commit, date et auteur du retrait | voulu par une décision datée de Wilfrid OU perte ». Les pertes sont rangées par gravité (Mitarbeiter, paie et sécurité d'abord).
+- **Règles :** on ne corrige rien pendant l'audit. Les pertes deviennent des lots normaux (rouge → vert → mutants, relecture, train). On ne présente jamais à Wilfrid comme une perte une décision qu'il a prise, sans montrer les deux dates.
+- **Exemple déjà trouvé :** la confirmation de toute la semaine dans le plan du MA est coupée (sammeln={false}, 03.11). Elle est traitée dans le hotfix Schicht.
