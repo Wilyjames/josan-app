@@ -665,7 +665,10 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {qB.isPending
+        {qB.isError
+          ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
+            {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
+          : qB.isPending
           ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
             {tt("Befunde werden geladen …")}</div>
           : befunde.length === 0

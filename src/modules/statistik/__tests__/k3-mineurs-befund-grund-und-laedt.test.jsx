@@ -79,6 +79,21 @@ describe("③ la liste des Befunde n'a pas encore répondu", () => {
   });
 });
 
+describe("③bis la liste des Befunde n'a PAS PU être lue (m-1, relecture k3/mineurs)", () => {
+  it("l'écran dit « nicht gelesen », jamais « Noch kein Befund » ni « lädt »", () => {
+    // L'état d'erreur figé (sinon le montage relance la lecture et repasse en « pending »).
+    queryClient.setQueryDefaults(["statistik", "befunde"], { retryOnMount: false });
+    queryClient.getQueryCache().build(queryClient, { queryKey: ["statistik", "befunde"] })
+      .setState({ status: "error", error: new Error("Netz weg"), fetchStatus: "idle", data: undefined });
+    const html = schirm();
+    expect(html).toContain('data-anker="wirtschaft.befunde.fehler"');
+    expect(sichtbar(html)).toContain("Befunde nicht gelesen");
+    expect(html).not.toContain('data-anker="wirtschaft.befunde.leer"');
+    expect(html).not.toContain('data-anker="wirtschaft.befunde.laedt"');
+    queryClient.setQueryDefaults(["statistik", "befunde"], { retryOnMount: true });
+  });
+});
+
 describe("② à l'écran : Wirtschaft passe « pas encore lu » au composant", () => {
   const BEF = { id: "B9", baustelle: "BAU-NORD", status: "offen", monat: "2026-09", titel: "Rechnung fehlt" };
   const rueckKnopf = (html) => (html.match(/<button[^>]*data-anker="[^"]*zuruecknehmen[^"]*"[^>]*>/g) || []);

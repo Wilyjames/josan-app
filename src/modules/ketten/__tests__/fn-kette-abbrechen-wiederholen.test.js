@@ -368,5 +368,11 @@ describe("fn-kette · ⑧ le droit « kette » (écran ET porte) et l'exception 
       for (const r of [a, w]) { expect(r.refus.code).toBe("tor_fehler"); expect(r.refus.text).toContain("Speicher nicht erreichbar"); }
     } finally { K.abbrechen = orig.a; K.schrittWiederholen = orig.w; }
   });
-  // « la boîte reste ouverte » : prouvé par le rendu dans fn-kette-boite-ouverte-rendu.test.jsx.
+  // « la boîte reste ouverte » : prouvé par le rendu dans fn-kette-boite-ouverte-rendu.test.jsx ;
+  // l'HÔTE, lui, doit rendre false sur un refus et dire l'exception de la porte (M-1, relecture k3/mineurs).
+  it("l'hôte rend false sur un refus, et dit l'exception de la porte par un catch", () => {
+    const host = readFileSync(join(SRC, "modules/ketten/components/ErsatzKetteHost.jsx"), "utf8");
+    expect(host, "un refus rend false").toMatch(/if \(!sag\(r\)\) \{[^}]*return false; \}/);
+    expect(host, "l'exception de la porte est dite par un catch").toMatch(/catch \(e\) \{ return sag\(\{ refus: \{ code: "tor_fehler"/);
+  });
 });
