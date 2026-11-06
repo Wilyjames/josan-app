@@ -6,7 +6,39 @@
 - Références de code : `k3/deploy-t23` 598374f7a (train 23). Les fichiers cités sont identiques dans a1f95e4a4, sauf mention contraire.
 - Décisions prises sans Wilfrid (PROTOCOLE §0). Chacune porte sa raison.
 
-## Synthèse
+## T0 → T1 (ajout du 06.11, 22:30Z)
+
+- Mesure **T1** : `sorties/T1.json` (commit 8798342aa), lue à **22:19:21Z** (H02 : 22:20:03Z) avec le paquet v2. Les 42 requêtes ont répondu, sans aucune erreur.
+- Écart avec T0 : **33 min**. Pour les débits, je ramène à l'heure ou au jour. C'est une fenêtre courte et nocturne, à lire comme un ordre de grandeur.
+- ⚠ **Heure du déploiement.** A annonce le train 23 « déployé à 22:24Z » (dcccbfb32), soit après la lecture T1 (22:19Z).
+  - Si l'heure annoncée est juste, T1 mesure encore l'**avant-train**.
+  - Le train 23 n'apporte aucune migration (`git diff 598374f7a dcccbfb32 -- supabase/migrations` est vide ; 586 migrations aux deux mesures). Seuls les chiffres côté client (E*, N*, F07) peuvent donc différer.
+  - Décision §0 : je compare quand même. Les verdicts serveur valent dans les deux cas. Les verdicts côté client se confirment à la prochaine lecture, après une journée de trafic.
+
+| Point | T0 (21:46Z) | T1 (22:19Z) | Δ / rythme | Verdict |
+|---|---|---|---|---|
+| **M01, parité KV ↔ tables** | erreur 400 | **87 domaines mesurés : 1 337 entrées KV = 1 337 lignes en table ; `fehlt` 0, `ueberzaehlig` 0, `abweichend` 0, `json_invalide` 0** | — | **sain** pour les 87 domaines mesurés |
+| M01, domaines non mesurés | — | **34**, tous `parite_hors_kv4`, dont **28 relus depuis les tables** (`read_from = tables`) : `ist`, `zeitbefunde`, `lohnabschluss`, `lohnkonfig`, `lohnklaerung` (paie), `bestaetigungen`, `kaskaden`, `material`, `dossiers`, `dokumentregister`… | — | **NOUVEAU, majeur : parité invérifiable** depuis la voie read-only pour les tables que l'app LIT → B |
+| F02, lectures divergentes | erreur 503 | 1 ligne : `lohnsaetze/spiegel`, 4 sur 30 jours, dernière le 30.10 ; 0 sur 7 jours | — | sain (le 503 était passager) |
+| E02, écritures en attente | 887 / 638 / 579 | 887 / 638 / 579 ; `boucles_stoppees` 0, `traces_trop_grosses` 0 | 0 | **sain, passif figé** |
+| E06–E08, collisions serveur | 14 le 06.11, 14 refus en 24 h | identique | 0 | S8 inchangé (13 sur `state:dokumente`, sans trace client) |
+| C05, `erinnerungen` | — | **table vide** (0 ligne) | — | S1 revu : aucun arriéré, donc pas de vague de cloches à l'allumage ; mais aucun rappel serveur n'est jamais créé |
+| C04, `waechter_uhr` | `aktiv = false` | `aktiv = false` | — | S1 inchangé (majeur, déjà chez B et A) |
+| C01, cron 24 h | 0 échec | 0 échec | — | sain |
+| N03, poussées après retrait | 59 (artefact) | **0** (mesure corrigée : `gesendet` seulement) | — | artefact confirmé, clos |
+| N04/N05, push | 60 destinataires sur 65 sans abonnement, 89 profils | identique | 0 | S3 inchangé ; `push-abo-erinnerung` tourne pour la 1re fois le 07.11 à 07:37Z |
+| H02, `temp_bytes` | 136,55 Go | 137,11 Go (+62 fichiers) | **+564 Mo en 33 min ≈ 1,0 Go/h** | S4 **non résolu** : le rythme est le même qu'avant la pose hygiène de 19:49Z (0,9 Go/h sur 09:10–21:47). Contrôle T1 de l'hygiène prévu par A le 07.11 vers 19:57Z |
+| H02, commits / rollbacks | 4 933 190 / 321 462 | 4 938 609 / 321 462 | +5 419 commits (≈ 237 k/jour), **0 rollback** | S9 : les 6,5 % de rollbacks sont un passif, pas un rythme actuel |
+| H01, âge des xid | 176 540 749 | 176 541 276 | +527 (≈ 23 k/jour) | **S9 clos** : au rythme actuel, le seuil de gel (200 M) est à plus de 2 ans |
+| H01, verrous / connexions | 0 / 17 | 0 / 20 | — | sain |
+| R02 v2, comptes | (mesure fausse) | `dispo_avec_rolle_mitarbeiter` 1, `comptes_test_actifs` 2, `ma_sans_fiche` 2, tout le reste à 0 | — | S5/S6 confirmés (déjà chez A) ; 0 autre incohérence |
+| M02 / H05–H07 | — | identique (59 clés KV écrites en 24 h, fenêtre glissante) | — | S7 : pour `ma_kv_qualis` (domaine `qualis`, mesuré par M01 : 0 écart), le retard d'une version n'est pas un écart de contenu. `lohnsatz_kv_eintraege` (`lohnsaetze`) fait partie des 34 non mesurés (§4 bis) |
+
+**Ce qui part après T1**
+- **B** : un nouveau défaut, la parité invérifiable de 34 domaines (détail en §4 bis). Plus une correction du banc S1 déjà demandé : C05 est vide.
+- **A** : aucun nouveau geste en prod. Les gestes S1 (b), S5 et S6 sont déjà demandés (20261106T220132Z-A_sante-A-nh1z).
+
+## Synthèse (T0, mise à jour par T1 dans le tableau ci-dessus)
 
 | # | Constat | Gravité | Où va-t-il |
 |---|---|---|---|
@@ -126,6 +158,21 @@
   - `kv_lese_*` sont des caches de lecture, pas des miroirs.
   - Lignes miroir dont la clé KV n'existe plus : `akten` 9, `lohn_konfig` 4, `geo_cache` 1.
   - **Verdict : mineur, à confirmer par M01 au T1.** Un `fehlt`, `ueberzaehlig` ou `abweichend` non nul sur un domaine en `read_from = tables` devient majeur. Il partira à B au T1, avec le domaine et le banc.
+### 4 bis. T1 : 34 domaines dont la parité ne se mesure pas (NOUVEAU, majeur)
+- **Constat.** M01 v2 mesure 87 domaines, tous à parité. Les 34 autres ont une fonction de parité qui ne passe pas par `kv4_paritaet` : parités écrites à la main, plusieurs sources, formes propres.
+  - La voie read-only ne peut ni les appeler (T0 : 400, EXECUTE retiré à public, par exemple `20261027020700_kvs_antraege.sql`, `revoke all … from public, anon, authenticated`) ni les réécrire en SQL générique : il n'y a pas de spécification commune.
+  - **28 de ces 34 domaines sont relus depuis les tables** (`read_from = tables`). Parmi eux, la paie : `ist`, `zeitbefunde`, `lohnabschluss`, `lohnkonfig`, `lohnklaerung` ; et aussi `bestaetigungen`, `kaskaden`, `material`, `dossiers`, `dokumentregister`, `stammdaten`, `verwaltung`…
+  - Une divergence entre le KV et la table de ces domaines serait **invisible** à toute lecture de santé, alors que l'app affiche la table.
+  - (`reconciliation-prod.json` de coord/audit-remontee couvre à la main `ist`, `lohnkosten`, `antraege` et `fuelreq`, mais pas les autres.)
+- **Correctif proposé** (B, migration ; pose par A) : une fonction unique `public.kv_paritaet_lesen()`.
+  - `stable`, `security definer`, `set search_path = public, pg_temp`.
+  - Elle rend `jsonb` : `{ domaene → { kv, tabelle, fehlt, ueberzaehlig, abweichend } }`, des **entiers seulement**, en appelant chaque `kvs_*_paritaet` du registre.
+  - `grant execute` au seul rôle de la voie read-only (à vérifier par B : `supabase_read_only_user` ou celui que montre `current_user` dans une lecture de A), et à personne d'autre.
+  - **Décision** (§0, par analogie avec la règle « lecture prod = comptages ») : on n'ouvre pas les 121 fonctions une par une. Une seule porte, qui ne rend que des comptes.
+- **Banc rouge** : en PGlite, sous un rôle sans droit, `select public.kv_paritaet_lesen()`.
+  - Aujourd'hui : la fonction n'existe pas.
+  - Attendu : 121 domaines, chacun égal à sa fonction ; un écart injecté dans `ist_zeiten` se voit dans `ist.abweichend` ; la sortie ne contient que des nombres.
+
 - M03 : `kv_zeilen` vit (dokumente : 260 lignes écrites en 24 h, anwesen 171, bestaetigungen 123, ist 119).
 
 ## 5. Notifications et push (N01–N05)
