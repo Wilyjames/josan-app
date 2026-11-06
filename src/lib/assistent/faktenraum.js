@@ -38,7 +38,7 @@ import {
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
-import { fachFrageStellen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
+import { fachFrageStellen, fachFrageErkennen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
 import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
@@ -1229,6 +1229,13 @@ export function frageStellen(text, kontext = null, welt = null) {
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
   //  seule : voir `fachfragen.js`. `null` quand la phrase n'est d'aucune des
   //  quatre familles, et tout continue comme avant.
+  //  LA GARDE « PLAN » VIENT AVANT TOUTE LECTURE du monde (même `woerterDerWelt`),
+  //  puis le droit du registre (`def.darf`) ; chaque famille juge encore le sien.
+  const fachArt = fachFrageErkennen(text);
+  if (fachArt) {
+    const recht = (fachArt.art === FACH.PROZEDUR ? null : darfPlanLesen(kontext)) || FRAGEN[fachArt.art].darf(kontext);
+    if (recht) return { ...leer, erkannt: true, frage: fachArt.art, spracheDerFrage: "de", refus: recht, verstanden: [] };
+  }
   const fach = fachFrageStellen(text, kontext, welt, woerterDerWelt(welt));
   if (fach) return { ...leer, ...fach, verstanden: [] };
   //  L'ORDRE DES DEUX LECTEURS. Les motifs d'abord : ils sont sûrs. La
