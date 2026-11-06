@@ -13,6 +13,7 @@
 // ============================================================
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
+import { lesbar, lesbarTinte } from "../lib/farbeLesbar.js";
 
 /** Die Zusatz-Eigenschaften einer öffnenden Kachel ; {} ohne Ziel. */
 function kpiKlick(onOpen, titel = "Öffnen") {
@@ -28,8 +29,8 @@ export default function KpiKachel({ l, v, c, ic = null, sub = null, onOpen = nul
   return (
     <div className={onOpen ? "kpi klickbar" : "kpi"} data-anker={anker} {...auf}>
       <div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: c || C.ink }}>{v}</div>
-        {ic ? <span className="kic" style={{ color: c || C.slate }}>{ic}</span> : null}</div>
+      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: c ? lesbar(c) : lesbarTinte(C.ink) }}>{v}</div>
+        {ic ? <span className="kic" style={{ color: lesbar(c || C.slate) }}>{ic}</span> : null}</div>
       <div className="kl">{tt(l)}</div>
       {sub ? <span className="kpi-sub">{tt(sub)}</span> : null}
     </div>

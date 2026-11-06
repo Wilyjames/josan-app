@@ -917,7 +917,7 @@ const kvFarbe=(f)=>`light-dark(${f},color-mix(in srgb,${f} 45%,white))`;function
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
-  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):C.slate}}>{ic}</span>}</div>
+  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
 function Empty({children,quelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{inhalt}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »
 // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
@@ -3086,10 +3086,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
           {/* n°105 : la Disposition commence DANS l'app — l'Excel est une option. */}
-          <div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Die Disposition beginnt direkt in der App: Woche anlegen, Mitarbeiter erfassen, planen. Ein Excel-Import bleibt optional.")}</div>
+          <div style={{color:kvFarbe(C.slate),maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Die Disposition beginnt direkt in der App: Woche anlegen, Mitarbeiter erfassen, planen. Ein Excel-Import bleibt optional.")}</div>
           <button className="btn-prim" style={{maxWidth:240}} onClick={leerStarten}>➕ {tt("Direkt in der App starten")}</button>
           <button className="btn-ghost" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren (optional)")}</button>
-        </>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
+        </>:<div style={{color:kvFarbe(C.slate),maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
@@ -3127,7 +3127,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
         <div data-anker="mitarbeiter-sans-fiche" style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
-        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
+        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:kvFarbe(C.slate),maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div></div>);
@@ -3613,7 +3613,7 @@ function PasswordModal({onClose,toast,demo}){
       <label className="lbl">{tt("Wiederholen")}</label>
       <input className="inp" type={show?"text":"password"} value={p2} onChange={e=>{setP2(e.target.value);setErr("");}} autoComplete="new-password"/>
       <button type="button" className="linkbtn" onClick={()=>setShow(s=>!s)}>{show?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
-      {err&&<div className="hint" style={{color:C.red}}>{err}</div>}
+      {err&&<div className="hint" style={{color:kvFarbe(C.red)}}>{err}</div>}
       <div className="m-actions"><button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
         <button className="btn-prim" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
     </div></div>);
@@ -10015,7 +10015,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         const ueber=qd.some(o=>o.ueberfaellig);
         return(<div className="k2-strip" style={{alignItems:"flex-start"}}><span className="k2-ic">📦</span>
           <div style={{display:"flex",flexWrap:"wrap",gap:5,alignItems:"center",padding:"4px 0"}}>
-            <b className="fns" style={{color:ueber?C.red:C.slate}}>{tt("Material draußen (QR)")}:</b>
+            <b className="fns" style={{color:ueber?kvFarbe(C.red):kvFarbe(C.slate)}}>{tt("Material draußen (QR)")}:</b>
             {qd.map(o=>(<span key={o.artikelId} className={"wchip "+(o.ueberfaellig?"red":(o.inPruefung>0?"amber":"slate"))}
               title={(o.seit?tt("seit")+" "+dateLabel(new Date(o.seit)):"")+(o.inPruefung>0?" · "+o.inPruefung+" "+tt("in Prüfung"):"")}>
               {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
@@ -10447,11 +10447,11 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   {art:MATRIX_ART.MA_BAU,von:(m&&m.start)||"",nach:bAddr}));
                   if(dz.zahl==null)return null;
                   return<em className="fns" style={{fontStyle:"normal",
-                    color:dz.geschaetzt?C.slate:C.prim}}
+                    color:dz.geschaetzt?kvFarbe(C.slate):C.prim}}
                     title={dz.geschaetzt?tt("geschätzt"):tt("gemessen")}>
                     {`${dz.zahl} km${dz.geschaetzt?" ~":""}`}</em>;})()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
-                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
+                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:kvFarbe(C.slate),fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
                 <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
                 <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
                 {/* D1 BASCULEE — l etoile ne pese PLUS dans le classement.
@@ -10460,7 +10460,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     pilote l ordre. U2.2 rule 1 : elle reste LISIBLE et
                     cesse simplement de compter — donc elle le dit. */}
                 {st&&<em className="fns" title={tt("alte Bewertung — zählt nicht mehr für die Reihenfolge")}
-                  style={{fontStyle:"normal",color:C.slate,opacity:.65}}>★ {String((+noten[m.id]).toFixed(1)).replace(".",",")} <span style={{fontSize:"0.85em"}}>{tt("(alt)")}</span></em>}
+                  style={{fontStyle:"normal",color:kvFarbe(C.slate),opacity:.65}}>★ {String((+noten[m.id]).toFixed(1)).replace(".",",")} <span style={{fontSize:"0.85em"}}>{tt("(alt)")}</span></em>}
                 {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
                 {(()=>{if(!m)return null;
@@ -10577,7 +10577,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   fahrgemeinschaften={fgQ.isSuccess?fgListe:null} vorschlaege={fgVorQ.isSuccess?fgVorschlaegeListe:null}/>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
-              <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}
+              <div className="fns" style={{color:kvFarbe(C.slate)}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}
                 {/* U7.1 · L'EFFET REEL DE LA STRATEGIE, MESURE ICI ET PAS AILLEURS.
                     Le bandeau de semaine ne peut pas le savoir : il n'a aucune
                     liste sous les yeux. Ma premiere version y affichait
@@ -10691,7 +10691,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   unbekannt:UNBEKANNT_TEXT,kein_datum:KEIN_DATUM_TEXT};
                 const teile=Object.entries(gs.nachCode||{}).map(([c,k])=>`${tt(CODE_WORT[c]||c)} ${k}`);
                 if(gs.ohneGrund)teile.push(`${tt("ohne Grund")} ${gs.ohneGrund}`);
-                return<div className="fns" style={{color:C.slate,marginTop:2}}
+                return<div className="fns" style={{color:kvFarbe(C.slate),marginTop:2}}
                   title={tt("Diese Mitarbeiter sind nicht frei — die Planungs-Tür hat sie ausgeschlossen. Ein Mitarbeiter kann mehrere Gründe tragen, deshalb kann die Summe der Gründe größer sein als die Zahl der Personen.")}>
                   ⛔ {tt("Gesperrt")}: {gs.anzahl}{teile.length?" · "+teile.join(" · "):""}
                   {/* n°325 : le filtre silencieux nomme LESQUELS et POURQUOI — chaque nom avec
@@ -10705,7 +10705,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   l'écran sait voir. La perdre à la refonte aurait retiré un
                   fait à l'Einsatzleiter sans le lui dire. */}
               {nichtFrei.length>0&&<>
-                <div className="fns" style={{color:C.slate,marginTop:2}}>🔒 {tt("Nicht verfügbar")}</div>
+                <div className="fns" style={{color:kvFarbe(C.slate),marginTop:2}}>🔒 {tt("Nicht verfügbar")}</div>
                 {nichtFrei.map((x)=>(<div key={x.n} className="team-pill" style={{opacity:.55,alignItems:"center"}}>
                   <b style={{marginRight:2}}>{x.n}</b>
                   {(()=>{const nh=naeheVon(x.n,bAddr);return nh.stufe?<em className="fns" style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>:null;})()}
@@ -11238,7 +11238,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
       return(<DispoFalte k="qualitaet" telefon={telefon} titel={tt("Planungsqualität")} zahl={zeilen.reduce((n,z)=>n+(+z.anzahl||0),0)}><div className="geld-banner no-print reihe">
         <b>{tt("Planungsqualität")}</b>
-        {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:C.slate}}>{tt("Aktualisiert beim Schließen")}</em>}
+        {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:kvFarbe(C.slate)}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
           <button key={z.code} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
             onClick={()=>{const s=z.schichten[0];if(!s)return;openKasten(s.bi);
@@ -11250,7 +11250,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 .filter(e=>e.children.length===0&&e.textContent.trim()===tt(DAYS[s.tag]));
                 if(cible.length)cible[cible.length-1].scrollIntoView({block:"center",behavior:"smooth"});
               }catch{/* le scroll est un confort, jamais une condition */}},350);}}
-            style={{color:farbe[z.ebene],border:`1px solid ${farbe[z.ebene]}`,borderRadius:6,padding:"1px 7px"}}>
+            style={{color:kvFarbe(farbe[z.ebene]),border:`1px solid ${kvFarbe(farbe[z.ebene])}`,borderRadius:6,padding:"1px 7px"}}>
             {z.anzahl} {tt("×")} {tt(z.text)}
           </button>))}
       </div></DispoFalte>);
@@ -11354,7 +11354,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
       return(<DispoFalte k="reihenfolge" telefon={telefon} titel={tt("Reihenfolge der Vorschläge")}><div className="geld-banner no-print reihe">
         <b>{tt("Reihenfolge der Vorschläge")}</b>
-        <span className="fns" style={{color:C.slate}}>{b.text}</span>
+        <span className="fns" style={{color:kvFarbe(C.slate)}}>{b.text}</span>
         {/* U7.4 · LE DERNIER CHANGEMENT, EN CLAIR. `baremWechselText` dit ce
             qui a REELLEMENT bouge, poids par poids — et « keine Auswirkung
             auf die Reihenfolge » quand le geste n'a rien change. Un
@@ -11384,7 +11384,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           onClick={()=>setBaremOffen(true)}>{tt("Feinjustierung")}</button>}
         {/* clause 306 ② : ce que le choix en vigueur FAIT, en une phrase, AVANT
             qu on en change. */}
-        <span className="fns" data-anker="barem.satz" style={{flexBasis:"100%",color:C.slate}}>{tt(STRATEGIE_SATZ[strategie]||"")}</span>
+        <span className="fns" data-anker="barem.satz" style={{flexBasis:"100%",color:kvFarbe(C.slate)}}>{tt(STRATEGIE_SATZ[strategie]||"")}</span>
       </div></DispoFalte>);
     })()}
     {baremOffen&&!nurLesen&&<BaremEditor basis={gewichte} wer={drole||"dispo"} tt={tt}
@@ -11429,7 +11429,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const km=streckenSumme(wege);
       return(<DispoFalte k="fahrten" telefon={telefon} titel={tt("Fahrten")} zahl={km.betrag!=null?`${String(km.betrag.toFixed(1)).replace(".",",")} km`:null}><div className="geld-banner no-print reihe">
         <b>{tt("Fahrten")}</b>
-        {km.betrag!=null&&<span className="fns" style={{color:C.slate}}>
+        {km.betrag!=null&&<span className="fns" style={{color:kvFarbe(C.slate)}}>
           {`${String(km.betrag.toFixed(1)).replace(".",",")} km`}</span>}
         {ges.betrag!=null&&<span className="wchip"
           title={ges.posten.map(p=>`${p.name}: ${p.betrag==null?tt("unbekannt"):euro(p.betrag)}`)
@@ -11519,7 +11519,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const opt=optimierungenEinzeln(vorschlaege.sort((a,b)=>(b.gewinn||0)-(a.gewinn||0)));
       return(<DispoFalte k="optimierbar" telefon={telefon} titel={tt("Optimierbar")} zahl={`${o.bewertbar.length} / ${o.gesamt}`}><div className="geld-banner no-print reihe">
         <b>{tt("Optimierbar")}</b>
-        <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
+        <span className="fns" style={{color:o.bewertbar.length?kvFarbe(C.green):kvFarbe(C.slate)}}>
           {o.bewertbar.length} / {o.gesamt}</span>
         {/* SMART lot I — « Warum ? » : d'où vient ce compte. La provenance
             LIT `o` et `rep`, les objets mêmes que ce bandeau affiche ; elle
@@ -11583,7 +11583,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         {opt.mager>0&&<span className="fns" style={{color:"#B0893C"}}
           title={tt("Weniger als 5 EUR pro gestörter Person")}>
           {`${opt.mager}× ${tt("mager")}`}</span>}
-        {o.bewertbar.length>0&&!opt.anzahl&&<span className="fns" style={{color:C.slate}}>
+        {o.bewertbar.length>0&&!opt.anzahl&&<span className="fns" style={{color:kvFarbe(C.slate)}}>
           {tt("kein günstigerer Vorschlag gefunden")}</span>}
       </div></DispoFalte>);
     })()}
@@ -11679,7 +11679,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const nom=(id)=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);return m?m.name:id;};
       return(<DispoFalte k="unterkunft" telefon={telefon} titel={tt("Unterkunft-Fälle")} zahl={vorschlaege.length}><div className="geld-banner no-print reihe">
         <b>{tt("Unterkunft-Fälle")}</b>
-        <span className="fns" style={{color:C.slate}}>{vorschlaege.length}</span>
+        <span className="fns" style={{color:kvFarbe(C.slate)}}>{vorschlaege.length}</span>
         {spaet>0&&<span className="wchip red">{`${spaet}× ${tt("überfällig")}`}</span>}
         {vorschlaege.slice(0,6).map(v=>{const f=ab.faelle.find(x=>x.schluessel===v.fallSchluessel)||{};
           const la=letzteAntwort(f);
@@ -11771,7 +11771,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<DispoFalte k="planist" telefon={telefon} titel={`${tt("Plan")} / ${tt("Ist")}`} zahl={`${gemessen} / ${zeilen.length}`}><div className="geld-banner no-print reihe">
         <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
-        <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
+        <span className="fns" style={{color:gemessen?kvFarbe(C.slate):"#B0893C"}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
         <Herkunft herkunft={herkunftVon(HERKUNFT_ART.PLAN_IST,{abweichung:planIst,einheit:"Minuten"})} titel="Plan / Ist"/>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
@@ -11806,7 +11806,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {tt("Personen-Befund nicht angefordert")}</span>}
         {garde.ueberPersonen&&<span className="wchip red" title={tt(garde.hinweis)}>
           {tt("Bewertung von Personen")}</span>}
-        {gemessen>0&&!echte.length&&!garde.abgelehnt&&<span className="fns" style={{color:C.slate}}>
+        {gemessen>0&&!echte.length&&!garde.abgelehnt&&<span className="fns" style={{color:kvFarbe(C.slate)}}>
           {tt("kein systematischer Fehler erkennbar")}</span>}
         {/* U8.3 · LE FACTEUR DE CORRECTION — mesure, borne, et DATE.
             Il ne se declenche que sur un biais SYSTEMATIQUE (U8.2) : corriger
@@ -11839,7 +11839,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // interdits écrits dessus. La logique (simulationMarkieren) est la même.
         return(<DispoFalte k="zwilling" telefon={telefon} titel={tt("Zwilling")}><div className="geld-banner no-print reihe" data-anker="planung.zwilling">
           <b>{tt("Zwilling")}</b>
-          <span className="fns" style={{color:C.slate}}>{tt("aus — Änderungen wirken sofort")}</span>
+          <span className="fns" style={{color:kvFarbe(C.slate)}}>{tt("aus — Änderungen wirken sofort")}</span>
           <button className="linkbtn" data-anker="planung.zwilling-starten" onClick={()=>setSim(simulationAnlegen({
             angelegtAm:isoDay(new Date()),
             gueltigBis:isoDay(new Date(Date.now()+7*86400000)),wer:drole||""}))}>
@@ -11857,13 +11857,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
       }));
       return(<DispoFalte k="zwilling" telefon={telefon} offen titel={`🧪 ${tt("Zwilling")}`} zahl={`${sim.aktionen.length}×`}><div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
-        <b style={{color:m.abgelaufen?C.red:"#B0893C"}} data-anker="planung.zwilling-an">🧪 {tt("Zwilling")}</b>
-        <span className="fns" style={{color:C.slate}}>{tt(m.hinweis)}</span>
+        <b style={{color:m.abgelaufen?kvFarbe(C.red):"#B0893C"}} data-anker="planung.zwilling-an">🧪 {tt("Zwilling")}</b>
+        <span className="fns" style={{color:kvFarbe(C.slate)}}>{tt(m.hinweis)}</span>
         {sim.gueltigBis&&<span className="wchip" title={tt("Der Zwilling endet an diesem Tag")}>{tt("bis")} {dateLabel(new Date(`${sim.gueltigBis}T12:00:00`))||sim.gueltigBis}</span>}
-        <span className="fns" data-anker="planung.zwilling-verbote" style={{flexBasis:"100%",color:C.slate}}>
+        <span className="fns" data-anker="planung.zwilling-verbote" style={{flexBasis:"100%",color:kvFarbe(C.slate)}}>
           {tt("Im Zwilling: keine Benachrichtigung, keine Bestätigung zurückgesetzt, keine Unterkunft reserviert, kein Planungsfall, nichts beim Kraftstoff.")}</span>
         <span className="wchip">{`${sim.aktionen.length}× ${tt("Änderung")}`}</span>
-        <span className="fns" style={{color:C.slate}}>{uebernahmeBericht(plan,tt)}</span>
+        <span className="fns" style={{color:kvFarbe(C.slate)}}>{uebernahmeBericht(plan,tt)}</span>
         {plan.veraltet.map((v,i)=>(<span key={"v"+i} className="wchip amber"
           title={`${tt("gesehen")}: ${v.gesehen||"—"} · ${tt("jetzt")}: ${v.jetzt||"—"}`}>
           {tt("inzwischen geändert")}</span>))}
@@ -13587,7 +13587,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                 l'autre absence est EN VIGUEUR, la demande retombe en
                 Rückfrage — l'écran ne ment pas, il redemande. */}
             {(st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")?(darfEntscheiden(a.typ)?<div className="antrag-btns">
-              {locked&&<span className="fns" style={{fontSize:"var(--fs-xs)",color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
+              {locked&&<span className="fns" style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.amber),alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
               {/* S38 (11.09.2026) — SOURCE UNIQUE : l'infobulle reprend mot
                   pour mot la phrase déjà visible une ligne plus haut. Deux
@@ -14649,7 +14649,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               Le mot est celui que la maison a DÉJÀ (« ohne Schicht », traduit
               dans les cinq langues) : aucune clé neuve n'entre par ici. */}
           <td className="fns">{r.sak?("⭐ "+r.sak):(r.team.length?r.team.map(e=>e.name.split(" ")[0]).join(", ")
-            :<span style={{color:C.amber}}>{tt("ohne Schicht")}</span>)}</td>
+            :<span style={{color:kvFarbe(C.amber)}}>{tt("ohne Schicht")}</span>)}</td>
           <td>{stChip(r.rec)}{r.rec&&r.rec.st==="abgelehnt"&&r.rec.motiv&&<span className="fns" style={{marginLeft:6}}>({r.rec.motiv})</span>}</td>
           <td className="fns">{r.rec?`${r.rec.wer||""} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):""}`:"—"}</td>
           <td className="r" style={{whiteSpace:"nowrap"}}>
@@ -14676,7 +14676,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
                 LN (`LnManagementView.jsx:351`), qui affiche « zuerst
                 oeffnen » en ambre des que le verrou tombe. On reprend SA
                 convention, mot pour mot. */}
-            {lnMustRead(r)&&<span className="fns" style={{color:C.amber,marginLeft:8}}>· {tt("zuerst öffnen")}</span>}
+            {lnMustRead(r)&&<span className="fns" style={{color:kvFarbe(C.amber),marginLeft:8}}>· {tt("zuerst öffnen")}</span>}
             {/* 24.09.2026 : « ✓ geprüft » exige un statut RÉEL — sur un rec vide
                 (rien déposé, reprise d'un LN hors app) il n'y a rien à prüfen, et
                 sans fichier la garde « zuerst öffnen » ne mordait pas. */}
@@ -14969,7 +14969,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
       sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
       <div className="rowbtns rf-verwaltung-speicher-wartung">
-        <button className="btn-ghost" style={{color:C.red}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
+        <button className="btn-ghost" style={{color:kvFarbe(C.red)}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
         <button className="btn-ghost" onClick={clearCache}>↻ {tt("App-Cache leeren & neu laden")}</button></div>
     </Sec>
   </div>);
@@ -15822,7 +15822,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     <div className="kf-lt-betraege" style={{marginBottom:12}}>
       <div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Artikel im Lager")}</span><b>{invK.artikel}</b></div>
       <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Aktuell draußen")}</span><b>{invK.draussen}</b></div>
-      <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Unter Mindest")}</span><b style={{color:invK.unterMindest?C.red:undefined}}>{invK.unterMindest}</b></div>
+      <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Unter Mindest")}</span><b style={{color:invK.unterMindest?kvFarbe(C.red):undefined}}>{invK.unterMindest}</b></div>
       <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Lagerwert")}</span><b>{euro(invK.wert)}</b></div>
     </div>
     <Sec anker="mat.inventar" n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
@@ -15874,7 +15874,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           {/* 09.08 : la casse a sa colonne. Sans elle, « Verfügbar » tombe
               sous « Gesamt » sans que rien n'explique pourquoi — et le
               magasinier croit à une erreur de comptage. */}
-          <td className="r mono" style={{color:a.defekt?C.red:undefined}}
+          <td className="r mono" style={{color:a.defekt?kvFarbe(C.red):undefined}}
             title={a.defekt?tt("Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit"):""}>{a.defekt||"–"}</td>
           {/* 03.09.2026 — WILFRID TRANCHE (renvoi (d) de la vague 3) : LA
               BRANCHE AMBRE EST MORTE, ELLE S'EN VA. Elle disait
@@ -15891,7 +15891,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               peut pas se declencher n'avertit personne — elle fait seulement
               croire que le cas est couvert. Le cas, lui, est desormais dit
               ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
-          <td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>
+          <td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
@@ -17003,7 +17003,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <DatumFeld className="inp cell" value={m.bis} onChange={e=>setM({...m,bis:e.target.value})} title={tt("Zeitraum bis")}/>
       <label className="chk"><input type="checkbox" checked={m.bezahlt} onChange={e=>setM({...m,bezahlt:e.target.checked})}/>{tt("bezahlt")}</label>
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
-      <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
+      <button className="linkbtn" style={{color:kvFarbe(C.slate)}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
 function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
   const sd=data.stammdaten;
@@ -17575,7 +17575,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       sub={`Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn an einer Baustelle eine gültige Rechnungs-Nr. steht — dann liefert sie automatisch die Beträge (Eingegangenes Brutto × Netto ÷ Brutto). Immer die aktuelle Version hochladen — sie ersetzt die alte.${rechnreg&&rechnreg.stand?` · Stand: ${new Date(rechnreg.stand).toLocaleString(activeLocale())} · ${(rechnreg.rows||[]).length} Zeilen geladen`:" · Noch keine Datenbank geladen."}`}>
       <label className="btn-dark filebtn" style={{maxWidth:360}}>{I.excel}<span>{tt("Rechnungsausgang (.xlsx) wählen")}</span>
         <input type="file" accept=".xlsx" style={{display:"none"}} onChange={upReg}/></label>
-      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={async()=>{if(await frage({titel:tt("Rechnungsausgang-Datenbank entfernen?"),
+      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:kvFarbe(C.red)}} onClick={async()=>{if(await frage({titel:tt("Rechnungsausgang-Datenbank entfernen?"),
         text:tt("Die Beträge werden dann nicht mehr automatisch geliefert."),
         details:`${(rechnreg&&rechnreg.rows&&rechnreg.rows.length)||0} ${tt("Zeile(n)")}\n${tt("Dieser Schritt ist unwiderruflich — die Datenbank muss neu hochgeladen werden.")}`,wort:tt("LÖSCHEN")}))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
     </Sec>
@@ -17999,7 +17999,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
             <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
-            <span style={{color:C.slate,fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
+            <span style={{color:kvFarbe(C.slate),fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
             <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
@@ -18178,8 +18178,8 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     <div style={{flex:1,minWidth:0}}>
       <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
         <b style={{fontSize:"var(--fs-md)"}}>{p.fromName||p.from}</b>
-        {p.drole&&<span style={{fontSize:"var(--fs-xxs)",color:C.slate}}>{DROLE_IC[p.drole]||""} {tt(DROLE_LABEL[p.drole]||"")}</span>}
-        <span style={{fontSize:"var(--fs-xs)",color:C.slate,marginLeft:"auto"}}>{tsLabel(p.ts)}{p.pinned?" · 📌":""}</span></div>
+        {p.drole&&<span style={{fontSize:"var(--fs-xxs)",color:kvFarbe(C.slate)}}>{DROLE_IC[p.drole]||""} {tt(DROLE_LABEL[p.drole]||"")}</span>}
+        <span style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginLeft:"auto"}}>{tsLabel(p.ts)}{p.pinned?" · 📌":""}</span></div>
       <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-lg)",lineHeight:1.5,marginTop:3}}>{p.text}</div>
       <div className="msg-editbar" style={{marginTop:6}}>
         <button className="linkbtn" onClick={()=>{setReplyOpen(replyOpen===p.id?null:p.id);setReplyTxt("");}}>{tt("Antworten")}</button>
@@ -18188,7 +18188,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       {(p.replies||[]).length>0&&<div style={{marginTop:8,paddingLeft:12,borderLeft:"2px solid rgba(120,132,150,.25)",display:"flex",flexDirection:"column",gap:8}}>
         {p.replies.map(r=>(<div key={r.id} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
           <Avatar id={dpAvatarId(r.from)} name={r.fromName} size={26}/>
-          <div style={{flex:1,minWidth:0}}><div style={{display:"flex",gap:6,alignItems:"baseline",flexWrap:"wrap"}}><b style={{fontSize:"var(--fs-sm)"}}>{r.fromName||r.from}</b><span style={{fontSize:"var(--fs-xxs)",color:C.slate}}>{tsLabel(r.ts)}</span></div>
+          <div style={{flex:1,minWidth:0}}><div style={{display:"flex",gap:6,alignItems:"baseline",flexWrap:"wrap"}}><b style={{fontSize:"var(--fs-sm)"}}>{r.fromName||r.from}</b><span style={{fontSize:"var(--fs-xxs)",color:kvFarbe(C.slate)}}>{tsLabel(r.ts)}</span></div>
             <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-md)",lineHeight:1.45}}>{r.text}</div></div></div>))}</div>}
       {replyOpen===p.id&&<div className="chat-send-row" style={{marginTop:8}}>
         <input className="inp" placeholder={tt("Antwort schreiben …")} value={replyTxt} onChange={e=>setReplyTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addReply(p.id)}/>
@@ -18252,9 +18252,9 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
               <div style={{flex:1,minWidth:0}}>
                 <div style={{display:"flex",gap:8,alignItems:"baseline",flexWrap:"wrap"}}>
                   <b style={{fontSize:"var(--fs-md)"}}>{mine?tt("Du"):(m.fromName||m.from)}</b>
-                  <span style={{fontSize:"var(--fs-xs)",color:C.slate,marginLeft:"auto"}}>{tsLabel(m.ts)}</span>
+                  <span style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginLeft:"auto"}}>{tsLabel(m.ts)}</span>
                   {unread&&<span className="tab-badge" style={{position:"static"}}>{tt("neu")}</span>}</div>
-                <div style={{fontSize:"var(--fs-xs)",color:C.slate,marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>
+                <div style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>
                 <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-lg)",lineHeight:1.5,marginTop:3}}>{m.text}</div></div></div>
           </div>);})}</div>:<Empty>{tt("Noch keine privaten Nachrichten.")}</Empty>}
       </Sec>}
@@ -18938,7 +18938,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>{tt("🎭 Demo-Modus ist aktiv.")}</div>}</Sec>}
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE" sprung="export">
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>{tt("Excel exportieren")}</span></button>
-        {importDarf&&<button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>}{!importDarf&&<span className="fns" data-testid="stamm-import-nur-schreiber" style={{color:C.amber,alignSelf:"center"}}>· {tt("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.")}</span>}
+        {importDarf&&<button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>}{!importDarf&&<span className="fns" data-testid="stamm-import-nur-schreiber" style={{color:kvFarbe(C.amber),alignSelf:"center"}}>· {tt("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.")}</span>}
         {importSharePoint&&importDarf&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
         {/* 04.09.2026, ronde ABC — LE GESTE LE PLUS DESTRUCTEUR DE LA MAISON
             N'AVAIT AUCUNE GARDE DE RÔLE. `clearWeeks` efface TOUTES les
@@ -18950,9 +18950,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             ne dit pas s'il est PERMIS. La matrice le dit : domaine `plan`.
             Le bouton disparaît pour qui n'a pas le droit, et la phrase dit
             pourquoi — un vide muet se lit comme une panne. */}
-        {data.weeks.length>0&&darfSchreiben("plan",drole,schreibRechte)&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
+        {data.weeks.length>0&&darfSchreiben("plan",drole,schreibRechte)&&<button className="btn-ghost" style={{color:kvFarbe(C.red)}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
         {data.weeks.length>0&&!darfSchreiben("plan",drole,schreibRechte)&&
-          <span className="fns" style={{color:C.amber,alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
+          <span className="fns" style={{color:kvFarbe(C.amber),alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
         </div>
       {(sd.imports||[]).length>0&&<div className="import-log">
         <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
@@ -21078,7 +21078,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     try{if(rec.fileId&&!bleibt.length)await dateiEntfernen(rec.fileId);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}entfernenAnkuendigen("state:ln",[...mitgehen,key]);setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});if(zuE)logEreignis({domaene:"ln",aktion:"ln_entfernt",akteur:name,ref:key,vorher:rec.st||null,nachher:null,details:{key,nachAbschluss:mkL,vermerk:lnNachAbschlussText(mkL)}});toast(zuE?`${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mkL))}`:tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button data-anker="mitarbeiter-ln" className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
-                    <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button></>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:C.amber}}>🔒 {tt(lnZuGrund)}</span>}
+                    <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button></>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:kvFarbe(C.amber)}}>🔒 {tt(lnZuGrund)}</span>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];const zbAb=befund?(((befund.fuerEinsatz(e)||{}).abrechnung)||null):null; // 22.10, ordre de Wilfrid (volet 3) : le décompte du Lohn-Manager se VOIT ici, sans attendre un OK
                 // 05.09.2026, S04 — « L'écran doit afficher la DIFFÉRENCE :
@@ -21091,7 +21091,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns mc-kopf" style={{fontWeight:800}}><MaIcon n="uhr2"/>{ohneEmoji(tt("🕒 Ist:"))}</span>
-                  {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
+                  {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:kvFarbe(C.red)}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
                     :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
                     title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abwIst.text}</span>}
@@ -21368,11 +21368,11 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
               Verfall tombait au 31.03, le Cahier dit le 30.03 ». La logique a
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
               ============================================================ */}
-          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("gilt bis")} 31.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
-          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
+          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("gilt bis")} 31.03.{yr})</span></span><span className="mono" style={{color:kvFarbe(C.amber)}}>+{uebertrag} {tt("Tage")}</span></div>}
+          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b" data-testid="stundenkonto-label">{tt("Stundenkonto —")} {skLbl}</span>{gs.minuten>0&&<span className="wchip" data-testid="stundenkonto-gutschrift" title={gs.tage.map(t=>t.tag+" "+tt(t.art)).join(" · ")}>{tt("inkl. Gutschrift")} {fmtH(gs.minuten)} h ({gs.tage.length} {tt("Tage")} {tt("Urlaub/Krank/Feiertag")})</span>}
-            <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>{skFehlt}
+            <span className="b" style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>{skFehlt}
           <div className="hint">{tt("Resturlaub aus dem Vorjahr gilt bis 31.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
@@ -21660,7 +21660,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.camera}<span>{tt("Foto ändern")}</span>
           <input type="file" accept="image/*" style={{display:"none"}} disabled={nurLesen} onChange={upFoto}/></label>
         {/* 04.09.2026, règle (1) — A1-37, troisième porte du même geste. */}
-        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
+        {FOTO[me.id]&&<button className="btn-ghost" style={{color:kvFarbe(C.red)}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
           if(!await frage({titel:tt("Profilfoto entfernen?"),text:me.name||"",
             details:tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."),
             gefahr:true,okLabel:tt("Ja, entfernen")}))return;
@@ -21712,7 +21712,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           qualis,antraege,verfuegbarkeit:verf,
           stunden:Math.round(stdNet/60*10)/10}),me,{heute:new Date()});
         return(<div style={{margin:"6px 0 10px"}}>
-          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:"var(--tx-muted)"}}>
+          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?kvFarbe(C.amber):"var(--tx-muted)"}}>
             {tt("Meine Angaben")}{a.unvollstaendig?` — ${a.unvollstaendig} ${tt("unvollständig")}`:""}
           </div>
           {a.luecken.map((l,i)=>(
@@ -21721,7 +21721,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
               <em className="fns" style={{fontStyle:"normal",color:"var(--tx-muted)",marginLeft:4}}>→ {tt(l.fix)}</em>
             </div>))}
           {a.scheine.map((sc,i)=>(
-            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:"var(--tx-muted)"}}>
+            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?kvFarbe(C.red):"var(--tx-muted)"}}>
               🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${anzeigeTag(sc.ablauf)}`:""}{/* 04.11.2026 · AUD-D20-G5-006 : jours ISO → TT.MM.JJJJ */}
             </div>))}
           {/* U1.5 · ses absences validees — les SIENNES, jamais celles d un autre. */}
@@ -21765,7 +21765,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>
         <DatumFeld className="inp" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
-          <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
+          <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>setQf(null)}>✕</button>}
         <button data-anker="mitarbeiter-nachweise" className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
     {/* 13.09.2026 — CE QUI LUI A ETE ENSEIGNE, IL PEUT ENFIN LE VOIR.
         Une Unterweisung est un registre legal : l'interesse doit pouvoir
@@ -22027,7 +22027,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
+        {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
         <div className="row2"><div><label className="lbl">{tt("Krank von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
@@ -22035,7 +22035,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
+        {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
         <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
@@ -22055,7 +22055,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
+        {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
         <div className="hint" style={{marginTop:8}}>{tt("Geht an deinen Teamleiter. Die Antwort — auch eine Ablehnung mit Begründung — liest du hier unter „Anträge“.")}</div></>}
       {typ==="vorschuss"&&<>
         <label className="lbl">{tt("Betrag (€)")}</label>
@@ -22076,7 +22076,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
           native : le Mitarbeiter appuyait, rien ne partait, rien ne le
           disait. Un refus muet vaut une panne. */}
       {fehler&&<div className="hint" role="alert" ref={fehlerRef}
-        style={{marginTop:10,color:C.red,fontWeight:800}}>⚠ {fehler}</div>}
+        style={{marginTop:10,color:kvFarbe(C.red),fontWeight:800}}>⚠ {fehler}</div>}
       <div className="m-actions">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
         <button className="btn-prim" style={{width:"auto"}} onClick={ok} disabled={busy}>{busy?tt("Wird gesendet …"):tt("Senden")}</button></div>

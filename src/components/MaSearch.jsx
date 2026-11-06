@@ -13,6 +13,7 @@ import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
+import { lesbar } from "../lib/farbeLesbar.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
@@ -125,9 +126,9 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
                 {/* 04.09.2026, règle (4) : tronqué ⇒ `title`. Copie exacte du geste
                     posé dans GlobalSearch.jsx — les deux écrans sont le même écran. */}
                 <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
-                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
+                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", color: lesbar(C.slate), display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
-              <span style={{ color: C.slate }}>→</span>
+              <span style={{ color: lesbar(C.slate) }}>→</span>
             </button>
           ))}
         </div>

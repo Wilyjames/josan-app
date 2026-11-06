@@ -91,4 +91,5 @@ export const REFONTE_BASIS_CSS = `
 @media (max-width:620px) and (pointer:coarse){
  .shell .content .linkbtn{min-height:40px;display:inline-flex;align-items:center}
 }
+[data-theme=dark] .datum-feld.leer .datum-anzeige.datum-anzeige{color:var(--tx-muted)}
 `;

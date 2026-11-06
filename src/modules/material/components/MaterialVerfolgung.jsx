@@ -52,6 +52,7 @@ import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx";
 import { verfolgungKpiKacheln } from "../verfolgungKpis.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -989,7 +990,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   );
                 })}
                 {transferUnvollstaendig.length > 0 && (
-                  <div className="hint" style={{ color: C.red }}>
+                  <div className="hint" style={{ color: lesbar(C.red) }}>
                     ⚠ {tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.")}
                   </div>
                 )}

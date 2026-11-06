@@ -11,6 +11,7 @@ import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecI
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 import { euroTausend as euro, euroOderStrich } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
@@ -307,7 +308,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                           title={`${tt("Öffnen in")} ${tt(ziel.wo)}`}
                           onClick={() => goto(ziel.view)}>
                           {p.offen} {tt("offen")} →</button>
-                        : <b style={{ color: C.amber }}>{p.offen} {tt("offen")}</b>}
+                        : <b style={{ color: lesbar(C.amber) }}>{p.offen} {tt("offen")}</b>}
                       <span className="fns">{tt(p.hinweis)}</span>
                       {/* S99 (06.09) : le LIEU se dit même quand il ne se
                           clique pas — un chiffre ouvert sans adresse est le
@@ -400,7 +401,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                   <b>{euro(ab.schnappschuss.rentabilitaet.gewinn)}</b></div>}
             </div>
             {ab.erzwungen &&
-              <div className="hint" style={{ color: C.amber }}>
+              <div className="hint" style={{ color: lesbar(C.amber) }}>
                 ⚠ {tt("Beim Schließen waren noch")} {ab.schnappschuss.offenBeimSchliessen} {tt("Punkte offen.")}
                 {ab.notiz ? ` „${ab.notiz}“` : ""}
               </div>}
@@ -409,7 +410,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 après la clôture ne touche que le second. Chaque ligne ne
                 s'affiche que si SON montant a bougé. */}
             {abweichung && Math.abs(abweichung.differenz) >= 1 &&
-              <div className="hint" style={{ color: C.red, fontWeight: 700 }}>
+              <div className="hint" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
                 {" "}({abweichung.differenz > 0 ? "+" : ""}{euro(abweichung.differenz)}).
@@ -417,7 +418,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               </div>}
             {abweichung && abweichung.auszahlungDifferenz != null
               && Math.abs(abweichung.auszahlungDifferenz) >= 1 &&
-              <div className="hint" style={{ color: C.red, fontWeight: 700 }}>
+              <div className="hint" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Die Auszahlung hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.auszahlungDamals)} → {euro(abweichung.auszahlungJetzt)}
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
@@ -429,9 +430,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {/* Une photo prise avant le n°240 n'a pas de versé. Le dire, plutôt
                 que de laisser croire que le ✓ vert couvre aussi ce montant. */}
             {abweichung && abweichung.auszahlungDamals == null &&
-              <div className="fns" style={{ color: C.amber }}>
+              <div className="fns" style={{ color: lesbar(C.amber) }}>
                 {tt("Beim Abschluss wurde keine Auszahlung festgehalten — nur der Brutto-Vergleich ist möglich.")}</div>}
-            </> : <div className="hint" style={{ color: C.amber }}>
+            </> : <div className="hint" style={{ color: lesbar(C.amber) }}>
               🔒 {tt("Monat geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}
             </div>}
 
@@ -469,7 +470,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 l'écran où vit le retour, lui, est un nom propre — il ne se
                 traduit pas plus dans cette ligne que dans le menu. */}
             {ab.sicherungVorOeffnenVom &&
-              <div className="fns" data-anker="lohn-abschluss-oeffnen-sicherung" data-id={monat} style={{ marginTop: 6, color: C.slate }}>
+              <div className="fns" data-anker="lohn-abschluss-oeffnen-sicherung" data-id={monat} style={{ marginTop: 6, color: lesbar(C.slate) }}>
                 ↶ {tt("Stand vom")} {new Date(ab.sicherungVorOeffnenVom).toLocaleString()}
                 {/* 05.09.2026 (verificateur) — la ponctuation se range avec le
                     reste de la ligne ({" · "} deux caracteres plus haut) : le
@@ -479,7 +480,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 {" · "}{tt("Wiederherstellen")}{": "}{tt("System-Health")}
               </div>}
             {ab.verlauf && ab.verlauf.length > 1 &&
-              <div className="fns" style={{ marginTop: 6, color: C.slate }}>
+              <div className="fns" style={{ marginTop: 6, color: lesbar(C.slate) }}>
                 {ab.verlauf.length} {tt("Einträge im Verlauf")}
                 {ab.wiedergeoeffnetGrund ? ` · ${tt("zuletzt geöffnet")}: „${ab.wiedergeoeffnetGrund}“` : ""}
               </div>}
@@ -531,7 +532,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             La recopier dans une ligne d'explication ferait croire à une porte
             là où il n'y en a pas — et rendrait ces bancs aveugles.
             ============================================================ */}
-        <div className="fns" style={{ marginTop: 8, color: C.slate }}>
+        <div className="fns" style={{ marginTop: 8, color: lesbar(C.slate) }}>
           🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
           {" · "}{tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")}
         </div>
@@ -562,7 +563,7 @@ function archivFolgen(r, monat, setArchivStand, toast) {
 function ArchivHinweis({ stand }) {
   return (
     <div className="hint" data-testid="lohn-abschluss-archiv"
-      style={stand.typ === "err" ? { color: C.red, fontWeight: 700 } : undefined}>
+      style={stand.typ === "err" ? { color: lesbar(C.red), fontWeight: 700 } : undefined}>
       📚 {stand.laeuft ? tt("Monatsbücher werden archiviert …") : stand.text}
     </div>
   );
