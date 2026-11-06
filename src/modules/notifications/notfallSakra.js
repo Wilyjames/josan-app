@@ -88,9 +88,12 @@ const echteTore = {
     const { planungRepository } = await import("../../data/repositories/planung.js");
     return await planungRepository.readWeek(tag, { basis: false });
   },
+  // 06.11.2026 (lot notfall-sakra) : la lecture DÉDIÉE, colonnes accordées
+  // seulement. `stammdatenSatzLesen` demandait pin/geburtstag/personalnr…,
+  // refusés à `authenticated` (42501) : le Sakra manquait à chaque Notfall.
   async sdLesen() {
-    const { stammdatenSatzLesen } = await import("../../data/repositories/stammdatenTabellen.js");
-    return await stammdatenSatzLesen();
+    const { notfallMitarbeiterLesen } = await import("../../data/repositories/stammdatenTabellen.js");
+    return await notfallMitarbeiterLesen();
   },
 };
 
@@ -115,7 +118,12 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     const week = await t.readWeek(tag);
     const d = tagInWoche(week, jetzt);
     if (d == null) return null;
-    return sakraFuerMeldung({ week, tag: d, wer, sd: await t.sdLesen() });
+    // Les Stammdaten ne sont qu'un recours (semaine d'avant W1, téléphone) :
+    // la cellule W1 porte déjà l'id du Sakra. Une lecture qui échoue ne doit
+    // donc pas effacer un Sakra que le plan connaît.
+    let sd = null;
+    try { sd = await t.sdLesen(); } catch (e) { console.warn("[ma] Notfall-Sakra Stammdaten", e); }
+    return sakraFuerMeldung({ week, tag: d, wer, sd });
   } catch (e) {
     console.warn("[ma] Notfall-Sakra", e);
     return null;
