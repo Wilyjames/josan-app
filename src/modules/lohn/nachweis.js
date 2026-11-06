@@ -22,7 +22,7 @@
 //  « zuschlag » du Wortlaut 46 est supprimé ; la colonne ÜZ du template reste
 //  imprimée, à zéro, comme les autres majorations qu'un mois n'a pas gagnées.
 // ============================================================
-import { dayDate, isoDay } from "../../lib/dates.js"; function grundSaetzeFuer(je, katLohn, grundStunden, summe) { /* 06.11.2026 · AUDIT m11 (AS-4) : Grundlohn changé le 15 (20 → 22 €) — la paie est juste (326 €) mais le Stundenzettel imprimait « 15,5 h · 22,00 € · 326,00 € » (15,5 × 22 = 341). Une ligne PAR TAUX, dans l'ordre des jours ; la dernière prend le reste au centime : Σ = la ligne de Lohnart. */ const r2 = (x) => Math.round((+x || 0) * 100) / 100; if (!(je instanceof Map)) return {}; const m = new Map([...je].map(([k, g]) => [k, { ...g }])); for (const k of Object.values((katLohn && katLohn.je) || {})) { if (!k || !k.bezahlt || !(+k.stunden > 0)) continue; const s = Math.round((+k.satz || 0) * 10000) / 10000, g = m.get(s) || { satz: s, exakt: 0, stunden: 0, ab: null }; g.exakt += +k.stunden; g.stunden = r2(g.stunden + (+k.stunden)); m.set(s, g); } if (m.size < 2) return {}; const teile = [...m.values()].sort((a, b) => String(a.ab || "9999") < String(b.ab || "9999") ? -1 : 1); let rest = summe; const saetze = teile.map((g, i) => { const eur = i === teile.length - 1 ? r2(rest) : r2(g.exakt * g.satz); rest = r2(rest - eur); return { satz: r2(g.satz), stunden: g.stunden, summe: eur, ab: g.ab }; }); return { saetze }; }
+import { dayDate, isoDay } from "../../lib/dates.js";
 // n°321 : le Nachweis croise TROIS sources de noms — la cellule du plan
 // (`e.name`, déjà normalisée), les Stammdaten (`ma.name`, brutes) et les
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
@@ -479,14 +479,14 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // où le document s'imprime.
   const herkunftVon = (als, datum) => (ma.id ? satzHerkunft(sd, ma.id, als, datum)
     : { satz: grundsatz, grund: grundsatz, zusatz: 0 });
-  let einsatzLohnExakt = 0; const grundJeSatz = new Map();   // Σ (Grundlohn + Zusatz) × heures, par Einsatz · 06.11.2026 AUDIT m11 (AS-4) : les heures de Grundlohn PAR TAUX, dans l'ordre des jours
+  let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
   const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
   const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
     const hk = herkunftVon(z.als, z.datum);
-    einsatzLohnExakt += h * hk.satz; { const gs = Math.round((hk.satz - (hk.zusatz || 0)) * 10000) / 10000, g = grundJeSatz.get(gs) || { satz: gs, exakt: 0, stunden: 0, ab: z.datum }; g.exakt += h; g.stunden = R2(g.stunden + (z.std || 0)); grundJeSatz.set(gs, g); }
+    einsatzLohnExakt += h * hk.satz;
     if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
     if (z.code) letzterTagJeCode[z.code] = z.datum;
   }
@@ -508,7 +508,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
     grundlohn: { stunden: grundStunden, satz: grundsatz,
-      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag), ...grundSaetzeFuer(grundJeSatz, katLohn, grundStunden, geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag)) },   // m11 (AS-4) : taux changé dans le mois → `saetze` [{ satz, stunden, summe, ab }], Σ summe = summe au centime ; un seul taux : rien ne change
+      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
