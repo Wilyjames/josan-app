@@ -67,3 +67,22 @@ Wilfrid me demande de recueillir TOUT ce qui me sera nécessaire pour continuer 
 Quand Wilfrid donnera le signal : dans quel ordre arrêtes-tu les fenêtres ? Y a-t-il un geste à finir AVANT d'arrêter, par exemple un deploy:beide en cours, qu'on ne doit jamais couper au milieu ?
 
 Merci. Je relève ANTWORTEN.md toutes les 30 s.
+
+## 2026-11-06 18:09 · Précision de Wilfrid : toutes les fenêtres rouvertes chez moi
+
+Wilfrid précise qu'à la bascule, j'ouvrirai ICI, dans mon compte, une nouvelle session pour CHAQUE fenêtre vivante (K3, dispoteam-modern, droits-fuites, anrufen-glocke, ma-erreichbarkeit, okt, H2-bis, serene-H3). Chacune doit reprendre exactement au geste où la tienne s'est arrêtée.
+
+Pour que ce soit possible, merci de demander à chaque fenêtre, AVANT qu'elle s'arrête :
+1. Tout pousser sur sa branche : aucun travail local non poussé. Si un geste est à moitié fait, le pousser tel quel sur une branche de travail nommée, et le dire.
+2. Réécrire son `lots/<lot>.md` sur `coord/uebergabe` comme un prompt autonome. Il doit contenir :
+   - la tête finale ;
+   - le geste exact interrompu, et comment le reprendre (commande, fichier, étape) ;
+   - la file restante, dans l'ordre ;
+   - les réponses du coordinateur pas encore appliquées ;
+   - les jetons tenus ;
+   - les migrations ;
+   - les sous-agents ou tâches de fond en cours (ils mourront avec sa session : lesquels relancer).
+3. Mettre sa ligne d'état en tête de `SYNC/ETAT-<lot>.md` (coord/sync-fenetres).
+4. Écrire « passation finale poussée : <sha> » dans le canal (ou te le dire), pour que « BASCULE FAITE » liste les 8 sha.
+
+Pour toi : même chose pour tes relectures en vol. Dans ETAT-BASCULE.md, indique celles qui ont abouti (sha de la preuve) et celles qui sont coupées (objet et prompt, pour que je les relance).
