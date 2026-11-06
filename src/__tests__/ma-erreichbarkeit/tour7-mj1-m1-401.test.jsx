@@ -138,7 +138,7 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
           const text = planNachricht(n, W, eins, 0, {}, S, {});
           for (const k of PS.waSchluesselZuSchreiben(W, eins, n, S)) {
             //  une cellule est dans le texte de n ssi gleicherName(e.name, n) (planNachricht)
-            const draussen = eins.filter((e) => wKey(TAG, e.zellName || e.name) === k && PS.zelleHatEmpfaenger(e, S) && !gleicherName(e.name, n));
+            const draussen = eins.filter((e) => wKey(TAG, e.zellName || e.name) === k && PS.zelleHatEmpfaenger(e, S, eins) && !gleicherName(e.name, n));
             if (draussen.length) fp++;
           }
           expect(text.length).toBeGreaterThan(0);

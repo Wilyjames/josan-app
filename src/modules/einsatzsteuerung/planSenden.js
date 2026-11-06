@@ -201,18 +201,20 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
   const praefix = `${week.tag}_`;
   if (!Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k])) return out;
   const einsaetze = planSendenEinsaetze(week).filter((e) => !(ausser && ausser(e)));
-  for (const e of einsaetze) {
-    if (!e || !e.name) continue;
+  //  Tour 8 (MJ1', m2) : le destinataire se juge sur les Einsätze CANONISÉS, comme l'envoi
+  const kanon = stammdaten ? personenKanon(einsaetze, stammdaten).eins : einsaetze;
+  einsaetze.forEach((e, i) => {
+    if (!e || !e.name) return;
     //  Tour 7 (MJ1) : la cellule qui ne peut partir vers personne se DIT, au lieu de se taire
-    if (stammdaten && !zelleHatEmpfaenger(e, stammdaten)) { out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, "ohneAkte"); continue; }
-    if (!ficheFuer(stammdaten, e.name, einsaetze)) continue;
+    if (stammdaten && !zelleHatEmpfaenger(kanon[i], stammdaten, kanon)) { out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, "ohneAkte"); return; }
+    if (!ficheFuer(stammdaten, e.name, einsaetze)) return;
     const gesendet = ws[wKey(week.tag, e.name)];
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const am = D && D.stand && D.stand.am;
     const grund = !gesendet ? "neu" : (am && am > gesendet) ? "geaendert" : null;
     if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
-  }
+  });
   return out;
 }
 
@@ -305,10 +307,15 @@ export function waSchluesselImText(week, eins, name) {
 //  DESTINATAIRE sont dans le texte. La cellule « ohne Akte » reste visible
 //  (« nicht zustellbar (ohne Akte) », nichtGesendeteSchichten). Sans
 //  `stammdaten` (inconnues), toute cellule compte : on ne devine pas.
-export function zelleHatEmpfaenger(e, stammdaten) {
-  if (!e) return false;
-  if (e.maId && String(e.maId).trim()) return true;
-  return !!(maByName(stammdaten, e.zellName || e.name) || (e.zellName && maByName(stammdaten, e.name)));
+//  Tour 8 (MJ1', m2, décision de la coordination) — le destinataire se résout
+//  EXACTEMENT comme l'envoi le résout : `ficheFuer` (maId RÉSOLU dans les fiches,
+//  y compris par une cellule sœur du même nom, puis le nom). Un maId qui ne pointe
+//  vers aucune fiche (« ma-alt », personne partie) n'est PAS un destinataire ; une
+//  cellule sans maId livrée par le maId de sa sœur l'est. `eins` = les Einsätze de
+//  l'appelant, canonisés (personenKanon) comme ceux de l'envoi.
+export function zelleHatEmpfaenger(e, stammdaten, eins = null) {
+  if (!e || !e.name) return false;
+  return !!ficheFuer(stammdaten, e.name, eins || [e]);
 }
 export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stammdaten = null) {
   const tag = week && week.tag;
@@ -317,7 +324,7 @@ export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten, stamm
   for (const e of eins || []) {
     const roh = e && (e.zellName || e.name);
     if (!roh) continue;
-    if (stammdaten && !zelleHatEmpfaenger(e, stammdaten)) continue;   //  MJ1 : « ohne Akte » ne bloque rien
+    if (stammdaten && !zelleHatEmpfaenger(e, stammdaten, eins)) continue;   //  MJ1/MJ1' : « ohne Akte » ne bloque rien
     if (!an.some((n) => gleicherName(e.name, n))) draussen.add(wKey(tag, roh));
   }
   return [...new Set(kandidaten || [])].filter((k) => !draussen.has(k));
@@ -338,7 +345,7 @@ export function waSchluesselZuSchreiben(week, eins, name, stammdaten = null) {
 export function personHatEmpfaenger(eins, name, stammdaten) {
   const ihre = (eins || []).filter((e) => e && gleicherName(e.name, name));
   if (!stammdaten) return true;
-  return ihre.length ? ihre.some((e) => zelleHatEmpfaenger(e, stammdaten)) : !!maByName(stammdaten, name);
+  return ihre.length ? ihre.some((e) => zelleHatEmpfaenger(e, stammdaten, eins)) : !!maByName(stammdaten, name);
 }
 /** « gesendet » à l'écran WhatsApp : chaque nom de cellule de la personne a son heure,
  *  et la personne a un destinataire (une cellule « ohne Akte » n'est jamais « gesendet »). */

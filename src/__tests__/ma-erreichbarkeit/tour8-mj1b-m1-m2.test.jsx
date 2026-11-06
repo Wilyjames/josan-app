@@ -1,0 +1,105 @@
+// ============================================================
+//  LAUF 4 · ma-erreichbarkeit · TOUR 8 (relecture du tour 7, cb83d208b ;
+//  preuve coord/preuves-mae-t4 PREUVE-T7.md).
+//  MJ1' : une cellule dont le maId ne pointe vers AUCUNE fiche (« ma-alt »)
+//         est « ohne Akte » — le destinataire se résout comme ficheFuer.
+//  m2   : une cellule livrée par le maId d'une cellule sœur n'est pas « nicht
+//         zustellbar ».
+//  m1   : une cellule qui GAGNE un destinataire après l'envoi redevient « à
+//         envoyer » (scénario ma-9).
+//  m4   : N9/N10 — le câblage de sitzungsLesung dans abwesenheitsLeser et
+//         abgelehntLeser.
+//  DONNÉES INVENTÉES.
+// ============================================================
+/* global process */
+process.env.TZ = "Europe/Berlin";
+import { describe, it, expect, afterEach } from "vitest";
+
+globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
+globalThis.document = globalThis.document
+  || { addEventListener() {}, removeEventListener() {}, hidden: false, documentElement: { style: {}, classList: { add() {}, remove() {} } } };
+globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 };
+
+const PS = await import("../../modules/einsatzsteuerung/planSenden.js");
+const { wKey } = await import("../../modules/bestaetigung/logic.js");
+
+const tp = () => ({ uhrzeit: "07:00-15:00", kunde: "K", status: "" });
+const z = (gm, maId) => ({ funktion: "SAKRA", gemeldet: gm, ...(maId ? { maId } : {}) });
+const leer = () => [{}, {}, {}, {}, {}, {}, {}];
+
+async function klick(W, ws, S) {
+  const lage = PS.planSendenLage({ week: W, waState: ws, stammdaten: S });
+  let msgs = []; let neu = ws;
+  if (lage.zuSenden.length) await PS.planAnAlleSenden({ week: W, wi: 0, hinweise: {}, stammdaten: S, wochen: [W], eins: lage.einsaetze,
+    nurNeue: true, waState: ws, setMsgs: (f) => { msgs = f([]); return true; }, setWaState: (f) => { neu = f(ws); return true; },
+    toast: () => {}, bestaetigen: async () => true, meldeAlle: async () => {}, antraege: [], freigaben: {}, statusMap: new Map() });
+  return { envoyes: msgs.map((m) => m.name), ws: neu };
+}
+const drei = async (W, S) => { let ws = {}; const e = []; for (let i = 0; i < 3; i++) { const r = await klick(W, ws, S); e.push(r.envoyes); ws = r.ws; } return { envois: e, ws }; };
+
+for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.11-06.12.26", "2026-11-29T23:00:00.000Z"]]) {
+  const STAMM = { mitarbeiter: [{ id: "ma-7", name: "John Doe" }] };
+  //  ma-7 : lundi « Jon Doe », mardi « John Doe » ; mercredi « Jon Doe » au maId `ma-alt` (fiche absente)
+  const wAlt = () => {
+    const p = leer(); p[0] = z("Jon Doe", "ma-7"); p[1] = z("John Doe", "ma-7");
+    const q = leer(); q[2] = z("Jon Doe", "ma-alt");
+    return { tag: TAG, monday: MON, blocks: [{ addr: "S", titles: ["B", "B", "B", "", "", "", ""],
+      days: [tp(), tp(), tp(), {}, {}, {}, {}], pers: [{ perDay: p }, { perDay: q }] }] };
+  };
+
+  describe(`MJ1' · maId sans fiche (${TAG})`, () => {
+    it("3 clics : UN envoi, état soldé", async () => {
+      const { envois, ws } = await drei(wAlt(), STAMM);
+      expect(envois).toEqual([["John Doe"], [], []]);
+      expect(PS.planSendenLage({ week: wAlt(), waState: ws, stammdaten: STAMM }).zuSenden).toEqual([]);
+    });
+    it("la grille dit « ohneAkte » pour la cellule ma-alt ; le lundi de John n'est plus marqué", async () => {
+      const W = wAlt(); const { ws } = await klick(W, {}, STAMM);
+      const m = PS.nichtGesendeteSchichten({ week: W, waState: ws, stammdaten: STAMM });
+      expect(m.get(`${TAG}_0_2_1`)).toBe("ohneAkte");
+      expect(m.get(`${TAG}_0_0_0`)).toBeUndefined();
+    });
+    it("wa.me vers John écrit `jon doe` ; aucun « per In-App senden » à tort", () => {
+      const W = wAlt(); const eins = PS.personenKanon(PS.planSendenEinsaetze(W), STAMM).eins;
+      expect(PS.waSchluesselZuSchreiben(W, eins, "John Doe", STAMM).sort()).toEqual([wKey(TAG, "John Doe"), wKey(TAG, "Jon Doe")].sort());
+      expect(PS.waSendeHinweis(W, eins, "John Doe", STAMM)).toBeNull();
+    });
+  });
+
+  describe(`m2 · cellule livrée par sa sœur (${TAG})`, () => {
+    it("« Jon Doe » sans maId, à côté de « Jon Doe » + ma-7 : livrée (texte de Jon Doe), jamais « ohneAkte »", () => {
+      const p = leer(); p[0] = z("Jon Doe", "ma-7");
+      const q = leer(); q[2] = z("Jon Doe");
+      const W = { tag: TAG, monday: MON, blocks: [{ addr: "S", titles: ["B", "", "B", "", "", "", ""], days: [tp(), {}, tp(), {}, {}, {}, {}], pers: [{ perDay: p }, { perDay: q }] }] };
+      const m = PS.nichtGesendeteSchichten({ week: W, waState: { [wKey(TAG, "X")]: "2026-11-01T00:00:00Z" }, stammdaten: STAMM });
+      expect(m.get(`${TAG}_0_2_1`)).toBe("neu");
+      const eins = PS.personenKanon(PS.planSendenEinsaetze(W), STAMM).eins;
+      expect(eins.every((e) => PS.zelleHatEmpfaenger(e, STAMM, eins))).toBe(true);
+    });
+  });
+
+  describe(`fuzz MJ1' (${TAG})`, () => {
+    it("aucun monde ne renvoie au 3e clic ; aucune cellule livrable dite « ohneAkte »", async () => {
+      const NAMEN = ["Jon Doe", "John Doe", "Max Muster", "Maxi Muster", "Ali"];
+      const IDS = ["", "ma-1", "ma-2", "ma-alt"];
+      let seed = 11; const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+      let renvoie = 0; let faux = 0;
+      for (let w = 0; w < 150; w++) {
+        const S = { mitarbeiter: ["ma-1", "ma-2"].filter(() => rnd(4)).map((id) => ({ id, name: NAMEN[rnd(NAMEN.length)] })) };
+        const pers = [0, 1, 2].map(() => ({ perDay: leer().map((_, d) => (d < 5 && rnd(2) ? z(NAMEN[rnd(NAMEN.length)], IDS[rnd(IDS.length)]) : {})) }));
+        const W = { tag: TAG, monday: MON, blocks: [{ addr: "S", titles: ["B", "B", "B", "B", "B", "", ""], days: [tp(), tp(), tp(), tp(), tp(), {}, {}], pers }] };
+        const { envois, ws } = await drei(W, S);
+        if (envois[2].length) renvoie++;
+        //  oracle indépendant : une cellule est livrable si un nom de mitFiche porte son nom (canonique)
+        const lage = PS.planSendenLage({ week: W, waState: ws, stammdaten: S });
+        const m = PS.nichtGesendeteSchichten({ week: W, waState: ws, stammdaten: S });
+        for (const e of lage.einsaetze) {
+          const livrable = lage.mitFiche.some((n) => n === e.name);
+          if (livrable && m.get(`${TAG}_${e.block}_${e.tag}_${e.pi}`) === "ohneAkte") faux++;
+        }
+      }
+      expect(renvoie).toBe(0);
+      expect(faux).toBe(0);
+    });
+  });
+}

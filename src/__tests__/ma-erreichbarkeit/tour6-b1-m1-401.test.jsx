@@ -84,7 +84,10 @@ for (const [TAG, MON] of [
       expect(PS.waSchluesselSchreibbar(W, eins, ["Maxi Muster"], kand)).toEqual([wKey(TAG, "Maxi Muster")]);
       expect(PS.waSchluesselSchreibbar(W, eins, ["Maxi Muster", "Max Muster"], kand).sort()).toEqual(kand.sort());
     });
-    it("in-app : ma-2 sans fiche ne reçoit rien — l'envoi à « Maxi Muster » n'écrit pas `max muster`", async () => {
+    //  Tour 8 (MJ1', décision de la coordination) : ma-2 SANS fiche est « ohne Akte » — sa cellule ne
+    //  peut partir vers personne, elle ne bloque plus la clé (elle se dit « nicht zustellbar »). Le tour 6
+    //  attendait l'inverse (maId = destinataire) ; la règle a changé, l'attente suit.
+    it("in-app : ma-2 sans fiche ne reçoit rien — sa cellule « ohne Akte » ne bloque plus `max muster` (MJ1')", async () => {
       const W = wB1();
       const nurMa1 = { mitarbeiter: [{ id: "ma-1", name: "Maxi Muster" }] };
       let ws = {}; let msgs = [];
@@ -92,7 +95,8 @@ for (const [TAG, MON] of [
         nurNeue: false, setMsgs: (f) => { msgs = f([]); return true; }, setWaState: (f) => { ws = f(ws); return true; }, toast: () => {},
         bestaetigen: async () => true, meldeAlle: async () => {}, antraege: [], freigaben: {}, statusMap: new Map() });
       expect(msgs.map((m) => m.maId)).toEqual(["ma-1"]);
-      expect(Object.keys(ws)).toEqual([wKey(TAG, "Maxi Muster")]);
+      expect(Object.keys(ws).filter((k) => !k.startsWith("ohne:")).sort()).toEqual([wKey(TAG, "Max Muster"), wKey(TAG, "Maxi Muster")].sort());
+      expect(PS.nichtGesendeteSchichten({ week: W, waState: ws, stammdaten: nurMa1 }).get(`${TAG}_0_4_1`)).toBe("ohneAkte");
     });
   });
 
