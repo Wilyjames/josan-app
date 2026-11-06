@@ -28,7 +28,7 @@ import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
-import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx";   // 06.11 design : le logo au trait (barre, chargement, portail)
+import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
@@ -3532,15 +3532,15 @@ function pwGruppiere(liste) {
 function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=null}){
   const gruppen=pwGruppiere(droleList||[]);
   let n=0;
-  return(<div className="pw-root"><AppStil css={css}/>
+  return(<div className="pw-root"><AppStil css={css}/><style>{PW_STIL}</style>
     <div className="pw-bg1"/><div className="pw-bg2"/>
     <div className="pw-panel">
-      <div className="pw-kopf">
+      <div className="pw-kopf"><LinienLogo farbe="gold" breite={132} className="pw-logo"/>
         {/* 12.09.2026 : le nom de la maison ne se TRADUIT pas. Il etait passe
             par tt(), ce qui le donnait a traduire en cinq langues et rendait
             cinq bancs rouges pour une marque. */}
         <span className="pw-marke">Josan Cockpit</span>
-        <h1 className="pw-h1">{tt("Profil wählen")}</h1>
+        <h1 className="pw-h1"><PwTitel satz={tt("Profil wählen")}/></h1>
         <p className="pw-sub">{tt("Wähle dein Profil, um fortzufahren.")}</p>
       </div>
       <div className="pw-korb">
@@ -3550,7 +3550,7 @@ function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=nul
             <div className="pw-grid">
               {g.rollen.map((d)=>(
                 <button key={d} className="pw-tile" style={{animationDelay:((n++)*42)+"ms"}} onClick={()=>onPick&&onPick(d)}>
-                  <span className="pw-ic">{DROLE_IC[d]||"👤"}</span>
+                  <span className="pw-ic"><PwIcon rolle={d} ersatz={DROLE_IC[d]||"👤"}/></span>
                   <span className="pw-txt">
                     <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
                     {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
@@ -3565,7 +3565,7 @@ function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=nul
             <div className="pw-fam-h"><span>{tt("Mitarbeiter")}</span></div>
             <div className="pw-grid">
               <button className="pw-tile" data-anker="pw-eigene-akte-tile" style={{animationDelay:((n++)*42)+"ms"}} onClick={()=>onPickAkte&&onPickAkte()}>
-                <span className="pw-ic">👷</span>
+                <span className="pw-ic"><PwIcon rolle="akte" ersatz="👷"/></span>
                 <span className="pw-txt">
                   <span className="pw-role">{akte.name}</span>
                   <span className="pw-desc">{tt("Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter")}</span>
