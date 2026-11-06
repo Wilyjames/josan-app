@@ -297,7 +297,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const [vorschau, setVorschau] = useState(null);
   // 06.11 · Sprachnachricht (audio/BRANCHEMENT.md ①) : während der Aufnahme verschwindet die Eingabe.
   const [audioPhase, setAudioPhase] = useState("bereit");
-  const nimmtAuf = audioPhase === "startet" || audioPhase === "nimmt-auf" || audioPhase === "fertig";
+  const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(audioPhase);   // Phasen von AudioAufnahme (BRANCHEMENT.md:25)
   const dateiRef = useRef(null);
   const endeRef = useRef(null);
   const taRef = useRef(null);

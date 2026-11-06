@@ -32,7 +32,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
   const [emojiOffen, setEmojiOffen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [audioPhase, setAudioPhase] = useState("bereit");
-  const nimmtAuf = audioPhase === "startet" || audioPhase === "nimmt-auf" || audioPhase === "fertig";
+  const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(audioPhase);   // Phasen von AudioAufnahme (BRANCHEMENT.md:25)
   const endeRef = useRef(null);
   const fadenRef = useRef(null);
   const taRef = useRef(null);

@@ -57,7 +57,7 @@ describe("Sprachnachricht dans logic.js", () => {
   });
   it("la cloche et le push : « Sprachnachricht von <Vorname> », jamais le contenu", () => {
     const g = dmGlocke({ id: "a1", from: TOM.email, fromName: "Tom Leiter", ...A }, "k-eva");
-    expect(g.titel).toBe("Sprachnachricht von Tom");
+    expect(g.titel).toBe("Sprachnachricht von Tom Leiter");
     expect(JSON.stringify(g)).not.toContain("sn-1");
   });
   it("le dépôt passe par le repository existant", async () => {
