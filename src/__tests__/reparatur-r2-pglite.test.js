@@ -188,6 +188,11 @@ describe("R2 · blob ou ligne : le journal tranche", { timeout: 600000 }, () => 
     expect(await blobFiche("f3")).toMatchObject({ name: "Cora Probe" });
     for (const id of ["f5", "f6", "f7", "f9"]) expect([await blobFiche(id), await zeile(id)], id).toEqual(vorher[id]);
     expect(Number((await roh("select version from public.app_state where key = 'app:stammdaten'"))[0].version)).toBe(31);
+    //  06.11 (relecture du coordinateur) : l'akteur dans la photo, et la trace au Verlauf par la porte (event_log).
+    expect(JSON.parse((await roh("select value from public.app_state where key = $1", [`backup:daten-reparatur:r2:${ts}`]))[0].value).von).toBe(MASTER);
+    const ev = await roh("select akteur::text as akteur, ref_text from public.event_log where aktion = 'daten_reparatur_r2'");
+    expect(ev.map((e) => e.akteur)).toEqual([MASTER]);
+    expect(JSON.parse(ev[0].ref_text)).toEqual({ zeilen: ["f4"], blob: ["f1", "f2", "f3"] });
   });
 
   it("--pruefen : 0 écart ; une fiche qui rediverge : listée", async () => {

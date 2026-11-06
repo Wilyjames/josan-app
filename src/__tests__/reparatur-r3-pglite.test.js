@@ -233,15 +233,22 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
   });
   //  Le texte en retard, comme en prod : sans déclencheurs (le banc pose
   //  l'état que le chemin direct laisse entre l'écriture et le rattrapage).
-  const retard = async ({ zeile = A_V2, spiegel = A_V2, veraltet = true } = {}) => {
+  //  Comme en prod (le rattrapage exige le miroir) : kv_spiegel.dokumente allumé. spiegel = null : pas de ligne au miroir ;
+  //  zeileVorSeit : la ligne kv_zeilen écrite AVANT le retard déclaré.
+  const retard = async ({ zeile = A_V2, spiegel = A_V2, veraltet = true, zeileVorSeit = false } = {}) => {
+    await roh(`insert into public.app_config (key, value) values ('kv_spiegel', '{"dokumente": "an"}'::jsonb)
+      on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value`);
+    await roh("select public.kv_spiegel_angleichen('dokumente', true)");
     await db.exec("set local session_replication_role = replica");
     const l = JSON.parse((await roh("select value from public.app_state where key = 'state:dokumente'"))[0].value).map((d) => (d.id === "dok-a" ? A_JETZT : d));
     await roh("update public.app_state set value = $1 where key = 'state:dokumente'", [JSON.stringify(l)]);
     await roh("delete from public.kv_zeilen where schluessel = 'state:dokumente' and eintrag_id = 'dok-a'");
     if (zeile) await roh("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ('state:dokumente', '', 'dok-a', 'state:dokumente', $1::jsonb)", [JSON.stringify(zeile)]);
-    await roh("update public.ausgangsdokumente set daten = $1::jsonb where id = 'dok-a'", [JSON.stringify(spiegel)]);
-    if (!(await roh("select 1 from public.ausgangsdokumente where id = 'dok-a'")).length) await roh("insert into public.ausgangsdokumente (id, wurzel, vorlage, daten) values ('dok-a', 'dok-a', 'PROBE-1', $1::jsonb)", [JSON.stringify(spiegel)]);
-    await roh("insert into public.dokumente_blob_stand (key, veraltet, seit) values ('state:dokumente', $1, now()) on conflict (key) do update set veraltet = excluded.veraltet", [veraltet]);
+    if (spiegel === null) await roh("delete from public.ausgangsdokumente where id = 'dok-a'");
+    else await roh("update public.ausgangsdokumente set daten = $1::jsonb where id = 'dok-a'", [JSON.stringify(spiegel)]);
+    if (spiegel !== null && !(await roh("select 1 from public.ausgangsdokumente where id = 'dok-a'")).length) await roh("insert into public.ausgangsdokumente (id, wurzel, vorlage, daten) values ('dok-a', 'dok-a', 'PROBE-1', $1::jsonb)", [JSON.stringify(spiegel)]);
+    await roh("insert into public.dokumente_blob_stand (key, veraltet, seit) values ('state:dokumente', $1, now()) on conflict (key) do update set veraltet = excluded.veraltet, seit = excluded.seit", [veraltet]);
+    if (zeileVorSeit) await roh("update public.kv_zeilen set geaendert_am = now() - interval '1 hour' where schluessel = 'state:dokumente' and eintrag_id = 'dok-a'");
   };
   it("(b) texte KV en retard (veraltet), kv_zeilen et miroir à la v2 : 0 écart, et le retard est DIT", async () => {
     const r = await mitAenderung(() => retard(), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
@@ -265,6 +272,20 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     const ohne = await mitAenderung(() => retard({ zeile: null }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
     expect(ohne.code).toBe(1);
     expect(ohne.text).toMatch(/dok-a : aucune ligne kv_zeilen alors que le texte est déclaré en retard/);
+  });
+  //  06.11 (relecture du coordinateur, R3 mineurs) : une ligne miroir absente est un écart ; le retard se juge PAR FICHE.
+  it("(c) miroir allumé, aucune ligne ausgangsdokumente : écart, et le retard n'excuse plus le texte", async () => {
+    const r = await mitAenderung(() => retard({ spiegel: null }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/dok-a : aucune ligne au miroir ausgangsdokumente \(miroir allumé\)/);
+    expect(r.text).toMatch(/dok-a : la fiche du KV n'est pas la v2/);
+  });
+  it("(c) retard déclaré, mais la ligne de CETTE fiche est antérieure au retard : écart (le texte devrait la porter)", async () => {
+    const r = await mitAenderung(() => retard({ zeileVorSeit: true }), () => jouer(["--welt=staging", `--pruefen=${ts}`, AK], { sqlTuer: sql }));
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/dok-a : sa ligne kv_zeilen est antérieure au retard déclaré/);
+    expect(r.text).toMatch(/dok-a : la fiche du KV n'est pas la v2/);
+    expect(r.text).not.toMatch(/en retard \(dokumente_blob_stand/);
   });
 
   it("rejoué : plus rien à reposer", async () => {

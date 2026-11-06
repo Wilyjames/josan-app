@@ -21,9 +21,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
-import { appStateCas } from "../dispo/woche-ersetzen.mjs";
-import { EVENTLOG_KEY, eventlogAnhaengen } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { namenLesen, r5Plan, kurz } from "../../src/lib/reparatur/r5DispoNamen.js";
 
 const KEY = "state:dispoprofiles";
@@ -101,19 +99,13 @@ async function r5(argv, { sqlTuer = null, freigabe = false, schlaf = warten } = 
     if (s.length !== 1 || !gleich(jsonOderNull(s[0].daten), f.nachher)) refus(`ÉCHEC : ${f.kurz} : le miroir dispo_profile ne suit pas. Photo ${photoKey}.`, 1);
     console.log(`  · ${f.kurz} : ${f.art === "neu" ? "créé" : "posé"} (texte, ligne et miroir relus)`);
   }
-  //  Le Verlauf (state:eventlog n'est pas un domaine en lignes : CAS sur sa version).
-  try {
-    const log = await porte.abfrage("eventlog", `select value, version from public.app_state where key = ${lit(EVENTLOG_KEY)}`);
-    if (!log.length) console.log(`ATTENTION : ${EVENTLOG_KEY} absente, la trace n'est pas posée.`);
-    else {
-      const liste2 = Array.isArray(jsonOderNull(log[0].value)) ? jsonOderNull(log[0].value) : [];
-      const neuLog = eventlogAnhaengen(liste2, { id: `r5-dispo-namen-${Date.parse(am)}`, ts: am, domaene: "dispo", aktion: "dispo_namen_gesetzt", akteurId,
-        rolle: "Werkzeug · r5-dispo-namen", grund: "comptes Dispo sans nom (demande de Wilfrid, 06.11)", ref: { profile: zu.map((f) => f.profilId) },
-        details: `${zu.length} nom(s) posé(s) là où le nom était vide ; aucun autre champ ; photo ${photoKey}`, demo: false }).neu;
-      await appStateCas(porte.roh, porte.welt, EVENTLOG_KEY, JSON.stringify(neuLog), log[0].version);
-      console.log("  · trace « dispo_namen_gesetzt » posée au Verlauf");
-    }
-  } catch (e) { console.log(`ATTENTION : la trace a échoué (${String(e && e.message ? e.message : e).slice(0, 200)}). Les noms SONT posés.`); }
+  //  Le Verlauf PAR LA PORTE DE L'APP (06.11, relecture du coordinateur) : en prod
+  //  et au staging read_from.verlauf = tables — le Verlauf se lit dans event_log ;
+  //  verlauf_anhaengen, au nom du profil --akteur, la ligne relue. Manque : ÉCHEC rc 1.
+  await verlaufAnhaengen(porte, akteurId, { id: `r5-dispo-namen-${Date.parse(am)}`, ts: am, domaene: "zugaenge", aktion: "dispo_namen_gesetzt",
+    rolle: "Werkzeug · r5-dispo-namen", grund: "comptes Dispo sans nom (demande de Wilfrid, 06.11)", ref: JSON.stringify({ profile: zu.map((f) => f.profilId) }),
+    details: `${zu.length} nom(s) posé(s) là où le nom était vide ; aucun autre champ ; photo ${photoKey}` },
+  { schonGetan: `Les noms SONT posés. Photo ${photoKey}.` });
   console.log(`\nFait : ${zu.length} nom(s). Relecture : ${relecture("r5-dispo-namen.mjs", weltKurz, ts)}`);
 }
 

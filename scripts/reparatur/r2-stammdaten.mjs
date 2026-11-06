@@ -20,7 +20,7 @@
 // ============================================================
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
+import { argvLesen, akteurArg, akteurPruefen, porteOeffnen, sichtBeweisen, vorDemSchreiben, photoFuerPruefen, laufen, refus, lit, jsonOderNull, zeitstempel, relecture, verlaufAnhaengen, PHOTO_PREFIX, REPARATUR_FREIGEGEBEN } from "./_rahmen.mjs";
 import { appStateCas } from "../dispo/woche-ersetzen.mjs";
 import { createHash } from "node:crypto";
 import { ficheAusZeile as ficheAusZeileVon } from "../../src/data/repositories/stammdatenTabellen.js";
@@ -76,6 +76,9 @@ export const R2_ABFRAGEN = {
       and not (c.feld = 'setupOk' and z.r -> c.spalte = 'false'::jsonb)
       and not (jsonb_typeof(z.r -> c.spalte) = 'array' and jsonb_array_length(z.r -> c.spalte) = 0)
     order by 1, 2`,
+  //  06.11 (écriture prod) : le miroir app:stammdaten → mitarbeiter. Allumé, toute
+  //  écriture du blob est recopiée dans la ligne : la ligne SUIT le blob.
+  spiegel: "select public.kv_spiegel_an('stammdaten') as an",
   journal: `select id::text as id, am, aktion, ref_text, coalesce(payload -> 'details' ->> 'feld', payload ->> 'feld') as feld, case aktion when 'buero_fiche_geloescht' then md5('false') when 'buero_fiche_wiederhergestellt' then md5('true') else md5(coalesce(nachher, '—')) end as nachher_t from public.event_log where ${JOURNAL_WO} order by am, id`,
 };
 /** Les VALEURS, lues en direct au seul moment d'écrire (jamais dans un fichier). */
@@ -92,6 +95,10 @@ export const ausHash = (blob, zeilen, journal) => ({
   leer: LEER_HASH });
 const claims = (id) => `with c as materialized (select set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(id), role: "authenticated" }))}, true) as x)`;
 const zeilenAus = (l) => l.map((x) => jsonOderNull(x.r)).filter(Boolean);
+//  06.11 (relecture du coordinateur) : un id présent deux fois au blob — la
+//  fiche visée serait la première trouvée, l'autre jamais vue. REFUS nommé.
+export const doppelteIds = (ids) => [...new Set(ids.map(String).filter((id, i, a) => a.indexOf(id) !== i))].sort();
+const doppeltRefus = (ids, wo) => { const d = doppelteIds(ids); if (d.length) refus(`REFUS : ${KEY} porte ${d.length} id(s) en double ${wo} : ${d.join(", ")}. Rien n'est écrit (décision à prendre : quelle fiche est la bonne).`); };
 
 async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
   const { argOf, hatFlag } = argvLesen(argv);
@@ -138,6 +145,7 @@ async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
   const { stand, h } = await hashLesen();
   if (!stand[0]) refus(`REFUS : ${KEY} est absente.`);
   if (stand[0].liste !== true) refus(`REFUS : ${KEY} ne porte pas de liste mitarbeiter. Rien n'est écrit.`);
+  doppeltRefus(h.blob.map((b) => b.id), "(empreintes)");
   const faelle = r2Entscheiden(h);
   const divergent = faelle.filter((f) => f.felder.length);
   console.log(`\nR2 · monde « ${weltKurz} » · ${KEY} version ${stand[0].version} : ${h.blob.length} fiche(s) ; table : ${h.zeilen.length} ligne(s) ; journal : ${h.journal.length} ligne(s) · décision sur EMPREINTES`);
@@ -162,17 +170,19 @@ async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
 
   await sichtBeweisen(porte, { freigabe });
   const ak = [{ id: await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") }) }];
+  const am = new Date().toISOString();
   //  LES VALEURS, relues maintenant par la même porte ; la décision sur
   //  valeurs doit être celle des empreintes, sinon rien n'est écrit.
   const b = await porte.abfrage("werte:blob", R2_WERTE.blob);
   const sd = jsonOderNull(b[0] ? b[0].value : null);
   if (!sd || !Array.isArray(sd.mitarbeiter)) refus(`REFUS : ${KEY} ne porte pas de liste mitarbeiter. Rien n'est écrit.`);
   if (Number(b[0].version) !== Number(stand[0].version)) refus(`REFUS : ${KEY} a bougé depuis le plan (version ${stand[0].version} → ${b[0].version}). Rien n'est écrit.`, 1);
+  doppeltRefus(sd.mitarbeiter.filter((m) => m && m.id != null).map((m) => m.id), "(valeurs)");
   const werteFaelle = r2Plan({ blob: sd.mitarbeiter, zeilen: zeilenAus(await porte.abfrage("werte:zeilen", R2_WERTE.zeilen)), journal: await porte.abfrage("werte:journal", R2_WERTE.journal) });
   if (JSON.stringify(entscheidungKern(werteFaelle)) !== JSON.stringify(entscheidungKern(faelle))) refus("REFUS : la décision sur les valeurs n'est pas celle des empreintes (le monde a bougé, ou une valeur s'écrit autrement en jsonb). Rien n'est écrit.", 1);
   const zuZeile = werteFaelle.filter((f) => f.art === "zeile_schreiben"), zuBlob = werteFaelle.filter((f) => f.art === "blob_schreiben");
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r2:${ts}`;
-  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am: new Date().toISOString(), welt: weltKurz,
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am, von: akteurId, welt: weltKurz,
     grund: "R2 : app:stammdaten face à mitarbeiter, le côté le plus récent d'après le journal fait foi", blobVersion: b[0].version,
     faelle: werteFaelle.map(({ urteile: _u, ...f }) => f) });
   //  ① les lignes, une par appel (CAS par fiche_version)
@@ -188,6 +198,11 @@ async function r2(argv, { sqlTuer = null, freigabe = false } = {}) {
     catch (e) { refus(`ARRÊT : ${KEY} : ${e && e.message ? e.message : e}. Lignes déjà réécrites : ${zuZeile.map((f) => f.id).join(", ") || "aucune"}. Photo ${photoKey}.`, 1); }
     console.log(`  · ${KEY} : ${zuBlob.length} fiche(s) reprise(s) de la ligne`);
   }
+  await verlaufAnhaengen(porte, akteurId, { id: `r2-${Date.parse(am)}`, ts: am, domaene: "stammdaten", aktion: "daten_reparatur_r2",
+    rolle: "Werkzeug · r2-stammdaten", grund: "R2 : blob et ligne réalignés, le côté le plus récent d'après le journal fait foi",
+    ref: JSON.stringify({ zeilen: zuZeile.map((f) => f.id), blob: zuBlob.map((f) => f.id) }),
+    details: `${zuZeile.length} ligne(s) et ${zuBlob.length} fiche(s) du blob réécrites ; photo ${photoKey}` },
+  { schonGetan: `Les écritures SONT faites. Photo ${photoKey}.` });
   console.log(`\nFait. Relecture : ${relecture("r2-stammdaten.mjs", weltKurz, ts)}`);
 }
 
@@ -197,11 +212,18 @@ async function nameAusZeile({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
   const { stand, h } = await hashLesen();
   if (!stand[0]) refus(`REFUS : ${KEY} est absente.`);
   if (stand[0].liste !== true) refus(`REFUS : ${KEY} ne porte pas de liste mitarbeiter. Rien n'est écrit.`);
+  doppeltRefus(h.blob.map((b) => b.id), "(empreintes)");
   const e = nameAusZeileEntscheiden({ blob: h.blob, zeilen: h.zeilen, leer: LEER_HASH });
   const zu = e.faelle.filter((f) => f.art === "blob_aus_zeile");
   console.log(`\nR2 · blob-aus-zeile · monde « ${weltKurz} » · ${KEY} version ${stand[0].version} : ${h.blob.filter((b) => b.ohneName).length} fiche(s) sans nom au blob · décision sur EMPREINTES (aucune valeur imprimée)`);
   for (const f of e.faelle) console.log(`  ${f.art === "blob_aus_zeile" ? "← ligne" : "! de côté"} ${f.id}${f.felder.length ? ` [${f.felder.join(", ")}]` : ""} : ${f.grund}`);
   console.log(`  LIGNES SANS FICHE AU BLOB : ${e.ohneFiche.length} (hors du cas : comptées, non touchées)`);
+  //  Le miroir allumé recopie la fiche ENTIÈRE du blob dans la ligne : un champ
+  //  vide au blob et rempli à la ligne (« hors de la liste ») y sera vidé.
+  const spiegelAn = (await porte.abfrage("spiegel", R2_ABFRAGEN.spiegel)).some((x) => x.an === true);
+  const verlust = zu.filter((f) => (f.nichtGenommen || []).length);
+  console.log(`  MIROIR ${KEY} → mitarbeiter : ${spiegelAn ? "ALLUMÉ — chaque ligne écrite SUIVRA le blob" : "éteint — les lignes ne bougent pas"}`);
+  if (spiegelAn) for (const f of verlust) console.log(`  ! ${f.id} : vides au blob, remplis à la ligne, la ligne les PERDRA (miroir) : ${f.nichtGenommen.join(", ")} (gardés dans la photo)`);
   const erwartet = argOf("erwartet");
   if (!erwartet) refus(`REFUS : --erwartet=<n> est obligatoire dans ce mode (${zu.length} fiche(s) à reprendre). Rien n'est écrit.`);
   if (Number(erwartet) !== zu.length) refus(`REFUS : ${zu.length} fiche(s) à reprendre, --erwartet=${erwartet}. Rien n'est écrit.`);
@@ -210,18 +232,20 @@ async function nameAusZeile({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
 
   await sichtBeweisen(porte, { freigabe });
   await akteurPruefen(porte, akteurId, { testErlaubt: hatFlag("testkonto-erlaubt") });
+  const am = new Date().toISOString();
   //  LES VALEURS, relues maintenant ; leur décision doit être celle des empreintes.
   const b = await porte.abfrage("werte:blob", R2_WERTE.blob);
   const sd = jsonOderNull(b[0] ? b[0].value : null);
   if (!sd || !Array.isArray(sd.mitarbeiter)) refus(`REFUS : ${KEY} ne porte pas de liste mitarbeiter. Rien n'est écrit.`);
   if (Number(b[0].version) !== Number(stand[0].version)) refus(`REFUS : ${KEY} a bougé depuis le plan (version ${stand[0].version} → ${b[0].version}). Rien n'est écrit.`, 1);
+  doppeltRefus(sd.mitarbeiter.filter((m) => m && m.id != null).map((m) => m.id), "(valeurs)");
   const zeilen = zeilenAus(await porte.abfrage("werte:zeilen", R2_WERTE.zeilen));
   const w = nameAusZeilePlan({ blob: sd.mitarbeiter, zeilen });
   if (JSON.stringify(nameKern(w)) !== JSON.stringify(nameKern(e))) refus("REFUS : la décision sur les valeurs n'est pas celle des empreintes (le monde a bougé). Rien n'est écrit.", 1);
   const wZu = w.faelle.filter((f) => f.art === "blob_aus_zeile");
   const zeileVorher = Object.fromEntries(zeilen.filter((r) => wZu.some((f) => f.id === String(r.source_key))).map((r) => [String(r.source_key), r]));
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r2:${ts}`;
-  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, modus: "blob-aus-zeile", am: new Date().toISOString(), welt: weltKurz,
+  await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, modus: "blob-aus-zeile", am, von: akteurId, welt: weltKurz, spiegelAn,
     grund: "R2 (décision du coordinateur, 06.11) : fiches sans nom au blob, name/email repris de la ligne, rien d'autre", blobVersion: b[0].version, erlaubt: NAME_FELDER,
     faelle: wZu.map((f) => ({ id: f.id, felder: f.felder, vorher: f.vorher, nachher: f.nachher, zeile: zeileVorher[f.id] || null })), ohneFiche: w.ohneFiche.length });
   //  CAS PAR FICHE : pour chacune, le blob relu, SA fiche identique au plan,
@@ -231,6 +255,7 @@ async function nameAusZeile({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
     const jetzt = await porte.abfrage(`jetzt:${f.id}`, R2_WERTE.blob);
     const sdJ = jsonOderNull(jetzt[0] ? jetzt[0].value : null);
     const liste = sdJ && Array.isArray(sdJ.mitarbeiter) ? sdJ.mitarbeiter : null;
+    if (liste) doppeltRefus(liste.filter((m) => m && m.id != null).map((m) => m.id), `(relu avant ${f.id} ; complétées : ${fertig.join(", ") || "aucune"} ; photo ${photoKey})`);
     const i = liste ? liste.findIndex((m) => m && String(m.id) === f.id) : -1;
     if (i < 0 || fichenDiff(liste[i], f.vorher).length) refus(`ARRÊT : ${f.id} a bougé au blob depuis le plan. Complétées : ${fertig.join(", ") || "aucune"}. Photo ${photoKey}.`, 1);
     const neu = { ...sdJ, mitarbeiter: liste.map((m, j) => (j === i ? f.nachher : m)) };
@@ -240,15 +265,24 @@ async function nameAusZeile({ porte, argOf, hatFlag, freigabe, weltKurz, akteurI
     const relu = await porte.abfrage(`relu:${f.id}`, R2_WERTE.blob);
     const sdR = jsonOderNull(relu[0] ? relu[0].value : null);
     const r = sdR && Array.isArray(sdR.mitarbeiter) ? sdR.mitarbeiter.find((m) => m && String(m.id) === f.id) : null;
-    if (Number(relu[0] && relu[0].version) !== v + 1 || !r || fichenDiff(r, f.nachher).length) refus(`ÉCHEC : ${f.id} ne se relit pas comme écrite (version ${relu[0] && relu[0].version}, attendue ${v + 1}). Complétées : ${fertig.join(", ") || "aucune"}. Photo ${photoKey}.`, 1);
+    const rv = Number(relu[0] && relu[0].version);
+    //  ÉCHEC si la fiche relue n'est pas celle posée, ou si la version n'a pas
+    //  avancé (rien posé). Une écriture concurrente APRÈS la nôtre (version au-delà
+    //  de v+1) n'est pas un échec si la fiche porte la valeur posée : c'est dit.
+    if (!r || fichenDiff(r, f.nachher).length || !(rv >= v + 1)) refus(`ÉCHEC : ${f.id} ne se relit pas comme écrite (version ${relu[0] && relu[0].version}, attendue ${v + 1}). Complétées : ${fertig.join(", ") || "aucune"}. Photo ${photoKey}.`, 1);
     fertig.push(f.id);
-    console.log(`  · ${f.id} : [${f.felder.join(", ")}] repris de la ligne (${KEY} version ${v + 1}, relue)`);
+    console.log(`  · ${f.id} : [${f.felder.join(", ")}] repris de la ligne (${KEY} version ${v + 1}, relue${rv > v + 1 ? ` ; une autre écriture a suivi (version ${rv}), la fiche porte bien la valeur posée` : ""})`);
   }
+  await verlaufAnhaengen(porte, akteurId, { id: `r2-name-${Date.parse(am)}`, ts: am, domaene: "stammdaten", aktion: "daten_reparatur_r2_name",
+    rolle: "Werkzeug · r2-stammdaten --modus=blob-aus-zeile", grund: "R2 (décision du coordinateur, 06.11) : fiches sans nom au blob, name/email repris de la ligne",
+    ref: JSON.stringify({ fichen: fertig }), details: `${fertig.length} fiche(s) complétée(s) depuis leur ligne (${NAME_FELDER.join(", ")} seulement) ; photo ${photoKey}` },
+  { schonGetan: `Les fiches ${fertig.join(", ")} SONT écrites. Photo ${photoKey}.` });
   console.log(`\nFait : ${fertig.length} fiche(s). Relecture : ${relecture("r2-stammdaten.mjs", weltKurz, ts)}`);
 }
 
 //  --pruefen du mode : au blob, les champs repris égalent la ligne et le reste
-//  de la fiche est celui d'avant ; la ligne n'a pas bougé. Aucune valeur imprimée.
+//  de la fiche est celui d'avant ; la ligne n'a bougé que pour suivre le blob
+//  actuel (miroir allumé). Aucune valeur imprimée.
 async function nameAusZeilePruefen(porte, photoKey, p) {
   const b = await porte.abfrage("werte:blob", R2_WERTE.blob);
   const sd = jsonOderNull(b[0] ? b[0].value : null);
@@ -266,7 +300,13 @@ async function nameAusZeilePruefen(porte, photoKey, p) {
       const fz = ficheAusZeileVon(z);
       const nichtGleich = f.felder.filter((k) => fichenDiff({ [k]: m[k] }, { [k]: fz[k] }).length);
       if (nichtGleich.length) ecarts.push(`${f.id} : blob et ligne divergent sur [${nichtGleich.join(", ")}]`);
-      if (f.zeile && fichenDiff(ficheAusZeileVon(f.zeile), fz).length) ecarts.push(`${f.id} : la ligne a bougé depuis l'écriture [${fichenDiff(ficheAusZeileVon(f.zeile), fz).join(", ")}]`);
+      //  06.11 (écriture prod) : le miroir recopie le blob dans la ligne — la
+      //  ligne qui a bougé pour SUIVRE le blob actuel n'est pas un écart. Écart :
+      //  un champ de la ligne changé depuis la photo qui diffère du blob ACTUEL.
+      const bouge = f.zeile ? fichenDiff(ficheAusZeileVon(f.zeile), fz) : [];
+      const nichtFolgt = bouge.filter((k) => fichenDiff({ [k]: m[k] }, { [k]: fz[k] }).length);
+      if (nichtFolgt.length) ecarts.push(`${f.id} : la ligne a bougé depuis l'écriture et ne suit pas le blob [${nichtFolgt.join(", ")}]`);
+      else if (bouge.length) console.log(`  · ${f.id} : la ligne a suivi le blob [${bouge.join(", ")}] (miroir) — pas un écart`);
     }
   }
   console.log(`PRÜFUNG ${photoKey} (blob-aus-zeile) : ${ecarts.length} écart(s) (${(p.faelle || []).length} fiche(s) complétée(s))`);

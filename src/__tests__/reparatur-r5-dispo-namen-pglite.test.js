@@ -181,6 +181,13 @@ describe("R5 · les comptes Dispo sans nom", { timeout: 600000 }, () => {
     expect(r.text).toMatch(/ÉCHEC : 5000000[0-9] : le miroir dispo_profile ne suit pas/);
   });
 
+  it("la trace au Verlauf ne se pose pas : ÉCHEC rc 1, et il est dit que les noms SONT posés", async () => {
+    const tuer = async (w, q) => (/verlauf_anhaengen/.test(q) ? [{ r: { neu: 0, bereits: 0 } }] : sql(w, q));
+    const r = await mitAenderung(async () => {}, () => jouer(["--welt=staging", `--namen=${datei([1, 2, 6])}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: tuer, freigabe: true }));
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/ÉCHEC : la trace « dispo_namen_gesetzt » au Verlauf manque .*Les noms SONT posés/);
+  });
+
   it("--anwenden (déverrouillé pour le banc) : 1 2 posés, 6 créé, 3 intact ; aucun autre champ ; texte, lignes et miroir identiques ; Verlauf ; photo", async () => {
     const vB = await blob(), vZ = await zeilen();
     const r = await jouer(["--welt=staging", `--namen=${datei([1, 2, 3, 6])}`, "--erwartet=3", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
@@ -198,9 +205,12 @@ describe("R5 · les comptes Dispo sans nom", { timeout: 600000 }, () => {
     expect(await spiegel()).toEqual(nB);
     expect(Object.keys(vZ).length).toBe(Object.keys(vB).length);
     expect(Object.keys(vZ).length).toBe(5);
-    const log = JSON.parse((await roh("select value from public.app_state where key = 'state:eventlog'"))[0].value);
-    expect(log.map((e) => e.aktion)).toEqual(["dispo_namen_gesetzt"]);
-    for (const k of KLAR) expect(JSON.stringify(log)).not.toContain(k);
+    //  06.11 (relecture du coordinateur) : la trace PAR LA PORTE (verlauf_anhaengen → event_log, que l'app lit),
+    //  au nom du profil --akteur ; le texte de state:eventlog n'est PAS réécrit.
+    const ev = await roh("select akteur::text as akteur, domaene, ref_text, grund, payload from public.event_log where aktion = 'dispo_namen_gesetzt'");
+    expect(ev.map((e) => [e.akteur, e.domaene])).toEqual([[MASTER, "zugaenge"]]);
+    for (const k of KLAR) expect(JSON.stringify(ev)).not.toContain(k);
+    expect(JSON.parse((await roh("select value from public.app_state where key = 'state:eventlog'"))[0].value)).toEqual([]);
     const photo = JSON.parse((await roh("select value from public.app_state where key = $1", [`backup:daten-reparatur:r5:${ts}`]))[0].value);
     expect(photo.faelle.map((f) => f.art)).toEqual(["setzen", "setzen", "neu"]);
   });

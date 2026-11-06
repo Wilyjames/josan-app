@@ -120,16 +120,26 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
     //  (pg_cron). La VÉRITÉ est donc kv_zeilen + miroir ; le texte (et
     //  dokument_lesen, qui le lit en mode kv/dual) n'est un écart que s'il n'est
     //  pas déclaré en retard ou si la vérité ne porte pas la v2. C'est dit.
-    const stand = await porte.abfrage("blob_stand", `select veraltet from public.dokumente_blob_stand where key = ${lit(KEY)}`);
+    //  06.11 (relecture du coordinateur) : le retard se juge PAR FICHE — la table
+    //  ne porte qu'un état par clé (veraltet, seit = 1re écriture non rattrapée) ;
+    //  une fiche n'est en retard que si sa ligne kv_zeilen a été écrite depuis
+    //  `seit`. Écrite avant : le texte devrait déjà la porter.
+    const stand = await porte.abfrage("blob_stand", `select veraltet, seit from public.dokumente_blob_stand where key = ${lit(KEY)}`);
     const veraltet = !!(stand[0] && stand[0].veraltet === true);
+    const seit = stand[0] && stand[0].seit ? Date.parse(stand[0].seit) : null;
+    //  Le miroir allumé : une fiche sans ligne ausgangsdokumente est un écart.
+    const spiegelAn = (await porte.abfrage("spiegel_an", "select public.kv_spiegel_an('dokumente') as an")).some((x) => x.an === true);
     let imRueckstand = 0;
     for (const f of (p.plan || []).filter((x) => x.art === "reposer")) {
-      const zl = await porte.abfrage(`zeile:${f.id}`, `select daten from public.kv_zeilen where schluessel = ${lit(KEY)} and eintrag_id = ${lit(f.id)}`);
+      const zl = await porte.abfrage(`zeile:${f.id}`, `select daten, geaendert_am from public.kv_zeilen where schluessel = ${lit(KEY)} and eintrag_id = ${lit(f.id)}`);
       const sp = await porte.abfrage(`spiegel:${f.id}`, `select daten from public.ausgangsdokumente where id = ${lit(f.id)}`);
       if (zl.some((z) => !gleich(jsonOderNull(z.daten), f.v2))) ecarts.push(`${f.id} : kv_zeilen n'est pas la v2`);
       if (sp.length && sp.some((z) => !gleich(jsonOderNull(z.daten), f.v2))) ecarts.push(`${f.id} : le miroir ausgangsdokumente n'est pas la v2`);
-      const wahr = zl.length > 0 && zl.every((z) => gleich(jsonOderNull(z.daten), f.v2)) && sp.every((z) => gleich(jsonOderNull(z.daten), f.v2));
-      const nachzug = veraltet && wahr;
+      if (!sp.length && spiegelAn) ecarts.push(`${f.id} : aucune ligne au miroir ausgangsdokumente (miroir allumé)`);
+      const wahr = zl.length > 0 && zl.every((z) => gleich(jsonOderNull(z.daten), f.v2)) && (sp.length > 0 || !spiegelAn) && sp.every((z) => gleich(jsonOderNull(z.daten), f.v2));
+      const seitherGeschrieben = seit == null || zl.some((z) => Date.parse(z.geaendert_am) >= seit);
+      const nachzug = veraltet && wahr && seitherGeschrieben;
+      if (veraltet && wahr && !seitherGeschrieben) ecarts.push(`${f.id} : sa ligne kv_zeilen est antérieure au retard déclaré (écrite avant ${new Date(seit).toISOString()}) — le texte devrait la porter`);
       let zurueck = false;
       const kv = await porte.abfrage(`kv:${f.id}`, `select e as fiche from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = ${lit(KEY)} and e->>'id' = ${lit(f.id)}`);
       const kvGut = kv.length === 1 && gleich(jsonOderNull(kv[0].fiche), f.v2);
