@@ -15,3 +15,14 @@
 - Sur src, le delta par fichier a le même patch-id que celui de 4af39b082 (acceptée, preuve 591000e37), sauf
   dt-listen-koepfe.test.jsx : c'est le banc Y3 ajouté.
 - src/__tests__/dokumente-tetes sur la tête : EXIT=0, 22/22. Aucun SQL.
+
+## doku-d123 10b4853c2, ln-l123 946ebad28, admin-a5 e4fe69f30 (rebases sur dcccbfb32)
+patch-id --stable (hors docs), ancienne tête sur a1f95e4a4 / nouvelle sur dcccbfb32 :
+- doku-d123 : 3312a24b5 (= 290fb2b83 + TABLEAU, acceptée par C.aud-doku) a631109e280a / 10b4853c2 a631109e280a
+- ln-l123   : 2de44f552 (acceptée par C.aud-droits et C.aud-doku) 7e03e6a1fd80 / 946ebad28 7e03e6a1fd80
+- admin-a5  : 73993b869 (acceptée par C.aud-droits et C.rel-df) 5019c9844642 / e4fe69f30 5019c9844642
+Le train 23 ne définit aucune de ces fonctions : app_state_datei_urteil, kv_dateien_schreibbar, kv_dateien_ma_urteil,
+app_state_ma_datei, app_state_eigene_ids, app_state_eigener_name, s2_profile_austritt_abgleichen (grep : 0 chacune).
+Au train (A) : droits-fuites ce17d6730 a 2 conflits avec t23 (echtzeitKarte.js, lohn/repository.js). Côté t23,
+b2-tour2-appelants rougit (maId perdu, lohn/repository.js:523-525, mesure B.doku) : prendre le côté droits-fuites.
+Sans 140300 (d772bf88e) : 28 à 30 rouges de cloches médicales.
