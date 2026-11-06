@@ -9,7 +9,7 @@ import { useQuery, replaceEqualDeep } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { kanalZustand } from "../../lib/kanalstatus.js";
-import { notificationsRepository, notifKey } from "./repository.js"; import { ANRUFEN_MA } from "./anrufMa.js";   // anrufen-glocke (B) tour 3
+import { notificationsRepository, notifKey, glockenNachholen } from "./repository.js"; import { ANRUFEN_MA } from "./anrufMa.js";   // anrufen-glocke (B) tour 3
 import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js"; import { erinnerungMarkieren } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -94,7 +94,13 @@ export function glockeHorcherSetzen(qc = queryClient) {
   const sw = typeof navigator !== "undefined" && navigator && navigator.serviceWorker;
   const hoere = (e) => { if (e && e.data && e.data.typ === "push-eingang") qc.invalidateQueries({ queryKey: ["notifications"] }); };
   try { if (sw && typeof sw.addEventListener === "function") sw.addEventListener("message", hoere); } catch { /* pas de worker */ }
-  glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } glockeHorcher = null; };
+  // notif-bout-en-bout A5 : les cloches gardées sans réseau repartent — une
+  // fois au montage, puis à chaque retour du réseau.
+  const nachholen = () => { glockenNachholen().catch((e) => console.warn("[notifications] Glocken nachholen", e)); };
+  const fenster = typeof window !== "undefined" && window && typeof window.addEventListener === "function" ? window : null;
+  try { if (fenster) fenster.addEventListener("online", nachholen); } catch { /* pas de fenêtre */ }
+  nachholen();
+  glockeHorcher = () => { ab(); try { if (sw && sw.removeEventListener) sw.removeEventListener("message", hoere); } catch { /* déjà parti */ } try { if (fenster) fenster.removeEventListener("online", nachholen); } catch { /* déjà parti */ } glockeHorcher = null; };
   return glockeHorcher;
 }
 // ------------------------------------------------------------

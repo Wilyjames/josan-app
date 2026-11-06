@@ -60,3 +60,18 @@ Pas d'e-mail pour les avis, et pas de lot à part. Raisons, tirées du Wortlaut 
 - L'envoi d'e-mails a été remis à plus tard par Wilfrid (335, 01.10, 23h33 : « on va travailler sur le serveur des mail une autres fois »). Le domaine expéditeur n'a ni SPF, ni DKIM, ni DMARC : des avis par e-mail finiraient dans les spams.
 - Un e-mail par avis doublerait le push, contre la règle E5 « pas de spam ».
 À rouvrir le jour où la clause 335 est reprise.
+
+## Tour 3 (06.11, après les comptages prod Q1 à Q5)
+- **Q1 = tables** : E2' (mode kv) n'est pas actif en prod. Le correctif est gardé en file, non urgent.
+- **Q3 : 97 % des avis restent sans push, faute d'appareil relié.**
+  - Couverture de l'invitation (rappels-p2 8c7144316, lecture seule) : l'invite est sur l'écran d'arrivée de CHAQUE profil Dispo (Lage, clause 384) et sur l'écran « heute » du Mitarbeiter. La carte QR apparaît sur PC sans téléphone, l'aide d'installation sur iPhone sans PWA. Les rappels hebdomadaires visent role ∈ {disposition, mitarbeiter} : ce sont les seuls rôles de compte en prod (Q2). Aucun trou par rôle ni par appareil. Les 97 % viennent de ce que rappels-push n'est pas encore en prod.
+  - **D1 (nouveau)** : indicateur « 📵 N von M Mitarbeitern erhalten keine Push-Nachricht » dans la cloche de la Dispo, qui sépare « Kein Handy verbunden » et « Kein App-Konto ». Il repose sur la RPC push_erreichbarkeit() (migration 20261107120100, non posée, droit plan.select ou plan.write). Elle ne renvoie que la clé et le nom, jamais un endpoint.
+- **Q4 dokumente-ablauf** : pas de nouveau cron. Le rôle est tenu par ma-fristen-glocken (actif) et par waechter-uhr (qui appelle dokumente_ablauf_pruefen si waechter_uhr.aktiv). Q6 demandé à A.
+- **A5 (audit)** : file de reprise persistante dans tabelleSenden (warteschlange.js). Le lot exact est gardé par compte, rejoué au montage et à `online`, oublié après 24 h ; un refus du serveur n'est jamais rejoué. Cela couvre A3 quand l'échec vient du réseau.
+- **A3 (audit)** : branche à part coord/notif-a3, partie de 077e2e1c5 (ma-erreichbarkeit). Le toast d'erreur nomme ceux dont la cloche a échoué.
+
+| Maillon | Avant | Après |
+|---|---|---|
+| Visibilité Dispo de l'injoignable | ✗ | ✓ D1 |
+| Cloche émise hors réseau | ✗ perdue (console.warn) | ✓ rejouée (A5) |
+| Plan senden : cloche perdue | ⚠ muette | ✓ toast err nominatif (A3, branche à part) |
