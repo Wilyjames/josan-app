@@ -13,3 +13,15 @@ sont effacés en fin de lot.
   le rapport ANONYME arrive par le bus à `B.paie`. Harnais d'un cas synthétique livré :
   `src/modules/lohn/__tests__/paie-reelle/fall.js` (`rejoueFall`, mêmes portes que le Schirm) et son banc
   `paie-reelle-harnais.test.js` 6/6 vert (EXIT=0). En attente du rapport.
+- 06.11 · 21:50Z · paquet CALCUL/EXPORT de C.aud-lohn (9643f0321), pris sur ordre de B en attendant le rapport de A :
+  - FAIT (banc rouge → vert, mutants tués) : L-M4 VMA par jour civil · L-M3 Nachweis par type de règle (ligne SONST) ·
+    L-M8 Freigabe garde son Brutto (périmée si le mois change) · L-M7 Statistik/GF-Cockpit = porte de la paie
+    (`buildGeld` `lohnZaehlt`, `useLohnZaehlt`, sans `bisTag`) · m7 `geld.sd` → `sd.mindestAusAb` · m5 Schicht
+    Beginn = Ende : 0 € tenu (ArbZG) + anomalie Prüfassistent « hoch ».
+  - L-B3 : module `datevGrundlage.js` livré ; la porte App.jsx (17 remplacements purs, 22520 tenu) attend le JETON de A.
+  - NON RETENUS, avec raison : L-M5 (l'ÜZ journalier 25 % > 8 h reste : décisions de Wilfrid des 30.10 et 04.11,
+    postérieures au Wortlaut 154 qui vise les heures au-delà du contrat ; et ses fiches réelles le paient) · m4
+    (Wortlaut 153 : la grille de prod est la règle, « aucune donnée à changer » ; 10 bancs tiennent le standard) ·
+    m9 (le DATEV sort SZ et FZ sur deux Lohnarten ; la part steuerfrei est l'affaire du Steuerberater, Wortlaut 159).
+  - merge-tree avec coord/lohn-buero (36d93a677) et coord/zf01 (a53fed10e) : 0 conflit ; les 13 rouges du trio
+    existent sur coord/lohn-buero seul.
