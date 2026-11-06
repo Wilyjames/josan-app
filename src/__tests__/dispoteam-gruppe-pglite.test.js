@@ -155,4 +155,27 @@ describe("Gruppe « Dispo » (20261106150100)", () => {
     }
     expect((await un("select count(*)::int as n from public.dispo_gruppe_nachrichten where id like 'art-nein-%'")).n).toBe(0);
   });
+  it("MJ-A (relecture finale) : le titre du push suit LA règle des noms du client — jamais un e-mail ; fonction → « Gemeinsames Konto » ; rien → « Kollege »", async () => {
+    const K = (i) => `00000000-0000-4000-8000-0000000001a${i}`;
+    const faelle = [
+      [K(1), "eva.x@example.test", "eva.x@example.test", "Dispo · Eva"],          // un « nom » qui est un e-mail : nom tiré de l'adresse
+      [K(2), "dispo@josan.example", null, "Dispo · Gemeinsames Konto"],           // adresse de fonction
+      [K(3), "anna.meier@example.test", null, "Dispo · Anna"],                    // sans nom : de l'adresse
+      [K(4), "p.nom@example.test", "", "Dispo · P. Nom"],                         // initiale : le nom entier
+      [K(5), "teamleiter@example.test", "  ", "Dispo · Gemeinsames Konto"],       // un rôle n'est pas un nom
+      [K(6), "jo.o'brien@example.test", null, "Dispo · Jo"],
+      [K(7), "x9@example.test", "Lena Maria Groß", "Dispo · Lena"],
+    ];
+    for (const [id, email, name] of faelle) {
+      await db.query("insert into auth.users (id, email) values ($1, $2)", [id, email]);
+      await db.query("insert into public.profiles (id, email, role, drole, droles, aktiv, name) values ($1, $2, 'disposition', 'verwaltung', '{}', true, $3)", [id, email, name]);
+    }
+    const titel = [];
+    for (const [id] of faelle) {
+      await alsNutzer(id, () => q("select public.dispo_gruppe_senden($1, '{\"text\":\"x\"}'::jsonb)", ["mja-" + id.slice(-2)]));
+      titel.push((await un("select titel from public.notifications where quelle_id = $1", ["dg:mja-" + id.slice(-2) + ":konto:" + TOM])).titel);
+    }
+    expect(titel).toEqual(faelle.map((f) => f[3]));
+    expect(titel.join(" ")).not.toContain("@");
+  });
 });

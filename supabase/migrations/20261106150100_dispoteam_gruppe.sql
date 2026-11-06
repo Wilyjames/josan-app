@@ -102,6 +102,56 @@ grant execute on function public.dispo_gruppe_lesen(timestamptz) to authenticate
 
 -- Senden : als ICH (auth.uid()), nie als jemand anderes ; idempotent je id.
 -- Danach die Glocke an jedes andere Mitglied, das nicht stumm ist.
+-- MJ-A (relecture finale 06.11) : LA règle des noms du client (roles.js personName), côté
+-- serveur, pour le titre du push : nom propre (un « nom » qui contient @ est VIDE) → nom tiré
+-- de l'adresse (« anna.meier » → « Anna Meier », initiale « P. », coupé au +) → « Kollege » ;
+-- une adresse de fonction ou un rôle n'est jamais un nom : « Gemeinsames Konto ». JAMAIS
+-- l'e-mail. Le titre prend le premier mot (« Dispo · Anna »), sauf une initiale (« P. Nom »).
+create or replace function public.dispo_anzeige_vorname(p_name text, p_email text)
+returns text
+language plpgsql
+immutable
+set search_path = ''
+as $$
+declare
+  v_n    text := btrim(coalesce(p_name, ''));
+  v_a    text := '';
+  v_src  text;
+  v_tok  text;
+  v_teil text[];
+  v_f    text;
+  v_w    text;
+  v_fw   text[] := array['dispo','admin','master','info','office','kontakt','buero','service','test','chef','team','zentrale','disposition',
+    'chefin','teamleiter','einsatzleiter','statistiker','kraftstoff','fuhrpark','verwaltung','lohn','material','lnb','projektmanager',
+    'unterkunft','fahrgemeinschaft','qm','administrator','geschaeftsfuehrung','einsatzleitung','lohnbuchhaltung','materialwirtschaft',
+    'ln-management','qualitaetsmanagement'];
+begin
+  if position('@' in v_n) > 0 then v_n := ''; end if;
+  if v_n <> '' then
+    v_w := split_part(regexp_replace(v_n, '\s+', ' ', 'g'), ' ', 1);
+    return case when v_w ~ '^.\.$' then regexp_replace(v_n, '\s+', ' ', 'g') else v_w end;
+  end if;
+  foreach v_src in array array[coalesce(p_email, ''), coalesce(p_name, '')] loop
+    exit when v_a <> '';
+    v_teil := '{}';
+    foreach v_tok in array regexp_split_to_array(split_part(split_part(btrim(v_src), '@', 1), '+', 1), '[._[:space:]]+') loop
+      v_tok := regexp_replace(regexp_replace(v_tok, '[^[:alpha:]''’-]', '', 'g'), '^[''’-]+|[''’-]+$', '', 'g');
+      continue when v_tok = '';
+      v_teil := v_teil || case when length(v_tok) = 1 then upper(v_tok) || '.' else initcap(v_tok) end;
+    end loop;
+    v_a := coalesce(array_to_string(v_teil, ' '), '');
+  end loop;
+  if v_a = '' then return 'Kollege'; end if;
+  foreach v_src in array array[v_a, split_part(v_a, ' ', 1)] loop
+    v_f := btrim(replace(replace(replace(replace(lower(v_src), 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss'));
+    if v_f = any (v_fw) then return 'Gemeinsames Konto'; end if;
+  end loop;
+  v_w := split_part(v_a, ' ', 1);
+  return case when v_w ~ '^.\.$' then v_a else v_w end;
+end;
+$$;
+grant execute on function public.dispo_anzeige_vorname(text, text) to authenticated, service_role;
+
 create or replace function public.dispo_gruppe_senden(p_id text, p_inhalt jsonb)
 returns jsonb
 language plpgsql
@@ -130,7 +180,7 @@ begin
   end if;
   insert into public.dispo_gruppe_vermerke (nachricht_id, profil, zugestellt_am, gelesen_am) values (p_id, ich, now(), now())
   on conflict do nothing;
-  select coalesce(nullif(split_part(btrim(coalesce(p.name, '')), ' ', 1), ''), 'Kollege') into v_vorname
+  select public.dispo_anzeige_vorname(p.name, p.email) into v_vorname   -- MJ-A : jamais un e-mail
     from public.profiles p where p.id = ich;
   for m in select p.id from public.profiles p
             where public.dispo_gruppe_mitglied(p.id) and p.id <> ich
