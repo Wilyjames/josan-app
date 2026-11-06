@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 03:42 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 03:50 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. Relancé à 01:35 UTC avec les décisions du coordinateur de 01:33 (wf_12c60431-544), en local, sans base réelle, sans suppression de données ni droit touché :
@@ -33,7 +33,7 @@
     - Le bloquant : le point (4) du coordinateur n'est pas tenu. La CSS servie n'est pas identique octet pour octet, commentaires mis à part, parce que les 19 feuilles de src/styles/refonte/ passent aussi par l'étape des blancs (cssLeerraumKuerzen). L'auteur l'avait décidé seul.
     - S'y ajoutent 4 mineurs : ④ trop étroit, la neutralité des blancs non gardée par le banc, le point (3) tenu au niveau des modules et pas des octets de dist, le motif « .+ » trop large.
     - Le tour 2 est en cours. Une fois le correctif accepté, je vérifie aussi, cueilli sur la tête de K3, que les commentaires de la refonte qui citent Wilfrid (GO 03:05 : basis.js:44, dispo.js:172, verwaltung.js:102) ne partent plus dans le paquet ;
-  - 8 : la relecture post-prod. Depuis 02:35 UTC, les 5 angles sont rendus ; bancs-larges est ACCEPTÉ : 1174 fichiers verts sur 1175, 15 759 tests. Le seul rouge, sim5-t6u-cascade-16:241, est déjà rouge en prod et déclenché par 7aed5e9b6 (train 19) ; le périmètre de K3, 387 fichiers, est tout vert. Contre-vérification de bancs-larges en cours. Avant, il y avait 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
+  - 8 : la relecture post-prod est FINIE (02:42 UTC). Pas de motif de retour arrière, UN bloquant pour la prochaine prod (r355), des mineurs : voir « 8 FINI » plus bas ;
   - 6 : la garde d5 complète : sa contre-vérification l'a REJETÉE à 01:36 UTC. Elle exigeait la forme d'un appel, pas l'appel effectif : 15 évasions neuves et 7 faux rouges. Un 2e tour est en cours directement sur a1af85c58 (4 fermetures statiques ou exécution avec doublures, faux rouges FR02, FR03 et FR05 corrigés, bloc « CE QU'ELLE NE PROUVE PAS » exact), avec ed9777fb2 si c'est sûr. Il remplace le portage ;
   - s53, 2e tour : la relecture #1 (02:36 UTC) a REJETÉ c46fea429, qui ne change que le banc. Trois bloquants :
     - 31 évasions neuves non déclarées laissent ③ vert alors que « + Baustelle » n'est pas offert ou est caché ;
@@ -99,7 +99,24 @@
   - Ma fusion : 4822a0644 = 9d79b9928 + 6fe37fbd0 en une étape, chaîne rejouée.
   - Comparée à ta tête 1b34eef3e (deux fusions, deux chaînes) : **le code est identique, diff vide hors docs**. Les 13 tables engendrées ne diffèrent que par l'horodatage et la tête notée dans JOUBAR ; les comptes sont les mêmes.
   - Ses bancs, arrêtés exprès à 163/1812 (163 verts) : la relecture du staging (8) rejoue les bancs sur 1b34eef3e.
-- 8 EN COURS : relecture adverse **post-prod** de la refonte (1b34eef3e), lancée à 23:52 Berlin. La refonte est passée en prod à 00:01 sur le go de Wilfrid ; le relu est donc ce qui tourne.
+- 8 FINI (02:42 UTC) : relecture adverse **post-prod** de la refonte (1b34eef3e), lancée à 23:52 Berlin. La refonte est passée en prod à 00:01 sur le go de Wilfrid ; le relu est donc ce qui tourne. 5 angles et 5 contre-vérifications, 9 agents.
+  - **VERDICT FINAL : aucun motif de retour arrière, UN bloquant pour la prochaine prod (r355), des mineurs.**
+    - fusions : ACCEPTÉ ; contre-vérification ACCEPTÉE.
+    - hors-aspect : ACCEPTÉ, 5 mineurs ; contre-vérification ACCEPTÉE, avec des corrections de détail. Le vrai défaut d'accessibilité de menue-suche : son aria-label écrase le libellé visible « Suchen … » (WCAG 2.5.3, niveau A). 5f4bd99d2 ne le règle pas ; retirer l'aria-label suffirait.
+    - build-identité : ACCEPTÉ, 1 mineur ; contre-vérification ACCEPTÉE.
+    - bancs-adaptés : REJETÉ, et le rejet tient à la contre-vérification.
+      - Le banc r355 ③ simule un nettoyage des commentaires que le build ne fait pas : les 188 commentaires de la refonte (14 441 caractères) partent en prod, et 22 618 caractères à 619957b73. Le correctif r355 est au tour 2.
+      - 6 mineurs : kontrast-kopfzeile, wortlaut-444, ui-bilanz, schrift-einheitlich, annonce incomplète, styles-zitate.
+    - bancs-larges : ACCEPTÉ, 2 mineurs ; contre-vérification ACCEPTÉE.
+      - 1174 fichiers verts sur 1175, 15 759 tests.
+      - Le seul rouge, sim5-t6u-cascade-16:241, est une épingle de longueur rouge depuis 7aed5e9b6 (train 19), et aussi sur 4bc7f3320. Il est chez moi au train 22.
+      - La refonte a changé 19 bancs pour 8 annoncés ; _harmonie.js assouplit le verdict « geaendert » de 15 bancs.
+  - **Non regardé par les angles** (le coordinateur prend les trois premiers, 03:19 Berlin) :
+    - les display:none, overflow et pointer-events de la refonte face aux ancres ;
+    - les hex et rgba hors palette (MIT_PALETTE_JETONS) ;
+    - avantApres face à juge-de-vague ;
+    - signalé en dernier : 34 bancs qui atteignent ModulKopf.jsx ou ZentraleBand.jsx par un seul import n'ont jamais été joués sur 1b34eef3e (7 rendent un composant) ; et le « 488 fichiers, 0 rouge » de B ne contient pas sim5, rouge sur 4bc7f3320.
+  - **Écart de règle, dit franchement.** Ce script de relecture datait d'avant le gel. À 02:36 UTC, sa dernière contre-vérification a fait un GET STATIQUE de l'index du staging pour lire le nom du paquet servi. L'app n'a pas été exécutée, la base n'a pas été touchée. C'est pourtant contraire à « ne compare plus le staging à la prod ». Le hotfix, d5 et la relecture K3 portent la règle du gel ; tuto-retour la portera à sa reprise. Les autres scripts n'appellent aucun réseau.
   - **Build** : 1b34eef3e rebâti ici. Les 121 fichiers d'assets servis sont identiques à l'octet près (index-DcAJKrTi.js, sha256 bedee461…) ; staging = prod. Même preuve pour ca85b48a4, le train 20.
   - **Tri utilisateurs** (droits, écritures, LN, Lohn) : aucun bloquant.
     - roles.js inchangé ; aucun fichier serveur, de migration ou de droits.
