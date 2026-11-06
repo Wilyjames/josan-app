@@ -299,6 +299,15 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   it("la consigne reste affichée sous les boutons, et l'envoi pose la date d'envoi", () => {
     expect(APP).toMatch(/kopiertHinweis&&kopiertHinweis\.fuer===cur&&<div className="hint wax-kopiert no-print">/);
     expect(bild).toMatch(/gesendet\(\)/);
-    expect(APP).toMatch(/const gesendet=\(\)=>setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);
+    // 06.11.2026 · recalé, diffs NOMMÉS et VOULUS : 12226e080 (LAUF 4 · ma-erreichbarkeit,
+    // tour 6, règle B1' du coordinateur) puis ba638f50a (tour 8, m1). L'envoi pose
+    // toujours la date d'envoi, sur l'état courant (`...waState`), mais seulement sous les
+    // clés que le texte envoyé solde vraiment (`waEintraege`) : `curKey` seul marquait
+    // « reçues » les cellules d'un homonyme absentes du texte. Le comportement de
+    // `waEintraege` est gardé par src/__tests__/ma-erreichbarkeit/tour8-mj1b-m1-m2.test.jsx.
+    // Tour 9 (même lot) : le geste passe par `waGesendet` — la liste des orphelines part
+    // d'abord dans state:wa_ohne, puis les clés ; un refus se DIT (toast) et ne pose rien.
+    // Comportement : src/__tests__/ma-erreichbarkeit/tour9-wa-ohne-kv-spiegel-pglite.test.js.
+    expect(APP).toContain('const gesendet=()=>{waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});};');
   });
 });

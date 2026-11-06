@@ -163,7 +163,11 @@ describe("écran MA historique", () => {
     await setzen(db, "state:conf", { "KW43_bert brandt": "2026-10-20", "KW42_Anna  Arndt": "2026-10-13" });
     ok(await aendern(db, "anna", "state:conf", (c) => ({ "KW43_bert brandt": c["KW43_bert brandt"], "KW42_anna arndt": "2026-10-13" })));
     ok(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
-    nein(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
+    // DROITS-FUITES B1 (06.11.2026) : la clé d'un autre n'est plus dans sa vue (part « ma ») — la retirer
+    // ne change rien ; l'écrire avec une autre valeur est refusé (trg_15).
+    ok(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
+    expect((await lesen(db, "state:conf")).value["KW43_bert brandt"]).toBe("2026-10-20");
+    nein(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_bert brandt": "2026-01-01" })));
     nein(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_bert brandt": { schichten: {} } }), {}));
     ok(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "ok" } } } }), {}));
   });
@@ -183,7 +187,10 @@ describe("écran MA historique", () => {
   it("state:qualis, state:verf : les siennes", async () => {
     await setzen(db, "state:qualis", [{ id: "q1", maId: "bert-b", name: "Schweißer" }]);
     ok(await aendern(db, "anna", "state:qualis", (l) => [...l, { id: "q2", maId: "anna-a", name: "Kran" }]));
-    nein(await aendern(db, "anna", "state:qualis", (l) => l.filter((x) => x.id !== "q1")));
+    // DROITS-FUITES B1 : la qualification d'un autre n'est plus dans sa vue — la retirer ne change rien.
+    ok(await aendern(db, "anna", "state:qualis", (l) => l.filter((x) => x.id !== "q1")));
+    expect((await lesen(db, "state:qualis")).value.find((x) => x.id === "q1")).toEqual({ id: "q1", maId: "bert-b", name: "Schweißer" });
+    nein(await aendern(db, "anna", "state:qualis", (l) => [...l, { id: "q1", maId: "bert-b", name: "gefälscht" }]));
     ok(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "anna-a": { "2026-10-22": "nein" } }), {}));
     nein(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "bert-b": { "2026-10-22": "nein" } }), {}));
   });
@@ -344,14 +351,17 @@ describe("garde-fous généraux", () => {
     ok(await schreiben(db, "dispo", "state:hinweise", { x: 1 }));
   });
   it("la version ne saute pas (CAS de tous les postes)", async () => {
-    const vor = await lesen(db, "state:verf");
+    // DROITS-FUITES B1 (06.11.2026) : state:verf est cachée au MA (part « ma ») ; la garde se prouve
+    // sur une clé qu'il lit et écrit encore.
+    if (!(await lesen(db, "state:notifstatus"))) await setzen(db, "state:notifstatus", {});
+    const vor = await lesen(db, "state:notifstatus");
     let fehler = null;
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: U.anna, role: "authenticated" })]);
     await db.exec("set role authenticated");
-    try { await db.query("update public.app_state set version = 999999 where key = 'state:verf'"); } catch (e) { fehler = e; }
+    try { await db.query("update public.app_state set version = 999999 where key = 'state:notifstatus'"); } catch (e) { fehler = e; }
     finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
     expect(fehler && fehler.code).toBe("42501");
-    expect((await lesen(db, "state:verf")).version).toBe(vor.version);
+    expect((await lesen(db, "state:notifstatus")).version).toBe(vor.version);
   });
   it("leviers : la règle éteinte, puis la garde entière", async () => {
     await q("update public.app_state_ma_schreibregel set scharf = false where muster = 'state:qualis'");

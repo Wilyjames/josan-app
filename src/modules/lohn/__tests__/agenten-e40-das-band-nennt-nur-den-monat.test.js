@@ -188,7 +188,8 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
   });
 
   it("le `useMemo` dépend du mois calculé — sinon la carte vieillirait d'un mois", () => {
-    expect(ECRAN).toContain("}, [vwQ.data, sd, res]);");
+    // DROITS-FUITES B2 (06.11.2026) : + medTakt — la carte se refait aussi quand le serveur rend son oui / non médical.
+    expect(ECRAN).toContain("}, [vwQ.data, sd, res, medTakt]);");
   });
 
   it("les trois lecteurs lisent toujours CETTE carte, sous l'identité", () => {

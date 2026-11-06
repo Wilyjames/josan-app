@@ -161,7 +161,7 @@ describe("E6 ③ bis · « Fehlende Unterschrift anfordern » : rappels J+2 / J+
   });
   it("la tâche quotidienne ma_fristen_glocken l'appelle dans son propre bloc", async () => {
     const r = (await eins(`select public.ma_fristen_glocken($1::date) r`, [await heutePlus(0)])).r;
-    expect(Object.keys(r).sort()).toEqual(["dokumente", "ln_unterschrift", "ln_unterschrift_fehlt", "unterweisung"]);
+    expect(Object.keys(r).sort()).toEqual(["bestaetigung", "dokumente", "ln_unterschrift", "ln_unterschrift_fehlt", "unterweisung"]);   // 5e bloc : 20261106120600 (LAUF 4 · D4)
     expect(r.ln_unterschrift_fehlt.lauf).toBe("gelaufen");
   });
 });

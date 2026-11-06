@@ -9,6 +9,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { verborgenFuer, teilAendern } from "../droits-fuites/_teil-schreiben.js";
 
 const MA = "00000000-0000-4000-8000-00000000c201";
 const EL = "00000000-0000-4000-8000-00000000c202";
@@ -22,7 +23,19 @@ const als = async (sub, t, p) => {
 const tag = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
 const eintrag = (d, u, st, ts) => ({ v: `${d}|${u}|B|T|F`, st, ts: ts || new Date().toISOString(), snap: { b: "B", d, f: "F", t: "T", u }, quelle: "app" });
 const wert = (schichten) => JSON.stringify({ "02.11-08.11.26_anna": { ts: new Date().toISOString(), schichten } });
-const setze = (wer, schichten) => als(wer, "update public.app_state set value = $1, version = version + 1 where key = 'state:conf2'", [wert(schichten)]).then(() => null, (e) => String(e.message || e));
+// DROITS-FUITES B1 (06.11.2026) : state:conf2 est cachée au Mitarbeiter (part « ma ») — le client écrit sur SA part.
+const sitzung = (wer) => async (fn) => {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: wer, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+};
+const setze = async (wer, schichten) => {
+  if (await verborgenFuer(db, sitzung(wer), "state:conf2")) {
+    const r = await teilAendern(db, sitzung(wer), "state:conf2", () => JSON.parse(wert(schichten)));
+    return r.ok ? null : r.message;
+  }
+  return als(wer, "update public.app_state set value = $1, version = version + 1 where key = 'state:conf2'", [wert(schichten)]).then(() => null, (e) => String(e.message || e));
+};
 const basis = async (schichten) => roh("update public.app_state set value = $1, version = version + 1 where key = 'state:conf2'", [wert(schichten)]);
 
 beforeAll(async () => {

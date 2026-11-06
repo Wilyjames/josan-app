@@ -225,7 +225,7 @@ describe("E6 ③ · LN zur Unterschrift : la demande (client), les rappels et le
 describe("E6 ④ · la tâche quotidienne", () => {
   it("ma_fristen_glocken rend les trois passages, chacun dans son bloc", async () => {
     const r = (await eins(`select public.ma_fristen_glocken($1::date) r`, [TAG])).r;
-    expect(Object.keys(r).sort()).toEqual(["dokumente", "ln_unterschrift", "ln_unterschrift_fehlt", "unterweisung"]);   // 4e bloc : 20261105050100
+    expect(Object.keys(r).sort()).toEqual(["bestaetigung", "dokumente", "ln_unterschrift", "ln_unterschrift_fehlt", "unterweisung"]);   // 4e bloc : 20261105050100 ; 5e bloc : 20261106120600 (LAUF 4 · D4)
     expect(r.dokumente.lauf).toBe("gelaufen");
     expect(r.unterweisung.lauf).toBe("gelaufen");
     expect(r.ln_unterschrift.lauf).toBe("gelaufen");

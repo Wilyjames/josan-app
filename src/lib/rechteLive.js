@@ -10,8 +10,15 @@
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { rechteAbonnieren, rechteStand } from "./rechteSpeicher.js";
+import { medizinProfilSetzen, medizinAbonnieren, medizinStand } from "../modules/verwaltung/medizinUrteil.js";
 
-/** Le numéro de la table vivante ; un composant qui l'appelle rend à chaque changement. */
-export function useRechteStand() {
+/** Le numéro de la table vivante ; un composant qui l'appelle rend à chaque changement.
+ *  DROITS-FUITES B2 (06.11.2026) : avec `drole`, la racine Dispo pose aussi le profil
+ *  de la session pour le oui / non médical du serveur (verwaltung/medizinUrteil.js) et
+ *  rend de nouveau quand une réponse arrive — les portes (plan, Teamleiter, paie) se
+ *  relisent dans la même passe. */
+export function useRechteStand(drole) {
+  if (drole !== undefined) medizinProfilSetzen(drole);
+  useSyncExternalStore(medizinAbonnieren, medizinStand, medizinStand);
   return useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);
 }

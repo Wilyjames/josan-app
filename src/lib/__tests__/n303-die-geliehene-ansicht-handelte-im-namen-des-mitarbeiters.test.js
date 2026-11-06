@@ -295,7 +295,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP, "la vue empruntee ecrirait de nouveau a sa place")
       .toMatch(/const idb=\(bdNeu&&me&&!nurLesen\)\?bdId:null;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
-    expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
+    expect(APP).toMatch(/onLegacy:\(alleGruen,zelle\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);   // LAUF 4 · M3 : la clé v1 est celle de la CELLULE (2e argument)
     // l'assistant de premier démarrage n'est plus consommé à sa place
     expect(APP).toMatch(/\{me&&!me\.setupOk&&!nurLesen&&<FirstLogin/);
   });

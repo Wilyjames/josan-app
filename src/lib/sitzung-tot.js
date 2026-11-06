@@ -123,7 +123,13 @@ export const SITZUNG_SCHONFRIST_MS = 5000;
 let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
 
 /** Rendu : `true` si c'est CE signalement qui a mis fin à la session. */
+//  LAUF 4 · ma-erreichbarkeit · tour 7 (m2) — un COMPTEUR de signalements, grâce
+//  comprise : il ne change rien à ce que fait la fonction ; il laisse un lecteur
+//  savoir qu'un 401 est passé PENDANT sa lecture (verwaltung/urlaubFreigabenLesen.js).
+let meldungen = 0;
+export function sitzungTotMeldungen() { return meldungen; }
 export function sitzungTotMelden(jetzt = Date.now()) {
+  meldungen += 1;
   if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
   try {

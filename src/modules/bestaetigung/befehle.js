@@ -21,7 +21,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 import {
   sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
   wochenStatus, legacyProjektion, wochenBilanz,
-  rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
+  rueckwirkendeFaellige, RUECKWIRKEND_TEXT, wochenAuftraege,
 } from "./logic.js";
 import { istRueckwirkend } from "./rueck.js";
 import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
@@ -57,6 +57,42 @@ import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 import { tt } from "../../i18n.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
+
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE MOTIF D'UN REFUS, EN CODE.
+//  Le texte du refus est traduit (tt) et peut nommer des personnes ; la charge
+//  utile ne garde que le code, reconnu sur la phrase-clé allemande ET sur sa
+//  traduction courante. L'acteur de l'entrée reste celui du journal d'audit
+//  (la personne qui fait le geste — décision de la coordination, tour 2).
+// ------------------------------------------------------------
+const MOTIVE = [
+  ["schicht_vorbei", "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."],
+  ["schicht_vorbei", RUECKWIRKEND_TEXT],
+  ["andere_person", "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden"],
+  ["grund_fehlt", "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen"],
+  ["schicht_fehlt", "Schicht oder Woche fehlt"],
+  ["unbekannte_antwort", "Unbekannte Antwort"],
+  ["vertretung_ohne_name", "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung"],
+];
+export function ablehnungsMotiv(schritt, text) {
+  const t = String(text || "");
+  for (const [code, satz] of MOTIVE) if (t === satz || t === tt(satz)) return code;
+  //  Tour 2 : les gardes du magasin (repository.js, antwortRechtFehler) écrivent
+  //  une phrase qui NOMME les personnes — on la reconnaît à son début.
+  if (t.startsWith("Nur die eigene Schicht")) return "andere_person";
+  if (t.startsWith("Keine Berechtigung")) return "keine_berechtigung";
+  if (schritt === "rechte") return "keine_berechtigung";
+  if (schritt === "schreiben") return "schreiben_fehlgeschlagen";
+  return "sonstiges";
+}
+const ablehnungsEintrag = ({ befehl, week, status, stellvertretend, drole }, schritt, text) => {
+  const motiv = ablehnungsMotiv(schritt, text);
+  return { aktion: "bestaetigung_verweigert", domaene: "bestaetigung",
+    rolle: drole ? String(drole) : null, grund: motiv,
+    ref: { tag: (week && week.tag) || null },
+    details: { befehl, schritt, motiv, status: STATI.includes(status) ? status : null,
+      stellvertretend: !!stellvertretend } };
+};
 
 /** ⑦ — les deux clés que TOUTE réponse fait bouger. Ciblées (§14.4) : la
  *  semaine concernée, jamais l'application entière. */
@@ -167,6 +203,11 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
     return null;
   },
 
+  //  LAUF 4 · D6 — le refus, journalisé : la charge utile est un CODE de
+  //  motif, l'étape, le statut demandé, la semaine (ni le nom de la Schicht, ni
+  //  maId, ni le texte libre tapé) ; l'acteur est celui du journal d'audit.
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),
+
   schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
     bestaetigungRepository.antwort({
       tag: week.tag, name: einsatz.name, monday: week.monday,
@@ -221,10 +262,14 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
     return null;
   },
 
-  schreiben: ({ week, name, faellige }) =>
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),   // LAUF 4 · D6
+
+  // LAUF 4 · M3 : `name` est le nom de la CELLULE (clé conf2) ; `maId`, celui
+  // de la session — la porte du magasin s'en sert quand les deux noms divergent.
+  schreiben: ({ week, name, faellige, maId = null }) =>
     bestaetigungRepository.wocheBestaetigen({
-      tag: week.tag, name, monday: week.monday, faellige,
-      alleSchichten: alleSchichtenVon(week, name),
+      tag: week.tag, name, monday: week.monday, faellige, maId: maId || null,
+      alleSchichten: alleSchichtenVon(week, name, maId),
     }),
 
   auswirkungen: ({ week, name }) => wochenWirkung(week, name),
@@ -358,3 +403,32 @@ export const projektionAus = (auswirkungen = []) => {
   return w ? !!w.alleGruen : null;
 };
 export { wKey };
+
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) —
+//  « Ganze Woche bestätigen » pour une personne trouvée par maId : une
+//  écriture par nom de CELLULE, sous wKey(tag, nom de la cellule) — jamais le
+//  nom de la session. Dispo, Lohn, rappels D4, projection droits-fuites et
+//  wochen_bestaetigungen (namens_schluessel du KV) relisent ainsi la
+//  Bestätigung sous la clé qu'ils cherchent déjà. `eigene` : les Schichten
+//  fällig de la personne, { name (cellule), schichtKey, snap, maId }. `beiProjektion(gruen, zelle)` :
+//  la projection v1 de chaque clé, pour l'hôte legacy.
+// ------------------------------------------------------------
+//  Tour 3 (R6) — la réponse UNITAIRE : la projection v1 (state:conf) se pose
+//  sous le nom de la CELLULE répondue (einsatz.name), jamais sous celui de la
+//  session. Rend [gruen, nom de cellule] pour l'hôte, ou null.
+export function antwortProjektion(auswirkungen, einsatz) {
+  const gruen = projektionAus(auswirkungen);
+  return gruen == null ? null : [gruen, einsatz && einsatz.name];
+}
+
+export async function wocheNachZellenBestaetigen({ week, eigene, maId = null, beiProjektion = null }) {
+  let n = 0;
+  for (const { name: zelle, faellige } of wochenAuftraege(eigene || [])) {
+    const { auswirkungen } = await wocheBestaetigen({ week, name: zelle, faellige, maId: maId || null });
+    const gruen = projektionAus(auswirkungen);
+    if (beiProjektion && gruen != null) beiProjektion(gruen, zelle);
+    n += faellige.length;
+  }
+  return n;
+}

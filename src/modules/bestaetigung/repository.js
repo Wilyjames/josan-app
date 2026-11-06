@@ -77,12 +77,12 @@ export const FAELLE_KEY = "state:planungsfaelle"; // miroir KV de planungs_faell
 //  La garde est posée sur le repository EXTERNE, avant la RPC : un refus
 //  n'écrit ni en KV ni sur le serveur.
 // ============================================================
-function antwortRechtFehler(name) {
+export function antwortRechtFehler(name, maId = null) {
   const a = verlaufAkteur();
   const drole = a && a.drole ? String(a.drole).trim() : "";
   if (!drole) return null;
   if (drole === "mitarbeiter") {
-    if (!a.name || !name || gleicherName(a.name, name)) return null;
+    if (!a.name || !name || gleicherName(a.name, name) || (a.maId && maId && clean(a.maId) === clean(maId))) return null;   // LAUF 4 · D3 (06.11) : nom de cellule ≠ fiche — le maId de la SESSION égal au maId effectif de la Schicht suffit
     return `Nur die eigene Schicht: ${a.name} kann nicht für ${name} antworten — stellvertretend antwortet die Einsatzplanung`;
   }
   if (darfSchreiben("bestaetigung", drole, schreibRechteAktuell())) return null;
@@ -340,7 +340,7 @@ const _bestaetigungRepositoryRoh = {
   /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
   async antwort(args) {
     // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
-    const rf = antwortRechtFehler(args && args.name);
+    const rf = antwortRechtFehler(args && args.name, args && args.maId);
     if (rf) throw new Error(rf);
     // 16.10.2026 · BUGS-947 S098-1 — ET LE MOTIF AUSSI AVANT LA RPC. La
     // garde `ablehnungGrundFehler` vivait dans `kv.antwort`, c'est-à-dire
@@ -378,7 +378,7 @@ const _bestaetigungRepositoryRoh = {
   /** @rueckweg zuruecknehmen — la semaine se reprend jour par jour. */
   async wocheBestaetigen(args) {
     // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
-    const rf = antwortRechtFehler(args && args.name);
+    const rf = antwortRechtFehler(args && args.name, args && args.maId && (args.faellige || []).length && (args.faellige || []).every((f) => f && clean(f.maId || "") === clean(args.maId)) ? args.maId : null);   // LAUF 4 · M3 : nom de CELLULE ≠ session — le maId de session vaut s'il est celui de CHAQUE Schicht
     if (rf) throw new Error(rf);
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
