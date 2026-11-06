@@ -2,7 +2,9 @@
 
 Pour le coordinateur, seul à poser. Rien ici n'a été joué sur une base réelle.
 Source : `coord/droits-fuites` à `082aefc7d` (= `be5a085fb`, le RENDU T3, plus le rollback de 120500 rendu compatible avec anrufen).
-Contrôles : `docs/DROITS-FUITES/controles-pose-lecture-seule.sql` (lecture seule, comptes seulement ; validé sur PGlite).
+Script : `scripts/pose/droits-fuites-kit.mjs` (`plan` · `poser <monde> [--anwenden]` · `kontrollen <monde>` · `md5-attendu`). Il pose par l'outil officiel `scripts/v10/balayage/migration-anwenden.mjs` (application, puis registre, puis relecture) et ne fait RIEN sans `--anwenden`.
+Contrôles : `docs/DROITS-FUITES/controles-pose-lecture-seule.sql` (lecture seule, comptes et booléens) + md5 du corps (`prosrc`) des 36 fonctions du lot contre `docs/DROITS-FUITES/kit-md5-attendu.json`.
+Banc : `src/__tests__/droits-fuites/kit-pose-pglite.test.js` — pose sur des données déjà là, contrôles et md5 conformes ; rouge avant la pose ; rejeu ; mauvais ordre (120100 après 120500) vu ; Notschalter B1.
 
 ## 1. Ordre de pose (une seule session)
 
@@ -36,12 +38,13 @@ Entre 120500 et 140300, la fuite m6 est rouverte. D'où :
 
 ## 3. Déroulé : staging → contrôles → rejeu → prod
 
-1. **Staging** : poser 1→7 (§1) dans une transaction par fichier, dans l'ordre. Tout échec (P0001 d'une greffe : « motif introuvable ») = arrêt, rien d'autre ne part.
-2. **Contrôles en lecture seule** sur staging : `controles-pose-lecture-seule.sql`. Attendus : 1 = 6 ; 2 tous vrais ; 3 = 1 ; 4 égaux ; 5 vrais (le m6 seulement après 140300) ; 6 = 7/1/1 ; 7 = 0 ; 8 = 0 après reliage (1 avant, connu).
+1. **Plan** : `node scripts/pose/droits-fuites-kit.mjs plan` (EXIT=0 ; signale 140300 absente).
+2. **Staging, à blanc puis pour de vrai** : `… poser staging`, puis `… poser staging --anwenden`. Un fichier qui rend ≠ 0 (P0001 d'une greffe : « motif introuvable ») arrête la suite. Sans 140300 dans `supabase/migrations`, le script REFUSE (sauf `--ohne-140300`, m6 rouvert en connaissance de cause).
+3. **Contrôles en lecture seule** : `… kontrollen staging` → EXIT=0. Attendus : 1 = 6 ; 2 tous vrais ; 3 = 1 ; 4 égaux ; 5 vrais (m6 après 140300) ; 6 = 7/1/1 ; 7 = 0 ; 8 en information (1 avant reliage, connu ; 0 après) ; md5 : 0 écart (glocke_meldungen jugée par le contrôle 5 quand 140300 est posée).
    Puis les comptes déjà connus : `inventaire-ma-cles-lecture-seule.sql`, `comptage-ist-sans-maid-hors-fenetre.sql` (mesure prod : 106 entrées ist, 0 hors fenêtre).
-3. **Rejeu** : les 6 fichiers sont rejouables (prouvé au T2) ; rejouer 1→7 une seconde fois sur staging, recontrôler (mêmes résultats). `node scripts/db-manifest.mjs staging-abgleich` après pose prod pour réaligner.
-4. **Prod**, sur le go du propriétaire : même ordre, mêmes contrôles. Le client part dans le même train, après 120500.
-5. Après la pose prod : retirer les lignes « ausstehend » 120000…120500 de `supabase/baseline/manifest-abweichungen.json` et réécrire le manifeste (`db-manifest.mjs produktion --schreiben`).
+4. **Rejeu** : `… poser staging --anwenden` une seconde fois (registre : `on conflict do nothing`), puis `… kontrollen staging` → mêmes résultats.
+5. **Prod**, sur le go du propriétaire : `… poser production --anwenden`, puis `… kontrollen production`. Le client part dans le même train, après 120500. Ensuite `node scripts/db-manifest.mjs staging-abgleich`.
+6. Après la pose prod : retirer les lignes « ausstehend » 120000…120500 de `supabase/baseline/manifest-abweichungen.json` et réécrire le manifeste (`db-manifest.mjs produktion --schreiben`).
 
 ## 4. Notschalter et rollback
 

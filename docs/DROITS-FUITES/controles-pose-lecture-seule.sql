@@ -86,10 +86,10 @@ select '7 notifv2 cloches d''une pièce (hors demandes)' as controle, 0 as atten
 union all
 select '7 notifv2 demandes dokument-angefordert (info)', null, count(*) filter (where e ->> 'id' like 'dokument-angefordert:%')::int from n;
 
--- 8. MA actives sans maId : elles ne voient plus rien de leurs lignes (fail-closed). Attendu après reliage : 0
+-- 8. MA actives sans maId : elles ne voient plus rien de leurs lignes (fail-closed). INFORMATION (pas d'écart) ; 0 après reliage
 --    (mesuré avant pose : 1, à relier par le coordinateur).
 --    Même critère que app_state_eigene_ids (120000) : ni mitarbeiter_uuid, ni mitarbeiter_id non vide.
-select '8 MA actives sans maId' as controle, 0 as attendu, count(*)::int as obtenu
+select '8 MA actives sans maId (info ; 0 après reliage)' as controle, null::int as attendu, count(*)::int as obtenu
   from public.profiles p
  where coalesce(p.aktiv, true) and p.role::text = 'mitarbeiter'
    and p.mitarbeiter_uuid is null and nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') is null;
