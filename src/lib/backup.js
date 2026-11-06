@@ -68,7 +68,7 @@
 //  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js";
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision, frischGelesen } from "./storage.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js";   // H3 tour 2 : frischGelesen (fin du fichier, filetGardeLoesen)
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -441,10 +441,10 @@ async function vorWiederherstellungAblegen(bk) {
   // plus de chemin de retour, et c est la verite ; l appelant qui echoue le
   // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
   // montrer un retour qui mentirait.
-  await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
-  for (const k of noms) await sSet(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
+  await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, null);   // H3 tour 2 : `filetSchreiben` = `sSet` qui nomme la cle tombee (fin du fichier)
+  for (const k of noms) await filetSchreiben(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
-  await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
+  await filetSchreiben(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
 }
 
 /** LE FILET ENTIER, pour le retour. Lit l index, puis chaque morceau.
@@ -1298,19 +1298,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
   // (`RUECKWEG_VERLOREN_KEY`) et pour les marques de divergence ; appele sans
   // lui, ces trois traces portaient `null` ou le repli « Wiederherstellung »,
   // alors que l appelant connait la personne.
-  let r;
-  try { r = await backupWiederherstellen(backup, { wer, rolle }); }
-  catch (e) {
-    // H3 — le re-photographiage a pu tomber APRÈS avoir retiré l'index du
-    // filet (`vorWiederherstellungAblegen` l'efface en premier) : le filet
-    // qu'on allait rendre ne vivrait plus qu'en mémoire. On le repose avant
-    // de rendre le refus — best effort, le refus tient sans lui.
-    if (e && e.code === "RUECKWEG_NICHT_GESICHERT") {
-      try { if (!(await vorWiederherstellungBackup())) await vorWiederherstellungAblegen(backup); }
-      catch { /* best effort */ }
-    }
-    throw e;
-  }
+  const r = await backupWiederherstellen(backup, { wer, rolle }).catch((e) => filetZuruecklegen(e, backup));   // H3 : un refus faute de filet repose le filet qu on allait rendre, puis relance le refus (fin du fichier)
   try {
     await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
       akteur: String(wer || "").trim() || null, grund: g,
@@ -1663,7 +1651,7 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
 const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 : `ohneRueckweg` = seconde confirmation explicite (fin du fichier)
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
   nurMaster(rolle);
@@ -1681,7 +1669,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // plus légère n'écrase pas une plus lourde » protège une sauvegarde de
   // secours, mais elle rendrait cet instantané-ci FAUX — l'annulation doit
   // ramener l'instant d'AVANT, fût-il plus maigre, pas un instant plus ancien.
-  let rueckwegVerloren = null;
+  let rueckwegVerloren = null; let filetVorher = null;   // H3 tour 2 : le filet d AVANT ce geste (tete seule), pour savoir si un refus l a detruit
   if (schnappschuss) {
     try {
       // S041-5 — LE FILET NE PORTAIT QUE LE MAGASIN. Sans
@@ -1697,7 +1685,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       });
       if (fotoVor && fotoVor.sicherungId) filet.tabellenSicherungId = fotoVor.sicherungId;
       else if (fotoVor && fotoVor.fehler) filet.tabellenFehler = String(fotoVor.fehler);
-      await vorWiederherstellungAblegen(filet);
+      filetVorher = (await vorWiederherstellungBackup()) || (frischGelesen(VOR_WIEDERHERSTELLUNG_KEY) ? null : "unbekannt"); await vorWiederherstellungAblegen(filet);
       // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
       // n'écrit que s'il y en avait un (même retenue que la coupure S94).
       try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }
@@ -1705,7 +1693,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     } catch (e) {
       const grund = String((e && e.message) || e).slice(0, 300);
       rueckwegVerloren = grund;
-      console.warn("[backup] Schnappschuss vor der Wiederherstellung", e);
+      console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); await filetGardeLoesen(e); if (!ohneRueckweg) await rueckwegAbgelehnt({ grund, wer, obj, filetVorher });   // H3 : REFUS avant tout plan (fin du fichier)
       // La mémoire, puis la ligne. Les deux best-effort : un journal cassé ne
       // transforme pas une restauration en panne — mais il ne l'efface pas non
       // plus du dossier.
@@ -1718,19 +1706,6 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // elle-même s'écrit APRÈS les clés. Celle-ci suit la même règle : elle
       // part avec `backup_wiederhergestellt`, plus bas. La MÉMOIRE, elle, vit
       // hors de la photo et n'a pas ce souci.
-      // H3 (06.11.2026) — UN FILET QUI TOMBE ARRÊTE LE GESTE. On continuait :
-      // toutes les clés écrites, les semaines absentes mises à `null`, les
-      // tranches du journal vidées — un geste présenté comme réversible
-      // devenait irréversible sans que personne l'ait choisi. Désormais on
-      // REFUSE avant de bâtir le plan ; rien de la maison n'est écrit. Seul
-      // `ohneRueckweg: true` (seconde confirmation, côté appelant) passe outre.
-      // Aucune photo ne sera écrite : la ligne du refus peut partir tout de suite.
-      if (!ohneRueckweg) {
-        const err = new Error("Wiederherstellung abgelehnt: der Stand vor der Wiederherstellung konnte nicht gesichert werden — es wurde nichts überschrieben. Grund: " + grund);
-        err.code = "RUECKWEG_NICHT_GESICHERT"; err.rueckwegVerloren = grund;
-        try { await backupAbgelehnt({ grund: err.message, wer, obj }); } catch { /* best effort */ }
-        throw err;
-      }
     }
   }
   const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
@@ -2161,4 +2136,77 @@ function projektionUeberspringen(obj, keys) {
  *  Koordinator #43 6494647487). In der Demo ist kvAus nie gesetzt (keine Team-Karte) ; globale Demo : nie. */
 async function kvAusGlocke() {
   try { return !istGlobalDemo() && (await import("../data/backendFlag.js")).kvAus("notifications"); } catch { return false; }
+}
+
+// ============================================================
+//  H3 (06.11.2026) — UN FILET QUI TOMBE ARRÊTE LE GESTE.
+//
+//  DÉFAUT : quand l'instantané d'avant la restauration ne pouvait pas être
+//  posé, `backupWiederherstellen` notait la perte et CONTINUAIT — toutes les
+//  clés écrites, les semaines absentes mises à `null`, les tranches du journal
+//  vidées. Un geste présenté comme réversible devenait irréversible sans que
+//  personne l'ait choisi. Désormais il REFUSE avant de bâtir le plan ; rien de
+//  la maison n'est écrit. Seul `ohneRueckweg: true` (seconde confirmation, à la
+//  charge de l'appelant) garde l'ancien chemin, la perte dite.
+//
+//  Ces aides vivent ICI, en fin de fichier, et sont appelées depuis une seule
+//  ligne chacune : backup.js porte des citations LAUF-4 par numéro de ligne
+//  (kontrollen ⑦), une insertion au milieu les décalerait toutes.
+// ============================================================
+
+/** `sSet` d'une clé du filet, qui NOMME la clé quand elle tombe : le refus doit
+ *  pouvoir relire CETTE clé-là (voir `filetGardeLoesen`). */
+async function filetSchreiben(k, v) {
+  try { await sSet(k, v); }
+  catch (e) { if (e && typeof e === "object" && !e.filetSchluessel) e.filetSchluessel = k; throw e; }
+}
+
+/** H3 tour 2 — LA GARDE DE COLLISION NE SURVIT PAS AU REFUS. Une clé du filet
+ *  refusée par le serveur arme la garde n°428 de `sSet` : tant que rien ne la
+ *  relit, toute écriture suivante est refusée d'avance. Avant H3 la
+ *  restauration continuait malgré tout ; avec H3 elle refuse — sans relecture,
+ *  un refus ponctuel deviendrait un refus pour toute la session (et
+ *  l'annulation ne pourrait plus reposer son filet). Le filet est à nous seuls
+ *  et une restauration REMPLACE : on relit la clé tombée, une fois, si sa
+ *  version n'est plus connue (`frischGelesen`). Best effort : une lecture qui
+ *  tombe laisse la garde, la prochaine lecture de l'écran la lèvera. */
+async function filetGardeLoesen(e) {
+  const k = e && typeof e === "object" ? e.filetSchluessel : null;
+  if (!k) return;
+  try { if (!frischGelesen(k)) await sGet(k, null); } catch { /* best effort */ }
+}
+
+/** Le refus. JETTE toujours. La mémoire `RUECKWEG_VERLOREN_KEY` n'est déposée
+ *  QUE si un filet d'avant existait (ou n'a pas pu être lu frais) et que la
+ *  tentative l'a détruit — sinon rien n'a été écrasé, et la carte annoncerait
+ *  une perte qui n'a pas eu lieu. Une mémoire antérieure n'est pas touchée. */
+async function rueckwegAbgelehnt({ grund, wer = null, obj = null, filetVorher = null } = {}) {
+  const err = new Error("Wiederherstellung abgelehnt: der Stand vor der Wiederherstellung konnte nicht gesichert werden — es wurde nichts überschrieben. Grund: " + grund);
+  err.code = "RUECKWEG_NICHT_GESICHERT"; err.rueckwegVerloren = grund;
+  let zerstoert = false;
+  try { zerstoert = !!filetVorher && !(await vorWiederherstellungBackup()); } catch { zerstoert = !!filetVorher; }
+  if (zerstoert) {
+    err.filetZerstoert = true;
+    try { await sSet(RUECKWEG_VERLOREN_KEY, { grund, zeit: new Date().toISOString(), wer: String(wer || "").trim() || null }); }
+    catch { /* best effort */ }
+  }
+  try { await backupAbgelehnt({ grund: err.message, wer, obj }); } catch { /* best effort */ }
+  throw err;
+}
+
+/** L'annulation refusée faute de filet : le re-photographiage a pu tomber
+ *  APRÈS avoir retiré l'index (`vorWiederherstellungAblegen` l'efface en
+ *  premier) — le filet qu'on allait rendre ne vivrait plus qu'en mémoire. On
+ *  le repose, et s'il est reposé la mémoire de perte n'a plus rien à dire.
+ *  Best effort : le refus tient sans lui. JETTE toujours `e`. */
+async function filetZuruecklegen(e, backup) {
+  if (e && e.code === "RUECKWEG_NICHT_GESICHERT" && backup) {
+    try {
+      if (!(await vorWiederherstellungBackup())) {
+        await vorWiederherstellungAblegen(backup);
+        try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); } catch { /* best effort */ }
+      }
+    } catch (f) { await filetGardeLoesen(f); }
+  }
+  throw e;
 }

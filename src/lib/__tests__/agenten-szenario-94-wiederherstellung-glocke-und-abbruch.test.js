@@ -275,7 +275,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // n'est ecrit ; seul `ohneRueckweg: true` (seconde confirmation) passe.
     const refus = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" }).then(() => null, (e) => e);
     expect(refus && refus.code, "par defaut : refus avant tout plan").toBe("RUECKWEG_NICHT_GESICHERT");
-    await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);   // la lecture leve la garde de collision
+    // (tour 2 : AUCUNE relecture à la main — le refus relit lui-même la clé tombée)
     const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });
 
     expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
@@ -370,9 +370,9 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     // Sans elle, le `sSet` juste dessous serait refuse et le banc mentirait
     // sur l ordre dans lequel il tourne.
     await sGet("state:statistik", null);
-    // H3 : idem pour le morceau du filet qu un `it` refuse exprès — un filet
-    // qui tombe arrete desormais la restauration, la garde ne doit pas fuir.
-    await sGet("backup:vor_wiederherstellung:t:state:statistik", null);
+    // H3 tour 2 : PAS de relecture du morceau du filet qu un `it` refuse exprès
+    // — le refus du filet relit lui-même la clé tombée, la garde ne fuit plus
+    // d un `it` à l autre (h3-backup-ohne-rueckweg…, « tour 2 »).
     await sSet("state:statistik",{ eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
   });
 
