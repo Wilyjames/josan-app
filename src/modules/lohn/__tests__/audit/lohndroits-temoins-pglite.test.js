@@ -24,7 +24,7 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 // ---------- L-D1 / L-D2 ----------
-const LOHN_RES = { summe: { mitarbeiter: 1, count: 1, netMin: 600, grund: 100, zuschlagSum: 0, brutto: 1111.11, abzuege: 0, auszahlung: 1111.11 },
+const LOHN_RES = { summe: { mitarbeiter: 1, count: 1, netMin: 600, grund: 100, zuschlagSum: 0, brutto: 5555.55, abzuege: 0, auszahlung: 5555.55 },
   rows: [{ maId: "anna-a", name: "Anna Arndt", netMin: 600, brutto: 1111.11, abzuege: 0, auszahlung: 1111.11, azkAufbauEuro: 22.22, azkAufbauStunden: 1, ausgleich: 33.33 }] };
 const erste = schnappschuss({ monat: "2026-09", lohnRes: LOHN_RES });
 const FOTO = { "2026-09": { monat: "2026-09", status: "geschlossen", von: "Lohnbüro", geschlossenAm: "2026-10-02T10:00:00Z",
@@ -42,8 +42,19 @@ describe("témoins L-D1 / L-D2 · photo du mois", () => {
     const v = JSON.parse(p.value)["2026-09"];
     expect(v.status).toBe("geschlossen");
     expect(v.schnappschuss.lohn.jeMitarbeiter[0]).toMatchObject({ maId: "anna-a", netMin: 600 });
-    expect(v.schnappschuss.lohn.brutto).toBe(1111.11);
+    expect(v.schnappschuss.lohn.brutto).toBe(5555.55);
     expect(v.schnappschuss.bereitsAusgezahlt.jeMitarbeiter).toBeUndefined();
+  }, 120000);
+  it("re-clôture (UPDATE du miroir) : l'EL ne lit toujours aucun EUR par personne dans monatsabschluesse.daten", async () => {
+    const v = (await lesen(db, "state:monatsabschluss")).value;
+    await setzen(db, "state:monatsabschluss", { ...v, "2026-09": { ...v["2026-09"], notiz: "wieder geschlossen" } });
+    const el = await alsRolle(U.einsatzleiter, () => q("select daten::text d from public.monatsabschluesse where monat = '2026-09'"));
+    expect(el[0].d).toContain("wieder geschlossen");
+    expect(el[0].d.match(/1111\.11|22\.22|33\.33/g) || []).toEqual([]);
+    // un UPDATE direct de la ligne (angleichen, main du service) ne remet pas les montants
+    await q("update public.monatsabschluesse set daten = $1::jsonb where monat = '2026-09'", [JSON.stringify(FOTO["2026-09"])]);
+    const el2 = await alsRolle(U.einsatzleiter, () => q("select daten::text d from public.monatsabschluesse where monat = '2026-09'"));
+    expect(el2[0].d.match(/1111\.11|22\.22|33\.33/g) || []).toEqual([]);
   }, 120000);
   it("miroir : l'EL lit le statut ; Lohn lit l'entrée entière par monatsabschluss_kv_eintraege", async () => {
     const el = await alsRolle(U.einsatzleiter, () => q("select status::text s, daten from public.monatsabschluesse where monat = '2026-09'"));
@@ -87,11 +98,27 @@ describe("témoins L-D3 · Kraftstoff-Konto", () => {
     const r = await aendern(db, "anna", "state:fuelreq", nachreichen(60, 60, ["f1"]));
     expect(r.ok, JSON.stringify(r)).toBe(false);
   }, 120000);
-  it("le MA ne pose pas une « tankbeleg_differenz » positive", async () => {
+  it("le MA ne pose pas une « tankbeleg_differenz » positive, même avec un Nachreichen exact", async () => {
     await setzen(db, "state:fuelreq", fuel("eingereicht"));
-    const r = await aendern(db, "anna", "state:fuelreq", (s) => ({ ...s, bewegungen: [...s.bewegungen,
-      { id: "bw-x", maId: "anna-a", betrag: 60, grund: "tankbeleg_differenz", refId: "b1", createdAt: "2026-11-03T08:00:00Z" }] }));
+    const r = await aendern(db, "anna", "state:fuelreq", (s) => {
+      const n = nachreichen(50, 50)(s);
+      return { ...n, bewegungen: n.bewegungen.map((b) => (b.id === "bw-n" ? { ...b, grund: "tankbeleg_differenz" } : b)) };
+    });
     expect(r.ok, JSON.stringify(r)).toBe(false);
+    expect(await schuld()).toBe(60);
+  }, 120000);
+  it("le MA ne NACHREICHT pas sur un Beleg déjà geprüft (rebooking exact, mais trop tard)", async () => {
+    await setzen(db, "state:fuelreq", fuel("geprueft"));
+    const r = await aendern(db, "anna", "state:fuelreq", nachreichen(50, 50));
+    expect(r.ok, JSON.stringify(r)).toBe(false);
+    expect(await schuld()).toBe(60);
+  }, 120000);
+  it("l'Einsatzleiter (schreiben.antraege, sans droit Kraftstoff ni Lohn) ne pose pas de « korrektur » +60", async () => {
+    await setzen(db, "state:fuelreq", fuel("geprueft"));
+    const r = await aendern(db, "einsatzleiter", "state:fuelreq", (s) => ({ ...s, bewegungen: [...s.bewegungen,
+      { id: "bw-e", maId: "anna-a", betrag: 60, grund: "korrektur", refId: "b1", createdAt: "2026-11-03T08:00:00Z" }] }));
+    expect(r.ok, JSON.stringify(r)).toBe(false);
+    expect(await schuld()).toBe(60);
   }, 120000);
   it("le Kraftstoff-Manager pose une « korrektur » +60 (Prüfung)", async () => {
     await setzen(db, "state:fuelreq", fuel("geprueft"));
