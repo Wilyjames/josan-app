@@ -1138,6 +1138,7 @@ function ausstandGrundSetzen(key,grund){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];void geparkt;ausstandSchreiben({...o,[key]:{...rest,grund:"kollision",entschieden:true}});meldeSchreiben(key);return true;}   // H2 · fusion tour 6 : décider sur une entrée GARÉE = la fusion à trois voies TRACÉE de ca85 (erw gardée), jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -2973,7 +2974,7 @@ function h2Pfade(v,pre="",aus=new Set()){if(v&&typeof v==="object"){const k=Obje
 function h2GleicheIndizes(a,b){const x=h2Pfade(a),y=h2Pfade(b);if(x.size!==y.size)return false;for(const p of x)if(!y.has(p))return false;return true;}
 /** La cause qui interdit la fusion automatique, ou null. */
 function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
-  if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
+  if(!da||gleichwertig(meins,server)||(eintrag&&eintrag.entschieden))return null;   // tour 6 : la personne a décidé → la fusion de ca85                     // rien à écraser / déjà là
   if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
   if(basis===undefined&&eintrag&&eintrag.vorab&&!istEventlogFamilie(key))return"vorab_ohne_ausgangsstand";   // 819 : dépôt pré-réseau / pagehide mort avant la réponse — copie peut-être périmée, aucune base : jamais la clé entière
