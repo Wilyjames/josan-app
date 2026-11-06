@@ -22,3 +22,8 @@ dans sa période.
 - App.jsx 584/17182/17183 : remplacements purs, 22520 lignes.
 - Mineur (non bloquant) : le repli sur la mère peut lui aussi changer la période, par exemple une Prüfung en novembre
   pour une avance d'octobre. C l'a décidé ainsi : je l'accepte.
+
+## Contre-relecture : be5af704e (base train 23 dcccbfb32) — ACCEPTÉ
+- La ligne « if (buchen(p, alle)) continue; » est retirée ; mon banc rel-k08b-periode est repris.
+- audit-kosten + rel-paie : EXIT=0 (18 fichiers, 37/37). App.jsx : 22520 lignes ; diff -U0 contre dcccbfb32 = les mêmes 8 lignes accordées qu'à ac04a0267.
+- Rebase 888cfc950 : les fichiers du lot sont identiques à ac04a0267 ; seul App.jsx a bougé, sous l'effet du train 23.
