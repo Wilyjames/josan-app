@@ -1223,4 +1223,5 @@ const CSS_DESIGN = `
   .jg-wrap>.jg-desktop-credit{grid-column:2;grid-row:2;align-self:start}
 }
 @media(prefers-reduced-motion:reduce){.jg-gold{animation:none}}
+@media(max-width:1023px){.jg-held p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}.jg-voile-links{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,23,.42) 0%,rgba(7,14,23,.42) 48%,rgba(7,14,23,0) 72%)}}   /* tagline lisible sur la vidéo claire (≤1023 px) */
 `;
