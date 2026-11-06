@@ -232,6 +232,7 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
         return [...teil.matchAll(/^\s*\('((?:state|app|plan):[a-z_:]+\*?)', '\{/gm)].map((m) => m[1]);
       });
+    keys.push("state:anschlaege", "state:anschlag_lesungen");   // notation-brett 07.11 : 20261107132600 (eigen_spec par projektor, hors liste ci-dessus)
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
     expect(eigenSchluessel("state:qualis")).toBe(false);
