@@ -12,6 +12,7 @@ const PFADE = {
   zurueck: <path d="M14.5 6 8.5 12l6 6" />,
   weiter: <path d="m9.5 6 6 6-6 6" />,
   schloss: <><rect x="5.5" y="10.5" width="13" height="9" rx="2.25" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
+  suche: <><circle cx="10.75" cy="10.75" r="5.75" /><path d="m15 15 4.5 4.5" /></>,
   datei: <><path d="M7 3.5h6.5L18 8v11.25a1.25 1.25 0 0 1-1.25 1.25H7.25A1.25 1.25 0 0 1 6 19.25V4.75" /><path d="M13.5 3.5V8H18" /></>,
 };
 

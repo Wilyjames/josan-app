@@ -15,48 +15,83 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
 import {
-  teamListe, faden, zuMarkieren, ungelesenJeAbsender, gelesenVom, istVon, empfehlungAlsAufgabe,
-  zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
+  teamListe, teamGruppen, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
+  gelesenVom, istVon, empfehlungAlsAufgabe, zeitLabel, uhrzeit, em, TEXT_MAX, TITEL_MAX,
 } from "../logic.js";
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
 
+const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
+
 function KollegeZeile({ k, an, onWahl }) {
+  const v = k.letzte;
+  const zeit = v ? zeitLabel(v.ts)
+    : k.online ? tt("seit") + " " + uhrzeit(k.seit)
+    : (k.zuletzt ? tt("zuletzt") + " " + zeitLabel(k.zuletzt) : tt("noch nie online"));
   return (
     <button type="button" className={"dt-zeile" + (an ? " an" : "") + (k.online ? "" : " dt-aus")} onClick={() => k.email && onWahl(k.email)}
       disabled={!k.email} title={k.email ? undefined : tt("Online, aber nicht im Dispo-Verzeichnis — keine Nachricht möglich")}
       aria-current={an ? "true" : undefined} data-anker={"dispoteam.kollege." + (k.email || k.kennung)}>
-      <TeamAvatar email={k.email || k.kennung} name={k.name} online={k.online} />
+      <TeamAvatar email={k.email || k.kennung} name={k.name} online={k.online} grau={!k.online} />
       <span className="dt-zeile-text">
         <b className="dt-zeile-name">{k.name || k.email}</b>
-        <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>
+        {v ? <span className={"dt-zeile-profil dt-vorschau" + (k.ungelesen > 0 ? " dt-neu" : "")}>{vorschauText(v)}</span>
+          : <span className="dt-zeile-profil">{profilLabel(k.drole)}</span>}
       </span>
       <span className="dt-zeile-rechts">
         {k.ungelesen > 0 && <span className="dt-zahl" aria-label={k.ungelesen + " " + tt("ungelesen")}>{k.ungelesen}</span>}
-        <span className="dt-zeile-zeit">{k.online ? tt("seit") + " " + uhrzeit(k.seit) : (k.zuletzt ? zeitLabel(k.zuletzt) : tt("offline"))}</span>
+        <span className={"dt-zeile-zeit" + (k.online && !v ? " dt-an-text" : "")}>{zeit}</span>
       </span>
     </button>
   );
 }
 
-// Inhaber (03.11.2026, über die Koordination) : « NUR die verbundenen Kollegen
-// der Disposition » — nie die Baustelle, nie die Mitarbeiter, nie die ganze
-// Kartei. Eine einzige Ausnahme, damit keine Nachricht unlesbar wird : wer mir
-// geschrieben hat und inzwischen gegangen ist, steht unter « Ungelesen ».
-export function TeamListe({ team, gewaehlt, onWahl }) {
-  const wartend = team.offline.filter((k) => k.ungelesen > 0 || (gewaehlt && k.email === gewaehlt));
+function Gruppe({ name, titel, zahl, live, children }) {
+  return (
+    <div className="dt-gruppe" role="group" aria-label={titel} data-anker={"dispoteam.gruppe." + name}>
+      <div className="dt-gruppe-t">{live && <span className="dt-live" aria-hidden="true" />}{titel} · {zahl}</div>
+      {children}
+    </div>
+  );
+}
+
+// Inhaber (06.11.2026) : « optimise ceci, pour l'instant ça ne prend que ceux
+// qui sont online … améliore le concept ». ERSETZT die Vorgabe vom 03.11.
+// (« NUR die verbundenen Kollegen der Disposition ») : jetzt die GANZE
+// Disposition, in drei Gruppen — « Gespräche » (es gibt einen Faden, neueste
+// zuerst), « Online » (verbunden, ohne Faden), « Team » (alle anderen, nach
+// Profil). Was bleibt : NUR die Disposition — nie die Mitarbeiter, nie die
+// Baustelle, nie die ganze Kartei ; ich selbst nie. Ohne Adresse : sichtbar,
+// nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
+// sind schon geladen (logic.js teamGruppen).
+export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {} }) {
+  const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl} />;
+  const sucht = !!suche.trim();
+  let profil = null;
   return (
     <div className="dt-liste" role="list">
-      <div className="dt-gruppe-t">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{tt("Jetzt online")} · {team.online.length}</div>
-      {team.online.length === 0 && <div className="dt-leer">
-        <span className="dt-leer-ring" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
-        <b className="dt-leer-t">{tt("Gerade ist niemand sonst online")}</b>
-        <p>{tt("Sobald sich jemand aus der Disposition anmeldet, erscheint er hier mit grünem Punkt.")}</p>
-      </div>}
-      {team.online.map((k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl} />)}
-      {wartend.length > 0 && <div className="dt-gruppe-t dt-gruppe-aus">{tt("Ungelesene Nachrichten")}</div>}
-      {wartend.map((k) => <KollegeZeile key={k.email} k={k} an={gewaehlt === k.email} onWahl={onWahl} />)}
+      <div className="dt-suche">
+        <DtIcon name="suche" groesse={16} />
+        <input type="search" className="dt-suche-feld" value={suche} placeholder={tt("Name oder Profil suchen")} aria-label={tt("Im Team suchen")}
+          data-anker="dispoteam.suche" onChange={(e) => onSuche(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Escape" && suche) { e.preventDefault(); e.stopPropagation(); onSuche(""); } }} />
+      </div>
+      <div className="dt-zahl-mobil">{gruppen.zahlOnline} {tt("online")} · {gruppen.zahlTeam} {tt("im Team")}</div>
+      {sucht && gruppen.treffer === 0 && <p className="dt-keine">{tt("Niemand gefunden")}</p>}
+      {gruppen.gespraeche.length > 0 && <Gruppe name="gespraeche" titel={tt("Gespräche")} zahl={gruppen.gespraeche.length}>{gruppen.gespraeche.map(zeile)}</Gruppe>}
+      {(gruppen.online.length > 0 || !sucht) && <Gruppe name="online" titel={tt("Online")} zahl={gruppen.online.length} live={gruppen.zahlOnline > 0}>
+        {gruppen.online.length === 0 && <p className="dt-keine">{gruppen.zahlOnline > 0 ? tt("Alle, die online sind, stehen unter « Gespräche ».") : tt("Gerade ist niemand sonst online.")}</p>}
+        {gruppen.online.map(zeile)}
+      </Gruppe>}
+      {gruppen.team.length > 0 && <Gruppe name="team" titel={tt("Team")} zahl={gruppen.team.length}>
+        {gruppen.team.map((k) => {
+          const p = profilLabel(k.drole);
+          const kopf = p !== profil ? <div key={"p:" + p} className="dt-profil-t">{p}</div> : null;
+          profil = p;
+          return [kopf, zeile(k)];
+        })}
+      </Gruppe>}
       <p className="dt-hinweis"><DtIcon name="schloss" groesse={14} />{tt("Nur die Disposition. Jedes Gespräch bleibt zwischen euch beiden.")}</p>
     </div>
   );
@@ -186,6 +221,7 @@ function Gespraech({ ich, kollege, dispoMsgs, onListe, toast, bezug, go, onZurue
           {bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
         </>}
         {datei && <div className="dt-datei-chip"><DtIcon name="datei" groesse={16} /><span className="dt-datei-name">{datei.name}</span><button type="button" className="dt-datei-weg" aria-label={tt("Anhang entfernen")} onClick={() => { setDatei(null); if (dateiRef.current) dateiRef.current.value = ""; }}>×</button></div>}
+        {offlineHinweis(kollege) && <p className="dt-offline" data-anker="dispoteam.offline"><span className="dt-punkt-aus" aria-hidden="true" />{tt(offlineHinweis(kollege))}</p>}
         <div className="dt-eingabe">
           <button type="button" className="dt-klammer" title={tt("Datei anhängen")} aria-label={tt("Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><DtIcon name="klammer" groesse={20} /></button>
           <input ref={dateiRef} type="file" className="dt-datei-feld" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
@@ -206,10 +242,13 @@ const nichts = () => {};
 export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go }) {
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
+  const [suche, setSuche] = useState("");
+  const alle = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: profilLabel }), [team, dispoMsgs, ich]);
+  const gruppen = useMemo(() => (suche.trim() ? teamGruppen({ team, msgs: dispoMsgs, ich, suche, profilName: profilLabel }) : alle), [alle, team, dispoMsgs, ich, suche]);
   const [gewaehlt, setGewaehlt] = useState(em(start));
   useEffect(() => { if (start) setGewaehlt(em(start)); }, [start]);
   useEffect(() => {
-    const f = (e) => { if (e.key === "Escape") onClose(); };
+    const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
@@ -220,21 +259,21 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
         <div className="modal-h dt-panel-h">
           <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
           <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
-          <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")}>{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{team.online.length ? team.online.length + " " + tt("online") : tt("niemand online")}</span>
+          <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")} data-anker="dispoteam.zahl">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{alle.zahlOnline} {tt("online")} · {alle.zahlTeam} {tt("im Team")}</span>
           <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
         </div>
         <div className="dt-panel-b">
-          <aside className="dt-seite"><TeamListe team={team} gewaehlt={gewaehlt} onWahl={setGewaehlt} /></aside>
+          <aside className="dt-seite"><TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} /></aside>
           {kollege
             ? <Gespraech key={kollege.email} ich={ich} kollege={kollege} dispoMsgs={dispoMsgs} onListe={onListe} toast={toast} bezug={bezug}
                 go={(v) => { onClose(); if (typeof go === "function") go(v); }} onZurueck={() => setGewaehlt("")} />
             : <div className="dt-wahl-leer">
                 <span className="dt-leer-ring dt-leer-gross" aria-hidden="true"><DtIcon name="nachricht" groesse={30} /></span>
-                <b className="dt-leer-t">{team.online.length ? tt("Mit wem möchtest du sprechen?") : tt("Gerade ist es still im Team")}</b>
+                <b className="dt-leer-t">{tt(leerTitel(alle.zahlTeam))}</b>
                 <p>{tt("Wähle eine Kollegin oder einen Kollegen, um zu schreiben, eine Datei zu senden oder eine Empfehlung zu geben.")}</p>
-                {team.online.some((k) => k.email) && <div className="dt-schnell">{team.online.filter((k) => k.email).slice(0, 4).map((k) => (
+                {schnellwahl(alle).length > 0 && <div className="dt-schnell">{schnellwahl(alle).map((k) => (
                   <button key={k.email} type="button" className="dt-schnell-k" onClick={() => setGewaehlt(k.email)}>
-                    <TeamAvatar email={k.email} name={k.name} online groesse="s" /><span>{k.name || k.email}</span>
+                    <TeamAvatar email={k.email} name={k.name} online={k.online} groesse="s" /><span>{k.name || k.email}</span>
                   </button>))}</div>}
               </div>}
         </div>

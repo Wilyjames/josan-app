@@ -84,6 +84,19 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zeile-zeit{font-size:var(--fs-3xs);line-height:1.3;color:var(--tx-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .dt-hinweis{text-wrap:pretty;display:flex;align-items:flex-start;gap:8px;margin:auto 0 0;padding:16px 12px 4px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
 .dt-hinweis .dt-ic{margin-top:2px;color:var(--tx-gold)}
+/* — 06.11.2026 · die ganze Disposition : Suche, drei Gruppen, Vorschau, grauer Punkt — */
+.dt-punkt.dt-punkt-grau{background:color-mix(in srgb,var(--tx-muted) 55%,var(--flaeche))}
+.dt-suche{display:flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;margin:0 4px 12px;padding:0 12px;border-radius:12px;background:var(--flaeche);border:1px solid color-mix(in srgb,var(--tinte) 12%,transparent);color:var(--tx-muted)}
+.dt-suche:focus-within{border-color:color-mix(in srgb,var(--akzent) 60%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 14%,transparent)}
+.dt-suche-feld{flex:1 1 auto;min-width:0;height:38px;padding:0;font:inherit;font-size:var(--fs-sm);color:var(--tinte);background:transparent;border:none;outline:none}
+.dt-zahl-mobil{display:none;padding:0 12px 8px;font-size:var(--fs-xs);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.dt-gruppe{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.dt-profil-t{padding:8px 12px 2px;font-size:var(--fs-3xs);font-weight:650;color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-vorschau.dt-neu{color:var(--tinte);font-weight:600}
+.dt-keine{margin:0;padding:4px 12px 8px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+.dt-zeile:disabled{cursor:default;opacity:.75}
+.dt-offline{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
+.dt-punkt-aus{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--tx-muted) 55%,var(--flaeche))}
 /* — leere Zustände : ein Ring, ein Satz in Fett, eine Zeile Erklärung — */
 .dt-leer-ring{display:inline-grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:50%;color:var(--akzent-tx);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--akzent) 40%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--akzent) 7%,transparent)}
 .dt-leer-ring.dt-leer-gross{width:72px;height:72px;box-shadow:0 0 0 8px color-mix(in srgb,var(--akzent) 7%,transparent),0 0 0 9px color-mix(in srgb,var(--akzent) 18%,transparent)}
@@ -175,6 +188,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
   .dt-senden{width:40px;padding:0;justify-content:center}
   .dt-senden-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .dt-panel-zahl{display:none}
+  .dt-zahl-mobil{display:block}
   .dt-leiste{padding:16px;border-radius:20px;gap:12px}
   .dt-leiste-kopf{grid-template-areas:"ueber alle" "titel titel"}
   .dt-leiste-reihe{grid-template-columns:minmax(0,1fr)}

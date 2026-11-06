@@ -151,6 +151,95 @@ export function teamListe({ dispoProfiles = {}, praesenz = {}, ich = "", ungeles
 }
 
 // ------------------------------------------------------------
+//  ①b 06.11.2026 · DIE GANZE DISPOSITION, NICHT NUR WER ONLINE IST.
+//  Inhaber (06.11) : « pour l'instant ça ne prend que ceux qui sont
+//  online … améliore le concept ». Drei Gruppen aus dem, was schon geladen
+//  ist (Register, Präsenz, Nachrichten) — KEINE neue Abfrage :
+//    « Gespräche » (es gibt einen Faden ; neueste zuerst, mit Vorschau),
+//    « Online » (verbunden, ohne Faden ; nach « seit »),
+//    « Team » (alle anderen ; nach Profil, dann Name).
+//  Nur Einträge aus teamListe — also nie ein Mitarbeiter, nie ich.
+// ------------------------------------------------------------
+const suchForm = (s) => namensForm(s);
+const nameVon = (k) => String((k && (k.name || k.email || k.kennung)) || "");
+const nachName = (a, b) => nameVon(a).localeCompare(nameVon(b), "de");
+
+/** Passt der Kollege zur Suche (Name oder Profil ; ohne Groß/klein, ohne Akzente) ? */
+export function suchePasst(k, suche, profilName = (d) => d) {
+  const q = suchForm(suche);
+  if (!q) return true;
+  return [k && k.name, k && !k.name ? k.email : "", k && k.drole, profilName(k && k.drole)]
+    .some((x) => suchForm(x).includes(q));
+}
+
+/** In EINEM Durchgang : je Kollege (email) meine letzte Nachricht mit ihm.
+ *  Dieselbe Regel wie `zwischen` (Adresse ODER Konto). */
+export function letzteNachrichten(msgs, ich, kollegen) {
+  const me = kennungen(ich);
+  const aus = new Map();
+  if (!me.length) return aus;
+  const wem = new Map();
+  for (const k of liste(kollegen)) if (k && k.email) for (const x of kennungen(k)) if (!me.includes(x)) wem.set(x, k.email);
+  for (const m of liste(msgs)) {
+    if (!m) continue;
+    const von = absender(m), an = empfaenger(m);
+    const ziele = trifft(von, me) ? an : (trifft(an, me) ? von : null);
+    if (!ziele) continue;
+    for (const e of new Set(ziele.map((x) => wem.get(x)).filter(Boolean))) {
+      const a = aus.get(e);
+      if (!a || String(m.ts || "") > String(a.ts || "")) aus.set(e, m);
+    }
+  }
+  return aus;
+}
+
+/** Die einzeilige Vorschau : { mein, art: "" | "Empfehlung" | "Datei", inhalt, ts }. */
+export function nachrichtVorschau(m, ich) {
+  if (!m) return null;
+  const zeile = (s) => clean(s).replace(/\s+/g, " ").slice(0, 120);
+  const empf = m.art === "empfehlung";
+  const art = empf ? "Empfehlung" : (clean(m.dateiId) ? "Datei" : "");
+  const inhalt = empf ? zeile(m.titel || m.text) : zeile(m.text || (m.dateiId ? m.dateiName : ""));
+  return { mein: istVon(m, ich), art, inhalt, ts: m.ts || null };
+}
+
+/** Die drei Gruppen der linken Liste. `team` = teamListe(...). */
+export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", profilName = (d) => d } = {}) {
+  const on = liste(team.online), off = liste(team.offline);
+  const alle = [...on, ...off];
+  const letzte = letzteNachrichten(msgs, ich, alle);
+  const gespraeche = [], online = [], rest = [];
+  for (const k of alle) {
+    if (!suchePasst(k, suche, profilName)) continue;
+    const m = k.email ? letzte.get(k.email) : null;
+    if (m) gespraeche.push({ ...k, letzte: nachrichtVorschau(m, ich) });
+    else if (k.online) online.push(k);
+    else rest.push(k);
+  }
+  gespraeche.sort((a, b) => String(b.letzte.ts || "").localeCompare(String(a.letzte.ts || "")) || nachName(a, b));
+  rest.sort((a, b) => String(profilName(a.drole) || "").localeCompare(String(profilName(b.drole) || ""), "de") || nachName(a, b));
+  return { gespraeche, online, team: rest, zahlOnline: on.length, zahlTeam: alle.length,
+    treffer: gespraeche.length + online.length + rest.length };
+}
+
+/** Das leere Gespräch rechts : bis zu `n` Abkürzungen — Fäden, Online, dann der Rest. */
+export function schnellwahl(gruppen, n = 4) {
+  const g = gruppen || {};
+  return [...liste(g.gespraeche), ...liste(g.online), ...liste(g.team)].filter((k) => k && k.email).slice(0, n);
+}
+
+/** Der Titel des leeren Gesprächs : still nur, wenn es niemanden im Team gibt. */
+export function leerTitel(zahlTeam) {
+  return zahl(zahlTeam) > 0 ? "Mit wem möchtest du sprechen?" : "Gerade ist es still im Team";
+}
+
+/** Der Hinweis in der Eingabe, wenn der Kollege offline ist ; sonst null. */
+export function offlineHinweis(k) {
+  if (!k || k.online || !k.email) return null;
+  return (clean(k.name) || k.email) + " ist gerade offline — die Nachricht wartet beim nächsten Öffnen";
+}
+
+// ------------------------------------------------------------
 //  ② NACHRICHTEN
 // ------------------------------------------------------------
 const liste = (x) => (Array.isArray(x) ? x : []);

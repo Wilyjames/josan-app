@@ -1,5 +1,6 @@
 // 03.11.2026 · Dispo-Team — der Avatar : Initialen, der Ton aus der E-Mail
-// (fünf Jetons-Familien), der grüne Punkt, solange der Kollege da ist.
+// (fünf Jetons-Familien), der grüne Punkt, solange der Kollege da ist ;
+// 06.11 : der graue (`grau`), wenn er nicht da ist (Gruppe « Team »).
 import { initialen } from "../logic.js";
 
 const TOENE = 5;
@@ -9,11 +10,11 @@ function ton(email) {
   return h % TOENE;
 }
 
-export default function TeamAvatar({ email, name, online = false, groesse = "m", titel }) {
+export default function TeamAvatar({ email, name, online = false, grau = false, groesse = "m", titel }) {
   return (
     <span className={"dt-av dt-av-" + groesse + (online ? " dt-av-an" : "")} data-ton={ton(email)} title={titel} aria-hidden={titel ? undefined : "true"}>
       <span className="dt-av-i">{initialen(name, email)}</span>
-      {online && <span className="dt-punkt" />}
+      {online ? <span className="dt-punkt" /> : grau && <span className="dt-punkt dt-punkt-grau" />}
     </span>
   );
 }
