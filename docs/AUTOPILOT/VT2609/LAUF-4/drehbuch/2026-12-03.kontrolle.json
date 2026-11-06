@@ -4140,9 +4140,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     }
    ],
    "kontrollen": [
@@ -4972,10 +4971,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.anlegen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:238 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -5400,10 +5399,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnKlaerungRepository.geklaert : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-geklaert » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -10290,10 +10289,10 @@
    "text": "Bettina Rau écrit bueroRepository.monatPruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -10423,10 +10422,10 @@
    "text": "Bettina Rau écrit bueroRepository.pruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -11761,10 +11760,10 @@
    "text": "Jonas Reuter écrit statistikRepository.zuordnungenEntscheiden daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -14936,15 +14935,14 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:1351"
+    "quelle": "src/modules/fuhrpark/repository.js:1361"
    },
    "lesen": [
     {
      "profil": "fuhrpark",
      "schirm": "fzprotokoll",
-     "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
-     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
-     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1257"
+     "anker": "fuhrpark-protokoll-widerrufen",
+     "ort": "Übergabe-Protokolle › ↩ Protokoll widerrufen"
     }
    ],
    "kontrollen": [
@@ -14959,7 +14957,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:1351"
+     "quelle": "src/modules/fuhrpark/repository.js:1361"
     }
    ],
    "deckt": [
@@ -15624,7 +15622,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-    "quelle": "src/modules/ln/dossierRepository.js:195"
+    "quelle": "src/modules/ln/dossierRepository.js:199"
    },
    "lesen": [
     {
@@ -15646,7 +15644,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-     "quelle": "src/modules/ln/dossierRepository.js:195"
+     "quelle": "src/modules/ln/dossierRepository.js:199"
     }
    ],
    "deckt": [

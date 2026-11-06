@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-06T00:58:54.128Z",
+  "erzeugt": "2026-11-06T01:34:19.160Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -262,6 +262,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser",
             "unterkunft.seg-uebersicht"
           ],
@@ -300,6 +301,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -327,6 +329,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r3#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -334,7 +337,7 @@
               "geste": "2026-11-26|unterkunft|funktion|uh-r3#v3",
               "uhr": "2026-11-26T13:02",
               "p5": "unterkunft-haeuser",
-              "anker": "uh-r3",
+              "anker": "unterkunft.haeuser",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -383,6 +386,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r5#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -451,6 +455,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r6#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -544,7 +549,7 @@
               "geste": "2026-11-26|lohn|funktion|lohn-buero-abschluss#v3",
               "uhr": "2026-11-26T13:06",
               "p5": "buero-kalender",
-              "anker": "U-BK-05",
+              "anker": "bk-uebernehmen",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -564,6 +569,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r7#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -602,6 +608,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r8#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -8011,7 +8018,7 @@
               "geste": "2026-11-27|einsatzleiter|schicht-zusatz|B01-M04#v3",
               "uhr": "2026-11-27T07:35",
               "p5": "schicht-detail",
-              "anker": "sd-r2",
+              "anker": "schicht-detail",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -8172,6 +8179,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8277,7 +8285,7 @@
               "geste": "2026-11-27|lohn|buero-kalender-lesen|november#v3",
               "uhr": "2026-11-27T08:15",
               "p5": "buero-kalender",
-              "anker": "U-BK-03",
+              "anker": "bk-summe-abwesend",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -8351,6 +8359,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8389,6 +8398,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8427,6 +8437,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r3#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -8465,6 +8476,7 @@
           "ueberall": false,
           "nach": "2026-11-27|unterkunft|funktion|uu-r4#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht",
             "unterkunft.seg-haeuser"
           ],
@@ -12353,7 +12365,7 @@
               "geste": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3",
               "uhr": "2026-11-28T09:10",
               "p5": "navigation",
-              "anker": "nav-r1",
+              "anker": "nav.faden",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -12551,6 +12563,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12716,6 +12729,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-beenden#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12777,7 +12791,7 @@
               "geste": "2026-11-28|master|funktion|tiroir-r2#v3",
               "uhr": "2026-11-28T13:02",
               "p5": "josan-tiroir",
-              "anker": "tiroir-r2",
+              "anker": "josan-tiroir",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -12844,7 +12858,7 @@
               "geste": "2026-11-28|lohn|funktion|U-BK-03#v3",
               "uhr": "2026-11-28T13:02",
               "p5": "buero-kalender",
-              "anker": "U-BK-03",
+              "anker": "bk-summe-abwesend",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -12901,6 +12915,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-wieder-oeffnen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -12962,7 +12977,7 @@
               "geste": "2026-11-28|einsatzleiter|funktion|fav-r2#v3",
               "uhr": "2026-11-28T13:03",
               "p5": "nav-favoriten",
-              "anker": "fav-r2",
+              "anker": "menue-favoriten",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -13019,6 +13034,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13083,7 +13099,7 @@
               "geste": "2026-11-28|lohn|funktion|U-BK-05#v3",
               "uhr": "2026-11-28T13:04",
               "p5": "buero-kalender",
-              "anker": "U-BK-05",
+              "anker": "bk-uebernehmen",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -13130,6 +13146,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-aendern#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -13137,7 +13154,7 @@
               "geste": "2026-11-28|unterkunft|funktion|unterkunft-aendern#v3",
               "uhr": "2026-11-28T13:04",
               "p5": "unterkunft-haeuser",
-              "anker": "uh-r3",
+              "anker": "unterkunft.haeuser",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -13164,7 +13181,7 @@
               "geste": "2026-11-28|einsatzleiter|funktion|tasten-r2#v3",
               "uhr": "2026-11-28T13:05",
               "p5": "nav-tasten",
-              "anker": "tasten-r2",
+              "anker": "nav.tasten",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -13238,6 +13255,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-loeschen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13408,7 +13426,7 @@
               "geste": "2026-11-28|einsatzleiter|funktion|sd-r2#v3",
               "uhr": "2026-11-28T13:07",
               "p5": "schicht-detail",
-              "anker": "sd-r2",
+              "anker": "schicht-detail",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -13465,6 +13483,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-belegung-datum#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13521,6 +13540,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-auszieht-heute#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13615,6 +13635,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-auszug-zuruecknehmen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -13669,6 +13690,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-zahlung-erfassen-legacy#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -14043,7 +14065,7 @@
               "geste": "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3",
               "uhr": "2026-11-28T13:20",
               "p5": "zeiterfassung",
-              "anker": "U-ZE-09",
+              "anker": "ze-leer-ungemessen",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -18922,7 +18944,7 @@
               "geste": "2026-11-29|einsatzleiter|nav-lupe|sahin#v3",
               "uhr": "2026-11-29T07:20",
               "p5": "nav-lupe",
-              "anker": "lupe-r2",
+              "anker": "schale-suche",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -19142,6 +19164,7 @@
           "ueberall": false,
           "nach": "2026-11-29|unterkunft|funktion|unterkunft-zahlung-loeschen-legacy#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -19288,7 +19311,7 @@
               "geste": "2026-11-29|verwaltung|funktion|ko-r1#v3",
               "uhr": "2026-11-29T13:05",
               "p5": "stammdaten-kombinationen",
-              "anker": "ko-r1",
+              "anker": "stammdaten.kombinationen.code",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -19382,7 +19405,7 @@
               "geste": "2026-11-29|teamleiter|funktion|bl-r2#v3",
               "uhr": "2026-11-29T13:07",
               "p5": "bericht-leser",
-              "anker": "bl-r2",
+              "anker": "bericht-leser",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -19766,7 +19789,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r4#v3",
               "uhr": "2026-11-29T13:20",
               "p5": "baustellen-checkliste",
-              "anker": "baustellen-checkliste-r4",
+              "anker": "checkliste.schirm",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -20132,7 +20155,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r9#v3",
               "uhr": "2026-11-29T13:42",
               "p5": "dokument-ansicht",
-              "anker": "dokument-ansicht-r9",
+              "anker": "dokument.schirm",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -20262,7 +20285,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r13#v3",
               "uhr": "2026-11-29T13:46",
               "p5": "dokument-ansicht",
-              "anker": "dokument-ansicht-r13",
+              "anker": "dokument.schirm",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -20813,7 +20836,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|lupe-r2#v3",
               "uhr": "2026-11-29T14:20",
               "p5": "nav-lupe",
-              "anker": "lupe-r2",
+              "anker": "schale-suche",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -20833,7 +20856,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|nav-r1#v3",
               "uhr": "2026-11-29T14:22",
               "p5": "navigation",
-              "anker": "nav-r1",
+              "anker": "nav.faden",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -20843,7 +20866,7 @@
               "geste": "2026-11-29|einsatzleiter|funktion|nav-r2#v3",
               "uhr": "2026-11-29T14:23",
               "p5": "navigation",
-              "anker": "nav-r2",
+              "anker": "nav.faden",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -25017,6 +25040,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|ue-r1#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -25044,6 +25068,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|ue-r2#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -25051,7 +25076,7 @@
               "geste": "2026-11-30|unterkunft|funktion|ue-r2#v3",
               "uhr": "2026-11-30T13:01",
               "p5": "unterkunft-entscheidung",
-              "anker": "ue-r2",
+              "anker": "unterkunft-entscheidung",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -25206,6 +25231,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-anlegen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25314,6 +25340,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-beenden#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25414,7 +25441,7 @@
               "geste": "2026-11-30|kraftstoff|funktion|kfv-r3#v3",
               "uhr": "2026-11-30T13:04",
               "p5": "kraftstoff-verbrauch-woche",
-              "anker": "kfv-r3",
+              "anker": "kraftstoff.verbrauch",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -25461,6 +25488,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-wieder-oeffnen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25544,6 +25572,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-zahlung-korrigieren#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25702,7 +25731,7 @@
               "geste": "2026-11-30|einsatzleiter|funktion|U-ZE-07#v3",
               "uhr": "2026-11-30T13:06",
               "p5": "zeiterfassung",
-              "anker": "U-ZE-07",
+              "anker": "ze-detail",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -25722,6 +25751,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-faelligkeit-loeschen#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -25776,6 +25806,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-regeln#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -29766,6 +29797,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|waechter-lesen|entscheidung#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -29888,6 +29920,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|entscheidung-lesen|B02#v3",
           "voletAnker": [
+            "unterkunft.bereich-entscheiden",
             "unterkunft.seg-entscheidung"
           ],
           "lesungen": [
@@ -29905,7 +29938,7 @@
               "geste": "2026-12-01|unterkunft|entscheidung-festhalten|B02#v3",
               "uhr": "2026-12-01T09:10",
               "p5": "unterkunft-entscheidung",
-              "anker": "ue-r2",
+              "anker": "unterkunft-entscheidung",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -29925,6 +29958,7 @@
           "ueberall": false,
           "nach": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-uebersicht"
           ],
           "lesungen": [
@@ -30114,7 +30148,7 @@
               "geste": "2026-12-01|master|funktion|nk-r4#v3",
               "uhr": "2026-12-01T13:03",
               "p5": "nk-register",
-              "anker": "nk-r4",
+              "anker": "nk.schirm",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -30195,7 +30229,7 @@
               "geste": "2026-12-01|master|funktion|nk-r5#v3",
               "uhr": "2026-12-01T13:04",
               "p5": "nk-register",
-              "anker": "nk-r5",
+              "anker": "nk.schirm",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -30946,6 +30980,7 @@
           "ueberall": false,
           "nach": "2026-12-02|unterkunft|auszug|U03#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -30973,6 +31008,7 @@
           "ueberall": false,
           "nach": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -31000,6 +31036,7 @@
           "ueberall": false,
           "nach": "2026-12-02|master|cas-sitzung-a|unterkunft#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [
@@ -31027,6 +31064,7 @@
           "ueberall": false,
           "nach": "2026-12-02|master|cas-sitzung-b|unterkunft#v3",
           "voletAnker": [
+            "unterkunft.bereich-bestand",
             "unterkunft.seg-haeuser"
           ],
           "lesungen": [

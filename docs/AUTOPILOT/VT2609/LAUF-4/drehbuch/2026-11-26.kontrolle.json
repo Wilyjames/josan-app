@@ -2889,9 +2889,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "bestaetigung.zeile",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
     }
    ],
    "kontrollen": [
@@ -3004,9 +3003,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "bestaetigung.zeile",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
     },
     {
      "profil": "master",
@@ -3300,16 +3298,14 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "bestaetigung.zeile",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "bestaetigung.zeile",
-     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen"
     }
    ],
    "kontrollen": [
@@ -11571,7 +11567,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:1034"
+     "quelle": "src/modules/fuhrpark/repository.js:1044"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
@@ -11581,7 +11577,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fuehrerschein_gesetzt",
-     "quelle": "src/modules/fuhrpark/repository.js:1047"
+     "quelle": "src/modules/fuhrpark/repository.js:1057"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
@@ -11749,7 +11745,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1056"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1066"
      },
      {
       "was": "état final",
@@ -11786,7 +11782,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1056"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1066"
      },
      "endzustand": "les permis de m10 et de m12 sont tous deux dans state:fuhrpark (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes fuehrerschein_gesetzt"
     }
@@ -11928,7 +11924,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même procès-verbal en écrit un second (id neuf, nouvelle ligne de Verlauf, nouvel avis) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1234"
+     "quelle": "src/modules/fuhrpark/repository.js:1244"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
@@ -11938,7 +11934,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_uebernommen",
-     "quelle": "src/modules/fuhrpark/repository.js:1278"
+     "quelle": "src/modules/fuhrpark/repository.js:1288"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
@@ -12129,7 +12125,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1283"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1293"
      },
      {
       "was": "état final",
@@ -12166,7 +12162,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1283"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1293"
      },
      "endzustand": "deux procès-verbaux au dossier du véhicule (Übernahme puis Rückgabe), kilométrage croissant (52000 puis 52010), véhicule libre (mitarbeiterId vide) ; la Rückgabe, rejouée sur l'état frais, voit m04 comme conducteur courant et passe"
     }
@@ -18765,7 +18761,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:160"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:164"
      },
      {
       "was": "état final",
@@ -18802,7 +18798,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:160"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:164"
      },
      "endzustand": "state:ln porte la phase entwurf sur les deux clés (B02 puis B03) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (relecture dans la file, l.121), rien n'est perdu"
     }
@@ -21928,10 +21924,10 @@
    "text": "Bettina Rau : le haken de validation posé d'un coup sur toutes les lignes Büro non validées d'un mois (bueroRepository.monatPruefen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22004,10 +22000,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente bueroRepository.monatPruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22104,10 +22100,10 @@
    "text": "Sabine Krug, second onglet ouvert avant le passage, écrit bueroRepository.monatPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22610,10 +22606,10 @@
    "text": "Bettina Rau : le haken de validation posé sur une ligne d'heures de bureau (geprueft) (bueroRepository.pruefen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22689,10 +22685,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente bueroRepository.pruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22790,10 +22786,10 @@
    "text": "Sabine Krug, second onglet ouvert avant le passage, écrit bueroRepository.pruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -27285,7 +27281,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotent : chaque appel repousse de nouveau la Frist (maintenant + stunden), remet g à null et ajoute une ligne de Verlauf ; la cloche reste unique et b est conservé",
-     "quelle": "src/modules/notifications/repository.js:745"
+     "quelle": "src/modules/notifications/repository.js:787"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27295,7 +27291,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_erinnerung",
-     "quelle": "src/modules/notifications/repository.js:745"
+     "quelle": "src/modules/notifications/repository.js:787"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27631,7 +27627,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, plus aucune cloche non lue : offen.length vaut 0, retour sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:465"
+     "quelle": "src/modules/notifications/repository.js:507"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -27641,7 +27637,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_alle_gelesen",
-     "quelle": "src/modules/notifications/repository.js:483"
+     "quelle": "src/modules/notifications/repository.js:525"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -27801,7 +27797,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:479"
+      "clefQuelle": "src/modules/notifications/repository.js:521"
      },
      {
       "was": "état final",
@@ -27838,7 +27834,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifstatus",
-      "clefQuelle": "src/modules/notifications/repository.js:479"
+      "clefQuelle": "src/modules/notifications/repository.js:521"
      },
      "endzustand": "toutes les cloches de l'Einsatzleitung sont lues ; le rejeu de la file relit le sidecar frais, garde ce que l'autre onglet y a posé et réécrit g sur la liste périmée de son onglet (ses dates remplacent celles du premier sur ces ids) ; deux lignes notifications_alle_gelesen portent les mêmes ids"
     }
@@ -27956,7 +27952,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "réémission à l'identique : aucune écriture, la cloche garde son âge réel (created_at d'origine) ; un contenu changé la remplace, efface l'accusé de l'ancienne (statusVergessen) et écrit notification_geaendert",
-     "quelle": "src/modules/notifications/repository.js:845"
+     "quelle": "src/modules/notifications/repository.js:887"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -27966,7 +27962,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_gesendet",
-     "quelle": "src/modules/notifications/repository.js:887"
+     "quelle": "src/modules/notifications/repository.js:929"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -28041,7 +28037,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:932"
+     "quelle": "src/modules/notifications/repository.js:974"
     }
    },
    "erwartet": {
@@ -28132,7 +28128,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:932"
+      "clefQuelle": "src/modules/notifications/repository.js:974"
      },
      {
       "was": "état final",
@@ -28158,7 +28154,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:932"
+      "clefQuelle": "src/modules/notifications/repository.js:974"
      },
      "endzustand": "state:notifv2 porte la cloche du premier onglet ; la seconde n'est pas écrite : kv.sende tourne sur kvSendeKette et non sur sSeriell (repository.js:870-871), donc aucun rejeu après la Kollision, l'erreur remonte à l'appelant (les émetteurs de la maison l'attrapent et console.warn)"
     }
@@ -28314,7 +28310,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "lot rejoué à l'identique : aucune écriture (geaendert reste faux), les cloches gardent leur âge réel, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:924"
+     "quelle": "src/modules/notifications/repository.js:966"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -28324,7 +28320,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_gesendet",
-     "quelle": "src/modules/notifications/repository.js:939"
+     "quelle": "src/modules/notifications/repository.js:981"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -28431,7 +28427,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:932"
+     "quelle": "src/modules/notifications/repository.js:974"
     }
    },
    "erwartet": {
@@ -28524,7 +28520,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:932"
+      "clefQuelle": "src/modules/notifications/repository.js:974"
      },
      {
       "was": "état final",
@@ -28550,7 +28546,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:932"
+      "clefQuelle": "src/modules/notifications/repository.js:974"
      },
      "endzustand": "state:notifv2 porte le lot du premier onglet ; le lot du second n'est pas écrit : kv.sendeAlle tourne sur kvSendeKette et non sur sSeriell (repository.js:922-923), donc aucun rejeu après la Kollision, l'erreur remonte à l'appelant (laeuteAlle l'attrape et console.warn)"
     }
@@ -30033,7 +30029,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -30120,7 +30116,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -30231,7 +30227,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -30752,7 +30748,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_geaendert",
-     "quelle": "src/modules/statistik/entscheidungen.js:347"
+     "quelle": "src/modules/statistik/entscheidungen.js:355"
     },
     {
      "porte": "wirtschaftRegelnRepository.setzen",
@@ -30928,7 +30924,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:389"
      },
      {
       "was": "état final",
@@ -30965,7 +30961,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:389"
      },
      "endzustand": "les seuils portent margeGruen 15, margeOrange 6 et qualitaetMin 80 : la seconde mutation, rejouée par sSeriell sur l'état frais, relit les seuils avant de fusionner son patch"
     }
@@ -39096,10 +39092,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente bueroRepository.monatPruefen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -39265,10 +39261,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente bueroRepository.pruefen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -39887,7 +39883,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:816 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -39983,7 +39979,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -45725,7 +45721,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
-     "quelle": "src/modules/fuhrpark/repository.js:984"
+     "quelle": "src/modules/fuhrpark/repository.js:994"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -45889,7 +45885,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un PV déjà révoqué, la porte le rend tel quel (« idempotent, pas de trace pour un non-geste ») : aucune seconde ligne de Verlauf, aucun second avis",
-     "quelle": "src/modules/fuhrpark/repository.js:1336"
+     "quelle": "src/modules/fuhrpark/repository.js:1346"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -45899,7 +45895,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_protokoll_widerrufen",
-     "quelle": "src/modules/fuhrpark/repository.js:1370"
+     "quelle": "src/modules/fuhrpark/repository.js:1380"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -47797,7 +47793,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un dossier sans phase, la porte relit l'état et refuse (rien n'est réécrit, aucune seconde ligne de Verlauf)",
-     "quelle": "src/modules/ln/dossierRepository.js:186"
+     "quelle": "src/modules/ln/dossierRepository.js:190"
     },
     {
      "porte": "lnDossierRepository.phaseZuruecknehmen",
@@ -47807,7 +47803,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_phase_zurueck",
-     "quelle": "src/modules/ln/dossierRepository.js:193"
+     "quelle": "src/modules/ln/dossierRepository.js:197"
     },
     {
      "porte": "lnDossierRepository.phaseZuruecknehmen",
@@ -47971,7 +47967,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:207"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:211"
      },
      {
       "was": "état final",
@@ -48008,7 +48004,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:207"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:211"
      },
      "endzustand": "05.11.2026 : le second onglet retire la phase de B03 (posée par le second onglet de phaseSetzen) pendant que le premier retire celle de B02 : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (relecture dans la file), les deux phases sont retirées, rien n'est perdu ; le même dossier retiré deux fois serait refusé avant toute collision (keine Phase), il n'y aurait rien à éprouver"
     }
@@ -55173,7 +55169,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:512"
+    "quelle": "src/modules/notifications/repository.js:554"
    },
    "lesen": [
     {
@@ -55195,7 +55191,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:512"
+     "quelle": "src/modules/notifications/repository.js:554"
     }
    ],
    "deckt": [
@@ -55305,7 +55301,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-      "quelle": "src/modules/notifications/repository.js:520"
+      "quelle": "src/modules/notifications/repository.js:562"
      },
      "gelesen": "un seul retour du lot (les ids repassent à g: null une fois) et une seule ligne notifications_lesemarkierung_zurueckgenommen ; le second appel reconnaît le lot dans le journal (details.lot) et refuse"
     },
@@ -55317,7 +55313,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le lot est déjà rendu : la porte refuse (bereits zurückgenommen), aucune seconde écriture ni seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:520"
+     "quelle": "src/modules/notifications/repository.js:562"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55327,7 +55323,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_lesemarkierung_zurueckgenommen",
-     "quelle": "src/modules/notifications/repository.js:523"
+     "quelle": "src/modules/notifications/repository.js:565"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55420,7 +55416,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Lesemarkierung zum Zurücknehmen",
-    "quelle": "src/modules/notifications/repository.js:517"
+    "quelle": "src/modules/notifications/repository.js:559"
    },
    "lesen": [
     {
@@ -55442,7 +55438,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Lesemarkierung zum Zurücknehmen",
-     "quelle": "src/modules/notifications/repository.js:517",
+     "quelle": "src/modules/notifications/repository.js:559",
      "sieht": false,
      "garde": "eigen"
     }
@@ -55501,13 +55497,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-    "quelle": "src/modules/notifications/repository.js:520",
+    "quelle": "src/modules/notifications/repository.js:562",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:1442"
+      "clefQuelle": "src/modules/notifications/repository.js:1484"
      },
      {
       "was": "état final",
@@ -55541,12 +55537,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
-     "quelle": "src/modules/notifications/repository.js:520",
+     "quelle": "src/modules/notifications/repository.js:562",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifstatus",
-      "clefQuelle": "src/modules/notifications/repository.js:1442"
+      "clefQuelle": "src/modules/notifications/repository.js:1484"
      },
      "endzustand": "le lot est rendu une seule fois (ids à g: null) avec une seule ligne de retour ; la seconde demande, jouée sur le journal frais, reconnaît le lot et refuse ; rien de ce qui a été posé entre-temps sur d'autres cloches n'est perdu (l'écriture reste dans la file sSeriell du statut)"
     }
@@ -55810,7 +55806,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la cloche n'est plus dans state:notifv2 : { entfernt: 0 }, aucune écriture, aucune ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:766"
+     "quelle": "src/modules/notifications/repository.js:808"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -55820,7 +55816,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:815"
+     "quelle": "src/modules/notifications/repository.js:857"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -55908,7 +55904,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:790"
+     "quelle": "src/modules/notifications/repository.js:832"
     }
    },
    "erwartet": {
@@ -55986,7 +55982,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:790"
+      "clefQuelle": "src/modules/notifications/repository.js:832"
      },
      {
       "was": "état final",
@@ -56012,7 +56008,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:790"
+      "clefQuelle": "src/modules/notifications/repository.js:832"
      },
      "endzustand": "la cloche du premier onglet est retirée ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:761-768), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }
@@ -56111,7 +56107,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:993"
+     "quelle": "src/modules/notifications/repository.js:1035"
     },
     {
      "porte": "notificationsRepository.zurueckziehenAlle",
@@ -56212,7 +56208,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:975"
+     "quelle": "src/modules/notifications/repository.js:1017"
     }
    },
    "erwartet": {
@@ -56292,7 +56288,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notifications/repository.js:975"
+      "clefQuelle": "src/modules/notifications/repository.js:1017"
      },
      {
       "was": "état final",
@@ -56318,7 +56314,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notifv2",
-      "clefQuelle": "src/modules/notifications/repository.js:975"
+      "clefQuelle": "src/modules/notifications/repository.js:1017"
      },
      "endzustand": "les trois cloches du premier onglet sont retirées ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:965-966), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }
@@ -56411,7 +56407,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:816 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -56580,7 +56576,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:816 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -56669,7 +56665,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:816 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -56774,7 +56770,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:816 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -57240,7 +57236,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/entscheidungen.js:405"
+    "quelle": "src/modules/statistik/entscheidungen.js:413"
    },
    "lesen": [
     {
@@ -57262,7 +57258,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/entscheidungen.js:405"
+     "quelle": "src/modules/statistik/entscheidungen.js:413"
     }
    ],
    "deckt": [
@@ -57373,7 +57369,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-      "quelle": "src/modules/statistik/entscheidungen.js:409"
+      "quelle": "src/modules/statistik/entscheidungen.js:417"
      },
      "gelesen": "un seul retour au standard : une seule ligne wirtschaftregeln_zurueckgesetzt et une seule paire de cloches, le second appel trouve la clé déjà vide"
     },
@@ -57385,7 +57381,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "wirtschaftregeln_zurueckgesetzt",
-     "quelle": "src/modules/statistik/entscheidungen.js:377"
+     "quelle": "src/modules/statistik/entscheidungen.js:385"
     },
     {
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
@@ -57552,13 +57548,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-    "quelle": "src/modules/statistik/entscheidungen.js:409",
+    "quelle": "src/modules/statistik/entscheidungen.js:417",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:418"
      },
      {
       "was": "état final",
@@ -57592,12 +57588,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-     "quelle": "src/modules/statistik/entscheidungen.js:409",
+     "quelle": "src/modules/statistik/entscheidungen.js:417",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:418"
      },
      "endzustand": "le standard est restauré une seule fois ; la seconde mutation, rejouée par sSeriell sur l'état frais après la collision, trouve la clé déjà vide et refuse"
     }
@@ -57654,7 +57650,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-    "quelle": "src/modules/statistik/entscheidungen.js:409"
+    "quelle": "src/modules/statistik/entscheidungen.js:417"
    },
    "lesen": [
     {
@@ -57676,7 +57672,7 @@
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "refus",
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
-     "quelle": "src/modules/statistik/entscheidungen.js:409",
+     "quelle": "src/modules/statistik/entscheidungen.js:417",
      "erwartung": "I0 : remettre au standard, puis rejouer : le second appel est refusé, la clé est déjà vide, aucune seconde ligne de Verlauf ni seconde cloche"
     }
    ],
@@ -67594,10 +67590,10 @@
    "text": "RÜCKWEG (R2) de bueroRepository.monatPruefen : R2 : valider le mois, puis reprendre la validation d'une ligne par pruefungAufheben (monatPruefen ne peut pas reposer l'ancienne valeur par lui-même), relire : geprueft vaut null et gepruefetZurueck porte le motif",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -67680,10 +67676,10 @@
    "text": "RÜCKWEG (R2) de bueroRepository.pruefen : R2 : valider la ligne, puis reprendre la validation par pruefungAufheben (pruefen ne peut pas reposer l'ancienne valeur par lui-même), relire : geprueft vaut null et gepruefetZurueck porte le motif",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -69773,10 +69769,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "bestaetigung.zeile",
+     "anker": "mitarbeiter-schicht-bestaetigen",
      "ort": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
-     "zustand": "l'état d'avant le passage",
-     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:72"
+     "zustand": "l'état d'avant le passage"
     }
    ],
    "kontrollen": [

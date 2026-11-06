@@ -3138,7 +3138,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer les mêmes valeurs réécrit les deux mêmes nombres : aucune entrée supplémentaire, une ligne de Verlauf de plus",
-     "quelle": "src/modules/fuhrpark/repository.js:556"
+     "quelle": "src/modules/fuhrpark/repository.js:566"
     },
     {
      "porte": "fuhrparkRepository.einstellungenSpeichern",
@@ -3148,7 +3148,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "verbrauch_einstellungen_gespeichert",
-     "quelle": "src/modules/fuhrpark/repository.js:564"
+     "quelle": "src/modules/fuhrpark/repository.js:574"
     },
     {
      "porte": "fuhrparkRepository.einstellungenSpeichern",
@@ -3218,7 +3218,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:561"
+     "quelle": "src/modules/fuhrpark/repository.js:571"
     }
    },
    "erwartet": {
@@ -3309,7 +3309,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:561"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:571"
      },
      {
       "was": "état final",
@@ -3346,7 +3346,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:561"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:571"
      },
      "endzustand": "dernier écrivain gagne : verbrauchAuto 8 et verbrauchBus 10,5 ; deux lignes verbrauch_einstellungen_gespeichert, le vorher de la seconde est le nachher de la première (rien de perdu au journal)"
     }
@@ -3468,7 +3468,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer les mêmes bornes réécrit la même période : aucun doublon, le conducteur courant déjà libéré ne bouge plus, une ligne de Verlauf de plus",
-     "quelle": "src/modules/fuhrpark/repository.js:470"
+     "quelle": "src/modules/fuhrpark/repository.js:480"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
@@ -3478,7 +3478,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_periode_bearbeitet",
-     "quelle": "src/modules/fuhrpark/repository.js:498"
+     "quelle": "src/modules/fuhrpark/repository.js:508"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
@@ -3638,7 +3638,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:499"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:509"
      },
      {
       "was": "état final",
@@ -3675,7 +3675,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:499"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:509"
      },
      "endzustand": "la période porte le bis du premier onglet (02.12) ET le von du second (01.12) : le champ non fourni garde la valeur de l'état frais ; deux lignes zuordnung_periode_bearbeitet"
     }
@@ -3801,7 +3801,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même période ouverte pour le même homme ferme la précédente à son propre von et ouvre une nouvelle période (id neuf) : l'historique grossit d'une entrée à chaque appel",
-     "quelle": "src/modules/fuhrpark/repository.js:432"
+     "quelle": "src/modules/fuhrpark/repository.js:442"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
@@ -3811,7 +3811,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_periode_gespeichert",
-     "quelle": "src/modules/fuhrpark/repository.js:442"
+     "quelle": "src/modules/fuhrpark/repository.js:452"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
@@ -3979,7 +3979,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:434"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:444"
      },
      {
       "was": "état final",
@@ -4016,7 +4016,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:434"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:444"
      },
      "endzustand": "l'historique porte la période de m08 (close au von de la seconde) et celle de m04, ouverte ; m04 est le conducteur courant (la relève nominale d'une période ouverte sur une période ouverte n'est pas un chevauchement) ; deux lignes zuordnung_periode_gespeichert"
     }
@@ -4426,9 +4426,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     },
     {
      "profil": "master",
@@ -4570,9 +4569,8 @@
     {
      "profil": "qm",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     }
    ],
    "kontrollen": [
@@ -4664,16 +4662,14 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     },
     {
      "profil": "gf",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     }
    ],
    "kontrollen": [
@@ -8876,7 +8872,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "befund_aufgabe_verknuepft",
-     "quelle": "src/modules/statistik/befunde.js:278"
+     "quelle": "src/modules/statistik/befunde.js:287"
     },
     {
      "porte": "befundRepository.aufgabeVerknuepfen",
@@ -8948,7 +8944,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:283"
+     "quelle": "src/modules/statistik/befunde.js:292"
     }
    },
    "erwartet": {
@@ -9037,7 +9033,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:283"
+      "clefQuelle": "src/modules/statistik/befunde.js:292"
      },
      {
       "was": "état final",
@@ -9074,7 +9070,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:283"
+      "clefQuelle": "src/modules/statistik/befunde.js:292"
      },
      "endzustand": "les deux Befunde portent chacun leur Aufgabe et passent à in_arbeit ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -9953,10 +9949,10 @@
    "text": "Jonas Reuter tente statistikRepository.zuordnungenEntscheiden sans motif : refus (Décision en masse (annehmen / ablehnen → pauschal) sur une sélection de Kosten-Zuordnungen)",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -10105,10 +10101,10 @@
    "text": "Jonas Reuter : Décision en masse (annehmen / ablehnen → pauschal) sur une sélection de Kosten-Zuordnungen (statistikRepository.zuordnungenEntscheiden), passage du geste",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -10195,10 +10191,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -10309,10 +10305,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit statistikRepository.zuordnungenEntscheiden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -10749,7 +10745,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_regeln_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:2006"
+     "quelle": "src/modules/unterkunft/repository.js:2008"
     },
     {
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
@@ -10921,7 +10917,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_entscheidung_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2292"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2294"
      },
      {
       "was": "état final",
@@ -10958,7 +10954,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_entscheidung_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2292"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2294"
      },
      "endzustand": "les deux seuils sont posés (kandidatAbKm 350 et mindestTageInFolge 3) : la seconde relit les paramètres frais avant de fusionner son patch, rien de perdu"
     }
@@ -11097,7 +11093,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für {name} ab dem {von} ist bereits eine Entscheidung festgehalten {(wahl)}. Erst zurücknehmen, dann neu entscheiden.",
-      "quelle": "src/modules/unterkunft/repository.js:2055"
+      "quelle": "src/modules/unterkunft/repository.js:2057"
      },
      "gelesen": "une seule décision vivante pour m05, B07 et le 2026-12-01, une seule ligne unterkunft_entscheidung_festgehalten, un seul avis par destinataire : le second appel trouve la décision déjà tenue et se fait refuser"
     },
@@ -11109,7 +11105,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse (une décision vivante existe déjà pour le même homme, la même Baustelle et le même début) : aucune seconde décision, aucun second avis",
-     "quelle": "src/modules/unterkunft/repository.js:1839"
+     "quelle": "src/modules/unterkunft/repository.js:1841"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
@@ -11119,7 +11115,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_festgehalten",
-     "quelle": "src/modules/unterkunft/repository.js:1922"
+     "quelle": "src/modules/unterkunft/repository.js:1924"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
@@ -11473,7 +11469,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "regeln_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:1623"
+     "quelle": "src/modules/unterkunft/repository.js:1625"
     },
     {
      "porte": "unterkunftRegelnRepository.setzen",
@@ -11647,7 +11643,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1836"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1838"
      },
      {
       "was": "état final",
@@ -11684,7 +11680,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1836"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1838"
      },
      "endzustand": "les deux seuils sont posés (warnAuslastung 0.75 et vertragWarnTage 45) : la seconde relit les Regeln fraîches avant de fusionner son patch, rien de perdu"
     }
@@ -11813,7 +11809,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:1296"
+     "quelle": "src/modules/unterkunft/repository.js:1298"
     },
     {
      "porte": "unterkunftVertragRepository.aendern",
@@ -12115,7 +12111,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte écrit un second contrat (id neuve) ; rien n'est remplacé",
-     "quelle": "src/modules/unterkunft/repository.js:1327"
+     "quelle": "src/modules/unterkunft/repository.js:1329"
     },
     {
      "porte": "unterkunftVertragRepository.anlegen",
@@ -12125,7 +12121,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_angelegt",
-     "quelle": "src/modules/unterkunft/repository.js:1337"
+     "quelle": "src/modules/unterkunft/repository.js:1339"
     },
     {
      "porte": "unterkunftVertragRepository.anlegen",
@@ -12539,7 +12535,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le contrat reste Beendet à la même date ; la porte n'a aucun test d'état, elle réécrit et ajoute une ligne vertrag_beendet",
-     "quelle": "src/modules/unterkunft/repository.js:1369"
+     "quelle": "src/modules/unterkunft/repository.js:1371"
     },
     {
      "porte": "unterkunftVertragRepository.beenden",
@@ -12549,7 +12545,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_beendet",
-     "quelle": "src/modules/unterkunft/repository.js:1371"
+     "quelle": "src/modules/unterkunft/repository.js:1373"
     },
     {
      "porte": "unterkunftVertragRepository.beenden",
@@ -12807,7 +12803,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Stornierung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:1580"
+    "quelle": "src/modules/unterkunft/repository.js:1582"
    },
    "lesen": [
     {
@@ -12829,7 +12825,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Stornierung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:1580"
+     "quelle": "src/modules/unterkunft/repository.js:1582"
     }
    ],
    "deckt": [
@@ -12954,7 +12950,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la MÊME clientRequestId, la porte rend le contrat storniert tel quel (l.1579) ; sans clef, le second appel est refusé « bereits storniert », jamais une seconde écriture",
-     "quelle": "src/modules/unterkunft/repository.js:1579"
+     "quelle": "src/modules/unterkunft/repository.js:1581"
     },
     {
      "porte": "unterkunftVertragRepository.stornieren",
@@ -12964,7 +12960,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_storniert",
-     "quelle": "src/modules/unterkunft/repository.js:1586"
+     "quelle": "src/modules/unterkunft/repository.js:1588"
     },
     {
      "porte": "unterkunftVertragRepository.stornieren",
@@ -13118,7 +13114,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_vertraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1585"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1587"
      },
      {
       "was": "état final",
@@ -13157,7 +13153,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_vertraege",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1585"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1587"
      },
      "endzustand": "le contrat est Storniert une fois ; la seconde, rejouée sur l'état frais (porte sérialisée, seriellesRepository l.1599), relit le statut Storniert et est refusée, le premier motif reste"
     }
@@ -13281,7 +13277,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ajoute un second versement : betragIst monte de 350 € à 700 €, rien n'est remplacé",
-     "quelle": "src/modules/unterkunft/repository.js:1467"
+     "quelle": "src/modules/unterkunft/repository.js:1469"
     },
     {
      "porte": "unterkunftZahlungRepository.erfassen",
@@ -13291,7 +13287,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_erfasst",
-     "quelle": "src/modules/unterkunft/repository.js:1471"
+     "quelle": "src/modules/unterkunft/repository.js:1473"
     },
     {
      "porte": "unterkunftZahlungRepository.erfassen",
@@ -13465,7 +13461,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1711"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1713"
      },
      {
       "was": "état final",
@@ -13502,7 +13498,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1711"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1713"
      },
      "endzustand": "les deux versements s'additionnent (350 € puis 100 €, betragIst 450 €) : la seconde, rejouée sur l'état frais, relit l'échéance avec le premier versement et y ajoute le sien"
     }
@@ -13632,7 +13628,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, l'id déterministe uz:{vertragId}:{monat} retrouve l'échéance existante : la porte la rend sans écrire ni tracer",
-     "quelle": "src/modules/unterkunft/repository.js:1408"
+     "quelle": "src/modules/unterkunft/repository.js:1410"
     },
     {
      "porte": "unterkunftZahlungRepository.planen",
@@ -13642,7 +13638,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geplant",
-     "quelle": "src/modules/unterkunft/repository.js:1418"
+     "quelle": "src/modules/unterkunft/repository.js:1420"
     },
     {
      "porte": "unterkunftZahlungRepository.planen",
@@ -13812,7 +13808,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1631"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1633"
      },
      {
       "was": "état final",
@@ -13849,7 +13845,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1631"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1633"
      },
      "endzustand": "les deux échéances (décembre et novembre) sont dans state:unterkunft_zahlungen : la seconde, rejouée sur l'état frais, relit la liste avec la première et s'y ajoute"
     }
@@ -13970,7 +13966,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, les mois déjà plantés restent : chaque échéance est retrouvée par son id déterministe, rien n'est ajouté ni tracé (règle 19)",
-     "quelle": "src/modules/unterkunft/repository.js:1405"
+     "quelle": "src/modules/unterkunft/repository.js:1407"
     },
     {
      "porte": "unterkunftZahlungRepository.planErzeugen",
@@ -13980,7 +13976,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geplant",
-     "quelle": "src/modules/unterkunft/repository.js:1418"
+     "quelle": "src/modules/unterkunft/repository.js:1420"
     },
     {
      "porte": "unterkunftZahlungRepository.planErzeugen",
@@ -19989,7 +19985,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "fahrgemeinschaft",
-     "anker": "fg-analyse",
+     "anker": "fg.analyse",
      "ort": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren"
     }
    ],
@@ -20023,10 +20019,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fgVorschlagRepository.speichern : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
-     "fg-analyse"
+    "anker": [
+     "fg.analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -20192,7 +20188,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:561"
+     "quelle": "src/modules/fuhrpark/repository.js:571"
     }
    },
    "erwartet": {
@@ -22305,7 +22301,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:283"
+     "quelle": "src/modules/statistik/befunde.js:292"
     }
    },
    "erwartet": {
@@ -23452,10 +23448,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente statistikRepository.zuordnungenEntscheiden : refus",
    "rezept": {
     "schirm": "statzuord",
-    "ankerVorschlag": [
+    "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -30248,7 +30244,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:904"
+    "quelle": "src/modules/fuhrpark/repository.js:914"
    },
    "lesen": [
     {
@@ -30270,7 +30266,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:904"
+     "quelle": "src/modules/fuhrpark/repository.js:914"
     }
    ],
    "deckt": [
@@ -30409,7 +30405,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:925"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:935"
      },
      {
       "was": "état final",
@@ -30446,7 +30442,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:925"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:935"
      },
      "endzustand": "le véhicule est retiré une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend geloescht:false ; une seule ligne fahrzeug_geloescht"
     }
@@ -30503,7 +30499,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:528"
+    "quelle": "src/modules/fuhrpark/repository.js:538"
    },
    "lesen": [
     {
@@ -30525,7 +30521,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:528"
+     "quelle": "src/modules/fuhrpark/repository.js:538"
     }
    ],
    "deckt": [
@@ -30642,7 +30638,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une période déjà supprimée, la porte ne refuse pas : le magasin est réécrit sans changement et une seconde ligne de Verlauf (unbekannt:true) s'ajoute",
-     "quelle": "src/modules/fuhrpark/repository.js:519"
+     "quelle": "src/modules/fuhrpark/repository.js:529"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
@@ -30652,7 +30648,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_periode_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:532"
+     "quelle": "src/modules/fuhrpark/repository.js:542"
     },
     {
      "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
@@ -30820,7 +30816,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:534"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:544"
      },
      {
       "was": "état final",
@@ -30857,7 +30853,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:534"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:544"
      },
      "endzustand": "la période est supprimée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et ne change rien, mais trace une ligne zuordnung_periode_geloescht avec unbekannt:true"
     }
@@ -32813,7 +32809,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:707"
+    "quelle": "src/modules/notifications/repository.js:749"
    },
    "lesen": [
     {
@@ -32835,7 +32831,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:707"
+     "quelle": "src/modules/notifications/repository.js:749"
     }
    ],
    "deckt": [
@@ -32943,7 +32939,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ablehnung_grund_korrigiert",
-     "quelle": "src/modules/notifications/repository.js:704"
+     "quelle": "src/modules/notifications/repository.js:746"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -33030,7 +33026,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Meldung wurde nicht abgelehnt",
-    "quelle": "src/modules/notifications/repository.js:710"
+    "quelle": "src/modules/notifications/repository.js:752"
    },
    "lesen": [
     {
@@ -33052,7 +33048,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Diese Meldung wurde nicht abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:710",
+     "quelle": "src/modules/notifications/repository.js:752",
      "sieht": false,
      "garde": "eigen"
     }
@@ -33209,7 +33205,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/befunde.js:300"
+    "quelle": "src/modules/statistik/befunde.js:309"
    },
    "lesen": [],
    "kontrollen": [
@@ -33224,7 +33220,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/befunde.js:300"
+     "quelle": "src/modules/statistik/befunde.js:309"
     }
    ],
    "deckt": [
@@ -33330,7 +33326,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un Befund sans Aufgabe est rendu tel quel : pas de seconde ligne de verlauf ni de Verlauf central",
-     "quelle": "src/modules/statistik/befunde.js:298"
+     "quelle": "src/modules/statistik/befunde.js:307"
     },
     {
      "porte": "befundRepository.aufgabeTrennen",
@@ -33340,7 +33336,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "befund_aufgabe_getrennt",
-     "quelle": "src/modules/statistik/befunde.js:306"
+     "quelle": "src/modules/statistik/befunde.js:315"
     },
     {
      "porte": "befundRepository.aufgabeTrennen",
@@ -33499,7 +33495,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:311"
+      "clefQuelle": "src/modules/statistik/befunde.js:320"
      },
      {
       "was": "état final",
@@ -33523,7 +33519,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:311"
+      "clefQuelle": "src/modules/statistik/befunde.js:320"
      },
      "endzustand": "les deux Befunde sont détachés de leur Aufgabe avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -34749,7 +34745,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:2158"
+    "quelle": "src/modules/unterkunft/repository.js:2160"
    },
    "lesen": [
     {
@@ -34771,7 +34767,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:2158"
+     "quelle": "src/modules/unterkunft/repository.js:2160"
     }
    ],
    "deckt": [
@@ -34897,7 +34893,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:2163"
+      "quelle": "src/modules/unterkunft/repository.js:2165"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -34909,7 +34905,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Diese Entscheidung wurde bereits zurückgenommen. » : aucune seconde reprise, aucun second avis",
-     "quelle": "src/modules/unterkunft/repository.js:1949"
+     "quelle": "src/modules/unterkunft/repository.js:1951"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
@@ -34919,7 +34915,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_entscheidung_zurueckgenommen",
-     "quelle": "src/modules/unterkunft/repository.js:1959"
+     "quelle": "src/modules/unterkunft/repository.js:1961"
     },
     {
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
@@ -35101,7 +35097,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:2163",
+    "quelle": "src/modules/unterkunft/repository.js:2165",
     "werte": [
      {
       "was": "collision du magasin",
@@ -35141,7 +35137,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:2163",
+     "quelle": "src/modules/unterkunft/repository.js:2165",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -35354,7 +35350,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le contrat déjà Aktiv, la porte le rend tel quel : aucune trace, aucune cloche (non-geste)",
-     "quelle": "src/modules/unterkunft/repository.js:1326"
+     "quelle": "src/modules/unterkunft/repository.js:1328"
     },
     {
      "porte": "unterkunftVertragRepository.wiederOeffnen",
@@ -35364,7 +35360,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vertrag_wieder_geoeffnet",
-     "quelle": "src/modules/unterkunft/repository.js:1337"
+     "quelle": "src/modules/unterkunft/repository.js:1339"
     },
     {
      "porte": "unterkunftVertragRepository.wiederOeffnen",
@@ -35791,7 +35787,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même valeur, la porte reconnaît le non-geste et rend l'échéance sans trace",
-     "quelle": "src/modules/unterkunft/repository.js:1524"
+     "quelle": "src/modules/unterkunft/repository.js:1526"
     },
     {
      "porte": "unterkunftZahlungRepository.korrigieren",
@@ -35801,7 +35797,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_korrigiert",
-     "quelle": "src/modules/unterkunft/repository.js:1531"
+     "quelle": "src/modules/unterkunft/repository.js:1533"
     },
     {
      "porte": "unterkunftZahlungRepository.korrigieren",
@@ -35978,7 +35974,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1772"
      },
      {
       "was": "état final",
@@ -36015,7 +36011,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1772"
      },
      "endzustand": "la seconde relit l'échéance fraîche (betragIst 300 déjà posé) et y change bezahltAm : les deux corrections sont là, rien de perdu"
     }
@@ -36073,7 +36069,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1791"
+    "quelle": "src/modules/unterkunft/repository.js:1793"
    },
    "lesen": [
     {
@@ -36095,7 +36091,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1791"
+     "quelle": "src/modules/unterkunft/repository.js:1793"
     }
    ],
    "deckt": [
@@ -36213,7 +36209,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, l'échéance n'existe plus : la porte rend false sans écrire ni tracer",
-     "quelle": "src/modules/unterkunft/repository.js:1494"
+     "quelle": "src/modules/unterkunft/repository.js:1496"
     },
     {
      "porte": "unterkunftZahlungRepository.loeschen",
@@ -36223,7 +36219,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_geloescht",
-     "quelle": "src/modules/unterkunft/repository.js:1498"
+     "quelle": "src/modules/unterkunft/repository.js:1500"
     },
     {
      "porte": "unterkunftZahlungRepository.loeschen",
@@ -39205,9 +39201,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff.verbrauch",
-     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
-     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:140"
+     "anker": "kfv-r3",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)"
     }
    ],
    "kontrollen": [
