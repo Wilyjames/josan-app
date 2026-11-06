@@ -91,7 +91,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
-import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
+import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -1202,7 +1202,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}: {tt("Abschluss-Stand")} {euro(abwZu.damals)} → {tt("aktuell")} {euro(abwZu.jetzt)} ({abwZu.differenz > 0 ? "+" : ""}{euro(abwZu.differenz)}). {tt("Maßgeblich bleibt der Abschluss; Änderungen nur per Nachtrag. Bitte erklären oder Monat neu abschließen.")}
           </div>}
           {!res.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze in diesem Monat.")}</div>}{!!res.rows.length && <SammelFreigabeKnopf monat={mk} zeilen={gezeigteZeilen} sd={sd} lohnRes={res} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast}
-            gesperrt={(A) => !!sperrGruende(A.name) || offeneKlaerungen.length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
+            gesperrt={(A) => !!sperrGruende(A.name) || offeneKlaerungen.length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{!!res.rows.length && <SammelRuecknahmeKnopf monat={mk} zeilen={gezeigteZeilen} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
           {!!res.rows.length && (
             /* 05.09.2026 — PREMIUM §9.2 : sous 620 px le mois devient des CARTES
                nommées (`tbl-karten` + `data-lbl` sur chaque cellule). Rien n'est
