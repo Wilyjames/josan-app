@@ -5261,7 +5261,7 @@ function Dispo(props){
           (« Josan-Bahnbetrieb »), donc rien ne se perd pour un lecteur
           d'ecran. */}
       <div className="side-brand"><LogoChip h={44}/>
-        <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>{/* REFONTE 11.2026 (canvas v32) : la recherche globale existante (Ctrl/⌘ K), aussi dans la barre */}<button type="button" className="side-suche no-print" data-anker="menue-suche" title={tt("Suche in der ganzen App")} aria-label={tt("Suche in der ganzen App")} onClick={()=>{setMenuOpen(false);setSucheOpen(true);}}><LinienIcon name="suche" size={16}/><span>{tt("Suchen …")}</span><kbd aria-hidden="true">{typeof navigator!=="undefined"&&/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘K":"Ctrl K"}</kbd></button>
+        <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>{/* REFONTE 11.2026 (canvas v32) : la recherche globale existante (Ctrl/⌘ K), aussi dans la barre */}<button type="button" className="side-suche no-print" data-anker="menue-suche" title={tt("Suche in der ganzen App")} aria-label={tt("Suche aus dem Menü öffnen")} onClick={()=>{setMenuOpen(false);setSucheOpen(true);}}><LinienIcon name="suche" size={16}/><span>{tt("Suchen …")}</span><kbd aria-hidden="true">{typeof navigator!=="undefined"&&/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘K":"Ctrl K"}</kbd></button>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour chaque profil. */}
       <button type="button" className="tut-tor no-print" data-anker="menue-tutorial"
