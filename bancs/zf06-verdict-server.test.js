@@ -93,3 +93,19 @@ describe("ZF-06 verdict · l'Einsatzleitung efface une rangée, state:ist suit a
     }, 180000);
   }
 });
+
+describe("ZF-06 v2 contre-épreuve · la garde « déplacement pur » sans effacement de rangée", () => {
+  it("l'Einsatzleitung (sans sonder.zeit_abrechnen) ne peut pas faire glisser une case GEPRÜFT sur la rangée d'un autre alors que le plan n'a pas bougé", async () => {
+    const gep = { von: "07:00", bis: "19:00", st: "ok", ts: "t", geprueft: { von: "Lohn", rolle: "lohn", am: "t" } };
+    await serverSetzen({ [K_MA]: { von: "07:00", bis: "15:00", ts: "t" }, [K_ANDERER]: gep });
+    ls.clear(); online(true);
+    const S = await tab();
+    await S.sGet(KEY, {});
+    let fehler = null;
+    await S.sSet(KEY, { [K_MA]: gep }).catch((e) => { fehler = String(e && e.message || e); });   // la case de Bert (rangée 1) posée sur Anna (rangée 0), plan intact
+    const wert = await serverWert();
+    expect(fehler).not.toBe(null);
+    expect(wert[K_MA].geprueft).toBeUndefined();
+  }, 180000);
+});
+

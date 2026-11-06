@@ -172,13 +172,24 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
 - **Rejoué sur 1205c11a6** (tête jugée par aud-plan / aud-remontee, « nurAnzeige ») : identique —
   case simple verte, **case avec Meldung et case geprüft rouges (`gefallen: ["state:ist"]`)**.
   REFUS MAINTENU.
+- **v2 2e05df666** (garde « déplacement pur », migration 20261107137500, pose App.jsx) : les cas du verdict
+  passent (case simple, Meldung, geprüft : verts). **Mais REFUSÉ** : contre-épreuve
+  `zf06-verdict-server.test.js` « sans effacement de rangée » ROUGE — une Einsatzleitung SANS
+  `sonder.zeit_abrechnen` écrit `{ <rangée 0>: <case geprüft de la rangée 1> }` (la source quitte la rangée 1),
+  plan INTACT : la garde l'accepte. La Prüfung du Lohn-Manager (et 12 h « ok ») est ainsi posée sur la case
+  d'une AUTRE personne, qui devient en plus lecture seule pour elle. **Nouveau défaut ZF-06-g (Majeur, droits).**
+  Condition : la garde ne reconnaît un déplacement que si la personne de la source (ligne `ist_zeiten`
+  source : `mitarbeiter_id`/`ma_name`) est celle que le plan porte MAINTENANT à la cible
+  (`kvs_ist_person(cible)`) — donc le plan doit être écrit avant la renumérotation ; sinon contrôles normaux.
 
 ### ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
 - Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
 - **ZF-03 : ACCEPTÉ** (drapeau `vorschlagGeaendert`, clôture rouverte, cloche `dispo:lohn` depuis `istSetzen`).
 - **ZF-05 : ACCEPTÉ** (`krankGeplantWirkung` → `dispo:einsatzleiter` kritisch, id `antrag:<id>` = celui de la
   Krankmeldung du MA, pas de doublon).
-- **ZF-04 : REFUSÉ partiel** — contre-épreuve `bancs/zf04-gegenprobe.test.js` 2 rouges :
+- **ZF-04 v2 de80c9e58 : ACCEPTÉ** (Präsenz-Kontrolle → « offen » si ≠ plan ; LohnBereich compte avec
+  `istUnentschieden`). Contre-épreuve 3/3 verte ; seul rouge : mon témoin qui citait l'ancien prédicat (inversion attendue).
+- (historique) **ZF-04 : REFUSÉ partiel** — contre-épreuve `bancs/zf04-gegenprobe.test.js` 2 rouges :
   - la seconde porte d'écriture (Präsenz-Kontrolle, `PraesenzKontrolle.jsx:506` → `istMarkeNachKorrektur`)
     rend toujours `null` pour un profil sans Freigabe : pas de « offen », donc pas de cloche (la cloche de
     `istSetzen` ne part que sur `st === "offen"`) ;
