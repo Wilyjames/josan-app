@@ -4,7 +4,8 @@
 //  Schlüssels (seriellesRepository) : frisch lesen, den Unterschied schreiben —
 //  nie mehr die ganze Liste aus einem alten Bild.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { DEMO, sGet, sSet, seriellesRepository, kontoAktuell } from "../../lib/storage.js";
+import { rpcAusDiff } from "./dispomsgsGarde.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { koordinationRepository } from "../koordination/repository.js";
 import { praesenzJetzt } from "./praesenzSpeicher.js";
@@ -51,7 +52,7 @@ const _nachrichtenRoh = {
     const m = nachrichtBauen(rest);
     const alt = await lies();
     // 06.11 (relecture P2C, mn2) : der Unterschied (eine Nachricht mehr), nie die ganze Liste aus diesem Bild.
-    const liste = alt.some((x) => x && x.id === m.id) ? alt : await _nachrichtenRoh.uebernehmen(alt, [...alt, m]);
+    const liste = alt.some((x) => x && x.id === m.id) ? alt : await _nachrichtenRoh.uebernehmen(alt, [...alt, m], { email: m.from, id: m.fromId });
     let glocke = false;
     try {
       // Über das Konto adressiert (toIds, aus state:dispoprofiles) : die Glocke
@@ -78,15 +79,22 @@ const _nachrichtenRoh = {
     // 06.11 : die Antworten auf meine Fragen in diesem Faden gelten als gesehen.
     const neu = gelesenSetzen(kollege ? antwortenGesehen(alt, ich, kollege) : alt, ich, ids);
     if (neu.every((m, i) => m === alt[i])) return { gesetzt: false, liste: alt };
-    return { gesetzt: true, liste: await _nachrichtenRoh.uebernehmen(alt, neu) };   // mn2 : der Unterschied
+    return { gesetzt: true, liste: await _nachrichtenRoh.uebernehmen(alt, neu, ich) };   // mn2 : der Unterschied
   },
   /** Der Showroom (App.jsx `setDispoMsgs`) : der Unterschied alt → neu auf
    *  die frische Serverliste. Rendet die zusammengeführte Liste. */
-  async uebernehmen(alt, neu) {
-    const server = await lies();
-    const zus = nachrichtenZusammenfuehren(server, alt, neu);
-    if (JSON.stringify(zus) !== JSON.stringify(server)) await sSet(NACHRICHTEN_KEY, zus);
-    return zus;
+  async uebernehmen(alt, neu, ich = null) {
+    if (DEMO) {
+      const server = await lies();
+      const zus = nachrichtenZusammenfuehren(server, alt, neu);
+      if (JSON.stringify(zus) !== JSON.stringify(server)) await sSet(NACHRICHTEN_KEY, zus);
+      return zus;
+    }
+    // 20261106150400 : der Server nimmt nur die Gesten — der Unterschied wird zu Gesten,
+    // die Zeile selbst schreibt keine Sitzung mehr. Was keine Geste ausdrückt : abgewiesen.
+    const aufrufe = rpcAusDiff(alt, neu, ich || await sitzungsIch());
+    for (const [name, args] of aufrufe) await dispoRpc(name, args);
+    return lies();
   },
   /** 06.11 · Teil 4.1 : « zugestellt » — der EMPFÄNGER vermerkt, dass ein Gerät
    *  sie bekommen hat. EINE gebündelte Schreibung je Öffnen oder Empfang, über
@@ -95,7 +103,7 @@ const _nachrichtenRoh = {
     const alt = await lies();
     const ids = zuzustellen(alt, ich);
     if (!ids.length) return { gesetzt: false, liste: alt };
-    const zus = await _nachrichtenRoh.uebernehmen(alt, zugestelltSetzen(alt, ich, ids, jetzt));
+    const zus = await _nachrichtenRoh.uebernehmen(alt, zugestelltSetzen(alt, ich, ids, jetzt), ich);
     return { gesetzt: true, liste: zus, zahl: ids.length };
   },
   /** 06.11 · Teil 4.4 : meine Reaktion umschalten (ein zweiter Klick nimmt sie). */
@@ -104,7 +112,7 @@ const _nachrichtenRoh = {
     const neu = reaktionUmschalten(alt, id, emoji, ich);
     const m = neu.find((x) => x && x.id === id);
     if (!m || m === alt.find((x) => x && x.id === id)) return { gesetzt: false, liste: alt };
-    const zus = await _nachrichtenRoh.uebernehmen(alt, neu);
+    const zus = await _nachrichtenRoh.uebernehmen(alt, neu, ich);
     const vorher = ((alt.find((x) => x && x.id === id) || {}).reaktionen || {})[emoji] || [];
     const dazu = ((m.reaktionen || {})[emoji] || []).length > vorher.length;
     if (REAKTION_GLOCKE && !istVon(m, ich)) {
@@ -133,7 +141,7 @@ const _nachrichtenRoh = {
     const neu = antwortSetzen(alt, id, wert, wer);
     const m = neu.find((x) => x && x.id === id);
     if (!m || m === alt.find((x) => x && x.id === id)) return { gesetzt: false, liste: alt };
-    const zus = await _nachrichtenRoh.uebernehmen(alt, neu);
+    const zus = await _nachrichtenRoh.uebernehmen(alt, neu, wer);
     try {
       await glocken(m, [m.fromId, kontoIdVon(praesenzJetzt(), m.from)], { art: "antwort", wer: vorname(wer && wer.name, wer && wer.email) });
     } catch (e) { console.warn("[dispoteam] Glocke", e); }
@@ -148,7 +156,7 @@ const _nachrichtenRoh = {
     if (!m || !wer || !(istVon(m, wer) || [...(m.toIds || []), ...(m.to || [])].map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
       return { gesetzt: false, liste: alt };
     }
-    const zus = await _nachrichtenRoh.uebernehmen(alt, aufgabeErledigtSetzen(alt, id));
+    const zus = await _nachrichtenRoh.uebernehmen(alt, aufgabeErledigtSetzen(alt, id), wer);
     await spur("dispo_aufgabe_erledigt", id, { art: "aufgabe" });
     return { gesetzt: true, liste: zus };
   },
@@ -157,7 +165,7 @@ const _nachrichtenRoh = {
     const alt = await lies();
     const m = alt.find((x) => x && x.id === id);
     if (!m || !geplant(m) || !istVon(m, ich)) return { gesetzt: false, liste: alt };
-    const zus = await _nachrichtenRoh.uebernehmen(alt, alt.filter((x) => x !== m));
+    const zus = await _nachrichtenRoh.uebernehmen(alt, alt.filter((x) => x !== m), ich);
     // Teil C : die geplante Glocke zieht der bestehende Rückzug zurück (notify, aktion zurueckziehen).
     try {
       const ids = [...new Set(konten(m).filter(Boolean))].map((k) => dmGlocke(m, k)).filter(Boolean).map((n) => n.id);
@@ -176,15 +184,28 @@ const _nachrichtenRoh = {
   },
 };
 
-// KEINE Garde hier, und das ist Absicht : `state:dispomsgs` wurde bis heute
-// ohne Torwache geschrieben (Showroom, `spiegelSchreiben`) und steht in keiner
-// Zeile der Server-Matrix. Eine Garde machte daraus eine Zeile
-// (state:dispomsgs | nachrichten, _matrix-aus-dem-code.js) — ein NEUES Recht
-// auf einen alten Schlüssel. Inhaber : « ne change aucun droit d'accès ».
-// Die File (sSeriell) bleibt : sie allein beseitigt das Überschreiben.
+// 06.11 · Lot dispomsgs-garde (20261106150400) : die Torwache steht auf dem SERVER —
+// trg_00_dispomsgs_garde weist jedes direkte Schreiben der Zeile ab, nur die Gesten
+// dispo_nachricht_* (Absender = auth.uid(), Vermerke nur für sich) schreiben. Kein
+// neues Recht : lesen und schreiben bleiben bei schreiben.nachrichten (die Disposition).
+// Die File (sSeriell) bleibt : eine Geste nach der anderen.
 export const dispoNachrichtenRepository = seriellesRepository(NACHRICHTEN_KEY, _nachrichtenRoh);
 
 export const _fuerBank = { _nachrichtenRoh };
+
+/** Wer schreibt, wenn der Aufrufer es nicht sagt (Showroom über App.jsx setDispoMsgs,
+ *  aufgabeVermerken) : das Konto der Sitzung, die Adresse aus der Präsenz oder der Sitzung. */
+async function sitzungsIch() {
+  const id = kontoAktuell();
+  const p = (praesenzJetzt().personen || []).find((x) => x && id && x.kontoId === id);
+  if (p && p.email) return { id, email: p.email };
+  try {
+    const { supabase } = await import("../../supabase.js");
+    const { data } = await supabase.auth.getSession();
+    const u = data && data.session && data.session.user;
+    return { id: id || (u && u.id) || "", email: (u && u.email) || "" };
+  } catch { return { id: id || "", email: "" }; }
+}
 
 /** M4 (relecture P4) : un appel RPC du Dispo-Team (ex. dispo_status_setzen) — jamais en démo. */
 export async function dispoRpc(name, args) {
