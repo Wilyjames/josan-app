@@ -286,7 +286,9 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     const paare = [], bleibende = new Set(), ausWoche = {};
     for (const [k, v] of Object.entries(alt0)) {
       const m = einsatzRe.exec(k);
-      if (!m) { if (k.startsWith(M.unterstrich)) f.beiseite.push({ von: k, wert: v, grund: "clé de la semaine d'une forme inconnue" }); else ausWoche[k] = v; continue; }
+      //  Une clé qui n'a pas la forme `tag_bi_d_pi` ne désigne pas de position :
+      //  elle reste où elle est (comptée si elle nomme la semaine).
+      if (!m) { if (k.startsWith(M.unterstrich)) f.nichtPositional += 1; ausWoche[k] = v; continue; }
       const erwartet = key === "state:anwesen" && istObjekt(v) && t(v.name) ? namensSchluessel(v.name) : "";
       const z = einsatzZiel(+m[1], +m[2], +m[3], erwartet);
       if (z.grund) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
