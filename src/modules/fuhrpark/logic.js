@@ -1262,12 +1262,27 @@ export function offeneFahrzeugAnfragen(bestand, fahrzeugId) {
  *  Le filtre est le MÊME que celui de la cascade : `x.fahrzeugId === id`.
  *  `offeneAnfragen` vit à côté des artes : elles ne sont pas détruites, elles
  *  sont FERMÉES — la boîte le dit dans sa propre phrase. */
+/** 06.11.2026 · LAUF 4, F1-2 (audit-kosten) — CE QUI EST DE L'ARGENT NE PART
+ *  PAS AVEC LA VOITURE. Kfz-Kosten, polices et Ereignisse chiffres sont deja
+ *  dans la Statistik, mois clos compris : le retrait d'un vehicule les garde
+ *  (le vehicule est archive). La boite et la trace lisent la meme regle. */
+export function fahrzeugKostenBleibt(schluessel, x) {
+  if (schluessel === "kfzKosten" || schluessel === "versicherungen") return true;
+  if (schluessel === "ereignisse") return !!x && (Number(x.kosten) || 0) > 0;
+  return false;
+}
+
 export function fahrzeugKaskadeUmfang(bestand, fahrzeugId) {
   const b = bestand || {};
-  const zaehle = (arr) => (Array.isArray(arr) ? arr : [])
-    .filter((x) => x && x.fahrzeugId === fahrzeugId).length;
-  const umfang = {};
-  for (const art of FAHRZEUG_KASKADE_ARTEN) umfang[art.schluessel] = zaehle(b[art.schluessel]);
+  const eigene = (arr) => (Array.isArray(arr) ? arr : [])
+    .filter((x) => x && x.fahrzeugId === fahrzeugId);
+  const umfang = { kostenBleiben: 0 };
+  for (const art of FAHRZEUG_KASKADE_ARTEN) {
+    const alle = eigene(b[art.schluessel]);
+    const bleiben = alle.filter((x) => fahrzeugKostenBleibt(art.schluessel, x)).length;
+    umfang[art.schluessel] = alle.length - bleiben;
+    umfang.kostenBleiben += bleiben;
+  }
   umfang.offeneAnfragen = offeneFahrzeugAnfragen(b, fahrzeugId).length;
   return umfang;
 }
@@ -1293,12 +1308,15 @@ export function fahrzeugKaskadeText(umfang, uebersetzen) {
   // dans « Mit gelöscht werden … » ferait annoncer une destruction qui n'a pas
   // lieu — le contraire même de ce que la boîte doit à celui qui décide.
   const offen = +((umfang || {}).offeneAnfragen) || 0;
-  const anfragenSatz = offen
+  let anfragenSatz = offen
     ? " " + offen + " " + t(offen === 1 ? "offene Fahrzeug-Anfrage" : "offene Fahrzeug-Anfragen")
       + " " + t("wird mit dem Grund „Fahrzeug entfernt“ geschlossen.")
     : "";
+  const bleibt = +((umfang || {}).kostenBleiben) || 0;
+  if (bleibt) anfragenSatz += " " + bleibt + " " + t(bleibt === 1 ? "Kosten-Posten bleibt" : "Kosten-Posten bleiben")
+    + " " + t("in der Statistik; das Fahrzeug wird archiviert.");
   if (!zeilen.length)
-    return offen
+    return (offen || bleibt)
       ? t("Es wird nichts weiter gelöscht.") + anfragenSatz
       : t("Es hängt nichts weiter an diesem Fahrzeug.");
   const teile = zeilen.map((z) => z.anzahl + " " + t(z.anzahl === 1 ? z.ein : z.mehr));

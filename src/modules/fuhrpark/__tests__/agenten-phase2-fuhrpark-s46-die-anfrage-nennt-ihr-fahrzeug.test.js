@@ -102,10 +102,13 @@ describe("S46 · LA BOÎTE ANNONCE LA DEMANDE — dans SA phrase, jamais dans ce
     const u = fahrzeugKaskadeUmfang(S, "FZ-412");
     expect(u.protokolle).toBe(1);
     expect(u.dokumente).toBe(2);
-    expect(u.ereignisse).toBe(1);
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    expect(u.ereignisse).toBe(0);
+    expect(u.kostenBleiben).toBe(1);
     expect(u.offeneAnfragen, "LE TROISIÈME POSTE, qui manquait").toBe(1);
     const texte = fahrzeugKaskadeText(u, (s) => s);
-    expect(texte).toContain("Mit gelöscht werden: 1 Protokoll, 2 Dokumente und 1 Ereignis.");
+    expect(texte).toContain("Mit gelöscht werden: 1 Protokoll und 2 Dokumente.");
+    expect(texte).toContain("1 Kosten-Posten bleibt in der Statistik; das Fahrzeug wird archiviert.");
     expect(texte).toContain("1 offene Fahrzeug-Anfrage");
     expect(texte, "et la boîte dit ce qui lui arrive VRAIMENT")
       .toContain("wird mit dem Grund „Fahrzeug entfernt“ geschlossen.");
