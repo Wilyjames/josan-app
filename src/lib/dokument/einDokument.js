@@ -81,19 +81,25 @@ export function einDokumentAnbinden({ lesenRpc, ketteRpc, katalog, modus, warn =
     catch (e) { zaehler.rueckfall += 1; warn("[d2] Server-Lesung fehlgeschlagen — Katalog", e); return ausKatalog(); }
   }
 
+  // DOKUMENTE-TETES (06.11.2026) — `server: true` : la porte serveur MÊME en kv
+  // (le serveur y lit le KV, sous le même droit), avec le repli de `tables` sur
+  // le catalogue si elle tombe. Pour les vues de liste qui lisent les TÊTES
+  // (listenLeser.js) : la fiche complète sans tirer le catalogue. dual inchangé.
+  const mitServer = (m, server) => (server && m === "kv" ? "tables" : m);
+
   return {
     /** Une fiche par id (normalisée), ou `{ da: false }`. */
-    async lesen(id, { demo = false } = {}) {
+    async lesen(id, { demo = false, server = false } = {}) {
       const i = String(id == null ? "" : id).trim();
       if (!i) return { da: false, dokument: null, quelle: "ohne_id" };
-      return gemessen(await modusLesen(), () => ausKatalogEins(i), () => vomServerEins(i, demo),
+      return gemessen(mitServer(await modusLesen(), server), () => ausKatalogEins(i), () => vomServerEins(i, demo),
         (k, s) => k.da === s.da && gleich(k.dokument, s.dokument));
     },
     /** La chaîne de versions d'une racine, triée par version (objekt.js#versionsKette). */
-    async kette(wurzel, { demo = false } = {}) {
+    async kette(wurzel, { demo = false, server = false } = {}) {
       const w = String(wurzel == null ? "" : wurzel).trim();
       if (!w) return { da: false, kette: [], quelle: "ohne_id" };
-      return gemessen(await modusLesen(), () => ausKatalogKette(w), () => vomServerKette(w, demo),
+      return gemessen(mitServer(await modusLesen(), server), () => ausKatalogKette(w), () => vomServerKette(w, demo),
         (k, s) => gleich(k.kette, s.kette));
     },
     /** Diagnostic : compteurs seulement, jamais une valeur. */
