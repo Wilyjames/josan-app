@@ -1,0 +1,224 @@
+From 884b27546821edb9bdf0fb8176eb264ee8c6a9c9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 20:59:47 +0100
+Subject: [PATCH 2/2] =?UTF-8?q?lenteur=20point=207=20=C2=B7=20=C3=A9tape?=
+ =?UTF-8?q?=204=20:=20recensement=20statique=20des=20=C3=A9crivains=20des?=
+ =?UTF-8?q?=20cl=C3=A9s=20du=20d=C3=A9marrage?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+lib/bootSchreiber.js (neuf, pur) : pour chaque fichier de src/ hors bancs,
+les appels d'écriture (sSet, sSeriell, spiegelSchreiben, dualSchreiben,
+seriellesRepository, sEntfernen, window.storage.set) dont la clé est une
+clé que le démarrage lit — `BOOT_SCHLUESSEL` de lib/versionsTout.js (la
+liste du lot lenteur, pas une seconde) ; clé littérale, constante du
+fichier ou constante exportée ailleurs.
+Banc point7-etape4-recensement-ecrivains (4 cas) : ① la liste du code au
+06.11 (74 lignes « fichier · voie · clé · nombre », 108 appels, dont 28
+lignes d'App.jsx : sSet durchfuehrung ×2, hinweise, brett, brettack,
+anwesen ; sSeriell ×3 ; spiegelSchreiben ×20) — un écrivain neuf ou disparu
+rougit ; ② aucune écriture d'une clé du démarrage ne contourne la porte de
+storage.js (window.storage.set : 0) ; ③ les trois formes de clé ; ④ les
+écrivains d'App.jsx repérés au plan. Toutes ces voies passent par
+storage.js : le verrou de l'étape 2 s'y posera une fois.
+Mutants tués : écrivain neuf (①), constante exportée non résolue (①③).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016ocQJaWUy6RcJtH38zdcbp
+---
+ ...oint7-etape4-recensement-ecrivains.test.js | 132 ++++++++++++++++++
+ src/lib/bootSchreiber.js                      |  42 ++++++
+ 2 files changed, 174 insertions(+)
+ create mode 100644 src/__tests__/lenteur-0611/point7-etape4-recensement-ecrivains.test.js
+ create mode 100644 src/lib/bootSchreiber.js
+
+diff --git a/src/__tests__/lenteur-0611/point7-etape4-recensement-ecrivains.test.js b/src/__tests__/lenteur-0611/point7-etape4-recensement-ecrivains.test.js
+new file mode 100644
+index 000000000..aa8f082c3
+--- /dev/null
++++ b/src/__tests__/lenteur-0611/point7-etape4-recensement-ecrivains.test.js
+@@ -0,0 +1,132 @@
++// ============================================================
++//  LENTEUR · point 7, étape 4 (06.11.2026, plan approuvé) — LE RECENSEMENT
++//  DES ÉCRIVAINS DES CLÉS DU DÉMARRAGE (lib/bootSchreiber.js).
++//  Les clés : `BOOT_SCHLUESSEL` (lib/versionsTout.js, 25 états + index,
++//  Stammdaten, paie, ui, drapeau démo). La liste ci-dessous est celle du code
++//  au 06.11 (coord/lenteur 4940c13b4) : « fichier · voie · clé · nombre ».
++//  ① un écrivain NEUF (ou disparu) rougit : il doit être regardé contre le
++//    verrou de l'étape 2 (une clé « en retard » ne s'écrit pas) ;
++//  ② aucune voie ne contourne la porte d'écriture de storage.js
++//    (window.storage.set sur une clé du démarrage) ;
++//  ③ l'analyseur voit les trois formes de clé (littérale, constante du
++//    fichier, constante exportée ailleurs).
++//  Étape 2 : chaque voie de cette liste passe par storage.js (sSet, sSeriell,
++//  spiegelSchreiben, dualSchreiben, seriellesRepository, sEntfernen) — c'est
++//  là que le verrou se posera, une seule fois.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { readFileSync, readdirSync, statSync } from "node:fs";
++import { join, resolve } from "node:path";
++import { bootSchreiberZaehlen } from "../../lib/bootSchreiber.js";
++import { BOOT_SCHLUESSEL } from "../../lib/versionsTout.js";
++
++const ROOT = resolve(__dirname, "../../..");
++function quellen() {
++  const q = [];
++  const walk = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const s = statSync(p);
++    if (s.isDirectory()) { if (n !== "__tests__" && n !== "node_modules") walk(p); }
++    else if (/\.(js|jsx)$/.test(n) && !/\.test\./.test(n)) q.push({ datei: p.slice(ROOT.length + 1), text: readFileSync(p, "utf8") }); } };
++  walk(join(ROOT, "src"));
++  return q;
++}
++const zeile = (x) => `${x.datei} · ${x.voie} · ${x.key} · ${x.n}`;
++
++const ERWARTET = [
++  "src/data/repositories/planung.js · sSet · plan:index · 1",
++  "src/legacy/App.jsx · sSeriell · app:stammdaten · 1",
++  "src/legacy/App.jsx · sSeriell · state:anwesen · 1",
++  "src/legacy/App.jsx · sSeriell · state:durchfuehrung · 1",
++  "src/legacy/App.jsx · sSet · state:anwesen · 1",
++  "src/legacy/App.jsx · sSet · state:brett · 1",
++  "src/legacy/App.jsx · sSet · state:brettack · 1",
++  "src/legacy/App.jsx · sSet · state:durchfuehrung · 2",
++  "src/legacy/App.jsx · sSet · state:hinweise · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · app:ui · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:abschluss · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:antraege · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:anwesen · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:conf · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:dispoprofiles · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:finanzen · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:fuelwk · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:hinweise · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:ist · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:ln · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:lohn · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:lohnabschluss · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:msgs · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:psaq · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:qualis · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:rechnreg · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:showroom · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:verf · 1",
++  "src/legacy/App.jsx · spiegelSchreiben · state:wa · 1",
++  "src/lib/bugs947/frischerWert.js · spiegelSchreiben · state:msgs · 1",
++  "src/lib/demo/hostMagazine.demodata.js · sSeriell · app:stammdaten · 1",
++  "src/lib/demo/hostMagazine.demodata.js · sSeriell · state:dispomsgs · 1",
++  "src/lib/demo/hostMagazine.demodata.js · sSet · app:stammdaten · 1",
++  "src/lib/demo/hostMagazine.demodata.js · sSet · state:dispomsgs · 1",
++  "src/lib/demoWeltRest.js · sSet · state:lohnsaetze · 3",
++  "src/modules/abwesenheit/repository.js · sSet · state:antraege · 1",
++  "src/modules/abwesenheit/repository.js · seriellesRepository · state:antraege · 1",
++  "src/modules/bestaetigung/namenUmhaengen.js · sSet · state:conf2 · 1",
++  "src/modules/bestaetigung/namenUmhaengen.js · seriellesRepository · state:conf2 · 1",
++  "src/modules/bestaetigung/repository.js · sSet · state:conf2 · 10",
++  "src/modules/bestaetigung/repository.js · seriellesRepository · state:conf2 · 2",
++  "src/modules/demo/global.js · sSet · app:demoglobal · 3",
++  "src/modules/demo/global.js · sSet · plan:index · 1",
++  "src/modules/demo/global.js · sSet · state:finanzen · 1",
++  "src/modules/dispoteam/nachrichtenRepository.js · sSet · state:dispomsgs · 4",
++  "src/modules/dispoteam/nachrichtenRepository.js · seriellesRepository · state:dispomsgs · 1",
++  "src/modules/durchfuehrung/repository.js · sSet · state:durchfuehrung · 2",
++  "src/modules/durchfuehrung/repository.js · seriellesRepository · state:durchfuehrung · 1",
++  "src/modules/kraftstoff/repository.js · sSet · plan:index · 1",
++  "src/modules/ln/dossierRepository.js · sSet · state:ln · 2",
++  "src/modules/ln/dossierRepository.js · seriellesRepository · state:ln · 1",
++  "src/modules/ln/managementRepository.js · sSet · state:ln · 5",
++  "src/modules/ln/managementRepository.js · seriellesRepository · state:ln · 1",
++  "src/modules/ln/repository.js · sSet · state:ln · 3",
++  "src/modules/ln/repository.js · seriellesRepository · state:ln · 1",
++  "src/modules/lohn/repository.js · sSet · state:lohnkonditionen · 2",
++  "src/modules/lohn/repository.js · sSet · state:lohnkonfig · 2",
++  "src/modules/lohn/repository.js · sSet · state:lohnsaetze · 1",
++  "src/modules/lohn/repository.js · seriellesRepository · state:lohnkonfig · 2",
++  "src/modules/lohn/sammelfreigabe.js · seriellesRepository · state:lohnkonfig · 3",
++  "src/modules/verwaltung/funktionenRepository.js · sSeriell · app:stammdaten · 1",
++  "src/modules/verwaltung/funktionenRepository.js · sSet · app:stammdaten · 2",
++  "src/modules/verwaltung/funktionenRepository.js · seriellesRepository · app:stammdaten · 1",
++  "src/modules/verwaltung/mitarbeiterAnlegen.js · sSeriell · app:stammdaten · 1",
++  "src/modules/verwaltung/repository.js · sSeriell · state:antraege · 1",
++  "src/modules/verwaltung/repository.js · sSeriell · state:qualis · 1",
++  "src/modules/verwaltung/repository.js · sSet · state:antraege · 1",
++  "src/modules/verwaltung/repository.js · sSet · state:qualis · 1",
++  "src/modules/zeitbefund/namenUmhaengen.js · sSet · state:zeitbefunde · 1",
++  "src/modules/zeitbefund/namenUmhaengen.js · seriellesRepository · state:zeitbefunde · 1",
++  "src/modules/zeitbefund/repository.js · sSeriell · state:antraege · 2",
++  "src/modules/zeitbefund/repository.js · sSet · state:antraege · 2",
++  "src/modules/zeitbefund/repository.js · sSet · state:zeitbefunde · 1",
++  "src/modules/zeitbefund/repository.js · seriellesRepository · state:zeitbefunde · 1"
++];
++
++describe("point 7 · étape 4 : les écrivains des clés du démarrage", () => {
++  const ist = bootSchreiberZaehlen(quellen(), BOOT_SCHLUESSEL);
++  it("① la liste des écrivains est celle recensée (un écrivain neuf ou disparu rougit)", () => {
++    expect(ist.map(zeile)).toEqual(ERWARTET);
++  });
++  it("② aucune écriture d'une clé du démarrage ne contourne la porte de storage.js", () => {
++    expect(ist.filter((x) => x.voie === "window.storage.set").map(zeile)).toEqual([]);
++  });
++  it("③ l'analyseur voit la clé littérale, la constante du fichier et la constante exportée ailleurs", () => {
++    const q = [
++      { datei: "a.js", text: 'export const BRETT_KEY = "state:brett";' },
++      { datei: "b.js", text: 'const K = "state:hinweise"; sSet(K, 1); sSet("state:anwesen", 2); sSeriell(BRETT_KEY, f); sSet("state:fremd", 3); window.storage.set("app:ui", "x");' },
++    ];
++    expect(bootSchreiberZaehlen(q, BOOT_SCHLUESSEL).map(zeile)).toEqual([
++      "b.js · sSeriell · state:brett · 1", "b.js · sSet · state:anwesen · 1", "b.js · sSet · state:hinweise · 1", "b.js · window.storage.set · app:ui · 1",
++    ]);
++  });
++  it("④ les écrivains d'App.jsx repérés au plan (durchfuehrung ×2, hinweise, brett, brettack, anwesen) sont dans la liste", () => {
++    const app = ist.filter((x) => x.datei.endsWith("legacy/App.jsx") && x.voie === "sSet").map((x) => `${x.key}:${x.n}`);
++    expect(app).toEqual(expect.arrayContaining(["state:durchfuehrung:2", "state:hinweise:1", "state:brett:1", "state:brettack:1", "state:anwesen:1"]));
++  });
++});
+diff --git a/src/lib/bootSchreiber.js b/src/lib/bootSchreiber.js
+new file mode 100644
+index 000000000..2acfa112a
+--- /dev/null
++++ b/src/lib/bootSchreiber.js
+@@ -0,0 +1,42 @@
++// ============================================================
++//  LENTEUR · point 7, étape 4 (06.11.2026) — LE RECENSEMENT DES ÉCRIVAINS
++//  DES CLÉS DU DÉMARRAGE. Analyseur STATIQUE (comme le recensement des
++//  gestes de verwaltung) : pour chaque fichier de src/ (hors bancs), les
++//  appels d'écriture — sSet, sSeriell, spiegelSchreiben, dualSchreiben,
++//  seriellesRepository, sEntfernen, et l'accès direct window.storage.set —
++//  dont la clé est une des clés que le démarrage lit (`BOOT_SCHLUESSEL`,
++//  lib/versionsTout.js : la liste déjà tenue par le lot lenteur, pas une
++//  seconde). La clé est lue littérale, ou par une constante du fichier, ou
++//  par une constante exportée ailleurs (`export const X_KEY = "state:…"`).
++//  L'étape 2 posera le verrou des clés « en retard » dans la porte
++//  d'écriture de storage.js : toute voie qui passe par storage y passe. Ce
++//  recensement fige la liste des écrivains (un écrivain NEUF rougit le
++//  banc) et interdit la voie qui contourne la porte (window.storage.set).
++//  Pur : prend les sources en entrée (le banc lit les fichiers).
++// ============================================================
++const VOIES = ["sSet", "sSeriell", "spiegelSchreiben", "dualSchreiben", "seriellesRepository", "sEntfernen", "window.storage.set"];
++const KONST = /(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*"([^"]+)"/g;
++
++/** `quellen` : [{ datei, text }] ; `schluessel` : les clés du démarrage.
++ *  Rend [{ datei, voie, key, n }] trié. */
++export function bootSchreiberZaehlen(quellen, schluessel) {
++  const boot = new Set(schluessel);
++  const global = new Map();
++  for (const { text } of quellen) for (const m of text.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*"([^"]+)"/g)) if (boot.has(m[2])) global.set(m[1], m[2]);
++  const zaehler = new Map();
++  for (const { datei, text } of quellen) {
++    const lokal = new Map();
++    for (const m of text.matchAll(KONST)) if (boot.has(m[2])) lokal.set(m[1], m[2]);
++    for (const voie of VOIES) {
++      const re = new RegExp(`(?<![\\w$.])${voie.replace(/\./g, "\\.")}\\(\\s*("([^"]+)"|[A-Za-z_$][\\w$]*)`, "g");
++      for (const m of text.matchAll(re)) {
++        const key = m[2] != null ? m[2] : (lokal.get(m[1]) || global.get(m[1]));
++        if (!key || !boot.has(key)) continue;
++        const id = `${datei}|${voie}|${key}`;
++        zaehler.set(id, (zaehler.get(id) || 0) + 1);
++      }
++    }
++  }
++  return [...zaehler].map(([id, n]) => { const [datei, voie, key] = id.split("|"); return { datei, voie, key, n }; })
++    .sort((a, b) => (a.datei + a.voie + a.key < b.datei + b.voie + b.key ? -1 : 1));
++}
+-- 
+2.43.0
+

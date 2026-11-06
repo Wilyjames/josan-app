@@ -1,0 +1,820 @@
+From f39042f3fff46e8afe571575f22487f99ceb50bd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 15:32:13 +0100
+Subject: [PATCH 4/5] =?UTF-8?q?H3=20mois=20clos=20:=20un=20Monatsabschluss?=
+ =?UTF-8?q?=20illisible=20est=20trait=C3=A9=20comme=20clos=20aux=20gestes?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Contrôle de la prod (06.11.2026), ajout du coordinateur au lot H3 : la même
+garde fail-open que FG:57 dans trois portes de geste — durchfuehrung
+korrekturKontext, zeitbefund abschlussKontext, ln dossier monatGeschlossen.
+sGet ne jette pas : une lecture tombée du Monatsabschluss rendait le repli
+{}, le mois passait pour ouvert, et une correction d'un mois payé passait sans
+le droit ni le motif.
+Décision (b) du coordinateur : « inconnu » applique aux gestes la règle du
+mois clos (rôle et motif, exactement comme un mois fermé ; sans le droit, refus
+et rien d'écrit). Le refus dit la vérité : « Stand des Monatsabschlusses nicht
+lesbar — wie geschlossen behandelt », jamais « geschlossen ». La garde est dans
+un fichier neuf, abschluss/monatUnlesbar.js (frischGelesen, leseFehlerFuer,
+motif de H1.3 du hotfix). Aucune ligne décalée dans les trois portes.
+Deux bancs épinglaient l'ancienne règle (« une clôture illisible ne refuse
+pas ») : agenten-axe-r10-a5 ① et e3-lndossier ⑤ suivent la décision (b).
+Banc h3-mois-illisible : 6 rouges sur la base, 10/10 verts ; les trois témoins
+du mois OUVERT bien lu restent verts sur la base comme après ; 6 mutants tués.
+
+Tour 2 (relecture adverse) :
+- alleDurchgefuehrt (geste de MASSE, sans motif) avait sa propre garde,
+  restée fail-open : un mois illisible est écarté comme un mois clos, et une
+  ligne sans date est écartée dès que le registre est illisible.
+- abrechnungSetzen / Korrektur : le refus d'un mois illisible le dit.
+- abrechnungNachtragen sur un mois illisible : refusé (un Nachtrag ne vaut que
+  pour un mois sûrement clos).
+- alsGeschlossenUnlesbar remplace aussi le hinweis.
+r10-a5 ② suit (le geste de masse écarte). Banc h3-mois-illisible : +8 cas
+(401, masse, argent), 5 rouges sur le tour 1, 18/18 verts ; 4 mutants tués.
+
+Tour 3 (relecture adverse, et les mineurs sur l'ordre de Wilfrid) :
+- QUATRIÈME PORTE : ln/managementRepository lnMonatVerriegelt (case RE, la
+  facture) posait la même question de la même façon indulgente. Un registre
+  illisible (lecture tombée, 401, porte qui jette) la ferme, et le refus dit
+  « nicht lesbar ». Le doute sur la CLÉ, lui, ne refuse toujours pas.
+- L'argent : le refus d'un mois illisible n'envoie plus vers le Nachtrag
+  (refusé lui aussi) ; il dit de réessayer.
+- Verlauf : une correction sur un mois illisible s'inscrit
+  zeitbefund_korrigiert_monat_unlesbar (libellé neuf, même ligne), et la ligne
+  de la Durchführung porte monatUnlesbar.
+- monatUnlesbar.js exporte sa clé ; un banc la compare à ABSCHLUSS_KEY.
+Banc h3-mois-illisible : 25 cas, 6 rouges sur le tour 2.
+Déclaré : un geste sur une ligne SANS date ne demande aucun mois, lisible ou
+non — règle de la base (zeitbefund l.141), pas un fail-open.
+
+Tour 4 (relecture : grappe acceptée ; les mineurs, sur l'ordre de Wilfrid) :
+- le hinweis montré AVANT de valider ne renvoie plus au Nachtrag, que la même
+  panne ferme : « bitte erneut versuchen, sobald der Monatsabschluss gelesen
+  werden kann ».
+- banc ⑩ : la marque `monatUnlesbar` de la durchfuehrung se mesure au
+  journal (plus d'assertion sur le texte source) ; z1 compte les neuf codes.
+- ln Rechnung (décision du 28.10 « erlauben, aber verfolgen ») : une lecture
+  tombée du registre ne refuse toujours rien, mais le Verlauf la note
+  (`monatUnlesbar`), sans jamais écrire « nach Abschluss ».
+Banc h3-mois-illisible : 28 cas, 2 rouges sur le tour 3 ; mutant
+« marque durchfuehrung retirée » tué.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...3-mois-illisible-traite-comme-clos.test.js | 315 ++++++++++++++++++
+ src/modules/abschluss/monatUnlesbar.js        |  39 +++
+ ...e-r10-a5-die-raender-und-die-panne.test.js |  26 +-
+ src/modules/durchfuehrung/repository.js       |  22 +-
+ ...lndossier-kette-portes-und-recette.test.js |   9 +-
+ src/modules/ln/dossierRepository.js           |  12 +-
+ src/modules/ln/managementRepository.js        |   6 +-
+ src/modules/ln/rechnungRepository.js          |  26 +-
+ src/modules/verlauf/aktionen.js               |   2 +-
+ .../z1-befehle-eine-tuer-eine-matrix.test.js  |   4 +-
+ src/modules/zeitbefund/repository.js          |  22 +-
+ 11 files changed, 435 insertions(+), 48 deletions(-)
+ create mode 100644 src/__tests__/h3-module/h3-mois-illisible-traite-comme-clos.test.js
+ create mode 100644 src/modules/abschluss/monatUnlesbar.js
+
+diff --git a/src/__tests__/h3-module/h3-mois-illisible-traite-comme-clos.test.js b/src/__tests__/h3-module/h3-mois-illisible-traite-comme-clos.test.js
+new file mode 100644
+index 000000000..2a4438b51
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-mois-illisible-traite-comme-clos.test.js
+@@ -0,0 +1,315 @@
++// ============================================================
++//  H3 · contrôle de la prod (06.11.2026), ajout du coordinateur au lot H3 —
++//  TROIS PORTES DE GESTE, MÊME GARDE DU MOIS CLOS QUE FG:57, FAIL-OPEN :
++//    · durchfuehrung/repository.js `korrekturKontext` ;
++//    · zeitbefund/repository.js `abschlussKontext` ;
++//    · ln/dossierRepository.js `monatGeschlossen`.
++//  Avant : quand la lecture du Monatsabschluss tombait (`sGet` ne jette pas :
++//  repli `{}`), le mois passait pour OUVERT, et une correction d'un mois payé
++//  passait sans le droit de corriger ni motif.
++//  Décision (b) du coordinateur : « inconnu » applique AUX GESTES la règle du
++//  mois clos — le rôle et un motif, exactement comme pour un mois fermé ; un
++//  geste sans le droit est refusé, rien n'est écrit ; et le message dit la
++//  vérité (« nicht lesbar … wie geschlossen behandelt »), jamais « geschlossen ».
++//  Et le chemin normal : un mois OUVERT, bien lu, ne change pas.
++//  Ce banc ne parle à aucun serveur : un faux `window.storage` (mode équipe),
++//  `supabase` simulé. Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: (name, args) => { (globalThis.__H3_RPC ||= []).push([name, args]); return { then: (ok) => ok({ data: null, error: null }) }; },   // H3 · tour 3 : les lignes de Verlauf se lisent ici
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { ABSCHLUSS_KEY, abschlussRepository } = await import("../../modules/abschluss/repository.js");
++const { durchfuehrungRepository, korrekturKontext } = await import("../../modules/durchfuehrung/repository.js");
++const { zeitbefundRepository } = await import("../../modules/zeitbefund/repository.js");
++const { lnDossierRepository } = await import("../../modules/ln/dossierRepository.js");
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++const { sitzungWiederDa } = await import("../../lib/sitzung-tot.js");
++
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT_LESEN = new Set();
++let ABGELAUFEN = new Set();
++let echterWindow;
++const UNLESBAR = /nicht lesbar.*wie geschlossen behandelt/;
++const NICHT_GESCHLOSSEN = /ist geschlossen/;
++
++beforeEach(() => {
++  setDemo(false); setGlobalDemo(false);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT_LESEN = new Set(); ABGELAUFEN = new Set();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: "Einsatzleitung (erfunden)", drole: "einsatzleiter" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT_LESEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        if (ABGELAUFEN.has(key)) throw Object.assign(new Error("invalid authentication credentials"), { status: 401 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++});
++afterEach(() => {
++  globalThis.window = echterWindow; setVerlaufAkteur(null); sitzungWiederDa();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++});
++
++// ------------------------------------------------------------
++const GESTE = (zusatz = {}) => ({
++  tag: "2026-08-31", name: "Marek Essai", maId: "m98",
++  schichtKey: "B01|2026-09-03|22:00-06:00", status: "durchgefuehrt",
++  akteur: "Einsatzleitung (erfunden)", rolle: "einsatzleiter", baustelle: "B01",
++  datumLabel: "03.09.", schichtDatum: "2026-09-03", ...zusatz,
++});
++describe("H3 · durchfuehrung `korrekturKontext` — mois illisible traité comme clos", () => {
++  it("① Monatsabschluss illisible : la règle du mois clos s'applique, le message dit « illisible »", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const k = await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "einsatzleiter", notiz: "" });
++    expect(k, "la question se pose").toBeTruthy();
++    expect(k.erlaubt, "sans motif : refus").toBe(false);
++    expect(k.fehler.join(" · ")).toMatch(UNLESBAR);
++  });
++  it("① le geste sans motif est refusé, rien n'est écrit", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await durchfuehrungRepository.setzen(GESTE()).then(() => null, (x) => x);
++    expect(e, "refusé").toBeTruthy();
++    expect(String(e.message)).toMatch(UNLESBAR);
++    expect(String(e.message)).not.toMatch(NICHT_GESCHLOSSEN);
++    expect(GESCHRIEBEN.filter((k) => /durchfuehrung/.test(k)), "rien n'est écrit").toEqual([]);
++  });
++  it("① la porte du Monatsabschluss elle-même jette : même règle, même message", async () => {
++    const spion = vi.spyOn(abschlussRepository, "istGeschlossen").mockRejectedValueOnce(new Error("Netzabbruch (Bank)"));
++    try {
++      const k = await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "einsatzleiter", notiz: "" });
++      expect(k && k.erlaubt).toBe(false);
++      expect(k.fehler.join(" · ")).toMatch(UNLESBAR);
++    } finally { spion.mockRestore(); }
++  });
++  it("① avec le droit ET un motif, le geste passe (comme dans un mois clos)", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const k = await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "einsatzleiter", notiz: "Nachtrag belegt" });
++    expect(k && k.erlaubt).toBe(true);
++  });
++  it("témoin : mois OUVERT, bien lu → rien ne change (pas de question, le geste passe)", async () => {
++    expect(await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "einsatzleiter", notiz: "" })).toBe(null);
++    const r = await durchfuehrungRepository.setzen(GESTE());
++    expect(r && r.st).toBe("durchgefuehrt");
++  });
++});
++
++// ------------------------------------------------------------
++const TAG = "28.09-04.10.26";
++const ORT = { weekTag: TAG, bi: 0, d: 0, pi: 0 };
++const EL = { akteur: "Einsatzleitung (erfunden)", rolle: "einsatzleiter" };
++const eintrag = () => ({ ort: ORT, sid: `${TAG}|0|0|0`, tag: "2026-09-28",
++  person: { name: "Selin Aydemir (erfunden)" }, von: "06:00", bis: "14:00", planNetto: 480 });
++describe("H3 · zeitbefund `abschlussKontext` — mois illisible traité comme clos", () => {
++  it("② Monatsabschluss illisible : la ligne sans motif est écartée (comme dans un mois clos), rien n'est écrit, le motif dit « illisible »", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    // `kastenNachPlan` ne lève pas sur un mois clos : il ÉCARTE la ligne et dit pourquoi (`uebersprungen`).
++    const r = await zeitbefundRepository.kastenNachPlan({ bestaetigt: true, eintraege: [eintrag()], ...EL }).catch((x) => ({ fehler: x }));
++    const text = JSON.stringify((r && r.uebersprungen) || []) + String((r && r.fehler && r.fehler.message) || "");
++    expect(text, "écartée, et dit pourquoi").toMatch(UNLESBAR);
++    expect(text).not.toMatch(NICHT_GESCHLOSSEN);
++    expect(GESCHRIEBEN.filter((k) => /zeitbefund|state:ist/.test(k)), "rien n'est écrit").toEqual([]);
++  });
++  it("témoin : mois OUVERT, bien lu → le geste passe comme avant", async () => {
++    await zeitbefundRepository.kastenNachPlan({ bestaetigt: true, eintraege: [eintrag()], ...EL });
++    expect(GESCHRIEBEN.some((k) => /zeitbefund|state:ist/.test(k))).toBe(true);
++  });
++});
++
++// ------------------------------------------------------------
++const KEY = "28.09-04.10.26|0|1";   // mardi 29.09.2026 → 2026-09
++const LNB = { akteur: "Probe Pruefer", rolle: "lnb" };
++describe("H3 · ln dossier `monatGeschlossen` — mois illisible traité comme clos", () => {
++  beforeEach(() => { setVerlaufAkteur({ name: LNB.akteur, drole: LNB.rolle }); });
++  it("③ Monatsabschluss illisible : phaseSetzen refuse, rien n'est écrit, le message dit « illisible »", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await lnDossierRepository.phaseSetzen({ key: KEY, phase: "entwurf", ...LNB }).then(() => null, (x) => x);
++    const text = String((e && e.message) || "");
++    expect(text).toMatch(UNLESBAR);
++    expect(text).not.toMatch(NICHT_GESCHLOSSEN);
++    expect(GESCHRIEBEN.filter((k) => k === "state:ln"), "rien n'est écrit").toEqual([]);
++  });
++  it("③ phaseZuruecknehmen aussi", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await lnDossierRepository.phaseZuruecknehmen({ key: KEY, grund: "Probe", ...LNB }).then(() => null, (x) => x);
++    expect(String((e && e.message) || "")).toMatch(UNLESBAR);
++  });
++  it("témoin : mois OUVERT, bien lu → phaseSetzen passe comme avant", async () => {
++    await lnDossierRepository.phaseSetzen({ key: KEY, phase: "entwurf", ...LNB });
++    expect(GESCHRIEBEN).toContain("state:ln");
++  });
++});
++
++// ------------------------------------------------------------
++//  Tour 2 de la relecture H3 — scénarios repris des bancs adverses.
++// ------------------------------------------------------------
++describe("H3 · tour 2 — session expirée (401) : seul `frischGelesen` porte le fait, la porte refuse quand même", () => {
++  it("④ korrekturKontext : 401 sur le Monatsabschluss → question posée, refus « illisible »", async () => {
++    ABGELAUFEN.add(ABSCHLUSS_KEY);
++    const k = await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "einsatzleiter", notiz: "" });
++    expect(k && k.erlaubt).toBe(false);
++    expect(k.fehler.join(" · ")).toMatch(UNLESBAR);
++  });
++});
++describe("H3 · tour 2 — le geste de MASSE `alleDurchgefuehrt` écarte un mois illisible (décision b)", () => {
++  const SEPT_ZU = JSON.stringify({ "2026-09": { monat: "2026-09", status: "geschlossen" } });
++  const MASSE_TAG = "31.08-06.09.26";
++  const LIGNE = { name: "Marek Essai", maId: "m98", schichtKey: "B01|2026-09-03|22:00-06:00", datum: "2026-09-03", baustelle: "B01" };
++  const masse = (eintraege) => durchfuehrungRepository.alleDurchgefuehrt({ tag: MASSE_TAG, eintraege, akteur: "Einsatzleitung (erfunden)" });
++  it("⑤ septembre clos, lecture TOMBÉE → la ligne est écartée, rien n'est écrit", async () => {
++    SERVER.set(ABSCHLUSS_KEY, { value: SEPT_ZU, version: 4 }); KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const r = await masse([LIGNE]);
++    expect(r.uebersprungen.length).toBe(1);
++    expect(GESCHRIEBEN).not.toContain("state:durchfuehrung");
++  });
++  it("⑤ session expirée (401) → la ligne est écartée aussi", async () => {
++    SERVER.set(ABSCHLUSS_KEY, { value: SEPT_ZU, version: 4 }); ABGELAUFEN.add(ABSCHLUSS_KEY);
++    const r = await masse([LIGNE]);
++    expect(r.uebersprungen.length).toBe(1);
++    expect(GESCHRIEBEN).not.toContain("state:durchfuehrung");
++  });
++  it("⑤ ligne SANS date exploitable, lecture tombée → écartée (« un mois peut être clos »)", async () => {
++    SERVER.set(ABSCHLUSS_KEY, { value: SEPT_ZU, version: 4 }); KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const r = await masse([{ ...LIGNE, datum: "" }]);
++    expect(r.uebersprungen.length).toBe(1);
++    expect(GESCHRIEBEN).not.toContain("state:durchfuehrung");
++  });
++  it("témoin : mois OUVERT, bien lu → la ligne est posée", async () => {
++    const r = await masse([LIGNE]);
++    expect(r.uebersprungen.length).toBe(0);
++    expect(GESCHRIEBEN).toContain("state:durchfuehrung");
++  });
++});
++describe("H3 · tour 2 — l'argent : abrechnung sur un mois illisible", () => {
++  const ZTAG = "28.09-04.10.26";
++  const BASIS = { ort: { weekTag: ZTAG, bi: 0, d: 0, pi: 0 }, sid: `${ZTAG}|0|0|0`, tag: "2026-09-28",
++    person: { name: "Selin Aydemir (erfunden)" }, kategorie: "fehler_im_plan",
++    text: "Plan war falsch", minuten: 90, akteur: "Chefin (erfunden)", rolle: "chefin" };
++  const zb = () => GESCHRIEBEN.filter((k) => k === "state:zeitbefunde").length;
++  it("⑥ abrechnungNachtragen : registre illisible → REFUSÉ (un Nachtrag ne vaut que pour un mois sûrement clos), rien n'est écrit", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await zeitbefundRepository.abrechnungNachtragen({ ...BASIS, grund: "Nachtrag belegt", satzCentProStunde: 2200 }).then(() => null, (x) => x);
++    expect(String(e && e.message)).toMatch(UNLESBAR);
++    expect(zb()).toBe(0);
++  });
++  it("⑥ abrechnungSetzen : registre illisible → refusé comme dans un mois clos, le message dit « illisible »", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await zeitbefundRepository.abrechnungSetzen({ ...BASIS, satzCentProStunde: 2200 }).then(() => null, (x) => x);
++    expect(String(e && e.message)).toMatch(UNLESBAR);
++    expect(zb()).toBe(0);
++  });
++  it("témoin : mois OUVERT, bien lu → abrechnungSetzen passe", async () => {
++    SERVER.set(ABSCHLUSS_KEY, { value: JSON.stringify({ "2026-07": { status: "geschlossen" } }), version: 3 });
++    await zeitbefundRepository.abrechnungSetzen({ ...BASIS, satzCentProStunde: 2200 });
++    expect(zb()).toBeGreaterThan(0);
++  });
++});
++
++describe("H3 · tour 3 — la quatrième porte (case RE de la facture), et ce que disent les textes", () => {
++  const SEPT_ZU = JSON.stringify({ "2026-09": { monat: "2026-09", status: "geschlossen" } });
++  it("⑦ lnMonatVerriegelt : mois clos, registre lu en ÉCHEC → la serrure refuse, et dit « illisible »", async () => {
++    const { lnMonatVerriegeltFuer } = await import("../../modules/ln/managementRepository.js");
++    SERVER.set(ABSCHLUSS_KEY, { value: SEPT_ZU, version: 4 }); KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const t = await lnMonatVerriegeltFuer("2026-09");
++    expect(t).toMatch(UNLESBAR);
++    expect(t).not.toMatch(NICHT_GESCHLOSSEN);
++  });
++  it("⑦ lnMonatVerriegelt : session expirée (401) → refuse aussi", async () => {
++    const { lnMonatVerriegeltFuer } = await import("../../modules/ln/managementRepository.js");
++    ABGELAUFEN.add(ABSCHLUSS_KEY);
++    expect(await lnMonatVerriegeltFuer("2026-09")).toMatch(UNLESBAR);
++  });
++  it("⑦ lnMonatVerriegelt : la porte du registre jette → refuse aussi", async () => {
++    const { lnMonatVerriegeltFuer } = await import("../../modules/ln/managementRepository.js");
++    await abschlussRepository.istGeschlossen("2026-10");   // une lecture SÛRE d'abord : seul le chemin de l'exception doit fermer
++    const spion = vi.spyOn(abschlussRepository, "istGeschlossen").mockRejectedValueOnce(new Error("Netzabbruch (Bank)"));
++    try { expect(await lnMonatVerriegeltFuer("2026-09")).toMatch(UNLESBAR); } finally { spion.mockRestore(); }
++  });
++  it("⑦ témoins : clos et bien lu → « ist geschlossen » ; ouvert et bien lu → rien ; sans mois → rien (le doute sur la clé ne refuse pas)", async () => {
++    const { lnMonatVerriegeltFuer } = await import("../../modules/ln/managementRepository.js");
++    SERVER.set(ABSCHLUSS_KEY, { value: SEPT_ZU, version: 4 });
++    expect(await lnMonatVerriegeltFuer("2026-09")).toMatch(NICHT_GESCHLOSSEN);
++    expect(await lnMonatVerriegeltFuer("2026-10")).toBe(null);
++    expect(await lnMonatVerriegeltFuer("", "")).toBe(null);
++  });
++  it("⑧ la clé du registre recopiée dans monatUnlesbar.js est celle du dépôt (garde de dérive)", async () => {
++    const { ABSCHLUSS_SCHLUESSEL } = await import("../../modules/abschluss/monatUnlesbar.js");
++    expect(ABSCHLUSS_SCHLUESSEL).toBe(ABSCHLUSS_KEY);
++  });
++  it("⑨ l'argent sur un registre illisible : le refus n'envoie pas vers le Nachtrag (refusé lui aussi) — il dit de réessayer", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const ZT = "28.09-04.10.26";
++    const e = await zeitbefundRepository.abrechnungSetzen({ ort: { weekTag: ZT, bi: 0, d: 0, pi: 0 }, sid: `${ZT}|0|0|0`, tag: "2026-09-28",
++      person: { name: "Selin Aydemir (erfunden)" }, kategorie: "fehler_im_plan", text: "Plan war falsch", minuten: 90,
++      akteur: "Chefin (erfunden)", rolle: "chefin", satzCentProStunde: 2200 }).then(() => null, (x) => x);
++    expect(String(e && e.message)).toMatch(UNLESBAR);
++    expect(String(e.message)).not.toMatch(/Nachtrag/);
++    expect(String(e.message)).toMatch(/erneut versuchen/);
++  });
++  it("⑩ le Verlauf d'une correction sur un mois illisible ne dit pas « nach Monatsabschluss »", async () => {
++    const { aktionLabel } = await import("../../modules/verlauf/aktionen.js");
++    expect(aktionLabel("zeitbefund_korrigiert_monat_unlesbar")).toMatch(/nicht lesbar/);
++    expect(aktionLabel("zeitbefund_korrigiert_monat_unlesbar")).not.toMatch(/nach Monatsabschluss/);
++    // le geste lui-même : une correction (rôle et motif) sur un mois au registre illisible
++    globalThis.__H3_RPC = [];
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const ZT = "28.09-04.10.26";
++    await zeitbefundRepository.korrigieren({ sid: `${ZT}|0|0|0`, tag: "2026-09-28", person: { name: "Selin Aydemir (erfunden)" },
++      ort: { weekTag: ZT, bi: 0, d: 0, pi: 0 }, kategorie: "fehler_im_plan", text: "Plan war falsch", akteur: "Chefin (erfunden)", rolle: "chefin" });
++    const { verlaufNachholen } = await import("../../lib/verlauf.js");
++    try { await verlaufNachholen(); } catch { /* best effort */ }
++    const journal = JSON.stringify(globalThis.__H3_RPC || []) + [...SERVER.entries()].filter(([k]) => /eventlog/.test(k)).map(([, v]) => v.value).join("\n");
++    expect(journal, "la ligne porte le code du mois illisible").toContain("zeitbefund_korrigiert_monat_unlesbar");
++    expect(journal).not.toContain("zeitbefund_korrigiert_nach_abschluss");
++  });
++  it("⑩ bis (tour 4) : la durchfuehrung, mesurée au journal — une correction sur un mois illisible porte la marque `monatUnlesbar`", async () => {
++    globalThis.__H3_RPC = [];
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const r = await durchfuehrungRepository.setzen(GESTE({ notiz: "Nachtrag belegt" }));
++    expect(r && r.st).toBe("durchgefuehrt");
++    const { verlaufNachholen } = await import("../../lib/verlauf.js");
++    try { await verlaufNachholen(); } catch { /* best effort */ }
++    const journal = JSON.stringify(globalThis.__H3_RPC || []) + [...SERVER.entries()].filter(([k]) => /eventlog/.test(k)).map(([, v]) => v.value).join("\n");
++    expect(journal).toMatch(/"monatUnlesbar":true/);
++    expect(journal).toMatch(/nicht lesbar[^"]*wie geschlossen behandelt/);
++  });
++  it("⑫ (tour 4) ln · Rechnung refusée sur un mois au registre illisible : le geste passe (décision 28.10), et le Verlauf NOTE le doute", async () => {
++    const { rechnungRepository } = await import("../../modules/ln/rechnungRepository.js");
++    globalThis.__H3_RPC = [];
++    setVerlaufAkteur({ name: "Chefin (erfunden)", drole: "chefin" });
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    await rechnungRepository.ablehnen({ key: "28.09-04.10.26|0", nr: "RE-1 (erfunden)", betrag: 10, akteur: "Chefin (erfunden)", baustelle: "B01", grund: "Bank" });
++    const { verlaufNachholen } = await import("../../lib/verlauf.js");
++    try { await verlaufNachholen(); } catch { /* best effort */ }
++    const journal = JSON.stringify(globalThis.__H3_RPC || []) + [...SERVER.entries()].filter(([k]) => /eventlog/.test(k)).map(([, v]) => v.value).join("\n");
++    expect(journal).toMatch(/rechnung_vorschlag_abgelehnt/);
++    expect(journal).toMatch(/"monatUnlesbar":\["2026-09"\]/);
++    expect(journal).not.toMatch(/nach Abschluss abgelehnt/);
++  });
++  it("⑪ (tour 4) le texte montré AVANT de valider ne renvoie pas au Nachtrag, que la même panne ferme", async () => {
++    const { alsGeschlossenUnlesbar } = await import("../../modules/abschluss/monatUnlesbar.js");
++    const k = alsGeschlossenUnlesbar(true, { erlaubt: false, fehler: [], hinweis: "Der Monat ist abgeschlossen — als Nachtrag einreichen, nicht still korrigieren." });
++    expect(k.hinweis).toMatch(UNLESBAR);
++    expect(k.hinweis).not.toMatch(/Nachtrag/);
++    expect(k.hinweis).toMatch(/erneut versuchen/);
++  });
++});
++
+diff --git a/src/modules/abschluss/monatUnlesbar.js b/src/modules/abschluss/monatUnlesbar.js
+new file mode 100644
+index 000000000..5007ddcce
+--- /dev/null
++++ b/src/modules/abschluss/monatUnlesbar.js
+@@ -0,0 +1,39 @@
++// ============================================================
++//  H3 · contrôle de la prod (06.11.2026) — UN MOIS QU'ON N'A PAS PU LIRE
++//  N'EST PAS UN MOIS OUVERT.
++//
++//  Trois portes de geste (durchfuehrung `korrekturKontext`, zeitbefund
++//  `abschlussKontext`, ln dossier `monatGeschlossen`) lisaient le
++//  Monatsabschluss avec la même indulgence : `sGet` ne jette pas, une lecture
++//  tombée rend le repli `{}`, et le mois passait pour ouvert — une correction
++//  d'un mois payé passait sans le droit ni le motif. Décision (b) du
++//  coordinateur : « inconnu » applique AUX GESTES la règle du mois clos (le
++//  rôle et un motif, exactement comme pour un mois fermé), et le message dit
++//  la vérité : « nicht lesbar … wie geschlossen behandelt », jamais
++//  « geschlossen ». La certitude se lit à la porte du magasin, comme H1.3 du
++//  hotfix : `frischGelesen` (le serveur a répondu) et `leseFehlerFuer` (la
++//  lecture est tombée). Les écrivains de fond de la Fahrgemeinschaft gardent
++//  leur option `{ hintergrund }` (fahrgemeinschaft/repository.js:54).
++// ============================================================
++import { frischGelesen } from "../../lib/storage.js";
++import { leseFehlerFuer } from "../../lib/leseFehler.js";
++
++export const ABSCHLUSS_SCHLUESSEL = "state:monatsabschluss";   // = ABSCHLUSS_KEY (./repository.js), sans importer le dépôt (pas de cycle)
++
++export const MONAT_UNLESBAR = "Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt";
++
++/** Vrai quand la dernière lecture du Monatsabschluss a abouti au serveur. */
++export function monatSicherGelesen() {
++  return frischGelesen(ABSCHLUSS_SCHLUESSEL) && !leseFehlerFuer(ABSCHLUSS_SCHLUESSEL);
++}
++
++/** Le résultat de `korrekturPruefen` d'un mois traité comme clos parce
++ *  qu'illisible : mêmes exigences, mais chaque refus dit pourquoi. */
++export function alsGeschlossenUnlesbar(unlesbar, kontext) {
++  if (!unlesbar || !kontext) return kontext;
++  return { ...kontext, monatUnlesbar: true,
++    fehler: (kontext.fehler || []).map((f) => `${MONAT_UNLESBAR}: ${f}`),
++    // tour 2 : le texte montré AVANT de valider (befehle.metier.js) ne dit pas « abgeschlossen » non plus
++    // tour 4 : et il ne renvoie pas au Nachtrag, que la même panne ferme (zeitbefund, abrechnungNachtragen)
++    ...(kontext.hinweis ? { hinweis: `${MONAT_UNLESBAR} — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` } : {}) };
++}
+diff --git a/src/modules/durchfuehrung/__tests__/agenten-axe-r10-a5-die-raender-und-die-panne.test.js b/src/modules/durchfuehrung/__tests__/agenten-axe-r10-a5-die-raender-und-die-panne.test.js
+index d1e12cd45..4a3ad9b7a 100644
+--- a/src/modules/durchfuehrung/__tests__/agenten-axe-r10-a5-die-raender-und-die-panne.test.js
++++ b/src/modules/durchfuehrung/__tests__/agenten-axe-r10-a5-die-raender-und-die-panne.test.js
+@@ -181,26 +181,38 @@ describe("R10 · A5 — la ligne SANS date au geste de masse (bord réparé le 0
+ //  A7 — LA PANNE : ce qui doit survivre quand un voisin est mort.
+ // ------------------------------------------------------------
+ describe("R10 · A7 — le constat survit à la panne de ses voisins", () => {
+-  it("① la clôture ILLISIBLE ne se transforme pas en refus", async () => {
++  // H3 · 06.11.2026 (contrôle de la prod, décision (b) du coordinateur) : la
++  // règle s'inverse. Une clôture ILLISIBLE n'est plus un mois ouvert : elle
++  // applique la règle du mois clos (le droit et un motif), et le refus dit
++  // « nicht lesbar … wie geschlossen behandelt ». Sans motif : refusé, rien
++  // n'est écrit ; avec le droit et un motif : le constat passe.
++  it("① la clôture ILLISIBLE applique la règle du mois clos — et le refus le dit", async () => {
+     const echt = abschlussRepository.istGeschlossen;
+     abschlussRepository.istGeschlossen = async () => { throw new Error("KV down"); };
+     try {
+-      await durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" });
++      await expect(durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" })).rejects.toThrow(/nicht lesbar.*wie geschlossen behandelt/);
+       const S = await sGet(DURCH_KEY, {});
+-      expect(S[dwKey(TAG, basis.name)].schichten["b0:t0:p0"].st,
+-        "un magasin muet ne bloque pas le terrain").toBe("durchgefuehrt");
++      expect(((S[dwKey(TAG, basis.name)] || {}).schichten || {})["b0:t0:p0"], "rien n'est écrit").toBeUndefined();
++      await durchfuehrungRepository.setzen({ ...basis, rolle: "einsatzleiter", status: "durchgefuehrt", notiz: "Nachtrag nach Panne" });
++      const S2 = await sGet(DURCH_KEY, {});
++      expect(S2[dwKey(TAG, basis.name)].schichten["b0:t0:p0"].st,
++        "avec le droit et un motif, le terrain passe").toBe("durchgefuehrt");
+     } finally { abschlussRepository.istGeschlossen = echt; }
+   });
+ 
+-  it("② la même panne au geste de MASSE : rien ne se propage à moitié", async () => {
++  // H3 · 06.11.2026, tour 2 (décision (b)) : le geste de MASSE ne porte pas
++  // de motif — un mois illisible y est écarté comme un mois clos. Rien n'est
++  // écrit, et la trace suit l'écriture : aucune ligne non plus.
++  it("② la même panne au geste de MASSE : la ligne du mois illisible est écartée, rien ne se propage", async () => {
+     const echt = abschlussRepository.istGeschlossen;
+     abschlussRepository.istGeschlossen = async () => { throw new Error("KV down"); };
+     try {
+       const res = await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG,
+         akteur: "Einsatzleitung",
+         eintraege: [{ name: "Ida Roth", schichtKey: "b0:t0:p0", datum: "2026-08-03" }] });
+-      expect(res.anzahl).toBe(1);
+-      expect(await spuren(), "et la trace suit l'écriture, pas l'inverse").toHaveLength(1);
++      expect(res.anzahl).toBe(0);
++      expect(res.uebersprungen, "écartée, comme dans un mois clos").toHaveLength(1);
++      expect(await spuren(), "et la trace suit l'écriture, pas l'inverse").toHaveLength(0);
+     } finally { abschlussRepository.istGeschlossen = echt; }
+   });
+ 
+diff --git a/src/modules/durchfuehrung/repository.js b/src/modules/durchfuehrung/repository.js
+index 1739fe01b..4d5336d4a 100644
+--- a/src/modules/durchfuehrung/repository.js
++++ b/src/modules/durchfuehrung/repository.js
+@@ -25,7 +25,7 @@ import { clean } from "../../lib/format.js";
+ import { herkunftFelder } from "../../lib/herkunft.js";
+ import { notificationsRepository } from "../notifications/repository.js";
+ import { notationRepository } from "../notation/repository.js";
+-import { abschlussRepository } from "../abschluss/repository.js";
++import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
+ // 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
+ // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
+ // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
+@@ -163,19 +163,19 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
+   const tag = tagIso(schichtDatum);
+   const monat = tag.slice(0, 7);
+   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
+-  let geschlossen;
++  let geschlossen, unlesbar = false;
+   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+-  catch { return null; } // magasin illisible : on ne transforme pas ça en refus
+-  if (!geschlossen) return null;
++  catch { unlesbar = true; } // H3 · 06.11.2026, décision (b) du coordinateur : un magasin illisible n'est plus un mois ouvert — la règle du mois CLOS s'applique, et le refus le dit (abschluss/monatUnlesbar.js)
++  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
+   // dernier jour du mois clos — la borne que lit korrekturPruefen
+   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
+     .toISOString().slice(0, 10);
+-  return korrekturPruefen({
++  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({
+     rolle: clean(rolle).toLowerCase(),
+     grund: clean(notiz) || grundLabel(grundId) || "",
+     schichtDatum: tag, monatsabschlussBis: bis,
+     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
+-  });
++  }));
+ }
+ 
+ const _durchfuehrungRepositoryRoh = {
+@@ -343,7 +343,7 @@ const _durchfuehrungRepositoryRoh = {
+           grund: clean(notiz) || grundLabel(grund) || null,
+           ref: { tag, name, schichtKey, schichtDatum },
+           details: korrektur
+-            ? { art: korrektur.art, wort: korrektur.wort,
++            ? { art: korrektur.art, wort: korrektur.wort, ...(korrektur.monatUnlesbar ? { monatUnlesbar: true, stand: MONAT_UNLESBAR } : {}),
+               wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
+             : { baustelle: baustelle || null, datum: datumLabel || null },
+         });
+@@ -543,16 +543,16 @@ const _durchfuehrungRepositoryRoh = {
+     };
+     const geschlossen = new Set();
+     for (const m of new Set(eintraege.map(monatVon).filter(Boolean))) {
+-      try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
+-      catch { /* magasin illisible : on ne bloque pas */ }
++      try { if (await abschlussRepository.istGeschlossen(m) || !monatSicherGelesen()) geschlossen.add(m); }   // H3 · tour 2, décision (b) : le geste de MASSE ne porte pas de motif — un mois illisible est écarté comme un mois clos
++      catch { geschlossen.add(m); }
+     }
+     let irgendeinerZu = false;
+     if (eintraege.some((e) => !monatVon(e))) {
+       try {
+         const alle = await abschlussRepository.list();
+-        irgendeinerZu = Object.values(alle || {})
++        irgendeinerZu = !monatSicherGelesen() || Object.values(alle || {})
+           .some((a) => a && a.status === "geschlossen");
+-      } catch { /* magasin illisible : on ne bloque pas */ }
++      } catch { irgendeinerZu = true; }   // H3 · tour 2 : illisible = traité comme clos
+     }
+     const uebersprungen = eintraege.filter((e) => {
+       const m = monatVon(e);
+diff --git a/src/modules/ln/__tests__/e3-lndossier-kette-portes-und-recette.test.js b/src/modules/ln/__tests__/e3-lndossier-kette-portes-und-recette.test.js
+index ae3ceffb6..b3522b0ac 100644
+--- a/src/modules/ln/__tests__/e3-lndossier-kette-portes-und-recette.test.js
++++ b/src/modules/ln/__tests__/e3-lndossier-kette-portes-und-recette.test.js
+@@ -197,10 +197,13 @@ describe("E3 KETTE ⑤ · CLOSED MONTH — un mois clos refuse", () => {
+     expect((await rec("sonderfall-ohne-datum")).phase).toBe("entwurf");
+   });
+ 
+-  it("une clôture illisible ne refuse pas non plus — on ne condamne pas sur un doute", async () => {
++  // H3 · 06.11.2026 (contrôle de la prod, décision (b) du coordinateur) : la
++  // règle s'inverse — une clôture illisible est traitée comme close, et le
++  // refus dit « nicht lesbar », pas « geschlossen ». Rien n'est écrit.
++  it("une clôture illisible est traitée comme close — et le refus dit qu'elle était illisible", async () => {
+     vi.spyOn(abschlussRepository, "istGeschlossen").mockRejectedValue(new Error("Panne"));
+-    await lnDossierRepository.phaseSetzen({ key: KW39, phase: "entwurf", ...AKTEUR });
+-    expect((await rec(KW39)).phase).toBe("entwurf");
++    await expect(lnDossierRepository.phaseSetzen({ key: KW39, phase: "entwurf", ...AKTEUR })).rejects.toThrow(/nicht lesbar.*wie geschlossen behandelt/);
++    expect(await rec(KW39), "rien n'est écrit").toBeFalsy();
+   });
+ });
+ 
+diff --git a/src/modules/ln/dossierRepository.js b/src/modules/ln/dossierRepository.js
+index bdfb0563d..bab5dfb34 100644
+--- a/src/modules/ln/dossierRepository.js
++++ b/src/modules/ln/dossierRepository.js
+@@ -43,7 +43,7 @@ import { queryClient } from "../../data/queryClient.js";
+ import { clean } from "../../lib/format.js";
+ // JOSAN-V2-L06 : l'unique regle de la maison pour le lundi d'un weekTag.
+ import { logEreignis } from "../../lib/verlauf.js";
+-import { abschlussRepository } from "../abschluss/repository.js";
++import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
+ import { notificationsRepository } from "../notifications/repository.js";
+ import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
+ import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
+@@ -109,10 +109,10 @@ async function monatGeschlossen(key) {
+   // recoivent leur mois par parametre.
+   const monat = lnMonatAusKey(key);
+   if (!monat) return null;
+-  let zu;
++  let zu, unlesbar = false;
+   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
+-  catch { return null; }
+-  return zu ? monat : null;
++  catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : un mois illisible est traité comme clos, et le refus le dit
++  return zu ? monat : (unlesbar || !monatSicherGelesen()) ? { monat, unlesbar: true } : null;
+ }
+ 
+ const _roh = {
+@@ -137,7 +137,7 @@ const _roh = {
+     if (!statusBekannt(p) || !SCHREIBBARE_PHASEN.includes(p)) throw new Error(`${PHASE_UNBEKANNT}: ${p || "—"}`);
+     if (PHASEN_MIT_GRUND.includes(p) && !clean(grund)) throw new Error(PHASE_OHNE_GRUND);
+     const zu = await monatGeschlossen(k);
+-    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
++    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+ 
+     // ⑥ La relecture est DANS la file : `seriellesRepository` sérialise déjà
+     //    cette porte sur `state:ln` (une deuxième file sur la MÊME clé se
+@@ -196,7 +196,7 @@ const _roh = {
+     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
+     if (!clean(grund)) throw new Error(PHASE_OHNE_GRUND);
+     const zu = await monatGeschlossen(k);
+-    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
++    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+ 
+     // ⑥ Même règle que la porte sœur : la relecture vit dans la file de
+     //    `seriellesRepository`, jamais dans une seconde file sur la même clé.
+diff --git a/src/modules/ln/managementRepository.js b/src/modules/ln/managementRepository.js
+index 93a2d8e4e..7ba21f410 100644
+--- a/src/modules/ln/managementRepository.js
++++ b/src/modules/ln/managementRepository.js
+@@ -15,7 +15,7 @@
+ //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
+ // ============================================================
+ import { tagNachweisbar } from "../../lib/tagMarken.js";
+-import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
++import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
+ import { torWache } from "../../lib/torwache.js";
+ import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
+ import { queryClient } from "../../data/queryClient.js";
+@@ -202,8 +202,8 @@ const lnRolleFehler = (rolle, schreibRechte) => (!rolle
+ const lnMonatVerriegelt = async (monat) => {
+   const m = String(monat || "").trim();
+   if (!m) return null;
+-  const zu = await abschlussRepository.istGeschlossen(m);
+-  return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
++  let zu; try { zu = await abschlussRepository.istGeschlossen(m); } catch { zu = "unlesbar"; } if (!zu && !monatSicherGelesen()) zu = "unlesbar";   // H3 · tour 3 : un registre illisible n'est pas un mois ouvert (décision b) ; le doute sur la CLÉ, lui, ne refuse toujours pas
++  return zu === "unlesbar" ? `${MONAT_UNLESBAR} (${m}). Bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` : zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+ };
+ 
+ // ------------------------------------------------------------
+diff --git a/src/modules/ln/rechnungRepository.js b/src/modules/ln/rechnungRepository.js
+index 9dec7d912..981c55063 100644
+--- a/src/modules/ln/rechnungRepository.js
++++ b/src/modules/ln/rechnungRepository.js
+@@ -20,7 +20,7 @@ import { clean, euro } from "../../lib/format.js";
+ import { queryClient } from "../../data/queryClient.js";
+ import { logEreignis } from "./managementRepository.js";
+ import { notificationsRepository } from "../notifications/repository.js";
+-import { abschlussRepository } from "../abschluss/repository.js";
++import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";
+ // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
+ import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
+ 
+@@ -109,14 +109,14 @@ async function geschlosseneMonate(...tage) {
+   const monate = [...new Set(tage.map((t) => String(t || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))];
+   const zu = [];
+   for (const m of monate.sort()) {
+-    try { if (await abschlussRepository.istGeschlossen(m)) zu.push(m); }
+-    catch { /* keine Antwort ist kein Abschluss */ }
++    try { if (await abschlussRepository.istGeschlossen(m)) zu.push(m); else if (!monatSicherGelesen()) h3Zweifel(zu, m); }   // H3 · tour 4 : le doute se NOTE (fin du fichier)
++    catch { h3Zweifel(zu, m); /* keine Antwort ist kein Abschluss — aber sie wird notiert */ }
+   }
+   return zu;
+ }
+ 
+ /** Der Vermerk für den Verlauf — leer, wenn kein Monat geschlossen ist. */
+-const vermerk = (monate, art) => (monate.length ? { nachAbschluss: monate, vermerk: NACH_ABSCHLUSS[art] } : {});
++const vermerk = (monate, art) => ({ ...(monate.length ? { nachAbschluss: monate, vermerk: NACH_ABSCHLUSS[art] } : {}), ...h3ZweifelVermerk(monate) });
+ 
+ // ------------------------------------------------------------
+ //  16.10.2026 · BUGS-947 S161-1 / S161-2 — LE MOIS D'UNE CLE DE ZUORDNUNG.
+@@ -384,3 +384,21 @@ export const rechnungRepository = seriellesRepository(RECHNUNG_ZUORDNUNG_KEY, _r
+     ohneWache: ["list"],
+   }),
+ });
++
++// ============================================================
++//  H3 · tour 4 de la relecture (06.11.2026) — LE DOUTE SE NOTE.
++//  Décision du propriétaire (28.10, « erlauben, aber verfolgen ») : un geste
++//  sur un mois clos passe, et le Verlauf le note. Une lecture du registre
++//  tombée ne refuse toujours rien — mais elle ne se tait plus : le Verlauf
++//  porte `monatUnlesbar` (les mois dont la clôture n'a pas pu être lue), sans
++//  jamais écrire « nach Abschluss », qu'on ne sait pas.
++// ============================================================
++// Le doute vit À CÔTÉ de la liste des mois clos, jamais dedans : cette liste
++// part telle quelle dans la Zuordnung (`nach_abschluss`).
++const H3_ZWEIFEL = new WeakMap();
++function h3Zweifel(zu, m) { const l = H3_ZWEIFEL.get(zu) || []; l.push(m); H3_ZWEIFEL.set(zu, l); }
++function h3ZweifelVermerk(monate) {
++  const u = (monate && H3_ZWEIFEL.get(monate)) || [];
++  return u.length ? { monatUnlesbar: u, stand: MONAT_UNLESBAR } : {};
++}
++
+diff --git a/src/modules/verlauf/aktionen.js b/src/modules/verlauf/aktionen.js
+index 5c2145fc7..df9742f0c 100644
+--- a/src/modules/verlauf/aktionen.js
++++ b/src/modules/verlauf/aktionen.js
+@@ -1292,7 +1292,7 @@ export const AKTION_LABEL = {
+   zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
+   zeitbefund_abwesenheit: "Abwesenheit eingetragen",
+   zeitbefund_korrigiert: "Zeitbefund korrigiert",
+-  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
++  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert", zeitbefund_korrigiert_monat_unlesbar: "Zeitbefund korrigiert — Monatsabschluss nicht lesbar, wie geschlossen behandelt",   // H3 · tour 3 : un mois que rien ne dit clos ne se dit pas « nach Monatsabschluss »
+   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
+   // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
+   // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
+diff --git a/src/modules/zeitbefund/__tests__/z1-befehle-eine-tuer-eine-matrix.test.js b/src/modules/zeitbefund/__tests__/z1-befehle-eine-tuer-eine-matrix.test.js
+index bec52c602..41cb5c8dd 100644
+--- a/src/modules/zeitbefund/__tests__/z1-befehle-eine-tuer-eine-matrix.test.js
++++ b/src/modules/zeitbefund/__tests__/z1-befehle-eine-tuer-eine-matrix.test.js
+@@ -414,11 +414,11 @@ describe("Z1 · le miroir vers les anciennes clés, et la liste qui le décide",
+ //  LES CODES D'ACTION — K-1676, ET LES SIX LANGUES.
+ // ============================================================
+ describe("Z1 · chaque acte a son nom au journal", () => {
+-  it("les huit codes du Zeitbefund ont leur libellé allemand", () => {
++  it("les neuf codes du Zeitbefund ont leur libellé allemand", () => {   // H3 (06.11.2026) : + zeitbefund_korrigiert_monat_unlesbar
+     for (const c of ["zeitbefund_gemeldet", "zeitbefund_qualifiziert",
+       "zeitbefund_ist_gesetzt", "zeitbefund_abwesenheit", "zeitbefund_korrigiert",
+       "zeitbefund_korrigiert_nach_abschluss", "zeitbefund_korrektur_gesehen",
+-      "zeitbefund_nach_plan"]) {
++      "zeitbefund_nach_plan", "zeitbefund_korrigiert_monat_unlesbar"]) {
+       expect(AKTION_LABEL[c], `« ${c} » sans libellé`).toBeTruthy();
+       expect(AKTION_LABEL[c], `« ${c} » : libellé paresseux`).not.toBe(c.replace(/_/g, " "));
+       expect(AKTION_LABEL[c]).not.toMatch(/_/);
+diff --git a/src/modules/zeitbefund/repository.js b/src/modules/zeitbefund/repository.js
+index 7e02ac548..410829a3d 100644
+--- a/src/modules/zeitbefund/repository.js
++++ b/src/modules/zeitbefund/repository.js
+@@ -48,7 +48,7 @@ import { torWache } from "../../lib/torwache.js";
+ import { queryClient } from "../../data/queryClient.js";
+ import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
+ import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+-import { abschlussRepository } from "../abschluss/repository.js";
++import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
+ import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
+ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
+ // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
+@@ -148,14 +148,14 @@ async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {})
+   const t = String(tag || "").slice(0, 10);
+   const monat = monatVon(t);
+   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
+-  let geschlossen;
++  let geschlossen, unlesbar = false;
+   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+-  catch { return null; }
+-  if (!geschlossen) return null;
++  catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
++  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
+   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
+     .toISOString().slice(0, 10);
+-  return korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
+-    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld });
++  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
++    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld }));
+ }
+ 
+ /** Le refus du mois clos, levé — ou rien. Une seule forme pour les sept
+@@ -681,14 +681,14 @@ const _roh = {
+       return z;
+     });
+     await logEreignis({ domaene: "zeitbefund",
+-      aktion: kontext ? "zeitbefund_korrigiert_nach_abschluss" : "zeitbefund_korrigiert",
++      aktion: kontext ? (kontext.monatUnlesbar ? "zeitbefund_korrigiert_monat_unlesbar" : "zeitbefund_korrigiert_nach_abschluss") : "zeitbefund_korrigiert",
+       akteur: clean(akteur) || null, rolle: rolle || null,
+       vorher: null, nachher: korrekturKategorieLabel(kategorie),
+       grund: clean(text),
+       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+         name: clean(person && person.name) || null },
+       details: kontext
+-        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf,
++        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf, ...(kontext.monatUnlesbar ? { monatUnlesbar: true } : {}),
+           hinweis: kontext.hinweis, kategorie: clean(kategorie) }
+         : { kategorie: clean(kategorie) } });
+     invalidiere();
+@@ -801,7 +801,7 @@ const _roh = {
+     // existante n'est pas affaiblie — elle parle la première et nomme le
+     // profil ou le motif manquant ; celle-ci ferme ce qu'elle laissait.
+     if (kontext && kontext.nachMonatsabschluss)
+-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
++      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
+ 
+     // ------------------------------------------------------------
+     //  16.10.2026 · BUGS-947 — DEUX CLICS FAISAIENT DEUX LIGNES DE PAIE.
+@@ -921,7 +921,7 @@ const _roh = {
+     // La même serrure qu'à l'aller : reprendre un décompte change la paie
+     // autant que le poser, et un mois clos ne se corrige plus.
+     if (kontext && kontext.nachMonatsabschluss)
+-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
++      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
+ 
+     let genommen = null;
+     await zusatzSchreiben(id, (alt) => {
+@@ -987,7 +987,7 @@ const _roh = {
+     // qui explique l'acte tardif. Puis la question propre à cette porte.
+     const kontext = await abschlussKontext({ tag, rolle, grund });
+     await abschlussWachePruefen(kontext);
+-    if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
++    if (kontext && kontext.monatUnlesbar) throw new Error(`${MONAT_UNLESBAR} — ein Nachtrag gilt nur für einen sicher abgeschlossenen Monat.`); if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);   // H3 · tour 2 : illisible n'ouvre pas la porte du Nachtrag
+ 
+     // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
+     // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme
+-- 
+2.43.0
+

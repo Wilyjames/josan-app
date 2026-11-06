@@ -1,0 +1,270 @@
+From 3d8429d10e57390341cb2d6a35aa4b9734b346ec Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 20:58:39 +0100
+Subject: [PATCH 1/2] =?UTF-8?q?lenteur=20point=207=20=C2=B7=20=C3=A9tape?=
+ =?UTF-8?q?=201=20:=20d=C3=A9lai=20de=20d=C3=A9marrage=20dans=20bootVorab?=
+ =?UTF-8?q?=20(=C3=A9teint=20d'usine)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+`setLoaded(true)` (App.jsx:1636) attend chaque lecture lancée par
+`bootVorab` (ladeplan.js:223) ; une seule qui traîne tient l'écran sur
+« wird geladen » jusqu'à la coupure de `mitLeseFrist` (30 s).
+lib/bootFrist.js (neuf) : une lecture du démarrage dont les clés et le
+repli sont connus rend, à 8 s, ce qu'une lecture tombée rend (repli de
+chaque clé, copie neuve ; bandeau Lesefehler, qui pose aussi le signal
+collant de versionsTout) ; ses clés sont marquées « en retard » ; la vraie
+lecture continue, son résultat est gardé pour l'étape 3
+(`bootSpaetAnkunft`). Erreur avant le délai : rendue telle quelle. Échec
+après le délai : les clés rejoignent la lecture tombée ordinaire.
+ladeplan.js : l.13 (import), l.223 (`fristen = BOOT_FRISTEN`), l.226
+(`mitBootFrist`) — mêmes lignes ; BOOT_FRISTEN en fin de fichier : `zust`
+(les 25 clés de BOOT_ZUSTAND) et `lohn` (state:lohnkonfig {},
+state:lohnkonditionen []). Pas de délai pour sd, mig, ui.
+ÉTEINT D'USINE (BOOT_FRIST_AB_WERK = false) : à 8 s on peut montrer, pas
+laisser écrire. L'étape 2 (verrou d'écriture des clés en retard, une ligne
+de storage.js après h2-bis) l'allumera ; l'étape 3 (jeton App.jsx
+1517/1636) posera la valeur tardive avant de lever le verrou.
+Limite : le repli est celui de BOOT_ZUSTAND, pas le miroir de la clé (la
+lecture tombée de sGet sert le miroir quand il existe) ; le miroir demande
+storage.js (étape 2).
+Banc point7-etape1-boot-frist : 8 cas, 6 rouges sur coord/lenteur
+4940c13b4 ; mutants tués : allumé d'usine, sans bandeau, sans marque, sans
+résultat gardé, délai qui reste armé. Voisins (lenteur-0611, boot, ladeplan,
+versionsTout, leseFehler) : 23 fichiers, 0 rouge.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016ocQJaWUy6RcJtH38zdcbp
+---
+ .../point7-etape1-boot-frist.test.js          | 90 +++++++++++++++++++
+ src/lib/bootFrist.js                          | 72 +++++++++++++++
+ src/lib/ladeplan.js                           | 23 ++++-
+ 3 files changed, 182 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/lenteur-0611/point7-etape1-boot-frist.test.js
+ create mode 100644 src/lib/bootFrist.js
+
+diff --git a/src/__tests__/lenteur-0611/point7-etape1-boot-frist.test.js b/src/__tests__/lenteur-0611/point7-etape1-boot-frist.test.js
+new file mode 100644
+index 000000000..65259b40d
+--- /dev/null
++++ b/src/__tests__/lenteur-0611/point7-etape1-boot-frist.test.js
+@@ -0,0 +1,90 @@
++// ============================================================
++//  LENTEUR · point 7, étape 1 (06.11.2026, plan approuvé) — L'ÉCRAN NE
++//  RESTE PLUS 30 s SUR « WIRD GELADEN » PARCE QU'UNE LECTURE DU DÉMARRAGE
++//  TRAÎNE.
++//  `setLoaded(true)` (App.jsx:1636) attend chaque lecture lancée par
++//  `bootVorab` (ladeplan.js:223) ; la plus lente fixe l'écran, jusqu'à la
++//  coupure de `mitLeseFrist` (30 s). Étape 1 : à `BOOT_FRIST_MS` (8 s), la
++//  lecture en retard rend ce qu'une lecture TOMBÉE rend aujourd'hui (le repli
++//  de la clé + le bandeau Lesefehler) ; la clé est marquée « en retard » ; la
++//  vraie lecture CONTINUE (elle n'est pas coupée). lib/bootFrist.js (neuf).
++//  ÉTEINT PAR DÉFAUT (`bootFristSetzen`) : sans le verrou d'écriture de
++//  l'étape 2 et la pose de la valeur tardive de l'étape 3, un repli montré
++//  serait un repli réécrit au premier geste (plan, « le piège »).
++//  Aucun serveur ; minuteries simulées.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { bootVorab, BOOT_ZUSTAND } from "../../lib/ladeplan.js";
++import { leseFehlerFuer, _leseFehlerVergessen } from "../../lib/leseFehler.js";
++let bf = {}; try { bf = await import("../../lib/bootFrist.js"); } catch { /* base : le module n'existe pas */ }
++
++const nie = () => new Promise(() => {});
++const spaet = (ms, v) => new Promise((ok) => setTimeout(() => ok(v), ms));
++const an = () => bf.bootFristSetzen && bf.bootFristSetzen({ aktiv: true });
++
++beforeEach(() => { vi.useFakeTimers(); _leseFehlerVergessen(); if (bf._bootFristVergessen) bf._bootFristVergessen(); });
++afterEach(() => { vi.useRealTimers(); _leseFehlerVergessen(); if (bf._bootFristVergessen) bf._bootFristVergessen(); });
++
++async function bisFertig(p, maxMs) {
++  let fertig = false, wert, fehler; p.then((v) => { fertig = true; wert = v; }, (e) => { fertig = true; fehler = e; });
++  for (let t = 0; t < maxMs && !fertig; t += 500) await vi.advanceTimersByTimeAsync(500);
++  return { fertig, wert, fehler };
++}
++
++describe("point 7 · étape 1 : délai de démarrage dans bootVorab", () => {
++  it("① la vague des états traîne (30 s) : à 8 s elle rend les replis de BOOT_ZUSTAND, le bandeau s'allume, les clés sont « en retard »", async () => {
++    an();
++    const vorab = bootVorab({ zust: () => spaet(30000, "trop tard") });
++    const r = await bisFertig(vorab.zust(), 8500);
++    expect(r.fertig, "l'écran métier n'attend plus 30 s").toBe(true);
++    expect(r.wert).toEqual(BOOT_ZUSTAND.map(([, fb]) => fb));
++    expect(leseFehlerFuer("state:durchfuehrung"), "le bandeau dit la lecture en retard").not.toBe(null);
++    expect(bf.bootVerspaetet("state:brett")).toBe(true);
++    expect(bf.bootVerspaetet("app:stammdaten")).toBe(false);
++  });
++  it("② les replis sont des COPIES neuves (un écran qui modifie son état ne touche pas BOOT_ZUSTAND)", async () => {
++    an();
++    const r = await bisFertig(bootVorab({ zust: nie }).zust(), 8500);
++    r.wert[0].push("x"); r.wert[1].y = 1;
++    expect(BOOT_ZUSTAND[0][1]).toEqual([]); expect(BOOT_ZUSTAND[1][1]).toEqual({});
++  });
++  it("③ les deux clés de paie aussi (lohn) : repli [{}, []]", async () => {
++    an();
++    const r = await bisFertig(bootVorab({ lohn: nie }).lohn(), 8500);
++    expect(r.wert).toEqual([{}, []]);
++    expect(bf.bootVerspaetet("state:lohnkonfig")).toBe(true);
++    expect(bf.bootVerspaetet("state:lohnkonditionen")).toBe(true);
++  });
++  it("④ la vraie lecture CONTINUE : elle n'est pas coupée, son résultat est gardé pour l'étape 3", async () => {
++    an();
++    const vorab = bootVorab({ zust: () => spaet(20000, ["arrivé"]) });
++    await bisFertig(vorab.zust(), 8500);
++    await vi.advanceTimersByTimeAsync(12000);
++    expect(await bf.bootSpaetAnkunft("zust")).toEqual(["arrivé"]);
++  });
++  it("⑤ lecture rapide (< 8 s) : sa valeur, aucun bandeau, aucune clé en retard", async () => {
++    an();
++    const r = await bisFertig(bootVorab({ zust: () => spaet(300, ["vite"]) }).zust(), 1000);
++    expect(r.wert).toEqual(["vite"]);
++    expect(leseFehlerFuer("state:durchfuehrung")).toBe(null);
++    expect(bf.bootVerspaeteteSchluessel()).toEqual([]);
++    await vi.advanceTimersByTimeAsync(9000);
++    expect(leseFehlerFuer("state:durchfuehrung"), "le délai ne se déclenche pas après coup").toBe(null);
++  });
++  it("⑥ une erreur AVANT 8 s n'est pas avalée : elle est rendue à sa place, comme avant", async () => {
++    an();
++    const r = await bisFertig(bootVorab({ zust: () => Promise.reject(new Error("kaputt")) }).zust(), 1000);
++    expect(r.fehler && r.fehler.message).toBe("kaputt");
++  });
++  it("⑦ une lecture sans clés connues (sd, mig, ui) n'a pas de délai : elle est attendue comme avant", async () => {
++    an();
++    const r = await bisFertig(bootVorab({ sd: () => spaet(12000, "sd") }).sd(), 9000);
++    expect(r.fertig).toBe(false);
++  });
++  it("⑧ ÉTEINT PAR DÉFAUT : sans bootFristSetzen, la vague est attendue comme avant (aucun repli montré)", async () => {
++    const r = await bisFertig(bootVorab({ zust: () => spaet(12000, ["tard"]) }).zust(), 9000);
++    expect(r.fertig).toBe(false);
++    expect(typeof bf.bootFristSetzen, "le module existe").toBe("function");
++    expect(bf.BOOT_FRIST_AB_WERK, "éteint d'usine tant que les étapes 2 et 3 manquent").toBe(false);
++  });
++});
+diff --git a/src/lib/bootFrist.js b/src/lib/bootFrist.js
+new file mode 100644
+index 000000000..e71af843f
+--- /dev/null
++++ b/src/lib/bootFrist.js
+@@ -0,0 +1,72 @@
++// ============================================================
++//  LENTEUR · point 7, étape 1 (06.11.2026, plan approuvé par le
++//  coordinateur) — LE DÉLAI DE DÉMARRAGE.
++//  `setLoaded(true)` (App.jsx:1636) attend chaque lecture que `bootVorab`
++//  (ladeplan.js:223) a lancée ; une seule lecture qui traîne tient l'écran
++//  sur « wird geladen » jusqu'à la coupure de `mitLeseFrist` (30 s).
++//  Ici : une lecture du démarrage dont les CLÉS sont connues rend, au bout de
++//  `BOOT_FRIST_MS` (8 s), ce qu'une lecture TOMBÉE rend aujourd'hui — le repli
++//  de chaque clé (copie neuve) et le bandeau Lesefehler (lib/leseFehler.js,
++//  qui pose aussi le signal collant de versionsTout : relecture au premier
++//  tic). Chaque clé est marquée « en retard ». La VRAIE lecture n'est pas
++//  coupée : son résultat est gardé (`bootSpaetAnkunft`) pour l'étape 3, qui le
++//  posera par le même setter avant de lever le verrou de l'étape 2.
++//  Une erreur AVANT le délai est rendue telle quelle, comme avant. Une
++//  lecture qui échoue APRÈS le délai rend ses clés à la sémantique ordinaire
++//  de la lecture tombée (version absente, gardes H3) : elles quittent
++//  l'état « en retard ».
++//  ÉTEINT PAR DÉFAUT. Le plan le dit : à 8 s on peut MONTRER, pas laisser
++//  ÉCRIRE ce qui n'est pas arrivé. Tant que l'étape 2 (toute écriture d'une
++//  clé en retard refusée, nommée) et l'étape 3 (la valeur tardive posée) ne
++//  sont pas là, un repli montré serait un repli réécrit au premier geste
++//  depuis l'état React (durchfuehrung, brett, hinweise, anwesen…). L'étape 2
++//  allumera le délai (`bootFristSetzen({ aktiv: true })`) en même temps que
++//  le verrou, qui lira `bootVerspaetet(k)`.
++// ============================================================
++import { leseFehlerMelden } from "./leseFehler.js";
++
++export const BOOT_FRIST_MS = 8000;
++export const BOOT_FRIST_TEXT = "Daten werden noch geladen";
++export const BOOT_FRIST_AB_WERK = false;   // éteint tant que les étapes 2 et 3 ne sont pas posées
++let AKTIV = BOOT_FRIST_AB_WERK;
++let MS = BOOT_FRIST_MS;
++const SPAET = new Set();
++const ANKUNFT = new Map();
++
++/** Allume / éteint le délai (étape 2 ; bancs). */
++export function bootFristSetzen({ aktiv, ms } = {}) {
++  if (typeof aktiv === "boolean") AKTIV = aktiv;
++  if (Number.isFinite(ms) && ms > 0) MS = ms;
++}
++/** La clé a-t-elle été rendue par son repli, sa vraie lecture étant encore en route ? */
++export const bootVerspaetet = (k) => SPAET.has(k);
++export const bootVerspaeteteSchluessel = () => [...SPAET];
++/** La vraie lecture d'une vague rendue en retard (étape 3) ; `null` si aucune. */
++export const bootSpaetAnkunft = (name) => ANKUNFT.get(name) || null;
++/** Pour les bancs. */
++export function _bootFristVergessen() { AKTIV = BOOT_FRIST_AB_WERK; MS = BOOT_FRIST_MS; SPAET.clear(); ANKUNFT.clear(); }
++
++/** Lance `lesen` ; si le délai est allumé et que `frist` nomme ses clés et
++ *  son repli, rend le repli à `BOOT_FRIST_MS` quand la lecture traîne. */
++export function mitBootFrist(lesen, frist = {}, name = "") {
++  const p = Promise.resolve().then(lesen);
++  const { schluessel = [], repli } = frist || {};
++  if (!AKTIV || typeof repli !== "function" || !schluessel.length) return p;
++  let timer = null, verspaetet = false;
++  const abgelaufen = new Promise((ok) => {
++    timer = setTimeout(() => {
++      verspaetet = true;
++      for (const k of schluessel) {
++        SPAET.add(k);
++        leseFehlerMelden(k, Object.assign(new Error(BOOT_FRIST_TEXT), { status: 0, bootFrist: true }));
++      }
++      ANKUNFT.set(name, p);
++      ok({ spaet: true });
++    }, MS);
++  });
++  // La vraie lecture arrive : le délai tombe. Échec après le délai : les clés
++  // rejoignent la lecture tombée ordinaire. Succès après le délai : elles
++  // RESTENT en retard jusqu'à l'étape 3 (valeur posée, verrou levé).
++  p.then(() => { clearTimeout(timer); }, () => { clearTimeout(timer); if (verspaetet) for (const k of schluessel) SPAET.delete(k); });
++  return Promise.race([p.then((v) => ({ v })), abgelaufen]).then((r) => (r.spaet ? repli() : r.v));
++}
+diff --git a/src/lib/ladeplan.js b/src/lib/ladeplan.js
+index 99521dbfe..2e260064a 100644
+--- a/src/lib/ladeplan.js
++++ b/src/lib/ladeplan.js
+@@ -10,7 +10,7 @@
+ //  fait foi ; la semaine affichée se ré-ancre par TAG, jamais par index
+ //  numérique (sinon l'écran sauterait quand l'historique arrive).
+ // ============================================================
+-import { today0, weekTagFor, revDate, berlinTag, berlinTagPlus } from "./dates.js";
++import { today0, weekTagFor, revDate, berlinTag, berlinTagPlus } from "./dates.js"; import { mitBootFrist } from "./bootFrist.js";   // LENTEUR point 7 · étape 1 : le délai de démarrage (fin du fichier)
+ 
+ /** La FIN de semaine encodée dans le tag « 13.07-19.07.26 » → Date.
+  *  yy < 70 → 20yy, sinon 19yy (personne ne planifie 1926). */
+@@ -220,10 +220,10 @@ export function indexMitWoche(idx, tag) {
+ //  « unhandledrejection » pendant qu'on attend les semaines.
+ //    const vorab = bootVorab({ sd: () => lesen() }); … const sd = await vorab.sd();
+ // ============================================================
+-export function bootVorab(lesungen) {
++export function bootVorab(lesungen, fristen = BOOT_FRISTEN) {   // point 7 · étape 1 : `fristen` = les lectures à délai (fin du fichier)
+   const aus = {};
+   for (const [name, fn] of Object.entries(lesungen || {})) {
+-    const p = Promise.resolve().then(fn).then((v) => () => v, (e) => () => { throw e; });
++    const p = mitBootFrist(fn, fristen && fristen[name], name).then((v) => () => v, (e) => () => { throw e; });
+     aus[name] = () => p.then((f) => f());
+   }
+   return aus;
+@@ -283,3 +283,20 @@ export async function flaggeUndIndex({ flagge, setzen, index, weltJetzt }) {
+   if (r.e) throw r.e;
+   return r.v;
+ }
++
++// ============================================================
++//  LENTEUR · point 7, étape 1 (06.11.2026) — LES LECTURES DU DÉMARRAGE QUI
++//  ONT UN DÉLAI (lib/bootFrist.js, éteint par défaut). Seules celles dont on
++//  connaît les CLÉS et le repli exact, celui que `sGet(clé, repli)` rendrait
++//  sur une lecture tombée sans miroir : la vague des 25 états (`zust`, les
++//  replis de BOOT_ZUSTAND) et les deux clés de paie (`lohn`, App.jsx:1517 :
++//  `sGet(LOHN_KONFIG_KEY, {})`, `sGet(LOHN_KONDITIONEN_KEY, [])`). Pas de
++//  délai pour `sd` (les Stammdaten : un repli vide n'est pas ce qu'une
++//  lecture tombée rend, elle sert le miroir), `mig`, `ui` (enveloppés par
++//  l'hôte).
++// ============================================================
++export const BOOT_FRISTEN = Object.freeze({
++  zust: { schluessel: BOOT_ZUSTAND.map(([k]) => k), repli: () => BOOT_ZUSTAND.map(([, fb]) => repli(fb)) },
++  lohn: { schluessel: ["state:lohnkonfig", "state:lohnkonditionen"], repli: () => [{}, []] },
++});
++
+-- 
+2.43.0
+
