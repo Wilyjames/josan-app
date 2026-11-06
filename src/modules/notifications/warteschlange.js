@@ -71,3 +71,16 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   schreiben([...bleibt, ...neu].slice(-WS_MAX));
   return aus;
 }
+
+/** m-A5 (C.aud-notif) : ce qui a été RETIRÉ, ou renvoyé plus récent avec le même
+ *  id, sort de la file — un rejeu ne fait jamais renaître ni écraser un état
+ *  plus neuf. Les autres avis du lot restent ; un lot vidé disparaît. */
+export function vergessen(ids) {
+  const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!weg.size) return;
+  const alle = lesen();
+  if (!alle.length) return;
+  const neu = alle.map((e) => ({ ...e, liste: e.liste.filter((n) => !(n && n.id != null && weg.has(String(n.id)))) }))
+    .filter((e) => e.liste.length);
+  if (neu.length !== alle.length || neu.some((e, i) => e.liste.length !== alle[i].liste.length)) schreiben(neu);
+}
