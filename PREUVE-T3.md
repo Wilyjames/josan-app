@@ -430,3 +430,9 @@ Arbres jetables seulement : kit d5ef38fbc + 140300 d772bf88e + prod a1f95e4a4. P
 - Liste et bancs-gardes : sondes/t5-glocke/DEMANDE-B.md (liste.tsv, redef-autres.txt = balayage origin/coord/*).
 - admin-a5 208d30380, 20261107135000 : app_state_eigene_ids/app_state_eigener_name sans la garde app_state_ma_sitzung (constat T2 « a » rouvert).
   ce17d6730 + 208d30380 : 182/183 (b3-tour3 « Bert Brandt sans maId ») ; sans 135000 : 183/183. Log : sondes/t5-glocke/a5-fusion.log. BLOQUANT droits pour admin-a5.
+
+# Note T5-quater — contre-relecture du BLOQUE 170100 : glocke-droits 2baca2ca2 (2026-11-06 21:5xZ)
+- 170100 (787f7aa99) : branche 1 (droits-fuites présent) = texte de 120500 ⑨ mot pour mot + clause chat ; branche 2 (to_regprocedure absent) = sans clause médicale.
+- Arbre ce17d6730 + d772bf88e + 2baca2ca2 : droits-fuites + glocke-droits + anrufen/glocke-zwei-masken **223/223** (16 fichiers). Log : sondes/t5-glocke/glocke-2baca.log.
+- Mutants (mut-170100.py/.log) : G1 clause médicale retirée → TUÉ (2 rouges) ; G2 branche 2 forcée → TUÉ (2) ; **G3 clause chat retirée de la branche 1 → SURVIVANT (216/216)**.
+- **BLOQUE levé** (les gardes de droits-fuites tiennent). **mi-G1** (SQL de droits, à corriger avant pose) : a6-glocke-zurueckziehen-fuer-alle monte un monde-stub SANS glocke_med_verdeckt/glocke_ist_stueck, donc ne juge que la branche 2 ; en prod (droits-fuites posé) c'est la branche 1 qui tourne, et sa clause chat (le correctif A6 lui-même) n'est gardée par aucun banc. Correctif : stubber les deux fonctions (ou rejouer a6 dans le monde droits-fuites) et juger les deux branches.
