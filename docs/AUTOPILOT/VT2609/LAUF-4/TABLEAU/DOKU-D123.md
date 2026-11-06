@@ -5,6 +5,9 @@
 
 - 06.11.2026 (2) — D-4 ajouté (brief B) : migration 20261107115100 (non posée) ; banc a1 rouge (A4, A5) -> vert ; 38 bancs pglite voisins (file:/bucket) verts, 399 tests.
 
+- 06.11.2026 (3) — JETON App.jsx accordé par A (21:18Z, l. 420, 14891-14892, 14914) : posé à l'identique du diff demandé ; 22520 lignes ; esbuild OK ; banc a2 6/6. VERDICT C.aud-doku sur 52a157175 : D-2 accepté, D-1 accepté. D-4 en relecture.
+- Réserve C (non bloquante, notée) : perf-0311 déduplique sur tout le fileindex ; un LN peut partager son binaire avec une pièce non-LN (Antrag, Ausgangsdokument), que lnFreigabeDateien ne voit pas.
+
 ## Décisions (règle 3 : Wortlaut d'abord)
 - D-2 : Wortlaut 197 ③ — les montants du Lohnbuch vont à la Geschäftsführung et à l'Administrator ; le Teamleiter reçoit la variante sans montants. Un `file:doku-*` est « de paie » si son entrée porte `betraege = true` OU `abteilungId = 'lohn'` (ancienne règle gardée pour les entrées sans le champ), hors `variante = 'ohneBetraege'`. Droit : la ligne `#lohndateien`, inchangée. Seule définition antérieure : 20261027040400 ; coord/droits-fuites ne la redéfinit pas (vérifié).
 - D-1 : un binaire ne part que si tout ce qui le désigne dans `state:ln` (fileId, `dateiPapierkorb.fileId`) est libéré par le même geste. Les LN libérés sont marqués `freigegeben` même si le binaire reste (un voisin le tient).
