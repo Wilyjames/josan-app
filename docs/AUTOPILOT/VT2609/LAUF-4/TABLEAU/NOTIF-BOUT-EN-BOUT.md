@@ -5,3 +5,4 @@
 - 06.11 · tour 3 : D1 (indicateur Dispo + RPC 20261107120100) et A5 (file de reprise), bancs rouges d'abord, mutants 12/12. A3 sur coord/notif-a3 (4/4 mutants). Q4 sans cron, Q6 demandé à A.
 - 06.11 · tour 3b : réserves de C.aud-notif levées. R1 : banc de comportement p6-tieflink-verhalten (6/6, rouge 3/5 sur la cloche d'avant, mutants 4/4). R2 : un kritisch lu mais non accusé sonne encore (p3 6/6, mutants 2/2).
 - 06.11 · tour 4 : A12 (paie), A7 et A11 corrigés, banc rouge d'abord ; mutants 13 tués sur 15, 2 équivalents déclarés.
+- 06.11 · tour 4b : droits-fuites. Une cloche de PIÈCE part au téléphone avec un titre et un texte génériques, car le masque médical se juge à la lecture (p3 7/7, miroir de glocke_ist_stueck df-push-spiegel 2/2). m-A5 et m-A3 traités.
