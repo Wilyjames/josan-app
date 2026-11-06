@@ -40,7 +40,8 @@ export function nurLesend(q) {
   if (!/^(select|with)\b/i.test(ohne)) return false;
   if (/;\s*\S/.test(ohne)) return false;
   return !/\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do)\b/i.test(ohne)
-    && !/(setzen|senden|schreiben|anlegen|entfernen|loeschen|zurueckziehen|nachziehen|upsert|set_config)\s*\(/i.test(ohne);
+    //  06.11 (relecture R6) : verlauf_anhaengen écrit — « anhaengen » est dans la liste ; et les autres portes qui écrivent par select.
+    && !/(setzen|senden|schreiben|anlegen|anhaengen|ablegen|rueckfuellen|angleichen|entfernen|loeschen|zurueckziehen|nachziehen|upsert|set_config)\s*\(/i.test(ohne);
 }
 
 export function argvLesen(argv) {
@@ -174,6 +175,37 @@ export const claimsVon = (id) => `with c as materialized (select set_config('req
 //  au nom du profil --akteur, idempotente par l'id. La trace est RELUE ; si
 //  elle manque, l'outil sort en ÉCHEC (rc 1), en disant ce qui EST fait.
 // ------------------------------------------------------------
+//  06.11 (relecture R6, « A ») : LA TRACE ÉPROUVÉE AVANT TOUTE ÉCRITURE. Les
+//  entrées passent par verlauf_anhaengen, au nom de l'akteur, dans un bloc
+//  ANNULÉ (exception finale) : la porte juge id, aktion, longueurs, profil
+//  actif — rien ne reste. Rend { ok } | { ok: false, fehler }.
+export const VERLAUF_PROBE_OK = "VERLAUF_PROBE_OK_ANNULE";
+export function verlaufProbeSql(akteurId, eintraege) {
+  const liste = (eintraege || []).map((e) => ({ demo: false, ...e }));
+  const body = `begin
+  perform set_config('request.jwt.claims', ${lit(JSON.stringify({ sub: String(akteurId), role: "authenticated" }))}, true);
+  perform public.verlauf_anhaengen(${lit(JSON.stringify(liste))}::jsonb);
+  raise exception '${VERLAUF_PROBE_OK}';
+end`;
+  if (body.includes("$verlauf_probe$")) throw new Error("une trace contient le délimiteur de l'essai à blanc");
+  return `do $verlauf_probe$\n${body}\n$verlauf_probe$`;
+}
+export async function verlaufProbe(porte, akteurId, eintraege) {
+  //  Une par une : la porte borne l'appel entier (512 Kio), et l'entrée fautive est nommée.
+  for (const e of eintraege || []) {
+    let q;
+    try { q = verlaufProbeSql(akteurId, [e]); } catch (x) { return { ok: false, aktion: e.aktion, fehler: x.message }; }
+    let fertig = false;
+    try { await porte.schreiben(q); fertig = true; }
+    catch (x) {
+      const m = x && x.message ? x.message : String(x);
+      if (!m.includes(VERLAUF_PROBE_OK)) return { ok: false, aktion: e.aktion, fehler: m.slice(0, 300) };
+    }
+    if (fertig) return { ok: false, aktion: e.aktion, fehler: "l'essai à blanc de la trace s'est terminé sans son exception d'annulation" };
+  }
+  return { ok: true };
+}
+
 /** Une porte minimale pour verlaufAnhaengen, depuis une fonction SQL (welt, q) des outils hors cadre (scripts/dispo). */
 export const verlaufPorte = (sqlFn, welt) => ({ schreiben: (q) => sqlFn(welt, q), abfrage: async (_name, q) => sqlFn(welt, q) });
 export async function verlaufAnhaengen(porte, akteurId, eintrag, { schonGetan = "" } = {}) {

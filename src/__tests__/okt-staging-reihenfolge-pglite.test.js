@@ -142,11 +142,11 @@ beforeAll(async () => {
   await roh("insert into auth.users (id, email) values ($1, 'master@okt.test')", [MASTER]);
   await roh("insert into public.profiles (id, email, role, drole) values ($1, 'master@okt.test', 'disposition', 'master')", [MASTER]);
   for (const [k, w] of Object.entries(START)) await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);
-  expect((await planTabellenSchreiben(sql, null, TAG, ALT)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, TAG, ALT, MASTER)).ok).toBe(true);
 }, 600000);
 afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
 
-const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`, "--anwenden", "--unbehandelt-gesehen"];
+const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`, "--anwenden", "--unbehandelt-gesehen", `--akteur=${MASTER}`];
 const OPTS = { sqlTuer: sqlSp, freigabe: true };
 
 describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour complet", { timeout: 600000 }, () => {
@@ -195,10 +195,10 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
       expect(await tabellen()).not.toEqual(tabVorher);
       const ts = photoTs(r.text);
       expect(ts).toBeTruthy();
-      const plan = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--probe"], OPTS);
+      const plan = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--probe", `--akteur=${MASTER}`], OPTS);
       expect(plan.code).toBe(0);
       expect(plan.text).toMatch(/essai à blanc du retour : le serveur accepte/);
-      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"], OPTS);
+      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`], OPTS);
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       expect(z.text).toMatch(/plan_wochen\/plan_bloecke 12\.10-18\.10\.26 : écrites/);
@@ -222,7 +222,7 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
       expect(r.text).toMatch(/ÉCHEC sur state:tankbelegzuordnung/);
       expect(await wert("state:tankbelegzuordnung")).toEqual(START["state:tankbelegzuordnung"]);
       const ts = photoTs(r.text);
-      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"], OPTS);
+      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`], OPTS);
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       const nach = await stand();
@@ -241,7 +241,7 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
         if new.key = 'state:lnklaerung' then raise exception using errcode = 'check_violation', message = 'okt-banc : retour refusé'; end if; return new; end $f$`);
       await db.exec("create trigger trg_00_okt_nein2 before update on public.app_state for each row execute function pg_temp.okt_nein2()");
       const nachSchreiben = await stand(), tab = await tabellen();
-      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"], OPTS);
+      const z = await jouer(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`], OPTS);
       expect(z.code).toBe(2);
       expect(z.text).toMatch(/REFUS : l'essai à blanc du retour.*okt-banc : retour refusé/s);
       expect(await stand()).toEqual(nachSchreiben);
@@ -266,7 +266,7 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
     await inTx(async () => {
       const ALT3 = packWeek({ tag: TAG, monday: "2026-10-12", blocks: [...BLOECKE(), westKasten()] });
       await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(ALT3), `plan:week:${TAG}`]);
-      expect((await planTabellenSchreiben(sqlSp, null, TAG, ALT3)).ok).toBe(true);
+      expect((await planTabellenSchreiben(sqlSp, null, TAG, ALT3, MASTER)).ok).toBe(true);
       await roh("update public.app_state set value = $1 where key = 'app:stammdaten'", [JSON.stringify({ mitarbeiter: [{ id: "w1", name: "Wim Test" }, { id: "y1", name: "Yann Probe" }, { id: "z1", name: "Zora Erfunden" }] })]);
       const fr = JSON.parse(JSON.stringify(START["state:fuelreq"]));
       fr.anfragen.push({ id: "a2", schichtId: `${TAG}_2_0_0`, freigegebenFuer: [`${TAG}_2_0_0`] });
@@ -282,7 +282,7 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
       await roh("update public.app_state set value = $1 where key = 'state:fuelreq'", [JSON.stringify(fr)]);
       const vorher = await stand(), tabVorher = await tabellen();
 
-      const r = await jouer(["--welt=staging", "--montag=12.10", `--klassor=${xlsx3}`, "--anwenden", "--unbehandelt-gesehen"], OPTS);
+      const r = await jouer(["--welt=staging", "--montag=12.10", `--klassor=${xlsx3}`, "--anwenden", "--unbehandelt-gesehen", `--akteur=${MASTER}`], OPTS);
       expect(r.text).not.toMatch(/REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
       const fNeu = await wert("state:fuelreq");
@@ -294,7 +294,7 @@ describe("okt-staging : ordre fuelreq → tankbeleg, essai à blanc, retour comp
       expect(bs.eintraege).toEqual(expect.arrayContaining([expect.objectContaining({ key: "state:tankbelegzuordnung", von: "be-2", wert: { baustelleKey: `${TAG}|2`, von: "dispo" } })]));
       expect(r.text).toMatch(/be-2.*Freigabe/);
 
-      const z = await jouer(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden"], OPTS);
+      const z = await jouer(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden", `--akteur=${MASTER}`], OPTS);
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       const ohneIst = (l) => l.map(({ key, value }) => ({ key, value: JSON.parse(value) })).filter((x) => !x.key.startsWith("state:ist"));

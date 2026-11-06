@@ -114,16 +114,16 @@ beforeAll(async () => {
   await roh("insert into auth.users (id, email) values ($1, 'master@leeren.test')", [MASTER]);
   await roh("insert into public.profiles (id, email, role, drole) values ($1, 'master@leeren.test', 'disposition', 'master')", [MASTER]);
   for (const [k, w] of Object.entries(START)) await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);
-  expect((await planTabellenSchreiben(sql, null, A, WA)).ok).toBe(true);
-  expect((await planTabellenSchreiben(sql, null, B, WB)).ok).toBe(true);
-  expect((await planTabellenSchreiben(sql, null, C, WC)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, A, WA, MASTER)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, B, WB, MASTER)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, C, WC, MASTER)).ok).toBe(true);
 }, 600000);
 afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
 
 describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it.skipIf(LEEREN_FREIGEGEBEN)("--anwenden est verrouillé dans le code : refus avant toute requête", async () => {
     const journal = [];
-    const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
+    const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); } });
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/LEEREN_FREIGEGEBEN = false/);
     expect(journal).toEqual([]);
@@ -144,7 +144,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   });
 
   it("une semaine absente n'est pas créée : c'est dit", async () => {
-    const r = await leeren(["--welt=staging", "--montag=14.09", "--anwenden"]);
+    const r = await leeren(["--welt=staging", "--montag=14.09", "--anwenden", `--akteur=${MASTER}`]);
     expect(r.code).toBe(0);
     expect(r.text).toMatch(/SEMAINE ABSENTE/);
     expect(await roh("select key from public.app_state where key like 'plan:week:14.09%' or key like 'backup:%'")).toEqual([]);
@@ -157,7 +157,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(idsVorher.zeilen.length).toBeGreaterThan(0);
       const plan = await leeren(["--welt=staging", "--montag=07.09"]);
       expect(plan.text).toMatch(/tables : 0 ligne\(s\) supprimée\(s\) \(Kästen 2 → 2.*· 0 Baustelle\(s\) créée\(s\)/);
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
       const w = unpackWeek(await wert(`plan:week:${B}`));
@@ -182,7 +182,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
       expect(p.text).toMatch(/0 écart/);
       expect(p.code).toBe(0);
-      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"]);
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`]);
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
@@ -196,7 +196,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("une partie (31.08, --tage=1..6) : le lundi intact case par case, aucun Kasten ne change de rang, tables = KV, retour identique", async () => {
     await inTx(async () => {
       const vorher = await stand(), tabVorher = await tabellen(A), idsVorher = await ids(A), nVorher = await zaehlen();
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`]);
       //  « Probe Sued » n'existait que mar-mer : ses sids des jours non planifiés restent, rien n'est déposé ; aucune ligne supprimée, mêmes ids.
       expect(r.text).toMatch(/tables : 0 ligne\(s\) supprimée\(s\) \(Kästen 3 → 3.*0 Baustelle\(s\) créée\(s\)/);
       expect(r.text).toMatch(/Papierkorb : 0 dépôt\(s\) prévu\(s\)/);
@@ -224,7 +224,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
       expect(p.text).toMatch(/0 écart/);
       expect(p.code).toBe(0);
-      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"]);
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`]);
       expect(z.code).toBe(0);
       expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
       expect(await tabellen(A)).toEqual(tabVorher);
@@ -238,7 +238,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
         if new.key like 'plan:week:%' then raise exception using errcode = 'check_violation', message = 'banc : refus inventé'; end if; return new; end $f$`);
       await db.exec("create trigger trg_00_wl_nein before update on public.app_state for each row execute function pg_temp.wl_nein()");
       const vorher = await stand(), tab = await tabellen(B);
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(2);
       expect(r.text).toMatch(/REFUS : l'essai à blanc est refusé par la base : .*banc : refus inventé/);
       expect(await stand()).toEqual(vorher);
@@ -249,13 +249,13 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
 
   it("--pruefen voit un jour hors --tage qui a bougé, et des tables qui ne suivent pas", async () => {
     await inTx(async () => {
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(0);
       const ts = photoTs(r.text);
       const w = unpackWeek(await wert(`plan:week:${A}`));
       w.blocks[0].days[0].kunde = "Kunde Falsch";
       await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(packWeek(w)), `plan:week:${A}`]);
-      expect((await planTabellenSchreiben(sqlSp, null, A, WA)).ok).toBe(true);
+      expect((await planTabellenSchreiben(sqlSp, null, A, WA, MASTER)).ok).toBe(true);
       const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
       expect(p.code).toBe(1);
       expect(p.text).toMatch(/\(KV\) hors --tage : Kasten 0 jour 0 a changé/);
@@ -265,7 +265,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
 
   it("--pruefen voit une seconde écriture de la semaine, même à l'identique (sa version le dit)", async () => {
     await inTx(async () => {
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(0);
       await roh("update public.app_state set version = version + 1 where key = $1", [`plan:week:${B}`]);
       const p = await leeren(["--welt=staging", `--pruefen=${photoTs(r.text)}`]);
@@ -278,10 +278,10 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("N9 · une forme qui toucherait un jour gardé, une clé du Kasten ou retirerait un Kasten : REFUS avec le premier chemin, rien n'est écrit", async () => {
     await inTx(async () => {
       const vorher = await stand();
-      const r1 = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].d[0][1] = "Kunde Falsch"; return n; } });
+      const r1 = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].d[0][1] = "Kunde Falsch"; return n; } });
       expect(r1.code).toBe(2);
       expect(r1.text).toMatch(/REFUS : la forme vidée change la forme stockée hors des jours vidés ; premier écart : blocks\[0\]\.d\[0\]\[1\]/);
-      const r2 = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => ({ ...wocheLeeren(w, t), blocks: [] }) });
+      const r2 = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { ...OPTS, leerenTuer: (w, t) => ({ ...wocheLeeren(w, t), blocks: [] }) });
       expect(r2.code).toBe(2);
       expect(r2.text).toMatch(/premier écart : blocks \(2 → 0 Kästen\)/);
       expect(await stand()).toEqual(vorher);
@@ -293,7 +293,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
     await inTx(async () => {
       const tab = await tabellen(B);
       const faux = async (w, q) => (/^update public\.app_state set value/.test(q.trim()) && q.includes(`'plan:week:${B}'`) && !/^do /.test(q.trim()) ? [{ key: `plan:week:${B}` }] : sqlSp(w, q));
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : plan:week:07\.09-13\.09\.26 ne se relit pas comme écrite/);
       expect(await tabellen(B)).toEqual(tab);
@@ -303,9 +303,48 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("R6 · la trace au Verlauf (verlauf_anhaengen) ne se pose pas : ÉCHEC rc 1, la semaine EST vidée et c'est dit avec la relecture", async () => {
     await inTx(async () => {
       const faux = async (w, q) => (/select public\.verlauf_anhaengen/.test(q) ? [{ r: { neu: 0, bereits: 0 } }] : sqlSp(w, q));
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : la trace « woche_geleert » au Verlauf manque .*La semaine EST vidée ; photo backup:woche-ersetzen:\S+\. Relecture : node scripts\/dispo\/woche-leeren\.mjs --welt=staging --pruefen=/);
+    });
+  });
+
+  it("C · sans --akteur, ou un compte de test : rc 2, rien n'est écrit (plus de « premier master »)", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const ohne = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: sqlSp, freigabe: true });
+      expect(ohne.code).toBe(2);
+      expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire/);
+      await roh("update public.profiles set email = 'x@josan-test.invalid' where id = $1", [MASTER]);
+      const vorher2 = await stand();   //  (le changement d'e-mail du banc suit dans state:dispoprofiles, par déclencheur)
+      const test = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: sqlSp, freigabe: true });
+      expect(test.code).toBe(2);
+      expect(test.text).toMatch(/compte de test/);
+      expect(await stand()).toEqual(vorher2);
+    });
+  });
+
+  it("B · les tables échouent : PAS de « woche_geleert » ; la trace dit l'échec (woche_geleert_tabellen_nicht), rc 1", async () => {
+    await inTx(async () => {
+      const faux = async (w, q) => (/^with c as materialized .* select public\.plan_woche_schreiben/s.test(q.trim()) ? [{ r: { ok: false, code: "banc_tabellen_aus" } }] : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(1);
+      expect(r.text).toMatch(/les tables de .* ne sont PAS écrites \(banc_tabellen_aus\)/);
+      expect(r.text).toMatch(/La trace posée au Verlauf le dit \(woche_geleert_tabellen_nicht\)/);
+      const ev = await roh("select aktion from public.event_log where aktion like 'woche_geleert%'");
+      expect(ev.map((e) => e.aktion)).toEqual(["woche_geleert_tabellen_nicht"]);
+    });
+  });
+
+  it("A · la porte refuserait la trace (essai à blanc) : rc 2, aucune photo, rien n'est écrit", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const faux = async (w, q) => (/^do \$verlauf_probe\$/.test(q.trim()) ? (() => { throw new Error("verlauf_anhaengen : entrée trop longue"); })() : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(2);
+      expect(r.text).toMatch(/REFUS : la trace « woche_geleert » serait refusée par la porte du Verlauf/);
+      expect(r.text).not.toMatch(/Photo backup/);
+      expect(await stand()).toEqual(vorher);
     });
   });
 
@@ -313,7 +352,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
     await inTx(async () => {
       const vorher = await stand();
       const faux = async (w, q) => (/^insert into public\.app_state/.test(q.trim()) && q.includes("'backup:woche-ersetzen:") ? [{ key: "x" }] : sqlSp(w, q));
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/REFUS : la photo backup:woche-ersetzen:\S+ ne se relit pas\. AUCUNE écriture/);
       expect(await stand()).toEqual(vorher);
@@ -328,7 +367,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
 
   it("N14 · --pruefen compare la forme STOCKÉE : un champ brut en trop est un écart", async () => {
     await inTx(async () => {
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(0);
       const w = await wert(`plan:week:${A}`); w.blocks[1].zz = 1;
       await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(w), `plan:week:${A}`]);
@@ -369,7 +408,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("G5 · une forme qui ferait SUPPRIMER une ligne de personnel d'un jour vidé (case non tableau) : REFUS par les faits, rien n'est écrit", async () => {
     await inTx(async () => {
       const vorher = await stand();
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[1].p[0][1] = null; return n; } });
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[1].p[0][1] = null; return n; } });
       expect(r.code).toBe(2);
       expect(r.text).toMatch(/REFUS : la forme vidée ferait supprimer 1 ligne\(s\)/);
       expect(await stand()).toEqual(vorher);
@@ -379,7 +418,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("la forme de la prod du 07.09 (personnes sans Schicht, sid sur chaque jour) : 0 dépôt annoncé, 0 dépôt réel, mêmes ids, retour identique", async () => {
     await inTx(async () => {
       const nVorher = await zaehlen(), idsVorher = await ids(C), vorher = await stand();
-      const r = await leeren(["--welt=staging", "--montag=21.09", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=21.09", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
       expect(r.text).toMatch(/Papierkorb : 0 dépôt/);
@@ -388,7 +427,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(keineWeniger(nVorher, nNach)).toEqual([]);
       expect(await ids(C)).toEqual(idsVorher);
       expect(unpackWeek(await wert(`plan:week:${C}`)).blocks[0].pers[0].perDay[0].gemeldet).toBe("");
-      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden"]);
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden", `--akteur=${MASTER}`]);
       expect(z.code).toBe(0);
       expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
       expect(await ids(C)).toEqual(idsVorher);
@@ -401,7 +440,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const alt = packWeek({ tag: B, monday: "2026-09-07", blocks: [kasten("Probe West", [0, 1], "Zora Erfunden", "w", { nurAktiv: true })] });
       await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(alt), `plan:week:${B}`]);
       const vorher = await stand();
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(2);
       expect(r.text).toMatch(/REFUS : le serveur déposerait 1 élément\(s\) au Papierkorb/);
       expect(await stand()).toEqual(vorher);
@@ -413,10 +452,10 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       await roh("update public.schichten set von = null where source_key = $1", [`plan:${A}:b0:t0`]);
       const vorTab = await roh("select to_jsonb(s) as j from public.schichten s where source_key = $1", [`plan:${A}:b0:t0`]);
       const vorher = await stand();
-      const plan = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--probe"]);
+      const plan = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--probe", `--akteur=${MASTER}`]);
       expect(plan.code).toBe(2);
       expect(plan.text).toMatch(/REFUS : tables hors jours : le noyau réécrirait un jour gardé ; premier écart : schichten plan:31\.08-06\.09\.26:b0:t0 · .*von/);
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(2);
       expect(await stand()).toEqual(vorher);
       expect(await roh("select to_jsonb(s) as j from public.schichten s where source_key = $1", [`plan:${A}:b0:t0`])).toEqual(vorTab);
@@ -426,7 +465,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
 
   it("point 1 · sans dérive, --probe le dit : « tables hors jours : identiques », et rien n'est écrit", async () => {
     const vorher = await stand(), tab = await tabellen(A);
-    const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--probe"]);
+    const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--probe", `--akteur=${MASTER}`]);
     expect(r.code).toBe(0);
     expect(r.text).toMatch(/tables hors jours : identiques \(to_jsonb/);
     expect(await stand()).toEqual(vorher);
@@ -435,7 +474,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
 
   it("--pruefen compare aussi les tables des jours gardés à la photo (to_jsonb)", async () => {
     await inTx(async () => {
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.code).toBe(0);
       await roh("update public.schichten set kunde = 'Kunde Falsch' where source_key = $1", [`plan:${A}:b0:t0`]);
       const p = await leeren(["--welt=staging", `--pruefen=${photoTs(r.text)}`]);
@@ -447,7 +486,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
   it("R5 · une forme qui changerait la Baustelle d'un Kasten (premier titre retiré) : REFUS par les faits", async () => {
     await inTx(async () => {
       const vorher = await stand();
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].t[0] = ""; n.blocks[0].a = ""; return n; } });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].t[0] = ""; n.blocks[0].a = ""; return n; } });
       expect(r.code).toBe(2);
       expect(r.text).toMatch(/REFUS : la forme vidée ferait supprimer 0 ligne\(s\) ou créer 1 Baustelle\(s\)/);
       expect(await stand()).toEqual(vorher);
@@ -461,7 +500,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
         if (/^update public\.app_state set value/.test(t) && t.includes(`'plan:week:${B}'`)) return sqlSp(w, t.replace(/version = (\d+), updated_at/, (_m, v) => `version = ${Number(v) + 1}, updated_at`));
         return sqlSp(w, q);
       };
-      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden", `--akteur=${MASTER}`], { sqlTuer: faux, freigabe: true });
       expect(r.code).toBe(1);
       expect(r.text).toMatch(/ÉCHEC : plan:week:07\.09-13\.09\.26 ne se relit pas comme écrite \(version \d+, attendue \d+\)/);
     });
@@ -477,7 +516,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const vorher = await stand(), tabVorher = await tabellen(A), idsVorher = await ids(A), nVorher = await zaehlen(), bstVorher = await bst();
       const plan = await leeren(["--welt=staging", "--montag=31.08", "--tage=0"]);
       expect(plan.text).toMatch(/0 Baustelle\(s\) créée\(s\).*· 1 Kasten\(s\) fantôme\(s\) dont le titre passe dans l'adresse/);
-      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=0", "--anwenden"]);
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=0", "--anwenden", `--akteur=${MASTER}`]);
       expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
       const neu = await wert(`plan:week:${A}`);
@@ -503,7 +542,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const p = await leeren(["--welt=staging", `--pruefen=${ts}`]);
       expect(p.text).toMatch(/0 écart/);
       expect(p.code).toBe(0);
-      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden"]);
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${ts}`, "--anwenden", `--akteur=${MASTER}`]);
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       const zurueck = await wert(`plan:week:${A}`);

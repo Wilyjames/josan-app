@@ -1,65 +1,131 @@
 // ============================================================
-//  GARDE (06.11.2026, décision du coordinateur après R6) — AUCUN OUTIL DE
-//  scripts/ N'ÉCRIT state:eventlog EN DIRECT. En prod et au staging
-//  read_from.verlauf = tables : le Verlauf se lit dans event_log ; une trace
-//  écrite dans le TEXTE de state:eventlog n'existe pas pour l'app (R6 : 14
-//  traces perdues en prod le 06.11). La trace passe par verlaufAnhaengen
-//  (scripts/reparatur/_rahmen.mjs ; verlaufPorte pour les outils hors cadre).
-//  Les outils historiques qui le faisaient sont FERMÉS : ils refusent de
-//  démarrer (historischGesperrt), avant toute lecture.
+//  GARDE (06.11.2026, décision du coordinateur après R6 ; règle refaite à la
+//  relecture « E ») — AUCUN OUTIL DE scripts/ N'ÉCRIT state:eventlog EN DIRECT.
+//  En prod et au staging read_from.verlauf = tables : le Verlauf se lit dans
+//  event_log ; une trace écrite dans le TEXTE de state:eventlog n'existe pas
+//  pour l'app (R6 : 14 traces perdues en prod le 06.11). Une trace passe par
+//  verlaufAnhaengen (scripts/reparatur/_rahmen.mjs ; verlaufPorte hors cadre).
+//
+//  LA RÈGLE, sans détecteur de formes : tout fichier sous scripts/ (.mjs .js
+//  .cjs .ts) dont le texte contient « eventlog », sous n'importe quelle forme
+//  (casse comprise), est SOIT fermé (historischGesperrt, appel réel, pas en
+//  commentaire), SOIT dans la liste des lecteurs ci-dessous, avec sa raison.
+//  La liste est exacte dans les deux sens. Un nouveau fichier qui nomme le
+//  journal fait rougir le banc tant qu'on ne l'a pas classé.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, mkdtempSync } from "node:fs";
 import { join, relative } from "node:path";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 
 const WURZEL = process.cwd();
-const SCRIPTS = join(WURZEL, "scripts");
 function alle(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
-    if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : alle(p);
-    return /\.m?js$/.test(n) ? [p] : [];
+    if (statSync(p).isDirectory()) return n === "node_modules" ? [] : alle(p);
+    return /\.(?:mjs|js|cjs|ts)$/.test(n) ? [p] : [];
   });
 }
-//  Écrire state:eventlog en direct : appeler eventlogAnhaengen (le texte de la
-//  fenêtre vive), ou passer la clé à une écriture app_state (CAS, création, SQL).
-const KEY = String.raw`(?:EVENTLOG_KEY|["'\`]state:eventlog["'\`])`;
-const MUSTER = [
-  /(?<!function )\beventlogAnhaengen\(/,
-  new RegExp(String.raw`\b(?:appStateCas|appStateAnlegen|schreiben|anlegen|casSchreiben)\([^)\n]*${KEY}`),
-  /(?:update|insert into)\s+public\.app_state[^;\n]*'state:eventlog'(?!_)/i,
-];
-export const schreibtDirekt = (text) => MUSTER.some((m) => m.test(text));
+const rel = (p) => relative(WURZEL, p).split("\\").join("/");
+//  Un appel RÉEL : une instruction en début de ligne (un commentaire `//` ou ` *` ne compte pas).
+export const geschlossen = (text) => /^[ \t]*historischGesperrt\(\s*["'][^"']+["']\s*\)\s*;/m.test(text);
+
+//  FERMÉS : écrivaient le texte de state:eventlog ; refusent de démarrer.
 export const GESCHLOSSEN = [
   "scripts/dispo/kw41-42-ersetzen.mjs", "scripts/dispo/kw41-loeschen.mjs", "scripts/dispo/kw42-name-korrigieren.mjs", "scripts/dispo/kw43-material-artikel.mjs",
-  "scripts/v10/balayage/produktion-putzen.mjs", "scripts/v10/balayage/excel-import-zuruecknehmen.mjs", "scripts/v10/balayage/reset-september.mjs", "scripts/v10/balayage/zeugen-wiederherstellen.mjs",
+  "scripts/v10/balayage/excel-import-zuruecknehmen.mjs", "scripts/v10/balayage/kaskade-von-hand-schliessen.mjs", "scripts/v10/balayage/produktion-putzen.mjs",
+  "scripts/v10/balayage/reset-september.mjs", "scripts/v10/balayage/verlauf-zuruecksetzen.mjs", "scripts/v10/balayage/zeugen-wiederherstellen.mjs",
 ];
+const SCHIRM = "sonde d'écran : l'app joue ses propres gestes ; la sonde LIT ou nomme state:eventlog, n'y écrit pas";
+//  LECTEURS (et fichiers qui ne font que NOMMER le journal), chacun avec sa raison.
+export const LESER = {
+  "scripts/db-test.mjs": "banc LOCAL (PGlite) : pose et efface des clés eventlog d'essai dans sa propre base, jamais une base réelle",
+  "scripts/domaenen/bestand.mjs": "mesure : regroupe les clés state:eventlog* par famille (select)",
+  "scripts/domaenen/verlauf-messung.mjs": "mesure du Verlauf : compte les clés state:eventlog* (select)",
+  "scripts/ext08-tarif/deeplink-druck-bank.mjs": "commentaire : le journal écrit par l'app après un geste",
+  "scripts/k3-perf-lohn/lohn-messung.mjs": "commentaire (mot « Eventlog »)",
+  "scripts/k4/duplikat-suche.mjs": "recherche en lecture seule (VERBOTEN refuse toute écriture)",
+  "scripts/kollision/messung.mjs": "mesure des collisions : classe les préfixes de clés (select)",
+  "scripts/lib/historisch.mjs": "le texte du refus des outils fermés",
+  "scripts/production-factory-reset.mjs": "remise à zéro d'usine (confirmation exacte) : vérifie la liste des clés restantes ; n'écrit AUCUNE trace dans state:eventlog",
+  "scripts/r33/boot-bank/bank.mjs": "banc de démarrage : filtre les requêtes observées par nom de clé",
+  "scripts/r3541/duplizieren-betroffen.mjs": "recherche en lecture des entrées kasten_dupliziert (select)",
+  "scripts/r355/boot-zeit.mjs": "commentaire (mot « Eventlog »)",
+  "scripts/r355/dok-fremd-realtime.mjs": "commentaire : une requête PATCH observée de l'app",
+  "scripts/reparatur/_rahmen.mjs": "le cadre des réparations : verlaufAnhaengen passe par verlauf_anhaengen ; nomme state:eventlog en commentaire",
+  "scripts/reparatur/r6-verlauf-nachtragen.mjs": "R6 : LIT state:eventlog* et recopie dans event_log par verlauf_anhaengen ; n'écrit jamais state:eventlog",
+  "scripts/v10/abdeckung-455/lot-h3-befehl.mjs": "sonde dans le bac à sable mémoire (st.MEM) : lit",
+  "scripts/v10/abdeckung-455/lot-h4-postfach.mjs": "sonde dans le bac à sable mémoire : lit (sGet)",
+  "scripts/v10/balayage/__tests__/lauf3-namen-formen.test.mjs": "banc : vérifie que le récit (state:eventlog) n'est PAS renommé",
+  "scripts/v10/balayage/lauf3-namen-formen.mjs": "renommage des noms : state:eventlog est dans la liste EXCLUE (le récit ne se renomme pas)",
+  "scripts/v10/balayage/migrationen-477-audit.mjs": "audit en lecture (select)",
+  "scripts/v10/balayage/staging-sol.mjs": "copie du sol prod → staging (liste des clés) ; n'écrit aucune trace — À TRANCHER par le coordinateur (copie en bloc du texte)",
+  "scripts/v10/kampagne/diagnose-d0.mjs": "diagnostic : liste des clés techniques connues (lecture)",
+  "scripts/v10/lauf4/banc/pruefer.mjs": "banc LAUF 4 : commentaire (l'acte est au journal)",
+  "scripts/v10/lauf4/banc/sandkasten.mjs": "bac à sable du banc : compare les journaux avant/après en mémoire",
+  "scripts/v10/lauf4/basis-kandidaten.mjs": "banc LAUF 4 : classe les faits du journal",
+  "scripts/v10/lauf4/invarianten/beispielwelt.mjs": "monde d'exemple en mémoire (données inventées)",
+  "scripts/v10/lauf4/invarianten/pruefungen.mjs": "invariant : lit le journal d'un monde",
+  "scripts/v10/lauf4/invarianten/welt.mjs": "invariant : lit les clés du journal d'un monde",
+  "scripts/v10/lauf4/kontrollen.mjs": "registre des contrôles (texte)",
+  "scripts/v10/lauf4/liens.mjs": "table de jeu : classe les faits du journal",
+  "scripts/v10/lauf4/register-spalten.mjs": "registre (texte)",
+  "scripts/v10/oeil/r07-a10-medizinisch-loeschen-probe.mjs": "sonde d'œil : lit state:eventlog par window.storage.get",
+  "scripts/v10/oeil/r07-transversal-concurrence-probe.mjs": "sonde d'œil : lit state:eventlog",
+  "scripts/v10/oeil/r08-n439-kollision-oder-refus-probe.mjs": "sonde d'œil : lit les versions",
+  "scripts/v10/schirm/proben/_s100-datensicherung-repere.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/_master-gemeinsam.mjs": SCHIRM, "scripts/v10/schirm/proben/be/einsatzleiter-1.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs": SCHIRM, "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/fuhrpark-4.mjs": SCHIRM, "scripts/v10/schirm/proben/be/gf-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/gf-2.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/gf-3.mjs": SCHIRM, "scripts/v10/schirm/proben/be/gf-4.mjs": SCHIRM, "scripts/v10/schirm/proben/be/kraftstoff-1.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/lnb-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/lnb-2.mjs": SCHIRM, "scripts/v10/schirm/proben/be/lnb-3.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/lohn-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/lohn-4.mjs": SCHIRM, "scripts/v10/schirm/proben/be/master-1.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/master-2.mjs": SCHIRM, "scripts/v10/schirm/proben/be/master-3.mjs": SCHIRM, "scripts/v10/schirm/proben/be/material-3.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/material-4.mjs": SCHIRM, "scripts/v10/schirm/proben/be/mitarbeiter-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs": SCHIRM, "scripts/v10/schirm/proben/be/statistiker-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/teamleiter-2.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/be/unterkunft-2.mjs": SCHIRM, "scripts/v10/schirm/proben/be/verwaltung-1.mjs": SCHIRM, "scripts/v10/schirm/proben/be/verwaltung-2.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/lohn-bord-taux-virgule.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/rz-dok-material.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/rz-el-durchfuehrung.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/rz-frei-verwaltung.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/rz-ks-freigabe.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/rz-lohn-buero.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/rz-ma-chat-team.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/rz-ma-kraftstoff-anfrage.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/s100-konf2-voie4.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-dokument-ansicht.schirm.mjs": SCHIRM,
+  "scripts/v10/schirm/proben/u-lnw-bearbeiten.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-machbarkeit.schirm.mjs": SCHIRM,
+  "scripts/w4/archiv-suche-bank.mjs": "banc LOCAL (PGlite) de la recherche dans l'archive",
+};
 
-describe("garde : aucun outil de scripts/ n'écrit state:eventlog en direct", () => {
-  it("le détecteur reconnaît les trois formes, et pas une lecture", () => {
-    expect(schreibtDirekt("const neu = eventlogAnhaengen(liste, e).neu;")).toBe(true);
-    expect(schreibtDirekt("await appStateCas(SQL, welt, EVENTLOG_KEY, JSON.stringify(l), v);")).toBe(true);
-    expect(schreibtDirekt("await schreiben(welt, 'state:eventlog', x, v);")).toBe(true);
-    expect(schreibtDirekt("update public.app_state set value = '[]' where key = 'state:eventlog'")).toBe(true);
-    expect(schreibtDirekt("export function eventlogAnhaengen(log, eintrag) {")).toBe(false);
-    expect(schreibtDirekt("const log = await lesen(EVENTLOG_KEY);")).toBe(false);
-    expect(schreibtDirekt("select value from public.app_state where key = 'state:eventlog'")).toBe(false);
+describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou lecteur listé", () => {
+  const dateien = alle(join(WURZEL, "scripts"));
+  const nennen = dateien.filter((p) => /eventlog/i.test(readFileSync(p, "utf8"))).map(rel).sort();
+
+  it("la liste est EXACTE dans les deux sens : chaque fichier qui nomme « eventlog » est fermé ou lecteur, et rien d'autre n'est listé", () => {
+    const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p));
+    expect(ohne, `non classés (à fermer, ou à lister comme lecteur avec une raison) : ${ohne.join(", ")}`).toEqual([]);
+    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => !nennen.includes(p));
+    expect(ueberfluessig, `listés mais ne nomment pas le journal (ou n'existent plus) : ${ueberfluessig.join(", ")}`).toEqual([]);
+    expect(GESCHLOSSEN.filter((p) => Object.prototype.hasOwnProperty.call(LESER, p))).toEqual([]);
+    for (const [p, grund] of Object.entries(LESER)) expect(String(grund).length, p).toBeGreaterThan(10);
   });
 
-  it("tout outil qui écrit state:eventlog en direct est FERMÉ (historischGesperrt), et seulement ceux de la liste", () => {
-    const schreiber = alle(SCRIPTS).filter((p) => schreibtDirekt(readFileSync(p, "utf8"))).map((p) => relative(WURZEL, p).split("\\").join("/")).sort();
-    const offen = schreiber.filter((p) => !/\bhistorischGesperrt\(\s*["']/.test(readFileSync(join(WURZEL, p), "utf8")));
-    expect(offen, `outils qui écrivent state:eventlog en direct sans être fermés : ${offen.join(", ")}`).toEqual([]);
-    expect(schreiber).toEqual([...GESCHLOSSEN].sort());
+  it("chaque fermé porte un appel RÉEL (pas en commentaire) ; aucun lecteur n'en porte", () => {
+    expect(GESCHLOSSEN.filter((p) => !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect(Object.keys(LESER).filter((p) => geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect(geschlossen('// historischGesperrt("x");')).toBe(false);
+    expect(geschlossen(' * historischGesperrt("x");')).toBe(false);
+    expect(geschlossen('  historischGesperrt("x");')).toBe(true);
   });
 
-  it.each(GESCHLOSSEN)("%s refuse de démarrer, nommé, rc 2, avant toute lecture", (datei) => {
-    const r = spawnSync(process.execPath, [join(WURZEL, datei), "--welt=staging"], { cwd: WURZEL, encoding: "utf8", timeout: 60000,
-      env: { ...process.env, SUPABASE_ACCESS_TOKEN: "", HTTPS_PROXY: "http://127.0.0.1:9", HTTP_PROXY: "http://127.0.0.1:9" } });
+  //  Lancés avec un environnement VIDÉ (ni jeton ni chemin de coffre) et le réseau
+  //  et les sous-processus BLOQUÉS (--import netz-sperre) : un outil qui régresse ne touche rien.
+  const HOME = mkdtempSync(join(tmpdir(), "garde-home-"));
+  it.each(GESCHLOSSEN)("%s refuse de démarrer, nommé, rc 2, sans sortie, sans connexion", (datei) => {
+    const r = spawnSync(process.execPath, ["--import", join(WURZEL, "src/__tests__/fixtures/netz-sperre.mjs"), join(WURZEL, datei), "--welt=staging"],
+      { cwd: HOME, encoding: "utf8", timeout: 60000, env: { PATH: process.env.PATH, HOME } });
     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(2);
-    expect(r.stderr).toMatch(/REFUS : .* — outil historique, écrit state:eventlog en direct, passe par verlaufPorte\. Rien n'est lu ni écrit\./);
+    expect(r.stderr).toMatch(/REFUS : .* — outil historique, écrit state:eventlog en direct, passe par verlaufPorte\. Aucune connexion, rien n'est écrit\./);
+    expect(r.stderr).not.toMatch(/NETZ-SPERRE/);
     expect(r.stdout).toBe("");
   });
 });

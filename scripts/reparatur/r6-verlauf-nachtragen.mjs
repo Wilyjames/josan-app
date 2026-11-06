@@ -36,10 +36,29 @@ export const R6_ABFRAGEN = {
       coalesce((x ->> 'id') ~ '^[A-Za-z0-9_-]{4,64}$', false) as id_ok,
       coalesce((x ->> 'aktion') ~ '^[A-Za-z0-9_.:-]{1,120}$', false) as aktion_ok,
       (length(coalesce(x ->> 'ref', '')) > 500 or length(coalesce(x ->> 'vorher', '')) > 4000 or length(coalesce(x ->> 'nachher', '')) > 4000
-        or length(coalesce(x ->> 'grund', '')) > 4000 or octet_length(coalesce(x -> 'details', 'null'::jsonb)::text) > 65536) as zu_lang
+        or length(coalesce(x ->> 'grund', '')) > 4000 or octet_length(coalesce(x -> 'details', 'null'::jsonb)::text) > 65536) as zu_lang,
+      octet_length(jsonb_build_array(x)::text) > 524288 as zu_gross
     from public.app_state a, ${LISTE} x
     where ${QUELLEN} and jsonb_typeof(x) = 'object' and ${FEHLT("x")}
     order by a.key`,
+  //  06.11 (relecture R6, m-2) : les entrées qui ne sont pas des objets (comptées par clé, aucun contenu).
+  nichtObjekt: `select a.key, count(*) as n from public.app_state a, ${LISTE} x where ${QUELLEN} and jsonb_typeof(x) <> 'object' group by a.key order by a.key`,
+  //  Une entrée DÉJÀ présente (clé d'idempotence) mais dont la ligne event_log
+  //  porte un autre ts ou un autre contenu : nommée, jamais recopiée.
+  anders: `select a.key, x ->> 'id' as id, x ->> 'aktion' as aktion,
+      case when l.id is null then 'clé d''idempotence sans ligne event_log'
+        when l.aktion is distinct from x ->> 'aktion' then 'aktion'
+        when l.ref_text is distinct from x ->> 'ref' or l.vorher is distinct from x ->> 'vorher' or l.nachher is distinct from x ->> 'nachher'
+          or l.grund is distinct from x ->> 'grund' or (l.payload -> 'details') is distinct from (x -> 'details') then 'contenu'
+        else 'ts' end as grund
+    from public.app_state a, ${LISTE} x
+    left join public.event_log l on l.quelle_key = 'verlauf' and l.idempotenz_key = 'verlauf:' || (x ->> 'id')
+    where ${QUELLEN} and jsonb_typeof(x) = 'object' and not ${FEHLT("x")}
+      and (l.id is null or l.aktion is distinct from x ->> 'aktion' or l.ref_text is distinct from x ->> 'ref'
+        or l.vorher is distinct from x ->> 'vorher' or l.nachher is distinct from x ->> 'nachher' or l.grund is distinct from x ->> 'grund'
+        or (l.payload -> 'details') is distinct from (x -> 'details')
+        or ((x ->> 'ts') ~ '^\d{4}-\d{2}-\d{2}T' and coalesce(l.payload ->> 'ts_client', l.am::text)::timestamptz is distinct from (x ->> 'ts')::timestamptz))
+    order by a.key, 2`,
   quellen: `select a.key, count(*) as n from public.app_state a, ${LISTE} x where ${QUELLEN} group by a.key order by a.key`,
 };
 const SPUR = (id) => `select l.aktion, l.akteur::text as akteur from public.event_log l where l.idempotenz_key = ${lit(`verlauf:${id}`)}`;
@@ -60,6 +79,8 @@ async function r6(argv, { sqlTuer = null, freigabe = false, jetzt = () => new Da
   const quellen = await porte.abfrage("quellen", R6_ABFRAGEN.quellen);
   const roh = (await porte.abfrage("fehlend", R6_ABFRAGEN.fehlend)).map((z) => ({ ...z, e: jsonOderNull(z.e) }));
   const plan = r6Plan(roh, { jetzt: jetzt() });
+  const nichtObjekt = await porte.abfrage("nichtObjekt", R6_ABFRAGEN.nichtObjekt);
+  const anders = await porte.abfrage("anders", R6_ABFRAGEN.anders);
   const gesamt = quellen.reduce((n, q) => n + Number(q.n || 0), 0);
   console.log(`\nR6 · monde « ${weltKurz} » · ${quellen.length} clé(s) du journal en texte, ${gesamt} entrée(s) · SANS trace dans event_log : ${roh.length} (aucun contenu imprimé)`);
   for (const [k, n] of r6Zaehlen(plan.zu)) console.log(`  + ${String(n).padStart(4)} × ${k}`);
@@ -70,8 +91,20 @@ async function r6(argv, { sqlTuer = null, freigabe = false, jetzt = () => new Da
   if (alt.length) console.log(`  ⓘ ${alt.length} entrée(s) de plus de 35 jours : la porte les date de maintenant (am), le ts d'origine reste dans payload.ts_client`);
   for (const b of plan.beiseite) console.log(`  ! de côté ${kurzId(b.id)} (${b.aktion ?? "?"}, ${b.key}) : ${b.grund}`);
   for (const f of plan.fehler) console.log(`  ! ${f}`);
+  for (const z of nichtObjekt) console.log(`  ! de côté dans ${z.key} : ${z.n} entrée(s) qui ne sont pas des objets (ni recopiées ni montrées)`);
+  //  Déjà présentes, autre contenu : nommées (id courte, aktion, ce qui diffère), jamais recopiées.
+  //  En prod, des milliers dans les archives (une même id journalisée plusieurs fois) : un résumé par clé et motif, puis les 10 premières.
+  if (anders.length) {
+    const jeKeyGrund = {};
+    for (const a of anders) { const k = `${a.key} · ${a.grund}`; jeKeyGrund[k] = (jeKeyGrund[k] || 0) + 1; }
+    console.log(`  ! déjà présentes, contenu différent : ${anders.length} entrée(s), ${new Set(anders.map((a) => a.id)).size} id(s) — non recopiées`);
+    for (const [k, n] of Object.entries(jeKeyGrund).sort()) console.log(`      ${String(n).padStart(6)} × ${k}`);
+    for (const a of anders.slice(0, 10)) console.log(`  ! déjà présente, contenu différent ${kurzId(a.id)} (${a.aktion}, ${a.key}) : ${a.grund} — non recopiée`);
+    if (anders.length > 10) console.log(`  ! … et ${anders.length - 10} autre(s) (comptées ci-dessus)`);
+  }
   if (plan.fehler.length) refus(`REFUS : ${plan.fehler.length} id(s) à deux contenus (voir « ! »). Rien n'est écrit.`);
   const erwartet = argOf("erwartet");
+  if (erwartet && !/^\d+$/.test(erwartet)) refus(`REFUS : --erwartet=${erwartet} n'est pas un entier (chiffres seulement). Rien n'est écrit.`);
   if (!erwartet) { if (hatFlag("anwenden")) refus(`REFUS : --erwartet=<n> est obligatoire pour écrire (${plan.zu.length} trace(s) à recopier). Rien n'est écrit.`); }
   else if (Number(erwartet) !== plan.zu.length) refus(`REFUS : ${plan.zu.length} trace(s) à recopier, --erwartet=${erwartet}. Rien n'est écrit.`);
   if (!hatFlag("anwenden")) { console.log(`\n${plan.zu.length} trace(s) à recopier dans event_log ; ${plan.beiseite.length} de côté. Rien n'a été écrit (essai à blanc). Ajouter --erwartet=${plan.zu.length} --akteur=<uuid> --anwenden pour appliquer.`); return; }

@@ -69,6 +69,7 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     const p = r6Plan([{ key: "a", e: T2, ...ok }, { key: "b", e: { ...T2 }, ...ok }, { key: "a", e: T6, ...ok }, { key: "a", e: KAPUTT, ...ok, id_ok: false }, { key: "a", e: T3, ...ok, zu_lang: true }]);
     expect(p.zu.map((x) => [x.id, x.keys, x.alt])).toEqual([[T6.id, ["a"], true], [T2.id, ["a", "b"], false]]);
     expect(p.beiseite.map((b) => b.grund)).toEqual([expect.stringMatching(/id absente ou refusée/), expect.stringMatching(/trop longue/)]);
+    expect(r6Plan([{ key: "a", e: T2, ...ok, zu_gross: true }]).beiseite[0].grund).toMatch(/appel de plus de 512 Kio/);
     const f = r6Plan([{ key: "a", e: T2, ...ok }, { key: "b", e: { ...T2, details: "anders" }, ...ok }]);
     expect(f.fehler).toEqual([expect.stringMatching(/probe-t2-0002 : même id, deux contenus différents \(a et b\)/)]);
     expect(f.zu).toEqual([]);
@@ -106,6 +107,13 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     const faux = await jouer(["--welt=staging", "--erwartet=3"], { sqlTuer: sql });
     expect(faux.code).toBe(2);
     expect(faux.text).toMatch(/4 trace\(s\) à recopier, --erwartet=3/);
+    //  M3 : trop grand, refusé aussi ; m-3 : un entier strict (chiffres seulement).
+    expect((await jouer(["--welt=staging", "--erwartet=5"], { sqlTuer: sql })).text).toMatch(/4 trace\(s\) à recopier, --erwartet=5/);
+    for (const x of ["4.0", "0x4", " 4", "4e0"]) {
+      const r = await jouer(["--welt=staging", `--erwartet=${x}`], { sqlTuer: sql });
+      expect(r.code, x).toBe(2);
+      expect(r.text).toMatch(/n'est pas un entier/);
+    }
   });
 
   it("une id à deux contenus (texte et tranche) : refus nommé, rien n'est écrit", async () => {
@@ -115,6 +123,33 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/! probe-t2-0002 : même id, deux contenus différents/);
     expect(await evZahl()).toBe(n0);
+  });
+
+  it("m-1/m-2 : une entrée de plus de 512 Kio mise de côté et nommée, la suite continue ; une entrée non-objet nommée ; une déjà présente à contenu différent nommée, non recopiée", async () => {
+    const LOURD = spur("probe-t7-0007", "woche_geleert", { dateien: [{ name: "x", data: "a".repeat(600 * 1024) }] });
+    const r = await mitAenderung(async () => {
+      await roh("update public.app_state set value = $1 where key = 'state:eventlog'", [JSON.stringify([{ ...T1, details: "anders" }, T2, LOURD, T3, T6, KAPUTT, 42])]);
+    }, async () => ({ ...(await jouer(["--welt=staging", "--erwartet=4", "--anwenden", AK], { sqlTuer: sql, freigabe: true })),
+      ev: (await roh("select payload ->> 'id' as id from public.event_log where idempotenz_key like 'verlauf:probe-%' order by 1")).map((x) => x.id) }));
+    expect(r.code, r.text).toBe(0);
+    expect(r.text).toMatch(/! de côté probe-t7-0007 \(woche_geleert, state:eventlog\) : appel de plus de 512 Kio/);
+    expect(r.text).toMatch(/! de côté dans state:eventlog : 1 entrée\(s\) qui ne sont pas des objets/);
+    expect(r.text).toMatch(/! déjà présente, contenu différent probe-t1-0001 \(notifications_gesendet, state:eventlog\) : contenu — non recopiée/);
+    expect(r.ev).toEqual([T1.id, T2.id, T3.id, T4.id, T6.id]);
+    for (const k of KLAR) expect(r.text).not.toContain(k);
+  });
+
+  it("M7 : la porte dit « neu » mais la ligne event_log ne se relit pas : ÉCHEC rc 1", async () => {
+    const tuer = async (w, q) => (/select public\.verlauf_anhaengen/.test(q) ? [{ r: { neu: 1, bereits: 0 } }] : sql(w, q));
+    const r = await mitAenderung(async () => {}, () => jouer(["--welt=staging", "--erwartet=4", "--anwenden", AK], { sqlTuer: tuer, freigabe: true }));
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/ÉCHEC : la trace « .* » au Verlauf manque \(la ligne event_log ne se relit pas\)/);
+  });
+
+  it("nurLesend : verlauf_anhaengen n'est PAS une lecture (la preuve « lectures seules » de l'essai à blanc)", () => {
+    expect(nurLesend("select public.verlauf_anhaengen('[]'::jsonb) as r")).toBe(false);
+    expect(nurLesend("with c as materialized (select 1) select public.verlauf_anhaengen('[]'::jsonb) from c")).toBe(false);
+    expect(nurLesend("select key from public.app_state")).toBe(true);
   });
 
   it("la porte ne pose pas une trace : ÉCHEC rc 1, ce qui est recopié est dit", async () => {
@@ -144,7 +179,13 @@ describe("R6 · les traces du journal en texte absentes de event_log, recopiées
 
   it("--anwenden (déverrouillé pour le banc) : 4 traces dans event_log, au nom de --akteur ; l'akteur et le ts d'origine gardés ; state:eventlog INTACT ; t1 jamais doublée", async () => {
     const l0 = await blob("state:eventlog"), t0 = await blob("state:eventlog_tag_2026-11-05");
-    const r = await jouer(["--welt=staging", "--erwartet=4", "--anwenden", AK], { sqlTuer: sql, freigabe: true });
+    const journal = [];
+    const r = await jouer(["--welt=staging", "--erwartet=4", "--anwenden", AK], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); }, freigabe: true });
+    //  M5 : la photo est posée (et relue) AVANT la première trace.
+    const iPhoto = journal.findIndex((q) => /backup:daten-reparatur:r6:/.test(q) && /insert into public\.app_state/i.test(q));
+    const iSpur = journal.findIndex((q) => /select public\.verlauf_anhaengen/.test(q));
+    expect(iPhoto).toBeGreaterThan(-1);
+    expect(iPhoto).toBeLessThan(iSpur);
     expect(r.code, r.text).toBe(0);
     for (const k of KLAR) expect(r.text).not.toContain(k);
     ts = /--pruefen=(\S+)/.exec(r.text)[1];

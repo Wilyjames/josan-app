@@ -9,7 +9,10 @@
 // ============================================================
 import process from "node:process";
 
-export const historischText = (name) => `REFUS : ${name} — outil historique, écrit state:eventlog en direct, passe par verlaufPorte. Rien n'est lu ni écrit.`;
+//  06.11 (relecture R6, « F ») : les outils de scripts/dispo importent sql-mondes
+//  (qui lit .env localement) AVANT ce refus ; aucune connexion n'est ouverte, rien
+//  n'est écrit — c'est ce que le texte dit.
+export const historischText = (name) => `REFUS : ${name} — outil historique, écrit state:eventlog en direct, passe par verlaufPorte. Aucune connexion, rien n'est écrit.`;
 /** Refuse de démarrer : le refus nommé, rc 2. */
 export function historischGesperrt(name) {
   console.error(historischText(name));

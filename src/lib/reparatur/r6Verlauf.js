@@ -24,7 +24,7 @@ export const kurzId = (id) => String(id == null ? "?" : id).slice(0, 18);
 const TAG_MS = 24 * 3600 * 1000;
 
 /**
- * @param {Array} zeilen  [{ key, e, id_ok, aktion_ok, zu_lang }] : les entrées SANS trace dans event_log
+ * @param {Array} zeilen  [{ key, e, id_ok, aktion_ok, zu_lang, zu_gross }] : les entrées SANS trace dans event_log
  * @param {Date}  jetzt
  * @returns {{ zu: Array, beiseite: Array, fehler: Array }}
  */
@@ -37,6 +37,7 @@ export function r6Plan(zeilen, { jetzt = new Date() } = {}) {
     const id = e.id == null ? null : String(e.id);
     if (z.id_ok !== true) { beiseite.push({ key: z.key, id, aktion: e.aktion ?? null, grund: "id absente ou refusée par la porte (^[A-Za-z0-9_-]{4,64}$)" }); continue; }
     if (z.aktion_ok !== true) { beiseite.push({ key: z.key, id, aktion: e.aktion ?? null, grund: "aktion refusée par la porte" }); continue; }
+    if (z.zu_gross === true) { beiseite.push({ key: z.key, id, aktion: e.aktion, grund: "appel de plus de 512 Kio : la porte le refuse (dateien ou un autre champ trop lourd)" }); continue; }
     if (z.zu_lang === true) { beiseite.push({ key: z.key, id, aktion: e.aktion, grund: "trop longue pour la porte (ref > 500, vorher/nachher/grund > 4000 ou details > 64 Kio)" }); continue; }
     const da = jeId.get(id);
     if (da) {

@@ -30,12 +30,21 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 import { packWeek } from "../lib/woche.js";
 import { planTabellenSchreiben } from "../../scripts/dispo/plan-tabellen.mjs";
-import { main, ANWENDEN_FREIGEGEBEN } from "../../scripts/dispo/woche-ersetzen.mjs";
+import { main, ANWENDEN_FREIGEGEBEN, verlaufSpuren, REF_GRENZE } from "../../scripts/dispo/woche-ersetzen.mjs";
+import { verlaufProbe, verlaufAnhaengen, verlaufPorte } from "../../scripts/reparatur/_rahmen.mjs";
 
 const MASTER = "00000000-0000-4000-8000-00000000c601";
 const TAG = "12.10-18.10.26";
 let db, dir, xlsx;
 const sql = async (_w, q) => (await db.query(q)).rows;
+//  Dans une transaction de banc : chaque requête dans son savepoint (un essai à blanc annulé par exception n'avorte pas le banc).
+let spN = 0;
+const sqlSp = async (w, q) => {
+  const sp = `op_sp_${++spN}`;
+  await db.exec(`savepoint ${sp}`);
+  try { const r = await sql(w, q); await db.exec(`release savepoint ${sp}`); return r; }
+  catch (e) { await db.exec(`rollback to savepoint ${sp}`); await db.exec(`release savepoint ${sp}`); throw e; }
+};
 const roh = async (q, p) => (await db.query(q, p)).rows;
 
 function klassor(pfad) {
@@ -104,11 +113,11 @@ beforeAll(async () => {
   await roh(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(readFrom)]);
   await roh(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify({ ist: "an", lnklaerung: "an", msgs: "an" })]);
   for (const [k, w] of Object.entries(START)) await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);
-  expect((await planTabellenSchreiben(sql, null, TAG, ALT)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, TAG, ALT, MASTER)).ok).toBe(true);
 }, 600000);
 afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
 
-const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`, "--anwenden"];
+const ANWENDEN = () => ["--welt=staging", "--montag=12.10", `--klassor=${xlsx}`, "--anwenden", `--akteur=${MASTER}`];
 
 describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, () => {
   let ts;
@@ -138,6 +147,62 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     expect(r.text).toMatch(/REFUS : .*state:lnklaerung/);
     expect(r.text).toMatch(/okt_sans_bypass/);
     expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  //  06.11 (relecture R6, « A » et « C ») : l'akteur NOMMÉ et la trace éprouvée AVANT toute écriture ;
+  //  une trace qui manque quand même : fichier de secours, relecture et rapport, PUIS rc 1.
+  it("A · sans --akteur, ou un compte de test : rc 2, rien n'est écrit", async () => {
+    const vorher = await roh("select key, version from public.app_state order by key");
+    const ohne = await mitAenderung(async () => {}, () => jouer(ANWENDEN().filter((a) => !a.startsWith("--akteur=")), { sqlTuer: sqlSp, freigabe: true }));
+    expect(ohne.code).toBe(2);
+    expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire pour écrire/);
+    const test = await mitAenderung(() => roh("update public.profiles set email = 'x@josan-test.invalid' where id = $1", [MASTER]),
+      () => jouer(ANWENDEN(), { sqlTuer: sqlSp, freigabe: true }));
+    expect(test.code).toBe(2);
+    expect(test.text).toMatch(/compte de test/);
+    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  it("A · la porte refuserait une trace (essai à blanc) : rc 2, aucune photo, rien n'est écrit", async () => {
+    const vorher = await roh("select key, version from public.app_state order by key");
+    const faux = async (w, q) => (/^do \$verlauf_probe\$/.test(q.trim()) ? (() => { throw new Error("verlauf_anhaengen : entrée trop longue"); })() : sqlSp(w, q));
+    const r = await mitAenderung(async () => {}, () => jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true }));
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/REFUS : la trace « .* » serait refusée par la porte du Verlauf .*Rien n'est écrit, aucune photo n'est posée/s);
+    expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  it("A · 17 familles + 6 chat:konv (ref de 572 signes avant) : ref borné, la liste complète dans details ; la porte accepte", async () => {
+    const familien = [...Array.from({ length: 17 }, (_, i) => `state:familie_${String(i).padStart(2, "0")}_positionen`),
+      ...Array.from({ length: 6 }, (_, i) => `chat:konv:b_28-09-04-10-26_baustelle-mit-langem-namen-${i}_b${i}`)];
+    const spuren = verlaufSpuren({ neueFiches: [], tag: TAG, klassor: "/x/klassor.xlsx", ausKlassor: { blatt: "KW 41" }, vorher: { kaesten: 2, schichten: 4 }, nachher: { kaesten: 2, schichten: 5 },
+      photoKey: "backup:woche-ersetzen:x", recal: { familien: [], beiseiteNeu: false }, geplant: familien });
+    const u = spuren.find((e) => e.aktion === "plan_positionen_umgeschluesselt");
+    expect(JSON.stringify({ tags: [TAG], schluessel: familien }).length).toBeGreaterThan(REF_GRENZE);
+    expect(u.ref).toEqual({ tags: [TAG], familien: 23, hash: expect.stringMatching(/^[0-9a-f]{12}$/) });
+    expect(u.details.schluessel).toEqual([...familien].sort());
+    const r = await mitAenderung(async () => {}, async () => {
+      const porte = verlaufPorte(sqlSp, null);
+      const p = await verlaufProbe(porte, MASTER, spuren);
+      for (const e of spuren) await verlaufAnhaengen(porte, MASTER, e);
+      return { p, n: (await roh("select count(*)::int as n from public.event_log where aktion = 'plan_positionen_umgeschluesselt'"))[0].n };
+    });
+    expect(r.p).toEqual({ ok: true });
+    expect(r.n).toBe(1);
+  });
+
+  it("A · la trace manque APRÈS les écritures : fichier de secours (trace complète), relecture et rapport faits, PUIS rc 1", async () => {
+    const faux = async (w, q) => (/^with c as materialized .* select public\.verlauf_anhaengen/s.test(q.trim()) ? [{ r: { neu: 0, bereits: 0 } }] : sqlSp(w, q));
+    const r = await mitAenderung(async () => {}, () => jouer(ANWENDEN(), { sqlTuer: faux, freigabe: true }));
+    expect(r.code, r.text).toBe(1);
+    const notfall = /La trace COMPLÈTE est gardée dans (\S+) /.exec(r.text);
+    expect(notfall).not.toBeNull();
+    const n = JSON.parse(fs.readFileSync(notfall[1], "utf8"));
+    expect(n.spuren.map((e) => e.aktion)).toContain("plan_woche_ersetzt");
+    expect(n.akteur).toBe(MASTER);
+    expect(r.text).toMatch(/relu en base : version/);
+    expect(r.text).toMatch(/Fait\. Rapport : /);
+    expect(r.text.indexOf("Fait. Rapport")).toBeLessThan(r.text.lastIndexOf("ÉCHEC : la semaine est écrite, relue et rapportée"));
   });
 
   it("--anwenden (déverrouillé pour le banc) avec un compte qui voit tout : écrit, photo posée", async () => {
@@ -186,7 +251,7 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
   });
 
   it("--pruefen refuse --anwenden et --lesen-aus", async () => {
-    expect((await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`, "--anwenden"], { sqlTuer: sql, freigabe: true })).code).toBe(2);
+    expect((await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`, "--anwenden", `--akteur=${MASTER}`], { sqlTuer: sql, freigabe: true })).code).toBe(2);
     expect((await jouer(["--welt=staging", `--pruefen=${ts}`, `--klassor=${xlsx}`, "--lesen-aus=x.json"], { sqlTuer: sql })).code).toBe(2);
   });
 
@@ -203,7 +268,7 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
   });
 
   it("les tables qui diffèrent du KV : listées (plan_woche_lesen)", async () => {
-    const r = await mitAenderung(async () => { expect((await planTabellenSchreiben(sql, null, TAG, ALT)).ok).toBe(true); }, pruefen);
+    const r = await mitAenderung(async () => { expect((await planTabellenSchreiben(sql, null, TAG, ALT, MASTER)).ok).toBe(true); }, pruefen);
     expect(r.code).toBe(1);
     expect(r.text).toMatch(/\(plan_woche_lesen\)/);
   });

@@ -44,7 +44,7 @@ import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { unpackWeek } from "../../src/lib/woche.js";
 import { ohneStand } from "../../src/lib/planStand.js";
 import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { verlaufAnhaengen, verlaufPorte } from "../reparatur/_rahmen.mjs";
+import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
 import { tageLesen, EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN, WERT_FAMILIEN } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../../src/lib/dispo/wocheLeeren.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
@@ -188,7 +188,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
     if (!Array.isArray(l)) halt(2, `REFUS : lecture de ${key} illisible. Rien n'est écrit.`);
     return l.length ? { value: l[0].value, version: l[0].version } : null;
   };
-  if (pruefenTs) return pruefen({ SQL, welt, lesen, ts: pruefenTs });
+  if (pruefenTs) return pruefen({ SQL, welt, lesen, ts: pruefenTs, akteurAusArgv: argOf("akteur") });
 
   const montag = argOf("montag");
   if (!/^\d{2}\.\d{2}$/.test(montag)) halt(2, "REFUS : --montag=JJ.MM (le lundi de la semaine, par ex. 07.09).");
@@ -249,14 +249,25 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   //  --probe dans le plan, toujours avant --anwenden.
   const wert = JSON.stringify(neu);
   let akteurId = null;
+  //  06.11 (relecture R6, « A/B/C ») : la trace, construite AVANT toute
+  //  écriture et éprouvée à blanc par la porte ; et sa variante qui dit
+  //  l'échec des tables (posée à sa place si les tables échouent).
+  const schichtenVor = vor.reduce((n, x) => n + x.schichten, 0), schichtenNach = nach.reduce((n, x) => n + x.schichten, 0);
+  const spurBasis = { ref: { tags: [tag], tage }, grund: GRUND, vorher: `${tag}:${schichtenVor}`, nachher: `${tag}:${schichtenNach}` };
+  const spurDetails = `${tag} vidée (${tage.map((d) => TAGNAME[d]).join(", ")}) : ${schichtenVor} → ${schichtenNach} Schichten ; le plan seulement`;
+  let spurOk = null, spurFehl = null;
   if (hatFlag("probe") || hatFlag("anwenden")) {
-    const ak = (await SQL(welt, planTabellenSaetze(tag, neu, "-").akteur))[0];
-    if (!ak || !ak.id) halt(2, "REFUS : aucun profil master actif pour écrire les tables (plan_woche_schreiben). Rien n'est écrit.");
-    akteurId = ak.id;
+    //  L'akteur est NOMMÉ (--akteur), vérifié (existe, actif, pas un compte de test) — jamais « le premier master ».
+    akteurId = await akteurGenannt(argOf("akteur"), SQL, welt);
     const pr = await tabellenProbe(SQL, welt, { key, wert, version: jetzt.version, tag, tage, akteurId });
     if (pr.diff) halt(2, `REFUS : tables hors jours : le noyau réécrirait un jour gardé ; premier écart : ${pr.diff}. Rien n'est écrit.`);
     if (!pr.ok) halt(2, `REFUS : l'essai à blanc est refusé par la base : ${pr.fehler}\n  Rien n'est écrit, aucune photo n'est posée.`);
     console.log(`  essai à blanc (KV + plan_woche_schreiben, annulés) : accepté · tables hors jours : identiques (to_jsonb des schichten et schicht_zeilen des jours gardés)`);
+    spurOk = verlaufEintrag({ aktion: "woche_geleert", ...spurBasis, details: `${spurDetails} ; photo à venir` });
+    spurFehl = verlaufEintrag({ aktion: "woche_geleert_tabellen_nicht", ...spurBasis, details: `${spurDetails} : le KV EST vidé, les tables NE le sont PAS ; photo à venir` });
+    const vp = await verlaufProbe(verlaufPorte(SQL, welt), akteurId, [spurOk, spurFehl]);
+    if (!vp.ok) halt(2, `REFUS : la trace « ${vp.aktion} » serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}\n  Rien n'est écrit, aucune photo n'est posée.`);
+    console.log("  essai à blanc de la trace (verlauf_anhaengen, annulé) : acceptée");
   } else console.log("  tables hors jours : NON éprouvées sans --probe (essai à blanc côté serveur : KV + plan_woche_schreiben, annulés)");
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); return; }
 
@@ -272,7 +283,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   sicherungSchreiben(sicherung, { am: new Date().toISOString(), welt: weltKurz, key, version: jetzt.version, value: jetzt.value });
   console.log(`  sauvegarde fichier : ${sicherung}`);
   const photoKey = `${PHOTO_PREFIX}${ts}`;
-  const photo = { am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG, grund: GRUND, tags: [tag],
+  const photo = { am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG, grund: GRUND, tags: [tag], von: akteurId,
     pruefung: { montag, tage: tage.join(","), versionen: { [key]: jetzt.version, ...abh }, tabellenVorher },
     schluessel: { [key]: { value: jetzt.value, version: jetzt.version } } };
   await appStateAnlegen(SQL, welt, photoKey, JSON.stringify(photo));
@@ -287,28 +298,37 @@ async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = nul
   console.log(`  · ${key} vidée (relue, version ${nachCas.version})`);
   let tabellenOk = false;
   try {
-    const r = await planTabellenSchreiben(SQL, welt, tag, neu);
+    const r = await planTabellenSchreiben(SQL, welt, tag, neu, akteurId);
     tabellenOk = r.ok;
     if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
     else console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${r.code}). Le KV l'est.`);
   } catch (e) { console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${e && e.message ? e.message : e}). Le KV l'est.`); }
-  //  06.11 (R6, relecture du coordinateur) : la trace PAR LA PORTE DE L'APP —
-  //  read_from.verlauf = tables, le Verlauf se lit dans event_log ; réécrire le
-  //  texte de state:eventlog la rendait invisible. verlauf_anhaengen, au nom du
-  //  profil master qui écrit les tables, relue ; manque : ÉCHEC rc 1.
+  //  La trace PAR LA PORTE DE L'APP (read_from.verlauf = tables : le Verlauf se
+  //  lit dans event_log), éprouvée avant l'écriture. Tables en échec : PAS de
+  //  « woche_geleert » — la trace dit l'échec (« woche_geleert_tabellen_nicht »),
+  //  et rc 1. Une trace qui manque : ÉCHEC rc 1, avec relecture et retour.
+  const relecture = `Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}`;
+  const retour = `Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden --akteur=${akteurId}`;
+  const spur = tabellenOk ? spurOk : spurFehl;
   try {
-    await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, verlaufEintrag({ aktion: "woche_geleert", ref: { tags: [tag], tage },
-      details: `${tag} vidée (${tage.map((d) => TAGNAME[d]).join(", ")}) : ${vor.reduce((n, x) => n + x.schichten, 0)} → ${nach.reduce((n, x) => n + x.schichten, 0)} Schichten ; le plan seulement ; photo ${photoKey}`,
-      grund: GRUND, vorher: `${tag}:${vor.reduce((n, x) => n + x.schichten, 0)}`, nachher: `${tag}:${nach.reduce((n, x) => n + x.schichten, 0)}` }),
-    { schonGetan: `La semaine EST vidée ; photo ${photoKey}. Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}` });
+    await verlaufAnhaengen(verlaufPorte(SQL, welt), akteurId, { ...spur, details: spur.details.replace("photo à venir", `photo ${photoKey}`) },
+      { schonGetan: `La semaine EST vidée${tabellenOk ? "" : " (KV seulement, les tables NE le sont PAS)"} ; photo ${photoKey}. ${relecture}. ${retour}` });
   } catch (e) { halt(1, e && e.message ? e.message : String(e)); }
-  console.log(`\nFait. Relecture : node scripts/dispo/woche-leeren.mjs --welt=${weltKurz} --pruefen=${ts}`);
-  console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
-  if (!tabellenOk) halt(1, "Les tables ne suivent pas le KV : voir ATTENTION ci-dessus.");
+  console.log(`\nFait. ${relecture}`);
+  console.log(retour);
+  if (!tabellenOk) halt(1, "Les tables ne suivent pas le KV : voir ATTENTION ci-dessus. La trace posée au Verlauf le dit (woche_geleert_tabellen_nicht).");
+}
+
+/** 06.11 (relecture R6, « C ») : l'akteur NOMMÉ, vérifié par akteurPruefen (existe,
+ *  actif, pas un compte de test) ; un refus du cadre devient un refus de l'outil. */
+async function akteurGenannt(id, SQL, welt) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ""))) halt(2, "REFUS : --akteur=<uuid> est obligatoire pour écrire ou éprouver les tables (le profil qui porte l'écriture, nommé — plus de « premier master »). Rien n'est écrit.");
+  try { return await akteurPruefen(verlaufPorte(SQL, welt), String(id).toLowerCase()); }
+  catch (e) { if (e instanceof RahmenEnde) halt(e.code || 2, e.message); throw e; }
 }
 
 /** --pruefen=<ts> : LECTURE SEULE. KV, tables (plan_woche_lesen), jours hors --tage. */
-async function pruefen({ SQL, welt, lesen, ts }) {
+async function pruefen({ SQL, welt, lesen, ts, akteurAusArgv = "" }) {
   const sicht = await sichtLesen(SQL, welt);
   if (!sicht.beweis) halt(2, `REFUS : le rôle ${sicht.rolle} ne prouve pas qu'il voit toute la base. Rien n'est comparé.`);
   const photoKey = `${PHOTO_PREFIX}${ts}`;
@@ -327,8 +347,9 @@ async function pruefen({ SQL, welt, lesen, ts }) {
   for (const f of ausserhalbGleich(vorher, kv, tage)) ecarts.push(`${key} (KV) hors --tage : ${f}`);
   const brut = ersterUnterschied(soll, kv);
   if (brut) ecarts.push(`${key} (KV, forme stockée) : premier écart à ${brut}`);
-  const ak = (await SQL(welt, planTabellenSaetze(tag, soll, "-").akteur))[0];
-  if (!ak || !ak.id) ecarts.push(`${key} (plan_woche_lesen) : aucun profil master actif pour lire les tables`);
+  //  Les tables relues au nom du profil qui a écrit (nommé dans la photo), ou de --akteur.
+  const ak = { id: p.von || akteurAusArgv };
+  if (!ak.id) ecarts.push(`${key} (plan_woche_lesen) : la photo ne nomme pas son akteur ; ajouter --akteur=<uuid> pour lire les tables`);
   else {
     const r = jsonOderNull(((await SQL(welt, planTabellenSaetze(tag, soll, ak.id).lesen))[0] || {}).r);
     diff(`${key} (plan_woche_lesen)`, woche(soll), r && r.woche ? woche(r.woche) : null);
