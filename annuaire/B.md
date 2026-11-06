@@ -13,7 +13,7 @@
 | B.admin (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : admin-a5-t23 e4fe69f30) | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
 | B.r1 (ARCHIVÉE 23:08Z ; r1 complet ACCEPTÉ (137500+137600, ZF-02, R4+R6)) | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
-| B.paie | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
+| B.paie (ARCHIVÉE 23:38Z ; paie-reelle-t23 2c2507697 ACCEPTÉ) | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
 | B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6, L-D8, L-D9 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
 | B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, L-M10, L-M11, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
 | B.zf01 (ARCHIVÉE 22:55Z ; zf01-t23 2bb1654fb ACCEPTÉ) | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
