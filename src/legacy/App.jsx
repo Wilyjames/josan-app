@@ -8905,7 +8905,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     void alle;zwillingNeuBestaetigen(bl.seit,jetzt).forEach((o,id)=>{const bi=o.block,t2=o.tag;
       // (Die Entfernten bekommen ihren Rueckzug ueber setP -> meldeEntfernt.)
       const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
-      betroffen.set(id,{baustelle:bst,block:bi,tag:t2});});
+      const nm9=((data.stammdaten.mitarbeiter||[]).find(m=>m&&m.id===id)||{}).name; /* 07.11, Wilfrid : plan pas envoye => le Zwilling n'ecrit a personne (meme juge que melde : schichtFreigegeben) */ if(!nm9||!schichtFreigegeben({tag:week.tag,monday:week.monday,name:nm9,waState}))return; betroffen.set(id,{baustelle:bst,block:bi,tag:t2});});
     betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
       schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
       .catch(e=>console.warn("[plan] zwilling fertig",e));});
