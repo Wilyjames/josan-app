@@ -32,13 +32,16 @@
 --   · Le Verteiler app_state_ma_projektion est GREFFÉ (motif « else null end »,
 --     comme coord/droits-fuites 20261106120000 ③) : les deux greffes commutent.
 --
--- RESTE (noté) : state:brett / state:brettack (legacy, zielgruppe toujours
---   « alle » à la migration) restent « offen ».
+--   · Legacy state:brett / state:brettack (balayage KV C.aud-droits 29baf9425, point « offen ») :
+--     « zu » pour la session Mitarbeiter, sans part. Leur seul lecteur est
+--     anschlaege#migriereVomLegacy, qui refuse le compte Mitarbeiter ; App.jsx
+--     les charge par `lade` avec un défaut ([] / {}) : une ligne absente ne
+--     change rien à l'écran du MA. La Dispo les lit comme avant.
 --
 -- Bancs : src/__tests__/notation-brett/brett-zielgruppe-rest-pglite.test.js (Z1, Z2
 --   rouges sans ce fichier) ; brett-ma-part-pglite.test.js (lecture, signature).
 -- ROLLBACK :
---   update public.app_state_ma_leseliste set regel = 'offen' where muster in ('state:anschlaege', 'state:anschlag_lesungen');
+--   update public.app_state_ma_leseliste set regel = 'offen' where muster in ('state:anschlaege', 'state:anschlag_lesungen', 'state:brett', 'state:brettack');
 --   delete from public.app_state_eigen_spec where grundschluessel in ('state:anschlaege', 'state:anschlag_lesungen');
 --   rejouer app_state_ma_projektion de sa dernière définition (sans les deux arts) ;
 --   rejouer realtime_thema_lesbar de 20261030040000 ;
@@ -147,6 +150,10 @@ begin
      set regel = 'zu',
          notiz = 'notation-brett 07.11.2026 (20261107132600) : plus en REST ; la part par app_state_eigen_lesen (Zielgruppe, sa signature).'
    where muster in ('state:anschlaege', 'state:anschlag_lesungen');
+  update public.app_state_ma_leseliste
+     set regel = 'zu',
+         notiz = 'notation-brett 07.11.2026 (20261107132600) : legacy, seul lecteur migriereVomLegacy (refuse le MA) ; plus lu par le MA.'
+   where muster in ('state:brett', 'state:brettack');
   insert into public.app_state_ma_leseliste (muster, regel, notiz) values
     ('state:anschlag_lesungen', 'zu', 'notation-brett 07.11.2026 (20261107132600) : plus en REST ; la part par app_state_eigen_lesen (sa signature).')
   on conflict (muster) do nothing;
