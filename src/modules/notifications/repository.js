@@ -1771,7 +1771,7 @@ async function senden(offen, fn) {
 // ============================================================
 let unveraendertTuerFehlt = false;
 const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
-async function serverHatSchon(offen) {
+async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
   if (unveraendertTuerFehlt) return 0;
   const mitId = offen.filter((n) => quelleVon(n));
   if (!mitId.length) return 0;
@@ -1779,6 +1779,7 @@ async function serverHatSchon(offen) {
   try { r = await tables.tabelleUnveraendert(mitId); }
   catch (e) { console.warn("[notifications] glocke_unveraendert_lesen", e); return 0; }
   if (!r) { unveraendertTuerFehlt = true; return 0; }
+  if (ablage) ablage.bericht = r;
   const da = new Set((Array.isArray(r.unveraendert) ? r.unveraendert : []).map(String));
   // R3.4 · 28.10.2026 : sans destinataire, dans TOUS les modes. glocke_senden
   // n'écrirait rien, et la copie au magasin ne serait lue par personne non
@@ -2047,8 +2048,13 @@ const _notificationsRepositoryRoh = {
       // reste celui du lot.
       let schon = lot.map(schonGesendet);
       let offen = lot.filter((_, i) => !schon[i]);
-      if (offen.length && await serverHatSchon(offen)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
-      if (!offen.length) return schon;
+      // 06.11.2026 · tour 3 notfall-sakra : la réponse À BLANC compte aussi.
+      // Un `ma:<id>` sans compte et sans Verwaltung y est classé
+      // `ohne_empfaenger` et ne repart pas — le compte rendu doit donc
+      // suivre ce retour-là, sinon l'appelant croit l'avis remis.
+      const vorab = {};
+      if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
+      if (!offen.length) return mitServerBericht(schon, vorab.bericht);
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
         const srvOhne = await senden(offen, () => tables.tabelleSenden(ms));

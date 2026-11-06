@@ -90,23 +90,38 @@ function berlinMinute(jetzt) {
 }
 
 /** Die Auflösung. `sd === undefined` heißt « noch nicht gelesen » : braucht
- *  der Weg den Namen, rend sie `{ braucheSd: true }`. */
-function aufloesen({ week, tag, wer, sd, jetzt }) {
+ *  der Weg den Namen, rend sie `{ braucheSd: true }`.
+ *
+ *  `vortag` (`{ week, tag }`, tour 3) : der Kalendertag davor. Eine
+ *  Nachtschicht, die GESTERN begonnen hat und JETZT noch läuft (22:00-06:00,
+ *  Meldung um 02:00), ist die laufende Schicht — nicht die Nacht von heute
+ *  Abend. Vom Vortag zählt nur eine Schicht, die gerade läuft. */
+function aufloesen({ week, tag, wer, sd, jetzt, vortag = null }) {
   const d = Number(tag);
   if (!week || !wer || !Number.isInteger(d) || d < 0 || d > 6) return null;
-  const eins = weekEinsaetze(week);
-  const meine = eins.filter((e) => e.tag === d && istEr(e, wer));
-  if (!meine.length) return null;
   const jm = berlinMinute(jetzt);
-  const abst = meine.map((e) => abstandZurSchicht(e, jm));
-  const best = Math.min(...abst);
-  const gewaehlt = meine.filter((_, i) => abst[i] === best);
-  for (const e of gewaehlt) {
-    const sak = sakraOf(week, e.block, d, null, eins);
+  const kandidaten = [];
+  const sammeln = (w, t, laeuftNurNachts) => {
+    if (!w || !Number.isInteger(t) || t < 0 || t > 6) return;
+    const eins = weekEinsaetze(w);
+    for (const e of eins) {
+      if (e.tag !== t || !istEr(e, wer)) continue;
+      // Vom Vortag aus gesehen ist « jetzt » 24 h später.
+      const abst = laeuftNurNachts ? abstandZurSchicht(e, jm == null ? null : jm + 1440) : abstandZurSchicht(e, jm);
+      if (laeuftNurNachts && abst !== 0) continue;
+      kandidaten.push({ week: w, eins, e, d: t, abst });
+    }
+  };
+  sammeln(week, d, false);
+  if (vortag) sammeln(vortag.week, Number(vortag.tag), true);
+  if (!kandidaten.length) return null;
+  const best = Math.min(...kandidaten.map((k) => k.abst));
+  for (const { week: w, eins, e, d: t } of kandidaten.filter((k) => k.abst === best)) {
+    const sak = sakraOf(w, e.block, t, null, eins);
     if (!sak || !clean(sak.name)) continue;
     // Seine Zelle in DIESEM Kasten trägt die Id (W1) ; die Stammdaten sind
     // der Rückweg für eine Woche, die vor W1 geschrieben wurde.
-    const zeile = eins.find((x) => x.block === e.block && x.tag === d && gleicherName(x.name, sak.name));
+    const zeile = eins.find((x) => x.block === e.block && x.tag === t && gleicherName(x.name, sak.name));
     let id = clean(zeile && zeile.maId);
     if (!id) {
       if (istEr({ maId: "", name: sak.name }, wer)) continue;
@@ -131,8 +146,8 @@ function aufloesen({ week, tag, wer, sd, jetzt }) {
  *  `null` heißt hier immer dasselbe: es gibt niemanden zu rufen. Kein Einsatz
  *  an diesem Tag, kein Sakra im Kasten, keine Id zur Adresse — oder der
  *  Melder IST der Sakra. Niemand bekommt seinen eigenen Notruf. */
-export function sakraFuerMeldung({ week = null, tag = null, wer = null, sd = null, jetzt = null } = {}) {
-  return aufloesen({ week, tag, wer, sd: sd === undefined ? null : sd, jetzt });
+export function sakraFuerMeldung({ week = null, tag = null, wer = null, sd = null, jetzt = null, vortag = null } = {}) {
+  return aufloesen({ week, tag, wer, sd: sd === undefined ? null : sd, jetzt, vortag });
 }
 
 /** Die echten Türen: Plan und Stammdaten, beide erst beim ersten Notfall
@@ -169,15 +184,29 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     if (!heute) return null;
     // Erst den Wochen-Tag von heute aus dem Verzeichnis suchen, dann EINE
     // Woche lesen: der Notfall wartet nicht auf einen Rundgang durch alle.
-    const tag = ((await t.listWeeks()) || []).find((x) => {
+    const verzeichnis = (await t.listWeeks()) || [];
+    const wocheVon = (tagX) => verzeichnis.find((x) => {
       const mo = berlinTag(montagVonWeekTag(x));
-      return mo && heute >= mo && heute <= berlinTagPlus(mo, 6);
+      return mo && tagX >= mo && tagX <= berlinTagPlus(mo, 6);
     });
+    const tag = wocheVon(heute);
     if (!tag) return null;
     const week = await t.readWeek(tag);
     const d = tagInWoche(week, jetzt);
     if (d == null) return null;
-    const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt });
+    // Tour 3 : die Nacht von gestern. Am Montag liegt der Sonntag in der
+    // Vorwoche — sie wird nur am Vormittag gelesen (eine Nachtschicht ist
+    // mittags vorbei), und ihr Fehlen hält nichts auf.
+    let vortag = null;
+    if (d > 0) vortag = { week, tag: d - 1 };
+    else if ((berlinMinute(jetzt) ?? 1440) < 720) {
+      const vorTag = wocheVon(berlinTagPlus(heute, -1));
+      if (vorTag) {
+        try { vortag = { week: await t.readWeek(vorTag), tag: 6 }; }
+        catch (e) { console.warn("[ma] Notfall-Sakra Vorwoche", e); }
+      }
+    }
+    const r = aufloesen({ week, tag: d, wer, sd: undefined, jetzt, vortag });
     if (!r || !r.braucheSd) return r;
     // Der Rückweg über den Namen : die Stammdaten, mit Frist. Scheitert die
     // Lesung (oder die Frist), endet es im `catch` unten : der Name bleibt
@@ -185,7 +214,7 @@ export async function notfallSakraFinden({ jetzt = new Date(), akteur, tore = nu
     // Weg liest die Stammdaten, ein Sakra aus der Zelle ist dann schon
     // zurückgegeben — Mutant M2 « Fiche vor der Zelle » hält das fest.)
     const sd = await mitFrist(t.sdLesen(), sdFrist, "Notfall-Stammdaten");
-    return aufloesen({ week, tag: d, wer, sd, jetzt });
+    return aufloesen({ week, tag: d, wer, sd, jetzt, vortag });
   } catch (e) {
     console.warn("[ma] Notfall-Sakra", e);
     return null;
