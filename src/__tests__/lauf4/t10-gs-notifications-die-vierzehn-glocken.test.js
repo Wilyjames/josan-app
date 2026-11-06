@@ -287,6 +287,7 @@ describe("⑦ durchfuehrungRepository.alleDurchgefuehrt — le geste de MASSE ne
   });
 
   it("le même constat posé LIGNE À LIGNE sonne, lui : la décision S63 est bien la seule cause", async () => {
+    await S.sSet("state:wa", { "23.11-29.11.26_camille perrin": "2026-11-20T18:00:00.000Z" });   // hotfix 06.11 c) : la cloche d'une Schicht suit l'envoi (Plan senden)
     await durchfuehrungRepository.setzen({ tag: "23.11-29.11.26", name: "Camille Perrin",
       maId: "m03", schichtKey: "b0:t3:p0", status: "durchgefuehrt",
       akteur: "Marek Wolf", baustelle: "VT2609-B01 Frankfurt", schichtDatum: "2026-11-26" });

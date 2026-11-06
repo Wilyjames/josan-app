@@ -847,7 +847,7 @@ const wocheAblage = {
     const vorher = planBasis(tag);
     const a = verlaufAkteur();
     const week = planStandStempeln(vorher, roh, {
-      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
+      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
     }).woche;
     // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
     // devinée, avant la première écriture d'un onglet.

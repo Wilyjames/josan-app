@@ -69,6 +69,13 @@ const BEFUNDE = {
   // banc (NS), et la ligne d'acte se lit À L'ÉCRAN, par la recette
   // rz-el-schicht. Un écart nommé est un écart qui existe : celui-ci n'est
   // pas celui de la porte.
+  // 06.11.2026 · hotfix Schicht c) — décision du coordinateur. Wortlaut 558 :
+  // rien n'existe pour le MA avant « Plan senden » — la cloche « Schicht
+  // erfasst » vers une Schicht jamais envoyée se tait (glockeFuerMaGesendet).
+  // Le monde VT2609 n'envoie jamais le plan (state:wa vide) : la semaine du
+  // 23.11 est en cours le 26.11 et non envoyée, donc aucun avis ne part. Le
+  // monde n'est pas touché ce soir (il nourrit d'autres attentes).
+  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["NOTIFICATION"],
   // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
   // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
   // liste, pas mise à vide — un écart nommé est un écart qui existe, et
@@ -182,7 +189,12 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // l'écran, l'AUDIT de la porte est conditionnel), et son lecteur lit enfin
     // la Schicht posée (20:00-23:00, la valeur 13:00-19:00 restait de l'ancien
     // geste du 12.10).
-    expect(TAG1.summe).toEqual({ PASS: 14 });
+    // 06.11.2026 · hotfix Schicht c) : 13 → 12 PASS, 1 → 2 FAIL —
+    // durchfuehrung|M01 NOTIFICATION, nommé dans BEFUNDE (Wortlaut 558 : rien
+    // n'existe pour le MA avant « Plan senden » ; le monde n'envoie pas).
+    // 06.11.2026 · train 23 — les deux mouvements ensemble : M03-B01 requalifié
+    // (+1 PASS, 05.11) et durchfuehrung|M01 NOTIFICATION nommé (Wortlaut 558).
+    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {

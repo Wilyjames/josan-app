@@ -54,77 +54,70 @@ const KW43 = { tag: "19.10-25.10.26", monday: "2026-10-18T22:00:00.000Z" };
 const frei = (w, heute, waState = {}) =>
   schichtFreigegeben({ tag: w.tag, monday: w.monday, name: "Anna Muster", waState, heute });
 
-describe("① la semaine à venir ne s'ouvre QU'À SON LUNDI DE BERLIN (urgence KW44)", () => {
+//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LA FRONTIÈRE DU LUNDI N'OUVRE
+//  PLUS RIEN. L'urgence KW44 réparait une porte qui s'ouvrait un jour trop tôt
+//  (le dimanche) ; l'ordre du 06.11 supprime la porte elle-même : « Un
+//  Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE lorsque
+//  l'Einsatzleiter clique Plan senden. Aucune exception. » Il remplace
+//  98aaa386f (semaine commencée → visible) et 60e28611c (il navigue, sans
+//  confirmer). Ces cas mesurent donc qu'AUCUN jour — dimanche, lundi, semaine
+//  passée, sous aucun fuseau — n'ouvre une semaine non envoyée.
+describe("① aucune semaine ne s'ouvre sans envoi — ni à son lundi, ni après (ordre du 06.11)", () => {
   afterEach(() => { vi.useRealTimers(); });
 
-  it("KW44 : le dimanche 25.10, rien n'est ouvert sans envoi — le lundi 26.10, oui", () => {
+  it("KW44 : dimanche, lundi, mardi — fermée sans envoi", () => {
     expect(frei(KW44, "2026-10-25")).toBe(false);
-    expect(frei(KW44, "2026-10-26")).toBe(true);
-    expect(frei(KW44, "2026-10-27")).toBe(true);
+    expect(frei(KW44, "2026-10-26")).toBe(false);
+    expect(frei(KW44, "2026-10-27")).toBe(false);
   });
-  it("KW43 (bascule d'heure d'été : CEST) : dimanche 18.10 fermé, lundi 19.10 ouvert", () => {
+  it("KW43 (heure d'été) : fermée sans envoi, de part et d'autre de son lundi", () => {
     expect(frei(KW43, "2026-10-18")).toBe(false);
-    expect(frei(KW43, "2026-10-19")).toBe(true);
+    expect(frei(KW43, "2026-10-19")).toBe(false);
   });
-  it("l'envoi ouvre la semaine même avant son lundi — c'est tout le sens de Plan senden", () => {
-    expect(frei(KW44, "2026-10-24", { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" })).toBe(true);
+  it("l'envoi ouvre la semaine — avant son lundi, pendant, après", () => {
+    const ws = { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" };
+    for (const h of ["2026-10-24", "2026-10-26", "2026-11-06"]) expect(frei(KW44, h, ws)).toBe(true);
   });
-  it("la forme DATE SEULE continue de se lire (les bancs du hotfix la portent)", () => {
+  it("la forme DATE SEULE ne change rien : fermée sans envoi", () => {
     expect(frei({ tag: KW44.tag, monday: "2026-10-26" }, "2026-10-25")).toBe(false);
-    expect(frei({ tag: KW44.tag, monday: "2026-10-26" }, "2026-10-26")).toBe(true);
+    expect(frei({ tag: KW44.tag, monday: "2026-10-26" }, "2026-10-26")).toBe(false);
   });
-  it("sans `monday`, rien n'est caché (inchangé) ; une semaine passée reste visible", () => {
-    expect(frei({ tag: KW44.tag, monday: null }, "2026-10-25")).toBe(true);
-    expect(frei(KW43, "2026-10-24")).toBe(true);
+  it("sans `monday`, ou semaine PASSÉE : fermée sans envoi (plus d'exception)", () => {
+    expect(frei({ tag: KW44.tag, monday: null }, "2026-10-25")).toBe(false);
+    expect(frei(KW43, "2026-10-24")).toBe(false);
+    expect(frei(KW43, "2026-11-06")).toBe(false);
   });
-  it("le défaut de `heute` est le jour de BERLIN, pas UTC : à 00:30 le lundi, la semaine EST ouverte", () => {
-    //  2026-10-25T23:30:00Z = lundi 26.10 à 00:30 à Berlin (CET). Le jour UTC
-    //  y est encore le dimanche : c'est la garde contre une correction à
-    //  moitié posée (monday corrigé, `heute` laissé en UTC), qui fermerait la
-    //  semaine pendant la première heure de son propre lundi.
+  it("l'horloge n'ouvre rien : ni à 00:30 le lundi à Berlin, ni le dimanche soir", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-10-25T23:30:00.000Z"));
-    expect(berlinTag(new Date())).toBe("2026-10-26");
-    expect(new Date().toISOString().slice(0, 10)).toBe("2026-10-25");   //  le jour UTC, refusé par n°252
-    expect(schichtFreigegeben({ tag: KW44.tag, monday: KW44.monday, name: "Anna Muster", waState: {} })).toBe(true);
-    vi.setSystemTime(new Date("2026-10-25T21:00:00.000Z"));             //  dimanche 23:00 à Berlin
+    expect(schichtFreigegeben({ tag: KW44.tag, monday: KW44.monday, name: "Anna Muster", waState: {} })).toBe(false);
+    vi.setSystemTime(new Date("2026-10-25T21:00:00.000Z"));
     expect(schichtFreigegeben({ tag: KW44.tag, monday: KW44.monday, name: "Anna Muster", waState: {} })).toBe(false);
   });
-  it("les deux côtés de la comparaison nomment Berlin, jamais le fuseau de la machine", () => {
+  it("la porte ne lit plus le jour : l'exception « semaine commencée » a quitté la source", () => {
     const src = readFileSync(new URL("../planSenden.js", import.meta.url), "utf8");
+    expect(src).not.toMatch(/montagTag <= h\) return true/);
     expect(src).not.toMatch(/String\(monday\)\.slice\(0, 10\)/);
     expect(src).not.toMatch(/new Date\(\)\.toISOString\(\)\.slice\(0, 10\)/);
-    expect(src).toMatch(/berlinTag\(monday\)/);
   });
-  //  24.10.2026, CINQUIÈME ORDRE DE WILFRID (greffe-planstille 60e28611c) — CE
-  //  CAS AFFIRMAIT L'INVERSE, ET IL A EU RAISON DE DEVENIR ROUGE.
-  //  Il mesurait que le portail CACHE la semaine non envoyée. Wilfrid a depuis
-  //  séparé les trois choses que son quatrième ordre nommait d'un souffle : la
-  //  NAVIGATION est rétablie (il voit sa semaine à venir, envoyée ou non), la
-  //  BESTÄTIGUNG reste fermée jusqu'au clic, la cloche reste muette.
-  //  `weltFuerMa` rend donc le monde TEL QUEL, et `schichtFreigegeben` reste
-  //  l'autorité UNIQUE du « cette semaine lui a-t-elle été envoyée ? ».
-  //  L'assertion suit la règle là où elle vit maintenant — c'est la MÊME
-  //  frontière de jour qui est mesurée, et c'est là que vit la correction Ⓐ.
-  it("le portail NAVIGUE (ordre du 24.10), et c'est schichtFreigegeben qui garde la Bestätigung", () => {
+  it("le portail ne montre plus SA case non envoyée, quel que soit le jour", () => {
     const b = emptyBlock();
     b.titles = Array(7).fill("Mannheim Bf");
     b.days[0] = { ...b.days[0], uhrzeit: "21:00-05:00", kunde: "Infrago", anr: "A782963" };
     b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
     b.pers[0].perDay[0] = { funktion: "300 SAS", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
     const data = { weeks: [{ ...KW44, blocks: [b] }] };
-    //  La navigation : le dimanche comme le lundi, il voit sa semaine.
-    for (const tag of ["2026-10-25", "2026-10-26"]) {
+    for (const tag of ["2026-10-25", "2026-10-26", "2026-11-01"]) {
       const monde = weltFuerMa(data, "Anna Muster", {}, tag);
-      expect(monde.weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
+      expect(monde.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
     }
-    //  Mais la porte, elle, tient la frontière du jour — et c'est elle que la
-    //  Bestätigung interroge : fermée le dimanche, ouverte le lundi. Sans la
-    //  correction Ⓐ, le dimanche répondait déjà « envoyée ».
-    expect(frei(KW44, "2026-10-25")).toBe(false);
-    expect(frei(KW44, "2026-10-26")).toBe(true);
-    //  Et l'envoi l'ouvre avant son lundi, comme toujours.
-    expect(frei(KW44, "2026-10-24", { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" })).toBe(true);
+    //  Décision de Wilfrid du 06.11 sur le passé (variante b) : une fois la
+    //  semaine ENTIÈREMENT passée, la case jamais envoyée se relit (lecture
+    //  seule) — la porte de la Bestätigung, elle, reste fermée.
+    expect(weltFuerMa(data, "Anna Muster", {}, "2026-11-06").weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
+    expect(frei(KW44, "2026-11-06")).toBe(false);
+    const ws = { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" };
+    expect(weltFuerMa(data, "Anna Muster", ws, "2026-10-25").weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
   });
   it("berlinTagPlus et heuteIso restent les autorités citées (aucun calcul de fuseau à la main)", () => {
     expect(heuteIso()).toBe(berlinTag(new Date()));

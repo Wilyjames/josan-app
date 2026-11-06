@@ -18,10 +18,11 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
 import { unbestaetigteZeilen } from "./rueck.js";
+import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage, optimistischeAntwort,
+  neueSeitBestaetigung, nichtBestaetigbareTage, optimistischeAntwort,
 } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -69,7 +70,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
   // (Urlaub, Krank) n'est plus « fällig » : « 1 Schicht wartet auf deine
   // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
   // l'écran (le jour d'absence qu'il montre déjà).
-  const faelligOhne = (liste) => (typeof ausser === "function" ? liste.filter((e) => !ausser(e)) : liste);
+  //  `ausser` (AUD-D06-G2-007) : appliqué par wochenplanListe, juge du bouton ET du clic (hotfix 06.11 b).
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -105,19 +106,28 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       refresh();
     };
 
+    // 06.11.2026 · ORDRE DE WILFRID — « Wochenplan bestätigen » : un bouton,
+    // et après un update il ne confirme QUE l'update (wochenplanBestaetigen.js).
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;
-      // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
-      // ça la barre annonce (2) et l'acte n'en confirme aucune.
-      const faellige = faelligOhne(faelligeVon(week, name, statusMap))
-        // 477 : l'identifiant effectif voyage, pour solder les cloches.
-        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
-      if (!faellige.length) return 0;
-      const { auswirkungen } = await wocheBefehl({ week, name, faellige });
+      // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
+      // et l'acte n'en confirme aucune.
+      const liste = wochenplanListe(week, name, statusMap, { ausser });
+      if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
+      let auswirkungen = null;
+      const n = await wochenplanBestaetigen({ liste,
+        woche: async (faellige) => {
+          // 477 : l'identifiant effectif voyage, pour solder les cloches.
+          ({ auswirkungen } = await wocheBefehl({ week, name, faellige: faellige
+            .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })) }));
+        },
+        einzeln: async (e) => {
+          ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
+        } });
       const gruen = projektionAus(auswirkungen);
       if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
-      return faellige.length;
+      return n;
     };
 
     return {
@@ -133,7 +143,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? faelligOhne(faelligeVon(week, name, statusMap)) : [],
+      faellige: name ? wochenplanListe(week, name, statusMap, { ausser }).faellige : [],   // hotfix 06.11 b) : le juge du clic
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
