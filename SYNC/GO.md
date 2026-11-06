@@ -315,3 +315,9 @@ Il y a un risque actif, confirmé par la contre-vérification de gate-sweep. Des
   6. Les 40 chats et les 5 photos : **décision de Wilfrid** (PITR de la plateforme ou perte).
   7. Le profil neuf, puis la reprise de l'écran.
 - **Moi** : dès les hash de serene, je les ajoute à A (ed9777fb2, la base du staging actuel) et à B (audit/train21). Puis je lance la chaîne et le banc. Ensuite, deploy du **staging seul**, sans ouvrir l'app. Le rétablissement attend la validation de Wilfrid. La prod attend son go.
+- **02:36 Berlin, décisions sur le hotfix (serene, wf_b2bf715b-3b5)** :
+  - Un refus du serveur à la branche tabellen ARRÊTE la cascade.
+  - Pas de réordonnancement des branches dans le hotfix : chat, dateien et dateiindex, déjà écrits à ce moment-là, sont une limite déclarée. Le réordonnancement part au train 22.
+  - Pas de ré-indexation positionnelle à la reprise.
+  - Inventaire des « lectures » qui écrivent côté serveur.
+  - **Outil « Abandonner » une cascade ouverte : accordé**, en lot séparé. Il archive l'entrée du journal (statut, qui, quand, plan gardé) et ne supprime rien. Il permettra de refermer par l'app, jamais en SQL, les 7 entrées du staging, et celles de la prod s'il y en a.
