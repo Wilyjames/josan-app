@@ -42,3 +42,9 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - Donc : la bascule allège l'ouverture d'UNE fiche ; la relecture de 3,25 Mo à chaque écriture de document (requête `["dokumente"]` invalidée par `ablage.js:118`) reste tant qu'une vue liste est montée. Le vrai levier = faire lire aux listes les TÊTES (`dokumente_koepfe_stand_lesen` existe, rang 13 du top SQL) au lieu du catalogue : chantier à part, à cadrer.
 - Parité avant bascule : requêtes `d2_parite_comptes`, `d2_mode_serveur`, `d2_kv_spiegel_dokumente` (LENTEUR-requetes.json), comptes seulement. Critère proposé : `kv_sans_miroir = 0` et `contenu_different = 0` (sinon `dual` d'abord, qui compte les écarts sans rien gêner).
 
+
+## Mesures prod rendues par le coordinateur (06.11 ~18:14 UTC, lecture seule)
+- `state:msgs` : 504 messages, 475 662 o. Messages Dispo « allgemein » lus : 177 pour 380 594 o (80 % du poids). Doublons même MA + même jour (Dispo) : 55 groupes, 298 en trop, 254 483 o dans ces groupes → 5a (remplacer au lieu d'empiler) vaut environ la moitié du poids. 5b (> 90 j) ne touche rien aujourd'hui (le plus ancien message date d'octobre 2026).
+- `state:dokumente` : 1 445 859 o (pas 3,25 Mo), v6648 ; `kvs:dokumente` = null (D2 non basculé) ; `dateien` = dual.
+- `app_state` : 52 déclencheurs, 49 par ligne ; 9 sans clause WHEN (ma_eigene, teilrecht, feldprojektion, eventlog_stand_neu/upd/weg, signal, kv_zeilen_form_weg, schreib_quittung) → piste du point 9.
+- `pg_stat_statements` ABSENT en prod : le « 45 % Realtime » et les blocs temporaires (points 8 et 9) ne sont pas remesurables par cette voie. Rien n'est bâti dessus.
