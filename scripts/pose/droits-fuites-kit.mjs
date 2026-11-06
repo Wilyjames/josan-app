@@ -135,6 +135,21 @@ export function kontrollUrteil(zeilen, { mit140300 = true, registre = true } = {
     .filter((z) => String(z.attendu) !== String(z.obtenu));
 }
 
+/** mi-K1 : la lecture seule IMPOSÉE, pas seulement écrite. L'API de gestion exécute le texte en une
+ *  requête simple (plusieurs instructions = un bloc de transaction implicite) et peut ne rendre que le
+ *  DERNIER résultat. « begin transaction read only; q; commit; » rendrait alors celui du commit (vide),
+ *  et, si q lève, laisserait la transaction ouverte. « set transaction read only; q » : le bloc implicite
+ *  passe en lecture seule AVANT q, q est la dernière instruction (son résultat revient), et une erreur
+ *  annule le bloc entier. Prouvé sur PGlite par le banc du kit (une écriture y est refusée). */
+export function lectureSeule(q) {
+  return "set transaction read only;\n" + String(q).trim().replace(/;\s*$/, "");
+}
+
+/** Le résultat de q, que l'API rende la liste des résultats (une liste de listes) ou le dernier seul. */
+export function letztesErgebnis(r) {
+  return Array.isArray(r) && r.length > 0 && r.every(Array.isArray) ? r[r.length - 1] : r;
+}
+
 /** Relevé md5 d'un monde PGlite (le banc et md5-attendu). */
 export async function md5Pglite(db, dir = MIG) {
   return (await db.query(md5Sql(lotFunktionen(dir)))).rows;
@@ -190,12 +205,13 @@ async function main() {
   }
   // kontrollen : lecture seule
   const { sql } = await import(pathToFileURL(path.join(ROOT, "scripts/v10/balayage/sql-mondes.mjs")).href);
-  const zeilen = await kontrollenAusfuehren((q) => sql(welt, q));
+  const lesen = async (q) => letztesErgebnis(await sql(welt, lectureSeule(q)));
+  const zeilen = await kontrollenAusfuehren(lesen);
   for (const z of zeilen) console.log(`${z.controle} : attendu ${z.attendu} · obtenu ${z.obtenu}`);
   const mit140300 = !plan.ohne140300;
   const ab = kontrollUrteil(zeilen, { mit140300 });
   const soll = JSON.parse(fs.readFileSync(MD5_DATEI, "utf8"));
-  const ist = await sql(welt, md5Sql(lotFunktionen()));
+  const ist = await lesen(md5Sql(lotFunktionen()));
   const md5ab = md5Vergleich(ist, soll, { mit140300 });
   for (const a of md5ab) console.log(`md5 ${a.sig} : ${a.grund}`);
   console.log(`\n${ab.length} contrôle(s) en écart, ${md5ab.length} md5 en écart (${soll.length} fonctions).`);

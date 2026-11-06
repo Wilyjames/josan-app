@@ -5,8 +5,12 @@
 //  l'ordre de REIHE, puis les contrôles en lecture seule et le md5 attendu.
 //  Ensuite : rejeu (idempotence), mauvais ordre (120100 après 120500) VU par le
 //  kit, et le Notschalter B1.
+//  140300 (anrufen) : si elle est dans l'arbre, le monde « avant » la saute
+//  aussi (sa garde exige 120500, Z-1), et la pose la joue JUSTE APRÈS le lot,
+//  comme le kit (K-1) ; le contrôle 5 « m6 » est alors jugé. Sans elle, il ne
+//  l'est pas. Les contrôles passent par lectureSeule (mi-K1), comme en prod.
 //  Ce que PGlite ne peut pas montrer : le registre (contrôle 1, rempli par
-//  migration-anwenden) et le m6 de 140200/140300 (fichiers d'anrufen).
+//  migration-anwenden).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -15,33 +19,40 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import {
-  REIHE, planPruefen, dateiVon, kontrollenAusfuehren, kontrollUrteil, md5Pglite, md5Vergleich, MD5_DATEI, lotFunktionen,
+  REIHE, planPruefen, dateiVon, kontrollenAusfuehren, kontrollUrteil, md5Vergleich, MD5_DATEI, lotFunktionen, md5Sql,
+  lectureSeule, letztesErgebnis,
 } from "../../../scripts/pose/droits-fuites-kit.mjs";
 
 const LOT = REIHE.filter((z) => z.lot === "droits-fuites").map((z) => dateiVon(z.version));
+const F140300 = dateiVon("20261106140300");                // null si 140300 n'est pas dans l'arbre
+const mit140300 = Boolean(F140300);
 let db;
 
-const kontrollen = () => kontrollenAusfuehren(async (q) => (await db.query(q)).rows);
-const urteil = async () => kontrollUrteil(await kontrollen(), { mit140300: false, registre: false });
-const md5ab = async () => md5Vergleich(await md5Pglite(db), JSON.parse(fs.readFileSync(MD5_DATEI, "utf8")));
+/** Comme le kit : le lot dans l'ordre, puis 140300 juste après s'il est là. */
+const poser = async (liste) => { for (const f of liste) await spielen(db, f); if (mit140300) await spielen(db, F140300); };
+const lesen = async (q) => letztesErgebnis((await db.exec(lectureSeule(q))).map((r) => r.rows));
+const kontrollen = () => kontrollenAusfuehren(lesen);
+const urteil = async () => kontrollUrteil(await kontrollen(), { mit140300, registre: false });
+const md5ab = async () => md5Vergleich(await lesen(md5Sql(lotFunktionen())), JSON.parse(fs.readFileSync(MD5_DATEI, "utf8")), { mit140300 });
 const zeile = async (praefix) => (await kontrollen()).find((z) => String(z.controle).startsWith(praefix));
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!LOT.includes(f)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!LOT.includes(f) && f !== F140300) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
 }, 900000);
 afterAll(async () => { await db?.close(); });
 
 describe("DROITS-FUITES · kit de pose", () => {
-  it("plan : 7 fichiers, ordre numérique, 120100 et 120300 avant 120500, 120510 après ; 140300 absente → signalée", () => {
+  it("plan : 7 fichiers, ordre numérique, 120100 et 120300 avant 120500, 120510 après ; 140300 vue présente ou absente", () => {
     const p = planPruefen();
     expect(p.fehler).toEqual([]);
     expect(LOT.every(Boolean)).toBe(true);
     expect(LOT).toHaveLength(7);
-    expect(p.ohne140300).toBe(true);
+    expect(LOT).not.toContain(F140300);
+    expect(p.ohne140300).toBe(!mit140300);
     expect(lotFunktionen()).toContain("glocke_meldungen");
   });
 
@@ -49,17 +60,31 @@ describe("DROITS-FUITES · kit de pose", () => {
     const ab = await urteil();
     expect(ab.length).toBeGreaterThan(10);
     expect(ab.map((z) => z.controle)).toContain("requête 7 en erreur");   // le contrôle 7 appelle 120500
+    expect(ab.filter((z) => String(z.controle).startsWith("10 greffe"))).toHaveLength(7);   // mi-K2 : aucune greffe avant
     expect((await md5ab()).length).toBeGreaterThan(10);
   }, 300000);
 
+  it("mi-K1 : la forme des contrôles rend le résultat de la requête et refuse toute écriture", async () => {
+    expect(await lesen("select 41 + 1 as x;")).toEqual([{ x: 42 }]);
+    await expect(db.exec(lectureSeule("insert into public.app_config (key, value) values ('df-kit-sonde', '1'::jsonb)")))
+      .rejects.toThrow(/read-only transaction/);
+    expect((await db.query("select count(*)::int as n from public.app_config where key = 'df-kit-sonde'")).rows[0].n).toBe(0);
+    expect(letztesErgebnis([{ a: 1 }])).toEqual([{ a: 1 }]);              // l'API ne rend que le dernier résultat
+    expect(letztesErgebnis([[], [{ a: 1 }]])).toEqual([{ a: 1 }]);        // ou la liste des résultats
+  });
+
   it("pose dans l'ordre du kit, sur des données déjà là : contrôles et md5 conformes", async () => {
-    for (const f of LOT) await spielen(db, f);
+    await poser(LOT);
     expect(await urteil()).toEqual([]);
     expect(await md5ab()).toEqual([]);
+    const greffes = (await kontrollen()).filter((z) => String(z.controle).startsWith("10 greffe"));
+    expect(greffes.map((z) => z.obtenu)).toEqual(Array(7).fill(true));              // mi-K2 : les 7 greffes vues
+    expect((await kontrollen()).some((z) => z.controle === "5 glocke_meldungen m6 anrufen (après 140300)" && z.obtenu === true))
+      .toBe(mit140300);
   }, 600000);
 
-  it("rejeu des 7 fichiers : sans erreur, mêmes contrôles, mêmes md5", async () => {
-    for (const f of LOT) await spielen(db, f);
+  it("rejeu des 7 fichiers (et de 140300) : sans erreur, mêmes contrôles, mêmes md5", async () => {
+    await poser(LOT);
     expect(await urteil()).toEqual([]);
     expect(await md5ab()).toEqual([]);
   }, 600000);
@@ -69,7 +94,7 @@ describe("DROITS-FUITES · kit de pose", () => {
     const ab = await urteil();
     expect(ab.map((z) => z.controle)).toContain("5 glocke_zurueckziehen masque des pièces");
     expect((await md5ab()).map((a) => a.sig)).toContain("glocke_zurueckziehen(p_ids text[])");
-    await spielen(db, LOT[5]);                       // 120500 la redéfinit : retour au conforme
+    await poser([LOT[5]]);                           // 120500 la redéfinit (puis 140300 re-posée) : retour au conforme
     expect(await urteil()).toEqual([]);
     expect(await md5ab()).toEqual([]);
   }, 600000);

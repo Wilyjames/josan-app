@@ -112,3 +112,16 @@ union all
 select '9 cloches dokument_ablauf déjà chez des EL (info ; posées avant 120510)', null, (select count(*) > 0 from public.notifications n
          join public.profiles p on p.id = n.empfaenger_id
         where n.typ = 'dokument_ablauf' and n.ref_tabelle = 'ma_dokumente' and p.rolle::text = 'einsatzleiter');
+
+-- 10. (mi-K2) Les fonctions GREFFÉES par le lot (hors md5 : leur corps est celui de la base, motif remplacé) portent
+--     leur greffe. Une fonction absente rend faux (coalesce), jamais une erreur.
+select '10 greffe ' || g.sig || ' ⊃ ' || g.motif as controle, true as attendu,
+       position(g.motif in coalesce(pg_get_functiondef(to_regprocedure(g.sig)), '')) > 0 as obtenu
+  from (values
+    ('public.verlauf_seite(text, timestamptz, timestamptz, text, timestamptz, bigint, integer)', 'verlauf_med_verdeckt'),
+    ('public.verlauf_richtigstellungen(text, integer, text[])', 'verlauf_med_verdeckt'),
+    ('public.verlauf_zu_refs(text[], integer)', 'verlauf_med_verdeckt'),
+    ('public.event_log_partition_anlegen(date)', 'verlauf_med_verdeckt(aktion, ref_text, payload, tabelle)'),
+    ('public.app_state_ma_projektion(text, text, jsonb)', 'app_state_ma_ist_sicht'),
+    ('public.app_state_ma_projektion(text, text, jsonb)', 'verwaltung_dispo'),
+    ('public.app_state_eigen_schreiben(text, text, bigint)', 'verwaltung_dispo')) as g(sig, motif);
