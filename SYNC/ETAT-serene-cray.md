@@ -1,4 +1,4 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 04:52 Berlin
+# ÉTAT serene-cray (K2) — 2026-11-06 05:10 Berlin
 - PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
 - Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
 - **POUR WILFRID, À TON RÉVEIL : deux points qui ne sont pas de mon ressort** (dits au coordinateur à 04:40 Berlin).
@@ -59,7 +59,7 @@
   - Refs locales : 37c04f2f8 (s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7), **59643206f (tâche 4 sur ed9777fb2, option A, refs/serene/tache4-retour)**.
 - Il me reste :
   - le HOTFIX (priorité 1) ;
-  - 9 : **r355** : la relecture #1 (02:00 UTC) a REJETÉ le correctif 984f9621e.
+  - 9 : **r355 ACCEPTÉ** (relecture #2, 04:03 UTC) : **f5c64bac644590e0136e08d5aa522cfab0000288**, sur ca85b48a4. Voir « LIVRAISON r355 » en bas, avec le patch. Historique : la relecture #1 (02:00 UTC) avait REJETÉ le premier correctif, 984f9621e.
     - Le bloquant : le point (4) du coordinateur n'est pas tenu. La CSS servie n'est pas identique octet pour octet, commentaires mis à part, parce que les 19 feuilles de src/styles/refonte/ passent aussi par l'étape des blancs (cssLeerraumKuerzen). L'auteur l'avait décidé seul.
     - S'y ajoutent 4 mineurs : ④ trop étroit, la neutralité des blancs non gardée par le banc, le point (3) tenu au niveau des modules et pas des octets de dist, le motif « .+ » trop large.
     - Le tour 2 est en cours. Une fois le correctif accepté, je vérifie aussi, cueilli sur la tête de K3, que les commentaires de la refonte qui citent Wilfrid (GO 03:05 : basis.js:44, dispo.js:172, verwaltung.js:102) ne partent plus dans le paquet ;
@@ -603,3 +603,514 @@ Playwright, entrée `?dev=dispo`, tuile de profil « Administrator ». Lohn : vu
 - fait : 2 FAIL écran 26.11 instruits (k10-unterkunft-refus-kosten, fuhrpark ohne-grund zuordnen) = RECETTES FAUTIVES, aucun défaut produit, aucun commit ; constat remis à gate-sweep (ancre de navigation prise pour une action ; R33 conditionnelle non lue par grundWo).
 - fait : course 8, korrekturAnfordern ×2, nachweisErzeugt CLOSED MONTH, unterkunftVertrag.anlegen ×2 instruits = aucun défaut produit (preuves périmées jouées sur l'ancienne fiche ou sans l'adaptateur ; relectures de recette et imputation du juge) ; constats remis à gate-sweep, aucun commit.
 - fait : e09a1ad6e perf(diagnose) — registres servis sans les champs jamais lus (plugin de build, sources intactes) : transfert −5,6 %, froid Fast 3G −130 à −174 ms ; rendu prouvé identique (Tafel complète, 715+767 détails, ⑥, Proxy 2 453 rendus) ; vérificateur : accepté. Mesure : ≈2,8 s à froid dominé par le transfert ; JSON.parse écarté (eval ×2,5). Piste déploiement : br q11 précompressé (≈ −115 Ko).
+
+
+## LIVRAISON r355 (05:10 Berlin) — f5c64bac644590e0136e08d5aa522cfab0000288, ACCEPTÉ
+- **Ce qui est livré** : le filtre du plugin css-kommentare prend src/styles/** à toute profondeur, donc aussi la refonte. Le banc r355 lit le vrai plugin, branché par vite.config.js, et les octets du build.
+  - Rouge sur ca85 : ③ ④ ⑥ ⑦ ⑧, dont 188 commentaires dans stil-DMY4Xo0K.js.
+  - Vert sur le commit : 8/8, trois fois.
+  - Deux fichiers touchés : scripts/lib/css-kommentare.mjs et src/__tests__/r355-css-kommentare-build.test.js. Aucune ligne de src/styles/**, de styles.js, de qualitaet.js ni de vite.config.js.
+- **Relecture #2 : ACCEPTE.** Les 5 points du coordinateur sont rejoués, avec 17 mutants. Trois mineurs, non bloquants :
+  1. ⑧ bâtit le paquet dans vitest : un plugin branché seulement sous VITEST resterait vert. C'est une limite de l'instrument, non déclarée dans l'en-tête.
+  2. Le banc lance un build complet, ce qui alourdit la suite.
+  3. MIT_PALETTE_JETONS tokenise encore, en dev, les couleurs des commentaires. Effet nul aujourd'hui, et ce n'est pas ce commit.
+- **Sur B, je l'ai vérifié moi-même** : build local, `npx vite build`, aucun deploy ni réseau. B = 4bc7f3320, puis B + f5c64bac6 (arbre d6b98acf1). Nombre d'occurrences dans dist/assets/*.js :
+  | ce qu'on compte | B | B + r355 |
+  |---|---|---|
+  | « tous les textes s'adaptent à la largeur » (basis.js:44) | 1 | 0 |
+  | « où est la duplication et toutes les fonctions » (dispo.js:172) | 1 | 0 |
+  | « en-têtes de même largeur d'un écran à l'autre » (verwaltung.js:102) | 1 | 0 |
+  | « validée par Wilfrid », « choix « A » de Wilfrid » (kopf.js:64, :69) | 1 + 1 | 0 + 0 |
+  | commentaires CSS dans les chaînes de stil-*.js | 230 | 0 |
+  | « Wilfrid » en tout | 26 | 21 |
+  - Les 21 qui restent ne sont PAS des commentaires. Ce sont des données et des textes de l'app :
+    - le profil de démo (name `Wilfrid`) ;
+    - les textes du gate-sweep et du Wortlaut (« von Wilfrid entschieden », von:`Wilfrid`) ;
+    - la ligne de crédit « Romuald Wilfrid Nya » d'index.
+    Ils sont hors du périmètre de r355. Je les signale seulement.
+- **Cueillette** (git apply sur un index temporaire, objets seuls) :
+  - ca85b48a4 → arbre f30ff09ec, a1af85c58 → 05a07d07e, 4bc7f3320 → d6b98acf1. Les trois sont propres, comptes fixes tenus.
+  - ed9777fb2 (A) : conflit dans le banc (A n'a pas l'adaptation K3 ed1f9f0c5). A n'en a pas besoin : aucun fichier .js à profondeur ≥ 2 sous src/styles/ (B en a 19), et son plugin est le même blob 0efc91a13 que celui de la prod. Son filtre prend donc déjà toute sa feuille.
+- **Pas d'avance rapide possible sur ma branche** : claude/serene-cray-0ys45e @ ca26d741d n'est pas sur ca85 (base commune 40211a70b), et elle a l'ancien banc r355. D'où ce patch, à appliquer par `git am` sur ca85, a1af ou B :
+
+```
+From f5c64bac644590e0136e08d5aa522cfab0000288 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:42:10 +0100
+Subject: [PATCH] =?UTF-8?q?r355=20:=20le=20filtre=20du=20plugin=20prend=20?=
+ =?UTF-8?q?src/styles/**=20=C3=A0=20toute=20profondeur=20;=20le=20banc=20l?=
+ =?UTF-8?q?it=20le=20vrai=20plugin=20et=20les=20octets=20du=20build?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Cause : le plugin josan-css-kommentare (scripts/lib/css-kommentare.mjs) ne
+transformait que les ids /\/src\/styles(\.js|\/[^/]+\.js)$/, soit src/styles.js
+et les fichiers posés directement dans src/styles. Les 19 fichiers du
+sous-dossier src/styles/refonte/ (branché par qualitaet.js) n'étaient jamais
+nettoyés. Le banc r355 ③, adapté par K3, nettoyait sa copie de tout l'arbre par
+ses propres règles : vert sur une prémisse fausse (« le build en retire aussi
+les commentaires »), alors que son ④ épinglait le motif fautif.
+
+Preuve du défaut : le build de ca85b48a4 refait ici est celui de la prod
+(stil-DMY4Xo0K.js, index-BFaQpXmh.js et index.html identiques au cmp aux
+copies de la prod). stil-DMY4Xo0K.js (1 351 946 o) sert 188 commentaires CSS
+de refonte/ (14 441 caractères, 16 fichiers) ; la CSS servie (export t,
+1 480 099 car.) en compte 224 une fois évaluée (lohn.js répète les siens par
+portée).
+
+Reprise de 984f9621e, selon sa relecture : l'étape des blancs y gagnait
+refonte/ (la relecture mesurait 1 616 blancs changés dans la CSS servie :
+point 4 non tenu) ; ④ ne voyait pas une seconde garde du plugin ; aucune
+clause ne lisait les octets du build ; le motif « .+ » prenait tout .js sous un
+ancêtre nommé src/styles.
+
+Ce qui change (décision du coordinateur, 00:08 UTC, tenue point par point) :
+- css-kommentare.mjs : le filtre a une seule forme, cssKommentareFilter(id),
+  exportée et employée par le plugin : src/styles.js et tout fichier .js de
+  src/styles, à toute profondeur, sous la racine de CE dépôt seulement (un
+  dépôt cloné sous un dossier …/src/styles/ ne fait plus prendre toute l'app
+  ni node_modules). L'étape des blancs (P18-Zusatz) garde son périmètre
+  d'origine, exporté lui aussi (cssLeerraumFilter : src/styles.js et les
+  fichiers posés directement dans src/styles) : refonte/ ne perd que ses
+  commentaires. Les deux étapes elles-mêmes ne changent pas.
+- r355 lit le VRAI plugin (l'instance que vite.config.js branche) et le filtre
+  exporté :
+  ③ (c) la copie ne nettoie que ce que le vrai plugin prend ; chaque écart nommé ;
+  ④ le plugin, au build seulement, ne décide que par cssKommentareFilter : sur
+    les 5 828 modules de src et 16 ids de bord, il prend une sonde commentée si
+    et seulement si le filtre la prend (une seconde garde : rouge) ;
+  ⑥ (a) le filtre prend les 51 fichiers de styles, à toute profondeur, aucun des
+    5 777 autres modules de src, rien hors de la racine ; le périmètre des
+    blancs est l'ancien ;
+  ⑦ (b) passé par la transformation réelle, aucun fichier ne garde de
+    commentaire CSS, et la sortie est exactement la source moins ses
+    commentaires (refonte/) ou « commentaires, puis blancs » (ancien périmètre) ;
+  ⑧ (3) les octets du build : vite build (vite.config.js, en mémoire, rien
+    d'écrit) ; aucun morceau du paquet ne sert un commentaire CSS de src/styles.
+  Rouge sur le plugin de la prod (③ ④ ⑥ ⑦ ⑧ ; ⑧ : stil-DMY4Xo0K.js ← 16
+  fichiers de refonte/, 188 commentaires) et sur le correctif privé de celui du
+  filtre (③ ⑥ ⑦ ⑧, qui nomment les fichiers de refonte/) ; vert avec (8/8).
+- Aucune ligne de src/styles/ ni de src/styles.js n'est touchée : les
+  commentaires restent dans les sources, seul le build les retire.
+
+Build après (npx vite build, aucun déploiement) : stil-Twp_dYy5.js,
+1 337 123 o (−14 823 o ; gzip 225,26 → 217,75 kB), 0 commentaire CSS. Il est
+octet pour octet stil-DMY4Xo0K.js moins ses 188 commentaires
+(cssKommentareEntfernen appliqué au morceau d'avant : même sha256). Seul
+stil-*.js change de contenu ; 93 noms hachés changent (stil-*.js et la
+cascade de ses importeurs) : les 92 autres et index.html sont identiques aux
+noms près ; 56 fichiers gardent nom et contenu. Restent 10 commentaires CSS dans
+index-*.js : ceux de src/AuthGate.jsx, hors de src/styles, inchangés.
+
+Rendu (point 4) : la CSS servie, commentaires retirés, est identique octet pour
+octet avant et après — au paquet (export t de stil-*.js : 1 463 259 car. des
+deux côtés, même sha256) et aux modules (les 58 exports chaîne de src/styles.js
+et de src/styles/**, passés par le vrai plugin de chaque état, importés sous
+node : 58 identiques, 19 changent de texte, 896 commentaires → 0).
+
+Mutants (21, chacun appliqué puis annulé, banc au code nu, état remis vérifié) :
+- filtre remis à l'ancien motif : ③ ⑥ ⑦ ⑧ rouges ;
+- filtre trop étroit qui exclut refonte/side.js : ③ ⑥ ⑦ ⑧ ; qui exclut
+  refonte/qm.js (sans commentaire) : ⑥ ; limité à un sous-dossier, sans la
+  requête ?…, sans les barres \, non ancré (le motif « .+ » de 984f) : ⑥ ;
+- transformation qui laisse le premier commentaire de chaque partie :
+  ① ③ ④ ⑤ ⑥ ⑦ ⑧ ; plugin qui remet un seul commentaire (side.js, le logo) :
+  ⑦ ⑧ ; plugin qui ne retire les commentaires que dans l'ancien périmètre :
+  ③ ④ ⑥ ⑦ ⑧ ;
+- seconde garde du plugin sur refonte/qm.js (le M4c de la relecture, vert sur
+  984f) : ④ ⑥ ; plugin qui contourne le filtre exporté : ③ ④ ⑥ ⑦ ⑧ ;
+- blancs étendus à refonte/ (984f) : ⑦ ; blancs ôtés de l'ancien périmètre :
+  ⑦ ; périmètre des blancs élargi à toute profondeur : ⑥ ⑦ ;
+- vite.config.js sans le plugin : ③ ④ ⑥ ⑦ ⑧ ; plugin en serve : ③ ④ ⑤ ⑧ ;
+- commentaire ouvert à travers ${…} dans refonte/side.js : ③ ⑦ ⑧ ;
+- import ?raw d'une feuille de refonte/ dans main.jsx : ⑧ seul (index-*.js ←
+  refonte/side.js, 8) ; plugin tiers qui remet un commentaire au rendu de
+  stil : ⑧ seul ;
+- fichier de styles neuf dans un sous-sous-dossier (refonte/neu/) : pris,
+  8/8 verts (⑥ : 52 fichiers, dont 20 en sous-dossier).
+
+Voisins, un fichier à la fois (TZ=Europe/Berlin, --maxWorkers=1, code nu) :
+66 fichiers, 782 tests, tous verts — r355 ; k4-chunk-plan et r35-chunk-gruppen
+(vite.config.js) ; styles-zitate-verankert, wortlaut-444 (2),
+p0.design-premium, design.schrift-einheitlich, ui-bilanz-qm-breite, les 17
+lauf4/harmonie-* ; les bancs qui lisent vite.config.js ou parcourent
+src/__tests__ ; puis le banc du train (lauf4/{ecran-schirmnamen, kontrollen,
+kontrollen-motif, liens, ecran-befehle, invarianten-register,
+code-anker-register, leser-anker, leser-anker-tragen, leser-anker-uebertragen,
+leser-anker-poser, ecran-p5} et gate-sweep). Worktree propre après.
+
+Chaîne LAUF 4 (kontrollen au point fixe en 1 passage, liens ×4, profil-tage,
+joubar, leseplan, leser-anker ×3, leser-anker-poser, wortlaut-abdeckung, puis
+les deux portes liens --plan --controle et refus-motif-leer) jouée sans et
+avec ce commit : 16 codes 0 des deux côtés, les mêmes 14 artefacts, identiques
+à l'horodatage près (et à la tête jouée, « kopf » de JOUBAR-TABELLE.json).
+Comptes fixes intacts (App.jsx 22520, styles.js 21440, roles.js 1901,
+qualitaet.js 178, LohnBereich 2807, NachweisTab 644, nachweis.js 1373,
+lib/lohn.js 1441). Aucun déploiement.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpkV89sd4AC71H9msmg
+---
+ scripts/lib/css-kommentare.mjs                |  49 +++-
+ .../r355-css-kommentare-build.test.js         | 209 ++++++++++++++++--
+ 2 files changed, 234 insertions(+), 24 deletions(-)
+
+diff --git a/scripts/lib/css-kommentare.mjs b/scripts/lib/css-kommentare.mjs
+index 0efc91a13..6ba5ceb55 100644
+--- a/scripts/lib/css-kommentare.mjs
++++ b/scripts/lib/css-kommentare.mjs
+@@ -9,8 +9,12 @@
+ //  offener Kommentar über ein ${…} hinweg bleibt, wie er ist ; JS-Strings,
+ //  Regex und alles außerhalb von Template-Strings werden nie angefasst.
+ //  Banc : src/__tests__/r355-css-kommentare-build.test.js
++//  06.11.2026 · r355-2 : le filtre du plugin (cssKommentareFilter, en bas) prend
++//  src/styles/** à toute profondeur ; l'étape des blancs garde son périmètre.
+ // ============================================================
+ import { parseAst } from "vite";
++import fs from "node:fs";
++import { fileURLToPath } from "node:url";
+ 
+ const KOMMENTAR = /\/\*[\s\S]*?\*\//g;
+ 
+@@ -89,15 +93,54 @@ export function cssLeerraumKuerzen(code) {
+   return { code: aus, entfernt };
+ }
+ 
+-/** Vite : nur im Build, nur src/styles.js und src/styles/*.js (tablet.js … per ${…} eingefügt). */
++// 06.11.2026 · r355-2 (décision du coordinateur, 00:08 UTC) — LE FILTRE DU PLUGIN, SOUS SA SEULE FORME.
++// Mesuré sur la prod (ca85b48a4, stil-DMY4Xo0K.js) : l'ancien motif /\/src\/styles(\.js|\/[^/]+\.js)$/
++// ne prenait que src/styles.js et les fichiers posés directement dans src/styles ; les 19 fichiers du
++// sous-dossier refonte/ (branché par qualitaet.js) n'étaient jamais nettoyés : 188 commentaires CSS servis.
++// Le filtre est désormais exporté ; le plugin ci-dessous et le banc r355 emploient le même.
++//  · Il prend src/styles.js et tout fichier .js de src/styles, À TOUTE PROFONDEUR, et rien d'autre.
++//  · Il ne regarde que sous la racine de CE dépôt (celle de ce fichier, scripts/lib → ../..) : un dépôt
++//    cloné sous un dossier nommé …/src/styles/ ne fait pas transformer toute l'app ni node_modules.
++//  · L'étape des blancs (P18-Zusatz) garde son périmètre d'origine, src/styles.js et les fichiers posés
++//    directement dans src/styles : la CSS servie, commentaires retirés, reste identique octet pour
++//    octet (point 4 de la décision). L'étendre à refonte/ changerait des blancs servis : autre décision.
++const RACINE = (() => {
++  const r = fileURLToPath(new URL("../../", import.meta.url));
++  let echt = r;
++  try { echt = fs.realpathSync(r); } catch { echt = r; }
++  return echt.split("\\").join("/").replace(/\/$/, "");
++})();
++
++/** Le chemin d'un id de Vite sous la racine du dépôt (sans requête ?…, barres \ admises) ; null hors de la racine. */
++function sousRacine(id) {
++  const p = String(id).split("?")[0].split("\\").join("/");
++  return p.startsWith(RACINE + "/") ? p.slice(RACINE.length + 1) : null;
++}
++
++/** LE filtre du plugin : src/styles.js et tout fichier .js de src/styles, à toute profondeur (refonte/ compris).
++ *  `id` : l'identifiant de module que Vite passe à `transform` (chemin absolu). */
++export function cssKommentareFilter(id) {
++  const r = sousRacine(id);
++  return r !== null && /^src\/styles(?:\.js|\/(?:[^/]+\/)*[^/]+\.js)$/.test(r);
++}
++
++/** Le périmètre de l'étape des blancs, inchangé depuis P18-Zusatz : src/styles.js et les seuls fichiers .js
++ *  posés directement dans src/styles (pas les sous-dossiers). */
++export function cssLeerraumFilter(id) {
++  const r = sousRacine(id);
++  return r !== null && /^src\/styles(?:\.js|\/[^/]+\.js)$/.test(r);
++}
++
++/** Vite : seulement au build. Le plugin ne prend que ce que prend `cssKommentareFilter` : il en retire les
++ *  commentaires CSS ; puis, dans le seul périmètre de `cssLeerraumFilter`, les blancs (tablet.js … insérés par ${…}). */
+ export function cssKommentarePlugin() {
+   return {
+     name: "josan-css-kommentare",
+     apply: "build",
+     transform(code, id) {
+-      if (!/\/src\/styles(\.js|\/[^/]+\.js)$/.test(id.split("?")[0].split("\\").join("/"))) return null;
++      if (!cssKommentareFilter(id)) return null;
+       const k = cssKommentareEntfernen(code);
+-      const l = cssLeerraumKuerzen(k.code);
++      const l = cssLeerraumFilter(id) ? cssLeerraumKuerzen(k.code) : { code: k.code, entfernt: 0 };
+       return k.entfernt + l.entfernt ? { code: l.code, map: null } : null;
+     },
+   };
+diff --git a/src/__tests__/r355-css-kommentare-build.test.js b/src/__tests__/r355-css-kommentare-build.test.js
+index edebcbd11..04142a11d 100644
+--- a/src/__tests__/r355-css-kommentare-build.test.js
++++ b/src/__tests__/r355-css-kommentare-build.test.js
+@@ -19,6 +19,25 @@
+ //     dieselben Regeln in derselben Reihenfolge (minifiziert gleich) ;
+ //     geschützt : Strings, url(…), Leerraum neben , : + > ~ ( ) (nach Komma : lightningcss
+ //     hält in color-mix(… var() …) den Leerraum als Token — darum bleibt er).
++//
++// 06.11.2026 · r355-2 (décision du coordinateur, 00:08 UTC) — LE BANC LIT LE VRAI FILTRE, ET LES OCTETS DU BUILD.
++//   Mesuré sur la prod (ca85b48a4, stil-DMY4Xo0K.js) : le filtre du plugin ne prenait que src/styles.js et
++//   les fichiers posés directement dans src/styles ; les 19 fichiers de src/styles/refonte/ n'étaient jamais
++//   nettoyés et le paquet servi portait leurs 188 commentaires CSS. ③ restait vert : sa copie nettoyait tout
++//   l'arbre par ses propres règles, pas par celles du plugin.
++//   Le filtre a UNE forme, `cssKommentareFilter` (scripts/lib/css-kommentare.mjs), que le plugin emploie.
++//   Le banc lit CE filtre, et le VRAI plugin : l'instance que vite.config.js branche.
++//   ③ (c) la copie ne nettoie plus que ce que le vrai plugin prend ; le reste, et l'égalité de chaque export
++//     avec l'original sans ses commentaires, comme avant ;
++//   ④ le plugin, au build seulement, ne décide QUE par cssKommentareFilter : sur chaque module de src et sur
++//     des ids de bord, il prend une sonde commentée si et seulement si le filtre la prend ;
++//   ⑥ (a) le filtre prend chaque fichier .js de src/styles, à toute profondeur, et rien d'autre (ni hors de
++//     src/styles, ni hors de la racine du dépôt) ; l'étape des blancs garde son périmètre d'origine ;
++//   ⑦ (b) passé par la transformation RÉELLE du plugin, chaque fichier ne garde aucun commentaire CSS, et n'y
++//     perd rien d'autre : refonte/ ne perd que ses commentaires — la CSS servie, commentaires retirés, reste
++//     donc identique octet pour octet (point 4) ;
++//   ⑧ (3) les OCTETS du build : `vite build` (vite.config.js, en mémoire, rien d'écrit) ; aucun morceau du
++//     paquet ne sert un commentaire CSS d'un fichier de src/styles. Rouge sur ca85b48a4 (refonte/), vert après.
+ // ============================================================
+ import { describe, it, expect } from "vitest";
+ import fs from "node:fs";
+@@ -26,10 +45,35 @@ import path from "node:path";
+ import process from "node:process";
+ import os from "node:os";
+ import { pathToFileURL } from "node:url";
+-import { cssKommentareEntfernen, cssLeerraumKuerzen, cssLeerraumTeil } from "../../scripts/lib/css-kommentare.mjs";
++import { build, parseAst } from "vite";
++import * as CK from "../../scripts/lib/css-kommentare.mjs";
++import config from "../../vite.config.js";
+ import { transform } from "lightningcss";
+ import { Buffer } from "node:buffer";
+ 
++const { cssKommentareEntfernen, cssLeerraumKuerzen, cssLeerraumTeil } = CK;
++
++// r355-2 : la racine ; src/styles.js et chaque fichier .js de src/styles, à toute profondeur (chemins absolus, comme les ids de Vite).
++const RACINE = process.cwd();
++const STILE = path.join(RACINE, "src/styles");
++const STYLES_JS = path.join(RACINE, "src/styles.js");
++const alleStile = () => [STYLES_JS, ...fs.readdirSync(STILE, { recursive: true }).map((r) => path.join(STILE, r))
++  .filter((p) => p.endsWith(".js") && fs.statSync(p).isFile()).sort()];
++const rel = (p) => path.relative(RACINE, p).split(path.sep).join("/");
++// Le périmètre des blancs que la décision garde (P18-Zusatz) : src/styles.js et les fichiers posés directement dans src/styles.
++const blancsGardes = (p) => p === STYLES_JS || path.dirname(p) === STILE;
++// Le VRAI plugin : l'instance que vite.config.js branche, celle que Vite appelle au build.
++const PLUGIN = (config.plugins || []).flat(Infinity).find((p) => p && p.name === "josan-css-kommentare");
++// Ce que le vrai plugin prend, lu sur son comportement : une sonde qui porte un commentaire CSS en ressort sans lui.
++const SONDE = "export const SONDE = `.sonde{color:red}/* sonde r355 */.sonde-b{top:0}`;\n";
++const nimmt = (id) => { const r = PLUGIN && PLUGIN.transform(SONDE, id); return !!r && !r.code.includes("/* sonde r355 */"); };
++// Des ids de bord : ce que Vite peut passer (requête, barres de Windows), un sous-sous-dossier ; des voisins de nom ;
++// et des chemins hors de la racine du dépôt (un dépôt cloné sous un dossier …/src/styles/, un autre dépôt).
++const ID_PRIS = [STILE + "/refonte/side.js?import", (STILE + "/refonte/side.js").split("/").join("\\"), STILE + "/a/b/c.js", STYLES_JS + "?v=1"];
++const ID_LAISSES = [RACINE + "/src/styles.jsx", STILE + "/a.jsx", STILE + "/a.css", RACINE + "/src/stylesheet.js", RACINE + "/src/styles2/a.js",
++  RACINE + "/src/lib/styles.js", RACINE + "/src/styles.json", RACINE + "/node_modules/x/src/styles/a.js", "/x/src/styles/klon/src/App.js",
++  "/x/src/styles/klon/node_modules/react/index.js", "/x/src/styles/a.js", path.dirname(RACINE) + "/autre/src/styles/a.js"];
++
+ /** CSS-bewusst : Kommentare außerhalb von "…"/'…' entfernen. */
+ function cssOhneKommentare(s) {
+   let aus = ""; let i = 0; let q = null;
+@@ -43,6 +87,35 @@ function cssOhneKommentare(s) {
+   return aus;
+ }
+ 
++/** r355-2 : les commentaires CSS d'un code, lus sur l'arbre comme le plugin les lit.
++ *  Sans `paquet` : chaque « /* » des gabarits, commentaire complet ou ouvert jusqu'au bout du morceau (⑦).
++ *  Avec `paquet` (les octets du build, ⑧) : les commentaires COMPLETS des gabarits et des chaînes — le code minifié
++ *  porte aussi des « /* » qui n'ouvrent rien (accept="image/*", motifs de fichiers). */
++function kommentareImCode(code, paquet = false) {
++  const aus = [];
++  const geh = (k) => {
++    if (!k || typeof k !== "object") return;
++    if (Array.isArray(k)) { k.forEach(geh); return; }
++    const s = k.type === "TemplateElement" ? code.slice(k.start, k.end) : (paquet && k.type === "Literal" && typeof k.value === "string" ? k.value : null);
++    if (s && s.includes("/*")) aus.push(...(s.match(paquet ? /\/\*[\s\S]*?\*\//g : /\/\*(?:[\s\S]*?\*\/|[\s\S]*$)/g) || []));
++    for (const [n, v] of Object.entries(k)) if (n !== "parent" && v && typeof v === "object") geh(v);
++  };
++  geh(parseAst(code));
++  return aus;
++}
++
++/** r355-2 : le build, tel que `npx vite build` le fait (vite.config.js, NODE_ENV=production), mais en mémoire : rien n'est écrit. */
++async function bauen() {
++  const vorher = process.env.NODE_ENV;
++  process.env.NODE_ENV = "production";
++  try {
++    const r = await build({ configFile: path.join(RACINE, "vite.config.js"), root: RACINE, logLevel: "silent", build: { write: false } });
++    return [].concat(r).flatMap((o) => o.output);
++  } finally {
++    if (vorher === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = vorher;
++  }
++}
++
+ 
+ // 28.10.2026 (EXT-27) : die ausgewertete Kopie liegt NICHT mehr in src/ (parallel laufende Bänke, die src/ durchsuchen —
+ // gate-sweep —, fanden sie und lasen sie nach dem Löschen : ENOENT). Sie liegt im System-Temp ; ihre relativen
+@@ -71,7 +144,7 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
+     expect(cssKommentareEntfernen(ein).code).toBe(ein);
+   });
+ 
+-  it("③ src/styles.js und src/styles/*.js : derselbe CSS ohne Kommentare, > 500 KB kürzer", async () => {
++  it("③ src/styles.js und src/styles/**/*.js : derselbe CSS ohne Kommentare, > 500 KB kürzer", async () => {
+     const lade = async (rel) => {
+       const pfad = path.join(process.cwd(), rel);
+       const { code, entfernt } = cssKommentareEntfernen(fs.readFileSync(pfad, "utf8"));
+@@ -91,18 +164,22 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
+     // `wieImBuild` bindet sie ohne Kommentare ein, wie der Build : DER Text muss gleich dem Original ohne alle
+     // Kommentare sein. Kein Geschwister zählt doppelt in rest.
+     const wieImBuild = async (f) => {
+-      const dir = path.join(process.cwd(), "src/styles");
++      const dir = STILE;
+       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "r355-css-"));
+       try {
+         // 05.11.2026 · refonte (K3) : src/styles/refonte/ est un SOUS-DOSSIER branché par
+-        // qualitaet.js (« ./refonte/index.js ») ; le build en retire aussi les commentaires.
+-        // La copie descend donc dans les sous-dossiers, au même chemin relatif. Banc rouge
+-        // depuis 8a8b22ce2 (point d'accroche de la refonte), noté dans la passation à K3.
++        // qualitaet.js (« ./refonte/index.js ») ; la copie descend donc dans les sous-dossiers,
++        // au même chemin relatif. Banc rouge depuis 8a8b22ce2 (point d'accroche de la refonte),
++        // noté dans la passation à K3.
++        // 06.11.2026 · r355-2 : K3 écrivait ici « le build en retire aussi les commentaires » ; c'était
++        // faux sur la prod (ca85b48a4) : le filtre du plugin ne prenait pas refonte/. La copie ne nettoie
++        // donc plus tout l'arbre par ses propres règles : seulement ce que prend le VRAI plugin (nimmt).
+         const copier = (von, nach) => {
+           for (const e of fs.readdirSync(von, { withFileTypes: true })) {
+             if (e.isDirectory()) { fs.mkdirSync(path.join(nach, e.name)); copier(path.join(von, e.name), path.join(nach, e.name)); continue; }
+             if (!/^[^.]+\.js$/.test(e.name)) continue;
+-            const { code } = cssKommentareEntfernen(fs.readFileSync(path.join(von, e.name), "utf8"));
++            const quelle = path.join(von, e.name); const roh = fs.readFileSync(quelle, "utf8");
++            const code = nimmt(quelle) ? cssKommentareEntfernen(roh).code : roh;
+             fs.writeFileSync(path.join(nach, e.name), code.replace(/(from\s+|import\()(["'])(\.\.\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(von, rel)).href + q));
+           }
+         };
+@@ -110,30 +187,36 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
+         return await import(pathToFileURL(path.join(tmp, f)).href + "?t=" + Date.now());
+       } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+     };
+-    let rest = 0;
++    let rest = 0; const abweichend = [];
+     // 05.11.2026 · refonte (K3) : les fichiers du sous-dossier src/styles/refonte/ comptent aussi
+-    // leurs propres commentaires (le build les retire comme les autres).
+-    const dateien = fs.readdirSync(path.join(process.cwd(), "src/styles"), { withFileTypes: true }).flatMap((e) =>
+-      e.isDirectory() ? fs.readdirSync(path.join(process.cwd(), "src/styles", e.name)).filter((x) => /^[^.]+\.js$/.test(x)).map((x) => e.name + "/" + x)
+-        : (/^[^.]+\.js$/.test(e.name) ? [e.name] : []));
++    // leurs propres commentaires. 06.11.2026 · r355-2 : à toute profondeur, comme ⑥ ; chaque écart nommé.
++    const dateien = alleStile().slice(1).map((p) => path.relative(STILE, p).split(path.sep).join("/"))
++      .filter((r) => /^[^.]+\.js$/.test(path.basename(r)));
+     for (const f of dateien) {
+       const t = await lade("src/styles/" + f);
+       const b = await wieImBuild(f);
+       for (const [k, v] of Object.entries(t.original)) {
+-        if (typeof v === "string") { expect(b[k], f + "#" + k).toBe(cssOhneKommentare(v)); rest += v.length - t.ohne[k].length; }
+-        else expect(JSON.stringify(b[k]), f + "#" + k).toBe(JSON.stringify(v));
++        if (typeof v === "string") { if (b[k] !== cssOhneKommentare(v)) abweichend.push(f + "#" + k); rest += v.length - t.ohne[k].length; }
++        else if (JSON.stringify(b[k]) !== JSON.stringify(v)) abweichend.push(f + "#" + k + " (pas une chaîne)");
+       }
+     }
++    expect(abweichend, "exports dont le CSS, tel que le build le sert, n'est pas l'original sans ses commentaires").toEqual([]);
+     expect(st.ohne.css.length - cssOhneKommentare(st.ohne.css).length).toBeLessThanOrEqual(rest);
+   }, 60000);
+ 
+-  it("④ vite.config.js : Plugin für den Build, nur styles.js", () => {
+-    const V = fs.readFileSync(path.join(process.cwd(), "vite.config.js"), "utf8");
+-    expect(V).toMatch(/import \{ cssKommentarePlugin \} from '\.\/scripts\/lib\/css-kommentare\.mjs'/);
+-    expect(V).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)\]/);
+-    const SRC = fs.readFileSync(path.join(process.cwd(), "scripts/lib/css-kommentare.mjs"), "utf8");
+-    expect(SRC).toMatch(/apply: "build"/);
+-    expect(SRC).toContain("\\/src\\/styles(\\.js|\\/[^/]+\\.js)$");
++  it("④ vite.config.js : le VRAI plugin, au build seulement ; il ne décide QUE par cssKommentareFilter", () => {
++    // 06.11.2026 · r355-2 : plus d'épingle sur le texte (celle du motif épinglait le défaut) : le plugin est lu
++    // tel que vite.config.js le branche, et sur son comportement.
++    expect(PLUGIN, "vite.config.js ne branche pas le plugin josan-css-kommentare").toBeTruthy();
++    expect(PLUGIN.apply).toBe("build");
++    expect(typeof CK.cssKommentareFilter, "le filtre du plugin n'est pas exporté sous sa forme unique (cssKommentareFilter)").toBe("function");
++    // sur chaque module de src (feuilles de styles comprises) et sur les ids de bord : le plugin prend une sonde
++    // commentée SI ET SEULEMENT SI le filtre la prend — une seconde garde, un motif à lui, un contournement : rouge.
++    const src = path.join(RACINE, "src");
++    const ids = [...fs.readdirSync(src, { recursive: true }).map((r) => path.join(src, r)).filter((p) => /\.(m?js|jsx)$/.test(p)), ...ID_PRIS, ...ID_LAISSES];
++    expect(ids.length).toBeGreaterThan(1000);
++    const uneinig = ids.filter((id) => nimmt(id) !== CK.cssKommentareFilter(id)).map((id) => `${id.startsWith(RACINE) ? rel(id) : id} : plugin ${nimmt(id) ? "prend" : "laisse"}, filtre ${CK.cssKommentareFilter(id) ? "prend" : "laisse"}`);
++    expect(uneinig, "ids où le plugin ne suit pas cssKommentareFilter").toEqual([]);
+   });
+ 
+   it("⑤ Leerraum : nur Leerraum weg, dieselben Regeln (lightningcss), Strings / url / Kombinatoren geschützt", async () => {
+@@ -160,4 +243,88 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
+     expect(ma === mb).toBe(true);
+     console.log(`P18 Leerraum : ${l.entfernt} Zeichen weniger in styles.js (nach ${k.entfernt} Kommentarzeichen)`);
+   }, 120000);
++
++  it("⑥ (a) le VRAI filtre du plugin prend chaque fichier .js de src/styles, à toute profondeur — et rien d'autre", () => {
++    const stile = alleStile();
++    expect(stile.length).toBeGreaterThan(40);
++    expect(stile.some((p) => p.includes(path.sep + "refonte" + path.sep))).toBe(true);
++    // lu deux fois : sur le comportement du vrai plugin (une sonde commentée) et sur le filtre exporté qu'il emploie
++    const filterDa = typeof CK.cssKommentareFilter === "function";
++    expect({
++      plugin: stile.filter((p) => !nimmt(p)).map(rel),
++      filtre: filterDa ? stile.filter((p) => !CK.cssKommentareFilter(p)).map(rel) : ["cssKommentareFilter n'est pas exporté"],
++    }, "fichiers de styles que le build sert avec leurs commentaires").toEqual({ plugin: [], filtre: [] });
++    for (const id of ID_PRIS) expect(CK.cssKommentareFilter(id), id).toBe(true);
++    // et rien d'autre : aucun module de src hors de src/styles, aucun voisin de nom, rien hors de la racine du dépôt
++    const src = path.join(RACINE, "src");
++    const ausserhalb = fs.readdirSync(src, { recursive: true }).map((r) => path.join(src, r))
++      .filter((p) => /\.(m?js|jsx)$/.test(p) && p !== STYLES_JS && !p.startsWith(STILE + path.sep));
++    expect(ausserhalb.length).toBeGreaterThan(1000);
++    expect(ausserhalb.filter((p) => CK.cssKommentareFilter(p)).map(rel)).toEqual([]);
++    for (const id of ID_LAISSES) expect(CK.cssKommentareFilter(id), id).toBe(false);
++    // l'étape des blancs garde son périmètre (P18-Zusatz) : src/styles.js et les fichiers posés directement dans
++    // src/styles ; un sous-dossier ne perd que ses commentaires (point 4 : la CSS servie ne change pas d'un blanc)
++    expect(typeof CK.cssLeerraumFilter, "le périmètre des blancs n'est pas exporté (cssLeerraumFilter)").toBe("function");
++    expect(stile.filter((p) => CK.cssLeerraumFilter(p) !== blancsGardes(p)).map(rel)).toEqual([]);
++    const tief = stile.filter((p) => !blancsGardes(p));
++    expect(tief.length).toBeGreaterThan(0);
++    console.log(`r355-2 ⑥ : ${stile.length} fichiers de styles, tous pris (dont ${tief.length} en sous-dossier : commentaires seulement) ; ${ausserhalb.length} modules hors de src/styles, aucun pris`);
++  });
++
++  it("⑦ (b) passé par la transformation RÉELLE du plugin, chaque fichier ne garde aucun commentaire CSS — et n'y perd rien d'autre", () => {
++    // les « /* » des gabarits (TemplateElement), lus sur l'arbre comme le fait le plugin : complets ou ouverts
++    const zaehle = (code) => kommentareImCode(code).length;
++    const restent = []; const autrement = []; let vorher = 0;
++    for (const p of alleStile()) {
++      const roh = fs.readFileSync(p, "utf8");
++      const r = PLUGIN ? PLUGIN.transform(roh, p) : null;
++      const aus = r ? r.code : roh;
++      vorher += zaehle(roh);
++      const n = zaehle(aus);
++      if (n) restent.push(`${rel(p)} : ${n} commentaire(s) CSS restent${r ? "" : " (fichier non transformé)"}`);
++      // ce que la décision fixe : les commentaires partent de chaque fichier ; les blancs, là seulement où P18-Zusatz
++      // les raccourcissait déjà. Ailleurs (refonte/), la sortie est la source moins ses commentaires, octet pour octet.
++      const ohne = cssKommentareEntfernen(roh).code;
++      const soll = blancsGardes(p) ? cssLeerraumKuerzen(ohne).code : ohne;
++      if (aus !== soll) autrement.push(`${rel(p)} : ${blancsGardes(p) ? "la sortie n'est pas « commentaires, puis blancs » (P18)" : "la sortie n'est pas la source moins ses commentaires (point 4)"}`);
++    }
++    expect(vorher).toBeGreaterThan(2000);
++    expect({ restent, autrement }, "fichiers dont le build sert encore des commentaires CSS, ou que le plugin change autrement").toEqual({ restent: [], autrement: [] });
++  }, 60000);
++
++  it("⑧ (3) les OCTETS du build : vite build (vite.config.js, en mémoire) ne sert plus aucun commentaire CSS de src/styles/**", async () => {
++    const sortie = await bauen();
++    const chunks = sortie.filter((o) => o.type === "chunk");
++    const istStil = (id) => { const p = String(id).split("?")[0]; return p === STYLES_JS || p.startsWith(STILE + path.sep); };
++    const stilModule = [...new Set(chunks.flatMap((c) => Object.keys(c.modules).filter(istStil)))];
++    expect(stilModule.length, "le paquet porte les feuilles de src/styles").toBeGreaterThan(40);
++    // Chaque morceau, lu sur ses octets (gabarits et chaînes du code final) : un commentaire CSS servi doit venir d'un
++    // module HORS de src/styles du même morceau (son code rendu le porte, ex. src/AuthGate.jsx). Sinon il est nommé,
++    // avec le fichier de src/styles qui le porte (« ? » : aucun — un autre plugin l'aurait ajouté).
++    const servis = {}; const fremde = {}; let serviert = 0;
++    for (const c of chunks) {
++      const kom = kommentareImCode(c.code, true);
++      if (!kom.length) continue;
++      const mods = Object.entries(c.modules);
++      const fremd = mods.filter(([id]) => !istStil(id));
++      for (const k of kom) {
++        serviert++;
++        const traeger = fremd.find(([, m]) => (m.code || "").includes(k));
++        if (traeger) { const t = rel(String(traeger[0]).split("?")[0]); fremde[t] = (fremde[t] || 0) + 1; continue; }
++        const von = mods.filter(([id, m]) => istStil(id) && (m.code || "").includes(k)).map(([id]) => rel(String(id).split("?")[0]));
++        const s = `${c.fileName} ← ${von.join(", ") || "?"}`;
++        servis[s] = (servis[s] || 0) + 1;
++      }
++    }
++    // et les autres fichiers du paquet (index.html …) : aucun commentaire tiré d'une feuille de src/styles
++    const ausStilen = new Set(alleStile().flatMap((p) => kommentareImCode(fs.readFileSync(p, "utf8"), true)));
++    expect(ausStilen.size).toBeGreaterThan(1000);
++    for (const a of sortie.filter((o) => o.type === "asset")) {
++      const text = typeof a.source === "string" ? a.source : (/\.(html|css|m?js|json|svg|txt|webmanifest)$/.test(a.fileName) ? Buffer.from(a.source).toString("utf8") : "");
++      const n = (text.match(/\/\*[\s\S]*?\*\//g) || []).filter((k) => ausStilen.has(k)).length;
++      if (n) servis[`${a.fileName} ← (une feuille de src/styles)`] = n;
++    }
++    expect(servis, "commentaires CSS de src/styles/** que le paquet sert (morceau ← fichier : nombre)").toEqual({});
++    console.log(`r355-2 ⑧ : ${sortie.length} fichiers de build, ${stilModule.length} modules de src/styles (${ausStilen.size} commentaires distincts dans leurs sources, aucun servi) ; ${serviert} commentaire(s) CSS servi(s), tous d'un module hors de src/styles : ${JSON.stringify(fremde)}`);
++  }, 180000);
+ });
+-- 
+2.43.0
+```
