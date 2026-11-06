@@ -1,3 +1,9 @@
+# ÉTAT gate-sweep — 2026-11-06 04:58 UTC (quota en alerte : H2 seulement)
+- Le gel du staging est respecté. L'écran reste arrêté.
+- **H2** (wattdg6r8, ca85b48a4 seulement) : fusion 6 commits, lecture 5, file-comptes 8, planung 2. h2-ca85 n'est pas encore assemblé. Les agents travaillent encore : leur journal a bougé il y a moins de 6 min.
+- **Pour A, sim5 ⑨** : sur coord/train-A @ 737444c87, unterkunft/repository.js fait 2421 lignes au wc, soit 2422 au split, et 7aed5e9b6 y est. Mon commit **3c3577d6a** ne touche que le banc sim5 (+4/−1, épingle 2420 → 2422). Il se reprend en cherry-pick -x sur A et y efface ce rouge préexistant.
+- **Disque** : 9,0 Go.
+
 # ÉTAT gate-sweep — 2026-11-06 04:26 UTC (quota en alerte : H2 seulement)
 - Le gel du staging est respecté. L'écran reste arrêté.
 - **Intégration POUSSÉE** : claude/epic-hamilton-bfiuy1 @ **3c3577d6a**, en avance rapide depuis bc9717c47, sans force. La preuve sim5 (7aed5e9b6 +2/−0, même patch-id que 9cc0e8beb, 2420 + 2 = 2422) est dans le message du commit de tête, amendé avant le push. Elle va dans B seulement, selon COORD 05:03.
