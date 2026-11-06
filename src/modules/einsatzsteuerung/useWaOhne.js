@@ -7,16 +7,16 @@
 //  du module ; ce hook fait se re-rendre l'écran quand elle change (lecture ou
 //  écriture locale).
 // ============================================================
-import { useContext, useSyncExternalStore } from "react";
-import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
+import { useSyncExternalStore } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { waOhneHoeren, waOhneLaden, waOhneStand } from "./planSenden.js";
 
-//  Un écran rendu hors du fournisseur de l'app (bancs de rendu, aperçus) lit quand même la liste.
-let ersatz = null;
-const ersatzClient = () => (ersatz = ersatz || new QueryClient());
-
 export function useWaOhne() {
-  const qc = useContext(QueryClientContext);
-  useQuery({ queryKey: ["einsatzsteuerung", "waOhne"], queryFn: () => waOhneLaden(), staleTime: 30000 }, qc || ersatzClient());
+  //  Hors du fournisseur de l'app (bancs de rendu, aperçus), useQuery lève « No QueryClient » :
+  //  l'appel reste INCONDITIONNEL (l'ordre des hooks ne change pas d'un rendu à l'autre, le
+  //  fournisseur non plus) ; l'écran lit alors la dernière liste connue du module.
+  try {
+    useQuery({ queryKey: ["einsatzsteuerung", "waOhne"], queryFn: () => waOhneLaden(), staleTime: 30000 });
+  } catch { /* hors fournisseur : la liste connue du module suffit */ }
   return useSyncExternalStore(waOhneHoeren, waOhneStand, waOhneStand);
 }
