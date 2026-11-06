@@ -1,0 +1,59 @@
+// ============================================================
+//  06.11.2026 · LOT css-mobile — LE TÉLÉPHONE, ÉCRAN MITTEILUNGEN ET COQUE.
+//
+//  Ordre de Wilfrid (21:14Z) : « le CSS doit être corrigé ». Capture d'un
+//  Android à ~412 px, Mitteilungen de la Dispo. Six défauts, mesurés au
+//  navigateur par la sonde scripts/css-mobil/sonde.mjs (ROUGE avant, VERT
+//  après), à 360 / 390 / 412 px, clair et sombre :
+//
+//  ① LE TITRE COUPÉ « Mitteilun-gen ». Deux causes : la césure automatique
+//    (`hyphens:auto`, refonte/kopf.js ⑦) coupe le MOT, et cinq gestes de
+//    44 px ne laissent au titre que ~45 px à 360. Au téléphone étroit
+//    (≤ 430 px), deux gestes se replient dans le tiroir ☰, où ils existent
+//    déjà : « Tutorial » (premier article) et « Abmelden » (pied). Restent
+//    l'équipe, la cloche et la loupe. Le titre ne se césure plus : il passe
+//    à la ligne entre les mots s'il le faut (clause 270 ③), jamais au milieu.
+//  ② LA BARRE COLLANTE RECOUVRE. L'en-tête (titre + sélecteur KW) colle en
+//    haut ; ce que l'app amène à l'écran (scrollIntoView, ancres) se posait
+//    DESSOUS. Le défileur de la page réserve maintenant la hauteur de
+//    l'en-tête (`scroll-padding-top`), une ligne ou deux selon que la KW
+//    est là.
+//  ③ LE DOUBLE DÉFILEMENT. La file « Anfragen » était une lucarne de
+//    min(60vh,560px) (scrollFein.js, 04.11) dans une page qui défile : coupée
+//    au milieu d'une carte, le pied « Noch nicht gelesen » collé dessous.
+//    DÉCISION (lot css-mobile, autonomie) : au téléphone la file prend sa
+//    hauteur et c'est la page qui défile — l'ordre du 06.11 est le plus
+//    récent et porte sur cet écran précis. Au bureau et à la tablette, la
+//    borne des longues listes (Wortlaut 437/442, 04.11) reste.
+//  ④ LES BADGES IRRÉGULIERS. Nom, type et « Dringend » étaient frères d'une
+//    même rangée flexible : selon la longueur du nom, « Dringend » finissait
+//    seul sur une ligne. Au téléphone le nom prend sa ligne, les badges
+//    forment la rangée suivante et vont à la ligne proprement, avec un gap.
+//  ⑤ LE BAS SOUS LA BARRE. Le contenu réserve la barre du bas plus la zone
+//    sûre (`.mobbar-platz`) — la sonde le vérifie sur chaque écran.
+//  ①b LA SEMAINE TRONQUÉE. « KW 45 · 02.11-08.11.26 » finissait en « … »
+//    à 360 (19 px dans 203 px) : au téléphone étroit, 17 px (--fs-xl).
+//  ⑥ LE « 99+ » QUI DÉBORDE. Les pastilles des gestes étaient posées à
+//    -5 px, hors du bouton, et sortaient vers le haut. Au téléphone, elles
+//    se posent DANS le coin du bouton, en 16 px.
+//
+//  Fichier séparé, chargé en DERNIER par qualitaet.js : styles.js (21440),
+//  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
+//  seuls, aucune couleur en dur, aucun !important.
+// ============================================================
+export const MOBIL_FEIN_CSS = `
+@media screen and (max-width:620px){
+ .shell .main>.mainbar>.mainbar-t{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+ .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
+ html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
+ .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}
+ .mz-zeile-kopf{gap:var(--sp-1) 6px}
+ .mz-zeile-kopf>.mz-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+ .mz-schlange>.mz-hinweis{margin-top:var(--sp-3)}
+}
+@media screen and (max-width:430px){
+ .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
+ .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>.mbt:last-child{display:none}
+}
+`;
