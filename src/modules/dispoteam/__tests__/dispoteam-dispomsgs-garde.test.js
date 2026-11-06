@@ -15,6 +15,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { gelesenSetzen, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, aufgabeVermerkt, nachrichtBauen } from "../logic.js";
+import { zugestelltSetzen, reaktionUmschalten } from "../modern.js";
 
 const ICH = { email: "eva.einsatz@example.test", id: "k-eva", kontoId: "k-eva" };
 const TOM = { email: "tom.leiter@example.test", id: "k-tom" };
@@ -63,5 +65,31 @@ describe("dispomsgs-garde · le diff devient des RPC", () => {
     expect(koerper).toMatch(/rpcAusDiff\(/);
     expect(koerper).toMatch(/dispoRpc\(/);
     expect(src).not.toMatch(/KEINE Garde hier/);
+  });
+  it("les gestes RÉELS du client passent tous (aucun refus) : lu, zugestellt, réaction, réponse, tâche, Showroom", async () => {
+    const { rpcAusDiff } = await garde();
+    expect(rpcAusDiff(ALT, gelesenSetzen(ALT, ICH, ["d1"]), ICH)).toEqual([
+      ["dispo_nachricht_vermerken", { p_ids: ["d1"], p_was: "zugestellt" }], ["dispo_nachricht_vermerken", { p_ids: ["d1"], p_was: "gelesen" }]]);
+    expect(rpcAusDiff(ALT, zugestelltSetzen(ALT, ICH, ["d1", "d2"]), ICH)).toEqual([["dispo_nachricht_vermerken", { p_ids: ["d1", "d2"], p_was: "zugestellt" }]]);
+    const r1 = reaktionUmschalten(ALT, "d2", "❤️", ICH);
+    expect(rpcAusDiff(ALT, r1, ICH)).toEqual([["dispo_nachricht_reagieren", { p_id: "d2", p_emoji: "❤️" }]]);
+    const r2 = reaktionUmschalten(r1, "d2", "👍", ICH);
+    expect(rpcAusDiff(r1, r2, ICH)).toEqual([["dispo_nachricht_reagieren", { p_id: "d2", p_emoji: "👍" }]]);
+    expect(rpcAusDiff(r2, reaktionUmschalten(r2, "d2", "❤️", ICH), ICH)).toEqual([["dispo_nachricht_reagieren", { p_id: "d2", p_emoji: "❤️" }]]);
+    const F = [{ ...d1, art: "frage", antworten: ["Ja", "Nein"] }];
+    const fa = antwortSetzen(F, "d1", "Ja", ICH);
+    expect(rpcAusDiff(F, fa, ICH)).toEqual([["dispo_nachricht_feld", { p_id: "d1", p_was: "antwort", p_wert: "Ja" }]]);
+    expect(rpcAusDiff(fa, antwortenGesehen(fa, TOM, ICH), TOM)).toEqual([["dispo_nachricht_vermerken", { p_ids: ["d1"], p_was: "antwort_gesehen" }]]);
+    const av = aufgabeVermerkt(ALT, "d1", "a7");
+    expect(rpcAusDiff(ALT, av, ICH)).toEqual([["dispo_nachricht_feld", { p_id: "d1", p_was: "aufgabe_vermerkt", p_wert: "a7" }]]);
+    expect(rpcAusDiff(av, aufgabeErledigtSetzen(av, "d1"), ICH)).toEqual([["dispo_nachricht_feld", { p_id: "d1", p_was: "aufgabe_erledigt" }]]);
+    // Showroom (App.jsx) : un message avec readBy:[moi] et fromName ; puis « lu » par l'adresse seule.
+    const sr = { id: "s1", from: ICH.email, fromName: "Eva", to: [TOM.email], cc: [], text: "Showroom", ts: "2026-11-06T10:00:00Z", readBy: [ICH.email] };
+    expect(rpcAusDiff(ALT, [...ALT, sr], ICH)).toEqual([["dispo_nachricht_senden", { p_msg: { id: "s1", to: [TOM.email], cc: [], text: "Showroom", ts: "2026-11-06T10:00:00Z" } }]]);
+    expect(rpcAusDiff(ALT, [{ ...d1, readBy: [ICH.email] }, d2], ICH)).toEqual([["dispo_nachricht_vermerken", { p_ids: ["d1"], p_was: "gelesen" }]]);
+    // une Erinnerung encore planifiée, la mienne : annulée par la geste ; nachrichtBauen → senden
+    const mE = { ...nachrichtBauen({ id: "e9", von: ICH, an: [ICH], text: "Kran", art: "erinnerung", sichtbarAb: "2099-01-01T07:00:00Z" }), id: "e9" };
+    expect(rpcAusDiff([...ALT, mE], ALT, ICH)).toEqual([["dispo_nachricht_feld", { p_id: "e9", p_was: "absagen" }]]);
+    expect(rpcAusDiff(ALT, [...ALT, mE], ICH)[0][0]).toBe("dispo_nachricht_senden");
   });
 });

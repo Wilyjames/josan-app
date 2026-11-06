@@ -161,6 +161,50 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     await zuruecksetzen();
   });
 
+  it("⑥ les 15 profils Dispo lisent toujours la liste (aucune perte de lecture)", async () => {
+    const perdu = [];
+    for (const d of DROLES) {
+      const r = await als(K[d], async () => (await q("select count(*)::int n from public.app_state where key = $1", [KEY]))[0].n);
+      if (r !== 1) perdu.push(d);
+    }
+    expect(perdu).toEqual([]);
+  });
+
+  it("⑦ dispo_nachricht_feld : réponse du destinataire, tâche, annulation d'une Erinnerung encore planifiée par son auteur", async () => {
+    const F = { id: "f1", art: "frage", from: K.teamleiter.email, fromId: K.teamleiter.sub, to: [K.einsatzleiter.email], toIds: [K.einsatzleiter.sub], text: "Kommst du?", antworten: ["Ja", "Nein"], ts: "2026-11-06T07:00:00Z", readBy: [] };
+    const E = { id: "e1", art: "erinnerung", from: K.teamleiter.email, fromId: K.teamleiter.sub, to: [K.teamleiter.email], text: "Kran", sichtbarAb: "2099-01-01T07:00:00Z", ts: "2026-11-06T07:00:00Z", readBy: [] };
+    const E2 = { ...E, id: "e2", sichtbarAb: "2020-01-01T07:00:00Z" };
+    await q("update public.app_state set value = $1 where key = $2", [JSON.stringify([...ALT, F, E, E2]), KEY]);
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_feld('f1', 'antwort', 'Ja')")).ok).toBe(false);      // der Fragende antwortet nicht
+    expect((await rpc(K.einsatzleiter, "select public.dispo_nachricht_feld('f1', 'antwort', 'Vielleicht')")).ok).toBe(false);   // keine der Antworten
+    expect((await rpc(K.einsatzleiter, "select public.dispo_nachricht_feld('f1', 'antwort', 'Ja')")).ok).toBe(true);
+    expect((await rpc(K.lohn, "select public.dispo_nachricht_vermerken(array['f1'], 'antwort_gesehen')")).ok).toBe(true);
+    expect((await liste()).find((m) => m.id === "f1").antwort.gesehen).toBeUndefined();   // lohn n'est pas l'auteur
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_vermerken(array['f1'], 'antwort_gesehen')")).ok).toBe(true);
+    const f1 = (await liste()).find((m) => m.id === "f1");
+    expect([f1.antwort.wert, f1.antwort.von, !!f1.antwort.gesehen]).toEqual(["Ja", K.einsatzleiter.email, true]);
+    expect((await rpc(K.lohn, "select public.dispo_nachricht_feld('d1', 'aufgabe_vermerkt', 'a1')")).ok).toBe(false);
+    expect((await rpc(K.einsatzleiter, "select public.dispo_nachricht_feld('d1', 'aufgabe_vermerkt', 'a1')")).ok).toBe(true);
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_feld('d1', 'aufgabe_erledigt')")).ok).toBe(true);
+    expect((await liste()).find((m) => m.id === "d1").aufgabe).toMatchObject({ id: "a1", status: "erledigt" });
+    expect((await rpc(K.chefin, "select public.dispo_nachricht_feld('e1', 'absagen')")).ok).toBe(false);       // pas l'auteur
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_feld('e2', 'absagen')")).ok).toBe(false);   // déjà échue
+    expect((await rpc(K.teamleiter, "select public.dispo_nachricht_feld('e1', 'absagen')")).ok).toBe(true);
+    expect((await liste()).map((m) => m.id)).toEqual(["d1", "d2", "f1", "e2"]);
+    await zuruecksetzen();
+  });
+
+  it("⑧ service_role et la maintenance (sans JWT) écrivent toujours ; la migration se rejoue", async () => {
+    await q("update public.app_state set value = $1 where key = $2", [JSON.stringify(ALT), KEY]);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ role: "service_role" })]);
+    await q("update public.app_state set value = $1 where key = $2", [JSON.stringify(ALT), KEY]);
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
+    await spielen(db, "20261106150400_dispoteam_dispomsgs_garde.sql");
+    expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_00_dispomsgs_garde'"))[0].n).toBe(1);
+    expect(JSON.stringify(await liste())).toBe(JSON.stringify(ALT));
+  });
+
   it("⑤ MA, sans profil, désactivé ne lisent pas state:dispomsgs", async () => {
     const lisent = [];
     for (const name of ["ma", "ohne_profil", "deaktiviert"]) {
