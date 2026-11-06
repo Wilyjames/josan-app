@@ -1,0 +1,763 @@
+From d3e8001a72397de44756f74ef001cbd44ef23551 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 12:49:33 +0100
+Subject: [PATCH 2/4] =?UTF-8?q?H3=20chat=20et=20backup=20:=20un=20fil=20lu?=
+ =?UTF-8?q?=20en=20=C3=A9chec=20n'est=20jamais=20vid=C3=A9=20;=20sans=20fi?=
+ =?UTF-8?q?let,=20pas=20de=20restauration?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Audit prod (06.11.2026), lot H3, défauts chat/repository.js:1490 et backup.js:1693.
+- bloeckeVerschieben (duplication d'un Kasten, sans confirmation) : tout est
+  lu d'abord ; un fil lu en échec arrête tout le déplacement avant sa première
+  écriture (CHAT_VERSCHIEBEN_UNSICHER), index intact. Puis la cible d'abord, la
+  source ensuite ; une source absente n'écrit rien. Motif de H1.3 du hotfix.
+- backupWiederherstellen : si la photo d'avant ne se pose pas, la restauration
+  s'arrête avant sa première écriture (WIEDERHERSTELLUNG_OHNE_RUECKWEG). Elle ne
+  passe sans filet que sur une seconde confirmation explicite, ohneRueckweg:true.
+  S94 : ses deux cas sans filet passent ohneRueckweg ; son bloc C lève en tête
+  la garde de collision qu'un cas précédent laissait, et sous laquelle le cas
+  « aucun refus » posait en fait son filet en échec sans le voir.
+Aucune ligne décalée : les aides sont en fin de fichier.
+Deux bancs dont le faux magasin ne lit pas par préfixe (le filet n'y est jamais
+posé : agenten-nachspiel-sain-speicher, agenten-speicher-kollision) passent
+ohneRueckweg pour garder ce qu'ils mesurent (la coupure de la restauration).
+Bancs : h3-chat 1 rouge sur la base (cfb9bb5b4 ; ces fichiers sont identiques dans d61b5c158), 4/4 verts ; h3-backup 1 rouge, 3/3 verts ;
+S94 12/12. Mutants tués.
+
+Tour 2 (relecture adverse) : le filet d'AVANT ne tombe plus avec le neuf.
+vorWiederherstellungAblegen vidait l'index précédent puis écrasait des morceaux
+à noms fixes : une pose coupée perdait le retour de la restauration
+précédente, et le refus « rien n'a été écrasé » mentait. Les morceaux
+s'écrivent sous une génération neuve, l'index bascule en dernier, les morceaux
+d'avant ne partent qu'après. Un filet de l'ancienne forme se lit toujours.
+Banc h3-backup : +2 cas (dernier morceau refusé, index refusé), 1 rouge sur le
+tour 1, 5/5 verts ; mutants « génération fixe » et « vidage avant bascule » tués.
+
+S041-8 suit (accord du coordinateur) et garde ce qu'il protégeait : ① aucune
+écriture ne touche un morceau nommé par l'index avant la bascule, et l'index
+neuf est posé une fois, après tous ses morceaux ; ② pendant la pose, l'index
+debout nomme l'ancien filet ; ③ (neuf) à quelque morceau que la pose tombe, le
+filet lu est l'ancien, entier. Un mutant par propriété : génération fixe
+(mélange) tué par ① ③ ; vidage avant la bascule tué par ① ; index posé avant
+ses morceaux tué par ① ② ③.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...n-nachspiel-sain-speicher-und-spur.test.js |  10 +-
+ ...er-kollision-und-wiederherstellung.test.js |   8 +-
+ src/__tests__/bugs947/l04/S041-8.test.js      |  93 +++++++++++--
+ ...ohne-filet-keine-wiederherstellung.test.js | 122 ++++++++++++++++++
+ .../h3-chat-bloecke-verschieben.test.js       | 112 ++++++++++++++++
+ ...ederherstellung-glocke-und-abbruch.test.js |  16 ++-
+ src/lib/backup.js                             |  73 +++++++++--
+ src/modules/chat/repository.js                |  43 +++++-
+ 8 files changed, 433 insertions(+), 44 deletions(-)
+ create mode 100644 src/__tests__/h3-module/h3-backup-ohne-filet-keine-wiederherstellung.test.js
+ create mode 100644 src/__tests__/h3-module/h3-chat-bloecke-verschieben.test.js
+
+diff --git a/src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js b/src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js
+index d40ae9abe..47ac15062 100644
+--- a/src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js
++++ b/src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js
+@@ -225,7 +225,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
+       "state:antraege": [{ id: "a1" }], "plan:index": ["03.08-09.08.26"] });
+ 
+     let err = null;
+-    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
++    try { await backupWiederherstellen(p, { rolle: "master", ohneRueckweg: true }); } catch (e) { err = e; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(err, "elle jette : elle ne se tait pas").toBeTruthy();
+     expect(err.geschrieben, "0 clé posée avant la coupure").toBe(0);
+     expect(err.fehlgeschlagen, "et elle NOMME la clé qui a cassé").toBe("file:F1");
+@@ -245,7 +245,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
+       "state:fileindex": [{ id: "F1" }] });
+ 
+     let err = null;
+-    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
++    try { await backupWiederherstellen(p, { rolle: "master", ohneRueckweg: true }); } catch (e) { err = e; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(err).toBeTruthy();
+     expect(err.geschrieben).toBe(1);
+     expect(err.keys).toEqual(["file:F1"]);
+@@ -266,7 +266,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
+     const p = photo({ "plan:week:neu": { tag: "neu" }, "plan:index": ["neu"] });
+ 
+     let err = null;
+-    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
++    try { await backupWiederherstellen(p, { rolle: "master", ohneRueckweg: true }); } catch (e) { err = e; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(err, "elle jette encore").toBeTruthy();
+     expect(err.fehlgeschlagen).toBe("plan:index");
+     expect(err.geschrieben, "les semaines, elles, sont passées").toBeGreaterThan(0);
+@@ -297,7 +297,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
+       if (v !== undefined) p.version = v;
+       expect(backupPruefen(p), `version ${String(v)} : la porte a un motif`).toMatch(motif);
+       let err = null;
+-      try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
++      try { await backupWiederherstellen(p, { rolle: "master", ohneRueckweg: true }); } catch (e) { err = e; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+       expect(err, `version ${String(v)} : le refus est JETÉ, pas avalé`).toBeTruthy();
+       expect(String(err.message)).toMatch(motif);
+       expect(U.lies("state:wa"), "et le magasin n'a pas bougé d'une clé")
+@@ -308,7 +308,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
+     const bonne = { app: "josan-cockpit", typ: "backup", version: 2,
+       keys: { "state:wa": { nach: true } } };
+     expect(backupPruefen(bonne)).toBe(null);
+-    const r = await backupWiederherstellen(bonne, { rolle: "master" });
++    const r = await backupWiederherstellen(bonne, { rolle: "master", ohneRueckweg: true });   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(r.geschrieben).toBe(1);
+     expect(U.lies("state:wa")).toEqual({ nach: true });
+   });
+diff --git a/src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js b/src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js
+index 0c37b228c..6bd4d53e6 100644
+--- a/src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js
++++ b/src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js
+@@ -396,7 +396,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
+     // 11h00 — quelqu'un cree un projet, puis on decouvre que la matinee est
+     // a jeter : on restaure la photo de 10h00.
+     await S.sSet("state:projekte", [{ id: "P1", name: "Falsch angelegt" }]);
+-    const r = await B.backupWiederherstellen(foto, { rolle: "master" });
++    const r = await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true });   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(r.geschrieben, "la restauration a bien travaille").toBeGreaterThan(0);
+     // Or `if (v == null) continue` (l.282) saute precisement les magasins que
+     // la photo a vus vides. L'etat rendu n'est celui d'AUCUN instant : les
+@@ -433,7 +433,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
+     // `file:` ne sait pas attendre (n°416) — il JETTE, et la boucle s'arrete.
+     U.zustand.nurDateien = true;
+     let e = null;
+-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e = x; }
++    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(e, "la restauration s'est bien interrompue").toBeInstanceOf(Error);
+     // ⒜ AUCUN ORPHELIN. Le binaire part le PREMIER, donc il tombe le premier :
+     // ni son index, ni celui des semaines n'ont bouge. L'app n'affiche aucune
+@@ -456,7 +456,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
+     U.zustand.nurDateien = false;
+     U.zustand.verweigertAuf = new Set(["state:antraege"]);
+     let e2 = null;
+-    try { await B.backupWiederherstellen(foto, { rolle: "master" }); } catch (x) { e2 = x; }
++    try { await B.backupWiederherstellen(foto, { rolle: "master", ohneRueckweg: true }); } catch (x) { e2 = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(e2, "la coupure du milieu s'annonce aussi").toBeInstanceOf(Error);
+     expect(e2.geschrieben, "une cle est passee avant la coupure").toBe(1);
+     expect(e2.keys, "et elle est nommee").toEqual(["file:F1"]);
+@@ -491,7 +491,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
+     // bouge pas d'une cle. C'est le fait qui compte — un motif qui n'empeche
+     // rien ne vaut pas mieux qu'un silence.
+     let e = null;
+-    try { await B.backupWiederherstellen(ohne, { rolle: "master" }); } catch (x) { e = x; }
++    try { await B.backupWiederherstellen(ohne, { rolle: "master", ohneRueckweg: true }); } catch (x) { e = x; }   // H3 (06.11.2026) : ce faux magasin ne lit pas par préfixe, le filet ne se pose jamais — sans la seconde confirmation, la restauration s'arrêterait avant ce que ce banc mesure
+     expect(e, "la restauration refuse d'ouvrir").toBeInstanceOf(Error);
+     expect(e.message, "avec le motif de la porte").toMatch(/Versionsnummer/);
+     expect(U.lies(WA), "et rien n'est parti dans le magasin").toBeNull();
+diff --git a/src/__tests__/bugs947/l04/S041-8.test.js b/src/__tests__/bugs947/l04/S041-8.test.js
+index bef424732..56deb4565 100644
+--- a/src/__tests__/bugs947/l04/S041-8.test.js
++++ b/src/__tests__/bugs947/l04/S041-8.test.js
+@@ -33,39 +33,106 @@ beforeEach(async () => {
+ });
+ afterEach(() => { setzeSchreibBeobachter(null); setGlobalDemo(false); });
+ 
+-describe("BUGS-947 L04 · S041-8 · l index du filet part AVANT ses morceaux", () => {
+-  it("① l ancien index est invalide des la premiere ecriture, et le nouveau arrive en dernier", async () => {
++// ============================================================
++//  H3 · tour 2 (06.11.2026) — LE BUT RESTE, L ORDRE CHANGE. Les morceaux ne
++//  portent plus de noms fixes : chaque pose écrit sous une GÉNÉRATION neuve
++//  (`…:g:<gen>:t:<clef>`), que l index nomme. Un morceau nommé par l index
++//  debout n est donc plus jamais réécrit avant la bascule : l index n a plus à
++//  être invalidé d abord, et une pose coupée laisse le filet d AVANT entier
++//  (le retour de la restauration précédente n est plus perdu). Ce banc mesure
++//  le but, sans rien relâcher : aucun mélange n est jamais nommé.
++// ============================================================
++describe("BUGS-947 L04 · S041-8 · l index du filet ne nomme jamais un mélange", () => {
++  it("① aucun morceau nommé par l index debout n est écrit avant la bascule, et l index neuf est posé APRÈS tous ses morceaux", async () => {
+     const photo = await sammleBackup();
+     // Un filet d avant existe deja : c est lui qui mentirait.
+     await backupWiederherstellen(photo, { rolle: "master" });
+     expect(await vorWiederherstellungVoll(), "le premier filet est bien la").toBeTruthy();
++    const alt = MEM[VOR_WIEDERHERSTELLUNG_KEY];
+ 
+     const ordre = [];
+     setzeSchreibBeobachter((k) => { if (String(k).startsWith(FAMILLE)) ordre.push(String(k)); });
+     await backupWiederherstellen(photo, { rolle: "master" });
+     setzeSchreibBeobachter(null);
+ 
+-    const morceaux = ordre.filter((k) => k !== VOR_WIEDERHERSTELLUNG_KEY);
+-    const indexAux = ordre.map((k, i) => (k === VOR_WIEDERHERSTELLUNG_KEY ? i : -1)).filter((i) => i >= 0);
+-    expect(morceaux.length, "le filet s ecrit bien en morceaux").toBeGreaterThan(1);
+-    expect(indexAux.length, "l index est touche DEUX fois : invalide, puis pose").toBe(2);
+-    expect(indexAux[0], "la premiere ecriture du filet est celle de l index").toBe(0);
+-    expect(indexAux[1], "et la derniere aussi").toBe(ordre.length - 1);
++    const neu = MEM[VOR_WIEDERHERSTELLUNG_KEY];
++    expect(neu.gen, "le filet neuf a sa génération").toBeTruthy();
++    expect(neu.gen, "et elle n est pas celle d avant").not.toBe(alt.gen);
++    const bascule = ordre.indexOf(VOR_WIEDERHERSTELLUNG_KEY);
++    expect(ordre.filter((k) => k === VOR_WIEDERHERSTELLUNG_KEY).length, "l index est posé UNE fois").toBe(1);
++    const avant = ordre.slice(0, bascule);
++    expect(avant.length, "le filet s ecrit bien en morceaux").toBeGreaterThan(1);
++    expect(avant.every((k) => k.includes(`:g:${neu.gen}:t:`)), "avant la bascule : seulement des morceaux NEUFS").toBe(true);
++    expect(neu.teile.every((t) => avant.includes(`${FAMILLE}:g:${neu.gen}:t:${t}`)), "tous les morceaux de l index sont posés avant lui").toBe(true);
++    expect(ordre.slice(bascule + 1).every((k) => !k.includes(`:g:${neu.gen}:`)), "après : on ne touche plus au filet neuf (seuls les morceaux d avant partent)").toBe(true);
+   });
+ 
+-  it("② entre les deux, l index ne nomme rien : un filet coupe se lit comme ABSENT", async () => {
++  it("② entre les deux, l index nomme l ANCIEN filet, entier : un filet coupe se lit comme l ancien, jamais comme un mélange", async () => {
+     const photo = await sammleBackup();
+     await backupWiederherstellen(photo, { rolle: "master" });
++    const filetAvant = await vorWiederherstellungVoll();
++    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Bernd" } });   // la maison change : le filet neuf DIFFÈRE de l ancien
+ 
+-    let gesehen;   // ce que vaudrait l index au moment ou le premier morceau s ecrit
++    let gesehen;   // ce que nomme l index au moment ou le premier morceau neuf s ecrit
+     setzeSchreibBeobachter((k) => {
+-      if (gesehen === undefined && String(k).startsWith(FAMILLE + ":t:"))
++      if (gesehen === undefined && String(k).startsWith(FAMILLE + ":g:"))
+         gesehen = MEM[VOR_WIEDERHERSTELLUNG_KEY];
+     });
+-    await backupWiederherstellen(photo, { rolle: "master" });
++    await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
+     setzeSchreibBeobachter(null);
+ 
+-    expect(gesehen, "aucun index ne nomme les morceaux pendant qu ils s ecrivent").toBe(null);
++    expect(gesehen, "pendant la pose, l index debout est celui d avant").toBeTruthy();
++    expect(gesehen.gen, "il nomme l ancienne génération").toBe(filetAvant.gen);
+     expect(await sGet(VOR_WIEDERHERSTELLUNG_KEY, null), "et le filet entier finit pose").toBeTruthy();
++    expect((await vorWiederherstellungVoll()).keys["state:wa"], "le filet neuf porte la maison d avant la 2e restauration").toEqual({ "KW33|0|0": { gemeldet: "Bernd" } });
+   });
+ });
++
++describe("BUGS-947 L04 · S041-8 · H3 tour 2 — une pose COUPÉE se lit entière", () => {
++  let LAGER, REFUS, hatteWindow;
++  beforeEach(async () => {
++    setDemo(false);
++    for (const k of Object.keys(MEM)) delete MEM[k];
++    LAGER = new Map(); REFUS = null;
++    hatteWindow = typeof globalThis.window !== "undefined";
++    if (!hatteWindow) globalThis.window = {};
++    globalThis.window.storage = {
++      async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
++      async getPraefix(p) {
++        const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, value]) => ({ key, value }));
++        return { zeilen, abgeschnitten: false };
++      },
++      async set(key, json) {
++        if (REFUS && REFUS(key)) { const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e; }
++        if (json == null || json === "null") LAGER.delete(key); else LAGER.set(key, json); return { version: 2 };
++      },
++    };
++    for (const k of ["plan:index", VOR_WIEDERHERSTELLUNG_KEY]) await sGet(k, null);
++    await sSet("app:stammdaten", { mitarbeiter: [{ id: "m1", name: "Anna" }] });
++    await sSet("plan:index", ["KW33"]);
++    await sSet("plan:week:KW33", { tag: "KW33", monday: MONTAG, blocks: [{ id: "b1", ma: "m1" }] });
++    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Anna" } });
++  });
++  afterEach(() => {
++    REFUS = null;
++    if (globalThis.window) delete globalThis.window.storage;
++    if (!hatteWindow) delete globalThis.window;
++    setDemo(true);
++    for (const k of Object.keys(MEM)) delete MEM[k];
++  });
++  it("③ à quelque morceau que la pose tombe, le filet lu est l'ANCIEN, entier — jamais un mélange, jamais un trou", async () => {
++    await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
++    const filetAvant = await vorWiederherstellungVoll();
++    expect(filetAvant && filetAvant.keys["state:wa"]).toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
++    await sSet("state:wa", { "KW33|0|0": { gemeldet: "Bernd" } });   // la maison change : un mélange se verrait
++    const teile = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).teile;
++    for (let i = 0; i < teile.length; i++) {
++      REFUS = (k) => k.startsWith(FAMILLE + ":g:") && k.endsWith(":t:" + teile[i]);
++      const e = await backupWiederherstellen(await sammleBackup(), { rolle: "master" }).then(() => null, (x) => x);
++      REFUS = null;
++      expect(e, `morceau ${i} refusé : la restauration s'arrête`).toBeTruthy();
++      expect((await vorWiederherstellungVoll()).keys, `morceau ${i} refusé : le filet lu est l'ancien, entier`).toEqual(filetAvant.keys);
++    }
++  });
++});
++
+diff --git a/src/__tests__/h3-module/h3-backup-ohne-filet-keine-wiederherstellung.test.js b/src/__tests__/h3-module/h3-backup-ohne-filet-keine-wiederherstellung.test.js
+new file mode 100644
+index 000000000..02698034e
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-backup-ohne-filet-keine-wiederherstellung.test.js
+@@ -0,0 +1,122 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — lib/backup.js `backupWiederherstellen` : SANS FILET, PAS DE RESTAURATION.
++//
++//  Le geste promet un retour (« Der gesamte aktuelle Stand wird überschrieben —
++//  er wird vorher fotografiert, der Weg zurück bleibt also offen »). Avant,
++//  quand la photo d'avant tombait (délai, quota, refus), la restauration
++//  continuait quand même : toutes les clés de la photo écrites, les semaines
++//  absentes de la photo mises à null — et l'état d'aujourd'hui perdu sans
++//  retour, alors que l'utilisateur avait confirmé un geste réversible.
++//  Maintenant : la restauration s'ARRÊTE avant sa première écriture et le dit.
++//  Elle ne passe sans filet que sur une seconde confirmation explicite, passée
++//  par l'option `ohneRueckweg: true` (le cas d'avant, alors nommé comme avant).
++//  Ce banc ne parle à aucun serveur : un faux `window.storage`. Données inventées.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach } from "vitest";
++import { MEM, setDemo, sGet, sSet } from "../../lib/storage.js";
++import { sammleBackup, backupWiederherstellen, verlorenerRueckweg, vorWiederherstellungBackup, vorWiederherstellungVoll,
++  VOR_WIEDERHERSTELLUNG_KEY, WIEDERHERSTELLUNG_OHNE_RUECKWEG } from "../../lib/backup.js";
++
++let LAGER = new Map();
++let VERWEIGERT = null;
++let GESCHRIEBEN = [];
++let hatteWindow = false;
++
++async function maison() {
++  await sSet("app:stammdaten", { mitarbeiter: [{ id: "m1", name: "P-MA-03 Andrei" }] });
++  await sSet("plan:index", ["KW38"]);
++  await sSet("plan:week:KW38", { tag: "KW38", monday: "2026-09-14", blocks: [] });
++  await sSet("state:projekte", [{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
++}
++
++beforeEach(async () => {
++  setDemo(false);
++  for (const k of Object.keys(MEM)) delete MEM[k];
++  LAGER = new Map(); VERWEIGERT = null; GESCHRIEBEN = [];
++  hatteWindow = typeof globalThis.window !== "undefined";
++  if (!hatteWindow) globalThis.window = {};
++  globalThis.window.storage = {
++    async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
++    async getPraefix(p) {
++      const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, value]) => ({ key, value }));
++      return { zeilen, abgeschnitten: false };
++    },
++    async set(key, json) {
++      if (VERWEIGERT && (typeof VERWEIGERT === "function" ? VERWEIGERT(key) : key === VERWEIGERT)) { const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e; }
++      GESCHRIEBEN.push(key); LAGER.set(key, json); return { version: 2 };
++    },
++  };
++  for (const k of ["plan:index", VOR_WIEDERHERSTELLUNG_KEY]) await sGet(k, null);   // la lecture lève une garde de collision laissée par le cas précédent (état du module)
++  await maison();
++});
++afterEach(() => {
++  VERWEIGERT = null;
++  if (globalThis.window) delete globalThis.window.storage;
++  if (!hatteWindow) delete globalThis.window;
++  setDemo(true);
++  for (const k of Object.keys(MEM)) delete MEM[k];
++});
++
++describe("H3 backup · sans filet, la restauration s'arrête", () => {
++  it("① la photo d'avant tombe → refus nommé, AUCUNE clé de la maison écrite, la semaine d'aujourd'hui reste", async () => {
++    const photo = await sammleBackup();
++    photo.keys["plan:index"] = [];          // la photo n'a pas KW38 : sans garde, KW38 partirait à null
++    delete photo.keys["plan:week:KW38"];
++    photo.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
++    VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
++    GESCHRIEBEN = [];
++    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
++    expect(e, "la restauration s'arrête").toBeTruthy();
++    expect(typeof WIEDERHERSTELLUNG_OHNE_RUECKWEG, "le refus est exporté").toBe("string");
++    expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
++    expect(GESCHRIEBEN.filter((k) => k === "plan:week:KW38" || k === "plan:index" || k === "state:projekte"), "rien de la maison n'est écrit").toEqual([]);
++    expect(JSON.parse(LAGER.get("plan:week:KW38")).tag, "la semaine d'aujourd'hui est là").toBe("KW38");
++    expect(JSON.parse(LAGER.get("state:projekte"))).toEqual([{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
++    expect(await verlorenerRueckweg(), "rien n'a été perdu : aucune marque de perte").toBe(null);
++  });
++  it("② seconde confirmation explicite (`ohneRueckweg: true`) → elle passe, et la perte est nommée comme avant", async () => {
++    const photo = await sammleBackup();
++    VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
++    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya", ohneRueckweg: true });
++    expect(r.geschrieben).toBeGreaterThan(0);
++    expect(r.rueckwegVerloren).toBeTruthy();
++    expect((await verlorenerRueckweg() || {}).wer).toBe("Wilfrid Nya");
++  });
++  it("③ témoin : le filet se pose → la restauration passe, sans rien demander de plus", async () => {
++    const photo = await sammleBackup();
++    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" });
++    expect(r.geschrieben).toBeGreaterThan(0);
++    expect(r.rueckwegVerloren).toBe(null);
++    expect(await vorWiederherstellungBackup()).toBeTruthy();
++  });
++  it("④ tour 2 : une pose NEUVE coupée en route laisse le filet d'AVANT entier — le retour précédent reste, et le refus dit vrai", async () => {
++    const photo1 = await sammleBackup();
++    photo1.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
++    await backupWiederherstellen(photo1, { rolle: "master", wer: "Wilfrid Nya" });   // filet 1 = la maison d'origine (pr1)
++    const filet1 = await vorWiederherstellungVoll();
++    expect(filet1.keys["state:projekte"]).toEqual([{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
++    const photo2 = await sammleBackup();
++    const teile = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).teile;   // le DERNIER morceau du filet neuf est refusé : tous les autres sont déjà écrits
++    VERWEIGERT = (k) => k.startsWith("backup:vor_wiederherstellung:") && k !== VOR_WIEDERHERSTELLUNG_KEY && k.endsWith(":t:" + teile[teile.length - 1]);
++    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
++    expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
++    VERWEIGERT = null;
++    const filet = await vorWiederherstellungVoll();
++    expect(filet, "le filet d'avant est encore là").toBeTruthy();
++    expect(filet.keys["state:projekte"], "et il est ENTIER, pas un mélange").toEqual([{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
++    expect(filet.keys, "morceau par morceau").toEqual(filet1.keys);
++  });
++  it("④ bis : l'INDEX neuf est refusé — l'ancien index nomme encore des morceaux intacts (on ne vide qu'APRÈS la bascule)", async () => {
++    const photo1 = await sammleBackup();
++    photo1.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
++    await backupWiederherstellen(photo1, { rolle: "master", wer: "Wilfrid Nya" });
++    const filet1 = await vorWiederherstellungVoll();
++    const photo2 = await sammleBackup();
++    VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
++    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
++    expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
++    VERWEIGERT = null;
++    expect((await vorWiederherstellungVoll()).keys).toEqual(filet1.keys);
++  });
++});
+diff --git a/src/__tests__/h3-module/h3-chat-bloecke-verschieben.test.js b/src/__tests__/h3-module/h3-chat-bloecke-verschieben.test.js
+new file mode 100644
+index 000000000..75bcaa027
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-chat-bloecke-verschieben.test.js
+@@ -0,0 +1,112 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — chat/repository.js `bloeckeVerschieben` : UN FIL QU'ON N'A PAS LU AVEC
++//  CERTITUDE N'EST JAMAIS VIDÉ.
++//
++//  Le déclencheur : dupliquer un Kasten qui n'est pas le dernier (App.jsx,
++//  `dupGespeichert.then(... chatRepository.bloeckeVerschieben(week.tag,bi+1))`),
++//  sans confirmation. Avant : `sGet(von, null)` rend le repli `null` quand la
++//  lecture tombe, rien n'est copié, puis `sSet(von, null)` détruit le fil, et
++//  l'index est réécrit comme si le fil avait suivi. Même faute que H1.3 du
++//  hotfix des cascades ; même motif : la certitude se lit à la porte du
++//  magasin (`frischGelesen` : le serveur a répondu ; `leseFehlerFuer` : la
++//  lecture est tombée). Un seul fil incertain arrête TOUT le déplacement
++//  avant sa première écriture : aucun fil touché, index intact.
++//  Ce banc ne parle à aucun serveur : un faux `window.storage` (mode équipe),
++//  `supabase` simulé. Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: () => ({ then: (ok) => ok({ data: null, error: null }) }),
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { chatRepository, CHAT_KONV_KEY, CHAT_VERSCHIEBEN_UNSICHER } = await import("../../modules/chat/repository.js");
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++const { slug } = await import("../../lib/format.js");
++
++const TAG = "2026-11-23";
++const SL = slug(TAG);
++const f0 = `b_${SL}_b0`, f2 = `b_${SL}_b2`, f3 = `b_${SL}_b3`;
++const f4 = `b_${SL}_b4`;
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT_LESEN = new Set();
++let KAPUTT_SCHREIBEN = new Set();
++let echterWindow;
++const lies = (k) => { const r = SERVER.get(k); return r ? JSON.parse(r.value) : undefined; };
++const setz = (k, v) => SERVER.set(k, { value: JSON.stringify(v), version: 1 });
++
++beforeEach(() => {
++  setDemo(false); setGlobalDemo(false);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT_LESEN = new Set(); KAPUTT_SCHREIBEN = new Set();
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: "Sarah Kim", drole: "master" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT_LESEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        if (KAPUTT_SCHREIBEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++  setz("state:chatindex", [f0, f2, f3]);
++  setz(CHAT_KONV_KEY(f0), [{ von: "A", text: "Fil d'Alpha" }]);
++  setz(CHAT_KONV_KEY(f2), [{ von: "G", text: "Fil de Gamma" }]);
++  setz(CHAT_KONV_KEY(f3), [{ von: "D", text: "Fil de Delta" }]);
++});
++afterEach(() => {
++  globalThis.window = echterWindow; setVerlaufAkteur(null);
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++});
++
++describe("H3 chat · bloeckeVerschieben — « absent » n'est pas « lecture tombée »", () => {
++  it("① un fil à déplacer est lu en échec : refus nommé AVANT toute écriture ; fils et index intacts", async () => {
++    KAPUTT_LESEN.add(CHAT_KONV_KEY(f2));
++    const e = await chatRepository.bloeckeVerschieben(TAG, 2).then(() => null, (x) => x);
++    expect(lies(CHAT_KONV_KEY(f2)), "le fil illisible n'est PAS vidé").toEqual([{ von: "G", text: "Fil de Gamma" }]);
++    expect(GESCHRIEBEN.filter((k) => k.startsWith("chat:konv:")), "aucun fil touché").toEqual([]);
++    expect(GESCHRIEBEN, "l'index n'est pas réécrit").not.toContain("state:chatindex");
++    expect(lies("state:chatindex")).toEqual([f0, f2, f3]);
++    expect(e, "le déplacement s'arrête, et le dit").toBeTruthy();
++    expect(typeof CHAT_VERSCHIEBEN_UNSICHER, "le refus est exporté").toBe("string");
++    expect(String(e && e.message)).toContain(CHAT_VERSCHIEBEN_UNSICHER);
++  });
++  it("② la source ne se vide qu'APRÈS l'écriture de sa cible", async () => {
++    KAPUTT_SCHREIBEN.add(CHAT_KONV_KEY(f4));   // la cible de Delta (b3 → b4)
++    await chatRepository.bloeckeVerschieben(TAG, 2).then(() => null, (x) => x);
++    expect(lies(CHAT_KONV_KEY(f3)), "la cible n'a pas pris : la source garde son fil").toEqual([{ von: "D", text: "Fil de Delta" }]);
++    expect(lies("state:chatindex"), "l'index n'a pas bougé").toEqual([f0, f2, f3]);
++  });
++  it("③ témoin : tout est lisible — chaque fil suit son Kasten, Alpha ne bouge pas", async () => {
++    const n = await chatRepository.bloeckeVerschieben(TAG, 2);
++    expect(n).toBe(2);
++    expect(lies(CHAT_KONV_KEY(`b_${SL}_b3`))).toEqual([{ von: "G", text: "Fil de Gamma" }]);
++    expect(lies(CHAT_KONV_KEY(f4))).toEqual([{ von: "D", text: "Fil de Delta" }]);
++    expect(lies(CHAT_KONV_KEY(f2)) ?? null, "b2 libéré pour le Kasten dupliqué").toBeNull();
++    expect(lies(CHAT_KONV_KEY(f0))).toEqual([{ von: "A", text: "Fil d'Alpha" }]);
++    expect(lies("state:chatindex")).toEqual([f0, `b_${SL}_b3`, f4]);
++  });
++  it("④ témoin : une source que le serveur dit ABSENTE ne bloque rien et ne réécrit pas sa cible", async () => {
++    SERVER.delete(CHAT_KONV_KEY(f2));
++    const n = await chatRepository.bloeckeVerschieben(TAG, 2);
++    expect(n).toBe(2);
++    expect(lies(CHAT_KONV_KEY(f4))).toEqual([{ von: "D", text: "Fil de Delta" }]);
++    expect(lies(CHAT_KONV_KEY(`b_${SL}_b3`)) ?? null, "rien n'est inventé pour le fil absent").toBeNull();
++    expect(lies("state:chatindex")).toEqual([f0, `b_${SL}_b3`, f4]);
++  });
++});
+diff --git a/src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js b/src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js
+index e47f7379c..4c6894177 100644
+--- a/src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js
++++ b/src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js
+@@ -271,7 +271,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
+     // Le magasin refuse LA CLÉ DU FILET, et rien d'autre : la restauration
+     // elle-même aboutit. C'est le cas mesuré, et le plus traître.
+     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
+-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
++    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });   // H3 (06.11.2026) : sans filet, la restauration ne passe que sur la seconde confirmation
+ 
+     expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
+     expect(await vorWiederherstellungBackup(), "et le filet n'est pas là").toBe(null);
+@@ -352,7 +352,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
+         return { zeilen, abgeschnitten: false };
+       },
+       async set(key, json) {
+-        if (REFUS && key === REFUS && REFUS_RESTE > 0) {
++        if (REFUS && (key === REFUS || (REFUS.startsWith("*") && key.endsWith(REFUS.slice(1)))) && REFUS_RESTE > 0) {   // H3 · tour 2 : « *suffixe » vise un morceau du filet, dont le nom porte sa génération
+           REFUS_RESTE -= 1;
+           const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e;
+         }
+@@ -365,6 +365,10 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
+     // Sans elle, le `sSet` juste dessous serait refuse et le banc mentirait
+     // sur l ordre dans lequel il tourne.
+     await sGet("state:statistik", null);
++    // H3 (06.11.2026) : un cas qui REFUSE une clé du filet laisse sa garde de
++    // collision dans l'état du module ; le cas suivant posait alors son filet
++    // en échec SANS LE VOIR (la restauration continuait). La lecture la lève.
++    for (const k of [VOR_WIEDERHERSTELLUNG_KEY, "backup:vor_wiederherstellung:t:state:statistik"]) await sGet(k, null);
+     await sSet("state:statistik", { eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
+   });
+ 
+@@ -426,7 +430,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
+ 
+     // chaque morceau est une ligne a lui, sous son propre nom
+     for (const k of index.teile.slice(0, 5)) {
+-      expect(LAGER.has("backup:vor_wiederherstellung:t:" + k), `le morceau « ${k} » est une ligne`).toBe(true);
++      expect(LAGER.has(`backup:vor_wiederherstellung:g:${index.gen}:t:` + k), `le morceau « ${k} » est une ligne, sous la génération que l index nomme (H3 · tour 2)`).toBe(true);
+     }
+     // et le tout se relit
+     const voll = await vorWiederherstellungVoll();
+@@ -437,13 +441,13 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
+     const photo = await sammleBackup();
+     // on refuse UN morceau, pas l index : sans la regle, l index serait ecrit
+     // quand meme et nommerait une cle qui n existe pas — une reference morte.
+-    REFUS = "backup:vor_wiederherstellung:t:state:statistik"; REFUS_RESTE = 99;
++    REFUS = "*:t:state:statistik"; REFUS_RESTE = 99;   // H3 · tour 2 : le morceau de state:statistik, quelle que soit sa génération
+ 
+-    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
++    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya", ohneRueckweg: true });   // H3 (06.11.2026) : sans filet, la restauration ne passe que sur la seconde confirmation
+     expect(r.rueckwegVerloren, "la perte est nommee").toBeTruthy();
+     expect(await vorWiederherstellungBackup(), "aucun index : le filet se lit ABSENT").toBe(null);
+     expect(await vorWiederherstellungVoll(), "et le tout ne rend rien non plus").toBe(null);
+-    // la restauration, elle, a bien eu lieu : un filet manquant ne l annule pas
++    // la restauration, elle, a bien eu lieu : sur la seconde confirmation (`ohneRueckweg`), un filet manquant ne l annule pas (H3)
+     expect(r.geschrieben).toBeGreaterThan(0);
+   });
+ 
+diff --git a/src/lib/backup.js b/src/lib/backup.js
+index ec247b969..b2254b459 100644
+--- a/src/lib/backup.js
++++ b/src/lib/backup.js
+@@ -441,10 +441,10 @@ async function vorWiederherstellungAblegen(bk) {
+   // plus de chemin de retour, et c est la verite ; l appelant qui echoue le
+   // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
+   // montrer un retour qui mentirait.
+-  await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
+-  for (const k of noms) await sSet(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
++  const altKopf = await h3FiletKopfLesen();   // H3 · tour 2 (fin du fichier) : le filet d'AVANT reste debout tant que le neuf n'est pas posé
++  const gen = h3FiletGeneration(); for (const k of noms) await sSet(h3FiletTeil(gen, k), keys[k] === undefined ? null : keys[k]);   // H3 : des morceaux à noms NEUFS — ils n'écrasent plus ceux du filet d'avant
+   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
+-  await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
++  await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms, gen }); await h3AlteTeileLeeren(altKopf, gen);   // H3 : l'index bascule en dernier, puis les morceaux d'avant partent
+ }
+ 
+ /** LE FILET ENTIER, pour le retour. Lit l index, puis chaque morceau.
+@@ -457,7 +457,7 @@ export async function vorWiederherstellungVoll() {
+   if (b.keys) return b;                                  // ancienne forme
+   if (!Array.isArray(b.teile)) return null;
+   const keys = {};
+-  for (const k of b.teile) keys[k] = await sGet(VOR_WH_TEIL(k), null);
++  for (const k of b.teile) keys[k] = await sGet(b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k), null);   // H3 · tour 2 : un filet par génération (fin du fichier)
+   const kopf = { ...b }; delete kopf.teile;           // le tout rendu porte `keys`, pas la liste
+   return { ...kopf, keys };
+ }
+@@ -1651,7 +1651,7 @@ const schreibOrdnung = (k) => {
+ const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
+ const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
+ 
+-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null } = {}) {
++export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
+   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
+   // droit a chaque appel, avant meme de juger la photo.
+   nurMaster(rolle);
+@@ -1694,11 +1694,11 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer =
+       const grund = String((e && e.message) || e).slice(0, 300);
+       rueckwegVerloren = grund;
+       console.warn("[backup] Schnappschuss vor der Wiederherstellung", e);
+-      // La mémoire, puis la ligne. Les deux best-effort : un journal cassé ne
+-      // transforme pas une restauration en panne — mais il ne l'efface pas non
+-      // plus du dossier.
+-      try { await sSet(RUECKWEG_VERLOREN_KEY, { grund, zeit: new Date().toISOString(), wer: String(wer || "").trim() || null }); }
+-      catch { /* best effort */ }
++      // H3 (06.11.2026) — la mémoire de la perte ne s'écrit plus ICI : la
++      // restauration s'arrête d'abord (plus bas, `h3OhneRueckweg`), et ne
++      // laisse une marque de perte que si elle passe vraiment, sur la seconde
++      // confirmation (`ohneRueckweg`). Un geste arrêté n'a rien perdu.
++      // (La mémoire puis la ligne, best-effort, comme avant.)
+       // ET PAS SA LIGNE DE VERLAUF ICI. Le banc l'a montré tout de suite : une
+       // ligne écrite AVANT le plan est écrasée par le journal de la photo,
+       // quelques instants plus tard — c'est la doctrine de S94, « ce qui est né
+@@ -1708,7 +1708,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer =
+       // hors de la photo et n'a pas ce souci.
+     }
+   }
+-  const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
++  if (rueckwegVerloren) await h3OhneRueckweg(rueckwegVerloren, { ohneRueckweg, wer });   /* H3 : sans filet, arrêt AVANT la première écriture */ const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
+   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
+   // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
+   // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
+@@ -2137,3 +2137,54 @@ function projektionUeberspringen(obj, keys) {
+ async function kvAusGlocke() {
+   try { return !istGlobalDemo() && (await import("../data/backendFlag.js")).kvAus("notifications"); } catch { return false; }
+ }
++
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — SANS FILET, PAS DE RESTAURATION. En fin de fichier : les lignes
++//  au-dessus sont citées par numéro.
++//  Le geste est confirmé comme RÉVERSIBLE (« der Weg zurück bleibt also
++//  offen »). Avant, quand la photo d'avant ne se posait pas, la restauration
++//  continuait : toutes les clés de la photo écrites, les semaines absentes de
++//  la photo mises à null, et l'état d'aujourd'hui perdu sans retour. Elle
++//  s'arrête maintenant avant sa première écriture, et le dit. Elle ne passe
++//  sans filet que sur une seconde confirmation explicite, `ohneRueckweg: true`
++//  — la perte est alors nommée comme avant (résultat, mémoire
++//  `RUECKWEG_VERLOREN_KEY`, ligne de Verlauf).
++// ============================================================
++export const WIEDERHERSTELLUNG_OHNE_RUECKWEG = "Wiederherstellung abgebrochen: Der aktuelle Stand konnte vorher nicht gesichert werden, es gäbe keinen Weg zurück";
++async function h3OhneRueckweg(grund, { ohneRueckweg = false, wer = null } = {}) {
++  if (!ohneRueckweg) {
++    const e = new Error(`${WIEDERHERSTELLUNG_OHNE_RUECKWEG} (${grund}). Es wurde nichts überschrieben.`);
++    e.verweigert = true; e.rueckwegVerloren = grund;
++    throw e;
++  }
++  try { await sSet(RUECKWEG_VERLOREN_KEY, { grund, zeit: new Date().toISOString(), wer: String(wer || "").trim() || null }); }
++  catch { /* best effort */ }
++}
++
++// ============================================================
++//  H3 · tour 2 de la relecture (06.11.2026) — LE FILET D'AVANT NE TOMBE PLUS
++//  AVEC LE NEUF. `vorWiederherstellungAblegen` vidait D'ABORD l'index du filet
++//  précédent, puis écrivait les morceaux sous des noms FIXES : une pose qui
++//  tombait sur un morceau laissait l'index à null et les morceaux d'avant
++//  écrasés — le retour de la restauration PRÉCÉDENTE était perdu, et le refus
++//  neuf (« Es wurde nichts überschrieben ») mentait. Les morceaux s'écrivent
++//  désormais sous une GÉNÉRATION neuve ; l'index (qui nomme sa génération)
++//  bascule en dernier, et seulement alors les morceaux d'avant sont vidés.
++//  Une pose coupée laisse donc le filet d'avant ENTIER (S041-8 tient : un
++//  index ne nomme jamais un mélange), et quelques morceaux orphelins que rien
++//  ne lit. Un filet de l'ancienne forme (morceaux sans génération) se lit
++//  toujours ; il est vidé à la bascule suivante.
++// ============================================================
++function h3FiletGeneration() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
++function h3FiletTeil(gen, k) { return `backup:vor_wiederherstellung:g:${gen}:t:${k}`; }
++async function h3FiletKopfLesen() {
++  try { const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null); return b && typeof b === "object" && Array.isArray(b.teile) ? b : null; }
++  catch { return null; }
++}
++async function h3AlteTeileLeeren(alt, gen) {
++  if (!alt || alt.gen === gen) return;
++  for (const k of alt.teile) {
++    try { await sSet(alt.gen ? h3FiletTeil(alt.gen, k) : VOR_WH_TEIL(k), null); } catch { /* best effort : un morceau orphelin ne ment pas, rien ne le lit */ }
++  }
++}
+diff --git a/src/modules/chat/repository.js b/src/modules/chat/repository.js
+index a0ad2fae0..9a2f29919 100644
+--- a/src/modules/chat/repository.js
++++ b/src/modules/chat/repository.js
+@@ -13,7 +13,7 @@
+ //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
+ //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
+ // ============================================================
+-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben } from "../../lib/storage.js";
++import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // H3 (06.11.2026) : fin du fichier
+ import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
+ import { queryClient } from "../../data/queryClient.js";
+ import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
+@@ -1484,10 +1484,10 @@ const _chatRepositoryRoh = {
+     });
+     if (!moves.length) return 0;
+     moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
+-    for (const m of moves) {
+-      const store = await sGet(CHAT_KONV_KEY(m.von), null);
+-      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
+-      await sSet(CHAT_KONV_KEY(m.von), null);
++    const gelesen = await h3FaedenSicherLesen(moves);   // H3 · audit prod 06.11.2026 (fin du fichier) : TOUT est lu d'abord ; un fil lu en échec arrête tout AVANT la première écriture
++    for (const g of gelesen) {
++      if (g.store == null) continue;   // H3 : une source que le serveur dit ABSENTE n'écrit rien (ni cible ni null)
++      await sSet(CHAT_KONV_KEY(g.nach), g.store); await sSet(CHAT_KONV_KEY(g.von), null);   // H3 : la cible d'abord, la source ensuite seulement
+     }
+     await sSet("state:chatindex", indexNeu);
+     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
+@@ -1710,3 +1710,36 @@ export async function chatUngelesenTables(konvIds) {
+   }
+   return aus;
+ }
++
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — `bloeckeVerschieben` : « ABSENT » N'EST PAS « LECTURE TOMBÉE ».
++//  En fin de fichier : les lignes au-dessus sont citées par numéro.
++//  Dupliquer un Kasten qui n'est pas le dernier décale les fils de chat
++//  (App.jsx, sans confirmation). `sGet` ne jette jamais : une lecture tombée
++//  rendait le repli `null`, rien n'était copié, puis la source était VIDÉE et
++//  l'index réécrit comme si le fil avait suivi (le même défaut que les ~60
++//  chat:konv vidés au staging). Même motif que H1.3 du hotfix des cascades :
++//  la certitude se lit à la porte du magasin — `frischGelesen` (le serveur a
++//  répondu, présent ou absent) et `leseFehlerFuer` (la lecture est tombée).
++//  UN fil incertain arrête tout le déplacement avant sa première écriture :
++//  aucun fil touché, index intact, et le refus est nommé (l'appelant le
++//  rapporte). Puis, fil par fil, dans l'ordre descendant : la cible d'abord ;
++//  une cible qui ne prend pas jette avant que sa source soit vidée.
++// ============================================================
++export const CHAT_VERSCHIEBEN_UNSICHER = "Verschieben abgebrochen: Chat-Verläufe konnten nicht sicher gelesen werden";
++async function h3FaedenSicherLesen(moves) {
++  const gelesen = [];
++  for (const m of moves) {
++    const k = CHAT_KONV_KEY(m.von);
++    const store = await sGet(k, null);
++    gelesen.push({ ...m, store, sicher: frischGelesen(k) && !leseFehlerFuer(k) });
++  }
++  const unsicher = gelesen.filter((g) => !g.sicher).map((g) => g.von);
++  if (unsicher.length) {
++    const e = new Error(`${CHAT_VERSCHIEBEN_UNSICHER} (${unsicher.length}). Es wurde nichts verschoben.`);
++    e.verweigert = true; e.chatUnsicher = unsicher;
++    throw e;
++  }
++  return gelesen;
++}
+-- 
+2.43.0
+

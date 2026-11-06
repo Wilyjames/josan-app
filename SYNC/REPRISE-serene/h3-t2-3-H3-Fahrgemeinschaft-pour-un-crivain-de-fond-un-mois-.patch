@@ -1,0 +1,475 @@
+From db84f76df61e2ce85d15ca3ccb0c6193a105886d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 12:49:33 +0100
+Subject: [PATCH 3/4] =?UTF-8?q?H3=20Fahrgemeinschaft=20:=20pour=20un=20?=
+ =?UTF-8?q?=C3=A9crivain=20de=20fond,=20un=20mois=20illisible=20est=20un?=
+ =?UTF-8?q?=20mois=20clos?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Audit prod (06.11.2026), lot H3, défaut fahrgemeinschaft/repository.js:57.
+aktualitaetPruefen (montage de l'écran) et stornoKaskade réécrivaient des
+Fahrgemeinschaften d'un mois payé quand la lecture du Monatsabschluss tombait
+(sGet ne jette pas : repli {}, donc « ouvert »). monatGeschlossen prend
+{ hintergrund } : pour ces écrivains et pour les propositions, « inconnu » vaut
+« fermé ». Les gestes gardent « inconnu = ouvert ». 1845 lignes, inchangé.
+Banc h3-fahrgemeinschaft : 2 rouges sur la base (cfb9bb5b4 ; ces fichiers sont identiques dans d61b5c158), 5/5 verts ; 4 mutants tués.
+
+Tour 2 (relecture adverse) : l'écrivain de fond oublié.
+durchfuehrung l.102/108 (fahrerAusfall / fahrerWiederDa, cascade d'un constat,
+sans personne devant) appelle fahrerAusgefallen / fahrerZurueck : elle passe
+désormais hintergrund:true, et les deux magasins FG refusent un mois illisible
+(« Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt »).
+Ces deux lignes de durchfuehrung sont dans ce commit. Sans hintergrund (un
+geste), la règle des gestes reste. Vorschläge.speichern (l.716, « Analyse
+aktualisieren ») est un geste : il revient à monatGeschlossen(datum).
+Banc h3-fahrgemeinschaft-kaskade : 8 cas, 6 rouges sur le tour 1, 8/8 verts ;
+6 mutants tués (dont chacun des deux magasins pris seul).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...meinschaft-kaskade-wie-geschlossen.test.js | 147 ++++++++++++++++++
+ ...einschaft-unbekannter-monat-ist-zu.test.js | 130 ++++++++++++++++
+ src/modules/durchfuehrung/repository.js       |   4 +-
+ src/modules/fahrgemeinschaft/repository.js    |  36 ++---
+ 4 files changed, 297 insertions(+), 20 deletions(-)
+ create mode 100644 src/__tests__/h3-module/h3-fahrgemeinschaft-kaskade-wie-geschlossen.test.js
+ create mode 100644 src/__tests__/h3-module/h3-fahrgemeinschaft-unbekannter-monat-ist-zu.test.js
+
+diff --git a/src/__tests__/h3-module/h3-fahrgemeinschaft-kaskade-wie-geschlossen.test.js b/src/__tests__/h3-module/h3-fahrgemeinschaft-kaskade-wie-geschlossen.test.js
+new file mode 100644
+index 000000000..3261807f3
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-fahrgemeinschaft-kaskade-wie-geschlossen.test.js
+@@ -0,0 +1,147 @@
++// ============================================================
++//  H3 · tour 2 de la relecture (06.11.2026) — LA CASCADE DE LA DURCHFÜHRUNG
++//  EST UN ÉCRIVAIN DE FOND. `durchfuehrung/repository.js` l.102/108
++//  (`fahrerAusfall` / `fahrerWiederDa`, conséquence best-effort d'un constat)
++//  appelle `fahrerAusgefallen` / `fahrerZurueck` du module FG. Sans personne
++//  devant, un Monatsabschluss ILLISIBLE ne vaut plus « ouvert » : elle passe
++//  `hintergrund: true` et le module refuse, message allemand qui dit pourquoi.
++//  Un GESTE (sans `hintergrund`) garde la règle des gestes (« inconnu =
++//  ouvert ») — et `speichern` des Vorschläge (l.716, « Analyse aktualisieren »)
++//  est un geste. Scénarios repris du banc de la relecture adverse.
++//  Aucun serveur. Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: () => ({ then: (ok) => ok({ data: null, error: null }) }),
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
++const fgMod = await import("../../modules/fahrgemeinschaft/repository.js");
++const { fahrgemeinschaftRepository, fahrgemeinschaftenRepository, fgVorschlagRepository, fahrerAusgefallen, fahrerZurueck, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY } = fgMod;
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++const { sitzungWiederDa } = await import("../../lib/sitzung-tot.js");
++const { readFileSync } = await import("node:fs");
++
++const CHEFIN = "P-DP-CH Chefin";
++const TAG = "2026-04-15";
++const FAHRER = { maId: "ma-a", name: "Anna Muster" };
++const MITFAHRER = [{ maId: "ma-b", name: "Bernd Klein" }];
++const fgDaten = (datum) => ({ id: null, datum, baustelle: "Speyer Bf", treffpunkt: "Netto Speyer",
++  abfahrtZeit: "05:30", fahrer: { ...FAHRER }, mitfahrer: MITFAHRER.map((m) => ({ ...m })),
++  fahrzeugId: null, privatAuto: true, kmGesamt: 80, ersparnis: 24 });
++
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT = new Set();
++let ABGELAUFEN = new Set();
++let echterWindow, FG_ID;
++
++beforeEach(async () => {
++  setGlobalDemo(false);
++  setDemo(true);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  const fg = await fahrgemeinschaftenRepository.bestaetigen(fgDaten(TAG), CHEFIN);
++  FG_ID = fg.id;
++  await abschlussRepository.schliessen({ monat: "2026-04", akteur: CHEFIN, rolle: "chefin", notiz: "relecture H3" });
++  const welt = Object.fromEntries(Object.entries(MEM).map(([k, v]) => [k, JSON.stringify(v)]));
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  setDemo(false);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT = new Set(); ABGELAUFEN = new Set();
++  for (const [k, v] of Object.entries(welt)) SERVER.set(k, { value: v, version: 1 });
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: CHEFIN, drole: "chefin" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {},
++    dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT.has(key)) throw Object.assign(new Error("Netzabbruch: " + key), { status: 503 });
++        if (ABGELAUFEN.has(key)) throw Object.assign(new Error("JWT expired: " + key), { status: 401 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++});
++afterEach(() => { globalThis.window = echterWindow; setVerlaufAkteur(null); setDemo(false); sitzungWiederDa();
++  try { _leseFehlerVergessen(); } catch { /* rien */ } });
++
++const fgAusServer = () => {
++  const r = SERVER.get(FAHRGN_KEY); if (!r) return null;
++  return (JSON.parse(r.value).fahrgemeinschaften || []).find((x) => x && x.id === FG_ID) || null;
++};
++
++const fgSetzen = (patch) => {
++  const w = JSON.parse(SERVER.get(FAHRGN_KEY).value);
++  w.fahrgemeinschaften = w.fahrgemeinschaften.map((x) => (x && x.id === FG_ID ? { ...x, ...patch } : x));
++  SERVER.set(FAHRGN_KEY, { value: JSON.stringify(w), version: 2 });
++};
++const ausfall = (opts = {}) => fahrerAusgefallen("ma-a", TAG, { grund: "Schicht nicht durchgeführt", akteur: "System", ...opts }).then(() => null, (x) => x);
++
++describe("H3 FG · la cascade de fond tient un mois illisible pour clos", () => {
++  it("témoin : mois CLOS et LISIBLE → refusé, rien n'est écrit", async () => {
++    const e = await ausfall({ hintergrund: true });
++    expect(String((e && e.message) || "")).toMatch(/ist geschlossen/);
++    expect(GESCHRIEBEN.filter((k) => k === FAHRGN_KEY)).toEqual([]);
++  });
++  it("① fahrerAusgefallen de FOND, mois illisible (503) → refusé, le message dit pourquoi, le conducteur reste", async () => {
++    KAPUTT.add(ABSCHLUSS_KEY);
++    const e = await ausfall({ hintergrund: true });
++    expect(String((e && e.message) || "")).toMatch(/nicht lesbar — wie geschlossen behandelt \(2026-04\)/);
++    expect(GESCHRIEBEN.filter((k) => k === FAHRGN_KEY)).toEqual([]);
++    expect(fgAusServer().fahrer.maId).toBe("ma-a");
++  });
++  it("① fahrerAusgefallen de FOND, session expirée (401) à la lecture du Monatsabschluss → refusé, rien n'est écrit", async () => {
++    ABGELAUFEN.add(ABSCHLUSS_KEY);
++    const e = await ausfall({ hintergrund: true });
++    expect(e).toBeTruthy();
++    expect(GESCHRIEBEN.filter((k) => k === FAHRGN_KEY)).toEqual([]);
++    expect(fgAusServer().fahrer.maId).toBe("ma-a");
++  });
++  it("② fahrerZurueck de FOND, mois illisible → refusé, la FG n'est pas réécrite", async () => {
++    fgSetzen({ fahrerFehlt: true, fahrerAusgefallenId: "ma-a", fahrer: { name: "Anna Muster", maId: null } });
++    KAPUTT.add(ABSCHLUSS_KEY);
++    const e = await fahrerZurueck("ma-a", TAG, { akteur: "System", hintergrund: true }).then(() => null, (x) => x);
++    expect(String((e && e.message) || "")).toMatch(/nicht lesbar/);
++    expect(GESCHRIEBEN.filter((k) => k === FAHRGN_KEY)).toEqual([]);
++  });
++  it("③ la Durchführung passe bien `hintergrund: true` à ses deux cascades (l.102, l.108)", () => {
++    const zeilen = readFileSync(new URL("../../modules/durchfuehrung/repository.js", import.meta.url), "utf8").split("\n");
++    expect(zeilen[101]).toMatch(/fahrerAusgefallen\(maId, tag, \{[^}]*hintergrund: true/);
++    expect(zeilen[107]).toMatch(/fahrerZurueck\(maId, tag, \{[^}]*hintergrund: true/);
++  });
++  it("④ règle des gestes : le même appel SANS `hintergrund` (un geste) passe sur un mois illisible, comme avant", async () => {
++    KAPUTT.add(ABSCHLUSS_KEY);
++    await ausfall();
++    expect(GESCHRIEBEN).toContain(FAHRGN_KEY);
++  });
++  it("⑤ `speichern` des Vorschläge (l.716) est un GESTE : mois illisible → la proposition s'écrit", async () => {
++    KAPUTT.add(ABSCHLUSS_KEY);
++    await fgVorschlagRepository.speichern({ datum: TAG, baustelle: "Speyer Bf",
++      vorschlaege: [{ datum: TAG, baustelle: "Speyer Bf", fahrer: { ...FAHRER }, mitfahrer: [] }] }, CHEFIN);
++    expect(GESCHRIEBEN).toContain(FAHRG_VORSCHLAG_KEY);
++  });
++  it("⑥ chacun des DEUX magasins FG refuse de lui-même (le wrapper ne masque pas l'un par l'autre)", async () => {
++    KAPUTT.add(ABSCHLUSS_KEY);
++    const o = { akteur: "System", hintergrund: true };
++    for (const [name, f] of [["alt·ausfall", () => fahrgemeinschaftRepository.fahrerAusgefallen("ma-a", TAG, o)],
++      ["alt·zurück", () => fahrgemeinschaftRepository.fahrerZurueck("ma-a", TAG, o)],
++      ["neu·ausfall", () => fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", TAG, o)],
++      ["neu·zurück", () => fahrgemeinschaftenRepository.fahrerZurueck("ma-a", TAG, o)]]) {
++      const e = await f().then(() => null, (x) => x);
++      expect(String((e && e.message) || ""), name).toMatch(/nicht lesbar/);
++    }
++    expect(GESCHRIEBEN.filter((k) => k === FAHRGN_KEY)).toEqual([]);
++  });
++});
+diff --git a/src/__tests__/h3-module/h3-fahrgemeinschaft-unbekannter-monat-ist-zu.test.js b/src/__tests__/h3-module/h3-fahrgemeinschaft-unbekannter-monat-ist-zu.test.js
+new file mode 100644
+index 000000000..0cf648abb
+--- /dev/null
++++ b/src/__tests__/h3-module/h3-fahrgemeinschaft-unbekannter-monat-ist-zu.test.js
+@@ -0,0 +1,130 @@
++// ============================================================
++//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
++//  — fahrgemeinschaft/repository.js `monatGeschlossen` : POUR UN ÉCRIVAIN DE
++//  FOND, « INCONNU » VAUT « FERMÉ ».
++//
++//  Déclencheurs, sans geste : `aktualitaetPruefen` (l'écran FG l'appelle dans
++//  un useEffect à chaque ouverture) et `stornoKaskade` (sur une annulation de
++//  poste). Avant : quand la lecture du Monatsabschluss tombait, le mois passait
++//  pour OUVERT (« indulgence devant l'inconnu »), et des Fahrgemeinschaften
++//  d'un mois payé étaient réécrites (`Problem`, `Beendet`), avec toute la clé.
++//  Maintenant : pour ces écrivains, un mois qu'on n'a pas pu lire est sauté
++//  comme un mois clos. Les GESTES gardent leur règle (inconnu = ouvert, la
++//  porte du serveur peut encore refuser) : ce banc les épingle aussi.
++//  Ce banc ne parle à aucun serveur : un faux `window.storage` (mode équipe).
++//  Données inventées.
++// ============================================================
++import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: () => ({ then: (ok) => ok({ data: null, error: null }) }),
++    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++  },
++}));
++
++const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
++const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
++const { fahrgemeinschaftenRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
++const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
++const { _leseFehlerVergessen } = await import("../../lib/leseFehler.js");
++
++const CHEFIN = "P-DP-CH Chefin";
++const TAG = "2026-04-15";
++const FAHRER = { maId: "ma-a", name: "Anna Muster" };
++const MITFAHRER = [{ maId: "ma-b", name: "Bernd Klein" }];
++const fgDaten = (datum) => ({ id: null, datum, baustelle: "Speyer Bf", treffpunkt: "Netto Speyer",
++  abfahrtZeit: "05:30", fahrer: { ...FAHRER }, mitfahrer: MITFAHRER.map((m) => ({ ...m })),
++  fahrzeugId: null, privatAuto: true, kmGesamt: 80, ersparnis: 24 });
++const eintraege = [{ name: FAHRER.name, baustelle: "Speyer Bf", status: "Storniert" },
++  { name: MITFAHRER[0].name, baustelle: "Speyer Bf", status: "Storniert" }];
++
++const SERVER = new Map();
++let GESCHRIEBEN = [];
++let KAPUTT_LESEN = new Set();
++let echterWindow;
++let FG_ID = null;
++let FG_KEYS = [];
++
++/** Le monde, fabriqué par les vraies portes en démo : une FG confirmée en avril, avril CLOS. */
++async function weltInDemo() {
++  setDemo(true);
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  const fg = await fahrgemeinschaftenRepository.bestaetigen(fgDaten(TAG), CHEFIN);
++  FG_ID = fg.id;
++  await abschlussRepository.schliessen({ monat: "2026-04", akteur: CHEFIN, rolle: "chefin", notiz: "H3 · banc" });
++  const kopie = Object.fromEntries(Object.entries(MEM).map(([k, v]) => [k, JSON.stringify(v)]));
++  FG_KEYS = Object.keys(kopie).filter((k) => /fahrgemeinschaft/i.test(k));
++  Object.keys(MEM).forEach((k) => delete MEM[k]);
++  return kopie;
++}
++
++beforeEach(async () => {
++  setGlobalDemo(false);
++  const welt = await weltInDemo();
++  setDemo(false);
++  SERVER.clear(); GESCHRIEBEN = []; KAPUTT_LESEN = new Set();
++  for (const [k, v] of Object.entries(welt)) SERVER.set(k, { value: v, version: 1 });
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++  setVerlaufAkteur({ name: CHEFIN, drole: "chefin" });
++  echterWindow = globalThis.window;
++  globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
++    storage: {
++      get: async (key) => {
++        if (KAPUTT_LESEN.has(key)) throw Object.assign(new Error("Netzabbruch (Bank): " + key), { status: 503 });
++        const r = SERVER.get(key);
++        return r ? { value: r.value, version: r.version } : null;
++      },
++      set: async (key, json) => {
++        GESCHRIEBEN.push(key);
++        const v = ((SERVER.get(key) || {}).version || 0) + 1;
++        if (json == null || json === "null") SERVER.delete(key); else SERVER.set(key, { value: json, version: v });
++        return { version: v };
++      },
++    } };
++});
++afterEach(() => {
++  globalThis.window = echterWindow; setVerlaufAkteur(null); setDemo(false);
++  try { _leseFehlerVergessen(); } catch { /* rien */ }
++});
++
++const statusDerFg = () => {
++  for (const k of FG_KEYS) {
++    const r = SERVER.get(k); if (!r) continue;
++    const v = JSON.parse(r.value);
++    const liste = Array.isArray(v) ? v : Object.values(v || {}).flat();
++    const fg = liste.find((x) => x && x.id === FG_ID);
++    if (fg) return fg.status;
++  }
++  return undefined;
++};
++
++describe("H3 FG · le mois illisible est un mois clos pour les écrivains de fond", () => {
++  it("témoin du monde : la FG est confirmée, sa clé est connue", () => {
++    expect(FG_KEYS.length).toBeGreaterThan(0);
++    expect(statusDerFg()).toBe("Bestätigt");
++  });
++  it("① stornoKaskade : Monatsabschluss illisible → la FG d'avril n'est PAS réécrite", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const r = await fahrgemeinschaftenRepository.stornoKaskade({ datum: TAG, baustelle: "Speyer Bf", eintraege }, CHEFIN);
++    expect(r, "elle s'abstient").toEqual([]);
++    expect(GESCHRIEBEN.filter((k) => FG_KEYS.includes(k)), "aucune écriture des FG").toEqual([]);
++    expect(statusDerFg()).toBe("Bestätigt");
++  });
++  it("② aktualitaetPruefen : Monatsabschluss illisible → la FG d'avril n'est PAS réécrite", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    await fahrgemeinschaftenRepository.aktualitaetPruefen({ datum: TAG, eintraege, fahrzeuge: [] }, "System");
++    expect(GESCHRIEBEN.filter((k) => FG_KEYS.includes(k)), "aucune écriture des FG").toEqual([]);
++    expect(statusDerFg()).toBe("Bestätigt");
++  });
++  it("④ le GESTE garde sa règle : Monatsabschluss illisible → confirmer une FG n'est pas refusé par ce garde", async () => {
++    KAPUTT_LESEN.add(ABSCHLUSS_KEY);
++    const e = await fahrgemeinschaftenRepository.bestaetigen(fgDaten("2026-04-16"), CHEFIN).then(() => null, (x) => x);
++    expect(String((e && e.message) || ""), "pas de « Monat … ist geschlossen » sur un mois qu'on n'a pas pu lire").not.toMatch(/ist geschlossen/);
++  });
++  it("③ témoin : avril LISIBLE et OUVERT → la cascade agit (le garde ne fige pas tout)", async () => {
++    SERVER.delete(ABSCHLUSS_KEY);
++    const r = await fahrgemeinschaftenRepository.stornoKaskade({ datum: TAG, baustelle: "Speyer Bf", eintraege }, CHEFIN);
++    expect(r.length).toBeGreaterThan(0);
++  });
++});
+diff --git a/src/modules/durchfuehrung/repository.js b/src/modules/durchfuehrung/repository.js
+index ec5afa001..0d8ad5553 100644
+--- a/src/modules/durchfuehrung/repository.js
++++ b/src/modules/durchfuehrung/repository.js
+@@ -99,13 +99,13 @@ async function ziehOkGlockeZurueck(tag, schichtKey) {
+ async function fahrerAusfall(maId, schichtDatum, { grund, akteur } = {}) {
+   const tag = tagIso(schichtDatum);
+   if (!maId || !tag) return;
+-  try { await fahrerAusgefallen(maId, tag, { grund, akteur }); }
++  try { await fahrerAusgefallen(maId, tag, { grund, akteur, hintergrund: true }); }   // H3 · tour 2 : écrivain de fond (conséquence d'un constat), « inconnu » vaut « fermé »
+   catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); }
+ }
+ async function fahrerWiederDa(maId, schichtDatum, { akteur } = {}) {
+   const tag = tagIso(schichtDatum);
+   if (!maId || !tag) return;
+-  try { await fahrerZurueck(maId, tag, { akteur }); }
++  try { await fahrerZurueck(maId, tag, { akteur, hintergrund: true }); }   // H3 · tour 2 : idem
+   catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); }
+ }
+ 
+diff --git a/src/modules/fahrgemeinschaft/repository.js b/src/modules/fahrgemeinschaft/repository.js
+index 7e6fbc89d..c8442ee78 100644
+--- a/src/modules/fahrgemeinschaft/repository.js
++++ b/src/modules/fahrgemeinschaft/repository.js
+@@ -20,7 +20,7 @@ import { darfSchreiben } from "../../lib/roles.js";
+ // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
+ // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
+ // silence : son « durchgeführt » nourrit l'économie réelle de la Statistik.
+-import { abschlussRepository } from "../abschluss/repository.js";
++import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js"; import { frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // H3 (06.11.2026) : fin du fichier
+ 
+ export const FAHRG_KEY = "state:fahrgemeinschaft";
+ // 04.09.2026, constructeur B — la CORBEILLE de la Fahrt supprimée (règle du
+@@ -51,18 +51,18 @@ const gleich = (x) => String(x || "").trim().toLowerCase();
+  *  pouvoir SAUTER celles d'un mois clos, pas lever au premier venu. Même
+  *  lecture, même indulgence devant l'inconnu (date illisible, magasin muet :
+  *  « pas fermé »), deux usages. */
+-async function monatGeschlossen(datum) {
++async function monatGeschlossen(datum, { hintergrund = false } = {}) {   // H3 (fin du fichier) : pour un écrivain de fond, « inconnu » vaut « fermé »
+   const m = String(datum || "").slice(0, 7);
+   if (!/^\d{4}-\d{2}$/.test(m)) return false;
+-  try { return !!(await abschlussRepository.istGeschlossen(m)); }
+-  catch { return false; }
++  try { if (await abschlussRepository.istGeschlossen(m)) return true; } catch { return hintergrund && "unlesbar"; }   // H3 · tour 2 : « unlesbar » (vrai) dit pourquoi
++  return (frischGelesen(ABSCHLUSS_KEY) && !leseFehlerFuer(ABSCHLUSS_KEY)) ? false : hintergrund && "unlesbar";   // H3 · audit prod 06.11.2026 : `sGet` ne jette pas — un Monatsabschluss lu en échec (repli `{}`) n'est pas « ouvert » pour aktualitaetPruefen et stornoKaskade, qui écrivent sans personne devant ; les GESTES gardent « inconnu = ouvert » (la porte du serveur peut encore refuser). Même motif que H1.3 du hotfix.
+ }
+ 
+-async function monatSperrePruefen(datum, was) {
++async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   // H3 · tour 2 : la cascade de la Durchführung (fahrerAusgefallen / fahrerZurueck) écrit sans personne devant
+   const m = String(datum || "").slice(0, 7);
+-  const geschlossen = await monatGeschlossen(datum);
++  const geschlossen = await monatGeschlossen(datum, { hintergrund });
+   if (geschlossen)
+-    throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
++    throw new Error(geschlossen === "unlesbar" ? `Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt (${m}): ${was} wird nicht ausgeführt.` : `Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+ }
+ 
+ /** Bloc 25 — combien de véhicules roulent DÉJÀ vers ce chantier ce jour-là
+@@ -451,13 +451,13 @@ const _roh = {
+   //  Le NOM du conducteur reste, comme chez sa voisine : savoir qui devait
+   //  conduire est un fait. C'est le LIEN qui se coupe.
+   // ------------------------------------------------------------
+-  async fahrerAusgefallen(maId, datum, { grund, akteur, rolle = null, schreibRechte = null } = {}) {
++  async fahrerAusgefallen(maId, datum, { grund, akteur, rolle = null, schreibRechte = null, hintergrund = false } = {}) {
+     // VT10F-G4-001 — le droit AVANT le magasin.
+     const rfAusgefallen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+     if (rfAusgefallen) throw new Error(rfAusgefallen);
+     const tag = String(datum || "").slice(0, 10);
+     if (!maId || !tag) return { fahrten: 0 };
+-    await monatSperrePruefen(tag, "Fahrerausfall melden");
++    await monatSperrePruefen(tag, "Fahrerausfall melden", { hintergrund });
+     const alt = await _roh.liste();
+     const betroffen = alt.filter((f) => f && f.fahrerId === maId
+       && String(f.datum || "").slice(0, 10) === tag && !f.fahrerFehlt);
+@@ -482,13 +482,13 @@ const _roh = {
+    *  place. On ne rend QUE ce que cette porte-ci a retiré (`fahrerAusgefallenId`) :
+    *  un conducteur retiré parce qu'il a quitté la maison ne revient pas
+    *  parce qu'une Schicht a été rectifiée. */
+-  async fahrerZurueck(maId, datum, { akteur, rolle = null, schreibRechte = null } = {}) {
++  async fahrerZurueck(maId, datum, { akteur, rolle = null, schreibRechte = null, hintergrund = false } = {}) {
+     // VT10F-G4-001 — le droit AVANT le magasin.
+     const rfZurueck = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+     if (rfZurueck) throw new Error(rfZurueck);
+     const tag = String(datum || "").slice(0, 10);
+     if (!maId || !tag) return { fahrten: 0 };
+-    await monatSperrePruefen(tag, "Fahrer zurückmelden");
++    await monatSperrePruefen(tag, "Fahrer zurückmelden", { hintergrund });
+     const alt = await _roh.liste();
+     const betroffen = alt.filter((f) => f && f.fahrerFehlt
+       && f.fahrerAusgefallenId === maId
+@@ -713,7 +713,7 @@ const _vorschlaege = {
+     // proposer un covoiturage pour un jour déjà payé n'a pas d'objet, et
+     // l'écran qui recalcule en feuilletant les semaines passées n'a pas à
+     // être arrêté par une exception.
+-    if (await monatGeschlossen(datum)) return [];
++    if (await monatGeschlossen(datum)) return [];   // H3 · tour 2 : `speichern` est un GESTE (« Analyse aktualisieren »), la règle des gestes
+     // 17.09.2026 (Gate Sweep ⑦) — LE MÊME CALCUL DEUX FOIS N'EST PAS UN
+     // NOUVEAU CALCUL. L'écran recalcule à chaque ouverture : sans cette
+     // comparaison, chaque coup d'œil réécrivait la clé, posait une ligne au
+@@ -1116,10 +1116,10 @@ const _fahrgemeinschaften = {
+   //  passagers, ni à celui qui manque. Nommer un transport sans conducteur
+   //  n'est pas accuser quelqu'un.
+   // ------------------------------------------------------------
+-  async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
++  async fahrerAusgefallen(maId, datum, { grund, akteur, hintergrund = false } = {}) {
+     const tag = String(datum || "").slice(0, 10);
+     if (!maId || !tag) return { fahrten: 0 };
+-    await monatSperrePruefen(tag, "Fahrerausfall melden");
++    await monatSperrePruefen(tag, "Fahrerausfall melden", { hintergrund });
+     const alt = await _fahrgemeinschaften.liste();
+     const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
+     const betroffen = alt.filter((fg) => lebt(fg) && !fg.fahrerFehlt
+@@ -1153,10 +1153,10 @@ const _fahrgemeinschaften = {
+   /** L'inverse : le constat est démenti, l'équipage retrouve son conducteur
+    *  et la cloche part avec le fait qu'elle nommait (n°184). On ne rend que
+    *  ce que CETTE porte a retiré — `fahrerAusgefallenId`. */
+-  async fahrerZurueck(maId, datum, { akteur } = {}) {
++  async fahrerZurueck(maId, datum, { akteur, hintergrund = false } = {}) {
+     const tag = String(datum || "").slice(0, 10);
+     if (!maId || !tag) return { fahrten: 0 };
+-    await monatSperrePruefen(tag, "Fahrer zurückmelden");
++    await monatSperrePruefen(tag, "Fahrer zurückmelden", { hintergrund });
+     const alt = await _fahrgemeinschaften.liste();
+     const betroffen = alt.filter((fg) => fg && fg.fahrerFehlt
+       && fg.fahrerAusgefallenId === maId
+@@ -1393,7 +1393,7 @@ const _fahrgemeinschaften = {
+     // ferme. Ce qu il contient reste tel qu il a ete arrete.
+     const betroffen = [];
+     for (const b of roh) {
+-      if (await monatGeschlossen(b.fg && b.fg.datum)) continue;
++      if (await monatGeschlossen(b.fg && b.fg.datum, { hintergrund: true })) continue;
+       betroffen.push(b);
+     }
+     if (!betroffen.length) return [];
+@@ -1444,7 +1444,7 @@ const _fahrgemeinschaften = {
+       // exception emporterait les autres Fahrten avec elle) : il SAUTE la
+       // pièce d'un mois payé, exactement comme les portes de ce module
+       // refusent de la toucher.
+-      if (await monatGeschlossen(fg.datum)) { neu.push(fg); continue; }
++      if (await monatGeschlossen(fg.datum, { hintergrund: true })) { neu.push(fg); continue; }
+       const probleme = fgAktualitaet(fg, { eintraege, fahrzeuge, sperreFn, fuehrerscheine });
+       if (!probleme.length) { neu.push(fg); continue; }
+       geaendert = true;
+-- 
+2.43.0
+
