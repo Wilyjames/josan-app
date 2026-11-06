@@ -8,7 +8,8 @@
 //  dans la ligne `fuss-halt` du tiroir, hors des entrées `spur_zu_gross`
 //  (tour 5 : jamais d'envoi pour elles).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { stubWelt, stubLocalStorage, montieren, A } from "../h2/_file-konten-welt.js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -23,15 +24,50 @@ describe("H2-ter · 8 — le tiroir du bureau offre « Prüfen & senden » en li
     expect(zeile).toContain("fuss-verwerfen");
   });
 
-  it("la ligne fuss-halt porte le geste « Prüfen & senden » (ausstandBestaetigen)", () => {
+  it("la ligne fuss-halt porte le geste « Prüfen & senden » (pruefenUndSenden → ausstandBestaetigen)", () => {
     expect(zeile).toContain('tt("Prüfen & senden")');
-    expect(zeile).toMatch(/ausstandBestaetigen\(/);
+    expect(zeile).toMatch(/m\.pruefenUndSenden\(/);
   });
 
-  it("le geste n'est pas offert à une entrée spur_zu_gross", () => {
-    // le bouton vit dans la branche « autres motifs » de l'alternative z.zuGross
+  it("le geste n'est pas offert à une entrée spur_zu_gross (après ses deux boutons, dans l'autre branche)", () => {
     const i = zeile.indexOf('tt("Prüfen & senden")');
-    const sonst = zeile.indexOf(":(", zeile.indexOf("z.zuGross?"));
-    expect(i).toBeGreaterThan(sonst);
+    expect(i).toBeGreaterThan(zeile.indexOf('tt("Version des Kollegen behalten")'));
+    expect(zeile).toMatch(/pruefenUndSenden\(x\.key\)/);
+  });
+});
+
+describe("H2-ter · 8 — pruefenUndSenden (ausstandDatei.js), le geste du tiroir", () => {
+  let welt, ls;
+  beforeEach(() => { vi.spyOn(console, "warn").mockImplementation(() => {}); welt = stubWelt(); ls = stubLocalStorage(); });
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+  const garer = (ursache) => ls.setItem("ausstand:schreiben", JSON.stringify({ "state:buero": { json: JSON.stringify({ kosten: 1 }), ts: Date.now(), grund: "kollision", konto: A, geparkt: { ursache, am: Date.now() } } }));
+
+  it("une entrée retenue « kollision » : le geste l'envoie et le dit", async () => {
+    garer("fusion"); welt.anmelden(A);
+    await montieren(welt, ls);
+    const D = await import("../../lib/ausstandDatei.js");
+    const r = await D.pruefenUndSenden("state:buero");
+    expect(r.ok).toBe(true);
+    expect(welt.schreibungen.map((s) => s.k)).toEqual(["state:buero"]);
+  });
+
+  it("réseau coupé pendant le geste : l'échec est dit (pas « Gesendet »)", async () => {
+    garer("fusion"); welt.anmelden(A);
+    await montieren(welt, ls);
+    const D = await import("../../lib/ausstandDatei.js");
+    welt.wirf(new TypeError("Failed to fetch"));
+    const r = await D.pruefenUndSenden("state:buero");
+    expect(r.ok).toBe(false);
+    expect(welt.schreibungen).toHaveLength(0);
+  });
+
+  it("une entrée spur_zu_gross : refusé, rien ne part, l'échec est dit", async () => {
+    garer("spur_zu_gross"); welt.anmelden(A);
+    await montieren(welt, ls);
+    const D = await import("../../lib/ausstandDatei.js");
+    const r = await D.pruefenUndSenden("state:buero");
+    expect(r.ok).toBe(false);
+    expect(r.meldung).toBeTruthy();
+    expect(welt.schreibungen).toHaveLength(0);
   });
 });
