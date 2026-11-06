@@ -1091,7 +1091,7 @@ const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 // Un champ TEXTE d'un fichier comptable ne s'ouvre jamais en formule : on le
 // désamorce par une apostrophe, la convention des tableurs.
 const csvFormelSicher = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);
-const csvText = (x) => csvFormelSicher(
+export const csvText = (x) => csvFormelSicher(
   String(x == null ? "" : x).replace(/[;\r\n"]/g, " ").trim());
 
 /** CSV récapitulatif du mois — une ligne par Mitarbeiter.
