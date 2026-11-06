@@ -1,10 +1,16 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : EN COURS (5 volets : Büro/absences, calcul, exports/clôture/retenues, droits rendus ; AZK-Soll/Konditionen datées/statuts rendus — 6 volets rendus). Bancs PGlite : jouent toutes les migrations (≈ 1-2 min).. Bancs calcul : lancer avec `TZ=Europe/Berlin`.
+État : EN COURS (5 volets : Büro/absences, calcul, exports/clôture/retenues, droits rendus ; AZK-Soll/Konditionen datées/statuts rendus — 7 volets rendus (+ volet « reste »)). Bancs PGlite : jouent toutes les migrations (≈ 1-2 min).. Bancs calcul : lancer avec `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
 |----|---------|---------------|----------|------|
+| L-D8 | **Bloquant (droit)** | migration 20261031138200_qcm_c3_el_ohne_lohn_je_person.sql:62 | L'Einsatzleiter lit dans `state:bueroabschluss` le Büro-Ausgleich en € par personne (`jeMitarbeiter[].ausgleich`) : la projection ne retire que `betrag`/`brutto`. Même trou que L-D1, clé Büro. | bancs/audit-lohn-reste-lesen-buero-doku-pglite.test.js ① — ROUGE |
+| L-D9 | **Bloquant (droit)** | migration 20261027040400_app_state_lohn_betraege.sql:294 (`app_state_datei_urteil`) | Mitarbeiter-Chronik / Unternehmensbuch archivé avec `betraege: true` (Brutto de la personne) lisible par 12 profils sans droit Lohn via `state:dokumentationen` → `file:doku-…` ; seul `abteilungId='lohn'` est protégé. Lohnbuch fermé (conforme). | même banc ② ②b — ROUGE |
+| L-M10 | Majeur | NachweisTab.jsx:72 (Nachweis Büro Excel) | Urlaub Teilzeit imprimé à 8 h/jour, payé au Soll/Tag : 16 h imprimées pour 8 h payées. DATEV Büro = écran (conforme). | bancs/audit-lohn-reste-buero-dateien-gleich-schirm.test.js — ROUGE |
+| L-M11 | Majeur | monatsende.js:64 (`sammelNachweise`) | MA sorti dans le mois et retiré des Stammdaten absent du Sammel-PDF, alors que sa paie est calculée et libérée sous son id. | bancs/audit-lohn-reste-sammelpdf-ausgeschieden.test.js — ROUGE |
+| L-M12 | Majeur (Kosten) | lib/geld.js:488 | Statistik/GF-Cockpit ignorent le décompte du Lohn-Manager : chantier 150 € en Statistik contre 120 € payés. | bancs/audit-lohn-reste-statistik-ohne-abrechnung.test.js — ROUGE |
+| T-6 | conforme | `fuelreq.lohnabzuege` ; écrans lohn/components | 47/47 tentatives refusées (EL, TL, MA…) ; aucun écran ne montre de € par personne sans droit, le MA ne voit pas d'argent à l'écran. | bancs/temoin-audit-lohn-reste-lohnabzuege-pglite.test.js |
 | L-B4 | **Bloquant (paie)** | src/lib/vertrag.js:44 (Vertragsart sans date) ; nachweis.js:943 / `azkVormonatAuto` | Werkstudent, oct. 120 h → 40 h retenues (600 €). Contrat passé à Vollzeit en novembre : octobre rejoué contre 168 h, novembre sort 1280 € au lieu de 1880 € ; 600 € perdus sans message, le Monatsabschluss ne fige rien. | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
 | L-B5 | **Bloquant (paie)** | azkAuszahlungMonat.js:113, nachweis.js:255 (`mitarbeiterEntfernen`) | Sortie : fiche retirée, `sd.austritte` non lu → 600 € retenus en septembre jamais versés en octobre (0 au lieu de 600) ; aucun versement du solde AZK à la sortie. | bancs/audit-lohn-azk-austritt-einbehalt-verloren.test.js — ROUGE |
 | L-M9 | Majeur (paie) | même cause que L-B4 | Vollzeit → Teilzeit 80 le 15.11 : la nuit du 05.11 (sous Vollzeit) perd son Nachtzuschlag (24,38 € → 0). | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
@@ -53,3 +59,4 @@ Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExce
 - L-M5 : Wortlaut n°154 appliqué tel quel → pas d'ÜZ payée le mois même.
 - L-M6 → Mineur : cumul SZ+FZ conservé (aucune baisse de paie), à corriger seulement la part steuerfrei à l'export.
 Non rejoués (volet AZK) : chaîne réelle de confirmation (weekEinsaetze/wochenStatus), L-B4/L-B5 à l'écran.
+Non sondés (volet reste) : table miroir `lohn_kv_eintraege` (clé Büro) ; coût des absences Büro en Statistik (probable même 8 h que L-M10).
