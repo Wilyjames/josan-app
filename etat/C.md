@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 22:01Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 22:08Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
 ## Relectures
@@ -13,6 +13,9 @@
 | rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | b40e6776f | **REJET PARTIEL** (2 bloquants : 150000 posée réécrite ; ausstehend faux) ; attend B.rouges |
 | srv-app-state-declencheurs (B) | (archivé 21:58Z) | première | d181fd797 → 2794d0737 (M1 ESLint corrigé) | **ACCEPTÉ** ; fusion droits-fuites : 0 rouge ajouté (13b1b8f46) |
 | dokumente-tetes (B) | (archivé 22:05Z) | contre-relecture | 4af39b082 | **ACCEPTÉ** (Majeur file d'attente corrigé, 131/131, preuve 591000e37 ; Y3 mineur) |
+| css-mobile (B.css) | session_01XpNVG2vid4YRfZKi1Ktur3 (C.rel-css) | première | attendue | préchargement |
+| h2-mineurs-reprise (B.h2) | session_01XpNVG5LyCgecKYf2aiFLLa (C.rel-h2) | première | attendue | préchargement |
+| sante-prod (B.hotfix) | session_01XpNVG2uMmuxRKkY3QMqNkP (C.rel-sante) | première | attendue | préchargement |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
