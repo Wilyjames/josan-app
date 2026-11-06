@@ -165,6 +165,15 @@ describe("Notfall-Sakra unter dem Spaltenrecht der Produktion", () => {
     G.sub = MELDER;
     const { supabase } = await import("../../supabase.js");
     const glocke = (id) => ({ id, an: "ma:ma-sakra", typ: "ma_notfall", prioritaet: "kritisch", titel: "🚨 Notfall-Standort", text: "Notfall", ziel: { view: "msgs" } });
+    // 07.11.2026 · glocke-droits (décision A) : le serveur ne laisse partir un ma_notfall vers ma:<x> que si x est
+    // le Sakra de la Schicht où le melder est planifié AUJOURD'HUI (plan:week:*, par identifiant) — on l'y pose.
+    const berlin = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(d);
+    const heute = berlin(new Date()); const wt = (new Date(heute + "T12:00:00Z").getUTCDay() + 6) % 7;
+    const montag = berlin(new Date(Date.parse(heute + "T12:00:00Z") - wt * 864e5));
+    const zeile = (z) => Array.from({ length: 7 }, (_, d) => (d === wt ? z : ["", "", "", ""]));
+    await roh("insert into public.app_state (key, value) values ('plan:week:KW-N2', $1)", [JSON.stringify({ tag: "KW-N2",
+      monday: new Date(montag + "T00:00:00+01:00").toISOString(), blocks: [{ a: "", t: Array(7).fill("BS"),
+        p: [zeile(["150 SA", "Sakra Eins", "", "", "ma-sakra", ""]), zeile(["300 SAS", "Helfer Zwei", "", "", "ma-helfer", ""])] }] })]);
     // Sans aucun profil Verwaltung, le serveur range l'avis dans `ohne_empfaenger` (maMeldung lit les deux) :
     const niemand = await supabase.rpc("glocke_senden", { p_liste: [glocke("ma-meldung:k0:ma:ma-sakra")] });
     expect(niemand.data.ohne_empfaenger).toContain("ma-meldung:k0:ma:ma-sakra");

@@ -44,6 +44,24 @@ const als = (sub) => db.query("select set_config('request.jwt.claims', $1, false
   [JSON.stringify({ sub, role: "authenticated" })]);
 /** `glocke_senden`, genau wie der Client sie ruft. */
 const senden = async (liste) => (await un("select public.glocke_senden($1::jsonb) as r", [JSON.stringify(liste)])).r;
+/** 07.11.2026 · glocke-droits — ein Sachverhalt im Magasin, wie die App ihn ablegt. */
+const sachverhalt = async (key, wert) => {
+  const vorher = await wert0("select current_setting('request.jwt.claims', true) as c");
+  await db.query("select set_config('request.jwt.claims', '', false)");   // hors session : la pose de l'app, pas le geste testé
+  await db.query("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value",
+    [key, JSON.stringify(wert)]);
+  await db.query("select set_config('request.jwt.claims', $1, false)", [vorher || ""]);
+};
+const wert0 = async (sql) => Object.values((await db.query(sql)).rows[0] || {})[0];
+/** Eine Woche (packWeek), deren HEUTIGER Tag in Kasten 0 die Zellen `zellen` trägt. */
+const heutigeWoche = (zellen) => {
+  const berlin = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(d);
+  const heute = berlin(new Date());
+  const wt = (new Date(heute + "T12:00:00Z").getUTCDay() + 6) % 7;
+  const montag = berlin(new Date(Date.parse(heute + "T12:00:00Z") - wt * 864e5));
+  return { tag: "KW-QCM", monday: new Date(montag + "T00:00:00+01:00").toISOString(), blocks: [{ a: "", t: Array(7).fill("BS QCM"),
+    p: zellen.map((z) => Array.from({ length: 7 }, (_, d) => (d === wt ? z : ["", "", "", ""]))) }] };
+};
 const zeilen = (wo = "true", p = []) =>
   q(`select n.typ, n.an, n.quelle_id, n.absender_id, n.titel, n.text, n.zurueckgezogen_am
        from public.notifications n where ${wo} order by n.typ, n.titel`, p);
@@ -112,9 +130,17 @@ describe("E1 ① der Server zieht die Grenze, nicht nur der Client", () => {
     /* Server und Client ziehen dieselbe Grenze. Die beiden Familien hat der
        Inhaber selbst bestellt (antraege/repository.js:407, fahrgemeinschaft/
        repository.js:636) — ein Refus hier hielte den Mann an der Straße. */
+    /* 07.11.2026 · glocke-droits (Entscheid A) : der Server liest den
+       Sachverhalt selbst — ohne ihn kein Versand an einen Kollegen. */
+    await expect(senden([{ id: "tausch-anfrage:t1", an: "ma:MA-002", typ: "tausch_anfrage", titel: "Schichttausch" }]))
+      .rejects.toThrow(/der Sachverhalt nennt/);
+    await sachverhalt("state:sonstige_antraege", { antraege: [
+      { id: "t1", typ: "tausch", mitarbeiterId: "MA-001", zielMitarbeiterId: "MA-002", status: "kollege", name: "Erster Mann" }] });
+    await sachverhalt("state:fahrgemeinschaft", { fahrten: [
+      { id: "f1", fahrer: { maId: "MA-002" }, mitfahrer: [{ maId: "MA-001" }], baustelle: "BS QCM", datum: "2026-11-09" }] });
     const r = await senden([
       { id: "tausch-anfrage:t1", an: "ma:MA-002", typ: "tausch_anfrage", titel: "Schichttausch" },
-      { id: "fg-empfang:f1", an: "ma:MA-002", typ: "fahrgemeinschaft_empfang", titel: "Mitfahrer bestätigt" },
+      { id: "fg-empfang:f1:MA-001", an: "ma:MA-002", typ: "fahrgemeinschaft_empfang", titel: "Mitfahrer bestätigt" },
     ]);
     expect(r.empfaenger).toBeGreaterThanOrEqual(2);
     expect((await zeilen()).map((z) => z.typ).sort())
@@ -132,6 +158,11 @@ describe("E1 ① der Server zieht die Grenze, nicht nur der Client", () => {
   });
 
   it("④ die BENANNTE AUSNAHME: die Notfall-Glocke an den Sakra geht durch, eine selbst verfasste an ihn nicht", async () => {
+    /* 07.11.2026 · glocke-droits (Entscheid A) : nur an den Sakra, den der
+       Server im Plan von heute neben dem Melder findet. */
+    await expect(senden([{ id: "ma-notfall:MA-001", an: "ma:MA-002",
+      typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall auf der Schicht" }])).rejects.toThrow(/der Sachverhalt nennt/);
+    await sachverhalt("plan:week:KW-QCM", heutigeWoche([["150 SA", "Zweiter Mann", "", "", "MA-002", ""], ["300 SAS", "Erster Mann", "", "", "MA-001", ""]]));
     const r = await senden([{ id: "ma-notfall:MA-001", an: "ma:MA-002",
       typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall auf der Schicht" }]);
     expect(r.empfaenger).toBe(1);
