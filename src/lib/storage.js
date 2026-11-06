@@ -1026,7 +1026,7 @@ function kontoAngleichen(){
     for(const [k,e] of Object.entries(meins)){
       const da=aktiv[k];
       // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
-      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=e;aktivGeaendert=true;}
+      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=kontoRueckkehrParken(e);aktivGeaendert=true;}   // H2-ter · 1 : revenue GARÉE (konto_rueckkehr) — jamais renvoyée seule, sans regard
     }
     delete fremd[id];fremdGeaendert=true;
   }
@@ -3303,3 +3303,4 @@ export function ausstandAlsDatei(key){
 function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
 function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
 function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
+function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)

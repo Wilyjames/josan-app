@@ -137,6 +137,8 @@ describe("R24 · A10⑧ — le téléphone qui passe de main en main", () => {
     expect(S.ausstehendeSchreibungen(), "sa saisie l'attendait").toHaveLength(1);
     expect(S.ausstehendeFremdeKonten(), "et plus rien n'est étranger").toEqual([]);
 
+    expect((await S.ausstandSenden()).gesendet, "rien ne repart seul au retour").toBe(0);   // H2-ter · 1 (06.11.2026, plan accepté, gate-sweep §13.8) : au retour du compte, rien ne repart seul — « Prüfen & senden » d'abord
+    for (const x of S.ausstehendeSchreibungen()) expect(S.ausstandBestaetigen(x.key)).toBe(true);
     const r = await S.ausstandSenden();
     expect(r.gesendet).toBe(1);
     expect(welt.schreibungen).toHaveLength(2);
@@ -168,6 +170,8 @@ describe("R24 · A10⑧ — le téléphone qui passe de main en main", () => {
 
     // …et A, lui, la retrouve entière au sien.
     welt.anmelden(A);
+    expect((await S2.ausstandSenden()).gesendet, "rien ne repart seul au retour").toBe(0);   // H2-ter · 1 (06.11.2026, plan accepté, gate-sweep §13.8) : au retour du compte, rien ne repart seul — « Prüfen & senden » d'abord
+    for (const x of S2.ausstehendeSchreibungen()) expect(S2.ausstandBestaetigen(x.key)).toBe(true);
     const rA = await S2.ausstandSenden();
     expect(rA.gesendet).toBe(1);
     expect(JSON.parse(welt.schreibungen[0].v)).toEqual({ P1: 18 });

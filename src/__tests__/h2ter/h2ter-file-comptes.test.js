@@ -66,6 +66,16 @@ describe("H2-ter · file et comptes (§13.8 · 1, 2, 3, 6)", () => {
     expect(an(welt, K).map((s) => s.von)).toEqual([A]);
   });
 
+  it("① une entrée déjà garée (spur_zu_gross) revient avec SA cause — jamais rendue envoyable par le retour", async () => {
+    welt.anmelden(A);
+    ls.setItem("ausstand:schreiben", JSON.stringify({ [K]: { json: JSON.stringify({ kosten: 7 }), ts: Date.now(), grund: "kollision", konto: A, geparkt: { ursache: "spur_zu_gross", am: 1 } } }));
+    S = await montieren(welt, ls);
+    welt.anmelden(B); await S.ausstandSenden();
+    welt.anmelden(A); await S.ausstandSenden();
+    expect(platte(ls)[K].geparkt.ursache).toBe("spur_zu_gross");
+    expect(S.ausstandBestaetigen(K), "toujours sans envoi").toBe(false);
+  });
+
   it("② saisie déposée sans compte connu (storage.js:1113/1114) : le rejeu ne l'envoie pas sous B", async () => {
     welt.anmelden(null);
     welt.wirf(TUNNEL());
@@ -145,5 +155,10 @@ describe("H2-ter · phrases accordées (haltZeile, par tt)", () => {
     const { haltZeile } = await import("../../lib/kollisionsText.js");
     const z = haltZeile({ key: "state:buero", grund: "kollision", wartetAufBestaetigung: true, geparkt: { ursache: "konto_unbekannt" } });
     expect(z.warum).toBe("Ohne angemeldetes Konto gespeichert — bitte prüfen");
+  });
+  it("konto_rueckkehr", async () => {
+    const { haltZeile } = await import("../../lib/kollisionsText.js");
+    const z = haltZeile({ key: "state:buero", grund: "kollision", wartetAufBestaetigung: true, geparkt: { ursache: "konto_rueckkehr" } });
+    expect(z.warum).toBe("Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen");
   });
 });
