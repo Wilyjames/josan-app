@@ -2180,9 +2180,18 @@ export function dreiWegeZusammenfuehren(basis,meins,server,{meinsGewinnt=true}={
   const wert=dreiWege(basis,meins,server,"",konflikte,meinsGewinnt);
   return{wert,konflikte};
 }
+// R6 (audit remontée, 06.11.2026) — UNE PLAGE D'HEURES NE S'ASSEMBLE PAS DE DEUX CÔTÉS.
+// Un enregistrement qui porte `von`/`bis` (heure réelle state:ist, présence, absence…)
+// est un ATOME : début corrigé hors ligne (06:00-15:00) + fin corrigée en ligne
+// (07:00-13:00) donnaient 06:00-13:00 — 390 min payées que personne n'a saisies, et
+// seul « ts » se disait en conflit. Changé des DEUX côtés, différemment, il est pris
+// ENTIER (règle de `meinsGewinnt`, la même que partout) et le conflit est tracé sur
+// l'enregistrement. Changé d'un seul côté : rien ne change (les deux lignes au-dessus).
+const zeitAtom=(x)=>istObjekt(x)&&(Object.prototype.hasOwnProperty.call(x,"von")||Object.prototype.hasOwnProperty.call(x,"bis"));
 function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
   if(gleichwertig(meins,basis))return server;
   if(gleichwertig(server,basis)||gleichwertig(server,meins))return meins;
+  if(zeitAtom(meins)&&zeitAtom(server)){konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});return meinsGewinnt?meins:server;}
   if(istObjekt(basis)&&istObjekt(meins)&&istObjekt(server)){
     const wert={};
     for(const k of new Set([...Object.keys(basis),...Object.keys(meins),...Object.keys(server)])){
