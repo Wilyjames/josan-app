@@ -32,6 +32,7 @@ import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { wKey, wochenStatus } from "../bestaetigung/logic.js";
+import { amVergleich } from "../../lib/schichtStand.js"; import { berlinTagPlus } from "../../lib/dates.js";   //  06.11 hotfix : la Schicht ajoutée après l'envoi (weltFuerMa)
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
@@ -76,10 +77,20 @@ export const planSendenEinsaetze = (week) =>
 //  courant. Pas `isoDay` : la maison a refusé le 16.10 de lui faire nommer
 //  Berlin, parce qu'elle sert aussi des bornes construites en local
 //  (dates.js:95-112). La règle est ainsi vraie sous tout fuseau de machine.
+//
+//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — PLUS AUCUNE EXCEPTION.
+//  « Un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
+//  lorsque l'Einsatzleiter clique Plan senden. Aucune exception. » Et : « ils
+//  peuvent même bestätigen des Schichten DU PASSÉ. Ça ne doit pas être le cas. »
+//  Cet ordre REMPLACE l'exception « semaine commencée » (98aaa386f, 24.10,
+//  née de l'urgence du 14.10) : une semaine passée, en cours ou à venir n'est
+//  « freigegeben » pour un homme QUE si `state:wa` porte son envoi. Le risque
+//  du lundi matin se traite par un « Plan senden » AVANT le déploiement
+//  (comptage en lecture seule), pas par une porte ouverte sans envoi.
+//  `monday` et `heute` restent dans la signature (huit appelants) ; le jour ne
+//  décide plus de rien ici.
 export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
-  const h = heute || heuteIso();
-  const montagTag = berlinTag(monday);
-  if (!montagTag || montagTag <= h) return true;   //  semaine commencée
+  void monday; void heute;
   return !!(waState || {})[wKey(tag, name)];
 }
 
@@ -109,9 +120,70 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
  *  TEL QUEL ; `schichtFreigegeben` reste l'autorité UNIQUE du « cette semaine
  *  lui a-t-elle été envoyée ? », et c'est elle que la Bestätigung interroge.
  */
+//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — CE QUI PRÉCÈDE EST REMPLACÉ.
+//  La décision du 24.10 (60e28611c, « il navigue, mais il ne confirme pas
+//  encore ») laissait VOIR les Schichten non envoyées. L'ordre du 06.11 :
+//  « un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
+//  lorsque l'Einsatzleiter clique Plan senden. Aucune exception. »
+//  Il navigue toujours dans toutes les semaines ; mais SES cases n'y existent
+//  que si elles lui ont été envoyées :
+//    · semaine jamais envoyée à lui (`state:wa` par `wKey(tag, nom de la
+//      case)`) → ses cases sont vides, passé, en cours ou à venir ;
+//    · semaine envoyée, mais une Schicht d'aujourd'hui ou plus tard datée
+//      (`stand.am`, Wortlaut 410 ①) APRÈS son envoi → cette case est vide
+//      jusqu'au prochain « Plan senden » (le bouton la compte en `veraltet`).
+//      Un jour déjà passé d'une semaine envoyée reste visible : une
+//      correction après coup n'efface pas un jour travaillé (et
+//      `selbstAntwortErlaubt` interdit de toute façon de le confirmer).
+//  Plan, cases, Bestätigung, .ics, chat et cloche du portail lisent ce monde-ci
+//  (App.jsx, `MA`) : vider la case ferme tout d'un geste.
+export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  if (!gesendet) return false;
+  const D = ((block && block.days) || [])[d];
+  const am = D && D.stand && D.stand.am;
+  if (!am) return true;
+  const montag = berlinTag(week && week.monday);
+  const tagIso = montag ? berlinTagPlus(montag, d) : "";
+  if (tagIso && tagIso < (heute || heuteIso())) return true;   //  jour passé d'une semaine envoyée
+  return !(amVergleich(am, gesendet) > 0);
+}
 export function weltFuerMa(data, name, waState, heute) {
-  void name; void waState; void heute;   //  l'autorité vit dans schichtFreigegeben, pas ici
-  return data;
+  if (!data || !Array.isArray(data.weeks) || !name) return data;
+  const k = namensSchluessel(name);
+  const h = heute || heuteIso();
+  const ws = waState || {};
+  let geaendert = false;
+  const weeks = data.weeks.map((w) => {
+    if (!w || !Array.isArray(w.blocks)) return w;
+    let wGeaendert = false;
+    const blocks = w.blocks.map((b) => {
+      if (!b || !Array.isArray(b.pers)) return b;
+      let bGeaendert = false;
+      const pers = b.pers.map((p) => {
+        if (!p || !Array.isArray(p.perDay)) return p;
+        let pGeaendert = false;
+        const perDay = p.perDay.map((z, d) => {
+          if (!z) return z;
+          const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
+          if (!zellName) return z;
+          if (zelleSichtbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) return z;
+          pGeaendert = true;
+          return {};   //  sa case n'existe pas (encore) pour lui
+        });
+        if (!pGeaendert) return p;
+        bGeaendert = true;
+        return { ...p, perDay };
+      });
+      if (!bGeaendert) return b;
+      wGeaendert = true;
+      return { ...b, pers };
+    });
+    if (!wGeaendert) return w;
+    geaendert = true;
+    return { ...w, blocks };
+  });
+  return geaendert ? { ...data, weeks } : data;
 }
 
 /**

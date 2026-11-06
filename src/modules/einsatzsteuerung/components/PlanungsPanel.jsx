@@ -39,6 +39,7 @@ import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staf
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen } from "../../../lib/planung/satzPost.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
+import { zwillingBlaseLesen } from "../zwillingBlase.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -86,8 +87,23 @@ export default function PlanungsPanel({
   // <DispoFalten> la lit, sur l'élément ; le panneau n'en fait rien.
   telefon = false,
 }) {
-  const [reiter, setReiter] = useState("zutun");
-  const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  //  06.11.2026 · ORDRE DE WILFRID (hotfix) — « le Zwilling ne s'arrête QUE
+  //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
+  //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
+  //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
+  const zwillingStart = () => {
+    const bl = zwillingBlaseLesen();
+    if (!bl || !week || bl.tag !== week.tag || typeof ctxFuer !== "function" || !Array.isArray(bl.kaesten) || !bl.kaesten.length) return null;
+    const bi = bl.kaesten[0];
+    const baustelle = ((((week.blocks || [])[bi]) || {}).titles || []).find(Boolean) || "";
+    const umfang = bl.d != null
+      ? { art: "schicht", tage: [bl.d], kaesten: [bi], d: bl.d, baustelle }
+      : { art: "baustelle", kaesten: bl.kaesten, baustelle };
+    return { tag: week.tag, umfang,
+      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: umfang.tage || null, kaesten: umfang.kaesten || null }) };
+  };
+  const [entwurf, setEntwurf] = useState(zwillingStart);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  const [reiter, setReiter] = useState(() => (entwurf ? "vorschlag" : "zutun"));
   const [stand, setStand] = useState({});             // par ligne : { name } posé, ou { abgelehnt:true }
   // Lot E : le remplaçant proposé pour une affectation, par ligne. Calculé au
   // clic ; jeté avec la semaine, comme le brouillon.
