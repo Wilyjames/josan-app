@@ -1,0 +1,88 @@
+// ============================================================
+//  H2-bis · point 6 — PAGE DIAGNOSE « Warteschlange & Papierkorb ».
+//  Pour le compte connecté : les clés de ausstand:schreiben, papierkorb,
+//  fremd, ueberschrieben et spur-offen, avec ts, motif et taille — SANS
+//  AUCUNE valeur —, un export vers un fichier, et le rejeu par
+//  ausstandWiederherstellen → ausstandSenden. Hors d'App.jsx.
+// ============================================================
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { warteschlangeBild, warteschlangeExport, warteschlangeRejeu } from "../../modules/diagnose/warteschlange.js";
+
+const ICH = "u-ich-0001", ANDERE = "u-andere-0002", GEHEIM = "GEHEIMER-WERT";
+const j = (o) => JSON.stringify(o);
+function disque() {
+  const m = new Map(Object.entries({
+    "ausstand:schreiben": j({
+      "state:mein": { json: j({ x: GEHEIM }), ts: 11, grund: "kollision", konto: ICH, geparkt: { ursache: "schleife" } },
+      "state:netz": { json: j({ y: GEHEIM }), ts: 12 },
+      "state:fremd_in_file": { json: j({ z: GEHEIM }), ts: 13, grund: "netz", konto: ANDERE },
+    }),
+    "ausstand:papierkorb": j({ "state:weg": [{ json: j({ w: GEHEIM }), ts: 21, grund: "kollision", konto: ICH, verworfenGrund: "doppelt", verworfenAm: 22 },
+      { json: j({ w: GEHEIM + "2" }), ts: 23, grund: "verweigert", konto: ANDERE, verworfenGrund: "x", verworfenAm: 24 }] }),
+    "ausstand:fremd": j({ [ICH]: { "state:f1": { json: j({ f: GEHEIM }), ts: 31, grund: "netz", konto: ICH } },
+      [ANDERE]: { "state:f2": { json: j({ f: GEHEIM }), ts: 32, konto: ANDERE } } }),
+    "ausstand:ueberschrieben": j({ "state:u": [{ json: j({ u: GEHEIM }), seite: "server", pfade: ["a.b"], am: 41 }] }),
+    "ausstand:spur-offen": j([{ id: "s1", aktion: "ausstand_automatisch_zusammengefuehrt", key: "state:s", eintrag: { grund: "netz", konto: ICH, ts: 51 }, details: { u: GEHEIM } },
+      { id: "s2", aktion: "x", key: "state:s2", eintrag: { konto: ANDERE, ts: 52 }, details: {} }]),
+  }));
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null) };
+}
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe("H2-bis · 6 — Warteschlange & Papierkorb", () => {
+  it("① les cinq dépôts, pour le compte connecté seulement, avec ts, motif et taille", () => {
+    const b = warteschlangeBild(disque(), ICH);
+    const keys = (q) => b.zeilen.filter((z) => z.quelle === q).map((z) => z.key).sort();
+    expect(keys("ausstand:schreiben")).toEqual(["state:mein", "state:netz"]);
+    expect(keys("ausstand:papierkorb")).toEqual(["state:weg"]);
+    expect(keys("ausstand:fremd")).toEqual(["state:f1"]);
+    expect(keys("ausstand:ueberschrieben")).toEqual(["state:u"]);
+    expect(keys("ausstand:spur-offen")).toEqual(["state:s"]);
+    const mein = b.zeilen.find((z) => z.key === "state:mein");
+    expect(mein).toMatchObject({ ts: 11, grund: "kollision / schleife", groesse: j({ x: GEHEIM }).length });
+    expect(b.zeilen.find((z) => z.key === "state:weg")).toMatchObject({ ts: 21, grund: "doppelt" });
+  });
+
+  it("② AUCUNE valeur, ni à l'écran ni dans l'export", () => {
+    const b = warteschlangeBild(disque(), ICH);
+    expect(JSON.stringify(b)).not.toContain(GEHEIM);
+    const ex = warteschlangeExport(disque(), ICH, () => 1000);
+    expect(ex.dateiname).toMatch(/^warteschlange-.*\.json$/);
+    expect(ex.inhalt).not.toContain(GEHEIM);
+    expect(JSON.parse(ex.inhalt).zeilen.length).toBe(b.zeilen.length);
+  });
+
+  it("③ le rejeu passe par ausstandWiederherstellen puis ausstandSenden", async () => {
+    const ordre = [];
+    const s = { ausstandWiederherstellen: vi.fn(async (k, a) => { ordre.push("wieder:" + k + ":" + a); return { ok: true }; }),
+      ausstandSenden: vi.fn(async () => { ordre.push("senden"); return { gesendet: 1 }; }) };
+    const r = await warteschlangeRejeu(s, "state:weg", "Diagnose");
+    expect(ordre).toEqual(["wieder:state:weg:Diagnose", "senden"]);
+    expect(r.ok).toBe(true);
+    s.ausstandWiederherstellen = vi.fn(async () => ({ ok: false, fehler: "nein" }));
+    s.ausstandSenden.mockClear();
+    expect((await warteschlangeRejeu(s, "state:weg", "Diagnose")).ok).toBe(false);
+    expect(s.ausstandSenden, "un rétablissement refusé n'envoie rien").not.toHaveBeenCalled();
+  });
+
+  it("④ la page vit hors d'App.jsx, et App.jsx ne la nomme pas", () => {
+    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    expect(app).not.toContain("WarteschlangeTafel");
+    expect(app.split("\n").length - 1).toBe(22520);
+    const view = readFileSync("src/modules/diagnose/components/DiagnoseView.jsx", "utf8");
+    expect(view).toContain("<WarteschlangeTafel");
+  });
+
+  it("⑤ la tafel se rend : les clés et les tailles, jamais la valeur", async () => {
+    vi.stubGlobal("localStorage", { ...disque(), setItem() {}, removeItem() {} });
+    const React = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: WarteschlangeTafel } = await import("../../modules/diagnose/components/WarteschlangeTafel.jsx");
+    const html = renderToStaticMarkup(React.createElement(WarteschlangeTafel));
+    expect(html).toContain("state:weg");
+    expect(html).toContain("Wiederherstellen");
+    expect(html).not.toContain(GEHEIM);
+    vi.unstubAllGlobals();
+  });
+});

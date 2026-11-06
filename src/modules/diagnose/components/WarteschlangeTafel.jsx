@@ -1,0 +1,74 @@
+// ============================================================
+//  H2-bis · 6 (06.11.2026) — DIAGNOSE « Warteschlange & Papierkorb ».
+//  La carte « Warteschlange » de SystemLupe compte la file, le garage des
+//  autres comptes et le Papierkorb. Celle-ci DÉTAILLE, pour le compte
+//  connecté, les cinq dépôts de l'appareil (ausstand:schreiben,
+//  papierkorb, fremd, ueberschrieben, spur-offen) : clé, ts, motif, taille —
+//  jamais une valeur —, l'export vers un fichier, et le rejeu d'une entrée
+//  du Papierkorb (ausstandWiederherstellen → ausstandSenden).
+//  Hors d'App.jsx (montée par DiagnoseView). Aucune phrase allemande neuve :
+//  chaque libellé ci-dessous existe déjà dans l'application (le registre du
+//  Wortlaut est le document de Wilfrid, lui seul le numérote).
+//  Logique : ../warteschlange.js · Banc : src/__tests__/h2bis/h2bis-6-warteschlange-diagnose.test.js
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import * as storage from "../../../lib/storage.js";
+import { QUELLEN, warteschlangeBild, warteschlangeExport, warteschlangeRejeu } from "../warteschlange.js";
+
+const platte = () => (typeof localStorage !== "undefined" ? localStorage : { getItem: () => null });
+const zeit = (t) => (Number.isFinite(t) ? new Date(t).toLocaleString("de-DE") : "—");
+
+function herunterladen({ dateiname, inhalt }) {
+  try {
+    const url = URL.createObjectURL(new Blob([inhalt], { type: "application/json" }));
+    const a = document.createElement("a"); a.href = url; a.download = dateiname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  } catch (e) { console.warn("[diagnose] export", e); }
+}
+
+export default function WarteschlangeTafel() {
+  const [stand, setStand] = useState(0);
+  const [laeuft, setLaeuft] = useState(null);
+  const konto = storage.kontoAktuell();
+  const bild = warteschlangeBild(platte(), konto);
+  void stand;
+  const rejeu = async (key) => {
+    setLaeuft(key);
+    try { await warteschlangeRejeu(storage, key, "Diagnose"); } finally { setLaeuft(null); setStand((n) => n + 1); }
+  };
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📬</span>
+        <span className="sec-t">{tt("Warteschlange")} &amp; {tt("Papierkorb")}</span>
+      </div>
+      <div className="sec-b">
+        <div className="kf-item-z">
+          {QUELLEN.map((q) => <span key={q}><code>{q}</code>: <b>{bild.anzahl[q]}</b></span>)}
+          <span>{tt("Konto")}: <code>{konto || "—"}</code></span>
+          <button type="button" className="btn klein" onClick={() => herunterladen(warteschlangeExport(platte(), konto))}>{tt("Herunterladen")}</button>
+        </div>
+        {bild.zeilen.length > 0 && (
+          <table className="dg-log klein">
+            <thead><tr><th></th><th>{tt("Schlüssel")}</th><th>{tt("Zeitpunkt")}</th><th>{tt("Grund")}</th><th>{tt("Größe")}</th><th></th></tr></thead>
+            <tbody>
+              {bild.zeilen.slice(0, 300).map((z, i) => (
+                <tr key={z.quelle + "|" + z.key + "|" + i}>
+                  <td><code>{z.quelle}</code></td>
+                  <td><code>{z.key}</code></td>
+                  <td>{zeit(z.ts)}</td>
+                  <td><code>{z.grund || "—"}</code></td>
+                  <td>{z.groesse == null ? "—" : z.groesse}</td>
+                  <td>{z.wiederherstellbar && (
+                    <button type="button" className="btn klein" disabled={laeuft !== null} onClick={() => rejeu(z.key)}>{tt("Wiederherstellen")}</button>
+                  )}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </section>
+  );
+}

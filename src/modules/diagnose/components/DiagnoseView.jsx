@@ -91,7 +91,7 @@ import SystemLupe from "./SystemLupe.jsx";
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
-import GateSweepTafel from "./GateSweepTafel.jsx";
+import GateSweepTafel from "./GateSweepTafel.jsx"; import WarteschlangeTafel from "./WarteschlangeTafel.jsx";   // H2-bis · 6
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
 import { useRegister } from "../registerLaden.js";   // PERF 03.11.2026 : le registre du Gate Sweep (2,7 Mo) se lit à la demande, plus dans le JavaScript de l'écran
@@ -1351,7 +1351,7 @@ export default function DiagnoseView(props) {
           recalculés dans le navigateur. Leur place est celle de SystemLupe :
           sous la Diagnose que seul le master ouvre, et sans une seule
           écriture. */}
-      <GateSweepTafel />
+      <GateSweepTafel /><WarteschlangeTafel />
 
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
