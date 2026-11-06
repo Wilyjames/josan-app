@@ -111,3 +111,16 @@ Règle pour toute tête suivante de B.r1 : rejouer r1r5v-verdict + zf06-verdict-
 R6-13 : **37 fusions hors ligne sur state:ist en octobre** (0 en novembre) ; aussi antraege 7, zeitbefunde 7, plan:week 3, fuelreq 1.
 Une fusion n'est pas forcément un mélange : la requête **R6-14** (ajoutée, testée 16/16) isole les pointages dont seul « .ts »
 a été en conflit — la signature exacte du banc R6 — et liste leurs semaines. Si R6-14 > 0 : R6 devient Bloquant paie (octobre).
+**22:01Z — R6-14 prod (A) : 37 fusions, 18 avec conflit, 0 pointage suspect.** Aucun pointage d'octobre n'a été
+assemblé par la fusion : R6 reste **Majeur (latent)**, sans dommage de paie constaté ; la correction reste à faire (aucun lot B).
+
+## ÉTAT À LA PAUSE (22:15Z, ordre de C)
+| # | Gravité | État |
+|---|---|---|
+| R1 | Bloquant paie | correctif B.r1 0ad5b46ab ACCEPTÉ — clos quand A applique la migration 20261107137500 (staging puis prod) ; exposition prod 0 (R1-01/R1-02) |
+| R5 | Bloquant paie | même correctif, ACCEPTÉ (dupB) — même condition ; exposition R5-12 non reçue |
+| R2 | Majeur Statistik | B.stat 00dbfb4fe ACCEPTÉ — clos à la pose de stat-kosten-app-r2.patch ; exposition prod 0 |
+| R3 | Majeur Kosten | B.stat 35f448e78 ACCEPTÉ |
+| R4 | Majeur latent paie | sans correctif ; prod 0 doublon (R4-11) |
+| R6 | Majeur paie (latent) | sans correctif ; prod 37 fusions, 0 suspecte (R6-14) |
+reconciliation-prod.json : 15 requêtes, banc r0 16/16 vert ; toutes lues en prod sauf R5-12.
