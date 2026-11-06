@@ -53,3 +53,10 @@ Aucun type « sans cloche » trouvé : chaque domaine nommé émet. Les défauts
 | Mail | ✗ | ✗ (décision Wilfrid) | — |
 Dans la matrice par famille, les colonnes P et Clic passent de ⚠ à ✓ pour toutes les familles. La colonne Mail reste ✗.
 Mutants : 10 sur 10 tués (P7 ×3, P6 ×3, P3 ×4). Limite : l'effet P6 est tenu par la fonction pure et la source, car il n'y a pas de DOM dans le dépôt.
+
+## Décision e-mail (tranchée par le lot, règle d'autonomie du 06.11)
+Pas d'e-mail pour les avis, et pas de lot à part. Raisons, tirées du Wortlaut :
+- Aucune clause ne demande l'e-mail pour les avis. « À l'extérieur de l'app », c'est le téléphone : 526 (« aucune notification ne fonctionne dans l'app »), 531 (« la cloche bouge »), et la chaîne push du 24.09.
+- L'envoi d'e-mails a été remis à plus tard par Wilfrid (335, 01.10, 23h33 : « on va travailler sur le serveur des mail une autres fois »). Le domaine expéditeur n'a ni SPF, ni DKIM, ni DMARC : des avis par e-mail finiraient dans les spams.
+- Un e-mail par avis doublerait le push, contre la règle E5 « pas de spam ».
+À rouvrir le jour où la clause 335 est reprise.
