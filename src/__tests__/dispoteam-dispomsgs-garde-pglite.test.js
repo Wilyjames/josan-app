@@ -230,4 +230,17 @@ for (const welt of ["aus", "ein"]) describe(`state:dispomsgs gardé — S1 ${wel
     }
     expect(lisent).toEqual([]);
   });
+
+  it("⑩ m3 : un compte test Dispo (droit des messages par son rôle) ne LIT pas state:dispomsgs ; les autres clés restent lisibles", async () => {
+    const r = await als(K.test, async () => ({ l: (await q("select public.app_state_lesbar($1) l", [KEY]))[0].l, n: (await q("select count(*)::int n from public.app_state where key = $1", [KEY]))[0].n }));
+    expect(r).toEqual({ l: false, n: 0 });
+    // la fermeture ne vise que state:dispomsgs : la même session lit une autre clé ouverte comme un teamleiter réel
+    const andere = "state:m3probe";   // clé hors matrice : ouverte à un compte Dispo
+    const test = await als(K.test, async () => (await q("select public.app_state_lesbar($1) l", [andere]))[0].l);
+    const echt = await als(K.teamleiter, async () => (await q("select public.app_state_lesbar($1) l", [andere]))[0].l);
+    expect([test, echt]).toEqual([true, true]);
+    // et un vrai teamleiter lit toujours state:dispomsgs, par app_state_lesbar comme par la policy
+    const tl = await als(K.teamleiter, async () => ({ l: (await q("select public.app_state_lesbar($1) l", [KEY]))[0].l, n: (await q("select count(*)::int n from public.app_state where key = $1", [KEY]))[0].n }));
+    expect(tl).toEqual({ l: true, n: 1 });
+  });
 });

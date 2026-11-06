@@ -28,6 +28,10 @@
 --   ③ Lesen : app_state_lesematrix ('state:dispomsgs', 'schreiben.nachrichten',
 --     scharf) — die 15 Dispo-Profile tragen das Recht (Prod), kein Mitarbeiter :
 --     MA, ohne Profil, deaktiviert lesen nicht, S1 AUS wie EIN.
+--   ⑤ m3 (relecture finale) : ein TESTKONTO liest state:dispomsgs nicht — auch
+--     wenn seine Rolle das Recht trägt. app_state_lese_urteil bekommt EINEN
+--     ersten Zweig, der nur SCHLIESST (wie c15_e19 : UND statt ersetzen) ; die
+--     geltende Fassung bleibt wörtlich dahinter (dynamisch umhüllt, einmal).
 --  Der Client (nachrichtenRepository.js, dispomsgsGarde.js) übersetzt den
 --  Unterschied alt → neu in diese Gesten ; er schreibt die Zeile nie mehr.
 --  POSE : nach 20261106140000 (ist_testkonto), ZUSAMMEN mit dem Client — der
@@ -45,6 +49,9 @@
 --    drop function if exists public._dispo_nachricht_beteiligt(jsonb, uuid, text, text);
 --    drop function if exists public._dispo_nachricht_ich();
 --    delete from public.app_state_lesematrix where grundschluessel = 'state:dispomsgs' and notiz like '150400 %';
+--    app_state_lese_urteil : den Block « create or replace function public.app_state_lese_urteil »
+--      aus 20261031160500_c15_e19_chat_abteilungen.sql wieder einspielen, dann
+--    drop function if exists public._dispo_dispomsgs_testkonto_zu(text);
 -- ============================================================
 
 -- ① die Wache -------------------------------------------------
@@ -391,5 +398,44 @@ begin
   insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz)
   values ('state:dispomsgs', 'schreiben.nachrichten', true, '150400 Dispo-Team : Direktnachrichten nur für die Disposition (MA, ohne Profil, deaktiviert lesen nicht).')
   on conflict (grundschluessel) do update set permission = excluded.permission, scharf = true, notiz = excluded.notiz;
+end
+$do$;
+
+-- ⑤ m3 : kein Lesen für ein Testkonto ------------------------------
+create or replace function public._dispo_dispomsgs_testkonto_zu(p_key text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.app_state_grundschluessel(p_key) = 'state:dispomsgs'
+     and exists (select 1 from public.profiles p where p.id = auth.uid() and public.ist_testkonto(p.email));
+$$;
+revoke all on function public._dispo_dispomsgs_testkonto_zu(text) from public, anon, authenticated;
+grant execute on function public._dispo_dispomsgs_testkonto_zu(text) to service_role;
+
+do $do$
+declare
+  v_alt text := (select prosrc from pg_proc where oid = to_regprocedure('public.app_state_lese_urteil(text)'));
+begin
+  if v_alt is null then
+    raise notice '150400 : app_state_lese_urteil fehlt in dieser Welt, Testkonto-Lesen unverändert';
+    return;
+  end if;
+  if position('_dispo_dispomsgs_testkonto_zu' in v_alt) > 0 then return; end if;   -- wiederholbar
+  execute format($fn$
+create or replace function public.app_state_lese_urteil(p_key text)
+returns boolean
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $body$
+  select case when public._dispo_dispomsgs_testkonto_zu(p_key) then false
+  else (%s
+  ) end;
+$body$
+$fn$, regexp_replace(v_alt, ';\s*$', ''));
 end
 $do$;
