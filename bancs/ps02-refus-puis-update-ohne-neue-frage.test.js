@@ -2,8 +2,8 @@
 //  AUDIT plan-schicht · PS-02 (06.11.2026, banc ROUGE sur a1f95e4a4)
 //  Une Schicht REFUSÉE puis MODIFIÉE par la Dispo reste « abgelehnt » pour
 //  toujours, et « Plan senden » ne la renvoie jamais :
-//   · kv.antwort n'écrit `snap`/`v` QUE pour « bestaetigt » (repository.js:176) ;
-//   · statusFuer rend « pendeln / abgelehnt » tels quels (logic.js:228) ;
+//   · kv.antwort n'écrit `snap`/`v` QUE pour « bestaetigt » (repository.js:184) ;
+//   · statusFuer rend « pendeln / abgelehnt » tels quels (logic.js:229) ;
 //   · planAnAlleSenden retire les « abgelehnt » AVANT tout (planSenden.js:215),
 //     y compris en mode nurNeue/veraltet.
 //  Wortlaut : « quand un mitarbeiter reçoit une proposition de schicht il doit
