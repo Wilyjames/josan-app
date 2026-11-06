@@ -48,3 +48,14 @@ Mineurs : semaines lues deux fois et invalidations /2 min rangées avec 3 ; seui
 - `state:dokumente` : 1 445 859 o (pas 3,25 Mo), v6648 ; `kvs:dokumente` = null (D2 non basculé) ; `dateien` = dual.
 - `app_state` : 52 déclencheurs, 49 par ligne ; 9 sans clause WHEN (ma_eigene, teilrecht, feldprojektion, eventlog_stand_neu/upd/weg, signal, kv_zeilen_form_weg, schreib_quittung) → piste du point 9.
 - `pg_stat_statements` ABSENT en prod : le « 45 % Realtime » et les blocs temporaires (points 8 et 9) ne sont pas remesurables par cette voie. Rien n'est bâti dessus.
+
+## Point 6 — plan de bascule D2 avec les chiffres prod (06.11 ~18:27 UTC)
+- Parité : kv_n 527 = miroir_n 527 ; kv_sans_miroir 0 ; miroir_sans_kv 0 ; contenu_different 0. `read_from["kvs:dokumente"]` = null (kv), `kv_spiegel.dokumente` = an (le miroir est alimenté à chaque écriture).
+- Critère rempli : la bascule directe `kvs:dokumente = tables` est possible ; `dual` n'est pas nécessaire. Retour arrière : remettre `kv` (le serveur lit le même interrupteur ; un client en retard sur la carte, 5 min, reçoit au pire la fiche du KV).
+- Effet attendu : l'ouverture d'UNE fiche (DokumentAnsicht, MaDokument) ne lit plus `state:dokumente` (1,45 Mo en prod, pas 3,25). Les 12 lecteurs du catalogue entier ne changent pas (voir plus haut) : c'est le chantier des TÊTES, à cadrer.
+- Geste : coordinateur (konfig), staging d'abord.
+
+## Point 1 — livré
+- `e547b14f8` : 14 écrans en `faul()` sur 13 lignes d'import (jetons 160 203 214 225 252 294 367 438 519 520 527 531 597). 348 et 570 sont restées statiques : les bancs b4-…-phase-b et s79 figent leur `import … from` (fichiers d'autres lots). La Lage (accueil de tous les profils Dispo, `startAnsicht`) reste statique.
+- Chemin critique Dispo/MA : 6 927 224 → 6 555 139 o bruts ; 1 664 450 → 1 572 524 o br (−5,5 %) ; 7 → 6 chunks.
+- Option offerte au coordinateur : adapter les deux bancs b4/s79 pour qu'ils acceptent la forme `faul`, ce qui ajouterait SchichtDetail (72k) et MonatsAbschluss (22k).
