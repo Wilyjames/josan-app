@@ -912,7 +912,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           {/* ---------- Bloc 15 : Monat prüfen & schließen ---------- */}
           {darfBuchen && !geschlossen && !!eintraege.length &&
             <div className="rowbtns no-print" style={{ marginTop: 8, gap: 8 }}>
-              <button className="btn-mini" onClick={async () => {
+              <button className="btn-mini" data-anker="lohn-buero-pruefen" onClick={async () => {
                 try { const n = await bueroRepository.monatPruefen(monat, wer);
                   toast && toast(tt("Validiert") + `: ${n}`); }
                 catch (err) { toast && toast(err.message, "err"); }

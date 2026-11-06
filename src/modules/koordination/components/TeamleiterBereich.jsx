@@ -829,7 +829,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             qui reste à faire. « Wieder öffnen » restait le seul retour, et il
             efface la Rückmeldung sans dire pourquoi ni quoi compléter. */}
         {t.status === "erledigt" && <>
-          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
+          <button className="btn-ghost sm" data-anker="teamleiter-aufgabe-pruefung" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
           <button className="btn-ghost sm" onClick={zurueckgeben}>↩ {tt("Unzureichend")}</button>
           <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
         </>}
