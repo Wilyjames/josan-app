@@ -54,7 +54,7 @@ describe("Wortlaut 260 · le nom complet du profil Dispo", () => {
     expect(montage).toContain("maId:props.account?.mitarbeiter_id||null");
     expect(montage).toContain("drole}}");
     // La ligne de l'acteur de session, elle, garde le prénom : le Verlauf ne change pas.
-    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||\"\"");
+    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null)");
   });
 
   it("PhaseCSchirme préfère le signataire passé par l'hôte et garde la personne de session en repli", () => {

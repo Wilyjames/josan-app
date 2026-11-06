@@ -111,7 +111,7 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
   it("⑥ `toggleActive` sonne a la COUPURE, jamais a la remise en service", () => {
     const i = APP.indexOf("const toggleActive=async");
     const bloc = APP.slice(i, APP.indexOf("\n  const deleteAcc=async", i));
-    expect(bloc).toContain('if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");');
+    expect(bloc).toContain('if(!an)meldeZugangEntzug(p.id,dispoName(p.email,{[String(p.email||"").toLowerCase()]:{name:p.name}},null),verlaufAkteur()?.name||"","deaktiviert");');
     // Un droit RENDU ne sonne pas — meme regle que dans `saveRollen`.
     expect(bloc).not.toMatch(/meldeZugangEntzug\([^)]*"aktiviert"/);
     // Apres l'ecriture ET apres le Verlauf : une cloche perdue se rattrape,
