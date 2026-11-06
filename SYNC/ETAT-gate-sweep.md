@@ -1,3 +1,18 @@
+# ÉTAT gate-sweep — 2026-11-06 06:45 UTC : H2 BLOQUÉ, RIEN FUSIONNÉ, RIEN POUSSÉ sur epic-hamilton
+- h2-ca85 remonté (local, /home/user/h2) : 23 commits sur ca85b48a4, 0 fusion, patch-id identiques aux 22+1 patches. Tête locale b884d1b64 (= 149d7478c d'origine). merge-tree sur epic-hamilton 3c3577d6a : 0 conflit.
+- **Nouveau rouge dû à H2** : src/modules/pwa/__tests__/agenten-axe-r24-a2-die-ziffer-durch-den-tunnel.test.js, 2/9 (A13⑤ le champ `geparkt` ajouté au contrat de ausstehendeSchreibungen ; A10⑧ le contrat 1024). VERT 9/9 sur ca85b48a4 nu.
+- **Relectures adverses (4, avec mutants, sur le diff seul) : 4 REFUS, 7 bloquants.** Mutants tués : fusion 12/15, lecture 15/22, file-comptes 11/17, planung 7/8.
+  - fusion ① storage.js:1107 ausstandMerken : redéposer la MÊME saisie efface `geparkt` et remet grund « netz » → le rejeu écrase le serveur sans décision (pagehide de vormerkenWeek).
+  - fusion ② le banc r24 ci-dessus.
+  - lecture ③ storage.js:362 teilUmfangPruefen appelé à chaque sGet : toute saisie déposée sans version (teil=true) est requalifiée « part ».
+  - lecture ④ l'assemblage 484×888 ne garde que le 2e ausstandGrundSetzen ; teilUmfangPruefen réécrit encore le motif (verweigert → teil_umfang).
+  - file-comptes ⑤ la quarantaine « ? » n'a aucune sortie (geparkteZurueckholen refuse KONTO_UNBEKANNT).
+  - file-comptes ⑥ geparkteZurueckholen n'est appelé par AUCUN code de prod : le retour au compte a disparu sans remplaçant (il faut un geste d'écran, probablement dans App.jsx, sous jeton).
+  - planung ⑦ planung.js:1380 : en démarrage à froid HORS LIGNE, _h2BasisMerken supprime la note → régression K1-OFFLINE G35/G36.
+  - Mineurs : une vingtaine, dont des bancs qui ne prouvent rien (1114, 888 ④, 934 ③, 1021 ②), et sim5-t6s ⑨ rouge (antérieur au lot).
+- Le rapport complet est dans le conteneur, au chemin relectures.json du scratchpad de la session, et peut être poussé ici à la demande.
+- En pause : les 98 ancres et E3.
+
 # ÉTAT gate-sweep — 2026-11-06 05:50 UTC : ARRÊT (quota). REPRISE → SYNC/REPRISE-gate-sweep/PROMPT-DE-REPRISE.md
 - H2 h2-ca85 @ 184beff2d (22 commits, LOCAL) sauvé en patches dans SYNC/REPRISE-gate-sweep/h2-ca85/. La suite complète et les relectures ne sont PAS faites.
 - E3 (a)…(e) (4 commits, pas poussés) dans ag-E3/ ; les 98 ancres dans anc64-train21.bundle.
