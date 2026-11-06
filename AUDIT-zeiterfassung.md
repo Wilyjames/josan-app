@@ -142,6 +142,34 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
 
 **Banc.** `zf05-…` : témoin Urlaub vert (la cloche part) ; Krank rouge (0 cloche).
 
+## VERDICTS des correctifs
+
+### ZF-01 v2 — coord/zf01 a53fed10e (B.zf01) : ACCEPTÉ, réserve mineure
+- Mon banc zf01 3/3 vert ; contre-épreuve 1 (Schicht décalée au soir) 2/2 vert.
+- Contre-épreuve 2 (`bancs/zf01-gegenprobe2.test.js`) 3/4 vert : Ist 23:30–07:30, Schicht décalée
+  sans recouvrement, Abrechnung + Ist après minuit — verts.
+- **Réserve (Mineur, ZF-01-r)** : Ist SANS AUCUN recouvrement après minuit (plan sam. 22:00–01:00,
+  Ist 02:00–05:00) → jour du plan, SZ 0. Décision (§0, hypothèse la plus sûre) : accepté — cas rare,
+  retombe sur la règle d'avant, documenté ; à reprendre si la saisie porte un jour un « Datum ».
+
+### ZF-06 (+bis) — coord/r1-reindex 145fb1cfc / 0a9a98fe3 (B.r1) : REFUSÉ en l'état
+- Logique pure : mes bancs zf06 verts (le seul rouge est mon témoin « state:ist rendu intact », qui
+  décrivait le défaut — inversion attendue).
+- **Banc serveur rouge** `bancs/zf06-verdict-server.test.js` (PGlite, Einsatzleiter `dispo/einsatzleiter`,
+  harnais de ZF-02) : `zeileEinsatzSpeicherNachziehen` sur la prod + branche :
+  - case simple : vert ;
+  - **case portant une `meldung` (Sakra/MA, EXT-20) : `gefallen: ["state:ist"]`** — la garde
+    `app_state_ist_pruefung_garde` (20261104080000) refuse au non-MA tout changement de `meldung`
+    sur une clé ; déplacer la case de `_1` vers `_0` EST un changement de `meldung` pour la clé `_0` ;
+  - **case `geprueft` : `gefallen`** — même garde, `geprueft` changé sans `sonder.zeit_abrechnen`.
+- Conséquence avec le patch App.jsx : la rangée est déjà effacée du plan quand la renumérotation
+  tombe → toast « Nummerierung … nicht überall », et les heures glissent quand même — exactement
+  sur les cases déclarées par le terrain ou vérifiées par le Lohn.
+- À faire : renuméroter côté serveur (une RPC `security definer` qui déplace les cases et les
+  lignes `ist_zeiten` dans la même transaction que l'effacement de la rangée), ou faire
+  reconnaître par la garde un DÉPLACEMENT pur (même contenu sous une autre clé) ; et ne pas effacer
+  la rangée si la renumérotation n'a pas tenu.
+
 ## Couvert / conforme / reste à lire
 
 **Lu et conforme (preuve par lecture ou sonde)** : Krank avec AU pendant un Urlaub (le Krank
