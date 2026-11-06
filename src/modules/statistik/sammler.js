@@ -421,6 +421,11 @@ export function kostenAusEreignissen(fuhrpark = {}) {
         fahrzeugId: e.fahrzeugId || null,
         quelle: "fuhrpark_ereignis", quelleId: e.id,
         erstelltRolle: "fuhrpark", eigen: false, abgeleitet: true,
+        // 06.11.2026 · LAUF 4, K13 (audit-kosten) — une panne dont le cycle
+        // n'est pas « erledigt » ne porte qu'une ESTIMATION : elle se dit
+        // provisoire, comme l'avance de carburant non contrôlée (l.315). Un
+        // Ereignis hors cycle (sans panneStatus) reste une dépense faite.
+        vorlaeufig: !!e.panneStatus && e.panneStatus !== "erledigt",
       };
     });
 }
