@@ -3,6 +3,8 @@
 ## État
 - 06.11.2026 — D-2 corrigé (migration 20261107115000, non posée) ; D-1 garde livrée (src/modules/ln/speicherFreigabe.js), App.jsx en attente du JETON (demandé à A) ; D-3 non traité (reste nommé, it.fails).
 
+- 06.11.2026 (2) — D-4 ajouté (brief B) : migration 20261107115100 (non posée) ; banc a1 rouge (A4, A5) -> vert ; 38 bancs pglite voisins (file:/bucket) verts, 399 tests.
+
 ## Décisions (règle 3 : Wortlaut d'abord)
 - D-2 : Wortlaut 197 ③ — les montants du Lohnbuch vont à la Geschäftsführung et à l'Administrator ; le Teamleiter reçoit la variante sans montants. Un `file:doku-*` est « de paie » si son entrée porte `betraege = true` OU `abteilungId = 'lohn'` (ancienne règle gardée pour les entrées sans le champ), hors `variante = 'ohneBetraege'`. Droit : la ligne `#lohndateien`, inchangée. Seule définition antérieure : 20261027040400 ; coord/droits-fuites ne la redéfinit pas (vérifié).
 - D-1 : un binaire ne part que si tout ce qui le désigne dans `state:ln` (fileId, `dateiPapierkorb.fileId`) est libéré par le même geste. Les LN libérés sont marqués `freigegeben` même si le binaire reste (un voisin le tient).
@@ -10,10 +12,15 @@
 - D-3 : optionnel, laissé ; le banc le tient en `it.fails` (10 profils).
 - Bancs de l'audit repris dans src/__tests__/doku-d123/ ; A3 : D-2 et D-3 séparés, témoins ajoutés (lohn lit Chronik/Unternehmensbuch, Teamleiter lit ohneBetraege et Fuhrparkbuch).
 
+- D-4 : un `file:*` à valeur non nulle ne se réécrit (autre valeur non nulle) que par son auteur (`app_state_ma_dateiautor`, désormais aussi rempli pour les dépôts bureau) ou `sonder.vollzugriff`. Vider (null) et renvoyer la même valeur passent. Session MA : sa garde propre (trg_15). Bucket : même règle par `kv_dateien_fremd_urteil` dans `kv_dateien_schreibbar` (objet sans ligne KV ou vidée : inchangé). Pas de clause « droit du domaine LN » : une preuve vérifiée ne change plus. Reste nommé : pièces bureau d'avant la migration sans auteur noté (seul Vollzugriff les réécrit) ; vider la pièce d'autrui reste ouvert aux droits actuels (QM compris).
+- D-4, banc a1 : A4 compte un refus 42501 comme « pas réécrit » (Math.max(0, …)) ; 5 témoins ajoutés.
+
 ## Bancs
 - a3-dokuarchiv-lohnbuch-betraege-pglite : rouge 8 (D-2) avant, vert après (22 verts, 10 it.fails D-3). Mutants : M1 sans betraege (8 rouges), M2 sans garde variante (1), M3 « or true » (rouge), M4 droit ouvert (18).
 - a2-speicher-woche-geteilte-datei : rouge sur le geste d'origine ; 5 verts + 1 ROUGE (contrôle de source App.jsx) tant que le JETON n'est pas posé ; 6/6 avec le correctif ci-dessous (joué en local). Mutants module : 4/4 tués.
 - App.jsx avec le correctif : 22520 lignes (inchangé).
+
+- a1-bucket-fremde-dateien-pglite (D-4) : A4 et A5 rouges avant, 33/33 verts après. Mutants 6/6 tués (sans garde KV, sans garde bucket, sans auteur, sans Vollzugriff, vider bloqué, miroir bloqué).
 
 ## JETON App.jsx demandé (3 remplacements, aucune ligne ajoutée)
 ```diff
