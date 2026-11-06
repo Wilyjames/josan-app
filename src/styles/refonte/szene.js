@@ -29,8 +29,12 @@ const G = (p) => `color-mix(in srgb,var(--rf-gold) ${p}%,transparent)`;
 const E = (p) => `color-mix(in srgb,var(--nacht-elfenbein) ${p}%,transparent)`;
 
 // Les scenes : la bande d une Zentrale (pleine) et la tete d un module.
-const ZB = ".shell .content .zentrale:not([data-kompakt])";
-const ZK = ".shell .content .zentrale[data-kompakt]";
+// 06.11.2026, décision de Wilfrid (« la longueur des en-têtes doit être uniforme à tous les menus et
+// sous-menus ») : la bande d'une Zentrale est la Ressort-Leiste compacte de 56 px (Band.dc.html) sur
+// TOUS les écrans, et non plus seulement sous un module qui a sa propre tête (data-kompakt). La grande
+// bande (ZB) ne vise plus aucun élément : ses règles restent, inertes, pour pouvoir revenir en arrière.
+const ZB = ".shell .content .zentrale[data-rf-bande-pleine]";
+const ZK = ".shell .content .zentrale";
 const MK = ".shell .content .mod-kopf";
 const MB = ".shell .content .mod-kopf+.mod-bereiche";
 const BE = ".shell .content .mod-bereiche";
@@ -145,7 +149,7 @@ ${ZK} .zentrale-glied:focus-visible{outline:2px solid var(--rf-creme);outline-of
 ${ZK} .zentrale-glied.an{background:var(--rf-gold);color:var(--rf-nacht);border:0;box-shadow:none}
 ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 /* la Leiste ouvre l ecran : elle se colle, et la scene qui suit garde son air */
-.shell .content>.zentrale[data-kompakt]:first-child{margin-bottom:var(--sz-o)}
+.shell .content>.zentrale:first-child,.shell .content>:first-child>.zentrale:first-child{margin-bottom:var(--sz-o)}
 
 /* ⑥ tablette et telephone */
 @media (max-width:1020px){
