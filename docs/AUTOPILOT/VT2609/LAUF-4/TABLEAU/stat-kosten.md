@@ -21,3 +21,4 @@ Base : a1f95e4a4 (prod train 22). Branche : coord/stat-kosten. Points : ST-01..0
 - 2026-11-06 (3) : R2 dokumentation/repository.js:780 ; patch App.jsx (7 lignes + 1 littéral de banc statistik) prêt, appliqué et testé à blanc (lint 0, bancs App-texte 107/107).
 - 2026-11-06 (4) : L-M13/14/15 firmenkosten.js — coût Büro = paie Büro (bueroAbwesenheitDazu + bueroKategorienJeMa, Büro-Personal hors seau kategorien). Bancs audit-lohn-reste2-statistik 5/5, lm13b 2/2, mutants 4/4.
 - 2026-11-06 (5) : jeton App.jsx (A) : 6104 6223 6239 17008 17185 posées ; 505 + 17014 (ligne partagée K08) dans stat-kosten-app-r2.patch, refait sur coord/kosten-k02 — à appliquer APRÈS la fusion de kosten-k02.
+- 2026-11-06 (6) : L-M7 / L-M12 transférés par B.paie (une seule correction, la mienne) : bancs audit-lohn-statistik-unbestaetigt + audit-lohn-reste-statistik-ohne-abrechnung portés (lohn/__tests__/audit/, _audit-welt.js identique à paie-reelle/lohn-buero) 12/12.
