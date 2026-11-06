@@ -85,10 +85,20 @@ describe("W477 ① chaque fichier de migration", () => {
 });
 
 describe("W477 ② le registre ne ment plus", () => {
-  const avant = DATEIEN.filter((f) => f < "20261008").map((f) => f.match(/^(\d{14})_(.+)\.sql$/));
+  // 06.11.2026 (lot rouges-toleres) : les fichiers DATÉS d'avant le 08.10 mais NÉS après lui. Le registre C est
+  // posé (on ne le retouche pas) : il dit la vérité du 08.10, et ne peut pas nommer un fichier qui n'existait pas.
+  // Chaque entrée nomme sa naissance ; le banc vérifie aussi qu'elle n'est PAS dans C (la liste ne sert pas d'oubli).
+  const NACHGETRAGEN = {
+    "20260912155000": "LOT T10 (24.10.2026), repris par HYGIÈNE BASE 6cf57ddcc : tankbeleg_zuordnungen doit naître avant 20260912160000 ; nom plus petit pour l'ordre d'application",
+  };
+  const avant = DATEIEN.filter((f) => f < "20261008" && !NACHGETRAGEN[f.slice(0, 14)]).map((f) => f.match(/^(\d{14})_(.+)\.sql$/));
   const inscrits = [...lies(C).matchAll(/\('(\d{14})', '([a-z0-9_]+)'\)/g)].map((m) => [m[1], m[2]]);
 
   it("inscrit exactement les versions du dépôt d'avant le 08.10, chacune avec son nom", () => {
+    for (const [v, warum] of Object.entries(NACHGETRAGEN)) {
+      expect(DATEIEN.some((f) => f.startsWith(v + "_")), `${v} existe (${warum})`).toBe(true);
+      expect(inscrits.some(([iv]) => iv === v), `${v} est né après le 08.10 : C ne peut pas l'inscrire`).toBe(false);
+    }
     expect(inscrits.length).toBe(avant.length);
     expect(inscrits).toEqual(avant.map((m) => [m[1], m[2]]));
   });
