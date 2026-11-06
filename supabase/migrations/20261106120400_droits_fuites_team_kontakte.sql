@@ -47,17 +47,18 @@ as $$
   select exists (
     select 1
       from fenster f
-      join public.zuweisungen z1 on z1.mitarbeiter_id = public.eigene_mitarbeiter_id()
-      join public.schichten s1 on s1.id = z1.schicht_id and s1.datum between f.von and f.bis
-      join public.zuweisungen z2 on z2.mitarbeiter_id = p_mitarbeiter
-      join public.schichten s2 on s2.id = z2.schicht_id and s2.datum between f.von and f.bis
+      -- TOUR 2 (relecture B1 ⑤) : une Schicht stornée ou une zuweisung refusée ne fait pas d'équipe
+      join public.zuweisungen z1 on z1.mitarbeiter_id = public.eigene_mitarbeiter_id() and z1.status is distinct from 'abgelehnt'
+      join public.schichten s1 on s1.id = z1.schicht_id and s1.datum between f.von and f.bis and s1.status is distinct from 'storniert'
+      join public.zuweisungen z2 on z2.mitarbeiter_id = p_mitarbeiter and z2.status is distinct from 'abgelehnt'
+      join public.schichten s2 on s2.id = z2.schicht_id and s2.datum between f.von and f.bis and s2.status is distinct from 'storniert'
      where z1.schicht_id = z2.schicht_id
         or (s1.baustelle_id = s2.baustelle_id and date_trunc('week', s1.datum) = date_trunc('week', s2.datum)))
 $$;
 revoke all on function public.team_kollege(uuid) from public, anon;
 grant execute on function public.team_kollege(uuid) to authenticated, service_role;
 comment on function public.team_kollege(uuid) is
-  'DROITS-FUITES 06.11.2026 : le collègue partage avec le MA connecté une Schicht ou un Kasten (chantier × semaine), dans la semaine en cours ± 1 (Berlin).';
+  'DROITS-FUITES 06.11.2026 : le collègue partage avec le MA connecté une Schicht ou un Kasten (chantier × semaine), dans la semaine en cours ± 1 (Berlin). Tour 2 : ni Schicht storniert, ni zuweisung abgelehnt. Une MA sans mitarbeiter (eigene_mitarbeiter_id null) n''a aucun collègue.';
 
 create or replace view public.team_kontakte
 with (security_barrier = true) as

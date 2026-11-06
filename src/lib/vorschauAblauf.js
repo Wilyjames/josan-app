@@ -321,10 +321,10 @@ function tagIso(v) {
  *  chaque vacation. On ne garde que les motifs qui portent une ÉCHÉANCE
  *  (`ablaufAm`) : un `fehlt` et un `pruef` ne sont pas des pièces qui arrivent
  *  à échéance, et leurs règles existent ailleurs. */
-function dokumenteJeStueck(docs, typen, einstellungen, schichten) {
+function dokumenteJeStueck(docs, typen, einstellungen, schichten, maId = null) {
   const stuecke = new Map();
   for (const s of schichten) {
-    const lage = maPlanbar(docs, typen, s.funktion ? [s.funktion] : [], s.datum, einstellungen);
+    const lage = maPlanbar(docs, typen, s.funktion ? [s.funktion] : [], s.datum, einstellungen, { maId });   // DROITS-FUITES B2 : la personne
     for (const g of lage.gruende) {
       if (!g || !g.ablaufAm) continue;             // ni « fehlt », ni « pruef »
       const key = `${STUECK_QUELLE.DOKUMENT}|${text(g.dokumentId) || text(g.typName)}`;
@@ -636,7 +636,7 @@ export function ablaufVorschau({
     if (Array.isArray(maDokumente) && Array.isArray(dokumentTypen)) {
       const meine = maDokumente.filter((d) => d && !d.deletedAt
         && text(d.mitarbeiterId) === person.maId);
-      stuecke.push(...dokumenteJeStueck(meine, dokumentTypen, sd, person.schichten));
+      stuecke.push(...dokumenteJeStueck(meine, dokumentTypen, sd, person.schichten, person.maId));
     } else {
       // La source n'a pas répondu : on ne dit pas « aucune pièce n'expire »,
       // et on ne le dit qu'UNE fois pour tout le monde.

@@ -50,7 +50,7 @@ import { weekEinsaetze, geplanteSchicht, computeWeek } from "../woche.js";
 import { gleicherName, clean } from "../format.js";
 import { dayDate, isoDay, DAYS } from "../dates.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
-import { maPlanbar } from "../../modules/verwaltung/logic.js";
+import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonName, maIdAusDocs } from "../../modules/verwaltung/medizinUrteil.js";
 import { wocheLuecken } from "../schichtVollstaendig.js";
 import { fahrzeugFuerMitarbeiterAm, letztesProtokoll } from "../../modules/fuhrpark/logic.js";
 import { DIMENSION } from "./dimensionen.js";
@@ -207,7 +207,8 @@ export function beifahrerPlan(e = {}) {
       if (!clean(s.funktion)) continue;
       const docs = x.maDokumente.filter((dk) => dk && gleicherName(dk.maName || dk.name, s.name));
       const am = new Date(`${datumVon(s.tag)}T12:00:00`);
-      const urteil = maPlanbar(docs, x.dokumentTypen, [s.funktion], am, x.einstellungen || null);
+      const urteil = maPlanbar(docs, x.dokumentTypen, [s.funktion], am, x.einstellungen || null,
+        { maId: txt(s.maId) || maIdVonName(x.stammdaten, s.name) || maIdAusDocs(docs) });   // DROITS-FUITES B2 : la personne
       for (const g of urteil.gruende || []) {
         if (!g.ablaufAm) continue;
         const k = `${clean(s.name).toLowerCase()}|${clean(g.typName).toLowerCase()}`;

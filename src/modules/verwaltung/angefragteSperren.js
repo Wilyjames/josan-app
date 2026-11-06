@@ -27,10 +27,10 @@ import { maPlanbar, funktionsSchluessel, sperrGrundText } from "./logic.js";
  *  pourquoi : `{ funktionen, fehlend, andere }`. `codes` par défaut : tout le
  *  catalogue — le plan peut demander n'importe laquelle. */
 export function angefragteSperren(maDokumente, dokumentTypen, now = new Date(), einstellungen = null,
-  codes = FUNKTIONS_KATALOG.map((f) => f.code)) {
+  codes = FUNKTIONS_KATALOG.map((f) => f.code), maId = null) {
   const funktionen = [], fehlend = [], andere = [];
   for (const code of funktionsSchluessel(codes)) {
-    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen);
+    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen, { maId });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     if (p.planbar) continue;
     funktionen.push(code);
     for (const g of p.gruende) {
@@ -56,4 +56,4 @@ export const angefragteSperrText = (s) => {
 /** La matrice, une ligne : ce que le plan fermerait à `maId` aujourd'hui. */
 export const angefragteSperrZeile = (vw, maId, now, einstellungen) => angefragteSperrText(angefragteSperren(
   ((vw && vw.maDokumente) || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
-  (vw && vw.dokumentTypen) || [], now, einstellungen));
+  (vw && vw.dokumentTypen) || [], now, einstellungen, undefined, maId));

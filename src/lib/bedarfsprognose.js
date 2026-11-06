@@ -330,7 +330,7 @@ export function bedarfsprognose({
   const planbarAm = (maId, code, datum, iso) => {
     const k = `${maId}|${code}|${iso}`;
     if (planbarCache.has(k)) return planbarCache.get(k);
-    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd).planbar;
+    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }).planbar;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     planbarCache.set(k, v);
     return v;
   };

@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -524,7 +524,7 @@ export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new 
 // document disparaît, l'avis restait à la cloche avec la date d'avant : « bis
 // 2026-11-07 » pour un Schein valable jusqu'au 31.12. Rend les identifiants à
 // retirer — côté bureau et, pour le même document, chez le Mitarbeiter.
-export function veralteteAblaufMeldungen(ids, maDokumente) {
+export function veralteteAblaufMeldungen(ids, maDokumente, opt = null) { const unbekanntBleibt = !!(opt && opt.unbekanntBleibt);   // DROITS-FUITES B2 tour 2 : un profil qui ne lit pas le médical ne voit pas toutes les pièces — une pièce ABSENTE est un état inconnu, pas une pièce disparue
   const docs = new Map((maDokumente || []).map((d) => [String(d.id), d]));
   const weg = [];
   for (const raw of ids || []) {
@@ -533,7 +533,7 @@ export function veralteteAblaufMeldungen(ids, maDokumente) {
     if (!m) continue;
     const [, dokId, datum, stufe] = m;
     const d = docs.get(dokId);
-    if (!d || d.deletedAt || String(d.ablaufAm || "") !== datum) {
+    if ((!d && !unbekanntBleibt) || (d && (d.deletedAt || String(d.ablaufAm || "") !== datum))) {
       weg.push({ id, maId: `dok-ablauf-ma:${dokId}:${datum}:${stufe}`, mitarbeiterId: d ? d.mitarbeiterId : null });
     }
   }
