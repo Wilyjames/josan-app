@@ -1,3 +1,10 @@
+# ÉTAT gate-sweep — 2026-11-06 04:26 UTC (quota en alerte : H2 seulement)
+- Le gel du staging est respecté. L'écran reste arrêté.
+- **Intégration POUSSÉE** : claude/epic-hamilton-bfiuy1 @ **3c3577d6a**, en avance rapide depuis bc9717c47, sans force. La preuve sim5 (7aed5e9b6 +2/−0, même patch-id que 9cc0e8beb, 2420 + 2 = 2422) est dans le message du commit de tête, amendé avant le push. Elle va dans B seulement, selon COORD 05:03.
+- **H2** (wattdg6r8, ca85b48a4 seulement) : fusion 6 commits, lecture 5, file-comptes 4, planung 2. Viennent ensuite h2-ca85 avec une seule suite complète, puis 1 relecture par grappe. À la remise : la liste exacte des commits du correctif, sans fusions, pour les cherry-pick -x sur A.
+- **En pause** : les 98 ancres et la garde d'écran (d)(e).
+- **Disque** : 9,0 Go.
+
 # ÉTAT gate-sweep — 2026-11-06 03:54 UTC (quota en alerte : seulement l'intégration et H2)
 - Gel du staging respecté ; l'écran reste arrêté.
 - **Intégration** : branche locale int-train21, tête aea1ddedd (219 commits d'avance). L'agent a retiré les worktrees wt-int et wt-bc. origin/claude/epic-hamilton-bfiuy1 est toujours à bc9717c47 : rien n'est poussé. J'attends le rapport des relectures, puis le push. La preuve sim5 (7aed5e9b6 +2/−0) est dans l'ÉTAT de 03:22 ; je l'ajoute au message si c'est encore possible avant le push.
