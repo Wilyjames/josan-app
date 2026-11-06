@@ -1,0 +1,62 @@
+diff --git a/src/__tests__/h2/_h2-welt.js b/src/__tests__/h2/_h2-welt.js
+index 8547323fb..8813952b1 100644
+--- a/src/__tests__/h2/_h2-welt.js
++++ b/src/__tests__/h2/_h2-welt.js
+@@ -22,7 +22,7 @@ export const N = 9000;
+ export async function h2Welt(ohne) {
+   // droits-fuites B2 (20261106120500) greffe le masquage médical sur verlauf_seite / verlauf_zu_refs APRÈS H2 :
+   // dans ce monde, H2 se rejoue sur la fassung d'avant elle — sans B2, que H2 ne connaît pas (sa garde md5).
+-  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql"] });
++  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql"] });
+   const q = async (sql, p) => (await db.query(sql, p)).rows;
+   for (const [i, r] of ROLLEN.entries()) {
+     const ma = r === "mitarbeiter";
+diff --git a/src/__tests__/w4/r35-ma-nur-eigene-zeilen-pglite.test.js b/src/__tests__/w4/r35-ma-nur-eigene-zeilen-pglite.test.js
+index 6285ee900..0fb80210f 100644
+--- a/src/__tests__/w4/r35-ma-nur-eigene-zeilen-pglite.test.js
++++ b/src/__tests__/w4/r35-ma-nur-eigene-zeilen-pglite.test.js
+@@ -127,7 +127,7 @@ async function bauen(mitFix) {
+   await db.exec(DECOR);
+   // droits-fuites B2 (20261106120500) se greffe sur app_state_eigen_schreiben de r35 et LÈVE si le motif manque
+   // (tour 3, M-3) : le monde sans r35 la laisse de côté, comme r35.
+-  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql")) await spielen(db, f);
++  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql" || f === "20261106120520_droits_fuites_probe_lotb_angleichen.sql" || f === "20261106140300_glocke_meldungen_zwei_masken.sql")) await spielen(db, f);
+   await db.exec(fs.readFileSync(SEED, "utf8"));
+   await supabaseTischrechte(db);
+   const q = async (sql, p) => (await db.query(sql, p)).rows;
+diff --git a/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js b/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
+index c948efe12..947182137 100644
+--- a/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
++++ b/src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
+@@ -28,7 +28,7 @@ const istW4 = (f) => W4_32.includes(f.split("_")[0]);
+ // après les W4-3.2, comme le Deploy-Agent ; tout le reste de B est inchangé, la zusicherung aussi.
+ // 03.11.2026 (PERF RLS) : 20261103120000 ersetzt app_state_ma_sitzung nur, wenn die EXT-13-Fassung
+ // (20261030130300) schon liegt — sie folgt ihr also, in B wie in der Production.
+-const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177600", "20261103180000", "20261106120500"];   // droits-fuites B2 : greffe sur verlauf_seite / verlauf_zu_refs après H2 177600   // ZUG5 (04.11) : H2 177600 (verlauf_lesbare_domaenen) et S1 180000 (app_state_lesbar/schreibbar) redéfinissent après 120000, gardés sur sa forme   // 03.11 : 120200 (lese_form_cache) redéfinit kvl_quelle_sql/kvl_gemerkt_domaenen après 130300
++const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177600", "20261103180000", "20261106120500", "20261106120520", "20261106140300"];   // droits-fuites B2 : greffe sur verlauf_seite / verlauf_zu_refs après H2 177600   // ZUG5 (04.11) : H2 177600 (verlauf_lesbare_domaenen) et S1 180000 (app_state_lesbar/schreibbar) redéfinissent après 120000, gardés sur sa forme   // 03.11 : 120200 (lese_form_cache) redéfinit kvl_quelle_sql/kvl_gemerkt_domaenen après 130300
+ const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
+ 
+ async function bauen(reihe) {
+diff --git a/supabase/migrations/20261106120520_droits_fuites_probe_lotb_angleichen.sql b/supabase/migrations/20261106120520_droits_fuites_probe_lotb_angleichen.sql
+new file mode 100644
+index 000000000..f2d02166f
+--- /dev/null
++++ b/supabase/migrations/20261106120520_droits_fuites_probe_lotb_angleichen.sql
+@@ -0,0 +1,17 @@
++-- =============================================================================
++-- DROITS-FUITES · probe LOT B (07.11.2026, relecture A.rel-droits de droits-fuites-t23)
++-- CONSTAT : 20261106120500 ⑫ pose sur app_state le déclencheur BEFORE UPDATE
++--  trg_13_notifv2_ohne_stueck sans réaligner la probe du chemin direct des documents
++--  (dokumente_wache_probe, 20261103171100). dokumente_probe_paritaet() rend alors
++--  fehlt = [trg_13_notifv2_ohne_stueck] : banc lot-b/lotb-wachen-probe rouge.
++-- GESTE : rejouer dokumente_probe_wachen_angleichen(), comme 20261104095000 et
++--  20261107100000 (même garde : sans la fonction, rien). Aucune règle nouvelle ; rejouable.
++-- ROLLBACK : aucun (la probe suit app_state ; rejouer la fonction suffit).
++-- =============================================================================
++do $probe$
++begin
++  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
++    perform public.dokumente_probe_wachen_angleichen();
++  end if;
++end
++$probe$;

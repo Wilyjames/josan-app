@@ -1,0 +1,24 @@
+# Preuve A.rel-droits — droits-fuites-t23 b4fca09ab (merge de ce17d6730 dans dcccbfb32)
+
+## Le rebase
+- 20261106120000 … 120510 : identiques octet pour octet à ce17d6730.
+- Le delta de chaque fichier (base → tête) a le même patch-id que celui de droits-fuites (merge-base d61b5c158 → ce17d6730),
+  sauf dans trois fichiers :
+  · lohn/repository.js : seule la ligne d'import 59 diffère (union des deux côtés ; mitStandardFunktion est gardé). maId l.523-525 = ce17d6730 ;
+  · notifications/repository.js : mêmes lignes +/- que droits-fuites, seul le contexte diffère ;
+  · echtzeitKarte.js : régénéré par le script.
+- Arbre b4fca09ab + d772bf88e (merge sans conflit) : droits-fuites (11) + anrufen = 17 fichiers verts.
+
+## Les 2 rouges de A.rel-paie (plus un troisième) — cause et correctif mesurés
+1. w4/r35-ma-nur-eigene-zeilen, w4/w4-reihenfolge-31-32, h2/_h2-welt (2 bancs perf h2) : ces HARNAIS sautent 120500
+   et rejouent 140300, qui exige 120500 et refuse de se poser. Ce n'est pas un défaut de droits.
+   Correctif : sauter aussi 140300 (et 120520, ci-dessous), soit 1 ligne par harnais.
+2. lot-b/lotb-wachen-probe : un VRAI écart de garde. 120500 ⑫ pose trg_13_notifv2_ohne_stueck (BEFORE UPDATE sur app_state)
+   sans réaligner la probe du chemin direct des documents : dokumente_probe_paritaet() → fehlt = [trg_13_notifv2_ohne_stueck].
+   Le banc est vert sur dcccbfb32 seul, rouge avec droits-fuites. Correctif : migration NEUVE 20261106120520, qui rejoue
+   dokumente_probe_wachen_angleichen() (gardée si la fonction est absente, comme 20261107100000). 120500 n'est pas réécrite.
+   Effet réel tant que dokumente:blob ≠ nachzug : nul. Le défaut aurait mordu au premier allumage.
+Patch : droits-fuites-t23-correctif.patch (s'applique sur b4fca09ab).
+Avec le patch, sur b4fca09ab + d772bf88e : droits-fuites + anrufen + w4 (2) + lot-b (6) = 23 fichiers, 365/365 ;
+k4/fit-bereinigen-glocke + lot-c/eigen-lesen-schnell + h2 (40 fichiers) = EXIT=0.
+Hors lot : rechte/rollen-inventar-wache est aussi rouge sur la prod t23 nue (mesure A.rel-paie).
