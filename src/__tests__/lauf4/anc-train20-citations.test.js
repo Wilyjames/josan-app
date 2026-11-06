@@ -8,6 +8,15 @@
 //  ca85b48a4 l'élément est là, NU (ni déplacé ni renommé) : les 41 lectures
 //  reviennent à leur nom d'origine, sans ankerQuelle, et aucune de ces
 //  ancres n'est reposée dans l'app. Le banc lit la SOURCE.
+//
+//  06.11.2026, train 21 — LES NEUF ANCRES SONT POSÉES SUR LA CIBLE. La
+//  branche du train 21 (bc9717c47) contient 64cd0067c : les neuf data-anker
+//  de RETIREES y sont posés, et la règle du train est qu'aucune ancre
+//  data-anker/data-testid n'est retirée. La fusion e5f93e5c5 les a donc
+//  gardés. Ce que ce banc tient au train 21 : les 41 lectures restent à leur
+//  nom d'origine (inchangé), chaque ancre de RETIREES est posée, et une
+//  décision signée qui résout vers l'une d'elles résout vers une ancre
+//  présente dans son fichier (au lieu de « aucune »).
 // ============================================================
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -264,8 +273,8 @@ const CITATIONS = {
 };
 
 describe("ANC sur train 20 : citations rendues introuvables par train 20", () => {
-  it("les ancres retirées par train 20 ne sont pas reposées dans l'app", () => {
-    for (const [a, f] of Object.entries(RETIREES)) expect(lire(f)).not.toContain(`data-anker="${a}"`);
+  it("train 21 : les ancres que train 20 ne pose pas restent posées (64cd0067c, aucune ancre retirée)", () => {
+    for (const [a, f] of Object.entries(RETIREES)) expect(lire(f), a).toContain(`data-anker="${a}"`);
   });
   it("41 lectures : nom d'origine, sans ankerQuelle", () => {
     let n = 0;
@@ -281,12 +290,14 @@ describe("ANC sur train 20 : citations rendues introuvables par train 20", () =>
     }
     expect(n).toBe(41);
   });
-  it("aucune décision signée ne résout vers une ancre retirée par train 20", () => {
+  it("train 21 : une décision signée qui résout vers une de ces ancres résout vers une ancre posée", () => {
     const fautes = [];
     for (const t of ["V3", "K7", "KONTROLLE", "DECKUNG", "REGRESSION"]) {
       const dec = JSON.parse(lire(D + `ANKER-LECTEUR-${t}.json`)).decisions;
       for (const [k, d] of Object.entries(dec))
-        if (d.proposition === "resolu" && (d.anker || []).some((a) => a in RETIREES)) fautes.push(`${t} ${k}`);
+        if (d.proposition === "resolu")
+          for (const a of (d.anker || []).filter((x) => x in RETIREES))
+            if (!lire(RETIREES[a]).includes(`data-anker="${a}"`)) fautes.push(`${t} ${k} ${a}`);
     }
     expect(fautes).toEqual([]);
   });
