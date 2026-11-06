@@ -9,14 +9,15 @@
 --  ref ma_dokumente et naechste_am (= ablauf_am) : une échéance d'une pièce, sans type ni personne.
 --
 -- GESTE :
---  ① dokumente_ablauf_pruefen : le texte destiné à l'EL ne nomme le type que s'il est CONNU et NON médical
---    (dokument_typen.kategorie nommée, autre que medizinisch — même règle que audit_med_verdeckt) ; sinon
---    « Ein Nachweis läuft in N Tagen ab. ». La Verwaltung (profil médical) garde le type. Rien d'autre ne change.
+--  ① dokumente_ablauf_pruefen : le texte destiné à l'EL est UNIQUE et neutre, quel que soit le type :
+--    « Ein Nachweis läuft in N Tagen ab. » (T4, Ma-6, décision du coordinateur : nommer les seuls types libres
+--    trahissait la catégorie par élimination). L'EL garde la cloche, jamais le nom du type. La Verwaltung
+--    (profil médical) garde le type. Rien d'autre ne change.
 --  ② erinnerungen_select : une relance d'une pièce (ref_tabelle ma_dokumente) n'est rendue qu'à qui peut voir
---    son détail : audit_med_verdeckt (profil médical, la porteuse, type connu non médical) — fail-closed.
+--    son détail : audit_med_verdeckt (profil médical, la porteuse, type libre SELON LE KV — T4, Ma-4) — fail-closed.
 --  ③ Garde : waechter_uhr ne s'allume pas (aktiv = true) tant que dokumente_ablauf_pruefen ne porte pas le
 --    correctif ① (repère « DROITS-FUITES Ma-2 » dans son corps). Une redéfinition sans lui rallume la fuite :
---    la garde refuse alors l'allumage (P0001).
+--    la garde refuse alors l'allumage (P0001). Depuis Ma-6, défense secondaire : le texte EL ne dépend plus du type.
 --
 -- DÉPEND de 20261106120500 (audit_med_verdeckt, med_maske) : à poser juste après elle.
 --
@@ -42,10 +43,9 @@ declare
   v_alerts int := 0;
   v_ev     bigint;
 begin
-  -- DROITS-FUITES Ma-2 (06.11.2026) : le texte de l'Einsatzleiter ne nomme qu'un type connu non médical.
+  -- DROITS-FUITES Ma-2 (06.11.2026), T4 Ma-6 : le texte de l'Einsatzleiter ne nomme JAMAIS le type.
   for r in
-    select d.id, d.mitarbeiter_id, d.ablauf_am, d.typ_id, t.warnung_tage, t.name as typ_name,
-           (nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null and t.kategorie::text <> 'medizinisch') as typ_frei
+    select d.id, d.mitarbeiter_id, d.ablauf_am, d.typ_id, t.warnung_tage, t.name as typ_name
     from public.ma_dokumente d
     join public.dokument_typen t on t.id = d.typ_id
     where d.deleted_at is null
@@ -75,7 +75,7 @@ begin
             'Dokument läuft ab', r.typ_name || ' läuft in ' || w || ' Tagen ab.',
             'ma_dokumente', r.id);
           perform public.benachrichtige_rolle('einsatzleiter', 'dokument_ablauf', 'wichtig',
-            'Dokument läuft ab', case when r.typ_frei then r.typ_name else 'Ein Nachweis' end || ' läuft in ' || w || ' Tagen ab.',
+            'Dokument läuft ab', 'Ein Nachweis läuft in ' || w || ' Tagen ab.',
             'ma_dokumente', r.id);
           v_alerts := v_alerts + 1;
         end if;
@@ -92,8 +92,8 @@ revoke execute on function public.dokumente_ablauf_pruefen() from public;
 grant execute on function public.dokumente_ablauf_pruefen() to service_role;
 
 -- ② ---------------------------------------------------------------------------
--- Une relance (erinnerungen) d'une pièce : cachée sauf profil médical, la porteuse, ou type connu non
--- médical — la règle de l'audit de ma_dokumente (audit_med_verdeckt), appliquée à la ligne visée.
+-- Une relance (erinnerungen) d'une pièce : cachée sauf profil médical, la porteuse, ou type libre selon le
+-- KV — la règle de l'audit de ma_dokumente (audit_med_verdeckt, T4 Ma-4), appliquée à la ligne visée.
 -- Une pièce introuvable (purgée) : cachée (fail-closed). Les autres relances : inchangées.
 create or replace function public.erinnerung_med_verdeckt(p_ref_tabelle text, p_ref_id uuid)
 returns boolean

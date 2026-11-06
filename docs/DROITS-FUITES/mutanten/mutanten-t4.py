@@ -4,17 +4,21 @@ import subprocess, shutil, sys, re
 MA2='supabase/migrations/20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.sql'
 B2='supabase/migrations/20261106120500_droits_fuites_b2_verwaltung_medizin.sql'
 ME='supabase/migrations/20261106120300_droits_fuites_ma_dokumente_meta.sql'
-T4='src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js'
+T4='src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js src/__tests__/droits-fuites/b5-t4-pglite.test.js'
 # MV14 (relecture T3 : « (f.im_fenster and v_name_ok » → « (v_name_ok », 120000 app_state_ma_wochen_kurz) : ÉQUIVALENT
 #   en sortie. Ce test ne choisit que les Blocks DÉCOUPÉS (coût). Hors fenêtre, un Block gardé par le seul nom n'a
 #   aucune cellule « eigen » : eigen = maId de la cellule, sinon (maid = p_id) ou (c.im_fenster et nom) — c.im_fenster
 #   est faux (MV13, tué, garde ce niveau). Sans cellule eigen : ni e, ni sk (Sakra), donc ni tm. Un Block qui porte
 #   sa maId est gardé par la première branche de toute façon. Seul le coût change (plus de Blocks découpés).
 MUT={
- 'Ma2-texte': (MA2, "case when r.typ_frei then r.typ_name else 'Ein Nachweis' end || ' läuft in '", "r.typ_name || ' läuft in '"),
- 'Ma2-frei-toujours': (MA2, "(nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null and t.kategorie::text <> 'medizinisch') as typ_frei", "true as typ_frei"),
-# Ma2-sans-categorie (kategorie nulle ou vide → frei) : ÉQUIVALENT par le schéma — dokument_typen.kategorie est
-#   l'enum dokument_kategorie NOT NULL (20260718400000:108) : ni nulle ni vide. La garde reste (même règle qu'audit_med_verdeckt).
+ 'Ma2-texte': (MA2, "'Ein Nachweis läuft in ' || w", "r.typ_name || ' läuft in ' || w"),
+# T4 (Ma-6) : le texte EL est unique, typ_frei a disparu de 120510 ① (Ma2-frei-toujours et Ma2-sans-categorie n'ont plus d'objet).
+# T4 (Ma-4) : audit_med_verdeckt juge par le KV (champ 6 de med_maske), sinon par daten, jamais par l'enum.
+ 'Ma4-enum': (B2, """where t.id::text = ty and nullif(btrim(coalesce(t.source_key, '')), '') is not null and (position(',' || t.source_key || ',' in split_part(m, '|', 6)) > 0
+                                       or (position(',' || t.source_key || ',' in split_part(m, '|', 3)) = 0 and nullif(btrim(coalesce(t.daten ->> 'kategorie', '')), '') is not null and t.daten ->> 'kategorie' <> 'medizinisch'))));""", """where t.id::text = ty and nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null
+                                       and t.kategorie::text <> 'medizinisch'));"""),
+ 'Ma4-sans-kv': (B2, "and (position(',' || t.source_key || ',' in split_part(m, '|', 6)) > 0\n", "and (false\n"),
+ 'Ma4-daten-sans-categorie': (B2, " and nullif(btrim(coalesce(t.daten ->> 'kategorie', '')), '') is not null and t.daten", " and t.daten"),
  'garde-muette': (MA2, "     and position('DROITS-FUITES Ma-2' in", "     and 1 + position('DROITS-FUITES Ma-2' in"),
  'mi2-policy': (MA2, "  using ((select public.authorize('erinnerungen.select')) and not public.erinnerung_med_verdeckt(ref_tabelle, ref_id));", "  using ((select public.authorize('erinnerungen.select')));"),
  'mi2-purge-ouverte': (MA2, "  return public.audit_med_verdeckt(coalesce(v, '{}'::jsonb));", "  return v is not null and public.audit_med_verdeckt(v);"),

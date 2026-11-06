@@ -18,7 +18,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
-import { basisAufbauen, als, code, KONTEN, DF_ALLE } from "./_basis.js";
+import { basisAufbauen, als, code, KONTEN, DF_OHNE } from "./_basis.js";
 
 const ROT = process.env.DF_ROT === "1";
 const BERICHT = process.env.DF_BERICHT || "";
@@ -44,7 +44,7 @@ let db; let R = {}; const MATRIX = {};
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ROT ? DF_ALLE : [] });
+  db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
   await db.exec("set session_replication_role = replica");
   // Mitarbeiter et plan relationnel : Anna et Bert même Schicht (cette semaine), Carl même chantier
   // un autre jour de la semaine (même Kasten), Dora avec Anna il y a 5 semaines, Emil cette semaine ailleurs.

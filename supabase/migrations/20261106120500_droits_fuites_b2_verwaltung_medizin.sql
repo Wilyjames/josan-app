@@ -776,7 +776,7 @@ grant execute on function public.verlauf_med_verdeckt(text, text, jsonb) to auth
 -- TOUR 3 (B-1) : l'audit générique (trg_99_audit, audit_zeile) de ma_dokumente — typ « ma_dokumente.* »,
 -- aktion NULL, payload = la ligne (insert/delete) ou {alt, neu} (update) : typ_id et ablauf_am. Masquée
 -- sauf profil médical, la porteuse (mitarbeiter_id = la sienne) et une pièce dont TOUS les types nommés
--- sont connus et non médicaux (dokument_typen.kategorie nommée, autre que medizinisch) — fail-closed.
+-- sont libres SELON LE KV (T4 Ma-4, jamais l'enum : le miroir y met 'sonstiges' pour un type sans catégorie) : id KV dans les types libres de med_maske (champ 6) ; hors KV (ni champ 3 ni 6), la catégorie brute du miroir (daten) — fail-closed.
 create or replace function public.audit_med_verdeckt(p_payload jsonb)
 returns boolean
 language plpgsql
@@ -788,9 +788,9 @@ declare
   v_zeilen jsonb[];
   v_typen  text[];
   v_ma     text[];
-  v_ich    uuid;
+  v_ich    uuid;  m text := public.med_maske();
 begin
-  if public.med_maske() = 'V' then return false; end if;
+  if m = 'V' then return false; end if;
   v_zeilen := array_remove(array[case when p_payload ? 'neu' or p_payload ? 'alt' then p_payload -> 'neu' else p_payload end,
                                  p_payload -> 'alt'], null);
   v_typen := array(select distinct nullif(btrim(coalesce(z ->> 'typ_id', '')), '') from unnest(v_zeilen) z);
@@ -800,8 +800,8 @@ begin
   if cardinality(v_typen) = 0 or null = any (v_typen) then return true; end if;
   return exists (select 1 from unnest(v_typen) ty
                   where not exists (select 1 from public.dokument_typen t
-                                     where t.id::text = ty and nullif(btrim(coalesce(t.kategorie::text, '')), '') is not null
-                                       and t.kategorie::text <> 'medizinisch'));
+                                     where t.id::text = ty and nullif(btrim(coalesce(t.source_key, '')), '') is not null and (position(',' || t.source_key || ',' in split_part(m, '|', 6)) > 0
+                                       or (position(',' || t.source_key || ',' in split_part(m, '|', 3)) = 0 and nullif(btrim(coalesce(t.daten ->> 'kategorie', '')), '') is not null and t.daten ->> 'kategorie' <> 'medizinisch'))));
 end;
 $$;
 revoke all on function public.audit_med_verdeckt(jsonb) from public, anon;
