@@ -25,13 +25,23 @@ const t = (v) => (v == null ? "" : String(v).trim());
 const aktiv = (D) => !!(D && (t(D.uhrzeit) || t(D.kunde) || t(D.anr)));
 const titelAm = (b, d) => t(((b && b.titles) || [])[d]) || t(((b && b.titles) || []).find(Boolean));
 const belegt = (x) => !!(x && (t(x.gemeldet) || t(x.abgerechnet)));
+const zelleVoll = (x) => !!(x && (t(x.gemeldet) || t(x.abgerechnet) || t(x.funktion) || t(x.auto)));
+/** Le jour porte-t-il quelque chose : une Schicht ou une case de personne remplie ? */
+const traegt = (b, d) => aktiv(b && b.days && b.days[d]) || ((b && b.pers) || []).some((p) => zelleVoll(p && p.perDay && p.perDay[d]));
 const ALLE = [0, 1, 2, 3, 4, 5, 6];
 
 /** La semaine (forme stockée, packWeek) vidée sur `tage` ; rend la forme stockée. */
 export function wocheLeeren(gepackt, tage = ALLE) {
   const T = tageLesen(tage);
   const alt = unpackWeek(gepackt || {});
-  const blocks = T.size === 7 ? [] : (alt.blocks || []).map((b) => kastenTeil(b, (d) => d < 0 || !T.has(d)));
+  const blocks = T.size === 7 ? [] : (alt.blocks || []).map((b) => {
+    const k = kastenTeil(b, (d) => d < 0 || !T.has(d));
+    //  06.11 (plan prod du 28.09) : kastenTeil ne fige le titre effectif que
+    //  sur un jour gardé AVEC Schicht ; un jour gardé qui ne porte qu'une
+    //  personne le garde aussi (sinon elle resterait sous un Kasten sans nom).
+    for (let d = 0; d < 7; d++) if (!T.has(d) && !t(k.titles[d]) && traegt(b, d)) k.titles[d] = titelAm(b, d);
+    return k;
+  });
   return packWeek(unpackWeek(packWeek({ tag: alt.tag, monday: alt.monday, blocks })));
 }
 
@@ -68,8 +78,12 @@ export function ausserhalbGleich(vorher, nachher, tage) {
     const c = (n.blocks || [])[bi];
     for (const d of ALLE) {
       if (T.has(d)) continue;
-      const A = JSON.stringify([titelAm(b, d), b.days && b.days[d], (b.pers || []).map((p) => p && p.perDay && p.perDay[d])]);
-      const N = c ? JSON.stringify([titelAm(c, d), c.days && c.days[d], (c.pers || []).map((p) => p && p.perDay && p.perDay[d])]) : "absent";
+      //  Le titre EFFECTIF ne compte que sur un jour qui porte quelque chose :
+      //  sur un jour vide, c'est le repli d'un autre jour, qui ne désigne rien
+      //  (06.11, plan prod du 28.09 : 6 Kästen qui n'existaient que lun-mer).
+      const titel = (x) => (traegt(b, d) || traegt(x, d) ? titelAm(x, d) : "");
+      const A = JSON.stringify([titel(b), b.days && b.days[d], (b.pers || []).map((p) => p && p.perDay && p.perDay[d])]);
+      const N = c ? JSON.stringify([titel(c), c.days && c.days[d], (c.pers || []).map((p) => p && p.perDay && p.perDay[d])]) : "absent";
       if (A !== N) ecarts.push(`Kasten ${bi} jour ${d} a changé`);
     }
   });
