@@ -70,11 +70,19 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   }] };
   const WELT = { stammdaten: STAMM, weeks: [ZUKUNFT] };
 
-  it("la règle : future non envoyée = non ; envoyée = oui ; commencée = toujours oui", () => {
+  //  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LES DEUX DÉCISIONS DU 24.10
+  //  SONT REMPLACÉES (98aaa386f : « semaine commencée → visible » ;
+  //  60e28611c : « il navigue, mais il ne confirme pas encore »). Mot pour mot :
+  //  « Un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
+  //  lorsque l'Einsatzleiter clique Plan senden. Aucune exception. »
+  //  Les trois cas ci-dessous mesuraient l'ancienne règle ; ils mesurent
+  //  maintenant la nouvelle, sur les mêmes données.
+  it("la règle : non envoyée = non (future OU commencée) ; envoyée = oui", () => {
     expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday, name: "Anna Muster", waState: {}, heute: HEUTE })).toBe(false);
     expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday, name: "Anna Muster",
       waState: { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" }, heute: HEUTE })).toBe(true);
-    expect(schichtFreigegeben({ tag: "19.10-25.10.26", monday: "2026-10-19", name: "Anna Muster", waState: {}, heute: HEUTE })).toBe(true);
+    expect(schichtFreigegeben({ tag: "19.10-25.10.26", monday: "2026-10-19", name: "Anna Muster", waState: {}, heute: HEUTE }),
+      "06.11 : une semaine commencée non envoyée n'est plus freigegeben").toBe(false);
   });
 
   //  ----------------------------------------------------------------
@@ -103,21 +111,20 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   //  RIEN N'EST RETIRÉ DU BANC : `schichtFreigegeben` reste mesurée ici, et
   //  c'est elle l'autorité unique. Ce qui change, c'est QUI s'en sert.
   //  ----------------------------------------------------------------
-  it("le monde du Mitarbeiter passe TEL QUEL — il navigue dans sa semaine à venir", () => {
+  it("06.11 : SES cases n'existent pas tant que la semaine ne lui est pas envoyée", () => {
     const w = weltFuerMa(WELT, "Anna Muster", {}, HEUTE);
-    expect(w, "ordre du 24.10 : « il peut naviguer dans son plan même 2 semaines à l'avance »")
-      .toBe(WELT);
-    expect(w.weeks[0].blocks[0].pers[0].perDay[0].gemeldet,
-      "SA case ne disparaît plus : c'est ce qu'on lui avait retiré").toBe("Anna Muster");
+    expect(w).not.toBe(WELT);
+    expect(w.weeks[0].blocks[0].pers[0].perDay[0], "sa case est vide avant Plan senden").toEqual({});
+    //  le monde des autres n'est pas réécrit pour lui : seules SES cases tombent
     expect(w.weeks[0].blocks[0].pers[1].perDay[0].gemeldet).toBe("Bernd Beispiel");
-    //  envoyé ou non, le monde est le même objet : plus aucune copie masquée
-    const gesendet = { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" };
+    //  envoyée : sa case revient, et le monde n'est pas copié
+    const gesendet = { [wKey(ZUKUNFT.tag, "Anna Muster")]: "2026-10-24T10:00:00.000Z" };
     expect(weltFuerMa(WELT, "Anna Muster", gesendet, HEUTE)).toBe(WELT);
   });
 
-  it("une semaine commencée n'est jamais cachée, même sans envoi", () => {
+  it("06.11 : une semaine commencée n'est plus visible sans envoi", () => {
     const laufend = { ...WELT, weeks: [{ ...ZUKUNFT, tag: "19.10-25.10.26", monday: "2026-10-19" }] };
-    expect(weltFuerMa(laufend, "Anna Muster", {}, HEUTE)).toBe(laufend);
+    expect(weltFuerMa(laufend, "Anna Muster", {}, HEUTE).weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
   });
 
   it("MAIS LA RETENUE EXISTE TOUJOURS, et c'est `schichtFreigegeben` qui la porte", () => {

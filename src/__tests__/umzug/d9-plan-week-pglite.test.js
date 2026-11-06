@@ -371,7 +371,7 @@ describe("UMZUG D9 · plan:week:* — die Kopie der Woche zieht der Server nach 
 
   it("Quelltext : planung.js ruft die Kopie nur ohne Server-Kopie, die Zeilen oben bleiben an ihrer Nummer", () => {
     const src = fs.readFileSync("src/data/repositories/planung.js", "utf8").split("\n");
-    expect(src[534]).toContain("_d9PlanRpc(supabase, {");
-    expect(src[862]).toContain("if (!kvVomServerNehmen(tag)) await kvKopie(tag, gespeichert);");
+    expect(src[535]).toContain("_d9PlanRpc(supabase, {");
+    expect(src[863]).toContain("if (!kvVomServerNehmen(tag)) await kvKopie(tag, gespeichert);");
   });
 });

@@ -30,6 +30,8 @@ import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber
 import { sql } from "../v10/balayage/sql-mondes.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { historischGesperrt } from "../lib/historisch.mjs";
+historischGesperrt("kw43-material-artikel");   // 06.11.2026 : fermé (écrivait state:eventlog en direct) — avant toute lecture
 
 const APP_STATE = "public.app_state";
 //  16.10.2026 : « planifie bien egalement le KW42 » — la semaine devient un

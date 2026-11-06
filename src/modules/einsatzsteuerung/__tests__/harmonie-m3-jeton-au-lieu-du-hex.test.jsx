@@ -38,7 +38,7 @@ describe("M3-HARMONIE chantier D · GeoLauf — le rouge du bandeau sort du jeto
 
   it("le hex a disparu de la source, remplacé par C.red", () => {
     expect(GEOLAUF).not.toMatch(/#A2332F/i);
-    expect(GEOLAUF).toMatch(/style=\{\{\s*color:\s*C\.red\s*\}\}/);
+    expect(GEOLAUF).toMatch(/style=\{\{\s*color:\s*lesbar\(C\.red\)\s*\}\}/);
   });
 
   it("l'import de C depuis styles.js existe", () => {

@@ -292,7 +292,7 @@
    "text": "Statistiker essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « lage » : refusé.",
    "rezept": {
     "anker": [
-     "lohn-abzuege-vorschuss-storno"
+     "lohn-abzuege.storno-oeffnen."
     ]
    }
   },
@@ -543,7 +543,7 @@
    "text": "Qualitätsmanagement essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -1442,7 +1442,7 @@
    "text": "Fahrgemeinschaft essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   }

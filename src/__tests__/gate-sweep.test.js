@@ -75,7 +75,7 @@ import {
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
   HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
-  einzelparameterTore, basculeGemessen,
+  einzelparameterTore, einzelOffen, basculeGemessen,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -1597,9 +1597,19 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
 
     // ① CE QU'ELLE REND AUJOURD'HUI, et chaque membre revérifié sur SES DEUX
     //    jambes depuis les sources — pas depuis le registre.
+    // 05.11.2026 — UNE FAMILLE VIDE EST ADMISE, MAIS SEULEMENT MESURÉE.
+    //  Sur les preuves de la course 9 la dérivation rend [] : la dernière
+    //  porte exposée (`psaBestellungLiefern`, objet ×3 avant) est rejouée en
+    //  adaptateur. La dette est alors SOLDÉE — `offen` le suit — et ce qui
+    //  empêche ce vide d'être une panne, c'est ③ plus bas : une porte de
+    //  forme A injectée en mode objet DOIT faire réapparaître la famille.
     const famille = dette.tore;
-    expect(Array.isArray(famille) && famille.length > 0,
-      "la dérivation ne rend plus de famille : la dette n'a plus de portée mesurée").toBe(true);
+    expect(Array.isArray(famille),
+      "la dérivation ne rend plus de famille : FAKTEN ou le balayage manquent, la dette n'a plus de portée mesurée").toBe(true);
+    expect(dette.offen,
+      `famille ${JSON.stringify(famille)} : la dette doit être ${famille.length > 0 ? "ouverte" : "soldée"}`)
+      .toBe(famille.length > 0);
+    if (!famille.length) expect(dette.soldiert && dette.soldiert.am, "soldée sans dire quand ni par quoi").toBeTruthy();
     const parPorte = new Map(TORE.map((t) => [t.porte, t]));
     const paramVon = (porte) => {
       const t = parPorte.get(porte); if (!t) return null;
@@ -1632,11 +1642,106 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // ② ET LA PREUVE QU'ELLE DÉRIVE : on lui donne un relevé AMPUTÉ d'une des
     //    portes de la famille, et la famille doit RÉTRÉCIR d'exactement elle.
     //    Une constante rendrait la même liste et cette garde rougirait.
-    const victime = famille[0];
-    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime));
+    //    05.11.2026 : quand la famille réelle est vide, l'amputation se joue
+    //    sur la famille INJECTÉE de ③ — sans quoi elle ne prouverait rien.
+
+    // ③ ET LA PREUVE QU'UN VIDE N'EST PAS UNE PANNE (05.11.2026). Les portes
+    //    de forme A, relues depuis FAKTEN et les sources, sont injectées en
+    //    `modus: "objet"` dans un relevé synthétique ajouté au vrai : la
+    //    dérivation doit les rendre TOUTES (plus la famille réelle), et
+    //    aucune autre. CE QUE ③ PROUVE, ET CE QU'IL NE PROUVE PAS (relecture
+    //    adverse du 05.11) : il prouve que la dérivation lit FAKTEN, les
+    //    sources et le canal `zusatz` ; il ne prouve PAS qu'elle lit les
+    //    FICHIERS du relevé — `zusatz` est un chemin indépendant d'eux, et
+    //    une lecture de fichiers cassée (dossier vide, plus aucun `aufruf`)
+    //    passerait ③ en rendant [] sur le vrai relevé, donc en soldant la
+    //    dette. C'est ④ plus bas qui ferme ce trou, par des mutations du
+    //    relevé RÉEL passées par `dir`.
+    const formeA = TORE.map((t) => t.porte).filter((porte) => {
+      const e = FAKTEN[porte] && FAKTEN[porte].eingabe;
+      if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+      const last = Object.keys(e).filter((k) => k !== "basis");
+      if (last.length !== 1) return false;
+      try { return last[0] === paramVon(porte); } catch { return false; }
+    }).sort();
+    expect(formeA.length, "plus aucune porte de forme A : la dérivation n'a plus rien à mesurer").toBeGreaterThan(0);
+    const injecte = formeA.map((tor) => ({ tor, aufruf: { modus: "objet", objekt: null } }));
+    const reapparue = einzelparameterTore(TORE, { zusatz: injecte });
+    expect([...reapparue].sort(),
+      "injectées en mode objet, les portes de forme A ne font pas réapparaître la famille : la dérivation ne lit plus le relevé")
+      .toEqual([...new Set([...formeA, ...famille])].sort());
+    // Une seule porte injectée : elle seule s'ajoute. Et un tor inconnu ou un
+    // autre modus n'ajoute rien.
+    const une = einzelparameterTore(TORE, { zusatz: [
+      injecte[0],
+      { tor: "porte.inexistante", aufruf: { modus: "objet" } },
+      ...formeA.slice(1).map((tor) => ({ tor, aufruf: { modus: "adaptateur" } })),
+    ] });
+    expect([...une].sort()).toEqual([...new Set([formeA[0], ...famille])].sort());
+    // Le mémo n'a pas été pollué par l'injection.
+    expect([...einzelparameterTore()]).toEqual([...famille]);
+
+    const base = famille.length ? famille : reapparue;
+    const zusatz = famille.length ? null : injecte;
+    const victime = base[0];
+    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime), zusatz ? { zusatz } : {});
     expect([...ampute].sort(),
       `la dérivation ne répond pas à son relevé : amputée de ${victime}, elle rend la même famille — c'est une constante déguisée`)
-      .toEqual(famille.filter((p) => p !== victime).sort());
+      .toEqual(base.filter((p) => p !== victime).sort());
+
+    // ④ UNE LECTURE CASSÉE NE SOLDE PAS LA DETTE (05.11.2026, relecture
+    //    adverse de eb16d576f). Mutations du relevé RÉEL, passées par `dir`
+    //    — le chemin des fichiers, pas `zusatz`.
+    const tmp = mkdtempSync(join(tmpdir(), "einzel-"));
+    try {
+      // (a) dossier vide : aucun fichier lu → indéterminable, pas soldé.
+      const leer = join(tmp, "leer"); mkdirSync(leer);
+      expect(einzelparameterTore(TORE, { dir: leer }),
+        "relevé VIDE : la famille doit être indéterminable (null), pas [] — sinon une lecture cassée solde la dette").toBeNull();
+      // (b) copie d'un vrai BEWEIS-BANC dont on a retiré `aufruf` : le fichier
+      //     se lit, mais il ne dit plus rien du mode d'appel → null.
+      const quelle = [...BEWEISE.banc.dateien].sort()[0];
+      expect(quelle, "aucun BEWEIS-BANC au relevé").toBeTruthy();
+      const stumm = join(tmp, "stumm"); mkdirSync(stumm);
+      const ohne = beweisZeilen(quelle).map((l) => {
+        if (!l.trim()) return l;
+        let o; try { o = JSON.parse(l); } catch { return l; }
+        delete o.aufruf; return JSON.stringify(o);
+      });
+      writeFileSync(join(stumm, quelle), ohne.join("\n"));
+      expect(einzelparameterTore(TORE, { dir: stumm }),
+        `${quelle} sans \`aufruf\` : la famille doit être indéterminable (null), pas []`).toBeNull();
+      // (c) garde positive : le corpus posé porte bien `aufruf` — sans quoi
+      //     la famille réelle elle-même serait null et ① rougirait.
+      let mitAufruf = 0;
+      for (const datei of BEWEISE.banc.dateien) {
+        for (const l of beweisZeilen(datei)) {
+          if (!l.includes('"aufruf"')) continue;
+          let o; try { o = JSON.parse(l); } catch { continue; }
+          if (o && o.aufruf) { mitAufruf += 1; break; }
+        }
+        if (mitAufruf) break;
+      }
+      expect(mitAufruf, "le corpus posé n'a plus AUCUNE ligne avec `aufruf`").toBeGreaterThanOrEqual(1);
+      // (d) psa rejouée en objet, par un FICHIER passé via `dir` (pas zusatz) :
+      //     la famille réapparaît par le chemin des fichiers.
+      const PSA = "verwaltungRepository.psaBestellungLiefern";
+      expect(formeA, `${PSA} n'est plus de forme A : (d) ne prouverait rien`).toContain(PSA);
+      const rejeu = join(tmp, "rejeu"); mkdirSync(rejeu);
+      writeFileSync(join(rejeu, "BEWEIS-BANC-2099-01-01.jsonl"),
+        JSON.stringify({ tor: PSA, aufruf: { modus: "objet", objekt: null } }) + "\n");
+      expect([...einzelparameterTore(TORE, { dir: rejeu })],
+        `${PSA} rejouée en objet dans un FICHIER du relevé : la famille ne réapparaît pas`).toEqual([PSA]);
+      // Le mémo n'a été touché par aucune des mutations.
+      expect([...einzelparameterTore()]).toEqual([...famille]);
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+    // `offen` est un GETTER sur la dérivation, et sa règle est einzelOffen :
+    // seule une famille mesurée vide solde.
+    const desc = Object.getOwnPropertyDescriptor(dette, "offen");
+    expect(desc && typeof desc.get, "`offen` n'est plus un getter : il redevient posé à la main").toBe("function");
+    expect(einzelOffen([])).toBe(false);
+    expect(einzelOffen(null)).toBe(true);
+    expect(einzelOffen(["x"])).toBe(true);
   });
 
   it("⑳ bis GARDE — les deux jambes de la bascule SONT mesurées, et `offen` se dérive d'elles", () => {
@@ -1746,7 +1851,14 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // La phrase est donc tenue par ses DEUX bouts : les lignes de source qui
     // la fondent, et la mesure qui la confirme. Si l'un des deux change, ce
     // banc le dit, et `HORS_BANC` doit être relu — jamais l'inverse.
-    expect(HORS_BANC.length, "plus aucune déclaration hors banc : relire la mesure avant de la supprimer").toBeGreaterThan(0);
+    // 05.11.2026 (gate-sweep) : la mesure a démenti la seule déclaration. Le banc
+    // joue STALE VERSION/CAS sur un serveur à versions (banc/teamspeicher.mjs),
+    // et la colonne banc porte des verts ET des rouges mesurés. La garde se
+    // retourne : plus AUCUNE déclaration, et la mesure le confirme.
+    expect(HORS_BANC).toEqual([]);
+    const staleBanc = { PASS: 0, FAIL: 0 };
+    for (const t of JSON.parse(readFileSync(ZIEL, "utf8")).tore) { const c = t.kontrollen["STALE VERSION/CAS"]; if (c && c.banc && staleBanc[c.banc.stand] != null) staleBanc[c.banc.stand]++; }
+    expect(staleBanc.PASS, "STALE VERSION/CAS n'a aucun vert au banc : le serveur à versions ne joue plus").toBeGreaterThan(0);
     for (const h of HORS_BANC) {
       expect(SEITEN).toContain(h.seite);
       expect(KONTROLLEN).toContain(h.kontrolle);
@@ -1891,10 +2003,18 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(temoin.summe.banc.nichtGespielt, "une preuve d'écran a coloré le banc").toBe(TORE.length * KONTROLLEN.length);
     rmSync(bac, { recursive: true, force: true });
 
-    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST : zéro vert à l'écran, et aucune
-    // ligne d'écran perdue en silence (celles qui existent nomment des ancres,
-    // pas des portes — elles comptent dans l'autre registre).
-    expect(SPALTEN.summe.ecran.pass, "la colonne écran est verte sans que le jeu l'ait remplie").toBe(0);
+    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST. Jusqu'au 05.11.2026 l'écran n'avait
+    // pas été joué et ce banc exigeait zéro vert. Depuis le jeu réel (Inhaber,
+    // « tu dois tout rejouer » : BEWEIS-<jour>.jsonl de spielen.mjs), la colonne
+    // se remplit : chaque vert doit porter SA preuve, et la ligne citée doit
+    // porter le geste cité, vérifié sur l'octet du fichier — jamais un vert nu.
+    // Et aucune ligne d'écran perdue en silence.
+    const verts = SPALTEN.tore.flatMap((t) => Object.values(t.kontrollen).map((k) => k.ecran)).filter((c) => c && c.stand === PASS);
+    expect(verts.length, "le compte des verts d'écran diffère de la somme").toBe(SPALTEN.summe.ecran.pass);
+    for (const c of verts) {
+      expect(gruenMitBeweis(c), "une cellule d'écran est verte sans porter sa preuve entière").toBe(true);
+      expect(beweisTraegtSeinGeste(c.beweis), "la ligne d'écran citée ne porte pas le geste cité").toBe(true);
+    }
     expect(SPALTEN.quellen.ecran.nichtZuordenbar, "une ligne d'écran ne se range nulle part").toBe(0);
     expect(SPALTEN.quellen.ecran.unlesbar).toBe(0);
   });

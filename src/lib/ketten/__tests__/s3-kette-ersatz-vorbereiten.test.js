@@ -506,14 +506,14 @@ describe("S3-K ⑦ la porte de retour, et ce qui ne revient pas", () => {
     await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
     const w = await wocheLesen();
     await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen", woche: w, ...LAGE });
-    const r = await K.abbrechen({ ketteId: ID, grund: "Die Baustelle wurde abgesagt" });
+    const r = await K.abbrechen({ ketteId: ID, grund: "Die Baustelle wurde abgesagt", drole: "einsatzleiter" });
     expect(r.kette.stand).toBe("abgebrochen");
     expect(r.kette.zaehler.erledigt.codes).toEqual(["plan_ersetzen"]);
     expect(zelleVon(await wocheLesen(), POS).abgerechnet, "le plan garde ce qui a été écrit").toBe(ERSATZ);
     // Et plus rien ne part d'une chaîne interrompue.
     const s = await K.schrittAusfuehren({ ketteId: ID, schritt: "informationen", woche: w, ...LAGE });
     expect(s.refus.code).toBe("kette_abgebrochen");
-    expect((await K.abbrechen({ ketteId: ID, grund: "encore" })).refus.code).toBe("schon_abgebrochen");
+    expect((await K.abbrechen({ ketteId: ID, grund: "encore", drole: "einsatzleiter" })).refus.code).toBe("schon_abgebrochen");
   });
 });
 

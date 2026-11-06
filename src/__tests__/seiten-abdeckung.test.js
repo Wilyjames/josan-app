@@ -1471,8 +1471,19 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const d of z.deckt || []) touche.add(String(d).split("|").pop());
     for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const a of z.be || []) touche.add(a);
     const alte = LAUF4.zeilen.filter((z) => z.result === "PASS" && !touche.has(z.anker));
-    expect(alte.length, "le témoin : des fonctions vertes de la campagne").toBeGreaterThan(0);
     for (const z of alte) expect(z.ecran.stand, `${z.anker} vert en septembre, jamais rejoué`).toBe(OFFEN);
+    // 06.11.2026 — LE TÉMOIN NE DÉPEND PLUS DES DONNÉES. Depuis les ancres du
+    // train 21, les 694 fonctions PASS de la campagne sont TOUTES rejouées au
+    // LAUF 4 : `alte` est vide et la boucle ci-dessus ne vérifie plus rien.
+    // La règle se prouve donc sur un cas construit : une fonction PASS dont on
+    // retire toutes les preuves du LAUF 4 doit tomber à « nicht gespielt ».
+    const zeuge = LAUF4.zeilen.find((z) => z.result === "PASS" && touche.has(z.anker));
+    expect(zeuge, "le témoin : une fonction verte de la campagne, rejouée au LAUF 4").toBeTruthy();
+    const ohne = (liste) => (liste || []).filter((d) => String(d).split("|").pop() !== zeuge.anker);
+    const ohneZeuge = Object.fromEntries(SEITEN.map((s) => [s, { ...BEWEISE[s], letzte: BEWEISE[s].letzte.map((z) => ({ ...z, deckt: ohne(z.deckt), be: ohne(z.be) })) }]));
+    const nachher = spaltenFuerFunktionen(ZEILEN, GATE_TORE, ohneZeuge).zeilen.find((z) => z.anker === zeuge.anker);
+    expect(nachher.result, "toujours vert en septembre").toBe("PASS");
+    expect(nachher.ecran.stand, `${zeuge.anker} vert en septembre, ses preuves LAUF 4 retirées`).toBe(OFFEN);
   });
 
   it("PHASE G — une couverture se compte PAR ANCRE, jamais par mot : le canal du mot est clos", () => {
