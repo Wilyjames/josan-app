@@ -142,7 +142,7 @@ beforeEach(async () => {
   S = await import("../storage.js");
   S.setDemo(false);
   DB.rows.set(FUEL, { value: JSON.stringify(VOLL), version: 3, updated_at: "2026-10-27T08:00:00.000Z" });
-  DB.rows.set("state:hinweise", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
+  DB.rows.set("state:abschluss", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
@@ -181,16 +181,16 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     DB.ma = true; DB.ohneRpc = true;
     expect(await S.sGet(FUEL, { leer: true })).toEqual({ leer: true });
     DB.ohneRpc = false; DB.rpc.length = 0;
-    DB.rows.delete("state:hinweise");
-    expect(await S.sGet("state:hinweise", null)).toBeNull();
+    DB.rows.delete("state:abschluss");
+    expect(await S.sGet("state:abschluss", null)).toBeNull();
     expect(DB.rpc).toEqual([]);
   });
 
   it("⑤ la lecture groupée demande la part des clés partagées", async () => {
     DB.ma = true;
-    const o = await S.sGetViele([FUEL, "state:hinweise"], null);   // r35 : state:material a désormais une part
+    const o = await S.sGetViele([FUEL, "state:abschluss"], null);   // r35 : state:material a désormais une part   // t24 : ni qualis (B1) ni hinweise (KV-DROITS) — state:abschluss, sans part
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
-    expect(o["state:hinweise"]).toEqual({ inventar: [] });
+    expect(o["state:abschluss"]).toEqual({ inventar: [] });
     // 28.10.2026 · R3.5.5 EXT-27 H4 — Zusicherung angepasst : die gruppierte Lesung fragt die Part weiter GENAU
     // EINMAL, jetzt über die Bündel-Tür (je Schlüssel die Antwort von app_state_eigen_lesen) ; Ergebnis oben unverändert.
     expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_keys || a.p_key])).toEqual([["app_state_eigen_viele_lesen", [FUEL]]]);   // train-r35 28.10.2026 : r35-perf (la porte groupée, hors compte) × lohn-perf (state:qualis), les deux gardés

@@ -36,3 +36,7 @@ Bancs voisins ajustés (ils figeaient l'ancienne lecture) : s1 ×2, w4 rls-schre
   Arbre droits-fuites ce17d6730 + 140300 d772bf88e + lot : droits-fuites 11 fichiers 183/183, sondes zz-rv-t5 3/3, anrufen 7/7, kv-droits 31/31.
   Greffe verborgen déplacée en tête de liste (le motif de fin reste celui de B1 : un banc qui rejoue B1 après le lot passe).
   trg_15z : seule redéfinition = B.r1 20261107137500 ; ici une greffe du bloc MA (mesuré avec 137500 : 24/24).
+- 07.11.2026 — `coord/kv-droits-t24` = kv-droits-t23 + fusion `coord/ln-l123-t23` 946ebad28 + fusion `coord/droits-fuites-t23` b4fca09ab (sans force). Conflits par union : kvEigen (B1 + ln + KV-DROITS), w4-adapter (filtre ⑥ + 20261106120000/20261107192600/20261108100000 ; clé neutre ④⑤⑥ = `state:abschluss`), s1-ma-parcours (hinweise ET conf2/qualis par la part), s1-rls, lot-c, rechte zurueck (B1 + KV_DROITS + LN_L123).
+  - Décision t24 : `LN_L123` (sakrakanal, lnklaerung, lnanfragen) gardé par le Rückweg 27.10 comme B1 et KV-DROITS — rouge déjà sur 946ebad28 seul (« C1.b 16 > 13 »).
+  - Greffes sur droits-fuites-t23 : toutes tiennent (kv-droits 31/31 ; KVD_ROT=1 : 16 rouges).
+  - Rouges hérités, pas du lot (rouges aussi sur la branche parente seule) : droits-fuites b2 (2), b3 (13), b4 (13) sur b4fca09ab ; rechte/rollen-inventar-wache (r8Testkonten.js) sur b4fca09ab et 946ebad28.
