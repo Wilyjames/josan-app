@@ -55,6 +55,7 @@ const CONNUS = new Map(Object.entries({
   // Jour 2026-12-04, gestes « ohne-m2 » : morts parce que le TRAIN 5 a couvert
   // ces portes, ce qui les a fait sortir du bloc `ohne` du générateur.
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.aendern#kontrolle": "unterkunft (train 5)",
+  "2026-12-04|mitarbeiter|ohne-m2|abwesenheitTor.zurueckziehen#kontrolle": "abwesenheit (train 23 : la porte refuse le mois clos, bloc monat ; la cellule était BLOCKED, pas verte)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.aendern#kontrolle": "unterkunft (train 5)",

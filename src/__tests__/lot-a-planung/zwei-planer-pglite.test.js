@@ -295,7 +295,7 @@ describe("LOT A · Planung tout en lignes — deux planeurs, aucune écriture pl
 
   it("Quelltext : planung.js ne copie la semaine que sans copie serveur ; lignes citées en place", () => {
     const src = fs.readFileSync("src/data/repositories/planung.js", "utf8").split("\n");
-    expect(src[534]).toContain("_d9PlanRpc(supabase, {");
-    expect(src[862]).toContain("if (!kvVomServerNehmen(tag)) await kvKopie(tag, gespeichert);");
+    expect(src[535]).toContain("_d9PlanRpc(supabase, {");
+    expect(src[863]).toContain("if (!kvVomServerNehmen(tag)) await kvKopie(tag, gespeichert);");
   });
 });
