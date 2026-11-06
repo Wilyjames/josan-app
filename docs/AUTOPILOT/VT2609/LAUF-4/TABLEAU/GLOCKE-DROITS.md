@@ -1,40 +1,52 @@
-# GLOCKE-DROITS — audit notifications A1 (Majeur DROITS)
+# GLOCKE-DROITS — audit notifications A1 + A6 (Majeur DROITS)
 
 Fenêtre : B.glocke (session_013TyqLGsHFuNxZoXxCNLZR7), coordinateur B, relecteur C.aud-notif.
 Modèle : Opus 5.5, autorisé par le Wortlaut 559 (clause 548 levée par Wilfrid).
 Branche : `coord/glocke-droits`, née de `a1f95e4a4` ; rebase prévu sur la prod du train 23.
 
-## Décision et raison
-- Constat de C : `glocke_senden` (20261106140200) laissait un salarié écrire à n'importe quel
-  collègue `ma:<clé>` une cloche de sa plume : typ, titre, texte et ziel libres, kritisch compris.
-  C'est contraire au QCM E1.
-- **Liste FERMÉE** des typ qu'un salarié peut adresser à `ma:<un autre>`. Elle est mesurée, pas
-  supposée :
-  - un comptage dans `absender.js#zielFehler` (non commité) sur 9 modules, soit 562 fichiers et
-    5905 tests ;
-  - un grep des 125 sites `an: "ma:"`.
-- Quatre familles sont retenues, toutes de l'app. E1 les appelle « den, den der Sachverhalt nennt » :
-  - le Schichttausch (3 typ) ;
-  - la Fahrgemeinschaft (5 typ) ;
-  - le `chat_nachricht` du fil privé ;
-  - le `ma_notfall` envoyé au Sakra.
-- Vers un collègue, c'est le TYPE qui fixe le ziel. `kritisch` est ramené à `wichtig`, sauf pour
-  `ma_notfall` (Auflage E1 : la sécurité avant la restriction).
-- Rien ne change pour la Dispo, pour `dispo:*`, ni pour l'adresse propre du salarié.
-- Par analogie avec 20261031123600 : la lecture du plan pour savoir qui est le Sakra du jour reste
-  côté client.
+## A1 — glocke_senden : MA → ma:<x> seulement sur un Sachverhalt lu par le SERVEUR
+Décision de A (06.11), appliquée.
 
-## Sources
-- `supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_liste.sql`
-- `src/__tests__/glocke-droits/a1-glocke-ma-an-kollegen-pglite.test.js` : le banc de C. Il lit
-  la dernière définition.
-- `src/__tests__/glocke-droits/a1-glocke-legitime-aufrufer-pglite.test.js` : la non-régression,
-  un cas par appelant.
+Migration : `20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql`. Le serveur vérifie
+quatre Sachverhalte, puis rédige lui-même le titre, le texte, la priorité et le ziel :
+- **Tausch** : l'Antrag nommé par la quelle_id (state:sonstige_antraege), avec les parties dans le
+  bon sens et le statut attendu.
+- **Fahrgemeinschaft** : les deux personnes sont dans la même FG (state:fahrgemeinschaften et
+  state:fahrgemeinschaft). Cas du conducteur remplacé : c'est le nouveau conducteur qui envoie.
+- **ma_notfall** : seulement vers le Sakra (code 150/175) du Kasten où le melder est planifié
+  aujourd'hui, ou la nuit d'hier (plan:week:*, lu par identifiant). Le message reste celui du
+  melder, avec son nom devant (Auflage E1 : la sécurité avant la restriction).
+- **chat_nachricht** du fil privé : les deux personnes sont dans la Schicht du fil. Ce cas n'est
+  pas dans la liste de A. Je l'ai tranché seul, par analogie avec la Fahrgemeinschaft : sans lui,
+  la cloche du fil privé se perdrait en silence. Le contenu ne voyage pas dans la cloche.
+
+Le recensement est mesuré : 562 fichiers de bancs (5905 tests) et 125 sites `an: "ma:"`. Tous les
+autres appelants vers ma: sont des profils Büro.
+
+Bancs anciens adaptés au contrat de A. Seule la pose du Sachverhalt est ajoutée ; aucune borne
+ne monte :
+- `qcm/qcm-los-n1-server-pglite` ② bis et ④ : cas rouge sans Sachverhalt, puis le Sachverhalt
+  posé ;
+- `qcm-los-n2/notfall-sakra-spalten-pglite` ⑦ : le plan du jour est posé.
+
+## A6 — glocke_zurueckziehen : la cloche de fil se retire chez son lecteur seul
+Migration : `20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql`.
+- Elle reprend mot pour mot la définition de droits-fuites (`20261106120100`), qui couvre le
+  cas ②.
+- Elle ajoute la porte lecteur pour les `chat:%`. Le cas ① restait ROUGE sur la tête de
+  droits-fuites `ce17d6730`, mesuré : DF_EXIT=1.
+- Les cloches de maison et le relais restent retirables chez tous par un Büro-Platz.
+
+## Bancs (src/__tests__/glocke-droits/)
+- a1-glocke-ma-an-kollegen (C), a1-glocke-legitime-aufrufer ;
+- a6-glocke-zurueckziehen-fuer-alle (C), a6-glocke-zurueckziehen-aufraeumer.
 
 ## État
-- 06.11 22:1xZ — fait :
-  - rouge sans la migration : EXIT=1 ; vert avec : EXIT=0 (18/18) ;
-  - les 22 bancs pglite existants qui touchent glocke_senden : EXIT=0 (238/238) ;
-  - 6 mutants SQL, 6 tués.
-- Hors du lot : App.jsx et absender.js sont intacts. Le serveur fait autorité.
+- 06.11 21:5xZ — fait :
+  - lot : 33/33, EXIT=0 ;
+  - les 23 bancs pglite existants sur glocke_senden et glocke_zurueckziehen : EXIT=0 (244/244) ;
+  - contrôle rouge : A1 sans la migration EXIT=1 ; A6 sur la base EXIT=1, sur droits-fuites
+    EXIT=1 ;
+  - 9 mutants SQL, 9 tués.
+- Hors du lot : App.jsx et absender.js sont intacts.
 - RENDU envoyé à C.aud-notif.
