@@ -1,0 +1,160 @@
+From 36742e2872dbfc757cb70c7e147d4aa2c01b0bfb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:27:07 +0100
+Subject: [PATCH] =?UTF-8?q?test(diagnose)=20:=20le=20banc=20des=20lecteurs?=
+ =?UTF-8?q?=20reconna=C3=AEt=20la=20prop=20anker=20de=20Sec=20(homonyme,?=
+ =?UTF-8?q?=20niveau=20=C2=AB=20props=20=C2=BB)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Sur le train B (58a20d623), le banc des lecteurs de la projection rougissait
+deux fois. Les deux rouges ont la même cause, et ce n'est pas une lecture.
+
+LA CAUSE. Le lot gate-sweep (3c3577d6a, fusionné dans B) donne à Sec, dans
+src/modules/diagnose/components/GateSweepTafel.jsx, une prop `anker`, rendue
+en `data-anker={anker || undefined}`, et l'appelle avec `anker="gate-sweep"`.
+
+  1. :1907 (verboten) — ② épingle un homonyme par SA LIAISON, c'est-à-dire
+     par la liste entière des props de la fonction qui le reçoit. `n` est une
+     clé que la projection retire d'une cellule (ZELLE_WEG, FOLGE_ZELLE_WEG) ;
+     la prop `n` de Sec est l'homonyme épinglé de cette clé, au niveau
+     « props ». La liaison épinglée disait `Sec({ n, t, sub, children, kopf })`
+     ; le code dit maintenant `Sec({ n, t, sub, children, kopf, anker })`.
+     L'épingle ne correspondait plus, et le `{n}` de Sec tombait en lecture
+     interdite. Mesuré : clé, fichier#fonction et accès étaient identiques,
+     seule la liaison différait ; le voisin `Laedt({ n, t })`, que le lot ne
+     touche pas, correspondait toujours.
+  2. :2036 (ERWAEHNUNG) — `anker || undefined` mentionne la globale
+     `undefined`, une mention que rien n'épinglait.
+
+HOMONYME, PAS UNE LECTURE. Les cinq sites d'appel de Sec et de Laedt ne
+passent, pour `n` comme pour `anker`, que des chaînes littérales ("🚪",
+"📘", "gate-sweep") ou la prop `n` de Laedt, elle-même littérale ; aucun
+n'étale de props. Aucune valeur tirée d'une clé retirée n'atteint Sec.
+`anker` n'est dans aucune liste de WEG : ce n'est pas une clé retirée.
+
+CE QUI CHANGE, dans le seul banc des lecteurs (37 lignes ajoutées, 4
+retirées ; aucun fichier de l'app touché) :
+  · HOMONYME : la liaison de `{n}` sur Sec porte `anker`. Le niveau reste
+    « props », exact ; la raison dit pourquoi.
+  · HERKUNFT : la même liaison, dans la provenance.
+  · ERWAEHNUNG : la mention `undefined ⟶ anker || undefined` épinglée, une
+    fois, avec sa raison.
+  · VOKABULAR : l'attribut `data-anker`, comme data-tor et data-funktion.
+  · l'en-tête dit ce que le lot déplace, et ce que ces épingles ne
+    promettent pas.
+Rien n'est assoupli : aucune liste blanche de `n` ni de `anker`, aucune
+regex élargie, aucun seuil, aucun skip, aucun homonyme neuf.
+
+LA PREUVE. Rouge avant sur 58a20d623, deux fois de suite, aux deux mêmes
+lignes (:1907:166 et :2036:8) ; vert sur 49cd96fea et sur 4bc7f3320 + la
+suite e09 sans les lots (13 réussis, 1 ignoré, les deux). Vert après sur
+58a20d623 : 13 réussis, 1 ignoré. Les deux bancs d'e09, les 18 bancs de
+src/modules/diagnose/ et les 4 bancs qui citent GateSweepTafel : verts, un
+par un, TZ=Europe/Berlin, --maxWorkers=1.
+Douze mutants sur le disque, chacun rouge, l'empreinte du fichier remise et
+vérifiée : `n` puis `anker` tirés d'une cellule retirée ; la même lecture
+par un alias, par un étalement, par un accès calculé ; une mention neuve non
+épinglée ; l'homonyme déclaré au mauvais niveau ; l'épingle sans sa raison ;
+et chacune des quatre épingles neuves défaite à son tour. Trois refactors
+légitimes restent verts : `anker` en constante locale littérale, l'ordre des
+attributs JSX au site d'appel, un commentaire ajouté dans Sec.
+
+NON COUVERT. ② ne suit pas la provenance de `anker`, qui n'est pas une clé
+retirée : `anker` tiré d'une clé retirée rougit, `anker={gate.erzeugtAm}` —
+un champ que la projection garde — reste vert, mesuré. Lire un champ gardé
+est permis ; ce tour n'ajoute pas de suivi pour `anker`.
+Ce correctif vise B : sans le lot gate-sweep, Sec n'a pas de prop `anker` et
+le banc ainsi épinglé rougit en sens inverse (mesuré). Les épingles sont le
+texte du code que B contient.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4StnbSuGa6tkEU2dNzF
+---
+ ...nose-register-projektion-lecteurs.test.jsx | 41 +++++++++++++++++--
+ 1 file changed, 37 insertions(+), 4 deletions(-)
+
+diff --git a/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx b/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
+index f70ec799f..d55f86053 100644
+--- a/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
++++ b/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
+@@ -104,6 +104,34 @@
+ //    ② est strict à dessein : un nom, une mention, un import neufs rougissent
+ //    ; on les ajoute à la liste qui les épingle, avec leur raison.
+ //
++//  LE LOT GATE-SWEEP (3c3577d6a), SUR CE TRAIN. Ce lot donne à Sec une prop
++//  `anker`, rendue en `data-anker={anker || undefined}`, et l'appelle avec
++//  `anker="gate-sweep"`. Il ne fait lire aucune clé retirée : mesuré, il
++//  déplace quatre textes épinglés, et ceux-là seulement —
++//    · HOMONYME et HERKUNFT : la liaison de la prop `n` de Sec est la liste
++//      entière de ses props, donc `Sec({ n, t, sub, children, kopf })`
++//      devient `Sec({ n, t, sub, children, kopf, anker })`. Le niveau reste
++//      « props ». `n` reste la clé que ZELLE_WEG et FOLGE_ZELLE_WEG retirent
++//      d'une cellule : un `n` lu sur une cellule rougit toujours. Que la
++//      liste des props soit la signature de l'épingle est voulu : une prop
++//      ajoutée ou retirée demande de relire les sites d'appel.
++//    · ERWAEHNUNG : `anker || undefined` mentionne la globale `undefined`.
++//    · VOKABULAR : l'attribut `data-anker` (comme data-tor, data-funktion…).
++//  `anker` n'est pas une clé que la projection retire (il n'est dans aucune
++//  liste de WEG) : aucun homonyme n'est épinglé pour lui, et aucune liste
++//  blanche de `n` ni de `anker` n'est élargie. Relevé le 06.11 sur ce train :
++//  les cinq sites d'appel de Sec et de Laedt ne passent, pour `n` comme pour
++//  `anker`, que des chaînes littérales ("🚪", "📘", "gate-sweep") ou la prop
++//  `n` de Laedt, elle-même littérale ; aucun n'étale de props (un étalement
++//  laisserait « {…} » dans HERKUNFT, qui rougirait).
++//  CE QUE CES QUATRE ÉPINGLES NE PROMETTENT PAS. `anker` n'étant pas une clé
++//  retirée, ② ne suit pas sa provenance : `anker={gate.tore[0].kontrollen
++//  .AUDIT.ecran.n}` rougit (une clé retirée lue), mais `anker={gate
++//  .erzeugtAm}` — un champ que la projection GARDE — reste vert, mesuré. Ce
++//  n'est pas une évasion : lire un champ gardé est permis, et c'est tout ce
++//  que ② promet ici. Épingler d'où vient `anker` demanderait de le suivre
++//  comme un receveur homonyme, ce que ce tour ne fait pas.
++//
+ //  NON COUVERT, À DESSEIN. Les évasions connues, relevées par les revues du
+ //  05 et du 06.11 (tours 1 à 4), que ce banc NE VOIT PAS ; aucune n'est
+ //  fermée ici, et la liste n'est pas close. Le test « connu-limité »
+@@ -1114,8 +1142,11 @@ const HOMONYME = [
+     "beweis.grund de la cellule de suite ; FOLGE_ZELLE_WEG retire c.grund, jamais b.grund", ["abd:zeilen.[].folgen.*.*.beweis"]],
+   ["grund", "sammler.js#aktionenFuerDiagnose", "audit.grund", "const audit = (t.kontrollen || {}).AUDIT || null",
+     "kontrollen.AUDIT.grund : aucune liste n'agit à ce niveau", ["gate:tore.[].kontrollen.AUDIT"]],
+-  ["n", "GateSweepTafel.jsx#Sec", "{n}", "Sec({ n, t, sub, children, kopf })",
+-    "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé", ["props"]],
++  // La liaison épinglée est la LISTE ENTIÈRE des props de Sec : elle rougit à chaque prop ajoutée ou retirée,
++  // et c'est voulu — `anker` l'a fait rougir sur ce train (3c3577d6a). Le niveau reste « props » : ce `n` est
++  // la prop du numéro de section, jamais la clé `n` d'une cellule (ZELLE_WEG, FOLGE_ZELLE_WEG).
++  ["n", "GateSweepTafel.jsx#Sec", "{n}", "Sec({ n, t, sub, children, kopf, anker })",
++    "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé ; anker, la prop voisine ajoutée par le lot gate-sweep, ne change que le texte de cette liaison", ["props"]],
+   ["n", "GateSweepTafel.jsx#Laedt", "{n}", "Laedt({ n, t })",
+     "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé", ["props"]],
+   ["ausgelassen", "GateSweepTafel.jsx#SeitenAbdeckungInhalt", "s.ausgelassen", "const s = abdeckung.summe",
+@@ -1265,7 +1296,7 @@ const HERKUNFT = [
+   "GateSweepTafel.jsx#KontrollZellen : zustandZusatz(code)",
+   "GateSweepTafel.jsx#Laedt : <Sec n={n}>",
+   "GateSweepTafel.jsx#Laedt : Laedt({ n, t })",
+-  "GateSweepTafel.jsx#Sec : Sec({ n, t, sub, children, kopf })",
++  "GateSweepTafel.jsx#Sec : Sec({ n, t, sub, children, kopf, anker })",   // anker : lot gate-sweep (3c3577d6a)
+   "GateSweepTafel.jsx#SeitenAbdeckung : <Laedt n=\"📘\">",
+   "GateSweepTafel.jsx#SeitenAbdeckung : <SeitenAbdeckungInhalt abdeckung={abdeckung}>",
+   "GateSweepTafel.jsx#SeitenAbdeckung : SeitenAbdeckung({ abdeckung = registerJetzt().abdeckung, start = {} })",
+@@ -1329,6 +1360,8 @@ const ERWAEHNUNG = [
+   ["GateSweepTafel.jsx#GateSweepInhalt : new Set(gate.tore.map((t) => t.modul))", 1, "un Set des modules des portes : des chaînes, jamais les clés d'un objet"],
+   ["GateSweepTafel.jsx#GateSweepInhalt : ….filter(Boolean)", 1, "les textes du titre d'une cellule (contrôle, colonne, état, motif, preuve) : Boolean ne reçoit que des chaînes"],
+   ["GateSweepTafel.jsx#KontrollZellen : ….filter(Boolean)", 2, "les textes d'un titre (état, motif, preuve) : des chaînes"],
++  ["GateSweepTafel.jsx#Sec : undefined ⟶ (LogicalExpression) anker || undefined", 1,
++    "la globale undefined, dans l'ancre rendue en data-anker : elle efface l'attribut quand un appel ne passe pas anker, et ne touche aucun objet du registre — elle ne lit rien, elle ne nomme aucune clé"],
+   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : String(s.quote)", 1, "summe.quote, un nombre, écrit avec une virgule"],
+   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : new Set(zeilen.map((z) => z.profil))", 1, "un Set des profils des fonctions : des chaînes"],
+   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : new Set(zeilen.map((z) => z.result))", 1, "un Set des résultats de la campagne : des chaînes"],
+@@ -1353,7 +1386,7 @@ const ERWAEHNUNG = [
+  *  eux un lecteur atteindrait Object sans le nommer. Un champ neuf lu s'ajoute ici, après avoir vérifié WEG. */
+ const VOKABULAR = {
+   "registerLaden.js": "abdeckung all default gate then warn",
+-  "GateSweepTafel.jsx": "abdeckung anker ausDokument ausZweiterQuelle ausgelassen banc beide beleg beweis blockiert brauchtStaging c children className data-blockiert data-fehler data-folge data-funktion data-kontrolle data-spalte data-stand data-tor datei dateien detail downstream ecran ergebnis erzeugtAm fehlt filter find folgen funktion funktionen gate gruen gruende grund includes input isArray join k key kontrolle kontrollen kopf length map modul motif n nichtGespielt nichtZuordenbar offen ohne ohneBeleg onChange onClick orakel pass pdf porte portes profil quelle quellenLauf4 quote quoteSpielbar regel replace result rot schirmeNachAbbildung seiten slice sort spalte stand start statut style sub summe szenario t target title tore unbekannt unlesbar upstream value wrongRole z zeile zeilen",
++  "GateSweepTafel.jsx": "abdeckung anker ausDokument ausZweiterQuelle ausgelassen banc beide beleg beweis blockiert brauchtStaging c children className data-anker data-blockiert data-fehler data-folge data-funktion data-kontrolle data-spalte data-stand data-tor datei dateien detail downstream ecran ergebnis erzeugtAm fehlt filter find folgen funktion funktionen gate gruen gruende grund includes input isArray join k key kontrolle kontrollen kopf length map modul motif n nichtGespielt nichtZuordenbar offen ohne ohneBeleg onChange onClick orakel pass pdf porte portes profil quelle quellenLauf4 quote quoteSpielbar regel replace result rot schirmeNachAbbildung seiten slice sort spalte stand start statut style sub summe szenario t target title tore unbekannt unlesbar upstream value wrongRole z zeile zeilen",
+   "registerSpalten.js": "beleg beweis datei ergebnis every filter folgen freeze geste grund includes isInteger kontrolle kontrollen length map modul profil replace result spalte stand tor z zeile",
+   "sammler.js": "AUDIT erzeugtAm filter grund isArray kontrollen length map modul porte quelle schreibend slice stand tore",
+ };
+-- 
+2.43.0
+

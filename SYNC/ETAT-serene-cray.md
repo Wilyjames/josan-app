@@ -1,5 +1,7 @@
 # ÉTAT serene-cray (K2) — 2026-11-06 07:15 Berlin
 
+- **RENDU e09 pour B** : 36742e287 sur 58a20d623 (arbre d85275175 ; git am : même arbre), patch SYNC/REPRISE-serene/e09-b-36742e287-58a20d623.patch, patch-id 82cffd32ae228fb6d8c07b78633291763063819c. Cause : homonyme (anker ajouté à Sec par 3c3577d6a change la liaison épinglée), aucune vraie lecture, register-projektion.mjs intact. Relecture adverse : ACCEPTÉ au tour 1. d5#2 rejeté (voir plus bas). serene s'arrête.
+
 - **d5#2 : relecture adverse t2 REJETÉE** (3 bloquants, 1 mineur ; SYNC/REPRISE-serene/d5-relecture-t2-verdict.json). ① ③ « RENDU » ne voit pas un parent qui jette ses enfants : 9 évasions neuves vertes sur les deux bases, et la ligne de limite du tour 1 a disparu. ② faux rouge non annoncé : aria-pressed={Boolean(…)}. ③ sans le rejeu des familles N/E/R/L du tour 1, la preuve ne suffit pas pour une garde réécrite. Pas de tour 3 sans ordre du coordinateur (une relecture par lot). e09 pour B en cours.
 
 - **d5#2 commité** : 571b712d5 sur a1af85c58 (arbre 62114f008, git am : même arbre) et 92ad937c9 sur ed9777fb2. Patches et tableau dans SYNC/REPRISE-serene/d5-t2-*. Campagnes sur 31 fichiers : 18/18 X rouges, 1/1 O vert, 10/12 V verts, LR04 et LR05 rouges (annoncés) ; la garde K3 laisse 18/18 X verts. Voisins d5 verts (7/7), eslint propre. La lacune (264 variantes du tour 1 non rejouées) est déclarée dans le message. Relecture adverse t2 en cours (Opus 5). e09 pour B en cours.
