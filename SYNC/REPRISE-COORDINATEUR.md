@@ -8,7 +8,7 @@
        - Correctifs : `.shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.content .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px)}` et, sous le même sélecteur, `.lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px)}`, avec max-height réduit de 36 px.
        - Vérifie aussi les ⧉⟳× de K3 (opacité 1, en ligne) et son `.leer:not(.datum-feld)`.
        - Le commit doit aussi s'appliquer sur f8de52306 : c'est un défaut d'aspect probable en PROD.
-     - b3 : cherry-pick -x de fa0bc556d et 7fba0fd3e (coord/refonte-fix-b), puis remplace `overflow-wrap:anywhere` par `break-word` dans le bloc téléphone de szene.js (.mod-bereich .ln-card-t), puis la garde v10.ein-wort-bricht-nicht-in-der-mitte.
+     - b3 : les cherry-picks sont faits, sur **coord/refonte-fix-b3 @ 1414aae2f** (poussé). Il reste à remplacer `overflow-wrap:anywhere` par `break-word` dans le bloc téléphone de szene.js (.mod-bereich .ln-card-t), puis la garde v10.ein-wort-bricht-nicht-in-der-mitte.
      - Un relecteur adverse pour chacun.
 3. **Décisions de Wilfrid du 06.11 vers 06:45 UTC (« décide selon ton Vorschlag ») :**
    - **40 chats du staging : PERDUS, pas de PITR.** Les 3 documents reviennent du Papierkorb et les 5 photos de la graine (sinon marquées perdues), APRÈS le hotfix au staging.
