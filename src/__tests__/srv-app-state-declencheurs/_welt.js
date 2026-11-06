@@ -7,6 +7,7 @@
 //  déclencheur de app_state (pg_stat_user_functions, track_functions = 'pl'), et
 //  à la fin l'empreinte de toutes les tables publiques.
 // ============================================================
+import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
 import { baseAufbauen, U, STAMMDATEN, setzen, schreiben } from "../w4/_ma-schreiben.js";

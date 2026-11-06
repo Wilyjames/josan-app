@@ -11,6 +11,7 @@
 //    les mêmes effets.
 //  ④ Les mutants SQL de la migration sont tués par ① ou ②.
 // ============================================================
+import process from "node:process";
 import fs from "node:fs";
 import { describe, it, expect, beforeAll } from "vitest";
 import { MIGRATION_SQL, NUETZLICH, SZENARIO, vorlage, kopie, spielen, ausloeserDefs } from "./_welt.js";
