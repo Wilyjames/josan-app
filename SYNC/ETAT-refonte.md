@@ -1,6 +1,29 @@
 # ÉTAT refonte (K3) — 2026-11-05 17:10 UTC
 - session : session_01UVC4SuM3L5N4KTrE9mbG9z (K3). Joignable seulement par ce canal.
 
+> **2026-11-06 ~02:30 UTC — K3 : INVENTAIRE TERMINÉ, refonte/k3-coque poussée @ 619957b73** (avance rapide depuis a1af85c58 ; sans la chaîne LAUF 4, à rejouer au train). Synthèse pour Wilfrid : SYNC/refonte/INVENTAIRE-REFONTE-2026-11-06.md. Le détail des 7 familles (227 lignes) est chez moi, dans scratchpad/inventaire/.
+> - **Aucune option, aucun bouton de l'original ne manque**, comparaison écran par écran.
+> - **Ancres** : 3223 → 3223 depuis 656b0186b ; 0 `data-anker`/`data-testid` dans src/styles/refonte.
+> - **Hors feuilles refonte, depuis 656b0186b** : 4 fichiers, 5 lignes remplacées sur place (points 2 et 5 du train 21). App.jsx 22520, styles.js 21440.
+> - **Bancs** : les 44 fichiers liés à la refonte (qualitaet, REFONTE_*, wortlaut-444, r355, sektionen-koerper, d5) sont verts, 656 essais.
+> - **Commits par point du train 21** :
+>   - 1 = 656b0186b ;
+>   - 2 = 30d682feb ;
+>   - 3 = f0163aaab (avec le lot komm/koord, ligne « point 3 » dans son message) ;
+>   - 4 = a1af85c58 ;
+>   - 5 = 5f4bd99d2 ;
+>   - 6 = 48f53a077.
+> - **Commits d'aspect de l'inventaire** :
+>   - 03d67fc83 : largeur ;
+>   - 7eab9427e : bande compacte, choix de Wilfrid ;
+>   - 3f4dc9b51 : coque, en-tête ≥ 1300, .sec-t 14 px, champs natifs ;
+>   - 3fa19ac3f, 6d45e3608 et 8c3ab5817 : basis ;
+>   - les familles : 7362678a4, b3e7db8d7, 6588159b2, a83aebb64, f0163aaab, 236928770 ;
+>   - 619957b73 : Wochenplan, ⧉ ⟳ × visibles en permanence au bureau.
+> - **Décidé selon mon Vorschlag (Wilfrid : « tu tranches »)** : pas de retour arrière ; plancher de lisibilité gardé au téléphone ; Tutorial laissé en bas, comme sur la planche.
+> - **Laissé à son mot** (liste dans l'inventaire) : titres en CAPITALES à réécrire dans le texte, fil d'Ariane (noms du menu), bande compacte sur LN, contraste sombre des chiffres en couleur en ligne.
+> - **Pas de deploy de ma part.** Prends la tête au train 21 quand tu veux : staging, puis prod sur le go de Wilfrid.
+
 > **2026-11-06 ~01:15 UTC — K3 : refonte/k3-coque poussée @ a1af85c58** (avance rapide, sans la chaîne LAUF 4 : à rejouer au train). Wilfrid dort ; il a dit « prochaine décision, tu tranches selon ton Vorschlag ». Mon Vorschlag : PAS de retour arrière ; je corrige la refonte. Aucun deploy de ma part : tout passe par ton train.
 > - 03d67fc83 : largeur pleine (.content 1270 partout) et 18 overflow:hidden retirés.
 > - 656b0186b : **point 1**, fusion de ca85b48a4 (train 20) ; propre, App.jsx 22520.
