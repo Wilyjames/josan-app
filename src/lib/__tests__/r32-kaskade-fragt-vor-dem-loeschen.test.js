@@ -9,10 +9,16 @@
 //  RIEN ne part — ni Material, ni Finanzen, ni fichiers, ni intention — et
 //  l'erreur dit à qui s'adresser. Réponse illisible (vieux serveur) : on ne
 //  bloque pas, l'écriture reste jugée.
+//  HOTFIX 06.11.2026 (audit prod, H1.2) : « on ne bloque pas » laissait partir
+//  une cascade que personne n'avait pu juger — une réponse illisible ARRÊTE
+//  désormais, avant l'intention (« Vorprüfung nicht möglich, nichts gelöscht »).
+//  Et (H1.1) un rôle inconnu est un refus : la session du banc porte le sien.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../storage.js";
-import { baustellenLoeschplan, baustelleSidecarsLoeschen, kaskadeVorpruefung, KASKADE_FREMDE_DATEN } from "../baustelleCascade.js";
+import { baustellenLoeschplan, baustelleSidecarsLoeschen, kaskadeVorpruefung, KASKADE_FREMDE_DATEN,
+  KASKADE_VORPRUEFUNG_UNMOEGLICH } from "../baustelleCascade.js";
+import { setVerlaufAkteur } from "../verlauf.js";
 
 const BAU = "R32-BAU-01";
 const TAG = "26.10-01.11.26";
@@ -33,6 +39,9 @@ vi.mock("../../supabase.js", () => ({
       if (nom === "app_state_probe") return thenable({ data: globalThis.__r32.urteil, error: null });
       if (nom === "baustellen_loeschlauf_oeffnen") return thenable({ data: "11111111-2222-3333-4444-555555555555", error: null });
       if (nom === "baustelle_tabellen_loeschen") return thenable({ data: { zeilen: 0 }, error: null });
+      // HOTFIX 06.11.2026 : le verrou des mois clos rend une LISTE, comme le vrai serveur —
+      //  un `null` y est désormais une lecture tombée, qui arrête la cascade (incident staging, point 1).
+      if (nom === "baustelle_lohnmonate_gesperrt") return thenable({ data: [], error: null });
       return thenable({ data: null, error: null });
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -49,6 +58,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); setGlobalDemo(false);
   globalThis.__r32 = { urteil: "ok", aufrufe: [] };
+  setVerlaufAkteur({ name: "Banc", drole: "master" });   // HOTFIX 06.11.2026 (H1.1)
 });
 
 describe("R3.2 — tout ou rien devant les données d'un autre domaine", () => {
@@ -84,10 +94,10 @@ describe("R3.2 — tout ou rien devant les données d'un autre domaine", () => {
     expect(sonde.args.p_key).toBe("state:ln");
     expect(JSON.parse(sonde.args.p_wert)).toEqual({});
   });
-  it("une réponse illisible (serveur sans la sonde) ne bloque pas", async () => {
+  it("une réponse illisible (serveur sans la sonde) ARRÊTE — hotfix 06.11.2026, H1.2", async () => {
     daten();
     globalThis.__r32.urteil = null;
-    expect(await kaskadeVorpruefung(plan())).toEqual([]);
+    await expect(kaskadeVorpruefung(plan())).rejects.toThrow(KASKADE_VORPRUEFUNG_UNMOEGLICH);
   });
   it("rien à changer dans les clés gardées : pas de sonde", async () => {
     MEM["state:material"] = { bewegungen: [{ id: "m1", baustelle: BAU, menge: 4 }] };
