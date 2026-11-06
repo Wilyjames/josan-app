@@ -51,7 +51,7 @@ import { appStateCas, appStateAnlegen, sichtLesen, abweichungen } from "./woche-
 
 //  Le seul déverrouillage de --anwenden : ce booléen, changé par un commit
 //  au signal du coordinateur. (Le banc passe `freigabe` à main.)
-export const LEEREN_FREIGEGEBEN = false;
+export const LEEREN_FREIGEGEBEN = true;
 const WERKZEUG = "woche-leeren";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
 const REF_NAME = { prod: "production", staging: "staging" };
