@@ -145,3 +145,29 @@ Verdict : **ACCEPTÉ — A1 et A6 clos**, réserve « ma_notfall vers tout ma: �
 - Bancs A1 et A6 rendus **rejouables** : ils chargent la dernière définition de la RPC (et, pour A1, les fonctions `glocke_*` d'appui de la même migration) ; un refus ne compte que s'il est `42501` (le premier rejeu de A1 sur cette branche était un faux vert : fonction d'appui absente du décor → 42883).
 - prod a1f95e4a4 : A1 rouge, A6 ①② rouges · b5dd804c5 : 3/3 verts.
 - Contre-essai sans Sachverhalt (kritisch, « Lohn gesperrt ») : `ma_notfall`, `tausch_anfrage`, `chat_nachricht` → 42501.
+
+## Relecture des RENDU de B.notif — 91a1b150e + f2093dcc8 (notif-bout-en-bout) et c69946040 (notif-a3)
+
+Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.**
+- f2093dcc8 : 8 fichiers, 45/45 verts (bancs du lot + mon a2). R1 : banc de comportement p6-tieflink-verhalten (vraie cloche, 4 mutants tués). R2 : un kritisch lu non accusé est encore poussé.
+- notif-a3 c69946040 : mon a3 vert (rouge sur a1f95e4a4).
+- A5 : la file est dans la porte (`tabelleSenden`, warteschlange.js) — mon banc a5 (couche appelant) est **remplacé** par `a5-glocke-warteschlange` (12/12).
+- D1 `push_erreichbarkeit` : droit plan.select/plan.write, le rôle mitarbeiter ne l'a pas → pas de fuite.
+- Mineurs ouverts : **m-A5** un lot rejoué peut faire renaître une cloche retirée entre-temps ; **m-A3** toast 2,6 s sans ligne au Verlauf, texte « direkt informieren » alors que la file rejouera.
+
+## État des constats (21:40Z)
+
+| # | État |
+|---|---|
+| A1 | clos (glocke-droits b5dd804c5) |
+| A2 | clos (notif-bout-en-bout P7) |
+| A3 | clos (notif-a3 c69946040, après mae) ; m-A3 ouvert |
+| A4 | clos (P6 + banc de comportement) |
+| A5 | clos (file warteschlange) ; m-A5 ouvert |
+| A6 | clos (glocke-droits b5dd804c5) |
+| A7 | **ouvert** (DEMANDE à B) |
+| A8 | ouvert, connu (rappels-push) |
+| A9 | ouvert (mineur) |
+| A10 | 1re moitié close (P3/R2) ; retrait non propagé au téléphone ouvert |
+| A11 | ouvert (mineur, banc rouge) |
+| A12 | **ouvert** (DEMANDE + URGENT, paie) |
