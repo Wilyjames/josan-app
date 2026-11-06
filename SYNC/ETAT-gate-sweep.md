@@ -1,3 +1,24 @@
+# ÉTAT gate-sweep — 2026-11-06 ~12:35 UTC : H2-bis RENDU — coord/h2-bis @ 287fab6da (base 57734cf9b, avance rapide, sans force)
+- Les 6 points, chacun banc ROUGE → correctif → VERT → mutants (tous tués). Bancs : src/__tests__/h2bis/ (6 fichiers, 14 tests).
+  1 ausstand:basis sous plattePruefen · 2 collision sur clé retenue rend R · 3 journal des sorties (ausstand:journal + details.retenues, sans valeur, compte haché)
+  4 trace > 60 Kio coupée (chemins + compte gardés) · 5 borne de boucle (5 fusions de la même (clé, ts) → garée « schleife ») · 6 Diagnose WarteschlangeTafel hors App.jsx
+- Rouges hérités de H2 corrigés : versionVergessen (sim5-conf2 ④), S97 ④ (énumération des 4 chemins H2, comme sim5-t6s ⑨).
+- Chaîne au point fixe (kontrollen+gate-sweep : 2 tours, R38), portes 0/0, banc du train + h2bis 19 fichiers / 209 tests / 0 rouge, ERZEUGEN gate-sweep 40/40, JOUBAR 5338/7820 (68,3 %). App.jsx 22520.
+- Numéros de ligne de storage.js de la base inchangés (modifs sur place, ajouts en fin de fichier).
+- Pas fait : relecture adverse par workflow d'agents (non autorisée dans cette fenêtre — sous-agents interdits par lauf4-lot). Wortlaut non touché (aucune phrase allemande neuve).
+- Commits (git log --reverse 57734cf9b..287fab6da) :
+```
+9c490eecf H2-bis · 1 : ausstand:basis suit les autres onglets
+fc23aa233 H2-bis · 2 : une collision sur une clé déjà retenue rend R à la file
+ed875efbe H2-bis · 3 : journal complet des sorties de file
+c88d84da9 H2-bis · 4 : une trace de fusion de plus de 60 Kio part coupée
+1105831e3 H2-bis · 5 : borne contre la boucle de fusion
+285d123cf H2-bis · 6 : Diagnose « Warteschlange & Papierkorb »
+5fe582c42 H2-bis · rouges hérités de H2 : versionVergessen ; S97
+da342b9b7 H2-bis : l'épingle de versionVergessen
+287fab6da H2-bis · chaîne LAUF 4 au point fixe (artefacts)
+```
+
 # ÉTAT gate-sweep — 2026-11-06 11:20 UTC : RECYCLE (contexte > 300 000). H2 LIVRÉ (57734cf9b). H2-bis PAS COMMENCÉ → SYNC/REPRISE-gate-sweep/H2-BIS.md
 
 # ÉTAT gate-sweep — 2026-11-06 11:05 UTC : H2 LIVRÉ — claude/epic-hamilton-bfiuy1 @ 57734cf9b (avance rapide depuis 3c3577d6a, sans force)
