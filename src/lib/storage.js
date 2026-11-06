@@ -2333,7 +2333,22 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
 }
 async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
   if(!eintrag)return"offen";
-  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
+  if(schonAbgelehnt){
+    // ZF-02 (audit Zeiterfassung, 06.11.2026) — LE REFUS PORTAIT SUR UNE CARTE PÉRIMÉE.
+    // Hors ligne, le MA garde la carte entière qu'il a lue ; pendant la coupure,
+    // l'Einsatzleitung pose la case d'un AUTRE homme. Au rejeu, la carte du MA
+    // RETIRE cette case : la garde « eigene Einträge » dit NON (42501) et la
+    // saisie du MA partait à la corbeille, sans fusion. Si — et seulement si —
+    // le serveur a BOUGÉ depuis la version lue (`erw.v`), on relit (une lecture,
+    // pas un second envoi du même refus) et on fusionne à trois voies ; l'envoi
+    // fusionné repasse par la garde, et un second NON va à la corbeille comme
+    // avant. Serveur immobile : le NON visait la saisie elle-même → corbeille au
+    // même tour, un seul envoi (LOT CORBEILLE 1424, inchangé).
+    const stand=await serverStandLesen(key);   // une erreur (session morte, réseau) remonte : le rejeu la lit comme avant (n°339)
+    const erw=eintrag.erw;
+    if(!(stand&&erw&&erw.v!=null&&stand.version!=null&&stand.version!==erw.v))return verweigertBeiseitelegen(key,eintrag);
+    serverStand=stand;
+  }
   try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
 }
@@ -2349,8 +2364,12 @@ async function serverStandHolen(key,eintrag){
       return{durch:true,r};
     }catch(e){if(!istKollision(e))throw e;if(e.serverStand)return{stand:e.serverStand};}
   }
+  return{stand:await serverStandLesen(key)};
+}
+/** La simple lecture du serveur (sa valeur, sa version, son heure). */
+async function serverStandLesen(key){
   const g=await window.storage.get(key);
-  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||null}:null};
+  return g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||null}:null;
 }
 async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   const h=serverStand?{stand:serverStand}:await serverStandHolen(key,eintrag);

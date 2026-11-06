@@ -43,3 +43,4 @@ Base a1f95e4a4. Décision A : « Zeile löschen » réindexe state:ist / state:a
     mutants SQL 4/4 tués. Banc g2-ist-garde : son monde « sans la migration » saute aussi 20261107137500 (8/8).
     APPLICATION de la migration : geste de A (staging puis prod).
 - 2026-11-06 (6) : extension du jeton (A 20261106T215223Z-A-B_r1-w3su) POSÉE : 2052/2082/2088/8596/8616/9482. App.jsx = version finale ; r1-ist-gleitet vert. Migration 20261107137500 : posée par A après VERDICT ZF-06 de C.aud-zeit.
+- 2026-11-06 (7) : ZF-02 (B zuiz) — storage.js ausstandSelbstErledigenRoh : un refus au rejeu, quand le serveur a BOUGÉ depuis erw.v, relit (serverStandLesen, lecture factorisée) et fusionne à 3 voies ; serveur immobile → corbeille au même tour (LOT 1424 inchangé). Banc zf02 (repris de C.aud-zeit 0cb38f22f) rouge ① → vert 3/3 ; voisins non-pglite 575/575 ; pglite en cours.
