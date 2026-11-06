@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:22Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:29Z (bus direct ; cadence 5 min ; §0 subsidiarité transmis §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -7,12 +7,12 @@
 | rappels-push | (archivé 20:56Z) | contre-relecture | B 8c7144316, A 80aeabc47 | **ACCEPTÉ ×2** (VERDICT 20:45Z, preuve 39456eb7c), feu vert B |
 | mae (ma-erreichbarkeit) | (archivé) | contre-relecture T10 | 077e2e1c5 + kit 939ca47df | **ACCEPTÉ avec mineurs** (VERDICT à A 21:13Z) |
 | serene-H3 | (archivé 21:22Z) | première | t6b 472d66bba | **ACCEPTÉ avec mineurs** (VERDICT à A 21:16Z) |
-| hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | contre-relecture complément | 6afe3fdfb (f0790b24) | en relecture, verdict ~21:20Z |
+| hotfix-schicht RPC | session_01XpNVG6xozne4DK4q7SbkfJ | complément | 6afe3fdfb | **ACCEPTÉ avec mineurs** (21:24Z, preuve 421cd8b4f ; 150600 posable) ; K1 (carte echtzeit, ferait tomber le train) → B.hotfix ; reste mi-5 9780c8c1d à relire |
 | droits-fuites | session_01XpNVG3aXiuwFTTDeYPJXX5 | contre-relecture T5 | lot ce17d6730 (e00c22cf) + kit d5ef38fbc (799b1770) | en relecture, verdict ~21:20Z |
 | faul-hors-ligne (B) | session_01XpNVG3FUkPg92KUmMrb9Kf | T2 mineurs | 540834a02 | **ACCEPTÉ** (21:12Z) ; gardé pour le delta du rebase sur le train 23 |
 | rouges-toleres (B) | session_01XpNVG4nW5R64mmY88JBPKB (C.rel-rouges) | première | attendue | préchargement |
 | srv-app-state-declencheurs (B) | session_01XpNVG3KU7EMZqiaymi5hFP (C.rel-trig) | première | attendue | préchargement |
-| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 (788e1b75) | en relecture |
+| dokumente-tetes (B) | session_01XpNVG3zX7Dc2rxq8KVnm45 (C.rel-doktet) | première | 5af90e8c1 | **REJETÉ** (1 Majeur : lecture serveur ignore les écritures en file → écrase la saisie locale), preuve d040dba19 ; attend la contre-relecture |
 | dispoteam-modern | session_01XpNVG5bKAJ9LwaogRntaQd | contre-relecture reprise 2 | attendue (B) | préchargement |
 
 ## Audit de toute l'app (ordre Wilfrid 20:40Z), cible a1f95e4a4, rapport d'étape horaire
@@ -58,6 +58,8 @@ Train 23 pas encore déployé (k3/deploy-t23 598374f7a) : audits sur a1f95e4a4, 
 Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
 
 ## Correctifs d'audit (B, 22 fenêtres, annuaire/B.md) relus par l'auditeur qui a trouvé
+- unterkunft-f2 a47c3d221 : ACCEPTÉ ; stat-kosten bdddd65d4 : ST-01..05 VALIDÉ, R2 accepté partiel (3 lecteurs restants) ; doku-d123 efcf193c3 : D-4 REFUSÉ (vider puis réécrire).
+- audit-lohn : lecture finie, 12 B / 12 M / 12 m (b1b43b33e).
 - doku-d123 52a157175 : D-1, D-2 ACCEPTÉS (C.aud-doku) ; fuhrpark-f1 6fa745239 : ACCEPTÉ (C.aud-kosten) ; kosten 6cf716d4d : K01/K02/K04 OK, K03b à compléter.
 - admin-a1 d6da2a335 : ACCEPTÉ (C.aud-droits) ; glocke df41066dc : ACCEPTÉ 1 réserve (C.aud-notif) ; notif-bout-en-bout e1982b6f3 : ACCEPTÉ 2 réserves ; kosten-k02 3a1d0ba60 : K01/K02 ACCEPTÉS, K03 à compléter.
 
