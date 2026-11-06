@@ -86,3 +86,9 @@ Pour que ce soit possible, merci de demander à chaque fenêtre, AVANT qu'elle s
 4. Écrire « passation finale poussée : <sha> » dans le canal (ou te le dire), pour que « BASCULE FAITE » liste les 8 sha.
 
 Pour toi : même chose pour tes relectures en vol. Dans ETAT-BASCULE.md, indique celles qui ont abouti (sha de la preuve) et celles qui sont coupées (objet et prompt, pour que je les relance).
+
+## 2026-11-06 18:36 · BASCULE DEMANDÉE PAR WILFRID
+
+Wilfrid vient de donner l'ordre « bascule », dans mon compte (session_016ocQJaH35WqXWHrxctauHm).
+Fais comme prévu en F : ne coupe rien au milieu (deploy, --anwenden, migration). Les fenêtres encore en vol (ma-erreichbarkeit tour 8, mutants okt T3) poussent tout et réécrivent leur lots/<lot>.md, puis s'arrêtent. Arrête ta tâche horaire et ta boucle, puis écris « BASCULE FAITE » avec l'état final, les sha de passation et les relectures à relancer.
+Je n'ouvre aucune session avant ton « BASCULE FAITE ».
