@@ -11,6 +11,7 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
 | ST-01 | Majeur | src/modules/statistik/sammler.js:293 (et :858) | Tankbeleg zugeordnet à PLUSIEURS Baustellen (`ziele[]`, écrit par kraftstoff/repository.js:769-796) : la Statistik met 100 % du coût sur `ziele[0]`, 0 sur les autres ; et `baustellenMitEchtemKraftstoff` ne marque que la première → les autres gardent l'estimation `fuelBy` | bancs/audit-st-01-tankbeleg-mehrere-baustellen.test.js (2 ROUGES) |
 | ST-02 | Majeur | src/modules/statistik/logic.js:1257 (basisWert « erloes ») + :1343 | Pool « Pauschal nach Umsatz » : un chantier à Erlös NÉGATIF dans la période reçoit une part NÉGATIVE (ses coûts baissent), l'autre porte > 100 % du pool | bancs/audit-st-02-umsatzschluessel-negativer-erloes.test.js (ROUGE : Nord −500 €, Süd 1500 € pour un pool de 1000 €) |
 | ST-03 | Majeur | src/modules/statistik/logic.js:850-865 (anteilsFenster) + :1855 (expandRecurring) | Eigene Kosten « monatlich » AVEC Leistungszeitraum (formulaire StatistikBereich.jsx:1700-1714 le permet) : chaque occurrence est étalée sur TOUT le Zeitraum, et l'horizon coupe les occurrences suivantes → Oktober 254,80 € au lieu de 300 € ; Σ 12 mois 1957,81 € ≠ Jahr 3600 € | bancs/audit-st-03-monatlich-mit-leistungszeitraum.test.js (2 ROUGES) |
+| ST-04 | Majeur | src/modules/statistik/logic.js:1103-1124 (+ formulaire StatistikBereich.jsx:1700) | Coût pauschal « nach Umsatz » AVEC Leistungszeitraum (le formulaire offre von/bis pour umsatzanteil) : le moteur le répartit « pro Kopf & Tag » sans le dire — la règle choisie est ignorée | bancs/audit-st-04-umsatz-mit-leistungszeitraum.test.js (ROUGE : Nord 300 / Süd 100 au lieu de 100 / 300) |
 
 ## ST-01 — Tankbeleg multi-chantier : tout sur le premier
 
@@ -40,3 +41,12 @@ Bancs : `bancs/*.test.js` — à copier dans `src/modules/statistik/__tests__/` 
   vue Jahr = 3600 €, Σ mois = 1957,81 €. Monat/Quartal faux, Jahr juste : deux écrans, deux chiffres.
 - Recette : pour une position récurrente, la fenêtre d'une occurrence = son mois (∩ von/bis), pas tout le Zeitraum ;
   ou refuser rhythmus≠einmalig avec von/bis à la porte.
+
+## ST-04 — « nach Umsatz » + Leistungszeitraum → pro Kopf & Tag
+
+- Scénario : Statistiker saisit 400 € « Pauschal nach Umsatz », Leistungszeitraum Oktober (le champ n'apparaît QUE pour
+  pro_kopf_tag et umsatzanteil). Nord : 3 jours / 1000 € ; Süd : 1 jour / 3000 €.
+- Résultat : branche `if (clean(kp.von) && clean(kp.bis))` (logic.js:1103) compte les Einsatz-Tage et sort par `continue`
+  AVANT `wirkungFuer` : Nord 300 €, Süd 100 € (attendu 100 / 300). La trace dit « leistungszeitraum », pas la clé choisie.
+- Wortlaut 25.07 (panel « einstellen comment ces kosten wirken ») : le réglage affiché ne s'applique pas.
+- Recette : dans la branche Zeitraum, utiliser la clé de `wirkungFuer` (erloes/anzahl/tage/gleich) restreinte aux Einsätze du Zeitraum.
