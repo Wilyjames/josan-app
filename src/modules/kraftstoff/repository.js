@@ -712,7 +712,7 @@ const kv = {
     const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
     await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
     const jetzt = new Date().toISOString(); const dateienSha256 = await belegShasLesen([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])]); const doppel = await doppelTor(S, { id: alt ? alt.id : null, dateiId, dateien: [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])], dateienSha256, ocrTickets, kmStand, belegBetrag, createdAt: jetzt }, { transaktionId, maId, weg: "app" });   // 27.10.2026 (R3.2) : un même Tankbeleg ne s'envoie pas deux fois
-    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const diff = belegDifferenz(belegBetrag, basis);   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
+    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const gesperrt = vorschussAbgeschlossen(S, tx); const diff = gesperrt ? 0 : belegDifferenz(belegBetrag, basis);   // 06.11.2026 (AUDIT-KOSTEN K02/K03, décision A) : avance déjà tranchée → le Beleg est GARDÉ, aucune différence n'est posée   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
       dateiId: dateiId || null,
@@ -735,6 +735,7 @@ const kv = {
         .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) })),
       status: "eingereicht", createdAt: jetzt, dateienSha256, clientRequestId: clean(clientRequestId) || null, doppelFreigabeId: doppel.freigabe ? doppel.freigabe.id : null,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
+      ...(gesperrt ? { differenzGesperrt: gesperrt } : {}),   // K02/K03 : la raison, lue par l'écran de Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.
       baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
       // km au compteur au moment du plein (Wortlaut).
@@ -1386,7 +1387,7 @@ const kv = {
     // ② rebooking : seul le DELTA par rapport à ce qui est déjà au compte.
     const verbucht = alt.verbuchtDifferenz != null ? alt.verbuchtDifferenz
       : Math.min(belegDifferenz(alt.belegBetrag, belegBasis(alt)), 0);
-    const neuDiff = Math.min(belegDifferenz(summe, belegBasis(alt)), 0);
+    const neuDiff = vorschussAbgeschlossen(S, tx) ? verbucht : Math.min(belegDifferenz(summe, belegBasis(alt)), 0);   // 06.11.2026 (K02/K03) : avance tranchée → rien ne bouge au compte
     const delta = rund2(neuDiff - verbucht);
 
     const jetzt = new Date().toISOString(); const frischeDateien = neueDateien.filter((d) => !(alt.dateien || [alt.dateiId]).includes(d)); const neuSha = await belegShasLesen(frischeDateien); const doppel = await doppelTor(S, { id: null, dateiId: frischeDateien[0] || null, dateien: frischeDateien, dateienSha256: neuSha, ocrTickets, belegBetrag: zusatz, createdAt: jetzt }, { transaktionId, maId, akteur, weg: "nachreichen" });   // 27.10.2026 (R3.2) : le Nachreichen n'ajoute pas un Beleg déjà envoyé — ni un autre, ni une page déjà jointe à celui-ci
@@ -1758,7 +1759,7 @@ const kv = {
       : b.belegBetrag;
     const verbucht = b.verbuchtDifferenz != null ? b.verbuchtDifferenz
       : Math.min(belegDifferenz(b.belegBetrag, belegBasis(b)), 0);
-    const neu = Math.min(rund2(final - belegBasis(b)), 0);
+    const neu = vorschussAbgeschlossen(S, tx) ? verbucht : Math.min(rund2(final - belegBasis(b)), 0);   // 06.11.2026 (K02/K03) : avance tranchée → la Prüfung ne rebooke rien
     const delta = rund2(neu - verbucht);
 
     const jetzt = new Date().toISOString();
@@ -1887,6 +1888,7 @@ const kv = {
     await sSet(FUELREQ_KEY, { ...S,
       bewegungen: [...S.bewegungen, ausgleich],
       lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    await glockeZurueckziehen("ks-lohnabzug:" + id);   // 06.11.2026 (AUDIT-KOSTEN K09) : la demande « Lohnabzug prüfen » est tranchée — elle quitte la Lohnbuchhaltung
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Vom Lohn abgezogen",
@@ -1954,6 +1956,7 @@ const kv = {
     // MÊME id que la proposition : l'annonce n'est pas doublée, elle est
     // REMPLACÉE par son issue — sinon la cloche annoncerait à la fois une
     // coupure à l'étude et une coupure abandonnée pour le même euro.
+    await glockeZurueckziehen("ks-lohnabzug:" + id);   // 06.11.2026 (AUDIT-KOSTEN K09) : refusée = tranchée
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Kein Abzug vom Lohn",
@@ -2277,10 +2280,10 @@ const kv = {
     if (maId) await melde({ an: "ma:" + maId, typ: "kraftstoff_aufrechnung",
       prioritaet: an ? "wichtig" : "info",
       id: "ks-aufrechnung:" + maId,
-      titel: an ? "Verrechnung mit dem Lohn freigeschaltet" : "Verrechnung mit dem Lohn aufgehoben",
+      titel: an ? "Verrechnung mit der nächsten Kraftstoff-Auszahlung freigeschaltet" : "Verrechnung mit der nächsten Kraftstoff-Auszahlung aufgehoben",   // 06.11.2026 (AUDIT-KOSTEN K16) : le drapeau ne sert qu'à `annehmen` — compensation sur la PROCHAINE avance, jamais sur la paie
       text: an
-        ? "Dein offener Kraftstoff-Saldo darf jetzt mit dem Lohn verrechnet werden."
-        : "Dein Kraftstoff-Saldo wird nicht mehr mit dem Lohn verrechnet.",
+        ? "Dein offener Kraftstoff-Saldo wird mit der nächsten Kraftstoff-Auszahlung verrechnet."
+        : "Dein Kraftstoff-Saldo wird nicht mehr mit der nächsten Kraftstoff-Auszahlung verrechnet.",
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     // Q7 (03.09) : la levee ou le retrait du droit de compenser touche le
     // salaire — elle se lit au Verlauf, avec le solde en jeu.
@@ -3187,6 +3190,31 @@ function vorschussAlsSchuld(S, anfrageId) {
   return bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id));
 }
 
+// ------------------------------------------------------------
+//  06.11.2026 · AUDIT-KOSTEN K02 / K03 — UN BELEG TARDIF NE DOUBLE PAS LA
+//  DETTE. Quand le Kraftstoff-Manager a déjà TRANCHÉ l'avance — « fehlendes
+//  Geld » (`storno_vorschuss` non contre-passé sur la transaction) ou
+//  Rückzahlung `offen` (réclamée en entier, K03b) ou `erledigt` sur l'Anfrage —, la dette du salarié est fixée. Un
+//  Tankbeleg déposé ENSUITE (écran ouvert avant la décision, envoi rejoué par
+//  la file hors ligne) ajoutait sa `tankbeleg_differenz` par-dessus : 50 €
+//  reçus, 60 € proposés sur la paie. Décision de A (06.11) : AUCUNE
+//  différence n'est posée — le Beleg est gardé (pièce justificative), ni le
+//  dépôt, ni le nachreichen, ni la Prüfung ne bougent le compte. Jugé à
+//  chaque porte sur l'état du moment : la contre-passation de l'argent
+//  manquant (`bewegungStornieren`) ou la réouverture de la Rückzahlung rend
+//  à la Prüfung son rebooking normal. Rend la raison, ou null.
+// ------------------------------------------------------------
+function vorschussAbgeschlossen(S, tx) {
+  if (!tx) return null;
+  const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
+  if (bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id)))
+    return "fehlendes_geld";
+  const rz = (S.rueckzahlungen || []).filter((r) => r && r.anfrageId === tx.anfrageId);
+  if (rz.some((r) => r.status === "erledigt")) return "rueckzahlung_erledigt";
+  if (rz.some((r) => r.status === "offen")) return "rueckzahlung_offen";   // K03b (verdict de C.aud-kosten) : réclamée en entier = déjà tranchée
+  return null;
+}
+
 async function glockeZurueckziehen(id) {
   try { await notificationsRepository.zurueckziehen(id); }
   catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
@@ -3210,6 +3238,29 @@ async function glockeZurueckziehen(id) {
 //  la range sous ses cinq domaines ; écrite depuis un fichier sans porte,
 //  la clé sortait de la matrice). Le LN en garde la même copie, même raison.
 // ============================================================
+// ============================================================
+//  06.11.2026 · AUDIT-KOSTEN K18 — LA ZUORDNUNG D'UN TANKBELEG EST UN COÛT DE
+//  CHANTIER, ET UN MOIS CLOS NE BOUGE JAMAIS (décision 33). Les portes humaines
+//  du LN-Management (poser, poser sur plusieurs cibles, lever, libérer une
+//  proposition) déplaçaient le Beleg d'une Anfrage de septembre clos de BS-Nord
+//  à BS-Süd sans rien demander. Le mois est celui que les portes d'argent de ce
+//  module lisent déjà : celui de l'Anfrage (`monatDerAnfrage`), ou, pour un
+//  Beleg direct du Postfach, celui de son Einsatzzeitraum (comme
+//  `tankbelegDirektLoeschen`). La PREMIÈRE pose est refusée aussi (décision de
+//  l'auditeur : un mois clos ne reçoit plus de coût). Beleg inconnu ou mois
+//  illisible : pas d'interdit inventé (mêmes bords que `monatsTor`).
+// ============================================================
+export async function tankbelegMonatsTor(belegId) {
+  let S;
+  try { S = norm(await sGet(FUELREQ_KEY, null)); } catch { return; }
+  const b = (S.belege || []).find((x) => x && x.id === belegId);
+  if (!b) return;
+  if (b.direkt || !b.transaktionId) return monatsTor(monatAus(b.von || b.datum) || monatAus(b.createdAt));
+  const tx = (S.transaktionen || []).find((t) => t && t.id === b.transaktionId);
+  const a = tx ? (S.anfragen || []).find((x) => x && x.id === tx.anfrageId) : null;
+  return monatsTor(a ? monatDerAnfrage(a) : monatAus((tx && tx.createdAt) || b.createdAt));
+}
+
 function zuordnungAendern(belegId, fn) {
   return sSeriell(TANKBELEG_ZUORDNUNG_KEY, async () => {
     const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
