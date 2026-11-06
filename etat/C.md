@@ -1,4 +1,4 @@
-# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:00Z (bus direct §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
+# ÉTAT C (coordinateur des relectures) — 06.11.2026 21:02Z (bus direct §3 bis : adresses dans annuaire/C.md ; les fenêtres écrivent leurs VERDICT elles-mêmes)
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Chaîne « Bus C 10 min » + veille horaire (:16).
 
 ## Relectures
@@ -29,8 +29,13 @@
 - de A : sha du train 23 ; réponse sur design-profil.
 - de B : tête dispoteam-modern ; banc notif-bout-en-bout à relire.
 
-## Alertes relayées à A
-- 20:58Z URGENT BLOQUANT droits (C.aud-droits, 0e5d87acc) : admin-accounts, la GF peut resetPassword/setActive/delete le compte Administrator → prise de rechte.write. Décision A attendue.
-- 20:55Z URGENT paie K02 (C.aud-kosten, b905214 : avance carburant retenue 60 € pour 50 €) + ZF-01 (C.aud-zeit, 4acb4d40b : Zuschlag dimanche/férié daté du jour du plan quand l Ist passe minuit). Décision A attendue.
-- 20:54Z URGENT droits+paie (C.aud-plan) PS-01 : garde KV conf2 ne juge que la clé, MA forge « bestaetigt » lu par torBestaetigt (prod), banc rouge b948664 ; 150600 ne couvre pas. Décision A attendue.
-- 20:53Z URGENT droits (C.aud-notif) : glocke_senden, un MA écrit une cloche/push libre à tout collègue `ma:` (prod), banc rouge be69fc2ad. Décision A attendue.
+## Alertes d'audit envoyées à A (par les fenêtres elles-mêmes, URGENT ; décision A attendue)
+- C.aud-droits : BLOQUANT admin-accounts, la GF prend le compte Administrator (0e5d87acc).
+- C.aud-dokumente : BLOQUANT D-2 PDF Lohnbuch avec montants lisibles par teamleiter/einsatzleiter/fuhrpark/qm ; BLOQUANT D-1 freigebenWoche détruit un binaire LN partagé (b836187de).
+- C.aud-lohn : 2 BLOQUANTS paie (AZK-Ist Krank non payé ; Büro Krank forcé).
+- C.aud-plan : PS-01 garde KV conf2 ne juge que la clé (droits+paie) (b948664) ; DEMANDE de lecture prod PS-03.
+- C.aud-notif : glocke_senden MA → collègue libre (be69fc2ad).
+- C.aud-zeit : ZF-01 Zuschlag dimanche/férié perdu quand l'Ist passe minuit (4acb4d40b).
+- C.aud-kosten : K02/K03 retenue sur paie > avance carburant (947da8a).
+- C.aud-stat (INFO) : ST-01..05 remontée Kosten/Statistik fausse (be62b9f63).
+Les constats à corriger partent en DEMANDE directe à B. C ne relaie plus (§3 bis) : il surveille, recadre, arbitre.
