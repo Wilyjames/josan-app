@@ -73,3 +73,6 @@ Lot B.kosten, branche `coord/kosten-k02`, partie de `a1f95e4a4` (prod train 22).
   Non-régression de 346 fichiers : 5270 sur 5274. wortlaut-459 est rouge aussi sur dcccbfb32 ; kontrollen ① et ⑦ viennent
   des lignes de source citées par les fichiers du Gate Sweep, qui se refabriquent à la pose. merge-tree à 0 avec
   stat-kosten, fuhrpark-f1 et ln-l123.
+- 06.11 22:45 : verdict A.rel-paie (pmal), K08b-P. Le repli « tous les Einsätze du chantier » est retiré : il déplaçait
+  le coût dans une autre période. Restent jour → semaine → mère → ligne « ohne Einsatz » (décision de C, yt0d). Le banc
+  rel-paie/rel-k08b-periode est repris dans le lot. Bancs : 37 sur 37 ; Finanzen : 68 fichiers verts.

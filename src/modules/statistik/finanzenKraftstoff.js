@@ -16,9 +16,10 @@
 //  chantier la même semaine ISO ; à défaut (K08b : la Belegdifferenz est
 //  datée de la Prüfung, la Rückzahlung du jour où elle est soldée), sur les
 //  Einsätze qui portent déjà la position-MÈRE de la même Anfrage (même
-//  `quelleId`) ; à défaut, sur tous les Einsätze du chantier. Ce qu'aucun
-//  Einsatz du plan ne porte n'est jamais perdu ni posé sur un autre
-//  chantier : il va dans `ohneEinsatz` (ligne « Kraftstoff ohne Einsatz »
+//  `quelleId`). Ce qu'aucun Einsatz ne porte — ni ce jour, ni cette semaine,
+//  ni par sa mère — n'est jamais perdu, ni posé sur un autre chantier ou dans
+//  une autre période (verdict A.rel-paie 06.11 : le repli « tous les Einsätze
+//  du chantier » déplaçait le coût de novembre en octobre) : il va dans `ohneEinsatz` (ligne « Kraftstoff ohne Einsatz »
 //  de la carte, `ohneEinsatzEinbuchen`). Total de la carte = Statistik.
 //  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
@@ -62,9 +63,7 @@ export function kraftstoffJeEinsatz(G, st) {
   };
   for (const p of pos) { if (!buchen(p, passe(p, jeBaustelle.get(clean(p.baustelle)) || []))) spaeter.push(p); }
   for (const p of spaeter) {
-    const alle = jeBaustelle.get(clean(p.baustelle)) || [];
     if (p.quelleId && zielVon.has(p.quelleId) && buchen(p, zielVon.get(p.quelleId))) continue;
-    if (buchen(p, alle)) continue;
     ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
   const istEcht = (e) => echter.has(e && e.baustelle) || echter.has(clean(e && e.baustelle));
