@@ -1,4 +1,4 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 22:05Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 22:11Z
 - 24 fenêtres de lot (nouvelles : B.css css-mobile, B.h2 h2-mineurs-reprise ; B.hotfix recyclé en sante-prod) : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
 - ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
 - Fenêtres archivées : B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
@@ -6,6 +6,8 @@
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
 - PRIO 0 paie : zf01, r1 (= ZF-06 = PS-06), kosten K02 et K03, lohn (L-B1), ps01, lohndroits.
 - Les doublons d'audit sont fusionnés : ZF-06 = PS-06 = R1 → B.r1 ; K11 = ST-01 → B.stat ; A2 = P7 et A4 = P6 → B.notif.
+- PAUSE C jusqu'à 01:10Z : RENDU vers A.rel-paie / A.rel-droits / A.rel-dispo (voir annuaire) ; 24 fenêtres prévenues.
+- Acceptés en plus : admin-a5 73993b869, kv-droits d1ee9cf33, dokumente-tetes 4af39b082. Refusé : stat f71a6e5f5 (17014 sans porte).
 - Train 23 : A annonce un sha DÉFINITIF (h2-mineurs retiré) ; aucun rebase avant. Bloquants : B.r1 ZF-06 v3 (ZF-06-g) puis ZF-02 ; K08 à compléter ; A12 rejeté (B.notif) ; rouges-toleres à refaire.
 - J'attends :
   - le sha de la prod du train 23 (A), pour que toutes les fenêtres rebasent ;
