@@ -26,18 +26,6 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261106150350": [
-      "funktion:push_abo_ist_handy(p_ua text)",
-      "koerper:push_abo_ist_handy(p_ua text)"
-    ],
-    "20261106150351": [
-      "funktion:push_abdeckung()",
-      "funktion:push_abo_erinnern(p_jetzt timestamp with time zone)",
-      "funktion:push_letzte_aktivitaet(p_uid uuid)",
-      "koerper:push_abdeckung()",
-      "koerper:push_abo_erinnern(p_jetzt timestamp with time zone)",
-      "koerper:push_letzte_aktivitaet(p_uid uuid)"
-    ],
     "20261106120000": [
       "funktion:app_state_ma_ist_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)",
       "funktion:app_state_ma_leer_typ(p_art text, p_wert jsonb, p_leer jsonb)",
