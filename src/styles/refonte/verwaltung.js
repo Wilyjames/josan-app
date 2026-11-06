@@ -16,8 +16,8 @@
 // Repris et vérifié par K3 (dom-d) : couleurs exactes, tuiles rayon 16, Tutorial (groupes écrasés).
 export const REFONTE_VERWALTUNG_CSS = `
 /* ===== Jetons locaux (valeurs exactes des planches 70-74), clair puis sombre ===== */
-.stamm-schirm,.rf-verwaltung-speicher,fieldset.diagnose,.rf-verwaltung-konto,.rf-verwaltung-tutorial{--rf-vw-rahmen:#D9D3C6;--rf-vw-hell:#FAF8F3;--rf-vw-neu:#4B5563;--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:#8A6A1F;--rf-vw-warn-zeile:#FFFBF0;--rf-vw-hinweis-linie:#E9D9AE;--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22)}
-[data-theme=dark] .stamm-schirm,[data-theme=dark] .rf-verwaltung-speicher,[data-theme=dark] fieldset.diagnose,[data-theme=dark] .rf-verwaltung-konto,[data-theme=dark] .rf-verwaltung-tutorial{--rf-vw-rahmen:var(--linie-stark);--rf-vw-hell:var(--flaeche-tief);--rf-vw-neu:var(--st-neutral);--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:var(--akzent-tx);--rf-vw-warn-zeile:var(--akzent-weich);--rf-vw-hinweis-linie:var(--linie);--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:var(--sh-2)}
+.stamm-schirm,.rf-verwaltung-speicher,fieldset.diagnose,.rf-verwaltung-konto,.rf-verwaltung-tutorial{--rf-vw-rahmen:#D9D3C6;--rf-vw-feld:#878071;--rf-vw-hell:#FAF8F3;--rf-vw-neu:#4B5563;--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:#8A6A1F;--rf-vw-warn-zeile:#FFFBF0;--rf-vw-hinweis-linie:#E9D9AE;--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22)}
+[data-theme=dark] .stamm-schirm,[data-theme=dark] .rf-verwaltung-speicher,[data-theme=dark] fieldset.diagnose,[data-theme=dark] .rf-verwaltung-konto,[data-theme=dark] .rf-verwaltung-tutorial{--rf-vw-rahmen:var(--linie-stark);--rf-vw-feld:#717C8E;--rf-vw-hell:var(--flaeche-tief);--rf-vw-neu:var(--st-neutral);--rf-vw-auf-gold:#1B2537;--rf-vw-gold-tx:var(--akzent-tx);--rf-vw-warn-zeile:var(--akzent-weich);--rf-vw-hinweis-linie:var(--linie);--rf-vw-nacht:#1B2537;--rf-vw-nacht-balken:#2F3C57;--rf-vw-schatten:var(--sh-2)}
 /* ===== Cartes de section communes (.sech maquette) ===== */
 .stamm-schirm>section.sec,
 .rf-verwaltung-speicher>.sec,
@@ -58,8 +58,8 @@ fieldset.diagnose .sec>.sec-sub,
 .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .stamm-schirm .stamm-kopf [data-stamm="rechte-zeile"]{font-size:12.5px;color:var(--tx-muted)}
 /* Barre d'outils de la liste : recherche, compteur, + Mitarbeiter */
-.stamm-schirm .ma-suche>input[type=search]{height:38px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:13px}
-.stamm-schirm .ma-suche>input[type=search]:focus{border-color:var(--akzent)}
+.stamm-schirm .ma-suche>input[type=search]{height:38px;padding:0 12px;border:1px solid var(--rf-vw-feld);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:13px}
+.stamm-schirm .ma-suche>input[type=search]:focus{border-color:var(--fokus);box-shadow:0 0 0 1px var(--fokus)}
 .stamm-schirm .ma-suche>.btn-addp+span.muted{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-weight:600}
 .stamm-schirm .ma-suche>.btn-addp{min-height:38px;border-radius:var(--r-s);border-style:solid;border-color:var(--akzent);background:var(--akzent);color:var(--rf-vw-auf-gold);font-weight:650}
 .stamm-schirm .fiche-luecken{background:var(--st-warn-fl);color:var(--tinte);border:1px solid var(--linie);border-radius:var(--r-m);padding:10px 14px}
@@ -67,8 +67,8 @@ fieldset.diagnose .sec>.sec-sub,
 .stamm-schirm .sec-b .tbl th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--tx-muted);font-weight:600;background:var(--rf-vw-hell);border-bottom:1px solid var(--linie)}
 .stamm-schirm .stamm-mitarbeiter td{border-bottom:1px solid var(--linie-weich);vertical-align:middle}
 .stamm-schirm .stamm-mitarbeiter .inp.cell,
-.stamm-schirm .stamm-mitarbeiter .inp{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte)}
-.stamm-schirm .stamm-mitarbeiter .inp:focus{border-color:var(--akzent)}
+.stamm-schirm .stamm-mitarbeiter .inp{border:1px solid var(--rf-vw-feld);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte)}
+.stamm-schirm .stamm-mitarbeiter .inp:focus{border-color:var(--fokus);box-shadow:0 0 0 1px var(--fokus)}
 .stamm-schirm .stamm-mitarbeiter .btn-ghost.sm{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-size:12px;font-weight:600;box-shadow:none}
 .stamm-schirm .sec-b .hint{border-radius:var(--r-s)}
 @media(min-width:621px){
@@ -156,14 +156,14 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-konto .sec{margin-bottom:var(--sp-4)}
 .rf-verwaltung-konto .rf-verwaltung-konto-foto .filebtn{min-height:32px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);font-size:12.5px;font-weight:600;box-shadow:none}
 .rf-verwaltung-konto .rf-verwaltung-konto-feld{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:13.5px;font-weight:600;color:var(--tinte);text-transform:none;letter-spacing:0;min-width:0}
-.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp{min-height:38px;padding:0 12px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:400}
-.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp:focus{border-color:var(--akzent)}
+.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp{min-height:38px;padding:0 12px;border:1px solid var(--rf-vw-feld);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:400}
+.rf-verwaltung-konto .rf-verwaltung-konto-feld>input.inp:focus{border-color:var(--fokus);box-shadow:0 0 0 1px var(--fokus)}
 .rf-verwaltung-konto .rf-verwaltung-konto-rolle{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--rf-vw-neu);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;box-shadow:none}
 .rf-verwaltung-konto .rf-verwaltung-konto-benachrichtigungen .drow{padding:12px 0;border-top:1px solid var(--linie-weich)}
 .rf-verwaltung-konto .sec-b .hint{background:var(--rf-vw-hell);color:var(--tx-muted);border-radius:var(--r-s)}
-.rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
+.rf-verwaltung-konto .konto-suche .inp{min-height:38px;border:1px solid var(--rf-vw-feld);border-radius:var(--r-s)}
 /* le champ date (Geburtstag, Stammdaten) : 44 px comme la cible maison (styles.js .datum-feld), sans le rembourrage de .inp qui le portait à 58 px ; même filet que les champs */
-.rf-verwaltung-konto .sec-b .datum-feld.inp,.stamm-schirm .datum-feld.inp{box-sizing:border-box;height:44px;padding-top:0;padding-bottom:0;border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s)}
+.rf-verwaltung-konto .sec-b .datum-feld.inp,.stamm-schirm .datum-feld.inp{box-sizing:border-box;height:44px;padding-top:0;padding-bottom:0;border:1px solid var(--rf-vw-feld);border-radius:var(--r-s)}
 .rf-verwaltung-konto .sec-b .rowbtns .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);box-shadow:none}
 .rf-verwaltung-konto .sec-b .btn-prim{border:0;border-radius:var(--r-s);background:var(--akzent);color:var(--rf-vw-auf-gold);font-weight:650;box-shadow:none}
 .rf-verwaltung-konto .sec-b .btn-ghost{border:1px solid var(--rf-vw-rahmen);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:none}
