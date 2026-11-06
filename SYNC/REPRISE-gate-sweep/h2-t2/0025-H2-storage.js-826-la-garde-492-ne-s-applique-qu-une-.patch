@@ -1,0 +1,46 @@
+From 405333f8fc83c1d3d21f3dd05383dd4aaeaa397c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 08:20:22 +0100
+Subject: [PATCH 25/25] =?UTF-8?q?H2=20=C2=B7=20storage.js:826=20:=20la=20g?=
+ =?UTF-8?q?arde=20492=20ne=20s'applique=20qu'=C3=A0=20une=20=C3=A9criture?=
+ =?UTF-8?q?=20pos=C3=A9e=20sur=20le=20miroir=20servi?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Rouges vus par la suite du coordinateur sur h2, VERTS sur ca85b48a4 :
+- szenario.17 ⑥ : « Kollision (veraltet): state:plan » sur un hôte sans
+  colonne version (miroir lu ici, da:true, v:null) ;
+- agenten-konf2-S41 ⑤⑨⑩ : clé jamais lue ici, lecture tombée (RLS ou
+  tunnel) → l'écriture était refusée « kollision » : le refus RLS ne se
+  disait plus « verweigert », et hors ligne sSet JETAIT au lieu de mettre en
+  file.
+La garde 492 visait la lecture tombée qui SERT LE MIROIR : l'écriture se pose
+sous le CAS de sa version datée, sinon rien ne part. Elle ne s'applique plus
+quand aucun miroir n'a été servi (clé jamais lue ici) ni quand la clé a été
+lue ici sans version : il n'y a rien à garder, comportement ca85.
+ROUGE → VERT : szenario.17 15/15, S41 9/9 ; h2-lesung-gefallen-492 4/4,
+484 et 1104 restent verts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ src/lib/storage.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index eda78c169..c2ea10503 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -823,7 +823,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
+     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
+     // rejuge devant le réseau, sur l'état que la file vient de produire :
+     // même refus, même mise en file, même doctrine.
+-    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else nachKollision.add(key);}if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
++    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else if(spiegelLesen(key,undefined)!==undefined&&!(sp&&sp.da===true&&sp.v==null))nachKollision.add(key);}/* H2 · 492 tour 2 : la lecture tombée a servi le MIROIR → l'écriture se pose sous le CAS de sa version datée, sinon rien ne part. Sans miroir servi (clé jamais lue ici), ou lue ici sans version (hôte sans colonne version), il n'y a rien à garder : comme ca85 (szenario.17 ⑥, S41 ⑤⑨⑩ : un refus RLS reste « verweigert », le tunnel ne jette pas) */if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
+       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
+       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+     try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
+-- 
+2.43.0
+

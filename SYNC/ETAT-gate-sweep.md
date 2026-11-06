@@ -1,3 +1,15 @@
+# ÉTAT gate-sweep — 2026-11-06 08:40 UTC : h2-t2 @ 405333f8f (local, patches dans REPRISE-gate-sweep/h2-t2/), relectures du tour 2 relancées
+- Les rouges de la suite du coordinateur (sur l'ancien h2) sont rejoués un par un sur h2-t2 et comparés à ca85b48a4 :
+  - v10.be-semoire, n339 ⑲, szenario.17, S41 ⑤⑨⑩ : rouges dus à H2, CORRIGÉS (d2aad27ed, 405333f8f) ;
+  - S10 : vert des deux côtés ;
+  - lauf4/liens ⑦⑨ : rouge sur h2, vert sur ca85. Les tables se refont à la pose : rouge attendu hors train.
+- La garde 492 est resserrée : elle ne s'applique qu'à une écriture posée sur le MIROIR servi. Une clé jamais lue ici, ou lue sans version, se comporte comme sur ca85.
+- epic-hamilton :
+  - CLAUSE 541 corrigée (eh-int a0cc2762b, accepté par le coordinateur) ;
+  - r34 (9 fichiers) et v10.oeil (6 fichiers), après npm run build : 15/15 VERTS, c'étaient de faux rouges (dist absent) ;
+  - josan-v2-001 ⑥ / r35, la paire state:dispomsgs|nachrichten du semis : OUVERT, c'est un droit, décision de Wilfrid.
+- La suite complète n'a pas été relancée : le coordinateur la refait à l'assemblage.
+
 # ÉTAT gate-sweep — 2026-11-06 07:30 UTC : H2 TOUR 2 (local h2-t2 @ 2efe503db), relectures du tour 2 en cours
 - Décision du coordinateur appliquée. h2-t2 = ca85b48a4 + 17 commits du tour 1 repris par cherry-pick -x + 5 correctifs du tour 2. RIEN sur epic-hamilton.
 - **Retirés de H2 (⑤ ⑥, retour au comportement de ca85)** : 50210212c (1114), 79072620a (1021), d196f7cac (1024), 586b83565 et ccd2c4f76 (leurs bancs). Le bloc 1114/1024 de e9db783a9 est retiré à la reprise ; le banc helper _file-konten-welt.js est gardé.
