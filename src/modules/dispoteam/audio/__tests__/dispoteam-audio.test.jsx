@@ -475,3 +475,47 @@ describe("Tour 3 — décodage, contrat sans dépendance", () => {
     expect(fs.readFileSync(new URL("../../../../lib/files.js", import.meta.url), "utf8")).toMatch(/from "\.\/dateiGrenze\.js"/);
   });
 });
+
+// ------------------------------------------------------------
+//  « corrige » (Wilfrid, 06.11) — deux play() dans la MÊME tâche : l'événement
+//  « play » est mis en file ; le DERNIER lancé doit gagner, jamais deux pauses.
+// ------------------------------------------------------------
+class FileAudio extends FakeAudio {
+  // comme un navigateur : paused change tout de suite, l'événement « play » part plus tard
+  play() { this.paused = false; queueMicrotask(() => this.feuer("play")); return Promise.resolve(); }
+  pause() { if (!this.paused) { this.paused = true; queueMicrotask(() => this.feuer("pause")); } }
+}
+describe("Lecture unique — course de deux play() dans la même tâche", () => {
+  it("deux play() natifs d'affilée : le second gagne, le premier est en pause", async () => {
+    const a = new FileAudio(), b = new FileAudio(); const x = anmelden(a), y = anmelden(b);
+    a.play(); b.play(); await flush();
+    expect(b.paused).toBe(false); expect(a.paused).toBe(true);
+    x(); y();
+  });
+  it("spielen(b) puis a.play() dans la même tâche : a gagne", async () => {
+    const a = new FileAudio(), b = new FileAudio(); const x = anmelden(a), y = anmelden(b);
+    spielen(b); a.play(); await flush();
+    expect(a.paused).toBe(false); expect(b.paused).toBe(true);
+    x(); y();
+  });
+  it("trois d'affilée : un seul joue, le dernier", async () => {
+    const e = [new FileAudio(), new FileAudio(), new FileAudio()]; const ab = e.map(anmelden);
+    e[0].play(); e[2].play(); e[1].play(); await flush();
+    expect(e.map((x) => x.paused)).toEqual([true, false, true]);
+    ab.forEach((f) => f());
+  });
+  it("commande native du navigateur (sans appel à play()) pendant qu'un autre joue : elle gagne", async () => {
+    const a = new FileAudio(), b = new FileAudio(); const x = anmelden(a), y = anmelden(b);
+    b.play(); await flush();
+    a.paused = false; a.feuer("play"); await flush();     // le bouton ▶ du lecteur natif
+    expect(a.paused).toBe(false); expect(b.paused).toBe(true);
+    x(); y();
+  });
+  it("désinscrire rend la méthode play d'origine", () => {
+    const a = new FileAudio(); const x = anmelden(a);
+    expect(Object.prototype.hasOwnProperty.call(a, "play")).toBe(true);
+    x();
+    expect(Object.prototype.hasOwnProperty.call(a, "play")).toBe(false);
+    expect(a.play).toBe(FileAudio.prototype.play);
+  });
+});

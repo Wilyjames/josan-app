@@ -1,7 +1,8 @@
 // ============================================================
 //  06.11.2026 · BANC NAVIGATEUR — Sprachnachrichten (M3c, M3d).
 //  Node n'a pas de DOM (ni jsdom ni happy-dom dans le dépôt) : les effets
-//  React d'AudioBlase et d'AudioAufnahme ne tournent qu'ici, dans le
+//  React d'AudioBlase et d'AudioAufnahme ne tournent qu'ici (et la vraie file
+//  des événements « play » : deux play() dans la même tâche), dans le
 //  Chromium de Playwright, servi par Vite. Code de sortie : 0 = vert.
 //  Lancer depuis la racine : node src/modules/dispoteam/audio/__tests__/audio-browser-bank.mjs
 // ============================================================
@@ -41,7 +42,22 @@ try {
   r.vorhoerPausiertBlase = await page.evaluate(() => document.querySelector("#b1 audio").paused);
   schritt = "blase-nach-vorhoer"; await nativ(page, "#b2 audio"); await page.waitForFunction(spielt("#b2 audio"), null, { timeout: 5000 }); await ruhe(page);
   r.blasePausiertVorhoer = await page.evaluate(() => document.querySelector("#auf audio").paused);
-  ok = r.blaseEinzeln && r.blaseNativ && r.vorhoerPausiertBlase && r.blasePausiertVorhoer && !r.fehler.length;
+  // Course réelle (« corrige », 06.11) : deux départs dans la MÊME tâche, événements « play » en file.
+  // Avant : les deux finissaient en pause. Maintenant : le dernier lancé gagne, un seul joue.
+  const allesStill = () => page.evaluate(() => document.querySelectorAll("audio").forEach((a) => a.pause())).then(() => ruhe(page));
+  const stand = () => page.evaluate(() => ["#b1", "#b2", "#auf"].map((x) => document.querySelector(x + " audio").paused));
+  schritt = "gleiche-aufgabe-12"; await allesStill();
+  await page.evaluate(() => { const q = (x) => document.querySelector(x + " audio"); q("#b1").play().catch(() => {}); q("#b2").play().catch(() => {}); });
+  await ruhe(page); r.nativ12 = await stand();
+  schritt = "gleiche-aufgabe-21";
+  await page.evaluate(() => { const q = (x) => document.querySelector(x + " audio"); q("#b2").play().catch(() => {}); q("#b1").play().catch(() => {}); });
+  await ruhe(page); r.nativ21 = await stand();
+  schritt = "klick-dann-nativ"; await allesStill();
+  await page.evaluate(() => { document.querySelector('#b1 button[aria-label="Abspielen"]').click(); document.querySelector("#b2 audio").play().catch(() => {}); });
+  await ruhe(page); r.klickNativ = await stand();
+  const gleich = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  r.rennenOk = gleich(r.nativ12, [true, false, true]) && gleich(r.nativ21, [false, true, true]) && gleich(r.klickNativ, [true, false, true]);
+  ok = r.blaseEinzeln && r.blaseNativ && r.vorhoerPausiertBlase && r.blasePausiertVorhoer && r.rennenOk && !r.fehler.length;
 } catch (e) { r.abbruch = schritt + " : " + String(e).slice(0, 160); }
 finally { await browser.close(); await server.close(); }
 console.log(JSON.stringify(r));
