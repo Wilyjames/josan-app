@@ -31,13 +31,18 @@ export function telHref(tel) {
  *   · le numéro ne commence ni par « + », ni par « 00 », ni par « 0 » — sauf la
  *     forme RANGÉE des Stammdaten, chiffres seuls « 49[1-9]… » (sortie de
  *     `normTel`) ; « 1234567 » ne devient donc jamais « +1… » ;
- *   · il reste moins de 7 ou plus de 15 chiffres (E.164).
+ *   · il reste moins de 7 ou plus de 15 chiffres (E.164) — pour l'Allemagne
+ *     (+49), plus de 13 chiffres « 49 » compris (n1, coordination 06.11 :
+ *     « 0171 1234567-12 » collait l'extension au numéro).
  *  « 0 » → « +49 », « 00 » → « + », « +49 (0)… » perd l'interurbain. Le « - »
- *  reste un séparateur (« 0171-1234567 »). */
+ *  reste un séparateur (« 0171-1234567 »). L'indicatif entre parenthèses en
+ *  tête est admis (n2) : « (0171) 1234567 », « (0049 171) … ». */
 export const ANRUF_MIN_ZIFFERN = 7;
 export const ANRUF_MAX_ZIFFERN = 15;
+export const ANRUF_MAX_ZIFFERN_DE = 13;   // n1 : « 49 » compris
 export function anrufHref(tel) {
-  const s = String(tel == null ? "" : tel).trim();
+  // n2 : « (0171) … » — la parenthèse d'ouverture en tête ne cache que l'indicatif
+  const s = String(tel == null ? "" : tel).trim().replace(/^\(\s*(0[\d\s/.\-]*)\)/, "$1");
   if (!s || /[^0-9\s+()/.\-]/.test(s) || s.indexOf("+", 1) !== -1) return "";
   const z = s.replace(/\D/g, "");
   let d;
@@ -48,6 +53,7 @@ export function anrufHref(tel) {
   else return "";
   d = d.replace(/^490+/, "49");
   if (!/^[1-9]/.test(d) || d.length < ANRUF_MIN_ZIFFERN || d.length > ANRUF_MAX_ZIFFERN) return "";
+  if (d.startsWith("49") && d.length > ANRUF_MAX_ZIFFERN_DE) return "";   // n1
   return "tel:+" + d;
 }
 

@@ -161,6 +161,15 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
     ["491711234567", "tel:+491711234567"],             // forme rangée des Stammdaten (normTel)
     ["4917112345678", "tel:+4917112345678"],
     ["0900 123456", "tel:+49900123456"],
+    // n2 : l'indicatif entre parenthèses en tête, le (0) retiré
+    ["(0171) 1234567", "tel:+491711234567"],
+    ["( 0171 ) 123 4567", "tel:+491711234567"],
+    ["(030) 12345678", "tel:+493012345678"],
+    ["(0049 171) 1234567", "tel:+491711234567"],
+    ["+49 (0)171 1234567", "tel:+491711234567"],
+    ["+49 (0) 171 1234567", "tel:+491711234567"],
+    ["+49 1711234567890", ""],                         // n1 : 15 chiffres en +49 → plus de 13
+    ["+33 6 12 34 56 78 9012", "tel:+336123456789012"],  // n1 : les autres pays gardent 15 (15 chiffres)
     // pas de bouton
     ["", ""], ["   ", ""], [null, ""], [undefined, ""],
     ["12", ""], ["123456", ""], ["112", ""],
@@ -173,7 +182,17 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
     ["++49 171 1234567", ""], ["0171+1234567", ""],
     ["0", ""], ["00000000", ""], ["+49 0 0 0 0 0 0 0", ""],
     ["+49 171 1234567 8901 234", ""],                  // plus de 15 chiffres
+    // n1 : l'extension ne se colle plus au numéro allemand
+    ["0171 1234567-12", ""], ["+49 171 1234567 12", ""], ["0049 171 1234567-12", ""],
+    ["49171123456712", ""],
+    // n2 : la parenthèse ne sert qu'à l'indicatif en tête
+    ["(171) 1234567", ""], ["(0171 1234567", ""], ["(abc) 1234567", ""],
   ])("%j → %j", (ein, aus) => { expect(anrufHref(ein)).toBe(aus); });
+  it("n3 — le commentaire de ContactActions décrit la règle d'aujourd'hui", () => {
+    const src = fs.readFileSync("src/components/ContactActions.jsx", "utf8");
+    expect(src).not.toMatch(/normTel \+ « \+ »/);
+    expect(src).toMatch(/anrufHref \(règle stricte de kontakt\.js[^)]*13 au plus pour \+49/);
+  });
   it("ContactActions suit la même règle", () => {
     expect(renderToStaticMarkup(<ContactActions name="A" tel="491701234567" />)).toContain('href="tel:+491701234567"');
     expect(renderToStaticMarkup(<ContactActions name="A" tel="1234567" />)).not.toContain("tel:");
