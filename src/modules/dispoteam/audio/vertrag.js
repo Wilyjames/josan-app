@@ -1,0 +1,76 @@
+// ============================================================
+//  06.11.2026 · DISPO-TEAM — SPRACHNACHRICHTEN : LE CONTRAT DE DONNÉES.
+//  Inhaber (06.11) : « on doit pouvoir envoyer des messages audio, comme
+//  dans une messagerie moderne ».
+//
+//  Un message audio est un message Dispo ordinaire, avec en plus :
+//    art   : "audio"
+//    audio : { dateiId, mime, dauerMs, wellenform: [≤64 valeurs 0..1] }
+//    text  : "🎤 Sprachnachricht (0:42)"
+//  Le `text` est le REPLI : un ancien client (qui ne connaît pas `art:"audio"`)
+//  montre ce texte ; l'aperçu de la ligne et la cloche aussi. Le push dit
+//  « Sprachnachricht von <Name> ». Fonctions pures, sans dépendance.
+// ============================================================
+export const AUDIO_ART = "audio";
+export const AUDIO_MAX_MS = 2 * 60 * 1000;
+export const AUDIO_MAX_BYTES = 3 * 1024 * 1024;
+export const WELLENFORM_MAX = 64;
+// Ordre de préférence : Opus en WebM (Chrome, Firefox, Android), sinon MP4/AAC (Safari iOS).
+export const AUDIO_MIME_KANDIDATEN = ["audio/webm;codecs=opus", "audio/mp4"];
+export const TEXT_NICHT_MOEGLICH = "Sprachaufnahme auf diesem Gerät nicht möglich";
+
+export function dauerText(ms) {
+  const s = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+export function audioText(dauerMs) { return "🎤 Sprachnachricht (" + dauerText(dauerMs) + ")"; }
+export function audioAriaText(dauerMs) { return "Sprachnachricht, " + dauerText(dauerMs); }
+export function audioPushText(vonName) { return "Sprachnachricht von " + (String(vonName || "").trim() || "Dispo"); }
+
+// Le premier type que ce navigateur sait ENREGISTRER, ou null (→ TEXT_NICHT_MOEGLICH).
+export function mimeWaehlen(MR) {
+  if (!MR || typeof MR.isTypeSupported !== "function") return null;
+  for (const m of AUDIO_MIME_KANDIDATEN) { try { if (MR.isTypeSupported(m)) return m; } catch { /* suivant */ } }
+  return null;
+}
+
+export function wellenformNormieren(werte) {
+  const a = (Array.isArray(werte) ? werte : []).map((v) => Number(v)).filter((v) => Number.isFinite(v));
+  if (!a.length) return [];
+  const n = Math.min(WELLENFORM_MAX, a.length), out = [];
+  for (let i = 0; i < n; i++) {
+    const von = Math.floor((i * a.length) / n), bis = Math.max(von + 1, Math.floor(((i + 1) * a.length) / n));
+    let m = 0; for (let j = von; j < bis; j++) m = Math.max(m, Math.abs(a[j]));
+    out.push(m);
+  }
+  const max = Math.max(...out);
+  return out.map((v) => (max > 0 ? Math.round(Math.min(1, v / max) * 100) / 100 : 0));
+}
+
+// La validation : null si c'est bon, sinon la raison (allemand, pour le toast).
+export function audioFehler(audio) {
+  if (!audio || typeof audio !== "object") return "Sprachnachricht fehlt";
+  if (!audio.dateiId || typeof audio.dateiId !== "string") return "Sprachnachricht ohne Datei";
+  if (!/^audio\//.test(String(audio.mime || ""))) return "Sprachnachricht ohne Audioformat";
+  const d = Number(audio.dauerMs);
+  if (!Number.isFinite(d) || d <= 0) return "Sprachnachricht ohne Dauer";
+  if (d > AUDIO_MAX_MS + 1000) return "Sprachnachricht zu lang (max. 2 Minuten)";
+  const w = audio.wellenform;
+  if (!Array.isArray(w) || w.length > WELLENFORM_MAX || w.some((v) => typeof v !== "number" || !(v >= 0 && v <= 1))) return "Wellenform ungültig";
+  return null;
+}
+
+// Les champs à joindre au message Dispo (le panneau ajoute id, von, an, …).
+export function audioNachricht(meta) {
+  const audio = {
+    dateiId: meta && meta.dateiId, mime: meta && meta.mime,
+    dauerMs: Math.round(Number(meta && meta.dauerMs) || 0),
+    wellenform: wellenformNormieren(meta && meta.wellenform),
+  };
+  const f = audioFehler(audio);
+  if (f) throw new Error(f);
+  return { art: AUDIO_ART, audio, text: audioText(audio.dauerMs) };
+}
+
+export function istAudioNachricht(n) { return !!n && n.art === AUDIO_ART && !audioFehler(n.audio); }
