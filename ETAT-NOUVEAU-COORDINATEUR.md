@@ -42,7 +42,13 @@ Dernière mise à jour : 06.11, ~19:10 (Berlin).
 | okt R6 T3 | session_016ocQJZCiqmT6TTr9gcnKfh | coord/preuves-r6 PREUVE-R6-T3 |
 | dispoteam-modern final | session_016ocQJYY8NpSCDrtuYVuTqo | coord/preuves-dt-final |
 | ma-erreichbarkeit T8 | session_016ocQJZBF3SaVvPqtyg6HxG | coord/preuves-mae-t4 PREUVE-T8 |
-File : anrufen T3 (03af31c40..935734250) ; puis droits-fuites T3, hotfix, rouges-charge à leur RENDU.
+| anrufen T3 | session_016ocQJbuijUcarjZk8w8ApH | coord/preuves-anrufen PREUVE-B3 |
+File : k3/mineurs (6d457f613 + commit drole à venir) ; droits-fuites T3, hotfix, rouges-charge à leur RENDU.
+
+## Mesures prod (lecture seule) du 06.11 ~19:10
+- S1 EIN en prod (s1_lesen, s1_schreiben, e16 = true ; 11 lignes lesematrix S1) : les MA ne lisent pas state:dispomsgs.
+- Push : chaîne serveur OK (push-uhr chaque minute, 0 erreur http/1 h) ; abonnés disposition 2/29, mitarbeiter 5/82 ; 7 jours : 1451 ohne_abo, 36 gesendet.
+- Décisions : K3 autorisé à ajouter drole:"master" à 2 appels de JOSAN-V2-R15-S066-8-ketten.test.js (sous conditions a–d) ; rappels-push R2 oui, R3 non ; conflit PushEinladung.jsx (mae × dispoteam) résolu au train 22 par K3 en gardant les deux.
 
 ## À rejouer par moi
 - M8 hygiène (plan:praesenz) dans 24 h (delta des versions).
