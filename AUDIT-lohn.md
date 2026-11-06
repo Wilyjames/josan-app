@@ -1,10 +1,16 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : EN COURS (5 volets : Büro/absences, calcul, exports/clôture/retenues, droits rendus ; AZK-Soll/Konditionen datées/statuts en cours). Bancs PGlite : jouent toutes les migrations (≈ 1-2 min).. Bancs calcul : lancer avec `TZ=Europe/Berlin`.
+État : EN COURS (5 volets : Büro/absences, calcul, exports/clôture/retenues, droits rendus ; AZK-Soll/Konditionen datées/statuts rendus — 6 volets rendus). Bancs PGlite : jouent toutes les migrations (≈ 1-2 min).. Bancs calcul : lancer avec `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
 |----|---------|---------------|----------|------|
+| L-B4 | **Bloquant (paie)** | src/lib/vertrag.js:44 (Vertragsart sans date) ; nachweis.js:943 / `azkVormonatAuto` | Werkstudent, oct. 120 h → 40 h retenues (600 €). Contrat passé à Vollzeit en novembre : octobre rejoué contre 168 h, novembre sort 1280 € au lieu de 1880 € ; 600 € perdus sans message, le Monatsabschluss ne fige rien. | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
+| L-B5 | **Bloquant (paie)** | azkAuszahlungMonat.js:113, nachweis.js:255 (`mitarbeiterEntfernen`) | Sortie : fiche retirée, `sd.austritte` non lu → 600 € retenus en septembre jamais versés en octobre (0 au lieu de 600) ; aucun versement du solde AZK à la sortie. | bancs/audit-lohn-azk-austritt-einbehalt-verloren.test.js — ROUGE |
+| L-M9 | Majeur (paie) | même cause que L-B4 | Vollzeit → Teilzeit 80 le 15.11 : la nuit du 05.11 (sous Vollzeit) perd son Nachtzuschlag (24,38 € → 0). | bancs/audit-lohn-azk-vertragswechsel-rueckwirkend.test.js — ROUGE |
+| L-m10 | Mineur — tranché | AZK Bewertung | Heures AZK valorisées au Grundlohn du dernier jour du mois ; retenue et versement peuvent avoir deux taux. Décision auditeur : Wortlaut n°154 ③ « c'est là qu'elles comptent » → valoriser au taux du mois de versement ; rien à corriger si c'est déjà le cas au versement. | volet-azk-statuts.md |
+| L-m11 | Mineur | Stundenzettel (nachweis) | Taux changé le 15 : imprime « 15,5 h × 22 € = 326 € » (paie juste, affichage faux). | volet-azk-statuts.md |
+| T-5 | témoin vert | statuts | normal, Storniert, Ausfall payé/non payé/offen, non bestätigt : même montant paie = Nachweis = DATEV = Lohn-Monat ; Konditionen datées au taux du jour. | bancs/temoin-audit-lohn-status-vier-flaechen.test.js (6/6) |
 | L-D1 | **Bloquant (droit)** | src/modules/abschluss/logic.js:324,355 ; migration 20261027040400:363 (projection) | Après une re-clôture, tout compte (MA, EL, Kraftstoff, TL) lit dans `state:monatsabschluss` le brut de chaque collègue : `schnappschuss.bereitsAusgezahlt.jeMitarbeiter[].brutto` (et dès la 1re clôture `jeMitarbeiter[].azkEinbehalten`, `ausgleich` en €) non retirés par la projection. | bancs/audit-lohn-droits-monatsabschluss-brutto-pglite.test.js ① — ROUGE ×4 |
 | L-D2 | **Bloquant (droit, latent en prod : aucun mois clos)** | policy `abschluss.select` sur `monatsabschluesse` | Dès la 1re clôture, `monatsabschluesse.daten` donne le brut par personne à EL, TL, LN, QM, Statistiker. | même banc ② — ROUGE |
 | L-D3 | **Bloquant (droit/paie)** | migration 20261027035900:1033 | Le MA ajoute une `bewegung` « korrektur » +60 € sans Beleg : acceptée, sa dette Kraftstoff tombe à 0, aucune retenue n'atteint le Lohn. | bancs/audit-lohn-droits-kraftstoff-konto-pglite.test.js — ROUGE |
@@ -46,3 +52,4 @@ Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExce
 - L-B2 : décision A (Krank Büro payé, EFZG) appliquée ; contrats sans droit = aucun (tous Arbeitnehmer). Reste : Wartezeit 4 semaines.
 - L-M5 : Wortlaut n°154 appliqué tel quel → pas d'ÜZ payée le mois même.
 - L-M6 → Mineur : cumul SZ+FZ conservé (aucune baisse de paie), à corriger seulement la part steuerfrei à l'export.
+Non rejoués (volet AZK) : chaîne réelle de confirmation (weekEinsaetze/wochenStatus), L-B4/L-B5 à l'écran.
