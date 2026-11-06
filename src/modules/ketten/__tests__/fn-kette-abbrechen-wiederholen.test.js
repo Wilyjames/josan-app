@@ -304,6 +304,22 @@ describe("fn-kette · ⑦ le droit est dans la porte abbrechen", () => {
     expect(r.refus.text).toBe("Dieses Profil darf diese Kette nicht abbrechen.");
     expect(r.refus.text).not.toMatch(/Schritt/);
   });
+  it("abbrechen SANS drole est refusé, même quand la session porte un profil qui pilote les chaînes", async () => {
+    await ketteMitFehlschlag();
+    setVerlaufAkteur({ name: "Mia Master", drole: "master" });
+    const avant = JSON.stringify(await sGet(KETTEN_KEY, null));
+    const nLog = (await sGet("state:eventlog", [])).length;
+    for (const drole of [null, undefined, ""]) {
+      const r = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Mia Master", drole });
+      expect(r.refus && r.refus.code, `drole ${drole}`).toBe("falsche_rolle");
+    }
+    const ohne = await K.abbrechen({ ketteId: ID, grund: "Absage" });
+    expect(ohne.refus && ohne.refus.code, "aucun drole passé").toBe("falsche_rolle");
+    expect(JSON.stringify(await sGet(KETTEN_KEY, null))).toBe(avant);
+    expect((await sGet("state:eventlog", [])).length).toBe(nLog);
+    const ok = await K.abbrechen({ ketteId: ID, grund: "Absage", von: "Mia Master", drole: "master" });
+    expect(ok.art).toBe("abgebrochen");
+  });
 
 });
 
