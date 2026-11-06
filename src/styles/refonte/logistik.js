@@ -98,6 +98,7 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 
 /* == Téléphone : 390 px sans débord, cibles de 44 px == */
 @media screen and (max-width:620px){
+ ${l(".table-scroll.tbl-karten>.tbl")}{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
  ${l(".sec")}{border-radius:16px}
  ${l(".sec>.sec-h")}{padding:12px 14px;flex-wrap:wrap}
  ${l(".sec>.sec-sub")}{padding:10px 14px 0}

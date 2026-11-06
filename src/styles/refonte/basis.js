@@ -81,4 +81,13 @@ export const REFONTE_BASIS_CSS = `
  .shell .content :is(.amp-liste,.ln-verlauf):has(>:nth-child(9)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
  .shell .content .sec-b:has(>.kf-item:nth-of-type(9)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 }
+/* TÉLÉPHONE : la valeur d'un sélecteur passe à la ligne au lieu d'être coupée ; un lien d'action se touche au doigt (40 px). */
+@media (max-width:620px){
+ .shell .content .jw .jw-wert{white-space:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible}
+ .shell .content .jw{height:auto;min-height:40px}
+ .shell .content .table-scroll.tbl-karten>.tbl{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+}
+@media (max-width:620px) and (pointer:coarse){
+ .shell .content .linkbtn{min-height:40px;display:inline-flex;align-items:center}
+}
 `;

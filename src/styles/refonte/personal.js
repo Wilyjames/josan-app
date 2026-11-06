@@ -62,6 +62,18 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
  ${R} .kf-lt-betraege{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
  ${R} .kf-lt-betraege>.kf-lt-b>b{font-size:19px}
  ${R} .tbl.tbl-karten.vw-tbl tbody tr{background:var(--flaeche);border-color:var(--linie);border-left-color:var(--akzent)}
+ /* l icône et le titre restent sur une rangée : la coque réserve 48 px à l icône, un écart de colonne de 10 px faisait passer le titre dessous */
+ ${SEC(">.sec-h")}{column-gap:0}
+}
+/* une liste de cartes (tableau replié) reste dans sa boîte de 62vh, comme le tableau au bureau */
+@media (max-width:620px){
+ ${R} .table-scroll:has(>.tbl.tbl-karten){max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+}
+/* la date vide (italique) tenait 2 px de trop dans son champ : on lui rend de la place avant l icône */
+${R} .datum-feld .datum-anzeige{right:28px}
+/* très grand écran : un paragraphe de note ne court pas sur 2000 px, la carte garde sa pleine largeur */
+@media (min-width:1600px){
+ ${R} :is(.hint,.sec-sub,.muted),.sec${R} :is(.hint,.sec-sub,.muted){max-width:90ch}
 }
 @media print{${SEC()}{box-shadow:none}}
 

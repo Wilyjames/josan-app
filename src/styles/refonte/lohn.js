@@ -98,10 +98,15 @@ ${k("tr.lm-det td")}{background:var(--grund)}
  ${k(".sec")}{border-radius:16px}
  ${k(".sec-h>.sec-n")}{padding:12px 2px 12px 14px}
  ${k(".sec-h>.sec-t")}{padding:12px 10px 12px 6px}
+ ${k(".sec>.sec-h")}{column-gap:0}
+}
+@media(min-width:1600px){
+ ${k(".hint,.sec>.sec-sub")}{max-width:90ch}
 }
 @media(max-width:620px){
  ${k(".tbl.tbl-karten tbody tr")}{background:var(--flaeche);border:1px solid var(--linie);border-left:4px solid var(--akzent);border-radius:16px}
  ${k(".tbl.tbl-karten tbody tr.st-sum")}{background:var(--grund);border-left-color:var(--tinte)}
+ ${k(".table-scroll:has(>.tbl.tbl-karten)")}{max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
 }
 `;
 };
@@ -114,6 +119,9 @@ ${k(".lohn-pruef .kf-zahl")}{background:var(--flaeche);border:1px solid var(--li
 ${k(".lohn-pruef .kf-zahl b")}{font-size:28px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--tinte)}
 ${k(".lohn-pruef .kf-zahl b.red")}{color:var(--st-gefahr)}
 ${k(".lohn-pruef .kf-zahl b.green")}{color:var(--st-ok)}
+@media(max-width:640px){
+ ${k(".lohn-pruef .kf-zahl b")}{font-size:22px;white-space:nowrap}
+}
 ${k(".lohn-pruef .kf-zahl small")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 ${k(".lohn-pruef .kf-item")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;box-shadow:none}
 ${k(".lohn-pruef .kf-item.orange")}{background:var(--akzent-weich)}
@@ -165,6 +173,7 @@ ${k(".kge-version")}{border-top-color:var(--linie-weich)}
 // — le bandeau 🔒 « Beträge … » posé AU-DESSUS des quatre écrans (hors racine) : une mention discrète —
 const hinweis = `
 .rf-lohn-betrag-hinweis,[data-theme=dark] .rf-lohn-betrag-hinweis{background:var(--st-neutral-fl);color:var(--tx-muted);border:0;border-radius:10px;font-size:12.5px}
+@media(min-width:1600px){.rf-lohn-betrag-hinweis{max-width:90ch}}
 `;
 
 export const REFONTE_LOHN_CSS = `

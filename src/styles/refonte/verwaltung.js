@@ -75,6 +75,11 @@ fieldset.diagnose .sec>.sec-sub,
  .stamm-schirm .stamm-mitarbeiter tbody tr:hover>td{background:var(--rf-vw-hell)}
 }
 @media(max-width:620px){
+ .stamm-schirm .stamm-kopf>.rowbtns>.btn-ghost{min-height:40px}
+ .stamm-schirm .ma-suche>.btn-addp{min-height:40px}
+ .stamm-schirm .table-scroll.ts-karten{max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
+ .stamm-schirm .sec-b .inp{max-width:100%;box-sizing:border-box}
+ .rf-verwaltung-konto .sec-b .rf-verwaltung-konto-foto .filebtn.btn-ghost{min-height:40px}
  .stamm-schirm .stamm-mitarbeiter tr{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche)}
 }
 
@@ -165,6 +170,8 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 @media(min-width:821px){
  .rf-verwaltung-konto .sec-b .btn-prim,.rf-verwaltung-konto .sec-b .btn-ghost:not(.sm){min-height:36px;height:auto;padding:0 14px;font-size:13.5px}
 }
+/* grand écran : un paragraphe garde une longueur de ligne lisible */
+.rf-verwaltung-konto .sec-sub,.rf-verwaltung-konto .hint{max-width:80ch}
 @media(min-width:481px){
  .rf-verwaltung-konto .rf-verwaltung-konto-ident .rf-verwaltung-konto-feld>input.inp{max-width:360px}
 }

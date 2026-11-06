@@ -136,8 +136,9 @@ ${k(".tbl td.b")}{color:var(--tinte)}
  ${k(".tbl tbody tr:nth-child(even) td")}{background:transparent}
 }
 @media (max-width:640px){
+ ${k(".table-scroll.tbl-karten>.tbl")}{display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto}
  ${k(".sec")}{border-radius:16px}
- ${k(".sec>.sec-h")}{border-radius:16px 16px 0 0}
+ ${k(".sec>.sec-h")}{border-radius:16px 16px 0 0;column-gap:0}
  ${k(".sec>.sec-b")}{padding:12px 14px}
  ${k(".sec>.sec-b>.kf-liste")}{margin-left:-14px;margin-right:-14px}
  ${k(".kf-item:not(.rf-fuhrpark-form)")}{padding:12px 12px 12px 11px}

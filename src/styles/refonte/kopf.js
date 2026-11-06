@@ -115,6 +115,8 @@ export const REFONTE_KOPF_CSS = `
 @media screen and (min-width:1900px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:36px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:36px}}
 @media screen and (min-width:2400px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:44px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:44px}}
 /* 06.11 (inventaire coque B5) : au téléphone, le titre ne se coupe plus au milieu d'un mot (« Abweich|ungen ») ; césure allemande (html lang=de) */
+/* TÉLÉPHONE : le fil passe à la ligne plutôt que de pousser l'étoile et le lien hors de l'écran. */
+@media (max-width:620px){.shell .main>.mainbar+.nav-faden{flex-wrap:wrap;row-gap:2px;max-width:100%}.shell .main>.mainbar+.nav-faden .nav-faden-liste{flex:1 1 auto;min-width:0;flex-wrap:wrap}}
 @media (max-width:620px){.shell .main>.mainbar>.mainbar-t{overflow-wrap:normal;word-break:normal;hyphens:auto}}
 /* ---- fin REFONTE · KOPF ---- */
 `;
