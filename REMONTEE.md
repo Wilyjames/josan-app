@@ -84,3 +84,8 @@ abwesenheit/ext09-urlaub-lohn-genau-einmal → hébergement conservé au centime
 | M-09 | agg_* = 0 | agrégats morts vides, personne ne les lit |
 | M-10 | 0 erreur de miroir | — |
 | R4-11 | 11 tags, 0 doublon | R4 reste latent (pas Bloquant) |
+
+## Verdicts de correctifs
+| Constat | Correctif | Verdict | Preuve |
+|---|---|---|---|
+| R2 | B.stat · coord/stat-kosten bdddd65d4 | **ACCEPTÉ (partiel) — R2 reste OUVERT** pour 3 lecteurs. Le chemin de l'écran Rentabilität et de firmenkosten (buildGeld + befund + lohnPforte) rend l'euro de la paie : décompte Lohn-Manager, nur bestätigt (0 confirmé → 0 €, 1 confirmé → même euro), appelants sans options inchangés. Reste à brancher (même lecture Ist brute) : `src/legacy/App.jsx:17014` (écran Finanzen, jeton App.jsx), `GfCockpit.jsx:206`, `src/modules/dokumentation/repository.js:780` (lit `geld.lohnBy`/`lohnTeileBy`). | bancs/verdicts/r2v-verdict-buildgeld.test.js 4/4 vert sur bdddd65d4 ; r2b de B 3/3 ; voisins statistik r34-bildschirmtest, sammler, sim5-a17 : 52/52. Mon banc r2 d'origine (lohnVoll recalculé à la main) est retiré au profit de r2v (objection de B juste). |
