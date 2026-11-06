@@ -191,3 +191,7 @@ Cause probable des 28 : droits-fuites n'est pas rebasé sur a1f95e4a4 ; `2026110
 ## Verdict 2baca2ca2 (21:55Z) — ACCEPTÉ sous condition de train
 
 Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-droits 2baca2ca2 : 71 fichiers, **1170/1170** (droits-fuites, A1/A6, bancs des lots). Sans zwei-masken, les 28 rouges médicaux de `glocke_meldungen` restent : glocke-droits ne passe qu'avec les deux.
+
+## Clôture 22:00Z — glocke-droits ee09029c3 · URGENT 28 rouges
+
+Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-droits ee09029c3 : 71 fichiers, **1177/1177**. A1, A6 clos. Les 28 rouges médicaux = arbre sans 140300 → **condition de train** (droits-fuites et d772bf88e dans la même fusion), confirmée par C.rel-df et A ; URGENT clos.
