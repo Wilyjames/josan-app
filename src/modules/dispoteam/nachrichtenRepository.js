@@ -244,6 +244,10 @@ const _nachrichtenRoh = {
 // trg_00_dispomsgs_garde weist jedes direkte Schreiben der Zeile ab, nur die Gesten
 // dispo_nachricht_* (Absender = auth.uid(), Vermerke nur für sich) schreiben. Kein
 // neues Recht : lesen und schreiben bleiben bei schreiben.nachrichten (die Disposition).
+// Die frühere Regel « ne change aucun droit d'accès » ist hier aufgehoben — Entscheid der
+// Koordination (06.11, von Wilfrid übertragen) : das direkte Schreiben zurückzunehmen ist
+// eine Sicherheitskorrektur ; das MA-Lesen war in der Prod (S1 EIN) schon zu, 150400 macht
+// es nur strukturell.
 // Die File (sSeriell) bleibt : eine Geste nach der anderen.
 // h2-bis (Inhaber 05.11) : die Garde des Bereichs `nachrichten` (roles.js, Standard :
 // alle Profile) — sie fügt kein Recht hinzu, sie prüft das vorhandene. Lesen und
