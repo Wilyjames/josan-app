@@ -7,10 +7,26 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { praesenzJetzt } from "./praesenzSpeicher.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
-  aufgabeVermerkt, dmGlocke,
+  aufgabeVermerkt, dmGlocke, geplant, antwortSetzen, antwortenGesehen, aufgabeErledigtSetzen, istVon, vorname,
 } from "./logic.js";
+
+/** 06.11.2026 · Der Verlauf : WER hat WELCHE Art gesendet, beantwortet,
+ *  abgehakt — nie der Text, nie die Antwort selbst. Best-effort. */
+async function spur(aktion, ref, details) {
+  try { await ohneWarten(logEreignis({ domaene: "dispoteam", aktion, ref, details })); } catch { /* Verlauf best-effort */ }
+}
+/** Die Glocke an die Konten (toIds, sonst Präsenz). Rendet true, wenn eine ging. */
+async function glocken(m, konten, opt) {
+  let glocke = false;
+  for (const konto of new Set([...konten].filter(Boolean))) {
+    const n = dmGlocke(m, konto, opt);
+    if (n) { await notificationsRepository.sende(n); glocke = true; }
+  }
+  return glocke;
+}
 
 const lies = async () => { const l = await sGet(NACHRICHTEN_KEY, []); return Array.isArray(l) ? l : []; };
 
@@ -28,19 +44,18 @@ const _nachrichtenRoh = {
     try {
       // Über das Konto adressiert (toIds, aus state:dispoprofiles) : die Glocke
       // findet den Empfänger auch, wenn er gerade nicht verbunden ist.
+      // 06.11 : eine GEPLANTE Erinnerung klingelt nicht jetzt (Teil C : die Uhr).
       const praesenz = praesenzJetzt();
-      const konten = new Set([...(m.toIds || []), ...m.to.map((an) => kontoIdVon(praesenz, an))].filter(Boolean));
-      for (const konto of konten) {
-        const n = dmGlocke(m, konto);
-        if (n) { await notificationsRepository.sende(n); glocke = true; }
-      }
+      if (!geplant(m)) glocke = await glocken(m, [...(m.toIds || []), ...m.to.map((an) => kontoIdVon(praesenz, an))]);
     } catch (e) { console.warn("[dispoteam] Glocke", e); }   // die Glocke ist best-effort : die Nachricht steht
+    await spur("dispo_nachricht_gesendet", m.id, { art: m.art || "nachricht", dringend: !!m.dringend });
     return { nachricht: m, liste, glocke };
   },
   /** Meinen gelesen-Vermerk auf diese Ids setzen. `ich` : Adresse oder { email, id }. */
-  async gelesen(ich, ids) {
+  async gelesen(ich, ids, kollege = null) {
     const alt = await lies();
-    const neu = gelesenSetzen(alt, ich, ids);
+    // 06.11 : die Antworten auf meine Fragen in diesem Faden gelten als gesehen.
+    const neu = gelesenSetzen(kollege ? antwortenGesehen(alt, ich, kollege) : alt, ich, ids);
     if (neu.every((m, i) => m === alt[i])) return { gesetzt: false, liste: alt };
     await sSet(NACHRICHTEN_KEY, neu);
     return { gesetzt: true, liste: neu };
@@ -53,11 +68,43 @@ const _nachrichtenRoh = {
     if (JSON.stringify(zus) !== JSON.stringify(server)) await sSet(NACHRICHTEN_KEY, zus);
     return zus;
   },
+  /** 06.11 · Der Empfänger beantwortet eine Frage — eine Antwort, änderbar,
+   *  bis der Fragende sie gesehen hat. Die Glocke geht an den Fragenden. */
+  async antworten(id, wert, wer) {
+    const alt = await lies();
+    const neu = antwortSetzen(alt, id, wert, wer);
+    const m = neu.find((x) => x && x.id === id);
+    if (!m || m === alt.find((x) => x && x.id === id)) return { gesetzt: false, liste: alt };
+    const zus = await _nachrichtenRoh.uebernehmen(alt, neu);
+    try {
+      await glocken(m, [m.fromId, kontoIdVon(praesenzJetzt(), m.from)], { art: "antwort", wer: vorname(wer && wer.name, wer && wer.email) });
+    } catch (e) { console.warn("[dispoteam] Glocke", e); }
+    await spur("dispo_frage_beantwortet", id, { art: "frage" });
+    return { gesetzt: true, liste: zus };
+  },
+  /** 06.11 · Der Empfänger hakt die Aufgabe ab — der Absender sieht es in der Blase. */
+  async aufgabeErledigt(id) {
+    const alt = await lies();
+    const zus = await _nachrichtenRoh.uebernehmen(alt, aufgabeErledigtSetzen(alt, id));
+    await spur("dispo_aufgabe_erledigt", id, { art: "aufgabe" });
+    return { gesetzt: true, liste: zus };
+  },
+  /** 06.11 · Der Absender sagt eine noch geplante Erinnerung ab (nur seine). */
+  async erinnerungAbsagen(id, ich) {
+    const alt = await lies();
+    const m = alt.find((x) => x && x.id === id);
+    if (!m || !geplant(m) || !istVon(m, ich)) return { gesetzt: false, liste: alt };
+    const zus = await _nachrichtenRoh.uebernehmen(alt, alt.filter((x) => x !== m));
+    await spur("dispo_erinnerung_abgesagt", id, { art: "erinnerung" });
+    return { gesetzt: true, liste: zus };
+  },
+  /** 06.11 · Eine Aufgabe von jemandem, der keine geben darf : nur vermerkt. */
+  async aufgabeAbgelehnt(id) { await spur("aufgabe_abgelehnt", id, { art: "aufgabe" }); return { gesetzt: false }; },
   /** Die Empfehlung trägt die Aufgabe, die aus ihr wurde. */
   async aufgabeVermerken(id, aufgabeId) {
-    const neu = aufgabeVermerkt(await lies(), id, aufgabeId);
-    await sSet(NACHRICHTEN_KEY, neu);
-    return { gesetzt: true, liste: neu };
+    const alt = await lies();
+    const zus = await _nachrichtenRoh.uebernehmen(alt, aufgabeVermerkt(alt, id, aufgabeId));   // 06.11 : der Unterschied, nie die ganze Liste
+    return { gesetzt: true, liste: zus };
   },
 };
 

@@ -1,5 +1,6 @@
 import { vorStichtag } from "../notifications/stichtag.js";
-import { nameAusEmail } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
+import { nameAusEmail } from "../../lib/roles.js";   // 06.11.2026 : jamais un e-mail comme nom
+import { adresseBauen } from "../../lib/navigation/adresse.js";   // 06.11.2026 : Verweis → dieselbe Adresse wie Retour/Lien   // 03.11.2026 : non-lus comptés à partir du 01.11.2026
 // ============================================================
 //  03.11.2026 · DISPO-TEAM — WER IST DA, UND EIN WORT AN IHN.
 //
@@ -38,7 +39,29 @@ import { nameAusEmail } from "../../lib/roles.js";   // 06.11.2026 : jamais un e
 export const NACHRICHTEN_KEY = "state:dispomsgs";
 /** Der Kanal der Präsenz (Supabase Realtime Presence, flüchtig). */
 export const PRAESENZ_KANAL = "dispo-praesenz";
-export const NACHRICHT_ARTEN = ["nachricht", "empfehlung"];
+// 06.11.2026 · Inhaber : « il doit y avoir plus d'options, pas seulement
+// Empfehlung » — sechs Arten (Koordination 06.11). Alte Einträge ohne `art`
+// sind « nachricht » ; eine UNBEKANNTE Art liest sich als « nachricht »
+// (anzeigeArt) — ein älterer Client zeigt immer mindestens den Text.
+export const NACHRICHT_ARTEN = ["nachricht", "frage", "aufgabe", "empfehlung", "verweis", "erinnerung"];
+/** 06.11.2026 · Inhaber : « seuls la Geschäftsführung, le Teamleiter et
+ *  l'Admin peuvent DONNER une Aufgabe » — DIE EINZIGE Liste (roles.js
+ *  DROLE_LABEL : chefin, teamleiter, master). Empfehlung → « als Aufgabe
+ *  übernehmen » bleibt allen offen : der Empfänger nimmt sie für sich. */
+export const AUFGABE_GEBER = Object.freeze(["chefin", "teamleiter", "master"]);
+export const darfAufgabeGeben = (drole) => AUFGABE_GEBER.includes(String(drole == null ? "" : drole).trim());
+/** Was ein Verweis zeigen darf — nur Daten, die schon geladen sind. */
+export const VERWEIS_TYPEN = ["baustelle", "schicht", "mitarbeiter", "fahrzeug", "dokument"];
+export const FRAGE_STANDARD = Object.freeze(["Ja", "Nein"]);
+export const ANTWORTEN_MAX = 4;
+/** Der Anhang (Büroklammer) bleibt bei Nachricht, Frage, Aufgabe — und wie bisher bei der Empfehlung. */
+export const DATEI_ARTEN = Object.freeze(["nachricht", "frage", "aufgabe", "empfehlung"]);
+/** Ein Verweis kann auch eine Nachricht, eine Frage oder eine Aufgabe begleiten. */
+export const VERWEIS_DAZU = Object.freeze(["nachricht", "frage", "aufgabe"]);
+/** Die Knöpfe der Leiste für dieses Profil : « Aufgabe » FEHLT, wer keine geben darf. */
+export function composerArten(drole) {
+  return NACHRICHT_ARTEN.filter((a) => a !== "aufgabe" || darfAufgabeGeben(drole));
+}
 export const TEXT_MAX = 4000;
 export const TITEL_MAX = 140;
 /** Glocken-Typ der Direktnachricht (notifications/state:notifv2). */
@@ -184,17 +207,19 @@ export function suchePasst(k, suche, profilName = (d) => d) {
 
 /** In EINEM Durchgang : je Kollege (email) meine letzte Nachricht mit ihm.
  *  Dieselbe Regel wie `zwischen` (Adresse ODER Konto). */
-export function letzteNachrichten(msgs, ich, kollegen) {
+export function letzteNachrichten(msgs, ich, kollegen, jetzt = Date.now(), dringend = null) {
   const me = kennungen(ich);
   const aus = new Map();
   if (!me.length) return aus;
   const wem = new Map();
   for (const k of liste(kollegen)) if (k && k.email) for (const x of kennungen(k)) if (!me.includes(x)) wem.set(x, k.email);
   for (const m of liste(msgs)) {
-    if (!m) continue;
+    if (!m || !sichtbarFuer(m, ich, jetzt)) continue;
     const von = absender(m), an = empfaenger(m);
-    const ziele = trifft(von, me) ? an : (trifft(an, me) ? von : null);
+    const ziele = selbstNotiz(m, ich) ? [em(m.kontext)] : trifft(von, me) ? an : (trifft(an, me) ? von : null);
     if (!ziele) continue;
+    // 06.11 : eine ungelesene dringende Nachricht hebt die Zeile an den Kopf der Gespräche.
+    if (dringend && m.dringend && istUngelesen(m, ich, jetzt)) for (const x of ziele) if (wem.get(x)) dringend.add(wem.get(x));
     for (const e of new Set(ziele.map((x) => wem.get(x)).filter(Boolean))) {
       const a = aus.get(e);
       if (!a || String(m.ts || "") > String(a.ts || "")) aus.set(e, m);
@@ -207,26 +232,28 @@ export function letzteNachrichten(msgs, ich, kollegen) {
 export function nachrichtVorschau(m, ich) {
   if (!m) return null;
   const zeile = (s) => clean(s).replace(/\s+/g, " ").slice(0, 120);
-  const empf = m.art === "empfehlung";
-  const art = empf ? "Empfehlung" : (clean(m.dateiId) ? "Datei" : "");
+  const empf = m.art === "empfehlung" || m.art === "aufgabe";
+  const ART_WORT = { empfehlung: "Empfehlung", frage: "Frage", aufgabe: "Aufgabe", verweis: "Verweis", erinnerung: "Erinnerung" };
+  const art = ART_WORT[m.art] || (clean(m.dateiId) ? "Datei" : "");
   const inhalt = empf ? zeile(m.titel || m.text) : zeile(m.text || (m.dateiId ? m.dateiName : ""));
   return { mein: istVon(m, ich), art, inhalt, ts: m.ts || null };
 }
 
 /** Die drei Gruppen der linken Liste. `team` = teamListe(...). */
-export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", profilName = (d) => d } = {}) {
+export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", profilName = (d) => d, jetzt = Date.now() } = {}) {
   const on = liste(team.online), off = liste(team.offline);
   const alle = [...on, ...off];
-  const letzte = letzteNachrichten(msgs, ich, alle);
+  const dringend = new Set();
+  const letzte = letzteNachrichten(msgs, ich, alle, jetzt, dringend);
   const gespraeche = [], online = [], rest = [];
   for (const k of alle) {
     if (!suchePasst(k, suche, profilName)) continue;
     const m = k.email ? letzte.get(k.email) : null;
-    if (m) gespraeche.push({ ...k, letzte: nachrichtVorschau(m, ich) });
+    if (m) gespraeche.push({ ...k, letzte: nachrichtVorschau(m, ich), dringend: dringend.has(k.email) });
     else if (k.online) online.push(k);
     else rest.push(k);
   }
-  gespraeche.sort((a, b) => String(b.letzte.ts || "").localeCompare(String(a.letzte.ts || "")) || nachName(a, b));
+  gespraeche.sort((a, b) => (Number(!!b.dringend) - Number(!!a.dringend)) || String(b.letzte.ts || "").localeCompare(String(a.letzte.ts || "")) || nachName(a, b));
   rest.sort((a, b) => String(profilName(a.drole) || "").localeCompare(String(profilName(b.drole) || ""), "de") || nachName(a, b));
   return { gespraeche, online, team: rest, zahlOnline: on.length, zahlTeam: alle.length,
     treffer: gespraeche.length + online.length + rest.length };
@@ -277,6 +304,21 @@ const adressieren = (an) => {
   return { to, toIds };
 };
 
+/** Die Antworten einer Frage : zwei bis vier, eindeutig ; sonst « Ja / Nein ». */
+export function antwortenNorm(a) {
+  const l = [...new Set(liste(a).map((x) => clean(x).slice(0, 40)).filter(Boolean))].slice(0, ANTWORTEN_MAX);
+  return l.length >= 2 ? l : [...FRAGE_STANDARD];
+}
+/** { typ, id, label } — oder null. Zusätzliche Felder (tag, bi, tagIdx) bleiben, wenn sie da sind. */
+export function verweisNorm(v) {
+  if (!v || !VERWEIS_TYPEN.includes(v.typ) || !clean(v.id)) return null;
+  const aus = { typ: v.typ, id: clean(v.id), label: clean(v.label).slice(0, 120) || clean(v.id) };
+  if (clean(v.tag)) aus.tag = clean(v.tag);
+  if (Number.isInteger(v.bi)) aus.bi = v.bi;
+  if (Number.isInteger(v.tagIdx)) aus.tagIdx = v.tagIdx;
+  return aus;
+}
+
 /** Der Fehler einer Nachricht, oder null. */
 export function nachrichtFehler(n) {
   const x = n || {};
@@ -284,6 +326,11 @@ export function nachrichtFehler(n) {
   if (![...liste(x.to), ...liste(x.toIds)].map(em).filter(Boolean).length) return "Empfänger wählen";
   if (x.art && !NACHRICHT_ARTEN.includes(x.art)) return "Unbekannte Art";
   if (x.art === "empfehlung" && !clean(x.titel)) return "Titel der Empfehlung fehlt";
+  if (x.art === "aufgabe" && !clean(x.titel)) return "Titel der Aufgabe fehlt";
+  if (x.art === "frage" && !clean(x.text)) return "Frage eingeben";
+  if (x.art === "frage" && (liste(x.antworten).length < 2 || liste(x.antworten).length > ANTWORTEN_MAX)) return "Zwei bis vier Antworten";
+  if (x.art === "verweis" && !(x.verweis && clean(x.verweis.id))) return "Verweis wählen";
+  if (x.art === "erinnerung" && !Number.isFinite(Date.parse(x.sichtbarAb || ""))) return "Zeitpunkt der Erinnerung fehlt";
   if (!clean(x.text) && !clean(x.dateiId)) return "Nachricht eingeben";
   if (clean(x.text).length > TEXT_MAX) return "Nachricht zu lang";
   return null;
@@ -293,7 +340,8 @@ export function nachrichtFehler(n) {
  *  `von` / `an` : Adresse oder { email, id } — mit id wird über das Konto
  *  adressiert (fromId, toIds), die Adresse bleibt daneben (alte Leser). */
 export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "nachricht", titel = "",
-  dateiId = null, dateiName = null, bezug = null, ts = null } = {}) {
+  dateiId = null, dateiName = null, bezug = null, ts = null,
+  antworten = null, faellig = "", verweis = null, sichtbarAb = "", dringend = false, kontext = "" } = {}) {
   const ich = von && typeof von === "object" ? von : { email: von };
   const { to, toIds } = adressieren(an);
   const roh = {
@@ -308,6 +356,19 @@ export function nachrichtBauen({ id, von, vonName = "", an, text = "", art = "na
   if (clean(titel)) roh.titel = clean(titel).slice(0, TITEL_MAX);
   if (clean(dateiId)) { roh.dateiId = clean(dateiId); roh.dateiName = clean(dateiName) || "Datei"; }
   if (bezug && clean(bezug.view)) roh.bezug = { view: clean(bezug.view), titel: clean(bezug.titel) || clean(bezug.view) };
+  // 06.11.2026 · die sechs Arten — jedes Feld optional, alte Leser lesen weiter den Text.
+  if (art === "frage") roh.antworten = antwortenNorm(antworten);
+  if (art === "aufgabe" && clean(faellig) && Number.isFinite(Date.parse(clean(faellig)))) roh.faellig = clean(faellig);
+  const v = verweisNorm(verweis);
+  if (v) roh.verweis = v;
+  if (art === "erinnerung" && Number.isFinite(Date.parse(clean(sichtbarAb)))) roh.sichtbarAb = new Date(clean(sichtbarAb)).toISOString();
+  if (dringend) roh.dringend = true;
+  // Eine Erinnerung ist für den Empfänger noch nicht gelesen — auch, wenn ich es selbst bin.
+  if (art === "erinnerung") roh.readBy = [];
+  if (em(kontext)) roh.kontext = em(kontext);
+  // Ein älterer Client zeigt nur `text` : nie leer, wenn es etwas zu sagen gibt.
+  if (!roh.text && art === "aufgabe") roh.text = clean(titel);
+  if (!roh.text && v) roh.text = "Verweis: " + v.label;
   const f = nachrichtFehler({ ...roh, art: roh.art || "nachricht" });
   if (f) throw new Error(f);
   return roh;
@@ -327,25 +388,92 @@ export function zwischen(m, a, b) {
 export function istVon(m, wer) { return !!m && trifft(absender(m), kennungen(wer)); }
 
 /** Der Faden zwischen mir und dem Kollegen — älteste oben, neueste unten. */
-export function faden(msgs, ich, kollege) {
-  return liste(msgs).filter((m) => zwischen(m, ich, kollege))
+export function faden(msgs, ich, kollege, jetzt = Date.now()) {
+  const k = kennungen(kollege);
+  return liste(msgs).filter((m) => (zwischen(m, ich, kollege) || (selbstNotiz(m, ich) && k.includes(em(m.kontext))))
+    && sichtbarFuer(m, ich, jetzt))
     .sort((p, q) => String(p.ts || "").localeCompare(String(q.ts || "")));
 }
 
-/** Ungelesen : an mich (An oder CC), nicht von mir, mein Vermerk fehlt. */
-export function istUngelesen(m, ich) {
+// ------------------------------------------------------------
+//  ②b 06.11.2026 · ERINNERUNG, FRAGE, AUFGABE, DRINGEND.
+// ------------------------------------------------------------
+/** Eine Erinnerung an mich selbst (von mir, an mich), im Faden eines Kollegen (`kontext`). */
+export function selbstNotiz(m, ich) {
   const me = kennungen(ich);
-  return !!m && me.length > 0 && !vorStichtag(m.ts) && !trifft(absender(m), me) && trifft(empfaenger(m), me)
-    && !trifft(liste(m.readBy).map(em), me);
+  return !!m && me.length > 0 && trifft(absender(m), me) && empfaenger(m).length > 0 && empfaenger(m).every((x) => me.includes(x));
+}
+/** Noch geplant (sichtbarAb in der Zukunft) ? */
+export function geplant(m, jetzt = Date.now()) {
+  const t = Date.parse((m && m.sichtbarAb) || "");
+  return Number.isFinite(t) && t > jetzt;
+}
+/** Vor `sichtbarAb` sieht nur der Absender die Erinnerung (« geplant für … »). */
+export function sichtbarFuer(m, ich, jetzt = Date.now()) {
+  return !!m && (!geplant(m, jetzt) || istVon(m, ich));
+}
+/** Die Art, wie der Schirm sie zeigt : unbekannt → « nachricht » ; eine Aufgabe
+ *  von jemandem, der keine geben darf → « nachricht » (Abwehr beim Lesen). */
+export function anzeigeArt(m, dispoProfiles = {}) {
+  const a = (m && m.art) || "nachricht";
+  if (!NACHRICHT_ARTEN.includes(a)) return "nachricht";
+  if (a === "aufgabe" && !aufgabeGueltig(m, dispoProfiles)) return "nachricht";
+  return a;
+}
+/** Das Profil des Absenders im Register (über Adresse oder Konto). */
+export function profilVon(dispoProfiles, m) {
+  const von = absender(m);
+  return Object.values(dispoProfiles || {}).find((p) => p && von.some((k) => k === em(p.email) || k === em(p.id || p.kontoId))) || null;
+}
+/** Darf der Absender dieser Aufgabe Aufgaben geben ? (Register, nie die Nachricht selbst.) */
+export function aufgabeGueltig(m, dispoProfiles = {}) {
+  if (!m || m.art !== "aufgabe") return false;
+  const p = profilVon(dispoProfiles, m);
+  return !!p && darfAufgabeGeben(p.drole);
+}
+/** Die Antwort des Empfängers setzen — eine, änderbar, bis der Fragende sie gesehen hat. */
+export function antwortSetzen(msgs, id, wert, wer, jetzt = new Date().toISOString()) {
+  const k = kennungen(wer);
+  return liste(msgs).map((m) => {
+    if (!m || m.id !== id || m.art !== "frage") return m;
+    if (!liste(m.antworten).includes(wert) || trifft(absender(m), k) || !trifft(empfaenger(m), k)) return m;
+    if (m.antwort && m.antwort.gesehen) return m;
+    return { ...m, antwort: { wert, am: jetzt, von: em(wer && typeof wer === "object" ? wer.email : wer) } };
+  });
+}
+/** Meine Frage hat eine Antwort, die ich noch nicht gesehen habe. */
+export function antwortOffen(m, ich) {
+  return !!m && m.art === "frage" && !!m.antwort && !m.antwort.gesehen && istVon(m, ich);
+}
+/** Beim Öffnen des Fadens : die Antworten als gesehen vermerken. */
+export function antwortenGesehen(msgs, ich, kollege, jetzt = new Date().toISOString()) {
+  const ids = new Set(faden(msgs, ich, kollege).filter((m) => antwortOffen(m, ich)).map((m) => m.id));
+  if (!ids.size) return liste(msgs);
+  return liste(msgs).map((m) => (m && ids.has(m.id) ? { ...m, antwort: { ...m.antwort, gesehen: jetzt } } : m));
+}
+/** Der Stand einer Aufgabe in der Blase. */
+export function aufgabeErledigtSetzen(msgs, id, jetzt = new Date().toISOString()) {
+  return liste(msgs).map((m) => (m && m.id === id && m.aufgabe && m.aufgabe.id ? { ...m, aufgabe: { ...m.aufgabe, status: "erledigt", erledigtAm: jetzt } } : m));
+}
+
+/** Ungelesen : an mich (An oder CC), nicht von mir, mein Vermerk fehlt. */
+export function istUngelesen(m, ich, jetzt = Date.now()) {
+  const me = kennungen(ich);
+  if (!m || !me.length || vorStichtag(m.ts) || geplant(m, jetzt)) return false;
+  // 06.11 : eine fällige Erinnerung an mich selbst zählt wie eine Nachricht an mich.
+  const vonMir = trifft(absender(m), me) && !(m.sichtbarAb && selbstNotiz(m, ich));
+  return !vonMir && trifft(empfaenger(m), me) && !trifft(liste(m.readBy).map(em), me);
 }
 
 /** Je Absender (Adresse) die Zahl meiner ungelesenen Nachrichten. */
-export function ungelesenJeAbsender(msgs, ich) {
+export function ungelesenJeAbsender(msgs, ich, jetzt = Date.now()) {
   const aus = {};
+  const plus = (k) => { if (k) aus[k] = (aus[k] || 0) + 1; };
   for (const m of liste(msgs)) {
-    if (!istUngelesen(m, ich)) continue;
-    const k = em(m.from) || em(m.fromId);
-    aus[k] = (aus[k] || 0) + 1;
+    // 06.11 : die Antwort auf meine Frage kommt beim Fragenden als Ungelesenes an.
+    if (antwortOffen(m, ich)) plus(em(m.antwort.von));
+    if (!istUngelesen(m, ich, jetzt)) continue;
+    plus(selbstNotiz(m, ich) ? em(m.kontext) || em(m.from) : em(m.from) || em(m.fromId));
   }
   return aus;
 }
@@ -353,7 +481,7 @@ export function ungelesenJeAbsender(msgs, ich) {
 /** Die Ids, die beim Öffnen des Fadens als gelesen gelten. */
 export function zuMarkieren(msgs, ich, kollege) {
   const k = kennungen(kollege);
-  return faden(msgs, ich, kollege).filter((m) => trifft(absender(m), k) && istUngelesen(m, ich)).map((m) => m.id);
+  return faden(msgs, ich, kollege).filter((m) => (trifft(absender(m), k) || selbstNotiz(m, ich)) && istUngelesen(m, ich)).map((m) => m.id);
 }
 
 /** Mein Vermerk auf genau diesen Ids — die anderen bleiben dieselben Objekte.
@@ -419,9 +547,29 @@ export function empfehlungAlsAufgabe(m, { drole, name = "", vonDrole = null } = 
   };
 }
 
-/** Die Nachricht, mit dem Vermerk der übernommenen Aufgabe. */
+/** 06.11.2026 · Die direkte Aufgabe (art « aufgabe ») — DERSELBE Weg wie die
+ *  Empfehlung : der EMPFÄNGER legt sie über koordinationRepository an, und nur,
+ *  wenn der Absender sie geben darf (aufgabeGueltig). Eine je Nachricht. */
+export function nachrichtAlsAufgabe(m, { drole, name = "", vonDrole = null, dispoProfiles = {} } = {}) {
+  if (!m || m.art !== "aufgabe") return empfehlungAlsAufgabe(m, { drole, name, vonDrole });
+  if (!aufgabeGueltig(m, dispoProfiles)) throw new Error("Keine Aufgabe : der Absender darf keine Aufgaben geben");
+  if (!clean(drole)) throw new Error("Kein Profil");
+  const notiz = clean(m.text) !== clean(m.titel) ? clean(m.text) : "";
+  return {
+    titel: clean(m.titel) || "Aufgabe",
+    beschreibung: [notiz, "Aufgabe von " + (clean(m.fromName) || vorname("", m.from))].filter(Boolean).join("\n\n"),
+    besitzerRolle: clean(drole), besitzerName: clean(name) || null,
+    prioritaet: m.dringend ? "kritisch" : "wichtig", status: "offen", quelle: "zugewiesen",
+    zugewiesenVon: clean(vonDrole) || null, gesetztVon: clean(m.fromName) || null,
+    deadline: m.faellig ? new Date(m.faellig).toISOString() : null,
+    clientRequestId: "dm-aufg-" + m.id,
+    dateien: m.dateiId ? [{ dateiId: m.dateiId, name: m.dateiName || "Datei" }] : [],
+  };
+}
+
+/** Die Nachricht, mit dem Vermerk der übernommenen Aufgabe (Stand « offen »). */
 export function aufgabeVermerkt(msgs, id, aufgabeId, jetzt = new Date().toISOString()) {
-  return liste(msgs).map((m) => (m && m.id === id ? { ...m, aufgabe: { id: clean(aufgabeId), am: jetzt } } : m));
+  return liste(msgs).map((m) => (m && m.id === id ? { ...m, aufgabe: { id: clean(aufgabeId), am: jetzt, ...(m.art === "aufgabe" ? { status: "offen" } : {}) } } : m));
 }
 
 // ------------------------------------------------------------
@@ -436,18 +584,25 @@ export function aufgabeVermerkt(msgs, id, aufgabeId, jetzt = new Date().toISOStr
 //  die Nachricht mit ihrem Zähler, sobald er die App öffnet.
 //  Die Glocke trägt NIE den Text — nur « Neue Nachricht von <Vorname> ».
 // ------------------------------------------------------------
-export function dmGlocke(m, kontoId) {
+/** 06.11 · Der kurze Titel je Art — nie der Text, nie eine Adresse. */
+export const GLOCKE_TITEL = Object.freeze({
+  nachricht: "Neue Nachricht von ", frage: "Neue Frage von ", aufgabe: "Neue Aufgabe von ",
+  empfehlung: "Neue Empfehlung von ", verweis: "Neuer Verweis von ", erinnerung: "Erinnerung von ",
+  antwort: "Antwort von ",
+});
+export function dmGlocke(m, kontoId, { art = null, wer: werName = null } = {}) {
   const k = clean(kontoId);
   if (!m || !m.id || !k) return null;
-  const wer = vorname(m.fromName, m.from);
+  const a = art || (NACHRICHT_ARTEN.includes(m.art) ? m.art : "nachricht");
+  const wer = werName || vorname(m.fromName, m.from);
   return {
-    id: "dm:" + m.id + ":konto:" + k,
+    id: "dm:" + m.id + (a === "antwort" ? ":antwort:" + clean(m.antwort && m.antwort.am) : "") + ":konto:" + k,
     an: "konto:" + k,
     typ: DM_GLOCKE_TYP,
-    prioritaet: "wichtig",
-    titel: (m.art === "empfehlung" ? "Neue Empfehlung von " : "Neue Nachricht von ") + wer,
+    prioritaet: m.dringend ? "kritisch" : "wichtig",   // 06.11 : « Dringend » = die höchste Stufe der Kette
+    titel: (GLOCKE_TITEL[a] || GLOCKE_TITEL.nachricht) + wer,
     text: "Im Dispo-Team öffnen, um sie zu lesen.",
-    ziel: { dispoTeam: em(m.from) },
+    ziel: { dispoTeam: a === "antwort" ? em(m.antwort && m.antwort.von) : em(m.from) },
   };
 }
 
@@ -471,6 +626,75 @@ export function zeitLabel(ts, jetzt = Date.now()) {
   if (tag(d) === tag(new Date(jetzt))) return "heute " + uhrzeit(t);
   if (tag(d) === tag(new Date(jetzt - 86400000))) return "gestern " + uhrzeit(t);
   return zwei(d.getDate()) + "." + zwei(d.getMonth() + 1) + ". " + uhrzeit(t);
+}
+
+// ------------------------------------------------------------
+//  ⑦ 06.11.2026 · VERWEIS — ein Objekt der App statt eines Bildschirmfotos.
+//  Nur, was SCHON geladen ist (data.weeks, data.stammdaten, der Cache von
+//  Fuhrpark und Dokumentregister) : keine neue Abfrage. Das Ziel ist eine
+//  Adresse der Maison (lib/navigation/adresse.js) : dieselbe, die Retour und
+//  ein geteilter Link öffnen ; `go` urteilt wie immer über das Recht.
+// ------------------------------------------------------------
+const tageWort = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const blockName = (b, d = null) => clean(d != null ? (b && b.titles || [])[d] : (b && b.titles || []).find(Boolean));
+
+/** Alle Kandidaten : { typ, id, label, … } — gefiltert nach `suche`. */
+export function verweisKandidaten({ data = null, fahrzeuge = [], dokumente = [] } = {}, suche = "", max = 40) {
+  const aus = [];
+  for (const w of liste(data && data.weeks)) {
+    liste(w && w.blocks).forEach((b, bi) => {
+      const titel = blockName(b);
+      if (!titel || !w.tag) return;
+      aus.push({ typ: "baustelle", id: w.tag + "|" + bi, tag: w.tag, bi, label: titel + " · " + clean(w.tag) });
+      liste(b.titles).forEach((t, d) => { if (clean(t)) aus.push({ typ: "schicht", id: w.tag + "|" + bi + "|" + d, tag: w.tag, bi, tagIdx: d, label: clean(t) + " · " + (tageWort[d] || d) + " · " + clean(w.tag) }); });
+    });
+  }
+  for (const m of liste(data && data.stammdaten && data.stammdaten.mitarbeiter)) if (m && m.id != null && clean(m.name)) aus.push({ typ: "mitarbeiter", id: String(m.id), label: clean(m.name) });
+  for (const f of liste(fahrzeuge)) if (f && f.id != null) aus.push({ typ: "fahrzeug", id: String(f.id), label: clean(f.kennzeichen || f.name || f.bezeichnung) || String(f.id) });
+  for (const d of liste(dokumente)) { const id = d && (d.id || d.wurzel); if (id != null) aus.push({ typ: "dokument", id: String(id), label: clean(d.titel || d.name || d.dateiName || d.art) || String(id) }); }
+  const q = suchForm(suche);
+  return (q ? aus.filter((k) => suchForm(k.label).includes(q) || suchForm(k.typ).includes(q)) : aus).slice(0, max);
+}
+
+/** Wohin ein Verweis führt, und ob es das Objekt noch gibt.
+ *  { da: true | false | null (nicht geladen — man weiß es nicht), label, ziel } */
+export function verweisAufloesen(v, { data = null, fahrzeuge = null, dokumente = null } = {}) {
+  const x = verweisNorm(v);
+  if (!x) return { da: false, label: "", ziel: null };
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
+  if (x.typ === "baustelle" || x.typ === "schicht") {
+    if (!weeks) return { da: null, label: x.label, ziel: { view: "plan" } };
+    const [tag, biS, dS] = x.id.split("|");
+    const w = weeks.find((y) => y && y.tag === (x.tag || tag));
+    const bi = Number.isInteger(x.bi) ? x.bi : Number(biS);
+    const b = w && liste(w.blocks)[bi];
+    const name = b && (x.typ === "schicht" ? blockName(b, Number.isInteger(x.tagIdx) ? x.tagIdx : Number(dS)) : blockName(b));
+    return name ? { da: true, label: x.label, ziel: { view: "plan", montag: w.monday, objekt: { art: "kasten", bi } } } : { da: false, label: x.label, ziel: null };
+  }
+  if (x.typ === "mitarbeiter") {
+    const ma = data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter) ? data.stammdaten.mitarbeiter : null;
+    if (!ma) return { da: null, label: x.label, ziel: null };
+    return ma.some((m) => m && String(m.id) === x.id) ? { da: true, label: x.label, ziel: { view: "bestaetigungen", objekt: { art: "person", id: x.id } } } : { da: false, label: x.label, ziel: null };
+  }
+  const quelle = x.typ === "fahrzeug" ? fahrzeuge : dokumente;
+  if (!Array.isArray(quelle)) return { da: null, label: x.label, ziel: x.typ === "fahrzeug" ? { view: "fzliste" } : { view: "datencenter" } };
+  const da = quelle.some((y) => y && String(x.typ === "fahrzeug" ? y.id : (y.id || y.wurzel)) === x.id);
+  if (!da) return { da: false, label: x.label, ziel: null };
+  return { da: true, label: x.label, ziel: x.typ === "fahrzeug" ? { view: "fzliste" } : { view: "datencenter", objekt: { art: "datencenter", dok: x.id } } };
+}
+
+/** Der Pfad des Ziels ("/" ohne Ziel). */
+export const verweisPfad = (ziel) => (ziel ? adresseBauen(ziel) : "/");
+
+/** Das Ziel öffnen : dieselbe Adresse wie Retour (popstate), ohne App.jsx. */
+export function verweisOeffnen(ziel) {
+  const pfad = verweisPfad(ziel);
+  if (pfad === "/" || typeof window === "undefined") return false;
+  try {
+    window.history.pushState({ josanOrt: pfad }, "", pfad + window.location.search);
+    window.dispatchEvent(typeof PopStateEvent === "function" ? new PopStateEvent("popstate", { state: { josanOrt: pfad } }) : new Event("popstate"));
+    return true;
+  } catch { return false; }
 }
 
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */

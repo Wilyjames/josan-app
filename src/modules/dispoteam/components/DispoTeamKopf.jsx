@@ -16,7 +16,7 @@ import DtIcon from "./DtIcon.jsx";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
-export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go }) {
+export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go, data = null }) {
   const email = em(account && account.email);
   const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // 06.11 : nie die Adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
@@ -52,7 +52,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
           pour les non-lus. Les visages restent dans la fenêtre. */}
       {/* Das Fenster geht an <body> : in der Kopfleiste (backdrop-filter) wäre .modal-bg an die Leiste gebunden statt an den Bildschirm. */}
       {offen !== null && typeof document !== "undefined" && createPortal(<Suspense fallback={null}><DispoTeamPanel ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={offen}
-        onListe={onListe} onClose={zu} toast={toast} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
+        onListe={onListe} onClose={zu} toast={toast} data={data} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
     </>
   );
 }

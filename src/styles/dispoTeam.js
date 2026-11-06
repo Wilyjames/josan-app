@@ -97,6 +97,49 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-zeile:disabled{cursor:default;opacity:.75}
 .dt-offline{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
 .dt-punkt-aus{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--tx-muted) 55%,var(--flaeche))}
+/* — 06.11.2026 · sechs Arten : Leiste rollt waagrecht (nie umbrechen), Frage, Aufgabe, Verweis, Erinnerung, Dringend — */
+.dt-composer .dt-arten{display:flex;align-self:stretch;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;border-radius:16px}
+.dt-composer .dt-arten::-webkit-scrollbar{display:none}
+.dt-composer .dt-arten .dt-art{flex:0 0 auto}
+.dt-blase.dt-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 55%,transparent);box-shadow:inset 3px 0 0 var(--st-err,#b3261e),0 6px 16px -14px color-mix(in srgb,var(--tinte) 55%,transparent)}
+.dt-dringend-marke{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--st-err,#b3261e);background:color-mix(in srgb,var(--st-err,#b3261e) 10%,transparent)}
+.dt-zeile-dringend{border-color:color-mix(in srgb,var(--st-err,#b3261e) 35%,transparent)}
+.dt-blase.dt-geplant{border-style:dashed;opacity:.85}
+.dt-art-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-gold)}
+.dt-art-zeit{font-size:var(--fs-3xs);font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
+.dt-frage{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dt-antwort{min-height:36px;box-sizing:border-box;padding:0 16px;border-radius:999px;font:inherit;font-size:var(--fs-sm);font-weight:650;color:var(--akzent-tx);background:var(--flaeche);border:1px solid color-mix(in srgb,var(--akzent) 45%,transparent);cursor:pointer}
+.dt-antwort.an{color:var(--akzent-tinte);background:var(--akzent);border-color:var(--akzent)}
+.dt-antwort:disabled{cursor:default;opacity:.7}
+.dt-antwort-ok{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:650;color:var(--st-ok)}
+.dt-antwort-wartet,.dt-aufgabe-offen{font-size:var(--fs-xs);color:var(--tx-muted)}
+.dt-aufgabe-karte{display:flex;flex-direction:column;gap:2px}
+.dt-faellig{font-size:var(--fs-xs);color:var(--tx-muted)}
+.dt-erledigt,.dt-dringend-wahl{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-xs);font-weight:650;color:var(--tinte);cursor:pointer}
+.dt-verweis{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:8px 12px;border-radius:12px;font:inherit;text-align:left;color:var(--tinte);background:var(--flaeche-tief);border:1px solid var(--linie);cursor:pointer}
+.dt-verweis:hover:not(:disabled){border-color:color-mix(in srgb,var(--akzent) 55%,transparent)}
+.dt-verweis.dt-weg{cursor:default;opacity:.75}
+.dt-verweis-ic{flex:0 0 auto;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--akzent-tx);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche))}
+.dt-verweis-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.dt-verweis-text b{font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-verweis-typ{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.dt-verweis-weg{font-size:var(--fs-xs);color:var(--st-err,#b3261e)}
+.dt-verweis-wahl{display:flex;flex-direction:column;gap:6px}
+.dt-verweis-treffer{display:flex;flex-direction:column;gap:2px;max-height:160px;overflow-y:auto}
+.dt-verweis-option{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;font:inherit;font-size:var(--fs-sm);text-align:left;color:var(--tinte);background:transparent;border:1px solid transparent;cursor:pointer;min-width:0}
+.dt-verweis-option span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-verweis-option:hover{background:var(--flaeche-tief)}
+.dt-verweis-gewaehlt{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--flaeche-tief);border:1px solid var(--linie);min-width:0}
+.dt-verweis-gewaehlt b{flex:1 1 auto;min-width:0;font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.dt-felder label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-3xs);font-weight:650;color:var(--tx-muted)}
+.dt-felder .inp{margin:0;height:40px;min-width:0}
+.dt-fuer{display:inline-flex;gap:4px;flex-wrap:wrap}
+.dt-antworten-edit{display:flex;flex-wrap:wrap;gap:6px}
+.dt-antworten-edit .inp{margin:0;height:36px;width:120px;max-width:40%}
+.dt-optionen{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dt-verweis-dazu,.dt-absagen{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx);background:transparent;border:none;padding:0;cursor:pointer;align-self:flex-start}
+.dt-push{margin:0 4px 12px}
 /* — leere Zustände : ein Ring, ein Satz in Fett, eine Zeile Erklärung — */
 .dt-leer-ring{display:inline-grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:50%;color:var(--akzent-tx);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--akzent) 40%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--akzent) 7%,transparent)}
 .dt-leer-ring.dt-leer-gross{width:72px;height:72px;box-shadow:0 0 0 8px color-mix(in srgb,var(--akzent) 7%,transparent),0 0 0 9px color-mix(in srgb,var(--akzent) 18%,transparent)}
