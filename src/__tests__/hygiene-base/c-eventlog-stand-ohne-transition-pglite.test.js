@@ -12,6 +12,8 @@
 //   ⑤ structure : aucune table de transition sur app_state, 53 déclencheurs ;
 //     écrire une autre clé ne pose aucune marque ; la marque d'une tranche est
 //     consommée dans la même instruction.
+//   c8 un UPDATE qui renomme une clé en tranche est compté ; c9 un recomptage en panne
+//     retire le marqueur server, comme avant.
 //  Seule différence voulue, mesurée en ⑥ : un upsert qui insère ET met à jour des
 //  tranches dans la même instruction recomptait deux fois (une par événement) ;
 //  il recompte une fois. Même `anzahl`.
@@ -121,6 +123,35 @@ describe("C · même compteur, sans table de transition", () => {
     await neu.exec("rollback");
     expect(m1).toBe("");
     expect(m2).toBe("");   // consommée dans l'instruction même
+  });
+
+  it("c8 · un UPDATE qui RENOMME une clé ordinaire en tranche est compté (WHEN sur new.key)", async () => {
+    for (const db of [alt, neu]) await db.query(setze, ["state:wird_tranche", tranche(3, "r")]);
+    const vorher = await stand(neu);
+    const s = await beide("update public.app_state set key = 'state:eventlog_tag_2026-11-07' where key = 'state:wird_tranche'");
+    // un recomptage COMPLET a eu lieu (version + 1) ; il rattrape aussi ce que ④ (incrémental) n'avait pas compté
+    expect(s.version).toBe(vorher.version + 1);
+    expect(s.anzahl).toBeGreaterThanOrEqual(vorher.anzahl + 3);
+    await beide("update public.app_state set key = 'state:war_tranche' where key = 'state:eventlog_tag_2026-11-07'");   // le sens inverse : même compteur que l'ancien
+  });
+
+  it("c9 · si le recomptage échoue, le marqueur server part (le client reprend son compte)", async () => {
+    const defs = [];
+    for (const db of [alt, neu]) {
+      const d = (await db.query("select pg_get_functiondef('public.eventlog_stand_setzen()'::regprocedure) d")).rows[0].d;
+      defs.push(d);
+      await db.exec(`create or replace function public.eventlog_stand_setzen() returns void language plpgsql as $f$ begin raise exception 'c9 : recomptage en panne'; end $f$;`);
+    }
+    try {
+      const s = await beide(setze, ["state:eventlog_tag_2026-11-08", tranche(2, "c")]);
+      expect(s.server).toBe(false);
+      const roh = (await neu.query("select value from public.app_state where key = 'state:eventlog_stand'")).rows[0].value;
+      expect(JSON.parse(roh)).not.toHaveProperty("server");
+    } finally {
+      await alt.exec(defs[0]); await neu.exec(defs[1]);
+    }
+    const s3 = await beide(setze, ["state:eventlog_tag_2026-11-08", tranche(3, "c")]);
+    expect(s3.server).toBe(true);   // réparé : le compteur reprend son marqueur
   });
 
   it("⑥ upsert tranche neuve + tranche existante : même anzahl, un recomptage au lieu de deux", async () => {
