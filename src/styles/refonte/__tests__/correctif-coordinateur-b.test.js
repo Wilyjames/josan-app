@@ -69,13 +69,25 @@ describe("refonte · correctif coordinateur b", () => {
     expect(telefon).not.toMatch(/\.mod-bereiche::-webkit-scrollbar/);
   });
 
-  it("6 · l etiquette « Schriftart » atteint 4,5:1 sur le fond nuit mesure (repos et survol)", () => {
-    const tok = REFONTE_SIDE_CSS.match(/--rf-nacht-etikett:(#[0-9A-Fa-f]{6})/);
+  it("6 · l etiquette « Schriftart » atteint 4,5:1 sur le fond mesure (repos et survol), sans nouvelle couleur en dur", () => {
+    // le jeton est un melange des deux encres nuit existantes : aucun litteral hexadecimal de plus (la digue du wortlaut-444)
+    const tok = REFONTE_SIDE_CSS.match(/--rf-nacht-etikett:color-mix\(in srgb,var\((--rf-nacht-[a-z]+)\) (\d+)%,var\((--rf-nacht-[a-z]+)\)\)/);
     expect(tok).not.toBeNull();
+    expect(REFONTE_SIDE_CSS).not.toMatch(/--rf-nacht-etikett:#/);
+    const jeton = (n) => REFONTE_SIDE_CSS.match(new RegExp(n + ":(#[0-9A-Fa-f]{6})"))[1];
+    const [a, p, z] = [jeton(tok[1]), +tok[2] / 100, jeton(tok[3])];
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mix = "#" + hex(a).map((c, i) => Math.round(c * p + hex(z)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
     const vor = regel(REFONTE_SIDE_CSS, ".side .side-foot .lang-sel .jw-knopf::before");
     expect(wert(vor, "color")).toBe("var(--rf-nacht-etikett)");
     // fonds releves par Playwright (pixel le plus clair sous la lueur d or ; survol = --rf-nacht-hoch)
-    for (const fond of ["#313A4A", "#2A364B", "#243049"]) expect(kontrast(tok[1], fond)).toBeGreaterThanOrEqual(4.5);
+    for (const fond of ["#313A4A", "#2A364B", "#243049"]) expect(kontrast(mix, fond)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("5 bis · au telephone, un libelle de Bereich reste DANS son bouton (le bouton se borne a la ligne, le libelle passe a la ligne)", () => {
+    expect(wert(regel(telefon, `${MB} .mod-bereich`), "max-width")).toBe("100%");
+    expect(wert(regel(telefon, `${MB} .mod-bereich`), "flex")).toBe("0 1 auto");
+    expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "white-space")).toBe("normal");
   });
 
   it("7 · a l impression, les encres claires de la tete du module reprennent l encre du papier", () => {
