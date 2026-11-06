@@ -173,12 +173,36 @@ describe("D-4 (doku-d123) · témoins : ce qui doit encore passer", () => {
   it("Vollzugriff (chefin) réécrit la pièce d'autrui (objet et KV)", async () => {
     expect({ objekt: await ueberschreibt(KONTO.chefin, "file:aud-buero"), kv: await ueberschreibtKv(KONTO.chefin, "file:aud-buero") }).toEqual({ objekt: 1, kv: 1 });
   });
-  it("vider la pièce d'autrui (dateiEntfernen) passe toujours, puis le miroir du bucket", async () => {
-    const r = await probe(() => als(KONTO.fuhrpark, async () => ({
-      kv: (await q("update public.app_state set value=null, version=version+1 where key='file:aud-buero' returning key")).length,
-      objekt: (await q("update storage.objects set metadata='{\"leer\":1}' where bucket_id='kv-dateien' and name='file:aud-buero' returning name")).length,
-    })));
-    expect(r).toEqual({ kv: 1, objekt: 1 });
+  // VERDICT C 20261106T212636Z : vider est jugé (porte nommée), remplir une clé vidée aussi.
+  const leeren = (sub, key) => probe(() => als(sub, async () => ({
+    kv: (await q("update public.app_state set value=null, version=version+1 where key=$1 returning key", [key])).length,
+    objekt: (await q("update storage.objects set metadata='{\"leer\":1}' where bucket_id='kv-dateien' and name=$1 returning name", [key])).length,
+  })).catch(() => ({ kv: -1, objekt: -1 })));
+  it("porte nommée schreiben.verwaltung (verwaltung) : vider la pièce d'autrui, puis le miroir du bucket", async () => {
+    expect(await leeren(KONTO.verwaltung, "file:aud-buero")).toEqual({ kv: 1, objekt: 1 });
+  });
+  it("porte nommée lohn.write (lohn) : vider une Lohnabrechnung ; mais pas une pièce hors paie", async () => {
+    expect(await leeren(KONTO.lohn, "file:aud-lohn-ma2")).toEqual({ kv: 1, objekt: 1 });
+    expect((await leeren(KONTO.lohn, "file:aud-buero")).kv).toBeLessThan(1);
+  });
+  it("sans porte (fuhrpark) : vider la pièce d'autrui est refusé", async () => {
+    expect((await leeren(KONTO.fuhrpark, "file:aud-buero")).kv).toBeLessThan(1);
+  });
+  it("clé vidée : ni fuhrpark ni verwaltung n'y remettent une valeur (objet et KV) ; Vollzugriff oui", async () => {
+    const r = {};
+    for (const d of ["fuhrpark", "verwaltung", "chefin"]) {
+      r[d] = await probe(async () => {
+        await q("update public.app_state set value=null where key='file:aud-buero'");
+        const objekt = await als(KONTO[d], async () => (await q("update storage.objects set metadata='{\"boese\":1}' where bucket_id='kv-dateien' and name='file:aud-buero' returning name")).length);
+        await db.exec("savepoint s");
+        let kv;
+        try { kv = await als(KONTO[d], async () => (await q("update public.app_state set value=$1, version=version+1 where key='file:aud-buero' returning key", [BOESE])).length); }
+        catch { kv = 0; await db.exec("rollback to savepoint s"); }
+        return { objekt, kv };
+      });
+    }
+    // verwaltung peut vider (porte), donc écrire l'objet d'une ligne vidée (miroir) ; jamais la ligne KV.
+    expect(r).toEqual({ fuhrpark: { objekt: 0, kv: 0 }, verwaltung: { objekt: 1, kv: 0 }, chefin: { objekt: 1, kv: 1 } });
   });
   it("renvoyer la MÊME valeur (reprise d'un envoi) passe pour un non-auteur", async () => {
     expect(await probe(() => als(KONTO.fuhrpark, async () => (await q("update public.app_state set value=$1, version=version+1 where key='file:aud-buero' returning key", [WERT])).length))).toBe(1);
@@ -199,4 +223,29 @@ describe("D-4 (doku-d123) · témoins : ce qui doit encore passer", () => {
       expect({ da, objekt, kv }).toEqual({ da: 1, objekt: 0, kv: 0 });
     } finally { await db.exec("rollback"); }
   });
+});
+
+// Bloc A6 de C.aud-doku (coord/audit-dokumente, après le VERDICT 20261106T212636Z), repris ; seuls les gestes passent sous savepoint (artefact 42501, cf. VERDICT C sur A4).
+describe("A6 · relecture D-4 : vider puis réécrire (deux gestes) ne contourne pas la garde", () => {
+  for (const d of ["fuhrpark", "qm", "statistiker"]) {
+    it(`${d} : null puis valeur fausse sur le scan LN geprüft d'autrui → refusé, et le vider seul aussi`, async () => {
+      await q("insert into public.app_state (key,value,version) values ('file:aud-ln-scan2',$1,1) on conflict do nothing", [WERT]);
+      await q("insert into storage.objects (bucket_id,name) values ('kv-dateien','file:aud-ln-scan2') on conflict do nothing");
+      const r = await probe(() => als(KONTO[d], async () => {
+        let leer = 0, neu = 0, obj = 0;
+        // doku-d123 : chaque geste sous un savepoint (un refus 42501 n'avorte plus la suite) ;
+        // « neu » est joué sur la ligne VIDÉE (la vidange est forcée hors session, puis rétablie).
+        const geste = async (sql, p) => { await db.exec("savepoint g"); try { const n = (await q(sql, p)).length; await db.exec("release savepoint g"); return n; } catch { await db.exec("rollback to savepoint g"); return 0; } };
+        leer = await geste("update public.app_state set value=null, version=version+1 where key='file:aud-ln-scan2' returning key");
+        const claims = (await q("select current_setting('request.jwt.claims', true) c"))[0].c;
+        await db.exec("reset role"); await q("select set_config('request.jwt.claims', '', false)");
+        await q("update public.app_state set value=null where key='file:aud-ln-scan2'");
+        await q("select set_config('request.jwt.claims', $1, false)", [claims]); await db.exec("set role authenticated");
+        neu = await geste("update public.app_state set value=$1, version=version+1 where key='file:aud-ln-scan2' returning key", [BOESE]);
+        obj = await geste("update storage.objects set metadata='{\"boese\":1}' where bucket_id='kv-dateien' and name='file:aud-ln-scan2' returning name");
+        return { leer, neu, obj };
+      }));
+      expect(r).toEqual({ leer: 0, neu: 0, obj: 0 });
+    });
+  }
 });
