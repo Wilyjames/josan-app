@@ -7,6 +7,19 @@
 
 ---------------------------------------------------------------------------------------------------------------
 
+## 000. VERDICTS DU TOUR 5 (arrivés 06.11 ~20:10) — prime sur §00 pour la Tâche 1
+- verwaltung (1e96664c9) : **ACCEPTÉ**, 5 mineurs (verdict-verwaltung.json). Le mineur 4 (unterkunft, finanzen,
+  dokumentationen, fuelreq, koordination encore réécrits depuis {} dans werksReset, global.js:798-849, préexistant) est
+  à TRANCHER par le coordinateur.
+- chat+backup (1468889f6) : **REJETÉ** (verdict-chat-backup.json, banc rel5-backup.test.js dans preuves-t5-chat-backup.tgz).
+  Bloquant (préexistant, aussi sur base et t4) : une clé tombée pendant la photo puis relue avec succès par un AUTRE
+  lecteur avant la fin de la photo remet la version → `h3FotoSicher` (jugé en FIN de photo) ne voit rien → filet creux,
+  le retour efface la semaine (cas X1-401, X1-503). Correctif : juger chaque clé AU MOMENT de sa lecture (l'aide h3V
+  devient une note de l'ISSUE, posée juste après le sGet sur la même ligne). Mineurs : `H3_VERSUCHT` état de module →
+  porter l'ensemble par appel (X2) ; note h3V l.838 (foto:d:) non mesurée (X4).
+- → TOUR 6 pour chat+backup seule (rouge X1 → vert, mutants, voisins, chaîne, patchs h3-t6-*, relecture de la seule
+  grappe chat+backup). Puis RENDU final.
+
 ## 00. REPRISE DU 06.11 ~19:55 Berlin — À LIRE AVANT TOUT (remplace §0, §9, §13, §14 pour l'état)
 
 ```
