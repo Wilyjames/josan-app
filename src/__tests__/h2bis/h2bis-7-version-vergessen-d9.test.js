@@ -53,4 +53,21 @@ describe("H2-bis · versionVergessen sur le chemin D9 (planung.js kvVomServerMer
     const s = W.setsAuf(K).at(-1);
     expect(s && (!s.erw || s.erw.v == null), "aucune attente sur la version 1 périmée").toBe(true);
   });
+
+  it("④ décision du coordinateur (FAIL-CLOSED) : une lecture TOMBÉE APRÈS l'oubli → l'écriture suivante ne part pas sans attente", async () => {
+    W.legeAn(K, { v: "lu" });
+    await S.sGet(K, null);                                  // version 1
+    W.fremdSchreibt(K, { v: "écrit par la porte du serveur" });   // version 2
+    S.versionVergessen(K);                                  // kvVomServerMerken
+    W.wirf(new TypeError("Failed to fetch")); await S.sGet(K, null); W.heile();   // la lecture d'après TOMBE
+    await S.sSet(K, { v: "suite" }).catch(() => {});
+    const blind = W.setsAuf(K).filter((s) => !s.erw || s.erw.v == null);
+    expect(blind, "aucune écriture sans attente").toHaveLength(0);
+    expect(W.wert(K), "la version du serveur n'est pas écrasée").toEqual({ v: "écrit par la porte du serveur" });
+    const e = JSON.parse(P.ls.getItem("ausstand:schreiben") || "{}")[K];
+    expect(e && e.json, "la saisie reste en file").toBe(JSON.stringify({ v: "suite" }));
+    await S.sGet(K, null);                                  // une lecture fraîche réussie
+    await S.ausstandSenden();
+    expect(W.setsAuf(K).filter((s) => !s.erw || s.erw.v == null), "même après : jamais à l'aveugle").toHaveLength(0);
+  });
 });
