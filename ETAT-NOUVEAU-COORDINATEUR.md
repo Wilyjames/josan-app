@@ -1,0 +1,49 @@
+# ÉTAT DU NOUVEAU COORDINATEUR (session_016ocQJaH35WqXWHrxctauHm) — tenu au fil de l'eau
+
+Dernière mise à jour : 06.11, ~19:10 (Berlin).
+
+## Prod
+- PROD = 0da52d588 / index-CQvIsAM2.js (t21), revérifiée par curl (staging, josan-cockpit.de, www). Retour arrière : 78c7a3e0d / index-BColqOPm.js.
+- Aucune migration posée le 06.11.
+
+## Décisions prises depuis la bascule
+- 19:55 · Wilfrid : clause 548 LEVÉE, flotte en claude-opus-5-5 ; Wilfrid change à la main le modèle des sessions déjà ouvertes.
+- 20:05 · hotfix Schicht = PRIORITÉ 1 ; audit des fonctions disparues = PRIORITÉ 2 ; chantiers serveur lancés tout de suite (ordre de Wilfrid).
+- 20:07 · Wilfrid (via la fenêtre d'audit) : le geste de la semaine s'appelle « Wochenplan bestätigen » (remplace 0b60cc9f6 du 03.11) → transmis au hotfix (point D).
+- dispoteam-modern : garde serveur state:dispomsgs = lot de suite, au-dessus de la tête relue, après verdict ; migration 20261106150400 réservée.
+- hygiène base : point 10 (divergenz_marken restreint à admin/master + droit diagnose) ACCORDÉ sous condition de preuve qu'aucun écran/RPC d'un autre rôle n'en dépend ; fichier 20260912155000 repris par ce lot ; 150300/150310 (copie archiv.* md5) et 150320 (marquage) accordés, purge à blanc seulement.
+
+## Migrations réservées (aucune posée)
+120000–120500 droits-fuites · 120600 et 150200 ma-erreichbarkeit · 140000, 140100, 150050, 150100 dispoteam-modern · 140200 anrufen · 150000 K3 wiedervorlage · 150300–150349 hygiène base · 150350–150399 rappels-push · 150400 dispoteam (garde dispomsgs). Prochain libre : 20261106150500.
+
+## Sessions (toutes avec pour coordinateur session_016ocQJaH35WqXWHrxctauHm)
+| Lot | Session | Branche | État |
+|---|---|---|---|
+| K3 | session_016ocQJY295s3w76JqMDAGtv | k3/* | file §9 de lots/k3.md ; attend K3-t3 |
+| dispoteam-modern | session_016ocQJYBn2TR7o9pRqGVfok | coord/dispoteam-modern | RENDU FINAL cf745b585 (vérifié), en relecture |
+| droits-fuites | session_016ocQJbqdfTHwR2rt5HfiTy | coord/droits-fuites | finit T3 |
+| anrufen-glocke | session_016ocQJbeNkd75MUyLspk1d5 | coord/anrufen-glocke | T2 accepté ; T3 935734250 à relire |
+| H2-bis | session_016ocQJa7rRhAK3XnEk2q5LX | coord/h2-bis | T7 en relecture |
+| ma-erreichbarkeit | session_016ocQJbrDtN4vZet3AEwmhf | coord/ma-erreichbarkeit | RENDU T8 1b37d2c48 (vérifié), en relecture |
+| okt | session_016ocQJXqHyNpqxUxZ1nD9gb | coord/okt-umschluesseln | T3 en relecture |
+| serene-H3 | session_016ocQJZpvTU7pHkiAcDotoW | claude/serene-cray-0ys45e | tour 5 |
+| rouges-charge | session_016ocQJZtPYz2VMJFVN2ceEe | coord/rouges-charge | points 3, 4, 6 |
+| HOTFIX Schicht (prio 1) | session_016ocQJcUQkmwy8C95j7zxxu | coord/hotfix-schicht | jetons App.jsx et requête RO à venir |
+| AUDIT fonctions (prio 2) | session_016ocQJaAVC5B7SJxvPmRGxV | coord/audit-fonctions | en cours |
+| lenteur | session_016ocQJZs6RutCVnCxQ4gSQi | coord/lenteur | plan chiffré attendu |
+| hygiène base | session_016ocQJXpkyZK8Arx4r3rh7q | coord/hygiene-base | plan reçu, mesures M5–M11 rendues |
+| rappels + push | session_016ocQJY37Na6BVX9ytVibWT | coord/rappels-push | plan attendu |
+
+## Relectures en vol (sessions)
+| Objet | Session | Preuve attendue |
+|---|---|---|
+| K3-t3 (7 branches) | session_016ocQJaQ9TpcEvwkHgvPupu | coord/preuves-k3-t3 |
+| H2-bis T7 | session_016ocQJcR17Yee3r879qh2pp | coord/preuves-h2b-t3 PREUVE-T7 |
+| okt R6 T3 | session_016ocQJZCiqmT6TTr9gcnKfh | coord/preuves-r6 PREUVE-R6-T3 |
+| dispoteam-modern final | session_016ocQJYY8NpSCDrtuYVuTqo | coord/preuves-dt-final |
+| ma-erreichbarkeit T8 | session_016ocQJZBF3SaVvPqtyg6HxG | coord/preuves-mae-t4 PREUVE-T8 |
+File : anrufen T3 (03af31c40..935734250) ; puis droits-fuites T3, hotfix, rouges-charge à leur RENDU.
+
+## À rejouer par moi
+- M8 hygiène (plan:praesenz) dans 24 h (delta des versions).
+- Comptage « Schichten de la semaine en cours sans state:wa » dès que le hotfix m'envoie la requête.
