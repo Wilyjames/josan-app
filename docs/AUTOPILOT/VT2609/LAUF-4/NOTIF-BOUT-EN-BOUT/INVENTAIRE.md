@@ -1,0 +1,44 @@
+# notif-bout-en-bout — INVENTAIRE (sans code) — 06.11.2026, base a1f95e4a4
+
+## Chaîne commune (tous les types passent par elle)
+| Maillon | Où | État |
+|---|---|---|
+| E1 émission client `sende`/`sendeAlle` (gardes `pruefeEmpfaenger`, `zielFehler`) | src/modules/notifications/repository.js:2041, :2088 | existe |
+| E2 écriture serveur `glocke_senden` (an → profils, `ma:` sans compte → Verwaltung) | 20261106140200_anrufen_glocke_melder_vom_server.sql (glocke_senden) ; `glocke_empfaenger` 20261029180800:67 | existe |
+| E2' mode `kv` : copie table par Edge `notify` seulement si `istPushAdresse` | repository.js:2341 `/^(ma:.+|konto:.+|dispo:.+)$/`, :2364 | **diverge** : `an:"dispo"` nu → cloche oui, push NON en kv ; push OUI en tables |
+| E3 cloche : lecture `glocke_meldungen`, compteur, Realtime `notifications` | repository.js:1130 ; realtimeTabellenKarte.js:6 ; hooks.js:145 (20 s) ; publication p9b:31 | existe |
+| E3' message SW « push-eingang » → rafraîchit la cloche | hooks.js:95 | existe |
+| P1 abonnement appareil (VAPID, `push_geraet_eintragen`, renouvellement) | push.js:139/:235 ; sw.js:306 ; AuthGate.jsx:679 | existe (couverture/invite = lots rappels-push, ma-erreichbarkeit) |
+| P2 horloge `push-uhr` (cron * * * * *) → Edge `push-dispatch` | 20260925090100:37 ; push_uhr_ticken 20261022221000 | existe |
+| P3 prise `push_faellige_beanspruchen` | 20261022223000:228 | **cassé** : aucun filtre `gelesen_am`/`bestaetigt_am` → un avis déjà lu dans l'app sonne quand même (et jusqu'à 6 h plus tard sur reprise) |
+| P4 envoi, regroupement ≥3, purge 404/410 | push-dispatch/index.ts | existe |
+| P5 affichage SW (vibration, pastille, kritisch persistant) | sw.js:196 | existe |
+| P6 clic → `/?notif=<id>` | sw.js:263 ; NotificationBell.jsx:48, :130 | **partiel** : la cloche s'ouvre, l'avis désigné n'est ni ouvert ni mis en avant (id ignoré) ; le résumé pousse `quelle_id` au lieu de l'id de ligne (push-dispatch sammelPayload) |
+| P7 mise à jour du SW / de l'app | sw.js:325 | **cassé** : `if (url.searchParams.has("frisch")) return;` est DANS le commentaire de la ligne → la Versionswache (versionsWache.js:62) peut recevoir la copie en cache : un téléphone garde l'ancien code de notification |
+| M  e-mail | aucune (admin-accounts = invitation / mot de passe seulement) | **manque pour tous les types** — décision Wilfrid (hors code tant que non tranché) |
+
+## Type × maillon (familles ; émetteurs : 76 fichiers, 161 appels)
+Légende : ✓ existe · ✗ manque · ⚠ cassé/partiel. Colonnes : Év.→E1 | E2 | E3 | P(push) | Clic | Mail
+| Famille / types | Émetteur | E1 | E2 | E3 | P | Clic | Mail |
+|---|---|---|---|---|---|---|---|
+| Schicht : schicht_zuweisung/_aenderung/_problem, baustelle_storniert, zuweisung_status (triggers SQL retirés : qcm_e2, audit_e6 « nur aus der App ») | App.jsx (23 appels), planSenden.js, ereignisse.js:455/501/185 | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Bestätigung offen / rappel J+1 J+3 (cron ma-fristen-glocken) | 20261106120600 (ma-erreichbarkeit, en vol) | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Antrag : antrag_neu/_entschieden/_rueckfrage/…, tausch_*, vorschuss_*, urlaub_freigabe, krank_im_urlaub | antraege/repository.js, abwesenheit/wirkung.js | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Chat / Mitteilung : chat_dispo, mitteilung, anschlag | ereignisse.js:1763/1829/675, dispoteam | ✓ | ✓ | ✓ | ⚠P3 (+E2' si `dispo` nu en kv) | ⚠P6 | ✗ |
+| Dokument : dokument, dokument_ablauf (cron dokumente-ablauf 06:00) | lib/dokument/ablage.js ; 20261105040000 | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| LN : ln_unterschrift_angefordert + rappels SQL | ln/unterschriftAnfordern.js ; 20261105040200/050100 | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Kraftstoff : tankbeleg_*, kraftstoff_* (23 types) | kraftstoff/repository.js, KraftstoffWaechter | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Sakra / Notfall : ma_notfall, ma_problem, ma_absage (melder serveur) | notfallSakra.js, maMeldung.js | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Material : material_*, ausgabe, rueckgabe, verbrauch, defekt_erledigt | material/repository.js, MaterialWaechter, ereignisse.js:704-1116 | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| Dispo / Aufgaben / Ziele / Entscheidungen / Rechte | koordination, statistik, ereignisse.js:1149-2063 | ✓ | ✓ | ✓ | ⚠P3 (+E2') | ⚠P6 | ✗ |
+| Unterkunft-Fristen (cron 05:47), Fuhrpark TÜV, Lohn, Verwaltung | unterkunft, fuhrpark, lohn, verwaltung | ✓ | ✓ | ✓ | ⚠P3 | ⚠P6 | ✗ |
+| push_fehlt (hebdo), push_probe | rappels-push (en vol) ; 20261022224000 | ✓ | ✓ | ✓ | ✓ | — | ✗ |
+
+Aucun type « sans cloche » trouvé : chaque domaine nommé émet. Les défauts sont TRANSVERSES (P3, P6, P7, E2'), ils touchent tous les types à la fois.
+
+## Plan des bancs et correctifs (fichiers libres de tout lot en vol)
+1. **P3** — banc pglite `src/__tests__/notif-bout-en-bout/p3-gelesen-sonnt-nicht-pglite.test.js` : un avis lu (ou accusé) avant la prise n'est PAS pris ; un avis non lu l'est. Rouge sur la base. Correctif : migration `20261107120000_notif_gelesen_sonnt_nicht.sql` (`push_faellige_beanspruchen` + `gelesen_am is null and bestaetigt_am is null and abgelehnt_am is null`, `push_ergebnis='gelesen_vorher'`), non posée.
+2. **P7** — banc unitaire `sw-frisch.test.js` : le SW laisse passer `?frisch=` au réseau. Correctif : sw.js:325 sur deux lignes.
+3. **P6** — banc unitaire `tieflink-oeffnet-die-meldung.test.jsx` : `?notif=<id>` ouvre la cloche ET met l'avis en tête/en évidence (id de ligne ou `quelle_id`). Correctif : NotificationBell.jsx (+ logic.js).
+4. **E2'** — banc unitaire : en `kv`, `an:"dispo"` suit la même règle push qu'en tables. Correctif : PUSH_ADRESSE (repository.js:2341) — seulement si le comptage (Q1) montre `read_from.notifications = kv` en prod ; sinon, déclaré sans objet.
+5. **Mail** — rien sans décision.
