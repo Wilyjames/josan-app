@@ -1,6 +1,6 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : EN COURS (volet Büro & absences rendu ; droits, calcul chantier, exports/clôture/retenues en cours).
+État : EN COURS (volets Büro/absences et calcul chantier rendus ; droits et exports/clôture/retenues en cours). Bancs calcul : lancer avec `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
@@ -12,7 +12,17 @@ Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `np
 | L-m1 | Mineur | Urlaubsanspruch | 24/12 j sans prorata entrée/sortie en cours d'année. | recette dans volet |
 | L-m2 | Mineur | buero.js:1240 | Fiche Büro sans `vertrag` → clé « vollzeit » absente de la grille → Urlaub payé quel que soit le réglage. | recette dans volet |
 | L-m3 | Mineur | buero.js (Fixgehalt) | En Fixgehalt, grille et exception « unbezahlt » sans effet. | recette dans volet |
+| L-M3 | Majeur (paie) | src/modules/lohn/nachweis.js:187/196 | Règle ajoutée « Nachtzuschlag 0–4 Uhr » 15 %, nuit 22–06 : Lohn-Monat/DATEV 193,00 €, Nachweis 182,50 € (la règle est rangée par NOM, toute règle sans colonne est perdue). Renommer « Nachtzuschlag » → « Nachtarbeit » : paie 182,50 €, Nachweis 150,00 €, colonne NZ vide. | bancs/audit-lohn-nachweis-verliert-zuschlag-ohne-spalte.test.js — ROUGE |
+| L-M4 | Majeur (paie) | src/modules/lohn/logic.js:385-387 (+ nachweis.js:325) | VMA jugé par Einsatz, pas par jour civil : 2 Einsätze de 5 h le même jour → 0 € au lieu de 8 € ; 2 × 8 h le même jour → 16 € au lieu de 8 €. | bancs/audit-lohn-vma-je-kalendertag.test.js — ROUGE |
+| L-M5 | Majeur — à trancher | src/lib/lohn.js:1011 (`lnZuschlagVersionen`) | Depuis le 01.09.2026, ÜZ 25 % au-delà de 8 h payé le mois même EN PLUS de l'Aufbau AZK (Schicht 06–18 → +15 €) ; contraire au Wortlaut 154 et au commentaire n°282 ; décision du 04.11 (KONFORMITAET.md) absente du Wortlaut. | recette dans volet-calcul.md |
+| L-M6 | Majeur — à trancher | zuschlagSaetze / lib/lohn.js | Feiertag un dimanche : SZ 50 % + FZ 100 % cumulés = 150 % (pas le max) ; seul le FZ est steuerfrei (R 3b LStR). | bancs/temoin-audit-lohn-feiertag-sonntag-uez.test.js (témoin : mesure le cumul) |
+| L-m4 | Mineur | src/lib/vertrag.js:163 | Défaut : Urlaub Teilzeit payé (320 € sur le cas) ; seule une surcharge en données prod le retient. | bancs/audit-lohn-urlaub-teilzeit-standard.test.js — ROUGE |
+| L-m5 | Mineur | logic.js (durée) | Schicht 24 h 07:00–07:00 payée 0 € sans alerte Prüfassistent. | bancs/audit-lohn-24h-schicht-null-euro.test.js — ROUGE |
+| L-m6 | Mineur | logic.js | ÜZ compté par Einsatz, KONFORMITAET dit « par jour ». | recette dans volet-calcul.md |
+| T-2 | témoins sans faute | calcul | Nacht, minuit, fin de mois, changement d'heure (510/390 min), Fronleichnam, Funktionszusatz sans code = 0, troncature %, Storniert. | volet-calcul.md |
 | T-1 | témoin vert | buero.js Fixgehalt Teilmonat | 17/31, 14/28, 15/31 corrects. | bancs/temoin-audit-lohn-buero-fixgehalt-teilmonat.test.js |
 
 Détail : volet-buero-absences.md.
 Non lus (volet Büro) : bueroPersonal, bueroPlausi, abwesenheitHinweise, sonderfall*, azkEinstellungen*, azkMonatsentscheidRegel (survolés) ; écrans et DATEV Büro non rejoués.
+
+Non couverts (volet calcul) : AZK et prorata du Soll chantier, Konditionen datées, statuts de bout en bout.
