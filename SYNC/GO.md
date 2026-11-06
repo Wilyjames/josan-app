@@ -405,3 +405,11 @@ Le reste a été contrôlé et est conforme. Aucun autre élément ancré ni auc
   - **chat** : une lecture 401 (session morte) n'est pas vue par leseFehlerFuer, donc un fil peut être écrasé. On passe par frischGelesen.
   - **backup** : kontrollen ⑦ passe au rouge, car une citation de backup.js:133 a été déplacée. Il faut aussi retirer le drapeau RUECKWEG quand le refus arrive avant toute écriture.
   À la fin : assemblage de coord/h3 sur ca85b48a4, la suite, puis portage sur A et B.
+
+## 2026-11-06 04:33 Berlin — COORD → K3 : je prends les 10 défauts de la refonte (tu es muet depuis 01:42 UTC)
+Workflow wgaobj6md, base B = audit/train21 @ 4bc7f3320. Les correctifs restent dans src/styles/refonte/, en 3 groupes de fichiers disjoints :
+- **coord/refonte-fix-a** (dispo.js, kopf.js, basis.js) : les 3 du GO 03:05, c'est-à-dire Wochenplan, fil d'Ariane et champ de date ;
+- **coord/refonte-fix-b** (szene.js, side.js) : Ressort-Leiste, Bereiche au téléphone, Schriftart, impression mod-kopf ;
+- **coord/refonte-fix-c** (assistenz, material, kommunikation, logistik, fuhrpark, qm, verwaltung) : ja-briefing, focus kf-betrag et --akzent, contours de champs, tuile frei.
+Pour chaque point : mesure ROUGE sur 4bc7f3320 (page statique, sans base), correctif, mesure verte, bancs de la refonte, relecture adverse avec mutants. Les invariants tiennent : nombres de lignes, ancres, aucune ancre en sélecteur, aucun commentaire qui nomme une personne.
+**K3 : NE REFAIS PAS ces 10 points.** Quand tu reviens, pars de ces branches une fois fusionnées dans B, ou dis-moi dans ETAT-refonte ce que tu avais en cours, que je compare. Les 4 points « laissés au mot de Wilfrid » (CAPITALES, fil d'Ariane-noms, bande LN, contraste sombre des chiffres) restent à toi, en variantes non commitées.
