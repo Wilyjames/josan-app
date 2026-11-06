@@ -38,7 +38,7 @@ import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
+import { sGet } from "../../lib/storage.js"; import { urlaubFreigabenLesen } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -286,6 +286,29 @@ export function waSchluesselImText(week, eins, name) {
   const namen = zellNamenImText(eins, name);
   return namen.length ? namen.map((n) => wKey(week && week.tag, n)) : [wKey(week && week.tag, name)];
 }
+/** Tour 6 (B1', B1'', décision de la coordination) — UNE CLÉ state:wa VAUT POUR
+ *  TOUTES LES CELLULES DE SON NOM. On ne l'écrit donc que si TOUTES les cellules
+ *  ouvertes de la semaine portant ce nom (tous maId confondus, sans maId compris)
+ *  sont dans le texte envoyé — un texte porte les Einsätze dont le nom est celui
+ *  d'un destinataire (`gleicherName`). Sinon la clé n'est pas écrite et ces
+ *  cellules restent « à envoyer » : le cas se voit, il ne disparaît pas. Au tour
+ *  5, wa.me vers « Maxi Muster » (ma-1, cellule « Max Muster » le mercredi)
+ *  écrivait `max muster` : le vendredi de l'homonyme ma-2 passait pour reçu. */
+export function waSchluesselSchreibbar(week, eins, empfaenger, kandidaten) {
+  const tag = week && week.tag;
+  const an = (empfaenger || []).filter(Boolean);
+  const draussen = new Set();
+  for (const e of eins || []) {
+    const roh = e && (e.zellName || e.name);
+    if (!roh) continue;
+    if (!an.some((n) => gleicherName(e.name, n))) draussen.add(wKey(tag, roh));
+  }
+  return [...new Set(kandidaten || [])].filter((k) => !draussen.has(k));
+}
+/** Les clés que le lien wa.me d'UN destinataire écrit. */
+export function waSchluesselZuSchreiben(week, eins, name) {
+  return waSchluesselSchreibbar(week, eins, [name], waSchluesselImText(week, eins, name));
+}
 const zellSicht = (e) => (e && e.zellName ? { ...e, name: e.zellName } : e);
 
 /** Tour 2 (M3) — la fiche d'un destinataire : par le maId que ses Schichten
@@ -331,6 +354,8 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  de l'Einsatzleitung. Injectables pour le banc ; sinon la porte les relit
   //  juste avant d'envoyer (une lecture ratée n'enlève personne).
   antraege = undefined, freigaben = undefined,
+  //  Tour 6 (M1') : l'état de lecture que la ligne montre (« fehler » ⇒ pas de relecture, aucun Urlaub n'écarte)
+  freigabenStand = undefined, freigabenLesen = urlaubFreigabenLesen,
   //  04.11.2026 · AUD-D05-G2-008 (suite) — les REFUS : une Schicht que l'homme a
   //  refusée (conf2 « abgelehnt », motif donné) ne lui est pas renvoyée comme
   //  « à confirmer ». `statusMap` (Map id → { st }) injectable ; sinon relu.
@@ -344,7 +369,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  AUD-D05-G2-008 : une Schicht couverte par une AU bestätigt ou un Urlaub
   //  freigegeben ne part plus (« 6 eingeplante Mitarbeiter » comptait le malade
   //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
-  const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday });
+  const abwesend = await abwesenheitsLeser({ antraege, freigaben, freigabenStand, freigabenLesen, monday: week && week.monday });
   const abgelehnt = await abgelehntLeser({ week, statusMap });
   const { eins: einsaetze, namenVon } = personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
     (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e)), stammdaten);
@@ -375,7 +400,8 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (state:wa ne les porte pas) et le prochain clic les reprend.
   let waOk = true;
   try {
-    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); ficheName.forEach((f) => { ws[wKey(week.tag, f)] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
+    const schreibbar = new Set(waSchluesselSchreibbar(week, einsaetze, add.map((a) => a.name), [...add.map((a) => wKey(week.tag, a.name)), ...[...ficheName.values()].map((f) => wKey(week.tag, f))]));   //  Tour 6 (B1') : jamais une clé dont une cellule n'est dans aucun texte parti
+    const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
     const rw = await rueckmeldung(waZusage, "state:wa");
     waOk = !!(rw && rw.ok);
   } catch (e) { console.warn("[plan] state:wa", e); waOk = false; }
@@ -406,13 +432,20 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
 }
 /** 04.11.2026 · AUD-D05-G2-008 — le prédicat « couvert par une absence
  *  accordée » ; relit les deux magasins quand l'appelant ne les donne pas. */
-export async function abwesenheitsLeser({ antraege = undefined, freigaben = undefined, monday = null } = {}) {
+//  Tour 6 (M1') — la porte lit les freigaben par la MÊME source que la ligne
+//  (urlaubFreigabenLesen, avec son état) et suit la MÊME doctrine
+//  (planAusschluss) : lecture tombée — ou déjà tombée à l'écran
+//  (`freigabenStand: "fehler"`) — ⇒ un Urlaub n'écarte personne. Au tour 5,
+//  `sGet` rendait null et l'Urlaub genehmigt écartait Anna au clic, alors que la
+//  ligne la comptait.
+export async function abwesenheitsLeser({ antraege = undefined, freigaben = undefined, monday = null,
+  freigabenStand = undefined, freigabenLesen = urlaubFreigabenLesen } = {}) {
   let a = antraege, f = freigaben;
   if (a === undefined) { try { a = await sGet("state:antraege", []); } catch { a = []; } }
-  if (f === undefined) {
-    try { const v = await sGet("state:verwaltung", null); f = (v && v.urlaubFreigaben) || null; } catch { f = null; }
+  if (f === undefined && freigabenStand !== "fehler") {
+    try { const r = await freigabenLesen(); f = r && r.stand === "gelesen" ? (r.freigaben || {}) : undefined; } catch { f = undefined; }
   }
-  return abwesenheitsPruefer({ antraege: Array.isArray(a) ? a : [], freigaben: f, monday });
+  return planAusschluss({ antraege: Array.isArray(a) ? a : [], freigaben: f, monday });
 }
 /** AUD-D05-G2-008 : la Schicht a-t-elle été REFUSÉE par son homme ? (conf2 de la semaine ;
  *  une lecture ratée n'enlève personne). */

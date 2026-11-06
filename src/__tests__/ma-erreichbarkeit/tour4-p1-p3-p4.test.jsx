@@ -85,6 +85,22 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
   // Tour 5 (B1) : la règle du tour 4 (« toutes les clés du maId ») est REMPLACÉE —
   // elle déclarait reçu un mardi absent du texte. Le banc du tour 5
   // (tour5-b1-m1-m4.test.jsx) porte la règle « seuls les noms DANS le texte ».
+  // Tour 6 (B1') — L'ASSERTION SUPPRIMÉE AU TOUR 5, REMISE : jamais une clé
+  // partagée avec un homonyme. (Le lien wa.me passe par waSchluesselZuSchreiben ;
+  // repli sur la fonction du tour 5 pour que le banc rougisse sur 458f3af59.)
+  it("homonyme : marquer « Maxi Muster » n'écrit PAS la clé « Max Muster », partagée avec ma-2", () => {
+    const schreib = PS.waSchluesselZuSchreiben || PS.waSchluesselImText;
+    const W2 = woche(); W2.blocks[0].pers.push({ perDay: [{}, {}, {}, {}, {}, {}, {}] }); W2.blocks[0].days[3] = tp();
+    W2.blocks[0].pers[3].perDay[3] = z("Maxi Muster", "ma-1");
+    const roh = PS.planSendenEinsaetze(W2);
+    expect(schreib(W2, roh, "Max Muster")).toEqual([wKey(TAG, "Max Muster")]);
+    expect(schreib(W2, roh, "Maxi Muster")).toEqual([wKey(TAG, "Maxi Muster")]);
+    // sur les Einsätze de l'écran (personenKanon) : ma-1 et ma-2 partagent le nom « Max Muster »,
+    // ma-1 porte aussi « Maxi Muster » — le texte de « Max Muster » porte les trois cellules
+    const kanon = PS.personenKanon(roh, STAMM).eins;
+    expect(schreib(W2, kanon, "Max Muster").sort()).toEqual([wKey(TAG, "Max Muster"), wKey(TAG, "Maxi Muster")].sort());
+    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur).map(k=>[k,t]))});};");
+  });
 });
 
 describe("P4 · M5/M6 — l'absence se juge sur le nom ÉCRIT dans la cellule", () => {

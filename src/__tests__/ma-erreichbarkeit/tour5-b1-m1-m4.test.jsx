@@ -85,7 +85,7 @@ for (const [TAG, MON, mo, di] of [
 describe("B1 · l'écran WhatsApp branche CES règles (lignes remplacées)", () => {
   it("Einsätze canonisés ; « gesendet » écrit les clés du TEXTE ; « gesendet » s'affiche quand CHAQUE nom l'est", () => {
     expect(APP).toContain("const eins=useMemo(()=>personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins,[week,data.stammdaten]);");
-    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselImText(week,eins,cur).map(k=>[k,t]))});};");
+    expect(APP).toContain("const gesendet=()=>{const t=new Date().toISOString();setWaState({...waState,...Object.fromEntries(waSchluesselZuSchreiben(week,eins,cur).map(k=>[k,t]))});};");
     expect(APP).toContain("const curSent=!!cur&&waSchluesselImText(week,eins,cur).every(k=>!!waState[k]);");
     expect(APP).toContain("const nSent=names.filter(n=>waSchluesselImText(week,eins,n).every(k=>!!waState[k])).length;");
     expect(APP).toContain("const sent=waSchluesselImText(week,eins,n).every(k=>!!waState[k]);");

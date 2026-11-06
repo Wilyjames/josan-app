@@ -104,7 +104,8 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
-            eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })
+            eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
+            freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
       </div>

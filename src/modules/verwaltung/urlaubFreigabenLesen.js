@@ -16,14 +16,26 @@
 //  ligne.
 // ============================================================
 import { sGet } from "../../lib/storage.js";
-import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { leseFehlerFuer, leseFehlerMelden } from "../../lib/leseFehler.js";
+import { sitzungTotSchonGemeldet } from "../../lib/sitzung-tot.js";
 
 export const VERWALTUNG_SCHLUESSEL = "state:verwaltung";
 
-export async function urlaubFreigabenLesen({ lesen = sGet, fehler = leseFehlerFuer } = {}) {
+//  Tour 6 (m-401) : sur une session morte (401, JWT expiré), `sGet` appelle
+//  `sitzungTotMelden` et PAS `leseFehlerMelden` (storage.js) — l'écran disait
+//  « gelesen » sur une lecture qui n'a pas eu lieu. Une lecture réussie remet le
+//  garde à zéro (`sitzungWiederDa`) : s'il est encore levé APRÈS notre lecture,
+//  elle n'a pas eu lieu. On l'inscrit alors au registre leseFehler pour CETTE
+//  clé seulement, ici — `sGet` et ses autres appelants ne changent pas.
+export async function urlaubFreigabenLesen({ lesen = sGet, fehler = leseFehlerFuer,
+  sitzungTot = sitzungTotSchonGemeldet, melden = leseFehlerMelden } = {}) {
   let roh;
   try { roh = await lesen(VERWALTUNG_SCHLUESSEL, null); }
   catch { return { stand: "fehler", freigaben: null }; }
+  if (sitzungTot()) {
+    try { melden(VERWALTUNG_SCHLUESSEL, { status: 401, message: "Sitzung abgelaufen" }); } catch { /* le registre ne casse pas la lecture */ }
+    return { stand: "fehler", freigaben: null };
+  }
   if (fehler(VERWALTUNG_SCHLUESSEL)) return { stand: "fehler", freigaben: null };
   const f = roh && typeof roh === "object" ? roh.urlaubFreigaben : null;
   return { stand: "gelesen", freigaben: f && typeof f === "object" ? f : {} };
