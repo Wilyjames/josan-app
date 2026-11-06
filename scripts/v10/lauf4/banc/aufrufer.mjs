@@ -1620,6 +1620,16 @@ const SELBST_AUFLOESEND = new Set(["fuhrparkRepository.panneStatusSetzen", "unte
   "unterkunftZahlungRepository.planErzeugen", "unterkunftZahlungRepository.klaerung",
   "unterkunftEntscheidungRepository.schrittSetzen", "unterkunftEntscheidungRepository.rueckblickSetzen", "unterkunftEntscheidungRepository.kandidatEntfernen"]);
 export const AUFRUFER = {
+  // 07.11.2026 · dispoteam-modern (reprise 3, verdict A.rel-dispo) : deux portes du Dispo-Team dont la
+  // dernière position est FACULTATIVE et ne vient d'aucun geste. Dites ici, jamais devinées.
+  //  · gelesen(ich, ids, kollege) : `kollege` absent = le visa seul, sans marquer les réponses du fil vues.
+  //  · uebernehmen(alt, neu, ich) : `ich` absent = le compte de la session (sitzungsIch, nachrichtenRepository.js).
+  "dispoNachrichtenRepository.gelesen": async (e) => ({
+    args: [e && e.ich, (e && e.ids) || [], (e && e.kollege) || null],
+    objekt: { ids: (e && e.ids) || [] }, aufgeloest: "visa de lecture : ich et ids du geste, kollege facultatif (null)" }),
+  "dispoNachrichtenRepository.uebernehmen": async (e) => ({
+    args: [(e && e.alt) || [], (e && e.neu) || [], (e && e.ich) || null],
+    objekt: { neu: ((e && e.neu) || []).map((m) => m && m.id) }, aufgeloest: "la liste du Showroom : alt et neu du geste, ich = la session (null)" }),
   // 05.11.2026 · la case de la Rechte-Matrix (banc/rechte.mjs) : l'eingabe porte tout.
   "rechte.schreibrechtSetzen": async (eingabe) => ({
     args: [{ bereich: eingabe && eingabe.bereich, rolle: eingabe && eingabe.rolle, an: !!(eingabe && eingabe.an) }],
