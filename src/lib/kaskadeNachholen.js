@@ -10,50 +10,39 @@
 //  réécrivait. Boot-Bank `--waechter --kaskade` (deux cascades ouvertes comme
 //  en Prod) : 17 PATCH au seul démarrage de master, 14 à la vue suivante.
 //
-//  LA RÈGLE (même mécanisme que `alarmGlockenVormerken`/`alarmGlockenGeste`) :
-//    · ouvrir, relire l'acteur, retrouver le réseau ne font que METTRE DE
-//      CÔTÉ la reprise (`kaskadenVormerken`) — aucune requête ;
-//    · le premier geste réel de la personne (pointerdown / keydown,
-//      `isTrusted`) la lance (`kaskadenGeste`) ;
-//    · UNE reprise automatique par session d'onglet : la marque est posée
-//      AVANT le tour, dans sessionStorage, donc rechargement compris. Un refus,
-//      une coupure, un rejoueur à moitié réussi ne relancent rien dans cette
-//      session (« un refus parke »). L'intention reste OUVERTE au journal :
-//      rien n'est fermé de force, rien n'est perdu — la session suivante, ou
-//      le geste de suppression lui-même (`kaskadeLaeuftHier`), reprend.
+//  LA RÈGLE d'alors : ouvrir ne faisait que METTRE DE CÔTÉ la reprise, le
+//  premier geste réel (pointerdown / keydown, `isTrusted`) la lançait, une
+//  fois par session d'onglet.
+//
+//  ============================================================
+//  HOTFIX 06.11.2026 (incident staging, nuit du 05 au 06.11) — LE PREMIER
+//  GESTE NE LANCE PLUS RIEN. Un premier clic n'est pas une décision de
+//  reprendre une suppression : sur une semaine qui portait encore les Kästen
+//  de la Baustelle, la reprise lancée par ce clic renumérotait ist/anwesen et
+//  vidait conf du Kasten suivant (lib/baustelleCascade.js, en-tête « LA
+//  REPRISE NE PART PLUS JAMAIS D'ELLE-MÊME »). La reprise est désormais un
+//  geste EXPLICITE, après son aperçu : l'avis « Löschung unterbrochen –
+//  prüfen » de la barre (OfflineLeiste) et son bouton.
+//  Ce module reste, INERTE, parce que d'anciens appelants peuvent encore le
+//  nommer : `kaskadenVormerken` ne garde rien, `kaskadenGeste` ne lance rien.
+//  La marque de session (`KASKADE_NACHGEHOLT_KEY`) n'est plus posée ; son
+//  préfixe reste dans la liste du collecteur de diagnostic (sammler.js).
+//  Banc : src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js ④.
 // ============================================================
 
 export const KASKADE_NACHGEHOLT_KEY = "josan:kaskade:nachgeholt";
 
-let wartend = null;
-
-const sitzung = () => { try { return typeof sessionStorage !== "undefined" ? sessionStorage : null; } catch { return null; } };
-const schonNachgeholt = () => { const s = sitzung(); try { return !!s && s.getItem(KASKADE_NACHGEHOLT_KEY) === "1"; } catch { return false; } };
-const markieren = () => { const s = sitzung(); try { if (s) s.setItem(KASKADE_NACHGEHOLT_KEY, "1"); } catch { /* sans disque : `wartend` tient la page */ } };
-
-/** Met la reprise de côté pour le premier geste ; ne parle pas au serveur.
- *  Rend `true` si une reprise attend désormais. */
-export function kaskadenVormerken(lauf) {
-  if (typeof lauf !== "function" || schonNachgeholt()) { wartend = null; return false; }
-  wartend = lauf;
-  return true;
+/** Ne met plus rien de côté : rend toujours `false` (aucune reprise n'attend). */
+export function kaskadenVormerken() {
+  return false;
 }
 
-/** Le geste : lance la reprise retenue, une fois par session.
- *  Un événement synthétique (`isTrusted === false`) n'est pas un geste. */
-export function kaskadenGeste(ev) {
-  if (ev && ev.isTrusted === false) return null;
-  if (!wartend) return null;
-  const lauf = wartend;
-  wartend = null;
-  if (schonNachgeholt()) return null;
-  markieren();
-  return Promise.resolve().then(lauf);
+/** Le geste ne lance plus aucune reprise : rend toujours `null`. */
+export function kaskadenGeste() {
+  return null;
 }
 
-/** Pour les bancs. */
+/** Pour les bancs : efface une marque de session laissée par une version précédente. */
 export function _kaskadenNachholenVergessen() {
-  wartend = null;
-  const s = sitzung();
-  try { if (s) s.removeItem(KASKADE_NACHGEHOLT_KEY); } catch { /* rien */ }
+  try { if (typeof sessionStorage !== "undefined") sessionStorage.removeItem(KASKADE_NACHGEHOLT_KEY); } catch { /* rien */ }
 }

@@ -27271,7 +27271,7 @@
       "symbole": [
         {
           "datei": "src/lib/baustelleCascade.js",
-          "symbol": "baustelleKaskadenWiederaufnehmen"
+          "symbol": "baustelleKaskadeWiederaufnehmen"
         },
         {
           "datei": "src/lib/kaskade-journal.js",
@@ -27279,7 +27279,7 @@
         },
         {
           "datei": "src/components/OfflineLeiste.jsx",
-          "symbol": "kaskadenNachholen"
+          "symbol": "kaskadenLesen"
         }
       ],
       "pruefen": "À l'écran, sous mitarbeiter ; ancre einsatzleiter-plan-baustelle-supprimer : Après plusieurs chargements de page de suite, l'audit des suppressions et le journal des cascades ne gagnent plus une ligne par chargement, et la garde de chargement (S1) ne constate plus d'écriture au chargement sous des profils qui n'ont rien supprimé.",
@@ -27313,7 +27313,7 @@
         },
         {
           "datei": "src/lib/baustelleCascade.js",
-          "symbol": "baustelleKaskadenWiederaufnehmen"
+          "symbol": "baustelleKaskadeWiederaufnehmen"
         }
       ],
       "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-plan-fuhrpark-lecture : Après suppression d'un chantier, la liste des véhicules du Fuhrpark compte exactement les mêmes véhicules qu'avant, y compris quand le magasin est encore au format tableau nu ; l'audit continue de nommer state:fuhrpark parmi les clés traversées mais inchangées.",
