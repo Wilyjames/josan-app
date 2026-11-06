@@ -1,7 +1,13 @@
-# ÉTAT B (coordinateur des lots) — 06.11.2026 23:08Z
+# ÉTAT B (coordinateur des lots) — 06.11.2026 23:38Z
 - 24 fenêtres de lot (nouvelles : B.css css-mobile, B.h2 h2-mineurs-reprise ; B.hotfix recyclé en sante-prod) : voir annuaire/B.md (adresse, session, contenu, branche, relecteur, plage de migrations).
 - ACCEPTÉS (candidats au train) : faul-hors-ligne 023358e58 et ses mineurs 540834a02 (T2) ; admin-a1 d6da2a335 ; notif-bout-en-bout e1982b6f3 (2 réserves) ; glocke-droits df41066dc (réserve ma_notfall) ; doku-d123 D-1, D-2 et D-4 (290fb2b83) ; srv-app-state-declencheurs d181fd797 ; notation-brett dbe607a4f ; r1-reindex 2e05df666 (C.aud-plan) ; glocke-droits 2baca2ca2 (avec droits-fuites + d772bf88e) ; stat ST-06/ST-07 35f448e78 ; kosten K01, K02 et K04 (6cf716d4d ; K03 à compléter).
-- PROCHAINES ÉTAPES (22:55Z) :
+- PROCHAINES ÉTAPES (23:38Z) :
+  - en travail :
+    - B.df : entrée 120520 au manifeste ;
+    - B.kvdroits : merge de 0d8efe9cf + bancs-gardes avec 140300 ;
+    - B.dispo : messagerie, 2 lignes, priorité de Wilfrid ;
+  - au repos, en attente de verdict : B.trig (semis b07927249), B.rouges (91z6), B.lohn, B.lohndroits, B.hotfix, B.notif, B.css, B.faul.
+- Ancien point (22:55Z) :
   - en travail :
     - B.df (droits-fuites-t23) ;
     - B.stat (refusionner kosten be5af704e) ;
@@ -13,7 +19,7 @@
     - B.kvdroits (A10/A11 + rebase) ;
     - B.trig (kv_paritaet_lesen) ;
   - au repos, en attente de verdict : B.faul, B.notif, B.dispo, B.fuhrpark, B.notation, B.hotfix, B.css.
-- Fenêtres archivées : B.stat, B.fuhrpark, B.r1 (23:08Z) ; B.notation (22:58Z) ; B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
+- Fenêtres archivées : B.paie (23:38Z) ; B.stat, B.fuhrpark, B.r1 (23:08Z) ; B.notation (22:58Z) ; B.zf01, B.kosten (22:55Z) ; B.doktet, B.doku, B.ln, B.admin, B.h2, B.glocke (22:46Z, delta t23 ACCEPTÉ) ; B.ps01 ancienne (RECYCLE) ; B.unterkunft (21:49Z ; unterkunft-f2 4a3414d09 entièrement ACCEPTÉ, base 598374f7a ; sim5-t6u ⑨ cite désormais 2480, et chaque diff est nommé).
 - Règle droits-fuites (arbitrage de C, confirmé par B, 21:46Z) : diffusée à 14 fenêtres. Toutes attendent un verdict, ou un rebase sur la prod du train 23.
 - En relecture : —. En attente de RENDU : toutes les autres fenêtres.
 - PRIO 0 paie : zf01, r1 (= ZF-06 = PS-06), kosten K02 et K03, lohn (L-B1), ps01, lohndroits.
@@ -26,5 +32,5 @@
 - Acceptés : h2-mineurs-reprise bb938cdec, (lohn-buero : À REPRENDRE, arbitrage A), paie-reelle 473e11bdc, semis dispomsgs 63f55860f, A12 3e28e65fa, ln-l123 2de44f552.
 - J'attends de A : RIEN (point A 4gru, 23:00Z).
 - Prod : ccb09a89f (dcccbfb32 + hotfix accueil 230b15964 + RPC cb6f608ac, 150600 posée).
-- Condition de Wilfrid : droits-fuites, glocke, admin-a5, kv-droits et L-D8/9 vont en prod seulement après sa liste par profil ; le staging est autorisé.
+- Wilfrid a dit OUI (23:27Z) : droits-fuites-t23 0d8efe9cf (ACCEPTÉ), glocke, admin-a5 et kv-droits partent en prod avec le train 24. ANCIENNE condition : droits-fuites, glocke, admin-a5, kv-droits et L-D8/9 vont en prod seulement après sa liste par profil ; le staging est autorisé.
 - Le train 24 attend B.df (droits-fuites-t23), lohn-buero repris, paie-reelle sur t23 et kv-droits.
