@@ -8,7 +8,7 @@
 
 | # | Gravité | Fichier:ligne | Constat | Banc |
 |---|---|---|---|---|
-| ZF-06 | **BLOQUANT (paie fausse, heures attribuées à un autre)** | `src/legacy/App.jsx:9466-9478` (`delPersonenZeile` : `pers.splice` puis renumérotation), `src/lib/schichtSpeicher.js:13` (`DUPLIKATION_SCHICHT_SPEICHER` = conf2 + durchfuehrung seulement), clé positionnelle `src/lib/woche.js:813` | Effacer une ligne de personne d'un Kasten renumérote les confirmations et les constats, PAS `state:ist` ni `state:anwesen` (clé `<semaine>_<bi>_<d>_<pi>`) : l'Ist confirmé de la rangée effacée est payé à la personne qui monte, et chaque rangée suivante hérite de celui du dessus. | `bancs/zf06-zeile-loeschen-ist-rutscht.test.js` (2 rouges, 2 témoins) |
+| ZF-06 | **BLOQUANT (paie fausse, heures attribuées à un autre)** | `src/legacy/App.jsx:9466-9478` (`delPersonenZeile` : `pers.splice` puis renumérotation), `src/legacy/App.jsx:8562-8566` (duplication de Kasten : même liste sans `state:ist`), `src/lib/schichtSpeicher.js:13` (`DUPLIKATION_SCHICHT_SPEICHER` = conf2 + durchfuehrung seulement), clé positionnelle `src/lib/woche.js:813` | Effacer une ligne de personne d'un Kasten renumérote les confirmations et les constats, PAS `state:ist` ni `state:anwesen` (clé `<semaine>_<bi>_<d>_<pi>`) : l'Ist confirmé de la rangée effacée est payé à la personne qui monte, et chaque rangée suivante hérite de celui du dessus. | `bancs/zf06-zeile-loeschen-ist-rutscht.test.js` (3 rouges, 3 témoins) |
 | ZF-01 | **Majeur (paie)** | `src/lib/lohn.js:826` (`istEinsatz`), `:664-700` (`zuschlaegeFuer`), `:1053` (`netMinutes`) | Une Ist-Zeit qui commence de l'autre côté de minuit par rapport au plan est datée du jour du PLAN : les minutes vécues glissent d'un jour, le Sonntags-/Feiertagszuschlag tombe (ou se pose sur le mauvais jour). | `bancs/zf01-ist-nach-mitternacht-verliert-sonntag.test.js` (2 rouges, 1 témoin vert) |
 | ZF-02 | **Majeur (saisie perdue + message faux)** | `src/lib/storage.js:2337-2338` (`ausstandSelbstErledigenRoh`), `:2343-2352` (`serverStandHolen`) | Ist saisi HORS LIGNE par un MA : si quiconque a écrit une AUTRE case de `state:ist` pendant la coupure, le rejeu est refusé (42501) et mis au Papierkorb ; la fusion à trois voies n'est jamais tentée. Le MA lit « keine Berechtigung — nicht gespeichert ». | `bancs/zf02-ist-offline-nachsenden.test.js` (PGlite ; ① rouge, ⓪ ② témoins verts) |
 | ZF-03 | **Majeur (paie, signal perdu)** | `src/modules/zeitbefund/abrechnung.js:539-549` (`doppelwert`), `src/modules/zeitbefund/repository.js:459-520` (`istSetzen`, aucune cloche) | Ist corrigé et confirmé APRÈS le décompte du Lohn-Manager : la paie reste au décompte (voulu), mais l'écart reste affiché 0 et personne n'est prévenu — l'heure corrigée n'est jamais vue. | `bancs/zf03-ist-nach-abrechnung-still.test.js` (1 rouge, 1 témoin) |
@@ -30,8 +30,13 @@ Le commentaire de `schichtSpeicher.js:21-27` affirme que seuls deux magasins por
 `baustelleCascade.js:1840` remappe pourtant déjà `state:ist`, `state:anwesen`, `state:psaq` quand
 un BLOC change d'indice — la rangée a été oubliée.
 
-**Banc.** `zf06-…` : témoin (avant effacement chacun a ses heures) ; témoin (`state:ist` absent
-des magasins renumérotés, rendu intact) ; 2 rouges (Bert lit 19:00 ; Carl lit 13:00).
+**Même trou à la duplication d'un Kasten.** `w.blocks.splice(bi+1,0,cp)` décale tous les Kästen
+suivants ; la réindexation (App.jsx:8562-8566) couvre hinweise, les magasins « pipe » et
+durchfuehrung, pas `state:ist`/`state:anwesen` (clé `_<bi>_`). Bert (Kasten 1, Ist 07–13) passe en
+Kasten 2 : il retombe au plan (07–15), et la copie insérée en Kasten 1 lit ses heures.
+
+**Banc.** `zf06-…` : 3 témoins verts ; 3 rouges (effacement : Bert lit 19:00, Carl lit 13:00 ;
+duplication : Bert lit 15:00).
 
 ## ZF-01 — l'Ist après minuit perd le dimanche (Majeur, paie)
 

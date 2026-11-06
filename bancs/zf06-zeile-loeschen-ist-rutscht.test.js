@@ -10,6 +10,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { befundKarte } from "../../modules/zeitbefund/leser.js";
 import { istEinsatz } from "../../lib/lohn.js";
 import { nachZeilenLoeschungReindexieren, DUPLIKATION_SCHICHT_SPEICHER } from "../../lib/schichtSpeicher.js";
+import { nachDuplikationReindexieren } from "../../lib/baustelleCascade.js";
 
 const zelle = (name, maId) => ({ gemeldet: name, maId, funktion: "100" });
 const woche = (pers) => ({ tag: "2026-11-02", monday: new Date(2026, 10, 2),
@@ -51,3 +52,21 @@ describe("ZF-06 · Personenzeile löschen", () => {
     expect(istVon(w, ist, "Carl Clever").bis).toBe("15:00");   // prod : 13:00 — Carl perd 2 h
   });
 });
+
+// Même trou à la DUPLICATION d'un Kasten (App.jsx:8562-8566 : la liste des magasins
+// réindexés ne contient ni state:ist ni state:anwesen ; `w.blocks.splice(bi+1,0,cp)`).
+describe("ZF-06 bis · Kasten duplizieren", () => {
+  const kasten = (titel, pers) => ({ titles: ["", titel], days: [{}, { uhrzeit: "07:00-15:00" }],
+    pers: pers.map((p) => ({ perDay: [null, p] })) });
+  const w2 = (blocks) => ({ tag: "2026-11-02", monday: new Date(2026, 10, 2), blocks });
+  const IST2 = { "2026-11-02_1_1_0": { von: "07:00", bis: "13:00", st: "ok" } };   // Bert, Kasten 1
+  it("témoin : avant duplication, Bert (Kasten 1) a 07–13", () => {
+    expect(istVon(w2([kasten("Nord", [ANNA]), kasten("Süd", [BERT])]), IST2, "Bert Beispiel").bis).toBe("13:00");
+  });
+  it("après duplication du Kasten 0, Bert (désormais Kasten 2) garde 07–13", () => {
+    const ist = nachDuplikationReindexieren({ weekTag: "2026-11-02", speicher: { "state:ist": IST2 } }, 0)["state:ist"];
+    const w = w2([kasten("Nord", [ANNA]), kasten("Nord", [CARL]), kasten("Süd", [BERT])]);
+    expect(istVon(w, ist, "Bert Beispiel").bis).toBe("13:00");   // prod : 15:00 (plan) — et Carl, dans la copie, lit 07–13
+  });
+});
+
