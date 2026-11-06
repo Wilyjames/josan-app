@@ -27,8 +27,9 @@ collisions, traces au Verlauf, boucle de fusion, journal local, Papierkorb. Patr
 banc ROUGE d'abord, correctif, VERT, MUTANT tué. On ne monte jamais une borne : on corrige la cause.
 
 - **Clause 548 (modèles)** : levée pour toute la flotte par le propriétaire (trace : `SYNC/GO.md:116` sur
-  `coord/sync-fenetres`). Pied de commit de la flotte : `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
-  et `Claude-Session: <URL de ta session>`. Aucun identifiant de modèle ailleurs dans le texte.
+  `coord/sync-fenetres`). Pied de commit : le même que le dernier commit de
+  `coord/h2-bis` (`git log -1 --format=%B coord/h2-bis | tail -2`), avec l'URL de TA session dans `Claude-Session:`.
+  Aucun identifiant de modèle ailleurs dans le texte.
 - **Tour 3** (rejet de `c5a76011a`, brief `SYNC/REPRISE-gate-sweep/H2-BIS-TOUR3.md`, commit `f4ec957f0`) :
   MAJ-1 (> 200 conflits sans copie locale → rien ne part), m1 (cause `spur_zu_gross`, seules les fusions
   ABOUTIES comptent comme boucle), m2 (ausstandBestaetigen ne vide le compteur qu'après vérification), m3
