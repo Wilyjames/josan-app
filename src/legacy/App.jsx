@@ -14096,7 +14096,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
-      </table></div></Sec><Sec n="h/W" t="VERTRAGLICHE WOCHENSTUNDEN — JE MITARBEITER (STUNDENKONTO)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
+      </table></div></Sec><Sec n="h/W" t="Vertragliche Wochenstunden — je Mitarbeiter (Stundenkonto)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
     {/* EXT-08b : la section se pose quand la page l approche (racine = la fenetre) ; deep-link : tout de suite ; impression : tout */}<SichtbarBlock key={satzZiel&&satzZiel.t||"-"} hoehe="calc(62vh + 230px)" sofort={!!(satzZiel&&satzZiel.name)}><Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
@@ -17506,7 +17506,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </div>
     {radar.length>0&&<Sec n="!" t="ABWEICHUNGS-RADAR">
       {radar.map((r,i)=><div key={i} className="warnrow" style={{borderLeftColor:r.c}}>{r.t}</div>)}</Sec>}
-    <Sec n="↗" t="EINNAHMEN JE WOCHE" sub="Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
+    <Sec n="↗" t="Einnahmen je Woche" sub="Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
       <LineChart labels={proWoche.map(w=>w.tag)} fmt={euro}
         series={[
                  {name:"Einnahmen",color:C.green,values:proWoche.map(w=>w.ein)}]}/></Sec>
@@ -17544,7 +17544,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     {tab==="renta"&&<>
     <div className="hint" data-testid="finanzen-rentabilitaet-in-der-statistik" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}><span style={{flex:1}}>{tt("Gewinn und Marge je Baustelle, Kunde und Zeitraum rechnet nur die Statistik (Rentabilität je Baustelle) — mit allen Kosten: Lohn, Kraftstoff, Material, Unterkunft, Kfz, Pauschalen.")}</span>
       {kannStatistik&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={()=>goto("rentab")}>{tt("Zur Statistik")}</button>}</div>
-    <Sec n="FN" t={`SELBSTKOSTEN JE FUNKTION · ${label.toUpperCase()}`}
+    <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab Daten).`}>
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">h</th><th className="r">{tt("Selbst €/h → Ziel")}</th></tr></thead>
         <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>);})}</tbody></table></div></Sec>
@@ -19276,7 +19276,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
-        </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="MODULE JE PROFIL — KEIN · LESEN · SCHREIBEN · LESEN + SCHREIBEN" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
+        </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="Module je Profil — kein · Lesen · Schreiben · Lesen + Schreiben" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
     <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.

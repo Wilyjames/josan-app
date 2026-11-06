@@ -1100,7 +1100,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
       {ansicht === "kalender" && selIso &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">•</span>
-            <span className="sec-t">{tt("AUFGABEN AM")} {tagLbl(selIso)} ({tagListe.length})</span>
+            <span className="sec-t">{tt("Aufgaben am")} {tagLbl(selIso)} ({tagListe.length})</span>
             <span className="grow" />
             <button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button>
           </div>

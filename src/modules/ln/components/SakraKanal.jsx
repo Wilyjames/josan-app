@@ -99,7 +99,7 @@ export default function SakraKanal({ data, mich, toast }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span><span className="sec-t">{tt("SAKRA-Kanal — Gruppe mit allen SAKRAs und BÜPs")}</span></div>
       <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
       <div className="sec-b">
         <div className="kanal">

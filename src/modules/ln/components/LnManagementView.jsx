@@ -1241,11 +1241,11 @@ export default function LnManagementView(props) {
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
         {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("Tage komplett")}</div>}
-      </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t={`LEISTUNGSNACHWEISE · AUSGABE · EINGANG · BEARBEITUNG · ZUORDNUNG · ${week.tag}`} anker="ln.ausgabe-rueckgabe" rf="rf-ln-ausgabe-rueckgabe" sub="Vier Menüs: was an die Mitarbeiter ausgegeben ist (vorbereitet in der App oder Papier), was zurückgekommen ist, die Bearbeitung (zu prüfen, angenommen, abgelehnt) und die Zuordnung zum Leistungszeitraum. Jede Zeile öffnet ihre Dateien und klappt alle Werkzeuge der Box auf."> {/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) : die Werkzeuge sind BoxCard und EintragCard dieses Schirms, unverändert. */} <LnZentrale boxen={boxen} lnState={lnState} nav={arNav} onKw={arOnKw} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} boxKarte={(box) => BoxCard(box)} schichtKarten={(box) => (mgmt.liste || []).filter((e) => e.bi === box.bi && (["eingereicht", "abgelehnt"].includes(e.lnStatus) || (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)))).map((e) => EintragCard(e))} /> <details className="ln-done" style={{ marginTop: 12 }}><summary className="fns">{tt("Wochenübersicht Ausgabe ↔ Rückgabe (alle Baustellen, nach KW)")}</summary> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </details> </Sec>}
+      </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t={`Leistungsnachweise · Ausgabe · Eingang · Bearbeitung · Zuordnung · ${week.tag}`} anker="ln.ausgabe-rueckgabe" rf="rf-ln-ausgabe-rueckgabe" sub="Vier Menüs: was an die Mitarbeiter ausgegeben ist (vorbereitet in der App oder Papier), was zurückgekommen ist, die Bearbeitung (zu prüfen, angenommen, abgelehnt) und die Zuordnung zum Leistungszeitraum. Jede Zeile öffnet ihre Dateien und klappt alle Werkzeuge der Box auf."> {/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) : die Werkzeuge sind BoxCard und EintragCard dieses Schirms, unverändert. */} <LnZentrale boxen={boxen} lnState={lnState} nav={arNav} onKw={arOnKw} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} boxKarte={(box) => BoxCard(box)} schichtKarten={(box) => (mgmt.liste || []).filter((e) => e.bi === box.bi && (["eingereicht", "abgelehnt"].includes(e.lnStatus) || (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)))).map((e) => EintragCard(e))} /> <details className="ln-done" style={{ marginTop: 12 }}><summary className="fns">{tt("Wochenübersicht Ausgabe ↔ Rückgabe (alle Baustellen, nach KW)")}</summary> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </details> </Sec>}
 
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
       {seg === "zeitraum" &&
-        <Sec n="06" t={`BAUSTELLEN­BOXEN OHNE LN · ${week.tag}`}
+        <Sec n="06" t={`Baustellen­boxen ohne LN · ${week.tag}`}
           sub="Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.">
           {boxArbeit.length
             ? boxArbeit.map((box) => BoxCard(box))
@@ -1259,7 +1259,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
       {seg === "lnw" &&
-        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN" anker="ln.lnw-vorbereitung" rf="rf-ln-lnw-vorbereitung"
+        <Sec n="LNW" t="Leistungsnachweis vorbereiten" anker="ln.lnw-vorbereitung" rf="rf-ln-lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
               brouillon retomberait sur le prévu et partirait à la signature
@@ -1317,7 +1317,7 @@ export default function LnManagementView(props) {
       {/* Les fils restés ouverts sur une Schicht désormais complète : la
           décision finale se prend ici, sinon nulle part. */}
       {seg === "offen" && klaerNachzuegler.length > 0 &&
-        <Sec n="❓" t="OFFENE KLÄRUNGEN — SCHICHT BEREITS VOLLSTÄNDIG"
+        <Sec n="❓" t="Offene Klärungen — Schicht bereits vollständig"
           sub="Fragen an die Einsatzleitung, deren Schicht LN und RE inzwischen hat. Ein Faden bleibt offen, bis er mit einer Entscheidung geschlossen ist — er verschwindet nicht mit der Baustelle aus der Arbeitsliste.">
           {klaerNachzuegler.map((e) => EintragCard(e))}
         </Sec>}
@@ -1327,7 +1327,7 @@ export default function LnManagementView(props) {
            seulement le planning initial. Lecture seule ; les questions
            passent par la Klärung (accrochée à la Schicht). ---------- */}
       {seg === "praesenz" &&
-        <Sec n="⚖" t={`PRÄSENZ — PLAN ⇄ REALITÄT · ${week.tag}`}
+        <Sec n="⚖" t={`Präsenz — Plan ⇄ Realität · ${week.tag}`}
           sub="Die wirklich Anwesenden, Ersatz und echte Zeiten (Block 7) — die Grundlage der LN-Prüfung. Fragen über die Klärung an die Einsatzleitung.">
           {/* 06.09.2026 — l'onglet reste en LECTURE ici (aucun setter n'est
               passé : le module n'ouvre plus ses champs sans eux), et il lit le
@@ -1508,7 +1508,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
       {seg === "verlauf" &&
-        <Sec n="⟲" t={`VERLAUF — WER HAT WAS GETAN (${verlauf.length})`}
+        <Sec n="⟲" t={`Verlauf — wer hat was getan (${verlauf.length})`}
           sub="Jede Aktion des LN-Managements (Prüfung, Ablehnung, Neu-Zuordnung, Löschung). Einsehbar für Administrator, Geschäftsführung und Teamleiter.">
           {verlauf.length
             ? <div className="ln-verlauf">{verlauf.map((v) => {
@@ -1772,7 +1772,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         <Kpi l="Baustellenkästen belegt" v={proKasten.length} c={C.blue} />
       </div>
 
-      <Sec n="⛽" t="TANKBELEGE OHNE KASTEN — ZUORDNEN"
+      <Sec n="⛽" t="Tankbelege ohne Kasten — zuordnen"
         sub="Vom Kraftstoff übergebene Tankbelege. Jeder Tankbeleg wird einem Baustellenkasten zugeordnet — mit erklärender Notiz. Mehrere Tankbelege dürfen zum selben Kasten gehören.">
         {offen.length
           ? offen.map((b) => Row(b))
@@ -1780,7 +1780,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
       </Sec>
 
       {proKasten.length > 0 &&
-        <Sec n="🛠" t={`TANKBELEGE PRO BAUSTELLENKASTEN (${proKasten.length})`}
+        <Sec n="🛠" t={`Tankbelege pro Baustellenkasten (${proKasten.length})`}
           sub="Mehrere Tankbelege je Baustellenkasten — mit Notiz. Bearbeiten oder Zuordnung aufheben jederzeit möglich.">
           {proKasten.map((g) => (
             <div key={g.key} className="ln-card">

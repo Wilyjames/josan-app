@@ -546,7 +546,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>
       {filterMonat && <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
-          <span className="sec-t">{tt("MONATSÜBERSICHT")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
+          <span className="sec-t">{tt("Monatsübersicht")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
         <div className="sec-b"><MonatsRaster raster={raster} /></div>
       </section>}
       <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}

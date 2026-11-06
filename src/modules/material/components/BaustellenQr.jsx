@@ -65,13 +65,13 @@ export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", we
   };
   if (!baustellen.length) return (
     <section className="sec no-print" data-anker="material.baustellen-qr">
-      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Ausgabe-QR je Baustelle")}</span></div>
       <div className="sec-b"><div className="empty"><span className="empty-ic">🏗</span>{tt("Keine aktive Baustelle — noch kein Ausgabe-QR-Code nötig.")}</div></div>
     </section>
   );
   return (
     <section className="sec no-print" data-anker="material.baustellen-qr">
-      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("AUSGABE-QR JE BAUSTELLE")} ({baustellen.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Ausgabe-QR je Baustelle")} ({baustellen.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Ein QR-Code je Baustelle: scannen, Materialien und Mengen wählen, Ausgabe buchen. Der Artikel-QR dient nur noch zur Identifikation.")}</div>
         <div className="mat-qr-grid">

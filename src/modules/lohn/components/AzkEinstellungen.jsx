@@ -152,7 +152,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("GILT IM MONAT")} {ab}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("Gilt im Monat")} {ab}</span></div>
         <div className="sec-b"><div className="table-scroll"><table className="tbl"><tbody>
           {Object.keys(AZK_FELDER).filter((f) => f !== "startSaldo").map((f) => (
             <tr key={f}><td>{tt(AZK_FELDER[f].label)}</td>

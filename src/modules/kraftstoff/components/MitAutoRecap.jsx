@@ -148,7 +148,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
-        <span className="sec-t">{tt("PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO")}</span></div>
+        <span className="sec-t">{tt("Plan der Woche (Lesen) — nur Mitarbeiter mit Auto")}</span></div>
       {/* `sec-b` : la respiration commune a toutes les sections. */}
       <div className="sec-b">
       <div className="kf-per no-print">

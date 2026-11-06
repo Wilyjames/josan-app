@@ -139,7 +139,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
   return (
     <section className="sec kfv" data-anker="kraftstoff.verbrauch">
       <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
-        <span className="sec-t">{tt("VERBRAUCH DER WOCHE — SCHÄTZUNG UND AUSZAHLUNG")}</span></div>
+        <span className="sec-t">{tt("Verbrauch der Woche — Schätzung und Auszahlung")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Schätzung kommt aus dem Wochenplan: jede Schicht mit Auto, hin und zurück, mal den Verbrauch des zugeordneten Fahrzeugs. Jede Auszahlung für eine Schicht der Woche wird abgezogen; Fahrten außerhalb des Plans zählen getrennt.")}</div>
         <div className="kfv-wahl no-print" data-anker="kraftstoff.verbrauch-woche-wahl">

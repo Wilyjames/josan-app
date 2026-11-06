@@ -405,7 +405,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
       {/* ---------- Vorschläge refusés (abgelehnt) ---------- */}
       {abgelehnt.length > 0 &&
-        <Sec n="✕" t={`ABGELEHNTE VORSCHLÄGE (${abgelehnt.length})`}
+        <Sec n="✕" t={`Abgelehnte Vorschläge (${abgelehnt.length})`}
           sub="Vom LN-Management abgelehnte Zuordnungs-Vorschläge. Nichts wurde zugeordnet. Jederzeit manuell zuordnen oder wieder als Vorschlag aufnehmen.">
           {abgelehnt.map((e) => (
             <div key={e.key} className="rg-card abgelehnt">
@@ -429,7 +429,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
         </Sec>}
 
       {/* ---------- File manuelle ---------- */}
-      <Sec n="✋" t={`MANUELLE ZUORDNUNG — STORNO · SAMMEL · MEHRDEUTIG (${manuelle.length})`}
+      <Sec n="✋" t={`Manuelle Zuordnung — Storno · Sammel · mehrdeutig (${manuelle.length})`}
         sub="Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder mehrere Treffer). Hier ordnet das LN-Management manuell zu.">
         {manuelle.length ? manuelle.map((e) => (
           <div key={e.key} className="rg-card manuell">

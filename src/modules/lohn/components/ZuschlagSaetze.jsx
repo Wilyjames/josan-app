@@ -58,7 +58,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
   return (
     <section className="sec" data-testid="zuschlag-saetze">
       <div className="sec-h"><span className="sec-n">%</span>
-        <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
+        <span className="sec-t">{tt("Zuschlagssätze ab Datum — Nacht · Sonntag · Feiertag · ÜZ · Verpflegung")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder Zuschlag in % vom Grundlohn (ab 01.11.2026 ; davor vom Stundensatz mit Funktionszusatz) oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
         {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}

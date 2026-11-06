@@ -80,7 +80,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
 
   return (
     <section className="sec" data-anker="erloes-schirm">
-      <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("ERLÖS JE SCHICHT — RECHNUNGSAUSGANG → SCHICHT, GELDEINGANG → BAUSTELLE")}</span></div>
+      <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
       <div className="sec-sub">{tt("Die Nummer kommt immer aus dem Rechnungsausgang. Der Geldeingang der Rechnung geht an die Baustelle der Schicht.")}</div>
       <div className="sec-b">
         {!weekProp && weeks.length > 1 &&

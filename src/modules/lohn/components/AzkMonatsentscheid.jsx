@@ -73,7 +73,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
 
   return (
     <section className="sec" data-testid="azk-monatsentscheid">
-      <div className="sec-h"><span className="sec-n">{secIkone("⏱")}</span><span className="sec-t">{tt("AZK-ENTSCHEID")} · {monthLabel(monat)}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("⏱")}</span><span className="sec-t">{tt("AZK-Entscheid")} · {monthLabel(monat)}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Vorschlag nach den Regeln: Aufbau wird im Folgemonat ausgezahlt (Lohnart 1008); aus dem AZK-Konto wird nur in einem Monat unter dem Soll ausgeglichen, sonst wird der Saldo vorgetragen. Der Lohnmanager entscheidet je Monat und Mitarbeiter; Abbau höchstens bis zum Saldo, Konto nie unter 0.")}</div>
         {monatZu && <div className="hint" data-testid="azk-entscheid-eingefroren">🔒 {tt("Monat geschlossen — der Entscheid ist mit dem Abschluss eingefroren. Monat wieder öffnen, um ihn zu ändern.")}</div>}

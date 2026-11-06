@@ -241,7 +241,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   return (
     <section className="sec" data-anker="material-je-baustelle" ref={selbstRef} tabIndex={-1}>
       <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span>
-        <span className="sec-t">{tt("MATERIAL JE BAUSTELLE")} ({gruppen.length}{(() => { const mit = gruppen.filter((g) => (g.mengeOffen || 0) > 0).length; return mit !== gruppen.length ? ` · ${mit} ${tt("mit Material draußen")}` : ""; })()})</span>{/* AUD-D09-303 (04.11.2026) : « 12 Baustellen mit Material » en tête, « (20) » ici — les 20 comptent aussi les Baustellen seulement planifiées ou soldées ; le titre dit désormais les deux */}
+        <span className="sec-t">{tt("Material je Baustelle")} ({gruppen.length}{(() => { const mit = gruppen.filter((g) => (g.mengeOffen || 0) > 0).length; return mit !== gruppen.length ? ` · ${mit} ${tt("mit Material draußen")}` : ""; })()})</span>{/* AUD-D09-303 (04.11.2026) : « 12 Baustellen mit Material » en tête, « (20) » ici — les 20 comptent aussi les Baustellen seulement planifiées ou soldées ; le titre dit désormais les deux */}
         <span className="grow" />
         <span className={"kf-chip " + (zaehler.positionenOffen ? "orange" : "gruen")} data-anker="material-offene-rueckgaben-zaehler">
           ↩ {zaehler.positionenOffen} {tt("offen")}</span>

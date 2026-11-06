@@ -156,7 +156,7 @@ function PersonenTabelle({ eintraege, darf, gewaehlt, umschalten }) {
 function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
   return (
     <details className="sec ukb-buch" data-anker="unterkunft.bedarf.adressbuch">
-      <summary className="sec-h"><span className="sec-n">{secIkone("📒")}</span><span className="sec-t">{tt("ADRESSBUCH : UNTERKÜNFTE UND VERMIETER")} ({unterkuenfte.length})</span></summary>
+      <summary className="sec-h"><span className="sec-n">{secIkone("📒")}</span><span className="sec-t">{tt("Adressbuch : Unterkünfte und Vermieter")} ({unterkuenfte.length})</span></summary>
       <div className="sec-b">
         <div className="ukb-aktionen">
           {onNeu && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.neu" onClick={onNeu}>＋ {tt("Neue Unterkunft anlegen")}</button>}
@@ -183,7 +183,7 @@ function Schnittstellen({ speicher }) {
   const [geo, setGeo] = useState(() => geoEinstellungLesen(speicher));
   return (
     <details className="sec ukb-buch" data-anker="unterkunft.bedarf.schnittstellen">
-      <summary className="sec-h"><span className="sec-n">{secIkone("🔌")}</span><span className="sec-t">{tt("ADRESS-SCHNITTSTELLEN")}</span></summary>
+      <summary className="sec-h"><span className="sec-n">{secIkone("🔌")}</span><span className="sec-t">{tt("Adress-Schnittstellen")}</span></summary>
       <div className="sec-b">
         <div className="hint">{tt("Karte, Route und « in der Nähe suchen » sind Links : sie öffnen die Adresse im Browser, die App sendet nichts.")}</div>
         <label className="ukb-schalter">

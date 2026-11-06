@@ -100,7 +100,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
     <div className="kf-lt mat-abgleich" data-anker="mat.abgleich">
       <section className="sec" data-anker="mat.abgleich.artikel">
         <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
-          <span className="sec-t">{tt("LAGER-ABGLEICH")}</span>
+          <span className="sec-t">{tt("Lager-Abgleich")}</span>
           <span className="sec-act fns">{sicht.zeilen.length} {tt("Artikel geplant")}</span>
         </div>
         <div className="sec-b">

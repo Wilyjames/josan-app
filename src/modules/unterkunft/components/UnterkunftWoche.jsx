@@ -83,7 +83,7 @@ export default function UnterkunftWoche({ unterkuenfte = [], zuordnungen = [], w
         {S.ohneBett ? ` · ⚠ ${zahlDe(S.ohneBett)} ${tt("ohne Bett")}` : ""}{S.konflikte ? ` · ${zahlDe(S.konflikte)} ${tt("Konflikte")}` : ""}
       </div>
       {lage.konflikte.length > 0 && <section className="sec" data-anker="unterkunft.woche.konflikte">
-        <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span><span className="sec-t">{tt("KONFLIKTE DIESER WOCHE")} ({lage.konflikte.length})</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span><span className="sec-t">{tt("Konflikte dieser Woche")} ({lage.konflikte.length})</span></div>
         <div className="sec-b">{lage.konflikte.map((k, i) => <div key={i} className="hint" data-konflikt={k.art}>{k.text}</div>)}</div>
       </section>}
       {gruppen.map((g) => g.label
@@ -91,7 +91,7 @@ export default function UnterkunftWoche({ unterkuenfte = [], zuordnungen = [], w
           {g.eintraege.map((h) => <HausKarte key={h.id} h={h} tage={lage.tage} />)}</ModulGruppe>
         : g.eintraege.map((h) => <HausKarte key={h.id} h={h} tage={lage.tage} />))}
       <section className="sec" data-anker="unterkunft.woche.bedarf">
-        <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("BEDARF AUS DEM PLAN")} ({bedarf.length})</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Bedarf aus dem Plan")} ({bedarf.length})</span></div>
         <div className="sec-b">
           {bedarf.length ? <div className="table-scroll"><table className="tbl tbl-karten"><thead><tr>
             <th>{tt("Baustelle")}</th><th>{tt("Ort")}</th><th className="r">{tt("eingeplant")}</th><th className="r">{tt("mit Bett")}</th><th>{tt("ohne Bett")}</th><th>{tt("Prüfen")}</th>

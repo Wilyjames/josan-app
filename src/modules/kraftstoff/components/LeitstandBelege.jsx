@@ -529,7 +529,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       return (
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
-            <span className="sec-t">{tt("TATSÄCHLICHER VERBRAUCH — VON TANK ZU TANK")} ({gemessen.length})</span></div>
+            <span className="sec-t">{tt("Tatsächlicher Verbrauch — von Tank zu Tank")} ({gemessen.length})</span></div>
           <div className="sec-b">
             <div className="hint">
               {tt("Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).")}
