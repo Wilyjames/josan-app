@@ -138,3 +138,7 @@ RENDU final unique à la coordinatrice : liste des commits depuis 073e02c4c, pat
 
 ### Pied de commit
 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` puis `Claude-Session: <URL de TA session>`.
+
+## MISE À JOUR 06.11 ~21:30 — RESTE fait (prime sur « RESTE » ci-dessus)
+Tout le RESTE est fait et poussé sur `coord/dispoteam-modern` (voir TABLEAU/DISPOTEAM-MODERN.md, dernière ligne) : m5, m7, m6 (+ kit sur coord/dispoteam-pose 7e0a10ac6), commits de dispomsgs-garde ramenés par cherry-pick -x (coord/dispomsgs-garde intacte), m3 dans 150400, FAKTEN des 8 portes (7 nommées + `zuruecknehmen` de h2-bis), recalage kontrollen. Ordre de pose : 140000 → 140100 → 150050 → 150100 → 150400. Reste chez la coordinatrice : la chaîne à la pose (gate-sweep.json, LIENS, jours) et les comptes de m4-rejeu-des-presumes si la chaîne les déplace.
+
