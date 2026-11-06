@@ -61,6 +61,11 @@ vi.mock("../../supabase.js", () => ({
       if (globalThis.__rpcPanne === nom) return { data: null, error: new Error("refus simulé") };
       if (nom === "baustellen_loeschlauf_oeffnen") return { data: "11111111-2222-3333-4444-555555555555", error: null };
       if (nom === "baustelle_tabellen_loeschen") return { data: { zeilen: 7 }, error: null };
+      // HOTFIX 06.11.2026 : le verrou des mois clos rend une LISTE, la sonde un TEXTE, comme le
+      //  vrai serveur — un `null` y est désormais une lecture tombée, qui arrête la cascade
+      //  avant l'intention (incident staging, point 1 ; audit prod H1.2).
+      if (nom === "baustelle_lohnmonate_gesperrt") return { data: [], error: null };
+      if (nom === "app_state_probe") return { data: "ok", error: null };
       return { data: null, error: null };
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
