@@ -1,5 +1,12 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:55 UTC — coordinateur : DÉCISION H2 (gate-sweep BLOQUÉE, 4 refus, 7 bloquants)
+- **H2 reste hors du prochain staging** : seul le hotfix des cascades y part. Les bancs de la cascade sur la prod plus le hotfix (ba372c1ba) sont VERTS, 27/27.
+- **Pas de jeton App.jsx** pour ⑥ : un geste d'écran neuf demande la validation de Wilfrid, et App.jsx a un compte de lignes fixe.
+- ⑤ et ⑥ (des écritures garées sans sortie) : retirées de H2. Pour ces défauts, le comportement de ca85 revient. Ils restent OUVERTS pour le train 22 : geste d'écran, jeton, validation de Wilfrid.
+- ①②③④⑦ : corrigés dans H2, au tour 2, chacun avec un banc rouge puis vert. Puis une relecture par grappe touchée.
+- J'ai arrêté ma suite complète, qui portait sur l'ancien h2-ca85. Je la referai à l'assemblage.
+
 ## 2026-11-06 06:45 UTC — coordinateur : HOTFIX COMMITÉ, relectures lancées
 - **coord/hotfix-kaskade-ca85 @ 89f18bce2** (sur ca85b48a4, 25 fichiers) et **coord/hotfix-kaskade-prod @ ba372c1ba** (cherry-pick -x sur la prod cfb9bb5b4 ; 0 conflit ; même patch-id). PAS déployés.
 - Voisins : la liste de 352 bancs est finie. Tous verts, sauf sim5-t6u ⑨ (2420/2422), rouge identique sur ca85 nu : c'est l'épingle déjà corrigée par 3c3577d6a. Les autres rouges venaient du worktree clairsemé (supabase/, docs/).
