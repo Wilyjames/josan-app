@@ -443,7 +443,7 @@ import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.js
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
+import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js";
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -4033,7 +4033,7 @@ function Dispo(props){
   // est RENDU passe par `dispoSitzung`, qui confronte ce choix à la liste
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
-  useRechteStand();const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
+  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
@@ -16448,7 +16448,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
   const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
-  const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
+  const toggleAb=async(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
     // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
     // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
@@ -16465,12 +16465,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // désormais le MOIS TRAVAILLÉ, chaque journée avec sa fonction, à sa date —
       // même porte que le module (lohn/repository.js#gearbeiteteFunktionen) et que
       // son bandeau ; un Pflicht ferme toujours tout.
-      const gesperrt=m&&(()=>{
+      const pruefen=()=>{
         const A=rows[namensSchluessel(m.name)]||rows[namensSchluessel(name)];
         const eins=((A&&A.rows)||[]).map(r=>({funktion:clean(r.funktion),datum:r.date||null})).filter(x=>x.funktion&&x.datum);
         const docs=(vwLohn.maDokumente||[]).filter(d=>d&&d.mitarbeiterId===m.id&&!d.deletedAt);
-        const p=maPlanbarFuerEinsaetze(docs,vwLohn.dokumentTypen||[],eins,sd,new Date());
-        return p&&!p.planbar?p:null;})();
+        const p=maPlanbarFuerEinsaetze(docs,vwLohn.dokumentTypen||[],eins,sd,new Date(),{maId:m.id});
+        return p&&!p.planbar?p:null;};const gesperrt=m&&(medizinVerdeckt()?await medizinVorab(pruefen):pruefen());   // DROITS-FUITES B2 tour 2 : sans les pièces médicales, la porte attend le oui / non du serveur, puis juge
       if(gesperrt){
         // n°377 : ce refus est nommé à l'homme — il portait la clé
         // minuscule, comme la ligne au-dessus de lui. `m` EST la fiche
