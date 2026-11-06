@@ -1,0 +1,4 @@
+T-401-photo-dabord · n=2 | refus=null | après retour KW39=null
+T-401-ecran-dabord · n=2 | refus=ederherstellung nicht vollständig lesbar (plan:week:KW39)). Es wurde nichts überschrieben. | après retour KW39=non joué
+T-503-photo-dabord · n=2 | refus=null | après retour KW39=null
+T-503-ecran-dabord · n=2 | refus=ederherstellung nicht vollständig lesbar (plan:week:KW39)). Es wurde nichts überschrieben. | après retour KW39=non joué
