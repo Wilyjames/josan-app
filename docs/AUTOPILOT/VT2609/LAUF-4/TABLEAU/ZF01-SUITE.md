@@ -21,3 +21,9 @@ Branche coord/zf01-suite, partie de coord/zf01 (ZF-01 fusionné). Alertes C.aud-
 - Rouges de C (zf03, zf04, zf05) : 4 rouges → verts.
 - Bords : zf03-schluss-und-glocke, zf03-glocke-ist-nach-abrechnung (+ZF-04 cloche), zf04-marke-und-schluss-raender.
 - Mutants : 8/8 tués.
+
+## Contre-épreuve ZF-04 (C 06b860a06) — 06.11.2026
+- `istMarkeNachKorrektur(…, plan)` : même règle qu'`abgleichBeimSpeichern` ; PraesenzKontrolle passe `p.geplant`.
+- LohnBereich : `offeneIstZeiten` compte avec `istUnentschieden` (règle unique des deux clôtures). Changement NEUTRE en lignes (2807, verrou b13).
+- Décisions : témoin du banc zf04 de C mis à jour (il exigeait l'ancien prédicat, que la contre-épreuve interdit) ; banc R3.3 F5 aligné comme R3.3 (« offen » au lieu de null, toujours non payé).
+- Non-régression : 579 fichiers, 8869 verts ; restent k4-plus-inventar (rouge aussi sur la base a1f95e4a4) et lauf4/kontrollen ①⑦ (artefact, lignes citées).

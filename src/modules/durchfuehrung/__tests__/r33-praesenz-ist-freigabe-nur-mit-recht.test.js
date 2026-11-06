@@ -12,7 +12,7 @@ describe("R3.3 F5 Präsenz-Kontrolle: Freigabe nur mit Freigaberecht", () => {
   });
   it("Einsatzleitung: geänderte Zeit ist nicht freigegeben, der Lohn nimmt den Plan", () => {
     const st = istMarkeNachKorrektur({ rolle: "einsatzleiter", vorher: { von: "07:00", bis: "15:00", st: "ok" }, von: "07:00", bis: "19:00" });
-    expect(st).toBeNull();
+    expect(st).toBe("offen");   // 06.11.2026 · ZF-04 : la marque perdue devient « offen » (à trancher), toujours non payée (ligne suivante)
     expect(istEinsatz({ von: "07:00", bis: "15:00", net: 450 }, { von: "07:00", bis: "19:00", ...(st ? { st } : {}) }).ist).toBe(false);
   });
   it("Einsatzleitung ohne echte Änderung behält eine bestehende Freigabe", () => {
@@ -20,7 +20,7 @@ describe("R3.3 F5 Präsenz-Kontrolle: Freigabe nur mit Freigaberecht", () => {
   });
   it("der Schirm schreibt die Marke über diese Regel, nicht mehr fest „ok“", () => {
     const src = readFileSync(new URL("../components/PraesenzKontrolle.jsx", import.meta.url), "utf8");
-    expect(src).toContain("istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb })");
+    expect(src).toContain("istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb, plan: p.geplant || null })");   // ZF-04 : avec le plan
     expect(src).not.toContain('[pk]: { ...(jetzt[pk] || {}), st: "ok",');
   });
 });
