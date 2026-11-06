@@ -13,7 +13,7 @@ Pose **après le verdict**, **staging puis prod**.
 - La **cascade Baustelle** ne purge `state:dispomsgs` que pour le master (`baustelleCascade.js:1916`) ; une cascade d'un autre rôle (chefin, plan-schreiber) laisse les messages Dispo tels quels au lieu d'échouer au milieu.
 - Bancs : `dispoteam-dispomsgs-garde-pglite` ⑪, `umzug/d9-pglite`, `baustelleCascade` (MJ-C).
 - c15-38-10 ④ : 150400 retire à anon (via PUBLIC) l'exécution de `ist_testkonto` (140000) et `dispo_anzeige_vorname` (150100), fonctions pures ; entre la pose de 140000/150100 et celle de 150400, anon peut les appeler (aucune donnée lue).
-- MJ-D : 150400 sème la paire `state:dispomsgs|nachrichten` de `app_state_schreibmatrix` et les 15 lignes `nachrichten|<drole>` de `app_state_bereich_standard` (= `roles.js`), sans effet sur la garde (le trigger ferme avant).
+- MJ-D : 150400 sème la paire `state:dispomsgs|nachrichten` de `app_state_schreibmatrix` et les 15 lignes `nachrichten|<drole>` de `app_state_bereich_standard` (= `roles.js`), sans effet sur la garde (le trigger ferme avant). **20261107100100** (B.trig, train 24) sème la même chose, `on conflict do nothing` des deux côtés : les deux commutent ; au retour arrière de 150400, ne retirer ces semis que si 20261107100100 n'est pas posée.
 
 ## 1. Ordre (un fichier = une transaction, `supabase db push` ou psql `-1`)
 1. `20261106140000_dispoteam_erinnerung_sichtbar_ab.sql` — colonne `notifications.sichtbar_ab`, `ist_testkonto`, trigger `trg_10_sichtbar_ab`, minuterie push

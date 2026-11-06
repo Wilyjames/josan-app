@@ -53,6 +53,7 @@
 --    drop function if exists public._dispo_nachricht_beteiligt(jsonb, uuid, text, text);
 --    drop function if exists public._dispo_nachricht_ich();
 --    delete from public.app_state_lesematrix where grundschluessel = 'state:dispomsgs' and notiz like '150400 %';
+--    (MJ-D, nur wenn 20261107100100 NICHT gelegt ist — sie sät dasselbe :)
 --    delete from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten';
 --    delete from public.app_state_bereich_standard where bereich = 'nachrichten';
 --    app_state_lese_urteil : den Block « create or replace function public.app_state_lese_urteil »
