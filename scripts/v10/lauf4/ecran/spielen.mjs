@@ -36,14 +36,14 @@ import { fileURLToPath } from "node:url";
 import { DREHBUCH_DIR } from "../geste-schema.mjs";
 import { ZAEHLER_QUELLE } from "../../gemeinsam.mjs";
 import { tagesplan, vorgaengerOffen } from "./tagesplan.mjs";
-import { uhrQuelle, versatzFuer, uhrSetzen, berlinIso, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } from "./uhr.mjs";
-import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, kontoMail, originVon } from "./konten.mjs";
+import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } from "./uhr.mjs";
+import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, grauUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt, torGeschrieben } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, ankerAuswerten, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen, verlaufZeilenLesen,
+  refusInDerSeite, frageOffen, ankerAuswerten, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen, sichtbarDa, messen, verlaufArchivOeffnen, verlaufArchivSchliessen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, familienAufloesen, schreibAnker, letzterSchreibIndex, blindeLast, bedingungVon, messEinsetzen, messSoll } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -60,76 +60,6 @@ const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// ============================================================
-//  06.11.2026 · UNE LIGNE D'ARCHIVE DU VERLAUF, ACCEPTÉE SOUS QUATRE
-//  CONDITIONS (cause M n°2 du classement). Sur le staging, l'horloge de la
-//  page est au jour joué et la fenêtre vive du journal est remplie d'entrées
-//  datées après lui : la ligne du geste part tout de suite à l'archive, que
-//  le lecteur refusait en bloc (« verlauf-archiv »). Elle y est acceptée
-//  SEULEMENT si :
-//    1. son code (data-wert) est celui que le lecteur attend ;
-//    2. son acteur est celui du geste : l'adresse du compte est dans la ligne
-//       (werMail, VerlaufView.jsx:555) — un nom seul ne se rattache à aucun
-//       compte, et ne prouve donc rien ;
-//    3. son heure (à la minute, berlinZeit) tombe dans la fenêtre du geste,
-//       du début du geste à la fin de la mesure, sur l'horloge de la PAGE
-//       (avancée au jour joué, uhr.mjs) ou sur celle du SERVEUR :
-//       verlauf_anhaengen garde le ts client s'il est plausible, sinon now()
-//       (supabase/migrations/20261026200700_p15_verlauf_append_only.sql:24) ;
-//    4. elle n'existait pas AVANT : la mesure « avant » (même vue, archive
-//       dépliée, prise avant le premier pas) compte MOINS de lignes qui
-//       remplissent 1 à 3 que la mesure d'après. Une mesure absente, ou qui
-//       n'a pas vu toutes les lignes, n'accepte rien.
-//  Un faux PASS est pire qu'un BLOCKED : dans le doute, la ligne reste
-//  refusée, et la raison le dit.
-// ============================================================
-const VERLAUF_ZEIT = /(\d{2})\.(\d{2})\.(\d{4}),?\s+(\d{2}):(\d{2})/;
-/** L'instant (ms UTC) de la minute affichée par une ligne du Verlauf, ou null. PURE. */
-export function verlaufZeitMs(zeile) {
-  const m = VERLAUF_ZEIT.exec(String((zeile && (zeile.zeit || zeile.text)) || ""));
-  if (!m) return null;
-  const t = Date.parse(berlinIso(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}`));
-  return Number.isFinite(t) ? t : null;
-}
-const mailIn = (text, mail) => {
-  const m = String(mail || "").toLowerCase();
-  if (!m) return false;
-  const t = String(text || "").toLowerCase();
-  for (let i = t.indexOf(m); i >= 0; i = t.indexOf(m, i + 1)) {
-    const vor = t[i - 1], nach = t[i + m.length];
-    if (!(vor && /[a-z0-9._+-]/.test(vor)) && !(nach && /[a-z0-9.-]/.test(nach))) return true;
-  }
-  return false;
-};
-/**
- * La règle, PURE. `vorher` / `nachher` : { zeilen: [{ wert, zeit, text }], unvollstaendig? } ;
- * `fenster` : { realVon, realBis, seiteVon, seiteBis } en ms. Rend { ok, grund }.
- */
-export function archivZeileBelegt({ vorher, nachher, code, akteurMail, fenster }) {
-  if (!vorher || !Array.isArray(vorher.zeilen)) return { ok: false, grund: "aucune mesure « avant » du Verlauf : rien ne distingue une ligne neuve d'une ancienne" };
-  if (vorher.unvollstaendig) return { ok: false, grund: "la mesure « avant » du Verlauf n'a pas vu toutes les lignes" };
-  if (!nachher || !Array.isArray(nachher.zeilen) || nachher.unvollstaendig) return { ok: false, grund: "la mesure d'après n'a pas vu toutes les lignes du Verlauf" };
-  if (typeof code !== "string" || !code) return { ok: false, grund: "le lecteur n'attend pas un code d'action en chaîne" };
-  if (!akteurMail) return { ok: false, grund: "l'acteur du geste n'a pas d'adresse de compte" };
-  const f = fenster || {};
-  const spannen = [[f.seiteVon, f.seiteBis], [f.realVon, f.realBis]].filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && a <= b);
-  if (!spannen.length) return { ok: false, grund: "la fenêtre du geste n'est pas mesurée" };
-  const norm = (x) => String(x == null ? "" : x).normalize("NFKC").trim().toLowerCase();
-  const passt = (z) => {
-    if (norm(z.wert) !== norm(code)) return false;
-    if (!mailIn(z.text, akteurMail)) return false;
-    const t = verlaufZeitMs(z);
-    // la minute affichée couvre [t, t + 60 s[ : elle doit toucher la fenêtre
-    return t != null && spannen.some(([von, bis]) => t <= bis && t + 60000 > von);
-  };
-  const n0 = vorher.zeilen.filter(passt).length;
-  const n1 = nachher.zeilen.filter(passt).length;
-  if (n1 > n0) return { ok: true, grund: `ligne d'archive acceptée : ${n1 - n0} ligne(s) « ${code} » de ${akteurMail} dans la fenêtre du geste, absente(s) de la mesure « avant » (${n0} avant, ${n1} après)` };
-  if (n1 && n1 <= n0) return { ok: false, grund: `aucune ligne neuve : les ${n1} ligne(s) « ${code} » de ${akteurMail} dans la fenêtre existait(ent) déjà avant le geste` };
-  return { ok: false, grund: `aucune ligne « ${code} » de ${akteurMail} datée dans la fenêtre du geste` };
-}
-
 
 /**
  * LA PORTE D, ET SA SEULE LOI : ZÉRO RECETTE D'ÉCRAN SANS GESTE.
@@ -709,72 +639,11 @@ export class Spieler {
     return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
   }
 
-  /**
-   * LA MESURE « AVANT » DU VERLAUF (cause M n°2) : avant le premier pas, chaque
-   * lecteur « verlauf-zeile » qui attend un code relit SA vue, archive
-   * dépliée, puis la replie. Lecture seule, sous le compte du lecteur, et
-   * AVANT que le compte de l'acteur soit pris (le pool ne lui refermera pas
-   * son contexte en route). Rend Map(rang du lecteur -> { zeilen,
-   * unvollstaendig }) ; un lecteur dont la mesure n'a pas pu se faire n'y est
-   * pas, et aucune ligne d'archive ne lui sera acceptée (archivZeileBelegt).
-   */
-  async verlaufVorherMessen(g) {
-    const proLeser = new Map();
-    const kurz = Math.min(this.timeoutMs, 4000);
-    for (const [i, leser] of (g.lesen || []).entries()) {
-      if (!leser || leser.anker !== "verlauf-zeile" || leser.ohne !== undefined || typeof leser.wert !== "string") continue;
-      let konto;
-      try { konto = kontoFuerLeser(leser, g); } catch { continue; }
-      if (!this.kontenErlaubt(konto)) continue;
-      try {
-        // un volet à ouvrir ferait de la mesure un geste : pas de mesure, donc rien d'accepté
-        const adr = (() => { try { return schirmAdresse(leser.schirm, g.tag, { profil: leser.profil }); } catch { return {}; } })();
-        if (leser.voletAnker || adr.voletAnker) continue;
-        const e = await this.eintrag(konto);
-        const z = await this.zumSchirm(e, leser.schirm, g, leser.profil);
-        if (!z.ok) continue;
-        const zu = await verlaufArchivSchliessen(e.page, { timeoutMs: kurz });
-        if (!zu.ok) continue;
-        // LA MESURE NE DOIT RIEN LAISSER DERRIÈRE ELLE : la vue vive d'avant
-        // et celle d'après le repli doivent être la même. Une archive qui ne
-        // se replie pas (pas de « Archiv ausblenden ») laisserait ses vieilles
-        // lignes au lecteur d'après, qui les lirait comme vives : ce lecteur
-        // est alors marqué, et sa lecture ne conclura rien.
-        const live0 = await verlaufZeilenLesen(e.page);
-        const auf = await verlaufArchivOeffnen(e.page, { timeoutMs: kurz });
-        if (!auf.ok) continue;
-        let m = null, wieder = null;
-        try { m = await verlaufZeilenLesen(e.page); }
-        finally { wieder = await verlaufArchivSchliessen(e.page, { timeoutMs: kurz }).catch(() => ({ ok: false, geklickt: false, grund: "repli illisible" })); }
-        const live1 = await verlaufZeilenLesen(e.page);
-        const gleich = (a, b) => JSON.stringify((a.zeilen || []).map((z) => [z.wert, z.text])) === JSON.stringify((b.zeilen || []).map((z) => [z.wert, z.text]));
-        if (!wieder.ok || !wieder.geklickt || live0.fehler || live1.fehler || !gleich(live0, live1)) {
-          proLeser.set(i, { verunreinigt: `la mesure « avant » du Verlauf n'a pas pu replier l'archive (${wieder.ok && !wieder.geklickt ? "aucun « Archiv ausblenden » après le dépliage" : wieder.ok ? "la vue vive a changé" : wieder.grund})` });
-          continue;
-        }
-        if (m.fehler) continue;
-        proLeser.set(i, { zeilen: m.zeilen, unvollstaendig: !!m.unvollstaendig });
-      } catch { /* sans mesure « avant » : rien ne sera accepté de l'archive */ }
-    }
-    return proLeser;
-  }
-
-  /** Le jugement d'une ligne lue SEULEMENT dans l'archive, pour le lecteur de rang `i`. */
-  archivBeleg(g, i, leser, nachher) {
-    const vorher = this.verlaufVorher && this.verlaufVorher.geste === g.id ? this.verlaufVorher.proLeser.get(i) || null : null;
-    const f = this.gesteFenster && this.gesteFenster.geste === g.id ? this.gesteFenster : null;
-    const jetzt = Date.now();
-    const fenster = f ? { realVon: f.realVon, realBis: jetzt, seiteVon: f.seiteVon, seiteBis: f.seiteVon + (jetzt - f.realVon) } : null;
-    let akteurMail = null;
-    try { akteurMail = kontoMail(g.akteur && g.akteur.konto); } catch { akteurMail = null; }
-    return archivZeileBelegt({ vorher, nachher, code: leser.wert, akteurMail, fenster });
-  }
-
   /** Les lecteurs de `lesen`, chacun sous son profil. */
   async lesenSpielen(g) {
     const gelesen = [];
     let erste = null;
-    for (const [rang, leser] of (g.lesen || []).entries()) {
+    for (const leser of g.lesen || []) {
       let konto;
       try { konto = kontoFuerLeser(leser, g); } catch (err) { const x = { ...leser, ok: false, ursache: "rezept", grund: err.message }; gelesen.push(x); erste = erste || x; continue; }
       if (!this.kontenErlaubt(konto)) { gelesen.push({ ...leser, konto, ok: null, grund: "lecteur joué par l'autre machine (--konten)" }); continue; }
@@ -803,8 +672,6 @@ export class Spieler {
       if (verlaufZeile) {
         const zu = await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
         if (!zu.ok) { const x = { ...leser, konto, ok: false, ursache: "verlauf-archiv", grund: `verlauf-archiv : ${zu.grund} ; la vue vive ne peut pas être lue seule` }; gelesen.push(x); erste = erste || x; continue; }
-        const vor = this.verlaufVorher && this.verlaufVorher.geste === g.id ? this.verlaufVorher.proLeser.get(rang) : null;
-        if (vor && vor.verunreinigt) { const x = { ...leser, konto, ok: false, ursache: "verlauf-archiv", grund: `verlauf-archiv : ${vor.verunreinigt} ; la vue vive ne peut plus être lue seule` }; gelesen.push(x); erste = erste || x; continue; }
       }
       let w = this.trocken
         ? (absence
@@ -818,22 +685,15 @@ export class Spieler {
       // prouve rien (seconde relecture adverse) : l'archive porte tout
       // l'historique, et une ligne ne dit que son code d'action (data-wert),
       // donc une ligne d'une course passée, ou d'un autre jour, ferait PASS
-      // sans que CE geste ait écrit. Elle n'est acceptée que DATÉE dans la
-      // fenêtre du geste, SIGNÉE de son acteur, et ABSENTE de la mesure
-      // « avant » (archivZeileBelegt) ; sinon la lecture reste NON
-      // CONCLUANTE : BLOCKED « verlauf-archiv ».
+      // sans que CE geste ait écrit. Sans delta avant/après ni ligne datée,
+      // la lecture reste NON CONCLUANTE : BLOCKED « verlauf-archiv ».
       let archiv = null;
       let nurArchiv = false;
-      let archivUrteil = null;
       if (!w.ok && verlaufZeile) {
         archiv = await verlaufArchivOeffnen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
         if (archiv.ok) {
           const nach = await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
-          if (nach.ok) {
-            archivUrteil = this.archivBeleg(g, rang, leser, await verlaufZeilenLesen(e.page));
-            if (archivUrteil.ok) { w = nach; archiv = { ...archiv, grund: `${archiv.grund} ; ${archivUrteil.grund}` }; }
-            else { nurArchiv = true; w = { ...nach, ok: false }; }
-          } else w = nach;
+          if (nach.ok) { nurArchiv = true; w = { ...nach, ok: false }; } else w = nach;
           // et on la replie aussitôt : l'état de la vue ne survit pas au lecteur.
           await verlaufArchivSchliessen(e.page, { timeoutMs: Math.min(this.timeoutMs, 4000) });
         }
@@ -861,7 +721,7 @@ export class Spieler {
       if (nurArchiv) {
         x.ursache = "verlauf-archiv";
         x.grund = `verlauf-archiv : ${leser.anker} « ${JSON.stringify(leser.wert)} » n'est lu que dans l'ARCHIVE du Verlauf,`
-          + ` qui porte tout l'historique du même code : rien ne prouve que CE geste a écrit (${archivUrteil ? archivUrteil.grund : "ni delta avant/après, ni ligne datée"})`;
+          + " qui porte tout l'historique du même code : rien ne prouve que CE geste a écrit (ni delta avant/après, ni ligne datée)";
         erste = erste || x;
       } else if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
@@ -942,8 +802,6 @@ export class Spieler {
 
   async gesteEinmal(g, { statusParId = new Map(), heuteIds = null } = {}) {
     const t0 = Date.now();
-    this.verlaufVorher = null;          // la mesure « avant » et la fenêtre sont celles de CE geste
-    this.gesteFenster = null;
     this.aktuell = g.id;
     this.imGange = g;                   // la garde réseau note ses refus sous ce geste
     this.uhr = g.uhr;
@@ -996,12 +854,6 @@ export class Spieler {
       if (c.geprueft && c.fehlend.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `ancres absentes du balisage du banc : ${c.fehlend.join(", ")}` });
     }
 
-    // LA MESURE « AVANT » DU VERLAUF, avant le compte de l'acteur et avant le
-    // premier pas : sans elle, aucune ligne lue dans l'archive ne sera acceptée.
-    if (!this.trocken && g.tor !== null && !refusErwartet && schritte
-      && (g.lesen || []).some((l) => l && l.anker === "verlauf-zeile" && l.ohne === undefined && typeof l.wert === "string")) {
-      this.verlaufVorher = { geste: g.id, proLeser: await this.verlaufVorherMessen(g) };
-    }
     let e;
     try { e = kameraFolien(g) && !this.trocken ? await this.kameraOeffnen(g, konto) : await this.eintrag(konto); }
     catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message, ...((err.ursache || "sitzung") === "sitzung" ? { sitzungTot: konto } : {}) }); }
@@ -1030,14 +882,6 @@ export class Spieler {
           // écrire sans lire le BEWEIS à la loupe (rezepte.mjs).
           aktionsFehler = rezeptFehlt(g, this.katalog);
         } else {
-          // LE DÉBUT DU GESTE, sur les deux horloges dont une ligne du Verlauf
-          // peut être datée : la réelle, et celle de la page, que zumSchirm
-          // pose à `uhr` juste après (uhr.mjs).
-          if (!this.trocken) {
-            let seiteVon = NaN;
-            try { seiteVon = Date.parse(berlinIso(g.uhr)); } catch { seiteVon = NaN; }   // une horloge illisible : seule la fenêtre réelle reste
-            this.gesteFenster = { geste: g.id, realVon: Date.now(), seiteVon };
-          }
           const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
           if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund, ...(z.ursache === "sitzung" ? { sitzungTot: konto } : {}) };
           else {
