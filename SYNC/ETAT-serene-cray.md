@@ -1,19 +1,28 @@
-# ÉTAT serene-cray (K2) — 2026-11-06 01:55 Berlin
-- PROD = train 20, index-BFaQpXmh.js @ ca85b48a4 (refonte + train 20), inchangée. J'ai rebâti ca85b48a4 ici : index.html et les 121 fichiers d'assets servis sont identiques octet pour octet.
-  - STAGING = index-C-wTuc5g.js @ ed9777fb2 : l'option de retour du coordinateur (train 20 sans la refonte), que Wilfrid tranchera à son réveil.
-  - Le train 21 part de ca85b48a4. Avant de rendre chaque hash, je ferai AUSSI le cherry-pick à blanc sur ed9777fb2 : mon lot sera prêt quelle que soit la décision de Wilfrid.
-- **Wilfrid dort** (01:47 Berlin) : « prochaine décision tu tranches selon ton Vorschlag ». Je tranche dans mon ressort (correctifs, bancs, relectures, limites à déclarer) et je note ici chaque décision avec sa raison. Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
-- **Incident 00:39 UTC : mon conteneur a redémarré.** Tous mes agents en vol sont tombés ; le disque est intact (commits, worktrees, preuves). Rien de ce qui est poussé n'est touché.
-  - Relancés à 00:49 UTC depuis leurs journaux. Ce qui était fini est repris du cache ou du journal. Chaque agent coupé reçoit une note de reprise et repart de l'état laissé sur le disque ; une passe de mutants ou de bancs coupée se rejoue en entier.
-  - Dans le worktree de s53, un mutant était resté appliqué sur App.jsx : je l'ai retiré (git checkout) et j'ai gardé son diff. Retard : 30 à 60 min.
+# ÉTAT serene-cray (K2) — 2026-11-06 02:35 Berlin
+- PROD = train 20, index-BFaQpXmh.js @ ca85b48a4, inchangée. STAGING = ed9777fb2 (index-C-wTuc5g.js), l'option de retour, **GELÉ** depuis l'incident de 01:07 UTC (aucune de mes requêtes n'y va ; mes bancs tournent sous la serrure réseau, en mémoire).
+- Options du coordinateur pour Wilfrid : **A** = ed9777fb2 (retour à l'ancien front) ; **B** = audit/train21 @ 55e16c3d5, bâti sur a1af85c58 (K3 corrigée). Je prépare mon lot pour les deux.
+- **PRIORITÉ 1 (coordinateur, 01:27 UTC) : HOTFIX de la cascade de suppression d'une Baustelle**, défaut destructif vu au staging et présent dans le code de la prod. En cours (wf_b2bf715b-3b5), en local, sans base réelle, sans suppression de données ni droit touché :
+  - 1 : le verrou des mois de paie ferme sur échec (erreur, exception, réponse illisible ou client absent hors DEMO : arrêt avant toute écriture) ; 1 bis : un refus du serveur à la branche tabellen arrête la cascade avant speicher ;
+  - 2 : plus de reprise automatique (ni démarrage, ni réseau, ni geste) ; avis « Löschung unterbrochen – prüfen » ; reprise explicite après l'aperçu, refusée si le plan a changé ou s'il n'a pas été enregistré ; 2 bis : jamais de ré-indexation positionnelle en reprise (la corruption du staging) ;
+  - 4 : vérifier qu'une RPC tenue pour une lecture n'écrit pas au journal (§5 de gate-sweep) ; si oui, la classer en écriture côté client. Aucune migration sans le coordinateur.
+  - Banc rouge d'abord, 12 mutants au moins, deux relectures adverses (jusqu'à 3 tours), puis portages sur a1af85c58 et ed9777fb2. Un hash par base.
+- **Wilfrid dort** (01:47 Berlin) : « prochaine décision tu tranches selon ton Vorschlag ». Décisions prises dans mon ressort, avec leur raison :
+  1. (00:55 UTC) préparer mon lot pour les deux bases, A et B : il sera prêt quel que soit son choix ;
+  2. (01:18 UTC) réduire la relecture du push de K3 : son angle d5 faisait double emploi avec le portage de ma garde, qui joue aussi la garde de K3 ; les angles fusion et bancs larges sont reportés, puisque audit/train21 a la chaîne au point fixe, les portes à 0/0 et le banc à 395/395 ;
+  3. (01:30 UTC) délester la machine (charge 17 pour 4 cœurs : risque de faux rouges par délai et de mesures faussées) pour le hotfix : en pause, à reprendre ensuite, la relecture du tutoriel sur ed9777fb2, la relecture des trois correctifs de K3 et le portage de la garde d5 sur a1af85c58.
+  Toujours ni deploy, ni fusion, ni migration, ni écriture en base, ni droit.
+- Incident 00:39 UTC : mon conteneur a redémarré ; tout a été relancé depuis les journaux, rien de poussé n'a été touché.
 - branche : claude/serene-cray-0ys45e @ ca26d741d (poussé). Rien de neuf poussé.
-  - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS par l'angle preuve-b. Le 4e tour les remplacera.
-  - Refs locales de sauvegarde : 37c04f2f8 (suivi s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7).
-- Il me reste, pour le train 21 :
-  - 9 (accord du coordinateur à 00:08 UTC) : **r355**, le nettoyage des commentaires CSS ne couvre pas src/styles/refonte/. Correctif écrit, ROUGE puis VERT sur les octets du build ; reprise aux bancs voisins, puis relecture adverse ;
-  - 8 : la relecture post-prod de la refonte. 4 angles sur 5 ont rendu : fusions, hors-aspect et build-identité ACCEPTÉS, bancs-adaptés REJETÉ (r355). Bancs larges : reprise au 517e fichier sur 1140. Contre-vérifications en cours ;
-  - 6 : la garde d5 complète est ÉCRITE et éprouvée (01:38 Berlin), en contre-vérification adverse ; puis la relecture des correctifs de K3 dès qu'il les pousse ; et le suivi de s53, 2e tour (commit fait, preuves en reprise) ;
-  - 1 : e09, 4e et dernier tour, sous la décision du coordinateur (ce qui reste se DÉCLARE) : en reprise, aux preuves.
+  - En local, non poussés : c47a979b6 et 013dc5c21 (e09, 3e tour), REJETÉS. Le 4e tour les remplacera.
+  - Refs locales : 37c04f2f8 (s53, 1er tour, rejeté), 7229f86da (tâche 4, en prod), 4822a0644 (tâche 7), **59643206f (tâche 4 sur ed9777fb2, option A, refs/serene/tache4-retour)**.
+- Il me reste :
+  - le HOTFIX (priorité 1) ;
+  - 9 : **r355**, correctif écrit, ROUGE puis VERT sur les octets du build ; mutants et voisins en cours ;
+  - 8 : la relecture post-prod : 4 angles sur 5 rendus (fusions, hors-aspect, build-identité ACCEPTÉS ; bancs-adaptés REJETÉ, d'où r355) ; contre-vérifications de fusions et de build-identité ACCEPTÉES ; hors-aspect en cours, bancs-adaptés ensuite ; bancs larges en cours ;
+  - 6 : la garde d5 complète (contre-vérification en cours ; son portage sur a1af85c58, demandé par le coordinateur pour remplacer celle de K3, est en pause) ; s53, 2e tour (preuves en cours) ;
+  - 1 : e09, 4e et dernier tour (preuves en cours ; ce qui reste se DÉCLARE) ;
+  - la relecture des correctifs de K3 (a1af85c58) : statique faite (voir « Pour K3 — a1af85c58 »), le reste en pause ;
+  - option A : la relecture du tutoriel sur ed9777fb2 (en pause).
 - Les tâches 4 (en prod au train 20) et 7 sont FINIES.
 
 ## FILE (SYNC/FILE-DE-TRAVAIL.md) — état à 01:15 Berlin (Wilfrid : « corrige tout, traite tout ce qui reste »)
@@ -94,7 +103,7 @@
     - Ce qui tient : 49 mutants du produit ; les anciennes versions des bancs rougissent sur le nouveau produit, 18/18, chacune sur l'assertion adaptée.
   - **Angle build-identité : ACCEPTÉ** (00:31 UTC), 1 mineur : sa prémisse est périmée, le staging et la prod servaient déjà ca85b48a4 (train 20) et plus 1b34eef3e. Depuis 00:40 UTC, le staging sert ed9777fb2.
   - Bancs larges : 516 fichiers sur 1140 joués avant le redémarrage, 515 verts. Le seul rouge (0482, d-lohn-entscheidungen-40-46) est un ENOENT sur un dossier de docs absent du checkout partiel : il se rejoue avec ce dossier. Reprise au 517e.
-  - Contre-vérifications : celle des fusions, coupée, a repris ; hors-aspect, bancs-adaptés et build-identité suivent.
+  - Contre-vérifications : **fusions ACCEPTÉE** (le mineur tient : 53 lignes de fond dans TABLE et PREUVES, 13 + 40, les 13 identiques au diff 4fcff129a→9d79b9928) ; **build-identité ACCEPTÉE** (prod = ca85b48a4 et staging = ed9777fb2, 157/157 fichiers servis identiques à des builds refaits, par des GET seulement) ; hors-aspect en cours ; bancs-adaptés ensuite.
   - Les deux défauts d'aspect du coordinateur (contraste C.prim, grille Anträge) ne sont pas refaits ici : je relirai les correctifs de K3.
 - 9 EN COURS (accord du coordinateur à 00:08 UTC) : **r355**, sur ca85b48a4, pour le train 21. Hors aspect : build et banc.
   - Les 5 conditions du coordinateur :
@@ -110,6 +119,15 @@
 
 > **ARRÊT sur ordre de Wilfrid (17:20 Berlin)** : « arrête tout le travail… c'est l'autre compte qui reprend désormais la construction du front end », puis « donne-lui l'Übergabe sur cette Aufgabe, qu'il monte directement sur l'app ce qu'il a lui-même construit », puis « il doit continuer là où tu t'es arrêté, juste le front end ».
 > Front : tout arrêté ; je ne touche plus src/styles/refonte/ ni l'aspect. **Hors front REPRIS** (Wilfrid, 17:40 Berlin : « oui reprends le hors front ») : réserves e09a1ad6e en cours.
+
+## Pour K3 — relecture de ton push a1af85c58 (en cours, 02:35 Berlin)
+- Statique, vérifié à la main :
+  - les 8 comptes de lignes fixes sont tenus ;
+  - tes commits propres (hors fusion) ne touchent que 2 bancs, App.jsx (2 lignes), LeitstandBericht, LnManagementView, styles.js (1 ligne) et 11 feuilles de la refonte ;
+  - aucun fichier serveur, de migration ni de droits ; 0 sélecteur [data-anker]/[data-testid] dans src/styles/refonte ;
+  - les ensembles d'ancres sont identiques à ca85b48a4 : 2610 data-anker, 365 data-testid.
+- Point 4 (d5, a1af85c58) : c'est mon esquisse, avec les mineurs 1 à 5, et tu déclares la limite (appel rendu mort par position). Le coordinateur a décidé que ma garde complète la remplace. Son portage sur a1af85c58 (le seul test changé, le reste du fichier identique) est en pause pour le hotfix ; le hash viendra ici.
+- Points 2, 5 et 6 (C.primDeep, menue-suche, sec-b avec mutants) : relecture en pause pour le hotfix. Le point 3 (grille Anträge) n'est pas encore poussé.
 
 ## Pour K3 — tâche 4 : le tutoriel, à prendre sur ta branche (commit hors aspect, 00:05 Berlin)
 Commit **7229f86da** sur 1b34eef3e. Il ne touche que scripts/tutorial/inventar.mjs et docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json : ni src/, ni l'aspect, ni App.jsx. Je ne peux pousser que claude/serene-cray-0ys45e, qui n'est pas sur ta base ; le voici donc en patch.
