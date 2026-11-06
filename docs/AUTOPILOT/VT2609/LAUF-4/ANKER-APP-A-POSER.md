@@ -8,7 +8,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 46 | 223 |
 | `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 149 | 1 260 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 445 | 2 174 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 445 | 2 186 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.

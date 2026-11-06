@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T00:51:31.094Z",
+ "erzeugtAm": "2026-11-06T01:02:23.487Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -18,7 +18,7 @@
   "ancresIntrouvables": 436,
   "avecCandidate": 196,
   "sansCandidate": 240,
-  "lecturesConcernees": 1199,
+  "lecturesConcernees": 1200,
   "lecturesTotales": 13593
  },
  "parVue": {
@@ -41083,10 +41083,10 @@
    },
    "ma-tab:antr": {
     "gestes": [
+     "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3",
      "2026-11-27|mitarbeiter|au-fehlt-lesen|M10#v3",
      "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3",
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-au-fehlt#v3"
+     "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
@@ -41335,7 +41335,8 @@
    "ma-tab:antr": {
     "gestes": [
      "2026-11-26|teamleiter|funktion|teamleiter-antrag-urlaub#v3",
-     "2026-11-27|verwaltung|funktion|verwaltung-urlaub-vorlage#v3"
+     "2026-11-27|verwaltung|funktion|verwaltung-urlaub-vorlage#v3",
+     "2026-11-30|mitarbeiter|abwesenheit-urlaub|M15#v3"
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
