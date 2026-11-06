@@ -157,7 +157,8 @@ describe("tour 3 · B-2 le journal : ref objet, catégorie d'une pièce purgée,
 describe("tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed", () => {
   const ID = { geloescht: "dokument-geloescht:med-bert-g25", unklar: "dok-pruefung:med-bert-g25",
     purge: "dok-ablauf:med-purged:2026-10-01:abgelaufen", kaputt: "dok-ablauf:", frei: "dok-pruefung:frei-anna-sipo",
-    ablaufMa: "dok-ablauf-ma:med-bert-g25:2026-10-01:abgelaufen" };
+    ablaufMa: "dok-ablauf-ma:med-bert-g25:2026-10-01:abgelaufen", anfMed: "dokument-angefordert:bert-b:t-g25",
+    anfFrei: "dokument-angefordert:anna-a:t-sipo", sig: "sig-vertrag-anna" };
   beforeAll(async () => {
     const sub = (n) => KONTEN[n].sub;
     await db.exec("set session_replication_role = replica");
@@ -169,13 +170,17 @@ describe("tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed", () => {
     await ein(sub("verwaltung"), "dispo:verwaltung", "dokument_ablauf", ID.kaputt, "Bert Brandt · G25-Untersuchung");
     await ein(EXTRA.bertma, "ma:bert-b", "dokument_ablauf", ID.ablaufMa, "G25-Untersuchung — abgelaufen seit 01.10.2026");
     await ein(KONTEN.ma.sub, "ma:anna-a", "dokument_unklar", ID.frei, "SiPo-Schein : Stempel fehlt");
+    await ein(EXTRA.bertma, "ma:bert-b", "dokument_angefordert", ID.anfMed, "Bitte in der Personalakte hochladen");
+    await ein(KONTEN.ma.sub, "ma:anna-a", "dokument_angefordert", ID.anfFrei, "Bitte in der Personalakte hochladen");
+    // une cloche « dokument_* » qui n'est pas une pièce de Verwaltung (signature d'un contrat) : jamais touchée
+    await ein(sub("verwaltung"), "dispo:verwaltung", "dokument_unterschrieben", ID.sig, "Vertrag unterschrieben");
     await db.exec("set session_replication_role = origin");
   });
-  const BERT = [ID.geloescht, ID.unklar, ID.purge, ID.kaputt, ID.ablaufMa];
+  const BERT = [ID.geloescht, ID.unklar, ID.purge, ID.kaputt, ID.ablaufMa, ID.anfMed];
   const lesen = (fn) => fn(async () => (await q("select quelle_id, text from public.glocke_meldungen(null)")));
   it("la Verwaltung lit toutes ces cloches (le banc voit quelque chose)", async () => {
     const v = (await lesen((f) => als(db, "verwaltung", f))).map((r) => r.quelle_id);
-    for (const x of [...BERT, ID.frei]) expect(v, x).toContain(x);
+    for (const x of [...BERT, ID.frei, ID.anfFrei, ID.sig]) expect(v, x).toContain(x);
   });
   for (const name of ["ma", ...NICHT_MED]) {
     it(`${name} : aucune cloche de la pièce médicale de Bert, ni purgée, ni illisible`, async () => {
@@ -184,13 +189,20 @@ describe("tour 3 · B-3 / M-1 les cloches d'une pièce : fail-closed", () => {
       expect(l.map((r) => r.text).join(" ")).not.toMatch(/G25|Diabetes/);
     });
   }
+  it("un profil non médical lit encore la demande d'un type ordinaire et la cloche d'une signature (rien n'est fermé à tort)", async () => {
+    for (const name of ["teamleiter", "lohn"]) {
+      const l = (await lesen((f) => als(db, name, f))).map((r) => r.quelle_id);
+      expect(l, name).toContain(ID.anfFrei);
+      expect(l, name).toContain(ID.sig);
+    }
+  });
   it("la MA anna lit la cloche de SA pièce ordinaire (rien n'est fermé à tort)", async () => {
     const l = (await lesen((f) => als(db, "ma", f))).map((r) => r.quelle_id);
     expect(l).toContain(ID.frei);
   });
   it("Bert (le porteur) lit les siennes", async () => {
     const l = (await lesen((f) => alsSub(EXTRA.bertma, f))).map((r) => r.quelle_id);
-    for (const x of [ID.geloescht, ID.unklar, ID.ablaufMa]) expect(l, x).toContain(x);
+    for (const x of [ID.geloescht, ID.unklar, ID.ablaufMa, ID.anfMed]) expect(l, x).toContain(x);
   });
   it("glocke_zurueckziehen : Lohn ne retire pas la cloche d'une pièce purgée (il ne la voit pas)", async () => {
     const n = await als(db, "lohn", async () => (await q("select public.glocke_zurueckziehen($1::text[]) n", [[ID.purge, ID.kaputt]]))[0].n);
@@ -204,13 +216,16 @@ describe("tour 3 · M-2 state:notifv2 : aucune cloche d'une pièce n'y est posé
       { id: "dok-ablauf:med-bert-g25:2026-10-01:abgelaufen", typ: "dokument_ablauf", text: "Bert · G25" },
       { id: "dokument-geloescht:med-bert-g25", typ: "dokument_geloescht", text: "G25" },
       { id: "dok-pruefung:frei-anna-sipo", typ: "dokument_unklar", text: "SiPo" },
+      { id: "dokument-angefordert:bert-b:t-g25", typ: "dokument_angefordert", text: "hochladen" },
+      { id: "dokument-angefordert:anna-a:t-sipo", typ: "dokument_angefordert", text: "hochladen" },
+      { id: "sig-1", typ: "dokument_unterschrieben", text: "Vertrag" },
       { id: "nx-1", typ: "info", text: "Dokumentation der Baustelle" }]);
     const v = JSON.parse((await q("select value from public.app_state where key = 'state:notifv2'"))[0].value);
-    expect(v.map((x) => x.id)).toEqual(["nx-1"]);
+    expect(v.map((x) => x.id)).toEqual(["dokument-angefordert:anna-a:t-sipo", "sig-1", "nx-1"]);
   });
   it("le navigateur ne l'envoie pas (notifications/repository.js, sende)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/notifications/repository.js"), "utf8");
-    expect(src).toMatch(/\/\^dokument_\/\.test\(String\(neu\.typ \|\| ""\)\) \|\| \/\^\(dok-ablauf-ma\|dok-ablauf\|dok-pruefung\|dokument-geloescht\):\/\.test\(String\(neu\.id \|\| ""\)\)\) return neu;/);
+    expect(src).toContain('if (/^dokument_(ablauf|geloescht|unklar|ungueltig)$/.test(String(neu.typ || "")) || /^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):/.test(String(neu.id || ""))) return neu;');
   });
 });
 

@@ -819,9 +819,10 @@ $$;
 revoke all on function public.verlauf_med_verdeckt(text, text, jsonb, text) from public, anon;
 grant execute on function public.verlauf_med_verdeckt(text, text, jsonb, text) to authenticated, service_role;
 
--- Une cloche d'une pièce (dok-ablauf, dok-ablauf-ma, dok-pruefung, dokument-geloescht ; tout typ
--- dokument_*) touche-t-elle une pièce cachée à cette session ? TOUR 3 (M-1) : FAIL-CLOSED — une pièce
--- inconnue (purgée) ou une quelle_id illisible : masquée. La porteuse : « an » = ma:<elle>.
+-- Une cloche d'une pièce (dok-ablauf, dok-ablauf-ma, dok-pruefung, dokument-geloescht : la pièce ;
+-- dokument-angefordert:<maId>:<typId> : le type demandé) touche-t-elle une pièce cachée à cette session ?
+-- TOUR 3 (M-1) : FAIL-CLOSED — une pièce ou un type inconnus (purgés), une quelle_id illisible : masquée.
+-- La porteuse : « an » = ma:<elle>.
 create or replace function public.glocke_med_verdeckt(p_quelle_id text, p_an text)
 returns boolean
 language plpgsql
@@ -832,22 +833,25 @@ as $$
 declare
   m text := public.med_maske();
   v_dok text := (regexp_match(coalesce(p_quelle_id, ''), '^(?:dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):([^:]+)'))[1];
+  v_typ text := (regexp_match(coalesce(p_quelle_id, ''), '^dokument-angefordert:[^:]*:([^:]+)'))[1];
 begin
   if m = 'V' then return false; end if;
-  return public.med_stueck_verdeckt(v_dok, null, case when p_an like 'ma:%' then substr(p_an, 4) end, null, false);
+  return public.med_stueck_verdeckt(v_dok, v_typ, case when p_an like 'ma:%' then substr(p_an, 4) end, null, false);
 end;
 $$;
 revoke all on function public.glocke_med_verdeckt(text, text) from public, anon;
 grant execute on function public.glocke_med_verdeckt(text, text) to authenticated, service_role;
 
--- La cloche est-elle celle d'une pièce ? (le test bon marché, avant glocke_med_verdeckt)
+-- La cloche est-elle celle d'une pièce de Verwaltung ? (le test bon marché, avant glocke_med_verdeckt)
+-- Les autres « dokument_* » (dokument_gesendet, _unterschrieben, _laeuft_ab… : signatures, dossiers) ne
+-- portent pas de pièce médicale : pas touchées.
 create or replace function public.glocke_ist_stueck(p_typ text, p_quelle_id text)
 returns boolean
 language sql
 immutable
 as $$
-  select left(coalesce(p_typ, ''), 9) = 'dokument_'
-      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):'
+  select coalesce(p_typ, '') in ('dokument_ablauf', 'dokument_geloescht', 'dokument_unklar', 'dokument_ungueltig', 'dokument_angefordert')
+      or coalesce(p_quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):'
 $$;
 revoke all on function public.glocke_ist_stueck(text, text) from public, anon;
 grant execute on function public.glocke_ist_stueck(text, text) to authenticated, service_role;
@@ -987,7 +991,7 @@ $do$;
 -- ⑫ TOUR 3 (M-2) ---------------------------------------------------------------
 -- state:notifv2 (la copie KV des cloches) est lue en entier par les profils Dispo et par la MA. Décision
 -- du coordinateur : aucune cloche d'une pièce (glocke_ist_stueck : dok-ablauf, dok-ablauf-ma, dok-pruefung,
--- dokument-geloescht, typ dokument_*) n'y est jamais écrite — elles vivent dans la table notifications,
+-- dokument-geloescht ; dokument-angefordert d'un type médical ou inconnu) n'y est jamais écrite — elles vivent dans la table notifications,
 -- lue par glocke_meldungen (masque ⑩). Mesuré en prod (lecture seule) : 1 clé, 4952 octets, 0 « dok-ablauf »,
 -- 0 « dokument_ » — rien à nettoyer. Le garde est au serveur : toute écriture de la copie (navigateur,
 -- restauration, rejeu) la perd avant d'être posée ; le navigateur ne l'envoie plus (notifications/repository.js).
@@ -998,8 +1002,9 @@ security definer
 set search_path to 'public', 'pg_temp'
 as $$
 declare
-  v     jsonb;
-  v_neu jsonb;
+  v      jsonb;
+  v_neu  jsonb;
+  v_frei text[];
 begin
   if new.value is null or position('dok' in new.value) = 0 then return new; end if;   -- le cas courant : rien à lire
   begin
@@ -1007,9 +1012,19 @@ begin
   exception when others then return new;
   end;
   if jsonb_typeof(v) <> 'array' then return new; end if;
+  -- une demande (dokument-angefordert:<maId>:<typId>) ne dit pas la pièce : retirée seulement pour un type
+  -- qui n'est pas connu non médical ; les autres cloches d'une pièce : toujours retirées
+  if position('dokument-angefordert' in new.value) > 0 then
+    begin
+      select public.app_state_verwaltung_frei_typen(a.value::jsonb) into v_frei from public.app_state a where a.key = 'state:verwaltung';
+    exception when others then v_frei := null;
+    end;
+  end if;
   select coalesce(jsonb_agg(x.e order by x.n), '[]'::jsonb) into v_neu
     from jsonb_array_elements(v) with ordinality x(e, n)
-   where not (jsonb_typeof(x.e) = 'object' and public.glocke_ist_stueck(x.e ->> 'typ', x.e ->> 'id'));
+   where not (jsonb_typeof(x.e) = 'object' and public.glocke_ist_stueck(x.e ->> 'typ', x.e ->> 'id')
+              and not (coalesce(x.e ->> 'id', '') like 'dokument-angefordert:%'
+                       and (regexp_match(x.e ->> 'id', '^dokument-angefordert:[^:]*:([^:]+)'))[1] = any (coalesce(v_frei, '{}'::text[]))));
   if jsonb_array_length(v_neu) <> jsonb_array_length(v) then
     new.value := v_neu::text;
   end if;
