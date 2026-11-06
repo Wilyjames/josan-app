@@ -84,3 +84,10 @@ Bancs : `bancs/*.test.js` — à copier dans `src/audit-kosten/` puis `npx vites
 - Cas adverses : police sans `bis` d'un véhicule archivé → une seule position (monatsSpanne rend []) : pas de coût sans fin. Corriger un champ sans argent (n° de police) d'une police commencée dans un mois clos est refusé — MAIS déjà refusé sur a1f95e4a4 (garde du nouveau `von`, Gate Sweep ④) : pas une régression du lot ; noté comme gêne d'usage, hors périmètre.
 ### fuhrpark-f1 @ d6dea9bd6 (suite, K13) — ACCEPTÉ
 - Diff : sammler.js `vorlaeufig: !!e.panneStatus && e.panneStatus !== "erledigt"` ; aucune somme ne change. Mes bancs f1-* et k13 rejoués : 7/7 VERTS. Hypothèse de B (« ≠ erledigt » plutôt que « sans facture ») acceptée : la facture envoyée à la Leitung n'est pas la clôture.
+### unterkunft-f2 @ a47c3d221 (B.unterkunft, base train 23 598374f7a) — ACCEPTÉ (F2-1..F2-4, K10, K10b)
+- Mes 6 bancs (f2-* ×4, k10 ×2) : ROUGES sur 598374f7a, VERTS sur a47c3d221. Diff dans le périmètre (sammler.js +14, repository.js +58, bancs, 1 citation sim5 renumérotée).
+- Lu : `planAbgleichen` ne touche ni un versement reçu, ni « In Klärung », ni un mois clos ; `korrigieren(monat)` rend l'échéance d'origine due (Ist 0) et porte le versement sur le mois visé ; cloches K10 remplacées sous le même id.
+- Réserve non bloquante (mineur, hors lot) : une échéance FUTURE déjà payée d'avance garde l'ancien Soll après une hausse (« un versement reçu n'est jamais touché ») ; à revoir si la maison paie d'avance.
+
+## Rejeu sur le train 23 (598374f7a), 21:30Z
+Tous les bancs d'audit (25 fichiers, 30 cas) : 27 ROUGES / 3 témoins verts — aucun constat n'est encore résolu sur le train 23 (les correctifs sont sur les branches de lot). `k04-doku-ohne-kraftstoff-schaetzung` est rouge par construction (deux appels de la fonction pure) : il est remplacé par `k04-doku-verdrahtung` du lot kosten-k02.
