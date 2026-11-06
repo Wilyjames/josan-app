@@ -74,3 +74,10 @@ Aucune fenêtre ne reste sans étape suivante jusqu'à son but ; une fenêtre qu
 ## À rejouer par moi
 - M8 hygiène (plan:praesenz) dans 24 h (delta des versions).
 - Comptage « Schichten de la semaine en cours sans state:wa » dès que le hotfix m'envoie la requête.
+
+## Mise à jour 06.11 18:28Z
+- Relecture K3-t3 archivée ; verdicts transmis à K3 (4 acceptées → train 22 ; ecrans-2, fn-retours, fn-assistent rejetées M3/M1/M2).
+- Décisions : mae option (a) state:wa_ohne, migration 20261106150500 ; serene : garde werksReset incluse au tour 5 ; lenteur : 15 jetons d'import accordés ; rappels-push : P2/P3/P4 (150350) + relance de l'invite approuvées, client après train 22.
+- Mesures prod (lecture seule) : M5 parité kv/tables 0 écart sur 6 domaines ; D2 527/527, 0 écart, kv_spiegel.dokumente=an ; abonnés push : dispo 2/14, ma 5/81, invite du 03.11 ≈ sans effet.
+- Relecture hygiène base lancée : session_016ocQJZhKZ9zhhPmE2ELhWT → coord/preuves-hygiene.
+- Prochain n° de migration libre : 20261106150600.
