@@ -14,7 +14,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstandAlsDatei, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
 import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
@@ -23,7 +23,7 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, 
 import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../lib/baustelleCascade.js"; import { kaskadenVormerken, kaskadenGeste } from "../lib/kaskadeNachholen.js";
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { dateiSichern } from "../lib/ausstandDatei.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
@@ -339,14 +339,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
 
   // H2-bis tour 5 · (1)b : MES valeurs dans un fichier sur l'appareil, puis la même mise au Papierkorb.
   const sichernUndVerwerfen = async (key) => {
-    const d = ausstandAlsDatei(key);
-    if (!d || !d.ok) { setMeldung(tt((d && d.fehler) || "Nichts wurde verworfen")); return; }
-    try {
-      const url = URL.createObjectURL(new Blob([d.inhalt], { type: "application/json" }));
-      const a = document.createElement("a"); a.href = url; a.download = d.dateiname;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 0);
-    } catch (e) { console.warn("[warteschlange] Datei", e); setMeldung(tt("Nichts wurde verworfen")); return; }
+    if (!dateiSichern(key)) { setMeldung(tt("Nichts wurde verworfen")); return; }   // tour 6 : même module que le tiroir du bureau
     await verwerfen(key);
   };
 

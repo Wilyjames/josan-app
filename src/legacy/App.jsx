@@ -3942,9 +3942,9 @@ function WarteschlangeFuss({onHome,toast}){
         pas, on cesse d'en faire la seule chose lisible. */}
     {halt.map(x=>{const z=haltZeile(x);return(<div key={x.key} className="fuss-halt no-print">
       <span className="fuss-konto" title={z.roh}>{z.was}</span>
-      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>
+      <span className="fuss-grund">{z.warum}{z.wann?` · ${z.wann}`:""}</span>{z.zuGross&&<button className="fuss-verwerfen fuss-sichern" onClick={()=>{import("../lib/ausstandDatei.js").then(m=>m.dateiSichern(x.key)).then(ok=>{if(ok)return verwerfen(x.key);}).catch(e=>console.warn("[warteschlange] sichern",e));}}>{tt("Meine Version als Datei sichern")}</button>}
       <button className="fuss-verwerfen" onClick={()=>{verwerfen(x.key).catch(e=>console.warn("[warteschlange] verwerfen",e));}}
-        title={tt("Diese Eingabe verwerfen")}>✕ {tt("Verwerfen")}</button>
+        title={tt("Diese Eingabe verwerfen")}>{z.zuGross?<>✕ {tt("Version des Kollegen behalten")}</>:<>✕ {tt("Verwerfen")}</>}</button>
     </div>);})}
     {korb.length>0&&<div className="fuss-korb no-print">
       <button className="fuss-korb-kopf" onClick={()=>setKorbOffen(!korbOffen)}>

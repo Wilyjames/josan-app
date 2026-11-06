@@ -208,7 +208,8 @@ export function zeitText(ts) {
 export function haltZeile(eintrag) {
   const e = eintrag || {};
   const s = schluesselText(e.key);
-  return { was: s.text, roh: s.roh, warum: haltGrundSatz(e.grund), wann: zeitText(e.ts) };
+  const zuGross = haltGesten(e).zuGross;   // H2-bis tour 6 : le motif d'une entrée garée spur_zu_gross (les autres ne changent pas)
+  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
 }
 
 // ------------------------------------------------------------
