@@ -159,15 +159,19 @@ Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.*
 
 | # | État |
 |---|---|
-| A1 | clos (glocke-droits b5dd804c5) |
+| A1 | ACCEPTÉ suspendu : à rejouer sur l'arbre fusionné droits-fuites + glocke-droits |
 | A2 | clos (notif-bout-en-bout P7) |
 | A3 | clos (notif-a3 c69946040, après mae) ; m-A3 ouvert |
 | A4 | clos (P6 + banc de comportement) |
 | A5 | clos (file warteschlange) ; m-A5 ouvert |
-| A6 | clos (glocke-droits b5dd804c5) |
+| A6 | **REJETÉ en attente** : 170100 perd la clause médicale de droits-fuites 120500 (vu par C.rel-df) |
 | A7 | **ouvert** (DEMANDE à B) |
 | A8 | ouvert, connu (rappels-push) |
 | A9 | ouvert (mineur) |
 | A10 | 1re moitié close (P3/R2) ; retrait non propagé au téléphone ouvert |
 | A11 | ouvert (mineur, banc rouge) |
 | A12 | **ouvert** (DEMANDE + URGENT, paie) |
+
+## Rectificatif 21:40Z — b5dd804c5 REJETÉ en attente
+
+`20261107170100` réécrit `glocke_zurueckziehen` depuis 120100 et perd la ligne de `20261106120500` (droits-fuites B2) : `and not (glocke_ist_stueck(n.typ, n.quelle_id) and glocke_med_verdeckt(n.quelle_id, n.an))`. Leçon de méthode : toute relecture SQL se rejoue désormais sur l'arbre FUSIONNÉ avec les lots qui redéfinissent la même fonction (droits-fuites ce17d6730 compris), bancs des deux lots ensemble.
