@@ -8,4 +8,6 @@
 - Bancs : audit-droits 20/20 ; voisins admin-accounts 14 fichiers/147 ; voisins identité/S2 83 fichiers/1074 ; mutants 8/8.
 - Déploiement de l'edge function et pose des migrations : gestes de A.
 
-État 2026-11-06 : RENDU, en relecture chez C.aud-droits.
+- Reprise (verdict 20261106T213435Z, À REPRENDRE) : 135000 part des définitions de droits-fuites B1 120000 (gardes app_state_ma_sitzung gardées, aussi pour ma_von_name dans belegt) + seulement « and not app_state_profil_akte_belegt ». Banc r-a5 vert avec et sans AUDIT_DF_DIR (rouge sur 208d30380 + DF). Arbre droits-fuites ce17d6730 + lot + 140300 d772bf88e : droits-fuites 11 + sondes t5 + glocke + audit-droits + S2 = 214/214 ; t5 identique avec/sans lot.
+
+État 2026-11-06 : RENDU reprise, en relecture chez C.aud-droits (copie C.rel-df).
