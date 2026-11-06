@@ -98,16 +98,9 @@ export function planStandStempeln(alt, neu, { jetzt = null, von = null, ma = fal
       const sid = D.sid;
       const war = sid ? vorher.get(sid) : null;
       const sig = schichtSignatur(b, d);
-      let stand;
-      let neu = false;
-      if (war) {
-        neu = war.sig !== sig;
-        stand = neu ? neuStand(war.stand) : war.stand;
-      } else {
-        neu = schichtHatInhalt(schichtInhalt(b, d));
-        stand = neu ? neuStand(null) : null;
-      }
-      if (neu && sid) geaendert.push(sid);
+      const frisch = war ? war.sig !== sig : schichtHatInhalt(schichtInhalt(b, d));
+      const stand = frisch ? neuStand(war && war.stand) : (war ? war.stand : null);
+      if (frisch && sid) geaendert.push(sid);
       const kopie = { ...D };
       if (stand) kopie.stand = stand; else delete kopie.stand;
       return kopie;

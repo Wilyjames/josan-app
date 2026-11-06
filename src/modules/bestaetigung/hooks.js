@@ -22,7 +22,7 @@ import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage, optimistischeAntwort,
+  neueSeitBestaetigung, nichtBestaetigbareTage, optimistischeAntwort,
 } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -70,7 +70,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
   // (Urlaub, Krank) n'est plus « fällig » : « 1 Schicht wartet auf deine
   // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
   // l'écran (le jour d'absence qu'il montre déjà).
-  const faelligOhne = (liste) => (typeof ausser === "function" ? liste.filter((e) => !ausser(e)) : liste);
+  //  `ausser` (AUD-D06-G2-007) : appliqué par wochenplanListe, juge du bouton ET du clic (hotfix 06.11 b).
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -143,7 +143,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? faelligOhne(faelligeVon(week, name, statusMap)) : [],
+      faellige: name ? wochenplanListe(week, name, statusMap, { ausser }).faellige : [],   // hotfix 06.11 b) : le juge du clic
       nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
