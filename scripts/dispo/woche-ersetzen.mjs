@@ -150,14 +150,23 @@ async function lesenStreng(welt, key) {
   }
   return r;
 }
-async function schreiben(welt, key, value, version) {
-  const l = await SQL(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
+//  L'ÉCRITURE DE L'OUTIL, exportée pour que le banc PGlite (okt-tabellen)
+//  écrive avec EXACTEMENT le même SQL : un compare-and-swap sur app_state.
+//  C'est le « heutiger Weg » de l'app (ZEILE_BLOB, lib/schreibZeile.js) :
+//  les déclencheurs de la base (trg_95 copies kvs:, trg_96 forme, trg_97
+//  lignes kv_zeilen) le suivent comme ils suivent l'app.
+export async function appStateCas(sqlFn, welt, key, value, version) {
+  const l = await sqlFn(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
      where key = ${sqlText(key)} and version = ${Number(version)} returning key`);
   if (!Array.isArray(l) || l.length !== 1) throw new Error(`COLLISION sur ${key} : la version ${version} n'est plus celle de la base. Rien n'est écrasé.`);
 }
-async function anlegen(welt, key, value) {
-  const l = await SQL(welt, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(value)}, 1, now()) returning key`);
+export async function appStateAnlegen(sqlFn, welt, key, value) {
+  const l = await sqlFn(welt, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(value)}, 1, now()) returning key`);
   if (!Array.isArray(l) || l.length !== 1) throw new Error(`la clé ${key} n'a pas pu être créée`);
+}
+async function schreiben(welt, key, value, version) { return appStateCas(SQL, welt, key, value, version); }
+async function anlegen(welt, key, value) {
+  return appStateAnlegen(SQL, welt, key, value);
 }
 
 async function wiederherstellen(welt, weltKurz, ts) {
@@ -360,10 +369,15 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   if (recal.beiseiteNeu) console.log(`    mises de côté gardées sous ${recal.beiseiteKey} (${recal.beiseiteNeu.eintraege.length} entrée(s))`);
   //  06.11 (étape 4) : chaque entrée non recalée, avec sa clé et la référence
   //  positionnelle qu'elle porte, pour une revue à la main.
-  for (const u of recal.unbehandelt) {
-    console.log(`    ⚠ ${u.key} : ${u.eintraege.length} entrée(s) NON recalée(s), à revoir à la main :`);
-    for (const e of u.eintraege) console.log(`      ? ${u.key} ${e.pfad} = ${e.ref} — ${e.grund}`);
-  }
+  //  06.11 (étape 5) : la revue se partage. JUSTIFIÉE : la référence ne
+  //  désigne plus rien dans la semaine finale (elle ne peut viser personne
+  //  d'autre). À REVOIR : tout le reste (forme inconnue).
+  const revueOffen = recal.unbehandelt.flatMap((u) => u.eintraege.filter((e) => !e.justifiee).map((e) => ({ key: u.key, ...e })));
+  const revueJustifiee = recal.unbehandelt.flatMap((u) => u.eintraege.filter((e) => e.justifiee).map((e) => ({ key: u.key, ...e })));
+  console.log(`    À REVOIR À LA MAIN : ${revueOffen.length}`);
+  for (const e of revueOffen) console.log(`      ? ${e.key} ${e.pfad} = ${e.ref} — ${e.grund}`);
+  console.log(`    LAISSÉES, JUSTIFIÉES (ne désignent plus rien) : ${revueJustifiee.length}`);
+  for (const e of revueJustifiee) console.log(`      = ${e.key} ${e.pfad} = ${e.ref} — ${e.grund}`);
   const replis = recal.familien.reduce((n, f) => n + f.verschoben.filter((v) => v.repli).length, 0);
   console.log(`    recalées par repli : ${replis}`);
   if (recal.materialVerworfen) console.log(`    ⚠ ${recal.materialVerworfen} matériel(s) du classeur hors des jours remplacés : NON repris`);
@@ -378,7 +392,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null } = {}
   console.log(`  sauvegarde fichier : ${sicherung}`);
 
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
-  if (recal.unbehandelt.length && !hatFlag("unbehandelt-gesehen")) { console.error("REFUS : des valeurs visent la semaine par position et ne sont pas recalées (⚠ ci-dessus). Les lire, puis ajouter --unbehandelt-gesehen. Rien n'est écrit."); process.exit(2); }
+  if (revueOffen.length && !hatFlag("unbehandelt-gesehen")) { console.error("REFUS : des valeurs visent la semaine par position et ne sont pas recalées (⚠ ci-dessus). Les lire, puis ajouter --unbehandelt-gesehen. Rien n'est écrit."); process.exit(2); }
 
   //  ⑥ LA PHOTO dans la base, relue, puis le compare-and-swap.
   const nochmal = await lesen(welt, key);

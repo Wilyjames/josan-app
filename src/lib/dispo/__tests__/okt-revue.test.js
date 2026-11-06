@@ -8,7 +8,7 @@ const TAG = "28.09-04.10.26";
 const SLUG = "28-09-04-10-26";
 const ANNA = "Anna Beispiel", BERT = "Bert Muster", CORA = "Cora Probe";
 const leer = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "" });
-const zelle = (n) => ({ funktion: "SAS", gemeldet: n || "", abgerechnet: "", auto: "" });
+const zelle = (n) => ({ funktion: n ? "SAS" : "", gemeldet: n || "", abgerechnet: "", auto: "" });
 function kasten(titel, tage, zeilen = []) {
   return { addr: "", rechnr: "", titles: Array.from({ length: 7 }, (_, d) => (d === 0 ? titel : "")),
     days: Array.from({ length: 7 }, (_, d) => (tage[d] ? { ...leer(), kunde: "K", ...tage[d] } : leer())),
@@ -125,3 +125,58 @@ describe("le retour : chatindex et familles de valeurs, sans écraser ce qui a �
     expect(wertZurueckspielen(geaendert, f.ersetzungen)).toEqual(geaendert);
   });
 });
+
+describe("étape 5 : les formes réelles de la revue d'octobre (anonymisées)", () => {
+  const alt = woche(kasten("Nord", S(0, "n"), [{ 0: ANNA }]), kasten("Sued", { ...S(0, "s"), ...S(1, "s1") }, [{ 0: BERT, 1: BERT }]));
+  const neu = woche(kasten("Sued", { ...S(0, "s"), ...S(1, "s1") }, [{ 0: BERT, 1: BERT }]), kasten("Nord", S(0, "n"), [{ 0: ANNA }]));
+  it("state:msgs : un message envoyé est une trace ; il ne bouge pas et n'entre pas dans la revue", () => {
+    const msgs = [{ id: "g1", maId: "f1", text: `*Einsatzplan KW 40* ${TAG}\nNord Mo 07:00`, ts: "t" }];
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:msgs": msgs } });
+    expect(umschluesselnZuSchreiben(p).map((x) => x.key)).not.toContain("state:msgs");
+    expect(p.unbehandelt).toEqual([]);
+  });
+  it("koordination : vorschlagKey et clientRequestId « auto:ln:<cellule> » suivent leur cellule", () => {
+    const k = { todos: [{ id: "t1", vorschlagKey: `auto:ln:${TAG}|0|0`, clientRequestId: `auto:ln:${TAG}|0|0` }] };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:koordination": k } });
+    expect(fam(p, "state:koordination").neu).toEqual({ todos: [{ id: "t1", vorschlagKey: `auto:ln:${TAG}|1|0`, clientRequestId: `auto:ln:${TAG}|1|0` }] });
+    expect(p.unbehandelt).toEqual([]);
+  });
+  it("tankbeleg : une clé de Kasten dont les Schichten se partagent suit son chantier par le nom", () => {
+    //  Semaine partielle (mardi→dimanche) : Nord n'avait que mardi, il sort de la part d'avant ;
+    //  Sued garde lundi (index 0) et reçoit mardi du classeur (index 2). L'index 1 est Nord.
+    const a2 = woche(kasten("Nord", S(1, "n1"), [{ 1: ANNA }]), kasten("Sued", { ...S(0, "s"), ...S(1, "s1") }, [{ 0: BERT, 1: BERT }]));
+    const n2 = woche(kasten("Nord", S(1, "n1"), [{ 1: ANNA }]), kasten("Sued", S(1, "s1", "08:00-16:00"), [{ 1: BERT }]));
+    const p = seitenUmschluesseln({ tag: TAG, alt: a2, neu: n2, werte: { "state:tankbelegzuordnung": { "be-1": { baustelleKey: `${TAG}|1` } } }, tage: [1, 2, 3, 4, 5, 6] });
+    const ziel = fam(p, "state:tankbelegzuordnung").neu["be-1"].baustelleKey;
+    const bi = Number(ziel.split("|")[1]);
+    expect(p.woche.blocks[bi].titles.find(Boolean)).toBe("Sued");
+    expect(fam(p, "state:tankbelegzuordnung").verschoben[0].repli).toMatch(/chantier/);
+  });
+  it("une référence sans correspondance, dont la position désigne maintenant AUTRE CHOSE : le lien est coupé, gardé dans la sauvegarde", () => {
+    //  La Schicht de Nord le lundi disparaît ; à l'index 0 se trouve désormais Sued.
+    const n2 = woche(kasten("Sued", { ...S(0, "s"), ...S(1, "s1") }, [{ 0: BERT, 1: BERT }]));
+    const f = { anfragen: [{ id: "a1", schichtId: `${TAG}_0_0_0`, baustellen: [{ schichtId: `${TAG}_0_0_0` }], freigegebenFuer: [`${TAG}_0_0_0`] }] };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu: n2, werte: { "state:fuelreq": f } });
+    const a = fam(p, "state:fuelreq").neu.anfragen[0];
+    expect(a.schichtId).toBe(`beiseite:${TAG}_0_0_0`);
+    expect(a.baustellen[0].schichtId).toBe(`beiseite:${TAG}_0_0_0`);
+    expect(a.freigegebenFuer).toEqual([`beiseite:${TAG}_0_0_0`]);
+    expect(p.beiseiteNeu.eintraege.filter((e) => e.key === "state:fuelreq").map((e) => e.von)).toEqual(["anfragen[0].schichtId", "anfragen[0].baustellen[0].schichtId", "anfragen[0].freigegebenFuer[0]"]);
+    //  La coupure se défait au retour (--wiederherstellen), chaîne par chaîne.
+    expect(wertZurueckspielen(fam(p, "state:fuelreq").neu, fam(p, "state:fuelreq").ersetzungen)).toEqual(f);
+    expect(p.unbehandelt).toEqual([]);
+  });
+  it("une référence dont la position n'existe plus : elle ne désigne plus personne, elle reste, listée et justifiée", () => {
+    const f = { anfragen: [{ id: "a2", schichtId: `${TAG}_7_2_9` }] };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte: { "state:fuelreq": f } });
+    expect(fam(p, "state:fuelreq").neu).toBeUndefined();
+    expect(p.unbehandelt).toEqual([{ key: "state:fuelreq", eintraege: [expect.objectContaining({ pfad: "anfragen[0].schichtId", ref: `${TAG}_7_2_9`, justifiee: true })] }]);
+  });
+  it("check-in : la personne n'est plus dans la Schicht, et la Schicht est la même : la référence reste, elle ne vise personne d'autre", () => {
+    const c = { antraege: [], checkins: [{ id: "c1", zuweisungRef: `${TAG}:0:0:f-absent` }] };
+    const p = seitenUmschluesseln({ tag: TAG, alt, neu: alt, werte: { "state:sonstige_antraege": c } });
+    const e = p.unbehandelt.flatMap((u) => u.eintraege);
+    expect(e).toEqual([expect.objectContaining({ ref: `${TAG}:0:0:f-absent`, justifiee: true })]);
+  });
+});
+

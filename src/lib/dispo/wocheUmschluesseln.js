@@ -519,16 +519,18 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   //     manquent sont rendus dans `chatZuLesen`, et l'outil refuse d'écrire
   //     sans eux.
   const chatZuLesen = [];
+  //  Le nom de chantier de chaque Kasten (règle de fusion n°485,
+  //  `baustelleFadenName`), avant et après, et le Kasten canonique du nom.
+  const namen = (week) => {
+    const m = new Map();
+    for (const e of weekEinsaetze(week)) { if (!e || !e.name || m.has(e.block)) continue; const n = baustelleFadenName(e.baustelle); if (n) m.set(e.block, n); }
+    return m;
+  };
+  const altNamen = namen(alt), finNamen = namen(fin);
+  const kanon = new Map();
+  for (const [b, n] of [...finNamen].sort((x, y) => x[0] - y[0])) if (!kanon.has(n)) kanon.set(n, b);
   if (hat("state:chatindex") && Array.isArray(werte["state:chatindex"])) {
     const key = "state:chatindex"; const f = neueFamilie(key);
-    const namen = (week) => {
-      const m = new Map();
-      for (const e of weekEinsaetze(week)) { if (!e || !e.name || m.has(e.block)) continue; const n = baustelleFadenName(e.baustelle); if (n) m.set(e.block, n); }
-      return m;
-    };
-    const altNamen = namen(alt), finNamen = namen(fin);
-    const kanon = new Map();
-    for (const [b, n] of [...finNamen].sort((x, y) => x[0] - y[0])) if (!kanon.has(n)) kanon.set(n, b);
     const kastenFaden = (bi) => {
       const n = altNamen.get(bi);
       if (n) {
@@ -616,7 +618,47 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
   const RE_ZUWEISUNG = new RegExp(`^${esc}:(\\d+):(\\d+):(.+)$`);
   const RE_REFID = new RegExp(`^${esc}:b(\\d+):t(\\d+)(?::p(\\d+))?$`);
   const RE_PIPE = new RegExp(`^${esc}\\|(\\d+)(?:\\|(\\d+))?$`);
-  const nenntTag = (x) => x !== M.tag && (x.includes(M.tag) || x.includes(`_${M.slug}_`) || x.startsWith(`b_${M.slug}_`));
+  //  Une chaîne avec des blancs est de la PROSE (le texte d'un message déjà
+  //  envoyé, « *Einsatzplan KW 43* … ») : une trace, jamais une référence ;
+  //  décision du coordinateur du 06.11 : elle ne bouge pas.
+  const nenntTag = (x) => x !== M.tag && !/\s/.test(x) && (x.includes(M.tag) || x.includes(`_${M.slug}_`) || x.startsWith(`b_${M.slug}_`));
+  //  Une référence complète derrière un préfixe (`auto:ln:<tag>|bi|d`,
+  //  todo/logic.js vorschlagKeyFuer) : le préfixe reste, la référence suit.
+  const RE_EINGEBETTET = new RegExp(`^(.+:)(${esc}(?:\\|\\d+(?:\\|\\d+)?|_\\d+_\\d+_\\d+))$`);
+  //  Un Kasten d'une référence de valeur qui ne se retrouve pas par ses
+  //  Schichten (semaine partielle : ses jours se partagent) suit son CHANTIER
+  //  par le nom, comme un fil de chat : le Kasten canonique du même nom.
+  const kastenNachName = (bi) => {
+    const n = altNamen.get(bi);
+    if (!n) return null;
+    if (finNamen.get(bi) === n) return { bi, repli: `suit son chantier « ${n} » par le nom` };
+    return kanon.has(n) ? { bi: kanon.get(n), repli: `suit son chantier « ${n} » par le nom` } : null;
+  };
+  //  Sans correspondance unique : l'ancienne position désigne-t-elle
+  //  maintenant AUTRE CHOSE dans la semaine finale ? Si oui, le lien est
+  //  coupé (sinon il viserait un autre homme ou une autre Schicht) ; sinon il
+  //  ne désigne plus rien, il reste, et la liste le justifie.
+  const repereAm = (week, bi, d) => { const b = week && week.blocks && week.blocks[bi]; return b && b.days && aktiv(b.days[d]) ? schichtRepere(b, d) : ""; };
+  const personAm = (week, bi, d, pi) => { const b = week && week.blocks && week.blocks[bi]; const x = b && b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d]; return person(x); };
+  const besetztAnders = (x) => {
+    let m;
+    const gleichePerson = (a, b) => (a.id && b.id ? a.id === b.id : a.name === b.name);
+    if ((m = RE_EINSATZ.exec(x)) || ((m = RE_REFID.exec(x)) && m[3] != null)) {
+      const [bi, d, pi] = [+m[1], +m[2], +m[3]];
+      const a = personAm(alt, bi, d, pi), n = personAm(fin, bi, d, pi);
+      return !!n.name && (!a.name || !gleichePerson(a, n) || repereAm(alt, bi, d) !== repereAm(fin, bi, d));
+    }
+    if ((m = RE_ZUWEISUNG.exec(x)) || (m = RE_REFID.exec(x))) {
+      const n = repereAm(fin, +m[1], +m[2]);
+      return !!n && n !== repereAm(alt, +m[1], +m[2]);
+    }
+    if ((m = RE_PIPE.exec(x))) {
+      if (m[2] != null) { const n = repereAm(fin, +m[1], +m[2]); return !!n && n !== repereAm(alt, +m[1], +m[2]); }
+      const nf = finNamen.get(+m[1]);
+      return !!(fin.blocks || [])[+m[1]] && nf !== altNamen.get(+m[1]);
+    }
+    return false;
+  };
   /** La nouvelle chaîne, `{ neu, repli? }`, ou `{ grund }`, ou null (pas une référence). */
   const wertRef = (x) => {
     let m;
@@ -637,7 +679,12 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     }
     if ((m = RE_PIPE.exec(x))) {
       const z = kastenOderSchicht(+m[1], m[2] == null ? null : +m[2]);
+      if (z.bi == null && m[2] == null) { const n = kastenNachName(+m[1]); if (n) return { neu: `${M.tag}|${n.bi}`, repli: n.repli }; }
       return z.bi == null ? { grund: z.grund } : { neu: `${M.tag}|${z.bi}${m[2] == null ? "" : `|${m[2]}`}` };
+    }
+    if ((m = RE_EINGEBETTET.exec(x))) {
+      const r = wertRef(m[2]);
+      return !r || r.grund ? (r ? { ...r, innen: m[2], praefix: m[1] } : null) : { neu: `${m[1]}${r.neu}`, repli: r.repli };
     }
     return null;
   };
@@ -649,7 +696,17 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
         const r = wertRef(v);
         if (r == null) { if (nenntTag(v)) revue.push({ pfad, ref: v, grund: "nomme la semaine sans être une référence positionnelle reconnue" }); return v; }
         gesehen = true;
-        if (r.grund) { revue.push({ pfad, ref: v, grund: r.grund }); return v; }
+        if (r.grund) {
+          const innen = r.innen || v;
+          if (besetztAnders(innen)) {
+            const neu2 = `beiseite:${v}`;
+            f.beiseite.push({ von: pfad, wert: v, grund: `${r.grund} ; l'ancienne position désigne maintenant autre chose : lien coupé` });
+            f.ersetzungen.push({ pfad: weg, von: v, nach: neu2 });
+            return neu2;
+          }
+          revue.push({ pfad, ref: v, grund: `${r.grund} ; la position n'existe plus ou ne désigne personne d'autre : la référence ne vise plus rien`, justifiee: true });
+          return v;
+        }
         if (r.neu === v) f.unveraendert += 1;
         else { f.verschoben.push({ von: `${pfad}=${v}`, nach: `${pfad}=${r.neu}`, ...(r.repli ? { repli: r.repli } : {}) }); f.ersetzungen.push({ pfad: weg, von: v, nach: r.neu }); }
         return r.neu;
@@ -667,7 +724,8 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     };
     const neuWert = gehen(werte[key], "");
     if (revue.length) unbehandelt.push({ key, eintraege: revue });
-    if (gesehen) abschliessen(f, f.verschoben.length > 0, neuWert);
+    f.beiseite.forEach((b) => beiseiteAlle.push({ key, ...b }));
+    if (gesehen) abschliessen(f, f.verschoben.length > 0 || f.beiseite.length > 0, neuWert);
   }
 
   //  LA CLÉ DE SAUVEGARDE : ce qui va beiseite s'AJOUTE à ce qu'elle porte.

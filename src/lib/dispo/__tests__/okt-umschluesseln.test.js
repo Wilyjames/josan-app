@@ -331,24 +331,24 @@ describe("③ étape 4 : les replis par la personne (06.11)", () => {
     const werte = {
       "state:fuelreq": { anfragen: [{ id: "f1", schichtId: k(0, 0, 0) }, { id: "f2", schichtId: k(0, 0, 9) }], transaktionen: [] },
       "state:tankbelegzuordnung": { b1: { ziele: [{ baustelleKey: `${TAG}|0` }] } },
-      "state:koordination": [{ id: "t1", ref: { baustelleKey: `${TAG}|1|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }],
+      "state:koordination": [{ id: "t1", ref: { baustelleKey: `${TAG}|1|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }, { id: "t3", marke: `x${TAG}#b0` }],
       "state:sonstige_antraege": [{ id: "c1", zuweisungRef: `${TAG}:0:0:Anna Beispiel` }],
       "state:chatindex": ["b_28-09-04-10-26_b0", "b_autre_b1"],
     };
     const p = seitenUmschluesseln({ tag: TAG, alt, neu, werte });
     expect(fam(p, "state:fuelreq").neu.anfragen).toEqual([{ id: "f1", schichtId: k(1, 0, 0) }, { id: "f2", schichtId: k(0, 0, 9) }]);
     expect(fam(p, "state:tankbelegzuordnung").neu).toEqual({ b1: { ziele: [{ baustelleKey: `${TAG}|1` }] } });
-    expect(fam(p, "state:koordination").neu).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|0|0` }]);
+    expect(fam(p, "state:koordination").neu).toEqual([{ id: "t1", ref: { baustelleKey: `${TAG}|0|0` } }, { id: "t2", vorschlagKey: `ln-abgelehnt:${TAG}|1|0` }, { id: "t3", marke: `x${TAG}#b0` }]);   // 06.11 (étape 5) : la clé intégrée suit sa cellule ; la forme inconnue ne bouge pas
     expect(fam(p, "state:sonstige_antraege").neu).toEqual([{ id: "c1", zuweisungRef: `${TAG}:1:0:Anna Beispiel` }]);
     //  06.11 (étape 5) : les fils de chat sont recalés (banc okt-revue) ; ici,
     //  le magasin du fil n'a pas été lu : le plan le réclame au lieu de deviner.
     expect(fam(p, "state:chatindex").neu).toEqual(["b_28-09-04-10-26_b1", "b_autre_b1"]);
     expect(p.chatZuLesen).toEqual(["chat:konv:b_28-09-04-10-26_b0", "chat:konv:b_28-09-04-10-26_b1"]);
     const revue = p.unbehandelt.flatMap((u) => (u.eintraege || []).map((e) => `${u.key} ${e.pfad} ${e.ref}`));
-    expect(revue).toEqual(expect.arrayContaining([
-      `state:fuelreq anfragen[1].schichtId ${k(0, 0, 9)}`,
-      `state:koordination [1].vorschlagKey ln-abgelehnt:${TAG}|0|0`,
-    ]));
-    expect(revue).toHaveLength(2);
+    //  Restent : la référence qui ne désigne plus personne (ligne 9 inexistante),
+    //  justifiée ; et la forme inconnue, à revoir à la main, jamais tue.
+    expect(revue.sort()).toEqual([`state:fuelreq anfragen[1].schichtId ${k(0, 0, 9)}`, `state:koordination [2].marke x${TAG}#b0`].sort());
+    expect(p.unbehandelt.find((u) => u.key === "state:fuelreq").eintraege[0].justifiee).toBe(true);
+    expect(p.unbehandelt.find((u) => u.key === "state:koordination").eintraege[0].justifiee).toBeUndefined();
   });
 });
