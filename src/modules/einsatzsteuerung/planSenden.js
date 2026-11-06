@@ -565,7 +565,7 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
   if (m === undefined) {
     try {
       const l = lesen || (async (tag) => (await import("../bestaetigung/repository.js")).bestaetigungRepository.list(tag));
-      const d = week && week.tag ? await (lesen ? l(week.tag) : sitzungsLesung("state:conf2", () => l(week.tag))) : null;   //  tour 7 (m3)
+      const d = week && week.tag ? await sitzungsLesung("state:conf2", () => l(week.tag)) : null;   //  tour 7 (m3) ; tour 8 (m4) : lecteur injecté compris
       m = d ? wochenStatus(week, d.conf || {}, d.conf2 || {}) : null;
     } catch { m = null; }
   }

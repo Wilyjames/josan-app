@@ -263,6 +263,20 @@ describe("(1) équivalence SQL ↔ deckung.js (tour 7)", () => {
       expect(r.sql).toEqual(r.js);
     });
   }
+  it("tour 8 (m4, S9) · NBSP dans le nom de la CELLULE : l'antrag « Jon Doe » (sans id) la couvre, comme deckung.js", async () => {
+    const T3 = "23.11-29.11.26";
+    await woche(T3, "2026-11-23", [[0, tagRoh(), [[0, zelle("Jon\u00a0Doe")]]]]);
+    const wk = (await eins(`select $1 || '_' || public.namens_schluessel($2) k`, [T3, "Jon\u00a0Doe"])).k;
+    const antr = [krank({ mitarbeiterId: "", name: "Jon Doe", von: "2026-11-23", bis: "2026-11-23" })];
+    const js = !!deckendeAbwesenheit({ antraege: antr, freigaben: {}, maId: "", name: "Jon\u00a0Doe", iso: "2026-11-23" });
+    const rows = await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-20T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, $2::jsonb, '{}'::jsonb) o
+      where o.tag = '${T3}'`, [JSON.stringify({ [wk]: "2026-11-19T09:00:00.000Z" }), JSON.stringify(antr)]);
+    const ohne = await q(`select o.name from public.bestaetigung_offen_anwesend('2026-11-20T08:00:00Z', $1::jsonb, '{}'::jsonb, '{}'::jsonb, '[]'::jsonb, '{}'::jsonb) o
+      where o.tag = '${T3}'`, [JSON.stringify({ [wk]: "2026-11-19T09:00:00.000Z" })]);
+    expect(ohne.length).toBe(1);                       // témoin : la cellule est bien ouverte sans absence
+    expect(js).toBe(true);
+    expect(rows.length).toBe(0);
+  });
   it("namens_schluessel lui-même n'est pas changé", async () => {
     const src = (await eins(`select prosrc from pg_proc where proname = 'namens_schluessel' limit 1`)).prosrc;
     expect(src).not.toMatch(/chr\(160\)/);

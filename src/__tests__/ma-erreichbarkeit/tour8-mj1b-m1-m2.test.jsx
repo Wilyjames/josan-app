@@ -22,6 +22,8 @@ globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setI
 
 const PS = await import("../../modules/einsatzsteuerung/planSenden.js");
 const { wKey } = await import("../../modules/bestaetigung/logic.js");
+const ST = await import("../../lib/sitzung-tot.js");
+const { leseFehlerFuer, leseFehlerFrei } = await import("../../lib/leseFehler.js");
 
 const tp = () => ({ uhrzeit: "07:00-15:00", kunde: "K", status: "" });
 const z = (gm, maId) => ({ funktion: "SAKRA", gemeldet: gm, ...(maId ? { maId } : {}) });
@@ -137,3 +139,22 @@ for (const [TAG, MON] of [["09.11-15.11.26", "2026-11-08T23:00:00.000Z"], ["30.1
     });
   });
 }
+
+describe("m4 · N9/N10 — le câblage de sitzungsLesung dans les lecteurs de la porte", () => {
+  afterEach(() => { ST.sitzungWiederDa(); for (const k of ["state:antraege", "state:conf2"]) leseFehlerFrei(k); });
+  it("N9 : abwesenheitsLeser lit state:antraege par sitzungsLesung — un 401 pendant la lecture s'inscrit", async () => {
+    leseFehlerFrei("state:antraege");
+    const vor = ST.sitzungTotMeldungen();
+    ST.sitzungTotMelden();                            // session morte : la lecture qui suit n'a pas lieu
+    expect(ST.sitzungTotMeldungen()).toBe(vor + 1);
+    const p = await PS.abwesenheitsLeser({ freigaben: {}, monday: "2026-11-08T23:00:00.000Z" });
+    expect(typeof p).toBe("function");
+    expect(leseFehlerFuer("state:antraege")).toBeTruthy();
+  });
+  it("N10 : abgelehntLeser lit state:conf2 par sitzungsLesung — un 401 pendant la lecture s'inscrit", async () => {
+    leseFehlerFrei("state:conf2");
+    const p = await PS.abgelehntLeser({ week: { tag: "09.11-15.11.26", blocks: [] }, lesen: async () => { ST.sitzungTotMelden(); return null; } });
+    expect(p({ id: "x" })).toBe(false);
+    expect(leseFehlerFuer("state:conf2")).toBeTruthy();
+  });
+});
