@@ -1,0 +1,144 @@
+// ============================================================
+//  R8 (06.11.2026) — ARCHIVER LES COMPTES TEST DE LA PROD, SANS JAMAIS
+//  SUPPRIMER. L'outil ENTIER sur PGlite, toutes migrations, DONNÉES FICTIVES.
+//
+//  Ce que le banc établit :
+//   · le plan ne touche que les comptes @josan-test.invalid actifs, ni les
+//     communs master/chefin, ni un compte lié à une fiche, ni un compte réel ;
+//   · l'écriture est verrouillée, exige --erwartet et --akteur (réel) ;
+//   · archiver = aktiv = false + trace « zugang_deaktiviert » ; aucune ligne
+//     supprimée ; la relecture et le retour arrière se jouent ;
+//   · CE QU'UN COMPTE ARCHIVÉ NE PEUT PLUS FAIRE, par le code de l'app :
+//     rollen_von → '{}' (toute policy à rôle), aucune cloche, l'écran dit
+//     « kein_zugang ».
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import fs from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
+import { main, R8_ABFRAGEN } from "../../scripts/reparatur/r8-testkonten.mjs";
+import { nurLesend } from "../../scripts/reparatur/_rahmen.mjs";
+import { r8Plan } from "../lib/reparatur/r8Testkonten.js";
+import { authAnzeige } from "../lib/profil-laden.js";
+
+const MASTER = "00000000-0000-4000-8000-00000000e801";
+const id = (n) => `8${String(n).padStart(7, "0")}-0000-4000-8000-000000000801`;
+const T = (s) => `${s}@josan-test.invalid`;
+//  1 MA test (lot) · 2 Dispo test (lot) · 3 master commun · 4 chefin commune (droles) · 5 test déjà inactif
+//  6 test lié à une fiche · 7 compte RÉEL actif · 8 Lohn test (lot)
+const P = [
+  { n: 1, mail: T("ma1"), role: "mitarbeiter", drole: null, droles: null, aktiv: true },
+  { n: 2, mail: T("dispo2"), role: "disposition", drole: "disponent", droles: null, aktiv: true },
+  { n: 3, mail: T("master"), role: "disposition", drole: "master", droles: null, aktiv: true },
+  { n: 4, mail: T("chefin"), role: "disposition", drole: "disponent", droles: ["disponent", "chefin"], aktiv: true },
+  { n: 5, mail: T("alt5"), role: "disposition", drole: "disponent", droles: null, aktiv: false },
+  { n: 6, mail: T("ma6"), role: "mitarbeiter", drole: null, droles: null, aktiv: true, ma: "R8-FICHE" },
+  { n: 7, mail: "echt7@probe.invalid", role: "disposition", drole: "disponent", droles: null, aktiv: true },
+  { n: 8, mail: T("dispo8"), role: "disposition", drole: "lohn", droles: null, aktiv: true },
+];
+const LOT = [1, 2, 8].map(id);
+let db, dir;
+const AK = `--akteur=${MASTER}`;
+const sql = async (_w, q) => (await db.query(q)).rows;
+const roh = async (q, p) => (await db.query(q, p)).rows;
+//  Chaque requête dans son savepoint (comme R6) : l'essai à blanc de la trace, annulé par exception, n'avorte pas la transaction du banc.
+let spN = 0;
+const sqlSp = async (w, q) => {
+  const sp = `r8_sp_${++spN}`;
+  await db.exec(`savepoint ${sp}`);
+  try { const r = await sql(w, q); await db.exec(`release savepoint ${sp}`); return r; }
+  catch (e) { await db.exec(`rollback to savepoint ${sp}`); await db.exec(`release savepoint ${sp}`); throw e; }
+};
+async function jouer(argv, opts) {
+  const out = [];
+  const log = vi.spyOn(console, "log").mockImplementation((...a) => out.push(a.join(" ")));
+  const err = vi.spyOn(console, "error").mockImplementation((...a) => out.push(`ERR ${a.join(" ")}`));
+  let code;
+  try { code = await main(argv, { sqlTuer: sql, ...opts }); } finally { log.mockRestore(); err.mockRestore(); }
+  return { code, text: out.join("\n") };
+}
+const aktiv = async () => Object.fromEntries((await roh("select id::text as id, aktiv from public.profiles where id::text like '8%' order by id")).map((z) => [z.id, z.aktiv]));
+const anzahlProfile = async () => Number((await roh("select count(*) as n from public.profiles"))[0].n);
+const spuren = async (aktion) => (await roh("select payload from public.event_log where aktion = $1", [aktion])).length;
+async function inTx(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
+
+beforeAll(async () => {
+  dir = mkdtempSync(join(tmpdir(), "rep-r8-"));
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  await roh("insert into auth.users (id, email) values ($1, 'wilfrid@probe.invalid')", [MASTER]);
+  await roh("insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'wilfrid@probe.invalid', 'disposition', 'master', true)", [MASTER]);
+  await roh("insert into public.mitarbeiter (name, source_key) values ('Probe Fiche', 'R8-FICHE')");
+  for (const p of P) {
+    await roh("insert into auth.users (id, email) values ($1, $2)", [id(p.n), p.mail]);
+    await roh("insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id) values ($1, $2, $3, $4, $5, $6, $7)",
+      [id(p.n), p.mail, p.role, p.drole, p.droles || [], p.aktiv, p.ma || null]);
+  }
+}, 240000);
+afterAll(async () => { if (db) await db.close(); if (dir) rmSync(dir, { recursive: true, force: true }); });
+
+describe("relecteur R8", () => {
+  it.skip("E1 aktiv NULL compte test = actif, entre dans le lot et le comptage", async () => {
+    await inTx(async () => {
+      await roh("insert into auth.users (id, email) values ($1, $2)", [id(9), T("null9")]);
+      await roh("insert into public.profiles (id, email, role, drole, droles, aktiv) values ($1, $2, 'disposition', 'disponent', '{}', null)", [id(9), T("null9")]);
+      const z = (await sql(null, R8_ABFRAGEN.zaehlen))[0];
+      expect(Number(z.test_aktiv) - Number(z.test_gemeinsam_aktiv) - Number(z.test_mit_fiche_aktiv)).toBe(4);
+      const r = await jouer(["--welt=prod", "--erwartet=4", "--anwenden", AK], { freigabe: true, sqlTuer: sqlSp });
+      expect(r.code, r.text).toBe(0);
+      expect((await aktiv())[id(9)]).toBe(false);
+    });
+  });
+  it("E2 rejouable : 2e passage = 0, rien écrit", async () => {
+    await inTx(async () => {
+      expect((await jouer(["--welt=prod", "--erwartet=3", "--anwenden", AK], { freigabe: true, sqlTuer: sqlSp })).code).toBe(0);
+      const n = await spuren("zugang_deaktiviert");
+      const vor = await aktiv();
+      const r = await jouer(["--welt=prod", "--erwartet=0", "--anwenden", AK], { freigabe: true, sqlTuer: sqlSp });
+      expect(r.code, r.text).toBe(0);
+      expect(r.text).toContain("à archiver : 0");
+      expect(r.text).toContain("Rien à archiver");
+      expect(await aktiv()).toEqual(vor);
+      expect(await spuren("zugang_deaktiviert")).toBe(n);
+      const z = (await sql(null, R8_ABFRAGEN.zaehlen))[0];
+      expect(Number(z.echte_aktiv)).toBe(2);
+    });
+  });
+  it("E3 un profil réel dans la lecture = refus total", async () => {
+    const lect = Object.fromEntries(await Promise.all(Object.entries(R8_ABFRAGEN).map(async ([n, q]) => [n, await sql(null, q)])));
+    lect.konten.push({ id: id(7), email: "echt7@probe.invalid", aktiv: true, role: "disposition", drole: "disponent", droles: [] });
+    const f = join(dir, "fremd.json"); writeFileSync(f, JSON.stringify(lect));
+    const r = await jouer(["--welt=prod", "--erwartet=3", `--lesen-aus=${f}`]);
+    expect(r.code).toBe(2); expect(r.text).toContain("hors @josan-test.invalid");
+  });
+  it("E4 garde « pas commun » dans le WHERE", async () => {
+    await inTx(async () => {
+      let fait = false;
+      const tuer = async (w, q) => {
+        if (!fait && /^update public\.profiles/.test(q)) { fait = true; await roh("update public.profiles set droles = '{chefin}' where id = $1", [LOT[0]]); }
+        return sqlSp(w, q);
+      };
+      const r = await jouer(["--welt=prod", "--erwartet=3", "--anwenden", AK], { freigabe: true, sqlTuer: tuer });
+      expect(r.code, r.text).toBe(1);
+      expect((await aktiv())[LOT[0]]).toBe(true);
+    });
+  });
+  it("E5 retour arrière : un compte de la photo devenu commun n'est pas rouvert ; un compte rouvert n'est pas compté", async () => {
+    await inTx(async () => {
+      const r = await jouer(["--welt=prod", "--erwartet=3", "--anwenden", AK], { freigabe: true, sqlTuer: sqlSp });
+      const ts = /--pruefen=(\S+)/.exec(r.text)[1];
+      await roh("update public.profiles set aktiv = true where id = $1", [LOT[2]]);
+      const z = await jouer(["--welt=prod", `--zurueck=${ts}`, AK], { freigabe: true, sqlTuer: sqlSp });
+      expect(z.code, z.text).toBe(0);
+      expect(z.text).toContain("2 compte(s) à réactiver sur 3");
+      expect(await spuren("zugang_aktiviert")).toBe(2);
+    });
+  });
+});

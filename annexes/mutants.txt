@@ -1,0 +1,17 @@
+M1-sans-TEST-WHERE | banc:       Tests  1 failed | 6 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M2-sans-GEMEINSAM-WHERE | banc:       Tests  7 passed (7) | relecteur:       Tests  1 failed | 3 passed | 1 skipped (5)
+M3-sans-etat-WHERE | banc:       Tests  7 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M4-fremd-sans-refus | banc:       Tests  7 passed (7) | relecteur:       Tests  1 failed | 3 passed | 1 skipped (5)
+M5-zurueck-sans-filtre | banc:       Tests  7 passed (7) | relecteur:       Tests  1 failed | 3 passed | 1 skipped (5)
+M6-plan-sans-droles | banc:       Tests  5 failed | 2 passed (7) | relecteur:       Tests  3 failed | 1 passed | 1 skipped (5)
+M7-plan-sans-fiche | banc:       Tests  6 failed | 1 passed (7) | relecteur:       Tests  3 failed | 1 passed | 1 skipped (5)
+M8-sans-trace | banc:       Tests  1 failed | 6 passed (7) | relecteur:       Tests  1 failed | 3 passed | 1 skipped (5)
+M9-delete | banc:       Tests  2 failed | 5 passed (7) | relecteur:       Tests  2 failed | 2 passed | 1 skipped (5)
+M10-sql-drole-sans-coalesce | banc:       Tests  1 failed | 6 passed (7) | relecteur:       Tests  2 failed | 2 passed | 1 skipped (5)
+M11-pruefen-sans-echte | banc:       Tests  7 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M12-pruefen-sans-commun | banc:       Tests  7 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M13-erwartet-ignore | banc:       Tests  1 failed | 6 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M14-verrou-ignore | banc:       Tests  7 passed (7) | relecteur:       Tests  4 passed | 1 skipped (5)
+M15-zurueck-reactive-tout-test | banc:       Tests  1 failed | 6 passed (7) | relecteur:       Tests  1 failed | 3 passed | 1 skipped (5)
+
+[exited with code 0]
