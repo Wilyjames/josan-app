@@ -63,7 +63,11 @@ Vérifié conforme : le MA ne lit pas `state:notation` en REST ; sa projection n
 - **QM** : « sieht alles, nur lesend » tenu pour `state:ln` et `state:anschlaege` (A4), PAS pour `file:*` → D-4.
 
 ## Suivi des correctifs
-- D-1, D-2, D-3 → B.doku (`coord/doku-d123`), RENDU attendu chez C.aud-doku ; verdict à B et A avec les bancs a2/a3.
+- **doku-d123 @ 52a157175 — VERDICT (21:2xZ, à B.doku et A)** :
+  - D-2 **ACCEPTÉ** : migration 20261107115000 (une ligne d'écart avec 20261027040400) ; banc a3 d'origine : 8 cas VERTS, témoin VERT. À poser par A (staging puis prod).
+  - D-1 **ACCEPTÉ sous jeton App.jsx** : `lnFreigabeDateien` VERTE sur a2 + 2 cas (`bancs/a2-relecture-d123.test.js`, 3/3) ; le diff du jeton ne s'applique qu'avec `git apply --unidiff-zero` (22520 lignes, esbuild OK).
+  - Réserve : partage d'un binaire LN avec une pièce non-LN (dédup perf-0311 sur tout le fileindex) non couvert.
+  - D-3 : non traité (mineur), reste ouvert. D-4 : hors lot, DEMANDE ouverte chez B.
 
 ## Fin d'audit
 Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C donne le sha : `cp bancs/*.js src/__tests__/audit-dokumente/ && npx vitest run src/__tests__/audit-dokumente/`.
