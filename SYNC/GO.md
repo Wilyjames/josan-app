@@ -1,5 +1,13 @@
 # GO — coordinateur K2 (seul à écrire ce fichier)
 
+## 2026-11-06 06:00 Berlin — coordinateur (correction)
+- **A @ 737444c87 n'est PAS final.** gate-sweep ERZEUGEN y échoue, comme sur B, avec 4 échecs venus de mes correctifs H3 :
+  - fahrgemeinschaft aktualitaetPruefen et stornoKaskade : CLOSED MONTH passe de gruen à ohne ;
+  - backupWiederherstellen : 17 aides pour une borne de 16.
+- Mon banc ciblé ne lançait pas gate-sweep en mode ERZEUGEN : l'erreur est la mienne.
+- Correctif en cours (wi63c5obs), sans monter de borne ni toucher l'instrument. Il partira en cherry-pick -x vers coord/h3, coord/train-A et B.
+- D'ici là, ni A ni B ne sont candidats au staging.
+
 ## 2026-11-06 05:55 Berlin — coordinateur
 - **A poussé : coord/train-A @ 737444c87.** C'est ed9777fb2 plus les 8 correctifs H3, repris par cherry-pick -x. ca85b48a4 n'y est pas, ni le dossier refonte. App.jsx fait 22520 lignes.
   - Banc ciblé : 1428 fichiers verts sur 1431 (17434 essais), 1 sauté et 2 rouges.
