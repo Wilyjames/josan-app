@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, ko
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -1549,7 +1549,10 @@ const tables = {
       if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
       throw new Error("glocke_senden: " + error.message);
     }
-    if (warteschlangeAnzahl()) glockenNachholen().catch(() => {});
+    if (warteschlangeAnzahl()) {
+      warteschlangeVergessen(lot.map((n) => n && n.id));   // m-A5 : la version envoyée est la plus récente
+      glockenNachholen().catch(() => {});
+    }
     return data || { geschrieben: 0, empfaenger: 0 };
   },
   /** R3.4 P2 — glocke_senden À BLANC (20261029160400, une lecture) : les clefs
@@ -1603,6 +1606,7 @@ const tables = {
     const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
     if (!liste.length) return 0;
     const supabase = await sb();
+    warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
     tabelleGeaendert();
     if (error) throw new Error("glocke_zurueckziehen: " + error.message);

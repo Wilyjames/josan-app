@@ -108,7 +108,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif, aufgabeZugewiesenId } from "../notifications/ereignisse.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {

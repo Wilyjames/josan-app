@@ -95,3 +95,21 @@ describe("A5 · branché sur la vraie porte", () => {
     expect(HOOKS).toMatch(/addEventListener\("online"/);
   });
 });
+
+describe("A5 · m-A5 (C.aud-notif) : un rejeu ne fait pas renaître ce qui a été retiré ou remplacé", () => {
+  it("vergessen(ids) : une cloche retirée sort de la file, ses voisines de lot restent", () => {
+    W.merken("u1", [LOT[0], { ...LOT[0], id: "autre" }], 1000);
+    W.vergessen([LOT[0].id]);
+    expect(W.anzahl()).toBe(1);
+    W.vergessen(["autre"]);
+    expect(W.anzahl()).toBe(0);
+  });
+  it("tabelleZurueckziehen et un envoi réussi du même id vident la file de cet id", async () => {
+    const fs = await import("node:fs");
+    const REPO = fs.readFileSync("src/modules/notifications/repository.js", "utf8");
+    const z = REPO.slice(REPO.indexOf("async tabelleZurueckziehen(ids)"), REPO.indexOf("\n  },", REPO.indexOf("async tabelleZurueckziehen(ids)")));
+    expect(z).toMatch(/warteschlangeVergessen\(/);
+    const t = REPO.slice(REPO.indexOf("async tabelleSenden(liste)"), REPO.indexOf("\n  },", REPO.indexOf("async tabelleSenden(liste)")));
+    expect(t).toMatch(/warteschlangeVergessen\(lot\.map/);
+  });
+});

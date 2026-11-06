@@ -23,7 +23,7 @@ import { clean } from "../../lib/format.js";
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { kontoAdresse } from "./logic.js";
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -1146,16 +1146,9 @@ export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
 
 /** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
  *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
-//  06.11.2026 · notif-bout-en-bout A7 : avec `aufgabeId`, l'id est STABLE
-//  (« aufgabe-zugewiesen:<aufgabe>:<service> ») — la cloche se retire chez
-//  l'ancien porteur quand la tâche change d'Abteilung.
-export const aufgabeZugewiesenId = (aufgabeId, besitzerRolle) =>
-  (aufgabeId && besitzerRolle ? `aufgabe-zugewiesen:${aufgabeId}:${besitzerRolle}` : null);
-export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {
-  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
-  const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
-  return {
-    ...(id ? { id } : {}),
+export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {   /* A7 : avec aufgabeId, id stable (aufgabeZugewiesenId.js) */
+  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
+  return { ...(id ? { id } : {}),
     an: "dispo:" + besitzerRolle,
     typ: "aufgabe_zugewiesen",
     prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",
