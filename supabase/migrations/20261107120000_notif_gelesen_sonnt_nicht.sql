@@ -9,13 +9,15 @@
 --  téléphone vibrait quand même à la minute suivante — ou jusqu'à six heures
 --  plus tard, sur reprise d'un appareil injoignable.
 --
---  Changement : deux choses seulement.
+--  Changement : trois choses (③ ajouté le 06.11, règle droits-fuites).
 --   ① la prise exige gelesen_am, bestaetigt_am et abgelehnt_am nuls — sauf
 --      pour un `kritisch` : là, LIRE ne vaut pas accuser (§5, accusé
 --      obligatoire ; sw.js requireInteraction). Seuls l'accusé ou le refus
 --      l'éteignent (réserve 2 de C.aud-notif, 06.11) ;
 --   ② un avis réglé avant d'être poussé reçoit push_ergebnis
---      'erledigt_vor_push' (parole seule : push_gesendet_am reste nul).
+--      'erledigt_vor_push' (parole seule : push_gesendet_am reste nul) ;
+--   ③ une cloche de PIÈCE (miroir de glocke_ist_stueck) part au téléphone
+--      avec un titre et un texte génériques — jamais le détail médical.
 --  Signature, droits (service_role seul) et colonnes rendues : inchangés.
 --  Retour : rejouer la définition de 20261022223000.
 --  Banc : src/__tests__/notif-bout-en-bout/p3-gelesen-sonnt-nicht-pglite.test.js
@@ -95,7 +97,23 @@ begin
      set push_beansprucht_bis = now() + interval '3 minutes'
     from k
    where n.id = k.id
-  returning n.id, n.empfaenger_id, n.typ, n.prioritaet::text, n.titel, n.text, n.quelle_id,
+  -- droits-fuites (06.11, règle C/B) : le masque médical (glocke_med_verdeckt,
+  -- 20261106120500) se juge à la LECTURE, par session ; la prise tourne en
+  -- service_role et ne peut pas le juger pour le destinataire. Une cloche de
+  -- PIÈCE ne sort donc jamais en clair au téléphone : titre et texte
+  -- génériques, le détail se lit dans l'app, derrière le masque. Le critère
+  -- est le MIROIR EXACT de public.glocke_ist_stueck (120500), recopié ici
+  -- parce que cette migration doit aussi tourner sans elle.
+  returning n.id, n.empfaenger_id, n.typ, n.prioritaet::text,
+            case when coalesce(n.typ, '') in ('dokument_ablauf', 'dokument_geloescht', 'dokument_unklar', 'dokument_ungueltig', 'dokument_angefordert', 'dokument_wiederhergestellt')
+                   or coalesce(n.quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):'
+                   or coalesce(n.quelle_id, '') like 'dokument-zurueck-%'
+                 then 'Dokument-Hinweis' else n.titel end,
+            case when coalesce(n.typ, '') in ('dokument_ablauf', 'dokument_geloescht', 'dokument_unklar', 'dokument_ungueltig', 'dokument_angefordert', 'dokument_wiederhergestellt')
+                   or coalesce(n.quelle_id, '') ~ '^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht|dokument-angefordert):'
+                   or coalesce(n.quelle_id, '') like 'dokument-zurueck-%'
+                 then 'Details in der App.' else n.text end,
+            n.quelle_id,
             n.created_at, n.push_rest,
             case when n.typ = 'push_probe' then (n.ziel ->> 'nur_abo')::uuid end;
 end $$;
