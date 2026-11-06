@@ -213,3 +213,6 @@ Aucun. Tous les verdicts arrivés ont été envoyés à leur fenêtre.
 ## MISE À JOUR 18:50 — t21 EN PROD
 PROD = 0da52d588 / index-CQvIsAM2.js (staging, josan-cockpit.de et www revérifiés par curl par le coordinateur). Retour arrière : 78c7a3e0d / index-BColqOPm.js. Aucune migration posée. Interrupteurs éteints (fn-retours pas déployé).
 Toutes les passations sont poussées ; index complet en §13 de UEBERGABE-KOORDINATOR.md.
+
+## MISE À JOUR 18:55 — B3 « Rouges admis » n'est PLUS admis
+Ordre de Wilfrid : tous les rouges tolérés doivent être corrigés. Voir lots/rouges-toleres.md et §13.7 de UEBERGABE-KOORDINATOR.md. Un train futur ne déploie plus avec ces rouges ; seule exception, une décision explicite du coordinateur, motivée et datée.

@@ -274,3 +274,6 @@ Lis d'abord cette section, puis ETAT-BASCULE.md (sections « MISE À JOUR 17:30 
 - Groupe « Dispo » lisible et écrivable par tous : fait côté serveur (150100, non posée) et côté client ; arts Empfehlung et Verweis en WIP.
 - Aucun compte test de la prod dans la messagerie : 140000 (ist_testkonto) et 140100, non posées.
 - Futurs lots à cadrer : lenteur (g6), maId dans ist (106 entrées sans maId), garde serveur sur state:dispomsgs, 1 MA réelle active sans fiche à relier, cloche médicale dans notifv2, 16 comptes test actifs à archiver (jamais DELETE).
+
+### 13.7 ORDRE DE WILFRID 18:55 : les rouges tolérés DOIVENT être corrigés
+Voir lots/rouges-toleres.md, qui contient 6 rouges, leur cause, leur état et le geste à faire. Points 1 et 2 : corrigés sur k3/rouges 974376f61, en relecture K3-t3. Points 3 (g6 ②, charge) et 4 (josan-v2-001, timeout) : à corriger SANS monter de borne, par un lot neuf « rouges-charge ». Point 5 (n486) : à mesurer sur la prod. Point 6 (v10.oeil-sol sans dist) : à rendre explicite. Rien de tout cela n'est plus « admis » pour un train futur. Le critère de fin est la suite entière à 0.
