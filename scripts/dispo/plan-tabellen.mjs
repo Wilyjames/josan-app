@@ -11,6 +11,11 @@
 //  Abdrücke), dann plan_woche_schreiben — unter der Identität eines Profils,
 //  das plan.write hält (die RPC prüft authorize('plan.write')). Kein neues Recht.
 //
+//  06.11.2026 (Relecture des Koordinators, R6 « C ») : KEIN « erster Master »
+//  mehr. Das Profil wird vom Aufrufer GENANNT (--akteur=<uuid>, geprüft mit
+//  akteurPruefen : existiert, aktiv, kein Testkonto). Ohne Akteur schreibt
+//  planTabellenSchreiben nichts ({ ok: false, code: "akteur_fehlt" }).
+//
 //  `sql(welt, text)` = die Tür des Werkzeugs (scripts/v10/balayage/sql-mondes.mjs) ;
 //  die Bank r34-werkzeug-kv-gleich-tabellen-pglite.test.js spielt dieselben
 //  zwei Sätze auf PGlite.
@@ -23,7 +28,6 @@ export function planTabellenSaetze(tag, wocheGepackt, akteurId, gelesen = null) 
   const claims = lit(JSON.stringify({ sub: String(akteurId), role: "authenticated" }));
   const mit = `with c as materialized (select set_config('request.jwt.claims', ${claims}, true) as x)`;
   return {
-    akteur: `select id from public.profiles where drole = 'master' and coalesce(aktiv, true) order by created_at nulls last, id limit 1`,
     lesen: `${mit} select public.plan_woche_lesen(${lit(tag)}) as r from c`,
     schreiben: `${mit} select public.plan_woche_schreiben(${lit(tag)}, ${lit(JSON.stringify(wocheGepackt))}::jsonb, ${gelesen ? lit(JSON.stringify(gelesen)) + "::jsonb" : "null"}) as r from c`,
   };
@@ -33,9 +37,9 @@ const ersteZeile = (l) => (Array.isArray(l) ? l[0] : l && l.rows ? l.rows[0] : n
 const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);
 
 /** Schreibt die Woche in die Tabellen. Rend `{ ok, code }` ; lève nur bei einem Fehler der Tür. */
-export async function planTabellenSchreiben(sql, welt, tag, wocheGepackt) {
-  const a = ersteZeile(await sql(welt, planTabellenSaetze(tag, wocheGepackt, "-").akteur));
-  if (!a || !a.id) return { ok: false, code: "kein_akteur_mit_planrecht" };
+export async function planTabellenSchreiben(sql, welt, tag, wocheGepackt, akteurId) {
+  if (!akteurId || akteurId === "-") return { ok: false, code: "akteur_fehlt" };
+  const a = { id: akteurId };
   const s = planTabellenSaetze(tag, wocheGepackt, a.id);
   const gelesen = json((ersteZeile(await sql(welt, s.lesen)) || {}).r);
   const s2 = planTabellenSaetze(tag, wocheGepackt, a.id, gelesen && gelesen.gelesen);

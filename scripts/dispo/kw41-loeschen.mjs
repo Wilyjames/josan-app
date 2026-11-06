@@ -44,6 +44,7 @@
 //  a bougé, ou une écriture a échoué ; 2 les arguments ou l'accès sont en cause
 //  et rien n'a été touché.
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
@@ -294,4 +295,5 @@ async function main() {
   process.exit(0);
 }
 
+historischGesperrt("kw41-loeschen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

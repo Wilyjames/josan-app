@@ -55,7 +55,7 @@ describe("KW 42 (8) · aucun nom ne reste sans fiche", () => {
     const r = alleNamenAufloesen(w, FICHES, idGeber);
     //  24.10 (relève KW44) : le retour porte une quatrième liste,
     //  `keineNamen` — les textes du classeur qui ne sont pas des noms.
-    expect(r).toEqual({ neueFiches: [], verknuepft: [], offen: [], keineNamen: [] });
+    expect(r).toEqual({ neueFiches: [], verknuepft: [], offen: [], keineNamen: [], ohneFiche: [] });   // 06.11 (okt-entscheidungen) : cinquième liste
   });
 
   it("« Honnore Nzoupet » (classeur 8) rejoint la fiche déjà tranchée", () => {
