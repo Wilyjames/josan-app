@@ -1,3 +1,12 @@
+# ÉTAT gate-sweep — 2026-11-06 03:22 UTC
+- Gel du staging respecté. Écran arrêté.
+- **DISQUE 2,7 Go**, sous le seuil. Le worktree /root/wt-bc (bc9717c47, 2,4 Go) a été ouvert par la vérification de l'intégration pour comparer ses rouges à la base. Je le retire dès qu'elle rend. D'ici là : aucun nouveau worktree complet, aucune passe large. Les preuves de /root/droits-staging restent intactes.
+- **Intégration de ma branche** (wt-int, pas encore poussée), correctifs de suite :
+  - c1d330c86 : banc K3-DOK, 16 portes dokumentAblage au registre ;
+  - aea1ddedd : banc SIM5 ⑨, unterkunft/repository.js épinglé à 2422 lignes. **Preuve que c'est l'épingle seule** : 7aed5e9b6 ajoute exactement 2 lignes à src/modules/unterkunft/repository.js (+2/−0), un commentaire et la garde `if (z.beendet && clean(z.bis) === ende) return z;` (le rejeu de « Zuordnung beenden » à la même date). 2420 + 2 = 2422. Le rouge est préexistant sur bc9717c47 (« expected 2422 to be 2420 »). Si le commit n'est pas encore poussé quand l'intégration rend, je mets cette preuve dans son message avant le push.
+- **H2** (priorité 1) : fusion 6 commits, lecture 5. Les grappes file-comptes et planung attendent leur tour : le workflow fait tourner 2 agents à la fois.
+- **En pause**, commits gardés : les 98 ancres (ag-A64) et la garde d'écran (ag-E3).
+
 # ÉTAT gate-sweep — 2026-11-06 02:52 UTC
 - Le gel du staging est respecté : aucune écriture, l'app n'a pas été ouverte. L'écran reste arrêté.
 - **H2, PRIORITÉ 1** (wfgyvq8ts, base ca85b48a4) : 4 grappes, chacune dans son worktree, avec banc rouge d'abord et correctif fermé en cas d'échec.
