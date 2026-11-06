@@ -7,18 +7,16 @@
 //  state:ist, conf2, ln, warueck, Tankbelege… restent tels quels, sans
 //  recalage ni mise de côté.
 //
-//  D'où la règle de forme :
-//   · les SEPT jours vidés : la semaine sans Kasten (`blocks: []`), la forme
-//     vide de packWeek ;
-//   · une partie des jours : AUCUN Kasten ne change de rang. Chaque Kasten
-//     reste à sa place, ses jours vidés deviennent des cases vides (titre,
-//     Schicht, personnes, matériel daté de ce jour) ; ses autres jours
-//     restent tels quels (kastenTeil, la règle d'okt-umschluesseln : le titre
-//     EFFECTIF d'un jour gardé ne change pas). Retirer un Kasten vide
-//     décalerait les clés `tag_bi_d_pi` des jours gardés — exactement la
-//     corruption que le recalage d'octobre a dû réparer.
+//  D'où la règle de forme, la MÊME pour une semaine entière et pour une
+//  partie (relecture adverse du 06.11 : une semaine sans Kasten faisait
+//  supprimer plan_bloecke et tout ce qui en descend) : AUCUN Kasten ne change
+//  de rang ni ne disparaît. Chaque Kasten reste à sa place, ses jours vidés
+//  deviennent des cases vides (Schicht, personnes, matériel daté de ce jour,
+//  titre — sauf le premier titre, qui fait la Baustelle) ; ses autres jours
+//  restent identiques à l'octet. Retirer un Kasten décalerait les clés
+//  `tag_bi_d_pi` des jours gardés, et ferait supprimer ses lignes en base.
 // ============================================================
-import { packWeek, unpackWeek } from "../woche.js";
+import { unpackWeek } from "../woche.js";
 import { tageLesen } from "./wocheUmschluesseln.js";
 
 const t = (v) => (v == null ? "" : String(v).trim());
@@ -34,6 +32,15 @@ const ALLE = [0, 1, 2, 3, 4, 5, 6];
 //  personne (4 champs).
 const LEER_TAG_ROH = () => Array(13).fill("");
 const LEER_ZELLE_ROH = () => ["", "", "", ""];
+/** La règle de public.papierkorb_plan_tag_geplant (ext21), sur un jour stocké :
+ *  heure, Kunde ou A-Nr, ou la marque « geplant » (index 15). */
+export function tagGeplant(x) {
+  if (!Array.isArray(x)) return false;
+  const mk = x[15];
+  return !!(t(x[0]) || t(x[1]) || t(x[2])
+    || (mk && typeof mk === "object" && !Array.isArray(mk) && !["", "false", "0"].includes(mk.geplant == null ? "" : String(mk.geplant))));
+}
+const sidRoh = (x) => (Array.isArray(x) ? t(x[13]) : "");
 const tagRoh = (m) => (Array.isArray(m) && /^\d$/.test(t(m[0])) ? Number(t(m[0])) : null);
 
 /**
@@ -49,17 +56,34 @@ const tagRoh = (m) => (Array.isArray(m) && /^\d$/.test(t(m[0])) ? Number(t(m[0])
 export function wocheLeeren(gepackt, tage = ALLE) {
   const T = tageLesen(tage);
   const roh = JSON.parse(JSON.stringify(gepackt || {}));
-  if (T.size === 7) { const alt = unpackWeek(gepackt || {}); return packWeek(unpackWeek(packWeek({ tag: alt.tag, monday: alt.monday, blocks: [] }))); }
-  const entpackt = unpackWeek(gepackt || {});
-  (roh.blocks || []).forEach((b, bi) => {
+  //  06.11 (relecture adverse, BLOQUANT) : la semaine ENTIÈRE prend le même
+  //  chemin. Une semaine sans Kasten faisait faire à plan_woche_schreiben_kern
+  //  `delete from plan_bloecke where block_index >= 0` (cascade : Schichten,
+  //  Zuweisungen, Bestätigungen, LN… ; ids neufs au retour). Ici chaque Kasten
+  //  reste, ses jours deviennent vides : le noyau les met à jour SUR PLACE.
+  (roh.blocks || []).forEach((b) => {
     if (!b) return;
-    const eb = entpackt.blocks[bi];
     if (Array.isArray(b.t)) {
+      //  Le PREMIER titre non vide fait la clé de la Baustelle du Kasten
+      //  (baustelle_schluessel) et le titre de repli des jours gardés. S'il
+      //  vit sur un jour vidé et que le premier titre restant n'est pas le
+      //  même, il reste : même baustelle_id, aucune Baustelle créée, même nom
+      //  affiché. (Prix déclaré : ce titre reste visible sur son jour vidé.)
       const f = b.t.findIndex((x) => !!t(x));
-      const braucht = f >= 0 && T.has(f) && ALLE.some((d) => !T.has(d) && !t(b.t[d]) && traegt(eb, d));
+      const erster = f >= 0 ? t(b.t[f]) : "";
+      const nachher = b.t.find((x, d) => !T.has(d) && !!t(x));
+      const braucht = f >= 0 && T.has(f) && t(nachher) !== erster;
       for (const d of T) if (d < b.t.length && !(braucht && d === f)) b.t[d] = "";
     }
-    if (Array.isArray(b.d)) for (const d of T) if (d < b.d.length) b.d[d] = LEER_TAG_ROH();
+    //  06.11 (Papierkorb, ext21) : l'enveloppe plan_woche_schreiben dépose un
+    //  Kasten dont AUCUNE sid ne revient, et un jour PLANIFIÉ dont la sid
+    //  revient non planifié. Un jour vidé NON planifié garde donc sa sid (le
+    //  Kasten reste reconnu, rien n'est déposé) ; un jour planifié vidé la perd
+    //  (pas de dépôt « tag »). Le retour remet chaque sid.
+    if (Array.isArray(b.d)) for (const d of T) if (d < b.d.length) {
+      const alt = b.d[d], sid = sidRoh(alt);
+      b.d[d] = sid && !tagGeplant(alt) ? [...LEER_TAG_ROH(), sid] : LEER_TAG_ROH();
+    }
     if (Array.isArray(b.p)) b.p.forEach((row) => { if (Array.isArray(row)) for (const d of T) if (d < row.length) row[d] = LEER_ZELLE_ROH(); });
     if (Array.isArray(b.m)) b.m = b.m.filter((m) => { const d = tagRoh(m); return d == null || !T.has(d); });
   });
@@ -86,7 +110,6 @@ export function ersterUnterschied(a, b, pfad = "") {
  */
 export function rohAbweichungen(vorher, nachher, tage) {
   const T = tageLesen(tage);
-  if (T.size === 7) return [];
   const A = vorher || {}, N = nachher || {};
   const out = [];
   const pruef = (pfad, x, y) => { const u = ersterUnterschied(x, y, pfad); if (u) out.push(u); };

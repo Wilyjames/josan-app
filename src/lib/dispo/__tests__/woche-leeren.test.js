@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { packWeek, unpackWeek } from "../../woche.js";
-import { wocheLeeren, ausserhalbGleich, rohAbweichungen, ersterUnterschied } from "../wocheLeeren.js";
+import { wocheLeeren, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../wocheLeeren.js";
 
 const TAG = "28.09-04.10.26";
 const leer = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "" });
@@ -29,12 +29,17 @@ describe("wocheLeeren : la forme vidée", () => {
     expect(b.pers[0].perDay[5].gemeldet).toBe("Zora Erfunden");
   });
 
-  it("les jours vidés perdent leur titre, sauf le titre de repli d'un jour gardé ; la semaine entière n'a plus de Kasten", () => {
+  it("les jours vidés perdent leur titre, sauf le premier (Baustelle, repli) ; la semaine entière garde ses Kästen, vidés", () => {
     const alt = woche(kasten(["Nord", "Nord", "", "", "", "", ""], [0, 1, 3], [0]));
     //  Le jeudi gardé n'a pas de titre propre : le premier titre (lundi) reste, le mardi part.
     expect(wocheLeeren(alt, [0, 1]).blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
     expect(wocheLeeren(woche(kasten(["Nord", "Nord", "", "Nord", "", "", ""], [0, 1, 3], [0])), [0, 1]).blocks[0].t).toEqual(["", "", "", "Nord", "", "", ""]);
-    expect(unpackWeek(wocheLeeren(alt)).blocks).toEqual([]);
+    //  06.11 (relecture adverse) : la semaine entière GARDE ses Kästen, vidés sur place ; le premier titre reste (Baustelle).
+    const ganz = wocheLeeren(alt);
+    expect(ganz.blocks).toHaveLength(1);
+    expect(ganz.blocks[0].t).toEqual(["Nord", "", "", "", "", "", ""]);
+    expect(ganz.blocks[0].d.every((x) => x.every((y) => y === ""))).toBe(true);
+    expect(ganz.blocks[0].p.every((row) => row.every((c) => c.every((y) => y === "")))).toBe(true);
   });
 
   it("un Kasten sans aucun titre reste sans titre", () => {
@@ -93,7 +98,8 @@ describe("wocheLeeren : la forme vidée", () => {
     });
     //  « Ost » ne portait son titre qu'au mardi (vidé) : le jeudi gardé l'affiche encore.
     expect(neu.blocks[0].t[0]).toBe("Ost");
-    expect(neu.blocks[1].t).toEqual(["", "", "", "", "", "", ""]);
+    //  « Nur Sept » n'existe que lun-mer : vidé, il garde son premier titre (sa Baustelle).
+    expect(neu.blocks[1].t).toEqual(["Nur Sept", "", "", "", "", "", ""]);
     expect(ausserhalbGleich(alt, neu, [0, 1, 2])).toEqual([]);
   });
 
@@ -107,5 +113,44 @@ describe("wocheLeeren : la forme vidée", () => {
     expect(rohAbweichungen(alt, faux3, [0, 1, 2])).toEqual(["blocks[0].d[4][0]"]);
     expect(ersterUnterschied({ a: [1, { b: 2 }] }, { a: [1, { b: 3 }] })).toBe("a[1].b");
     expect(ersterUnterschied({ a: 1 }, { a: 1 })).toBe(null);
+  });
+
+  it("le premier titre fait la Baustelle : il reste si le premier titre restant n'est pas le même", () => {
+    //  « Nord » au lundi, « Sued » au jeudi : vider le lundi changerait la clé (Nord → Sued).
+    const a = woche(kasten(["Nord", "", "", "Sued", "", "", ""], [0, 3], [0, 3]));
+    expect(wocheLeeren(a, [0]).blocks[0].t).toEqual(["Nord", "", "", "Sued", "", "", ""]);
+    //  Même premier titre plus loin : la clé ne change pas, le lundi perd le sien.
+    const b = woche(kasten([" Nord", "", "", "Nord", "", "", ""], [0, 3], [0, 3]));
+    expect(wocheLeeren(b, [0]).blocks[0].t).toEqual(["", "", "", "Nord", "", "", ""]);
+  });
+
+  it("le garde brut voit aussi les clés de la semaine et du Kasten", () => {
+    const alt = reel(), neu = wocheLeeren(alt, [0, 1, 2]);
+    expect(rohAbweichungen(alt, { ...neu, tag: "29.09-05.10.26" }, [0, 1, 2])).toEqual(["tag"]);
+    const k = JSON.parse(JSON.stringify(neu)); k.blocks[1].a = "Andere Strasse 1";
+    expect(rohAbweichungen(alt, k, [0, 1, 2])).toEqual(["blocks[1].a"]);
+    const w = JSON.parse(JSON.stringify(neu)); w.blocks.pop();
+    expect(rohAbweichungen(alt, w, [0, 1, 2])[0]).toBe("blocks (3 → 2 Kästen)");
+    //  La semaine entière aussi : ses Kästen restent.
+    expect(rohAbweichungen(alt, wocheLeeren(alt), [0, 1, 2, 3, 4, 5, 6])).toEqual([]);
+    expect(rohAbweichungen(alt, { ...neu, blocks: [] }, [0, 1, 2, 3, 4, 5, 6])[0]).toBe("blocks (3 → 0 Kästen)");
+  });
+
+  it("Papierkorb : un jour vidé NON planifié garde sa sid (le Kasten n'est pas « disparu ») ; un jour planifié vidé la perd (pas de dépôt « tag »)", () => {
+    //  La forme de la prod du 07.09 : des personnes au lundi, aucune Schicht, une sid sur chaque jour.
+    const k = kasten(["West", "", "", "", "", "", ""], [], [0]);
+    k.days = k.days.map((D, d) => ({ ...D, sid: `c-${d}` }));
+    const plan = kasten(["Ost", "", "", "", "", "", ""], [0], [0]);
+    plan.days = plan.days.map((D, d) => ({ ...D, sid: `p-${d}` }));
+    const alt = woche(k, plan);
+    const neu = wocheLeeren(alt);
+    expect(neu.blocks[0].d.map((x) => x[13])).toEqual(["c-0", "c-1", "c-2", "c-3", "c-4", "c-5", "c-6"]);
+    expect(neu.blocks[0].d.every((x) => x.slice(0, 13).every((y) => y === ""))).toBe(true);
+    expect(neu.blocks[1].d[0]).toEqual(Array(13).fill(""));
+    expect(neu.blocks[1].d[1][13]).toBe("p-1");
+    expect(tagGeplant(alt.blocks[1].d[0])).toBe(true);
+    expect(tagGeplant(alt.blocks[0].d[0])).toBe(false);
+    expect(tagGeplant(["", "", "", "", "", "", "", "", "", "", "", "", "", "x", "", { geplant: true }])).toBe(true);
+    expect(tagGeplant(["", "", "", "", "", "", "", "", "", "", "", "", "", "x", "", { geplant: "false" }])).toBe(false);
   });
 });

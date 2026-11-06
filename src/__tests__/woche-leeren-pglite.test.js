@@ -20,11 +20,12 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 import { packWeek, unpackWeek } from "../lib/woche.js";
 import { planTabellenSchreiben } from "../../scripts/dispo/plan-tabellen.mjs";
-import { main, LEEREN_FREIGEGEBEN } from "../../scripts/dispo/woche-leeren.mjs";
+import { main, LEEREN_FREIGEGEBEN, sicherungSchreiben, strukturFakten } from "../../scripts/dispo/woche-leeren.mjs";
+import { wocheLeeren } from "../lib/dispo/wocheLeeren.js";
 import { main as ersetzenMain } from "../../scripts/dispo/woche-ersetzen.mjs";
 
 const MASTER = "00000000-0000-4000-8000-00000000c801";
-const A = "31.08-06.09.26", B = "07.09-13.09.26";
+const A = "31.08-06.09.26", B = "07.09-13.09.26", C = "21.09-27.09.26";
 let db, dir;
 const sql = async (_w, q) => (await db.query(q)).rows;
 const roh = async (q, p) => (await db.query(q, p)).rows;
@@ -46,8 +47,13 @@ const kasten = (titel, tage, n, sidP) => ({ addr: "", rechnr: "", titles: [titel
   mat: [{ name: "Kehrmaschine", tag: "0" }, { name: "Schild", tag: "6" }, { name: "Bauzaun", tag: "" }] });
 const WA = packWeek({ tag: A, monday: "2026-08-31", blocks: [kasten("Probe Nord", [0, 6], "Zora Erfunden", "n"), kasten("Probe Sued", [1, 2], "Yann Probe", "s"), kasten("Nur Montag", [0], "Yann Probe", "m")] });
 const WB = packWeek({ tag: B, monday: "2026-09-07", blocks: [kasten("Probe West", [0, 1, 2, 3, 4], "Zora Erfunden", "w"), kasten("Probe Ost", [5, 6], "Yann Probe", "o")] });
+//  La forme de la prod du 07.09 : des personnes au lundi, AUCUNE Schicht, une sid sur chaque jour.
+const WC = (() => { const k = kasten("Probe Sued", [], "", "c"); k.days = k.days.map((D, d) => ({ ...D, sid: `c-${d}` }));
+  k.pers[0].perDay[0] = zelle("Yann Probe"); k.mat = []; return packWeek({ tag: C, monday: "2026-09-21", blocks: [k] }); })();
 const START = {
-  "plan:index": ["24.08-30.08.26", A, B],
+  //  « 07.09.25-… » : une étiquette d'une autre année qui commence par « 07.09 » (--montag se lit avec son tiret).
+  "plan:index": ["24.08-30.08.26", A, B, "07.09.25-13.09.25", C],
+  [`plan:week:${C}`]: WC,
   [`plan:week:${A}`]: WA,
   [`plan:week:${B}`]: WB,
   "state:ist": { [`${A}_0_0_0`]: { von: "07:00", bis: "15:00" }, [`${A}_1_1_0`]: { von: "07:00", bis: "16:00" }, [`${B}_0_0_0`]: { von: "06:00", bis: "14:00" } },
@@ -72,8 +78,24 @@ const ersetzen = (argv, opts = OPTS) => jouer(ersetzenMain, argv, opts);
 async function inTx(fn) { await db.exec("begin"); inTransaktion = true; try { return await fn(); } finally { inTransaktion = false; await db.exec("rollback"); } }
 const wert = async (k) => { const r = (await roh("select value from public.app_state where key = $1", [k]))[0]; return r ? JSON.parse(r.value) : null; };
 const stand = async () => roh("select key, version, value from public.app_state where key not like 'backup:%' and key not in ('state:eventlog', 'state:eventlog_stand') order by key");
-const tabellen = async (tag) => roh(`select b.block_index, to_jsonb(b) - 'id' - 'woche_id' - 'created_at' - 'updated_at' as b
+//  06.11 (relecture adverse) : les ids RESTENT dans la comparaison — le retour doit retrouver les mêmes lignes.
+const tabellen = async (tag) => roh(`select b.block_index, to_jsonb(b) - 'created_at' - 'updated_at' as b
   from public.plan_bloecke b join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 order by b.block_index`, [tag]);
+/** Les ids des lignes de la semaine : Kästen, Schichten, lignes de personnel. */
+const ids = async (tag) => ({
+  bloecke: (await roh("select b.id from public.plan_bloecke b join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 order by b.id", [tag])).map((x) => x.id),
+  schichten: (await roh("select s.id from public.schichten s join public.plan_wochen w on w.id = s.woche_id where w.tag = $1 order by s.id", [tag])).map((x) => x.id),
+  zeilen: (await roh("select z.id from public.schicht_zeilen z join public.schichten s on s.id = z.schicht_id join public.plan_wochen w on w.id = s.woche_id where w.tag = $1 order by z.id", [tag])).map((x) => x.id),
+});
+/** Le nombre de lignes de CHAQUE table de public : une ligne supprimée n'importe où se voit. */
+async function zaehlen() {
+  const tabs = (await roh("select table_name from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE' order by table_name")).map((x) => x.table_name);
+  const out = {};
+  for (const t of tabs) out[t] = Number((await roh(`select count(*)::int as n from public."${t}"`))[0].n);
+  return out;
+}
+/** Une table n'a perdu aucune ligne (elle peut en gagner : backup, Verlauf, audit). */
+const keineWeniger = (vor, nach) => Object.keys(vor).filter((t) => (nach[t] ?? 0) < vor[t]);
 const photoTs = (text) => { const m = /Photo backup:woche-ersetzen:(\S+) écrite/.exec(text); return m ? m[1] : null; };
 const OPTS = { sqlTuer: sqlSp, freigabe: true };
 const tagVon = (gepackt, bi, d) => { const b = unpackWeek(gepackt).blocks[bi]; return { titel: b.titles[d], tag: b.days[d], pers: b.pers.map((p) => p.perDay[d]) }; };
@@ -91,6 +113,7 @@ beforeAll(async () => {
   for (const [k, w] of Object.entries(START)) await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);
   expect((await planTabellenSchreiben(sql, null, A, WA)).ok).toBe(true);
   expect((await planTabellenSchreiben(sql, null, B, WB)).ok).toBe(true);
+  expect((await planTabellenSchreiben(sql, null, C, WC)).ok).toBe(true);
 }, 600000);
 afterAll(async () => { await db?.close(); rmSync(dir, { recursive: true, force: true }); });
 
@@ -124,14 +147,28 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
     expect(await roh("select key from public.app_state where key like 'plan:week:14.09%' or key like 'backup:%'")).toEqual([]);
   });
 
-  it("semaine entière (07.09) : la semaine sans Kasten, KV et tables ; clés dépendantes intactes ; Verlauf ; --pruefen 0 ; retour identique", async () => {
+  it("semaine entière (07.09) : chaque Kasten reste, vidé SUR PLACE ; aucune ligne supprimée dans aucune table ; mêmes ids ; aucune Baustelle ; Verlauf ; --pruefen 0 ; retour aux mêmes ids", async () => {
     await inTx(async () => {
-      const vorher = await stand(), tabVorher = await tabellen(B);
+      const vorher = await stand(), tabVorher = await tabellen(B), idsVorher = await ids(B), nVorher = await zaehlen();
+      expect(idsVorher.schichten.length).toBeGreaterThan(0);
+      expect(idsVorher.zeilen.length).toBeGreaterThan(0);
+      const plan = await leeren(["--welt=staging", "--montag=07.09"]);
+      expect(plan.text).toMatch(/tables : 0 ligne\(s\) supprimée\(s\) \(Kästen 2 → 2.*· 0 Baustelle\(s\) créée\(s\)/);
       const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"]);
       expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
-      expect(unpackWeek(await wert(`plan:week:${B}`)).blocks).toEqual([]);
-      expect(await tabellen(B)).toEqual([]);
+      const w = unpackWeek(await wert(`plan:week:${B}`));
+      expect(w.blocks).toHaveLength(2);
+      expect(w.blocks.every((b) => b.days.every((D) => !D.uhrzeit && !D.kunde) && b.pers.every((p) => p.perDay.every((c) => !c.gemeldet)))).toBe(true);
+      expect(keineWeniger(nVorher, await zaehlen())).toEqual([]);
+      expect(await ids(B)).toEqual(idsVorher);
+      const nach1 = await zaehlen();
+      expect(nach1.baustellen).toBe(nVorher.baustellen);
+      //  Papierkorb : le serveur dépose chaque Kasten dont aucune sid ne revient (ici les 2) ; le plan l'annonce.
+      expect(plan.text).toMatch(/Papierkorb : 2 dépôt\(s\) prévu\(s\)/);
+      expect(nach1.papierkorb - nVorher.papierkorb).toBe(2);
+      //  Les Schichten restent, sans affectation (belegt = false).
+      expect((await roh("select count(*)::int as n from public.schichten s join public.plan_wochen w on w.id = s.woche_id where w.tag = $1 and s.belegt", [B]))[0].n).toBe(0);
       //  Rien d'autre n'a bougé : versions et valeurs, à part la semaine vidée.
       const nach = await stand();
       expect(nach.filter((x) => x.key !== `plan:week:${B}`)).toEqual(vorher.filter((x) => x.key !== `plan:week:${B}`));
@@ -144,14 +181,24 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(z.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(z.code).toBe(0);
       expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
-      expect(await tabellen(B)).toEqual(tabVorher);
+      expect((await tabellen(B)).map((x) => x.b.id)).toEqual(tabVorher.map((x) => x.b.id));
+      expect(await ids(B)).toEqual(idsVorher);
+      expect(keineWeniger(nVorher, await zaehlen())).toEqual([]);
+      expect((await zaehlen()).baustellen).toBe(nVorher.baustellen);
     });
   });
 
   it("une partie (31.08, --tage=1..6) : le lundi intact case par case, aucun Kasten ne change de rang, tables = KV, retour identique", async () => {
     await inTx(async () => {
-      const vorher = await stand(), tabVorher = await tabellen(A);
+      const vorher = await stand(), tabVorher = await tabellen(A), idsVorher = await ids(A), nVorher = await zaehlen();
       const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      //  « Probe Sued » n'existait que mar-mer : déposé au Papierkorb, annoncé ; aucune ligne supprimée, mêmes ids.
+      expect(r.text).toMatch(/tables : 0 ligne\(s\) supprimée\(s\) \(Kästen 3 → 3.*0 Baustelle\(s\) créée\(s\)/);
+      expect(r.text).toMatch(/Papierkorb : 1 dépôt\(s\) prévu\(s\)/);
+      expect(keineWeniger(nVorher, await zaehlen())).toEqual([]);
+      expect(await ids(A)).toEqual(idsVorher);
+      expect((await zaehlen()).papierkorb - nVorher.papierkorb).toBe(1);
+      expect((await zaehlen()).baustellen).toBe(nVorher.baustellen);
       expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
       expect(r.code).toBe(0);
       const neu = await wert(`plan:week:${A}`);
@@ -176,6 +223,7 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       expect(z.code).toBe(0);
       expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
       expect(await tabellen(A)).toEqual(tabVorher);
+      expect(await ids(A)).toEqual(idsVorher);
     });
   });
 
@@ -218,6 +266,116 @@ describe("woche-leeren : vider le plan seulement", { timeout: 600000 }, () => {
       const p = await leeren(["--welt=staging", `--pruefen=${photoTs(r.text)}`]);
       expect(p.code).toBe(1);
       expect(p.text).toMatch(/plan:week:07\.09-13\.09\.26 : version 3, attendue 2/);
+    });
+  });
+
+  //  06.11 (relecture adverse) : les mutants N9-N15 qui survivaient.
+  it("N9 · une forme qui toucherait un jour gardé, une clé du Kasten ou retirerait un Kasten : REFUS avec le premier chemin, rien n'est écrit", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const r1 = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[0].d[0][1] = "Kunde Falsch"; return n; } });
+      expect(r1.code).toBe(2);
+      expect(r1.text).toMatch(/REFUS : la forme vidée change la forme stockée hors des jours vidés ; premier écart : blocks\[0\]\.d\[0\]\[1\]/);
+      const r2 = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => ({ ...wocheLeeren(w, t), blocks: [] }) });
+      expect(r2.code).toBe(2);
+      expect(r2.text).toMatch(/premier écart : blocks \(2 → 0 Kästen\)/);
+      expect(await stand()).toEqual(vorher);
+      expect(await roh("select key from public.app_state where key like 'backup:%'")).toEqual([]);
+    });
+  });
+
+  it("N10 · le compare-and-swap est RELU : une écriture qui ne s'est pas faite est un ÉCHEC, les tables ne sont pas touchées", async () => {
+    await inTx(async () => {
+      const tab = await tabellen(B);
+      const faux = async (w, q) => (/^update public\.app_state set value/.test(q.trim()) && q.includes(`'plan:week:${B}'`) && !/^do /.test(q.trim()) ? [{ key: `plan:week:${B}` }] : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(1);
+      expect(r.text).toMatch(/ÉCHEC : plan:week:07\.09-13\.09\.26 ne se relit pas comme écrite/);
+      expect(await tabellen(B)).toEqual(tab);
+    });
+  });
+
+  it("N11 · la photo est RELUE : une photo qui ne s'est pas posée arrête tout avant l'écriture", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const faux = async (w, q) => (/^insert into public\.app_state/.test(q.trim()) && q.includes("'backup:woche-ersetzen:") ? [{ key: "x" }] : sqlSp(w, q));
+      const r = await leeren(["--welt=staging", "--montag=07.09", "--anwenden"], { sqlTuer: faux, freigabe: true });
+      expect(r.code).toBe(1);
+      expect(r.text).toMatch(/REFUS : la photo backup:woche-ersetzen:\S+ ne se relit pas\. AUCUNE écriture/);
+      expect(await stand()).toEqual(vorher);
+    });
+  });
+
+  it("N13 · --montag se lit AVEC son tiret : « 07.09 » ne prend pas « 07.09.25-13.09.25 »", async () => {
+    const r = await leeren(["--welt=staging", "--montag=07.09"]);
+    expect(r.code).toBe(0);
+    expect(r.text).toMatch(/VIDER plan:week:07\.09-13\.09\.26 /);
+  });
+
+  it("N14 · --pruefen compare la forme STOCKÉE : un champ brut en trop est un écart", async () => {
+    await inTx(async () => {
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"]);
+      expect(r.code).toBe(0);
+      const w = await wert(`plan:week:${A}`); w.blocks[1].zz = 1;
+      await roh("update public.app_state set value = $1 where key = $2", [JSON.stringify(w), `plan:week:${A}`]);
+      const p = await leeren(["--welt=staging", `--pruefen=${photoTs(r.text)}`]);
+      expect(p.code).toBe(1);
+      expect(p.text).toMatch(/\(KV, forme stockée\) : premier écart à blocks\[1\]\.zz/);
+    });
+  });
+
+  it("N15 · la sauvegarde fichier est RELUE : illisible ou différente, refus", () => {
+    const f = join(dir, "n15.json");
+    expect(() => sicherungSchreiben(f, { a: 1 }, { lesen: () => "{}" })).toThrow(/ne se relit pas à l'identique/);
+    expect(() => sicherungSchreiben(f, { a: 1 }, { lesen: () => { throw new Error("EIO"); } })).toThrow(/ne se relit pas \(EIO\)/);
+    expect(() => sicherungSchreiben(f, { a: 1 })).not.toThrow();
+  });
+
+  it("les faits du plan : lignes supprimées, Baustelles créées, dépôts au Papierkorb", () => {
+    expect(strukturFakten(WB, wocheLeeren(WB))).toEqual({ kaestenVorher: 2, kaestenNachher: 2, geloescht: 0, neueBaustellen: 0, papierkorb: 2 });
+    expect(strukturFakten(WB, { ...WB, blocks: [WB.blocks[0]] }).geloescht).toBe(1);
+    const k = JSON.parse(JSON.stringify(WB)); k.blocks[1].p.pop();
+    expect(strukturFakten(WB, k).geloescht).toBe(1);
+    const z = JSON.parse(JSON.stringify(WB)); z.blocks[0].p[0][2] = null;
+    expect(strukturFakten(WB, z).geloescht).toBe(1);
+    const t = JSON.parse(JSON.stringify(WB)); t.blocks[1].t[0] = "Andere";
+    expect(strukturFakten(WB, t).neueBaustellen).toBe(1);
+    const a = JSON.parse(JSON.stringify(WB)); a.blocks[0].a = "Neue Adresse";
+    expect(strukturFakten(WB, a).neueBaustellen).toBe(1);
+    expect(strukturFakten(WA, wocheLeeren(WA, [1, 2, 3, 4, 5, 6])).papierkorb).toBe(1);
+    //  Un jour planifié qui GARDERAIT sa sid en revenant vide : un dépôt « tag » (la forme vidée ne le fait pas).
+    const g = wocheLeeren(WB, [0]); g.blocks[0].d[0] = [...Array(13).fill(""), "w-0"];
+    expect(strukturFakten(WB, g).papierkorb).toBe(1);
+    expect(strukturFakten(WC, wocheLeeren(WC)).papierkorb).toBe(0);
+  });
+
+  it("G5 · une forme qui ferait SUPPRIMER une ligne de personnel d'un jour vidé (case non tableau) : REFUS par les faits, rien n'est écrit", async () => {
+    await inTx(async () => {
+      const vorher = await stand();
+      const r = await leeren(["--welt=staging", "--montag=31.08", "--tage=1,2,3,4,5,6", "--anwenden"], { ...OPTS, leerenTuer: (w, t) => { const n = wocheLeeren(w, t); n.blocks[1].p[0][1] = null; return n; } });
+      expect(r.code).toBe(2);
+      expect(r.text).toMatch(/REFUS : la forme vidée ferait supprimer 1 ligne\(s\)/);
+      expect(await stand()).toEqual(vorher);
+    });
+  });
+
+  it("la forme de la prod du 07.09 (personnes sans Schicht, sid sur chaque jour) : 0 dépôt annoncé, 0 dépôt réel, mêmes ids, retour identique", async () => {
+    await inTx(async () => {
+      const nVorher = await zaehlen(), idsVorher = await ids(C), vorher = await stand();
+      const r = await leeren(["--welt=staging", "--montag=21.09", "--anwenden"]);
+      expect(r.text).not.toMatch(/ATTENTION|REFUS|ÉCHEC/);
+      expect(r.code).toBe(0);
+      expect(r.text).toMatch(/Papierkorb : 0 dépôt/);
+      const nNach = await zaehlen();
+      expect(nNach.papierkorb).toBe(nVorher.papierkorb);
+      expect(keineWeniger(nVorher, nNach)).toEqual([]);
+      expect(await ids(C)).toEqual(idsVorher);
+      expect(unpackWeek(await wert(`plan:week:${C}`)).blocks[0].pers[0].perDay[0].gemeldet).toBe("");
+      const z = await ersetzen(["--welt=staging", `--wiederherstellen=${photoTs(r.text)}`, "--anwenden"]);
+      expect(z.code).toBe(0);
+      expect((await stand()).map(({ key, value }) => [key, JSON.parse(value)])).toEqual(vorher.map(({ key, value }) => [key, JSON.parse(value)]));
+      expect(await ids(C)).toEqual(idsVorher);
+      expect((await zaehlen()).papierkorb).toBe(nVorher.papierkorb);
     });
   });
 });

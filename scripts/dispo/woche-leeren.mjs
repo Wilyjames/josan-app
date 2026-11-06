@@ -45,7 +45,7 @@ import { unpackWeek } from "../../src/lib/woche.js";
 import { ohneStand } from "../../src/lib/planStand.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { tageLesen, EINSATZ_FAMILIEN, PERSONEN_FAMILIEN, KASTEN_FAMILIEN, WERT_FAMILIEN } from "../../src/lib/dispo/wocheUmschluesseln.js";
-import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied } from "../../src/lib/dispo/wocheLeeren.js";
+import { wocheLeeren, tageZaehlen, tagInhalt, ausserhalbGleich, rohAbweichungen, ersterUnterschied, tagGeplant } from "../../src/lib/dispo/wocheLeeren.js";
 import { planTabellenSchreiben, planTabellenSaetze } from "./plan-tabellen.mjs";
 import { appStateCas, appStateAnlegen, probeLaufen, sichtLesen, abweichungen } from "./woche-ersetzen.mjs";
 
@@ -65,7 +65,40 @@ const jsonOderNull = (v) => { if (v == null) return null; if (typeof v === "obje
 class Ende extends Error { constructor(code, text) { super(text); this.code = code; } }
 const halt = (code, text) => { throw new Ende(code, text); };
 
-async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
+/** La sauvegarde fichier, écrite puis RELUE ; refus si elle ne se relit pas à l'identique. */
+export function sicherungSchreiben(pfad, inhalt, { lesen = (f) => readFileSync(f, "utf8") } = {}) {
+  mkdirSync(dirname(pfad), { recursive: true });
+  const text = JSON.stringify(inhalt);
+  writeFileSync(pfad, text, "utf8");
+  let relu;
+  try { relu = lesen(pfad); } catch (e) { halt(1, `REFUS : la sauvegarde ${pfad} ne se relit pas (${e && e.message ? e.message : e}). Rien n'est écrit.`); }
+  if (relu !== text) halt(1, `REFUS : la sauvegarde ${pfad} ne se relit pas à l'identique. Rien n'est écrit.`);
+}
+
+/** Les deux faits que le plan doit pouvoir dire : aucune ligne supprimée en
+ *  base (aucun Kasten retiré, aucun jour ni rang de ligne en moins), aucune
+ *  Baustelle créée (le premier titre et l'adresse de chaque Kasten, qui font
+ *  sa clé baustelle_schluessel, sont inchangés). */
+export function strukturFakten(alt, neu) {
+  const ab = (alt && alt.blocks) || [], nb = (neu && neu.blocks) || [];
+  const erster = (b) => { const x = ((b && b.t) || []).find((y) => String(y == null ? "" : y).trim()); return String(x == null ? "" : x).trim(); };
+  const weniger = ab.filter((b, i) => nb[i] && (((nb[i].d || []).length < (b.d || []).length) || ((nb[i].p || []).length < (b.p || []).length)
+    || (b.p || []).some((row, pi) => (row || []).some((c, d) => Array.isArray(c) && !Array.isArray(((nb[i].p || [])[pi] || [])[d]))))).length;
+  const neueBaustellen = ab.filter((b, i) => nb[i] && (erster(b) !== erster(nb[i]) || String(b.a || "").trim() !== String(nb[i].a || "").trim())).length;
+  //  Le Papierkorb (enveloppe plan_woche_schreiben, ext21) : un ancien Kasten
+  //  dont AUCUNE sid ne revient est déposé (copie récupérable, pas une
+  //  suppression) ; un jour vidé n'a plus de sid, donc pas de dépôt « tag ».
+  const sids = (b) => ((b && b.d) || []).map((x) => (Array.isArray(x) ? String(x[13] == null ? "" : x[13]).trim() : "")).filter(Boolean);
+  const neuSids = new Set(nb.flatMap(sids));
+  const neuTag = new Map(nb.flatMap((b) => ((b && b.d) || []).filter((x) => Array.isArray(x) && String(x[13] == null ? "" : x[13]).trim()).map((x) => [String(x[13]).trim(), x])));
+  const kaesten = ab.filter((b) => sids(b).length && !sids(b).some((x) => neuSids.has(x))).length;
+  //  Un jour planifié dont la sid revient non planifié : un dépôt « tag ».
+  const tage = ab.flatMap((b) => ((b && b.d) || []).filter((x) => Array.isArray(x) && tagGeplant(x) && neuTag.has(String(x[13] == null ? "" : x[13]).trim()) && !tagGeplant(neuTag.get(String(x[13]).trim())))).length;
+  const papierkorb = kaesten + tage;
+  return { kaestenVorher: ab.length, kaestenNachher: nb.length, geloescht: (ab.length > nb.length ? ab.length - nb.length : 0) + weniger, neueBaustellen, papierkorb };
+}
+
+async function leeren(argv, { sqlTuer = null, freigabe = false, leerenTuer = null } = {}) {
   const argOf = (nom) => { const a = argv.find((x) => x.startsWith(`--${nom}=`)); return a ? a.slice(nom.length + 3) : ""; };
   const hatFlag = (nom) => argv.includes(`--${nom}`);
   const pruefenTs = argOf("pruefen");
@@ -102,11 +135,12 @@ async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
   const jetzt = await lesen(key);
   if (!jetzt || jsonOderNull(jetzt.value) == null) { console.log(`SEMAINE ABSENTE : ${key} n'existe pas dans le KV (l'index la nomme). Rien n'est créé, rien n'est écrit.`); return; }
   const altGepackt = jsonOderNull(jetzt.value);
-  const neu = wocheLeeren(altGepackt, tage);
+  //  `leerenTuer` : la porte du banc seulement (une forme fautive, pour prouver les gardes).
+  const neu = (leerenTuer || wocheLeeren)(altGepackt, tage);
   const T = new Set(tage);
 
   //  LE PLAN.
-  console.log(`\nVIDER ${key} · monde « ${weltKurz} » · version ${jetzt.version} · jours ${tage.map((d) => TAGNAME[d]).join(", ")}${T.size === 7 ? " (la semaine entière : la semaine sans Kasten)" : " (chaque Kasten garde son rang)"}`);
+  console.log(`\nVIDER ${key} · monde « ${weltKurz} » · version ${jetzt.version} · jours ${tage.map((d) => TAGNAME[d]).join(", ")}${T.size === 7 ? " (la semaine entière : chaque Kasten reste, vidé sur place)" : " (chaque Kasten garde son rang)"}`);
   const vor = tageZaehlen(altGepackt), nach = tageZaehlen(neu);
   for (const d of [0, 1, 2, 3, 4, 5, 6]) {
     console.log(`  ${T.has(d) ? "×" : "="} ${TAGNAME[d].padEnd(9)} Schichten ${vor[d].schichten} → ${nach[d].schichten} · affectations ${vor[d].personen} → ${nach[d].personen} · matériel ${vor[d].material} → ${nach[d].material}${T.has(d) ? "" : " (hors --tage : inchangé)"}`);
@@ -122,7 +156,11 @@ async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
   if (roh.length) halt(2, `REFUS : la forme vidée change la forme stockée hors des jours vidés ; premier écart : ${roh[0]}${roh.length > 1 ? ` (+${roh.length - 1} : ${roh.slice(1, 6).join(", ")}${roh.length > 6 ? ", …" : ""})` : ""}. Rien n'est écrit.`);
   const fehler = ausserhalbGleich(altGepackt, neu, tage);
   if (fehler.length) halt(2, `REFUS : la forme vidée change des jours hors --tage (${fehler.join(" ; ")}). Rien n'est écrit.`);
-  console.log(`  hors des jours vidés : forme stockée identique à l'octet (${T.size === 7 ? "semaine entière" : "t, d, p, m gardé, a, rn"})`);
+  console.log(`  hors des jours vidés : forme stockée identique à l'octet (${T.size === 7 ? "semaine entière : tag, monday, a, rn, Kästen" : "t, d, p, m gardé, a, rn"})`);
+  const fakt = strukturFakten(altGepackt, neu);
+  console.log(`  tables : ${fakt.geloescht} ligne(s) supprimée(s) (Kästen ${fakt.kaestenVorher} → ${fakt.kaestenNachher}, jours et lignes mis à jour sur place) · ${fakt.neueBaustellen} Baustelle(s) créée(s) (premier titre et adresse de chaque Kasten inchangés)`);
+  console.log(`  Papierkorb : ${fakt.papierkorb} dépôt(s) prévu(s) par le serveur (Kasten dont aucune sid ne revient, jour planifié revenu non planifié ; copie récupérable, le retour ne les retire pas)`);
+  if (fakt.geloescht || fakt.neueBaustellen) halt(2, `REFUS : la forme vidée ferait supprimer ${fakt.geloescht} ligne(s) ou créer ${fakt.neueBaustellen} Baustelle(s). Rien n'est écrit.`);
   //  Les clés dépendantes : relues pour être DITES, jamais écrites.
   const abh = {};
   const motif = new RegExp(`^${tag.replace(/\./g, "\\.")}_\\d+_(\\d)_`);
@@ -147,10 +185,7 @@ async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
   console.log("  essai à blanc : le serveur accepte l'écriture (annulée)");
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const sicherung = sicherungZiel(`WOCHE-LEEREN-SAUVEGARDE-${weltKurz}-${ts}.json`);
-  mkdirSync(dirname(sicherung), { recursive: true });
-  writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, version: jetzt.version, value: jetzt.value }), "utf8");
-  const relu = JSON.parse(readFileSync(sicherung, "utf8"));
-  if (relu.key !== key || relu.version !== jetzt.version || relu.value !== jetzt.value) halt(1, `REFUS : la sauvegarde ${sicherung} ne se relit pas. Rien n'est écrit.`);
+  sicherungSchreiben(sicherung, { am: new Date().toISOString(), welt: weltKurz, key, version: jetzt.version, value: jetzt.value });
   console.log(`  sauvegarde fichier : ${sicherung}`);
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   const photo = { am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG, grund: GRUND, tags: [tag],
@@ -160,8 +195,12 @@ async function leeren(argv, { sqlTuer = null, freigabe = false } = {}) {
   const rp = jsonOderNull((await lesen(photoKey) || {}).value);
   if (!rp || !rp.schluessel || !rp.schluessel[key] || rp.schluessel[key].value !== jetzt.value) halt(1, `REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`);
   console.log(`  Photo ${photoKey} écrite ET relue.`);
-  try { await appStateCas(SQL, welt, key, wert, jetzt.version); console.log(`  · ${key} vidée`); }
+  try { await appStateCas(SQL, welt, key, wert, jetzt.version); }
   catch (e) { halt(1, `ÉCHEC : ${e && e.message ? e.message : e}. Rien d'autre n'est écrit ; photo ${photoKey}.`); }
+  //  Le compare-and-swap RELU : la valeur écrite, à la version suivante.
+  const nachCas = await lesen(key);
+  if (!nachCas || nachCas.value !== wert || Number(nachCas.version) !== Number(jetzt.version) + 1) halt(1, `ÉCHEC : ${key} ne se relit pas comme écrite (version ${nachCas ? nachCas.version : "absente"}, attendue ${Number(jetzt.version) + 1}). Les tables ne sont pas touchées ; photo ${photoKey}.`);
+  console.log(`  · ${key} vidée (relue, version ${nachCas.version})`);
   let tabellenOk = false;
   try {
     const r = await planTabellenSchreiben(SQL, welt, tag, neu);
