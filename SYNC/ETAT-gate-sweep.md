@@ -1,3 +1,10 @@
+# ÉTAT gate-sweep — 2026-11-06 03:54 UTC (quota en alerte : seulement l'intégration et H2)
+- Gel du staging respecté ; l'écran reste arrêté.
+- **Intégration** : branche locale int-train21, tête aea1ddedd (219 commits d'avance). L'agent a retiré les worktrees wt-int et wt-bc. origin/claude/epic-hamilton-bfiuy1 est toujours à bc9717c47 : rien n'est poussé. J'attends le rapport des relectures, puis le push. La preuve sim5 (7aed5e9b6 +2/−0) est dans l'ÉTAT de 03:22 ; je l'ajoute au message si c'est encore possible avant le push.
+- **H2**, sur ca85b48a4 seulement : fusion 6 commits, lecture 5, file-comptes 1, planung 2. Viennent ensuite l'assemblage h2-ca85 avec une seule suite complète, puis 1 relecture adverse par grappe. Le portage sur A et B est fait par la coordination.
+- **En pause** : les 98 ancres (ag-A64) et la garde d'écran (ag-E3).
+- **Disque** : 6,6 Go.
+
 # ÉTAT gate-sweep — 2026-11-06 03:22 UTC
 - Gel du staging respecté. Écran arrêté.
 - **DISQUE 2,7 Go**, sous le seuil. Le worktree /root/wt-bc (bc9717c47, 2,4 Go) a été ouvert par la vérification de l'intégration pour comparer ses rouges à la base. Je le retire dès qu'elle rend. D'ici là : aucun nouveau worktree complet, aucune passe large. Les preuves de /root/droits-staging restent intactes.
