@@ -94,10 +94,10 @@ button.start-kachel:hover{transform:none;box-shadow:var(--sh-1);border-color:col
 .push-einladung-text span{font-size:var(--t-klein);line-height:1.4;color:var(--tx-body);overflow-wrap:break-word}
 .push-einladung-text .push-einladung-hinweis{color:var(--st-warn)}
 .push-einladung-knoepfe{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
-.push-einladung-knoepfe button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-knopf);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
+.push-einladung-knoepfe button,.push-einladung-knoepfe a{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-knopf);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .push-einladung-ja{border:0;background:var(--akzent);color:var(--auf-akzent)}
 .push-einladung-spaeter{border:1px solid var(--linie-weich);background:none;color:var(--tx-body)}
-.push-einladung-knoepfe button:focus-visible{outline:none;box-shadow:var(--ring)}
+.push-einladung-knoepfe button:focus-visible,.push-einladung-knoepfe a:focus-visible{outline:none;box-shadow:var(--ring)}
 .push-einladung-knoepfe button:disabled{opacity:.6;cursor:default}
 @media (prefers-reduced-motion:reduce){.push-einladung{animation:none}}
 
