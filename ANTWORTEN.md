@@ -117,3 +117,10 @@ Sur coord/uebergabe, lots/*.md :
 
 ## 2026-11-06 18:32 · ma-erreichbarkeit : tour 8 lancé
 Sur ordre de Wilfrid, « go tour 8 » envoyé à session_01UVC4Sv2yfRzuGE9wcGDXGk. Base cb83d208b, file §11 : MJ1′, puis m1 à m6. Un push par point, §11 tenu à jour au fil de l’au.
+
+## 2026-11-06 18:35 · anrufen-glocke : RENDU du tour 3 reçu
+- Tête 935734250, au-dessus de 03af31c40 (descendance vérifiée).
+- Patch-id depuis 03af31c40 : 830cecf23a5d (vérifié). 6 fichiers, +238/−65. Aucun fichier de jeton touché ; App.jsx garde 22520 lignes.
+- Contenu : n1–n5 (glockeTeilen remplace structuralSharing:false et sert de défaut racine pour ["notifications"] ; bancs K3/S1/S2/S5/S8/K9 ; paire de tête jamais vide). 12 mutants tués.
+- Relecture adverse NON lancée, faute d'usage. Le tour 3 n'est pas bloquant : le train 22 peut prendre 03af31c40 (accepté), ou 935734250 après relecture par le repreneur.
+- Prompt de relecture : objet 03af31c40..935734250, patch-id 830cecf23a5d, sur le gabarit de relectures/README.md. Points à attaquer : la copie de l'avis neuf quand le Symbol diffère, le setQueryDefaults sur la racine (effet sur les autres requêtes notifications), n4 « ()0171 ».
