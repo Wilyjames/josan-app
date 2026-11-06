@@ -1,6 +1,6 @@
 # AUDIT-lohn — LAUF 4, cible prod a1f95e4a4 (train 22)
 
-État : EN COURS (volets Büro/absences et calcul chantier rendus ; droits et exports/clôture/retenues en cours). Bancs calcul : lancer avec `TZ=Europe/Berlin`.
+État : EN COURS (volets Büro/absences, calcul chantier, exports/clôture/retenues rendus ; volet droits en cours). Bancs calcul : lancer avec `TZ=Europe/Berlin`.
 Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `npx vitest run <fichier>`.
 
 | id | gravité | fichier:ligne | scénario | banc |
@@ -20,9 +20,16 @@ Bancs : `bancs/` → à copier sous `src/modules/lohn/__tests__/audit/` puis `np
 | L-m5 | Mineur | logic.js (durée) | Schicht 24 h 07:00–07:00 payée 0 € sans alerte Prüfassistent. | bancs/audit-lohn-24h-schicht-null-euro.test.js — ROUGE |
 | L-m6 | Mineur | logic.js | ÜZ compté par Einsatz, KONFORMITAET dit « par jour ». | recette dans volet-calcul.md |
 | T-2 | témoins sans faute | calcul | Nacht, minuit, fin de mois, changement d'heure (510/390 min), Fronleichnam, Funktionszusatz sans code = 0, troncature %, Storniert. | volet-calcul.md |
+| L-B3 | **Bloquant (paie/export)** | src/legacy/App.jsx:16523-16570 (vue `lohnmonat`, `Josan_DATEV_Lohn-Grundlage_<mois>.csv`) | Lignes 1006, 1005, 1007/1008/1009, 1012/1013 absentes du fichier alors que le Brutto du même écran les contient (AZK 1008 = réglage par défaut). Mesuré : Brutto 160 €, fichier 80 €. | bancs/audit-lohn-datev-grundlage-unvollstaendig.test.js — ROUGE |
+| L-M7 | Majeur (Kosten) | src/lib/geld.js:488, src/modules/statistik/logic.js:643 | Schicht non bestätigt : 0 € en paie mais 100 % en Lohnkosten Statistik/GF-Cockpit. Mesuré : paie 150 €, Statistik 300 €. | bancs/audit-lohn-statistik-unbestaetigt.test.js — ROUGE |
+| L-M8 | Majeur (paie) | src/modules/lohn/repository.js:595 | La Freigabe ne fige aucun montant : libéré à 150 €, le mois sort à 300 € au DATEV toujours « freigegeben », sans mention. | bancs/audit-lohn-freigabe-ohne-betrag.test.js — ROUGE |
+| L-m7 | Mineur (latent) | src/lib/firmenkosten.js:72 | `mindestAusGeld` ignore `sd.mindestAusAb` : si posé, paie 80 € d'Aufstockung, Statistik 0 €. | bancs/audit-lohn-statistik-mindest-ohne-sd.test.js — ROUGE |
+| L-m8 | Mineur (notif) | notifications `dispo:lohn` | Cloches Lohn aussi chez master (règle n°59) ; Monatsabschluss aussi chez chefin. Aucun montant transmis à d'autres profils. | recette dans volet |
+| T-3 | témoin vert | DATEV module lohn | Lohnarten fixes n°159, 2000 négative, virgule/CRLF/BOM, aucun fichier si PNR manque, total = écran ; Kraftstoff (proposition/confirmation/remise à zéro tracée), Vorschuss, clôture (Nachtrag, absence corrigée signalée). | bancs/temoin-audit-lohn-datev-gleich-schirm.test.js |
 | T-1 | témoin vert | buero.js Fixgehalt Teilmonat | 17/31, 14/28, 15/31 corrects. | bancs/temoin-audit-lohn-buero-fixgehalt-teilmonat.test.js |
 
 Détail : volet-buero-absences.md.
 Non lus (volet Büro) : bueroPersonal, bueroPlausi, abwesenheitHinweise, sonderfall*, azkEinstellungen*, azkMonatsentscheidRegel (survolés) ; écrans et DATEV Büro non rejoués.
 
 Non couverts (volet calcul) : AZK et prorata du Soll chantier, Konditionen datées, statuts de bout en bout.
+Non vérifiés (volet export) : rendu PDF Nachweis vs Vorlage, bueroNachweisExcel, DATEV Büro, divergence ist/Zeitbefund dans la Statistik.
