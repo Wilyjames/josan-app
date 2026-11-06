@@ -34,7 +34,8 @@ ${k(".sec")}{background:var(--flaeche);border:1px solid var(--linie);border-radi
 ${k(".sec>.sec-h")}{background:var(--flaeche);background-image:none;border-bottom:1px solid var(--linie-weich);column-gap:10px}
 ${k(".sec>.sec-h:after")}{display:none}
 ${k(".sec-h>.sec-n")}{background:transparent;color:var(--akzent-tx);box-shadow:none;border-radius:0;font-size:16px;padding:14px 2px 14px 18px}
-${k(".sec-h>.sec-t")}{color:var(--tinte);font-size:16px;font-weight:650;letter-spacing:.02em;text-shadow:none;padding:14px 12px 14px 8px}
+/* titre de Sec : taille, graisse et tracking viennent de la coque (basis.js) ; ici la couleur et le rembourrage seulement */
+${k(".sec-h>.sec-t")}{color:var(--tinte);text-shadow:none;padding:14px 12px 14px 8px;min-width:0;overflow-wrap:break-word}
 ${k(".sec>.sec-sub")}{font-size:12.5px}
 /* — puces (.chip v32 : pilule 12 px/600, casse de la source) — */
 ${k(".wchip,.kf-chip")}{border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;text-transform:none;letter-spacing:0;box-shadow:none;padding:2px 10px;filter:none}
@@ -68,7 +69,9 @@ ${k(".sec-b>.hint:not(.rot):not(.orange):not(.lohn-leer)")}{background:transpare
 ${k(".hint.rot")}{background:var(--st-gefahr-fl);color:var(--st-gefahr);border:0;border-radius:12px;font-size:12.5px;font-weight:600}
 ${k(".hint.orange")}{background:var(--st-warn-fl);color:var(--st-warn);border:0;border-radius:12px;font-size:12.5px;font-weight:600}
 /* — tableau (.tbl v32) — */
-${k(".tbl th")}{color:var(--tx-muted);font-weight:600;letter-spacing:.07em;border-bottom:1px solid var(--linie)}
+/* en-têtes de colonne : retour à la ligne permis (en 11 px nowrap, la table AZK débordait sa carte de 200 px) ; les en-têtes de chiffres (.r, « NETTO H », « BRUTTO € ») restent sur une ligne */
+${k(".tbl th")}{color:var(--tx-muted);font-weight:600;letter-spacing:.07em;border-bottom:1px solid var(--linie);white-space:normal;overflow-wrap:break-word;vertical-align:bottom}
+${k(".tbl th.r")}{white-space:nowrap}
 ${k(".tbl td")}{border-bottom-color:var(--linie-weich)}
 ${k(".tbl td.r,.tbl th.r")}{font-variant-numeric:tabular-nums}
 ${k("tr.lm-row:hover td")}{background:var(--grund)}

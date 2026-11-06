@@ -23,8 +23,13 @@ ${S26},${S27}{background:transparent;border:0;border-radius:0;box-shadow:none;ov
 ${S26}:hover,${S27}:hover{box-shadow:none}
 ${S26}>.sec-h,${S27}>.sec-h{background:transparent;border:0;box-shadow:none;padding:0;min-height:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 ${S26}>.sec-h::after,${S27}>.sec-h::after{content:none;display:none}
-${S26}>.sec-h>.sec-n,${S27}>.sec-h>.sec-n{padding:0;margin:0;background:transparent;color:var(--akzent-tx);font-size:var(--fs-md);font-weight:700;min-width:0;width:auto;height:auto;flex:0 0 auto}
-${S26}>.sec-h>.sec-t,${S27}>.sec-h>.sec-t{padding:0;margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;min-width:0;flex:1 1 0}
+${S26}>.sec-h>.sec-n,${S27}>.sec-h>.sec-n{padding:0;margin:0;background:transparent;box-shadow:none;border:0;color:var(--akzent-tx);font-weight:700;line-height:1.3;min-width:0;width:auto;height:auto;flex:0 0 auto}
+/* titres de Sec du module : la règle de module de styles.js (ln-mgmt + ancre, plus forte que la coque) les gardait en très petit ;
+   on remet ici exactement la valeur de la coque basis.js (14 px, 700, .02em) pour TOUT le module, sans rien y ajouter */
+${LN} .sec>.sec-h>.sec-t{font-weight:700;letter-spacing:.02em}
+@media(min-width:641px){${LN} .sec>.sec-h>.sec-t{font-size:14px}}
+/* titre de la Sec : il suit la coque (basis.js, taille, graisse et tracking de .sec-t) ; ici seulement la mise en page */
+${S26}>.sec-h>.sec-t,${S27}>.sec-h>.sec-t{padding:0;margin:0;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;min-width:0;flex:1 1 0;text-shadow:none}
 ${S26}>.sec-sub,${S27}>.sec-sub{padding:4px 0 0;margin:0;font-size:13.5px;line-height:1.5;color:var(--tx-muted);max-width:110ch}
 ${S26}>.sec-b,${S27}>.sec-b{padding:16px 0 0;background:transparent}
 
@@ -59,6 +64,8 @@ ${Z}>.rf-ln-zeile .ln-card-tag{white-space:normal;overflow-wrap:break-word;min-w
 ${Z}>.rf-ln-zeile .rf-ln-kunde{font-style:normal;font-size:13px;color:var(--tx-muted)}
 ${Z}>.rf-ln-zeile .rf-ln-ma{font-size:13px;color:var(--tx-body)}
 ${Z}>.rf-ln-zeile .rf-ln-ma .ln-sakra{font-weight:500;color:var(--tinte)}
+${Z}>.rf-ln-zeile .rf-ln-ma>.fns{font-size:12px;line-height:1.4;color:var(--tx-muted);margin:0}
+${Z}>.rf-ln-zeile>.fns,${Z}>.rf-ln-zeile>.lnz-dateien>.fns{font-size:12px;line-height:1.45;overflow-wrap:break-word}
 /* puces de statut : pilule 24 px, tons de la maison */
 ${Z} .rf-ln-status.wchip{${PILLE}}
 ${Z} .rf-ln-status.wchip.green{background:var(--st-ok-fl);color:var(--st-ok)}
@@ -73,21 +80,38 @@ ${Z} .rf-ln-zeile:has(.rf-ln-status.blue) .rf-ln-aktion.btn-mini{background:var(
 ${Z} .rf-ln-aktion.btn-mini[aria-expanded="true"]{background:var(--flaeche-tief);border-color:var(--linie-stark);color:var(--tinte)}
 ${Z} .rf-ln-aktion.btn-mini:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 ${Z} .lnz-werkzeuge{border-top:1px dashed var(--linie)}
-/* au bureau large : la ligne s'aligne en colonnes (Baustelle | Zeitraum | Mitarbeiter | Kunde | Status | Art | Aktion) ;
+/* au bureau large : la ligne s'aligne en colonnes FIXES, identiques d'une ligne à l'autre, comme le tableau de la planche 26
+   (Baustelle + Uhrzeit·Kunde·A-Nr. dessous en 12 px | Zeitraum | Mitarbeiter | Status 124 | Art 128 | Aktion 140) ;
    l'ordre du DOM ne change pas (lecture et focus intacts), seule la grille place les cellules */
 @media (min-width:1200px){
-  ${Z}>.rf-ln-zeile.ln-card{display:grid;grid-template-columns:minmax(140px,1.2fr) minmax(150px,1.1fr) minmax(100px,.9fr) minmax(110px,1fr) auto minmax(90px,auto) auto;grid-template-rows:repeat(3,auto);column-gap:14px;row-gap:4px;align-items:center}
+  ${Z}>.rf-ln-zeile.ln-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr) 124px 128px 140px;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center}
   ${Z}>.rf-ln-zeile>.ln-card-h{display:contents}
-  ${Z}>.rf-ln-zeile>*,${Z}>.rf-ln-zeile>.ln-card-h>*{min-width:0}
-  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-t{grid-column:1;grid-row:1/-1}
-  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-tag{grid-column:2;grid-row:1/-1}
-  ${Z}>.rf-ln-zeile>.rf-ln-ma{grid-column:3;grid-row:1/-1}
-  ${Z}>.rf-ln-zeile>.rf-ln-kunde{grid-column:4;grid-row:1/-1}
-  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-status{grid-column:5;grid-row:1/-1;justify-self:start}
-  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-art,${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-quelle{grid-column:6;justify-self:start}
+  ${Z}>.rf-ln-zeile>*,${Z}>.rf-ln-zeile>.ln-card-h>*{min-width:0;margin:0}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-t{grid-column:1;grid-row:1;align-self:end}
+  ${Z}>.rf-ln-zeile>.rf-ln-kunde{grid-column:1;grid-row:2;align-self:start;font-size:12px}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-tag{grid-column:2;grid-row:1/3}
+  ${Z}>.rf-ln-zeile>.rf-ln-ma{grid-column:3;grid-row:1/3}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-status{grid-column:4;grid-row:1/3;justify-self:start}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-art{grid-column:5;grid-row:1/3;justify-self:start}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-quelle{grid-column:5;justify-self:start}
+  ${Z}>.rf-ln-zeile:has(.rf-ln-quelle)>.ln-card-h>.rf-ln-art{grid-row:auto}
   ${Z}>.rf-ln-zeile>.ln-card-h>.grow{display:none}
-  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-aktion{grid-column:7;grid-row:1/-1;justify-self:end}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-aktion{grid-column:6;grid-row:1/3;justify-self:end}
   ${Z}>.rf-ln-zeile>.lnz-dateien,${Z}>.rf-ln-zeile>.fns,${Z}>.rf-ln-zeile>.lnz-werkzeuge{grid-column:1/-1}
+  ${Z}>.rf-ln-zeile>.fns,${Z}>.rf-ln-zeile>.lnz-dateien{margin-top:6px}
+}
+/* tablette et téléphone (< 1200 px) : la même lecture en deux lignes stables — 1) Baustelle … bouton à droite,
+   2) Zeitraum + puces (retour à la ligne propre) ; le .grow vide sert de saut de ligne. Ordre du DOM inchangé. */
+@media (max-width:1199px){
+  ${Z}>.rf-ln-zeile>.ln-card-h{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-t{order:1;flex:1 1 0;min-width:0;overflow-wrap:break-word}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-aktion{order:2;flex:0 0 auto;margin-left:auto}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.grow{order:3;flex:0 0 100%;height:0;margin:0;padding:0}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.ln-card-tag{order:4;flex:0 1 auto}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-status{order:5}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-art{order:6}
+  ${Z}>.rf-ln-zeile>.ln-card-h>.rf-ln-quelle{order:7}
+  ${Z}>.rf-ln-zeile>.rf-ln-kunde{font-size:12px}
 }
 /* pied : la Wochenübersicht, en bandeau discret */
 ${S26} details.ln-done{margin-top:16px}
@@ -179,7 +203,6 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ===== Téléphone (390 px) : une colonne, cibles de 44 px, rien ne déborde ===== */
 @media (max-width:640px){
-  ${S26}>.sec-h>.sec-t,${S27}>.sec-h>.sec-t{font-size:24px}
   ${Z}>.rf-ln-werkzeuge>.inp,${Z}>.rf-ln-werkzeuge>.jw,${Z}>.rf-ln-werkzeuge>.wm-head{flex:1 1 100%}
   ${Z}>.rf-ln-werkzeuge>.inp,${Z}>.rf-ln-werkzeuge>.jw>.jw-knopf{height:auto;min-height:var(--tap)}
   ${Z}>.rf-ln-tabkopf{padding:12px 14px}

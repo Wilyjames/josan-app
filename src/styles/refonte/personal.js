@@ -18,7 +18,8 @@ ${R}{--rf-pe-kopf:#FAF8F3;--rf-pe-rand:#D9D3C6;--rf-pe-schatten:0 1px 2px rgba(2
 ${SEC()}{background:var(--flaeche);border:var(--bd);border-radius:var(--r-l);box-shadow:var(--rf-pe-schatten)}
 ${SEC(">.sec-h")}{background:var(--flaeche);border-bottom:var(--bd-soft);min-height:52px;flex-wrap:wrap;column-gap:10px}
 ${SEC(">.sec-h:after")}{display:none}
-${SEC(">.sec-h>.sec-t")}{color:var(--tinte);font-size:16px;font-weight:650;letter-spacing:0;text-transform:none;text-shadow:none}
+/* titre de Sec : taille, graisse et tracking viennent de la coque (basis.js) */
+${SEC(">.sec-h>.sec-t")}{color:var(--tinte);text-transform:none;text-shadow:none;min-width:0;overflow-wrap:break-word}
 ${SEC(">.sec-b")}{padding:16px 18px}
 ${R} .sec-b>.hint:not(.orange),${R} .kf-liste>.hint:not(.orange){background:var(--grund);border:var(--bd-soft);border-radius:var(--r-s);color:var(--tx-muted);font-size:12.5px;line-height:1.5;padding:9px 12px}
 ${R} .kf-chip{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:var(--r-voll);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.2}
@@ -36,8 +37,18 @@ ${R} .tbl td.r,${R} .tbl .tnum,${R} .tbl .kos-datum{font-variant-numeric:tabular
  .rf-personal-dok .tbl>thead>tr>th{font-size:10.5px}
  ${R} .tbl td{padding:10px 12px;border-bottom:var(--bd-soft);vertical-align:middle}
  ${R} .tbl tbody tr:hover>td{background:var(--rf-pe-kopf)}
+ /* en-têtes de colonne : retour à la ligne permis, sauf les en-têtes de chiffres (.r) ; sans cela les tables
+    Schulungen, Urlaub et Kosten débordaient leur carte à 1024 alors que l'original tenait */
+ ${R} .tbl>thead>tr>th{white-space:normal;overflow-wrap:break-word;vertical-align:bottom}
+ ${R} .tbl>thead>tr>th.r{white-space:nowrap}
 }
-${R} .kf-lt-betraege>.kf-lt-b{background:var(--flaeche);border:var(--bd);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none}
+@media (min-width:621px) and (max-width:1199px){
+ ${R} .tbl>thead>tr>th,${R} .tbl td{padding-left:8px;padding-right:8px}
+}
+/* tuiles de montants : grille régulière (planche 55 : colonnes égales), valeur 28 px sur UNE ligne — en flex, 7 tuiles de 115 px
+   coupaient « 3.791,00 / € » en deux lignes */
+${R} .kf-lt-betraege{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+${R} .kf-lt-betraege>.kf-lt-b{background:var(--flaeche);border:var(--bd);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none;min-width:0;width:auto;max-width:none;margin:0;font-style:normal}
 ${R} .kf-lt-betraege>.kf-lt-b.frei{background:var(--flaeche);border:var(--bd)}
 ${R} .kf-lt-betraege>.kf-lt-b.frei :is(b,.lbl,.fns){font-style:normal}
 ${R} .kf-lt-betraege>.kf-lt-b .lbl{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
@@ -48,7 +59,7 @@ ${R} .vw-archiv,${R} .vw-korb{border-radius:var(--r-m)}
  ${SEC()}{border-radius:16px}
  ${SEC(">.sec-b")}{padding:12px 14px}
  ${R} .kf-liste>.kf-item:not(.blau){padding:12px 8px 12px 12px}
- ${R} .kf-lt-betraege>.kf-lt-b{min-width:0;flex:1 1 140px}
+ ${R} .kf-lt-betraege{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
  ${R} .kf-lt-betraege>.kf-lt-b>b{font-size:19px}
  ${R} .tbl.tbl-karten.vw-tbl tbody tr{background:var(--flaeche);border-color:var(--linie);border-left-color:var(--akzent)}
 }
