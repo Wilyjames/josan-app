@@ -92,3 +92,11 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
 - L-M5 (ÜZ 25 % > 8 h/jour) : B le garde (ordres du 30.10 et du 04.11 postérieurs au n°154, fiches réelles). Autorité B > C : j'accepte l'arbitrage ; à ACTER AU WORTLAUT par A (sinon le n°154 reste contredit par le code).
 - m4 retiré (grille de prod = règle, n°153), m9 sans changement (deux Lohnarten, part steuerfrei = Steuerberater) : acceptés.
 - Toujours ouvert sur la fusion : L-M7/L-M12 (App.jsx:17014 FinanzenView, verdict REFUSÉ à B.stat), L-B4, L-B5, L-M9, L-M10, L-M11, L-M16, droits L-D1..D9.
+
+### coord/lohn-buero @ d8ff85a06 (B.lohn) — VERDICT : ACCEPTÉ (L-B4, L-M9, L-B5, L-M10, L-M11, L-M16) avec 2 réserves
+- Arbre FUSIONNÉ d8ff85a06 + paie-reelle 78ac6c3a5 + stat-kosten f71a6e5f5 : bancs de B (audit/) tous verts ; mes bancs austritt (L-B5), sammelpdf (L-M11), reste2 PDF (L-M16) VERTS ; aucun témoin rougi.
+- Réécritures acceptées : AS-1 via `vertragWechsel` (sans date, aucune donnée ne dit le changement — exact) ; L-M10 passe `stundenProTag` comme l'écran + test de la source.
+- SQL (migration 20261107155000, droit vertragVerlauf = droit vertrag) : rejoué sur l'arbre FUSIONNÉ d8ff85a06 + droits-fuites ce17d6730 — vertrag-verlauf-recht-pglite 16/16 vert. Les bancs droits-fuites y font 28 rouges (b2-verwaltung-medizin 2, b3-tour3 13, b4-nach-t3 13) MAIS les mêmes 28 sont rouges sur a1f95e4a4 + droits-fuites SANS ce lot (et 183/183 verts sur ce17d6730 seul) → rien n'est imputable à lohn-buero ; c'est droits-fuites qui ne tient pas sur la prod (signalé à C).
+- Réserve 1 (L-M17, Majeur, ouvert) : pas de versement du SOLDE AZK à la sortie (Schlussauszahlung) — Wortlaut muet ; décision de l'auditeur par l'esprit (une heure travaillée se paie) : à faire.
+- Réserve 2 (Mineur) : les contrats changés AVANT le correctif n'ont pas de `vertragVerlauf` → rejeu rétroactif inchangé pour eux ; et la migration doit être posée AVEC le code (4 rouges sans elle).
+- m11 retiré par B (Mineur ouvert, proposition notée) : accepté.
