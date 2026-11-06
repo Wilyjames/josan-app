@@ -1,0 +1,7 @@
+# Preuve A.rel-dispo — dispoteam-modern reprise 3, tête 1007f2269 (base dcccbfb32)
+- Banc `dispoteam` (25 fichiers) : EXIT=0, 290 verts + 1 sauté. Build EXIT=0. ESLint src/modules/dispoteam + roles.js : 0.
+- App.jsx (jeton A, 8 lignes) relu : `dispoName` importé, `nameOf` défini en 18141, garde « @ » (fromName sans @, sinon nameOf) et kvFarbe corrects ; DispoTeamKopf reçoit data + setDispoProfiles. roles.js : dispoName passe par personName, plus aucun e-mail rendu.
+- BLOQUANT : `src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js` ① ROUGE sur la tête (arbre propre, EXIT=1), VERT sur dcccbfb32 (EXIT=0 ; lauf4 entier 215/215 sur la base).
+  2 portes sur 101 : dispoNachrichtenRepository.gelesen (nachrichtenRepository.js:115, signature `ich, ids, kollege`) et .uebernehmen (:124, `alt, neu, ich`) : `kollege` et `ich` ne sont ni champ de session ni champ du geste. Correction : poser le champ sur le geste du Drehbuch, ou un AUFRUFER pour ces deux portes dans scripts/v10/lauf4/banc/aufrufer.mjs. Ce banc n'est pas dans les « 12 + gate-sweep » annoncés par B.
+- Autres rouges lauf4 vus (ecran-leseplan ④, joubar ④, profil-tage ⑤, gs0-d2 ④, m4-rejeu) : tests de régénération d'artefacts ; ma chaîne partielle ne les a pas ramenés à vert, je ne les juge pas (B annonce la chaîne complète à 0 ; m4-rejeu déclaré). À contrôler par B avec la chaîne exacte.
+- Non rejoué : mutants MJ-C/D/E (fermés par C), 150400 pglite.
