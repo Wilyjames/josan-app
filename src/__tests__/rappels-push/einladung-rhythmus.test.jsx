@@ -147,6 +147,14 @@ describe("⑤ P2 : navigateur bloqué", () => {
   });
 });
 
+describe("⑤bis le lien de l'invite a la forme d'un bouton (« So erlaubst du sie », « So geht’s »)", () => {
+  it("la feuille donne aux liens de .push-einladung-knoepfe la même forme qu'aux boutons, sans soulignement", async () => {
+    const { STARTSEITE_FEIN_CSS } = await import("../../styles/startseiteFein.js");
+    expect(STARTSEITE_FEIN_CSS).toMatch(/\.push-einladung-knoepfe button,\.push-einladung-knoepfe a\{[^}]*min-height:var\(--tap\)[^}]*display:inline-flex[^}]*text-decoration:none/);
+    expect(STARTSEITE_FEIN_CSS).toMatch(/\.push-einladung-knoepfe a:focus-visible/);
+  });
+});
+
 describe("⑥ PC sans téléphone : la carte QR a la priorité", () => {
   it("einladungArt : l'invite se retire quand la carte QR est due, la ligne « bloqué » aussi", () => {
     expect(E.einladungArt({ status: "inaktiv", ruht: false, verweigertRuht: false, frei: true, qrHatVorrang: false })).toBe("einladung");
@@ -169,11 +177,11 @@ describe("⑦ branchements", () => {
   const QR = lies("src/modules/notifications/components/PushAufsHandy.jsx");
   it("PushEinladung : rythme, plafond (« einladung »), remise à zéro si abonné, « Später » compté", () => {
     expect(PE).toMatch(/from "\.\.\/einladungRhythmus\.js"/);
-    expect(PE).toMatch(/const wer = "einladung";/);
+    expect(PE).toMatch(/const wer = (ruheTage > 0 \? "team" : )?"einladung";/);
     expect(PE).toMatch(/tagBelegen\(wer\)/);
     expect(PE).toMatch(/const frei = tagFrei\(wer\);/);
     expect(PE).toMatch(/if \(status === "aktiv"\) zuruecksetzen\(\);/);
-    expect(PE).toMatch(/const spaeterGeste = \(\) => \{ spaeterMerken\(\); setWeg\(true\); \};/);
+    expect(PE).toMatch(/const spaeterGeste = \(\) => \{[\s\S]{0,200}?spaeterMerken\(\);[\s\S]{0,40}?setWeg\(true\);/);
     expect(PE.match(/onClick=\{spaeterGeste\}/g)).toHaveLength(2);
     expect(PE).not.toMatch(/EINLADUNG_RUHE_TAGE \* 864e5/);
   });
