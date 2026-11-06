@@ -1,0 +1,226 @@
+From 1cde7a3ea02fb9aa99cbf1e17b2a60514ebc12e4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 04:40:24 +0100
+Subject: [PATCH 15/24] =?UTF-8?q?H2=20=C2=B7=20src/data/repositories/planu?=
+ =?UTF-8?q?ng.js:1377=20:=20le=20rejeu=20=C3=A9crit=20avec=20les=20emprein?=
+ =?UTF-8?q?tes=20de=20la=20mise=20en=20file?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+rejeuInDieTabellen relisait les tables (tabellenLesen rafraîchit _gelesen)
+puis écrivait la semaine retenue avec ces empreintes fraîches : le CAS par
+Kasten du serveur était contourné et une copie périmée écrasait les Kästen
+des autres. Désormais vormerkenWeek / kv.writeWeek notent, au moment de la
+mise en file, les empreintes connues et une empreinte du contenu déposé ;
+le rejeu les envoie telles quelles. Sans note pour CE contenu : p_gelesen
+null, le serveur refuse (erst_lesen) et la semaine est garée
+(planRejeuOffen), jamais écrite sur une base devinée, jamais jetée.
+
+Banc : src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 50cc68e8425f564122b83166af846092ccacf68e)
+(cherry picked from commit 64ab3eb600fe4648f39dedbfa417912030ddfed4)
+---
+ .../h2-planung-1377-rejeu-empreintes.test.js  | 107 ++++++++++++++++++
+ src/data/repositories/planung.js              |  55 ++++++++-
+ 2 files changed, 159 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+
+diff --git a/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js b/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+new file mode 100644
+index 000000000..a9053143d
+--- /dev/null
++++ b/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+@@ -0,0 +1,107 @@
++// ============================================================
++//  H2 · src/data/repositories/planung.js:1377 — LA SEMAINE REJOUÉE DE LA
++//  FILE PART AUX TABLES AVEC LES EMPREINTES DU MOMENT DE LA MISE EN FILE.
++//
++//  Au socle ca85b48a4 (ROUGE) : `rejeuInDieTabellen` relit les tables
++//  (`tabellenLesen` rafraîchit `_gelesen`) puis écrit la semaine retenue avec
++//  ces empreintes FRAÎCHES : le CAS par Kasten du serveur compare la semaine
++//  périmée à l'état d'à l'instant, il ne voit plus que d'autres ont changé des
++//  Kästen depuis le dépôt, et la copie périmée écrase tout.
++//  Avec le correctif (VERT) : `p_gelesen` = les empreintes connues quand la
++//  semaine est entrée dans la file (dépôt du dernier souffle `vormerkenWeek`
++//  ou copie KV `kv.writeWeek`) ; sans empreinte de mise en file (ou pour un
++//  autre contenu que celui déposé), `p_gelesen: null` — le serveur refuse
++//  (`erst_lesen`) et la semaine est GARÉE, visible, jamais jetée.
++//  Doublure en mémoire du serveur (CAS par empreinte), aucun réseau.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++
++const srv = vi.hoisted(() => ({ aufrufe: [], woche: null, gelesen: null, n: 0 }));
++vi.mock("../../supabase.js", () => ({
++  supabase: {
++    rpc: async (nom, args) => {
++      srv.aufrufe.push({ nom, args: JSON.parse(JSON.stringify(args)) });
++      if (nom === "plan_woche_lesen") return { data: srv.woche ? { woche: srv.woche, gelesen: srv.gelesen } : { woche: null }, error: null };
++      if (nom === "plan_woche_schreiben") {
++        // CAS par empreinte, comme plan_woche_schreiben_kern (sans empreinte : erst_lesen)
++        if (srv.woche && args.p_gelesen == null) return { data: { ok: false, code: "erst_lesen", kaesten: [], woche: srv.woche, gelesen: srv.gelesen }, error: null };
++        if (srv.woche && JSON.stringify(args.p_gelesen) !== JSON.stringify(srv.gelesen)) return { data: { ok: false, code: "kasten_geaendert", kaesten: [0], woche: srv.woche, gelesen: srv.gelesen }, error: null };
++        srv.n += 1; srv.woche = args.p_woche; srv.gelesen = { struktur: "s" + srv.n, bloecke: ["h" + srv.n] };
++        return { data: { ok: true, woche: srv.woche, gelesen: srv.gelesen }, error: null };
++      }
++      return { data: null, error: null };
++    },
++  },
++}));
++
++import * as P from "../../data/repositories/planung.js";
++import { packWeek, emptyBlock } from "../../lib/woche.js";
++
++const TAG = "02.11-08.11.26";
++function woche(titel) {
++  const b = emptyBlock();
++  b.titles[0] = titel;
++  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
++  return { tag: TAG, monday: new Date(2026, 10, 2).toISOString(), blocks: [b] };
++}
++const G0 = { struktur: "s0", bloecke: ["h0"] };
++const G1 = { struktur: "s1", bloecke: ["h-kollege"] };
++let store;
++const geschrieben = () => srv.aufrufe.filter((x) => x.nom === "plan_woche_schreiben");
++
++beforeEach(() => {
++  store = {};
++  globalThis.localStorage = {
++    getItem: (k) => (k === P.FLAG_KEY ? "tables" : store[k] ?? null),
++    setItem: (k, v) => { store[k] = String(v); },
++    removeItem: (k) => { delete store[k]; },
++  };
++  srv.aufrufe = []; srv.n = 0; P._h2RejeuBasisFuerBank?.();
++  srv.woche = packWeek(woche("Stand beim Öffnen")); srv.gelesen = G0;
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "error").mockImplementation(() => {});
++});
++afterEach(() => { delete globalThis.localStorage; vi.restoreAllMocks(); });
++
++describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file", () => {
++  it("① dernier souffle déposé sur G0, un collègue écrit (G1), rejeu → le serveur refuse, la semaine est garée, rien n'est écrasé", async () => {
++    await P.planungRepository.readWeek(TAG);                       // l'écran lit : _gelesen = G0
++    const stale = woche("Mein letzter Atemzug");
++    P.planungRepository.vormerkenWeek(TAG, stale);                  // mise en file sur G0
++    srv.woche = packWeek(woche("Kollege hat geändert")); srv.gelesen = G1;   // un autre écrit entre-temps
++    const ok = await P.rejeuInDieTabellen("plan:week:" + TAG, JSON.stringify(packWeek(stale)));
++    const w = geschrieben();
++    expect(w.length).toBe(1);
++    expect(w[0].args.p_gelesen, "les empreintes du MOMENT de la mise en file, pas celles relues à l'instant").toEqual(G0);
++    expect(ok).toBe(false);
++    expect(srv.woche.blocks ? JSON.stringify(srv.woche) : JSON.stringify(srv.woche)).toContain("Kollege hat geändert");
++    const offen = P.planRejeuOffen();
++    expect(offen.map((x) => x.tag), "garée, visible").toEqual([TAG]);
++    expect(JSON.parse(store[P.PLAN_REJEU_OFFEN_KEY])[TAG].json, "la saisie reste sur l'appareil").toBe(JSON.stringify(packWeek(stale)));
++    P.planRejeuVerstanden(TAG);
++  });
++
++  it("② sans empreinte de mise en file (dépôt d'avant, autre contenu) → p_gelesen null, refus erst_lesen, semaine garée", async () => {
++    await P.planungRepository.readWeek(TAG);
++    srv.gelesen = G1;
++    const fremd = JSON.stringify(packWeek(woche("Nie hier vorgemerkt")));
++    const ok = await P.rejeuInDieTabellen("plan:week:" + TAG, fremd);
++    const w = geschrieben();
++    expect(w.length).toBe(1);
++    expect(w[0].args.p_gelesen, "jamais les empreintes fraîches d'une lecture faite au rejeu").toBeNull();
++    expect(ok).toBe(false);
++    expect(JSON.stringify(srv.woche)).toContain("Stand beim Öffnen");
++    expect(P.planRejeuOffen().map((x) => x.tag)).toEqual([TAG]);
++    P.planRejeuVerstanden(TAG);
++  });
++
++  it("③ personne n'a écrit depuis le dépôt → la semaine passe (même empreinte G0)", async () => {
++    await P.planungRepository.readWeek(TAG);
++    const stale = woche("Gerade getippt");
++    P.planungRepository.vormerkenWeek(TAG, stale);
++    expect(await P.rejeuInDieTabellen("plan:week:" + TAG, JSON.stringify(packWeek(stale)))).toBe(true);
++    expect(geschrieben()[0].args.p_gelesen).toEqual(G0);
++    expect(JSON.stringify(srv.woche)).toContain("Gerade getippt");
++    expect(P.planRejeuOffen()).toEqual([]);
++  });
++});
+diff --git a/src/data/repositories/planung.js b/src/data/repositories/planung.js
+index a5f2ce5b1..c1079a9ed 100644
+--- a/src/data/repositories/planung.js
++++ b/src/data/repositories/planung.js
+@@ -530,10 +530,10 @@ async function tabellenLesen(tag) {
+ /** Écrit la semaine dans les tables (une transaction) et rend la semaine
+  *  RELUE du serveur, qui porte aussi ce que les autres ont écrit sur les
+  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
+-async function tabellenSchreiben(tag, week) {
++async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.js:1377 : `basisRejeu` = les empreintes de la MISE EN FILE (rejeu), jamais celles relues à l'instant
+   const supabase = await sb();
+   const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
+-    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
++    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: basisRejeu.length ? basisRejeu[0] : _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
+   });
+   wurf(error, "plan_woche_schreiben");
+   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
+@@ -1377,7 +1377,7 @@ export async function rejeuInDieTabellen(key, json) {
+     const w = await tabellenLesen(tag);
+     if (w && gleichwertig(ohneStand(w), ohneStand(woche))) { rejeuOffenErledigt(tag); return false; }
+     if (w && kvKopieIstAermer(tag, w, woche)) { rejeuOffenMerken(tag, roh, { code: "kv_aermer" }); return false; }
+-    const gespeichert = await tabellenSchreiben(tag, woche);
++    const gespeichert = await tabellenSchreiben(tag, woche, _h2RejeuBasis(tag, roh));   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée
+     basisMerken(tag, gespeichert, { vomServer: true });
+   } catch (e) { logSyncFehler(tag, e); rejeuOffenMerken(tag, roh, e); return false; }
+   rejeuOffenErledigt(tag);
+@@ -1760,3 +1760,52 @@ planungRepository.readWeek = function readWeek(tag, optionen) {
+ };
+ /** Banc : oublie les lectures en vol. */
+ export function _a2PlanImFlugFuerBank() { _a2ImFlug.clear(); }
++
++// ============================================================
++//  H2 (06.11.2026) · planung.js:1377 — LE REJEU ÉCRIT AVEC LES EMPREINTES DE
++//  LA MISE EN FILE. `rejeuInDieTabellen` relisait les tables puis écrivait la
++//  semaine retenue avec les empreintes FRAÎCHES (`_gelesen` rafraîchi par
++//  `tabellenLesen`) : le CAS par Kasten du serveur ne voyait plus rien de ce
++//  que d'autres avaient changé depuis le dépôt. Désormais, au moment où une
++//  semaine entre dans la file (`vormerkenWeek`, `kv.writeWeek`), les
++//  empreintes connues à cet instant sont notées sur l'appareil avec une
++//  empreinte du contenu déposé. Le rejeu les envoie telles quelles ; s'il n'y
++//  en a pas pour CE contenu (dépôt d'avant, autre écrivain, fusion), il envoie
++//  `null` : le serveur refuse (`erst_lesen`) et la semaine est GARÉE
++//  (`planRejeuOffen`), jamais écrite sur une base devinée, jamais jetée.
++//  En fin de fichier : planung.js est cité par numéro de ligne.
++//  Banc : src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
++// ============================================================
++export const PLAN_REJEU_BASIS_KEY = "v2:planung:rejeu_basis";
++function _h2Hash(text) { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return text.length + ":" + h.toString(16); }
++function _h2Inhalt(packed) { try { return _h2Hash(_k0311Stabil(typeof packed === "string" ? JSON.parse(packed) : packed)); } catch { return null; } }
++function _h2BasisLesen() { try { const o = JSON.parse(localStorage.getItem(PLAN_REJEU_BASIS_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } }
++let _h2BasisSpeicher = {};   // si le disque refuse, la note vit au moins dans cette page
++function _h2BasisMerken(tag, packed) {
++  try {
++    if (!tag) return;
++    const inhalt = _h2Inhalt(packed);
++    const o = { ..._h2BasisSpeicher, ..._h2BasisLesen() };
++    if (!inhalt || !_gelesen.get(tag)) delete o[tag];   // aucune empreinte connue : rien à noter, le rejeu enverra `null`
++    else o[tag] = { inhalt, gelesen: _gelesen.get(tag), am: new Date().toISOString() };
++    const tags = Object.keys(o); if (tags.length > 60) { tags.sort((x, y) => String(o[x].am).localeCompare(String(o[y].am))); for (const t of tags.slice(0, tags.length - 60)) delete o[t]; }
++    _h2BasisSpeicher = o;
++    try { localStorage.setItem(PLAN_REJEU_BASIS_KEY, JSON.stringify(o)); } catch { /* disque plein : la note reste en mémoire */ }
++  } catch { /* une note ratée : le rejeu enverra `null`, donc refus et semaine garée */ }
++}
++/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null`. */
++function _h2RejeuBasis(tag, roh) {
++  try {
++    const n = { ..._h2BasisSpeicher, ..._h2BasisLesen() }[tag];
++    const inhalt = _h2Inhalt(roh);
++    return n && inhalt && n.inhalt === inhalt && n.gelesen ? n.gelesen : null;
++  } catch { return null; }
++}
++/** Banc : oublie les notes. */
++export function _h2RejeuBasisFuerBank() { _h2BasisSpeicher = {}; }
++{
++  const _h2KvWrite = kv.writeWeek;
++  kv.writeWeek = function writeWeek(tag, week) { _h2BasisMerken(tag, packWeek(week)); return _h2KvWrite.call(this, tag, week); };
++  const _h2Vormerken = planungRepository.vormerkenWeek;
++  planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) { try { _h2BasisMerken(tag, packWeek(week)); } catch { /* le dépôt passe quand même */ } return _h2Vormerken.call(this, tag, week); };
++}
+-- 
+2.43.0
+

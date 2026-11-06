@@ -1,0 +1,192 @@
+From 37cb68a1e63e0eb926c6811fbe119b30f4a67ac0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:36:50 +0100
+Subject: [PATCH 02/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:2205=20:=20la=20?=
+ =?UTF-8?q?fusion=20=C3=A0=20trois=20voies=20ne=20tranche=20plus=20seule?=
+ =?UTF-8?q?=20les=20donn=C3=A9es=20positionnelles?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Une liste sans id changée des deux côtés était remplacée en bloc par la
+copie de l'appareil ; state:conf2 / state:durchfuehrung (index du Kasten
+dans la valeur, D6_WERT_INDEX_SCHLUESSEL) étaient fusionnés clé par clé,
+et une marque tombait sur le Kasten voisin après une ré-indexation.
+
+Fermé en cas d'échec : rien n'est écrit, l'entrée est GARÉE (motif
+« kollision » + `geparkt`), conservée entière dans la file, visible
+(`ausstehendeSchreibungen`), et ne repart que sur décision explicite
+(ausstandBestaetigen / ausstandVerwerfen). Rien n'est supprimé.
+
+Banc : src/__tests__/h2/fusion-2205-positionell-wert.test.js
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 402bca613bf1f940e9fbaeb8e236e58eaf33d183)
+(cherry picked from commit fa8dbb8f31471f929ffcf4a0230ec622a8fbc6bd)
+---
+ .../h2/fusion-2205-positionell-wert.test.js   | 79 +++++++++++++++++++
+ src/lib/storage.js                            | 43 +++++++++-
+ 2 files changed, 121 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/h2/fusion-2205-positionell-wert.test.js
+
+diff --git a/src/__tests__/h2/fusion-2205-positionell-wert.test.js b/src/__tests__/h2/fusion-2205-positionell-wert.test.js
+new file mode 100644
+index 000000000..77a737232
+--- /dev/null
++++ b/src/__tests__/h2/fusion-2205-positionell-wert.test.js
+@@ -0,0 +1,79 @@
++// ============================================================
++//  H2 · storage.js:2205 — la fusion à trois voies traitait les données
++//  POSITIONNELLES comme des valeurs :
++//   · une liste SANS id (ni `id`, ni `sid`, ni `tag`) changée des deux côtés
++//     était remplacée en BLOC par la copie de l'appareil (entrées retirées par
++//     l'autre ressuscitées, positions décalées) ;
++//   · state:conf2 / state:durchfuehrung (index du Kasten DANS la valeur,
++//     `b<bi>:t<d>:p<pi>`, D6_WERT_INDEX_SCHLUESSEL) étaient fusionnés clé par
++//     clé : après une ré-indexation côté serveur, la marque de l'appareil
++//     tombait sur le Kasten voisin.
++//  Attendu (fermé en cas d'échec) : RIEN n'est écrit, l'entrée est GARÉE —
++//  conservée dans la file, visible, en attente d'une décision explicite.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { welt, platte, ladeStorage, NETZ } from "./_fusion-welt.js";
++
++let W, P, S;
++beforeEach(async () => {
++  W = welt(); P = platte(); S = await ladeStorage(W, P);
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "info").mockImplementation(() => {});
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++async function horsLigne(K, avant, meins, server) {
++  W.legeAn(K, avant);
++  await S.sGet(K, null);                                     // l'écran lit v1
++  W.wirf(NETZ());
++  await S.sSet(K, meins);                                    // tunnel : en file, avec sa lecture de départ
++  W.heile();
++  W.fremdSchreibt(K, server, Date.now() - 60_000);           // le collègue, AVANT ma saisie (ma saisie est la plus récente)
++}
++function gareeEtConservee(K, meins, server) {
++  expect(W.wert(K), "le serveur n'a pas été écrasé").toEqual(server);
++  const e = S.ausstehendeSchreibungen().find((x) => x.key === K);
++  expect(e, "l'entrée reste dans la file (rien n'est supprimé)").toBeTruthy();
++  expect(e.grund, "garée : retenue pour décision").toBe("kollision");
++  expect(e.geparkt, "garée, et dit pourquoi").toBeTruthy();
++  expect(e.wartetAufBestaetigung, "visible : elle attend une décision explicite").toBe(true);
++  expect(JSON.parse(P.m.get("ausstand:schreiben"))[K].json, "la saisie est conservée entière").toBe(JSON.stringify(meins));
++}
++
++describe("H2 · storage.js:2205 · pas de fusion automatique des données positionnelles", () => {
++  it("liste SANS id changée des deux côtés : garée, pas remplacée en bloc", async () => {
++    const K = "state:lnklaerung";
++    const avant = { "05.10.26": ["Nowak", "Popescu", "Yildiz"] };
++    const meins = { "05.10.26": ["Nowak", "Popescu", "Yildiz (krank)"] };
++    const server = { "05.10.26": ["Popescu", "Yildiz"] };     // le bureau a retiré Nowak
++    await horsLigne(K, avant, meins, server);
++    const r = await S.ausstandSenden();
++    expect(r.gesendet, "rien n'est parti").toBe(0);
++    gareeEtConservee(K, meins, server);
++    const n = W.setsAuf(K).length;
++    await S.ausstandSenden(); await S.ausstandSenden();
++    expect(W.setsAuf(K).length, "garée : aucun envoi automatique ensuite").toBe(n);
++    gareeEtConservee(K, meins, server);
++    expect(S.ausstandBestaetigen(K), "la décision explicite est offerte").toBe(true);
++    await S.ausstandSenden();
++    expect(W.wert(K), "après décision explicite seulement, la saisie part").toEqual(meins);
++  });
++
++  it("state:conf2 (index du Kasten dans la valeur) ré-indexé côté serveur : garé, pas fusionné clé par clé", async () => {
++    const K = "state:conf2";
++    const avant = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok3", "b4:t1:p0": "ok4" } } };
++    const meins = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok3", "b4:t1:p0": "nein" } } };   // je marque le Kasten 4
++    const server = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok4" } } };                     // cascade : Kasten 3 retiré, 4 → 3
++    await horsLigne(K, avant, meins, server);
++    const r = await S.ausstandSenden();
++    expect(r.gesendet, "rien n'est parti").toBe(0);
++    gareeEtConservee(K, meins, server);
++  });
++
++  it("témoin : une valeur simple (non positionnelle) se fusionne toujours seule", async () => {
++    const K = "state:fahrzeugliste";
++    await horsLigne(K, { km: 1000, farbe: "weiss" }, { km: 1250, farbe: "weiss" }, { km: 1000, farbe: "blau" });
++    expect((await S.ausstandSenden()).gesendet).toBe(1);
++    expect(W.wert(K)).toEqual({ km: 1250, farbe: "blau" });
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index e10a6e3aa..65785aee2 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1395,7 +1395,8 @@ export function ausstehendeSchreibungen(){
+   const o=ausstandLesen();
+   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
+   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
+-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:false,   // 22.10 : rien n'attend plus un OK (fin du fichier)
++    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:h2Geparkt(v),geparkt:h2Geparkt(v)?v.geparkt:null,   // H2 · fusion : seule une entrée GARÉE attend une décision
++      // 22.10 : rien n'attend plus un OK (fin du fichier)
+     // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
+     // survivra pas au rechargement : la file le dit au lieu de le taire.
+     nurImSpeicher:!ausstandAufPlatte}));
+@@ -2334,6 +2335,7 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
+ async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
+   if(!eintrag)return"offen";
+   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
++  if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
+   try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
+   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
+ }
+@@ -2374,6 +2376,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
+       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
+       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
+     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
++    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte});if(parken)return zurEntscheidungParken(key,eintrag,parken);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+   }
+   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
+     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
+@@ -2939,3 +2942,41 @@ function echtzeitStill(key,g){
+ // ============================================================
+ function istEventlogFamilie(k){return /^(demo:)?state:eventlog(_|$)/.test(String(k||""));}
+ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){console.warn("[storage] verlauf.js nicht ladbar — die Warteschlange des Journals wartet",e);}}
++
++// ============================================================
++//  H2 · grappe « fusion » (06.11.2026, AUDIT-H2 storage.js:2205 / :2183 /
++//  :2374 / :819) — CE QUI NE SE FUSIONNE PAS SEUL EST GARÉ.
++//
++//  LE FAIT (staging, 06.11 01:07Z) : après une cascade de Baustelle, les données
++//  POSITIONNELLES (index du Kasten dans la clé ou dans la valeur, listes sans
++//  id) ont été décalées ; la fusion automatique de la file, qui les prend pour
++//  de simples valeurs, rejoue alors une saisie sur le MAUVAIS Kasten.
++//
++//  LA RÈGLE, fermée en cas d'échec : quand la fusion ne peut pas être sûre,
++//  RIEN n'est écrit. L'entrée est GARÉE — elle reste dans la file, entière,
++//  motif « kollision » + `geparkt` (cause, heure), visible
++//  (`ausstehendeSchreibungen` : `wartetAufBestaetigung`), et n'en sort que par
++//  une décision explicite : `ausstandBestaetigen` (envoyer) ou
++//  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
++// ============================================================
++import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT } from "./umzug/d6Ziele.js";
++const H2_POSITIONELL=new Set([...H2_D6_WERT]);
++const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
++const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
++function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
++/** La cause qui interdit la fusion automatique, ou null. */
++function h2ParkGrund(key,{da,basis,meins,server,konflikte}){
++  if(!da||gleichwertig(meins,server))return null;                     // rien à écraser / déjà là
++  if(h2Positionell(key))return basis!==undefined&&gleichwertig(server,basis)?null:"positionell";   // 2205 : index du Kasten dans la valeur
++  if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
++  return null;
++}
++/** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
++function zurEntscheidungParken(key,eintrag,ursache){
++  const o=ausstandLesen();const e=o[key];
++  if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
++  if(!h2Geparkt(e))ausstandSchreiben({...o,[key]:{...e,grund:"kollision",geparkt:{ursache,am:Date.now()}}});
++  console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
++  meldeSchreiben(key);
++  return"offen";
++}
+-- 
+2.43.0
+

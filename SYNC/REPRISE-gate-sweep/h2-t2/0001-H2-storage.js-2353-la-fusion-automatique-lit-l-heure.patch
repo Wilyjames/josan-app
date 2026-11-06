@@ -1,0 +1,171 @@
+From ee438f1ac48f593a9e5dbfdd919d5fa3dd92c337 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:33:21 +0100
+Subject: [PATCH 01/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:2353=20:=20la=20?=
+ =?UTF-8?q?fusion=20automatique=20lit=20l'heure=20du=20serveur=20sous=20`a?=
+ =?UTF-8?q?m`?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+`serverStandHolen` lisait `g.updated_at`, or `get()` rend `am`
+(supabase.js:232) : `serverZeit` valait NaN et la copie périmée de la file
+gagnait toujours contre la décision plus récente d'un collègue. L'heure est
+lue sous `updated_at` ou `am`, à la lecture comme au calcul de `serverZeit`.
+
+Banc : src/__tests__/h2/fusion-2353-serverzeit-am.test.js (doublure en
+mémoire aux formes réelles de supabase.js, _fusion-welt.js).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 3968d4412e8571731a40c00f1f6d7729cf4ae6ad)
+(cherry picked from commit ffaf4f633c8f75590215365f20988f501a3c88a0)
+---
+ src/__tests__/h2/_fusion-welt.js              | 66 +++++++++++++++++++
+ .../h2/fusion-2353-serverzeit-am.test.js      | 38 +++++++++++
+ src/lib/storage.js                            |  4 +-
+ 3 files changed, 106 insertions(+), 2 deletions(-)
+ create mode 100644 src/__tests__/h2/_fusion-welt.js
+ create mode 100644 src/__tests__/h2/fusion-2353-serverzeit-am.test.js
+
+diff --git a/src/__tests__/h2/_fusion-welt.js b/src/__tests__/h2/_fusion-welt.js
+new file mode 100644
+index 000000000..77631236c
+--- /dev/null
++++ b/src/__tests__/h2/_fusion-welt.js
+@@ -0,0 +1,66 @@
++// ============================================================
++//  H2 · grappe « fusion » (06.11.2026) — la doublure des bancs de fusion.
++//  Un magasin EN MÉMOIRE qui se comporte comme supabase.js, formes RÉELLES :
++//   · get  → { value, version, am, da }        (supabase.js:232, `am` = updated_at)
++//   · set  → CAS sur `erw.v` ; collision = { kollision, serverStand:{ value, version, updated_at } }
++//            (supabase.js:373-389, `kollisionsFehler`)
++//  Chaque écriture porte l'heure du serveur (`am`). Aucun réseau, aucune base.
++// ============================================================
++import { vi } from "vitest";
++
++export const NETZ = () => new TypeError("Failed to fetch");
++
++export function welt() {
++  const lager = new Map(); const sets = []; let fehler = null; let haengt = false;
++  const iso = (t) => new Date(t).toISOString();
++  const teamSpeicher = {
++    async get(k) {
++      if (fehler) throw fehler;
++      const e = lager.get(k);
++      return e ? { value: e.value, version: e.version, am: e.am || null, da: true } : null;
++    },
++    async set(k, v, erw) {
++      sets.push({ k, v, erw });
++      if (haengt) return new Promise(() => {});              // la page meurt pendant la requête
++      if (fehler) throw fehler;
++      const e = lager.get(k);
++      if (erw && erw.da && erw.v != null && (!e || e.version !== erw.v))
++        throw Object.assign(new Error("Kollision: " + k), { kollision: true,
++          serverStand: e ? { value: e.value, version: e.version, updated_at: e.am || null } : undefined });
++      const version = (e ? e.version : 0) + 1;
++      lager.set(k, { value: v, version, am: iso(Date.now()) });
++      return { version };
++    },
++    sitzungBeenden() {}, subscribe() { return () => {}; },
++  };
++  return {
++    lager, teamSpeicher,
++    setsAuf: (k) => sets.filter((s) => s.k === k),
++    wert: (k) => JSON.parse(lager.get(k).value),
++    legeAn: (k, obj, am = Date.now()) => lager.set(k, { value: JSON.stringify(obj), version: 1, am: iso(am) }),
++    /** un collègue écrit, à l'heure du serveur `am` (ms) */
++    fremdSchreibt: (k, obj, am = Date.now()) => { const e = lager.get(k); lager.set(k, { value: JSON.stringify(obj), version: (e ? e.version : 0) + 1, am: iso(am) }); },
++    wirf: (f) => { fehler = f; }, heile: () => { fehler = null; haengt = false; }, haenge: () => { haengt = true; },
++  };
++}
++
++/** localStorage en mémoire ; `voll(k)` fait refuser l'écriture d'une clé (quota). */
++export function platte() {
++  const m = new Map(); const voll = new Set();
++  return {
++    m, voll: (k) => voll.add(k),
++    ls: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { if (voll.has(k)) throw new Error("QuotaExceededError"); m.set(k, String(v)); }, removeItem: (k) => m.delete(k) },
++  };
++}
++
++/** Charge storage.js à neuf sur ce disque et ce magasin (= un rechargement de page). */
++export async function ladeStorage(W, P) {
++  vi.stubGlobal("window", { storage: W.teamSpeicher });
++  vi.stubGlobal("localStorage", P.ls);
++  vi.resetModules();
++  vi.doMock("../../lib/verlauf.js", () => ({ logEreignis: async () => {} }));
++  const S = await import("../../lib/storage.js");
++  S.setDemo(false);
++  window.storage = W.teamSpeicher;
++  return S;
++}
+diff --git a/src/__tests__/h2/fusion-2353-serverzeit-am.test.js b/src/__tests__/h2/fusion-2353-serverzeit-am.test.js
+new file mode 100644
+index 000000000..938395ed3
+--- /dev/null
++++ b/src/__tests__/h2/fusion-2353-serverzeit-am.test.js
+@@ -0,0 +1,38 @@
++// ============================================================
++//  H2 · storage.js:2353 — la fusion automatique ne voyait jamais l'heure du
++//  serveur : `serverStandHolen` lisait `g.updated_at`, or `get()` rend `am`
++//  (supabase.js:232). `serverZeit` valait NaN, « la décision la plus récente
++//  gagne » devenait « la mienne gagne », et la copie périmée de la file
++//  écrasait la décision PLUS RÉCENTE d'un collègue.
++//  Déclencheur : une entrée garée « kollision » SANS `erw` (sSet, garde n°428),
++//  donc réglée par la simple lecture `window.storage.get`.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { welt, platte, ladeStorage } from "./_fusion-welt.js";
++
++const K = "state:fahrzeugliste";
++let W, P, S;
++beforeEach(async () => {
++  W = welt(); P = platte(); S = await ladeStorage(W, P);
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "info").mockImplementation(() => {});
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++describe("H2 · storage.js:2353 · l'heure du serveur vient de `am`", () => {
++  it("le collègue a décidé APRÈS ma saisie : sa valeur reste, la mienne est gardée de côté", async () => {
++    W.legeAn(K, { km: 1000, farbe: "weiss" });
++    await S.sGet(K, null);                                         // l'écran lit v1
++    W.fremdSchreibt(K, { km: 1050, farbe: "weiss" });               // v2 pendant que je tape
++    await expect(S.sSet(K, { km: 1250, farbe: "weiss" })).rejects.toMatchObject({ kollision: true });
++    await expect(S.sSet(K, { km: 1250, farbe: "weiss" })).rejects.toMatchObject({ kollision: true });   // n°428 : garée « kollision », sans erw
++    const [e] = S.ausstehendeSchreibungen();
++    expect(e.grund, "point de départ : entrée retenue").toBe("kollision");
++    W.fremdSchreibt(K, { km: 1100, farbe: "weiss" }, Date.now() + 60_000);   // v3, une minute PLUS TARD
++    await S.ausstandSenden();
++    expect(W.wert(K).km, "la décision la plus récente (celle du collègue) tient le champ").toBe(1100);
++    const u = (S.ueberschriebeneWerte()[K] || []).at(-1);
++    expect(u && u.seite, "c'est MA saisie qui est gardée de côté").toBe("meins");
++    expect(JSON.parse(u.json).km).toBe(1250);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index e11e803fa..e10a6e3aa 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -2350,7 +2350,7 @@ async function serverStandHolen(key,eintrag){
+     }catch(e){if(!istKollision(e))throw e;if(e.serverStand)return{stand:e.serverStand};}
+   }
+   const g=await window.storage.get(key);
+-  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||null}:null};
++  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:null};   // H2 · 2353 : `get()` rend l'heure sous `am` (supabase.js:232)
+ }
+ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
+   const h=serverStand?{stand:serverStand}:await serverStandHolen(key,eintrag);
+@@ -2364,7 +2364,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
+     // si le serveur a été écrit APRÈS ta saisie, sa valeur reste ; sinon (ou
+     // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
+     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
+-    const serverZeit=da&&stand.updated_at?Date.parse(stand.updated_at):NaN;
++    const serverZeit=da&&(stand.updated_at||stand.am)?Date.parse(stand.updated_at||stand.am):NaN;
+     meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+     const basis=typeof basisJson==="string"?lies(basisJson):undefined;
+     const z=!da?{wert:meins,konflikte:[]}
+-- 
+2.43.0
+

@@ -1,0 +1,196 @@
+From d0c7638c47630732849ad43f70be19fc8215ed20 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 03:40:11 +0100
+Subject: [PATCH 08/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:492=20:=20une=20?=
+ =?UTF-8?q?lecture=20tomb=C3=A9e=20n'ouvre=20plus=20une=20=C3=A9criture=20?=
+ =?UTF-8?q?enti=C3=A8re=20sans=20version?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+sGet servait le miroir (ou MEM, ou le repli) et oubliait la version ; le
+geste suivant partait sans attente et supabase.js écrasait la clé entière
+sur la version relue. Désormais la clé est notée (leseOhneVersion, levée
+par la lecture réussie suivante ou l'écriture aboutie) et, quand aucune
+version n'est connue :
+- la version qui date le miroir (spiegelstand) sert d'attente au CAS en
+  ligne ; refusé → la saisie RESTE en file, retenue « kollision » (jamais
+  retirée) ; réseau tombé → la version redevient inconnue, le dépôt porte
+  celle du miroir (S50 inchangé) ;
+- sans version du miroir, rien ne part : la saisie est garée « kollision »
+  avec sa base (chemin n°460), l'appelant reçoit la collision.
+Session morte : inchangé. Aucune ligne ajoutée (storage.js cité par ligne).
+Banc : src/__tests__/h2/h2-lesung-gefallen-492.test.js.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 64c592ce44f1c6054f4cff39b16dbbc5b5cb680e)
+(cherry picked from commit 93eb5e9d25c8164361d8f94aabc94676cb6dbc5a)
+---
+ .../h2/h2-lesung-gefallen-492.test.js         | 96 +++++++++++++++++++
+ src/lib/storage.js                            | 12 +--
+ 2 files changed, 102 insertions(+), 6 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-lesung-gefallen-492.test.js
+
+diff --git a/src/__tests__/h2/h2-lesung-gefallen-492.test.js b/src/__tests__/h2/h2-lesung-gefallen-492.test.js
+new file mode 100644
+index 000000000..baa78a33d
+--- /dev/null
++++ b/src/__tests__/h2/h2-lesung-gefallen-492.test.js
+@@ -0,0 +1,96 @@
++// ============================================================
++//  H2 · storage.js:492 (06.11.2026) — UNE LECTURE TOMBÉE SERT LE MIROIR SANS
++//  VERSION, ET L'ÉCRITURE SUIVANTE ÉCRASE LE SERVEUR.
++//
++//  Page fraîche, la première lecture de la clé tombe (5xx, borne de lecture) :
++//  `sGet` rend le miroir de l'appareil (une session d'avant) et oublie la
++//  version. Le geste suivant (lire-modifier-écrire) partait SANS attente ;
++//  `supabase.js` relisait alors la version COURANTE et posait son CAS dessus
++//  (ohneErwartungSchreiben) : le miroir périmé + une modification remplaçait
++//  la clé ENTIÈRE, ce qu'un collègue avait écrit depuis disparaissait.
++//
++//  Attendu (fermé en cas d'échec) : jamais une clé entière écrite sur la foi
++//  d'une lecture ratée. Avec la version qui date le miroir, le CAS se pose
++//  sur ELLE ; sans elle, rien ne part. Dans les deux cas la saisie reste en
++//  file, RETENUE (« kollision »), visible — rien n'est supprimé.
++//  Vrai supabase.js + vrai storage.js ; createClient feint. DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { DB, dbLeeren, uhrAm, weltAufbauen, laden, zeile, fremdSchreiben, datei } from "./_lecture-welt.js";
++vi.mock("@supabase/supabase-js", async () => (await import("./_lecture-welt.js")).supabaseDoublure());
++
++const K = "state:h2_lesung_gefallen";
++let S, ls;
++beforeEach(async () => {
++  vi.resetModules(); dbLeeren();
++  ({ ls } = weltAufbauen(vi));
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++const ALT = { eintraege: [{ id: "a", text: "alt" }] };                                     // ce que le miroir de l'appareil porte (v3)
++const NEU = { eintraege: [{ id: "a", text: "alt" }, { id: "kollege", text: "vom Büro" }] };   // ce qu'un collègue a écrit depuis (v4)
++async function geste() {
++  const gelesen = await S.sGet(K, { eintraege: [] });
++  let fehler = null;
++  try { await S.sSet(K, { eintraege: [...gelesen.eintraege, { id: "ich", text: "neu" }] }); } catch (e) { fehler = e; }
++  return { gelesen, fehler };
++}
++
++describe("H2 · storage.js:492 — lecture tombée, miroir servi, écriture suivante", () => {
++  it("miroir daté v3, serveur passé à v4 par un collègue : l'écriture n'écrase pas, la saisie reste retenue en file", async () => {
++    DB.rows.set(K, { value: JSON.stringify(ALT), version: 3, updated_at: uhrAm() });
++    ls.set("spiegel:" + K, JSON.stringify(ALT)); ls.set("spiegelstand:" + K, JSON.stringify({ da: true, v: 3 }));
++    fremdSchreiben(K, NEU);                                        // v4, pendant que l'appareil dormait
++    ({ S } = await laden());
++    DB.lesenFaellt.add(K);                                         // la lecture de la VALEUR tombe (5xx, borne) ; la tête (version seule) répond
++    const { gelesen, fehler } = await geste();
++    expect(gelesen).toEqual(ALT);                                  // le miroir a été servi (c'est le déclencheur)
++    DB.lesenFaellt.clear();
++    expect(zeile(K).version).toBe(4);
++    expect(zeile(K).wert).toEqual(NEU);                            // la ligne du collègue est intacte
++    expect(fehler && fehler.kollision).toBe(true);                 // l'appelant le sait
++    const file = datei(ls, "ausstand:schreiben") || {};
++    expect(file[K] && file[K].grund).toBe("kollision");            // GARÉE, pas jetée
++    expect(JSON.parse(file[K].json).eintraege.map((e) => e.id)).toEqual(["a", "ich"]);
++  });
++
++  it("miroir sans version (ou repli) : rien ne part au serveur, la saisie est retenue", async () => {
++    DB.rows.set(K, { value: JSON.stringify(NEU), version: 4, updated_at: uhrAm() });
++    ls.set("spiegel:" + K, JSON.stringify(ALT));                   // miroir d'avant la datation (S50) : aucune version
++    ({ S } = await laden());
++    DB.lesenFaellt.add(K);
++    const { fehler } = await geste();
++    DB.lesenFaellt.clear();
++    expect(zeile(K).wert).toEqual(NEU);
++    expect(zeile(K).version).toBe(4);
++    expect(DB.allers.filter((a) => a.op === "update" || a.op === "upsert" || a.op === "insert")).toEqual([]);
++    expect(fehler && fehler.kollision).toBe(true);
++    const file = datei(ls, "ausstand:schreiben") || {};
++    expect(file[K] && file[K].grund).toBe("kollision");
++  });
++
++  it("témoin : miroir daté v3 et personne n'a écrit — le CAS sur v3 passe, la file se vide", async () => {
++    DB.rows.set(K, { value: JSON.stringify(ALT), version: 3, updated_at: uhrAm() });
++    ls.set("spiegel:" + K, JSON.stringify(ALT)); ls.set("spiegelstand:" + K, JSON.stringify({ da: true, v: 3 }));
++    ({ S } = await laden());
++    DB.lesenFaellt.add(K);
++    const { fehler } = await geste();
++    DB.lesenFaellt.clear();
++    expect(fehler).toBe(null);
++    expect(zeile(K).version).toBe(4);
++    expect(zeile(K).wert.eintraege.map((e) => e.id)).toEqual(["a", "ich"]);
++    expect(datei(ls, "ausstand:schreiben") || {}).toEqual({});
++  });
++
++  it("témoin : une relecture réussie lève la garde — le geste suivant part sur la version lue", async () => {
++    DB.rows.set(K, { value: JSON.stringify(NEU), version: 4, updated_at: uhrAm() });
++    ({ S } = await laden());
++    DB.lesenFaellt.add(K);
++    await S.sGet(K, { eintraege: [] });
++    DB.lesenFaellt.clear();
++    const { fehler } = await geste();                              // relit (réussi), puis écrit
++    expect(fehler).toBe(null);
++    expect(zeile(K).version).toBe(5);
++    expect(zeile(K).wert.eintraege.map((e) => e.id)).toEqual(["a", "kollege", "ich"]);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 8d2cbb589..796698650 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -319,7 +319,7 @@ export const istKollision=(e)=>!!(e&&e.kollision);
+ //  reseau. Ce banc-la n'a pas ete joue ; ce commentaire ne promet donc rien
+ //  sur lui.
+ // ============================================================
+-const nachKollision=new Set();
++const nachKollision=new Set(),leseOhneVersion=new Set();   // H2 · storage.js:492 (06.11.2026) : clés dont la DERNIÈRE lecture de cet onglet est tombée (hors session morte) — la valeur servie (miroir, MEM, repli) n'a pas de version lue ; levée par la lecture réussie suivante
+ // §14.3 (Konzept Optimierung 08.08) : « conflit → Daten wurden
+ // zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
+ // Ce message n'arrive QU'APRÈS les dix reprises : dans la vie normale, la
+@@ -465,7 +465,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
+     if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
+     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
+     try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
+-      sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
++      sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
+       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
+       if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+       if(stand)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+@@ -489,7 +489,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
+       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
+       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
+       if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(key,e);   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien »
+-      versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
++      if(!istSitzungTot(e))leseOhneVersion.add(key);versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
+       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
+       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
+@@ -823,14 +823,14 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
+     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
+     // rejuge devant le réseau, sur l'état que la file vient de produire :
+     // même refus, même mise en file, même doctrine.
+-    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
++    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else nachKollision.add(key);}if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
+       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
+       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+     try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
+       sitzungWiederDa();       // l'écriture est passée : la session est vivante
+       // Notre écriture devient la nouvelle référence : deux écritures de suite
+       // dans le même onglet passent sans relire.
+-      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
++      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){leseOhneVersion.delete(key);versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
+       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
+       if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto){zeileBlobGeschrieben(key,json);zeileTextV(key,json,r&&r.version);zeileHerkunft(key,val,json,zeileUhr());zeileBeobachtet(key,json,true);}if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+     catch(e){
+@@ -841,7 +841,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
+       // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
+       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
+       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
+-      if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision
++      if(ausSpiegel&&istKollision(e)){memZurueck(key,memGab,memVorher);ausstandGrundSetzen(key,"kollision");versionen.delete(key);nachKollision.add(key);throw e;}if(ausSpiegel)versionen.delete(key);if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision · H2 · storage.js:492 (06.11.2026) : le CAS posé sur la version du MIROIR (lecture tombée) refusé → la saisie RESTE en file, retenue « kollision » (personne ne l'a relue : jamais retirée) ; tombé autrement → la version redevient inconnue (le dépôt porte celle du miroir)
+       if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);versionen.delete(key);nachKollision.add(key);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}   // EXT-19 (3.5.2) : la Schrumpf-Wache a refusé — NEU LADEN, jamais réécrire (ni file, ni miroir : la liste tenue était partielle)
+       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
+       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
+-- 
+2.43.0
+

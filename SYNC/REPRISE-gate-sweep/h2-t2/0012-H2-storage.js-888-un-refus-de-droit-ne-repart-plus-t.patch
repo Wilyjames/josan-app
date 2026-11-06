@@ -1,0 +1,326 @@
+From 5ef138c751584cfdd222895f632b703983aff685 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 05:23:57 +0100
+Subject: [PATCH 12/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:888=20:=20un=20r?=
+ =?UTF-8?q?efus=20de=20droit=20ne=20repart=20plus=20tout=20seul=20quand=20?=
+ =?UTF-8?q?les=20droits=20changent?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Une écriture refusée par RLS (« verweigert », « teil_verweigert ») était
+retentée automatiquement et passait dès qu'un admin donnait le droit, sous
+des droits que la saisie n'avait pas. L'entrée porte maintenant l'empreinte
+des droits du refus (rf : table role_permissions vivante + catalogue + rôle
+de l'appareil, via rechteSpeicher / letzteRolle, modules-feuilles).
+- « verweigert » : l'essai automatique n'a lieu que si l'empreinte est
+  connue et inchangée (comportement d'avant) ; sinon, PAS de nouvel envoi :
+  mise de côté au Papierkorb (conservée, visible, « Wiederherstellen »),
+  ou retenue en file si le Papierkorb ne prend pas.
+- « teil_verweigert » : retenue en file (jamais à la corbeille) dès que
+  l'empreinte diffère ; seul « erneut versuchen » la relâche.
+Les gestes explicites (ausstandWiederherstellen, teilErneutSenden) posent
+rfFrei. Banc : src/__tests__/h2/h2-888-*.
+Banc existant sim5-t6s adapté (suite de H2 · 1114) : son adaptateur réel
+n'avait aucun compte connecté, la saisie y part désormais en quarantaine
+« ? » ; la session feinte porte maintenant un compte.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit 175e32bd090d0a0c508c33086b9279949a76ec4a)
+(cherry picked from commit e9db783a9d824e981b68d66012aae9d0d8ee3c4c)
+---
+ src/__tests__/h2/_file-konten-welt.js         | 62 ++++++++++++
+ ...-verweigert-nie-nach-rechtewechsel.test.js | 95 +++++++++++++++++++
+ src/lib/storage.js                            | 61 ++++++++++--
+ 3 files changed, 211 insertions(+), 7 deletions(-)
+ create mode 100644 src/__tests__/h2/_file-konten-welt.js
+ create mode 100644 src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+
+diff --git a/src/__tests__/h2/_file-konten-welt.js b/src/__tests__/h2/_file-konten-welt.js
+new file mode 100644
+index 000000000..421b6fb24
+--- /dev/null
++++ b/src/__tests__/h2/_file-konten-welt.js
+@@ -0,0 +1,62 @@
++// ============================================================
++//  LOT H2 · grappe « file-comptes » — la doublure commune des bancs.
++//  Tout en mémoire : un magasin d'équipe piloté (KV + identité de session),
++//  un localStorage feint, et le module storage.js monté à neuf. Aucun réseau.
++// ============================================================
++import { vi } from "vitest";
++
++export const TUNNEL = () => new TypeError("Failed to fetch");
++export const RLS = () => Object.assign(new Error("new row violates row-level security policy"), { code: "42501", status: 403 });
++export const A = "u-aaaa-h2";
++export const B = "u-bbbb-h2";
++
++/** Un magasin d'équipe : `kontoId()` dit qui est connecté, `set` note sous QUEL compte il écrit. */
++export function stubWelt() {
++  const lager = new Map();
++  const schreibungen = [];
++  let wirft = null;
++  let konto = null;
++  let rls = null;
++  const teamSpeicher = {
++    kontoId() { return konto; },
++    async get(k) { if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
++    async set(k, v, erw) {
++      if (wirft) throw wirft;
++      if (rls && rls(k, konto)) throw RLS();
++      schreibungen.push({ k, v, erw, von: konto }); lager.set(k, v); return { version: 2 };
++    },
++    async sitzungBeenden() { konto = null; },
++    subscribe() { return () => {}; },
++  };
++  return {
++    lager, schreibungen, teamSpeicher,
++    wirf: (e) => { wirft = e; }, heile: () => { wirft = null; },
++    anmelden: (id) => { konto = id; },
++    /** fn(key, konto) → true = le serveur refuse (RLS). null = tout passe. */
++    rlsSetzen: (fn) => { rls = fn; },
++  };
++}
++
++export function stubLocalStorage() {
++  const m = new Map();
++  let voll = false;
++  return {
++    getItem: (k) => (m.has(k) ? m.get(k) : null),
++    setItem: (k, v) => { if (voll) throw new Error("QuotaExceededError"); m.set(k, String(v)); },
++    removeItem: (k) => m.delete(k),
++    voll: (b = true) => { voll = b; },
++    _m: m,
++  };
++}
++
++/** Monte storage.js à neuf sur ce disque et ce magasin. */
++export async function montieren(welt, ls, fenster = {}) {
++  vi.stubGlobal("window", fenster); vi.stubGlobal("localStorage", ls);
++  vi.resetModules();
++  const S = await import("../../lib/storage.js");
++  S.setDemo(false);
++  window.storage = welt.teamSpeicher;
++  return S;
++}
++
++export const platte = (ls, k = "ausstand:schreiben") => JSON.parse(ls.getItem(k) || "{}");
+diff --git a/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+new file mode 100644
+index 000000000..e19fd78fb
+--- /dev/null
++++ b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+@@ -0,0 +1,95 @@
++// ============================================================
++//  LOT H2 · storage.js:888 (sSet → ausstandMerken « verweigert ») — CE QUE LE
++//  SERVEUR A REFUSÉ NE PASSE PAS TOUT SEUL QUAND LES DROITS CHANGENT.
++//
++//  Audit H2 [mineur] : une écriture refusée par RLS est gardée en file et
++//  retentée automatiquement (une fois pour « verweigert », toutes les 5 min
++//  pour « teil_verweigert ») : dès qu'un admin donne le droit, elle passe —
++//  sous des droits que la saisie d'origine n'avait pas (incident staging :
++//  rechte_setzen pendant que la file se vidait).
++//
++//  Règle tenue : l'entrée porte l'empreinte des droits sous lesquels elle a
++//  été refusée. Empreinte différente, ou inconnue : rien ne part tout seul,
++//  « verweigert » part au Papierkorb SANS nouvel
++//  essai (conservée, visible) ; « teil_verweigert » reste retenue en file. Seul
++//  un geste explicite (ausstandWiederherstellen / teilErneutSenden) la relâche.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { stubWelt, stubLocalStorage, montieren, platte, TUNNEL, A } from "./_file-konten-welt.js";
++
++const ZEILEN_ALT = [{ rolle: "lohn", permission: "schreiben.lohn" }];
++const ZEILEN_NEU = [{ rolle: "lohn", permission: "schreiben.lohn" }, { rolle: "lohn", permission: "schreiben.buero" }];
++
++describe("H2 · storage.js:888 — refus de droit puis changement de droits", () => {
++  let welt, ls, S, R;
++  beforeEach(async () => {
++    vi.spyOn(console, "warn").mockImplementation(() => {});
++    vi.spyOn(console, "info").mockImplementation(() => {});
++    welt = stubWelt(); ls = stubLocalStorage();
++    S = await montieren(welt, ls);
++    R = await import("../../lib/rechteSpeicher.js");
++    R.setRechteZeilen(ZEILEN_ALT);
++    welt.anmelden(A);
++  });
++  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++  it("① « verweigert » : l'admin donne le droit — RIEN ne part tout seul, l'entrée reste garée et visible", async () => {
++    welt.rlsSetzen((k) => k === "state:buero");
++    await expect(S.sSet("state:buero", { kosten: 400 })).rejects.toBeTruthy();
++    expect(platte(ls)["state:buero"].grund).toBe("verweigert");
++
++    R.setRechteZeilen(ZEILEN_NEU);          // rechte_setzen
++    welt.rlsSetzen(null);                   // le serveur laisse désormais passer
++    const r = await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:buero"), "aucune écriture automatique sous les droits nouveaux").toHaveLength(0);
++    expect(r.gesendet).toBe(0);
++    // garée : mise de côté au Papierkorb (conservée, visible, récupérable) — pas de nouvel essai
++    expect(S.beiseiteGelegteSchreibungen().map((x) => x.key), "visible comme mise de côté").toContain("state:buero");
++    expect(ls.getItem("ausstand:papierkorb"), "conservée avec sa saisie").toContain("400");
++
++    // le geste explicite (« Wiederherstellen ») la relâche
++    expect((await S.ausstandWiederherstellen("state:buero", "A")).ok).toBe(true);
++    await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:buero"), "partie sur le geste").toHaveLength(1);
++  });
++
++  it("② « verweigert » sans table de droits connue : dans le doute, rien ne part tout seul", async () => {
++    R.setRechteZeilen([]);                  // table illisible
++    welt.rlsSetzen((k) => k === "state:buero");
++    await expect(S.sSet("state:buero", { kosten: 300 })).rejects.toBeTruthy();
++    welt.rlsSetzen(null);
++    await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:buero")).toHaveLength(0);
++    expect(ls.getItem("ausstand:papierkorb"), "conservée").toContain("300");
++  });
++
++  it("③ « teil_verweigert » : après la pause, un changement de droits ne la relance pas ; « erneut versuchen » oui", async () => {
++    welt.teamSpeicher.teilSchluessel = (k) => k === "state:msgs";
++    welt.teamSpeicher.teilVorlesen = async () => {};
++    welt.wirf(TUNNEL());
++    await S.sSet("state:msgs", [{ id: "x9", text: "hors ligne" }]).catch(() => {});
++    welt.heile();
++    welt.rlsSetzen((k) => k === "state:msgs");
++    await S.ausstandSenden();
++    expect(platte(ls)["state:msgs"].grund).toBe("teil_verweigert");
++
++    R.setRechteZeilen(ZEILEN_NEU);
++    welt.rlsSetzen(null);
++    const jetzt = Date.now();
++    vi.spyOn(Date, "now").mockReturnValue(jetzt + 6 * 60 * 1000);   // la pause de 5 min est passée
++    await S.ausstandSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:msgs"), "pas de relance seule après changement de droits").toHaveLength(0);
++    expect(S.teilAbgelehnteSchreibungen().map((x) => x.key), "visible au bandeau").toContain("state:msgs");
++
++    await S.teilErneutSenden();
++    expect(welt.schreibungen.filter((s) => s.k === "state:msgs"), "le geste la relâche").toHaveLength(1);
++  });
++
++  it("④ mêmes droits : le comportement d'avant tient (un essai, puis la corbeille, rien de perdu)", async () => {
++    welt.rlsSetzen((k) => k === "state:buero");
++    await expect(S.sSet("state:buero", { kosten: 100 })).rejects.toBeTruthy();
++    await S.ausstandSenden();
++    expect(welt.schreibungen).toHaveLength(0);
++    expect(JSON.stringify([platte(ls), S.beiseiteGelegteSchreibungen ? S.beiseiteGelegteSchreibungen() : null, ls._m.get("ausstand:verworfen")])).toContain("100");
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 361dc4d2c..90f46458f 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(o[key].grund==="verweigert")o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+@@ -1129,7 +1129,8 @@ function ausstandErwartungMerken(key,erwartung){
+ function ausstandGrundSetzen(key,grund){
+   const o=ausstandLesen();
+   if(!o[key])return;
+-  ausstandSchreiben({...o,[key]:{...o[key],grund}});
++  const n={...o[key],grund};if(grund==="verweigert"){n.rf=rechteFp();delete n.rfFrei;}   // H2 · 888
++  ausstandSchreiben({...o,[key]:n});
+ }
+ /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
+  *  une entrée retenue pour session morte se libère, et c'est l'appelant
+@@ -1306,7 +1307,7 @@ export async function ausstandWiederherstellen(key,akteur){
+   // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
+   // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
+   const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
+-  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;
++  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;ohneKorb.rfFrei=true;   // H2 · 888 : le geste de la personne relâche l'empreinte
+   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
+     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
+   const n={...korb};delete n[key];
+@@ -1497,7 +1498,8 @@ async function ausstandSendenIntern(){
+     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
+-    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
++    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
++    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
+     try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
+       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
+       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
+@@ -2594,12 +2596,13 @@ async function teilVorlesen(key){
+   if(s&&typeof s.teilVorlesen==="function"&&teilSchluessel(key))await s.teilVorlesen(key);
+ }
+ function teilWartet(eintrag){
+-  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
++  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilRechteGewechselt(eintrag)||teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
+ }
+ function teilVerweigertMerken(key,e){
+   const o=ausstandLesen();
+   if(!o[key])return;
+-  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1}});
++  const n={...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1,rf:rechteFp()};delete n.rfFrei;   // H2 · 888 : l'empreinte des droits du refus
++  ausstandSchreiben({...o,[key]:n});
+   console.warn("[storage] Teil-Schreibung abgelehnt — bleibt in der Warteschlange:",key);
+ }
+ /** Les saisies d'une clé « à part » que le serveur a refusées : elles restent
+@@ -2610,7 +2613,7 @@ export function teilAbgelehnteSchreibungen(){
+ /** « Erneut versuchen » : la pause tombe, la file repart maintenant. */
+ export async function teilErneutSenden(){
+   const o=ausstandLesen();let n=false;
+-  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0};n=true;}
++  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0,rfFrei:true};n=true;}
+   if(n)ausstandSchreiben({...o});
+   return ausstandSenden();
+ }
+@@ -2983,3 +2986,47 @@ function zurEntscheidungParken(key,eintrag,ursache){
+   meldeSchreiben(key);
+   return"offen";
+ }
++// ============================================================
++//  LOT H2 · storage.js:888 (06.11.2026) — UN REFUS DE DROIT NE PASSE PAS
++//  TOUT SEUL QUAND LES DROITS CHANGENT.
++//  Une écriture refusée (RLS, 403 : « verweigert », « teil_verweigert »)
++//  était retentée automatiquement, et passait dès qu'un admin donnait le
++//  droit — sous des droits que la saisie n'avait pas. L'entrée porte
++//  maintenant l'empreinte des droits du refus (`rf` : la table vivante
++//  `role_permissions` + catalogue + le rôle de l'appareil). Le rejeu
++//  automatique ne la retente que si l'empreinte est CONNUE et INCHANGÉE (le
++//  comportement d'avant) ; sinon elle reste garée dans la file, visible, et
++//  seul un geste la relâche : `ausstandBestaetigen`, `teilErneutSenden`,
++//  `ausstandWiederherstellen` (`rfFrei`). Empreinte inconnue = doute = garée.
++// ============================================================
++import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { letzteRolleLesen } from "./letzteRolle.js";
++let rfCache=null;
++function rechteFp(){
++  try{
++    if(!rechteGeladen())return null;
++    const stand=rechteStand(),rolle=letzteRolleLesen()||"";
++    if(rfCache&&rfCache.stand===stand&&rfCache.rolle===rolle)return rfCache.fp;
++    const roh=rechteRoh()||{};
++    const z=(Array.isArray(roh.zeilen)?roh.zeilen:[]).map((x)=>String(x&&x.rolle)+"|"+String(x&&x.permission)).sort();
++    const kat=(Array.isArray(roh.katalog)?roh.katalog:[]).map(String).sort();
++    const text=rolle+"#"+z.join(",")+"#"+kat.join(",");
++    let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
++    const fp=rolle+":"+z.length+":"+h.toString(36);
++    rfCache={stand,rolle,fp};return fp;
++  }catch{return null;}
++}
++/** « teil_verweigert » (jamais à la corbeille, relance bornée) : retenue dès que
++ *  l'empreinte du refus est connue et que celle d'aujourd'hui diffère ou manque,
++ *  ou que le refus est sans empreinte et qu'une table est lue maintenant. Seul
++ *  cas laissé au comportement d'avant : aucune table, ni au refus ni maintenant. */
++function teilRechteGewechselt(e){
++  if(!e||e.rfFrei)return false;
++  const jetzt=rechteFp(),rf=e.rf==null?null:e.rf;
++  return rf!==jetzt;
++}
++function rechteUnveraendert(e){
++  if(!e)return false;
++  if(e.rfFrei)return true;
++  const jetzt=rechteFp();
++  return jetzt!=null&&e.rf===jetzt;
++}
+-- 
+2.43.0
+

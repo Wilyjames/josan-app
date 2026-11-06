@@ -1,0 +1,58 @@
+From d2aad27ed14581406e4b7e6019063f90a4696646 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 08:17:21 +0100
+Subject: [PATCH 24/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:491=20et=20be-se?=
+ =?UTF-8?q?moire=20:=20un=20seul=20istSitzungTot=20par=20attrapeur=20;=20l?=
+ =?UTF-8?q?a=20signature=20de=20ausstandMerken=20porte=20vorab?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Rouges vus par la suite du coordinateur sur h2 (tour 1), VERTS sur ca85b48a4 :
+- n339 ⑲ (6 ≠ 5 istSitzungTot(e)) : H2 · 492 relisait istSitzungTot dans le
+  même attrapeur ; la note leseOhneVersion passe dans la branche else de la
+  même ligne (même comportement, plus de 6e lecture). Rouge → vert sans toucher
+  au banc.
+- v10.be-semoire (« la mise en file sort d office pour un binaire ») : l'épingle
+  de forme lisait la signature sans le paramètre vorab ajouté par H2 · 819 ;
+  la garde SPIEGEL_AUS est toujours la première instruction. L'épingle accepte
+  « ,vorab=false » en option, rien d'autre.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ src/__tests__/v10.be-semoire.test.js | 2 +-
+ src/lib/storage.js                   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/__tests__/v10.be-semoire.test.js b/src/__tests__/v10.be-semoire.test.js
+index 543a7746d..4f77deda3 100644
+--- a/src/__tests__/v10.be-semoire.test.js
++++ b/src/__tests__/v10.be-semoire.test.js
+@@ -1192,7 +1192,7 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
+     expect(STORAGE, "file: est hors miroir ET hors file")
+       .toMatch(/const SPIEGEL_AUS=\(k\)=>k\.startsWith\("file:"\)/);
+     expect(STORAGE, "la mise en file sort d office pour un binaire")
+-      .toMatch(/function ausstandMerken\(key,json,grund="netz"(?:,erwartung=undefined)?\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);   // W2 P06 (26.10.2026) : l'attente entre dans le même dépôt
++      .toMatch(/function ausstandMerken\(key,json,grund="netz"(?:,erwartung=undefined)?(?:,vorab=false)?\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);   // W2 P06 (26.10.2026) : l'attente entre dans le même dépôt
+     expect(STORAGE, "et l echec d ecriture d un binaire JETTE au lieu d attendre")
+       .toMatch(/if\(SPIEGEL_AUS\(key\)\)\{console\.warn\("\[storage\] Datei nicht gesendet[^)]*\);throw e;\}/);
+     // W2 P09 (26.10.2026) : la garde reste AU SERVEUR, mais sans rapatrier le
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 0d1b9f3bc..eda78c169 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -488,8 +488,8 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
+       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
+       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
+       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
+-      if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(key,e);   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien »
+-      if(!istSitzungTot(e))leseOhneVersion.add(key);versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
++      if(istSitzungTot(e))sitzungTotMelden();else{leseFehlerMelden(key,e);leseOhneVersion.add(key);}   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
++      versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
+       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
+       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
+-- 
+2.43.0
+

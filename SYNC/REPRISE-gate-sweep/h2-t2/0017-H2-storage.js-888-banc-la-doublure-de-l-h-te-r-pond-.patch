@@ -1,0 +1,40 @@
+From e9f212ffbfd7abcd5b4ab22fc8250954874e5601 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 06:20:58 +0100
+Subject: [PATCH 17/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:888=20:=20banc?=
+ =?UTF-8?q?=20=E2=91=A2=20=E2=80=94=20la=20doublure=20de=20l'h=C3=B4te=20r?=
+ =?UTF-8?q?=C3=A9pond=20alsTeilGelesen=20comme=20supabase.js:223?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+À l'assemblage des grappes (lecture + file-comptes), le banc 888 ③ rendait
+« expected 'teil_umfang' to be 'teil_verweigert' ». Sa doublure déclarait une
+clé « à part » (teilSchluessel) sans dire si elle est toujours lue en part
+(alsTeilGelesen, que le vrai hôte expose à supabase.js:223). Dans ce doute,
+la garde de supabase.js:353 gare l'entrée « teil_umfang » : c'est le
+comportement fermé voulu, pas un défaut. La doublure répond désormais comme
+le vrai hôte. Aucune assertion n'est changée et aucun code n'est touché.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CJuqpp7RJVYKuXR4UygvFn
+(cherry picked from commit f2628f416ba949d91e81359ad686b9278d1952ec)
+---
+ .../h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js          | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+index e19fd78fb..f937ac8f9 100644
+--- a/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
++++ b/src/__tests__/h2/h2-888-verweigert-nie-nach-rechtewechsel.test.js
+@@ -66,6 +66,7 @@ describe("H2 · storage.js:888 — refus de droit puis changement de droits", ()
+   it("③ « teil_verweigert » : après la pause, un changement de droits ne la relance pas ; « erneut versuchen » oui", async () => {
+     welt.teamSpeicher.teilSchluessel = (k) => k === "state:msgs";
+     welt.teamSpeicher.teilVorlesen = async () => {};
++    welt.teamSpeicher.alsTeilGelesen = (k) => k === "state:msgs";   // comme supabase.js:223 — la clé est toujours lue en part (sans cette réponse, le doute la gare « teil_umfang », H2 · supabase.js:353)
+     welt.wirf(TUNNEL());
+     await S.sSet("state:msgs", [{ id: "x9", text: "hors ligne" }]).catch(() => {});
+     welt.heile();
+-- 
+2.43.0
+

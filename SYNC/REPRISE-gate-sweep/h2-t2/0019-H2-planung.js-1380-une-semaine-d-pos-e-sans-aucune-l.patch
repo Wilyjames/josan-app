@@ -1,0 +1,96 @@
+From e4aadd8ae2e2b6f6582ea280bf9dd968d4b2969e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:40:48 +0100
+Subject: [PATCH 19/24] =?UTF-8?q?H2=20=C2=B7=20planung.js:1380=20:=20une?=
+ =?UTF-8?q?=20semaine=20d=C3=A9pos=C3=A9e=20sans=20aucune=20lecture=20(d?=
+ =?UTF-8?q?=C3=A9marrage=20=C3=A0=20froid=20hors=20ligne)=20repart=20comme?=
+ =?UTF-8?q?=20sur=20ca85?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 (planung), bloquant ⑦. Hors ligne, tabellenLesen ne pose
+jamais _gelesen ; _h2BasisMerken effaçait alors la note, le rejeu envoyait
+p_gelesen null, le serveur refusait (erst_lesen) et la semaine restait garée,
+même après « Erneut versuchen » et rechargement : régression K1-OFFLINE G35/G36.
+La note dit maintenant « déposée sans lecture » pour CE contenu ; le rejeu
+relit alors les tables et écrit comme ca85. Une note pour un AUTRE contenu,
+ou pas de note du tout, envoie toujours null (cas ② du banc inchangé).
+Banc ④ de h2-planung-1377 : ROUGE avant (p_gelesen null), VERT après.
+Le ③ ternaire mort du cas ① est nettoyé.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ .../h2/h2-planung-1377-rejeu-empreintes.test.js      | 12 +++++++++++-
+ src/data/repositories/planung.js                     |  9 ++++++---
+ 2 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js b/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+index a9053143d..4a0ec1a2b 100644
+--- a/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
++++ b/src/__tests__/h2/h2-planung-1377-rejeu-empreintes.test.js
+@@ -74,7 +74,7 @@ describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file",
+     expect(w.length).toBe(1);
+     expect(w[0].args.p_gelesen, "les empreintes du MOMENT de la mise en file, pas celles relues à l'instant").toEqual(G0);
+     expect(ok).toBe(false);
+-    expect(srv.woche.blocks ? JSON.stringify(srv.woche) : JSON.stringify(srv.woche)).toContain("Kollege hat geändert");
++    expect(JSON.stringify(srv.woche)).toContain("Kollege hat geändert");
+     const offen = P.planRejeuOffen();
+     expect(offen.map((x) => x.tag), "garée, visible").toEqual([TAG]);
+     expect(JSON.parse(store[P.PLAN_REJEU_OFFEN_KEY])[TAG].json, "la saisie reste sur l'appareil").toBe(JSON.stringify(packWeek(stale)));
+@@ -104,4 +104,14 @@ describe("H2 · planung.js:1377 — Rejeu mit den Empreintes der Mise en file",
+     expect(JSON.stringify(srv.woche)).toContain("Gerade getippt");
+     expect(P.planRejeuOffen()).toEqual([]);
+   });
++  it("④ K1-OFFLINE G35/G36 : démarrage à froid HORS LIGNE (aucune lecture), dépôt, retour du réseau, personne n'a écrit → la semaine passe, comme sur ca85", async () => {
++    const T4 = "09.11-15.11.26";   // un tag que les cas ①–③ n'ont jamais lu : aucune empreinte en mémoire
++    const getippt = { ...woche("Auf der Baustelle getippt"), tag: T4, monday: new Date(2026, 10, 9).toISOString() };
++    P.planungRepository.vormerkenWeek(T4, getippt);                // aucune empreinte connue au dépôt
++    const ok = await P.rejeuInDieTabellen("plan:week:" + T4, JSON.stringify(packWeek(getippt)));
++    expect(geschrieben()[0].args.p_gelesen, "sans lecture au dépôt : les empreintes relues au rejeu (comportement ca85), jamais null").toEqual(G0);
++    expect(ok).toBe(true);
++    expect(JSON.stringify(srv.woche)).toContain("Auf der Baustelle getippt");
++    expect(P.planRejeuOffen()).toEqual([]);
++  });
+ });
+diff --git a/src/data/repositories/planung.js b/src/data/repositories/planung.js
+index 01de1226b..a96ef1407 100644
+--- a/src/data/repositories/planung.js
++++ b/src/data/repositories/planung.js
+@@ -1377,7 +1377,8 @@ export async function rejeuInDieTabellen(key, json) {
+     const w = await tabellenLesen(tag);
+     if (w && gleichwertig(ohneStand(w), ohneStand(woche))) { rejeuOffenErledigt(tag); return false; }
+     if (w && kvKopieIstAermer(tag, w, woche)) { rejeuOffenMerken(tag, roh, { code: "kv_aermer" }); return false; }
+-    const gespeichert = await tabellenSchreiben(tag, woche, _h2RejeuBasis(tag, roh));   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée
++    const basis = _h2RejeuBasis(tag, roh);
++    const gespeichert = basis === undefined ? await tabellenSchreiben(tag, woche) : await tabellenSchreiben(tag, woche, basis);   // H2 : les empreintes du MOMENT de la mise en file (fin du fichier) ; sans elles `null`, le serveur refuse (erst_lesen) et la semaine est garée ; déposée SANS aucune lecture (démarrage à froid hors ligne) : comme ca85
+     basisMerken(tag, gespeichert, { vomServer: true });
+   } catch (e) { logSyncFehler(tag, e); rejeuOffenMerken(tag, roh, e); return false; }
+   rejeuOffenErledigt(tag);
+@@ -1786,18 +1787,20 @@ function _h2BasisMerken(tag, packed) {
+     if (!tag) return;
+     const inhalt = _h2Inhalt(packed);
+     const o = { ..._h2BasisSpeicher, ..._h2BasisLesen() };
+-    if (!inhalt || !_gelesen.get(tag)) delete o[tag];   // aucune empreinte connue : rien à noter, le rejeu enverra `null`
++    if (!inhalt) delete o[tag];   // contenu illisible : rien à noter, le rejeu enverra `null`
++    else if (!_gelesen.get(tag)) o[tag] = { inhalt, gelesen: null, ohneLesung: true, am: new Date().toISOString() };   // K1-OFFLINE G35/G36 : déposée sans AUCUNE lecture (démarrage à froid hors ligne) — le rejeu fait comme ca85
+     else o[tag] = { inhalt, gelesen: _gelesen.get(tag), am: new Date().toISOString() };
+     const tags = Object.keys(o); if (tags.length > 60) { tags.sort((x, y) => String(o[x].am).localeCompare(String(o[y].am))); for (const t of tags.slice(0, tags.length - 60)) delete o[t]; }
+     _h2BasisSpeicher = o;
+     try { localStorage.setItem(PLAN_REJEU_BASIS_KEY, JSON.stringify(o)); } catch { /* disque plein : la note reste en mémoire */ }
+   } catch { /* une note ratée : le rejeu enverra `null`, donc refus et semaine garée */ }
+ }
+-/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null`. */
++/** Les empreintes notées quand CE contenu est entré dans la file, sinon `null` ; `undefined` si CE contenu a été déposé sans aucune lecture (le rejeu relit, comme ca85). */
+ function _h2RejeuBasis(tag, roh) {
+   try {
+     const n = { ..._h2BasisSpeicher, ..._h2BasisLesen() }[tag];
+     const inhalt = _h2Inhalt(roh);
++    if (n && inhalt && n.inhalt === inhalt && n.ohneLesung) return undefined;
+     return n && inhalt && n.inhalt === inhalt && n.gelesen ? n.gelesen : null;
+   } catch { return null; }
+ }
+-- 
+2.43.0
+

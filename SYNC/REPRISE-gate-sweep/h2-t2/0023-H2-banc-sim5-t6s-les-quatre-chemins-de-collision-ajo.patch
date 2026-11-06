@@ -1,0 +1,49 @@
+From 2efe503db434796f28f53eb4c83c3b3e452e8751 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:49:14 +0100
+Subject: [PATCH 23/24] =?UTF-8?q?H2=20=C2=B7=20banc=20sim5-t6s=20=E2=91=A8?=
+ =?UTF-8?q?=20:=20les=20quatre=20chemins=20de=20collision=20ajout=C3=A9s?=
+ =?UTF-8?q?=20par=20la=20grappe=20lecture=20sont=20=C3=A9num=C3=A9r=C3=A9s?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Le banc comptait 2 « throw await kollisionsFehler(key) » dans supabase.js ;
+la grappe lecture (dc3436af9 / 1104 et 93eb5e9d2 / 492) en ajoute 4 exprès
+(lecture tombée, écriture sans version connue après relecture de la ligne).
+Rouge sur h2 (6 ≠ 2), vert sur ca85b48a4. Le banc énumère maintenant ces 4
+lignes exactes : tout autre chemin le refait tomber. À regarder par la
+relecture du tour 2 (le chemin 419 est un mineur relevé au tour 1).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ .../sim5-t6s-refus-ist-kein-konflikt.test.js         | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/src/lib/__tests__/sim5-t6s-refus-ist-kein-konflikt.test.js b/src/lib/__tests__/sim5-t6s-refus-ist-kein-konflikt.test.js
+index 7af11c0a1..c432d68a8 100644
+--- a/src/lib/__tests__/sim5-t6s-refus-ist-kein-konflikt.test.js
++++ b/src/lib/__tests__/sim5-t6s-refus-ist-kein-konflikt.test.js
+@@ -256,7 +256,17 @@ describe("T6-S (a) et (c) — la collision reste la collision, mot pour mot", ()
+ 
+ describe("T6-S — la règle est écrite, et elle parle les cinq langues", () => {
+   it("⑨ `supabase.js` : les deux chemins de collision restent, la relecture décide avant de nommer", () => {
+-    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length).toBe(2);
++    // H2 (06.11.2026, grappe « lecture ») : quatre chemins de collision NOMMÉS ont été ajoutés exprès —
++    // lecture tombée (supabase.js:419) et écriture sans version connue (supabase.js:1115-1117, ohneErwartungSchreiben,
++    // qui relit la ligne AVANT de nommer). Ils sont énumérés ici : tout AUTRE chemin fait tomber le banc.
++    const H2_WEGE = [
++      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw await kollisionsFehler(key);",
++      "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
++      "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
++      "if (zeile && erwV == null && leseGefallen.has(key)) throw await kollisionsFehler(key);",
++    ];
++    for (const w of H2_WEGE) expect(SUPA, "chemin H2 nommé").toContain(w);
++    expect((SUPA.match(/throw await kollisionsFehler\(key\)/g) || []).length, "les deux chemins d'avant + les quatre chemins H2 énumérés, aucun autre").toBe(2 + H2_WEGE.length);
+     expect(SUPA).toContain("if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);");
+     expect(SUPA).toMatch(/import \{ nullZeilenIstRefus, nurLesenRefus \} from "\.\/lib\/nullZeilenRefus\.js";/);
+   });
+-- 
+2.43.0
+

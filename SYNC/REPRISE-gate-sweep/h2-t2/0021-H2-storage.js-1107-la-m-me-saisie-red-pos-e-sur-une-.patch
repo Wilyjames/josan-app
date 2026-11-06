@@ -1,0 +1,90 @@
+From 0593e4ab86c7d7bc46b9c6b465fcde007f45153d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:41:53 +0100
+Subject: [PATCH 21/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:1107=20:=20la=20?=
+ =?UTF-8?q?m=C3=AAme=20saisie=20red=C3=A9pos=C3=A9e=20sur=20une=20entr?=
+ =?UTF-8?q?=C3=A9e=20gar=C3=A9e=20la=20laisse=20gar=C3=A9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 (fusion), bloquant ①. ausstandMerken reconstruisait
+l'entrée sans reporter geparkt et remettait grund à « netz » : après une
+relecture d'écran, le redépôt de la MÊME valeur (pagehide, sSet hors ligne)
+rendait l'entrée au rejeu, qui écrasait le serveur sans décision.
+Banc src/__tests__/h2/fusion-geparkt-gleiche-saisie.test.js : ROUGE avant
+(entrée partie, serveur écrasé), VERT après.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ .../h2/fusion-geparkt-gleiche-saisie.test.js  | 43 +++++++++++++++++++
+ src/lib/storage.js                            |  2 +-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/h2/fusion-geparkt-gleiche-saisie.test.js
+
+diff --git a/src/__tests__/h2/fusion-geparkt-gleiche-saisie.test.js b/src/__tests__/h2/fusion-geparkt-gleiche-saisie.test.js
+new file mode 100644
+index 000000000..dc0ac5ba8
+--- /dev/null
++++ b/src/__tests__/h2/fusion-geparkt-gleiche-saisie.test.js
+@@ -0,0 +1,43 @@
++// ============================================================
++//  H2 · grappe « fusion », tour 2 (storage.js:1107, ausstandMerken) — une
++//  entrée GARÉE ne redevient pas une entrée ordinaire quand la MÊME saisie est
++//  redéposée (pagehide qui redépose le même contenu, sSet hors ligne de la même
++//  valeur). Avant : `geparkt` n'était pas reporté et `grund` repassait à
++//  « netz » → le rejeu suivant écrivait la clé ENTIÈRE par-dessus le serveur,
++//  sans décision. Attendu : l'entrée reste garée, le serveur reste intact.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { welt, platte, ladeStorage, NETZ } from "./_fusion-welt.js";
++
++let W, P, S;
++beforeEach(async () => {
++  W = welt(); P = platte(); S = await ladeStorage(W, P);
++  vi.spyOn(console, "warn").mockImplementation(() => {});
++  vi.spyOn(console, "info").mockImplementation(() => {});
++});
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++describe("H2 · une saisie garée reste garée quand on la redépose telle quelle", () => {
++  it("relecture d'écran, puis la MÊME saisie redéposée hors ligne : rien ne part sans décision", async () => {
++    const K = "state:conf2";
++    const avant = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok3", "b4:t1:p0": "ok4" } } };
++    const meins = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok3", "b4:t1:p0": "nein" } } };
++    const server = { "05.10_Popescu": { schichten: { "b3:t1:p0": "ok4" } } };
++    W.legeAn(K, avant);
++    await S.sGet(K, null);
++    W.wirf(NETZ());
++    await S.sSet(K, meins);
++    W.heile();
++    W.fremdSchreibt(K, server, Date.now() - 60_000);
++    await S.ausstandSenden();
++    expect(S.ausstehendeSchreibungen().find((x) => x.key === K).geparkt, "point de départ : garée").toBeTruthy();
++    await S.sGet(K, null);                                     // l'écran relit (rafraîchit la version)
++    W.wirf(NETZ());
++    await S.sSet(K, meins).catch(() => {});                    // la MÊME saisie, redéposée
++    W.heile();
++    await S.ausstandSenden();
++    const e = S.ausstehendeSchreibungen().find((x) => x.key === K);
++    expect(e && e.wartetAufBestaetigung, "toujours garée, toujours en attente d'une décision").toBe(true);
++    expect(W.wert(K), "le serveur n'est pas écrasé").toEqual(server);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 8d6170b23..9f5304af5 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(o[key].grund==="verweigert")o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+-- 
+2.43.0
+

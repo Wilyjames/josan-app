@@ -1,0 +1,115 @@
+From 80b8bda3fab076fd9543874659c5796b7ac89344 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 07:43:14 +0100
+Subject: [PATCH 22/24] =?UTF-8?q?H2=20=C2=B7=20storage.js:362=20:=20teil?=
+ =?UTF-8?q?=5Fumfang=20seulement=20pour=20une=20part=20LUE,=20jamais=20par?=
+ =?UTF-8?q?-dessus=20un=20refus?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relecture adverse H2 (lecture), bloquants ③ et ④.
+③ ausstandMerken notait teil=true dès qu'aucune version n'était connue
+(lecture tombée) : la relecture suivante requalifiait l'entrée
+« teil_umfang », sans décision possible, jamais rejouée, annoncée « offen ».
+La part n'est plus notée que si la part a été LUE (alsTeilGelesen) ; inconnu =
+comportement ca85. Une entrée teil_umfang compte désormais comme retenue au
+rejeu (zurueckgehalten), plus comme « sera envoyée ».
+④ teilUmfangPruefen réécrivait « verweigert » / « teil_verweigert » : il laisse
+désormais tout motif déjà retenu (garde 888, porte Material).
+Banc src/__tests__/h2/h2-teil-umfang-353-tour2.test.js : ROUGE 3/3 avant,
+VERT 3/3 après ; h2-teil-umfang-353 et h2-484-haltegrund-bleibt restent verts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UVC4SsWgxZpcYsRfSEbhR2
+---
+ .../h2/h2-teil-umfang-353-tour2.test.js       | 45 +++++++++++++++++++
+ src/lib/storage.js                            |  6 +--
+ 2 files changed, 48 insertions(+), 3 deletions(-)
+ create mode 100644 src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
+
+diff --git a/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js b/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
+new file mode 100644
+index 000000000..8bf593b3d
+--- /dev/null
++++ b/src/__tests__/h2/h2-teil-umfang-353-tour2.test.js
+@@ -0,0 +1,45 @@
++// ============================================================
++//  H2 · supabase.js:353, tour 2 (relecture adverse « lecture », bloquants ③ ④)
++//  ③ Une saisie déposée SANS lecture connue (lecture tombée, 5xx) n'est pas
++//    une part : une relecture réussie ne doit pas la requalifier
++//    « teil_umfang » (motif sans décision possible, jamais rejoué).
++//  ④ Une entrée DÉJÀ retenue (« verweigert », « teil_verweigert ») garde son
++//    motif à la relecture : la garde des droits (888) et la porte Material
++//    (GEPARKT_GRUENDE) continuent de la voir.
++//  Vrai supabase.js + vrai storage.js ; createClient feint. DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { DB, dbLeeren, uhrAm, weltAufbauen, laden, zeile, datei } from "./_lecture-welt.js";
++vi.mock("@supabase/supabase-js", async () => (await import("./_lecture-welt.js")).supabaseDoublure());
++
++const K = "state:anwesen";
++const VOLL = { eintraege: [{ id: "m1", ma: "konto-1" }, { id: "o1", ma: "andere" }] };
++let ls;
++beforeEach(() => { vi.resetModules(); dbLeeren(); ({ ls } = weltAufbauen(vi)); });
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
++
++describe("H2 · supabase.js:353 tour 2 — teil_umfang ne s'applique qu'à une part CONNUE", () => {
++  it("③ lecture tombée, saisie, lecture réussie : l'entrée n'est pas requalifiée « teil_umfang »", async () => {
++    DB.rows.set(K, { value: JSON.stringify(VOLL), version: 3, updated_at: uhrAm() });
++    const { S } = await laden();
++    DB.lesenFaellt.add(K);
++    await S.sGet(K, { eintraege: [] }).catch(() => {});
++    DB.schreibenFaellt = true;
++    await S.sSet(K, { eintraege: [...VOLL.eintraege, { id: "m2", ma: "konto-1" }] }).catch(() => {});
++    DB.schreibenFaellt = false;
++    expect(Object.keys(datei(ls, "ausstand:schreiben") || {}), "point de départ : en file").toEqual([K]);
++    DB.lesenFaellt.delete(K);
++    await S.sGet(K, { eintraege: [] });
++    const e = (datei(ls, "ausstand:schreiben") || {})[K];
++    expect(e && e.grund, "jamais un motif sans décision pour une part qui n'a pas été lue").not.toBe("teil_umfang");
++  });
++
++  it.each(["verweigert", "teil_verweigert"])("④ entrée déjà retenue « %s » : une relecture garde son motif", async (grund) => {
++    DB.rows.set(K, { value: JSON.stringify(VOLL), version: 3, updated_at: uhrAm() });
++    ls.set("ausstand:schreiben", JSON.stringify({ [K]: { json: JSON.stringify({ eintraege: [{ id: "m1", ma: "konto-1" }] }), ts: Date.now(), grund, teil: true } }));
++    const { S } = await laden();
++    await S.sGet(K, { eintraege: [] });
++    const e = (datei(ls, "ausstand:schreiben") || {})[K];
++    expect(e && e.grund).toBe(grund);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 9f5304af5..0d1b9f3bc 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -359,7 +359,7 @@ function ausstandWert(key){
+   if(HALTEGRUENDE.has(e.grund)||e.grund===TEIL_UMFANG)return null;
+   if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+   return e.json;
+-}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||e.teil===false||!eigenSchluesselLokal(key)||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
++}const TEIL_UMFANG="teil_umfang";function teilUmfangPruefen(key){const e=ausstandLesen()[key];if(!e||typeof e.json!=="string"||e.grund===TEIL_UMFANG||HALTEGRUENDE.has(e.grund)||e.grund==="teil_verweigert"||e.teil!==true||!eigenSchluesselLokal(key)||!teilSchluessel(key))return false;if(e.konto){const j=kontoJetzt();if(j&&e.konto!==j)return false;}const s=typeof window!=="undefined"?window.storage:null;if(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)return false;ausstandGrundSetzen(key,TEIL_UMFANG);console.warn("[storage] Teil-Eingabe, die Clé wird nicht mehr als Teil gelesen — nicht als ganzer Wert gesendet, wartet:",key);return true;}function wartendBasisVerloren(key,stand){teilUmfangPruefen(key);if(!stand)return false;const e=ausstandLesen()[key];if(!e||ausstandWert(key)==null||e.grund==="bestaetigt")return false;const erw=e.erw&&typeof e.erw==="object"?e.erw:null;if(erw?(!!erw.da===!!stand.da&&(erw.v==null?null:erw.v)===(stand.v==null?null:stand.v)):!stand.da)return false;if(!H2_SCHON_ZURUECKGEHALTEN.has(e.grund))ausstandGrundSetzen(key,"kollision");nachKollision.add(key);return true;}   // H2 · storage.js:484 (06.11.2026) : la saisie servie depuis la file a été composée sur `erw` ; la lecture rapporte une AUTRE version (ou la ligne existe et aucune base n'est notée) → elle est GARÉE (« kollision », conservée, visible) et la version lue n'est PAS posée : le geste suivant ne passe pas le CAS par-dessus l'autre (garde n°428, il est gardé avec elle). Confirmée (« bestaetigt ») : la personne a tranché, inchangé · H2 · supabase.js:353 (06.11.2026) : une saisie composée sur une PART (notée au dépôt, `teil`, inconnue = part) ne s'écrit jamais comme valeur ENTIÈRE quand la clé n'est plus lue en part (droits accordés, rechargement) — GARÉE « teil_umfang » : conservée, visible, jamais servie ni rejouée seule ; ausstandVerwerfen la met au Papierkorb
+ 
+ // ============================================================
+ //  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+@@ -1109,7 +1109,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined,vorab=false){
+   const konto=kontoAngleichen();{const alt=ausstandLesen()[key];if(alt&&alt.grund===TEIL_UMFANG&&alt.json!==json&&!korbAnhaengen(key,{...alt,verworfenAm:Date.now(),verworfenGrund:TEIL_UMFANG_KORB,verworfenVon:null,gesehen:false}))return false;}   // H2 · supabase.js:353 : la part garée n'est jamais remplacée en silence — au Papierkorb d'abord (restaurable), sinon rien ne la remplace
+   const o={...ausstandLesen()};
+   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+-  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true)||!versionen.has(key);}   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
++  const vor=o[key];if(vor&&h2Geparkt(vor)&&vor.json!==json&&!korbAnhaengen(key,{...vor,verworfenAm:Date.now(),verworfenGrund:H2_UEBERHOLT,verworfenVon:null,gesehen:false}))return false;o[key]={json,ts:vor&&vor.json===json&&Number.isFinite(vor.ts)?vor.ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};if(vorab)o[key].vorab=true;if(vor&&h2Geparkt(vor)&&vor.json===json){o[key].grund=vor.grund;o[key].geparkt=vor.geparkt;if(vor.rf)o[key].rf=vor.rf;}/* H2 · fusion (tour 2) : la MÊME saisie redéposée reste GARÉE — jamais rendue au rejeu sans décision */if(o[key].grund==="verweigert"&&!o[key].rf)o[key].rf=rechteFp();if(eigenSchluesselLokal(key)&&teilSchluessel(key)){const s=typeof window!=="undefined"?window.storage:null;o[key].teil=!!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}/* H2 · 353 tour 2 : « part » seulement si la part a été LUE ; inconnu = comme ca85 (relecture adverse ③) */   // H2 · 819 : la MÊME saisie redéposée garde l'heure de sa décision (pagehide) · H2 · supabase.js:353 : la portée de lecture voyage avec la saisie (part, ou inconnue = part) · H2 · 888 : l'empreinte des droits du refus (fin du fichier)
+   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+   if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+   return ausstandSchreiben(o);
+@@ -1498,7 +1498,7 @@ async function ausstandSendenIntern(){
+     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
+-    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG))continue;if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
++    if(o[key]&&(teilWartet(o[key])||o[key].grund===TEIL_UMFANG)){if(o[key].grund===TEIL_UMFANG)zurueckgehalten++;continue;}if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+     if(o[key]&&haltWegGeraeumt(key,o[key]))continue;   /* H2 · 934 : retenue écartée ou remplacée ailleurs entre-temps → pas rejouée (fin du fichier) */
+     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
+     try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
+-- 
+2.43.0
+
