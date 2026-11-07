@@ -173,6 +173,27 @@ export function lnSchichtEnde(e, datum) {
   return ende;
 }
 
+// ============================================================
+//  07.11.2026 · m-L1, OPTION (i) — DEUX LISTES, VOLONTAIREMENT DIFFÉRENTES.
+//
+//  `lnGrund` est la règle du SAKRA (ce qu'on DEMANDE au Mitarbeiter) :
+//  pas de LN pour une Ausfallschicht (payée ou non : elle n'est pas
+//  « gearbeitet » — décision (1) de C.rel-dt, u468), ni pour une Schicht
+//  future / pas encore finie, ni pour une Schicht non confirmée.
+//
+//  Le LN-MANAGER et la FACTURATION (management.js : `nachweisPflichtig` de
+//  lnManagementListe, `zaehlendTage` de lnBaustellenboxen) suivent une AUTRE
+//  règle, celle du Wortlaut 55 (04.08.2026) et 42 : « dans les
+//  ausfallschicht l entreprise recoit les sous » — l'Ausfall (bezahlt ET
+//  unbezahlt) reste dans le circuit LN/RE ; SEUL Storniert en sort. Ils
+//  n'appliquent ni la fenêtre de temps ni « nicht bestätigt ».
+//
+//  NE PAS ALIGNER l'une sur l'autre sans décision de Wilfrid : aligner
+//  management.js sur lnGrund sortirait des Ausfallschichten de la facture
+//  (argent reçu, plus facturé) ; aligner lnGrund sur management.js
+//  redemanderait un LN au Mitarbeiter pour une Schicht non travaillée.
+//  Le banc ml1-zwei-listen.test.js tient les deux côtés.
+// ============================================================
 export function lnGrund(e, { datum = null, jetzt = null } = {}) {
   if (!e) return "zaehlt_nicht";
   const st = clean(e.status);

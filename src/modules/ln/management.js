@@ -191,6 +191,10 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;
       // SEUL un jour Storniert n'exige aucun Nachweis. (≠ zaehlt, qui exempte à tort
       // les Ausfall unbezahlt/offen.)
+      // m-L1 (i), 07.11.2026 : règle du LN-MANAGER et de la FACTURATION
+      // (Wortlaut 55, 42) — volontairement ≠ `lnGrund` (règle du Sakra, qui
+      // exclut l'Ausfall, le futur et le non confirmé). Ne pas aligner : voir
+      // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
       const nachweisPflichtig = clean(D.status) !== "Storniert";
       out.push({
         bi, d, key,
@@ -448,13 +452,14 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
       if (tagNachweisbar(b, d)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
     // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
     // exigent un Nachweis = tous SAUF Storniert (un Ausfallschicht payé OU non
     // reste dû ; seul Storniert n'exige aucun Nachweis/Zuordnung).
+    // m-L1 (i), 07.11.2026 : même règle que `nachweisPflichtig` (Wortlaut 55,
+    // 42 : l'Ausfall reste facturé), volontairement ≠ `lnGrund` du Sakra.
     const zaehlendTage = aktiveTage.filter((d) => clean((b.days[d] || {}).status) !== "Storniert");
     const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
     const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
@@ -562,7 +567,6 @@ export function wochenTage(week) {
   const set = new Set();
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
       if (tagNachweisbar(b, d)) set.add(d);
     }
   });
