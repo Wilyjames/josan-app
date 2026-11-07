@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T19:39:59.169Z",
+ "erzeugtAm": "2026-11-07T20:32:03.022Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -721,6 +721,7 @@
       "src/components/QrCode.jsx",
       "src/modules/material/components/MaterialScan.jsx",
       "src/modules/material/components/BaustellenQr.jsx",
+      "src/modules/chat/components/TeamGruppen.jsx",
       "src/modules/notifications/components/PushOptIn.jsx",
       "src/components/LeseFehler.jsx",
       "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
@@ -1278,6 +1279,7 @@
       "pdf-seiten-fehler@src/components/PdfSeiten.jsx:45",
       "pdf-seiten-laedt@src/components/PdfSeiten.jsx:44",
       "pdf-seiten@src/components/PdfSeiten.jsx:47",
+      "profil.gruppen-nachweise@src/modules/chat/components/TeamGruppen.jsx:215",
       "push.abdeckung@src/modules/notifications/components/PushOptIn.jsx:120",
       "push.aktiv@src/modules/notifications/components/PushOptIn.jsx:78",
       "push.aktivieren@src/modules/notifications/components/PushOptIn.jsx:101",
@@ -1756,6 +1758,7 @@
       "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
       "src/modules/ln/components/SakraLnBereich.jsx",
       "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+      "src/modules/chat/components/TeamGruppen.jsx",
       "src/modules/tutorial/TutorialSpieler.jsx",
       "src/modules/tutorial/TutorialStart.jsx",
       "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
@@ -1832,7 +1835,6 @@
       "src/modules/todo/components/Kalender.jsx",
       "src/modules/koordination/components/MeineZiele.jsx",
       "src/modules/dispoteam/components/TeamPushHinweis.jsx",
-      "src/modules/chat/components/TeamGruppen.jsx",
       "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
       "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx",
       "src/modules/ketten/components/KetteSteuerung.jsx",
@@ -4504,6 +4506,7 @@
       "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:142",
       "postfach@src/modules/dateien/components/BaustellenPostfach.jsx:1194",
       "problem-melden@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:596[geste]",
+      "profil.gruppen-nachweise@src/modules/chat/components/TeamGruppen.jsx:215",
       "projekte.baustellen@src/modules/projekte/components/ProjekteBereich.jsx:791",
       "projekte.budget.ohne-preis@src/modules/projekte/components/ProjekteBereich.jsx:60",
       "projekte.marge.nicht-messbar@src/modules/projekte/components/ProjekteBereich.jsx:759",
