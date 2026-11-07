@@ -5,7 +5,7 @@
 | B.faul (ARCHIVÉE 04:41Z ; e986559c8 ACCEPTÉ final) | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
 | B.rouges (ARCHIVÉE 23:50Z ; be445206d ACCEPTÉ) | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
 | B.notif (07:13Z + audit notif-2 S1-S6/G1 majeurs AVANT, coord/notif-audit2 ; DÉSARCHIVÉE 07:00Z : mineurs notif A8/A9/m-A10/⑨/kritisch + hygiène state:msgs, coord/notif-mineurs depuis t24, C.aud-notif ; avant : ARCHIVÉE 04:42Z ; tout ACCEPTÉ : 7f4bc8eb6, f7e3ecf64, bb4b4e1e1, deltas, A10) | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
-| B.trig (DÉSARCHIVÉE 07:23Z : URGENT banc schreibmatrix-dispomsgs ④ bloquant train 24 (A.t24 r8ui), coord/schreibmatrix-dispomsgs-t24 ; avant : ARCHIVÉE 01:21Z ; be61a3bd9 + semis b07927249 ACCEPTÉS) | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
+| B.trig (ARCHIVÉE 07:55Z : 608310886 fusionné dans le train 24 et déployé ; avant : DÉSARCHIVÉE 07:23Z : URGENT banc schreibmatrix-dispomsgs ④ bloquant train 24 (A.t24 r8ui), coord/schreibmatrix-dispomsgs-t24 ; avant : ARCHIVÉE 01:21Z ; be61a3bd9 + semis b07927249 ACCEPTÉS) | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
 | B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
 | B.doku (DÉSARCHIVÉE 07:00Z : D-3 + réserves D-1/L-2, coord/doku-mineurs depuis t24, C.aud-doku ; avant : ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : doku-d123-t23 10b4853c2) | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
 | B.stat (ARCHIVÉE 07:23Z ; stat-mineurs fabec2574 VALIDÉ C.aud-stat ; DÉSARCHIVÉE 07:00Z : ratio Kosten/Erlös, coord/stat-mineurs depuis t24, C.aud-stat ; avant : ARCHIVÉE 05:38Z ; stat-kosten 40b00d81a ACCEPTÉ, à livrer avec fuhrpark-f1) (DÉSARCHIVÉE 00:54Z : rouge t24 datencenter ; avant : ARCHIVÉE 23:08Z ; stat-kosten d50e2d1fc ACCEPTÉ final) | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
@@ -26,7 +26,7 @@
 | B.unterkunft (ARCHIVÉE 21:49Z) | session_013TyqLHHBvv9JxCq8gkUdKn | F2-1..F2-4, K10, K10b, K14, K17 : tout ACCEPTÉ, 4a3414d09 (base 598374f7a, patch-id ea0a946b9218) | coord/unterkunft-f2 | C.aud-kosten | 197500-199999 |
 | B.kvdroits (DÉSARCHIVÉE 05:51Z : A10, A11, m-3, fin balayage KV (audit C.aud-droits), coord/kv-droits-a10 depuis t24 ; avant : ARCHIVÉE 01:10Z ; ln-l123-t24 6aefd67fd ACCEPTÉ) | session_013TyqLG8Mqwq4ntPigqQTAP | balayage KV MA : unterkunft, hinweise, ist/durchfuehrung/wa, anhaengen, repli par le nom, A10, A11 | coord/kv-droits | C.aud-droits | 20261108100000-109999 |
 Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
-| B.css (ARCHIVÉE 05:51Z ; m1 7ddbdf0a9 + banc libellés 930974dfc ACCEPTÉS, 995516040 repris par A dans 220b6a87b ; m2 attend jeton App.jsx → rouvrir) | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
+| B.css (DÉSARCHIVÉE 07:55Z : HOTFIX logo statique, coord/hotfix-logo-statique depuis hotfix-accueil 18be5e124, relecteur C design ; m2 attend le jeton A ; avant : ARCHIVÉE 05:51Z ; m1 7ddbdf0a9 + banc libellés 930974dfc ACCEPTÉS, 995516040 repris par A dans 220b6a87b ; m2 attend jeton App.jsx → rouvrir) | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
 | B.h2 (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : h2-mineurs-reprise-t24 0b1af0b3a) | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
 
 PAUSE C TERMINÉE 01:10Z (A 011059Z) ; les relecteurs C d'origine sont rétablis. Ancienne PAUSE C (A 220754Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
@@ -39,3 +39,13 @@ Rouges t24 à 01:10Z : 1 trig be61a3bd9 ACCEPTÉ ; 2 r1 e81dbc5ba ACCEPTÉ ; 3 s
 
 VAGUE 1 PLAN D'ORIGINE (accord A qzy8 07:09Z ; lancement au feu « train 24 parti ») — réserve 20261108200000-20261108209999 :
 - K4 (Sonnet) 20261108200000-201999 ; K12 (Opus) 202000-203999 ; CET + CET-S1..S3 204000-205999 ; ANC1..3 206000-207999 ; K2 (Opus) 208000-209999. Relecteurs (C 919x) : K4 → C.rel-k4, K12 → C.rel-k12, CET → C.rel-cet, ANC1 → C.rel-anc1, K2 → C.rel-k2 (ouverts au feu train 24).
+
+VAGUE 1 LANCÉE 07:54Z (feu A lz2x « train 24 en prod » ; base 39f14f7cc ; brief sur le bus) :
+| Fenêtre | Session | Lot | Branche | Relecteur | Plage |
+|---|---|---|---|---|---|
+| B.k4 (Sonnet) | session_013TyqLJctdjGK7doHgHrUrw | K4 kontrollen | coord/l4-k4-t24 | C.rel-k4 | 20261108200000-201999 |
+| B.k12 (Opus) | session_013TyqLEvpmrnHhoWj6u6bcX | K12 registres | coord/l4-k12-t24 | C.rel-k12 | 20261108202000-203999 |
+| B.cet (Opus) | session_013TyqLEXtPxETWSYheiTTFB | CET catalogue (+S1..S3 vague 2) | coord/l4-cet-t24 | C.rel-cet | 20261108204000-205999 |
+| B.anc1 (Opus) | session_013TyqLG6ro9JjTgqEmNs5cN | ANC1 ancres (+ANC2/3 vague 2) | coord/l4-anc1-t24 | C.rel-anc1 | 20261108206000-207999 |
+| B.k2 (Opus) | session_013TyqLG2KTDGYYNhn91KEJQ | K2 banc | coord/l4-k2-t24 | C.rel-k2 | 20261108208000-209999 |
+Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124. B.r1 : refonte-reste (coord/refonte-reste, C.rel-css) + avis a20833299.
