@@ -1,0 +1,37 @@
+# ctd.json — contrôles lecture seule des hotfix design
+
+Même format que ct25.json : `{clé: un SELECT unique}`, comptes seulement, aucune donnée personnelle,
+aucune clé non exécutable. Peut être lancé AVANT la pose : tout vaut alors 0 (« pas encore »), sans erreur.
+
+## État de cette version : PROVISOIRE (attendus par l'annonce, sans les fichiers)
+
+Au 07.11 15:00Z, aucune des quatre migrations n'existe sur une branche (B.ckns attend le JETON, bus v1lu ;
+rien sur coord/team-chat*). Les 5 clés actuelles sont tirées de l'annonce v1lu, des tests PGlite de B
+(`ma-nicht-stoeren-pglite.test.js`, `ma-checkin-status-pglite.test.js`, coord/ma-checkin-ns-t27) et de la
+demande de A. Dès que les fichiers sont poussés : `python3 gen_ctd.py ctd.json <dossier des .sql>` ajoute
+les clés `f_<migration>` dérivées des fichiers (corps md5, prosecdef, proconfig, tables + RLS, policies
+nommées, triggers, EXECUTE final par rôle tel que les grant/revoke du fichier le posent).
+
+## Attendu en prod, une fois posé
+
+| clé | attendu |
+|---|---|
+| `01_registre` | posees 4, pas_encore 0 (au fil des hotfix : posees = nombre posé) |
+| `g_…208000` | posee 1 ; ma_nicht_stoeren_table 1, _rls 1, _policies ≥ 1, _policies_anon_ou_public 0, _anon_droits_table 0 ; rpc_presentes 3/3 ; rpc_secdef_sans_search_path 0 ; rpc_anon_execute 0 ; rpc_public_execute 0 ; rpc_authenticated_execute 2 (lesen, setzen) ; push_nicht_stoeren_lage : service_role 1, authenticated 0 |
+| `c_…208100` | posee 1 ; ma_checkin_status table/rls 1, policies ≥ 1, anon/public 0 ; rpc_presentes 2/2 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (melden, lesen) |
+| `r_…203100`, `t_…203200` | posee 1 ; table 1, rls 1, policies ≥ 1, policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
+| `f_<migration>` (quand les fichiers existent) | fonctions_conformes = fonctions_attendues ; ecarts_execute_par_role 0 ; table/rls/policy/trigger 1 ; anon 0 |
+
+Hypothèses de nom prises à l'annonce (à corriger par les fichiers) : tables `team_reaktionen`, `team_gruppen` ;
+`policies ≥ 1` suppose que la lecture du MA passe par une policy (tests : il lit sa ligne en direct).
+
+## Essai (PGlite, `node essai.mjs <requêtes> <dossier sql> …`, depuis le dépôt)
+
+- Les 17 migrations du train 25 + une MAQUETTE inventée de 208000/208100 (non livrée, faite d'après
+  l'annonce pour éprouver les requêtes) : avant 0 partout ; après tout conforme, écarts 0, anon 0.
+- Monde faussé : EXECUTE de push_nicht_stoeren_lage rendu à anon et authenticated, RLS coupée sur
+  ma_checkin_status, SELECT rendu à anon sur ma_nicht_stoeren, ma_status_lesen remplacée secdef sans
+  search_path, EXECUTE rendu à anon sur app_state_datei_urteil : chacun sort (rpc_anon_execute 1,
+  service_seul_authenticated_execute 1, rls 0, anon_droits_table 1, secdef_sans_search_path 1,
+  conformes 1/2, ecarts 2 et 1).
+- Régression : les clés f_ dérivées des 17 fichiers du train 25 donnent le même verdict que ct25.json.
