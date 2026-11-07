@@ -8,10 +8,10 @@
 | B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
 | B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
 | B.doku (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : doku-d123-t23 10b4853c2) | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
-| B.stat (ARCHIVÉE 23:08Z ; stat-kosten d50e2d1fc ACCEPTÉ final) | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
+| B.stat (DÉSARCHIVÉE 00:54Z : rouge t24 datencenter ; avant : ARCHIVÉE 23:08Z ; stat-kosten d50e2d1fc ACCEPTÉ final) | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
 | B.notation (ARCHIVÉE 22:58Z ; delta bbe563c72 ACCEPTÉ) | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
 | B.admin (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : admin-a5-t23 e4fe69f30) | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
-| B.r1 (ARCHIVÉE 23:08Z ; r1 complet ACCEPTÉ (137500+137600, ZF-02, R4+R6)) | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
+| B.r1 (DÉSARCHIVÉE 00:54Z : rouge t24 zf02 ; avant : ARCHIVÉE 23:08Z ; r1 complet ACCEPTÉ (137500+137600, ZF-02, R4+R6)) | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
 | B.paie (ARCHIVÉE 23:38Z ; paie-reelle-t23 2c2507697 ACCEPTÉ) | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
 | B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6, L-D8, L-D9 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
@@ -31,3 +31,5 @@ Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 
 PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
 | B.df (ARCHIVÉE 23:50Z ; 91bd8d7e3 ACCEPTÉ, tête du train 24) | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
+
+Rouges train 24 (A.t24 005313Z, caa4fb306) : 1 WHEN → B.trig ; 2 zf02 → B.r1 ; 3 datencenter → B.stat ; 4 PushEinladung → B.notif ; 5 libellé zahlungsplan_abgeglichen → B.css (coord/unterkunft-f2-t24r).
