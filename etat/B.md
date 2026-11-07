@@ -197,3 +197,11 @@
 - C.aud-droits : admin-a3 dc4879168 ACCEPTÉ → B.admin ARCHIVÉE. C.rel-dt : mineurs-kl e4391dc8c ACCEPTÉ.
 - B.design (jjuv) : onglet Team validé par Wilfrid → lot team-chat ouvert, confié à B.dispo (phase 1 UI sur Dispo-Team existant). Réponses à B.design (4cgu) et A (654d).
 - B.paie : RENDU paie-reelle-prod 82484c68e → C.aud-lohn. B.t25 : en cours (A lui a écrit 2 INFO).
+
+## 07:00Z — canal (« traite tout », Wilfrid via A x577)
+- Mineurs d'audit répartis : B.paie (paie), B.r1 (plan, après m1 hotfix), B.zf01 (zeit), B.doku (documents), B.stat (stat), B.notif (notif + hygiène msgs), B.kvdroits (KV + bancs voisins). B.zf01/B.doku/B.stat/B.notif DÉSARCHIVÉES.
+- Plan d'origine LAUF 4 (K4, K12, CET, ANC1, K2 → vague 1 ; CET-S1..3, ANC2/3 → vague 2 ; K9, E1, F-COND/F-CLASS → vague 3 ; K13) PROPOSÉ à A (yzin), rien lancé avant accord.
+- B.r1 : m1 lint Plan senden rendu (r2 7d75bc801 / t24 0ecc9f0af) chez C.aud-plan.
+- C.aud-lohn : paie-reelle-prod 82484c68e ACCEPTÉ.
+- Team (Wilfrid via B.design) : hotfix phase 1 UI accepté (B.dispo) ; v7 « Alle Mitarbeiter » = question droits ; A informé (vj1f), B.design (we9y).
+- Actives : B.r1, B.t25, B.paie, B.dispo, B.kvdroits, B.zf01, B.doku, B.stat, B.notif, B.design (10).
