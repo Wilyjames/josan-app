@@ -803,3 +803,8 @@
 - Maquette qui fait foi = le zip de Wilfrid sur coord/uebergabe (A vuk6).
 - B.dispo : la branche des 6 rouges n existe pas encore ; je l ai recadré pour qu il les fasse avant Stunden.
 - 20:51Z B.ma2 : t-2 Umfragen + t-1b, tête 9b0b65c98, vers C. Décision Wilfrid : 🤒 Krank RETIRÉ. B.ma2 passe à t-3 (vocaux).
+
+## 20:59Z
+- 6 rouges prod passés de B.dispo à B.ma3 (coord/hotfix-rouges-prod). B.dispo finit Stunden v5.
+- B.ma3 : t-2 ACCEPTÉ (C.rel-dt) ; t-1 corrigé (contraste sombre) et renvoyé ; démo Schichten M-1 corrigé (705c23486f), M-2 attend le jeton L1454 (relancé).
+- B.ma2 : t-2 Umfragen + t-1b en relecture ; Krank RETIRÉ (Wilfrid) ; t-3 vocaux en cours.
