@@ -24,6 +24,15 @@
 --   (erledigt), stornieren, ou écrire une autre partie reste possible sur une
 --   donnée d'avant. Une entrée sans id, ou sans anfrageId, est jugée comme
 --   ajoutée (refusée faute d'Anfrage genehmigt).
+--   T2 (verdict C.rel-didem 20261107T095840Z, MAJEUR) : idempotence, D-IDEM forme
+--   (a) — l'Anfrage est l'identité de l'envoi. Une Rückforderung AJOUTÉE (non
+--   storniert) est refusée si la valeur écrite porte une AUTRE Rückforderung de la
+--   même Anfrage dont le statut n'est pas « storniert » (en place ou ajoutée dans la
+--   même écriture). Même règle que l'écran (logic.js rueckzahlungsFaelle « schon »)
+--   et que la porte client. « storniert puis redemandée » reste permis ; rouvrir
+--   (rueckzahlungWiederOeffnen) n'ajoute rien et n'est pas jugé.
+--   « En place » = même id ET même anfrageId (mineur S3 : un id réemployé vers une
+--   autre Anfrage est jugé comme nouveau).
 --   Une Anfrage genehmigt ne revient jamais en arrière dans l'app (ablehnen
 --   exige « eingereicht ») : la règle ne peut pas bloquer un chemin légitime.
 --
@@ -39,7 +48,8 @@
 --   paie ce déclencheur.
 --
 -- Bancs : src/__tests__/rueckzahlung-garde/rueckzahlung-nur-genehmigt-pglite.test.js
---   (P1-P4 rouges sans ce fichier ; L1-L4 chemin légitime) ;
+--   (P1-P4 rouges sans ce fichier ; L1-L4 chemin légitime ; T2 : S2, S2b, S2c, S3,
+--   S4 rouges sur T1 9829b6625, L5-L7 chemin légitime) ;
 --   rueckzahlung-nur-genehmigt.test.js (la porte client).
 -- Rejouable.
 -- ROLLBACK :
@@ -55,8 +65,8 @@ set search_path = public, pg_temp
 as $$
 declare
   neu jsonb; alt jsonb := null;
-  alt_ids text[] := '{}';
-  r jsonb; a_status text; a_da boolean;
+  alt_paare text[] := '{}';      -- « id ␟ anfrageId » des Rückforderungen en place
+  r jsonb; n bigint; a_status text; a_da boolean;
 begin
   begin neu := new.value::jsonb; exception when others then return new; end;
   if neu is null or jsonb_typeof(neu) <> 'object' then return new; end if;
@@ -66,13 +76,15 @@ begin
   exception when others then alt := null;
   end;
   if alt is not null and jsonb_typeof(alt) = 'object' and jsonb_typeof(alt -> 'rueckzahlungen') = 'array' then
-    select coalesce(array_agg(x ->> 'id'), '{}') into alt_ids
+    select coalesce(array_agg((x ->> 'id') || chr(31) || coalesce(x ->> 'anfrageId', '')), '{}') into alt_paare
       from jsonb_array_elements(alt -> 'rueckzahlungen') x
-     where coalesce(x ->> 'id', '') <> '';
+     where jsonb_typeof(x) = 'object' and coalesce(x ->> 'id', '') <> '';
   end if;
 
-  for r in select value from jsonb_array_elements(neu -> 'rueckzahlungen') loop
-    if jsonb_typeof(r) = 'object' and coalesce(r ->> 'id', '') <> '' and (r ->> 'id') = any (alt_ids) then continue; end if;
+  for r, n in select e, i from jsonb_array_elements(neu -> 'rueckzahlungen') with ordinality t(e, i) loop
+    -- en place : même id ET même Anfrage (T2, S3 : un id réemployé vers une autre Anfrage est jugé comme nouveau)
+    if jsonb_typeof(r) = 'object' and coalesce(r ->> 'id', '') <> ''
+       and ((r ->> 'id') || chr(31) || coalesce(r ->> 'anfrageId', '')) = any (alt_paare) then continue; end if;
     a_da := false; a_status := null;
     if jsonb_typeof(r) = 'object' and coalesce(r ->> 'anfrageId', '') <> '' then
       select true, a ->> 'status' into a_da, a_status
@@ -90,6 +102,17 @@ begin
         message = 'Rückzahlung nur für eine genehmigte Anfrage (Status ' || coalesce(a_status, '–') || ')',
         detail = coalesce(r ->> 'id', '?') || ' → ' || coalesce(r ->> 'anfrageId', '?');
     end if;
+    -- T2 (verdict C.rel-didem, S2/S4) : une Anfrage, UNE Rückforderung non storniert (D-IDEM forme (a) :
+    -- l'Anfrage est l'identité de l'envoi). Toute AUTRE entrée de la valeur écrite compte, en place ou nouvelle.
+    if coalesce(r ->> 'status', '') <> 'storniert' and exists (
+         select 1 from jsonb_array_elements(neu -> 'rueckzahlungen') with ordinality s(e, i)
+          where s.i <> n and jsonb_typeof(s.e) = 'object'
+            and s.e ->> 'anfrageId' = r ->> 'anfrageId'
+            and coalesce(s.e ->> 'status', '') <> 'storniert') then
+      raise exception using errcode = 'check_violation',
+        message = 'Rückzahlung bereits angefordert (eine Anfrage, eine Rückforderung)',
+        detail = coalesce(r ->> 'id', '?') || ' → ' || coalesce(r ->> 'anfrageId', '?');
+    end if;
   end loop;
   return new;
 end
@@ -99,7 +122,7 @@ $$;
 revoke all on function public.kraftstoff_rueckzahlung_genehmigt_pruefen() from public, anon, authenticated;
 
 comment on function public.kraftstoff_rueckzahlung_genehmigt_pruefen() is
-  'rueckzahlung-garde 08.11.2026 (20261108201000) : une Rückforderung ajoutée à state:fuelreq vise une Anfrage genehmigt (angenommen, ausgezahlt, beleg_erhalten, abgeschlossen). Juge seulement les Rückforderungen nouvelles. Le client tient la même règle (repository.js rueckzahlungAnfordern, logic.js istGenehmigt).';
+  'rueckzahlung-garde 08.11.2026 (20261108201000) : une Rückforderung ajoutée à state:fuelreq vise une Anfrage genehmigt (angenommen, ausgezahlt, beleg_erhalten, abgeschlossen), et l''Anfrage n''en porte pas d''autre non storniert (T2). Juge seulement les Rückforderungen nouvelles. Le client tient la même règle (repository.js rueckzahlungAnfordern, logic.js istGenehmigt).';
 
 drop trigger if exists trg_12_fuelreq_rueckzahlung_genehmigt on public.app_state;
 create trigger trg_12_fuelreq_rueckzahlung_genehmigt

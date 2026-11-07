@@ -59,3 +59,30 @@ describe("rueckzahlung-garde · client : nur eine GENEHMIGTE Anfrage", () => {
     await expect(R.rueckzahlungAnfordern({ anfrageId: "an-x", maId: MA.id, betrag: 5 })).rejects.toThrow(/nicht gefunden/);
   });
 });
+
+// T2 (verdict C.rel-didem 20261107T095840Z, MAJEUR C1) : une Anfrage, UNE Rückforderung
+// tant qu'elle n'est pas storniert — la même règle que l'écran (logic.js rueckzahlungsFaelle « schon »).
+describe("rueckzahlung-garde T2 · client : pas de seconde Rückforderung sur la même Anfrage", () => {
+  const mitRz = (rzStatus) => {
+    mitAnfrage("angenommen");
+    MEM["state:fuelreq"].rueckzahlungen = [{ id: "rz-alt", anfrageId: "an-rg", maId: MA.id, betrag: 25, status: rzStatus, createdAt: T }];
+  };
+  for (const st of ["offen", "erledigt", "irgendwas"]) {
+    it(`C1 première Rückforderung « ${st} » → seconde abgewiesen, rien écrit`, async () => {
+      mitRz(st);
+      await expect(anfordern()).rejects.toThrow(/Rückzahlung bereits angefordert/);
+      expect(offene()).toBe(1);
+    });
+  }
+  it("storniert puis redemandée → acceptée (chemin légitime)", async () => {
+    mitRz("storniert");
+    const rz = await anfordern();
+    expect(rz).toMatchObject({ anfrageId: "an-rg", status: "offen" });
+    expect(offene()).toBe(2);
+  });
+  it("une Rückforderung d'une AUTRE Anfrage ne bloque pas", async () => {
+    mitAnfrage("angenommen");
+    MEM["state:fuelreq"].rueckzahlungen = [{ id: "rz-x", anfrageId: "an-andere", betrag: 5, status: "erledigt", createdAt: T }];
+    await expect(anfordern()).resolves.toMatchObject({ anfrageId: "an-rg" });
+  });
+});

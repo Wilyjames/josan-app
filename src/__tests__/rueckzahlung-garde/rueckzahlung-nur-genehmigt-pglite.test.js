@@ -120,3 +120,51 @@ describe("rueckzahlung-garde · serveur : une Rückforderung NEUE seulement pour
     expect(t[0].d).toMatch(/WHEN \(\(new\.key = ANY \(ARRAY\['state:fuelreq'::text, 'demo:state:fuelreq'::text\]\)\)\)/);
   });
 });
+
+// T2 (verdict C.rel-didem 20261107T095840Z) : idempotence — une Anfrage, une Rückforderung non storniert.
+describe("rueckzahlung-garde T2 · serveur : pas de seconde Rückforderung sur la même Anfrage", () => {
+  it("S2 seconde Rückforderung après la première erledigt → refus 23514", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "erledigt")]));
+    const r = await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "erledigt"), rz("rz-2", "an-1")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+    expect(r.text).toMatch(/Rückzahlung bereits angefordert/);
+    expect(await rueck()).toEqual(["rz-1"]);
+  });
+  it("S2b seconde Rückforderung, la première encore offen → refus", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1")]));
+    const r = await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1"), rz("rz-2", "an-1")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+  });
+  it("S4 deux Rückforderungen nouvelles dans la même écriture → refus", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")]));
+    const r = await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1"), rz("rz-2", "an-1")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+    expect(await rueck()).toEqual([]);
+  });
+  it("S2c par l'upsert du client aussi → refus", async () => {
+    await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "erledigt")]));
+    const r = await upsert(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "erledigt"), rz("rz-2", "an-1")]));
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+  });
+  it("S3 (mineur) réemploi d'un id en place vers une Anfrage eingereicht → jugée comme nouvelle, refus", async () => {
+    const v = await stand(W0([an("an-1", "angenommen"), an("an-2", "eingereicht")], [rz("rz-1", "an-1", "erledigt")]));
+    const r = await cas(W0([an("an-1", "angenommen"), an("an-2", "eingereicht")], [rz("rz-1", "an-2", "offen")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+  });
+  // ---- chemins légitimes ----
+  it("L5 storniert puis redemandée → acceptée", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "storniert")]));
+    expect(await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "storniert"), rz("rz-2", "an-1")]), v)).toEqual({ n: 1 });
+    expect(await rueck()).toEqual(["rz-1", "rz-2"]);
+  });
+  it("L6 rouvrir (erledigt → offen) la seule Rückforderung de l'Anfrage → acceptée (rueckzahlungWiederOeffnen)", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "erledigt")]));
+    expect(await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "offen")]), v)).toEqual({ n: 1 });
+  });
+  it("L7 upsert (chemin INSERT) avec une donnée d'avant : la donnée d'avant n'est pas rejugée (lue dans la table, pas OLD)", async () => {
+    await stand(W0([an("an-1", "eingereicht"), an("an-2", "angenommen")], [rz("rz-alt", "an-1"), rz("rz-alt2", "an-1", "erledigt")]), { vorher: true });
+    const r = await upsert(W0([an("an-1", "eingereicht"), an("an-2", "angenommen")], [rz("rz-alt", "an-1"), rz("rz-alt2", "an-1", "erledigt"), rz("rz-2", "an-2")]));
+    expect(r).toEqual({ n: 1 });
+    expect(await rueck()).toEqual(["rz-alt", "rz-alt2", "rz-2"]);
+  });
+});

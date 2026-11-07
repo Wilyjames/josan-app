@@ -2690,7 +2690,8 @@ const _kraftstoffRepositoryRoh = {
     const rfRA = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rfRA) throw new Error(rfRA);
     const S = norm(await sGet(FUELREQ_KEY, null));
-    if ((S.rueckzahlungen || []).some((r) => r.anfrageId === anfrageId && r.status === "offen"))
+    // 08.11.2026 rueckzahlung-garde T2 (verdict C.rel-didem, C1) : une Anfrage, UNE Rückforderung tant qu'elle n'est pas storniert — même règle que l'écran (logic.js rueckzahlungsFaelle « schon ») et que le serveur (trg_12).
+    if ((S.rueckzahlungen || []).some((r) => r && r.anfrageId === anfrageId && r.status !== "storniert"))
       throw new Error("Rückzahlung bereits angefordert");
     // 17.09.2026 (Gate Sweep ④) — réclamer un remboursement pose un montant
     // dû dans le mois de la demande, et sa suite (`rueckzahlungErledigt`)
