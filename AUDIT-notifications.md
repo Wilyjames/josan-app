@@ -170,7 +170,7 @@ Verdict : **ACCEPTÉ — A3, A4, A5, A10 (1re moitié) clos ; R1 et R2 levées.*
 | A9 | ouvert (mineur) |
 | A10 | 1re moitié close (P3/R2) ; retrait non propagé au téléphone ouvert |
 | A11 | clos (2b60498fa, vérifié par transpilation) |
-| A12 | **REJETÉ (2b60498fa)** : magasin juste, mais le « Bestätigen » de la cloche (App.jsx:19844-19852) ne confirme que la 1re Schicht et pose l'accusé |
+| A12 | **CLOS (3e28e65fa / notif-a12-mineurs-f05 7f4bc8eb6)** — après REJET de 2b60498fa : bancs 662/662, mutants 8/8 tués, arbre fusionné train 24 caa4fb306+7f4bc8eb6 sans nouveau rouge (18 rouges préexistants sur la base) |
 
 ## Rectificatif 21:40Z — b5dd804c5 REJETÉ en attente
 
@@ -201,3 +201,9 @@ Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-
 - Acceptés : A7, A11, m-A5, m-A3 (notif-a3 f8c078a9b), masque des pièces au push. Branche : 70/70 (mes a2, a7, a11, a12 + lot).
 - **A12 REJETÉ** : `zuweisungAvise` porte maintenant `ziel.schichten` et le retrait n'a lieu qu'à la dernière réponse, mais la cloche MA (App.jsx:19844-19852, inchangé) confirme `z.block/z.tag` seulement, puis `NotificationBell.jsx:184` pose `bestaetigt_am` → l'avis passe « erledigt » avec N-1 Schichten offen.
 - Arbre fusionné droits-fuites + zwei-masken + 2b60498fa : 1184/1187 — 2 attendus (A1/A6 hors arbre) + `audit-schirm-rendu` ⑨ (PushErreichbarkeit absent de la liste, version droits-fuites) — mineur, à régler au train.
+
+## Verdicts train 24 (2026-11-07)
+
+- **A12 ACCEPTÉ** (3e28e65fa, branche notif-a12-mineurs-f05 7f4bc8eb6) : la cloche groupée confirme toutes ses Schichten ; bancs 662/662 ; 8/8 mutants tués ; rejeu sur arbre FUSIONNÉ caa4fb306+7f4bc8eb6 : aucun rouge nouveau. Les 18 rouges existent déjà sur caa4fb306 : 17 rappels-push (push-einladung-fusion 7, rappels-push-integration-pglite 9, push-einladung-team-m1 1) + 1 droits-fuites b1-ma-eigene-zeilen (« Bert confirme sa Schicht », décor daté, Schicht passée). VERDICT au bus → B.notif + A.
+- **coord/rappels-p2-t24r bb4b4e1e1 ACCEPTÉ** : changement test seul vers une garde structurelle ; mutants 7/8 tués, le survivant est équivalent (`speicher.clear()` en `beforeEach`). Les 16 rouges rappels-push préexistants signalés à A (tolérer ou retirer). Dispo garde un chemin d'abonnement via `<PushOptIn>` (App.jsx:18037, 21854). VERDICT au bus → A.t24 + A.
+- Restent ouverts : A8 (connu, rappels-push), A9 (B.dispo), A10 2e moitié (commit B 002802534 non relu), audit-schirm-rendu ⑨ (PushErreichbarkeit au train).
