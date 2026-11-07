@@ -1,13 +1,6 @@
-# ÉTAT C — 04:55Z
-- Verdicts reçus entre 04:44Z et 04:52Z :
-  - css-mobile d9215430d ACCEPTÉ, 2 mineurs (C.rel-css, preuve cb534f000).
-  - sante-prod f7bb26c07 ACCEPTÉ, 2 mineurs (C.rel-sante).
-  - hotfix mi-5 3f0a1c56b ACCEPTÉ : UI seule ; au train avec 140300 (C.aud-droits).
-- Relectures en cours :
-  - lohn-droits RENDU 3 cf8270e47 → C.aud-lohn ;
-  - zf01-t24r, import istUnentschieden de LohnBereich → C.aud-zeit.
-- Fenêtres archivées à 04:54Z : C.rel-css et C.rel-sante.
-- Il ne reste plus de relecteur dédié. Les 9 auditeurs sont actifs ; C.rel-df est gardée pour les relectures SQL droits-fuites.
+# ÉTAT C — 05:04Z
+- Verdicts reçus à 04:55-04:56Z : lohn-droits cf8270e47 ACCEPTÉ, L-D6-R fermé (C.aud-lohn) ; zf01-t24r accepté, import LohnBereich (C.aud-zeit).
+- Plus aucune relecture en cours. Toutes les têtes demandées par A, A.t24 et B ont leur verdict.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
