@@ -82,7 +82,8 @@ describe("r35 · role=mitarbeiter, drole=qm ist ein einfacher MA", () => {
       // Hotfix 03.11.2026 (20261103160000) : state:tankbelegzuordnung liest und schreibt der MA nur
       // noch ÜBER SEINE PART (wie state:fuelreq) — die Tür ist app_state_eigen_schreiben, nicht das REST-Update.
       // DROITS-FUITES B1 (06.11.2026, 20261106120000) : state:qualis de même (part « ma »).
-      const tuer = k === "state:tankbelegzuordnung" || k === "state:qualis"
+      // KV-DROITS A10 (07.11.2026, 20261108100300) : state:nichtkonformitaeten et state:notifstatus de même.
+      const tuer = k === "state:tankbelegzuordnung" || k === "state:qualis" || k === "state:nichtkonformitaeten" || k === "state:notifstatus"
         ? (sub) => als(sub, () => q("select public.app_state_eigen_schreiben($1, $2, null) as r", [k, neu]).catch((e) => e))
         : (sub) => als(sub, () => q("update public.app_state set value = $2 where key = $1 returning key", [k, neu]).catch((e) => e));
       const m = await tuer(MA);
