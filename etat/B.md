@@ -403,3 +403,12 @@
 - Sur 7 341 gestes joués : PASS 4 740 (64,6 %), FAIL 1 345, MONDE 710, FEHLER 14.
 - Comparateur : A 1 163, K 182, I 14, M 710 (avant : A 1 938, K 641).
 - Le tri des FAIL est confié à B.m4 (dr83). Le gel de l'instrument est levé. B.k2 est au repos.
+
+## 10:52Z — passe
+- PROD = coord/hotfix-accueil fa50f0de3 (team-chat phase 2 + migrations 202000-203050). T2-a 4822a10f2 ACCEPTÉ par C.rel-dt et en ligne. Base de tout hotfix : fa50f0de3.
+- train 25 : B.kosten a recalé le banc gf03-pj02-server en 1855e97b5 (coord/gf-projekte-t25), RENDU à A.t24. GF-03 n'est pas redondante avec T1.
+- B.dispo :
+  - rebase ln-nur-bestaetigt sur fa50f0de3 ;
+  - étape 3 (v29-v31 : Baustellen d'abord, liste Anträge, 📷, bouton flottant, formulaires reformatés) depuis fa50f0de3 ;
+  - étape 4, réactions : plan d'abord.
+- B.m4 : trie les FAIL du rejeu K2. JOURS-BANC reste hors train ; gate-sweep à la pose du train 25.
