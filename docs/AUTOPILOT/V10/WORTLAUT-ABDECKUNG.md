@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-07 04:10.
+Compile le 2026-11-07 13:02.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 529 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 130 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 529, 129 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -48,7 +48,6 @@ n'a pas d'autre preuve possible — mais ce n'est pas une preuve qu'on peut
 aller lire, et le compte ne doit pas monter en silence.
 
 11 · PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO
-12 · PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé
 14 · BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box :
 16 · RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et
 21 · IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX
@@ -187,7 +186,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | code | — | 1 | — |
 | 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | code | — | 1 | — |
 | 11 | PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO | Revier seul | R12 | 0 | — |
-| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | Revier seul | R24 | 0 | — |
+| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | code | R24 | 2 | — |
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | Revier seul | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
@@ -333,7 +332,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 164 | DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE- | code | R11 | 7 | — |
 | 165 | LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À | code+dossier | R7 | 2 | R07 |
 | 166 | UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR. | code | R11 | 6 | — |
-| 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | code | R17 | 3 | — |
+| 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | code | R17 | 8 | — |
 | 168 | LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE | code+dossier | R13 | 4 | R13 |
 | 169 | « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME. | code+dossier | R22 | 26 | R13 |
 | 170 | PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE | code+dossier | R12 | 12 | R12 R14 |
