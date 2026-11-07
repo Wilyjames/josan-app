@@ -223,3 +223,10 @@
 - Verdicts : C.aud-plan m1 lint Plan senden ACCEPTÉ (7d75bc801 / 0ecc9f0af) ; C.aud-stat stat-mineurs fabec2574 VALIDÉ → B.stat ARCHIVÉE.
 - RENDU : B.dispo wache1 (migr neuve 20261107140000), B.notif notif-mineurs 126618a9a.
 - Jetons A : B.notif 73/14400/14603, B.paie 290/16143/16597. B.notation demande jeton App.jsx 3993/5973/6167/7872.
+
+## 07:34Z — canal
+- B.trig : RENDU banc ④ 608310886 (bloquant t24) → A.t24/A/C.
+- B.t25 : RENDU 12 têtes -t25 ; rouges de base signalés (rollen-inventar-wache sans porteur → question à A.t24 7osk).
+- Verdicts : wache1 6ddc32192 ACCEPTÉ ; team-chat d07ea4620 prod ACCEPTÉ / -t24 REJETÉ (MJ-T1 → B.dispo) ; notif-mineurs 126618a9a ACCEPTÉ sous condition (banc ⑦ après branchement App.jsx).
+- B.kosten : gf-projekte a3ea0d8d6 rendu (2 migrations à numéroter par A). B.notif : BLOQUÉ jeton App.jsx (audit-2).
+- A 7sfi → B.r1 (Wochenplan bestätigen + tri refonte-fix-a/-a3/-b/-b3/-c). C.aud-lohn → B.paie (5 mineurs ouverts). Team v10 → B.dispo (phase 2).
