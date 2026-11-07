@@ -29,9 +29,9 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
+import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm, uezVorlaufJeTag } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
+import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt, krankInWartezeit } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
 import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
@@ -274,7 +274,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const mitZuschlag = zuschlaegeErlaubt(maMonat);   // L-B4 : le contrat du mois (le jour près, `zuschlagVertragGesperrt(ma, sd, d)` plus bas)
 
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
-  const zeilen = [];
+  const zeilen = []; const uezVor = (() => { const es = [], p = []; for (const e of einsaetze) { if (!gleicherName(e.name, name) || !e.monday) continue; const d = dayDate(e.monday, e.tag); if (!d || isoDay(d).slice(0, 7) !== monat || !zaehltAlsEinsatz(e) || konstatOffen(e, karte.istFuer(e), d)) continue; const eff = istEinsatz(e, karte.istFuer(e), d).e; es.push(e); p.push({ schluessel: "", tag: isoDay(d), von: eff.von, min: +eff.net || 0 }); } const v = uezVorlaufJeTag(p); return new Map(es.map((e, i) => [e, v[i]]).filter(([, x]) => x > 0)); })();   // 07.11.2026 · AUDIT L-m6 : le ÜZ « über 8 h am Tag » se juge PAR JOUR CIVIL — les mêmes lignes que la boucle ci-dessous, la même fonction que la paie (`lib/lohn.js#uezVorlaufJeTag`)
   for (const e of einsaetze) {
     if (!gleicherName(e.name, name) || !e.monday) continue;
     const d = dayDate(e.monday, e.tag);
@@ -304,7 +304,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
     // 621,29 €, le même mois, le même homme). Une seule question, posée par
     // `zuschlagPflicht`, qui connaît la case des Konditionen.
-    const zs = zuschlagPflicht(e.wirk, d) && !zuschlagVertragGesperrt(ma, sd, d) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge
+    const zs = zuschlagPflicht(e.wirk, d) && !zuschlagVertragGesperrt(ma, sd, d) ? zuschlagStunden(sd, uezVor.has(e) ? { ...eff, uezVorMin: uezVor.get(e) } : eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge
     const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
@@ -342,7 +342,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // jusqu'à la ligne du template quand la saisie les porte.
       von: k.von || "", bis: k.bis || "", pause: 0,
       std: R2(+k.stunden || 0), uez: 0, nz: 0, sz: 0, fz: 0,
-      baustelle: z.name, vma: 0, // une catégorie n'ouvre jamais un VMA
+      baustelle: z.id === "krank" && krankInWartezeit(ma, k.datum) ? `${z.name} (Wartezeit · unbezahlt)` : z.name, ...(z.id === "krank" && krankInWartezeit(ma, k.datum) ? { wartezeit: true } : {}), vma: 0, // une catégorie n'ouvre jamais un VMA · 07.11.2026 lohn-ouverts : Krank avant Eintritt + 28 j (EFZG §3 Abs. 3) — la ligne reste, elle dit qu'elle n'est pas payée
       // n°111 : quand deux catégories se disputaient le jour, on en payait
       // DEUX. Une seule compte désormais — et la ligne dit laquelle a cédé,
       // sinon le lecteur croit que l'autre n'a jamais existé.
@@ -507,7 +507,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
-    grundlohn: { stunden: grundStunden, satz: grundsatz,
+    grundlohn: { stunden: grundStunden, satz: grundsatz, ...(() => { const l = []; for (const z of zeilen) { const g = z.art === "einsatz" || (z.art === "kategorie" && katBezahltAm(z)) ? (ma.id ? grundlohnAm(sd, ma.id, z.datum) : grundsatz) : null; if (Number.isFinite(+g) && +g > 0 && !l.includes(+g)) l.push(+g); } return l.length > 1 ? { saetze: l } : {}; })(),   // 07.11.2026 · AUDIT L-m11 : un mois à PLUSIEURS Grundlohn (Kondition datée) ne porte pas de taux unique au gabarit — `saetze` les nomme, dans l'ordre du calendrier (le Grundlohn du JOUR, `grundlohnAm` — un taux explicite par fonction n'est pas un changement de Grundlohn, voir RENDU) ; `satz` reste le taux de fin de mois (AZK, lecteurs d'avant)
       summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)

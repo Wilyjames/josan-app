@@ -3,7 +3,7 @@ import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
-import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
+import { zuschlaegeErlaubt, absenzBezahlt, krankInWartezeit } from "./vertrag.js";
 // BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
 // de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
 import { VMA_LOHNART } from "./lohnarten.js";
@@ -661,6 +661,11 @@ export const geldLinie=(eur)=>rund2(eur);
 export const einsatzAnzeigeTotal=(L)=>{
   const liste=((L&&L.zu&&L.zu.list)||(L&&L.zuschlaege&&L.zuschlaege.list)||[]);
   return geldLinie(geldLinie((L&&L.grund)||0)+liste.reduce((s,z)=>s+geldLinie(z.eur),0));};
+// 07.11.2026 · AUDIT L-m6 — LE ÜZ « über 8 h am Tag » EST UN SEUIL DU JOUR CIVIL. `posten` = [{schluessel (personne), tag (ISO), von, min (nettes payées)}] ;
+// rend, à la même position, les minutes des Einsätze de la même personne le même jour qui COMMENCENT AVANT (ordre horaire, puis ordre donné) :
+// le dépassement du jour retombe sur les Einsätze qui le font, la somme du jour = max(0, Σ − 8 h). Paie, Nachweis, DATEV : cette seule fonction.
+export function uezVorlaufJeTag(posten){const out=posten.map(()=>0),g=new Map();posten.forEach((p,i)=>{if(!p||!p.tag)return;const k=p.schluessel+"|"+p.tag;(g.get(k)||g.set(k,[]).get(k)).push(i);});
+  for(const l of g.values()){if(l.length<2)continue;l.sort((a,b)=>((parseHM(posten[a].von)??0)-(parseHM(posten[b].von)??0))||a-b);let s=0;for(const i of l){out[i]=s;s+=Math.max(0,+posten[i].min||0);}}return out;}
 export function zuschlaegeFuer(sd,e,date,rate){
   const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
@@ -714,7 +719,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
     if(!r||!r.aktiv||!zuschlagZahlt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
-    if(r.typ===UEZ_TYP){const ueber=Math.max(0,(+e.net||0)-referenzStundenVon(r)*60);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire
+    if(r.typ===UEZ_TYP){const ref=referenzStundenVon(r)*60,vor=Math.max(0,+e.uezVorMin||0),ueber=Math.max(0,vor+(+e.net||0)-ref)-Math.max(0,vor-ref);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire · 07.11.2026 AUDIT L-m6 (décision du propriétaire) : PAR JOUR CIVIL — `e.uezVorMin` = minutes nettes des Einsätze du même jour AVANT celui-ci (`uezVorlaufJeTag`) ; sans lui, l'Einsatz seul comme avant
       if(ueber>0)res.push(zuschlagPosten(r,ri,ueber/60,rate,{typ:UEZ_TYP}));   // K1-LOHN-ZUSCHLAG : € pro Stunde oder %
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
@@ -1237,7 +1242,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     const grundK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?Math.max(+k.satz,grundK):grundK;   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne · R3.3 : jamais sous le Grundlohn DU JOUR (hausse pendant le congé)
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
-    if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}
+    if(bez){rec.bezahlt=true;rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}else if(z.id==="krank"&&krankInWartezeit(ma,k&&k.datum))rec.wartezeit=R2((rec.wartezeit||0)+std);   // 07.11.2026 · lohn-ouverts : une catégorie est PAYÉE dès qu'un de ses jours l'est (sinon le 1er jour décidait pour le mois) ; le Krank en Wartezeit (EFZG §3 Abs. 3) se compte à part — documenté, 0 €
   }
   return{stunden,betrag,satz,je};}
 
