@@ -38,6 +38,19 @@ describe("MA v21 · lange Texte", () => {
     expect(readFileSync(new URL("../styles/qualitaet.js", import.meta.url), "utf8")).not.toContain("MA_V21_CSS");
     expect(readFileSync(new URL("../styles.js", import.meta.url), "utf8")).not.toContain("MA_V21_CSS");
   });
+  it("chaque règle de la feuille v21 est bornée à .maapp (aucune règle globale)", () => {
+    const regeln = MA_V21_CSS.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map((r) => r.trim()).filter(Boolean);
+    for (const r of regeln) expect(r.startsWith(".maapp"), r.slice(0, 60)).toBe(true);
+  });
+  it("hors de l'app MA, l'installation ne lit et ne pose rien", async () => {
+    let sel = 0; const doc = { body: {}, __x: 1, querySelector: () => null, querySelectorAll: () => { sel++; return []; }, head: { appendChild: () => { sel += 100; } },
+      getElementById: () => null, createElement: () => ({}), addEventListener: () => {} };
+    const fns = []; const win = { MutationObserver: undefined, clearTimeout: () => {}, setTimeout: (f) => { fns.push(f); return 1; }, addEventListener: () => {} };
+    const { installiereLangeTexte } = await import("../lib/maLangeTexte.js");
+    expect(installiereLangeTexte(doc, win)).toBe(true);
+    fns.forEach((f) => f());
+    expect(sel).toBe(0);
+  });
   it("kante : mid au milieu, end au bout, rien au début", () => {
     const e = el({ scrollWidth: 300, clientWidth: 100, scrollLeft: 0 });
     kante(e); expect(e.classList.has("mid") || e.classList.has("end")).toBe(false);
