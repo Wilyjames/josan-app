@@ -51,7 +51,7 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
-import { gabaritImMonde } from "../gabarit-aufloesen.mjs";
+import { gabaritImMonde, gabaritLesen } from "../gabarit-aufloesen.mjs";
 import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
@@ -3956,6 +3956,18 @@ export async function beschreibungenAufloesen(eingabe, ctx, torName = null) {
     // « <même id> », « <le MEME fil> » (l'entrée d'un second onglet ou d'un
     //  rejeu) : le gabarit que l'entrée PRINCIPALE du geste porte au même
     //  champ, résolu de la même façon.
+    // 07.11.2026 (M4, INS-RESOLVEUR-DATEIID) — « {dateiId} » : la clef du
+    //  FICHIER, que l'écran frappe lui-même au dépôt (MeineAnfragen.jsx
+    //  `dateiIds()`, BaustellenPostfach.jsx `fileId = uid()`). Elle ne se lit
+    //  nulle part au monde (gabarit-aufloesen.mjs la laisse, par dessein) : le
+    //  banc la frappe comme l'écran, par geste et par rang — la même au double
+    //  clic et au rejeu, une autre pour un autre geste.
+    const form0 = k === "dateiId" ? gabaritLesen(phrase) : null;
+    if (form0 && form0.art === "platzhalter" && form0.feld === "dateiId" && ctx && ctx.geste && ctx.geste.id) {
+      const id = form0.rang > 1 ? `lauf4-datei:${ctx.geste.id}#${form0.rang}` : `lauf4-datei:${ctx.geste.id}`;
+      sortie[k] = id; aufgeloest.push({ feld: k, phrase, gewaehlt: id, gabarit: "la clef du fichier que l'écran frappe au dépôt" });
+      continue;
+    }
     const roh0 = ctx && ctx.geste && ctx.geste.eingabe ? beschreibungVon(ctx.geste.eingabe[k]) : null;
     const ziel = /^<\s*(?:le\s+)?m[êe]me\b/i.test(phrase) && roh0 && roh0 !== phrase ? roh0 : phrase;
     const g = torName ? await gabaritImMonde({ torName, feld: k, phrase: ziel, eingabe: e,

@@ -43,6 +43,7 @@ import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.
 import { materialRepository } from "../../../../src/modules/material/repository.js";
 import { chatRepository } from "../../../../src/modules/chat/repository.js";
 import { lnRepository } from "../../../../src/modules/ln/repository.js";
+import { lnRecMitInhalt } from "../../../../src/modules/ln/logic.js";
 import { lnPostfachRepository } from "../../../../src/modules/ln/postfachRepository.js";
 import { unterkunftRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { projekteRepository } from "../../../../src/modules/projekte/repository.js";
@@ -1021,7 +1022,10 @@ Object.assign(LESER, {
   async ln(l, ctx) {
     const z = zielVon(l, ctx);
     const m = (await lnRepository.list()) || {};
-    const liste = Object.entries(m).filter(([, v]) => v && typeof v === "object")
+    // 07.11.2026 (M4, D-LECTEUR-COQUILLE-LN) — la coquille `{}` que
+    //  `phaseZuruecknehmen` garde par dessein (ln/dossierRepository.js) se lit
+    //  « pas de rec », comme l'écran la lit (`lnRecMitInhalt`, ln/logic.js).
+    const liste = Object.entries(m).filter(([, v]) => v && typeof v === "object" && lnRecMitInhalt(v))
       .map(([key, v]) => ({ key, ...v }));
     const seine = z.baustelle
       ? liste.filter((x) => String(x.baustelle || x.key || "").includes(baustelleName(z.baustelle)))
