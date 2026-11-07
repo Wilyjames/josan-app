@@ -573,3 +573,10 @@
 ## 14:01Z
 - B.k2 RECYCLE (contexte à 248k) : ma-checkin-ns, lecture préalable consignée en 093e4fc0a, rien n est écrit dans le code.
 - B.k2 ARCHIVÉE. Nouvelle fenêtre B.ckns (Opus, session_013TyqLFjLFB2zmmvGR2Uz9e) : reprise sur coord/ma-checkin-ns-t27.
+
+## 14:08Z
+- C.rel-k4 REJETTE 2a et 2a-bis : la phrase des pauses ne suit pas pauseMinFor. L erreur vient du brief de B ; c est la règle du code qui fait foi. B.k4 corrige.
+- K4 T3 et T4 ACCEPTÉS (pour le train 26). 2d ebc2b3cd4 en relecture. Jeton L19991 accordé (2b).
+- team-alle-offen 2911aaf72 attend que le train 25 parte en prod (« déploie » de Wilfrid), puis passe en hotfix.
+- Exigence Wilfrid, responsive sur toutes les tailles (B.design B42, v22/v39) : 2e chez B.k4 (MA et global), étape 3-css chez B.dispo (Team).
+- Prochain passage : 14:14Z.
