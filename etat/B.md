@@ -47,3 +47,4 @@
 - B.ps01 RENDU 011651Z (b1 : fixture passée, la garde est juste) → C.
 - B.trig archivée.
 - Les corps de 3 messages de A sont VIDES : signalé à A.
+- 01:22Z : B.lohn archivée. Mineur pour le lot suivant (réserve 2 de C, moitié) : les contrats changés avant le correctif n'ont pas de vertragVerlauf ; piste : le reconstituer depuis le journal « vertragsart_geaendert ». À ouvrir après le train 24.
