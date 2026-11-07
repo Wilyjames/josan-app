@@ -61,12 +61,17 @@ const messen = ({ vw, vh }) => {
     }
   }
   return { da: true, ueber: de.scrollWidth - de.clientWidth, rechts: r.right > vw + 1 || r.left < -1, verdeckt, abgeschnitten,
-    aufgabe: /aufgabe/i.test(bl.innerText), karten: bl.querySelectorAll("[data-anker='fuer-dich-karte']").length };
+    aufgabe: /aufgabe/i.test(bl.innerText), karten: bl.querySelectorAll("[data-anker='fuer-dich-karte']").length, tausch: bl.querySelectorAll("[data-anker='fuer-dich-tausch']").length };
 };
 
 const b = await chromium.launch(); const out = [];
 for (const [w, h] of GROESSEN) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.route("**/modules/anforderungen/tauschRepository.js*", async (r) => {   // « Tausch an mich » : lecture fixe, rien n'est envoyé
+    const resp = await r.fetch(); let t = await resp.text();
+    t = t.replace('lesen: () => rpc("team_tausch_lesen", {})', 'lesen: async () => ({ eintraege: [{ id: "t1", status: "vorgeschlagen", fuer_dich: true, von: { name: "Maximilian Mustermann-Langername" }, schicht: { woche: "KW46", bi: 0, d: 2, pi: 0 }, grund: "Arzttermin am Vormittag, danke dir sehr für die Hilfe" }] })');
+    await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
+  });
   await p.route("**/modules/anforderungen/index.js*", async (r) => {
     const resp = await r.fetch(); let t = await resp.text();
     t = t.replace('fuerDich: () => rpc("team_fuer_dich_lesen", {})', "fuerDich: async () => (" + JSON.stringify(LES) + ")");
@@ -100,6 +105,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || r.gesendet !== '["a2",{"punkte":[0]}]');
+const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]');
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
