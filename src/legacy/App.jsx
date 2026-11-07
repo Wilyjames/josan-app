@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { useLohnPforte } from "../modules/statistik/lohnPforte.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js";
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js";
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
 import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
@@ -6101,7 +6101,7 @@ function Dispo(props){
         {["gfcockpit","berichte","entscheidungen"].includes(view)&&
           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
-            mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist}
+            mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist} befund={props.befund}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
             /* 08.10.2026 · 444 ② — LA MÊME PORTE QUE LA BANDE ET LA LAGE.
@@ -6220,7 +6220,7 @@ function Dispo(props){
 // `conf` (l'ancien magasin « semaine entière ») a quitté la signature le
 // 08.08 : le Cockpit lit désormais le tri-état par vacation, comme l'écran
 // Bestätigungen. Le prop reste passé par le spread, simplement plus lu.
-function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
+function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,befund=null,anwesen,verf,rechnreg}){
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
@@ -6236,7 +6236,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit
   // (Wortlaut : « les Ruhezeit ne doivent pas entrer là-dedans »).
   const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:"woche",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);
-  const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden});
+  const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden,befund});
   const trend=useMemo(()=>{const wks=data.weeks.slice(-12);
     const hs=wks.map(w=>computeWeek(w).net/60);
     // 27.10.2026 (liste des modules n°6) — le Gewinn de la semaine est celui de la
@@ -17005,13 +17005,13 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:kvFarbe(C.slate)}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,befund=null,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
   const[scen,setScen]=useState("");
-  const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg,ist,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,rechnreg,ist,scen,ezQ.data]);   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
+  const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,rechnreg,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
   const[selM,setSelM]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
@@ -17177,22 +17177,22 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const agg=(keyFn)=>{const m={};pe.forEach(e=>{const k=keyFn(e)||"—";
     const o=m[k]=m[k]||{h:0,ein:0,lohn:0,zu:0,fuel:0,aus:0,n:0};
     o.h+=(G.netBy[e.id]||e.net)/60;o.n++;o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;
-    o.zu+=G.zuBy[e.id]||0;o.fuel+=G.fuelBy[e.id]||0;o.aus+=kostZ(e);});
+    o.zu+=G.zuBy[e.id]||0;o.fuel+=fuE(e);o.aus+=kostZ(e);});
     return m;};
-  const byTag=agg(e=>isoDay(e.date)),byBst=agg(e=>e.baustelle),byFn=agg(e=>e.funktion),
-    byKunde=agg(e=>e.kunde||"— ohne Kunde —");
+  const zrK={mode,selM,montag:(()=>{const wk=data.weeks.find(w=>w.tag===selW);return wk?isoDay(revDate(wk.monday)):"";})()};   /* K08b (06.11.2026) : le carburant payé qu’aucun Einsatz ne porte reste dans la carte (« Kraftstoff ohne Einsatz ») — total = Statistik */const byTag=ohneEinsatzEinbuchen(agg(e=>isoDay(e.date)),fuE,(p)=>p.datum,zrK),byBst=ohneEinsatzEinbuchen(agg(e=>e.baustelle),fuE,(p)=>p.baustelle,zrK),byFn=ohneEinsatzEinbuchen(agg(e=>e.funktion),fuE,()=>OHNE_EINSATZ,zrK),
+    byKunde=ohneEinsatzEinbuchen(agg(e=>e.kunde||"— ohne Kunde —"),fuE,()=>OHNE_EINSATZ,zrK);
   const sum=Object.values(byTag).reduce((s,o)=>({ein:s.ein+o.ein,lohn:s.lohn+o.lohn,fuel:s.fuel+o.fuel,aus:s.aus+o.aus,h:s.h+o.h}),{ein:0,lohn:0,fuel:0,aus:0,h:0});
-  const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=(R0&&R0.summe)||null,SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
+  const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden,befund});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=(R0&&R0.summe)||null,SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
   const label=mode==="monat"?monthLabel(selM):("Woche "+selW);
   // Monats-Serie (für Trend & Vorjahr)
   const proMonat=useMemo(()=>{const m={};
     G.valid.forEach(e=>{const k=monthKey(e.date);const o=m[k]=m[k]||{ein:0,lohn:0,fuel:0,h:0};
-      o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;o.fuel+=G.fuelBy[e.id]||0;o.h+=e.net/60;});
-    return m;},[G]);
+      o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;o.fuel+=fuE(e);o.h+=e.net/60;});
+    return m;},[G,fuE]);
   const proWoche=useMemo(()=>data.weeks.map((w,i)=>{const E=G.valid.filter(e=>e.wi===i);
     return{tag:w.tag,ein:E.reduce((s,e)=>s+(G.erloes[e.id]||0),0),
       lohn:E.reduce((s,e)=>s+(G.lohnBy[e.id]||0),0),
-      fuel:E.reduce((s,e)=>s+(G.fuelBy[e.id]||0),0),h:E.reduce((s,e)=>s+e.net,0)/60};}),[G,data]);
+      fuel:E.reduce((s,e)=>s+fuE(e),0),h:E.reduce((s,e)=>s+e.net,0)/60};}),[G,data,fuE]);
   const vorjahr=useMemo(()=>{const y=(selM||"").slice(0,4);const mm=(selM||"").slice(5,7);
     if(!y)return null;
     const rows=((rechnreg&&rechnreg.rows)||[]).filter(r=>{const d=r.datum?new Date(r.datum):null;

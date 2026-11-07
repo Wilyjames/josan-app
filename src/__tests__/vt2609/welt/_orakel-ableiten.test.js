@@ -290,8 +290,9 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // LES COLONNES DE L'ÉCRAN ne sont pas les départements du cahier : la Rentabilität range par CATÉGORIE.
     //  · « Material » = Material physique + l'Umlage « material » du Statistiker ;
     //  · « Unterkunft » = loyers du module + la catégorie « unterkunft » de la Verwaltung (Sonderkosten) ;
-    //  · « Kfz » = catégories steuern + leasing, d'où qu'elles viennent (ledger du Fuhrpark, Verwaltung, Umlage) ;
-    //    la réparation et le « sonstiges » du parc sont « frei », donc en Sonstige.
+    //  · « Kfz » = catégories steuern + leasing, d'où qu'elles viennent (ledger du Fuhrpark, Verwaltung, Umlage),
+    //    plus « frei · Kfz-Reparatur » (LAUF 4, F1-4 : art « reparatur » du ledger — une panne réparée reste un coût Kfz) ;
+    //    le « sonstiges » du parc reste « frei » sans libellé Kfz, donc en Sonstige.
     // Même euro, deux présentations : le total par chantier (§5 I, Gesamtkosten) est le juge.
     const umlage = (kats) => {
       const je = Object.fromEntries(KEYS.map((k) => [k, 0]));
@@ -310,7 +311,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     const spalten = Object.fromEntries(KEYS.map((key) => [key, {
       material: E2(ZIEL.quellenJeBaustelle[key].material + umlageMaterial[key]),
       unterkunft: E2(ZIEL.quellenJeBaustelle[key].unterkunft + verwaltungKat(key, ["unterkunft"])),
-      kfz: E2(ledgerKat(key, ["kfz_steuer", "versicherung", "leasing"]) + verwaltungKat(key, ["steuern", "leasing"]) + umlageKfz[key]),
+      kfz: E2(ledgerKat(key, ["kfz_steuer", "versicherung", "leasing", "reparatur"]) + verwaltungKat(key, ["steuern", "leasing"]) + umlageKfz[key]),
     }]));
     o.statistik._spalten = { _: "Les colonnes d'écran attendues, modélisées depuis le sol (voir le commentaire de la dérivation).", ...spalten };
     for (const key of KEYS) {

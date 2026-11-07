@@ -692,7 +692,10 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
  *  engagé (GENEHMIGT_STATUS, la liste unique du module) ; « versé » = ce qui
  *  est parti (ausgezahlt et au-delà). Le budget ne se lit que d'une décision
  *  Unterkunft qui l'a dit ; sinon il est `null`, et rien ne se juge. */
-export const AUSGEZAHLT_STATUS = Object.freeze(["ausgezahlt", "beleg_erhalten", "abgeschlossen"]);
+// 06.11.2026 (AUDIT-KOSTEN K07) — même défaut que S-078 (kraftstoff/logic.js) : `annehmen()` pose
+// « angenommen » quand l'argent PART, personne n'écrit « ausgezahlt ». La liste propre excluait
+// « angenommen » : 80 € virés, « ausgezahlt: 0,00 € » au Leitstand. On lit la liste qui existe déjà.
+export const AUSGEZAHLT_STATUS = Object.freeze([...GENEHMIGT_STATUS]);
 
 export function missionTank({ anfrage = null, anfragen = [], weeks = [], maId = "", maName = "",
   baustelle = "", tagIso = "", entscheidung = null } = {}) {

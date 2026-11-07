@@ -8,7 +8,15 @@
 //        Zeiger va au registre, aucun chiffre du mois n'est écrit, mais la
 //        couverture d'un mois clos change : l'humain doit le voir).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+// LAUF 4 · t24 (B.stat) — Wortlaut 459 : ZielWahl passe du <select> natif à JosanWahl
+// (lot rouges-toleres 0f7f3e2bc). Une JosanWahl FERMÉE ne peint pas ses options : le
+// banc lit donc les <option> que ZielWahl lui donne, par un double qui les rend telles
+// quelles. L'assertion (« la mention est dans l'option ») ne change pas.
+vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
+  const { createElement: ce } = await import("react");
+  return { default: ({ children, value, onChange, className }) => ce("select", { className, value, onChange, "data-josanwahl": "" }, children) };
+});
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { createElement } from "react";

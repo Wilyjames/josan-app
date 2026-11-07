@@ -25,7 +25,7 @@
 // ============================================================
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
-import { bueroLohnMonat } from "../lohn/buero.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
+import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
@@ -80,6 +80,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   for (const name of namen) {
     const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
+    if (istBuero(st.ma)) continue;   // L-M13..15 (LAUF 4) : le Büro-Personal est payé par la paie Büro (Soll/Tag, Krank, fixe) — son absence se lit plus bas, au seau « buero », jamais deux fois
     gesehen.add(st.ma.id || st.ma.name); const eig = einsaetzeJe.get(namensSchluessel(st.ma.name)) || [], ant = antraegeJe.get(namensSchluessel(st.ma.name)) || [];   // R3.4 perf : la part de CET homme, triée une fois — pas à chacun de ses mois (kategorienAusDaten ne lit que ses lignes à lui)
     for (const monat of monate) {
       const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd }).filter((k) => drin(k.datum));
@@ -101,7 +102,15 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     const m = String((b && b.datum) || "").slice(0, 7);
     if (b && b.maId && m && (!abMonat[b.maId] || m < abMonat[b.maId])) abMonat[b.maId] = m;
   }
+  // ST-05 (LAUF 4) : la date de la DERNIÈRE édition (`k.ts`, réécrit par konditionSetzen à chaque
+  // modif) n'est pas une date d'effet. Si la fiche porte un `eintritt`, le fixe court depuis l'entrée
+  // — comme la paie (bueroLohnMonat → bueroFixAnteil prorate entrée/sortie). Sans eintritt : l'ancienne borne.
+  const eintrittMonat = {};
+  for (const ma of ((sd && sd.mitarbeiter) || [])) {
+    if (ma && ma.id && /^\d{4}-\d{2}-\d{2}$/.test(String(ma.eintritt || ""))) eintrittMonat[ma.id] = String(ma.eintritt).slice(0, 7);
+  }
   for (const [maId, k] of Object.entries(bueroKonfig || {})) {
+    if (eintrittMonat[maId]) { abMonat[maId] = eintrittMonat[maId]; continue; }
     const m = String((k && k.ts) || "").slice(0, 7);
     if (m && (!abMonat[maId] || m < abMonat[maId])) abMonat[maId] = m;
   }
@@ -110,7 +119,13 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     if (ganzeMonate && monat <= jetzt) {
       for (const [maId, k] of Object.entries(bueroKonfig || {})) if (abMonat[maId] && abMonat[maId] <= monat) fixe[maId] = k;
     }
-    const je = bueroLohnMonat(imTag, sd, monat, fixe);
+    // L-M13/14/15 (LAUF 4, audit paie) : le coût Büro = ce que la paie Büro VERSE
+    // (BueroTab : bueroAbwesenheitDazu(bueroLohnMonat, bueroKategorienJeMa)) — Urlaub au
+    // Soll/Tag, Krank payé (R355 Nachtrag), rien en plus du Fixgehalt. Les absences
+    // gardent le filtre de la période (une semaine ne porte que ses jours).
+    const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {} });
+    const kats = new Map(); for (const [maId, liste] of katsRoh) { const l = (liste || []).filter((k) => k && drin(k.datum)); if (l.length) kats.set(maId, l); }
+    const je = bueroAbwesenheitDazu(bueroLohnMonat(imTag, sd, monat, fixe), sd, monat, kats);
     for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
   }
 
@@ -219,8 +234,8 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2 : l'Ist par le Zeitbefund + la porte de la paie, quand l'appelant les a   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
@@ -288,8 +303,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES)
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES)
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 

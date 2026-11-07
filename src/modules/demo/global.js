@@ -750,10 +750,11 @@ export async function werksReset(akteur, rolle, grund) {
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.
   const material = await sGet("state:material", {});
   await sSet("state:material", { ...material, bewegungen: [], rueckgaben: [],
-    vorschlagEntscheidungen: {}, audit: [] });                    // l'inventaire du Lager RESTE
+    vorschlagEntscheidungen: {}, audit: [],
+    verbrauch: [], nichtErhalten: [] });                          // l'inventaire du Lager RESTE — 06.11.2026 (AUDIT-KOSTEN K15) : consommation déclarée et « nicht erhalten » sont des SAISIES (artikelStand lit `verbrauch`)
   const fuhrpark = await sGet("state:fuhrpark", {});
   await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
-    zuordnungen: [] });                                           // les véhicules RESTENT
+    zuordnungen: [], fahrzeugAnfragen: [], protokolle: [] });     // les véhicules RESTENT — 06.11.2026 (AUDIT-KOSTEN K15) : demandes de véhicule et protocoles (maId) sont des SAISIES
   const verwaltung = await sGet("state:verwaltung", {});
   // Le DROIT à congé se paramètre (anspruch, uebertrag) : il reste. Ce qui a
   // été CONSOMMÉ pendant la recette part — `state:antraege` vient d'être vidé,
@@ -835,7 +836,7 @@ export async function werksReset(akteur, rolle, grund) {
   const fuelreq = await sGet("state:fuelreq", {});
   await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
     belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] });
+    lohnabzuege: [], belegverluste: [], doppelVersuche: [], doppelFreigaben: [] });   // 06.11.2026 (AUDIT-KOSTEN K01) : tentatives de doublon et Freigaben portent maId/belegId — des SAISIES, elles partent ; verbrauchRegeln RESTE
   const unterkunft = await sGet("state:unterkunft", {});
   await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
     .map((u) => ({ ...u, belegungen: [], zahlungen: [] })) });    // les logements RESTENT
