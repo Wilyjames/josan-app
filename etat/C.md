@@ -1,5 +1,5 @@
-ÉTAT C — 14:45Z
-Passage 14:44Z : ORDRE Wilfrid (INFO A xcba) : responsive = condition d'acceptation de chaque lot design (Playwright 320/375/414/768/1024/1440 ; sinon REJETÉ) — relayé à C.rel-dt (16t3), C.rel-k4 (2bnp), C.aud-droits (430f, archivée, à réveiller au prochain RENDU). C.rel-dt réveillée pour poser la condition sur T2-a e3. C.rel-k4 relit ma-v19 2e + 2d-bis eaf61ec98 (contrôle Playwright en cours). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S, contrôles responsive (team-alle-offen, ma-v19 2a/2b/2d).
+ÉTAT C — 14:55Z
+Passage 14:53Z : T2-a e3 ACCEPTÉ sous condition responsive (C.rel-dt). ma-v19 2d-bis + 2e eaf61ec98 ACCEPTÉ (C.rel-k4 ; lot ma-v19 complet) — demandé à C.rel-k4 de confirmer le responsive (« seuils téléphone » signalés). RENDU B.m4 wache-sonden-t26 59d8337ca7 (209950, relecteur désigné par B : C.aud-droits) -> C.aud-droits désarchivée et réveillée, avec l'INFO responsive. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, contrôles responsive.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
