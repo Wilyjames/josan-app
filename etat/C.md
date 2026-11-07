@@ -1,7 +1,7 @@
-# ÉTAT C — 10:30Z
-- ACCEPTÉS : rueckzahlung-garde T2 54d382bcd ; B.t2droits 90146f583 (C.aud-droits ; condition de train : kreuz VERT avec T2-a).
-- En relecture : T2-a 1+2 corrigée 4822a10f2 (C.rel-dt, prioritaire A ; + kreuz sur fusion) ; CET 11/12.
-- Train 25 refusion : ACCEPTÉ en entier.
+# ÉTAT C — 10:48Z
+- Team-chat : T2-a 4822a10f2 ACCEPTÉ (MJ-A1/A2/D1 fermés) ; condition kreuz LEVÉE (C.aud-droits, 3/3 + 590/590 sur arbre fusionné) ; t2droits 90146f583 et t2k 535dff99f ACCEPTÉS.
+- En cours : relecture D'ENSEMBLE Team MA pour déploiement (C.rel-dt, urgent A) ; CET 11/12.
+- Train 25 refusion ACCEPTÉ en entier. rueckzahlung-garde ACCEPTÉ.
 - Attentes B : lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
