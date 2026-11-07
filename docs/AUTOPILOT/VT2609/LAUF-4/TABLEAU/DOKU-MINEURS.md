@@ -3,7 +3,7 @@
 Ordre : B 07.11 07:00Z (A x577, « traite tout »). Base : k3/deploy-t24d @ 8b38f205d. Relecteur : C.aud-doku, copie à A.
 
 ## État
-- 07.11.2026 — D-3, réserve D-1 et réserve L-2 : bancs rouges, puis verts. Migrations NON posées : 20261107115200 (D-3), 20261107192610 (L-2). Aucun JETON App.jsx.
+- 07.11.2026 — D-3, réserve D-1 et réserve L-2 : bancs rouges, puis verts. Migrations NON posées : 20261107115200 (D-3), 20261108209900 (L-2 ; d'abord 20261107192610, refusé par A). Aucun JETON App.jsx.
 - 07.11.2026 (2) — Bancs rejoués sur l'état commité : 115 fichiers (voisins de state:dokumentationen / EIGEN_SCHLUESSEL / eigen_spec / kv_tabellen_lesen / saveFile / sakrakanal / lnanfragen / app_state_ma_ich, plus droits-fuites/, anrufen/glocke-zwei-masken, audit-ln/, doku-d123/, doku-mineurs/). Résultat : 1899 verts, 24 skipped, et 3 rouges, conséquences directes du lot ; décors complétés (aucune assertion affaiblie) :
   - `lot-c/eigen-lesen-schnell` : la Welt porte une valeur pour chaque clé à spec, donc `state:dokumentationen` y est ajoutée ;
   - `umzug-u8/u8-ma-eigen` : `state:dokumentationen` rejoint `NUR_LESEN`, car le MA n'a pas de part ;
@@ -25,7 +25,7 @@ Ordre : B 07.11 07:00Z (A x577, « traite tout »). Base : k3/deploy-t24d @ 8b38
 
 ## Réserve L-2 — vue du canal SAKRA par nom (homonymes)
 - Constat : `app_state_ma_sakrakanal_sicht` et `app_state_ma_lnanfragen_sicht` (20261107192600) reconnaissent la MA par l'id OU par le nom. Un message ou une réclamation adressé par id à une homonyme était aussi servi à l'autre, et un message envoyé par l'homonyme comptait comme « le sien ».
-- Correctif (20261107192610) : `app_state_ma_ich_streng` — une cible qui porte une id se juge par l'id seule ; le nom ne sert qu'à une cible sans id. Les deux vues sont redéfinies depuis le texte de 192600 ; seul l'appel change. `app_state_ma_ich` reste tel quel pour ses autres appelants.
-- Numéro hors plage : il doit passer APRÈS 20261107192600. Signalé à B.
+- Correctif (20261108209900) : `app_state_ma_ich_streng` — une cible qui porte une id se juge par l'id seule ; le nom ne sert qu'à une cible sans id. Les deux vues sont redéfinies depuis le texte de 192600 ; seul l'appel change. `app_state_ma_ich` reste tel quel pour ses autres appelants.
+- Numéro : 20261108209900, sous-plage doku 20261108209900-209999 donnée par A (bus sfqn). Le premier numéro, 20261107192610, est refusé : 192600 et 192700 sont posées en prod, une pose entre les deux serait hors ordre. Le nouveau passe bien après 192600.
 - Reste nommé : une cible sans id et de même nom reste servie aux deux homonymes.
 - Banc : `src/__tests__/doku-mineurs/l2-homonym-kanal-pglite.test.js` — 2 rouges avant, 3/3 verts après. Mutants 4/4 tués. `audit-ln/` (31) reste vert.

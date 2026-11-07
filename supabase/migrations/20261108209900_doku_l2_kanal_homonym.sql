@@ -9,8 +9,9 @@
 -- autres appelants (plan, Anträge…) ne changent pas.
 -- Redéfinitions faites depuis le texte de 20261107192600 (seule définition), seul l'appel
 -- change. Aucun objet de droits-fuites n'est touché.
--- NUMÉRO : hors de la plage du lot (115000-117499), parce qu'il doit passer APRÈS
--- 20261107192600 (qui redéfinit les deux vues) ; signalé à B.
+-- NUMÉRO : 20261108209900, sous-plage doku 20261108209900-209999 donnée par A (bus sfqn,
+-- 07.11) — APRÈS 20261107192600 (qui redéfinit les deux vues) et après 192700 déjà posée
+-- (20261107192610, refusé : pose hors ordre).
 -- RESTE NOMMÉ : une cible SANS id et de même nom reste servie aux deux homonymes (rien
 -- ne les distingue) ; state:lnklaerung se juge par la cellule du plan, pas par le nom.
 --
