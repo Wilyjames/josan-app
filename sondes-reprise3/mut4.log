@@ -1,0 +1,7 @@
+N1 master_weg admet compte test | TUÉ | Tests  2 failed | 22 passed (24)
+N2 master_weg tout Dispo | TUÉ | Tests  4 failed | 20 passed (24)
+N4 master_weg droles ignoré | SURVIT | Tests  42 passed (42)
+N5 voie master supprimée | TUÉ | Tests  4 failed | 38 passed (42)
+N9 MJ-D paire non semée | TUÉ | Tests  1 failed | 11 passed (12)
+N10 cascade écrit dispomsgs pour tous | TUÉ | Tests  1 failed | 11 passed (12)
+N13 m-c client audio gardé | TUÉ | Tests  2 failed | 174 passed | 1 skipped (177)
