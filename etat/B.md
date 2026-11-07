@@ -646,3 +646,6 @@
 ## 15:19Z
 - B.dispo RENDU 3ca3b7f9b + v31 1960cdf8d (base e811a0745) : pas posable, MJ-R1/R2 (oj0b) ouverts ; base ce40e5344 demandée ; décision Krank → Verwaltung (code einreichenAbteilung fait foi), jeton 22041 à demander à A.
 - B.ckns : RENDU (c) repris ab7469d338 sur ce40e5344 → C.aud-droits ; A a demandé un contrôle responsive de (g) avant la pose (C.rel-dt).
+
+## 15:37Z
+- ma-checkin-ns (g) 104c87e70b : droits + responsive ACCEPTÉS → posable (INFO A). (c) ab7469d338 : droits ACCEPTÉ ; contrôle responsive demandé à C.rel-dt via B.ckns.
