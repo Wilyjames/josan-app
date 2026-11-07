@@ -1366,6 +1366,10 @@ export const AKTION_LABEL = {
   // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
   // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
   plan_halb_gespeichert: "Plan nur teilweise gespeichert",
+  // `client_fehler` (diagnose/errorLog.js, LAUF 4 · sante-prod S2) : une erreur
+  // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
+  // journal du serveur (domaene « system »). Le détail est dans `details`.
+  client_fehler: "Fehler auf einem Gerät gemeldet",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
