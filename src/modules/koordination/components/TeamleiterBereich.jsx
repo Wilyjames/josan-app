@@ -897,9 +897,9 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
             delegant est annonce, et l erreur d un second clic se dit au lieu de
             remonter nue. */}
-        <button data-anker="teamleiter-aufgabe-loeschen" className="linkbtn" onClick={async () => {
+        <button data-anker="teamleiter-aufgabe-loeschen" data-id={t.id} className="linkbtn" onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
-          catch (err) { toast && toast(tt(err.message), "err"); } }} data-anker="teamleiter-aufgabe-loeschen" data-id={t.id}>🗑</button>
+          catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
       {msgOpen &&
         <div className="td-thread">
