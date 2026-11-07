@@ -1,0 +1,6 @@
+K1 marque avec e-mail TUÉ Tests  3 failed | 230 passed | 1 skipped (234)
+K2 migration coupée TUÉ Tests  1 failed | 232 passed | 1 skipped (234)
+K3 pas de réécriture du magasin TUÉ Tests  1 failed | 232 passed | 1 skipped (234)
+K4 empreinte sensible à la casse TUÉ Tests  1 failed | 232 passed | 1 skipped (234)
+K5 plafond 500 retiré TUÉ Tests  1 failed | 232 passed | 1 skipped (234)
+K6 merken sans normaliser SURVIT Tests  233 passed | 1 skipped (234)
