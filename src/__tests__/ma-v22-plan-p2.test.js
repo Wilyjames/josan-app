@@ -38,3 +38,12 @@ describe("MA-Plan v22 · P2 (carte)", () => {
     expect(readFileSync(new URL("../main.jsx", import.meta.url), "utf8")).toContain('import "./lib/maPlanV22Karte.js"');
   });
 });
+
+describe("P3 mcAuf (jeton 7oz9)", () => {
+  it("offen/geändert ouverts par défaut, sans ligne ajoutée", () => {
+    const s = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+    expect(s.split("\n").length).toBe(22521);   // 22520 lignes + fin de fichier
+    expect(s).not.toContain("??isToday");
+    expect((s.match(/isToday\|\|bst\.st==="offen"\|\|bst\.st==="geaendert"/g) || []).length).toBe(5);
+  });
+});
