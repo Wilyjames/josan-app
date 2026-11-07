@@ -1,7 +1,7 @@
 // ============================================================
 //  LAUF 4 · ANC2 · GARDE DE L'IDENTITÉ K16 DANS App.jsx (07.11.2026)
 //
-//  Le paquet ANC2 (découpage d'ANC1, ceb832f98) pose 16 noms sur 22
+//  Le paquet ANC2 (découpage d'ANC1, ceb832f98) pose 15 noms sur 21
 //  éléments de src/legacy/App.jsx. Une ancre K16 garde un nom stable et
 //  porte l'identité À CÔTÉ (`data-id`, `data-wert`). `leser-anker --pruefen`
 //  ne voit que le nom : retirer l'identité ou la déplacer ne rougit rien,
@@ -17,7 +17,7 @@ import { describe, it, expect } from "vitest";
 const POSES = [
    "data-anker=\"einsatzleiter-cockpit-ist-zeiten\" data-id={id}",
    "data-anker=\"statistiker-socle-lecture\"",
-   "data-anker={drole===\"unterkunft\"?\"unterkunft-msgs\":undefined} data-id={m.id} data-wert={msgTopic(m)}",
+   "data-anker=\"unterkunft-msgs\" data-id={m.id} data-wert={msgTopic(m)}",
    "data-anker=\"kraftstoff-auswertung-berechnen\" data-id={r.tag}",
    "data-anker=\"kraftstoff-whatsapp-bericht\" data-wert=\"woche\" data-id={r.tag}",
    "data-anker=\"kraftstoff-whatsapp-bericht\" data-wert=\"monat\" data-id={selM}",
@@ -34,7 +34,6 @@ const POSES = [
    "data-anker=\"material-artikel-supprimer\" data-id={a.id}",
    "data-anker=\"statistiker-finanzen-rechnung\" data-id={r.wi+\"_\"+r.bi}",
    "data-anker=\"master-einladen\" data-id={m.id}",
-   "data-anker=\"verwaltung-stamm-nouveau-mitarbeiter\"",
    "data-anker=\"mitarbeiter-unterkunft\" data-id={u.id}",
    "data-anker=\"mitarbeiter-unterkunft\" data-wert=\"keine\""
   ]

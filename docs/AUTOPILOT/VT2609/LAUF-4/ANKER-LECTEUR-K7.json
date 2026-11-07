@@ -96,13 +96,11 @@
    "vocabulaire": "fiche"
   },
   "statistiker-finanzen-rechnung": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran finanzen est rendu par FinanzenView, dans le monolithe, et cette portion ne porte AUCUNE ancre : la seule chose en portee est le `.blatt` de la coque. La Rechnungs-Nr. lue (« RE-VT2609-9003-N1 ») et son montant n'ont pas de surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "FinanzenView",
-    "quoi": "la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:17445), passée de « ancre à poser » à « resolu ».] L'ecran finanzen est rendu par FinanzenView, dans le monolithe, et cette portion ne porte AUCUNE ancre : la seule chose en portee est le `.blatt` de la coque. La Rechnungs-Nr. lue (« RE-VT2609-9003-N1 ») et son montant n'ont pas de surface.",
+   "anker": [
+    "statistiker-finanzen-rechnung"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-projekte-lecture": {
@@ -194,13 +192,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-unterkunft": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bloc « Meine Unterkunft » porte UNE ancre et c'est le bouton d'action : `ma-unterkunft-problem` (App.jsx:20053). L'adresse lue (« VT2609-U01 Mannheim, Kaefertaler Str. 190 ») et la date de fin sont a cote, sans ancre. Les 110 ancres unterkunft.* sont celles du module de gestion, pas de la carte du salarie.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaProfil / bloc Meine Unterkunft",
-    "quoi": "la carte du logement : nom, adresse, periode, etat (beendet)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20162), passée de « ancre à poser » à « resolu ».] Le bloc « Meine Unterkunft » porte UNE ancre et c'est le bouton d'action : `ma-unterkunft-problem` (App.jsx:20053). L'adresse lue (« VT2609-U01 Mannheim, Kaefertaler Str. 190 ») et la date de fin sont a cote, sans ancre. Les 110 ancres unterkunft.* sont celles du module de gestion, pas de la carte du salarie.",
+   "anker": [
+    "mitarbeiter-unterkunft"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-lohnabrechnung": {
@@ -1080,13 +1076,11 @@
    "vocabulaire": "fiche"
   },
   "unterkunft-msgs": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Le fil Unterkunft de Mitteilungen est dans le meme ecran non ancre.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
-    "quoi": "le fil d'un sujet Unterkunft et sa ligne de message"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13817), passée de « ancre à poser » à « resolu ».] L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Le fil Unterkunft de Mitteilungen est dans le meme ecran non ancre.",
+   "anker": [
+    "unterkunft-msgs"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-wa-rueckmeldung": {
