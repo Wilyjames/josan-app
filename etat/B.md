@@ -607,3 +607,10 @@
 ## 14:27Z
 - Arbitrage 2e (B.k4) : les seuils du code font foi (620/621 et les matchMedia d App.jsx). On ajoute seulement le cas téléphone couché, dans un fichier neuf, sans toucher aux seuils de styles.js.
 - « Ich bin vor Ort » passe à B.ckns. 320×568 : sans écart.
+
+## 14:32Z — PROD = 06dcb1acc (train 25 + team-alle-offen déployés)
+- Nouvelle base de tous les hotfix design : 06dcb1acc. Prévenus : B.k4, B.dispo, B.ckns. B.design a reçu la version.
+- Team étape 3 2d93e2d27 ACCEPTÉE (C.rel-dt). ma-v19 2e + 2d-bis eaf61ec98 en relecture (clonage ≤620 volontairement non livré).
+- B.design : compte de campagne fictif, lecture seule, déjà présent (p-rolle-master). Compte test ynl7 annulé auprès de A.
+- Train 26 : réalignement des sondes wache confié à B.m4 (ygb4).
+- Prochain passage : 14:40Z.
