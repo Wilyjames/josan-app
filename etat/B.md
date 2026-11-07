@@ -34,3 +34,9 @@
 - Prod : f05ae3cac (coord/hotfix-accueil = ccb09a89f + accueil e485f97c9 + Zwilling fertig, App.jsx:8905) ; 150600 posée.
 - Wilfrid a dit OUI (23:27Z) : droits-fuites-t23 0d8efe9cf (ACCEPTÉ), glocke, admin-a5 et kv-droits partent en prod avec le train 24. ANCIENNE condition : droits-fuites, glocke, admin-a5, kv-droits et L-D8/9 vont en prod seulement après sa liste par profil ; le staging est autorisé.
 - Le train 24 attend B.df (droits-fuites-t23), lohn-buero repris, paie-reelle sur t23 et kv-droits.
+
+## 01:10Z — Train 24, rouges de A.t24 (caa4fb306)
+- ACCEPTÉS : trig be61a3bd9, r1 e81dbc5ba, ln-l123-t24 6aefd67fd (fenêtres B.r1 et B.kvdroits archivées).
+- RENDU sans verdict : stat b83aa20cf (A.rel-paie), notif bb4b4e1e1, css db3da5497 (A.rel-dispo).
+- Rouge NEUF bancs-gardes b1 (42501 « Schicht ist vorbei ») causé par 20261107180000 ps01-conf2 → B.ps01, désarchivée et en cours. Ne pas poser 180000+180100 avant son RENDU.
+- Toujours en attente : dispo ec72fab80 (PRIORITÉ), lohndroits c3910b217, lohn, hotfix, faul, trig semis b07927249, notif 41ac12d55.
