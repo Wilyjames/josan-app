@@ -655,3 +655,10 @@
 - T2-a e3 + 1960cdf8d REJETÉ 2e fois (MJ-R1/R2) → B.dispo priorité absolue, base 775ac7f8b. Jeton 22041 demandé par B.dispo à A.
 - team-reaktionen 4eaf776e9 → C.aud-droits (base e811a0745 ; refusion demandée).
 - A.t24 km66 (train 26 : banc wache-sonden ① + ESLint gf03) → B.m4 réactivée, coord/train26-bancs depuis 84b1975a2.
+
+## 15:56Z
+- Jeton A : B.dispo App.jsx L22041 (Krank → Verwaltung).
+- B.dispo : MJ-R1/R2 traités sur coord/t2a-v31-responsive d3a80746c (FAB z45, 0 rouge à 8 tailles) ; RENDU T2-a complet attendu (e3 + v31 + 22041, base 775ac7f8b) → C.rel-dt.
+- team-reaktionen 4eaf776e9 : ACCEPTÉ par C.aud-droits ; refusion 775ac7f8b puis tête à A.
+- ma-checkin-ns (c) ab7469d338 : responsive ACCEPTÉ (déjà en prod 775ac7f8b). (g) retenu (Edge) : B.ckns répond à A.
+- B.m4 : RENDU train26-bancs 16a92ea83 → C.aud-droits.
