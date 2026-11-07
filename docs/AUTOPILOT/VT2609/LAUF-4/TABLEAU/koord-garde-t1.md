@@ -8,4 +8,7 @@
 - RENVOI C.aud-vorschl (20261107T073734Z) traité sur coord/koord-garde-t1b, base prod 50fb3c38f : R1 storniert réservé au donneur ; R2 sortie d un état final = sonder.koordination_ueber, sauf geprueft → erledigt/unzureichend (geprueftVon ou sonder.pruefung_aufheben). t1r rouge 2/3 sur 889decb10 → vert ; T1 14/14 ; mutants renvoi 4/4 ; voisins 445 ; droits-fuites 228/228.
 - Non traité (mineur, non bloquant) : titre, deadline et description de la tâche d autrui.
 
-État 2026-11-07 : RENDU delta chez C.aud-vorschl (copie A, B).
+- ACCEPTÉ T1b 01112c648 (C.aud-vorschl 20261107T082959Z) : 135300 posable.
+- R3 (porteur efface la tâche donnée) sur coord/koord-garde-r3 depuis 01112c648 : migration 20261107135400 (numéro proposé à A, 20261107T083517Z), c15_e18_garde mot pour mot de 135300 sauf la règle de suppression. t1s rouge 1/3 → vert ; T1 17/17 ; mutants 3/3 ; voisins 449 ; droits-fuites 231/231.
+
+État 2026-11-07 : RENDU R3 chez C.aud-vorschl (copie A, B).
