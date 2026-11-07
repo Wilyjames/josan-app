@@ -29,3 +29,4 @@ Décision prise seul (§0) : le RENDU demande de juger le tri, et le prompt clas
 - ks socle : registre 127 {SOURCE 67, INSTRUMENT 50, DREHBUCH 20} ; Drehbuch 122 {68, 42, 12} ; ressort {RÈGLE 101, RÉSOLU 6, HORS-RESSORT 15}
 - ks --drehbuch K4 5f3518183 : 122 {68, 42, 12}, écarts []
 Lancer : `node sondes/sonde-r10.mjs <wt>/docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs`
+- merge-tree : PROD (k3/deploy-t24d 39f14f7cc) propre ; aucune branche coord/* ni *-t25 ne touche FILE-DES-DEFAUTS.md, TABLEAU/M4.md ou outils/M4/.
