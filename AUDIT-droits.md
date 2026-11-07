@@ -68,6 +68,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | team-chat T2 droits, delta 2 (B.t2droits) | 1d0430e24 | **ACCEPTÉ** (condition de train) | SQL inchangé depuis fe5638591 : santé fermée. MJ-D1 : la table de B devient la source unique. Le banc croisé t2b-einreichen-kreuz est rouge avec T2-a (ae770590c) et le reste tant que T2-a n'importe pas EINREICHEN_ZIEL. T2-a et T2 droits ne partent ensemble que si ce banc est vert. |
 | team-chat T2 droits, delta 3 (B.t2droits) | 90146f583 | **ACCEPTÉ** (condition de train inchangée) | Aucun SQL. einreichenZiel.js a le même blob que dans T2-a (ae770590c), et teamRechte.js le ré-exporte : mêmes valeurs qu'avant, vérifié par import. Rejeu : 564 verts. Le banc croisé doit être vert avec T2-a avant que les deux lots partent ensemble. |
 | team-chat T2-a + T2 droits (condition de train) | 90146f583 + 4822a10f2 | **Condition LEVÉE** | Arbre fusionné sans conflit. Banc croisé : 3/3, sans test muet. Rejeu : 48 fichiers, 590/590. |
+| kv-droits-a10-t25 (B.kvdroits, train 25) | 656c46b32 | **ACCEPTÉ** | Données de banc seules : lot-c/eigen-lesen-schnell reçoit les six clés, chacune avec une entrée secrète. 32/32. Le banc de garde des six clés reste kv-droits-balayage. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
