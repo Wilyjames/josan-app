@@ -389,3 +389,43 @@ export function mitTagen(msgs, jetzt = Date.now()) {
     return { tag, m };
   });
 }
+
+// ------------------------------------------------------------
+//  07.11.2026 · TEAM (onglet de Kommunikation, prototype B.design v6) : la mise
+//  en forme du texte — *gras*, _italique_, ~barré~, `code` — et les mentions
+//  @Nom. SEULEMENT à l'affichage : le texte enregistré reste le texte tapé
+//  (aucune balise, aucun HTML ; le rendu passe par des nœuds React, jamais par
+//  innerHTML). Une mention n'envoie rien à personne (pas de cloche « Erwähnung » :
+//  c'est une demande du serveur, phase 2).
+// ------------------------------------------------------------
+const FORMAT_MUSTER = /(\*[^*\n]+\*)|(_[^_\n]+_)|(~[^~\n]+~)|(`[^`\n]+`)|(@[\p{L}\p{N}][\p{L}\p{N}.-]*)/gu;
+const FORMAT_ART = { "*": "fett", "_": "kursiv", "~": "durch", "`": "code" };
+/** Le texte → [{ t, art }] où art ∈ null | "fett" | "kursiv" | "durch" | "code" | "erwaehnung". */
+export function textTeile(text) {
+  const s = String(text == null ? "" : text), aus = [];
+  let pos = 0;
+  const rein = (t, art = null) => { if (!t) return; const l = aus[aus.length - 1]; if (!art && l && !l.art) l.t += t; else aus.push({ t, art }); };
+  for (const m of s.matchAll(FORMAT_MUSTER)) {
+    const roh = m[0], i = m.index, vor = i > 0 ? s[i - 1] : "";
+    // Un signe collé à un mot (mot_clé, a*b*c, e-mail@hôte) n'ouvre rien.
+    if (vor && /[\p{L}\p{N}]/u.test(vor)) continue;
+    rein(s.slice(pos, i));
+    if (roh[0] === "@") rein(roh, "erwaehnung");
+    else rein(roh.slice(1, -1), FORMAT_ART[roh[0]]);
+    pos = i + roh.length;
+  }
+  rein(s.slice(pos));
+  return aus;
+}
+
+//  07.11 · Team : les puces « Alle / Ungelesen / Gruppen » (prototype v6) — un filtre de la LISTE, rien d'enregistré.
+export const TEAM_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["gruppen", "Gruppen"]]);
+export function teamFiltern(gruppen, filter, gInfo = null) {
+  const leer = { ...gruppen, gespraeche: [], online: [], team: [], ehemalige: [] };
+  if (filter === "gruppen") return { gruppen: { ...leer, treffer: gInfo ? 1 : 0 }, mitGruppe: !!gInfo };
+  if (filter === "ungelesen") {
+    const g = gruppen.gespraeche.filter((k) => k.ungelesen > 0), mitGruppe = !!gInfo && gInfo.ungelesen > 0;
+    return { gruppen: { ...leer, gespraeche: g, treffer: g.length + (mitGruppe ? 1 : 0) }, mitGruppe };
+  }
+  return { gruppen, mitGruppe: !!gInfo };
+}
