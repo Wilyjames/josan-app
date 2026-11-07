@@ -74,3 +74,16 @@ Le seul rouge (b1-kosten-perf, temps < 100 ms) tombe sous la charge parallèle e
 | PJ-02 | ACCEPTÉ (réserve mineure) | Ref stable par nom. Réserve : pour une ref ANCIENNE (rang), `alt` bloque le candidat de qui occupe aujourd'hui ce rang. Exemple : Anna réclamée au rang 1, Bernd retiré, Carl ajouté au rang 1 → l'Ausfall de Carl est masqué. Ne touche que les Nachträge saisis avant le correctif. |
 | GF-04 | ACCEPTÉ | Heures de l'année en cours. |
 | PJ-03, PJ-04 | OUVERTS (non pris, mineurs) | |
+
+## RELECTURE du delta B.kosten @ a5248df63 (07.11, ~09:20Z)
+
+Arbre fusionné en local (prod 9af5ce11f + a5248df63), sans conflit. Rejoué : gf-projekte (serveur), droits-fuites, audit-droits,
+mes bancs, ceux de B, d4 : 28 fichiers, 279/280 verts (le seul rouge est le même banc de temps b1-kosten-perf, vert quand on le lance seul).
+
+- r1 et r2 VERTS : la garde juge le profil de session. Écran OK.
+- 20261108209810 (state:nachtraege ⇒ schreiben.nachtrag) : ACCEPTÉE. Toute entrée qui naît ou change exige le droit ; les retraits restent au Papierkorb.
+- 20261108209800 et todoSpeichern : **REFUSÉS**, il reste deux chemins par lesquels la QM met une tâche chez un autre service :
+  - d1 : `quelle: "selbst"` avec `besitzerRolle: "einsatzleiter"` n'est jugé ni par le client ni par le trigger (`continue` si quelle ≠ zugewiesen) ;
+  - d2 : la QM reprend un fait de SA file, puis le réattribue (même id, besitzerRolle → einsatzleiter). Le client ne juge pas, `quelle` étant omise. Le trigger saute l'entrée parce que l'ancienne était déjà `zugewiesen`.
+  Bancs : `bancs/relecture-gf03-delta-d1-d2.test.js` (client, 2 ROUGES) et `bancs/gf03-pj02-server-pglite.mit-d1-d2.test.js` (serveur, 2 ROUGES / 9 verts).
+  Recette : pour une session qm, refuser toute tâche NOUVELLE ou dont `besitzerRolle` CHANGE quand le `besitzerRolle` qui en résulte ≠ qm, quelle que soit `quelle`. Laisser passer l'édition sans changement de besitzerRolle et les tâches de la QM elle-même.
