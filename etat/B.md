@@ -191,3 +191,9 @@
 - A (ldkc, URGENT) : train 25 = lots acceptés absents du t24 (+ Plan senden r2, mineurs-kl). → B.t25 OUVERTE (Opus) pour la refusion depuis 8b38f205d ; B.paie DÉSARCHIVÉE (paie-reelle sur prod d813a7632). Réponse à A avec mesure merge-tree.
 - B.admin : RENDU admin-a3 a635d8e94 + delta dc4879168 → C.aud-droits.
 - Actives : B.r1, B.dispo, B.kvdroits, B.admin, B.t25, B.paie, B.design.
+
+## 06:50Z — canal
+- A (42th) : Plan senden ACCEPTÉ par C.aud-plan, m1 lint avant pose → B.r1 (2 têtes).
+- C.aud-droits : admin-a3 dc4879168 ACCEPTÉ → B.admin ARCHIVÉE. C.rel-dt : mineurs-kl e4391dc8c ACCEPTÉ.
+- B.design (jjuv) : onglet Team validé par Wilfrid → lot team-chat ouvert, confié à B.dispo (phase 1 UI sur Dispo-Team existant). Réponses à B.design (4cgu) et A (654d).
+- B.paie : RENDU paie-reelle-prod 82484c68e → C.aud-lohn. B.t25 : en cours (A lui a écrit 2 INFO).
