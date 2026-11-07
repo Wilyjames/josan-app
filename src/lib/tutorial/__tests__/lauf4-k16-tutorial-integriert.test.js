@@ -27,6 +27,7 @@
 //  src/modules/tutorial (ses trois joueurs y sont figés), le banc le relit.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { MA_TABS } from "../../../modules/notifications/maZiel.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -65,14 +66,25 @@ function maTabsAusQuelle() {
 const alle = alleKapitel();
 
 describe("K16 ① · chaque chapitre vise une vue existante de l'inventaire des vues", () => {
+  // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, demande de A 9gga) — la barre v22 du Mitarbeiter est
+  // Heute · Plan · Stunden · Team · Tank · Material ; « profil » et « antr » n'y sont plus mais restent des ÉCRANS que
+  // `setTab` atteint (App.jsx `tab==="profil"` / `tab==="antr"`). La matrice vivante du Mitarbeiter est donc la BARRE
+  // plus ses écrans hors barre (`MA_TABS`, notifications/maZiel.js), chaque cible devant avoir un rendu dans App.jsx.
+  const maSichten = () => {
+    const app = lesen("src/legacy/App.jsx");
+    const lebend = [...new Set([...maTabsAusQuelle(), ...MA_TABS])];
+    for (const t of lebend) expect(app, "écran de la vue " + t).toContain('tab==="' + t + '"');
+    return lebend;
+  };
+  const fehlendIn = (kapitel, maTabs) => kapitel.filter((k) => !(k.profil === PROFIL_MITARBEITER ? maTabs.includes(k.sicht) : ansichtenVon(k.profil).includes(k.sicht)))
+    .map((k) => `${k.id} → ${k.profil}/${k.sicht}`);
   it("côté vivant : la vue de chaque chapitre est dans la matrice de son profil", () => {
-    const maTabs = maTabsAusQuelle();
-    const fehlend = [];
-    for (const k of alle) {
-      const da = k.profil === PROFIL_MITARBEITER ? maTabs.includes(k.sicht) : ansichtenVon(k.profil).includes(k.sicht);
-      if (!da) fehlend.push(`${k.id} → ${k.profil}/${k.sicht}`);
-    }
+    const fehlend = fehlendIn(alle, maSichten());
     expect(fehlend).toEqual([]);
+  });
+  it("contre-preuve : un chapitre qui vise un écran inexistant fait rougir ce banc", () => {
+    const geist = { id: "ma-geist", profil: PROFIL_MITARBEITER, sicht: "gibtsnicht" };
+    expect(fehlendIn([...alle, geist], maSichten())).toEqual(["ma-geist → mitarbeiter/gibtsnicht"]);
   });
   it("côté inventaire dérivé (APP-STRUKTUR-LAUF-4, né de seiten-abdeckung et du code) : la vue y est", () => {
     const struktur = JSON.parse(lesen("docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json"));
