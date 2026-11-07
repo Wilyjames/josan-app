@@ -186,7 +186,7 @@ const _faelle = {
     // L'identite d'une reponse est la meme qu'au 23.09 : la main, le texte, le
     // jour et le domaine.
     const gleich = (x) => x && x.wer === neue.wer && x.text === neue.text
-      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "");
+      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "") && !x.zurueckgezogen; // 07.11.2026 · LAUF 4 D-IDEM ㉕ : une reponse RETIREE n est pas un double envoi — elle se redit (@rueckweg, l.219)
     if (bisher.findIndex(gleich) >= 0)
       return { ...r, fall: { ...r.fall, antwort: bisher }, schon: true };
     // 16.10.2026 · BUGS-947 S130-4 — LE FIL S'ECRIT SUR CE QUI EST RANGE,
