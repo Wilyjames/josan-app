@@ -33,8 +33,18 @@ const soll = () => ({
 });
 const passt = (ist) => JSON.stringify({ matrix: ist.matrix, standard: [...ist.standard].sort() }) === JSON.stringify(soll());
 
-async function mit(sql) {
+// 07.11.2026 (train 24) : la prod porte 20261106150400 (dispoteam), dont la partie ④bis sème DÉJÀ
+// la même paire et le même standard, avec « on conflict do nothing ». Dans la base complète,
+// 100100 n'a donc plus d'effet, et ses mutants ne pourraient rien changer. Pour juger 100100 sur SON
+// contenu, ①–④ jouent dans le monde « sans le semis de 150400 ④bis » : ce sont exactement les lignes
+// de son rollback (150400, l. 56), le reste de 150400 (la garde) restant posé. Le cas ⑤ constate,
+// par une assertion vraie, que 150400 porte la paire et que 100100 n'y ajoute rien.
+const OHNE_150400_SEMIS = `delete from public.app_state_schreibmatrix where grundschluessel = 'state:dispomsgs' and bereich = 'nachrichten';
+  delete from public.app_state_bereich_standard where bereich = 'nachrichten'
+    and not exists (select 1 from public.app_state_schreibmatrix m where m.bereich = 'nachrichten');`;
+async function mit(sql, { leer = true } = {}) {
   const db = await VORL.clone();
+  if (leer) await db.exec(OHNE_150400_SEMIS);
   if (sql) await db.exec(sql);
   const r = await zeilen(db);
   await db.close();
@@ -67,6 +77,17 @@ describe("20261107100100 · la matrice d'écriture suit le code pour state:dispo
     const eins = await mit(OHNE ? null : SQL);
     const zwei = await mit(OHNE ? null : SQL + "\n" + SQL);
     expect(zwei).toEqual(eins);
+  });
+
+  it("⑤ en prod, 150400 porte déjà la paire : la base complète la sème sans 100100, et 100100 n'y ajoute rien", { timeout: 120000 }, async () => {
+    const ohneMig = await mit(null, { leer: false });
+    const mitMig = await mit(SQL, { leer: false });
+    expect(passt(ohneMig)).toBe(true);
+    expect(mitMig).toEqual(ohneMig);
+    // et le monde de ①–④ est bien sans la paire : sinon les mutants ne jugeraient rien
+    const leer = await mit(null);
+    expect(leer.matrix).toEqual([]);
+    expect(passt(leer)).toBe(false);
   });
 
   it("④ chaque mutant est tué", async () => {
