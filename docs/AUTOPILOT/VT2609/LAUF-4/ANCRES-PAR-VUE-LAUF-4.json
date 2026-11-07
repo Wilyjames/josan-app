@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T19:10:18.173Z",
+ "erzeugtAm": "2026-11-07T18:47:32.599Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3143,
+  "ancresDansLeCode": 3163,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -32037,7 +32037,7 @@
    {
     "anker": "team.chat.laedt",
     "datei": "src/modules/dispoteam/components/TeamChat.jsx",
-    "zeile": 41
+    "zeile": 44
    },
    {
     "anker": "team.filter.",
@@ -32048,6 +32048,101 @@
     "anker": "team.filter.leer",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
     "zeile": 137
+   },
+   {
+    "anker": "team.gruppe",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.gruppe.bearbeiten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "team.gruppe.bestaetigen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "team.gruppe.bestaetigt",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.gruppe.faden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "team.gruppe.fenster",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "team.gruppe.kandidaten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "team.gruppe.mitbest",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "team.gruppe.mitglieder",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "team.gruppe.nachricht",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 111
+   },
+   {
+    "anker": "team.gruppe.name",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "team.gruppe.offen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.gruppe.senden",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.gruppe.speichern",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 200
+   },
+   {
+    "anker": "team.gruppe.text",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "team.gruppe.typ.",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 182
+   },
+   {
+    "anker": "team.gruppe.verwalten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "team.gruppen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "team.gruppen.neu",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 43
    },
    {
     "anker": "team.push",
