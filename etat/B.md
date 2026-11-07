@@ -863,3 +863,9 @@
 - PROD = bde9809ca (manifeste 100300). Triggers : un seul « Bus B 8 min » (22:17Z) + la veille. OK.
 - B.k4 Plan P1 f0da8cbd74 → C.rel-k4 (CSS seul, réversible) ; P2 en cours, avec une preuve du bandeau « offen » demandée.
 - Fenêtres actives : B.ma3 (tête 2 des rouges, attend les décisions de A), B.dispo (correctif MJ-D1 de Stunden), B.k4 (P2), B.ma2 (attend le verdict 🎤).
+
+## 22:20Z
+- PROD = d853e899c1 (k4-2 Team Für dich déployé). Base de toute tête.
+- Wilfrid OUI pour chat-plus → B.ma2 : fusion de d853e899c1 puis 2 têtes (a/b) à A ; ensuite wache1 (iii) migration 20261108221000 coord/wache1-klassen ; ensuite RSVP.
+- B.ma3 : rollen-inventar-dispo (fusion + régénération des artefacts) EN PREMIER, puis la tête 2 sans wache1, puis mtTFoto.
+- dl9l : B.k4 (Plan P2/P3 + Uhrzeit geändert, héros et recherche, Gesendet, Tausch) ; B.k5 OUVERTE (Sakra, groupes, Unterweisung, Brett, cartes à faire). Heures demandées.
