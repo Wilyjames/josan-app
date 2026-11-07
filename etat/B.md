@@ -888,3 +888,4 @@
 - chat-plus (a) c4832d03e + (b) 3f75cbe94 : fusion ACCEPTÉE (68cj) → PRÊTS, signalés à A.
 - Plan 2bbbc4ad4b REJETÉ (C.rel-cets v2sn, M-1 titre de carte) → B.k4 corrige.
 - B.k5 : J1, J2 (vecw) et J3 accordés. B.k8 OUVERTE pour P3 (cartes à faire).
+- 23:05Z P3 cartes à faire DÉJÀ faites par B.k5 (bc7c15687f, J1 à J3 posés) → B.k8 ARCHIVÉE sans travail. B.k5 fait le RENDU P3 ; Rückgabe et Nachweise restent cachés faute de source (Dispo/Material en pause).
