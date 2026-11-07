@@ -869,3 +869,4 @@
 - Wilfrid OUI pour chat-plus → B.ma2 : fusion de d853e899c1 puis 2 têtes (a/b) à A ; ensuite wache1 (iii) migration 20261108221000 coord/wache1-klassen ; ensuite RSVP.
 - B.ma3 : rollen-inventar-dispo (fusion + régénération des artefacts) EN PREMIER, puis la tête 2 sans wache1, puis mtTFoto.
 - dl9l : B.k4 (Plan P2/P3 + Uhrzeit geändert, héros et recherche, Gesendet, Tausch) ; B.k5 OUVERTE (Sakra, groupes, Unterweisung, Brett, cartes à faire). Heures demandées.
+- 22:25Z B.k4 P2 721e410fdb → C.rel-k4. Plan : (1) P3 1h45, (3) Gesendet 3h30, (4) Tausch en attente de la décision de A. B.k6 OUVERTE pour (2) héros + recherche (~4h). Heures transmises à A.
