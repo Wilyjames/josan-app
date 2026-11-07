@@ -100,6 +100,9 @@ function MaTeamHeldInnen({ alleSchichten, me, tt = (s) => s, nurLesen = false, t
 
 // Le même client que le reste de l'app (data/queryClient.js) : le héros ne dépend pas du provider de l'hôte.
 export function MaTeamHeld(props) {
+  // Nur-Ansicht (= viewAs) : `fuerDich` et `uebersicht` lisent auth.uid(), donc le compte CONNECTÉ, pas le
+  // Mitarbeiter regardé — on ne monte rien (modèle k5 d48e0813a8). Les hooks vivent dans l'Innen.
+  if (props.nurLesen) return null;
   return <QueryClientProvider client={queryClient}><MaTeamHeldInnen {...props} /></QueryClientProvider>;
 }
 
