@@ -591,3 +591,10 @@
 ## 14:14Z — Ordre Wilfrid : redesign sur la prod
 - DEMANDE à A : un compte test en prod pour B.design, en lecture seule. Les identifiants ne passent pas par le bus : A les remet à Wilfrid.
 - B.design prévenu des règles : aucune donnée réelle recopiée, aucune écriture en prod.
+
+## 14:15Z
+- B.dispo : RENDU de l étape 3 T2-a envoyé à C.rel-dt (2d93e2d27, voie hotfix, merge-tree contre d04b54d73 propre, droits-fuites aucun). Il passe à l étape 4.
+- B.k4 : 2a corrigé + 2b d162ffdef en relecture ; 2d ACCEPTÉ ; reste 2e.
+- B.notif : S4 63c2290b6 ACCEPTÉ par C.aud-notif, la condition du train 26 est levée. Archivage au prochain passage.
+- B.ckns : a demandé à A les migrations 208000 et 208100.
+- B.design : accès prod décidé (compte test demandé à A).
