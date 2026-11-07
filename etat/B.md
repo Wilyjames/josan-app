@@ -277,3 +277,9 @@
 - Nouveaux RENDU : K12 paquet 1 d588de8f6 ; ANC1 paquet 1 cbc44d8cd ; CET 2 8d41ddbf7 et CET 3 60c25514e ; lohn-mineurs T2 8929ad72a chez C.rel-lohn.
 - Train 25 e6c1f9233 : 7 tables kontrollen à régénérer et le test ⑦ rouge. Signalé à A.t24 et à B.t25.
 - K4 : la famille sakraMeldung est donnée par B.cet. Questions M4 et D-IDEM posées à A (8jc3).
+
+## 08:26Z — décisions A (yiai)
+- M4 et D-IDEM ouverts. T2-a accordé à B.dispo. Le rejeu K2 viendra après l'acceptation de K4, CET-S et ANC1.
+- Verdicts : logo ACCEPTÉ ; K2 ACCEPTÉ ; doku 8d964243f ACCEPTÉ ; lohn T2 REJETÉ (ESLint seulement) ; CET 2+3 : incréments acceptés, têtes en attente du 1-bis.
+- 6 réponses de Wilfrid reçues par B.design et relayées à B.dispo. 4 questions restent, transmises à A.
+- CET recyclée (session …LH1UsyHLEQNJmQhYKE).
