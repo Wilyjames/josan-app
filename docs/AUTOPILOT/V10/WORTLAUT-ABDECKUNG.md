@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-07 10:37.
+Compile le 2026-11-07 11:14.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 529 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 128 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 529, 126 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -71,7 +71,6 @@ aller lire, et le compte ne doit pas monter en silence.
 78 · LE BLOC 27 (OPTIMISATION DES MENUS) EST SAUTÉ.
 80 · LES SCÉNARIOS DU 27b SIMULENT LES CONDITIONS RÉELLES ET
 81 · BLOC 27b = TEST GLOBAL + AUDIT EN DÉTAIL DE TOUTE L'APPLICATION.
-82 · TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER.
 86 · LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN.
 87 · BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
 88 · LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT.
@@ -89,7 +88,6 @@ aller lire, et le compte ne doit pas monter en silence.
 105 · L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE.
 106 · LA SAISIE QUI S'EFFACE TOUTE SEULE — BUG RÉEL, CORRIGÉ À LA RACINE.
 107 · LES NUMÉROS DE FACTURATION DANS LE BAUSTELLENKASTEN.
-108 · PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ.
 109 · L'IST SE CORRIGE À LA MAIN — ET LE MATÉRIEL A SON UNITÉ.
 110 · LE GROS WARNUNG — LN ET TANKBELEG INEXISTANTS, TANT QUE PAS BEARBEITET.
 111 · LE REGISTRE FUSIONNE CE QUI VA ENSEMBLE — CLASSEMENT STRICT.
@@ -253,7 +251,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 79 | BLOC 27b PRÉCISÉ : 50 SCÉNARIOS PAR MODULE, CORRIGER JUSQU'À CE QUE ÇA MARCHE. | code | METHODE-v10 | 1 | — |
 | 80 | LES SCÉNARIOS DU 27b SIMULENT LES CONDITIONS RÉELLES ET | Revier seul | METHODE-v10 | 0 | — |
 | 81 | BLOC 27b = TEST GLOBAL + AUDIT EN DÉTAIL DE TOUTE L'APPLICATION. | Revier seul | METHODE-v10 | 0 | — |
-| 82 | TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER. | Revier seul | METHODE-v10 | 0 | — |
+| 82 | TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER. | code | METHODE-v10 | 2 | — |
 | 83 | L'AUDIT SE FAIT PAR PROFIL — TOUS LES PROFILS, TOUTES LEURS | code | R6 | 11 | — |
 | 84 | APRÈS LES PROFILS : 100 SCÉNARIOS « VIE QUOTIDIENNE » EN PLUS. | code | METHODE-v10 | 1 | — |
 | 85 | TESTER AUSSI : NOTIFICATIONS, SYNCHRONISATION, CHATS, ETC. | code | R17 | 1 | — |
@@ -279,7 +277,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 105 | L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE. | Revier seul | R19 | 0 | — |
 | 106 | LA SAISIE QUI S'EFFACE TOUTE SEULE — BUG RÉEL, CORRIGÉ À LA RACINE. | Revier seul | R19 | 0 | — |
 | 107 | LES NUMÉROS DE FACTURATION DANS LE BAUSTELLENKASTEN. | Revier seul | R19 | 0 | — |
-| 108 | PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ. | Revier seul | R19 | 0 | — |
+| 108 | PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ. | code | R19 | 1 | — |
 | 109 | L'IST SE CORRIGE À LA MAIN — ET LE MATÉRIEL A SON UNITÉ. | Revier seul | R10 | 0 | — |
 | 110 | LE GROS WARNUNG — LN ET TANKBELEG INEXISTANTS, TANT QUE PAS BEARBEITET. | Revier seul | R2 | 0 | — |
 | 111 | LE REGISTRE FUSIONNE CE QUI VA ENSEMBLE — CLASSEMENT STRICT. | Revier seul | R19 | 0 | — |
@@ -447,7 +445,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 281 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 285 | LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 286 | LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR | code+dossier | — | 17 | REPRISE-ET-FENETRES-2026-10-01 |
-| 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | code+dossier | — | 22 | REPRISE-ET-FENETRES-2026-10-01 |
+| 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | code+dossier | — | 25 | REPRISE-ET-FENETRES-2026-10-01 |
 | 288 | IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 289 | LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON | code+dossier | — | 2 | REPRISE-ET-FENETRES-2026-10-01 |
 | 290 | LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1 | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |

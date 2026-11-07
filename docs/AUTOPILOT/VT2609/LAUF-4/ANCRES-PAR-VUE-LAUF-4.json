@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T09:47:37.336Z",
+ "erzeugtAm": "2026-11-07T10:24:31.084Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,12 +13,12 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3093,
+  "ancresDansLeCode": 3109,
   "vues": 77,
-  "ancresIntrouvables": 222,
-  "avecCandidate": 54,
-  "sansCandidate": 168,
-  "lecturesConcernees": 531,
+  "ancresIntrouvables": 216,
+  "avecCandidate": 50,
+  "sansCandidate": 166,
+  "lecturesConcernees": 509,
   "lecturesTotales": 13860
  },
  "parVue": {
@@ -8230,17 +8230,17 @@
    {
     "anker": "chefin-bericht-archivieren",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 994
+    "zeile": 1002
    },
    {
     "anker": "chefin-bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 930
+    "zeile": 938
    },
    {
     "anker": "chefin-bericht-wiederherstellen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 1031
+    "zeile": 1039
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -8270,47 +8270,47 @@
    {
     "anker": "gf-bericht-leser",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 898
+    "zeile": 906
    },
    {
     "anker": "gf.abteilungen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 628
+    "zeile": 636
    },
    {
     "anker": "gf.aufgabe",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 386
+    "zeile": 390
    },
    {
     "anker": "gf.aufgabe-neu",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 390
+    "zeile": 394
    },
    {
     "anker": "gf.aufgabe-zuweisen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 413
+    "zeile": 417
    },
    {
     "anker": "gf.bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 938
+    "zeile": 946
    },
    {
     "anker": "gf.berichte",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 920
+    "zeile": 928
    },
    {
     "anker": "gf.gesamtlage",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 507
+    "zeile": 515
    },
    {
     "anker": "gf.ma-dashboard",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 683
+    "zeile": 691
    },
    {
     "anker": "kompass",
@@ -8390,7 +8390,7 @@
    {
     "anker": "kompass-gfcockpit",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 500
+    "zeile": 508
    },
    {
     "anker": "kompass-leer",
@@ -8455,12 +8455,12 @@
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "koordination.koordination.bericht-loeschen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 995
+    "zeile": 1003
    },
    {
     "anker": "lade.wache",
@@ -9042,6 +9042,11 @@
     "anker": "einsatzleiter-cockpit-accueil",
     "datei": "src/legacy/App.jsx",
     "zeile": 6362
+   },
+   {
+    "anker": "einsatzleiter-cockpit-ist-zeiten",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 6436
    }
   ],
   "datencenter": [
@@ -11430,17 +11435,17 @@
    {
     "anker": "chefin-bericht-archivieren",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 994
+    "zeile": 1002
    },
    {
     "anker": "chefin-bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 930
+    "zeile": 938
    },
    {
     "anker": "chefin-bericht-wiederherstellen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 1031
+    "zeile": 1039
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -11470,47 +11475,47 @@
    {
     "anker": "gf-bericht-leser",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 898
+    "zeile": 906
    },
    {
     "anker": "gf.abteilungen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 628
+    "zeile": 636
    },
    {
     "anker": "gf.aufgabe",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 386
+    "zeile": 390
    },
    {
     "anker": "gf.aufgabe-neu",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 390
+    "zeile": 394
    },
    {
     "anker": "gf.aufgabe-zuweisen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 413
+    "zeile": 417
    },
    {
     "anker": "gf.bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 938
+    "zeile": 946
    },
    {
     "anker": "gf.berichte",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 920
+    "zeile": 928
    },
    {
     "anker": "gf.gesamtlage",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 507
+    "zeile": 515
    },
    {
     "anker": "gf.ma-dashboard",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 683
+    "zeile": 691
    },
    {
     "anker": "kompass",
@@ -11590,7 +11595,7 @@
    {
     "anker": "kompass-gfcockpit",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 500
+    "zeile": 508
    },
    {
     "anker": "kompass-leer",
@@ -11655,12 +11660,12 @@
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "koordination.koordination.bericht-loeschen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 995
+    "zeile": 1003
    },
    {
     "anker": "lade.wache",
@@ -11880,6 +11885,11 @@
     "anker": "finanzen",
     "datei": "src/legacy/App.jsx",
     "zeile": 17267
+   },
+   {
+    "anker": "statistiker-finanzen-rechnung",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 17445
    }
   ],
   "fuel": [
@@ -11929,6 +11939,11 @@
     "zeile": 577
    },
    {
+    "anker": "kraftstoff-auswertung-berechnen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15291
+   },
+   {
     "anker": "kraftstoff-belegverlust",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 357
@@ -11959,6 +11974,11 @@
     "zeile": 250
    },
    {
+    "anker": "kraftstoff-parametres",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15314
+   },
+   {
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 392
@@ -11987,6 +12007,11 @@
     "anker": "kraftstoff-tankbeleg-pruefen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 201
+   },
+   {
+    "anker": "kraftstoff-whatsapp-bericht",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15292
    },
    {
     "anker": "kraftstoff-wieder-oeffnen",
@@ -15960,17 +15985,17 @@
    {
     "anker": "chefin-bericht-archivieren",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 994
+    "zeile": 1002
    },
    {
     "anker": "chefin-bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 930
+    "zeile": 938
    },
    {
     "anker": "chefin-bericht-wiederherstellen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 1031
+    "zeile": 1039
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -16000,47 +16025,47 @@
    {
     "anker": "gf-bericht-leser",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 898
+    "zeile": 906
    },
    {
     "anker": "gf.abteilungen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 628
+    "zeile": 636
    },
    {
     "anker": "gf.aufgabe",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 386
+    "zeile": 390
    },
    {
     "anker": "gf.aufgabe-neu",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 390
+    "zeile": 394
    },
    {
     "anker": "gf.aufgabe-zuweisen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 413
+    "zeile": 417
    },
    {
     "anker": "gf.bericht-lesen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 938
+    "zeile": 946
    },
    {
     "anker": "gf.berichte",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 920
+    "zeile": 928
    },
    {
     "anker": "gf.gesamtlage",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 507
+    "zeile": 515
    },
    {
     "anker": "gf.ma-dashboard",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 683
+    "zeile": 691
    },
    {
     "anker": "kompass",
@@ -16120,7 +16145,7 @@
    {
     "anker": "kompass-gfcockpit",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 500
+    "zeile": 508
    },
    {
     "anker": "kompass-leer",
@@ -16185,12 +16210,12 @@
    {
     "anker": "koordination.gf.geld-nicht-gemessen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 514
+    "zeile": 522
    },
    {
     "anker": "koordination.koordination.bericht-loeschen",
     "datei": "src/modules/koordination/components/GfCockpit.jsx",
-    "zeile": 995
+    "zeile": 1003
    },
    {
     "anker": "lade.wache",
@@ -23688,6 +23713,11 @@
     "zeile": 21827
    },
    {
+    "anker": "mitarbeiter-unterkunft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20162
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -24017,9 +24047,19 @@
     "zeile": 19
    },
    {
+    "anker": "material-artikel-anlegen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15863
+   },
+   {
     "anker": "material-artikel-ausgeben",
     "datei": "src/modules/material/components/MaterialBaustellen.jsx",
     "zeile": 221
+   },
+   {
+    "anker": "material-artikel-supprimer",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15898
    },
    {
     "anker": "material-artikel-zurueck",
@@ -24062,6 +24102,11 @@
     "zeile": 279
    },
    {
+    "anker": "material-bedarf-historie",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15701
+   },
+   {
     "anker": "material-engpass-avant-einsatz",
     "datei": "src/legacy/App.jsx",
     "zeile": 15640
@@ -24077,6 +24122,11 @@
     "zeile": 242
    },
    {
+    "anker": "material-kaskade-storno",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15635
+   },
+   {
     "anker": "material-kpi-",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 842
@@ -24090,6 +24140,11 @@
     "anker": "material-lage-reutilisation",
     "datei": "src/modules/material/components/MaterialLage.jsx",
     "zeile": 114
+   },
+   {
+    "anker": "material-message-equipe-jour",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15380
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -24180,6 +24235,11 @@
     "anker": "material-vorschlaege-radar",
     "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
     "zeile": 214
+   },
+   {
+    "anker": "material-woche-position-editer",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15690
    },
    {
     "anker": "material.ausgabe-buchen",
@@ -25698,6 +25758,11 @@
     "anker": "teamleiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
     "zeile": 377
+   },
+   {
+    "anker": "unterkunft-msgs",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 13817
    }
   ],
   "notation": [
@@ -28319,6 +28384,11 @@
     "zeile": 668
    },
    {
+    "anker": "statistiker-socle-lecture",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 11164
+   },
+   {
     "anker": "verbunden-gehzu",
     "datei": "src/modules/smart/components/VerbundenPanel.jsx",
     "zeile": 50
@@ -29365,7 +29435,7 @@
    {
     "anker": "chefin-nachtrag",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1083
+    "zeile": 1088
    },
    {
     "anker": "lade.wache",
@@ -29430,7 +29500,7 @@
    {
     "anker": "machbarkeit.tor",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 775
+    "zeile": 780
    },
    {
     "anker": "machbarkeit.variante",
@@ -29460,32 +29530,32 @@
    {
     "anker": "pm-baustellen-uebernehmen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 810
+    "zeile": 815
    },
    {
     "anker": "pm-projekt-anlegen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 448
+    "zeile": 453
    },
    {
     "anker": "pm-projekt-bearbeiten",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 622
+    "zeile": 627
    },
    {
     "anker": "pm-projekt-loeschen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 688
+    "zeile": 693
    },
    {
     "anker": "projekte",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 427
+    "zeile": 432
    },
    {
     "anker": "projekte.baustellen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 786
+    "zeile": 791
    },
    {
     "anker": "projekte.budget.ohne-preis",
@@ -29495,72 +29565,72 @@
    {
     "anker": "projekte.marge.nicht-messbar",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 754
+    "zeile": 759
    },
    {
     "anker": "projekte.nachtraege",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1023
+    "zeile": 1028
    },
    {
     "anker": "projekte.nachtrag-aendern",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1164
+    "zeile": 1169
    },
    {
     "anker": "projekte.nachtrag-aendern-form",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1172
+    "zeile": 1177
    },
    {
     "anker": "projekte.nachtrag-erfassen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1013
+    "zeile": 1018
    },
    {
     "anker": "projekte.nachtrag-kandidaten",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 961
+    "zeile": 966
    },
    {
     "anker": "projekte.nachtrag-pdf",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1122
+    "zeile": 1127
    },
    {
     "anker": "projekte.nachtrag-status",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 1124
+    "zeile": 1129
    },
    {
     "anker": "projekte.preiskatalog.",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 647
+    "zeile": 652
    },
    {
     "anker": "projekte.projekt",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 519
+    "zeile": 524
    },
    {
     "anker": "projekte.soll",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 834
+    "zeile": 839
    },
    {
     "anker": "projekte.titel",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 668
+    "zeile": 673
    },
    {
     "anker": "projekte.verlauf",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 919
+    "zeile": 924
    },
    {
     "anker": "projekte.zurueck",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "zeile": 691
+    "zeile": 696
    }
   ],
   "psakleidung": [
@@ -32014,6 +32084,11 @@
     "zeile": 37
    },
    {
+    "anker": "master-einladen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19350
+   },
+   {
     "anker": "module.",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 78
@@ -32327,6 +32402,11 @@
     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
     "datei": "src/legacy/App.jsx",
     "zeile": 19369
+   },
+   {
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19303
    },
    {
     "anker": "verwaltung.dokumentregel.",
@@ -37500,7 +37580,7 @@
      "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
      "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3"
     ],
-    "ancresDeLaVue": 21,
+    "ancresDeLaVue": 22,
     "candidates": [
      {
       "anker": "postfach.fil-archivieren.",
@@ -37548,17 +37628,17 @@
      {
       "anker": "chefin-bericht-archivieren",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 994
+      "zeile": 1002
      },
      {
       "anker": "chefin-bericht-lesen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 930
+      "zeile": 938
      },
      {
       "anker": "chefin-bericht-wiederherstellen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 1031
+      "zeile": 1039
      }
     ]
    }
@@ -37574,17 +37654,17 @@
      {
       "anker": "chefin-bericht-archivieren",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 994
+      "zeile": 1002
      },
      {
       "anker": "chefin-bericht-lesen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 930
+      "zeile": 938
      },
      {
       "anker": "chefin-bericht-wiederherstellen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 1031
+      "zeile": 1039
      }
     ]
    }
@@ -37716,17 +37796,17 @@
      {
       "anker": "chefin-bericht-archivieren",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 994
+      "zeile": 1002
      },
      {
       "anker": "chefin-bericht-lesen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 930
+      "zeile": 938
      },
      {
       "anker": "chefin-bericht-wiederherstellen",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 1031
+      "zeile": 1039
      },
      {
       "anker": "datei-vorschau-neuer-tab",
@@ -37778,7 +37858,7 @@
      "2026-12-14|verwaltung|unterweisung|M16#woche3",
      "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3"
     ],
-    "ancresDeLaVue": 23
+    "ancresDeLaVue": 24
    }
   },
   "dg-sicherung": {
@@ -37838,31 +37918,6 @@
       "anker": "verwaltung.dokument-neu",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1320
-     }
-    ]
-   }
-  },
-  "einsatzleiter-cockpit-ist-zeiten": {
-   "cockpit": {
-    "gestes": [
-     "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3"
-    ],
-    "ancresDeLaVue": 3,
-    "candidates": [
-     {
-      "anker": "cockpit.ist-quelle",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6430
-     },
-     {
-      "anker": "einsatzleiter-cockpit-accueil",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6362
-     },
-     {
-      "anker": "cockpit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6341
      }
     ]
    }
@@ -37952,7 +38007,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 597,
+    "ancresDeLaVue": 598,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -38400,7 +38455,7 @@
      {
       "anker": "kompass-gfcockpit",
       "datei": "src/modules/koordination/components/GfCockpit.jsx",
-      "zeile": 500
+      "zeile": 508
      }
     ]
    },
@@ -38605,27 +38660,27 @@
      {
       "anker": "pm-projekt-anlegen",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 448
+      "zeile": 453
      },
      {
       "anker": "pm-projekt-bearbeiten",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 622
+      "zeile": 627
      },
      {
       "anker": "pm-projekt-loeschen",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 688
+      "zeile": 693
      },
      {
       "anker": "projekte",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 427
+      "zeile": 432
      },
      {
       "anker": "projekte.baustellen",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 786
+      "zeile": 791
      },
      {
       "anker": "projekte.budget.ohne-preis",
@@ -38635,7 +38690,7 @@
      {
       "anker": "projekte.marge.nicht-messbar",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 754
+      "zeile": 759
      }
     ]
    },
@@ -39039,7 +39094,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 597,
+    "ancresDeLaVue": 598,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -39492,17 +39547,6 @@
     ]
    }
   },
-  "master-einladen": {
-   "konto": {
-    "gestes": [
-     "2026-12-09|verwaltung|comptes-list|liste#v3",
-     "2026-12-09|verwaltung|comptes-inviter|M09#v3",
-     "2026-12-09|verwaltung|comptes-reinviter|M09#v3",
-     "2026-12-09|verwaltung|comptes-setrole-refus|M09#v3"
-    ],
-    "ancresDeLaVue": 7
-   }
-  },
   "meine-berichte": {
    "todos": {
     "gestes": [
@@ -39629,7 +39673,7 @@
      "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
      "2026-12-10|lohn|chat-antwort|M06#woche3"
     ],
-    "ancresDeLaVue": 21
+    "ancresDeLaVue": 22
    }
   },
   "mitarbeiter-chat-schicht": {
@@ -39787,69 +39831,6 @@
     ]
    }
   },
-  "mitarbeiter-unterkunft": {
-   "ma-tab:profil": {
-    "gestes": [
-     "2026-11-26|unterkunft|funktion|uh-r4#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-einquartieren#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-belegung-datum#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-auszieht-heute#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "ma:profil": {
-    "gestes": [
-     "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle"
-    ],
-    "ancresDeLaVue": 23,
-    "candidates": [
-     {
-      "anker": "ma-unterkunft-kommend",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 43
-     },
-     {
-      "anker": "ma-unterkunft-kommend.eintrag",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 46
-     },
-     {
-      "anker": "ma-unterkunft-problem",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20149
-     },
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     },
-     {
-      "anker": "mitarbeiter-lohnabrechnung",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21679
-     },
-     {
-      "anker": "mitarbeiter-meine-daten",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21684
-     },
-     {
-      "anker": "mitarbeiter-nachweise",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21769
-     },
-     {
-      "anker": "mitarbeiter-sprache-notfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21827
-     }
-    ]
-   }
-  },
   "mitarbeiter-urlaub": {
    "antr (KOMMUNIKATION › Anträge)": {
     "gestes": [
@@ -39893,37 +39874,37 @@
      {
       "anker": "chefin-nachtrag",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1083
+      "zeile": 1088
      },
      {
       "anker": "projekte.nachtrag-aendern",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1164
+      "zeile": 1169
      },
      {
       "anker": "projekte.nachtrag-aendern-form",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1172
+      "zeile": 1177
      },
      {
       "anker": "projekte.nachtrag-erfassen",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1013
+      "zeile": 1018
      },
      {
       "anker": "projekte.nachtrag-kandidaten",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 961
+      "zeile": 966
      },
      {
       "anker": "projekte.nachtrag-pdf",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1122
+      "zeile": 1127
      },
      {
       "anker": "projekte.nachtrag-status",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 1124
+      "zeile": 1129
      }
     ]
    }
@@ -39975,39 +39956,6 @@
       "zeile": 1246
      }
     ]
-   }
-  },
-  "statistiker-finanzen-rechnung": {
-   "finanzen": {
-    "gestes": [
-     "2026-11-28|master|ansicht-oeffnen|finanzen#v3",
-     "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
-     "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
-     "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
-    ],
-    "ancresDeLaVue": 1,
-    "candidates": [
-     {
-      "anker": "finanzen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 17267
-     }
-    ]
-   }
-  },
-  "statistiker-socle-lecture": {
-   "ma-tab:plan": {
-    "gestes": [
-     "2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "postfach": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3"
-    ],
-    "ancresDeLaVue": 123
    }
   },
   "teamleiter-eskalation-aufgabe-fallige": {
@@ -40415,58 +40363,6 @@
       "anker": "verwaltung.dokument-geprueft",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1397
-     }
-    ]
-   }
-  },
-  "verwaltung-stamm-nouveau-mitarbeiter": {
-   "stamm": {
-    "gestes": [
-     "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
-     "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
-     "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
-    ],
-    "ancresDeLaVue": 118,
-    "candidates": [
-     {
-      "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19369
-     },
-     {
-      "anker": "stammdaten.mitarbeiter",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19280
-     },
-     {
-      "anker": "stammdaten.mitarbeiter-suche",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19301
-     },
-     {
-      "anker": "stamm.kraftstoff-parameter-lesend",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 18970
-     },
-     {
-      "anker": "stamm.ma-eintritt",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19331
-     },
-     {
-      "anker": "stammdaten.alle_rechte",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19279
-     },
-     {
-      "anker": "stammdaten.fiche-luecken",
-      "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
-      "zeile": 17
-     },
-     {
-      "anker": "stammdaten.funktionen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19425
      }
     ]
    }

@@ -6476,10 +6476,10 @@
    "text": "Tim Reuter : une fiche d'article d'inventaire (création ou modification complète du formulaire) dans state:material.inventar (materialRepository.inventarSpeichern), passage du geste",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -6559,10 +6559,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -6666,10 +6666,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -27951,10 +27951,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarLoeschen : refus",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -28042,10 +28042,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarSpeichern : refus",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -32812,10 +32812,10 @@
    "text": "Tim Reuter tente materialRepository.inventarLoeschen sans motif : refus (une fiche d'article supprimée avec ses Bewegungen et ses Rückgaben, plus une pierre tombale (geloeschteStammdaten) si c'est un article de Stammdaten)",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -32976,10 +32976,10 @@
    "text": "Tim Reuter : une fiche d'article supprimée avec ses Bewegungen et ses Rückgaben, plus une pierre tombale (geloeschteStammdaten) si c'est un article de Stammdaten (materialRepository.inventarLoeschen), passage du geste",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -33062,10 +33062,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -33164,10 +33164,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"

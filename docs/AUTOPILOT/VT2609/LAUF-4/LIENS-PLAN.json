@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T09:47:08.256Z",
+ "erzeugtAm": "2026-11-07T10:24:04.313Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13860,
-  "ancresIntrouvables": 222
+  "ancresIntrouvables": 216
  },
  "parJour": {
   "2026-11-26": {
@@ -122448,7 +122448,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/modules/diagnose/errorLog.js:185"
+    "src/modules/diagnose/errorLog.js:189"
    ],
    "parCeQuElleAppelle": [
     "ls",
@@ -131928,9 +131928,6 @@
    "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle"
   ],
-  "einsatzleiter-cockpit-ist-zeiten": [
-   "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3"
-  ],
   "einsatzleiter-lohn-suivi-lecture": [
    "2026-11-26|lohn|funktion|lohn-buero-bearbeiten#v3",
    "2026-11-26|lohn|funktion|lohn-buero-corbeille#v3",
@@ -132248,14 +132245,6 @@
    "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
    "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle"
   ],
-  "master-einladen": [
-   "2026-12-09|verwaltung|comptes-inviter|M09#v3",
-   "2026-12-09|verwaltung|comptes-list|liste#v3",
-   "2026-12-09|verwaltung|comptes-reinviter|M09#v3",
-   "2026-12-09|verwaltung|comptes-resetpassword-refus|M09#v3",
-   "2026-12-09|verwaltung|comptes-setactive-refus|M09#v3",
-   "2026-12-09|verwaltung|comptes-setrole-refus|M09#v3"
-  ],
   "meine-berichte": [
    "2026-12-10|gf|ziel-dezember|B08#woche3",
    "2026-12-10|gf|ziel-dezember|M16#woche3",
@@ -132304,14 +132293,6 @@
    "2026-11-27|einsatzleiter|tag-duplizieren|B03#v3",
    "2026-11-28|master|funktion|befehl-r1#v3"
   ],
-  "mitarbeiter-unterkunft": [
-   "2026-11-26|unterkunft|funktion|uh-r4#v3",
-   "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|recht-entzogen|unterkunft.problemMelden#kontrolle"
-  ],
   "mitarbeiter-urlaub": [
    "2026-11-26|teamleiter|funktion|teamleiter-antrag-urlaub#v3",
    "2026-11-27|verwaltung|funktion|verwaltung-urlaub-vorlage#v3",
@@ -132346,18 +132327,6 @@
    "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
-  ],
-  "statistiker-finanzen-rechnung": [
-   "2026-11-28|master|ansicht-oeffnen|finanzen#v3",
-   "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
-   "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
-   "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
-   "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9003-N1#v3",
-   "2026-12-08|lnb|t1-14-leistungszeitraum|RE-VT2609-9007#v3"
-  ],
-  "statistiker-socle-lecture": [
-   "2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3"
   ],
   "teamleiter-eskalation-aufgabe-fallige": [
    "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
@@ -132421,11 +132390,6 @@
    "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
-  ],
-  "verwaltung-stamm-nouveau-mitarbeiter": [
-   "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
-   "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
-   "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
   ],
   "vorschuss-summe-abgezogen": [
    "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
