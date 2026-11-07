@@ -1,0 +1,1570 @@
+{
+ "light-320x568": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 306,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 306,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 88,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-568x320": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 38,
+   "r": 530,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 38,
+   "r": 530,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-360x640": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 346,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 346,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-375x667": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 361,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 361,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-667x375": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 89,
+   "r": 579,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 89,
+   "r": 579,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-390x844": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 376,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 376,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-844x390": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 177,
+   "r": 667,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 177,
+   "r": 667,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-414x896": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 400,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 400,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 88,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-896x414": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 203,
+   "r": 693,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 203,
+   "r": 693,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-768x1024": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 139,
+   "r": 629,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 139,
+   "r": 629,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-1024x768": {
+  "mikro": "TAP → rien",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 122,
+   "r": 902,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 122,
+   "r": 902,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-1280x800": {
+  "mikro": "TAP → rien",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 250,
+   "r": 1030,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 250,
+   "r": 1030,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-1440x900": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 330,
+   "r": 1110,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 330,
+   "r": 1110,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "light-1920x1080": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 570,
+   "r": 1350,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 570,
+   "r": 1350,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 8.82,
+    "play": 6.39
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-320x568": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 306,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 306,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-568x320": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 38,
+   "r": 530,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 38,
+   "r": 530,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-360x640": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 346,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 346,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-375x667": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 361,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 361,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-667x375": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 89,
+   "r": 579,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 89,
+   "r": 579,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-390x844": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 376,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 376,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-844x390": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 177,
+   "r": 667,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 177,
+   "r": 667,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-414x896": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 14,
+   "r": 400,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 14,
+   "r": 400,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-896x414": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 203,
+   "r": 693,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 203,
+   "r": 693,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-768x1024": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 139,
+   "r": 629,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 139,
+   "r": 629,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-1024x768": {
+  "mikro": "TAP → rien",
+  "rangee": {
+   "hors": 0,
+   "h": 44,
+   "w": 44,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 122,
+   "r": 902,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 122,
+   "r": 902,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    44,
+    44
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-1280x800": {
+  "mikro": "TAP → rien",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 250,
+   "r": 1030,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 250,
+   "r": 1030,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-1440x900": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 330,
+   "r": 1110,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 330,
+   "r": 1110,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ },
+ "dark-1920x1080": {
+  "mikro": "TAP → MENU 📎",
+  "rangee": {
+   "hors": 0,
+   "h": 46,
+   "w": 42,
+   "quer": 0
+  },
+  "annul": {
+   "pistes": 1,
+   "vivantes": 0,
+   "saisie": true
+  },
+  "barre": {
+   "l": 570,
+   "r": 1350,
+   "hors": [],
+   "quer": 0,
+   "boutons": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "ecoute": {
+   "l": 570,
+   "r": 1350,
+   "hors": [],
+   "quer": 0,
+   "envoi": "ok",
+   "jeter": "ok",
+   "audio": 1
+  },
+  "apresEnvoi": {
+   "vivantes": 0,
+   "saisie": true
+  },
+  "blase": {
+   "hors": false,
+   "play": [
+    40,
+    40
+   ],
+   "welle": 86,
+   "k": {
+    "dauer": 10.87,
+    "play": 8.97
+   },
+   "quer": 0,
+   "lire": "ok",
+   "etat": "Sprachnachricht abspielen → Pause"
+  },
+  "ko": [
+   "tap🎤"
+  ]
+ }
+}
