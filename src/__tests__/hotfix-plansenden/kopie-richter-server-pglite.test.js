@@ -16,7 +16,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
-import { zelleSichtbar } from "../../modules/einsatzsteuerung/planSenden.js";
+import { zelleSichtbar, zelleBestaetigbar } from "../../modules/einsatzsteuerung/planSenden.js";
 import { wKey } from "../../modules/bestaetigung/logic.js";
 import { packWeek, unpackWeek } from "../../lib/woche.js";
 
@@ -83,6 +83,8 @@ describe("le juge serveur lit la copie envoyée, par personne", () => {
     for (const d of [0, 1, 2, 3]) {
       expect(await sicht(db, d), `jour ${d}`).toBe("ok");
       expect(client(w, d), `client jour ${d}`).toBe(true);
+      expect(zelleBestaetigbar({ week: w, block: w.blocks[0], d, zellName: NAME,
+        waState: { [wKey(TAG, NAME)]: ENVOI }, heute: HEUTE }), `client confirmable ${d}`).toBe(true);
     }
     expect(await sicht(db, 4)).toBe("nach_versand");
     expect(client(w, 4)).toBe(false);
@@ -91,10 +93,12 @@ describe("le juge serveur lit la copie envoyée, par personne", () => {
     const { db } = await welt();
     expect(await sicht(db, 4, "2026-11-20")).toBe("ok");
   }, T);
-  it("témoin transition : un envoi sans aucune copie suit la règle ② d'hier", async () => {
+  it("témoin transition : un envoi sans aucune copie suit la règle ② d'hier (client : visible, non confirmable — 822355e74)", async () => {
     const { db, w } = await welt({ mitKopie: false });
     expect(await sicht(db, 1)).toBe("nach_versand");
-    expect(client(w, 1)).toBe(false);
+    expect(client(w, 1)).toBe(true);
+    expect(zelleBestaetigbar({ week: w, block: w.blocks[0], d: 1, zellName: NAME,
+      waState: { [wKey(TAG, NAME)]: ENVOI }, heute: HEUTE })).toBe(false);
   }, T);
   it("une copie d'un AUTRE sid (jour recopié) ne vaut rien", async () => {
     const { db } = await welt();
