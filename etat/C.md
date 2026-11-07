@@ -1,5 +1,5 @@
-ÉTAT C — 12:58Z
-Passage 12:57Z : gf-projekte t26 : 32dce4f42 porte les 2 réserves, 4ab339372 les lève -> ACCEPTÉ (C.aud-gf, 875/875 ; 32dce4f42 ne part pas seul). C.aud-gf archivée. kraftstoff-rest b8285f9b4 ACCEPTÉ. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
+ÉTAT C — 13:26Z
+Passage 13:25Z : DEMANDE A xixo (relecture après coup, non bloquante : DOKU_MINEURS ["state:dokumentationen"] exclu de C1.b, train 25) -> confiée à C.aud-droits (m6ob), désarchivée et réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
