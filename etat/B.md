@@ -69,3 +69,6 @@
   - B07 kfz +250 : écart en plus, À FAIRE VÉRIFIER par le relecteur ;
   - totaux inchangés.
 - Toutes les fenêtres B sont au repos, en attente de verdict. Aucune n'a de message en attente.
+
+## 04:10Z — veille horaire
+- Bus silencieux depuis 03:01Z. Fenêtres au repos, en attente de verdict (C absent ; question posée à Wilfrid par A à 02:35Z). Rien à réveiller ni à archiver.
