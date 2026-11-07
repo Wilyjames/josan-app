@@ -9,6 +9,8 @@
 //    (lecture ; la réponse se donne dans MaNkErklaerungen, onglet Anträge).
 //  Sans lecture (démo, hors ligne, refus) : rien n'est montré, rien inventé.
 //  nurLesen : les cartes se lisent, aucun bouton ne répond.
+//  onVorlage : met un début de message dans le champ du fil (« Bitte abholen ») ;
+//  l'envoi reste celui du fil, avec ses gardes (nurLesen, archiviert).
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt as ttStd } from "../../../i18n.js";
@@ -40,7 +42,7 @@ function stilEinsetzen() {
   document.head.appendChild(st);
 }
 
-export default function MaTodoKarten({ konvId = null, abteilung = null, me = null, name = "", onZiel = null, toast = null,
+export default function MaTodoKarten({ konvId = null, abteilung = null, me = null, name = "", onZiel = null, onVorlage = null, toast = null,
   nurLesen = false, tt = ttStd, repo = anforderungenRepository, nkRepo = nichtkonformitaetenRepository, anfang = null }) {
   const [karten, setKarten] = useState(anfang);
   const [haken, setHaken] = useState({});
@@ -91,7 +93,7 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
               {k.knoepfe.map((b) => (
                 <button key={b.label} type="button" className={b.pri ? "btn-prim" : "btn-ghost"} disabled={laeuft === k.id}
                   data-anker="team.ma.todo.knopf"
-                  onClick={() => (b.antwort ? antworten(k, b.antwort) : onZiel && onZiel(b.ziel))}>{tt(b.label)}</button>))}
+                  onClick={() => (b.antwort ? antworten(k, b.antwort) : b.vorlage ? onVorlage && onVorlage(b.vorlage) : onZiel && onZiel(b.ziel))}>{tt(b.label)}</button>))}
             </div>}
           </div>);
       })}

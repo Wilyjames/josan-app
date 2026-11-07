@@ -10,7 +10,9 @@
 //   - Erklärung senden → onglet Anträge (MaNkErklaerungen, sa porte) ;
 //   - Jetzt zurückbringen → onglet Material (le retour existant) ;
 //   - Nachweise hochladen → Profil (Meine Nachweise).
-//  « Bitte abholen » : aucune porte aujourd'hui → pas de bouton (question à B).
+//  « Bitte abholen » (décision B, option a) : prérempli « Bitte abholen: <Artikel> »
+//   dans le champ du fil Material — la MA relit, change, et envoie elle-même
+//   par le même envoi que tout message (mêmes gardes ; rien ne part sans son geste).
 //  Le Mitarbeiter ne lit jamais « Aufgabe » (v23).
 // ============================================================
 import { ANFORDERUNG_TYP } from "../../anforderungen/index.js";
@@ -107,7 +109,8 @@ export function rueckgabeKarte(p) {
     zeilen: ["Zurück bis " + s(p.rueckgabeBis).slice(0, 10).split("-").reverse().join(".")],
     frist: "", dringend: false, erinnert: false,
     konv: null, abteilung: "material",
-    punkte: [], erledigtePunkte: [], knoepfe: [ziel(KARTEN_TEXT.zurueck, "material")],   // « Bitte abholen » : pas de porte
+    punkte: [], erledigtePunkte: [],
+    knoepfe: [ziel(KARTEN_TEXT.zurueck, "material"), { label: KARTEN_TEXT.abholen, vorlage: KARTEN_TEXT.abholen + ": " + (s(p.name) || "Material"), pri: false }],
   };
 }
 

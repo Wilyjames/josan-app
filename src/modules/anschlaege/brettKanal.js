@@ -30,6 +30,7 @@ const CSS = `
 .brk-pfeil{flex:0 0 auto;color:var(--tx-muted)}
 .brk-fenster{max-width:min(640px,100%);width:100%}
 .brk-fenster .ma-anschlaege{margin:0;max-height:none}
+.brk-fenster .ma-an-head{display:none}
 .brk-hinweis{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--t-klein,13px);overflow-wrap:anywhere}
 .brk-fuss{display:flex;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-top:1px solid var(--linie);color:var(--tx-muted);font-size:var(--t-klein,13px);text-align:center;overflow-wrap:anywhere}
 .brk-fenster [data-anker="team.ma.brett.gelesen"]{min-height:var(--tap,44px);padding:8px 14px;border-radius:12px;background:var(--brand,var(--tinte));color:var(--on-brand,var(--flaeche));font-weight:var(--fw-stark,700);text-decoration:none;white-space:normal}

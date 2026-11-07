@@ -585,7 +585,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
 
       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
-      <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} nurLesen={nurLesen} />
+      <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
         {konv.list.length ? konv.list.map((m) => {
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
           // messages « miens » quand les deux côtés étaient nuls/vides — le
