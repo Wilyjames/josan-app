@@ -39,12 +39,33 @@ const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const DATA = { weeks: [], stammdaten: { mitarbeiter: [{ id: "ma-x", name: "Testa Muster" }] } };
 
 describe("T2-a · écran Team MA", () => {
-  it("① l'onglet du bas s'appelle « Team » (App.jsx L19915)", () => {
+  it("① v20 : la barre est Heute · Plan · Stunden · Team · Tank · Material (J1, App.jsx L19915)", () => {
     const zeilen = lies("../../../legacy/App.jsx").split("\n");
     expect(zeilen).toHaveLength(22521);
-    expect(zeilen[19914]).toContain('["chat",tt("Team"),I.chat]');
-    expect(zeilen[19914]).not.toContain('tt("Chat")');
     // l'id reste « chat » : ancres ma-tab-chat et data-ma-tab inchangées
+    const ids = [...zeilen[19914].matchAll(/\["([a-z]+)",tt\("([^"]+)"\)/g)].map((m) => m[1] + ":" + m[2]);
+    expect(ids).toEqual(["heute:Heute", "plan:Plan", "stunden:Stunden", "chat:Team", "tank:Tank", "material:Material"]);
+  });
+
+  it("① v20 : aucune route ne disparaît ; Profil sur l'avatar, Tank = KraftstoffBereich (J2-J9)", async () => {
+    const z = lies("../../../legacy/App.jsx").split("\n");
+    expect(z[19795]).toContain('data-anker="ma-avatar"');
+    expect(z[19795]).toContain('onClick={()=>setTab("profil")}');
+    expect(z[20004]).toContain('onBeleg={()=>{setTab("tank");}}');
+    expect(z[20011]).toContain("einreichen={nurLesen?null:(z)=>{if(!z)return;if(z.modal)return setModal(z.modal);");
+    expect(z[20011]).toContain('setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()})');
+    expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege key={tab} nur={tab==="tank"?"kraftstoff":null}');
+    expect(z[20022]).toContain('oeffne={tab==="tank"?null:antrOeffne}');
+    expect(z.some((l) => l.includes('{tab==="profil"&&<MaProfil'))).toBe(true);
+    expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
+    expect(z[21384]).toContain("einreichen=null,viewAs,nurLesen=false}){");
+    expect(z[21431]).toContain("einreichen={einreichen}/>");
+    expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){");
+    expect(z[21473]).toContain("const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b);");
+    const { MA_ADRESS_TABS, maAdresseLesen } = await import("../../../lib/navigation/adresse.js");
+    expect([...MA_ADRESS_TABS]).toEqual(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);
+    expect(maAdresseLesen("/ma/tank")).toBe("tank");
+    expect(maAdresseLesen("/ma/antr")).toBe("antr");
   });
 
   it("② routage v16 : chaque entrée va à une Abteilung existante", () => {

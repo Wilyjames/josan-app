@@ -59,7 +59,11 @@ export async function sessionMitarbeiter(page, o, sekunden = 25) {
  *  `data-anker="ma-tab-<id>"`, tiree de l ID de l onglet et jamais de son
  *  libelle : c est elle qu on vise. Le rang ne sert plus que de repli pour
  *  un paquet sans ancre, et il suit ce tableau. */
-export const MA_TAB_IDS = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
+// 07.11.2026 · T2-a v20 : la barre est Heute · Plan · Stunden · Team (id « chat ») · Tank · Material.
+// « antr » et « profil » sortent de la barre mais gardent leur écran et leur adresse /ma/<id>
+// (le Profil s'ouvre aussi par l'avatar `ma-avatar`). Ils restent ici, APRÈS la barre : leur rang
+// ne désigne aucun bouton, et `maTabZu` passe alors par l'adresse (popstate, que l'app écoute).
+export const MA_TAB_IDS = ["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"];
 export const MA_TAB_ANTRAEGE = MA_TAB_IDS.indexOf("antr");
 
 /** `wohin` : l ID de l onglet (« antr », « profil » …) ou son rang dans
@@ -73,7 +77,13 @@ export async function maTabZu(page, idx = MA_TAB_ANTRAEGE) {
   const ok = await page.evaluate(({ id, idx }) => {
     const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
       || document.querySelectorAll("nav.tabbar button")[idx];
-    if (!b) return false;
+    if (!b) {
+      // T2-a v20 : un onglet hors barre (antr, profil) s'ouvre par son adresse.
+      if (!id || !document.querySelector("nav.tabbar")) return false;
+      history.pushState({}, "", "/ma/" + id);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: {} }));
+      return true;
+    }
     b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;

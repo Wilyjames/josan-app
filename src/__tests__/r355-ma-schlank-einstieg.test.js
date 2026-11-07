@@ -31,7 +31,11 @@ describe("R3.5.5 · schlanker MA-Einstieg", () => {
     expect(zeile).toBeTruthy();
     const ausApp = [...zeile.matchAll(/\["([a-z]+)",tt\("([^"]+)"\)/g)].map((m) => [m[1], m[2]]);
     expect(MA_REITER.map((x) => [...x])).toEqual(ausApp);
-    expect(MA_REITER.map(([id]) => id)).toEqual([...MA_ADRESS_TABS]);
+    // 07.11 T2-a v20 (recalage nommé) : la barre a six onglets (Heute · Plan · Stunden · Team · Tank ·
+    // Material) ; « antr » et « profil » sortent de la barre mais GARDENT leur adresse /ma/<onglet>
+    // (notifications tab:"antr", tutoriel, avatar → Profil). La Schale ne prend que la barre ; le reste
+    // passe à la pleine App, comme tout Deep-Link.
+    expect([...MA_REITER.map(([id]) => id), "antr", "profil"]).toEqual([...MA_ADRESS_TABS]);
   });
 
   it("③ Schale nur für den reinen Mitarbeiter ; Zusatzrolle oder andere Rolle → volle App", async () => {
@@ -49,8 +53,10 @@ describe("R3.5.5 · schlanker MA-Einstieg · Route", () => {
   it("④ Schale nur auf /, /ma, /ma/<reiter> ohne Suche und Anker ; sonst volle App", async () => {
     const { schaleFuer } = await import("../ma/maSchale.js");
     const ma = { role: "mitarbeiter" };
-    for (const pathname of ["/", "", "/ma", "/ma/", "/ma/plan", "/ma/profil/"]) expect(schaleFuer(ma, { pathname, search: "", hash: "" })).toBe(true);
-    for (const ort of [{ pathname: "/dispo" }, { pathname: "/ma/unbekannt" }, { pathname: "/ln/12" }, { pathname: "/ma/plan", search: "?dok=7" }, { pathname: "/", hash: "#schicht" }])
+    // 07.11 T2-a v20 (recalage nommé) : /ma/profil n'est plus un onglet de la barre — l'adresse vit
+    // (avatar, notifications) mais s'ouvre dans la pleine App ; /ma/tank est un onglet de la barre.
+    for (const pathname of ["/", "", "/ma", "/ma/", "/ma/plan", "/ma/tank/"]) expect(schaleFuer(ma, { pathname, search: "", hash: "" })).toBe(true);
+    for (const ort of [{ pathname: "/ma/profil/" }, { pathname: "/ma/antr" }, { pathname: "/dispo" }, { pathname: "/ma/unbekannt" }, { pathname: "/ln/12" }, { pathname: "/ma/plan", search: "?dok=7" }, { pathname: "/", hash: "#schicht" }])
       expect(schaleFuer(ma, ort)).toBe(false);
     expect(schaleFuer(ma)).toBe(true); // ohne Ort (Server, Bank) : wie bisher
   });
