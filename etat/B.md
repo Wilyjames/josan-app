@@ -337,3 +337,15 @@
 - Lot rueckzahlung-garde (décision de A, e4rr) confié à B.notation.
 - B.anc1, B.anc3 et B.didem archivées (finies).
 - B.t25 réveillée pour les 5 rouges sichtbar_ab.
+
+## 09:40Z — canal
+- ACCEPTÉS : ANC1 cdf4a9fcd (avec C-1) et ANC3 fa5fcd75b. ANC1 et ANC3 sont closes.
+- RENDU en relecture :
+  - M4 instrument T2 bcaa61e09 (mois clos borné) : le rejeu K2 suit dès son acceptation ;
+  - T2-a étape 2 d173c5cff (barre MA à 6) ;
+  - T2 droits e71e1a4da ;
+  - css m2 eec7b1f00 ;
+  - kosten dfb1b45ba (GF-03 d1/d2) ;
+  - ANC2 f58844754.
+- C : t2droits → C.aud-droits ; t2k → C.rel-dt. L'audit einsatzsteuerung est fini.
+- A a donné à B.t2k le numéro 203050 pour la tâche planifiée (cron).
