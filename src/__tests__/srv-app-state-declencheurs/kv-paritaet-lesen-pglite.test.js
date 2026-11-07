@@ -2,10 +2,15 @@
 //  SRV-APP-STATE-DECLENCHEURS · lot A.sante 222215Z §1 — 20261107100200 :
 //  public.kv_paritaet_lesen(), la parité KV ↔ tables en comptes seulement,
 //  pour la voie read-only. Schéma t23 (dcccbfb32).
-//  ROUGE : SRV_PARITAET_OHNE=1 joue la base sans la migration.
+//  07.11.2026 (A.sante « oeuy ») : v2 20261107100300 — pour un domaine lu en forme
+//  commune (kv_lese_quellen, kv4), la parité de la TABLE RELUE (kv4_paritaet).
+//  ROUGE : SRV_PARITAET_OHNE=1 joue la base sans les deux migrations ;
+//          SRV_PARITAET_V1=1 ne pose que la v1 (100200) : (i) tombe.
 //   (a) sous le rôle read-only (sans aucun autre droit), elle rend tous les
-//       domaines du registre (121 sur t23) ;
-//   (b) chaque domaine = les 5 comptes de l'appel direct de sa fonction ;
+//       domaines des deux registres (miroirs ∪ lecture kv4) ;
+//   (b) chaque domaine = les 5 comptes de l'appel direct de SA source
+//       (kv4_paritaet de sa lecture kv4, sinon la fonction du registre) ;
+//   (i) un écart injecté dans bestaetigung_kv_eintraege donne bestaetigungen.abweichend = 1 ;
 //   (c) un écart injecté dans ist_zeiten donne ist.abweichend = 1 ;
 //   (d) la sortie ne contient que des entiers (fehler : un sqlstate seulement) ;
 //   (e) authenticated, anon et service_role reçoivent un refus ;
@@ -19,7 +24,12 @@ import path from "node:path";
 import { baseAufbauen, setzen } from "../w4/_ma-schreiben.js";
 
 const MIG = "20261107100200_kv_paritaet_lesen.sql";
-const SQL = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+const MIG2 = "20261107100300_kv_paritaet_lesen_lese_quellen.sql";
+const lies = (f) => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8");
+const SQL1 = lies(MIG);
+const SQL2 = lies(MIG2);
+const V1 = process.env.SRV_PARITAET_V1 === "1";
+const SQL = V1 ? SQL1 : SQL1 + "\n" + SQL2;
 const OHNE = process.env.SRV_PARITAET_OHNE === "1";
 const RO = "supabase_read_only_user";
 const FUENF = ["kv", "tabelle", "fehlt", "ueberzaehlig", "abweichend"];
@@ -58,30 +68,38 @@ function nurZahlen(j) {
 }
 
 beforeAll(async () => {
-  VORL = await baseAufbauen({ ohne: [MIG] });
+  VORL = await baseAufbauen({ ohne: [MIG, MIG2] });
   // des données dans un domaine de paie miroité, pour (b) et (c)
-  await VORL.query(`insert into public.app_config (key, value) values ('kv_spiegel', '{"ist": "an"}'::jsonb)
-                    on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || '{"ist": "an"}'::jsonb`);
+  await VORL.query(`insert into public.app_config (key, value) values ('kv_spiegel', '{"ist": "an", "bestaetigungen": "an"}'::jsonb)
+                    on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || '{"ist": "an", "bestaetigungen": "an"}'::jsonb`);
+  await setzen(VORL, "state:conf2", { "KW45_anna arndt": { ts: 1, schichten: { "b0:t1:p0": { st: "ok" } } }, "KW45_bert brandt": { ts: 1, schichten: {} } });
   await setzen(VORL, "state:ist", { "2026-W45_0_1_0": { maId: "anna-a", st: "offen", von: "07:00", bis: "15:00" }, "2026-W45_0_1_1": { maId: "bert-b", st: "ok", von: "06:00", bis: "14:00" } });
 }, 240000);
 
 describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la voie read-only", () => {
   it("(a) sous le rôle read-only, tous les domaines du registre", async () => {
     const db = await welt();
-    const n = Number((await db.query("select count(*) n from public.kv_spiegel_quellen")).rows[0].n);
+    const n = Number((await db.query("select count(*) n from (select domaene from public.kv_spiegel_quellen union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d")).rows[0].n);
+    const n1 = Number((await db.query("select count(*) n from public.kv_spiegel_quellen")).rows[0].n);
     const j = await lesenAls(db, RO);
     await db.close();
-    expect(n).toBe(121);
+    expect(n1).toBe(121);
+    expect(n).toBe(122);   // + bestaetigungen_v1 (state:conf), en lecture seulement
     expect(Object.keys(j).length).toBe(n);
   });
 
   it("(b) chaque domaine = les 5 comptes de l'appel direct de sa fonction", async () => {
     const db = await welt();
     const j = await lesen(db);
-    const quellen = (await db.query("select domaene, paritaet from public.kv_spiegel_quellen order by 1")).rows;
+    const quellen = (await db.query(`select d.domaene, s.paritaet, (l.domaene is not null) lese
+        from (select domaene from public.kv_spiegel_quellen union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d
+        left join public.kv_spiegel_quellen s on s.domaene = d.domaene
+        left join public.kv_lese_quellen l on l.domaene = d.domaene and l.zeilen = 'kv4' order by 1`)).rows;
     const ab = [];
     for (const q of quellen) {
-      const x = (await db.query(`select public.${q.paritaet}() j`)).rows[0].j;
+      const x = q.lese
+        ? (await db.query("select public.kv4_paritaet(spiegel, tabelle, spec, schluessel, praefix) j from public.kv_lese_quellen where domaene = $1", [q.domaene])).rows[0].j
+        : (await db.query(`select public.${q.paritaet}() j`)).rows[0].j;
       const soll = Object.fromEntries(FUENF.filter((k) => typeof x[k] === "number").map((k) => [k, Math.trunc(x[k])]));
       const sortiert = (o) => JSON.stringify(Object.fromEntries(Object.entries(o || {}).sort()));
       if (sortiert(j[q.domaene]) !== sortiert(soll)) ab.push(`${q.domaene}: ${JSON.stringify(j[q.domaene])} ≠ ${JSON.stringify(soll)}`);
@@ -97,6 +115,20 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     const nach = (await lesenAls(db, RO)).ist;
     await db.close();
     expect(r.affectedRows).toBe(1);
+    expect(vor.abweichend).toBe(0);
+    expect(nach.abweichend).toBe(1);
+    expect(nach.kv).toBe(vor.kv);
+  });
+
+  it("(i) un écart injecté dans bestaetigung_kv_eintraege donne bestaetigungen.abweichend = 1", async () => {
+    const db = await welt();
+    const vor = (await lesen(db)).bestaetigungen;
+    const r = await db.query(`update public.bestaetigung_kv_eintraege set daten = daten || '{"injiziert": 1}'::jsonb
+      where (quelle, teil, eintrag_id) = (select quelle, teil, min(eintrag_id) from public.bestaetigung_kv_eintraege where quelle = 'state:conf2' group by 1, 2 limit 1)`);
+    const nach = (await lesenAls(db, RO)).bestaetigungen;
+    await db.close();
+    expect(r.affectedRows).toBe(1);
+    expect(vor.kv).toBe(2);
     expect(vor.abweichend).toBe(0);
     expect(nach.abweichend).toBe(1);
     expect(nach.kv).toBe(vor.kv);
@@ -154,16 +186,28 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
       ["message au lieu du sqlstate", "jsonb_build_object('fehler', sqlstate)", "jsonb_build_object('fehler', sqlerrm)"],
       ["abweichend oublié", "'ueberzaehlig', 'abweichend']", "'ueberzaehlig']"],
       ["mauvais rôle", "v_rolle constant text := 'supabase_read_only_user';", "v_rolle constant text := 'authenticator';"],
+      ...(V1 ? [] : [
+        ["v2 : lecture kv4 ignorée", "      if q.lese then", "      if false then"],
+        ["v2 : bestaetigungen par le registre", "(l.domaene is not null) lese", "(l.domaene is not null and l.domaene <> 'bestaetigungen') lese"],
+        ["v2 : domaines de lecture seule oubliés", "\n            union select domaene from public.kv_lese_quellen where zeilen = 'kv4') d", ") d"],
+      ]),
     ];
+    const LETZTE = V1 ? SQL1 : SQL2;   // la définition qui fait foi
+    const N = V1 ? 121 : 122;
     const ueberlebt = [];
     for (const [name, von, nach] of MUT) {
-      expect([name, SQL.includes(von)]).toEqual([name, true]);
-      const db = await welt(SQL.replace(von, nach));
+      expect([name, LETZTE.includes(von)]).toEqual([name, true]);
+      const db = await welt(V1 ? LETZTE.replace(von, nach) : SQL1 + "\n" + LETZTE.replace(von, nach));
       let tot = false;
       try {
         const ro = await lesenAls(db, RO);
         const su = await lesen(db);
-        if (Object.keys(ro).length !== 121 || nurZahlen(ro).length) tot = true;
+        if (Object.keys(ro).length !== N || nurZahlen(ro).length) tot = true;
+        if (!tot && !V1) {
+          await db.query(`update public.bestaetigung_kv_eintraege set daten = daten || '{"injiziert": 1}'::jsonb
+            where (quelle, teil, eintrag_id) = (select quelle, teil, min(eintrag_id) from public.bestaetigung_kv_eintraege where quelle = 'state:conf2' group by 1, 2 limit 1)`);
+          if ((await lesenAls(db, RO)).bestaetigungen?.abweichend !== 1) tot = true;
+        }
         if (!tot && (su.ist?.abweichend === undefined)) tot = true;
         for (const r of ["authenticated", "anon", "service_role"]) if (!tot && (await fehler(alsRolle(db, r, () => lesen(db)))) !== "42501") tot = true;
         if (!tot) {
