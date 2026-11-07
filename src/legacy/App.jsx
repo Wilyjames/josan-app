@@ -3033,7 +3033,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onVerlassen={()=>setKundenSperre(null)}/></div>;
   if(!loaded)return<div className="boot"><AppStil css={css}/>
     <div className="boot-c">
-      <LinienLogo farbe="gold" breite={200} animiert="schleife" className="boot-logo"/>
+      <LinienLogo farbe="gold" breite={200} className="boot-logo"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
       <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/>
