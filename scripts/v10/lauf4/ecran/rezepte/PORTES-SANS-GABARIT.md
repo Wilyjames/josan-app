@@ -435,7 +435,7 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `fuhrparkRepository.zuordnen` | 6 | i+iv+vi | Le seul déclencheur est la JosanWahl « Aktueller Fahrer (sofort) » de la carte du véhicule (FuhrparkBereich.jsx:817-822, onChange l.820 → tuZuordnen l.722-733) ; la carte (.kf-item l.802) n'a ni ancre ni id et ne montre que la plaque, alors que eingabe ne porte que fahrzeugId (vt2609-fz-02) ; et le #deckung 2026-12-12 (basis seul) est jouable : régression si braucht non vide. | `schirm fzzuord (ZuordnungTab l.2113) ; {waehle: '.kf-item[data-id="${eingabe.fahrzeugId}"] .kf-lt-form:has-text("Aktueller Fahrer (sofort)") .jw-knopf', wert: '$eingabe.mitarbeiterId'} (l.817-822, options value=m.id l.718-720) — le choix EST l'action ; braucht [fahrzeugId, mitarbeiterId]` |
 | `fuhrparkRepository.zuordnungPeriodeBearbeiten` | 6 | i+ii+iv+vi | eingabe.id est un id de remplacement (« <id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie …> ») ; la ligne d'Historie n'a ni id ni ancre (key seule, src/modules/fuhrpark/components/FuhrparkBereich.jsx:851-852) et la carte du véhicule ne se désigne que par son Kennzeichen (l.802-804), absent de eingabe (fahrzeugId seul) ; gf\|veraltet (ok) change von et non bis, ohne-r2 (ok) porte bis "" (« exige des valeurs ») ; et le refus #deckung 2026-12-14 kraftstoff {basis}, jouable, régresserait. | `schirm fzzuord ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .kf-item-h button.linkbtn:has-text("Historie") nav (src/modules/fuhrpark/components/FuhrparkBereich.jsx:813) ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .fp-hist-z:has(b:has-text("${mitarbeiterName}")):has(span:has-text("${zeitraumLabel}")) button.linkbtn:has-text("bearbeiten") nav (l.862-868) ; fuelle .fp-hist-z:has(button.linkbtn:has-text("Speichern")) label.lbl:has-text("Bis") input[type="date"] = $eingabe.bis (l.857 ; DatumFeld src/components/DatumFeld.jsx:80-86) ; klick .fp-hist-z button.linkbtn:has-text("Speichern") (l.858 → editSpeichern l.756-759)` |
 | `fuhrparkRepository.zuordnungPeriodeLoeschen` | 6 | i+ii+iv+vi | Suppression irréversible d'une période (« unwiderruflich », src/modules/fuhrpark/components/FuhrparkBereich.jsx:784-790). Même blocage que Bearbeiten : eingabe.id de remplacement, ligne d'Historie sans id (l.851-852), véhicule désigné par un Kennzeichen absent de eingabe ; le refus #deckung 2026-12-15 kraftstoff {basis}, jouable, régresserait (braucht grund). | `schirm fzzuord ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .kf-item-h button.linkbtn:has-text("Historie") nav (src/modules/fuhrpark/components/FuhrparkBereich.jsx:813) ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .fp-hist-z:has(b:has-text("${mitarbeiterName}")):has(span:has-text("${zeitraumLabel}")) button.linkbtn.del (l.869) ; fuelle .frage-box input.frage-voll[aria-label="Grund (Pflicht)"] = $eingabe.grund (frage l.784-790 ; src/components/Bestaetigen.jsx:115-117) ; bestaetige` |
-| `fuhrparkRepository.zuordnungPeriodeSpeichern` | 6 | i+iv+vi | La carte Zuordnung d'un véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:802-804, liste l.1366-1371) n'a ni id ni ancre ni filtre : elle ne se désigne que par son Kennzeichen, que eingabe ne porte pas (fahrzeugId vt2609-fz-03) ; bis vaut null pour passage et ohne-r2 (ok) → « exige des valeurs » si bis est exigé, champ à sauter sinon ; le refus #deckung 2026-12-13 kraftstoff {basis}, jouable, régresserait. | `schirm fzzuord ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) button.linkbtn:has-text("Neue Periode") nav (src/modules/fuhrpark/components/FuhrparkBereich.jsx:828) ; waehle .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .fp-periode-form .jw-knopf wert=$eingabe.mitarbeiterId (l.831-834, option value = m.id) ; fuelle .fp-periode-form label.lbl:has-text("Von") input[type="date"] = $eingabe.von (l.836) ; [si bis non nul] fuelle .fp-periode-form label.lbl:has-text("Bis (leer = laufend)") input[type="date"] = $eingabe.bis (l.837) ; klick .fp-periode-form button.btn-mini.gruen (l.843 → periodeSpeichern l.735-751)` |
+| `fuhrparkRepository.zuordnungPeriodeSpeichern` | 6 | i+iv+vi | La carte Zuordnung d'un véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:802-804, liste l.1366-1371) n'a ni id ni ancre ni filtre : elle ne se désigne que par son Kennzeichen, que eingabe ne porte pas (fahrzeugId vt2609-fz-03) ; bis vaut null pour passage et ohne-r2 (ok). **CETTE MOITIÉ DE MON MOTIF EST PÉRIMÉE SUR LA TÊTE DE K9, PAS SUR LA MIENNE, ET LA DIFFÉRENCE COMPTE.** Relayé par la coordination le 15.10 : à `62adf5903`, `fuelle` ne SAUTE plus sur un `null` résolu — il VIDE le champ (`fill("")`), dans le périmètre de `leerbarePfade` (`ecran/schritte.mjs:237`, lu par `ecran/rezepte.mjs:117-121`). K9 a posé ce vidage après avoir mesuré que le SAUT donnait `expected '7.5' to be ''` **avec statut PASS** — un faux vert, 181 → 180 fautes. Donc l'étape `Bis` se cite SANS CONDITION, et le dilemme « exige des valeurs ou champ à sauter » n'a plus d'objet. **MAIS JE NE POSE PAS L'ÉTAPE AUJOURD'HUI** : `leerbarePfade` n'est **pas** dans mon arbre (`git grep` sur `463119a4d` : absent ; `62adf5903` est un objet que mon dépôt ne connaissait pas avant le `fetch` de ce train), et sur MA tête un `null` est encore une absence (`fehlendeWerte`, `ecran/rezepte.mjs:89-105`) — l'étape ferait passer ces gestes de jouables à REFUSÉS. Elle entre au train qui suit l'arrivée de `leerbarePfade` au socle du catalogue, comme le reste du sas. ; le refus #deckung 2026-12-13 kraftstoff {basis}, jouable, régresserait. | `schirm fzzuord ; klick .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) button.linkbtn:has-text("Neue Periode") nav (src/modules/fuhrpark/components/FuhrparkBereich.jsx:828) ; waehle .kf-item:has(b.kf-item-t:has-text("${kennzeichen}")) .fp-periode-form .jw-knopf wert=$eingabe.mitarbeiterId (l.831-834, option value = m.id) ; fuelle .fp-periode-form label.lbl:has-text("Von") input[type="date"] = $eingabe.von (l.836) ; fuelle .fp-periode-form label.lbl:has-text("Bis (leer = laufend)") input[type="date"] = $eingabe.bis (l.837) ; klick .fp-periode-form button.btn-mini.gruen (l.843 → periodeSpeichern l.735-751)` |
 | `kanalRepository.pinnen` | 6 | ii | eingabe={id,on,basis} — « <id du message posté par kanalRepository.senden> » ; aucun champ ne porte le texte du message pour le retrouver dans le canal Sakra sans deviner. **QUI PRODUIT CET ID — RÉPONSE DU 15.10 À LA QUESTION DE K4, RELAYÉE PAR LA COORDINATION.** La règle que j'applique : le producteur d'un id de remplacement n'est pas une PORTE, c'est un GESTE daté et placé — celui de la porte que le texte nomme, dont l'`erwartet.ergebnis` vaut « ok », et qui joue AVANT son consommateur dans l'ordre du jour (`ordneTag`, `scripts/v10/lauf4/ecran/tagesplan.mjs:32`, celui-là même que `pruefeFenster` parcourt). Mesuré sur le 2026-11-26 (984 gestes au plan) : **le cas principal a son producteur, le `cas.zweite` n'en a AUCUN.** Les gestes `#kontrolle` de `pinnen` jouent aux places **468-470** et ceux de `kanalRepository.senden` aux places **471-473** : **le consommateur passe AVANT ce bloc-là**, qui ne peut donc rien lui produire. Le seul écrit de `kanalRepository.senden` avant la place 468 est `2026-11-26|lnb|funktion|lnb-sakra-kanal#v3` (place **219**, `tor` vérifié = `kanalRepository.senden`, « ok ») : **c'est lui, le producteur du cas principal**. Entre 219 et 470 il n'y a pas un second écrit du canal : les trois autres gestes « ok » de `senden` sont aux places 471 (`passage`), 473 (`veraltet`, « ok » malgré la collision `state:sakrakanal`) et 941 (`ohne-r2`) — **tous après**. Donc « `{id d'un second message du fil}` » (place 470) **n'a pas de producteur dans la fenêtre**, et le catalogue ne peut pas en nommer un : ce n'est pas une valeur à écrire, c'est un ORDRE DE JOURNÉE à trancher (faire passer un écrit « ok » de `senden` avant la place 470, ou donner au geste un littéral, ou retirer la variante). **Décision de la coordination, pas la mienne** — je nomme ce qui est mesuré. |  |
 | `klaerungRepository.antworten` | 6 | ii | DurchfuehrungBoard.jsx:410 (écran durchfuehrung, rôle einsatzleiter) : bouton réel « Antworten » sur le fil ouvert par klaerungRepository.fragen, mais eingabe={id,antwort,akteur,basis} ne porte aucun champ lisible (ni la question k.frage, ni weekTag/bi/tag) pour retrouver le bon fil — id de remplacement. |  |
 | `koordinationRepository.berichtLoeschen` | 6 | ii+iii+iv | 🗑 de la ligne « ALLE BERICHTE » (vue berichte ; src/modules/koordination/components/GfCockpit.jsx:934 → loeschenFragen l.785-797, motif obligatoire non multiligne = .frage-box input.frage-voll, src/components/Bestaetigen.jsx:115) ; lignes div.kf-item.klickbar sans id (l.909), titre b.kf-item-t (l.911) ; la recherche bericht-f-suche (BerichtEingang.jsx:88) lit titel/text/autor/abteilung, jamais l'id (logic.js:941) ; eingabe ne porte que l'id. Variante ok teamleiter\|veraltet : le Teamleiter n'a ni la vue berichte (src/lib/roles.js:269) ni de 🗑 dans son bloc koord (TeamleiterBereich.jsx:180). 3 « aucune recette » sur la fenêtre, 0 au 27.11. | `geh berichte ; fuelle [data-testid="bericht-f-suche"] $eingabe.titel ; klick .kf-item.klickbar:has(b.kf-item-t:has-text("${eingabe.titel}")) .kf-lt-akt button.linkbtn:has-text("🗑") ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige (GfCockpit.jsx:909-934)` |
@@ -884,3 +884,415 @@ source de l'appelant dit si la période est tenue par l'ÉCRAN. Lus un par un :
 - `zeitbefundRepository.abwesenheitEintragen` (0 fautes)
 - `zeitbefundRepository.korrigieren` (0 fautes)
 - `zeitbefundRepository.melden` (0 fautes)
+
+---
+
+## 15.10.2026, 23 h 15 — TROIS PORTES `fuhrpark` QUE JE N'ÉCRIS PAS, ET LE MOTIF EST LE MÊME POUR LES TROIS
+
+Tête `1b137977e`. Ces trois portes sont dans ma classe **ÉCRIRE** (leur ancre existe, leurs gestes
+portent des valeurs réelles) et je les laisse pourtant vides. **Le motif n'est ni l'ancre ni la
+valeur : c'est qu'aucun formulaire de création de cet écran ne porte un champ `id`.**
+
+| porte | fautes | l'ancre | ce qui manque |
+|---|---:|---|---|
+| `fuhrparkRepository.speichern` | 3 | `fuhrpark-fahrzeug-anlegen` (`FuhrparkBereich.jsx:298`) existe | le formulaire n'a **aucun champ `id`** |
+| `fuhrparkRepository.versicherungSpeichern` | 3 | `fuhrpark-versicherung-anlegen` (`:1882`) existe | idem |
+| `fuhrparkRepository.versicherungLoeschen` | 3 | `fuhrpark-versicherung-loeschen` (`:1896`) existe | l'`id` que son producteur ne peut pas poser |
+
+**La mesure, et elle est nette.** Le dépôt HONORE un `id` passé :
+`{ id: fahrzeug.id || uid(), …}` (`src/modules/fuhrpark/repository.js:262-264`). Mais l'état du
+formulaire part de `LEERES_FORMULAR`, qui porte **`id: null`** (`FuhrparkBereich.jsx:85-89`), posé
+tel quel par « ＋ Fahrzeug hinzufügen » (`:470`), et le formulaire ne rend aucun champ `id`
+(`:301-339`). **Par l'écran, la fiche naît donc avec un `uid()`**, jamais avec le `vt2609-fz-09`
+que le geste demande. Même forme au contrat d'assurance (`:1882-1890`).
+
+**POURQUOI JE NE L'ÉCRIS PAS QUAND MÊME.** Un gabarit qui remplirait les champs réels et cliquerait
+Speichern **passerait VERT** : l'`erwartet` de ces gestes compte des ÉCRITURES, et une fiche est bien
+écrite. Mais elle porte un AUTRE id, donc tout ce qui la nomme ensuite — `loeschen`,
+`versicherungLoeschen`, la cascade — ne la retrouve pas. **Ce serait un vert qui casse la porte
+suivante, et c'est exactement ce que ce registre s'interdit.**
+
+**ET LA RUPTURE TOUCHE UNE PORTE QUE J'AI ÉCRITE AUJOURD'HUI, je l'inscris plutôt que d'attendre
+qu'on la trouve.** La carte de `fuhrparkRepository.loeschen` pose en condition « le véhicule
+vt2609-fz-09 existe (**posé par speichern**) », et j'ai vérifié au tableau de marche que `speichern`
+joue bien avant (rang 149 à 13:00 contre 163 à 13:01, le 2026-11-30). **Mais par l'écran ce
+producteur ne peut pas produire CET id.** Deux cas, et ils ne coûtent pas la même chose :
+
+- **le monde d'essai porte `vt2609-fz-09`** (semé par le banc — ce que la condition de la carte
+  sous-entend) : mon gabarit est juste et joue ;
+- **le monde ne le porte pas** : la carte du véhicule n'existe pas, l'ancre est absente, et le geste
+  **ÉCHOUE BRUYAMMENT** (`aktion-fehlt` sur un geste qui attend « ok »). **Ce n'est pas un faux
+  vert, c'est un échec lisible** — et c'est pourquoi je laisse le gabarit viser `data-id` au lieu de
+  viser la carte par son Kennzeichen : « HD-VT 2609 » rendrait le pas vert même quand la chaîne n'a
+  pas produit ce que la carte promet, et masquerait la rupture.
+
+**LE CADRE PLUS LARGE, mesuré pour que personne ne s'en alarme à tort : 398 gestes sur 70 portes
+nomment un id `vt2609-*`** (contre 414 gestes qui portent un remplacement `<…>`). **Ce n'est PAS
+398 ruptures** : le préfixe `vt2609-` est précisément la convention d'un monde SEMÉ
+(`vt2609-bericht-einsatzleiter-01`, `vt2609-psa-art-weste`, `vt2609-uk-03`), et une bonne partie du
+catalogue vit déjà très bien dessus. **L'anomalie est étroite** : elle ne concerne que les portes
+dont la carte nomme un geste D'ÉCRAN comme producteur de l'id, alors que le formulaire de cet écran
+part de `id: null`. **La question à trancher est donc une question de MONDE D'ESSAI, pas de
+gabarit** : soit le banc sème ces objets avec les id que les gestes nomment (et alors la mention
+« posé par speichern » de la carte est trompeuse mais inoffensive), soit les gestes relisent l'id.
+**Routé à la coordination le 15.10 ; je n'écris pas un gabarit qui passerait vert en écrivant un
+autre id.**
+
+---
+
+## 16.10.2026, 00 h 30 — TROIS PORTES `fuhrpark` DE PLUS, ET UNE CLASSE DE DANGER QUE JE NOMME POUR LES CINQ PRODUCTEURS
+
+Tête `2498cec2e`.
+
+### ① `fuhrparkRepository.fahrzeugDokumentAnlegen` (3 fautes) — **L'ÉCRAN FABRIQUE L'ID**
+
+Le Fahrzeugpostfach téléverse, et son handler écrit :
+
+```
+const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+await saveFile(dateiId, prep);
+await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer });
+```
+
+(`src/modules/fuhrpark/components/FuhrparkBereich.jsx`, `upload`, vers `:1012-1020`.)
+
+**Deux des six clefs du geste ne peuvent donc PAS être écrites par l'écran** : `dateiId`
+(« file-lauf4-fz08-schein » demandé, `file-<Date.now()>-<alea>` écrit) et `titel`
+(« Fahrzeugschein AB-VT 2608 » demandé, **le nom du fichier** écrit, `titel: prep.name`).
+Un gabarit passerait vert en rangeant une pièce **sous un autre id et un autre titre**, et
+`fahrzeugDokumentLoeschen`, qui vise ensuite `[data-id="${eingabe.id}"]`, ne la retrouverait pas.
+**Même refus raisonné que `speichern` et les deux `versicherung` : je n'écris pas.**
+
+### ② `fuhrparkRepository.protokollAnlegen` (3 fautes) — **LA FEUILLE N'A PAS UNE SEULE ANCRE**
+
+Celle-là, je l'avais classée « à écrire » et ses gestes portent de vraies valeurs
+(`fahrzeugId`, `maId`, `art`, `km`, `tank`, `zustand`, `maengel`, `bedingungenOk`, …).
+**Et l'instrument qui cherche les id fabriqués l'avait signalée : c'était un FAUX POSITIF**, et c'est
+important de le dire — l'id fabriqué là-bas est celui de la **SIGNATURE**
+(`unterschriftId = crypto.randomUUID()`, `FahrzeugProtokollSheet.jsx:71`), pas celui du
+procès-verbal, que le dépôt pose lui-même et que le geste ne nomme pas.
+
+Ce qui l'arrête est ailleurs : **`src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` ne
+porte AUCUN `data-anker` ni `data-testid`** — vérifié sur tout le fichier. Ses sept champs sont des
+`.inp` et des `.inp.ta` nus (`:115` Mitarbeiter, `:142` km, `:147` Tankstand en JosanWahl, `:154`
+Zustand, `:156` Mängel, `:159` Bedingungen, `:162` et `:165` deux cases), plus un `SignaturPad`
+(`:170`) qui demande un pas `zeichne`. **Sept champs visés par leur rang sur une feuille à blocs
+conditionnels, c'est exactement comme on clique le champ du voisin** — et un `km` écrit dans le
+`Zustand` passerait vert. Je m'y refuse pour la même raison qu'aux cinq boutons de verdict des Ziele.
+**Quelques `data-anker` sur cette seule feuille la débloquent** : c'est une demande d'ANC, et elle
+est petite.
+
+### ③ ET LA CLASSE DE DANGER, POUR QUE PERSONNE NE LA REDÉCOUVRE À SES FRAIS
+
+**Avant d'écrire un gabarit, demander : l'écran ÉCRIT-IL l'id que le geste nomme, ou en fabrique-t-il
+un ?** Si l'écran le fabrique, le gabarit **passe vert et casse la porte suivante** — c'est le pire
+des quatre états du faux vert, parce qu'il se paie deux portes plus loin et qu'on en accuse la
+mauvaise.
+
+J'ai cherché la forme mécaniquement : un appel `await <x>.<porte>({ id … })` avec une fabrique d'id
+(`uid()`, `Date.now()`, `randomUUID()`) dans les 25 lignes qui précèdent. **27 méthodes sortent**,
+dont aux sites d'appel des composants : `anschlaegeRepository.erstellen` / `.aendern` / `.erinnern`
+(K2), `sonstigeAntraegeRepository.antragStellen` (S2), `materialRepository.bewegungBuchen` /
+`.rueckgabeEinreichen` / `.transferBuchen` / `.uebergabeBestaetigen` (S3),
+`kraftstoffRepository.tankbelegDirektAnlegen` / `.tankbelegMehrfachZuordnen` (S3),
+`koordinationRepository.todoSpeichern` / `.todoNachricht`, `chatRepository.senden`,
+`statistikRepository.eigeneKostenSpeichern`, `fuhrparkRepository.fahrzeugDokumentAnlegen` /
+`.panneStatusSetzen` / `.protokollAnlegen` (moi).
+
+**ET LA PRÉCISION DE CET INSTRUMENT EST FAIBLE, je l'ai mesurée sur mon propre lot : des 3 portes
+qu'il m'a signalées, UNE est vraiment cassée (`fahrzeugDokumentAnlegen`) et DEUX sont des faux
+positifs** — l'id fabriqué appartient à un objet VOISIN : une signature pour `protokollAnlegen`, une
+facture jointe pour `panneStatusSetzen` (qui passe bien `id: e.id`, l'id réel de l'événement).
+**C'est donc un CRIBLE pour aller lire, jamais un verdict** : une porte sur trois, dans mon
+échantillon. Le test qui tranche est à la main, en trois lignes de lecture : *la clef que le geste
+nomme est-elle celle que le handler passe, ou une autre ?*
+
+
+---
+
+## 16.10.2026 — TROIS PORTES DONT LA NOTE EST TOMBÉE ET QUI RESTENT POURTANT SANS GABARIT, AVEC LE MOTIF MESURÉ (lot S3, et je n'écris rien dans son lot : je rends la lecture)
+
+Le crible de la classe E (`rezepte/NOTES-PERIMEES-DU-DREHBUCH.md`) a montré que les notes de
+`kraftstoffRepository.annehmen`, `.belegEinreichen` et `.belegPruefen` sont **fausses sur l'arbre du
+jour** : K16 a posé leurs prises le 13.10. **Je suis allé voir si elles étaient pour autant
+écrivables. Elles ne le sont pas, et pas pour la raison que leur note donnait.** Voilà la lecture,
+pour que personne ne la refasse — lignes relues sur `5a2160d13`.
+
+**LE BLOCAGE COMMUN, ET IL EST DANS LE DREHBUCH, PAS DANS L'ÉCRAN.** Les trois portes nomment leur
+objet **`« nr <n> »`** (`anfrage: "nr 1"`, `beleg: "nr 13"`) — 60 gestes écartés au total. Or
+**`nr` n'existe NULLE PART dans l'app** : `grep` sur `src/modules/kraftstoff/repository.js`, sur
+`LeitstandAnfragen.jsx` et sur `LeitstandBelege.jsx` ne le trouve pas une seule fois. Ce n'est ni un
+champ du modèle, ni une colonne affichée : c'est une **numérotation interne du Drehbuch sans
+contrepartie**. Un gabarit ne peut donc pas viser l'objet que le geste nomme, quelle que soit la
+qualité des ancres. **C'est une normalisation de Drehbuch qu'il faut, pas une ancre** — et c'est le
+même défaut, à l'identique, que celui mesuré le même jour sur
+`fuhrparkRepository.kfzKostenSpeichern`, où la même voiture est nommée de trois façons.
+
+| porte | écartés | la prise existe (et où) | ce qui bloque VRAIMENT, mesuré |
+| --- | --- | --- | --- |
+| `kraftstoffRepository.belegPruefen` | 18 | `LeitstandBelege.jsx:81` — `data-anker="kraftstoff.beleg-pruefung" data-beleg={b && b.id}`, et la feuille est montée **DANS** la carte (`:342`) | La clef est l'**id du Beleg**, que le geste ne porte pas (il porte `beleg: "nr 1"` + `betragFinal`). La carte (`:243`) n'a aucune clef et n'affiche que `{a.name || a.maId}` — jamais le `nr`. L'ancre du bouton (`:165`) est donc atteignable, mais **sur la mauvaise carte une fois sur huit**. |
+| `kraftstoffRepository.annehmen` | 22 | `LeitstandAnfragen.jsx:228-229` — `data-anker="kraftstoff.anfrage" data-anfrage={a.id}` | Trois obstacles, et le premier suffit. ① **Mesuré : par (jour, Mitarbeiter nommé) les 20 écartés à `anfrage` sont TOUS UNIQUES** (20 couples, 20 fois une seule demande) — l'homme SERAIT donc un discriminant ; mais la carte affiche `{a.name || a.maId}` (`:233`), le **NOM** (« Camille Perrin »), quand le geste porte `mitarbeiter: "M03"`, un **CODE**. ② Le « ✓ Annehmen » est **éteint jusqu'à `dateiGeprueft`** (`:442-443`, titre « Bitte zuerst den hochgeladenen Beleg öffnen ») : il faut d'abord OUVRIR le justificatif, un pas de plus à ancrer. ③ Derrière, la `notiz` est **obligatoire** et son `<textarea className="inp ta">` (`:479-481`) ne porte aucune ancre, et le fieldset Unterkunft-Prüfung (`:484`) n'apparaît que sous condition. |
+| `kraftstoffRepository.belegEinreichen` | 21 | `MeineAnfragen.jsx:376` — `data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}` | ① L'acteur est l'homme lui-même et **les 20 écartés sont chacun la seule demande de leur couple (jour, acteur)** — mais l'écran rend **TOUTES** ses demandes (`anfragen.map`, `:372`), donc l'unicité entre GESTES n'est pas l'unicité à l'ÉCRAN ; le discriminant honnête serait le `data-status={st.key}` du jeton (`:384`), une CLEF et non un mot traduit, en ancre FIXE du geste. ② Mais le formulaire `BelegUpload` (`:36-182`) **ne porte aucune ancre** : son `<input type="file">` est caché et sans id (`:120`) — servable, mais seulement par sa structure — et la seule prise stable est la classe du bouton d'envoi, `button.btn-prim.kf-beleg-send` (`:156`). ③ **ET LE GESTE PORTE UNE VALEUR QUE L'ÉCRAN NE SAIT PAS RECEVOIR** : `tankstelle: "Shell A5"`, alors que `MeineAnfragen.jsx` **n'a aucun champ Tankstelle** (`grep`, zéro occurrence) ; la porte l'accepte (`repository.js:637`) mais l'écran ne la remplit que par l'**OCR de la photo** (`:689`, `clean(tankstelle) || erstStation(ocrTickets)`). Un gabarit écrirait donc un objet DIFFÉRENT de celui que le geste décrit. |
+
+**ET LE ③ DE LA DERNIÈRE LIGNE EST UN DÉFAUT D'APP, QUE JE NOMME SANS LE RÉPARER** : le Mitarbeiter
+ne peut **pas corriger la station** que l'OCR a lue sur son ticket. La porte sait recevoir la valeur,
+l'écran ne la demande jamais. Un `<input>` Tankstelle dans `BelegUpload`, à côté du montant, ferme la
+porte — et rend 21 gestes écrivables du même coup. Routé aux ANC avec le reste.
+
+---
+
+## 16.10.2026 — `fuhrparkRepository.panneStatusSetzen` : MA NOTE DU 14.10 EST PÉRIMÉE, LA PORTE RESTE SANS GABARIT, ET LES DEUX RAISONS SONT NEUVES
+
+**CE QUE JE DISAIS LE 14.10, ET QUI EST FAUX CE SOIR.** « Les cartes Ereignis
+(`FuhrparkBereich.jsx:1691-1704`, `.kf-item key=e.id`) n'ont ni ancre ni id. » **Relu sur
+`3fe040d39` : la carte porte aujourd'hui TROIS attributs** — `data-fuhrpark-key={e.id}`,
+`data-anker="fuhrpark-panne-erledigt"` et `data-id={e.id}` (`:1691`) — et les deux boutons du cycle
+en portent aussi (`:1719` `fuhrpark-panne-schaetzen`, `:1725` `fuhrpark-panne-leitung`, tous deux avec
+`data-id={e.id}`). **Ma note avait l'âge de celles qui sont tombées ce soir, et elle tombe avec
+elles.** Je l'écris avant tout le reste : un registre qui ne se relit pas vaut un Drehbuch qui ne se
+relit pas.
+
+**ET LA CLEF N'EST PLUS LE PROBLÈME NON PLUS.** La carte AFFICHE la plaque
+(`<b className="kf-item-t">{info.ic} {typLabel} · {e.kennzeichen}…</b>`, `:1693`), et les gestes
+portent `fahrzeug: "KA-VT 2603"` — donc
+`[data-anker="fuhrpark-panne-erledigt"]:has(b.kf-item-t:has-text("${eingabe.fahrzeug}"))` désigne la
+bonne carte, avec une valeur du GESTE et non un mot d'écran.
+
+**CE QUI L'ARRÊTE MAINTENANT, PREMIÈREMENT : L'ANCRE DU GESTE « ERLEDIGT » EST SUR LA CARTE, PAS SUR
+LE BOUTON QUI LE FAIT.** `data-anker="fuhrpark-panne-erledigt"` est posée sur le `.kf-item`
+(`:1691`), tandis que le bouton `✓ Erledigt` de la branche `an_leitung` (`:1731`) est un
+`<button className="btn-ghost sm">` **NU**. L'ancre existe donc — mon épreuve « ÉCRIRE » la trouve,
+et c'est pour ça que la porte était classée là — **mais elle ne nomme pas le geste qu'elle prétend
+nommer**. ⟶ **Demande d'une ligne : `data-anker="fuhrpark-panne-erledigt" data-id={e.id}` sur le
+bouton de `:1731`**, et une ancre neutre (`fuhrpark-panne`, ou ses seules clefs) sur la carte. C'est
+l'idiome que les deux autres boutons du même bloc suivent déjà.
+
+**DEUXIÈMEMENT, ET C'EST STRUCTUREL : UNE PORTE, TROIS CHEMINS, ET LE CATALOGUE N'EN PORTE QU'UN.**
+Le cycle de la panne est un ESCALIER (`gemeldet → geschaetzt → an_leitung → erledigt`, Wortlaut
+23.07, `:1703-1704`) et l'écran ne rend QUE la marche courante : viser `geschaetzt` demande de
+remplir `input.inp.w-betrag` puis de cliquer `fuhrpark-panne-schaetzen` (`:1716-1720`) ; viser
+`an_leitung` demande un seul clic sur `fuhrpark-panne-leitung` (`:1725`) ; viser `erledigt` demande
+le bouton nu de `:1731`. **Trois listes de pas pour un seul `tor`.** Or l'appariement du catalogue se
+fait par `tor` quand le geste ne nomme pas sa famille, et **deux familles déclarant le même `tor`
+n'en élisent aucune** (garde 1, `ecran/rezepte.mjs:26-27`). Les 9 gestes à valeurs réelles se
+répartissent sur les trois marches. **Un gabarit qui en choisit une casserait les deux autres** — soit
+en exigeant un `kosten` que la marche n'a pas, soit en cliquant un bouton absent. Je ne l'écris pas.
+⟶ **Ce qui ferme cette porte est un `rezept.familie` par variante dans le Drehbuch** (le catalogue le
+lit déjà en priorité, `rezepte.mjs:111-115`), ou trois `tor` distincts. **Décision de Drehbuch, pas
+de catalogue.**
+
+## 16.10.2026 — QUATRE PORTES `fahrgemeinschaft` QUE JE N'ÉCRIS PAS : ELLES N'ONT PAS DE GESTE D'ÉCRAN, ET LES DEUX PORTES QUI LES DÉCLENCHENT SONT DÉJÀ ÉCRITES
+
+Elles arrivaient dans la tranche rendue à CET-S1 (tableau `ÉCRIRE`, 3 fautes
+chacune, **12 fautes en tout**), avec une ancre nommée qui résout :
+
+- `fahrgemeinschaftRepository.fahrerAusgefallen`
+- `fahrgemeinschaftenRepository.fahrerAusgefallen`
+- `fahrgemeinschaftRepository.fahrerZurueck`
+- `fahrgemeinschaftenRepository.fahrerZurueck`
+
+**AUCUN COMPOSANT NE LES APPELLE.** Mesuré sur tout `src/` hors essais : les
+seuls fichiers qui prononcent ces deux noms sont
+`src/modules/fahrgemeinschaft/repository.js` (qui les définit, l.447/478 et
+l.1037/1074, plus les deux façades l.1369/1374) et
+`src/modules/durchfuehrung/repository.js` (qui les importe l.32). **Zéro `.jsx`.**
+
+Dans `durchfuehrung`, elles sont enveloppées par deux fonctions **privées au
+fichier** — `fahrerAusfall` (l.99) et `fahrerWiederDa` (l.105) — appelées en
+best-effort depuis trois endroits, tous à l'intérieur d'un AUTRE geste :
+
+| appel | depuis | quand |
+|---|---|---|
+| `fahrerAusfall` | `durchfuehrungRepository.setzen` (l.413) | le statut devient `nicht_durchgefuehrt` |
+| `fahrerWiederDa` | `durchfuehrungRepository.setzen` (l.474) | on dément un `nicht_durchgefuehrt` |
+| `fahrerWiederDa` | `durchfuehrungRepository.alleDurchgefuehrt` (l.586) | le démenti en lot |
+
+Le fichier le dit lui-même (l.85-97, S63) : *« l'homme de S63 n'est pas supprimé
+— il n'est simplement PAS VENU »*, et *« best-effort comme `melde` : un
+transport muet ne fait pas échouer le constat lui-même »*. Ce n'est pas une
+porte qu'un humain pousse, c'est la conséquence d'un constat.
+
+**ET LES DEUX PORTES QUI LES DÉCLENCHENT ONT DÉJÀ LEUR GABARIT DANS CE
+CATALOGUE** : `durchfuehrung-setzen-nicht-durchgefuehrt` et
+`tor-durchfuehrungRepository-alleDurchgefuehrt`. Jouer l'un de ces deux
+gabarits exécute déjà le code de ces quatre portes.
+
+**MOTIF DU REFUS.** Écrire un gabarit ici reviendrait à inventer un geste
+d'écran qui n'existe pas : l'ancre nommée dans le tableau,
+`einsatzleiter-fg-fahrer-fehlt` (`FgProbleme.jsx:68`), est un
+`<div className="drow">` qui **AFFICHE** un problème — un lecteur, pas un
+bouton. Les deux seuls boutons de ce fichier (`fg-problem-klaeren` l.72,
+`fg-problem-wieder-oeffnen` l.97) appartiennent à `fgProblemRepository`, le
+domaine de K2. Un gabarit qui cliquerait l'ancre de la ligne cliquerait un
+conteneur, et un gabarit qui cliquerait un de ces deux boutons écrirait dans
+le lot d'un autre.
+
+**CE QUI RESTE À FAIRE, ET CE N'EST PAS UN GABARIT.** Si l'on veut que ces
+quatre portes comptent comme couvertes, c'est à l'instrument de le dire : les
+deux gabarits de `durchfuehrung` les exécutent. La demande va à qui tient le
+compte des portes, pas au catalogue.
+
+## 07.11.2026 — PAQUET CET, PREMIER PAS (tête `39f14f7cc` + `coord/l4-cet-t24`, train 24 déployé)
+
+Mesuré par `node scripts/v10/lauf4/ecran/pruefen.mjs --rezepte rezepte` :
+- base `39f14f7cc` : 5 337 jouables, 565 à blanc, 1 400 à reprendre ;
+- après ce pas : **5 341 jouables, 541 à blanc, 1 396 à reprendre**, 0 faute de schéma, 0 gabarit refusé.
+
+**Quatre portes reçoivent leur gabarit.** Elles se désignent par leur TITRE, faute d'id écrivable : l'id du geste est de la prose. C'est la forme de `732e86269`.
+- `koordinationRepository.todoLoeschen` : vue `todosall`, la corbeille, le motif obligatoire, `bestaetige`.
+- `koordinationRepository.todoNachricht` : vue `todosall`, « 💬 Kommentare », le champ, Entrée.
+- `koordinationRepository.todoOrganisationAkzeptieren` : vue `ueberwachung`, un seul pas.
+- `koordinationRepository.todoOrganisationZurueckziehen` : vue `ueberwachung`, le motif, « Zurücknehmen », `bestaetige`.
+
+Les quatre exigent `titel`. Tant que la table FAKTEN (`kontrollen.mjs`, lot **K4**) ne le donne pas, leurs gestes sont REFUSÉS, cause `rezept`, clef nommée : cause (ii), à K4. Le titre est déjà écrit dans la prose de l'id, par exemple « Keine kritische Schicht unbestätigt » et « Keine Lohnfreigabe durch Dokumente ».
+
+**Deux gabarits repris de `l4c-cet` sont ALIGNÉS sur la base**, et ils perdent 6 « jouables » qui étaient de faux verts :
+- `koordinationRepository.berichtGelesen` ;
+- `koordinationRepository.berichtAnlageNachreichen`.
+
+Tous deux interpolaient `${eingabe.id}`, et cet id vaut « <id du Bericht « … »> ». C'est le défaut que `732e86269` a corrigé pour `berichtAlsGelesen`. Ils passent par `titel`, avec la même dette vers K4.
+
+**Deux portes reçoivent un MOTIF, sans gabarit :**
+- `koordinationRepository.todoPruefungAufheben` : **les FAKTEN se contredisent.** L'id nomme « LN abgelehnt: VT2609-B04 », le `titel` du même geste dit « Bestätigung von M04 ausstehend ». Un gabarit par titre viserait une autre tâche que la porte. À K4 de dire laquelle est la vraie ; le gabarit s'écrit ensuite en une ligne, sur le modèle de `todoLoeschen` (ancre `koordination.koordination.todo-pruefung-aufheben`, `TeamleiterBereich.jsx:870`).
+- `koordinationRepository.todoOrganisation` : **cause (i), la valeur ne se construit pas.** `organisationDeadline` est un horodatage ISO (« 2026-11-30T00:00:00.000Z »). Le champ `DatumFeld` (`TodoEcke.jsx:639`) attend AAAA-MM-JJ. En plus, l'id est de la prose et les ancres sont clefées par `data-koordination-key={t.id}` (`:639-640`).
+
+**UN CONSTAT POUR LE JUGE, PAS POUR LE CATALOGUE.** `pruefen.mjs` compte JOUABLE un geste dont une clef `braucht` vaut de la prose « <…> ». Le crible du jour sur tout le catalogue trouve **13 gabarits et ≈ 38 gestes** :
+- `dokumentAblage.archivieren` et `zuordnen` ;
+- `koordinationRepository.berichtStatusSetzen` et `todoStatus` ;
+- `lnManagementRepository.alsErhalten` et `boxAkzeptieren` ;
+- `notationRepository.stellungnahmeLoeschen` ;
+- `rechnungRepository.aufheben` et `vorschlagWiederherstellen` ;
+- `unterkunftZuordnungRepository.beenden` et `wiederOeffnen`.
+
+Ce sont de faux verts : à l'écran, le sélecteur ne trouvera jamais « <id … > ». La correction juste est dans le juge : une valeur « <…> » est une absence. Elle n'est pas dans ce fichier, et je la nomme à la coordination.
+
+## 07.11.2026 — `dispoteam` (neuf au train 24, `schreibmatrix-dispomsgs-t24`) : DEUX GABARITS, DIX MOTIFS
+
+Le juge, après ce pas, rend **5 348 jouables, 538 à blanc, 1 389 à reprendre**, 0 gabarit refusé.
+
+**Écrites :**
+- `dispoNachrichtenRepository.zustellen` : la porte part au montage de l'en-tête (`DispoTeamKopf.jsx:51-58`) ; recette qui ne fait qu'arriver, en attente de la porte D.
+- `dispoNachrichtenRepository.senden` : en-tête › collègue `dispoteam.kollege.<an[0]>` › `textarea.dt-ta` › `dispoteam.senden` (`DispoTeamPanel.jsx:60, :571-572`). **+3 jouables.**
+
+Au registre, `senden` était rangée en cause (v) : ce motif est périmé, l'appelant d'écran existe (`DispoTeamPanel.jsx:386`).
+
+**Motif (ii), la clef manque au geste, à K4** : `gelesen`, `reagieren`, `zuruecknehmen`, `aufgabeErledigt`, `aufgabeVermerken`, `antworten`, `erinnerungAbsagen`.
+- Chaque geste vise un message RÉEL (`dm-lauf4-01`, `dm-aufg-lauf4-01` …). Ce message n'est rendu que dans le fil OUVERT avec un collègue : `dispoteam.nachricht.<id>`, `DispoTeamPanel.jsx:203/210`, et les appelants `:353, :454, :465, :469-477`.
+- Ce fil s'ouvre par `dispoteam.kollege.<e-mail>` (`:60`). Aucun de ces gestes ne porte l'e-mail du collègue : ils n'ont que `id` et `ich`.
+- La table FAKTEN doit leur donner une clef `mit` (l'e-mail de l'autre). Le gabarit s'écrit alors sur le modèle de `senden`.
+
+**Motif (v), aucun appelant d'écran** :
+- `aufgabeAbgelehnt` : aucun appel dans `src/` hors du dépôt (grep du 07.11).
+- `uebernehmen` : elle part dans le fil de `setDispoMsgs` (`src/legacy/App.jsx:2208`), à chaque écriture du magasin, sans geste propre.
+
+**Motif (vi), à instruire à l'écran** : `dispoGruppeRepository.reagieren`.
+- Le fil du groupe s'ouvre sans e-mail (`GRUPPE_ID`), mais la réaction passe par la barre `dispoteam.reagieren` (`Moderne.jsx:50`) et le choix d'emoji (`:67`).
+- Je ne l'ai pas vue s'ouvrir, et je n'écris pas un sélecteur que je n'ai pas vu.
+
+## 07.11.2026 — koordination, suite : TROIS GABARITS DE PLUS, et ce qui reste du domaine
+
+Le juge, après ce pas : 5 348 jouables, 526 à blanc, 1 389 à reprendre, 0 gabarit refusé.
+
+**Écrits, tous par le titre (`titel` à K4, cause ii) :**
+- `koordinationRepository.berichtArchivieren` : vue `berichte` (GF), carte active `[data-id]`, `chefin-bericht-archivieren` (`GfCockpit.jsx:966, :994`).
+- `koordinationRepository.berichtWiederherstellen` : section ARCHIV dépliée si fermée (`wenn`), puis `chefin-bericht-wiederherstellen` (`:1031`), puis le motif obligatoire et `bestaetige`.
+- `koordinationRepository.zielLoeschen` : vue `ziele`, `teamleiter-ziel-loeschen` (`TeamleiterBereich.jsx:1289`), puis le motif et `bestaetige`.
+  - Son id est RÉEL (« vt2609-ziel-fuhrpark-01 »), mais la carte ne le sérialise pas.
+  - Deux issues : K4 donne `titel`, ou un lot ANC pose `data-id={z.id}` sur la carte (`:1247`, cause iv).
+
+**Restent dans le domaine, au prochain pas :**
+- `zielStatus` (iii) : un bouton par statut, et le seul ancré est « Abschließen », pour `gemeldet`.
+- `zielRueckmelden` et `berichtAnlageEntfernen` : vue `todos`, Meine Aufgaben.
+- `berichtArchivieren` côté Teamleiter : rien à faire, la carte de contrôle nomme la GF.
+- Les trois `entscheidung*`, aux ids RÉELS : le tiroir Dossier vit dans `src/legacy/App.jsx:5652` (`dossier.tor`), sous jeton.
+
+## 07.11.2026 — CE QUE LA REPRISE DE `l4c-cet` A TOUCHÉ AU CATALOGUE (réponse au VERDICT CET 1 de C.rel-cet, M-1 et M-2)
+
+**M-2, ma faute, et je la corrige.** Le RENDU 1 disait « aucun gabarit touché ». Faux : les cherry-picks ont modifié **19 gabarits** et en ont ajouté 4 (sans compter les 11 neufs écrits depuis).
+
+Le tableau ci-dessous compte, pour chaque porte, les gestes en faute au juge. Il compare la base `39f14f7cc` et la tête, après la correction M-1.
+
+| Gabarit | Ce que la reprise change | Gestes en faute, base → tête |
+|---|---|---|
+| `tor-fuhrparkRepository-kfzKostenSpeichern` | **REMIS À LA BASE (M-1)** | 0 → 0 |
+| `tor-dokumentationRepository-postfachArchiv` | `k2-detail` → `#k2-detail` : même cible, l'ancre nue se résout aussi en `#id` (`seite.mjs:5-6`) | 1 → 1 |
+| `tor-planungRepository-praesenzSetzen` | idem | 0 → 0 |
+| `tor-fuhrparkRepository-fahrzeugAnfrageStellen` | `ma-anfrage-grund` → `#ma-anfrage-grund` (`App.jsx:20476`) | 0 → 0 |
+| `tor-notationRepository-stellungnahmeLoeschen` | motif par `.frage-box .frage-blk:not(:has(b)) .frage-voll` (règle 5) | 0 → 0 |
+| `tor-projekteRepository-loeschen` | idem | 1 → 1 |
+| 14 autres | la note seule (`anmerkung`), aucun pas | inchangé |
+| `tor-fuhrparkRepository-zuordnungPeriodeSpeichern` (neuf, `l4c-cet`) | gabarit | **4 → 0** |
+| `tor-koordinationRepository-berichtGelesen`, `-berichtAnlageNachreichen` (neufs, `l4c-cet`) | alignés sur le titre (`titel` à K4) | 4 → 4, 3 → 3 |
+| `tor-anwesenheit-fahrtStatusMelden` (neuf, `l4c-cet`) | **INERTE** | 0 → 0 |
+
+Les 10 gestes guéris au RENDU 1 étaient ceux de `zuordnungPeriodeSpeichern` (4), `berichtGelesen` (3) et `berichtAnlageNachreichen` (3). Les 6 derniers étaient de faux verts, retirés au RENDU 2.
+
+**M-1, le défaut et sa correction.** `12b6d7ffd` visait les champs par `label:nth-of-type(1..5)` et jugeait ses libellés « sans condition ». C'est faux : `FuhrparkBereich.jsx:2155-2156` (AUD-D10-308) insère le label « Gehört zu Ereignis » quand le véhicule porte un Ereignis coûteux. C'est le cas du Drehbuch : panne N-VT 2606 le 01.12, Reparatur le 04.12. Betrag et Datum rataient alors leur cible.
+- Le juge ne le voit pas (mutant de C : rang → 9, 5 347 inchangé).
+- Je remets le gabarit de la base, qui vise par libellé. Il reste juste tant que l'app ne pose pas d'ancres de champ.
+- La forme durable : des ancres de champ, à demander au lot ANC.
+- **Leçon pour la reprise : un pas qui s'écarte de la base se rejoue contre le composant, jamais contre le juge seul.**
+
+**m-1.** `tor-anwesenheit-fahrtStatusMelden` déclare une porte qu'aucun geste ne porte sous ce nom : 0 écart au juge, et les 256 gestes de cette lecture sont écartés par le Drehbuch. Il est inerte, et sa note est périmée. Je ne le retire pas sans K9, à qui la note revient.
+
+**m-2.** C'est un constat pour K9, déjà nommé au §07.11 (premier pas) : une recette sans clic qui agit reste « jouable pour de bon ».
+
+## 07.11.2026 — koordination, fin du domaine : DEUX GABARITS, QUATRE MOTIFS
+
+Lignes lues sur `39f14f7cc` (train 24 déployé). Juge après ce pas : 5 351 jouables (+3, tous attendus « ok », 0 devenu fautif).
+
+**Écrits :**
+- `koordinationRepository.berichtAnlageEntfernen` : vue `todos`, `[data-testid="meine-berichte"] [data-anker="bericht-anlage-entfernen"][data-id="${eingabe.anlageId}"]` (`TodoEcke.jsx:165`, `BerichtEingang.jsx:139`). L'`anlageId` du geste est RÉEL : +3 jouables, rien demandé à K4. Aucune boîte sur ce chemin.
+- `koordinationRepository.zielRueckmelden` : vue `todos`, MeineZiele, carte par le titre, bouton « Erledigt melden » sans ancre (`MeineZiele.jsx:174, :198`), note facultative puis `bestaetige`. `titel` à K4 (cause ii) ; autre issue, une ancre et `data-id` (cause iv, ANC).
+
+**Motifs :**
+- `koordinationRepository.zielStatus` — **(iii+iv), non posable tel quel.** Deux chemins selon l'état du Ziel au moment du jeu, que l'`eingabe` ne porte pas : `gemeldet` → « Abschließen » (`teamleiter-ziel-pruefung`, `TeamleiterBereich.jsx:1277`) puis la boîte `zielAbschliessenFrage` ; tout autre état → bouton « erreicht » / « verfehlt » SANS ancre et sans boîte (`:1280-1281`). L'id est en prose (ii). Un gabarit qui choisirait un chemin serait faux pour l'autre. Remède : une ancre par statut (`teamleiter-ziel-status-<s>`, ANC) et `zustand` au geste.
+- `koordinationRepository.entscheidungAblehnen` — **(v).** Aucun appelant dans un composant : la porte n'est exposée que par `koordination/hooks.js:136`. Un geste d'écran qui n'existe pas ne s'écrit pas.
+- `koordinationRepository.entscheidungZuruecknehmen` et `.entscheidungAufschubZuruecknehmen` — **(v), effet de bord.** Leur seul appelant est `dossierRepository.wiederOeffnen` (`smart/dossierRepository.js:231, :233`), selon le `stand` du dossier. Le geste d'écran est celui du dossier (panneau « rouvrir » de `DossierSchirm`), porte du paquet CET-S1 (LOTS.md §VAGUE 2) : même précédent que les quatre `fahrer*` (16.10). Le geste de koordination ne porte d'ailleurs pas l'id du dossier.
+
+## 07.11.2026 — fuhrpark (paquet CET) : UN GABARIT, NEUF MOTIFS
+
+Lignes lues sur `39f14f7cc` (`src/modules/fuhrpark/components/FuhrparkBereich.jsx`). Juge après ce pas : 5 354 jouables (+3, tous « ok », 0 devenu fautif).
+
+**Écrit :** `fuhrparkRepository.versicherungSpeichern` — vue `fzversicherung`, « ＋ Versicherung » (`:2048`), chaque champ borné par l'ANCRE du formulaire `fuhrpark-versicherung-anlegen` (`:2052`) et visé par son libellé, jamais par un rang. La question de plausibilité ne s'ouvre qu'au-delà de 5 000 € (`logic.js:270`) : les gestes portent 120 et 100, pas de `bestaetige`.
+
+**Motifs (ii), l'écran porte l'id RÉEL, le geste n'a qu'une prose.** Interpoler la prose dans `[data-id]` ferait un faux vert (leçon du 16.10). Il suffit que la table FAKTEN donne l'id réel (K4) ; le sélecteur est alors d'une ligne :
+- `zuordnungPeriodeBearbeiten` : `.fp-hist-z[data-anker="fuhrpark-periode-bearbeiten"][data-id]` (`:920`), puis Von/Bis.
+- `zuordnungPeriodeLoeschen` : même ligne, `fuhrpark-periode-loeschen` (`:937`), puis le motif.
+- `fahrzeugAnfrageErledigen` : `[data-anfrage-id]` et `fuhrpark-anfrage-beantworten` `data-id={a.id}` (`:1303, :1312`).
+- `fahrzeugDokumentLoeschen` : `fuhrpark-postfach-loeschen` `data-id={d.id}` (`:1191`).
+- `protokollWiderrufen` : l'id du PV est en prose ; le geste ne nomme qu'un `ankerVorschlag`.
+- `panneStatusSetzen` (ii+iii) : id en prose, et un bouton par statut (`fuhrpark-panne-schaetzen`, `fuhrpark-panne-leitung`) selon l'état de la panne.
+
+**Motif (ii), l'écran fabrique l'id :** `versicherungLoeschen`. L'id du geste (`vt2609-vs-lauf4-1`) n'est saisi nulle part par `versicherungSpeichern` (pas de champ id, le dépôt fabrique le sien), et la ligne du tableau ne sérialise pas `v.id` (`<tr key={v.id}>`). Remède : `data-id` sur la ligne (ANC) et l'id lu à l'Historie (K4).
+
+**Motifs (vi), un geste que l'exécuteur ne sait pas jouer :**
+- `fahrzeugDokumentAnlegen` : le bouton `fuhrpark-postfach-hochladen` (`:1163`) ouvre un `<input type="file">` caché (`:1165`). Un fichier à charger.
+- `protokollAnlegen` : la signature se fait au téléphone (`:1322`, `fp.protokoll-unterschrift`) ; le geste porte un `unterschriftId` que l'écran ne saisit pas.
+
+## 07.11.2026 — distanz (paquet CET) : UN GABARIT, TROIS MOTIFS
+
+Lignes lues sur `39f14f7cc`. Juge après ce pas : 5 360 jouables (+6 : 4 « ok », 2 « refus »), 0 devenu fautif.
+
+**Écrit :** `distanzRepository.setzen` — vue `plan` › Entfernungs-Matrix › `DistanzKorrektur.jsx` : `distanz.korrektur-auf` (`:105`), recherche par l'adresse d'arrivée (`distanz.suche`, `:111`), la ligne par son texte normalisé « von → nach » (`:115-116`), `distanz.strecke-korrigieren` (`:141`), `distanz.km`, `distanz.grund` (obligatoire), `distanz.speichern` (`:134`). Aucune boîte. Vaut pour le bureau : au téléphone, la matrice est sous un `<details data-falte="matrix">` fermé (`DispoFalten.jsx:29`).
+- Les deux gestes « refus » gagnés (`falscher-akteur` statistiker, `recht-entzogen`) : sans `darfSchreiben("plan")`, le composant ne se monte pas (`:59`). Le joueur sépare l'ancre non offerte du refus de la porte (`spielen.mjs:627`, `uiUrteil … { anker: angebot }`) et rejoue l'essai à la base quand le geste porte une `basis` (`:631`). Ce n'est pas un faux vert.
+- Réserve : la ligne n'existe que si la paire est déjà dans la matrice. Sinon le joueur ne la trouve pas et le dit.
+
+**Motifs :**
+- `distanzRepository.setzenViele` — **(iv), effet automatique.** Seul appelant d'écran : `GeoLauf.jsx:213`, le calcul des trajets par le service de routes ; les `paare` du geste sont le RÉSULTAT de ce calcul, pas une saisie. L'autre appelant est le semis (`saat.js:332`).
+- `distanzRepository.adresseGeaendert` — **(iii), effet de bord.** Appelée par la saisie d'adresse d'un chantier (`src/legacy/App.jsx:8779, :18536`, `kasten-adresse`) : le geste d'écran est celui de la porte qui écrit l'adresse, et ces lignes sont sous jeton.
+- `distanzRepository.entfernenWo` — **(v).** Seul chemin d'écran : le panneau SAAT (`?saat=1`, `SaatPanel.jsx`, via `saat.js:360`), un outil de purge des données d'essai ; le `pruefer` du geste est une FONCTION décrite en prose, que l'écran ne saisit pas.
+
+## 07.11.2026 — planung et statistik (paquet CET) : UN GABARIT, NEUF MOTIFS
+
+Lignes lues sur `39f14f7cc`. Juge après ce pas : 5 362 jouables (+2, tous « ok », 0 devenu fautif).
+
+**planung — les quatre motifs du registre tiennent, relus à la source du jour.** Seules les lignes ont glissé : « Woche kopieren → +7 Tage » est à `src/legacy/App.jsx:11144` (le registre disait 10873) ; `vormerken` est à `:2381`, et le dernier souffle (`pagehide`, `visibilitychange`) à `:2389-2400`. `writeWeek` (iii), `writeWeekZusammengefuehrt` (iii+iv), `writeIndex` (iii, gabarit écarté) et `vormerkenWeek` (v) restent motifs, pour les raisons écrites plus haut.
+
+**statistik — écrit :** `statistikRepository.kostenmodellZuruecksetzen` — vue `statzuord` › KostenInventar, la ligne de catégorie par son libellé (`KostenInventar.jsx:138`, `KAT_LABEL` : « leasing » → « Leasing & Miete »), `statistiker-kostenmodell-standard` (`:181`), motif obligatoire, `bestaetige`. Vaut quand la clef est contenue dans un seul libellé (vrai pour leasing, faux pour « kfz »).
+
+**statistik — motifs :**
+- `kostenmodellSetzen` — **(iv), un gabarit écrit puis RETIRÉ.** Mesuré par essai-pose : il gagnait 9 gestes, dont `2026-12-03|statistiker|monat-zu`. Ce geste porte la catégorie « Lohn/Gehalt », qu'aucune ligne n'affiche, et se joue le 03.12, quand l'inventaire montre décembre (`KostenInventar.jsx:228-229`). Le refus viendrait du sélecteur manqué, pas du mois clos : un FAUX VERT. Remède : `data-kategorie` sur la ligne et un pas de période (ANC), puis le gabarit (sélecteur « Wirkung » `.ki-wahl-z .jw-knopf`, boîte sans champ).
+- `zuordnungSetzen` — **(iv).** La carte d'une Kostenposition (`StatistikBereich.jsx:673`) ne sérialise pas `kp.id` ; le `kostenId` du geste est réel (`kp-kfz-steuer-fz01`) mais rien ne le porte au DOM. Et le chemin dépend du statut visé (« Vorschlag annehmen » `:704`, « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen »).
+- `zuordnungenEntscheiden` — **(iv).** « Alle ablehnen → pauschal » (`statistiker-masse-ablehnen`, `:599`) agit sur TOUTES les positions ouvertes, pas sur les `kostenIds` du geste ; la sélection passe par des cases sans id (`:679`).
+- `eigeneKostenLoeschen` et `eigeneKostenWiederherstellen` — **(ii), l'écran fabrique l'id.** Les lignes (`:1778`, papierkorb `:1801`) ne sérialisent pas `k.id`, et l'id du geste (`st-eigen-fremdleistung-2611-01`) n'est saisi nulle part par `eigeneKostenSpeichern`. Remède : `data-id` sur la ligne (ANC) et l'id lu après la saisie (K4).

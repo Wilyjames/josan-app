@@ -1,13 +1,28 @@
 {
   "familie": "tor-statistikRepository-rechnungZeitraumZuruecksetzen",
   "schirm": "rentab",
-  "braucht": ["nr", "grund"],
-  "toren": ["statistikRepository.rechnungZeitraumZuruecksetzen"],
-  "schritte": [
-    { "klick": ".sec:has(.sec-n:has-text(\"🗓\")) .sec-h button.btn.ghost", "nav": true },
-    { "klick": "tr:has(td.b:text-is(\"${eingabe.nr}\")) button.btn.ghost.sm:has-text(\"zurücksetzen\")" },
-    { "fuelle": ".frage-box input.frage-voll", "wert": "$eingabe.grund" },
-    { "bestaetige": true }
+  "braucht": [
+    "nr",
+    "grund"
   ],
-  "anmerkung": "StatistikBereich.jsx:684-849 (RechnungZeitraumVorschlag, écran rentab) : panneau replié par défaut (offen=false, :690) → bouton « anzeigen ▾ » (:791, .sec-h) l'ouvre, à blanc. Table nue, ligne <tr> sans ancre ni data-nr, mais td.b={r.nr} (:813) rend le numéro de facture en clair et exact (text-is, pas un remplacement). Bouton ↩ zurücksetzen (:841, visible seulement si ov=regZeit[nr] existe déjà) → reset(nr) (:763-782) : frage() titre « Leistungszeitraum zurücksetzen? », nomme la Rechnung, input Grund (Pflicht) → statistikRepository.rechnungZeitraumZuruecksetzen({nr,akteur,drole,grund,vorher}). DESTRUCTRICE (efface une période posée à la main, reste dans le Verlauf) : aucun geste de masse rencontré, porte à un seul enregistrement nommé. Catalogue vérifié sans doublon."
+  "toren": [
+    "statistikRepository.rechnungZeitraumZuruecksetzen"
+  ],
+  "schritte": [
+    {
+      "klick": ".sec:has(.sec-n:has-text(\"🗓\")) .sec-h button.btn.ghost",
+      "nav": true
+    },
+    {
+      "klick": "tr:has(td.b:text-is(\"${eingabe.nr}\")) button.btn.ghost.sm:has-text(\"zurücksetzen\")"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "StatistikBereich.jsx:684-849 (RechnungZeitraumVorschlag, écran rentab) : panneau replié par défaut (offen=false, :690) → bouton « anzeigen ▾ » (:791, .sec-h) l'ouvre, à blanc. Table nue, ligne <tr> sans ancre ni data-nr, mais td.b={r.nr} (:813) rend le numéro de facture en clair et exact (text-is, pas un remplacement). Bouton ↩ zurücksetzen (:841, visible seulement si ov=regZeit[nr] existe déjà) → reset(nr) (:763-782) : frage() titre « Leistungszeitraum zurücksetzen? », nomme la Rechnung, input Grund (Pflicht) → statistikRepository.rechnungZeitraumZuruecksetzen({nr,akteur,drole,grund,vorher}). DESTRUCTRICE (efface une période posée à la main, reste dans le Verlauf) : aucun geste de masse rencontré, porte à un seul enregistrement nommé. Catalogue vérifié sans doublon.\n\n———— 16.10.2026 · LA DEMANDE D'APP DE CETTE RECETTE SE NORMALISE EN `data-id` (décision de la coordination sur la mesure de D2 et de K9, et le motif n'est pas de plaire à un compteur). TROIS RAISONS, dans cet ordre. ① **VINGT-CINQ NOMS POUR UN SEUL CONCEPT EST DÉJÀ LE DÉFAUT** : D2 a compté les lignes de `src/` qui portent une identité à côté d'une ancre — **vingt-cinq noms différents**. Une identité lisible sous vingt-cinq noms n'est lisible par personne SYSTÉMATIQUEMENT, et honorer ma demande sous un nom neuf en ajoutait un vingt-sixième. ② **ET LE COMPTEUR DE K16 NE LA VERRAIT PAS** : il compte exactement `data-anker=\"…\"` ET `data-id=` sur la MÊME ligne (`scripts/v10/lauf4/leser-anker-poser.mjs:269`) — une identité posée sous un autre nom est **posée et invisible**, elle ne compte ni pour ni contre, et personne ne sait qu'elle existe. ③ **UNE ANCRE ET SON SÉLECTEUR NAISSENT ENSEMBLE** : la demande et le pas qui s'en servira sont donc écrits dans le MÊME passage, ci-dessous. **CE QUI NE SE RENOMME PAS, et je le note pour ne pas déborder** : les noms que l'app PORTE DÉJÀ et que mes gabarits jouent — `data-anummer`, `data-fuhrpark-key`, `data-koordination-key`, `data-verwaltung-key`, `data-notation-key`, `data-baustelle`, `data-artikel`, `data-nk`… **mesuré ce soir : les 17 attributs que mes sélecteurs visent existent tous dans `src/`, ZÉRO orphelin.** La convergence se fait par les POSES NEUVES, jamais par un renommage : renommer casserait des gabarits qui tiennent.\n\n**LA DEMANDE, NORMALISÉE ET NOMMÉE POUR LA PREMIÈRE FOIS** : `data-id={r.nr}` sur le `<tr>` de la table des factures (`:813`), qui rend aujourd'hui `r.nr` **en clair et sans aucune identité**.\n\n**CE QUE MON PAS FAIT EN ATTENDANT, ET POURQUOI JE NE LE CHANGE PAS ENCORE** : il vise `tr:has(td.b:text-is(\"${eingabe.nr}\"))`, c'est-à-dire **le NUMÉRO DE FACTURE, une valeur du GESTE** (`eingabe.nr = \"RE-VT2609-9003\"`) — jamais un mot d'écran traduit. Ce n'est donc pas la faute que ce catalogue combat, c'est un contournement qui tient. **Le pas qui le remplacera, écrit ici dans le même passage** : `{\"klick\": \"tr[data-id=\\\"${eingabe.nr}\\\"] button.btn.ghost.sm\"}` — plus court, et il ne dépend plus de la mise en forme de la cellule. **Posé le jour où la ligne porte la clef** : l'écrire avant ferait tomber 6 gestes appariés en « ancre absente »."
 }

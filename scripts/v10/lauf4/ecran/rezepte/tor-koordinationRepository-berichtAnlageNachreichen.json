@@ -1,0 +1,29 @@
+{
+  "familie": "tor-koordinationRepository-berichtAnlageNachreichen",
+  "schirm": "koord",
+  "braucht": [
+    "titel",
+    "anlage"
+  ],
+  "toren": [
+    "koordinationRepository.berichtAnlageNachreichen"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item[data-koordination-key]:has(.kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"koordination.koordination.bericht-als-gelesen\"]",
+      "nav": true
+    },
+    {
+      "warte": "[data-anker=\"bericht-leser-anlage-neu\"]"
+    },
+    {
+      "lade": "#blr-datei",
+      "name": "${eingabe.anlage.name}",
+      "typ": "${eingabe.anlage.type}"
+    },
+    {
+      "klick": "[data-anker=\"bericht-leser-anlage-senden\"]"
+    }
+  ],
+  "anmerkung": "Vue `koord` (BERICHTE DER ABTEILUNGEN, `TeamleiterBereich`) › la ligne du Bericht. Lignes lues sur **e9de50a97** (train 90).\n**L'IDIOME EST COMPLET ICI, ET IL NE L'EST PAS SUR L'AUTRE ÉCRAN DU MÊME OBJET — je le dis parce que c'est le genre d'écart qui fait écrire un gabarit faux.** `src/modules/koordination/components/TeamleiterBereich.jsx:307` : `<div key={b.id} className=\"kf-item klickbar\" … data-koordination-key={b.id} data-id={b.id}>` — **la LIGNE porte la clef**, et le 📖 Lesen porte une ancre FIXE, `data-anker=\"koordination.koordination.bericht-als-gelesen\"` (`:320`). Les deux moitiés. **Sur la vue `berichte` (GfCockpit), le même objet n'a PAS cela** : la ligne porte un `data-id` (`GfCockpit.jsx:909`) mais le 🗂 Archivieren n'a ni ancre ni clef (`:933`), seul le 🗑 les a (`:934`). C'est pourquoi `berichtArchivieren` et `berichtWiederherstellen` sont routées aux ANC et pas écrites, alors que ces deux-ci le sont.\n**LE CHEMIN : la ligne, puis le lecteur, puis la pièce.** Le 📖 ouvre `BerichtLeser` à la place de la liste (`:258-280`, « LE PANNEAU PREND LA PLACE DU BLOC »), et ce composant est **entièrement ancré** — son propre commentaire le dit (`src/modules/koordination/components/BerichtLeser.jsx:51` : « Chaque zone et chaque geste porte son `data-anker` »), et c'est vérifié : 38 ancres dans ce seul fichier. Le `warte` porte sur `bericht-leser-anlage-neu` (`:423`), le bloc de la pièce à joindre.\n**LE FICHIER SE POSE DANS L'`<input>`, PAS PAR LE BOUTON, et c'est mesuré à la source du joueur.** L'écran a un bouton `bericht-leser-anlage-waehlen` (`:426`) qui ne fait que cliquer l'`<input>` caché (`:433-437`, `id=\"blr-datei\"`, classe `.blr-datei-in`) : un clic dessus ouvrirait le sélecteur de fichiers du système, que le joueur ne peut pas servir. Le pas `lade` vise donc l'`<input>` lui-même, et c'est licite : `laden` (`scripts/v10/lauf4/ecran/seite.mjs`) attend l'état **`attached`** et non `visible`, exige un `INPUT[type=file]`, puis appelle `setInputFiles`. **Un champ caché est donc servi, un bouton de sélection ne l'aurait pas été** — j'ai lu l'implémentation avant d'écrire le pas, plutôt que de viser le bouton visible qui aurait l'air plus naturel.\nLe nom et le type viennent du geste (`anlage.name`, `anlage.type` — par exemple « Tankbelege-KW48.pdf » / `application/pdf`, « Tankbeleg-B03.jpg » / `image/jpeg`) : le joueur fabrique une pièce d'essai de ce nom et de ce type. `anlage.dateiId` et `anlage.size` ne sont pas des champs de l'écran — l'app pose son propre `dateiId` à l'envoi et mesure la taille elle-même (plafond `BERICHT_ANLAGE_MAX`, dit AVANT le refus à `:440-442`).\nLe « Senden » porte une ancre FIXE (`:456`) et il est **éteint** tant qu'aucun brouillon valable n'existe (`disabled={… || !entwurf.some((x) => !x.grund)}`, `:457`), avec son motif dans le `title` — donc si le `lade` n'a rien posé, le pas suivant échouera en nommant la cause au lieu de passer. C'est la garde que je voulais : **l'ordre des deux pas n'est pas cosmétique.**\n**CE QUE CE GABARIT NE SERT PAS :** un geste porte `{akteur, rolle}` sans `id` ni `anlage` — il ne désigne aucun Bericht ; à reprendre au Drehbuch.\n**ET LA PORTE VOISINE N'EST PAS ÉCRITE, pour une raison d'une ligne :** `berichtAnlageEntfernen` (3 fautes) porte `anlageId: \"file-vt2609-lage-b05\"`, mais le `<li data-anker=\"bericht-leser-anlage\">` (`:387`) **ne porte aucune clef**, et son bouton de retrait (`:401`) non plus ; le seul repère dans la ligne est le NOM du fichier, rendu par `DateiLink` (`src/modules/kraftstoff/components/DateiLink.jsx:32-35`) qui n'écrit **aucun attribut de donnée** — et le geste ne porte pas ce nom. Il manque `data-anlage-id={a.dateiId}` sur le `<li>` ou sur le bouton, **l'idiome que tout le reste de ce fichier suit déjà**. Routé aux ANC ; je n'écris pas un pas qui retirerait la pièce du voisin. ———— 07.11.2026 (CET, tête 39f14f7cc) : sélecteur passé de ${eingabe.id} à ${eingabe.titel}, la forme de 732e86269 pour berichtAlsGelesen — le même bouton, le même défaut : l’id du geste est de la prose (« <id du Bericht … »>), né le jour même par berichtSpeichern, jamais écrivable d’avance. Tant que la table FAKTEN (kontrollen.mjs) ne donne pas eingabe.titel à cette porte, le geste est REFUSÉ, cause rezept, clef titel nommée : un refus nommé, pas un faux vert. TeamleiterBereich.jsx:322 (.kf-item-t {b.titel})."
+}

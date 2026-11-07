@@ -1,13 +1,26 @@
 {
   "familie": "tor-planungRepository-praesenzSetzen",
   "schirm": "plan",
-  "braucht": ["kasten"],
-  "toren": ["planungRepository.praesenzSetzen"],
-  "schritte": [
-    { "warte": "wochenplan.raster" },
-    { "fuelle": ".fsearch input", "wert": "$eingabe.kasten" },
-    { "klick": "wochenplan.zeile" },
-    { "warte": "k2-detail" }
+  "braucht": [
+    "kasten"
   ],
-  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) au montage, offenerKasten venant du titre du Kasten OUVERT. App.jsx:11663-11665 (.fsearch input) filtre la grille par nom de Baustelle ; App.jsx:6742 (data-anker=\"wochenplan.zeile\") ouvre le Kasten visé par $eingabe.kasten ; App.jsx:11832 (id=\"k2-detail\") confirme l'ouverture. MISE À JOUR (CET, K9 a964b4128) : braucht=[\"kasten\"] est redevenu sûr — la variante ok « ohne-r2 » (kasten='') n'est plus comptée manquante (seuls undefined/null le sont désormais, scripts/v10/lauf4/ecran/rezepte.mjs:93), et son '' remplit simplement le champ de recherche sans filtrer (toute la grille reste visible, premier Kasten cliqué)."
+  "toren": [
+    "planungRepository.praesenzSetzen"
+  ],
+  "schritte": [
+    {
+      "warte": "wochenplan.raster"
+    },
+    {
+      "fuelle": ".fsearch input",
+      "wert": "$eingabe.kasten"
+    },
+    {
+      "klick": "wochenplan.zeile"
+    },
+    {
+      "warte": "#k2-detail"
+    }
+  ],
+  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) au montage, offenerKasten venant du titre du Kasten OUVERT. App.jsx:11663-11665 (.fsearch input) filtre la grille par nom de Baustelle ; App.jsx:6742 (data-anker=\"wochenplan.zeile\") ouvre le Kasten visé par $eingabe.kasten ; App.jsx:11832 (id=\"k2-detail\") confirme l'ouverture. MISE À JOUR (CET, K9 a964b4128) : braucht=[\"kasten\"] est redevenu sûr — la variante ok « ohne-r2 » (kasten='') n'est plus comptée manquante (seuls undefined/null le sont désormais, scripts/v10/lauf4/ecran/rezepte.mjs:93), et son '' remplit simplement le champ de recherche sans filtrer (toute la grille reste visible, premier Kasten cliqué).\n\n———— CORRECTION DU 16.10.2026 — UNE ANCRE QUE JE CITAIS N'EN EST PAS UNE. Audit de TOUTES les ancres du catalogue contre le relevé du code (2 689 ancres, `scripts/v10/lauf4/code-anker.mjs`), demandé par la coordination après que K7 a mesuré un `ankerVorschlag` qui ne résout pas : **141 noms cités, 126 résolus, 7 interpolés, et 3 FAUX, dont celui-ci.** `k2-detail` n'est pas un `data-anker` : c'est un `id` (et une classe du même nom) (`src/legacy/App.jsx:12067`). Cité en NOM NU, `ankerSelektor` (`ecran/seite.mjs:64-68`) en faisait `[data-anker=\"k2-detail\"]`, **qui ne désigne rien**. Ce n'était pas un faux vert — le pas aurait échoué en nommant le champ absent — mais c'était un pas mort, et un lecteur envoyé chercher un nom qui n'existe pas. Le pas vise désormais `#k2-detail`. Deuxième gabarit touché par le même nom. Le compte complet de l'audit, avec les trois faux positifs de mon propre instrument et leurs causes, est dans `rezepte/NOTES-PERIMEES-DU-DREHBUCH.md`."
 }
