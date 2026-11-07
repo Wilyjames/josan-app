@@ -310,3 +310,13 @@ Vérifié propre (gemeinsam) : aucun fichier ne lit la cloche ; « Mein Konto »
 - `faktenraum.js:607-613` (envoyée par `geste.js:74`) : id stable, mais aucun code ne la retire quand la personne saisit sa disponibilité ; le clic n'ouvre rien.
 
 Vérifié propre (assistent) : simulieren.js n'émet rien ; dauerauftraege, heute, abend, morgen, anomalien, rueckmeldung, auftraege, planungsAssistent, AssistentPanel n'émettent rien ; double clic bloqué (`laeuft`) ; id de relais stable ; « Antworten » fermé en vue empruntée ; PlanungsPanel refuse le relais en lecture seule.
+
+## RENDU FIN audit notifications-2
+
+> RENDU — FIN audit notifications-2 (C.aud-notif). Prod lue : origin/coord/hotfix-accueil 9af5ce11f. Audit : coord/audit-notifications e9662cddc, section AUDIT-2 ; bancs/.
+> (1) Rallumage rappels MA : rafale NON (RENDU 20261107T070015Z) ; condition = comptage prod bancs/r1-rallumage-comptage-prod.sql après pose t24, avant « an ».
+> (2) Constats (B = DEMANDE envoyée à B, à relire par moi) :
+> Majeurs — S1 assistant contourne la planification silencieuse (rouge) ; S2 réponse de relais chez le Master au lieu du demandeur (rouge) ; S3 cloche « Erinnere/Schick » adressée à un nom, étape « erledigt » (rouge) ; S4 retour arrière : « Aus Schicht entfernt » kritisch sans id, même sans réponse (recette) ; S5 veille jamais sonnée + ids confondus (rouge) ; S6 mémo d'envoi avale une replanification en mode tables (recette) ; G1 pastille d'une Zentrale → écran qui ne montre pas le compte (rouge).
+> Mineurs — N1 Info non lue >30 j : badge 1, panneau vide (archive repliée, défaut Q32 revenu) (rouge) ; G2 groupe replié compté ; G3 Mitteilungen double pastille (1 ligne) ; G4 Bereich → 1er onglet ; S7 question de disponibilité sans ziel ni retrait.
+> Propre : NotificationCenter (gardes vue empruntée, motifs Pflicht, 🧹 limité aux familles jugeables), simulieren/dauerauftraege/heute/abend/morgen n'émettent rien, gemeinsam ne lit pas la cloche, aucune donnée personnelle dans badges/infobulles.
+> Rien de Bloquant sur droits ou paie. Ouverts de l'audit 1 inchangés (A8, m-A10, point ⑨ ; correctifs acceptés pas encore en prod).
