@@ -109,7 +109,7 @@ describe("Team · le bandeau des notifications (règle de Wilfrid, 07.11)", () =
   });
   it("ce n'est pas PushEinladung et il n'écrit AUCUNE clé (la clé de l'accueil MA reste intouchée)", () => {
     const src = readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamPushHinweis.jsx"), "utf8");
-    expect(src).not.toMatch(/localStorage|sessionStorage|PushEinladung\b(?!\s*:)|einladungRhythmus|EINLADUNG_RUHE_KEY/);
+    expect(src).not.toMatch(/localStorage|sessionStorage|PushEinladung|einladungRhythmus|EINLADUNG_RUHE_KEY/);
   });
 });
 
@@ -117,10 +117,17 @@ describe("Team · ce que la phase 1 ne fait PAS", () => {
   const SRC = join(process.cwd(), "src/modules/dispoteam");
   const lire = (f) => readFileSync(join(SRC, f), "utf8");
   it("aucune invite push dans Dispo-Team (retrait de Wilfrid), aucun innerHTML", () => {
-    for (const f of ["components/TeamChat.jsx", "components/DispoTeamPanel.jsx"]) {
-      expect(lire(f), f).not.toMatch(/<PushEinladung\b/);
+    for (const f of ["components/TeamChat.jsx", "components/TeamPushHinweis.jsx", "components/DispoTeamPanel.jsx"]) {
+      expect(lire(f), f + " (même règle que push-einladung-team-m1 : le mot n'y figure pas)").not.toMatch(/PushEinladung/);
       expect(lire(f), f).not.toMatch(/dangerouslySetInnerHTML/);
     }
+  });
+  it("n-T6 : l'onglet ne se ferme pas par Échap (le gestionnaire de la fenêtre sort tout de suite en modus tab)", () => {
+    const p = lire("components/DispoTeamPanel.jsx");
+    const i = p.indexOf('if (modus === "tab") return undefined;'), j = p.indexOf('if (e.key === "Escape" && !e.defaultPrevented) onClose();');
+    expect(i, "la sortie en modus tab existe").toBeGreaterThan(0);
+    expect(j, "le gestionnaire Échap de la fenêtre existe").toBeGreaterThan(i);
+    expect(p.slice(i, j).split("\n").length, "la sortie précède le gestionnaire, dans le même effet").toBeLessThan(4);
   });
   it("aucun nouvel appel serveur : TeamChat ne parle à aucun dépôt ni RPC", () => {
     const t = lire("components/TeamChat.jsx");
