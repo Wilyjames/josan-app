@@ -60,12 +60,23 @@ export function zuweisungStill() {
  *  CHEZ LE LECTEUR (règle n°163), et `schichtZuweisungNotif` est le même
  *  fabricant qu'avant. Un avis de plus n'entre pas au dictionnaire.
  */
+//  06.11.2026 · notif-bout-en-bout A12 (audit C.aud-notif, PAIE, Wortlaut 167) :
+//  la cloche d'un homme porte TOUTES ses Schichten (`ziel.schichten`) et son
+//  nom au plan (`ziel.name`). Elle ne se solde plus à la réponse de la
+//  première : schichtenGlockenErledigen la garde tant qu'une de ses Schichten
+//  est encore offen. Le texte dit combien de Schichten attendent.
 export function zuweisungAvise(einsaetze, { wi = 0 } = {}) {
   const liste = (einsaetze || []).filter((e) => e && e.maId);
-  const erste = new Map();
-  for (const e of liste) if (!erste.has(e.maId)) erste.set(e.maId, e);
-  return [...erste.values()].map((e) => schichtZuweisungNotif(e.maId, e.baustelle,
-    { wi, weekTag: e.weekTag, block: e.block, tag: e.tag }));
+  const je = new Map();
+  for (const e of liste) { const l = je.get(e.maId) || []; l.push(e); je.set(e.maId, l); }
+  return [...je.values()].map((alle) => {
+    const e = alle[0];
+    const schichten = alle.map((x) => ({ block: x.block, tag: x.tag, pi: x.pi == null ? 0 : x.pi }));
+    const n = schichtZuweisungNotif(e.maId, e.baustelle,
+      { wi, weekTag: e.weekTag, block: e.block, tag: e.tag,
+        ...(schichten.length > 1 ? { schichten, name: e.zellName || e.name || null } : {}) });
+    return schichten.length > 1 ? { ...n, text: `${e.baustelle || "—"} — ${schichten.length} Schichten, bitte bestätigen.` } : n;
+  });
 }
 
 /**

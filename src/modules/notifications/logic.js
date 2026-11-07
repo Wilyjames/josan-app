@@ -612,6 +612,15 @@ export function tieflinkLesen(href) {
   return { id, adresse: url.pathname + url.search + url.hash };
 }
 
+/** 06.11.2026 · notif-bout-en-bout P6 — l'avis que le lien du push désigne,
+ *  dans la liste que la cloche montre (id = quelle_id || id, comme
+ *  push-dispatch l'écrit). `null` : rien à ouvrir, la cloche reste ouverte. */
+export function tieflinkMeldung(liste, id) {
+  if (!Array.isArray(liste) || id == null || id === "") return null;
+  const ziel = String(id);
+  return liste.find((n) => n && n.id != null && String(n.id) === ziel) || null;
+}
+
 /** 27.10.2026 · W2 (Glocke) — les ids présents AVANT une réécriture d'un bloc
  *  de `state:notifv2` et absents APRÈS (backup.js, glockenNachziehen). */
 export function kvVerschwundeneIds(vorher, nachher) {
