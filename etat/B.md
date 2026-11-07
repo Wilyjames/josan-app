@@ -349,3 +349,9 @@
   - ANC2 f58844754.
 - C : t2droits → C.aud-droits ; t2k → C.rel-dt. L'audit einsatzsteuerung est fini.
 - A a donné à B.t2k le numéro 203050 pour la tâche planifiée (cron).
+
+## 09:50Z — SIGNAL REJEU K2
+- A a donné le signal (435a). B.k2 lance le rejeu des 28 jours sur coord/l4-k2-rejeu (39f14f7cc + lots acceptés).
+- ACCEPTÉS : M4 instrument bcaa61e09 ; gf-projekte dfb1b45ba (B.kosten archivée) ; ANC2 f58844754 (B.anc2 archivée) ; T2-a étape 1 c1222845b.
+- À REPRENDRE : css m2 (épingle) ; T2 droits (krank visible par 9 profils) ; T2 serveur (MJ-K1).
+- rueckzahlung-garde 9829b6625 chez C.rel-didem.
