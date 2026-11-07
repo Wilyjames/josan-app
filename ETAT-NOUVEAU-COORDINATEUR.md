@@ -152,3 +152,9 @@ TESTS
   - B.ma3 : Material, photos, démo Schichten ;
   - B.ma2 : sondages, vocaux, statut (220000-221999).
 - L2 Heute rejeté (clé du check-in), corrigé avec L3. Dispo côté Team : EN PAUSE (refonte Wilfrid).
+
+## 07.11 21:46Z
+- Prod : d844b54b3 / index-BM7uZnDh.js (Tank + Material v22).
+- 20261107100300 (kv_paritaet v2, f28260fb7) posée en STAGING ; la prod attend l'ordre de Wilfrid (refus du classifieur).
+- Tête finale de la fenêtre MA attendue vers 22:15Z : L2 + L3 + k4-1 99f0b4447 + démo 22bccdd696.
+- ma-chat-plus 9b0b65c98 tenu jusqu'à confirmation de Wilfrid.
