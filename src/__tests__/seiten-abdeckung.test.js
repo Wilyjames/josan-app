@@ -57,7 +57,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
-import { artefaktZiel } from "./_artefakt.js";
+import { artefaktZiel, erzeugen } from "./_artefakt.js";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -1423,6 +1423,16 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     expect(nachher.herkunftKampagne, "le registre ecrit ne dit pas l'age de ses preuves").toBeTruthy();
     expect(nachher.herkunftKampagne.letzterTag).toBe(HERKUNFT_KAMPAGNE.letzterTag);
     expect(nachher.herkunftKampagne.ohneCommit).toBe(SUMME.gestenOhneCommit);
+    // 07.11.2026 (verdict C.rel-k12, mutants M8b et M9) — LE FICHIER QUE
+    // L'ÉCRAN LIT EST LA DÉRIVATION, OU CE BANC EST ROUGE. Avant, un fichier
+    // suivi qui différait écrivait son double sous /tmp et restait vert : un
+    // vert peint à la main, ou un registre en retard sur ses preuves (mesuré
+    // ce jour : 2 fichiers d'écran lus sur 6), passait sans bruit.
+    if (!erzeugen()) {
+      expect(alt, "src/diagnose/seiten-abdeckung.json manque : ERZEUGEN=1").toBeTruthy();
+      expect(sansDatum(alt) === sansDatum(neu),
+        "le registre suivi n'est plus la dérivation de ses preuves (main ou retard) : régénérer par ERZEUGEN=1, jamais retoucher").toBe(true);
+    }
   });
 
   it("le témoin ne porte aucune moitié d'émoji : Vite refuse « \\ud83d » seul et l'app ne se charge plus", () => {

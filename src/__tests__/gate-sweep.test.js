@@ -1796,7 +1796,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     }
   });
 
-  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule reste rouge", () => {
+  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule suit sa preuve", () => {
     // 15.10.2026 — POURQUOI, ET J'AVAIS ÉCRIT LE CONTRAIRE LA VEILLE.
     //
     //  J'ai publié qu'« un export rejoué qui ajoute une seconde ligne d'export
@@ -1841,7 +1841,12 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       const abdeckung = existsSync(abdeckungPfad)
         ? JSON.parse(readFileSync(abdeckungPfad, "utf8")) : { zeilen: [] };
       const z = (abdeckung.zeilen || []).find((x) => x.anker === e.anker);
-      if (z && z.banc && z.banc.beweis && z.banc.beweis.datei) {
+      // 07.11.2026 (verdict C.rel-k12, mutant M8) : une cellule jouée SANS sa
+      // preuve ne se saute pas — c'est exactement le vert à la main que cette
+      // garde existe pour refuser.
+      if (z && z.banc && (z.banc.stand === "PASS" || z.banc.stand === "FAIL")) {
+        expect(z.banc.beweis && z.banc.beweis.datei,
+          `${e.anker} : la cellule banc dit ${z.banc.stand} sans citer sa preuve — un verdict sans ligne est peint`).toBeTruthy();
         const zeilen = beweisZeilen(z.banc.beweis.datei);
         const roh = zeilen[z.banc.beweis.zeile - 1];
         expect(roh, `${e.anker} : la preuve citée ${z.banc.beweis.datei}:${z.banc.beweis.zeile} n'existe pas`).toBeTruthy();
