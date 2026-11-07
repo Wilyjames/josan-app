@@ -101,6 +101,9 @@ const INVENTAR = {
   // 06.11.2026 (lot rouges-toleres) : les deux gestes « ＋ Ziel zuordnen » du Datencenter (K3/fn-datencenter e40076eb6) n ouvrent que le panneau ;
   // l écriture est le bouton d étape du plan, fermé pendant qu un pas court et une fois le pas fait.
   "modules/datencenter/components/DatencenterSituationen.jsx | Ziel zuordnen": "FORMULAR — ouvre ZielWahl (setZuordnen, DatencenterSituationen.jsx:215) ; l écriture est le pas du plan : BUSY + ZUSTAND (DatencenterPlan.jsx:37 disabled={z !== \"bereit\" || laeuft})",
+  // 07.11.2026 · LAUF 4 fenêtre MA (Tank v22) : le « ＋ Neue Anfrage » du héros Tank ne crée rien, il ouvre le Stepper (setSeg("neu")) ;
+  // l'écriture reste le bouton d'envoi du Stepper (KraftstoffAnfrage). Désarmé en lecture seule.
+  "modules/kraftstoff/components/KraftstoffHeld.jsx | Neue Anfrage": "ZUSTAND — onNeu = setSeg(\"neu\") (KraftstoffBereich.jsx) : öffnet nur den Stepper ; einreichen bleibt im Stepper",
   "modules/datencenter/components/DokumentFiche.jsx | Ziel zuordnen": "FORMULAR — ouvre ZielWahl (onZuordnen, DokumentFiche.jsx:61) ; l écriture est le pas du plan : BUSY + ZUSTAND (DatencenterPlan.jsx:37)",
 };
 
