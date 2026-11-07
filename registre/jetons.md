@@ -52,3 +52,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 09:13Z · A → B.css : App.jsx L5587 (css-mobile m2, data-anker schale-abmelden), attribut seul, 22520.
 - 07.11 09:25Z · A → B.anc2 : échange L19374 → L19303 (même geste), attribut seul.
 - Libéré : B.notation 3993/5973/6167/7872 (vorschlag-note 15d7b1bf7 ACCEPTÉ, train 25).
+- Libérés 09:37Z : B.css 5587 (eec7b1f00), B.anc2 22 lignes (f58844754).
