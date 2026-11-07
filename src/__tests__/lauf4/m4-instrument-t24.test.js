@@ -134,6 +134,15 @@ describe("⑤ « refus introuvable dans la source » se juge selon l'essai du ge
     expect(juge(MZ, "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht wiederholt")).toBe(false);
     expect(juge(MZ, "Diese Aufgabe ist abgeschlossen — keine Organisation mehr")).toBe(false);
   });
+  // 07.11.2026 — mineur P4 du verdict C.rel-m4 (instrument T2) : la portée de
+  //  la règle est BORNÉE. Le mot « Monat » et la clôture vivent dans la même
+  //  phrase, à moins de quarante signes ; une phrase qui finit les sépare.
+  it("|monat-zu| : la règle s'arrête à la phrase et à quarante signes", () => {
+    expect(juge(MZ, "Monat offen. Ohne Grund wird nichts geschlossen")).toBe(false);
+    expect(juge(MZ, "Monat offen! Der Vorgang ist geschlossen")).toBe(false);
+    expect(juge(MZ, "Monat 2026-11 " + "x".repeat(45) + " geschlossen")).toBe(false);
+    expect(juge(MZ, "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen")).toBe(true);
+  });
   it("|monat-zu| : les vrais refus de mois clos de la maison passent", () => {
     for (const m of ["Monat 2026-11 ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
       "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen", "Dieser Monat ist abgeschlossen",
