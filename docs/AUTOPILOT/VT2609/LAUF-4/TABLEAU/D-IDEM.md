@@ -29,6 +29,25 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ---
 
+## 07.11.2026 · B.didem · LES ÉCRANS ÉMETTEURS — branche `coord/l4-didem-ecrans-t24`, base `39f14f7cc`
+
+Décision de A (g3te) : les écrans qui envoient sont à D-IDEM. **Relevé site par
+site sur la base** : tous les émetteurs des portes D-IDEM frappent DÉJÀ leur
+clef (posés le 15.10 par la fenêtre précédente, App.jsx sous jeton d'alors) —
+21 sites à clef gardée dans un ref, 2 envois en lot (`BueroKalender`,
+`BaustellenPostfach` LN), `NkRegister`, `UnbestaetigtBoard`. Zeiterfassung
+frappe une clef par geste derrière une boîte `frage` (décision du 16.10).
+**Ce qui manquait : un banc d'ÉCRAN.** `didem-28` relit la définition de chaque
+clef dans la source, la joue telle qu'écrite (`useRef` simulé), et exige : la
+clef entre dans l'envoi ; le double clic rend la MÊME clef ; elle retombe après
+le succès, jamais dans un `catch`/`finally`. 67 essais, EXIT 0. Mutants réels
+(source modifiée puis restaurée) : clef neuve à chaque appel (BueroTab), remise
+retirée (BueroTab), clef de lot neuve (BueroKalender), remise retirée
+(NkRegister) → EXIT 1 chacun.
+**App.jsx** : `invRuf` (l.15547), `panneRuf` (l.20360), `anfrageRuf` (l.20409)
+sont posés — **aucun jeton à demander**. Aucun fichier ANC2/ANC3 écrit (lus
+seulement). Aucune source modifiée par ce paquet.
+
 ## RECYCLE — ET LA PASSATION, ÉCRITE POUR LA FENÊTRE SUIVANTE
 
 **RECYCLE D-IDEM `2ab73af44`** — **le socle `c925412a2` (train 81) EST DÉJÀ
