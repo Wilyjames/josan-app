@@ -4,7 +4,9 @@
 //  🏁 feierabend.
 //   · statusMelden(...) : RPC ma_status_melden (20261108208100) — le serveur
 //     horodate et n'écrit QUE pour le compte connecté (la référence porte
-//     son maId). « vor Ort » passe AUSSI par checkinBuchen (ses gardes) :
+//     son maId) ; la Schicht, son début et sa Baustelle viennent du PLAN
+//     (relecture C.aud-droits km7h) : startIso / baustelle envoyés ici sont
+//     ignorés par le serveur. « vor Ort » passe AUSSI par checkinBuchen (ses gardes) :
 //     c'est l'écran qui enchaîne les deux.
 //   · statusLesen(seit) : RPC ma_status_lesen — l'Einsatzleitung.
 //   · checkinStatusStufe(minuten) : pünktlich ≤ 0, knapp ≤ toleranzMinuten
@@ -41,6 +43,8 @@ const FEHLER = {
   "erst vor Ort melden": "Bitte zuerst „vor Ort“ melden.",
   "nur für die eigene Schicht": "Nur für deine eigene Schicht.",
   "nur für Mitarbeiter": "Nur für Mitarbeiter.",
+  "Schicht nicht im Plan": "Diese Schicht steht nicht im Plan.",
+  "Schicht findet nicht statt": "Diese Schicht findet nicht statt.",
 };
 
 export async function statusMelden({ ref, status, startIso = null, baustelle = null }) {

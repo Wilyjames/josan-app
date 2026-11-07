@@ -21,6 +21,14 @@
 --    POUR LUI SEUL — le profil est auth.uid(), et la référence de Schicht
 --    (« <semaine>:<bloc>:<jour>:<maId> ») doit se terminer par SON maId.
 --    « feierabend » exige un « vor Ort » de la même Schicht.
+--    RELECTURE C.aud-droits (verdict km7h) : LA SCHICHT VIENT DU PLAN, pas du
+--    client. La référence est confrontée aux tables du plan (plan_wochen.tag
+--    + schichten.block_index + schichten.wochentag) ET à une ligne du plan à
+--    son nom (schicht_zeilen : gemeldet/abgerechnet, par fiche ou par maId) ;
+--    sans elle, refus (« Schicht nicht im Plan »), comme pour une Schicht
+--    stornée ou Ausfall. Le début (schichten.datum + von, Europe/Berlin) et la
+--    Baustelle (baustellen.name) sont ceux du PLAN : p_start et p_baustelle
+--    sont IGNORÉS (gardés dans la signature pour les clients déjà livrés).
 --  ③ ma_status_lesen(p_seit) : l'Einsatzleitung (schreiben.plan : master,
 --    chefin, einsatzleiter) lit les statuts depuis une date ; le Mitarbeiter
 --    lit les siens (RLS, select seul).
@@ -70,8 +78,8 @@ on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excl
 create or replace function public.ma_status_melden(
   p_ref       text,
   p_status    text,
-  p_start     timestamptz default null,
-  p_baustelle text default null
+  p_start     timestamptz default null,   -- IGNORÉ (relecture km7h) : le début vient du plan
+  p_baustelle text default null           -- IGNORÉ (relecture km7h) : la Baustelle vient du plan
 ) returns jsonb
 language plpgsql
 volatile
@@ -79,11 +87,14 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_uid  uuid := auth.uid();
-  v_ma   text;
-  v_maid uuid;
-  v_ref  text := btrim(coalesce(p_ref, ''));
-  v_row  public.ma_checkin_status;
+  v_uid   uuid := auth.uid();
+  v_ma    text;
+  v_maid  uuid;
+  v_ref   text := btrim(coalesce(p_ref, ''));
+  v_start timestamptz;
+  v_bs    text;
+  v_st    text;
+  v_row   public.ma_checkin_status;
 begin
   if v_uid is null then
     raise exception 'nicht angemeldet' using errcode = '42501';
@@ -95,12 +106,34 @@ begin
   if p_status is null or p_status not in ('unterwegs', 'vor_ort', 'feierabend') then
     raise exception 'Status unbekannt' using errcode = '22023';
   end if;
-  if v_ref !~ '^[^:]+:[0-9]+:[0-6]:[^:]+$' or length(v_ref) > 200 then
+  if v_ref !~ '^[^:]+:[0-9]{1,4}:[0-6]:[^:]+$' or length(v_ref) > 200 then
     raise exception 'Schicht unbekannt' using errcode = '22023';
   end if;
   -- la Schicht est la SIENNE : la référence porte son maId (le client la bâtit ainsi)
   if v_ma is null or split_part(v_ref, ':', 4) <> v_ma then
     raise exception 'nur für die eigene Schicht' using errcode = '42501';
+  end if;
+  -- … et elle EXISTE au plan, à son nom : début et Baustelle sont ceux du plan.
+  select case when s.von is null then null
+              else (s.datum + s.von) at time zone 'Europe/Berlin' end,
+         b.name, s.status::text
+    into v_start, v_bs, v_st
+    from public.plan_wochen w
+    join public.schichten s on s.woche_id = w.id
+                           and s.block_index = split_part(v_ref, ':', 2)::int
+                           and s.wochentag = split_part(v_ref, ':', 3)::int
+    left join public.baustellen b on b.id = s.baustelle_id
+   where w.tag = split_part(v_ref, ':', 1)
+     and exists (select 1 from public.schicht_zeilen sz
+                  where sz.schicht_id = s.id
+                    and (v_maid in (sz.gemeldet_mitarbeiter_id, sz.abgerechnet_mitarbeiter_id)
+                         or v_ma in (sz.gemeldet_kv_id, sz.abgerechnet_kv_id)))
+   limit 1;
+  if not found then
+    raise exception 'Schicht nicht im Plan' using errcode = '22023';
+  end if;
+  if v_st in ('storniert', 'ausfall_bezahlt', 'ausfall_unbezahlt') then
+    raise exception 'Schicht findet nicht statt' using errcode = '22023';
   end if;
   if p_status = 'feierabend' and not exists (
        select 1 from public.ma_checkin_status t
@@ -111,26 +144,26 @@ begin
     profile_id, zuweisung_ref, mitarbeiter_id, baustelle, start_am,
     unterwegs_am, vor_ort_am, feierabend_am, minuten, updated_at)
   values (
-    v_uid, v_ref, v_ma, nullif(left(btrim(coalesce(p_baustelle, '')), 200), ''), p_start,
+    v_uid, v_ref, v_ma, left(v_bs, 200), v_start,
     case when p_status = 'unterwegs' then now() end,
     case when p_status = 'vor_ort' then now() end,
     null,
-    case when p_status = 'vor_ort' and p_start is not null
-         then round(extract(epoch from (now() - p_start)) / 60)::int end,
+    case when p_status = 'vor_ort' and v_start is not null
+         then round(extract(epoch from (now() - v_start)) / 60)::int end,
     now())
   on conflict (profile_id, zuweisung_ref) do update set
     unterwegs_am  = coalesce(t.unterwegs_am, excluded.unterwegs_am),
     vor_ort_am    = coalesce(t.vor_ort_am, excluded.vor_ort_am),
     feierabend_am = coalesce(t.feierabend_am, case when p_status = 'feierabend' then now() end),
     minuten       = coalesce(t.minuten, excluded.minuten),
-    start_am      = coalesce(t.start_am, excluded.start_am),
-    baustelle     = coalesce(t.baustelle, excluded.baustelle),
+    start_am      = excluded.start_am,
+    baustelle     = excluded.baustelle,
     updated_at    = now()
   returning * into v_row;
   return jsonb_build_object(
     'ref', v_row.zuweisung_ref, 'status', p_status,
     'unterwegsAm', v_row.unterwegs_am, 'vorOrtAm', v_row.vor_ort_am, 'feierabendAm', v_row.feierabend_am,
-    'minuten', v_row.minuten);
+    'minuten', v_row.minuten, 'startAm', v_row.start_am, 'baustelle', v_row.baustelle);
 end $$;
 revoke execute on function public.ma_status_melden(text, text, timestamptz, text) from public, anon, authenticated;
 grant execute on function public.ma_status_melden(text, text, timestamptz, text) to authenticated;
