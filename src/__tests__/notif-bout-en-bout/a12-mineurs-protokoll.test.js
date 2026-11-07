@@ -9,6 +9,7 @@
 //  NOTIF-BOUT-EN-BOUT/A12-HOTE-PROTOKOLL2.md). L'hôte d'avant garde sa règle.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { zuweisungAvise } from "../../modules/einsatzsteuerung/planStille.js";
 import { gruppeEntscheiden, ABGEBROCHEN } from "../../modules/notifications/schichtGruppe.js";
 
@@ -86,5 +87,14 @@ describe("A12 m1/m2 · protocole 2 de l'hôte", () => {
     await gruppeEntscheiden(avis(), "bestaetigen", fn);
     expect(vus[0]).toBe(vus[1]); expect(vus[1]).toBe(vus[2]);
     expect(vus[3]).not.toBe(vus[0]);
+  });
+  it("l'hôte réel (App.jsx, jeton 36wy) parle le protocole 2 : déclaré, abandon dit, motif repris", () => {
+    const src = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const i = src.indexOf("onEntscheidung={async(n,kind,opt={})=>{opt.protokoll=2;");
+    expect(i, "l'hôte ne déclare plus le protocole 2 : m1/m2 retombent").toBeGreaterThan(0);
+    const corps = src.slice(i, src.indexOf("onOpen=", i));
+    expect(corps).toContain('const a=opt.grund?{ok:true,text:opt.grund}:await frage({titel:tt("Schicht ablehnen?"),');
+    expect(corps).toContain('if(!a.ok)return "abgebrochen";opt.grund=a.text.trim();');
+    expect(corps, "l'abandon ne doit plus rendre false").not.toContain("if(!a.ok)return false;");
   });
 });
