@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; const GruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then((m)=>({default:m.GruppenNachweise})));   // ghbb (A, 07.11) : les Lesebestätigungen des groupes Unterweisung = Nachweis au Profil ; jamais en viewAs (la RPC rend les siens, pas ceux du MA regardé)
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js";
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -21786,7 +21786,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             {z.stand==="laeuft_ab"&&<span className="wchip amber">{tt("noch")} {z.tage} {tt("Tage")}</span>}
             {z.notiz&&<span className="fns">{z.notiz}</span>}
           </div>))}
-    </Sec>{!viewAs&&<GruppenNachweise tt={tt}/>}
+    </Sec>
     {/* ============================================================
         24.09.2026, ordre de Wilfrid : « la barre d en haut doit etre enlevee,
         ou on einstellen la police etc., et tous ces Einstellungen doivent

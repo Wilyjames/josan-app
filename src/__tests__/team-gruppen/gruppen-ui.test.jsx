@@ -92,11 +92,12 @@ describe("team-gruppen · démonstration et montage", () => {
     const tg = css.slice(css.indexOf("TEAM-CHAT ÉTAPE 5"));
     expect(tg).not.toMatch(/z-index|position\s*:\s*(fixed|sticky)|text-overflow\s*:\s*ellipsis/);
   });
-  it("⑧ ghbb : le Nachweis monté dans MaProfil (jamais en viewAs) ; le droit dans SCHREIB_BEREICHE avec le standard semé par 203200", async () => {
-    const app = lies("src/legacy/App.jsx");
-    expect(app).toContain("</Sec>{!viewAs&&<GruppenNachweise tt={tt}/>}");
-    expect(app).toMatch(/const GruppenNachweise=faul\(\(\)=>import\("\.\.\/modules\/chat\/components\/TeamGruppen\.jsx"\)\.then\(\(m\)=>\(\{default:m\.GruppenNachweise\}\)\)\);/);
-    expect((app.match(/<GruppenNachweise\b/g) || []).length).toBe(1);
+  it("⑧ ghbb : la carte du Nachweis (montée dans MaProfil par B.k5, jamais en viewAs) ; le droit dans SCHREIB_BEREICHE avec le standard semé par 203200", async () => {
+    // 07.11.2026 (option (a), B.k5 / B) : le MONTAGE (App.jsx L639 + L21789) est la tête de B.k5 ;
+    // ce lot livre la carte, son style et la démo — et rien dans App.jsx.
+    expect(typeof GruppenNachweise).toBe("function");
+    expect(lies("src/styles/baustellenChat.js")).toContain(".tg-nachweise{display:flex;flex-direction:column;");
+    expect(lies("src/modules/chat/components/TeamGruppen.jsx")).toContain('className="tg-nachweise"');
     const { SCHREIB_BEREICHE } = await import("../../lib/roles.js");
     expect(SCHREIB_BEREICHE.chat_gruppen.standard).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
     expect(lies("supabase/migrations/20261108203200_team_gruppen.sql")).toContain("array['master', 'chefin', 'teamleiter', 'einsatzleiter']::text[]");
