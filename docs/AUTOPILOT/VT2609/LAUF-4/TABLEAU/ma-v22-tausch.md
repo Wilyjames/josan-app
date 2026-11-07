@@ -26,3 +26,5 @@ reporte à la main (MA : « Genehmigt – wird im Plan übernommen »). Codes : 
   rechte = EXIT 1 et wache1 = EXIT 1, rouges IDENTIQUES sur la prod 680bd30511 (14 fautifs, aucun Tausch :
   rollen-inventar ①, tables team_* de T2 sans classe). liens ⑦ rouge de la base (MaterialMaBereich, MaChatSchichten).
   ESLint 0 sur les fichiers touchés, total 200.
+- 08.11 : ACCEPTÉ par C.aud-droits (x45s, f2w7). DELTA 0e46c2e942 : mutant role (M9) tué, ANKER ⑬ vert, nom via copie de team_anzeige_name.
+  Banc 26/26, 9 mutants. Bancs-gardes inchangés (rechte, wache1 = rouges de la base).
