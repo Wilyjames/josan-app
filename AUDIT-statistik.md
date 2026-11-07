@@ -128,3 +128,10 @@ Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du 
 - Prod + coord/stat-kosten 40b00d81a + coord/fuhrpark-f1 (fusion locale, 1 conflit doc seulement : WORTLAUT-ABDECKUNG.md) : statistik/__tests__ + vt2609/welt + vt10f 1381/1381 verts, bancs ST-01..07 verts.
 - Constats FERMÉS dans le code (B.stat, coord/stat-kosten 40b00d81a, VALIDÉS) mais **pas encore en prod** : ST-01..07 (Majeurs).
 - Constat OUVERT : 1 Mineur (ratio Kosten/Erlös je Mitarbeiterstunde, WirtschaftCockpit.jsx:536 / wirtschaft.js:1467 — minutes du plan vs Lohn sur minutes pointées), jamais transmis à B, aucune fenêtre B.
+
+## VERDICT — mineur « je Mitarbeiterstunde », B.stat coord/stat-mineurs fabec2574 : VALIDÉ
+
+- Base k3/deploy-t24d ; un seul commit. `einsatzKennzahlenJeBaustelle` lit les heures dans `geld.netBy` (minutes que la paie a retenues : Ist, Zeitbefund, porte zaehltMit ; 0 pour une Schicht non payée) ; sans `netBy`, comportement d'avant. Le cockpit passe `geld.netBy`.
+- Banc B audit-st-mineur-stunden-wie-lohn : 4/4 vert. Mutant (retour à `e.net` du plan) : 2 rouges → tué.
+- Voisins statistik/__tests__ + vt10f : 151 fichiers, 1279 tests verts.
+- Plus aucun constat ouvert dans le domaine Statistik. ST-01..07 : corrigés et validés sur coord/stat-kosten 40b00d81a, à déployer.
