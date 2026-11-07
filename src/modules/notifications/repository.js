@@ -2195,6 +2195,15 @@ export async function schichtenGlockenErledigen(paare) {
     .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
     .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
   if (!gueltig.length) return 0;
+  //  AUDIT-2 S6 (07.11) : retirée AILLEURS (autre appareil, serveur), la cloche
+  //  restait dans le mémo d'envoi de CE client ; la replanification identique
+  //  qui suivait était avalée (`schonGesendet`). La Schicht est soldée : ce
+  //  que le mémo retient pour elle s'oublie, trouvé ici ou non.
+  {
+    const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean);
+    vergiss([...new Set(gueltig.flatMap(({ id, z }) =>
+      beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]);
+  }
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     const ids = [...new Set(gueltig.flatMap(({ id, z }) =>

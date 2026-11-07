@@ -53,6 +53,8 @@ const tuerenMit = (namen, { faellt = null } = {}) => {
       return { id: `${n}-1` };
     };
   }
+  //  AUDIT-2 S3 : l'hôte traduit le nom en adresse ; sans elle, l'étape se refuse.
+  t.empfaengerFuer = async (name) => (name === "Alain Nguemnang" ? "ma:m1" : null);
   return { tueren: t, rufe };
 };
 
@@ -125,6 +127,7 @@ describe("UNITÉ · ② la boucle fermée : la trace porte la tâche résolue", 
     const tueren = {
       [TUER.SENDE]: async () => ({ id: "m-1" }),
       [TUER.LOG]: async (e) => { spuren.push(e); },
+      empfaengerFuer: async (name) => (name === "Alain Nguemnang" ? "ma:m1" : null),   // AUDIT-2 S3
     };
     const lauf = await auftragAusfuehren(r.auftrag, {
       akteur: AKTEUR, tueren, speicher: speicher(), frage: "Erinnere …", aufgabe: "todo-42", jetzt: JETZT,

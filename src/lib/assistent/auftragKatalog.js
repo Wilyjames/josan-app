@@ -111,10 +111,15 @@ const ORDNUNG = [
     id: "veille-setzen",
     verben: ["sag_mir_wenn"],
     stufe: STUFE.VORBEREITEN,
-    titel: "Bescheid geben, wenn es eintrifft",
+    //  AUDIT-2 S5 (07.11) : aucun tour de garde ne relit les veilles en prod
+    //  (App.jsx n'importe que `wacheNeu`/`wacheMerken`) ; l'étape promettait
+    //  « meldet, sobald es eintrifft » et rendait « erledigt ». Elle dit ce
+    //  qu'elle fait : la veille est NOTÉE, la cloche n'existe pas encore.
+    titel: "Wache notieren",
     schritte: (l) => [
-      S(TUER.VEILLE, { text: l.roh, art: l.objekt || "frage", ziel: l.ort || l.kunde || null },
-        "Eine Wache setzen, die meldet, sobald es eintrifft"),
+      S(TUER.VEILLE, { text: l.roh, art: l.objekt || "frage",
+        ziel: l.ort ? { ort: l.ort } : (l.kunde ? { kunde: l.kunde } : null) },
+        "Die Wache auf diesem Gerät notieren — eine Meldung, wenn es eintrifft, gibt es noch nicht"),
     ],
   },
   {
@@ -123,7 +128,7 @@ const ORDNUNG = [
     stufe: STUFE.AUSFUEHREN,
     titel: "Erinnern",
     schritte: (l) => [
-      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh },
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh, titel: "Erinnerung", text: l.roh },   // AUDIT-2 S3 : une cloche a un titre
         "Die Erinnerung an die zuständige Person senden"),
     ],
   },
@@ -133,7 +138,7 @@ const ORDNUNG = [
     stufe: STUFE.AUSFUEHREN,
     titel: "Nachricht senden",
     schritte: (l) => [
-      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh },
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh, titel: "Nachricht", text: l.roh },   // AUDIT-2 S3 : une cloche a un titre
         "Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als »"),
     ],
   },
