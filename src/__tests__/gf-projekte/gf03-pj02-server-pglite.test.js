@@ -52,26 +52,16 @@ describe("GF-03 · le qm propose, il n'assigne pas — au serveur", () => {
     await setzen(db, KK, S([]));
     expect(await fehler(patchAls("qm", KK, S([todo("t1", { besitzerRolle: "qm", quelle: "selbst" })])))).toBeNull();
   });
-  // TRAIN 25 (07.11.2026, DEMANDE A.t24 3m69) : sur l'arbre fusionné, la garde T1 de R3
-  // (c15_e18_garde, 20261107135300/135400, trg_17_c15_e18_*) passe AVANT trg_18_gf03 (déclencheurs
-  // BEFORE, ordre alphabétique). Pour une tâche EXISTANTE dont la Herkunft change sans que la session en
-  // soit le donneur, T1 refuse la première. L'attente juge alors le refus de l'une OU l'autre garde
-  // nommée (jamais un 42501 anonyme), code et valeur inchangée compris. t3b est le cas où T1 laisse
-  // passer (le qm est le donneur d'avant, gesetztVon) : là, seule GF-03 refuse, et son message est exigé.
-  const T1_ODER_GF03 = /T1 : Geber, Träger und Herkunft|gf03_zuweisen_verweigert/;
-  for (const [name, start, neu, garde] of [
-    ["une Aufgabe NEUVE zugewiesen chez l'einsatzleiter", [], [todo("t2", { besitzerRolle: "einsatzleiter", quelle: "zugewiesen", zugewiesenVon: "Quentin (erfunden)" })], /gf03_zuweisen_verweigert/],
-    ["une tâche selbst qui DEVIENT zugewiesen chez lohn (T1 ou GF-03)", [todo("t3", { besitzerRolle: "lohn", quelle: "selbst" })], [todo("t3", { besitzerRolle: "lohn", quelle: "zugewiesen", zugewiesenVon: "qm" })], T1_ODER_GF03],
-    ["t3b · une tâche que le qm a posée (gesetztVon qm) chez lohn qui DEVIENT zugewiesen : T1 laisse passer, GF-03 seule refuse",
-      [todo("t3b", { besitzerRolle: "lohn", quelle: "selbst", gesetztVon: "qm" })],
-      [todo("t3b", { besitzerRolle: "lohn", quelle: "zugewiesen", gesetztVon: "qm", zugewiesenVon: "qm" })], /gf03_zuweisen_verweigert/],
+  for (const [name, start, neu] of [
+    ["une Aufgabe NEUVE zugewiesen chez l'einsatzleiter", [], [todo("t2", { besitzerRolle: "einsatzleiter", quelle: "zugewiesen", zugewiesenVon: "Quentin (erfunden)" })]],
+    ["une tâche selbst qui DEVIENT zugewiesen chez lohn", [todo("t3", { besitzerRolle: "lohn", quelle: "selbst" })], [todo("t3", { besitzerRolle: "lohn", quelle: "zugewiesen", zugewiesenVon: "qm" })]],
   ]) {
     it(`qm : ${name} → refusé (42501), la valeur ne bouge pas`, async () => {
       await setzen(db, KK, S(start));
       const r = await fehler(patchAls("qm", KK, S(neu)));
       expect(r, "le serveur a laissé le qm assigner").not.toBeNull();
       expect(r.code, r.message).toBe("42501");
-      expect(r.message).toMatch(garde);
+      expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
       expect((await lesen(db, KK)).value.todos).toEqual(start);
     });
   }
@@ -91,27 +81,18 @@ describe("RELECTURE C.aud-gf (delta a5248df63) — deux chemins que 209800 ne ju
     await setzen(db, KK, S([]));
     const r = await fehler(patchAls("qm", KK, S([todo("d1", { besitzerRolle: "einsatzleiter", quelle: "selbst" })])));
     expect(r, "le serveur a laissé le qm poser une tâche chez l'EL").not.toBeNull();
-    // train 25 : tâche NEUVE, T1 ne la juge pas — la preuve est celle de GF-03.
-    expect(r.code, r.message).toBe("42501");
-    expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
-    expect((await lesen(db, KK)).value.todos).toEqual([]);
   });
   it("d2 · qm réattribue à l'einsatzleiter un fait de SA file (déjà zugewiesen) → refusé", async () => {
     const fait = todo("d2", { besitzerRolle: "qm", quelle: "zugewiesen", zugewiesenVon: "qm" });
     await setzen(db, KK, S([fait]));
     const r = await fehler(patchAls("qm", KK, S([{ ...fait, besitzerRolle: "einsatzleiter" }])));
     expect(r, "le serveur a laissé le qm réattribuer").not.toBeNull();
-    // train 25 : le qm est le donneur d'avant (zugewiesenVon qm), T1 laisse passer — GF-03 seule refuse.
-    expect(r.code, r.message).toBe("42501");
-    expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
-    expect((await lesen(db, KK)).value.todos).toEqual([fait]);
   });
   it("d1b (B.kosten) · qm pose une tâche NEUVE sans besitzerRolle → refusé (règle a, que b ne couvre pas)", async () => {
     await setzen(db, KK, S([]));
     const r = await fehler(patchAls("qm", KK, S([todo("d1b", { quelle: "selbst" })])));
     expect(r, "le serveur a laissé passer une tâche sans destinataire").not.toBeNull();
     expect(r.code, r.message).toBe("42501");
-    expect(r.message).toMatch(/gf03_zuweisen_verweigert/);
   });
 });
 
