@@ -1188,3 +1188,20 @@ Au registre, `senden` était rangée en cause (v) : ce motif est périmé, l'app
 **Motif (vi), à instruire à l'écran** : `dispoGruppeRepository.reagieren`.
 - Le fil du groupe s'ouvre sans e-mail (`GRUPPE_ID`), mais la réaction passe par la barre `dispoteam.reagieren` (`Moderne.jsx:50`) et le choix d'emoji (`:67`).
 - Je ne l'ai pas vue s'ouvrir, et je n'écris pas un sélecteur que je n'ai pas vu.
+
+## 07.11.2026 — koordination, suite : TROIS GABARITS DE PLUS, et ce qui reste du domaine
+
+Le juge, après ce pas : 5 348 jouables, 526 à blanc, 1 389 à reprendre, 0 gabarit refusé.
+
+**Écrits, tous par le titre (`titel` à K4, cause ii) :**
+- `koordinationRepository.berichtArchivieren` : vue `berichte` (GF), carte active `[data-id]`, `chefin-bericht-archivieren` (`GfCockpit.jsx:966, :994`).
+- `koordinationRepository.berichtWiederherstellen` : section ARCHIV dépliée si fermée (`wenn`), puis `chefin-bericht-wiederherstellen` (`:1031`), puis le motif obligatoire et `bestaetige`.
+- `koordinationRepository.zielLoeschen` : vue `ziele`, `teamleiter-ziel-loeschen` (`TeamleiterBereich.jsx:1289`), puis le motif et `bestaetige`.
+  - Son id est RÉEL (« vt2609-ziel-fuhrpark-01 »), mais la carte ne le sérialise pas.
+  - Deux issues : K4 donne `titel`, ou un lot ANC pose `data-id={z.id}` sur la carte (`:1247`, cause iv).
+
+**Restent dans le domaine, au prochain pas :**
+- `zielStatus` (iii) : un bouton par statut, et le seul ancré est « Abschließen », pour `gemeldet`.
+- `zielRueckmelden` et `berichtAnlageEntfernen` : vue `todos`, Meine Aufgaben.
+- `berichtArchivieren` côté Teamleiter : rien à faire, la carte de contrôle nomme la GF.
+- Les trois `entscheidung*`, aux ids RÉELS : le tiroir Dossier vit dans `src/legacy/App.jsx:5652` (`dossier.tor`), sous jeton.
