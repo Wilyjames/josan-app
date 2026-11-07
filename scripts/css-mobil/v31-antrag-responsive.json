@@ -1,0 +1,334 @@
+{
+ "basis": "http://localhost:5199",
+ "groessen": [
+  [
+   320,
+   640
+  ],
+  [
+   375,
+   812
+  ],
+  [
+   414,
+   896
+  ],
+  [
+   768,
+   1024
+  ],
+  [
+   1024,
+   768
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   568,
+   320
+  ],
+  [
+   844,
+   390
+  ]
+ ],
+ "typen": [
+  "urlaub",
+  "krank",
+  "gespraech",
+  "sonstige"
+ ],
+ "rot": 0,
+ "ergebnis": [
+  {
+   "w": 320,
+   "h": 640,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 320,
+   "h": 640,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 320,
+   "h": 640,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 320,
+   "h": 640,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "typ": "urlaub",
+   "rot": 0,
+   "ziele": 12,
+   "senden": "Urlaub beantragen",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "typ": "krank",
+   "rot": 0,
+   "ziele": 7,
+   "senden": "Krankmeldung senden",
+   "tage": "12 Tage · davon 10 Arbeitstage"
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "typ": "gespraech",
+   "rot": 0,
+   "ziele": 4,
+   "senden": "Gespräch anfragen",
+   "tage": ""
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "typ": "sonstige",
+   "rot": 0,
+   "ziele": 5,
+   "senden": "Antrag senden",
+   "tage": ""
+  }
+ ]
+}

@@ -101,16 +101,20 @@ ${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparen
 ${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
 ${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
 ${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--tx-gold) 18%,transparent)}
-.maapp .modal .lbl{display:block;margin:10px 0 0;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .lbl{display:block;margin-top:10px;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
 .maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}
 .maapp .modal .inp:focus,.maapp .modal textarea:focus,.maapp .modal select:focus{outline:2px solid var(--st-ok);outline-offset:1px}
 .maapp .modal input[type=number].inp{font-size:var(--fs-3xl);font-weight:800}
 .maapp .modal .m-actions{position:sticky;bottom:0;background:var(--flaeche);padding-top:10px}
+/* v31 responsive (contrôle 8 tailles, 07.11) : les cartes neuves suivent la colonne des champs (styles.js:1304 / 5553) ; un libellé sans champ collé dessous (Art, Dokument, AU) n'est pas une carte ouverte. */
+.maapp .modal>:is(.antrag-ziel,.antrag-art,.antrag-tage,.antrag-betrag){margin-left:22px;margin-right:22px}
+@media(max-width:560px){.maapp .modal>:is(.antrag-ziel,.antrag-art,.antrag-tage,.antrag-betrag){margin-left:12px;margin-right:12px}}
+.maapp .modal .lbl:not(:has(+.inp,+textarea,+select)),.maapp .modal .lbl:has(+.jw+.antrag-art){background:none;border:0;padding:0 2px;border-radius:0}
 .maapp .modal .antrag-an{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
-.maapp .modal .antrag-ziel{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;padding:10px 12px;border-radius:14px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .antrag-ziel{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;margin-bottom:2px;padding:10px 12px;border-radius:14px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);font-size:var(--fs-xs);color:var(--tx-muted)}
 .maapp .modal .antrag-ziel b{color:var(--tinte)}
 .maapp .modal .jw:has(+.antrag-art){display:none}
-.maapp .modal .antrag-art{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.maapp .modal .antrag-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin-top:6px}
 .maapp .modal .antrag-art-b{min-height:48px;padding:10px;border-radius:14px;border:1px solid var(--linie-weich);background:var(--flaeche-hoch);color:var(--tinte);font-weight:700;text-align:center}
 .maapp .modal .antrag-art-b.an{border:2px solid var(--st-ok);background:color-mix(in srgb,var(--st-ok) 12%,transparent)}
 .maapp .modal .antrag-spanne>div{display:flex;flex-direction:column}
