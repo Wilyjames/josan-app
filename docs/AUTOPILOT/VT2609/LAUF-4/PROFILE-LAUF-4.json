@@ -248,6 +248,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/0"
+     ],
+     "deckung": []
+    },
+    {
      "view": "wa",
      "label": "WhatsApp",
      "gruppe": "KOMMUNIKATION",
@@ -615,15 +624,6 @@
      "deckung": [
       "2026-11-27|k10-master-konto#deckung"
      ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [
-      "DREHBUCH-14-TAGE.json#2026-11-29/master/0"
-     ],
-     "deckung": []
     }
    ],
    "ohneMenue": [],
@@ -1556,6 +1556,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-showroom#deckung"
+     ]
+    },
+    {
      "view": "wa",
      "label": "WhatsApp",
      "gruppe": "KOMMUNIKATION",
@@ -1913,15 +1922,6 @@
      "v3": [],
      "deckung": [
       "2026-12-15|k10-gf-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-16|k10-gf-showroom#deckung"
      ]
     }
    ],
@@ -2682,6 +2682,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-teamleiter-showroom#deckung"
+     ]
+    },
+    {
      "view": "wa",
      "label": "WhatsApp",
      "gruppe": "KOMMUNIKATION",
@@ -2832,15 +2841,6 @@
      "v3": [],
      "deckung": [
       "2026-12-06|k10-teamleiter-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-teamleiter-showroom#deckung"
      ]
     }
    ],
@@ -3530,6 +3530,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-showroom#deckung"
+     ]
+    },
+    {
      "view": "wa",
      "label": "WhatsApp",
      "gruppe": "KOMMUNIKATION",
@@ -3774,15 +3783,6 @@
      "v3": [],
      "deckung": [
       "2026-11-26|k10-einsatzleiter-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-27|k10-einsatzleiter-showroom#deckung"
      ]
     }
    ],
@@ -5474,6 +5474,20 @@
      "v3": []
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe de toute la Disposition (« alle Zugänge sehen alles »), messages épinglés, messages privés par personne ou par fonction avec copie, réponses (App.jsx:17623-17750). Écrit dans showroom et dispoMsgs (état App), sans porte de tore.json.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
      "view": "unbest",
      "label": "Bestätigungen",
      "gruppe": "KOMMUNIKATION",
@@ -6057,20 +6071,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang »: nom, téléphone, anniversaire, photo, mot de passe, choix du profil quand le compte en porte plusieurs (onProfilwahl); « Benachrichtigungen »: push sur cet appareil (PushOptIn, App.jsx:17518-17520). Les sections « ANZEIGE, STANDARD FÜR ALLE » (master seul, App.jsx:17525) et « TEAM & ROLLEN » (istAdmin, App.jsx:17548) ne sont pas rendues. Le profil s'écrit dans dispoProfiles (état App), sans porte de tore.json; la seule porte de l'écran (notificationsRepository.sende, App.jsx:17454) sert à l'Administrator quand il retire un rôle.",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe de toute la Disposition (« alle Zugänge sehen alles »), messages épinglés, messages privés par personne ou par fonction avec copie, réponses (App.jsx:17623-17750). Écrit dans showroom et dispoMsgs (état App), sans porte de tore.json.",
      "verweigert": [],
      "v3": []
     }
@@ -7104,6 +7104,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-verwaltung-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -7296,15 +7305,6 @@
       "DREHBUCH-14-TAGE.json#2026-12-09/verwaltung/2"
      ],
      "deckung": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-29|k10-verwaltung-showroom#deckung"
-     ]
     }
    ],
    "ohneMenue": [],
@@ -8293,6 +8293,20 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -8490,20 +8504,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -9553,6 +9553,20 @@
      "v3": []
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -10161,20 +10175,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -11328,6 +11328,20 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -11826,20 +11840,6 @@
      "befund": "",
      "kannSchreiben": [],
      "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
-     "verweigert": [],
-     "v3": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "komponente": "ShowroomView",
-     "datei": "src/legacy/App.jsx",
-     "renderZeile": "src/legacy/App.jsx:6061",
-     "funktionell": true,
-     "befund": "",
-     "kannSchreiben": [],
-     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
      "verweigert": [],
      "v3": []
     }
@@ -16106,6 +16106,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-unterkunft-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -16211,15 +16220,6 @@
      "v3": [],
      "deckung": [
       "2026-12-14|k10-unterkunft-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-15|k10-unterkunft-showroom#deckung"
      ]
     }
    ],
@@ -16830,6 +16830,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-fahrgemeinschaft-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -16959,15 +16968,6 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-fahrgemeinschaft-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-12|k10-fahrgemeinschaft-showroom#deckung"
      ]
     }
    ],
@@ -17447,6 +17447,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-statistiker-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -17522,15 +17531,6 @@
      "v3": [],
      "deckung": [
       "2026-12-08|k10-statistiker-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-09|k10-statistiker-showroom#deckung"
      ]
     }
    ],
@@ -18147,6 +18147,16 @@
      "verweigert": []
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-lnb-showroom#deckung"
+     ],
+     "verweigert": []
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -18221,16 +18231,6 @@
      "v3": [],
      "deckung": [
       "2026-12-02|k10-lnb-konto#deckung"
-     ],
-     "verweigert": []
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-03|k10-lnb-showroom#deckung"
      ],
      "verweigert": []
     }
@@ -19012,6 +19012,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-projektmanager-showroom#deckung"
+     ]
+    },
+    {
      "view": "msgs",
      "label": "Mitteilungen",
      "gruppe": "KOMMUNIKATION",
@@ -19087,15 +19096,6 @@
      "v3": [],
      "deckung": [
       "2026-11-27|k10-projektmanager-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-11-28|k10-projektmanager-showroom#deckung"
      ]
     }
    ],
@@ -19660,6 +19660,15 @@
      ]
     },
     {
+     "view": "showroom",
+     "label": "Team",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-qm-showroom#deckung"
+     ]
+    },
+    {
      "view": "wa",
      "label": "WhatsApp",
      "gruppe": "KOMMUNIKATION",
@@ -20069,15 +20078,6 @@
      "v3": [],
      "deckung": [
       "2026-12-06|k10-qm-konto#deckung"
-     ]
-    },
-    {
-     "view": "showroom",
-     "label": "Showroom",
-     "gruppe": "TEAM",
-     "v3": [],
-     "deckung": [
-      "2026-12-07|k10-qm-showroom#deckung"
      ]
     }
    ],
