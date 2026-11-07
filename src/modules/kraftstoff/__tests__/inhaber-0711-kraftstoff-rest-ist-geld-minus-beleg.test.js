@@ -78,9 +78,13 @@ describe("wochenVerbrauch — Rest = Geld - Beleg", () => {
     expect(anna.schaetzung.eur).toBe(12);   // l estimation est toujours la
     expect(anna.rest).toBe(4);              // 30 - 26, pas 12 - 30
     expect(anna.restOhneBeleg).toEqual([{ id: "a2", ausgezahlt: 10 }]);
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd : la defalque 416/419 coexiste, negatif visible.
+    expect(anna.restSchaetzung).toBe(-18);   // 12 - 30 (Schicht seule ; Werkstatt hors plan)
   });
   it("l ecran dit « Tankbeleg fehlt » a cote du reste", () => {
     const src = readFileSync(new URL("../components/VerbrauchWoche.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/restOhneBeleg[\s\S]{0,200}tt\("Tankbeleg fehlt"\)/);
+    expect(src, "la defalque garde son libelle distinct").toMatch(/tt\("Schätzung − Ausgezahlt"\)[\s\S]{0,120}tt\("Rest"\)/);
+    expect(src).toMatch(/<td><RestSchaetzung z=\{z\} \/><\/td>/);
   });
 });

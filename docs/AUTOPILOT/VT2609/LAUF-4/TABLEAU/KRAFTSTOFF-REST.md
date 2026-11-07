@@ -14,4 +14,12 @@ Décisions prises dans l'esprit de l'Inhaber :
 - Beleg = statut ≠ « fehlt » et belegBetrag lisible ; 0,00 € versé sans Beleg n'est pas « fehlt » (n°108) ;
 - Rest = null (« — ») quand aucune Anfrage avec Beleg ne le porte.
 
-État : RENDU — voir message bus à C (copie B).
+Source de la parole : bus yjad (B.design), seule source à ce jour ; B a demandé à A de l'inscrire au Wortlaut
+(précision du mot « reste » de 416/419).
+
+Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1, confirmé par B) : 69a44f9a5 rejeté, les deux
+définitions coexistent. La défalque 416 ③ / 419 ④ revient sous le nom `restSchaetzung`
+(= Schätzung − Ausgezahlt, null si estimation incomplète, négatif visible), libellé « Schätzung − Ausgezahlt » ;
+w416:121, :130, :137 et wilfrid-2210:70 y pointent avec les mêmes valeurs (4, −6, −6, 2).
+
+État : RENDU 2 — voir message bus à C.rel-cet (copie B).

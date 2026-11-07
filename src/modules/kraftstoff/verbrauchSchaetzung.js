@@ -301,11 +301,12 @@ export function restDerAnfragen(anfragen = []) {
  *   { maId, name, verbrauch: { l100, quelle, fahrzeug },
  *     tage: [7 x { km, liter, eur, fahrten, offen }],
  *     schaetzung: { km, liter, eur, offen, vollstaendig },
- *     ausgezahlt, rest, abweichungPz, ueberSchwelle,
+ *     ausgezahlt, rest, restSchaetzung, abweichungPz, ueberSchwelle,
  *     ohneAuto (Tankgeld d une Schicht du plan sans la case « Auto », a part),
  *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
  *     fahrten: [...] }
- *  `abweichungPz` est `null` quand l estimation n est pas complete.
+ *  `restSchaetzung` (defalque 416 ③ / 419 ④ = Schaetzung - Ausgezahlt) et
+ *  `abweichungPz` sont `null` quand l estimation n est pas complete.
  *  `rest` (decision Inhaber, lot kraftstoff-rest) = somme, sur les Anfragen
  *  payees de la semaine, de (ausgezahlt - Tankbeleg) ; `restOhneBeleg` liste
  *  les payees sans Beleg, hors de la somme. Voir `restDerAnfragen`.
@@ -386,11 +387,16 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
     // reellement depense, Anfrage par Anfrage (voir `restDerAnfragen`).
     const restStand = restDerAnfragen(z.anfragen);
     const rest = restStand.rest;
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1) : la
+    // defalque des clauses 416 ③ / 419 ④ reste, sous son propre nom. Elle est
+    // `null` quand l estimation n est pas complete : un reste calcule sur une
+    // moitie de semaine mentirait. Le negatif se voit.
+    const restSchaetzung = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
     const abweichungPz = vergleichbar && schaetzung.eur > 0
       ? Math.round(((ausgezahlt - schaetzung.eur) / schaetzung.eur) * 1000) / 10 : null;
     return {
       maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
-      ausgezahlt, rest, abweichungPz,
+      ausgezahlt, rest, restSchaetzung, abweichungPz,
       // Les Anfragen payees sans Tankbeleg : hors du reste, affichees « Tankbeleg fehlt ».
       restOhneBeleg: restStand.ohneBeleg,
       // Tankgeld d une Schicht du plan SANS la case « Auto » : a part, sous
