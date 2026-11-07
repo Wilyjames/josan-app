@@ -416,7 +416,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
                 </tr></thead><tbody>
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
-                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
+                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.grundlohn.saetze ? n.lohnkosten.grundlohn.saetze.map(euro).join(" / ") : euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
                     const x = n.lohnkosten.funktionen[f.code];
                     return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>

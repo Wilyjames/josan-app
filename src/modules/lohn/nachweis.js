@@ -507,7 +507,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
-    grundlohn: { stunden: grundStunden, satz: grundsatz,
+    grundlohn: { stunden: grundStunden, satz: grundsatz, ...(() => { const l = []; for (const z of zeilen) { const g = z.art === "einsatz" || (z.art === "kategorie" && katBezahltAm(z)) ? (ma.id ? grundlohnAm(sd, ma.id, z.datum) : grundsatz) : null; if (Number.isFinite(+g) && +g > 0 && !l.includes(+g)) l.push(+g); } return l.length > 1 ? { saetze: l } : {}; })(),   // 07.11.2026 · AUDIT L-m11 : un mois à PLUSIEURS Grundlohn (Kondition datée) ne porte pas de taux unique au gabarit — `saetze` les nomme, dans l'ordre du calendrier (le Grundlohn du JOUR, `grundlohnAm` — un taux explicite par fonction n'est pas un changement de Grundlohn, voir RENDU) ; `satz` reste le taux de fin de mois (AZK, lecteurs d'avant)
       summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)

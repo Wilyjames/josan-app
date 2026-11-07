@@ -172,7 +172,7 @@ export function nachweisVorlageDaten(n) {
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
   lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
-    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, ...(n.lohnkosten.grundlohn.saetze ? { label: `Grundlohn (${n.lohnkosten.grundlohn.saetze.map((x) => (+x).toFixed(2).replace(".", ",")).join(" / ")} €)`, menge: null } : {}),   // 07.11.2026 · AUDIT L-m11 : plusieurs Grundlohn dans le mois → aucun « Menge » (il ne referait pas la Summe), les taux dans le libellé
     farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
