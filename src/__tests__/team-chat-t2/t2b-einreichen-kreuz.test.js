@@ -23,7 +23,10 @@ const DA = fs.existsSync(UI);
 describe.skipIf(!DA)("MJ-D1 : l'UI Einreichen suit le routage v16 du serveur, clé par clé", () => {
   it("① ② chaque entrée de l'UI : art connue, même cible", async () => {
     const { EINREICHEN } = await import(UI);
-    const ecart = EINREICHEN.map((e) => [e.id, e.abteilung, einreichenAbteilung(e.id)]).filter(([, ui, srv]) => ui !== srv);
+    // ① l'art doit être connue du serveur ; ② une cible écrite dans l'UI (champ « abteilung », s'il
+    // reste) doit être celle du routage — sans champ, l'UI lit einreichenAbteilung(id) : la même table.
+    const ecart = EINREICHEN.map((e) => [e.id, e.abteilung, einreichenAbteilung(e.id)])
+      .filter(([, ui, srv]) => srv === null || (ui !== undefined && ui !== srv));
     expect(ecart).toEqual([]);
   });
   it("③ aucune art du routage ne manque à l'UI", async () => {
