@@ -3990,7 +3990,7 @@ function Dispo(props){
   // 01.10.2026 · Wortlaut 327 et 329 : l assistant lit la Zuordnung des
   // fonctions (`state:verwaltung.maFunktionen`). Meme cache TanStack que les
   // autres `useVerwaltung()` de ce fichier : aucune requete de plus.
-  const vwAssistent=useVerwaltung();const qualisRoh=props.qualis,setQualisRoh=props.setQualis;const qualisSicht=useMemo(()=>nachweisSicht(qualisRoh,vwAssistent),[qualisRoh,vwAssistent]);props={...props,qualis:qualisSicht,setQualis:(v)=>setQualisRoh&&setQualisRoh(qualisZumSchreiben(typeof v==="function"?v(qualisSicht):v,qualisRoh))};   // 27.10 · Dokumente & Befähigungen : les Nachweise repris se lisent au lieu
+  const vwAssistent=useVerwaltung();const notationAssistent=useNotation();const qualisRoh=props.qualis,setQualisRoh=props.setQualis;const qualisSicht=useMemo(()=>nachweisSicht(qualisRoh,vwAssistent),[qualisRoh,vwAssistent]);props={...props,qualis:qualisSicht,setQualis:(v)=>setQualisRoh&&setQualisRoh(qualisZumSchreiben(typeof v==="function"?v(qualisSicht):v,qualisRoh))};   // 27.10 · Dokumente & Befähigungen : les Nachweise repris se lisent au lieu
   // QM5 : le registre des ecarts pour la famille « Abweichungen » de l assistant.
   // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
   const abwWelt=useAbweichungenWelt();
@@ -5970,7 +5970,7 @@ function Dispo(props){
           fileWelt={menueWelt} aufschuebe={smartAufschuebe}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+          welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -6164,7 +6164,7 @@ function Dispo(props){
           <AssistentFrage ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
-            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
+            welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
               verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
               maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
               antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -7869,7 +7869,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // première — la porte juge les papiers des DEUX, la paie ne lit que la première.
   const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
-  const assistCtx=(dd)=>assistentCtx({stammdaten:data.stammdaten,noten,monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),verfAmTag,schulungen:schulungsSperren(vw.schulungen||[]),tuerKontext},dd);   // K3 : assemblé par lib/assistent/assistCtx.js, le MÊME code que l'écran « assistent » (ctxFuer, Dispo)
+  const assistCtx=(dd)=>assistentCtx({stammdaten:data.stammdaten,noten,monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),verfAmTag,schulungen:schulungsSperren(vw.schulungen||[]),tuerKontext,bewertungEreignisse:notation.bewertungEreignisse},dd);   // K3 : assemblé par lib/assistent/assistCtx.js, le MÊME code que l'écran « assistent » (ctxFuer, Dispo)
     // 27.10.2026 : vorwoche = la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin (passée à assistentCtx ci-dessus)
     // verfuegbar(n) = verfAmTag(n,dd) : la disponibilité déclarée AU JOUR dd (construite par assistentCtx)
     // AUDIT 06.08 (JOSAN-P1-032) — `schulungen` n'était JAMAIS transmis :

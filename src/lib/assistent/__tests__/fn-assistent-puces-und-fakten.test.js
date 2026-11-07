@@ -131,7 +131,7 @@ describe("③ le ctxFuer de l'écran « assistent » : la VRAIE ligne d'App.jsx,
     const vw = { laedt: false, maDokumente: [], dokumentTypen: [], schulungen: [] };
     const f = ausdruck(n);
     if (!f) return null;
-    return new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "distMenueQ", "assistentCtxFuer", `return (${f});`)(data, props, ANTRAEGE, vw, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, assistentCtxFuer);
+    return new Function("data", "props", "antraege", "vwAssistent", "ukMenueQ", "distMenueQ", "assistentCtxFuer", "notationAssistent", `return (${f});`)(data, props, ANTRAEGE, vw, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, assistentCtxFuer, { bewertungEreignisse: [] });   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
   };
   for (const n of [5973, 6167]) {
     it(`ligne ${n} : ctxFuer n'est plus null et « Was wäre wenn » est LU`, () => {

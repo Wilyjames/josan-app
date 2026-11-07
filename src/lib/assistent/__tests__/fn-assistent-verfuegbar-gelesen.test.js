@@ -42,9 +42,9 @@ function assistCtxA(d, verf) {
   const qualisPlan = qualisMitDokumenten(QUALIS, VW.maDokumente, VW.dokumentTypen);
   const tuerKontext = planungsKontext({ stammdaten: d.stammdaten, maDokumente: VW.maDokumente, dokumentTypen: VW.dokumentTypen, maFunktionen: VW.maFunktionen, antraege: ANTRAEGE, schulungen: VW.schulungen, verfuegbarkeit: verf, qualis: QUALIS, arbzg, unterkuenfte: [], distanzMatrix: {} });
   const verfAmTag = (n, dd) => { const m = maByName(d.stammdaten, n); return dd && m ? (((verf || {})[m.id] || {})[isoDay(dd)] || "") : ""; };
-  const f = new Function("data", "noten", "monthH", "weekH", "qualisPlan", "arbzg", "maNames", "abs", "vorwocheVon", "week", "verfAmTag", "vw", "tuerKontext", "schulungsSperren", "assistentCtx",
+  const f = new Function("data", "noten", "monthH", "weekH", "qualisPlan", "arbzg", "maNames", "abs", "vorwocheVon", "week", "verfAmTag", "vw", "tuerKontext", "schulungsSperren", "assistentCtx", "notation",
     `${SRC[ZEILE_A - 1]}\nreturn assistCtx;`);
-  return f(d, d.stammdaten.noten || {}, monthH, weekAuslastung(week), qualisPlan, arbzg, maNames, abs, vorwocheVon, week, verfAmTag, VW, tuerKontext, schulungsSperren, modul.assistentCtx);
+  return f(d, d.stammdaten.noten || {}, monthH, weekAuslastung(week), qualisPlan, arbzg, maNames, abs, vorwocheVon, week, verfAmTag, VW, tuerKontext, schulungsSperren, modul.assistentCtx, { bewertungEreignisse: [] });   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
 }
 
 /** Chemin A : la ligne 11216, tout entière. */
@@ -60,8 +60,8 @@ function weltB(n, verf, extra = {}) {
   const bloc = SRC.slice(n - 1, n + 4).join("\n");
   const m = /welt=\{(\(\)=>\(\{[\s\S]*?ersatzKette:false\}\))\}/.exec(bloc);
   const props = { verf, qualis: QUALIS, lnState: LN_STATE };
-  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", "distMenueQ", `return (${m[1]});`);
-  return f(d, props, ANTRAEGE, VW, planungsKontext, [], null, null, modul.assistentCtxFuer, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, extra)();
+  const f = new Function("data", "props", "antraege", "vwAssistent", "planungsKontext", "abwWelt", "zeitbefundRepository", "abschlussRepository", "assistentCtxFuer", "ukMenueQ", "distMenueQ", "notationAssistent", `return (${m[1]});`);
+  return f(d, props, ANTRAEGE, VW, planungsKontext, [], null, null, modul.assistentCtxFuer, { isSuccess: true, data: [] }, { isSuccess: true, data: {} }, { bewertungEreignisse: [] }, extra)();   // vorschlag-note 07.11 : la ligne lit la notation (V1) ; vide ici, la question du banc ne change pas
 }
 const mit = (w) => ({ ...w, jetzt: JETZT });
 const text = (e) => formulieren(e, "de").saetze.map((s) => s.text).join("\n");
