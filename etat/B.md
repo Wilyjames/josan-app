@@ -858,3 +858,8 @@
 - 22:05Z TÊTE 1 rouges aa4e7e63eb → C.rel-dt (relayée à A par B). B.ma3 sur la tête 2, en lecture seule.
 - 22:10Z m-L1 ae0b02b8f ACCEPTÉ ; k4-2 d65d40218 ACCEPTÉ → signalés à A. d-1 Stunden REJETÉ (MJ-D1 W1-i) → B.dispo corrige en priorité. 100300 POSÉE en prod. Plan v22 confirmé par A (viw8).
 - 22:11Z Tête 2 des rouges : K4-PLUS OK (2 ZUSTAND) ; wache1, rollen-inventar et aud-d08 attendent les décisions de A et C.aud-droits.
+
+## 22:12Z (veille horaire)
+- PROD = bde9809ca (manifeste 100300). Triggers : un seul « Bus B 8 min » (22:17Z) + la veille. OK.
+- B.k4 Plan P1 f0da8cbd74 → C.rel-k4 (CSS seul, réversible) ; P2 en cours, avec une preuve du bandeau « offen » demandée.
+- Fenêtres actives : B.ma3 (tête 2 des rouges, attend les décisions de A), B.dispo (correctif MJ-D1 de Stunden), B.k4 (P2), B.ma2 (attend le verdict 🎤).
