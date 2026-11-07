@@ -67,3 +67,11 @@ le Teamleiter défait une Prüfung par `sonder.pruefung_aufheben` (baseline prod
   Teamleiter lui a donnée — sans motif, sans cloche au donneur : elle sort de la surveillance (Wortlaut §82/§149).
   Attendu : porteur admis seulement pour une tâche sans donneur (quelle `selbst`). Témoins : tâche « selbst » effacée par son
   porteur → passe ; donneur → passe.
+
+## Contre-relecture R3 — coord/koord-garde-r3 51afdf8d3 (B.admin), migration 20261107135400 : ACCEPTÉ
+
+Diff du corps contre 135300 = la seule règle des tâches retirées : donneur ou sur-droit ; porteur seulement si la tâche
+n'a pas de donneur. Pas de détour : remettre gesetztVon/zugewiesenVon/quelle à vide reste réservé à l'ancien donneur.
+T1 au total 17/17 sur l'arbre 51afdf8d3. Pose : 135300 puis 135400.
+**État : T1 FERMÉ (R1, R2, R3 compris)** — reste le mineur (titre, deadline, description de la tâche d'autrui).
+V1, V2 : en attente de B.notation.
