@@ -78,6 +78,8 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | ma-checkin-ns (c) reprise (B.ckns) | ab7469d338 | **ACCEPTÉ** | La Schicht, le début et la Baustelle viennent du plan ; p_start et p_baustelle sont ignorés ; une référence sans Schicht est refusée. Mon banc repris : 120′ lus et « BS vom Plan ». 199/199. Responsive rejoué : 30 mesures, de 320 à 1920, 0 défaut. |
 | team-reaktionen, étape 4 (B.dispo) | 4eaf776e9 | **ACCEPTÉ** | Réutilise la porte du fil (schreibbar pour poser, lesbar pour lire), sans règle neuve. Mon mutant « lesen sans lesbar » est tué. Fusion avec la prod 775ac7f8b7 : 566/566. Responsive rejoué : 8 tailles de 320 à 1440, 0 rouge. Remarques : écran Dispo non mesuré ; fil archivé et message retiré verrouillés seulement à l'écran. |
 | train26-bancs (B.m4) | 16a92ea83 | **ACCEPTÉ** (wache-sonden reste valable) | Bancs seuls ; 209950 identique au bit près. Mon diff de catalogue, rejoué dans le modèle du manifest prod : +2 sondes. Dans l'ordre du train (209800 gf03 compris) : diff vide, 209950 sans effet. |
+| team-gruppen | 53803f0b2 (migr. 20261108203200 = blob da744e88, identique à 08ab7a17f) | ACCEPTÉ | RLS sans policy + revoke ; anlegen = droit, verwalten = droit ET Verwalter ; bestaetigen = auth.uid(), membre ; photo = colonne data-URI fermée à anon ; mutants lesen/bestaetigen tués (⑥/⑦) ; 2256/2258 (b1-perf vert seul ; rollen-inventar ① rouge déjà sur la prod 52b8e99e5) ; responsive 14/0 relancé ; semis schreiben.chat_gruppen à confirmer A/Wilfrid |
+
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
