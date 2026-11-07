@@ -114,3 +114,19 @@ Attendu si le constat tient : `z14 = 0`, `e14 = 0` et `n14 = 0`, alors que le pl
 - **ps01-conf2-t23 · df9d19278 (base train 23) : PS-01, PS-02 et PS-05 ACCEPTÉS.** PS-01 : 44/44 verts (mon banc 52ab3d6 + bancs ps01). PS-02 : `bancs/ps02-v2-refus-versionne.test.js` (refus versionné, comme le magasin l'écrit désormais) + ps02 de B, 9/9. Réserve **m** : un refus ancien, sans snap, reste bloqué. PS-05 : mon banc vert. Le critère « Schicht terminée » est écarté par B au nom du Wortlaut A2 ; seul le mois clos protège la paie.
 - **PS-06 · r1-reindex · tête finale 0ad5b46ab : ACCEPTÉ.** 26 verts et 1 échec attendu ; l'App.jsx posé est identique au patch accepté, plus l'extension dupB. La réserve m1 sur le déplacement pur est maintenue.
 - **ps01-conf2 · fixture b1 · 7c50294ed (train 24 7f36fbb0e) : ACCEPTÉ.** Fixture seule (2 lignes, patch-id d0c166d5) ; garde PS-01 au même blob d00bf2087. 66/66 verts sur le train.
+
+## FIN (07.11, prod c97397817)
+
+Prod jugée : a1f95e4a4. Nouvelle prod c97397817 : AUCUN des correctifs ci-dessous n'y est (migrations 180000/180100/137500/120600 et zeileEinsatzNachziehen absents) → tous attendent le train 24.
+FERMÉS côté relecture (verdict ACCEPTÉ, pose par A au train 24) :
+· PS-01 (M, droits+paie) conf2 garde contournable — ps01-conf2-t23 df9d19278 (+ fixture b1 7c50294ed / t24 7f36fbb0e, 66/66) ; m1 antidatage ≤ 24 h.
+· PS-02 (M, notif) refus puis update — df9d19278 ; m1 refus anciens sans snap restent bloqués.
+· PS-03 (M, Wortlaut ; confirmé prod 0/0/0) — 180100 au train 24 ; banc ps03-v2 à fusionner (remplace ps03-kein-automatischer-rappel).
+· PS-05 (M, paie) Abgleich d'absence en mois clos — df9d19278 (critère « Schicht terminée » écarté par Wortlaut A2).
+· PS-06 (M, paie) Zeile löschen → Ist héritées — r1-reindex 0ad5b46ab (+ garde serveur 20261107137500) ; m1 « déplacement pur » non lié au plan.
+merge-tree contre c97397817 : df9d19278 0 conflit ; 0ad5b46ab 0 conflit ; train 24 7f36fbb0e : conflits sur artefacts docs/LAUF-4 + kontrollen.mjs + 1 test lauf4 (affaire du train, pas des correctifs).
+OUVERTS (sans fenêtre B, aucune relecture ne m'attend) :
+· PS-04 (m) gedeckt.schluessel non réindexé à l'effacement de rangée (affichage seul).
+· mineurs notés : planSendenLage « veraltet » au jour du Kasten (sur-envoi) ; m1 de PS-01/02/06 ci-dessus.
+· non lu en détail : einsatzsteuerung/logic.js (Vorschläge), TeamleiterBereich/GfCockpit, écrans projekte.
+Rien d'ouvert ne m'attend comme relecteur → archivable. Après pose du train 24 : rejouer bancs/ps01, ps02-v2, ps03-v2, ps05, ps06 sur la prod.
