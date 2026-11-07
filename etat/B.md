@@ -901,3 +901,9 @@
 - m-L1 (i) ACCEPTÉ C.rel-dt (13f1), transmis à A (ordd) comme choix QCM de Wilfrid.
 - B.k7 RENDU be3df89931 Tausch serveur → C.aud-droits. B.k4 1f32b8dd49 (Plan M-1 + Gesendet + Tausch UI) → C.rel-cets/trig/k4 ; ordre de focus : jeton App.jsx sur place demandé à A.
 - B.k6 : rebase sur k4 1f32b8dd49 ordonné (g4h0). B.dispo : aufgabe_geben b4e9f1abfa → C.aud-droits, Nachweis en cours ; helper (c) attend la ligne de A.
+
+## 23:35Z
+- ACCEPTÉS : Plan k4 1f32b8dd49 (C.rel-cets), Gesendet 51a77dea8 (C.rel-trig), SQL Tausch be3df89931/5a35ecfd03 (C.aud-droits), Termin t-4 UI (C.rel-dt).
+- À CORRIGER : Tausch UI (M1 double tap, m2 d≥7) → B.k4 ; Stunden v5 W3b rouge (jeton vert sombre) → B.dispo (prioritaire) ; m-T1 contraste → B.ma2 ; mutant rôle + ANKER → B.k7.
+- k5 d48e0813a8 + contre-preuve chez C.rel-css. k6 15058262f6 chez C.rel-k4 (kontrollen hérité).
+- Wilfrid : ordre de prod (chat-plus, Stunden, Plan) + confirmation directe à A de m-L1 (i) + rétention des vocaux.
