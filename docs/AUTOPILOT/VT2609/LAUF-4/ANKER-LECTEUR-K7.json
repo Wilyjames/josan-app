@@ -324,13 +324,11 @@
    "vocabulaire": "fiche"
   },
   "material-ma-mein-verlauf": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Material du salarie est `MaterialMaBereich.jsx` — atteint seulement apres le correctif du chargement paresseux du 14.10 — et ce fichier porte UNE seule ancre, le bouton de scan `ma-material-scan` (:183). « Mein Verlauf » (« 8 Stueck noch bei mir », « Rueckgabe in Pruefung ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "komponente": "MaterialMaBereich",
-    "quoi": "la ligne de « Mein Verlauf » : article, quantite encore detenue, etat de la restitution"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialMaBereich.jsx:448), passée de « ancre à poser » à « resolu ».] L'onglet Material du salarie est `MaterialMaBereich.jsx` — atteint seulement apres le correctif du chargement paresseux du 14.10 — et ce fichier porte UNE seule ancre, le bouton de scan `ma-material-scan` (:183). « Mein Verlauf » (« 8 Stueck noch bei mir », « Rueckgabe in Pruefung ») n'a pas de surface.",
+   "anker": [
+    "material-ma-mein-verlauf"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-digest": {
@@ -711,36 +709,27 @@
    "vocabulaire": "fiche"
   },
   "fg-fahrt-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Les sept citations lisent une ligne de Fahrt (« 2027-01-04 · MA-VT 2602 · Fahrer Mehmet Yildiz »), dans l'onglet non ancre.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
-    "komponente": "onglet Fahrten",
-    "von": 308,
-    "quoi": "la ligne d'une Fahrt (date, vehicule, conducteur) et le bouton « + Fahrt anlegen »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Les sept citations lisent une ligne de Fahrt (« 2027-01-04 · MA-VT 2602 · Fahrer Mehmet Yildiz »), dans l'onglet non ancre.",
+   "anker": [
+    "fg-fahrt-anlegen"
+   ],
    "vocabulaire": "fiche"
   },
   "fg-einsteigen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. « Andrei Popescu a bord de MA-VT 2602 » est l'occupation d'une Fahrt dans ce meme onglet. L'occupation EST ancree, mais ailleurs : `fg.entschieden.besetzung` (FgVorschlaege.jsx:411) la porte pour les propositions tranchees, pas pour les Fahrten.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
-    "komponente": "onglet Fahrten",
-    "von": 308,
-    "quoi": "la liste des passagers d'une Fahrt et le geste « Einsteigen »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. « Andrei Popescu a bord de MA-VT 2602 » est l'occupation d'une Fahrt dans ce meme onglet. L'occupation EST ancree, mais ailleurs : `fg.entschieden.besetzung` (FgVorschlaege.jsx:411) la porte pour les propositions tranchees, pas pour les Fahrten.",
+   "anker": [
+    "fg-einsteigen"
+   ],
    "vocabulaire": "fiche"
   },
   "fg-fahrt-wiederherstellen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Le Papierkorb est un `<summary>` sans ancre (FahrgemeinschaftBereich.jsx:495). L'etat lu (« B03 au Papierkorb, rien a reprendre ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
-    "komponente": "onglet Fahrten / Papierkorb",
-    "von": 495,
-    "quoi": "le bloc Papierkorb, ses lignes et le bouton « Wiederherstellen »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Le Papierkorb est un `<summary>` sans ancre (FahrgemeinschaftBereich.jsx:495). L'etat lu (« B03 au Papierkorb, rien a reprendre ») n'a pas de surface.",
+   "anker": [
+    "fg-fahrt-wiederherstellen"
+   ],
    "vocabulaire": "fiche"
   },
   "fg-nicht-optimiert": {
