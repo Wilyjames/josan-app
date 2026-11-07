@@ -1,0 +1,1270 @@
+{
+ "light-320x568": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 306,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    131,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 200,
+   "bulle": 230,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-568x320": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 38,
+   "r": 530,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    53,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 360,
+   "bulle": 390,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-360x640": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 346,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "\u001b[2m    - <button type=\"button\" class=\"nbell-ruf-b\">…</button> from <header class=\"mahead\">…</header> subtree intercepts pointer events\u001b[22m"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    112,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 232,
+   "bulle": 262,
+   "quer": 0
+  },
+  "ko": [
+   "form"
+  ]
+ },
+ "light-375x667": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 361,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "\u001b[2m    - <button type=\"button\" class=\"nbell-ruf-b\">…</button> from <header class=\"mahead\">…</header> subtree intercepts pointer events\u001b[22m"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    92,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 244,
+   "bulle": 274,
+   "quer": 0
+  },
+  "ko": [
+   "form"
+  ]
+ },
+ "light-667x375": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 89,
+   "r": 579,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    53,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-390x844": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 376,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    73,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 256,
+   "bulle": 286,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-844x390": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 177,
+   "r": 667,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-414x896": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 400,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    73,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 276,
+   "bulle": 306,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-896x414": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 203,
+   "r": 693,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-768x1024": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 139,
+   "r": 629,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-1024x768": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 122,
+   "r": 902,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    44,
+    44
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 621,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-1280x800": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 250,
+   "r": 1030,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-1440x900": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 330,
+   "r": 1110,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "light-1920x1080": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 570,
+   "r": 1350,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 8.82,
+    "opt": 16.34,
+    "zahl": 8.18,
+    "hinweis": 3.12
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-320x568": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 306,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    131,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 200,
+   "bulle": 230,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-568x320": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 38,
+   "r": 530,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    53,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 360,
+   "bulle": 390,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-360x640": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 346,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "\u001b[2m    - <button type=\"button\" class=\"nbell-ruf-b\">…</button> from <header class=\"mahead\">…</header> subtree intercepts pointer events\u001b[22m"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    112,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 232,
+   "bulle": 262,
+   "quer": 0
+  },
+  "ko": [
+   "form"
+  ]
+ },
+ "dark-375x667": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 361,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "\u001b[2m    - <button type=\"button\" class=\"nbell-ruf-b\">…</button> from <header class=\"mahead\">…</header> subtree intercepts pointer events\u001b[22m"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    92,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 244,
+   "bulle": 274,
+   "quer": 0
+  },
+  "ko": [
+   "form"
+  ]
+ },
+ "dark-667x375": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 89,
+   "r": 579,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    53,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-390x844": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 376,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    73,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 256,
+   "bulle": 286,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-844x390": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 177,
+   "r": 667,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-414x896": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 14,
+   "r": 400,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    73,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 276,
+   "bulle": 306,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-896x414": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 203,
+   "r": 693,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-768x1024": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 139,
+   "r": 629,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    53,
+    44
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 389,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-1024x768": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 122,
+   "r": 902,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    44,
+    44,
+    44
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 356,
+   "bulle": 621,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-1280x800": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 250,
+   "r": 1030,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-1440x900": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 330,
+   "r": 1110,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ },
+ "dark-1920x1080": {
+  "st2": {
+   "abbrechen": "ok",
+   "speichern": "ok",
+   "quer": 0
+  },
+  "form": {
+   "hors": 0,
+   "petits": [],
+   "l": 570,
+   "r": 1350,
+   "quer": 0,
+   "senden": "ok",
+   "abbrechen": "ok",
+   "weg": "ok"
+  },
+  "karte": {
+   "formWeg": true,
+   "hors": false,
+   "coupe": false,
+   "h": [
+    40,
+    40,
+    40
+   ],
+   "k": {
+    "frage": 10.71,
+    "opt": 13.21,
+    "zahl": 7.2,
+    "hinweis": 4.54
+   },
+   "quer": 0,
+   "vote": "ok",
+   "apres": 1,
+   "beenden": "ok"
+  },
+  "st1": {
+   "hors": false,
+   "coupe": false,
+   "largeur": 319,
+   "bulle": 570,
+   "quer": 0
+  },
+  "ko": []
+ }
+}
