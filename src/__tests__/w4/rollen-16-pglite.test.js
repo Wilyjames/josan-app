@@ -142,7 +142,8 @@ const ERWARTET = {
   // teamleiter, einsatzleiter, lohn et qm lisent la part « dispo » (tout sauf le médical) et écrivent par elle.
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM eS– eS– e–– e–– e–– e–– e–– LSM eSM e–– e–– e–– e–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
-  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
+  // 07.11.2026 (lohn-mineurs L-D7, 20261107155100) : l'EL lit state:lohnfreigabe sans le Brutto libéré (projection) → « l ».
+  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– l–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   // 27.10.2026 A12 (coordination) : qm lit l'agrégat state:lohnkosten (personalkosten.select rendu).
@@ -317,8 +318,8 @@ const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
   // 27.10.2026 A12 (coordination) : « state:lohnkosten (Aggregat) für qm lesbar » — personalkosten.select rendu.
-  "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
-  "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+  "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",   // 07.11.2026 lohn-mineurs L-D7 : state:lohnfreigabe est projetée (20261107155100) — lue « en part », plus un refus
+  "qm:lohnmonat state:nachweis"];
 const A12_AGGREGAT = ["qm:statkosten state:lohnkosten"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas

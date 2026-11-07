@@ -214,6 +214,7 @@ export function welt(saat = 31103) {
   const jeMa = Object.fromEntries([1, 2, 3].map((i) => [mid(i), { betrag: 1000 * i, brutto: 2000 * i, abzuege: 300, auszahlung: 1700 * i, name: name(i) }]));
   W["state:bueroabschluss"] = { "2026-10": { schnappschuss: { lohn: { jeMitarbeiter: jeMa, summe: 1 } }, am: "2026-11-01" } };
   W["state:buerokonfig"] = Object.fromEntries([1, 2, 3].map((i) => [mid(i), { fixgehalt: 3000 * i, foto: `f${i}` }]));
+  W["state:lohnfreigabe"] = Object.fromEntries([1, 2, 3].map((i) => [`2026-10|${mid(i)}`, { monat: "2026-10", mitarbeiterId: mid(i), name: name(i), status: "freigegeben", brutto: 2000 * i }]));   // 07.11 lohn-mineurs L-D7 (20261107155100)
   W["state:monatsabschluss"] = { "2026-10": { schnappschuss: { lohn: { jeMitarbeiter: jeMa, grundlagen: { satz: 1 } } }, status: "zu" } };
 
   // --- Fahrgemeinschaft ------------------------------------------------------------------------

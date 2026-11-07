@@ -62,7 +62,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
 | Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | eS– | eS– | e–– | e–– | e–– | e–– | e–– | LSM | eSM | e–– | e–– | e–– | e–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
-| Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
+| Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | l–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
 | € je Person (Monatsabschluss, Zeitbefunde) <sub>state:monatsabschluss, state:zeitbefunde</sub> | LS– | LS– | e–– | e–– | e–– | e–– | e–– | e–– | e–– | e–– | LS– | e–– | e–– | e–– | e–– | e–· |
 | Lohnkosten (aggregiert) <sub>state:lohnkosten</sub> | LSM | LSM | ––– | L–– | ––– | ––– | L–M | ––– | ––– | ––– | LS– | ––– | ––– | L–– | L–M | ––· |
@@ -421,6 +421,7 @@ Gesundheit (Projektion). Gemessen in 3.2: qm liest die Zeile `state:personalakte
 - **einsatzleiter:**
   - Lohnsätze `l––` ⇒ `–––` (A5).
   - Fuhrpark `LSMᵗ` ⇒ `LSM` (A7).
+  - Lohn (Freigabe, Nachweis, Konfig) `L–M` ⇒ `l–M` (07.11.2026, lohn-mineurs L-D7, Migration 20261107155100) : `state:lohnfreigabe` liest das EL ohne den freigegebenen Brutto je Person (Projektion, wie `state:bueroabschluss`) ; Status, Monat und Freigabe bleiben lesbar.
 - **lohn:** Kraftstoff `LsMᵗ` ⇒ `LsM` (A7).
 - **projektmanager:** Statistik `LsMᵗ` ⇒ `LsM` (A7).
 
