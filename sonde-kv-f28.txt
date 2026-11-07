@@ -1,0 +1,5 @@
+F28 domaines *_spiegel déjà au registre: 0
+F28 v1 121 v2 122 perdus  nouveaux bestaetigungen_spiegel
+F28 ÉCART bestaetigungen {"kv":1,"fehlt":1,"tabelle":0,"ueberzaehlig":0} → {"kv":1,"fehlt":1,"tabelle":0,"abweichend":0,"ueberzaehlig":0}
+F28 ÉCART bestaetigungen_spiegel  → {"kv":1,"fehlt":1,"tabelle":0,"ueberzaehlig":0}
+F28 _spiegel = v1.bestaetigungen : true

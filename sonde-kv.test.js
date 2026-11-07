@@ -31,3 +31,16 @@ it("sonde", async () => {
   L("acl", JSON.stringify(g));
   await db.close();
 }, 600000);
+it("sonde f28 : écarts v1→v2 et collision de nom", async () => {
+  const db = await baseAufbauen({ ohne: ["20261107100300_kv_paritaet_lesen_lese_quellen.sql"] });
+  const coll = (await db.query("select count(*)::int n from kv_spiegel_quellen where domaene like '%\\_spiegel'")).rows[0].n;
+  L("F28 domaines *_spiegel déjà au registre:", coll);
+  await db.query(`insert into public.app_state (key, value) values ('state:conf2', '{"KW45_x": {"ts":1,"schichten":{"a":{"st":"ok"}}}}') on conflict (key) do update set value = excluded.value`);
+  const v1 = (await db.query("select kv_paritaet_lesen() j")).rows[0].j;
+  await db.exec(lies("20261107100300_kv_paritaet_lesen_lese_quellen.sql"));
+  const v2 = (await db.query("select kv_paritaet_lesen() j")).rows[0].j;
+  L("F28 v1", Object.keys(v1).length, "v2", Object.keys(v2).length, "perdus", Object.keys(v1).filter(k => !(k in v2)).join(","), "nouveaux", Object.keys(v2).filter(k => !(k in v1)).join(","));
+  for (const k of Object.keys(v2)) if (JSON.stringify(v1[k]) !== JSON.stringify(v2[k])) L("F28 ÉCART", k, JSON.stringify(v1[k]), "→", JSON.stringify(v2[k]));
+  L("F28 _spiegel = v1.bestaetigungen :", JSON.stringify(v2.bestaetigungen_spiegel) === JSON.stringify(v1.bestaetigungen));
+  await db.close();
+}, 600000);

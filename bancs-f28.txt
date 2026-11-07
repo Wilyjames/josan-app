@@ -1,0 +1,7 @@
+kv-banc2.log:      Tests  11 passed (11)
+kv-banc2-ancienne.log:     × (a) sous le rôle read-only, tous les domaines du registre (+ bestaetigungen_spiegel) 1588ms
+kv-banc2-ancienne.log:     × (b) chaque domaine = les 5 comptes de l'appel direct de sa fonction 1685ms
+kv-banc2-ancienne.log:     × (j) un écart injecté dans lohn_stundensaetze reste visible dans lohnsaetze (parité de son miroir) 1631ms
+kv-banc2-ancienne.log:     × (h) chaque mutant est tué par (a)–(f) 7167ms
+kv-banc2-ancienne.log:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+kv-banc2-ancienne.log:      Tests  4 failed | 7 passed (11)
