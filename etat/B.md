@@ -580,3 +580,10 @@
 - team-alle-offen 2911aaf72 attend que le train 25 parte en prod (« déploie » de Wilfrid), puis passe en hotfix.
 - Exigence Wilfrid, responsive sur toutes les tailles (B.design B42, v22/v39) : 2e chez B.k4 (MA et global), étape 3-css chez B.dispo (Team).
 - Prochain passage : 14:14Z.
+
+## 14:10Z (veille horaire)
+- Déclencheurs OK : un seul « Bus B 8 min » (14:14Z), plus la veille horaire.
+- B.dispo : bancs en cours sur la fusion et sur d04b54d73, RENDU de l étape 3 à suivre.
+- B.ckns : rédige le filtre Nicht stören, attend le jeton de A.
+- B.k4 : 2a en correction (pauses), puis 2b et 2e.
+- B.notif : banc S4 livré, en attente du verdict de C.aud-notif.
