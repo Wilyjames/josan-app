@@ -715,7 +715,7 @@ const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
 const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx")); // n°108
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
-const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
+const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx")); import * as MaCab from "../modules/maHeute/index.js"; /* 07.11 LAUF 4 MA : le câblage MA (barre, en-tête, Schicht) — jeton A L718 */
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
@@ -19792,7 +19792,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
         <div>{(()=>{const h=new Date().getHours();
           return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
-          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
+          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div><MaCab.KopfZeile/></div></div>
       <div className="mahead-r">{/* 07.11 T2-a v20 : le Profil passe sur l avatar de l en-tête (jeton A J2) */}<button type="button" className="iconbtn ma-avatar no-print" data-anker="ma-avatar" title={tt("Profil")} aria-label={tt("Profil")} aria-pressed={tab==="profil"} onClick={()=>setTab("profil")}>{String(name||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}</button>
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
@@ -19912,9 +19912,9 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
         libellé, qui change avec la langue. */}
     <nav className="tabbar" data-anker="ma-tabbar">
-      {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
+      {[["heute",tt("Heute"),<Ic key="haus" d={<><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></>}/>],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
-          {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
+          {id==="chat"&&<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>}{id==="plan"&&<MaCab.PlanPastille data={data} name={name} freigegeben={(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})} ausser={(e)=>{const w=data.weeks.find(x=>x.tag===e.weekTag);return !!(w&&abs&&isAbsent(abs,name,dayDate(w.monday,e.tag)));}}/>}{id==="tank"&&<MaCab.TankPastille me={me}/>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
     </nav>
     <div className="macontent" data-ma-tab={tab}>
@@ -20911,7 +20911,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {sak&&(gleicherName(sak.name,name)
                 ?<div className="mc-sakra self"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Du bist Sakra dieser Schicht ("))}{sak.funktion})</div>
                 :<div className="mc-sakra"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Sakra:"))} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?<a className="mc-sakra-tel" href={"tel:+"+sm.sakra.tel}><MaIcon n="tel"/>+{sm.sakra.tel}</a>:""}</div>)}
-              <MaSchichtInfo m={sm} tt={tt}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}
+              <MaSchichtInfo m={sm} tt={tt}/><MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen} baustelle={e.baustelle} datum={(()=>{const dF=dayDate(week.monday,e.tag);return dF?isoDay(dF):"";})()}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}
               {sm.voll&&hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)

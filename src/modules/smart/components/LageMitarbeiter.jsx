@@ -46,6 +46,7 @@ import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
 import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
 import { heuteSchichten, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
+import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 
 const MAX_PUNKTE = 3;
 
@@ -202,6 +203,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
             : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
       {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]

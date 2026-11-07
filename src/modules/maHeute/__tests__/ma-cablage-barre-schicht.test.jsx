@@ -37,3 +37,19 @@ describe("Schicht · Fahrgemeinschaft", () => {
     expect((s.match(/if \(nurLesen\) return sperre\(\);/g) || []).length).toBe(3);
   });
 });
+
+describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L20914)", () => {
+  const app = lies("../../../legacy/App.jsx");
+  it("un seul import, rien de plus ; 22520 lignes", () => {
+    expect(app.split("\n").length - 1).toBe(22520);
+    expect((app.match(/import \* as MaCab from "\.\.\/modules\/maHeute\/index\.js";/g) || []).length).toBe(1);
+  });
+  it("barre : maison pour Heute, pastilles Plan / Team / Tank ; en-tête ; FG dans la Schicht", () => {
+    expect(app).toContain('[["heute",tt("Heute"),<Ic key="haus"');
+    expect(app).toContain("<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>");
+    expect(app).toContain("<MaCab.PlanPastille data={data} name={name}");
+    expect(app).toContain("<MaCab.TankPastille me={me}/>");
+    expect(app).toContain("<MaCab.KopfZeile/>");
+    expect(app).toContain("<MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen}");
+  });
+});
