@@ -566,12 +566,38 @@ export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antr
  *  un LN n'est PAS possible (encore), chacune avec sa raison lisible
  *  (LN_GRUND) : « nicht möglich », comme Team v27 et MA-App v9. Une pièce
  *  déjà déposée sort de cette liste (elle est dans lnEintraege). */
-export function lnNichtMoeglich(data, name, lnState = {}, { heute = new Date() } = {}) {
+//  m-L3 (C.rel-dt u468) : une Schicht future n'est listée que dans les
+//  LN_ZUKUNFT_TAGE prochains jours — avant, chaque Schicht future chargée
+//  (tout le plan à venir) remplissait « nicht möglich ». Les autres raisons
+//  (pas finie, non confirmée, Ausfall, ne compte pas) restent toutes.
+//  `ab` (m-L2) : l'instant où le LN deviendra possible quand seul le temps
+//  manque (zukunft, vor_schichtende) — l'écran se recalcule à cet instant.
+export const LN_ZUKUNFT_TAGE = 7;
+export function lnNichtMoeglich(data, name, lnState = {}, { heute = new Date(), zukunftTage = LN_ZUKUNFT_TAGE } = {}) {
   const jetzt = heute || new Date();
+  const grenze = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + zukunftTage);
   return sakraSchichten(data, name, { jetzt, mitGrund: true })
     .filter((s) => s.grund && !(lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s)))
-    .map((s) => ({ key: s.key, weekTag: s.tag, tag: s.d, datum: s.dd ? isoDay(s.dd) : "", baustelle: s.baustelle,
-      uhrzeit: s.uhrzeit, grund: s.grund, text: LN_GRUND[s.grund] || "" }));
+    .filter((s) => s.grund !== "zukunft" || (s.dd && s.dd < grenze))
+    .map((s) => {
+      const ende = (s.grund === "zukunft" || s.grund === "vor_schichtende") && s.dd ? lnSchichtEnde(s, s.dd) : null;
+      return { key: s.key, weekTag: s.tag, tag: s.d, datum: s.dd ? isoDay(s.dd) : "", baustelle: s.baustelle,
+        uhrzeit: s.uhrzeit, grund: s.grund, text: LN_GRUND[s.grund] || "", ab: ende ? ende.toISOString() : null };
+    });
+}
+
+/** m-L2 : le prochain instant où la liste du Sakra change d'elle-même (une
+ *  Schicht se termine, ou minuit fait entrer un nouveau jour dans l'horizon) ;
+ *  null si rien n'attend. */
+export function lnNaechsterWechsel(nichtMoeglich, jetzt = new Date()) {
+  const t = jetzt.getTime();
+  const mitternacht = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + 1).getTime();
+  let n = mitternacht;
+  for (const e of nichtMoeglich || []) {
+    const a = e && e.ab ? Date.parse(e.ab) : NaN;
+    if (Number.isFinite(a) && a > t && a < n) n = a;
+  }
+  return new Date(n);
 }
 
 /** Compteurs par statut + `offen` = ce qui reste À FAIRE au Sakra (angefordert
