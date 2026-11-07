@@ -722,3 +722,8 @@
 
 ## 18:01Z
 - Bus calme : rien pour B. B.dispo : 3-css (push vers 18:25Z), puis team_gruppen (RENDU vers 22:30Z).
+
+## 18:10Z (veille)
+- B.dispo : 3-css RENDU 31d7b2e6f (Team v39 responsive 47→0 sur 14 tailles ; Alle côté Dispo) à C.rel-dt, copie A.t24, en hotfix.
+- team_gruppen en cours (banc pglite vert, styles de l’écran Team). DEMANDE de jetons à A.t24 : roles.js SCHREIB_BEREICHE chat_gruppen (0 ligne ajoutée) et App.jsx MaProfil <GruppenNachweise/> (1 ligne). Droit standard proposé master/chefin/teamleiter/einsatzleiter, sans Wortlaut : à confirmer.
+- Un seul « Bus B 8 min » en attente ; aucun rappel de fenêtre.
