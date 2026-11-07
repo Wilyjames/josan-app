@@ -206,4 +206,13 @@ Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-
 
 - **A12 ACCEPTÉ** (3e28e65fa, branche notif-a12-mineurs-f05 7f4bc8eb6) : la cloche groupée confirme toutes ses Schichten ; bancs 662/662 ; 8/8 mutants tués ; rejeu sur arbre FUSIONNÉ caa4fb306+7f4bc8eb6 : aucun rouge nouveau. Les 18 rouges existent déjà sur caa4fb306 : 17 rappels-push (push-einladung-fusion 7, rappels-push-integration-pglite 9, push-einladung-team-m1 1) + 1 droits-fuites b1-ma-eigene-zeilen (« Bert confirme sa Schicht », décor daté, Schicht passée). VERDICT au bus → B.notif + A.
 - **coord/rappels-p2-t24r bb4b4e1e1 ACCEPTÉ** : changement test seul vers une garde structurelle ; mutants 7/8 tués, le survivant est équivalent (`speicher.clear()` en `beforeEach`). Les 16 rouges rappels-push préexistants signalés à A (tolérer ou retirer). Dispo garde un chemin d'abonnement via `<PushOptIn>` (App.jsx:18037, 21854). VERDICT au bus → A.t24 + A.
-- Restent ouverts : A8 (connu, rappels-push), A9 (B.dispo), A10 2e moitié (commit B 002802534 non relu), audit-schirm-rendu ⑨ (PushErreichbarkeit au train).
+- Restent ouverts : A8 (connu, rappels-push), A9 (B.dispo), m-A10 (garde `bereit` sans banc, mineur), audit-schirm-rendu ⑨ (PushErreichbarkeit au train).
+
+## Verdict deltas notif-bout-en-bout + A10 (2026-11-07)
+
+> VERDICT notif-bout-en-bout deltas — ACCEPTÉ (1 mineur, non bloquant).
+> 1) patch-id --stable ÉGAUX : tour 6 e8f6fae92 = 41ac12d55 = 5dd1562cf = b17d7ccb8 (3c16acbf) ; m-A3 f89b5fd0a = f7e3ecf64 = 71318503c = f8c078a9b (0b9ed741). m-A3 relu quand même (1 ligne planSenden.js:352, texte du toast seul ; chaîne non traduite avant comme après, pas de régression). tour 6 = 1 ligne de tableau.
+> 2) A10 002802534 relu à fond : tag push-dispatch « josan-<quelle_id||id> » = id de la cloche (repository.js:1217) ✓ ; liste complète paginée, retirés exclus à la requête ✓ ; vue empruntée exclue ✓ ; nettoyage seulement à chaque nouvelle identité de liste (pas sur un cache périmé) ✓. Banc a10 6/6 + voisins notifications 605/605 (65 fichiers). Mutants 6/8 tués ; survivant `!n.zurueckgezogen_am` = équivalent (requête .is(zurueckgezogen_am,null)).
+> MINEUR m-A10 : le survivant `!bereit ||` (NotificationBell.jsx, useEffect A10) n'est PAS équivalent : avant chargement list = [] (hooks.js:187) → sans la garde, veralteteTelefonTags ferme TOUTES les notifications josan-* et le résumé à chaque ouverture. La garde est juste, mais aucun banc ne la tient. Ajouter un cas « bereit:false, list:[] → rien fermé ».
+> Remarque (pas un défaut) : un geste optimiste sur un cache qui n'a pas encore la ligne d'un push tout neuf peut fermer cette notification au téléphone ; l'avis reste dans la cloche, non lu.
+> A10 2e moitié : CLOS sur 002802534 (limite déclarée : sans ouverture de l'app, la notification retirée reste dans la barre).
