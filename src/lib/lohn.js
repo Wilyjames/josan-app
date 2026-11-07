@@ -3,7 +3,7 @@ import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
-import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
+import { zuschlaegeErlaubt, absenzBezahlt, krankInWartezeit } from "./vertrag.js";
 // BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
 // de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
 import { VMA_LOHNART } from "./lohnarten.js";
@@ -1242,7 +1242,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     const grundK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?Math.max(+k.satz,grundK):grundK;   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne · R3.3 : jamais sous le Grundlohn DU JOUR (hausse pendant le congé)
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
-    if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}
+    if(bez){rec.bezahlt=true;rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}else if(z.id==="krank"&&krankInWartezeit(ma,k&&k.datum))rec.wartezeit=R2((rec.wartezeit||0)+std);   // 07.11.2026 · lohn-ouverts : une catégorie est PAYÉE dès qu'un de ses jours l'est (sinon le 1er jour décidait pour le mois) ; le Krank en Wartezeit (EFZG §3 Abs. 3) se compte à part — documenté, 0 €
   }
   return{stunden,betrag,satz,je};}
 

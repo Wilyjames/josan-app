@@ -210,7 +210,17 @@ export function upRegelNeu(sd, datum) {
 //  Stichtag `sd.upRegelAb` (`upRegelNeu`) ; un mois d'avant garde l'ancien
 //  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
 //  catégorie (ISO) ; sans date, la règle en vigueur.
+// 07.11.2026 · lohn-ouverts — WARTEZEIT EFZG §3 Abs. 3, POUR TOUS (règle Büro L-B2, extraite ici) : « Der Anspruch … entsteht
+// nach vierwöchiger ununterbrochener Dauer des Arbeitsverhältnisses ». Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours).
+// Sans Eintritt lisible (ISO), ou sans date du jour : pas de Wartezeit — rien à inventer. Le jour reste documenté, non payé.
+const isoTagVon = (v) => (v instanceof Date ? (isNaN(v) ? null : `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, "0")}-${String(v.getDate()).padStart(2, "0")}`) : (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").slice(0, 10)) ? String(v).slice(0, 10) : null));
+export function krankInWartezeit(ma, datum) {
+  const t = isoTagVon(datum), ein = isoTagVon(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
+}
 export function absenzBezahlt(sd, ma, kategorieId, datum) {
+  if (kategorieId === "krank" && krankInWartezeit(ma, datum)) return false;   // la loi passe avant la grille : aucun contrat ne paie le Krank avant Eintritt + 28 jours
   ma = maVertragAm(ma, datum);   // L-M9 : le Krank du jour suit le contrat du jour
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];

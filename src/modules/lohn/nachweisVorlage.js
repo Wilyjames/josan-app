@@ -181,7 +181,7 @@ export function nachweisVorlageDaten(n) {
   for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);
     const x = n.lohnkosten.kategorien[id] || { stunden: 0, satz: 0, summe: 0, bezahlt: false };
-    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name, imGrundlohn: !!(x.bezahlt && x.summe),   // 28.10.2026 · ÉCRAN G1 : l'euro d'une catégorie PAYÉE est déjà dans Grundlohn (nachweis.js : grundStunden = Einsatz + kategorieBezahlt) — l'imprimer deux fois faisait 1740,36 € de lignes contre 1385,16 € de Gesamt
+    lz.push({ label: (z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name) + (x.wartezeit ? (x.bezahlt ? ` (davon ${String(x.wartezeit).replace(".", ",")} h Wartezeit, unbezahlt)` : " (Wartezeit, unbezahlt)") : ""), imGrundlohn: !!(x.bezahlt && x.summe),   // 28.10.2026 · ÉCRAN G1 : l'euro d'une catégorie PAYÉE est déjà dans Grundlohn (nachweis.js : grundStunden = Einsatz + kategorieBezahlt) — l'imprimer deux fois faisait 1740,36 € de lignes contre 1385,16 € de Gesamt
       total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.bezahlt && x.summe ? null : x.summe, farbe: VORLAGE_FARBEN[id] });
   }
   const azkSatz = n.azk.grundlohn > 0 ? n.azk.grundlohn : null;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber) : la ligne porte le Grundlohn (Menge) et l'ÉVALUATION en euro (`bewertung`, imprimée entre parenthèses) — la Summe reste vide : ce n'est toujours pas une ligne de paie · AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
