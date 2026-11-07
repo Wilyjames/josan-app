@@ -324,3 +324,9 @@
 - Au travail : B.m4, B.anc1, B.notation.
 - Au repos, en attente de verdict : B.k4, B.cet, B.didem, B.k2, B.t25, B.r1, B.css.
 - B.design attend Wilfrid pour la page suivante (Stunden).
+
+## 09:20Z — phase 2 du team-chat lancée
+- Wilfrid a accepté les 4 propositions. B.t2droits et B.t2k ouvertes. B.dispo garde l'UI.
+- ACCEPTÉS : ANC3 27b9538c3 ; D-IDEM T2 ; team-chat-ha bbce2589b ; kosten 209810.
+- REFUSÉS : kosten 209800 et GF-03 (d1, d2).
+- Jetons : B.css 5587 ; T2-a J4/J6/J7.
