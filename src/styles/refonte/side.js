@@ -22,7 +22,7 @@ export const REFONTE_SIDE_CSS = `
 .side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
  color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
 [data-theme=dark] .side.no-print{background:var(--navy)}
-.side.no-print,.side.no-print.open{border-radius:0!important}.side.no-print .side-brand{border-radius:0!important}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
+.side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
 .side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:inset 0 -150px 120px -110px color-mix(in srgb,var(--nacht-gold) 30%,transparent)}
 
 /* -- le logo : une tuile blanche, rayon 12, sans liseré d'or -- */
