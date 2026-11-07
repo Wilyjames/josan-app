@@ -372,3 +372,9 @@
 - T2 droits fe5638591 : santé FERMÉE, MJ-D1 à reprendre. B.t2droits est réveillé.
 - Rejeu K2 (841b87597) : toujours en cours, pas encore d'ARRIVÉE.
 - rueckzahlung : B.notation corrige la double Rückforderung.
+
+## 10:20Z — passe
+- T2 droits : C.aud-droits a ACCEPTÉ 1d0430e24, avec une condition de train (banc t2b-einreichen-kreuz). C.rel-dt dit que MJ-D1 est fermé côté droits. Le delta 3, 90146f583 (cherry-pick ae770590c + ré-export), est chez les deux relecteurs. Le banc croisé attend le delta T2-a de B.dispo.
+- rueckzahlung-garde T2 54d382bcd (une Anfrage = une Rückforderung non stornie) est chez C.rel-didem.
+- Train 25 : rouges acceptés (A).
+- Rejeu K2 : pas encore d'ARRIVÉE.
