@@ -1,4 +1,8 @@
-# A12 · mineurs m1/m2 : la part de l'hôte (App.jsx) — BLOQUÉ sans jeton
+# A12 · mineurs m1/m2 : la part de l'hôte (App.jsx) — POSÉE (jeton A 20261107T012958Z-A-B_notif-36wy)
+
+07.11 : les 3 remplacements ci-dessous sont faits sur coord/notif-a12-mineurs-f05, base prod f05ae3cac. App.jsx reste à 22520 lignes.
+
+(Texte d'origine de la demande :)
 
 La cloche (schichtGruppe.js, branche coord/notif-a12-mineurs) parle déjà le protocole 2. Elle reste compatible avec l'hôte d'aujourd'hui : sans `opt.protokoll`, la règle d'avant reste.
 m1 et m2 ne sont donc réglés dans l'app que le jour où l'hôte ci-dessous est posé. Il faut un jeton App.jsx (invariants 22520 / 1901 / 21440 : 4 lignes changées, 0 ajoutée).

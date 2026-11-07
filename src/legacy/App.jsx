@@ -19835,7 +19835,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
           // « répondue » pendant que l'Einsatzplanung voit encore offen.
-          onEntscheidung={async(n,kind)=>{
+          onEntscheidung={async(n,kind,opt={})=>{opt.protokoll=2;   /* A12 m1/m2 : protocole 2 (schichtGruppe.js) — abandon ≠ refus, un seul motif */
             // n°303 : Bestätigen/Ablehnen de la cloche écrit la VRAIE
             // Bestätigung (`akteur:<le salarié>, quelle:"app"`). Wortlaut 162 :
             // « pas de Bestätigung/Ablehnen ». La procuration reste celle de la
@@ -19871,12 +19871,12 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
                 // téléphone de chantier, le prompt système est illisible et se
                 // referme d'un geste. Ici le bouton reste FERMÉ tant que le
                 // motif manque — le refus ne peut plus se perdre en route.
-                const a=await frage({titel:tt("Schicht ablehnen?"),
+                const a=opt.grund?{ok:true,text:opt.grund}:await frage({titel:tt("Schicht ablehnen?"),
                   text:`${e.baustelle||"—"}${e.uhrzeit?" · "+e.uhrzeit:""}`,
                   details:tt("Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen."),
                   eingabe:{label:"Grund der Ablehnung (Pflicht) — die Einsatzleitung muss Ersatz finden",pflicht:true,mehrzeilig:true},
                   okLabel:tt("Ablehnen")});
-                if(!a.ok)return false;
+                if(!a.ok)return "abgebrochen";opt.grund=a.text.trim();
                 grund=a.text.trim();
               }
               await bestaetigungRepository.antwort({tag:w.tag,name:e.name,maId:e.maId||null,monday:w.monday,   /* QCM 30.10.2026 · E1 */
