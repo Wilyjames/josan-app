@@ -753,3 +753,5 @@
 - 19:18Z B.dispo : RENDU banc rollen-inventar ① c57ba7b0f (coord/rollen-inventar-dispo, json seul, 6 entrées, rechte 204/204) à C.aud-droits + C.aud-gf, copie A.t24. Attend verdicts sur 53803f0b2 (C.aud-droits) et c57ba7b0f. B.dispo démarre le lot LN m-L1/2/3 depuis la prod.
 - À DÉCIDER par Wilfrid : AUFGABE_GEBER contrôlé côté client seulement, sans garde serveur. Pour le rendre réglable : option (a), un droit sonder.aufgabe_geben, avec un numéro de migration à demander à A.
 - 19:18Z A→C URGENT : verdict droits sur 53803f0b2 demandé en priorité (demande Wilfrid) ; C l annonce vers 19:25Z.
+- 19:20Z team_gruppen 53803f0b2 ACCEPTÉ par C.aud-droits ET C.rel-dt → prêt pour le hotfix A (jetons ghbb toujours chez A). À confirmer (non bloquant) : semis schreiben.chat_gruppen et lecture de l historique par un nouveau membre.
+- 19:20Z BLOQUÉ mqxc m-L1 (Ausfallschicht : lnGrund exclut, Wortlaut 55/42 facture) → DÉCISION WILFRID i/ii/iii (B.dispo recommande i). m-L2/m-L3 en cours sur coord/ln-grund-angleich.
