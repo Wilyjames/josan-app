@@ -97,3 +97,14 @@
 - NOUVEAU t24 q5p2 : LohnBereich.jsx:134, import avalé (68e10f891) → B.zf01, désarchivée.
 - Archivées : B.faul, B.ps01.
 - Prod f05ae3cac : hotfix Zwilling déployé (A).
+
+## 04:47Z — coordination des 6 fenêtres actives
+| Fenêtre | État | Prochaine étape |
+|---|---|---|
+| B.zf01 | AU TRAVAIL | t24 q5p2 : import LohnBereich.jsx:134, branche coord/zf01-t24r, RENDU à A.t24 |
+| B.lohndroits | AU TRAVAIL | REFUSÉ L-D6-R (152900 l.39) : banc ld6-liste-weg à 6/6, RENDU à C.aud-lohn |
+| B.css | réveillée | css-mobile ACCEPTÉ (2 mineurs). Corriger m1 (hyphens) ; m2 attend un jeton App.jsx. unterkunft-f2 db3da5497 attend C.aud-kosten |
+| B.stat | au repos | Statistik VALIDÉ ; Kosten 40b00d81a attend C.aud-kosten |
+| B.hotfix | au repos | sante f7bb26c07 chez C.rel-sante ; mi-5 3f0a1c56b chez C.aud-droits |
+| B.dispo | au repos | ec72fab80 ACCEPTÉ ; A déploie hors train ; archiver après le déploiement |
+- Archivées depuis 04:30Z : B.notation, B.ps01, B.faul, B.notif. r1 ZF-06 v3 + ZF-02 ACCEPTÉS (137500+137600 ensemble).
