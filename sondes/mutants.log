@@ -1,0 +1,8 @@
+M1-revert-fix rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+M2-garde-json-retiree rc=0       Tests  19 passed (19)
+M3-sas-null rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+M4-bascule-compte-ignore rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+M5-signature-jamais-posee rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+M6-teilFusion-2e-appelant rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+M7-teilFusion-attrape rc=1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+M8-causalite(anciens harnais, parking coupé) rc=0       Tests  40 passed (40)
