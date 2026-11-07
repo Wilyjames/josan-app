@@ -23,3 +23,4 @@ Relecteurs : C.rel-dt, C.aud-droits (lecture par rôle). Copie : A, B.
 ## État
 - 07.11 · T2-k livré 72ca7fd05 ; T2-n livré b3830583e ; RENDU à C.rel-dt et C.aud-droits.
 - 07.11 · Takt auto-relance 20261108203050 (Entscheid A 23pv), */15 ; RENDU complémentaire.
+- 07.11 · MJ-K1 + m-k1 + m-k2 (verdicts z1jn, s6i5) corrigés dans 203000 ; delta à C.rel-dt et C.aud-droits.

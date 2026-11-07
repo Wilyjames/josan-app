@@ -159,6 +159,24 @@ as $$
 $$;
 grant execute on function public.team_anforderung_fluss(text) to authenticated, service_role;
 
+-- m-k1 (C.rel-dt z1jn) : der Name eines Empfängers, NIE eine Adresse — der
+-- Profilname, wenn er keine ist ; sonst aus dem lokalen Teil der Adresse
+-- (« ben.bauer » → « Ben Bauer », bis zum +) ; sonst « Kollege ».
+create or replace function public.team_anzeige_name(p_name text, p_email text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when btrim(coalesce(p_name, '')) <> '' and position('@' in p_name) = 0 then regexp_replace(btrim(p_name), '\s+', ' ', 'g')
+    else coalesce(nullif(btrim(initcap(regexp_replace(split_part(split_part(btrim(coalesce(nullif(p_email, ''), p_name, '')), '@', 1), '+', 1),
+                                                     '[._[:space:]]+', ' ', 'g'))), ''), 'Kollege')
+  end;
+$$;
+revoke execute on function public.team_anzeige_name(text, text) from public, anon;
+grant execute on function public.team_anzeige_name(text, text) to authenticated, service_role;
+
 -- Die Frist, lesbar (Europe/Berlin) : « 08.11. 14:00 ».
 create or replace function public.team_frist_text(p_frist timestamptz)
 returns text
@@ -291,7 +309,10 @@ begin
       (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = p_id), 'ohne_konto', to_jsonb(v_ohne));
   end if;
 
-  insert into public.team_anforderung_empfaenger (anforderung_id, profil) select p_id, unnest(v_ids) on conflict do nothing;
+  -- m-k2 (C.rel-dt z1jn) : Frist schon in < 2 h → « Neue Anfrage » IST die Vorwarnung ;
+  -- die Stufe « Frist läuft bald ab » gilt als gesendet. « Frist abgelaufen » bleibt.
+  insert into public.team_anforderung_empfaenger (anforderung_id, profil, auto_vor_am)
+  select p_id, unnest(v_ids), case when p_frist <= now() + interval '2 hours' then now() end on conflict do nothing;
   get diagnostics v_zahl = row_count;
   insert into public.team_anforderung_verlauf (anforderung_id, profil, aktion, zahl) values (p_id, ich, 'gestellt', v_zahl);
 
@@ -382,7 +403,7 @@ begin
       'ueberfaellig', (select count(*) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id and e.status = 'offen' and a.frist <= now()),
       'erinnert', (select coalesce(sum(e.erinnert_zahl), 0) from public.team_anforderung_empfaenger e where e.anforderung_id = a.id),
       'empfaenger', (select coalesce(jsonb_agg(jsonb_build_object(
-          'profil', e.profil, 'name', p.name, 'mitarbeiter_id', p.mitarbeiter_id,
+          'profil', e.profil, 'name', public.team_anzeige_name(p.name, p.email), 'mitarbeiter_id', p.mitarbeiter_id,
           'status', case when e.status = 'offen' and a.frist <= now() then 'ueberfaellig' else e.status end,
           'antwort', e.antwort, 'beantwortet_am', e.beantwortet_am,
           'erinnert_zahl', e.erinnert_zahl, 'zuletzt_erinnert_am', e.zuletzt_erinnert_am) order by p.name), '[]'::jsonb)
@@ -522,15 +543,18 @@ volatile
 security definer
 set search_path = ''
 as $$
-declare ich uuid := auth.uid(); v_zahl integer; v_vor text := 'anf:' || coalesce(p_id, '') || ':';
+declare ich uuid := auth.uid(); v_zahl integer;
 begin
   if not public.team_dispo_konto(ich) then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
   update public.team_anforderung set zurueckgezogen_am = now()
    where id = p_id and von = ich and zurueckgezogen_am is null;
   get diagnostics v_zahl = row_count;
   if v_zahl = 0 then return false; end if;
+  -- MJ-K1 (C.rel-dt z1jn, C.aud-droits s6i5) : EXACTEMENT les cloches de CETTE
+  -- Anforderung, par l'id qu'elles portent dans `ziel` — jamais par préfixe de
+  -- quelle_id (l'id admet « : » : retirer « x » emportait les cloches de « x:neu »).
   update public.notifications n set zurueckgezogen_am = now()
-   where n.typ = 'team_anforderung' and left(n.quelle_id, length(v_vor)) = v_vor and n.zurueckgezogen_am is null;
+   where n.typ = 'team_anforderung' and n.ziel ->> 'anforderung' = p_id and n.zurueckgezogen_am is null;
   insert into public.team_anforderung_verlauf (anforderung_id, profil, aktion) values (p_id, ich, 'zurueckgezogen');
   return true;
 end $$;
