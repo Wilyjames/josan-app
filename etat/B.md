@@ -894,3 +894,4 @@
 - d-1 Stunden 2c6aef66f4 ACCEPTÉ → PRÊT, signalé à A. vgd3 (L21432) → B.k6. rollen-inventar fusionné par A. Tausch 200000 OK (A).
 - Fenêtres actives : B.ma2 (RSVP), B.ma3 (tête 2), B.dispo (aufgabe_geben), B.k4 (correction du Plan), B.k5 (P1/P2 + RENDU P3), B.k6 (delta vgd3), B.k7 (Tausch). B.k8 archivée.
 - Triggers : un seul « Bus B 8 min » (23:10Z) + la veille.
+- 23:19Z Gesendet 7bc79a85d4 À CORRIGER (M1 abgezogen/entfallen) → B.k4. Conflit L21432 (k6) / L21433 (k4) : k4 d'abord, k6 rebasé. Ordre proposé à A : chat-plus → k4 → k6 → k5. B.k5 b1328f03a0 + 99b785d266 → C.rel-css.
