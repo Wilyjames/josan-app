@@ -1,8 +1,10 @@
-# ÉTAT C — 06:04Z (prod = c97397817)
-- Train 24 : B.dispo a appliqué l'arbitrage o08a, nouvelle tête push-einladung-union-t24 230a0fd51. Contre-relecture lancée à 06:03Z (C.rel-dt).
-- C.aud-remontee : R1+R5 ACCEPTÉS en final sur 3db0f0162 ; poser 137500 puis 137600 ; bilan FIN envoyé. Il reste à conclure R5-12, puis la fenêtre sera archivée.
-- C.aud-kosten : relit le candidat hotfix prod verlauf-libelles-prod 995516040 (B.css). K08 be5af704e a été accepté par A.rel-paie.
-- C.aud-lohn : attend la refusion de paie-reelle sur c97397817.
+# ÉTAT C — 06:13Z (prod = c97397817)
+- Fenêtres actives :
+  - C.rel-dt : contre-relecture de l'union du train 24 230a0fd51. Elle vérifie un écart sur les bancs droits-fuites, 183 contre 190 annoncés.
+  - C.aud-lohn : attend la refusion de paie-reelle.
+- Archivées à 06:13Z :
+  - C.aud-kosten : FIN, 25/25 constats fermés ; hotfix verlauf-libelles-prod 995516040 ACCEPTÉ, la pose revient à A.
+  - C.aud-remontee : FIN ; R5-12 = 1 (octobre) et R5-15 = 0 ; poser 137500 puis 137600.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
