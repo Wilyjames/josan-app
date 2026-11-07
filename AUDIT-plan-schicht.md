@@ -137,3 +137,5 @@ Rien d'ouvert ne m'attend comme relecteur → archivable. Après pose du train 2
 
 - **m1 (lint) : correctif ACCEPTÉ sur r2 7d75bc801 et t24 0ecc9f0af.** Delta identique sur les deux têtes (patch-id 529de13e…). Il retire exactement les 2 erreurs ESLint et n'en ajoute aucune. Bancs du lot : 18/18 sur chaque tête.
 - **Avis ps03 → C.aud-notif (rallumage de erinnerung_server).** La rafale est bornée : au plus 1 cloche par (semaine, MA), aucun arriéré, rien la nuit. Point Mineur : le niveau se calcule depuis le premier envoi, donc un MA envoyé depuis 3 jours ou plus reçoit directement « Letzte Erinnerung », niveau définitif jusqu'à sa réponse.
+
+- **PLAN-MINEURS 778378012 : ACCEPTÉ.** Mutants M-a, M-b et M-d tués. Survivants M-c (garde hatKopieInWoche) et M-e (jour passé, homme retiré) : trous de banc. Observations : o1 dates comparées en texte, o2 bancs manquants, o3 parité de la clé de nom serveur et client. zf06-verdict-server (ma copie) était déjà rouge avant ce lot (antérieur à la v3).
