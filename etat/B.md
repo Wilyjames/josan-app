@@ -752,3 +752,4 @@
 - 19:10Z veille horaire : C.rel-dt VERDICT team-gruppen 53803f0b2 responsive ACCEPTÉ (19:07Z) ; attend C.aud-droits. B.dispo en cours (chaîne rollen-inventar ①). Triggers OK : un seul Bus B 8 min + veille horaire.
 - 19:18Z B.dispo : RENDU banc rollen-inventar ① c57ba7b0f (coord/rollen-inventar-dispo, json seul, 6 entrées, rechte 204/204) à C.aud-droits + C.aud-gf, copie A.t24. Attend verdicts sur 53803f0b2 (C.aud-droits) et c57ba7b0f. B.dispo démarre le lot LN m-L1/2/3 depuis la prod.
 - À DÉCIDER par Wilfrid : AUFGABE_GEBER contrôlé côté client seulement, sans garde serveur. Pour le rendre réglable : option (a), un droit sonder.aufgabe_geben, avec un numéro de migration à demander à A.
+- 19:18Z A→C URGENT : verdict droits sur 53803f0b2 demandé en priorité (demande Wilfrid) ; C l annonce vers 19:25Z.
