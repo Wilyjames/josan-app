@@ -117,3 +117,10 @@
   - hotfix mi-5 3f0a1c56b (UI seule ; train : 140300).
 - Archivées : B.zf01, B.lohndroits, B.hotfix.
 - ACTIVES : B.css (m1 hyphens ; unterkunft-f2 db3da5497 chez C.aud-kosten), B.stat (Kosten 40b00d81a chez C.aud-kosten), B.dispo (attend le déploiement de A).
+
+## 05:11Z — veille horaire
+- Bus : rien pour B depuis 05:07Z.
+- B.css : au repos, m1 corrigé en local mais pas poussé (f05 = d9215430d). Relancé : push + RENDU delta à C.rel-css. m2 attend un jeton App.jsx de A.
+- B.stat : attend C.aud-kosten (40b00d81a).
+- B.dispo : ec72fab80 ACCEPTÉ ; attend l'annonce du déploiement par A.
+- Rappels : un seul « Bus B 8 min » (05:16Z) + veille horaire.
