@@ -85,3 +85,15 @@ describe("ANC1 · K16 : le nom et l'identité voyagent ensemble", () => {
     }
   }
 });
+
+// 07.11.2026, remarque m-4 de C.rel-anc1 : l'ancre d'escalade n'est rendue que
+// sur la tuile dont l'id vaut « ueberfaellig ». Renommer cet id ferait taire
+// l'ancre sans bruit : le banc tient l'id ET la condition qui le lit.
+describe("ANC1 · la tuile d'escalade existe sous l'id que l'ancre lit", () => {
+  it("TAA_KPIS porte la tuile ueberfaellig, et l'ancre lit ce même id", () => {
+    const T = lire("koordination/components/TeamleiterBereich.jsx");
+    const kpis = T.slice(T.indexOf("const TAA_KPIS = ["), T.indexOf("];", T.indexOf("const TAA_KPIS = [")));
+    expect(kpis).toContain('{ id: "ueberfaellig",');
+    expect(T).toContain('k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige"');
+  });
+});
