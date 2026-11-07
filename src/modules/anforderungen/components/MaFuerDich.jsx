@@ -6,7 +6,7 @@
 //  Un tap ouvre le flux existant (Plan, Tank, Profil) ; la Checkliste se
 //  coche sur place et part par team_anforderung_antworten.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { anforderungenRepository } from "../index.js";
 import { fuerDichAnsicht } from "../fuerDichAnsicht.js";
@@ -49,6 +49,8 @@ function stilEinsetzen() {
 
 export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschRepository }) {
   const [tausch, setTausch] = useState([]);
+  const laufend = useRef(new Set());              // ids im Versand : ein zweiter Tipp wird ignoriert (synchron, vor dem Rendern)
+  const [sendet, setSendet] = useState({});       // dieselben ids für die Anzeige : Annehmen UND Ablehnen sind gesperrt
   const [ansicht, setAnsicht] = useState(null);
   const [offen, setOffen] = useState(null);      // id der Checkliste, die gerade aufgeklappt ist
   const [haken, setHaken] = useState({});
@@ -71,6 +73,8 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
   if (offenAnf === 0 && tausch.length === 0) return null;
 
   const antwort = async (t, ja) => {
+    if (laufend.current.has(t.id)) return;
+    laufend.current.add(t.id); setSendet((x) => ({ ...x, [t.id]: true }));
     try {
       await tauschRepo.antworten(t.id, ja);
       toast && toast(ja ? tt("Tausch angenommen · wartet auf die Disposition") : tt("Tausch abgelehnt"));
@@ -100,8 +104,8 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
         <div key={t.id} className="fd-tausch" data-anker="fuer-dich-tausch">
           <span className="fd-text"><b>{tt(t.titel)}</b><small>{t.von}{t.schicht ? " · " + t.schicht : ""}{t.grund ? " · " + t.grund : ""}</small></span>
           <div className="fd-tausch-a">
-            <button type="button" className="btn" disabled={nurLesen} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
-            <button type="button" className="btn line" disabled={nurLesen} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
+            <button type="button" className="btn" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, true)}>{tt("Annehmen")}</button>
+            <button type="button" className="btn line" disabled={nurLesen || !!sendet[t.id]} aria-busy={!!sendet[t.id]} onClick={() => antwort(t, false)}>{tt("Ablehnen")}</button>
           </div>
         </div>
       ))}

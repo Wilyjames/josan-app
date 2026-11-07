@@ -70,6 +70,7 @@ for (const [w, h] of GROESSEN) {
   await p.route("**/modules/anforderungen/tauschRepository.js*", async (r) => {   // « Tausch an mich » : lecture fixe, rien n'est envoyé
     const resp = await r.fetch(); let t = await resp.text();
     t = t.replace('lesen: () => rpc("team_tausch_lesen", {})', 'lesen: async () => ({ eintraege: [{ id: "t1", status: "vorgeschlagen", fuer_dich: true, von: { name: "Maximilian Mustermann-Langername" }, schicht: { woche: "KW46", bi: 0, d: 2, pi: 0 }, grund: "Arzttermin am Vormittag, danke dir sehr für die Hilfe" }] })');
+    t = t.replace("antworten: (id, ja, grund = null) =>", 'antworten: (id) => { window.__tausch = (window.__tausch || 0) + 1; return new Promise((ok) => setTimeout(() => ok({ id }), 400)); }, _echt: (id, ja, grund = null) =>');   // compte les appels ; préfixe seul (vite remet en forme le reste)
     await r.fulfill({ status: 200, headers: { "content-type": "text/javascript" }, body: t });
   });
   await p.route("**/modules/anforderungen/index.js*", async (r) => {
@@ -97,6 +98,15 @@ for (const [w, h] of GROESSEN) {
   };
   await tab("Heute");
   await messe("heute");
+  // M1 (C.rel-trig wj6i) : double tap sur Annehmen = UN seul appel team_tausch_antworten, les deux boutons gelés pendant l'envoi.
+  const annehmen = p.locator("[data-anker='fuer-dich-tausch'] button").first();
+  await annehmen.dispatchEvent("click"); await annehmen.dispatchEvent("click");
+  await p.waitForFunction(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].some((x) => x.disabled), null, { timeout: 350 }).catch(() => {});
+  const gesperrt = await p.evaluate(() => [...document.querySelector("[data-anker='fuer-dich-tausch']").querySelectorAll("button")].every((x) => x.disabled));
+  await p.waitForTimeout(900);
+  const aufrufe = await p.evaluate(() => window.__tausch || 0);
+  out.push({ w, h, ort: "doppeltipp", da: true, ueber: 0, rechts: false, verdeckt: 0, abgeschnitten: 0, aufgabe: false, karten: 3, tausch: 1, aufrufe, gesperrt, gesendet: '["a2",{"punkte":[0]}]' });
+  console.log(JSON.stringify(out[out.length - 1]));
   // Team MA : das Segment « Für dich » (MaChat), vom Mitarbeiter angetippt.
   await tab("Team");
   await p.waitForTimeout(800);
@@ -105,6 +115,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]');
+const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.rechts || r.verdeckt > 0 || r.aufgabe || r.karten !== 3 || (r.ort === "heute" && r.tausch !== 1) || r.gesendet !== '["a2",{"punkte":[0]}]' || (r.ort === "doppeltipp" && (r.aufrufe !== 1 || !r.gesperrt)));
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
