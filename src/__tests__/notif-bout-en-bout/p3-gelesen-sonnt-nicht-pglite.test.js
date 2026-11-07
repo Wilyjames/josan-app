@@ -145,6 +145,31 @@ describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé
     expect((await zeile("k-quittiert")).push_ergebnis).toBe("erledigt_vor_push");
     expect((await zeile("w-gelesen")).push_ergebnis).toBe("erledigt_vor_push");
   });
+  it("réserve 2 (C.aud-notif) : « Alle gelesen » par le vrai chemin (glocke_lesestand) n'éteint pas le push d'un kritisch non accusé", async () => {
+    //  Le geste « Alle als gelesen » de la cloche (repository.js markAlleGelesen →
+    //  _lesestand → rpc glocke_lesestand). Au bureau comme au téléphone : le wichtig
+    //  lu se tait, le kritisch lu sans accusé sonne encore (l'accusé est obligatoire).
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    await db.exec(`insert into public.push_subscriptions (profile_id, endpoint, keys) values
+      ('${DISPO}', 'https://fcm.example/dispo', '{"p256dh":"x","auth":"y"}') on conflict do nothing`);
+    await senden([
+      { id: "rk-ma", an: "ma:MA-777", typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall MA" },
+      { id: "rw-ma", an: "ma:MA-777", typ: "schicht_aenderung", prioritaet: "wichtig", titel: "wichtig MA" },
+      { id: "rk-dispo", an: "dispo:plan", typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall Büro" },
+      { id: "rw-dispo", an: "dispo:plan", typ: "schicht_aenderung", prioritaet: "wichtig", titel: "wichtig Büro" }]);
+    await als(MA);
+    await un("select count(*)::int as n from public.glocke_lesestand('ma:MA-777', null, true, array['ma:MA-777'])");
+    await als(DISPO);
+    await un("select count(*)::int as n from public.glocke_lesestand('dispo:plan', null, true, array['dispo:plan'])");
+    const gelesen = (await q("select quelle_id from public.notifications where gelesen_am is not null order by 1")).map((r) => r.quelle_id);
+    expect(gelesen, "le geste a bien lu les quatre (sinon le banc ne prouve rien)").toEqual(["rk-dispo", "rk-ma", "rw-dispo", "rw-ma"]);
+    expect(await genommen()).toEqual(["rk-dispo", "rk-ma"]);
+    expect((await zeile("rw-ma")).push_ergebnis).toBe("erledigt_vor_push");
+    expect((await zeile("rw-dispo")).push_ergebnis).toBe("erledigt_vor_push");
+    expect((await zeile("rk-ma")).push_ergebnis, "le kritisch n'est pas classé « réglé »").toBeNull();
+    expect((await zeile("rk-dispo")).push_ergebnis).toBeNull();
+  });
   it("droits-fuites : une cloche de PIÈCE ne sort jamais en clair au téléphone (le masque médical vit à la lecture)", async () => {
     await als(DISPO);
     await db.exec("delete from public.notifications");

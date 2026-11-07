@@ -662,7 +662,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
-      "notifications/NotifyAbweisung", "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
+      "notifications/NotifyAbweisung", "notifications/PushAufsHandy", "notifications/PushErreichbarkeit", /* notif-bout-en-bout D1 (06.11) : `null` hors du panneau de la cloche Dispo, et quand tout le monde est joignable ; il PEINT nourri (src/__tests__/notif-bout-en-bout/d1-telefon-nicht-verbunden.test.jsx) */ // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
       // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
       // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
       // la règle du changement d'heure ne parle que la semaine qui porte la
