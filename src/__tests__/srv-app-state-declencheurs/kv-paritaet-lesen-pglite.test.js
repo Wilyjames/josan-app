@@ -175,6 +175,16 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     expect(r[3]).toEqual(r[1]);
   });
 
+  it("(g2) la v2 tient seule : elle seule = v1 puis v2 (sortie et droits)", async () => {
+    if (V1 || OHNE) return;
+    const a = await welt(SQL1 + "\n" + SQL2); const b = await welt(SQL2);
+    const acl = async (db) => (await db.query("select proacl::text a from pg_proc where proname = 'kv_paritaet_lesen'")).rows.map((r) => r.a);
+    const r = [await lesen(a), await acl(a), await lesen(b), await acl(b)];
+    await a.close(); await b.close();
+    expect(r[2]).toEqual(r[0]);
+    expect(r[3]).toEqual(r[1]);
+  });
+
   it("(h) chaque mutant est tué par (a)–(f)", async () => {
     const MUT = [
       ["security invoker", "security definer\nset search_path", "security invoker\nset search_path"],
@@ -197,7 +207,9 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     const ueberlebt = [];
     for (const [name, von, nach] of MUT) {
       expect([name, LETZTE.includes(von)]).toEqual([name, true]);
-      const db = await welt(V1 ? LETZTE.replace(von, nach) : SQL1 + "\n" + LETZTE.replace(von, nach));
+      // la migration qui fait foi est jugée SEULE : posée après la v1, create or replace garderait
+      // les droits de la v1 et ses mutants de droits ne changeraient rien (voir (g2)).
+      const db = await welt(LETZTE.replace(von, nach));
       let tot = false;
       try {
         const ro = await lesenAls(db, RO);
