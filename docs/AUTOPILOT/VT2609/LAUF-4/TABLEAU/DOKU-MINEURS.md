@@ -4,6 +4,11 @@ Ordre : B 07.11 07:00Z (A x577, « traite tout »). Base : k3/deploy-t24d @ 8b38
 
 ## État
 - 07.11.2026 — D-3, réserve D-1 et réserve L-2 : bancs rouges, puis verts. Migrations NON posées : 20261107115200 (D-3), 20261107192610 (L-2). Aucun JETON App.jsx.
+- 07.11.2026 (2) — Bancs rejoués sur l'état commité : 115 fichiers (voisins de state:dokumentationen / EIGEN_SCHLUESSEL / eigen_spec / kv_tabellen_lesen / saveFile / sakrakanal / lnanfragen / app_state_ma_ich, plus droits-fuites/, anrufen/glocke-zwei-masken, audit-ln/, doku-d123/, doku-mineurs/). Résultat : 1899 verts, 24 skipped, et 3 rouges, conséquences directes du lot ; décors complétés (aucune assertion affaiblie) :
+  - `lot-c/eigen-lesen-schnell` : la Welt porte une valeur pour chaque clé à spec, donc `state:dokumentationen` y est ajoutée ;
+  - `umzug-u8/u8-ma-eigen` : `state:dokumentationen` rejoint `NUR_LESEN`, car le MA n'a pas de part ;
+  - `perf-0311/datei-ablegen-einmal` ⑨ : le motif admet `nurIn: "state:ln"`, toujours 2 appels exigés.
+  Les trois passent ensuite : 44/44.
 
 ## D-3 — les métadonnées de state:dokumentationen
 - Constat : la ligne KV entière et `kv_tabellen_lesen` rendaient à 12 profils sans `lohn.betraege_lesen` le titre, le n°, le nom (fokus) et le dateiId des entrées avec montants. La table `public.dokumentationen` ne rendait rien.

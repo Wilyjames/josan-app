@@ -42,6 +42,9 @@ WERTE["state:dispoprofiles"]["einsatzleiter@lotc.test"] = { name: "EL", tel: "0"
 WERTE["state:hinweise"] = { "0_0": "Tor A", "0_1": GEHEIM_M2 };
 WERTE["state:unterkunft"] = { unterkuenfte: [{ id: "uk1", name: "Haus Nord", adresse: "Nordweg 1", kontakt: "0", kostenMonat: 900, belegungen: [
   { id: "b1", maId: MA_ID, name: MA_NAME, von: "2026-11-01", bis: "2026-11-30" }, { id: "b2", maId: MA2_ID, name: MA2_NAME, notiz: GEHEIM_M2 }] }] };
+// DOKU-MINEURS D-3 (07.11.2026, 20261107115200) : state:dokumentationen a une part (sans les entrées avec montants) — la Welt la porte.
+WERTE["state:dokumentationen"] = { eintraege: [{ id: "DOK-FP-1", abteilungId: "fuhrpark", variante: "", betraege: false, titel: "Fuhrparkbuch", dateiId: "doku-fp" },
+  { id: "DOK-MA-1", abteilungId: "mitarbeiter", variante: "", betraege: true, fokus: MA2_NAME, titel: GEHEIM_M2, dateiId: "doku-ma" }], zaehler: {} };
 // NOTATION-BRETT (07.11.2026, 20261107132600) : state:anschlaege et state:anschlag_lesungen ont une part « ma » — la Welt les porte.
 WERTE["state:anschlaege"] = { items: [{ id: "a1", titel: "Alle", zielgruppe: "alle" }, { id: "a2", titel: GEHEIM_M2, zielgruppe: ["dispo"] }] };
 WERTE["state:anschlag_lesungen"] = { a1: { [MA_ID]: "2026-11-02T08:00:00Z", [MA2_ID]: "2026-11-02T09:00:00Z" }, a2: { [MA2_ID]: "2026-11-02T09:00:00Z" } };
