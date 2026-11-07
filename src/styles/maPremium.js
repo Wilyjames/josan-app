@@ -83,6 +83,11 @@ ${D} .antr-item{border-bottom-color:var(--linie)}
 /* ⑥ CHAT — Abteilungen als klare Zeilen mit Symbolfeld und Pfeil,
    Baustellen-Chats als Karten, Blasen weicher, Eingabe groß. */
 ${S} .chat-abt{border-radius:22px}
+/* 07.11.2026 · T2-a : « Einreichen » (v13-4) en tête de l'écran Team, le fil en plein écran (v13-5). */
+${S} .chat-einreichen{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+${S} .chat-einreichen>.btn-prim{min-height:44px;border-radius:999px}
+${S} .chat-einreichen-gruppe{margin-top:8px}
+${S} .chat-vollbild{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;background:var(--flaeche);overflow:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 ${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}
 ${S} .chat-abt-karte:after{content:"›";margin-left:auto;padding-left:8px;color:var(--tx-muted);font-size:var(--fs-xl);line-height:1}
 ${S} .chat-abt-karte:active{background:var(--akzent-weich);border-color:var(--akzent)}

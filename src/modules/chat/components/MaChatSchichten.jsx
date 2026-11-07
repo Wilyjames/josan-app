@@ -16,7 +16,10 @@ import { partnerAus, neuerSendeSchluessel, sendeGelungen,
   // 04.09.2026 — R6 : la fenetre des 30 minutes que l ecran PROMET.
   darfBearbeiten,
   // 13.09.2026 — ce qui reste du brouillon quand l envoi aboutit (l.366).
-  brouillonNachSenden } from "../logic.js";
+  brouillonNachSenden, abteilungKonvId } from "../logic.js";
+// 07.11.2026 · T2-a : « Einreichen » ouvre le fil d'Abteilung existant (einreichen.js).
+import MaEinreichen from "./MaEinreichen.jsx";
+import { einreichenZiel } from "../einreichen.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -49,7 +52,7 @@ function Initialen({ name, size = 24 }) {
 //  « Disposition », la cloche et le Schwarzes Brett. Ici la lecture était
 //  signée par des yeux étrangers, un fil par clic. Même règle, même remède.
 //  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
-export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false }) {
+export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false, einreichen = null }) {
   const schichten = useMaBaustellen(data, name);
   // ============================================================
   //  04.09.2026 — ronde ABC · `useMaSchichten` AVAIT UNE PORTE ET AUCUN
@@ -131,6 +134,17 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   //  devient un mensonge.
   // ============================================================
   const [oeffnenFehler, setOeffnenFehler] = useState("");
+  // 07.11.2026 · T2-a — « Einreichen » : aucun chemin neuf, le fil
+  // d'Abteilung de l'homme (toujours ouvert, 12.09) avec un début de message.
+  const oeffneEinreichen = useCallback((eintrag) => {
+    setOeffnenFehler("");
+    // v20 : le vrai formulaire quand App.jsx le confie (jeton J4), sinon le fil.
+    if (einreichen && eintrag && eintrag.formular) { einreichen(eintrag.formular); return; }
+    const ziel = einreichenZiel(eintrag);
+    const konvId = ziel ? abteilungKonvId(ziel.id, name) : null;
+    if (!konvId) { setOeffnenFehler("Dieser Faden ist noch nicht angelegt"); return; }
+    setAktiv({ art: "abteilung", konvId, abteilung: ziel, archiviert: false, vorlage: eintrag.vorlage || "" });
+  }, [name, einreichen]);
   const oeffneGruppe = useCallback(async (s) => {
     setOeffnenFehler("");
     let konvId;
@@ -200,6 +214,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
       {!!oeffnenFehler &&
         <div className="warnrow" data-anker="ma-chat-oeffnen-fehler" title={oeffnenFehler}>
           ⚠ {tt("Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.")}</div>}
+      <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen} />
       {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
           qu'un homme cherche quand sa question ne regarde pas son chantier. */}
       <div className="chat-abt">
@@ -304,7 +319,10 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
-  const [txt, setTxt] = useState("");
+  // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
+  const [txt, setTxt] = useState(() => aktiv.vorlage || "");
+  // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
+  const [vollbild, setVollbild] = useState(false);
   const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
@@ -461,7 +479,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
        littéraux dans l'expression, la forme de `TutorialStart.jsx` : jamais
        une concaténation, donc jamais une ancre cuite. L'identité du fil
        voyage à côté, en `data-id`. */
-    <div className="chatwrap" data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
+    <div className={"chatwrap" + (vollbild ? " chat-vollbild" : "")} data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
       <div className="chat-fil-head">
         <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
         <div className="cfh-titel">
@@ -474,6 +492,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
             waMsg={tt("Hallo, kurze Frage zur Schicht:")} className="cfh-contact" />
         )}
         {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+        <button className="linkbtn no-print" data-anker="ma-chat.vollbild" aria-pressed={vollbild}
+          title={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} onClick={() => setVollbild((v) => !v)}>{vollbild ? "⤡" : "⤢"}</button>
         {/* 04.09.2026 — R6 (audit l.266) : l'ouverture du fil signe TOUS les
             messages (l.158, effet automatique). Ce bouton rend le fil non-lu
             pour CE lecteur, et pour lui seul — le badge repart. */}
@@ -614,7 +634,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
             {/* Photo d'accès, LN, défaut matériel … directement depuis le chantier. */}
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
-            <button className="btn-ghost sm" title={tt("Foto / Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}>📎</button>
+            {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
+            <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}>📎 <span className="chat-anh-txt">{tt("Anhängen")}</span></button>
             <span className="grow" />
             <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button></div>
         </div>
