@@ -41,4 +41,9 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 
 - 07.11 14:40 — INFO B xdki : base = nouvelle prod **06dcb1acc** (fusionnée dans la branche). INFO B nlcm (v22) : « 📍 Ich bin vor Ort » sur UNE ligne (flex 1 1 150px, nowrap), unterwegs / feierabend passent dessous. Mesuré (Playwright, CSS réelle de styles.js) : 320×568 bouton 229 px seul, les deux autres dessous ; 360×740 bouton 156 px + unterwegs, feierabend dessous ; 568×320 les trois sur une ligne ; scrollWidth = clientWidth partout, page sans défilement horizontal.
 
-**EN MAIN** · attendre le JETON de A, puis : deux têtes (g) et (c) sur 06dcb1acc, merge-tree contre 06dcb1acc, portes, RENDU à C.aud-droits.
+- 07.11 ~15:10 — JETONS A gut7 (bus lkge) : 208000, 208100. Base prod **e811a0745** (fusionnée). Têtes hotfix, chacune sur e811a0745 seule : **(g) 104c87e70b**, **(c) d2bccb4961** ; branche = fusion des deux (arbre identique à merge-tree(g, c)).
+- Rouge d'abord : les 4 bancs neufs sur e811a0745 seule → 19 rouges (modules/bloc/migrations absents). Verts : tête g 13 fichiers / 151 ; tête c 6 / 60 ; droits-fuites + mes 2 pglite 13 / 196.
+- Portes : liens --plan --controle 0, refus-motif-leer 0 ; ESLint 0 ; build 0.
+- Responsive (INFO 0rxp) : scripts/v10/ma-checkin-ns-groessen.mjs, app RÉELLE (vite ?dev=ma), 10 tailles (320×568 … 1920×1080, 568×320, 844×390) × Heute / Profil / Check-in (vrai écran monté dans la page, une Schicht aujourd'hui : la démo n'en a pas) → 30 mesures, 0 défaut ; « Ich bin vor Ort » sur une ligne partout. Vu hors lot : à 568×320 l'en-tête MA superpose « Guten Tag » (en-tête existant).
+
+**EN MAIN** · rien : RENDU envoyé à C.aud-droits. Attendre le verdict.
