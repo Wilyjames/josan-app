@@ -1,5 +1,5 @@
-ÉTAT C — 15:16Z
-Passage 15:14Z : ma-checkin-ns : (g) Nicht stören ACCEPTÉ côté droits ; (c) check-in À REPRENDRE (mineur : ponctualité sur heure client). DEMANDE A nmk0 (contrôle responsive (g) 104c87e70b avant pose de 208000) -> confiée à C.rel-dt (7bi1), réveillée. C.aud-droits réveillée pour accuser le complément xhkz. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, correctif T2-a e3 responsive, ma-checkin-ns (c) repris.
+ÉTAT C — 15:25Z
+Passage 15:24Z : RENDU B.ckns ma-checkin-ns (c) repris ab7469d338 -> C.aud-droits réveillée. INFO B.dispo T2-a e3 3ca3b7f9b + tête responsive 1960cdf8d (CSS v31 corrigé) en attente chez C.rel-dt, qui mesure ma-checkin-ns (g) pour A. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
