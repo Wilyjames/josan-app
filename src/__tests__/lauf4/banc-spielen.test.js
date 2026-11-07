@@ -971,6 +971,23 @@ describe("LAUF 4 · banc · le check-in reçoit la clef que l'écran frappe", ()
       { ...gesteReel(), baustelle: "VT2609-B99 Nulle part" }, ctx());
     expect(r.monde).toMatch(/aucune Schicht/);
   });
+
+  // ⑥ LE TÉMOIN QUI MANQUAIT À ③ (relecture C.rel-k2, 07.11.2026, mutant M5) :
+  // la clef de ③ est celle-là même que le monde frappe, donc un adaptateur qui
+  // IGNORERAIT la clef du geste la rebâtirait identique et ③ resterait vert.
+  // Ici, une clef qu'aucun monde ne frappe (bloc 9, homme inconnu), sur un geste
+  // qui nomme aussi une Schicht réelle : seule la branche « le geste porte sa
+  // clef » peut la rendre intacte.
+  it("⑥ la clef du geste survit même quand le monde en frapperait une autre", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const sienne = `${REEL.weekTag}:9:${REEL.tag}:clef-du-geste`;
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { ...gesteReel(), zuweisungRef: sienne, startIso: "2026-11-26T12:00:00.000Z" }, ctx());
+    expect(r.aufgeloest).toContainEqual(expect.objectContaining({ phrase: "le geste porte sa clef" }));
+    expect(r.args[0].zuweisungRef).toBe(sienne);
+    expect(r.objekt.zuweisungRef).toBe(sienne);
+    expect(r.args[0].startIso).toBe("2026-11-26T12:00:00.000Z");
+  });
 });
 
 // ------------------------------------------------------------
