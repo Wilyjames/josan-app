@@ -40,10 +40,10 @@ export default function TeamPushHinweis({ toast = null, statusVorgabe = null }) 
     <div className="dt-push-hinweis" role="region" aria-label={tt("Benachrichtigungen")} data-anker="team.push">
       <span className="dt-push-hinweis-ic" aria-hidden="true"><DtIcon name="glocke" groesse={20} /></span>
       <span className="dt-push-hinweis-t">
-        <b>{tt("Benachrichtigungen über neue Nachrichten erhalten")}</b>
+        <b className="dt-push-lang">{tt("Benachrichtigungen über neue Nachrichten erhalten")}</b>
         {blockiert
           ? <span>{tt("Im Browser blockiert — in den Browser-Einstellungen erlauben.")}</span>
-          : <button type="button" className="dt-push-hinweis-ja" onClick={aktivieren} disabled={busy} data-anker="team.push.ja">{busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>}
+          : <button type="button" className="dt-push-hinweis-ja" onClick={aktivieren} disabled={busy} data-anker="team.push.ja">{busy ? "…" : <><span className="dt-push-lang">{tt("Benachrichtigungen aktivieren")}</span><span className="dt-push-kurz">{tt("Auf diesem Gerät aktivieren ›")}</span></>}</button>}
       </span>
       <button type="button" className="dt-push-hinweis-x" aria-label={tt("Ausblenden")} onClick={() => setZu(true)} data-anker="team.push.zu">×</button>
     </div>

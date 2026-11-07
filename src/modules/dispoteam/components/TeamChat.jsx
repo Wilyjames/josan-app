@@ -25,8 +25,13 @@ import TeamPushHinweis from "./TeamPushHinweis.jsx";
 const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
 //  Comme dans DispoTeamKopf : la messagerie se charge à l'ouverture de l'onglet, pas avec App.jsx.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
+//  07.11.2026 · le fil « Alle Mitarbeiter » (lot team-alle-offen de B.k2, 4c90148c5) monté côté Disposition :
+//  le même composant que chez le Mitarbeiter, le serveur juge (team_alle_mitglied). Aucune diffusion.
+//  nurLesen : la vue Dispo ne se rend que sans viewAsMa (App.jsx:3284) ; le montage le passe quand même
+//  explicitement (remarque C.aud-droits ur7u : le défaut false du composant ne doit pas décider seul).
+const AlleMitarbeiterKanal = lazy(() => import("../../chat/components/AlleMitarbeiterKanal.jsx"));
 
-export default function TeamChat({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, setDispoProfiles = null, start = "" }) {
+export default function TeamChat({ nurLesen = false, account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, setDispoProfiles = null, start = "" }) {
   const email = em(account && account.email);
   const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // jamais l'adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
@@ -39,6 +44,9 @@ export default function TeamChat({ account, drole, dispoProfiles, dispoMsgs, onL
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
       onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
+    </Suspense>
+    <Suspense fallback={null}>
+    <AlleMitarbeiterKanal tt={tt} nurLesen={!!nurLesen} toast={toast} />
     </Suspense>
     </div>
   );
