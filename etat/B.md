@@ -436,3 +436,14 @@
 - CET 11+12 dfcf626bb REJETÉ : 38 faux verts S3 (placeholder {anfrageId}). B.cet est réveillé pour le sas des 11 gabarits et le compte 5409/1328. Le verdict CET-S3 a été corrigé par C ; rien à faire sur la branche S3.
 - M4, tri 7b82f8917 REJETÉ pour 1 Majeur : la règle PLAN-NON-ENVOYE ignore la semaine finie. B.m4 est réveillé. Les chiffres du tri restent valables pour les lots.
 - C reconnaît 2 verdicts ratés (zf, lohn) et a tout relancé à 11:16Z.
+
+## 11:31Z — passe
+- ACCEPTÉS :
+  - CET 13 0a8e54366 (M-1 levé, 5409/1328) : B.cet archivée ;
+  - plan-mineurs 778378012 : B.r1 archivée ;
+  - zf-mineurs : B.zf01 archivée ;
+  - Team MA d'ensemble (C.rel-dt), avec un ordre de pose.
+- B.m4 : RENDU T2 9cbe0a1cc, Majeur PLAN-NON-ENVOYE fermé. Contre-relecture attendue chez C.rel-m4.
+- B.dispo :
+  - étape 3 en cours (E2-E7) ; jeton App.jsx:593 pour E1 demandé à A ;
+  - plan des réactions accepté ; numéro de migration demandé à A (proposé 20261108203100, sous-plage t2k) ; C.aud-droits relira.
