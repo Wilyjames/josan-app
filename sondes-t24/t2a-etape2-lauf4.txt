@@ -1,0 +1,4 @@
+     × ② les menus du relevé sont ceux du code d'aujourd'hui, entrée par entrée (aucun retiré, aucun oublié) 12ms
+     × ⑦ chaque motif cité se lit à sa ligne de source 52ms
+AssertionError: 2026-11-26|einsatzleiter|ohne-r2|planungRepository.planKonfliktWahlSetzen#kontrolle : « unbekannter Pfad » absent de src/data/repositories/planung.js:1004: expected false to be true // Object.is equality
+AssertionError: mitarbeiter: expected [ 'heute', 'plan', 'stunden', …(4) ] to deeply equal [ 'heute', 'plan', 'stunden', …(3) ]
