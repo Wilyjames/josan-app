@@ -1,11 +1,10 @@
-# ÉTAT C — 07:47Z
-- Paie : lohn-ouverts cfc21c8bb RETIRÉE (REJETÉ par C.rel-lohn, 2 bloquants ; doublon) → lohn-mineurs f60869b84 (B.paie) relu par C.rel-lohn.
-- css-mobile-t25 45de8e8f2 ACCEPTÉ (C.rel-css) ; refonte-reste (B.r1) attendu → C.rel-css.
-- gf-projekte a3ea0d8d6 : 5 ACCEPTÉS, GF-03 REFUSÉ (attend delta B.kosten). T1 889decb10 : RENVOI (R1, R2 ; attend B.admin) ; ne pas poser 135300 seule.
-- kv-droits-a10 08b9ed71f + delta (B.kvdroits) : C.aud-droits rouvert.
-- En cours : C.rel-df (schreibmatrix t24 608310886), C.rel-t25 (11 branches), C.rel-dt (contre-relecture team-chat -t24 dès la tête B.dispo).
-- notif-mineurs ACCEPTÉ sous condition (banc ⑦) ; audit-2 attend B.notif.
-- Vague 1 (C.rel-k4, k12, cet, anc1, k2) au signal « train 24 parti ».
+# ÉTAT C — 07:59Z
+- TRAIN 24 EN PROD (A 07:51Z). Vague 1 ouverte (préchargement) : C.rel-k4, C.rel-k12, C.rel-cet, C.rel-anc1, C.rel-k2.
+- Hotfix logo (B) : C.rel-css, urgent, avant refonte-reste.
+- schreibmatrix-t24 608310886 ACCEPTÉ → C.rel-df archivé. C.aud-lohn archivé (lot paie chez B.paie).
+- Paie : lohn-mineurs f60869b84 → C.rel-lohn. Train 25 : C.rel-t25 (11 branches) ; css-t25 ACCEPTÉ.
+- doku-mineurs 8d964243f → C.aud-doku rouvert ; kv-droits-a10 → C.aud-droits.
+- Attentes B : GF-03 (B.kosten), T1 R1/R2 (B.admin), V1/V2 (B.notation), audit-2 notif (B.notif), team-chat -t24 (B.dispo).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
