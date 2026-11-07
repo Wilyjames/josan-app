@@ -173,3 +173,7 @@
 - B.admin (au repos) : 4e8ad1d38 poussé sans RENDU → relancée.
 - B.kvdroits (travaille), B.dispo (230a0fd51 chez C.rel-dt), B.design (travaille, artefact « Team Dispo »).
 - Rappels : un « Bus B 8 min » (06:16Z) + veille horaire.
+
+## 06:18Z — canal
+- B.r1 : RENDU HOTFIX Plan senden r2 20be4b5d9 (sur 220b6a87b) à C + A ; t24 8d8f37c29 ; migration 20261107138000 ; transition à soumettre à Wilfrid. Points A récapitulés (message à A). B.r1 attend le verdict C.
+- B.admin : recette en cours (4e8ad1d38). B.kvdroits : en cours. B.dispo : 230a0fd51 chez C.rel-dt. B.design : en cours.
