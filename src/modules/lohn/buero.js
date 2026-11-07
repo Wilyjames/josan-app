@@ -25,6 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { absenzBezahlt } from "../../lib/vertrag.js"; import { urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // 07.11.2026 · AUDIT m2/m3/m12 (Fixgehalt : Raster, Unbezahlt frei, Wartezeit)
 import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -1235,11 +1236,15 @@ export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], 
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   for (const ma of (sd && sd.mitarbeiter) || []) {
     if (!ma || !istBuero(ma) || !ma.name) continue;
-    const k = (konfig || {})[ma.id];
-    if (k && k.modus === "fix") continue;
-    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
-      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
-      .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
+    const k = (konfig || {})[ma.id]; const fix = !!(k && k.modus === "fix");
+    const roh = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
+      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd });
+    let kats = roh.filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
+    if (fix) {   // 07.11.2026 · AUDIT m2/m3/m12 : au Fixgehalt aussi, les jours d'absence (marqués `fixModus`) — bueroAbwesenheitDazu retire la part des jours NON payés ; « Unbezahlt frei » (que kategorienAusDaten ne rend pas) prime sur la catégorie du jour, sauf un jour Büro validé
+      const gearbeitet = new Set(roh.filter((x) => x && x.kuerzel === "Büro").map((x) => x.datum)); const frei = new Set();
+      for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name)) for (const iso of _werktage(monat)) if (iso >= String(a.von || "") && iso <= String(a.bis || a.von || "") && !gearbeitet.has(iso) && bueroImArbeitsverhaeltnis(ma, iso)) frei.add(iso);
+      kats = [...kats.filter((x) => !frei.has(x.datum)), ...[...frei].map((iso) => ({ datum: iso, kuerzel: "Unbezahlt", stunden: 0 }))].sort((a, b) => a.datum.localeCompare(b.datum)).map((x) => ({ ...x, fixModus: true }));
+    }
     if (kats.length) map.set(ma.id, kats);
   }
   return map;
@@ -1257,9 +1262,10 @@ export function bueroNichtAbrechnen(sd, monat) {
 export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
   const mas = (sd && sd.mitarbeiter) || []; const aus = bueroNichtAbrechnen(sd, monat);
   for (const [maId, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
-    if (aus.has(maId) || (je[maId] && je[maId].fix)) continue;
+    if (aus.has(maId)) continue;
     const ma = mas.find((m) => m && m.id === maId);
-    if (!ma) continue;
+    if (je[maId] && je[maId].fix) { if (ma) _fixAbzug(je[maId], ma, sd, monat, kats); continue; }   // 07.11.2026 · AUDIT m2/m3/m12
+    if (!ma || (kats || []).some((x) => x && x.fixModus)) continue;   // jours d'une fiche au Fixgehalt sans Fixgehalt dans `je` (Statistik hors mois entier) : rien, comme avant
     const wartezeit = (kats || []).filter((x) => x && zeitKategorie(x.kuerzel) && zeitKategorie(x.kuerzel).id === "krank" && bueroKrankInWartezeit(ma, x.datum));   // L-B2 : EFZG §3 Abs. 3
     const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
     if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
@@ -1269,6 +1275,41 @@ export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
     je[maId].betrag = Math.round((je[maId].betrag + (+kl.betrag || 0)) * 100) / 100;
   }
   return je;
+}
+
+// ============================================================
+//  07.11.2026 · AUDIT m2 / m3 / m12 — LE FIXGEHALT NE VOYAIT AUCUN JOUR NON PAYÉ.
+//  `je[maId].fix` sautait bueroAbwesenheitDazu : la grille absenzRegeln du
+//  contrat (m2), « Unbezahlt frei » (m3) et la Wartezeit Krank, EFZG §3 Abs. 3
+//  (m12) restaient sans effet — le Fixgehalt tombait entier. Règle : chaque jour
+//  NON payé retire la part du jour = Fixgehalt anteilig (bueroFixAnteil) /
+//  Arbeitstage Mo–Fr im Arbeitsverhältnis du mois (les bornes de
+//  bueroImArbeitsverhaeltnis, celles de bueroFixAnteil) — tous les jours
+//  employés non payés → 0 €. Un jour payé : rien. Krank reste forcé payé hors
+//  Wartezeit (R355 Nachtrag) ; fiche sans vertrag = Vollzeit (R355). Les mêmes
+//  règles que la branche Stundenlohn, ligne 1 de bueroAbwesenheitDazu.
+// ============================================================
+function _werktage(monat) {
+  const out = []; if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return out;
+  for (let d = 1; d <= _tageImMonat(monat); d++) { const iso = `${monat}-${String(d).padStart(2, "0")}`; const wd = new Date(iso + "T12:00:00Z").getUTCDay(); if (wd !== 0 && wd !== 6) out.push(iso); }
+  return out;
+}
+function _fixAbzug(z, ma, sd, monat, kats) {
+  if (z.fixAbzug) return;   // une seule fois
+  const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const sdB = { ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } };
+  const tage = [...new Set((kats || []).filter((x) => {
+    if (!x || !bueroImArbeitsverhaeltnis(ma, x.datum)) return false;
+    const wd = new Date(String(x.datum) + "T12:00:00Z").getUTCDay(); if (wd === 0 || wd === 6) return false;
+    if (x.kuerzel === "Unbezahlt") return true;
+    const k = zeitKategorie(x.kuerzel); if (!k) return false;
+    if (k.id === "krank" && bueroKrankInWartezeit(ma, x.datum)) return true;
+    return !(k.bezahlt && absenzBezahlt(sdB, maB, k.id, x.datum));
+  }).map((x) => x.datum))].sort();
+  if (!tage.length) return;
+  const n = _werktage(monat).filter((iso) => bueroImArbeitsverhaeltnis(ma, iso)).length; if (!(n > 0)) return;
+  const betrag = Math.min(+z.betrag || 0, Math.round(((+z.betrag || 0) / n) * tage.length * 100) / 100);
+  z.fixAbzug = { tage, betrag, tagessatz: Math.round(((+z.betrag || 0) / n) * 100) / 100, arbeitstage: n };
+  z.betrag = Math.round(((+z.betrag || 0) - betrag) * 100) / 100;
 }
 
 /** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :

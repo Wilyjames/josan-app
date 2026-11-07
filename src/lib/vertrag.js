@@ -50,10 +50,41 @@ const eigenerAnspruch = (ma) => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
-export const urlaubsAnspruchStandard = (ma) =>
-  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+// 07.11.2026 · AUDIT m1 (lohn-ouverts) — LE DROIT TOMBAIT ENTIER À L'ENTRÉE /
+// À LA SORTIE EN COURS D'ANNÉE. BUrlG §5 Abs. 1 : 1/12 du droit annuel par mois
+// COMPLET d'emploi dans l'année `jahr` quand l'Eintritt ou l'Austritt y tombe,
+// arrondi au demi-jour supérieur. Plancher légal (§3, §4, §5 Abs. 1 c) : un
+// Vollzeit (5-Tage-Woche → 20 Urlaubstage) dont la Wartezeit de six mois
+// s'accomplit dans l'année et qui ne sort pas au 1er semestre garde 20 jours au
+// moins. La saisie de la personne (« Urlaub/J. ») prime toujours — non touchée ;
+// l'Anspruch saisi au Konto prime aussi (urlaubAnspruchAnzeige). Sans `jahr` :
+// l'année courante. Sans date lisible : l'année est pleine (rien à inventer).
+export const GESETZLICHER_MINDESTURLAUB_VOLLZEIT = 20;
+const _isoT = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null);
+export function urlaubsAnspruchTeiljahr(jahresAnspruch, ma, jahr) {
+  if (jahresAnspruch == null) return null;
+  const j = Number(jahr) || new Date().getFullYear();
+  const ein = _isoT(ma && ma.eintritt), aus = _isoT(ma && ma.austritt);
+  const anfang = `${j}-01-01`, ende = `${j}-12-31`;
+  if ((ein && ein > ende) || (aus && aus < anfang)) return 0;
+  if (!(ein && ein > anfang) && !(aus && aus < ende)) return jahresAnspruch;
+  let monate = 0;
+  for (let m = 1; m <= 12; m++) {
+    const erster = `${j}-${String(m).padStart(2, "0")}-01`, letzter = new Date(Date.UTC(j, m, 0)).toISOString().slice(0, 10);
+    if ((!ein || ein <= erster) && (!aus || aus >= letzter)) monate++;
+  }
+  let tage = Math.ceil((jahresAnspruch * monate / 12) * 2 - 1e-9) / 2 || 0;   // `|| 0` : pas de −0
+  if (istVollzeit(ma) && ein) {   // Wartezeit (§4) : erfüllt am Tag Eintritt + 6 Monate
+    const e = new Date(ein + "T12:00:00Z"); e.setUTCMonth(e.getUTCMonth() + 6); const erfuellt = e.toISOString().slice(0, 10);
+    const ersteHaelfte = aus && aus <= `${j}-06-30`;
+    if (erfuellt <= ende && !ersteHaelfte && (!aus || aus >= erfuellt)) tage = Math.max(tage, Math.min(jahresAnspruch, GESETZLICHER_MINDESTURLAUB_VOLLZEIT));
+  }
+  return tage;
+}
+export const urlaubsAnspruchStandard = (ma, jahr) =>
+  eigenerAnspruch(ma) ?? urlaubsAnspruchTeiljahr(istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null, ma, jahr);
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
-export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
+export const vertragsAnspruch = (ma, jahr) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null }, jahr);
 
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
