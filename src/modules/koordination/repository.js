@@ -241,9 +241,12 @@ const kv = {
   async todoSpeichern(t) {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
-    // GF-03 (07.11.2026) : une Aufgabe DONNÉE ne vient pas d'un profil qui propose (Wortlaut 287).
-    // Le profil voyage en `rolle`, ou en `zugewiesenVon` quand l'écran y met le profil (GfCockpit).
-    if (t && t.quelle === "zugewiesen" && (!darfAufgabeZuweisen(t.rolle) || !darfAufgabeZuweisen(t.zugewiesenVon)))
+    // GF-03 (07.11.2026, relecture C.aud-gf) : une Aufgabe DONNÉE ne vient pas d'un profil qui propose
+    // (Wortlaut 287). On juge le profil de SESSION (verlaufAkteur().drole, comme torWache), jamais un champ
+    // fourni par l'appelant ; hors session, rien n'est jugé. La QM peut reprendre un fait de SA file.
+    const _sitzungGf03 = verlaufAkteur();
+    const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
+    if (t && t.quelle === "zugewiesen" && _droleGf03 && !darfAufgabeZuweisen(_droleGf03) && t.besitzerRolle !== _droleGf03)
       throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
