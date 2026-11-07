@@ -74,7 +74,7 @@ describe("Baustelle cascade", () => {
     expect(await sGet("state:ist",{})).toEqual({"KW1_1_0_0":{von:"08:00"}});
     expect(await sGet("state:anwesen",{})).toEqual({"KW1_1_0_0":{st:"spaet"}});
     expect(await sGet("state:psaq",{})).toEqual({"KW1_1_0_0":{name:"Eva"}});
-    expect(await sGet("state:wa",{})).toEqual({});
+    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20"});   // 07.11 (Wilfrid) : la cascade ne retire plus l'envoi
     expect(await sGet("state:erinner",{})).toEqual({});
     expect(await sGet("state:warueck",[])).toEqual([{id:"wr2",tag:"KW9",name:"Eva"}]);
     expect(await sGet("state:finanzen",{})).toEqual({rechnungen:[{id:"fr2",baustelle:"Sued"}],ausgaben:[{id:"fa1",notiz:"allgemein"}]});
@@ -127,7 +127,7 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
     const r = await baustelleSidecarsLoeschen(plan,{wer:"Test"});
     // KW1 (affectée) purgée, KW2 intacte.
     expect(await sGet("state:conf",{})).toEqual({"KW2_Eva":"ok"});
-    expect(await sGet("state:wa",{})).toEqual({"KW2_Eva":"2026-07-21"});
+    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20","KW2_Eva":"2026-07-21"});   // 07.11 : envoi gardé
     expect(await sGet("state:erinner",{})).toEqual({"KW2_Eva":2});
     expect((await sGet("state:warueck",[])).map((x)=>x.id)).toEqual(["w2"]);
     expect(r.bereiche).toBeGreaterThan(10); // compteur honnête, plus de 25 en dur

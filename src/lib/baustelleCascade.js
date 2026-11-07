@@ -1842,7 +1842,11 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Un plan modifie doit etre renvoye/reconfirme. Les anciens retours WhatsApp
   // de la semaine ne doivent pas reappliquer une affectation supprimee.
-  for (const key of ["state:wa", "state:erinner"]) {
+  //  07.11.2026, ordre de Wilfrid : une modification sans « Plan senden » ne
+  //  retire plus l'envoi (state:wa) — sinon toute la semaine disparaissait du
+  //  portail des Mitarbeiter. Le changement reste « veraltet » (date du
+  //  planificateur > envoi) et se renvoie par la ligne Plan senden.
+  for (const key of ["state:erinner"]) {
     const alt = lese(key, {});
     await schreibe(key, Object.fromEntries(Object.entries(alt || {}).filter(([k]) =>
       !betroffen.some((tag) => k.startsWith(tag + "_")))));
