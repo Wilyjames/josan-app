@@ -26,6 +26,7 @@
 //    ORAKEL_ABLEITEN=ausgleich npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
 //    ORAKEL_ABLEITEN=orakel    npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
 // ============================================================
+import "../../_ln-abgleich-aus.js";   // LAUF 4 · t24 (B.stat) : la MÊME rechnung que le banc maître (vt10f-welt.test.js, 1er import) — sans elle la dérivation payait le VMA du LN-ABGLEICH (8 €/jour) et lisait 284 au lieu de 300
 import process from "node:process";
 import { describe, it, expect, vi, afterAll } from "vitest";
 import { writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -277,15 +278,18 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // ⑥ Les sept sources de Kosten.
     const jeKat = {};
     for (const kp of W.kostenPositionen) jeKat[kp.kategorie] = E2((jeKat[kp.kategorie] || 0) + (+kp.betrag || 0));
+    // t24 (F1-4, fuhrpark-f1) : la panne / l'Unfall / la Wartung sont « frei · Kfz-Reparatur », le TÜV reste « steuern » :
+    // la source Fuhrpark se lit donc par son DOMAINE (erstelltRolle « fuhrpark »), plus par une seule catégorie.
+    const fuhrparkEur = W.kostenPositionen.filter((kp) => kp.erstelltRolle === "fuhrpark").reduce((s, kp) => E2(s + (+kp.betrag || 0)), 0);
     o.kosten = {
       _: "36 000,00 € par SEPT sources, chacune entrée par la porte de SON domaine. Aucun euro ne part en Pauschal-Umlage : `rentabilitaet.pauschal.gesamt` vaut 0,00 €.",
       lohn: E2(W.rent.summe.lohn),
       kraftstoff: E2(jeKat.kraftstoff || 0), material: E2(jeKat.material || 0),
-      unterkunft: E2(jeKat.unterkunft || 0), fuhrpark: E2(jeKat.steuern || 0),
+      unterkunft: E2(jeKat.unterkunft || 0), fuhrpark: fuhrparkEur,
       verwaltung: E2(jeKat.psa_kleidung || 0), statistiker: E2(jeKat.fremdleistung || 0),
       summe: E2(W.rent.summe.kosten),
       jeKategorie: jeKat,
-      _jeKategorie: "La CATÉGORIE que porte chaque position dans le moteur : « steuern » est la famille des coûts de parc (`kostenAusEreignissen`), « psa_kleidung » celle de la Verwaltung, « fremdleistung » celle des Eigene Kosten du Statistiker.",
+      _jeKategorie: "La CATÉGORIE que porte chaque position dans le moteur : « steuern » (TÜV) et « frei » (Kfz-Reparatur, F1-4) sont les familles des événements du parc (`kostenAusEreignissen`), « psa_kleidung » celle de la Verwaltung, « fremdleistung » celle des Eigene Kosten du Statistiker.",
     };
 
     // ⑦ La Rentabilität par Baustelle.
