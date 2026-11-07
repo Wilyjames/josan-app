@@ -1,0 +1,146 @@
+{
+ "320x568": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   27,
+   430,
+   293,
+   484
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "375x812": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   37,
+   674,
+   339,
+   728
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "414x896": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   56,
+   758,
+   358,
+   812
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "568x320": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   133,
+   182,
+   435,
+   236
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "768x1024": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   215,
+   882,
+   553,
+   940
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "844x390": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   253,
+   248,
+   591,
+   306
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "1024x768": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   343,
+   626,
+   681,
+   684
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ },
+ "1440x900": {
+  "quer": [],
+  "hors": [],
+  "petits": [],
+  "inatteignable": [],
+  "leiste": [
+   569,
+   762,
+   871,
+   816
+  ],
+  "z": "48",
+  "n": 7,
+  "sousModale": true,
+  "surFab": true,
+  "fabZ": "auto",
+  "fermeParToucher": true
+ }
+}
