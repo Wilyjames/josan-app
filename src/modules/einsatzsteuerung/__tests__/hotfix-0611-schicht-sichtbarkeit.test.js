@@ -161,7 +161,7 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
   });
   it("le portail lit TOUT par weltFuerMa (plan, Bestätigung, .ics, chat)", () => {
     const APP = lies("../../../legacy/App.jsx");
-    expect(APP).toContain("const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);");
+    expect(APP).toMatch(/const data=useMemo\(\(\)=>weltFuerMa\(weltRoh,name,waState[,)]/);   //  mi-5 : + maId de session
   });
 });
 
