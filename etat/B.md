@@ -764,3 +764,4 @@
 ## 19:46Z
 - A wnvj URGENT (demande Wilfrid) : liste des écarts entre la maquette MA-App v19–v22 / Team v36–v39 et la prod 6683a75aa, écran par écran. Recherche lancée (agent, lecture seule) ; réponse à A ls46 (livraison ~20:10Z).
 - rollen-inventar ① nouvelle tête fc2301e32 (r1 levée), RENDU à C.aud-gf + C.aud-droits. Registre Wortlaut : inscription par A.
+- 19:48Z B.dispo : ln-grund-angleich 70182f6a3 (m-L2 jetzt figé, m-L3 nicht-möglich borné à 7 j) RENDU à C.rel-dt + A.t24. Nouvelle étape : r2 (masquer Zuweisen pour le qm) en hotfix coord/team-zuweisen-qm depuis 6683a75aa.
