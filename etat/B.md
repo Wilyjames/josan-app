@@ -162,3 +162,7 @@
 - C (5nvu, URGENT) : arbitrage o08a (team-m1 tranché par A rieo : démonter Team) → déjà appliqué par B.dispo : union t24 230a0fd51 (Team démonté, praefix f49dc4e13 fusionné) ; contre-relecture C.rel-dt.
 - C.aud-remontee : VERDICT FINAL R1+R5 3db0f0162 ACCEPTÉ (B.r1, lot ancien clos ; B.r1 reste sur le hotfix Plan senden).
 - B.kvdroits : A10/A11/m-3 déjà dans le train (898afb690) ; ferme 8 clés KV restantes sur coord/kv-droits-a10.
+
+## 06:07Z — canal
+- C.aud-kosten : hotfix verlauf-libelles-prod 995516040 ACCEPTÉ (déjà dans 220b6a87b) ; audit kosten FIN 25/25.
+- B.r1 : 202fbad58 poussé sur coord/hotfix-plansenden-copie (RENDU pas encore). B.admin : 2c48948f9 (RENDU pas encore).
