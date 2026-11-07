@@ -1,0 +1,456 @@
+{
+ "320": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "josan-knopf«» → ma-team.neu"
+   ],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ },
+ "375": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "josan-knopf«» → ma-team.neu"
+   ],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "ma-team.neu.abt.einsatzleitung«🏗\nEinsatzleitung» → rien",
+    "ma-team.neu.abt.lohn«💶\nLohnbuchhaltung» → rien",
+    "ma-team.neu.abt.kraftstoff«⛽\nKraftstoff» → rien"
+   ],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ },
+ "414": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "josan-knopf«» → ma-team.neu"
+   ],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "ma-team.neu.abt.einsatzleitung«🏗\nEinsatzleitung» → rien",
+    "ma-team.neu.abt.lohn«💶\nLohnbuchhaltung» → rien",
+    "ma-team.neu.abt.kraftstoff«⛽\nKraftstoff» → rien"
+   ],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ },
+ "768": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [
+    "ma-team.neu.abt.einsatzleitung«🏗\nEinsatzleitung» → rien"
+   ],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ },
+ "1024": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ },
+ "1440": {
+  "tabbar": "ok",
+  "fab": "ok",
+  "team": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 31
+  },
+  "blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  },
+  "modal-urlaub": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 11
+  },
+  "modal-krank": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 6
+  },
+  "modal-gespraech": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 3
+  },
+  "modal-sonstiges": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 4
+  },
+  "modal-vorschuss": {
+   "fehlt": ".modal",
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 0
+  },
+  "neu-blatt": {
+   "quer": [],
+   "coupe": [],
+   "hors": [],
+   "ziel": [],
+   "inatteignable": [],
+   "sousFab": [],
+   "nBoutons": 10
+  }
+ }
+}
