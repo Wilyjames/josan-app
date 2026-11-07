@@ -459,3 +459,8 @@
   - Étape 3, puis étape 4.
 - M4 T2 ACCEPTÉ. B.m4 fait la branche propre coord/l4-m4-tri-pose-t24 (p5d4). B.k2 doit envoyer à B.m4 les 3 ids de a9rw (rj33).
 - Attente des verdicts C.rel-dt sur ln-nur-bestaetigt 98b2f5e33.
+
+## 11:53Z
+- Train 25 : ANC1 fc740eeb3 et kv-droits 656c46b32 livrés à A.t24, verdicts attendus. Tête de pose M4 : 71638044e. B.kosten (gf-projekte) en cours.
+- B.k2 a corrigé a9rw : 5 MONDE (rueckzahlungAnfordern), pas 3. B.m4 en a la copie.
+- audit-schirm ⑨ était déjà rouge à 3f225ddd3 (TeamPushHinweis, chez B.dispo).
