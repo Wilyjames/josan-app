@@ -662,3 +662,8 @@
 - team-reaktionen 4eaf776e9 : ACCEPTÉ par C.aud-droits ; refusion 775ac7f8b puis tête à A.
 - ma-checkin-ns (c) ab7469d338 : responsive ACCEPTÉ (déjà en prod 775ac7f8b). (g) retenu (Edge) : B.ckns répond à A.
 - B.m4 : RENDU train26-bancs 16a92ea83 → C.aud-droits.
+
+## 16:05Z
+- PROD = 9df7f981e : (g) Nicht stören + Edge push-dispatch déployés (accord Wilfrid). ma-checkin-ns COMPLET ; B.ckns archivée. Garde-fou 5535c26a0d : pas en hotfix (Edge filtrante déployée), laissé sur branche.
+- B.dispo : RENDU T2-a f27c804ad (e3 + v31 + 22041, base 775ac7f8b) → C.rel-dt ; merge-tree 9df7f981e demandé.
+- B.m4 : train26-bancs 16a92ea83 attend C.aud-droits.
