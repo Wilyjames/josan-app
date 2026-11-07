@@ -152,6 +152,39 @@ function jeDomaenen(body) {
   return [...inner.matchAll(/:\s*"([a-z_-]+)"/g)].map((x) => x[1]);
 }
 
+/** Les paires [methode, domaine] d'un `je: { … }`. */
+function jeMethoden(body) {
+  const m = body.match(/\bje\s*:\s*\{/);
+  if (!m) return [];
+  let i = m.index + m[0].length, depth = 1, inner = "";
+  while (i < body.length && depth > 0) {
+    const c = body[i];
+    if (c === "{") depth++;
+    else if (c === "}") depth--;
+    if (depth > 0) inner += c;
+    i++;
+  }
+  return [...inner.matchAll(/([A-Za-z_$][\w$]*)\s*:\s*"([a-z_-]+)"/g)].map((x) => [x[1], x[2]]);
+}
+
+/** Les clés qu'ÉCRIT le corps de la méthode `async <nom>(…) { … }` du fichier. */
+function methodenSchluessel(t, nom, aufloesen) {
+  const keys = new Set();
+  const re = new RegExp(`\\basync\\s+${nom}\\s*\\(`, "g");
+  for (const m of t.matchAll(re)) {
+    const { ende } = aufrufKorpus(t, m.index + m[0].length);
+    const auf = t.indexOf("{", ende);
+    if (auf === -1) continue;
+    let i = auf + 1, depth = 1;
+    while (i < t.length && depth > 0) { if (t[i] === "{") depth++; else if (t[i] === "}") depth--; i++; }
+    for (const w of t.slice(auf, i).matchAll(SCHREIB_PRIMITIVE)) {
+      const k = aufloesen(w[1]);
+      if (k) keys.add(k);
+    }
+  }
+  return keys;
+}
+
 /** Les arguments d'un appel, parentheses appariees. */
 function aufrufKorpus(t, ab) {
   const s = ab;
@@ -281,8 +314,34 @@ export function matrixAusDemCode(root) {
     }
     // ② mitWache(repo, torWache(<domaine>)) et les objets nus : le domaine est
     //    connu, la cle non — il vaut pour toutes les cles du fichier.
-    for (const m of t2.matchAll(/mitWache\([^;]*?torWache\(\s*"([a-z_]+)"/g)) alle.add(m[1]);
+    //    07.11.2026 (gf-projekte, relecture C.aud-gf vh7e) — LA PORTE PAR MÉTHODE.
+    //    Un domaine qui ne vaut que pour des méthodes nommées — `je: { m: "x" }` d'un
+    //    mitWache, ou `mitWache({ m: … }, torWache("x"))` — ne vaut que pour les clés
+    //    que CES méthodes écrivent (corps lu dans le fichier), pas pour tout le fichier.
+    //    Sans cela, `projekte/repository.js` donnait « nachtrag » à state:projekte,
+    //    akten, dokumentationen, kundenkataloge : la matrice jugeant en OU, le semis
+    //    aurait ouvert ces clés à tout porteur de schreiben.nachtrag.
+    const parMethode = [];   // [{ bereich, methoden: [..] }]
+    let wi = 0;
+    while ((wi = t2.indexOf("mitWache(", wi)) !== -1) {
+      const { body, ende } = aufrufKorpus(t2, wi + "mitWache(".length);
+      const tw = body.match(/torWache\(\s*"([a-z_]+)"/);
+      const objekt = body.match(/^\s*\{\s*([A-Za-z_$][\w$]*)\s*:/);
+      if (tw && objekt) parMethode.push({ bereich: tw[1], methoden: [objekt[1]] });
+      else if (tw) alle.add(tw[1]);
+      for (const [mth, b] of jeMethoden(body)) parMethode.push({ bereich: b, methoden: [mth] });
+      wi = ende;
+    }
     for (const m of t2.matchAll(/wache\s*:\s*torWache\(\s*"([a-z_]+)"/g)) alle.add(m[1]);
+    const parMethodeKeys = new Map();   // cle -> Set(domaines)
+    for (const { bereich, methoden } of parMethode) {
+      for (const mth of methoden) {
+        for (const k of methodenSchluessel(t2, mth, aufloesen)) {
+          if (!parMethodeKeys.has(k)) parMethodeKeys.set(k, new Set());
+          parMethodeKeys.get(k).add(bereich);
+        }
+      }
+    }
     if (KASKADE[f]) KASKADE[f].forEach((b) => alle.add(b));
 
     const keys = new Set();
@@ -320,6 +379,7 @@ export function matrixAusDemCode(root) {
       }
       if (!perKey.has(k)) perKey.set(k, new Set());
       for (const b of exakt.get(k) || alle) perKey.get(k).add(b);
+      for (const b of (exakt.has(k) ? [] : parMethodeKeys.get(k) || [])) perKey.get(k).add(b);
     }
 
     //  ============================================================

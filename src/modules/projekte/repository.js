@@ -711,7 +711,10 @@ const _projekteRepositoryRoh = {
 // 17.09.2026 — domaine `projekte` (vue du meme nom : master, chefin,
 // teamleiter, statistiker, projektmanager). Les trois lectures restent
 // libres : la Dokumentation et la statistique les consultent.
-export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
+// 07.11.2026 · AUDIT PJ-01 — le circuit Nachtrag se garde sur SON droit de la matrice (`nachtrag` :
+// « Nachträge einreichen » — master, chefin, projektmanager), pas sur `projekte` (« Projekte & Kataloge »,
+// qui donne aussi le Statistiker) : il passait la porte d'un circuit que la matrice lui refuse.
+export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte", { je: { nachtragErfassen: "nachtrag", nachtragStatus: "nachtrag" } }), { nurLesen: ["liste", "kataloge", "nachtraege"] });
 
 // K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:akten au KERN (schreib_zeile.akten, AUS par défaut).
 import "./zeilenTuer.js";
@@ -777,4 +780,4 @@ _projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, feld
   invalidiere();
   return n;
 };
-projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("projekte")).nachtragAendern;
+projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("nachtrag")).nachtragAendern;   // PJ-01 (07.11.2026) : le circuit Nachtrag sous `nachtrag`
