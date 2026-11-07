@@ -415,8 +415,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   <th>{tt("Funktion")}</th><th className="r">{tt("Total (h)")}</th>
                   <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
                 </tr></thead><tbody>
-                  <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
-                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
+                  {((n.lohnkosten.grundlohn.versionen || []).length > 1 ? n.lohnkosten.grundlohn.versionen : []).map((v, i) => (<tr key={"gv" + i}><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(v.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(v.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(v.summe)}</td></tr>))}{!((n.lohnkosten.grundlohn.versionen || []).length > 1) && (<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
+                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>)}   {/* lohn-mineurs m11/m11b (07.11) : deux taux → une ligne par taux, comme le PDF */}
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
                     const x = n.lohnkosten.funktionen[f.code];
                     return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>

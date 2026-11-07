@@ -26,6 +26,10 @@ describe("m1 · Urlaubsanspruch anteilig (§ 5 BUrlG)", () => {
     expect(urlaubsAnspruchStandard({ ...VZ, eintritt: "2020-01-01", austritt: "2027-03-31" }, 2027)).toBe(6);
     expect(urlaubsAnspruchStandard({ ...VZ, eintritt: "2020-01-01", austritt: "2027-09-30" }, 2027)).toBe(24);
   });
+  it("C.aud-lohn 07:46 — BUrlG § 5 par Beschäftigungsmonat : Eintritt 15.02 + Austritt 14.06 = 4 mois → 8 j ; sans Eintritt, Austritt au 2nd semestre → jamais sous le plein", () => {
+    expect(urlaubsAnspruchStandard({ ...VZ, eintritt: "2026-02-15", austritt: "2026-06-14" }, 2026)).toBe(8);
+    expect(urlaubsAnspruchStandard({ ...VZ, austritt: "2026-08-31" }, 2026)).toBe(24);
+  });
   it("Teilzeit : 5 mois entiers = 5 jours ; 1 mois = 1 jour ; Eintritt 02.12 : aucun mois entier → 0", () => {
     expect(urlaubsAnspruchStandard({ ...TZ, eintritt: "2026-08-01" }, 2026)).toBe(5);
     expect(urlaubsAnspruchStandard({ ...TZ, eintritt: "2026-12-01" }, 2026)).toBe(1);

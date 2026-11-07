@@ -9,7 +9,7 @@
 //  seul taux garde sa ligne, son gabarit, ses chiffres. La somme des versions EST la ligne (décomposition d'un seul
 //  arrondi, R02) : la dernière version reçoit le reste (centimes, Zusatz déjà ôté).
 // ============================================================
-import { grundlohnAm } from "../../lib/lohn.js";
+import { grundlohnAm, satzHerkunft } from "../../lib/lohn.js";   // C.aud-lohn 07:24 n°1 : un taux EXPLICITE par fonction est tout entier Grundlohn (satzHerkunft.grund)
 import { absenzBezahlt } from "../../lib/vertrag.js";
 import { zeitKategorie } from "../../lib/funktionen.js";
 
@@ -23,7 +23,7 @@ export function grundlohnLinie({ sd, ma, zeilen = [], stunden, satz, summe }) {
     if (!z || !z.datum || !(+z.std > 0)) continue;
     if (z.art === "kategorie") { const zk = zeitKategorie(z.als); if (!zk || !zk.bezahlt || !absenzBezahlt(sd, ma, zk.id, z.datum)) continue; }
     else if (z.art !== "einsatz") continue;
-    const s = R2(grundlohnAm(sd, ma.id, z.datum) || 0);
+    const s = R2((z.art === "einsatz" ? satzHerkunft(sd, ma.id, z.als, z.datum).grund : grundlohnAm(sd, ma.id, z.datum)) || 0);
     const v = jeSatz.get(s) || { satz: s, stunden: 0, ab: z.datum };
     v.stunden = R2(v.stunden + (+z.std || 0)); if (z.datum < v.ab) v.ab = z.datum;
     jeSatz.set(s, v);
