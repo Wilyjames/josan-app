@@ -189,6 +189,13 @@ L'`ist` compte les Einsätze **plus** les catégories documentées, payées ou n
 > **31.10.2026 · B-05 (K1E-16)** : septembre et octobre sont avant le Stichtag
 > (01.11.2026) — toute UP y reste dans l'Ist. NW03 : ist 190,50 / 190,69, neu
 > 96,50 / **187,19**, comme avant le QCM. Un mois à partir du Stichtag suit W1I.5.
+>
+> **06.11.2026 · AUDIT L-B1 (décision A, 20261106T205849Z-A-B-7h5o, point 4)** : une heure
+> de catégorie NON payée comble le Soll (n°104) mais ne le dépasse plus — sinon elle devient
+> un Aufbau retenu en M et versé en M+1, et le Krank non payé finit payé. NW03 (Teilzeit,
+> 182,50 h payées en septembre ≫ Soll 100, 8 h de Krank non payé) : ist 09 190,50 →
+> **182,50**, aufbau 82,50, neu 09 **88,50** ; octobre (pas de Krank) ist 190,69,
+> aufbau 90,69, neu 10 **179,19**. NW01 et NW02 ne bougent pas.
 
 ---
 
