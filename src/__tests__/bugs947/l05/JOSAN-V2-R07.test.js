@@ -52,7 +52,7 @@ describe("JOSAN-V2-R07 — une ligne prise entre-temps est un refus, pas un oui"
     expect(r.ok).toBe(true);
     expect(w.blocks[0].pers[0].perDay[1].gemeldet).toBe("Alain Nguemnang");
     expect(spuren.log.length).toBe(1);
-    expect(spuren.sende.length).toBe(1);
+    expect(spuren.sende.length).toBe(0);   // AUDIT-2 S1 : planification silencieuse jusqu'à « Plan senden »
   });
 
   it("la ligne prise entre-temps : refus nomme, aucune trace, aucune cloche", async () => {
