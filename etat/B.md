@@ -388,3 +388,12 @@
   - Korrektur anfragen côté MA : NON.
   - Bouton Neue Nachricht flottant : étape 3 de T2-a, après le verdict.
 - Rejeu K2 : pas encore d'ARRIVÉE.
+
+## 10:42Z — passe
+- Condition kreuz LEVÉE par C.aud-droits (90146f583 + 4822a10f2 : 3/3, 590/590). Lot T2 droits terminé, B.t2droits archivée.
+- URGENT train 25 : banc gf03-pj02-server ① rouge sur 9f36dbabf. La garde T1 de R3 passe avant GF-03 ; le code 42501 est bon, seul le message diffère. B.kosten désarchivée et réveillée : elle recale le banc depuis 9f36dbabf, RENDU à A.t24.
+- Wilfrid v29/v30, relayé à B.dispo :
+  - étape 3 de T2-a (Baustellen d'abord, liste Anträge groupée, 📷 caméra), après le verdict ;
+  - étape 4 « team-reaktionen » (emoji) : plan serveur d'abord, migration éventuelle à demander à A.
+- B.dispo : ln-nur-bestaetigt en cours ; T2-a 4822a10f2 chez C.rel-dt.
+- Rejeu K2 : pas encore d'ARRIVÉE.
