@@ -627,3 +627,10 @@
 - T2-a e3 ACCEPTÉ sous condition responsive → B.dispo : fusion e811a0745 + chaîne + Playwright, tête à A.
 - B.m4 : RENDU wache-sonden-t26 59d8337ca7 envoyé à C.aud-droits/A.t24 ; attend le verdict.
 - B.ckns : jetons 208000/208100 ; deux têtes hotfix en cours.
+
+## 15:01Z
+- PROD = ce40e5344 (index-ELOfVZSB.js) : ma-v19 2d-bis+2e déployés par A. Nouvelle base de tout hotfix ; relayée à B.k4/B.dispo/B.ckns.
+- ma-v19 eaf61ec98 : ACCEPTÉ confirmé, responsive 70/70. Commits après eaf61ec98 (b992924fc) hors prod → verdict ou abandon (B.k4).
+- T2-a e3 2d93e2d27 : REJETÉ au responsive (MJ-R1 FAB sur J à 320-414 ; MJ-R2 FAB z55 > modal-bg z50). B.dispo corrige sur ce40e5344.
+- ma-checkin-ns : RENDU g 104c87e70b / c d2bccb4961 → C.aud-droits ; merge-tree contre ce40e5344 demandé.
+- wache-sonden-t26 59d8337ca7 : attend le verdict de C.aud-droits.
