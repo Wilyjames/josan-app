@@ -158,3 +158,16 @@ TESTS
 - 20261107100300 (kv_paritaet v2, f28260fb7) posée en STAGING ; la prod attend l'ordre de Wilfrid (refus du classifieur).
 - Tête finale de la fenêtre MA attendue vers 22:15Z : L2 + L3 + k4-1 99f0b4447 + démo 22bccdd696.
 - ma-chat-plus 9b0b65c98 tenu jusqu'à confirmation de Wilfrid.
+
+## 07.11 22:56Z
+- Prod : 680bd30511 / index-D91yuhcq.js. Elle contient Tank, Material v22, Für dich (Team et Heute), Heute complet, la barre, l'en-tête, la FG de la Schicht, les rouges T1 et 100300.
+- En cours :
+  - MA-2 (session_016ocQJZXK3GZJaTX8pCZXiu) : claude/ma-cablage-2 (Zur Unterschrift, Arbeit & Sicherung, Ersteinrichtung, panneau, Neu in Team, frise Tank), qui doit fusionner 680bd30511 puis aller à C.rel-k4 ;
+  - B.k4 : Plan P1/P2/P3 et Gesendet ;
+  - B.k7 : Tausch, 8e type, avec validation par la Dispo ;
+  - B.k5 : Sakra, groupes, Brett, plus une fenêtre pour les cartes à faire ;
+  - B.k6 : héros et recherche ;
+  - B.dispo : Stunden v5 ;
+  - B.ma2 : chat-plus (Wilfrid a dit OUI) ;
+  - B.ma3 : rouges T2.
+- Décisions de Wilfrid encore attendues : m-L1 (Ausfall), conservation des vocaux, S5/S6.
