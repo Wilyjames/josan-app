@@ -199,7 +199,7 @@ export const BAUSTELLEN_CHAT_CSS = `
 .ter-blatt span{font-size:var(--fs-lg);font-weight:800;line-height:1.3;color:var(--tinte);font-variant-numeric:tabular-nums}
 .ter-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ter-titel{font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
-.ter-text small{font-size:var(--fs-xxs);color:var(--tx-body);overflow-wrap:anywhere}
+.ter-text small{font-size:var(--fs-xxs);color:var(--tinte);overflow-wrap:anywhere}   /* m-T1 (C.rel-dt) : 4.42:1 en clair sur la bulle teintée avec --tx-body */
 .ter-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .ter-zusagen{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--st-ok);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
 .ter-zusagen.an{background:color-mix(in srgb,var(--st-ok) 16%,var(--flaeche))}
