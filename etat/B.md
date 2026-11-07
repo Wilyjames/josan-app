@@ -857,3 +857,4 @@
 - 22:03Z B.ma3 coupe : tête 1 (1b580b71e9, 12 sujets) RENDU vers 22:25Z ; tête 2 (rollen-inventar-wache, wache1, K4-PLUS, aud-d08) vers 23:30Z. Signalé à A.
 - 22:05Z TÊTE 1 rouges aa4e7e63eb → C.rel-dt (relayée à A par B). B.ma3 sur la tête 2, en lecture seule.
 - 22:10Z m-L1 ae0b02b8f ACCEPTÉ ; k4-2 d65d40218 ACCEPTÉ → signalés à A. d-1 Stunden REJETÉ (MJ-D1 W1-i) → B.dispo corrige en priorité. 100300 POSÉE en prod. Plan v22 confirmé par A (viw8).
+- 22:11Z Tête 2 des rouges : K4-PLUS OK (2 ZUSTAND) ; wache1, rollen-inventar et aud-d08 attendent les décisions de A et C.aud-droits.
