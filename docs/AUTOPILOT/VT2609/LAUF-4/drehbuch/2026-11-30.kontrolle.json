@@ -1233,6 +1233,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -1240,6 +1243,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -1650,6 +1656,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -2347,6 +2356,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -2354,6 +2366,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -5410,6 +5425,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "nachweis_erzeugt"
@@ -6716,6 +6734,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_akzeptiert"
@@ -7155,6 +7176,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_abgelehnt"
@@ -7595,6 +7619,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -15021,6 +15048,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15028,6 +15058,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -29650,6 +29683,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -31035,7 +31071,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|fuhrpark|passage-ecran-final|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
    },
    "text": "Dennis Baum : une période de l'historique de Zuordnung (la preuve de qui a conduit la voiture pendant ce temps) ; si elle était ouverte, le véhicule perd son conducteur courant (fuhrparkRepository.zuordnungPeriodeLoeschen), passage du geste",
    "rezept": {
@@ -36621,7 +36658,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|unterkunft|passage-ecran-final|unterkunftZahlungRepository.loeschen#kontrolle"
    },
    "text": "Rita Falk : une échéance du plan retirée, motif obligatoire ; le Verlauf garde Soll et Ist (unterkunftZahlungRepository.loeschen), passage du geste",
    "rezept": {
@@ -37198,6 +37236,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "urlaub_storniert",
