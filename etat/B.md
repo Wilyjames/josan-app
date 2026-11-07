@@ -559,3 +559,7 @@
 - B.notif RÉACTIVÉE : DEMANDE urgente de A.t24 (ltu9), banc du repli S4 exigé par C.aud-notif avant le train 26.
 - B.design informé (f8ci).
 - Prochain passage : 13:58Z.
+
+## 13:55Z — EXCEPTION hotfix confirmée par B (ordre direct de Wilfrid)
+- Tout le design v21/v37 part en hotfix, base et droits compris. Aucun train normal.
+- Garde-fous inchangés : relecture C, merge-tree contre d04b54d73, staging puis prod, A seul.
