@@ -853,3 +853,4 @@
 - k4-1 et la démo partent avec la prochaine tête MA de A. 100300 posée en staging ; la prod attend l'ordre de Wilfrid.
 - B.k4 Plan : écart structurel. Le Plan est à B.k4 ; P1→P3 dans un module neuf src/modules/ma-plan, montage par une ligne sur place (jeton demandé à A).
 - B.ma2 delta 🎤 5046fc5f4 → C.rel-dt.
+- 22:02Z me28 (liste complète des rouges) → B.ma3, heure demandée. l6yy → B.dispo. Plan : v22 > 03.11 (décision B, soumise à Wilfrid). m-L1 RENDU ae0b02b8f. Porte k4-1 conforme (ny6r).
