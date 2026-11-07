@@ -89,6 +89,14 @@ ${S} .chat-team-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 ${S} .chat-team-titel{font-size:var(--fs-lg);margin-right:auto}
 ${S} .chat-team-kopf>.btn-prim,${S} .chat-team-kopf>.btn-ghost{min-height:44px;border-radius:999px}
 ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
+/* ⑪ MA v22 · t-1 — les puces de la carte « Noch bei mir » (zurück bis / Abholung angefragt).
+   Classe + jetons, variante sombre comprise (clair 6.4 / 6.0, sombre > 7 sur le fond de carte). */
+.ma-mat-meta .ma-mat-puce{background:transparent}
+.ma-mat-meta .ma-mat-puce.frist{color:#8A5119}
+.ma-mat-meta .ma-mat-puce.abh{color:#3C6598}
+[data-theme=dark] .ma-mat-meta .ma-mat-puce.frist{color:#E3B168}
+[data-theme=dark] .ma-mat-meta .ma-mat-puce.abh{color:#8FB4E8}
+
 /* 07.11.2026 · T2-a étape 3 : bouton flottant « Neue Nachricht » (vert, 56 px, en bas à droite, au-dessus de la barre),
    icônes de couleur par destinataire, et la mise en forme v31 des formulaires (cartes, focus vert, montant en grand,
    envoi fixe en bas) — jetons seulement. */
@@ -175,4 +183,5 @@ ${D} .empty{background:var(--flaeche-tief);border-color:var(--linie)}
 /* ⑩ SANFTE BESTÄTIGUNG — eine gelungene Meldung trägt einen grünen Rand,
    Warnung und Fehler behalten ihre Farbe. Nur am Telefon des Mitarbeiters. */
 .app-bg:has(.maapp>.tabbar)>.toasts .toast:not(.warn):not(.err){border-left:4px solid var(--st-ok)}
+
 `;
