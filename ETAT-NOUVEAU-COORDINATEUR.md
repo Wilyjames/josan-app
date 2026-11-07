@@ -3,9 +3,9 @@
 Dernière mise à jour : 06.11, ~19:10 (Berlin).
 
 ## Prod
-- PROD = coord/hotfix-accueil a9295e063 / index-DbE0wg8W.js (07.11 08:48Z), curl OK sur staging, josan-cockpit.de, www.
+- PROD = coord/hotfix-accueil fa50f0de3 / index-CI1yk5ba.js (07.11 ~10:40Z : Team MA phase 2 = T2-a 4822a10f2 + droits 90146f583 + T2-k 535dff99f, 5 migrations 20261108202000..203050 posées staging puis prod), curl OK sur staging, josan-cockpit.de, www.
 - Suite du 07.11 : 05:47Z hotfix Schicht visible (220b6a87b) → 07:5xZ TRAIN 24 (k3/deploy-t24d 39f14f7cc, 33 migrations staging puis prod, Notschalter erinnerung_server aus→an, contrôles K3 39/39) → Plan senden copie (0ecc9f0af + 20261107138000) → logo statique (95a8ff9bf) → team-chat phase 1 (1636d2d35).
-- Retours arrière : 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
+- Retours arrière : a9295e063 / index-DbE0wg8W.js ; 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
 - Rappels MA serveur RALLUMÉS (décision Wilfrid), premier passage 08.11 07:23 Berlin, 1 cloche estimée.
 - En cours : train 25 (A.t24, k3/deploy-t25) ; vague 1-2 du plan d'origine LAUF 4 (B) ; team-chat phase 2 (T2-a lancé ; 4 questions chez Wilfrid).
 
