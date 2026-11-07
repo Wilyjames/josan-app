@@ -18,3 +18,4 @@ Plage de migrations (A) : 20261108220000-221999. Team DISPO : en pause, non touc
 - 07.11 fusion de la prod a19e46998 (260f477f7), sans conflit ; bancs rejoués 2048/2048. Wilfrid (via B) : 🤒 « Krank » reste retiré, la migration 220150 est définitive.
 - 07.11 t-3 : C.aud-droits ACCEPTÉ (nvdc) ; C.rel-dt REJET MJ-S1 (chfb) → le libellé « Anhängen » est caché dans la rangée (aria-label gardé) ; vrai tap au 🎤 14 tailles × clair/sombre : 84 rouges avant, 0 après (scripts/css-mobil/ma-chat-plus-tap-t3*.json). SQL non touché.
 - 07.11 ANKER-APP-A-POSER régénéré sur la tête (règle A jtss) : data-anker littéraux 3 158 → 3 182, K16 185 → 187 (ancres des trois têtes) ; leser-anker-poser 21/21, ⑬ vert.
+- 07.11 fusion de la prod d853e899c1 : conflit MaChatSchichten.jsx (pastilles Material v22) → MitgliedPastille ET StatusPuce gardées ; ANKER régénéré (3 168 → 3 184) ; vitest 593/593, ESLint touchés 0, total 200 = base, liens, refus, responsive 0, vrai tap 0/28.

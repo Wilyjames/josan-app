@@ -11,6 +11,7 @@
 //  de diffusion, et il reste réservé à Master / GF / TL.
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
+import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../alleKanal.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -70,6 +71,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
       <div className="bubbles">
         {z.nachrichten.map((n) => (
           <div key={n.id} className={"bub" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
+            {!n.mein && <div className="bub-n"><MitgliedPastille name={n.wer} size={20} />{n.wer}</div>}
             <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : n.text}</div>
             <div className="bub-m">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}
               {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
