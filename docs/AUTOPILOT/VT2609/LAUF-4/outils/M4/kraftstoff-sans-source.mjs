@@ -50,6 +50,17 @@ const gardePorte = zeileVon(KS, 'bw.grund !== "storno_vorschuss"');
 const ecritPorte = zeileVon(KS, 'grund: "storno_vorschuss",');
 const bewegungFaux = !!(gardeResolveur && gardePorte && ecritPorte);
 
+// ── ②bis LA GARDE DE rueckzahlungAnfordern, relue au texte (verdict C.rel-m4 T1)
+//  Le résolveur garde « angenommen » ; l'écran offre le bouton dès
+//  `istGenehmigt` ; la porte ne garde AUCUN statut. Les trois se relisent ici.
+const gardeRzResolveur = zeileVon(GA, 'rueckzahlungAnfordern: [(a) => a.status === "angenommen"');
+const gardeRzEcran = zeileVon("src/modules/kraftstoff/logic.js", "if (!istGenehmigt(a.status)) continue;");
+const rzPorteDebut = lies(KS).split("\n").findIndex((x) => x.includes("async rueckzahlungAnfordern({ anfrageId"));
+const rzPorteFin = lies(KS).split("\n").findIndex((x, i) => i > rzPorteDebut && x.includes("async rueckzahlungErledigen("));
+const rzPorteGardeStatut = rzPorteDebut >= 0 && rzPorteFin > rzPorteDebut
+  && lies(KS).split("\n").slice(rzPorteDebut, rzPorteFin).some((x) => /aRueck\.status|istGenehmigt/.test(x));
+const rzFaux = !!(gardeRzResolveur && gardeRzEcran && rzPorteDebut >= 0 && !rzPorteGardeStatut);
+
 // ── ③ LA PRODUCTRICE DES versuchId ─────────────────────────────
 const instantanes = readdirSync(L4).filter((f) => /^SCHNAPPSCHUSS-BANC-.*\.json$/.test(f));
 let versucheVus = 0; let rueckzahlungenVues = 0;
@@ -167,6 +178,7 @@ const parCase = (l, f) => l.reduce((o, x) => { for (const c of f(x)) o[c || "NON
 const nonRanges = [...registre.filter((x) => x.cases.some((c) => !c)), ...drehbuch.filter((x) => !x.case)];
 const ecarts = [];
 if (!registre.length) ecarts.push("aucune cellule SANS-SOURCE kraftstoff au registre : la mesure ne porte sur rien");
+if (!rzFaux) ecarts.push("la garde de rueckzahlungAnfordern a changé (résolveur, écran ou porte) : la ligne INSTRUMENT rueckzahlung* est à relire");
 if (!bewegungFaux) ecarts.push("la garde de bewegungId a changé (résolveur ou porte) : la ligne INSTRUMENT bewegungStornieren est à relire");
 if (rueckzahlungenVues) ecarts.push("une Rückzahlung existe au monde du banc : la ligne INSTRUMENT rueckzahlung* est à relire");
 if (versucheVus || producteurDoppel.length) ecarts.push("une productrice de doppelVersuche existe désormais : la ligne DREHBUCH versuchId est à relire");
@@ -180,7 +192,8 @@ console.log(JSON.stringify({
     parPorteChamp: Object.fromEntries(Object.entries(registre.reduce((o, x) => { const k = `${x.porte.split(".")[1]}|${x.champs.join("+")}`; o[k] = (o[k] || 0) + 1; return o; }, {})).sort()) },
   drehbuch: { cellules: drehbuch.length, parCase: parCase(drehbuch, (x) => [x.case]), parRessort: parCase(drehbuch, (x) => [x.ressort]),
     parPorteChamp: Object.fromEntries(Object.entries(drehbuch.reduce((o, x) => { const k = `${x.geste.split("|")[3].split("#")[0].split(".")[1]}|${x.pfad.replace(/^eingabe\./, "")} → ${x.case}`; o[k] = (o[k] || 0) + 1; return o; }, {})).sort()) },
-  preuves: { bewegungId: { resolveur: gardeResolveur, porte: gardePorte, ecrit: ecritPorte, contradiction: bewegungFaux },
+  preuves: { rueckzahlungAnfordern: { resolveur: gardeRzResolveur, ecran: gardeRzEcran, porte: rzPorteDebut >= 0 ? `${KS}:${rzPorteDebut + 1}` : null, porteGardeUnStatut: rzPorteGardeStatut, contradiction: rzFaux },
+    bewegungId: { resolveur: gardeResolveur, porte: gardePorte, ecrit: ecritPorte, contradiction: bewegungFaux },
     rueckzahlungen: { instantanes: instantanes.length, vues: rueckzahlungenVues },
     versuchId: { instantanes: instantanes.length, doppelVersucheVus: versucheVus, gestesQuiAttendentDOPPELBELEG: producteurDoppel.map((g) => g.id) } },
   table: TABLE,

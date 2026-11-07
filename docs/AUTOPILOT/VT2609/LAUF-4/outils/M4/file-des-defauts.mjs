@@ -80,7 +80,25 @@ const EXPOSEES = new Set(JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, 'portes-exposees-K8.json'), 'utf8')).portes);
 // Une attente de lecture qui décrit une ABSENCE, ou l'état d'avant le geste.
 const NEGATIF = /^(aucun|aucune|kein|keine|nichts|rien|pas de|niemand|l'état d'avant|unverändert|unveraendert)/i;
-export function defautDe(c, o) {
+// 07.11.2026 (M4, verdict C.rel-m4 T1) — LA RECETTE D'INVERSE SE LIT AU DREHBUCH.
+//  Deux règles RÜCKWEG jugeaient sur le seul motif ; elles doivent voir la
+//  recette que le geste a écrite (`kontrollParameter.RÜCKWEG`), sinon un vrai
+//  défaut d'app (une porte inverse qui perd l'objet, un droit cassé) passerait
+//  pour une recette fausse. Lue paresseusement, une fois.
+let RECETTES = null;
+function recetteRueckweg(id) {
+  if (!RECETTES) {
+    RECETTES = new Map();
+    const dir = path.join(LAUF4, 'drehbuch');
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      for (const g of j.gesten || []) if (g && g.id && g.kontrollParameter && g.kontrollParameter['RÜCKWEG']) RECETTES.set(g.id, g.kontrollParameter['RÜCKWEG']);
+    }
+  }
+  return RECETTES.get(id) || null;
+}
+/** `quellen.recette` : la recette d'inverse du geste, donnée par l'appelant (banc) ; sinon lue au Drehbuch. */
+export function defautDe(c, o, quellen = {}) {
   const m = a(c.motif), me = a(c.motifErwartet);
   // Les contrôles joués sur un geste que la porte a REFUSÉ : rien n'a été
   // écrit, donc le contrôle juge le vide. Deux exceptions nommées, qui ne
@@ -127,12 +145,14 @@ export function defautDe(c, o) {
     //  schreiben » et obtiennent `still` : le geste joue AVEC le droit (seul son
     //  contrôle le retire), et ces portes refusent EN SE TAISANT, ce que
     //  LIVE RIGHT REMOVED juge et passe (« refus silencieux, sa doctrine
-    //  écrite »). L'attente est doublement intenable : `erwartet.ergebnis` doit
-    //  être « ok », comme pour `refus->ok`.
+    //  écrite »). Le droit EST retiré (rechte.mjs) et la porte s'est TUE : c'est
+    //  son contrat. L'attente juste est « still », pas « ok » (correction du
+    //  verdict C.rel-m4 T1 : « ok » ferait rougir le rejeu). D'où un nom à part,
+    //  parce que le remède diffère de D-DREHBUCH-RECHT-ENTZOGEN.
     if (c.fam === 'refus->still' && /nicht schreiben/.test(me)) {
       const lrr = (o.kontrollen || []).find((k) => k.kontrolle === 'LIVE RIGHT REMOVED');
       if (lrr && lrr.verdict === 'FAIL') return 'D-TORBEREICH';
-      return 'D-DREHBUCH-RECHT-ENTZOGEN';
+      return 'D-DREHBUCH-REFUS-SILENCIEUX';
     }
   }
   // 07.11.2026 (M4) — « refus introuvable dans la source » est le libellé de K4
@@ -293,13 +313,25 @@ export function defautDe(c, o) {
     //    lecteur du banc non (`leser.mjs:1023-1024`).
     if (c.fam === 'RÜCKWEG' && (c.mesure || {}).tor === 'lnDossierRepository.phaseZuruecknehmen'
       && /ne remet pas ce que l'écran relit : ln /.test(m)) return 'D-LECTEUR-COQUILLE-LN';
-    //  ② la recette d'inverse vise un AUTRE objet que celui de l'aller (l'aller
-    //    a bougé l'objet, `mesure.details` le montre ; l'inverse ne le trouve pas).
-    if (c.fam === 'RÜCKWEG' && / refuse : .*nicht gefunden/.test(m) && ((c.mesure || {}).details || []).length) return 'D-RUECKWEG-AUTRE-OBJET';
+    //  ② la recette d'inverse vise un AUTRE objet que celui de l'aller. On le
+    //    PROUVE : la recette porte un id littéral, l'aller a rendu un id, et les
+    //    deux diffèrent. Si l'inverse vise bien l'objet de l'aller et ne le
+    //    trouve pas, c'est la porte qui le perd : non rangé, à instruire.
+    if (c.fam === 'RÜCKWEG' && / refuse : .*nicht gefunden/.test(m)) {
+      const rec = quellen.recette !== undefined ? quellen.recette : recetteRueckweg(o.id);
+      const vise = rec && rec.eingabe && typeof rec.eingabe.id === 'string' && !/^\s*[<{]/.test(rec.eingabe.id) ? rec.eingabe.id : null;
+      const rendu = ((o.ergebnis || {}).rueckgabe || {}).id;
+      if (vise && typeof rendu === 'string' && rendu && vise !== rendu) return 'D-RUECKWEG-AUTRE-OBJET';
+    }
     //  ③ la recette ne nomme pas l'acteur de l'inverse (`kontrollParameter.
     //    RÜCKWEG.akteur`, lu par `pruefer.mjs:1149`) : elle se joue sous
-    //    l'acteur de l'aller, qui n'a pas le droit de l'inverse.
-    if (c.fam === 'RÜCKWEG' && / refuse : Kein Schreibrecht/.test(m)) return 'D-RUECKWEG-SANS-AKTEUR';
+    //    l'acteur de l'aller, qui n'a pas le droit de l'inverse. On l'exige :
+    //    une recette qui NOMME son acteur et se fait refuser accuse la porte,
+    //    non rangé, à instruire.
+    if (c.fam === 'RÜCKWEG' && / refuse : Kein Schreibrecht/.test(m)) {
+      const rec = quellen.recette !== undefined ? quellen.recette : recetteRueckweg(o.id);
+      if (rec && !rec.akteur) return 'D-RUECKWEG-SANS-AKTEUR';
+    }
     //  ④ l'inverse est la MÊME porte, et son contrat refuse une seconde décision ;
     //    le geste lui-même l'attend (« Bereits entschieden »).
     if (c.fam === 'RÜCKWEG' && / refuse : Bereits entschieden/.test(m) && (c.mesure || {}).tor === c.tor) return 'D-RUECKWEG-DECISION-DEFINITIVE';
@@ -350,6 +382,7 @@ export const DEFAUTS = {
   'D-JOURNAL-MUET':       { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'la porte a accepté et n a rien écrit au journal, ou son motif n y est pas' },
   'D-VALEUR-ABSENTE':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la valeur que le geste annonce ne se retrouve pas sur les lignes qui existent' },
   'D-REGISTRE-N0':        { classe: 'C',  chez: 'K4 · le registre',          quoi: 'le registre affirme N0 (aucun avis) et des avis partent : c est le registre qui se trompe' },
+  'D-DREHBUCH-REFUS-SILENCIEUX': { classe: 'DB', chez: 'écrivain des jours kontrolle (K4)', quoi: 'le geste |recht-entzogen| attend un refus parlé d une porte à refus silencieux ; le droit est bien retiré et la porte se tait, par contrat : erwartet.ergebnis doit être « still »' },
   'D-MOTIF-FANTOME-MOIS-CLOS': { classe: 'C', chez: 'K2 · spieler.mjs:342-345', quoi: 'le joueur lit « refus introuvable dans la source » comme un essai de motif manquant, même sur un geste |monat-zu| que la porte refuse à bon droit pour le mois clos. K4 peut aussi écrire la phrase de la source' },
   'D-LECTEUR-COQUILLE-LN': { classe: 'C', chez: 'K2 · leser.mjs:1023-1024', quoi: 'le lecteur ln relit la coquille {} que phaseZuruecknehmen garde par dessein ; l app la lit pas de rec (lnRecMitInhalt, ln/dossier.js:332)' },
   'D-RUECKWEG-AUTRE-OBJET': { classe: 'DB', chez: 'K4 · kontrollParameter.RÜCKWEG', quoi: 'la recette d inverse nomme un autre objet que celui de l aller (antragBearbeiten : vt2609-av-m12-vorschuss au lieu de l objet rendu par l aller)' },
