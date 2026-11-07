@@ -580,7 +580,17 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // commence dans `.signatur-wrap`. Elle ne fait que se taire ou reposer le champ
       // dans la bande : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
       "components/padInSicht.js": ["pointerdown", "pointerup", "touchstart"],
+      // 07.11.2026 · Team-Chat, Reaktionen (useReaktionen) : la barre d emojis est une coque fixe ;
+      // un toucher ailleurs la ferme. Posé SEULEMENT pendant que la barre est ouverte (effet gardé par
+      // `offen`), retiré à la fermeture ; `weg` LIT `e.target` (`closest(".rk-leiste")`) et ne fait que
+      // fermer la barre : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "modules/chat/useReaktionen.js": ["pointerdown"],
     });
+    const rk = readFileSync(join(SRC, "modules", "chat", "useReaktionen.js"), "utf8");
+    const weg = rk.slice(rk.indexOf("const weg = "), rk.indexOf("document.addEventListener(\"pointerdown\", weg"));
+    expect(weg).toContain('closest(".rk-leiste")');
+    expect(weg).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    expect(rk.slice(rk.indexOf("if (!offen) return undefined;"))).toMatch(/removeEventListener\("pointerdown", weg, true\)/);
     const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
     const garde = pad.slice(pad.indexOf("export function padImBlick("));
     expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
