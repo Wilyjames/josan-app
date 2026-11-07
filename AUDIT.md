@@ -75,3 +75,20 @@ n'a pas de donneur. Pas de détour : remettre gesetztVon/zugewiesenVon/quelle à
 T1 au total 17/17 sur l'arbre 51afdf8d3. Pose : 135300 puis 135400.
 **État : T1 FERMÉ (R1, R2, R3 compris)** — reste le mineur (titre, deadline, description de la tâche d'autrui).
 V1, V2 : en attente de B.notation.
+
+## Relecture V1 + V2 — coord/vorschlag-note-t24 15d7b1bf7 (B.notation) : ACCEPTÉ
+
+Base tête du train 24 39f14f7cc. `assistentCtx` construit `zuverlaessigkeit` + `zuverlaessigkeitFuer(funktion)` depuis
+`notation.bewertungEreignisse` (un événement qui nomme une fonction ne compte que pour elle — « dans la fonction » du
+Wortlaut 157) ; couverture U2.3 inchangée (sous 50 % : dimension éteinte, dite). Les trois appelants d'App.jsx (5973, 6167,
+7872) passent les événements ; wochenVorschlag / wochenLots / faktenraum héritent du même contexte. `kandidatScore` et
+`scoreBeitraege` lisent la même note et la même `naeheStufe` (exportée) : V2 fermé. Décision du lot retenue : la « bonne
+note » est la Leistungsnote ÉVÉNEMENTIELLE, l'étoile reste hors du score (D1/U2.4) ; ma fixture V1 corrigée en ce sens
+(étoiles inversées + événements), leur banc v1-note-in-der-funktion prouve que l'étoile ne pèse pas.
+Bancs : 182/182 (mes 4, v1-note-in-der-funktion 6, v1-note-app-verdrahtung 3, fn-assistent-*, w4-erklaerung, b3-qualis).
+Effet prod à noter (pas un défaut) : couverture mesurée 3/69 → la dimension reste éteinte tant que la Notation n'a pas
+d'événements pour la moitié du groupe ; le classement ne change qu'à partir de là.
+
+**ÉTAT FINAL : B 0 / M 2 / m 1 + R3 (M) — tous FERMÉS** (T1+R1–R3 : koord-garde-t1b + koord-garde-r3, migrations 135300 puis
+135400 ; V1+V2 : vorschlag-note-t24). Reste un mineur ouvert : un tiers modifie titre / deadline / description de la
+tâche d'autrui (non bloquant).
