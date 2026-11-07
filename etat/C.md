@@ -1,6 +1,6 @@
-# ÉTAT C — 06:24Z (prod = coord/hotfix-accueil 220b6a87b / c97397817)
-- Train 24 : union PushEinladung 230a0fd51 **ACCEPTÉE** par C.rel-dt à 06:17Z (0 bloquant, 2 mineurs, preuve 5c62b89be). Le train n'attend plus rien de C. C.rel-dt est archivée.
-- HOTFIX prod « Plan senden » (B.r1) : r2 20be4b5d9 sur 220b6a87b, et sa fusion t24 8d8f37c29. Il contient la migration 138000, du SQL de droits (schicht_sicht_fuer_ma). Relecture par C.aud-plan, rouverte à 06:24Z, 40 min au plus.
+# ÉTAT C — 06:42Z
+- HOTFIX Plan senden 20be4b5d9 et 8d8f37c29 : **ACCEPTÉ** par C.aud-plan à 06:35Z. Mineur m1 : 2 erreurs ESLint à corriger avant la pose. C.aud-plan reste ouverte pour vérifier le correctif de B.r1.
+- En relecture : mineurs dispoteam e4391dc8c (C.rel-dt) ; admin-a3 dc4879168, SQL de droits (C.aud-droits).
 - C.aud-lohn : attend la refusion de paie-reelle.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
