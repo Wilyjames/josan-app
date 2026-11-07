@@ -58,3 +58,19 @@ A peut compter en agrégé : nombre d'ancres `jahr|2026` dans `state:lohnkosten`
 
 OUVERTS : GF-01, GF-02, GF-03, PJ-01, PJ-02 (Majeurs, demandés à B) ; GF-04, PJ-03, PJ-04 (Mineurs).
 FERMÉS : aucun (aucun correctif encore relu).
+
+## RELECTURE du correctif B.kosten `coord/gf-projekte` @ a3ea0d8d6 (07.11, ~07:50Z)
+
+Arbre fusionné en local (prod 9af5ce11f + a3ea0d8d6, fusion sans conflit, non poussé) : mes 5 bancs, les bancs de B,
+`src/__tests__/droits-fuites/` et `audit-droits/`, plus les voisins (d4, n123, logic, cockpit-statistik) : 30 fichiers, 310/311 verts.
+Le seul rouge (b1-kosten-perf, temps < 100 ms) tombe sous la charge parallèle et passe seul : bruit, aucun SQL touché.
+
+| ID | Verdict | Note |
+|----|---------|------|
+| GF-01 | ACCEPTÉ | schichtRechnungKarte(ezQ.data) passé, deps à jour. |
+| GF-02 | ACCEPTÉ | Kosten gesamt, Gewinn, Marge et tuile Statistiker disent « nicht gemessen ». |
+| GF-03 | **REFUSÉ (partiel)** | Écran OK. Mais la garde de `todoSpeichern` lit des champs fournis par l'appelant (`rolle`, `zugewiesenVon`) : r1, la QM qui passe par Entscheidungsfeld avec son nom (App.jsx:6102 `person`) assigne toujours à n'importe quelle Abteilung ; r2, la QM qui reprend sans nom un fait de SA file (besitzer qm) est refusée à tort. Banc `bancs/relecture-gf03-r1-r2.test.js` (2 ROUGES). Recette : juger le profil de SESSION (`verlaufAkteur().drole`, comme torWache) et laisser passer quand `besitzerRolle === "qm"`. La garde serveur (state:koordination) reste à poser (migration, A). |
+| PJ-01 | ACCEPTÉ | Écran : darfProjekt / darfSchreiben séparés. Repository : torWache `je` → nachtrag. La garde serveur (state:nachtraege mappé à `projekte`) reste à poser (migration, A). |
+| PJ-02 | ACCEPTÉ (réserve mineure) | Ref stable par nom. Réserve : pour une ref ANCIENNE (rang), `alt` bloque le candidat de qui occupe aujourd'hui ce rang. Exemple : Anna réclamée au rang 1, Bernd retiré, Carl ajouté au rang 1 → l'Ausfall de Carl est masqué. Ne touche que les Nachträge saisis avant le correctif. |
+| GF-04 | ACCEPTÉ | Heures de l'année en cours. |
+| PJ-03, PJ-04 | OUVERTS (non pris, mineurs) | |
