@@ -1,0 +1,61 @@
+== ank1.log
+(dérive, non bloquante) chefin-ueberwachung : dérive du rendu, src/modules/koordination/components/TeamleiterBereich.jsx:1485 -> src/modules/koordination/components/TeamleiterBereich.jsx:333
+(dérive, non bloquante) teamleiter-ueberwachung-abteilungen : dérive du rendu, src/modules/koordination/components/TeamleiterBereich.jsx:1485 -> src/modules/koordination/components/TeamleiterBereich.jsx:333
+LAUF 4 · table du lecteur : 13 nom(s) encore au tas, 45 citations ; {"ancre-a-poser":10,"resolu":3} ; citations {"ancre-a-poser":40,"resolu":5} ; 138 décision(s) PORTÉE(S) et sortie(s) du tas ; 0 faute(s), 8 dérive(s).
+== ank2.log
+(dérive, non bloquante) chefin-ueberwachung : dérive du rendu, src/modules/koordination/components/TeamleiterBereich.jsx:1485 -> src/modules/koordination/components/TeamleiterBereich.jsx:333
+(dérive, non bloquante) chefin-kacheln : dérive du rendu, src/modules/koordination/components/GfCockpit.jsx:577 -> src/modules/koordination/components/GfCockpit.jsx:386
+LAUF 4 · table du lecteur : 159 nom(s) encore au tas, 725 citations ; {"resolu":95,"ancre-a-poser":64} ; citations {"resolu":498,"ancre-a-poser":227} ; 418 décision(s) PORTÉE(S) et sortie(s) du tas ; 0 faute(s), 5 dérive(s).
+== ank3.log
+dossier écrit : /tmp/claude-0/-home-user-josan-app/75ae33e1-4177-5c7a-aefa-68f3dc8fa2e5/scratchpad/u/docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE-PREUVES.json
+(dérive, non bloquante) verwaltung-urlaub-vorlage : dérive de la table, src/modules/verwaltung/components/VerwaltungBereich.jsx:1761 -> src/modules/verwaltung/components/VerwaltungBereich.jsx:1919
+LAUF 4 · table du lecteur : 81 nom(s) encore au tas, 739 citations ; {"resolu":48,"ancre-a-poser":33} ; citations {"resolu":425,"ancre-a-poser":314} ; 180 décision(s) PORTÉE(S) et sortie(s) du tas ; 0 faute(s), 1 dérive(s).
+== gate.log
+   Start at  07:10:53
+   Duration  26.37s (transform 2.42s, setup 54ms, import 16.95s, tests 9.20s, environment 0ms)
+
+== joubar.log
+2027-01-07 : 7/15 jouable(s), 3 à blanc (kontrolle 6/14, regression 1/1)
+LAUF 4 · joubar : 5337 des 7869 gestes jouables, 67,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b (jouables 5337/7869 (67,8 %), à blanc 565 de plus (recette à écrire), écartés 1132, fautifs 1400, fautes de schéma 0, fautes d'ordre 0, sur 28 jours) ; écrit docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json
+  trois plus gros obstacles : aucune recette (15j, 931 fautifs) ; essai interdit sans ancre (13j, 351 fautifs) ; basis fautif (10j, 88 fautifs)
+== kontrollen1.log
+  ohneSchirmLesen : 289
+  glockeManquante : 2
+  ruckwegSansInverse : 45
+== kontrollen2.log
+  ohneSchirmLesen : 289
+  glockeManquante : 2
+  ruckwegSansInverse : 45
+== leseplan.log
+2026-12-16 : 38 passage(s), 44 lecture(s)
+2027-01-07 : 14 passage(s), 15 lecture(s)
+LAUF 4 · écran · leseplan : 1583 lecture(s) d'écran P5 en 1389 passage(s) sur 22 jour(s) — 462 par une vue hôte, 927 sans arrivée, 0 sans porte, 0 sans compte (207 écartée(s) de l'écran par le Drehbuch, dont 0 sans porte et 10 sans compte) → /tmp/claude-0/-home-user-josan-app/75ae33e1-4177-5c7a-aefa-68f3dc8fa2e5/scratchpad/u/docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json
+== liens.log
+LAUF 4 · liens : 4845 liens (3732 métier, 510 journal, 603 cloche), 92403 lecteurs ; 565 portes sur 580 ; fonctions sans amont 310, sans aval 269 ; rayés 1 ; écrit docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json
+== liensA.log
+LAUF 4 · ancres : 3051 ancres dans le code sur 77 vues ; 224 citées et absentes, dont 56 avec une candidate de leur propre vue et 168 sans ; 543 lectures nommées ; écrit docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json
+== liensT.log
+LAUF 4 · portes et tables : 580 portes d'écriture, 538 touchent 49 tables (2 directes, 526 par fonction serveur, 10 les deux), 24 en KV seule, 15 dont l écrivain n a pas été trouvé ; 577 ambiguës nommées ; écrit docs/AUTOPILOT/VT2609/LAUF-4/PORTES-TABLES-LAUF-4.json
+== liensplan.log
+LAUF 4 · table de jeu : 4845 liens ouverts et 918 fermés par 5839 des 7869 gestes des 28 jours écrits sur 21 ; 0 liens sans geste dans 0 portes ; écrit docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json
+   la table précédente était en retard : 0 gestes qu'elle nommait n'existent plus, 34 gestes lui manquaient.
+== porteLiens.log
+LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (7869 gestes, 4845 liens ouverts). Rien à relancer.
+== porteRefus.log
+invariant refus-motif-vide : 0 violation sur 7869 gestes
+== poser.log
+LAUF 4 · ancres d'app à poser (K7+KONTROLLE+V3) : 253 lignes → 210 noms distincts → 88 poses, 581 citations, sur 23 fichiers et 41 endroits ; 3 composant(s) partagé(s), 30 racine(s) d'écran en 21 poses, 1 nom(s) à deux verdicts → /tmp/claude-0/-home-user-josan-app/75ae33e1-4177-5c7a-aefa-68f3dc8fa2e5/scratchpad/u/docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md
+== profil.log
+LAUF 4 · profil-tage : 7869 gestes, 100 trou(s) sur 16 profils x 28 jours ; ecrit docs/AUTOPILOT/VT2609/LAUF-4/PROFIL-TAGE.json
+== t_kontrollen-motif.log
+   Start at  07:13:30
+   Duration  5.39s (transform 2.17s, setup 48ms, import 5.19s, tests 9ms, environment 0ms)
+
+== t_kontrollen.log
+   Start at  07:13:22
+   Duration  6.76s (transform 2.17s, setup 47ms, import 2.80s, tests 3.77s, environment 0ms)
+
+== t_liens.log
+   Start at  07:13:36
+   Duration  142.88s (transform 465ms, setup 50ms, import 414ms, tests 142.26s, environment 0ms)
+
