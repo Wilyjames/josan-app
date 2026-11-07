@@ -8354,7 +8354,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la marque ne se pose que si g est vide (l.620) : rejouée, rien n'est écrit",
-     "quelle": "src/modules/notifications/repository.js:682"
+     "quelle": "src/modules/notifications/repository.js:662"
     },
     {
      "porte": "notificationsRepository.markGelesen",
@@ -8560,7 +8560,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -8573,7 +8573,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markGelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markGelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -15415,7 +15415,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, ni b ni g ne bougent, le motif n'est pas réécrit (l.689) et rien n'est tracé (l.693)",
-     "quelle": "src/modules/notifications/repository.js:682"
+     "quelle": "src/modules/notifications/repository.js:662"
     },
     {
      "porte": "notificationsRepository.ablehnen",
@@ -15425,7 +15425,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:755"
+     "quelle": "src/modules/notifications/repository.js:735"
     },
     {
      "porte": "notificationsRepository.ablehnen",
@@ -15634,7 +15634,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -15647,7 +15647,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.ablehnen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.ablehnen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -15737,7 +15737,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, rien n'est posé et rien n'est tracé (`if (neu)`, l.671)",
-     "quelle": "src/modules/notifications/repository.js:682"
+     "quelle": "src/modules/notifications/repository.js:662"
     },
     {
      "porte": "notificationsRepository.bestaetigen",
@@ -15747,7 +15747,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_bestaetigt",
-     "quelle": "src/modules/notifications/repository.js:733"
+     "quelle": "src/modules/notifications/repository.js:713"
     },
     {
      "porte": "notificationsRepository.bestaetigen",
@@ -15944,7 +15944,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -15957,7 +15957,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.bestaetigen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.bestaetigen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -16126,7 +16126,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ungelesen",
-     "quelle": "src/modules/notifications/repository.js:642"
+     "quelle": "src/modules/notifications/repository.js:622"
     },
     {
      "porte": "notificationsRepository.markUngelesen",
@@ -16327,7 +16327,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -16340,7 +16340,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markUngelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markUngelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -33334,7 +33334,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même phrase réécrite laisse ag inchangé mais ajoute une seconde ligne de Verlauf ; seule une cloche non refusée est repoussée",
-     "quelle": "src/modules/notifications/repository.js:773"
+     "quelle": "src/modules/notifications/repository.js:753"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -33344,7 +33344,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ablehnung_grund_korrigiert",
-     "quelle": "src/modules/notifications/repository.js:766"
+     "quelle": "src/modules/notifications/repository.js:746"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -38825,7 +38825,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_quittung_zurueckgenommen",
-     "quelle": "src/modules/notifications/repository.js:653"
+     "quelle": "src/modules/notifications/repository.js:633"
     },
     {
      "porte": "notificationsRepository.quittungZuruecknehmen",
@@ -39042,7 +39042,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -39055,7 +39055,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.quittungZuruecknehmen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.quittungZuruecknehmen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
