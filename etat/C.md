@@ -1,5 +1,5 @@
-ÉTAT C — 15:55Z
-Passage 15:53Z : team_reaktionen 4eaf776e9 ACCEPTÉ (C.aud-droits : porte du fil, 566/566, responsive 8/8) — C.aud-droits archivée. ma-checkin-ns (c) responsive ACCEPTÉ (C.rel-dt). INFO B.dispo : MJ-R1/MJ-R2 traités sur coord/t2a-v31-responsive d3a80746c, RENDU complet à venir — C.rel-dt prévenue. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S, RENDU T2-a e3.
+ÉTAT C — 16:05Z
+Passage 16:03Z : RENDU B.m4 train26-bancs 16a92ea83 (suite wache-sonden) -> C.aud-droits désarchivée et réveillée. RENDU B.dispo T2-a e3 + responsive f27c804ad (base prod 775ac7f8b ; MJ-R1/R2 corrigés) chez C.rel-dt, qui le relit déjà. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
