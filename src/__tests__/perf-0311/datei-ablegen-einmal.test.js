@@ -108,7 +108,7 @@ describe("perf-0311 · un fichier identique déposé deux fois ⇒ une seule cl�
 
   it("⑨ le LN passe par la porte : ln/hooks.js dépose en « einmal »", async () => {
     const src = (await import("node:fs")).readFileSync("src/modules/ln/hooks.js", "utf8");
-    expect(src.match(/await saveFile\(uid\(\), pf, \{ einmal: true \}\)/g)).toHaveLength(2);
+    expect(src.match(/await saveFile\(uid\(\), pf, \{ einmal: true, nurIn: "state:ln" \}\)/g)).toHaveLength(2);
     expect(src).not.toMatch(/await saveFile\(fileId, pf\)/);
   });
 });

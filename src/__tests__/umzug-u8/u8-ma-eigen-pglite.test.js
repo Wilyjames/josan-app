@@ -106,7 +106,9 @@ describe("U8 · Wache des Eigen-Wegs : jede angemeldete U8-Domäne, Mutationspro
     const { EIGEN_SCHLUESSEL } = await import("../../lib/kvEigen.js");
     const U8 = await import("../../lib/umzug/u8Domaenen.js");
     // KV-DROITS (06.11.2026, 20261108100000) : state:unterkunft se lit en part, la MA ne l'écrit jamais (aucune règle MA) — pas de geste ici.
-    const NUR_LESEN = ["state:unterkunft"];
+    // DOKU-MINEURS D-3 (07.11.2026, 20261107115200) : state:dokumentationen n'a AUCUNE part MA (« ma » : {}) ; la Dispo sans
+    // montants lit et écrit en part — la même Wache `!alsTeilGelesen` la tient hors de la porte des lignes.
+    const NUR_LESEN = ["state:unterkunft", "state:dokumentationen"];
     const eigen = U8.U8_ANGEMELDET.filter((d) => EIGEN_SCHLUESSEL.includes(d.key) && !NUR_LESEN.includes(d.key)).map((d) => d.key).sort();
     expect(eigen).toEqual(Object.keys(WERTE).sort());
     const quelle = fs.readFileSync("src/lib/umzug/u8Domaenen.js", "utf8");
