@@ -24,3 +24,8 @@ Le relecteur principal est C.aud-droits, pour le SQL. Ce document ne juge que l'
   - sur 1d0430e24 seule : team-chat-t2 à 82 verts (2 sautés, ceux du croisement) ;
   - sur 1d0430e24 fusionnée avec coord/team-chat-t2a : **EXIT=1, 2 rouges** (`schicht_tausch`, et problem/tausch vers `disposition`). Il attrape donc bien MJ-D1.
 - **MJ-D1 est fermé côté T2 droits.** Il passe à T2-a : `einreichen.js` doit importer `EINREICHEN_ZIEL`, ou s'y aligner, avec la clé `schicht_tausch` et la cible `disposition`. Pour ouvrir le fil, `disposition` doit pointer vers le fil existant `einsatzleitung`. Le banc croisé doit être vert sur la fusion.
+
+## Delta 3 — 90146f583 (RENDU B.t2droits xfq9)
+- patch-id `6f9b2b5ac894`, conforme. `einreichenZiel.js` : blob `7c20b6a40498`, identique dans 90146f583 et dans ae770590c (T2-a). teamRechte.js ne fait plus que ré-exporter ; aucune valeur ne change ; le SQL est inchangé.
+- Fusion jetable 90146f583 + ae770590c : team-chat-t2 donne 82 verts et **2 rouges kreuz**. `einreichen.js` (T2-a, l.36-37) garde encore `tausch` et `einsatzleitung` et n'importe pas la table.
+- **Côté T2 droits : rien à reprendre.** La condition de train reste : kreuz VERT avec la tête T2-a qui importe `einreichenAbteilung` et passe à la clé `schicht_tausch`.
