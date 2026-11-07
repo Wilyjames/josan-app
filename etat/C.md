@@ -1,7 +1,9 @@
-# ÉTAT C — 10:10Z
-- ACCEPTÉS : t25-rouges 60ee9bdd4 ; B.t2k T2-k/T2-n 535dff99f (principal + SQL : FERMÉ) ; B.t2droits santé fermée (fe5638591).
-- En relecture : B.t2droits delta 2 1d0430e24 (MJ-D1 routage) chez C.aud-droits + C.rel-dt ; train 25 11 branches (C.rel-t25) ; CET 11/12.
-- Attentes B : T2-a ét.2 (B.dispo, MJ-A1/A2), rueckzahlung double (B.notation), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 10:21Z
+- TRAIN 25 refusion : ACCEPTÉ en entier — 11 branches (07:56Z, gih9 ; correction : C l'avait manqué), t25b mae/mi5 (08:45Z), t25-rouges 60ee9bdd4 (09:59Z). C.rel-t25 archivé (rouvrable).
+- B.t2droits 1d0430e24 ACCEPTÉ (C.aud-droits) — condition de train : banc t2b-einreichen-kreuz VERT avec T2-a ; delta 3 90146f583 (einreichenZiel.js) en contre-relecture.
+- B.t2k 535dff99f ACCEPTÉ (fermé).
+- En relecture : rueckzahlung T2 54d382bcd (C.rel-didem) ; CET 11/12.
+- Attentes B : T2-a ét.2 (B.dispo, MJ-A1/A2 + import EINREICHEN_ZIEL), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
