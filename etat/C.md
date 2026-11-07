@@ -1,6 +1,13 @@
-# ÉTAT C — 05:04Z
-- Verdicts reçus à 04:55-04:56Z : lohn-droits cf8270e47 ACCEPTÉ, L-D6-R fermé (C.aud-lohn) ; zf01-t24r accepté, import LohnBereich (C.aud-zeit).
-- Plus aucune relecture en cours. Toutes les têtes demandées par A, A.t24 et B ont leur verdict.
+# ÉTAT C — 05:47Z (prod = coord/hotfix-accueil c97397817 ; train 23 dcccbfb32)
+- Train 24, dernier verrou : l'union de PushEinladung.
+  - Arbitrage C (o08a) : le banc team-m1 tient ; retirer le montage de DispoTeamPanel.jsx:666 ; le correctif praefix f49dc4e13 part au train.
+  - Relecture : C.rel-dt (rouverte), d'abord f49dc4e13, puis la nouvelle tête que B.dispo poussera.
+- En cours :
+  - C.rel-css : css-mobile m1 7ddbdf0a9.
+  - C.aud-kosten : verlauf-libelles-banc 930974dfc (B.css).
+- 05:45Z, bilan de clôture demandé aux 7 auditeurs au repos (plan, zeit, lohn, stat, doku, notif, droits). Chacun envoie un RENDU « FIN audit <domaine> » listant les constats fermés et ouverts. J'archive ceux qui n'ont plus rien à relire.
+- C.aud-remontee est relancée (elle ne l'avait pas été depuis la pause) : verdict final R1+R5 sur 3db0f0162, état du JSON de réconciliation, bilan de fin.
+- C.rel-df est relancée : si aucune relecture droits-fuites n'est ouverte, elle envoie son RENDU final et je l'archive.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
