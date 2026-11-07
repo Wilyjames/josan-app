@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
@@ -15,6 +15,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js";
 import { useSonstigeAntraege } from "../hooks.js";
+import { statusLesen, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
@@ -442,6 +443,43 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
   );
 }
 
+// 07.11.2026 · ma-checkin-ns (c) — LE STATUT DU JOUR, lu par l'Einsatzleitung
+// (ma_status_lesen : schreiben.plan). Rien sans droit, en démo ou en panne.
+function StatusHeute({ mitarbeiter }) {
+  const [liste, setListe] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    statusLesen().then((l) => { if (lebt) setListe(l); }, () => {});
+    return () => { lebt = false; };
+  }, []);
+  if (!liste) return null;
+  return (
+    <section className="sec" data-anker="einsatzleitung-checkin-status">
+      <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
+        <span className="sec-t">{tt("STATUS DER MITARBEITER")} ({liste.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("unterwegs · vor Ort · feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}</div>
+        {!liste.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Heute noch keine Meldung.")}</div>}
+        <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
+          {liste.map((z) => {
+            const akt = aktuellerStatus(z);
+            const st = CHECKIN_STATUS.find((x) => x.key === akt);
+            const zeit = akt === "feierabend" ? z.feierabendAm : akt === "vorort" ? z.vorOrtAm : z.unterwegsAm;
+            return (
+              <div key={z.ref} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">{st ? tt(st.label) : "—"} · {maName(mitarbeiter, z.mitarbeiterId)}</b>
+                  <span className="grow" /><span className="kf-chip grau">{z.baustelle || "—"}</span>
+                  {z.vorOrtAm && z.minuten != null && <span className="kf-chip grau">{tt(checkinStatusStufe(z.minuten).label)}</span>}</div>
+                <div className="kf-item-z"><span>🕒 {tagLbl(zeit)}</span></div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
@@ -518,6 +556,8 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           </div>
         </div>
       </section>}
+
+      <StatusHeute mitarbeiter={mitarbeiter} />
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
