@@ -29,6 +29,9 @@ describe("Tank · héros et relances", () => {
     expect(mahnStufeZu(3).titel).toBe("Tankbeleg fehlt noch");
     expect(mahnStufeZu(8).titel).toBe("Tankbeleg seit einer Woche offen");
     expect(mahnStufeZu(20)).toMatchObject({ tage: 14, dringend: true });
+    // le seuil « dringend » (relecture C.rel-k4) : 7 jours pile, pas un de moins
+    expect(mahnStufeZu(6).dringend).toBe(false);
+    expect(mahnStufeZu(7).dringend).toBe(true);
     expect(anfrageTitel({ besonderheit: true, besonderheitGrund: "Werkstatt" })).toBe("Besonderheit · Werkstatt");
   });
   it("② la carte groupée liste chaque Beleg manquant", () => {
