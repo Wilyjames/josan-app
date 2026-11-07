@@ -1,5 +1,5 @@
-ÉTAT C — 19:46Z
-Passage 19:27Z : team-gruppen 53803f0b2 ACCEPTÉ (responsive C.rel-dt + droits C.aud-droits ; grant schreiben.chat_gruppen CONFIRMÉ par A, déployé prod 6683a75aa (uorx)). rollen-inventar ① fc2301e32 ACCEPTÉ (C.aud-gf 19:45Z, banc ① 13/13, r1 levée : Wortlaut 82/149+135, décision Inhaber 06.11 à inscrire au registre — B ; r2 bouton « Zuweisen » à masquer pour qm, lot Team-Chat). C.aud-droits et C.aud-gf archivées. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu : décision Wilfrid ln-grund m-L1 (INFO 1324), rejeu K2, suite CET/CET-S.
+ÉTAT C — 20:02Z
+Sync B 20:00Z (q1s1) : MA-App SEULE, Dispo EN PAUSE TOTALE (refonte Wilfrid) — aucune relecture Dispo/TeamChat Dispo/dispoteam. Réf. maquette coord/maquette-ma-v22 c5961609e. Relecteurs : C.rel-k4 ROUVERTE (B.k4 k4-0 ~20:25Z, k4-1 ~21:30Z, k4-2) ; C.rel-dt (B.dispo d-1 Stunden v5 ~21:15Z puis m-L1 (i) ; B.ma3 t-1 Material ~21:15Z, t-2 photos ~21:45Z) ; C.aud-droits au RENDU aufgabe_geben. Acceptés : ln-grund-angleich 70182f6a3 m-L2/m-L3 (C.rel-dt), rollen-inventar ① fc2301e32 (C.aud-gf 19:45Z ; réponse u3hi à B : pas de 2e audit). team-gruppen en prod 6683a75aa. Ouvertes : C.rel-dt, C.rel-k4, C.rel-cet, C.rel-cets, C.rel-k2.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
