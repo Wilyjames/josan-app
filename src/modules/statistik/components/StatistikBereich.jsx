@@ -1368,15 +1368,15 @@ export function RentabilitaetTab({ ctx, goto }) {
                     <tr data-anker="pm-rentabilitaet" key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
+                      <td className="r tnum" data-lbl={tt("Erlös")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="erloes">{eur(r.erloes)}</td>
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(r.lohn)}{!lohnUnbekannt && r.kleineGruppe ? <span className="muted" data-testid="renta-kleine-gruppe" title={tt(KLEINE_GRUPPE_HINWEIS)}> ⚠</span> : null}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
-                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                      <td className="r tnum" data-lbl={tt("Kosten")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten">{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
+                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
                       <td className="r">

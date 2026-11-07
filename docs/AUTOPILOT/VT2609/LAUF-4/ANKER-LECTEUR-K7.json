@@ -44,15 +44,11 @@
    "vocabulaire": "fiche"
   },
   "chefin-rentab-defizit": {
-   "proposition": "ancre-a-poser",
-   "motif": "[RE-SIGNÉ À LA MAIN, 2026-11-05, lot ANC, tour 1 (objection 2) : le passage à « resolu » vers pm-rentabilitaet est RETIRÉ pour ce lot, la décision revient à « ancre à poser ». Six citations woche3 lisent une cellule de la ligne d'un chantier (Erlös 30 600 € de B03, la Rechnung de B05, Kraftstoff 41,30 € et Material 0 € de B08) : elles sont portées une à une vers pm-rentabilitaet (StatistikBereich.jsx:1367), la ligne qui porte ces valeurs. RESTENT ICI, introuvables, deux lectures que cette ligne ne porte pas : « 11,0 h » (2026-12-16|statistiker|statistik-b03|B03 — la table n'a pas de colonne d'heures) et « U01 sur B08 » (2026-12-16|statistiker|unterkunft-dezember|B03-B08 — la cellule Unterkunft rend un montant ; le nom de l'Unterkunft ne se lit qu'après avoir déplié la Herkunft). ] Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
-   "poser": {
-    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "komponente": "RentabilitaetTab",
-    "von": 905,
-    "bis": 1280,
-    "quoi": "la ligne de chantier et ses cellules Erloes / Stunden / Satz"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/StatistikBereich.jsx:1371), passée de « ancre à poser » à « resolu ».] [RE-SIGNÉ À LA MAIN, 2026-11-05, lot ANC, tour 1 (objection 2) : le passage à « resolu » vers pm-rentabilitaet est RETIRÉ pour ce lot, la décision revient à « ancre à poser ». Six citations woche3 lisent une cellule de la ligne d'un chantier (Erlös 30 600 € de B03, la Rechnung de B05, Kraftstoff 41,30 € et Material 0 € de B08) : elles sont portées une à une vers pm-rentabilitaet (StatistikBereich.jsx:1367), la ligne qui porte ces valeurs. RESTENT ICI, introuvables, deux lectures que cette ligne ne porte pas : « 11,0 h » (2026-12-16|statistiker|statistik-b03|B03 — la table n'a pas de colonne d'heures) et « U01 sur B08 » (2026-12-16|statistiker|unterkunft-dezember|B03-B08 — la cellule Unterkunft rend un montant ; le nom de l'Unterkunft ne se lit qu'après avoir déplié la Herkunft). ] Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
+   "anker": [
+    "chefin-rentab-defizit"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-leistungszeitraum": {

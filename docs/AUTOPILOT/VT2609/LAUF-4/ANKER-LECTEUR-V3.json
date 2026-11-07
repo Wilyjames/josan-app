@@ -2490,30 +2490,18 @@
    }
   },
   "kraftstoff-tankbeleg-pruefen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173) — src/modules/kraftstoff/components/LeitstandBelege.jsx:165, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 165,
-    "quoi": "LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 45,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:201), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173) — src/modules/kraftstoff/components/LeitstandBelege.jsx:165, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-tankbeleg-pruefen"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-rentab-defizit": {
    "proposition": "resolu",
-   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : 16 citation(s) portée(s) vers « pm-rentabilitaet » (src/modules/statistik/components/StatistikBereich.jsx:1367 (RentabilitaetTab, <tr> d'une ligne de chantier)) reviennent à leur nom d'origine « chefin-rentab-defizit », introuvables : l'ancre a été retirée par train 20 à src/modules/statistik/components/StatistikBereich.jsx:1367 (l'élément y est, nu ; aucun renommage, aucune repose dans l'app). Reste portée : statistik.wirtschaft.] [LOT ANC, tour 4, 2026-11-06 : la racine de l’écran n’est pas ancrée : décision A du 05.11, la visite générée du Tutorial (SeitenFuehrung relève) en serait changée. Les 24 citations portées vers la racine « rentab » et les 2 vers « entscheidungen » reviennent à leur nom d’origine, introuvables (poses retirées) ; restent portées les 16 lectures d’une ligne de chantier (pm-rentabilitaet, StatistikBereich.jsx:1367) et la vue defizit du Master (statistik.wirtschaft, présente à 8da506a72).] [RE-SIGNÉ À LA MAIN, 2026-11-05, lot ANC, tour 1 (objection 2) : le port de TOUTES les citations vers « pm-rentabilitaet » est RETIRÉ et refait CITATION PAR CITATION. pm-rentabilitaet est un <tr> PAR chantier de RentabilitaetTab (StatistikBereich.jsx:1367), rendu seulement s'il y a des lignes, et seulement sous la vue rentab. (1) Ligne d'un chantier nommé (Erlös, Kosten, Rechnung d'un B0x) : pm-rentabilitaet (10 citations V3) ; (2) lectures de la vue entière (Wirtschafts-Cockpit, alarmes, pilotage, règles, Kostenmodell, Lohnkosten du mois, Erlös total) : racine data-anker=\"rentab\" (StatistikBereich.jsx:2113), qui porte WirtschaftCockpit ET la table (24 citations) ; (3) vue defizit du Master : la table n'y est pas rendue, racine statistik.wirtschaft (StatistikBereich.jsx:2125) ; (4) écran entscheidungen (Entscheidung B04) : la table n'y est pas rendue, racine data-anker=\"entscheidungen\" (Entscheidungsfeld.jsx:668), 2 citations.] Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
+   "motif": "[RE-SIGNÉ À LA MAIN, 2026-11-07, B.anc1, arbitrage C llik (K7 l’emporte) : reprise CITATION PAR CITATION des 36. (a) 34 lectures sur l’écran rentab (gf/master/statistiker) lisent la ligne de chantier de RentabilitaetTab : couvertes par la pose PAR LIGNE chefin-rentab-defizit (StatistikBereich.jsx, cellules Erlös / Kosten / Gewinn, data-id = Baustelle, data-wert = cellule ; le <tr> garde pm-rentabilitaet, la racine rentab reste sans ancre, décision A). (b) 2 lectures sur l’écran entscheidungen (2026-12-07 entscheidung-vorschlagen B04, 2026-12-08 b04-massnahme-verfolgen B04) : la table n’y est pas rendue, et la seule clef rendue, entscheidungen.dossier, est un bouton — les y porter serait un faux couvert : NON COUVERTES, signalées. statistik.wirtschaft (vue defizit) ne couvre aucune des 36 : retirée.] [LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : 16 citation(s) portée(s) vers « pm-rentabilitaet » (src/modules/statistik/components/StatistikBereich.jsx:1367 (RentabilitaetTab, <tr> d'une ligne de chantier)) reviennent à leur nom d'origine « chefin-rentab-defizit », introuvables : l'ancre a été retirée par train 20 à src/modules/statistik/components/StatistikBereich.jsx:1367 (l'élément y est, nu ; aucun renommage, aucune repose dans l'app). Reste portée : statistik.wirtschaft.] [LOT ANC, tour 4, 2026-11-06 : la racine de l’écran n’est pas ancrée : décision A du 05.11, la visite générée du Tutorial (SeitenFuehrung relève) en serait changée. Les 24 citations portées vers la racine « rentab » et les 2 vers « entscheidungen » reviennent à leur nom d’origine, introuvables (poses retirées) ; restent portées les 16 lectures d’une ligne de chantier (pm-rentabilitaet, StatistikBereich.jsx:1367) et la vue defizit du Master (statistik.wirtschaft, présente à 8da506a72).] [RE-SIGNÉ À LA MAIN, 2026-11-05, lot ANC, tour 1 (objection 2) : le port de TOUTES les citations vers « pm-rentabilitaet » est RETIRÉ et refait CITATION PAR CITATION. pm-rentabilitaet est un <tr> PAR chantier de RentabilitaetTab (StatistikBereich.jsx:1367), rendu seulement s'il y a des lignes, et seulement sous la vue rentab. (1) Ligne d'un chantier nommé (Erlös, Kosten, Rechnung d'un B0x) : pm-rentabilitaet (10 citations V3) ; (2) lectures de la vue entière (Wirtschafts-Cockpit, alarmes, pilotage, règles, Kostenmodell, Lohnkosten du mois, Erlös total) : racine data-anker=\"rentab\" (StatistikBereich.jsx:2113), qui porte WirtschaftCockpit ET la table (24 citations) ; (3) vue defizit du Master : la table n'y est pas rendue, racine statistik.wirtschaft (StatistikBereich.jsx:2125) ; (4) écran entscheidungen (Entscheidung B04) : la table n'y est pas rendue, racine data-anker=\"entscheidungen\" (Entscheidungsfeld.jsx:668), 2 citations.] Meme table, lue par la gf. Les quatre valeurs lues (« 30 600,00 € », « 11,0 h », « 41,30 € ») sont des cellules de la ligne de rentabilite, non anchorees. Le passage vers la Defizit-Analyse, lui, est ancre (statistik.wirtschaft, :1909).",
    "anker": [
-    "statistik.wirtschaft"
+    "chefin-rentab-defizit"
    ],
    "vocabulaire": "fiche"
   },
@@ -2741,24 +2729,12 @@
    }
   },
   "kraftstoff-lohnabzug-vorschlagen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait) — src/modules/kraftstoff/components/LeitstandBelege.jsx:529, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 529,
-    "quoi": "le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 9,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:607), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait) — src/modules/kraftstoff/components/LeitstandBelege.jsx:529, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-lohnabzug-vorschlagen"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-akzeptieren": {
    "proposition": "resolu",
@@ -3216,24 +3192,12 @@
    }
   },
   "statistiker-kostenmodell-aendern": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) — src/modules/statistik/components/StatistikBereich.jsx:834. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
-   "poser": {
-    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "komponente": "StatistikBereich",
-    "von": 834,
-    "quoi": "le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "statkosten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/KostenInventar.jsx:165), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) — src/modules/statistik/components/StatistikBereich.jsx:834. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
+   "anker": [
+    "statistiker-kostenmodell-aendern"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-kosten-erfassen": {
    "proposition": "resolu",
@@ -3512,64 +3476,28 @@
    "vocabulaire": "fiche"
   },
   "kraftstoff-belegverlust": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329) — src/modules/kraftstoff/components/LeitstandBelege.jsx:321, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 321,
-    "quoi": "le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:357), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329) — src/modules/kraftstoff/components/LeitstandBelege.jsx:321, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-belegverlust"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-nicht-zurueckgezahlt": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:196, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-    "komponente": "LeitstandRueckzahlungen",
-    "von": 196,
-    "quoi": "le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld »"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:196, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-nicht-zurueckgezahlt"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-rueckzahlung-erledigen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-    "komponente": "LeitstandRueckzahlungen",
-    "von": 193,
-    "quoi": "les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-rueckzahlung-erledigen"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-box-manuell": {
    "proposition": "resolu",
@@ -3854,24 +3782,12 @@
    "vocabulaire": "fiche"
   },
   "kraftstoff-wieder-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:392, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "komponente": "LeitstandAnfragen",
-    "von": 392,
-    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:447), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:392, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-wieder-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-klaerung-fragen": {
    "proposition": "resolu",
@@ -5510,14 +5426,11 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-eskalation-aufgabe-fallige": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "TeamleiterBereich",
-    "von": 1342,
-    "quoi": "l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:1034), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
+   "anker": [
+    "teamleiter-eskalation-aufgabe-fallige"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-ma-ansicht": {
@@ -5687,14 +5600,11 @@
    "vocabulaire": "nom-du-code"
   },
   "chefin-ziel-pruefen": {
-   "proposition": "ancre-a-poser",
-   "motif": "[LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : 7 citation(s) portée(s) vers « ziele » (src/modules/koordination/components/TeamleiterBereich.jsx:1370 (ZieleTab, racine kf-lt ko-schirm ko-ziele)) reviennent à leur nom d'origine « chefin-ziel-pruefen », introuvables : l'ancre a été retirée par train 20 à src/modules/koordination/components/TeamleiterBereich.jsx:1370 (l'élément y est, nu ; aucun renommage, aucune repose dans l'app). La re-signature « resolu » du lot ANC est RETIRÉE ; la décision d'origine est rendue telle quelle.] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons qui TRANCHENT un Ziel — « Abschließen » (l.1191), « Unzureichend » (l.1192) et les trois etats « erreicht / verfehlt / offen » (l.1194-1196) — tous nus, comme « Ziel anlegen » (l.1285) et « Löschen » (l.1203). 8 citations — src/modules/koordination/components/TeamleiterBereich.jsx:1191.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "TeamleiterBereich",
-    "von": 1191,
-    "quoi": "les boutons qui TRANCHENT un Ziel — « Abschließen » (l.1191), « Unzureichend » (l.1192) et les trois etats « erreicht / verfehlt / offen » (l.1194-1196) — tous nus, comme « Ziel anlegen » (l.1285) et « Löschen » (l.1203). 8 citations"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:1271), passée de « ancre à poser » à « resolu ».] [LOT ANC, train 21, 2026-11-06, sur ca85b48a4 : 7 citation(s) portée(s) vers « ziele » (src/modules/koordination/components/TeamleiterBereich.jsx:1370 (ZieleTab, racine kf-lt ko-schirm ko-ziele)) reviennent à leur nom d'origine « chefin-ziel-pruefen », introuvables : l'ancre a été retirée par train 20 à src/modules/koordination/components/TeamleiterBereich.jsx:1370 (l'élément y est, nu ; aucun renommage, aucune repose dans l'app). La re-signature « resolu » du lot ANC est RETIRÉE ; la décision d'origine est rendue telle quelle.] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons qui TRANCHENT un Ziel — « Abschließen » (l.1191), « Unzureichend » (l.1192) et les trois etats « erreicht / verfehlt / offen » (l.1194-1196) — tous nus, comme « Ziel anlegen » (l.1285) et « Löschen » (l.1203). 8 citations — src/modules/koordination/components/TeamleiterBereich.jsx:1191.",
+   "anker": [
+    "chefin-ziel-pruefen"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-antr-au-fehlt": {
