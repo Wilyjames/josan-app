@@ -36,7 +36,7 @@ for (const [w, h] of GROESSEN) {
     const de = document.documentElement;
     const imScroll = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if ((o === "auto" || o === "scroll") && x.scrollWidth > x.clientWidth) return true; } return false; };
     const raus = [...document.querySelectorAll(".alle-kanal *")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > vw + 1 || r.left < -1) && !imScroll(e); }).length;
-    const ziel = (sel) => { const e = document.querySelector(sel); e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); const t = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), vw - 1), Math.min(Math.max(r.top + r.height / 2, 0), vh - 1)); return !!t && (t === e || e.contains(t)); };
+    const ziel = (sel) => { const e = document.querySelector(sel); e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); const t = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), vw - 1), Math.min(Math.max(r.top + r.height / 2, 0), vh - 1)); return !!t && (t === e || e.contains(t)); };
     return { ueber: de.scrollWidth - de.clientWidth, raus, eingabe: ziel(".chat-ta"), senden: ziel(".sendbtn") };
   }, { vw: w, vh: h })) });
   await p.close();

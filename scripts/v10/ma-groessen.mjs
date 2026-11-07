@@ -30,6 +30,7 @@ for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catc
 
 const messen = ({ vw, vh }) => {
   const de = document.documentElement;
+  de.style.scrollBehavior = "auto";   // sinon le défilement doux fausse la mesure du recouvrement
   const sichtbar = (e) => { const c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden") return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const imScroll = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if ((o === "auto" || o === "scroll") && x.scrollWidth > x.clientWidth) return true; } return false; };
   const raus = [...document.querySelectorAll(".maapp *")].filter((e) => sichtbar(e) && !e.closest(".tabbar")
@@ -39,7 +40,7 @@ const messen = ({ vw, vh }) => {
     .filter((e) => sichtbar(e) && !e.disabled && !e.closest("[hidden],[aria-hidden='true']"));
   let verdeckt = 0, abgeschnitten = 0; const bsp = [];
   for (const e of ziele) {
-    e.scrollIntoView({ block: "center", inline: "nearest" });
+    e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     const r = e.getBoundingClientRect();
     const cy = r.top + r.height / 2, cx = r.left + r.width / 2;
     // Hors de la fenêtre même après défilement : le conteneur le COUPE (accordéon replié,
