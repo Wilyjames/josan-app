@@ -31,10 +31,12 @@ const WERTE = {
     { id: "p1", fgId: "f1", typ: "sonstiges", text: "Anna Muster (Nord 2026-11-02): Reifen", status: "offen", von: "Anna Muster" },
     { id: "p2", fgId: "f2", typ: "sonstiges", text: "Bert Beispiel (Süd 2026-11-02): krank", status: "offen", von: "Bert Beispiel" }] },
   "state:notation": { bewertungEreignisse: [], stellungnahmen: [], notenVorschlaege: [], regeln: null },
+  // KV-DROITS A10 (07.11.2026, 20261108100300) : le lien du registre se lit en part (ses fiches) — le MA n'en a aucune ici.
+  "state:dokumentregister_zeiger": [{ id: "z1", wurzel: "w-fremd", ziel: "akte" }],
 };
 const DOMAENE = { "state:fahrgemeinschaft": "fahrgemeinschaft", "state:fahrgemeinschaften": "fahrgemeinschaften",
   "state:fahrgemeinschaft_vorschlaege": "fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme": "fahrgemeinschaft_probleme",
-  "state:notation": "notation" };
+  "state:notation": "notation", "state:dokumentregister_zeiger": "dokumentregister_zeiger" };
 // Die Geste des MA je Schlüssel : Problem melden (hängt an) ; sonst die eigene Part unverändert zurück.
 const GESTE = {
   "state:fahrgemeinschaft_probleme": (t) => ({ ...t, probleme: [...(t.probleme || []),
