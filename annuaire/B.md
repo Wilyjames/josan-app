@@ -43,7 +43,7 @@ VAGUE 1 PLAN D'ORIGINE (accord A qzy8 07:09Z ; lancement au feu « train 24 part
 VAGUE 1 LANCÉE 07:54Z (feu A lz2x « train 24 en prod » ; base 39f14f7cc ; brief sur le bus) :
 | Fenêtre | Session | Lot | Branche | Relecteur | Plage |
 |---|---|---|---|---|---|
-| B.k4 (ARCHIVÉE 15:04Z) | session_013TyqLJctdjGK7doHgHrUrw | ma-v19 2a/2b/2d/2d-bis/2e en prod ce40e5344 ; responsive rétroactif 105 mesures 0 écart ; c59b25ffd (scripts de mesure) laissé sur branche | coord/ma-v19-angleich-t27 | C.rel-k4 | 20261108200000-201999 |
+| B.k4 (DÉSARCHIVÉE 19:55Z : MA v22 hotfix, coord/ma-v22-k4, comparaison + Für dich ; avant ARCHIVÉE 15:04Z) | session_013TyqLJctdjGK7doHgHrUrw | ma-v19 2a/2b/2d/2d-bis/2e en prod ce40e5344 ; responsive rétroactif 105 mesures 0 écart ; c59b25ffd (scripts de mesure) laissé sur branche | coord/ma-v19-angleich-t27 | C.rel-k4 | 20261108200000-201999 |
 | B.k12 (ARCHIVÉE 08:58Z : K12 fini, 2351187d4 ACCEPTÉ) | session_013TyqLEvpmrnHhoWj6u6bcX | K12 registres | coord/l4-k12-t24 | C.rel-k12 | 20261108202000-203999 |
 | B.cet (Opus ; REPRISE 08:20Z depuis 4d3b5c904, ancienne …LEXtPxETWSYheiTTFB archivée RECYCLE) | session_013TyqLH1UsyHLEQNJmQhYKE | CET catalogue (+S1..S3 vague 2) | coord/l4-cet-t24 | C.rel-cet | 20261108204000-205999 | — ARCHIVÉE 11:31Z (CET 13 0a8e54366 accepté)
 | B.anc1 (ARCHIVÉE 12:10Z : ANC1 t25 fc740eeb3 ACCEPTÉ ; ARCHIVÉE 09:27Z : ANC1 fini, tête cdf4a9fcd ; delta 1-2 ACCEPTÉS, delta 3-4 (0d2ee5bbe, cdf4a9fcd) chez C.rel-anc1, désarchivée| session_013TyqLG6ro9JjTgqEmNs5cN | ANC1 ancres (+ANC2/3 vague 2) | coord/l4-anc1-t24 | C.rel-anc1 | 20261108206000-207999 |
