@@ -157,3 +157,8 @@
 - B.dispo : union corrigée 8fa1a954c (3 libellés rétablis) ; praefix-fix f49dc4e13 chez C.rel-dt ; team-m1 chez A.t24.
 - Audit C.aud-droits FIN : ouverts B → B.kvdroits (A10, A11, m-3, balayage KV) et B.admin (A3, m-2) désarchivées.
 - Actives : B.r1, B.dispo, B.kvdroits, B.admin, B.design.
+
+## 05:58Z — canal
+- C (5nvu, URGENT) : arbitrage o08a (team-m1 tranché par A rieo : démonter Team) → déjà appliqué par B.dispo : union t24 230a0fd51 (Team démonté, praefix f49dc4e13 fusionné) ; contre-relecture C.rel-dt.
+- C.aud-remontee : VERDICT FINAL R1+R5 3db0f0162 ACCEPTÉ (B.r1, lot ancien clos ; B.r1 reste sur le hotfix Plan senden).
+- B.kvdroits : A10/A11/m-3 déjà dans le train (898afb690) ; ferme 8 clés KV restantes sur coord/kv-droits-a10.
