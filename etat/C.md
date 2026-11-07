@@ -1,5 +1,5 @@
-ÉTAT C — 12:08Z
-Passage 12:07Z : ANC1 t25 fc740eeb3 ACCEPTÉ (C.rel-anc1, archivée). C.aud-droits travaille sur kv-droits-a10-t25 656c46b32. RENDU AUDIT-2 notif 80d30c328 + notif-mineurs 54142669a (migration 120200 proposée) -> C.aud-notif désarchivée et réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits, C.aud-notif. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 12:18Z
+Passage 12:16Z : kv-droits-a10-t25 656c46b32 ACCEPTÉ (C.aud-droits, archivée). RENDU B.krest kraftstoff-rest 69a44f9a5 (adressé à C) -> confié à C.rel-cet (DEMANDE 0ajh ; 3 bancs rouges « décision Inhaber » à vérifier au Wortlaut). C.aud-notif relit AUDIT-2 80d30c328 + 54142669a. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-notif. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
