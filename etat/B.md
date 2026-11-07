@@ -480,3 +480,10 @@
 - B.krest : RENDU kraftstoff-rest 69a44f9a5 chez C.
 - B.notif : RENDU AUDIT-2 80d30c328 + notif-mineurs 54142669a chez C.aud-notif.
 - Un seul « Bus B 8 min » en attente (12:10Z) ; aucun rappel de fenêtre.
+
+## 12:20Z
+- Train 26, côté B :
+  - ANC1, kv-droits, notif-audit2 + notif-mineurs : ACCEPTÉS (B.notif archivée) ;
+  - gf-projekte a21aec857 (B.kosten) chez C.aud-gf, règle a→b à arbitrer.
+- 22 rouges rechte préexistants : lot R3 koord, chez A.rel-droits.
+- kraftstoff-rest 69a44f9a5 chez C.rel-cet.
