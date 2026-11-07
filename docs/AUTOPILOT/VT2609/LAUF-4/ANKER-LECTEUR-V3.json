@@ -5426,11 +5426,14 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-eskalation-aufgabe-fallige": {
-   "proposition": "resolu",
-   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/koordination/components/TeamleiterBereich.jsx:765), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
-   "anker": [
-    "teamleiter-eskalation-aufgabe-fallige"
-   ],
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 1342,
+    "quoi": "l'escalade automatique d'une tache apres 24 h sans reponse. CE NOM EST AU REGISTRE `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et la fenetre d'ancres en a pose DIX de cette famille au train 65 — celui-ci N'EN FAIT PAS PARTIE : il reste cite par le registre et rendu nulle part. C'est le onzieme du meme defaut, et je le signale a ce titre"
+   },
    "vocabulaire": "fiche"
   },
   "chefin-ma-ansicht": {

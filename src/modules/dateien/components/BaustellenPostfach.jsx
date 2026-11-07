@@ -620,7 +620,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
             {tt("Notiz (erklärend)")}
             <input className="inp w-text" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tt("z. B. Diesel, besondere Fahrt…")} disabled={busy} />
           </label>
-          <input ref={tbFile} type="file" accept="image/*,application/pdf" data-anker="kraftstoff-postfach-datei" style={{ display: "none" }}
+          <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
           <button className="btn-dark sm" data-anker="kraftstoff-postfach-hochladen" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
