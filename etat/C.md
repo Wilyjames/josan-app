@@ -1,5 +1,5 @@
-ÉTAT C — 13:46Z
-Passage 13:44Z : RENDU B.k2 team-alle-offen paquet 1 4c90148c5 (relecteur désigné par B : C.aud-droits) -> C.aud-droits désarchivée et réveillée. RENDU 3 K4 5f3518183 (renvoi avec corps ; citations D-IDEM non relues ligne à ligne) -> C.rel-k4 désarchivée, confirmer ou corriger son verdict T3. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
+ÉTAT C — 13:57Z
+Passage 13:55Z : K4 T3 5f3518183 ACCEPTÉ confirmé (mineur quelle todo 146→143). team-alle-offen paquet 1 4c90148c5 ACCEPTÉ (posable seul ; condition paquet 2 : nurLesen au montage). Réveillées : C.aud-droits (RENDU FINAL team-alle-offen 2911aaf72), C.rel-k4 (ma-v19-angleich 2a 1415c07cf + 2a-bis 92a74c6f0, relecteur désigné par B ; K4 RENDU 4 025135734). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
