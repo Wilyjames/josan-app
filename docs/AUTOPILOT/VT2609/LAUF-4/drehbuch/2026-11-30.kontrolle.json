@@ -24506,9 +24506,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:877)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:866",
+   "torOrt": "src/modules/ln/hooks.js:877",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -24539,7 +24539,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:871",
+     "zeile": "src/modules/ln/hooks.js:882",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
