@@ -105,10 +105,9 @@ const INVENTAR = {
   // l'écriture reste le bouton d'envoi du Stepper (KraftstoffAnfrage). Désarmé en lecture seule.
   "modules/kraftstoff/components/KraftstoffHeld.jsx | Neue Anfrage": "ZUSTAND — onNeu = setSeg(\"neu\") (KraftstoffBereich.jsx) : öffnet nur den Stepper ; einreichen bleibt im Stepper",
   "modules/datencenter/components/DokumentFiche.jsx | Ziel zuordnen": "FORMULAR — ouvre ZielWahl (onZuordnen, DokumentFiche.jsx:61) ; l écriture est le pas du plan : BUSY + ZUSTAND (DatencenterPlan.jsx:37)",
-  // 07.11.2026 (hotfix rouges prod ; décision de B) : deux gestes « ＋ » du Team-Chat et du Tank, lus avant d'être inscrits —
-  // ni l'un ni l'autre n'écrit : ils ouvrent un panneau ou changent de segment.
+  // 07.11.2026 (hotfix rouges prod ; décision de B) : le geste « ＋ » du Team-Chat, lu avant d'être inscrit —
+  // il n'écrit pas : il ouvre un panneau. (Le geste Tank « Neue Anfrage » est déjà inscrit plus haut.)
   "modules/chat/components/MaEinreichen.jsx | Einreichen": "ZUSTAND — ouvre seulement le Blatt (setOffen, bascule, désarmé en lecture seule) ; la Wahl le referme aussitôt (setOffen(false)) et n'écrit rien : le fil d'Abteilung s'ouvre, l'envoi est celui du fil (MaEinreichen.jsx:37-50, banc team-ma-t2a)",
-  "modules/kraftstoff/components/KraftstoffHeld.jsx | Neue Anfrage": "ZUSTAND — onNeu = setSeg(\"neu\") (KraftstoffBereich.jsx:33) ne change que de segment, désarmé en lecture seule ; l'écriture est le formulaire KraftstoffAnfrage, qui porte son propre busy (KraftstoffAnfrage.jsx)",
 };
 
 describe("K4-PLUS · Inventar der « + … »-Gesten", () => {
