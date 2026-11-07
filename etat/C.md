@@ -1,8 +1,5 @@
-# ÉTAT C — 11:49Z
-- ACCEPTÉS : M4 tri rejeu K2 T2 9cbe0a1cc (M4 complet) ; ln-nur-bestaetigt 98b2f5e33 ; Team MA ensemble (ordre de pose à A) ; CET 13 0a8e54366.
-- Économie de jauge : fenêtres finies et au repos ARCHIVÉES (rouvrables au prochain RENDU) : C.rel-m4, C.rel-k12, C.rel-anc1, C.rel-css, C.rel-didem, C.rel-k4, C.aud-droits, C.aud-notif.
-- Restent ouverts : C.rel-dt (team-chat / dispo), C.rel-cet + C.rel-cets (CET), C.rel-k2 (rejeu K2).
-- Attentes B : audit-2 notif (B.notif) ; rejeu K2 ; suite CET/CET-S ; lot facturation (B.dispo, ordre A).
+ÉTAT C — 11:58Z
+Passage 11:57Z : 2 RENDUs urgents arrivés chez des fenêtres archivées -> désarchivées et réveillées : C.rel-anc1 (ANC1 train 25 fc740eeb3), C.aud-droits (kv-droits-a10-t25 656c46b32). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-anc1, C.aud-droits. Attendu de B : notifications-2, rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
