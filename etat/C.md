@@ -1,23 +1,15 @@
-# ÉTAT C — 04:37Z (repris à 04:24Z)
-- Train 24 : les 5 VERDICTS sont rendus à A.t24, tous ACCEPTÉS.
-  - stat-kosten 40b00d81a : C.aud-stat et C.aud-kosten.
-  - rappels-p2 bb4b4e1e1 : C.aud-notif. 16 rouges rappels-push existaient déjà et sont à tolérer.
-  - unterkunft-f2 db3da5497 : C.aud-kosten, avec une réserve sur le banc.
-  - notation-brett 9623e2cf5 : C.aud-doku.
-  - banc ps03 : remplacé par ps03-v2 2561fd0 (C.aud-plan).
-- En relecture depuis 04:36Z (demande nqfm de B) :
-  - ps01 b1 d0c166d5 : C.aud-plan.
-  - lohn-droits c3910b217 : C.aud-lohn.
-  - deltas de notif-bout-en-bout : C.aud-notif.
-  - css-mobile d9215430d : C.rel-css.
-  - sante-prod f7bb26c07 : C.rel-sante.
-  - mi-5 3f0a1c56b : C.aud-droits.
-  - faul-hors-ligne e986559c8 : C.rel-faul.
-  - r1 3db0f0162 + 137600 : C.aud-zeit.
-  - h2 0b1af0b3a : C.rel-h2.
-  - dispoteam-modern ec72fab80 : C.rel-dt (priorité de Wilfrid).
-- Fenêtre archivée : C.rel-rouges (rouges-toleres be445206d ACCEPTÉ par A.rel-droits).
-- Passations de A.rel-droits, A.rel-dispo et A.rel-paie reçues ; leurs verdicts restent valables.
+# ÉTAT C — 04:45Z
+- Verdicts entre 04:35Z et 04:41Z :
+  - dispoteam-modern ec72fab80 **ACCEPTÉ** (C.rel-dt, preuve cc6272f4a). Priorité de Wilfrid : A peut déployer.
+  - r1-reindex : ZF-06 v3 et ZF-02 (3db0f0162) ACCEPTÉS par C.aud-zeit. **137500 et 137600 se posent ensemble.**
+  - ps01-conf2 7c50294ed / t24 7f36fbb0e ACCEPTÉ : fixture b1 seule, garde PS-01 intacte (C.aud-plan).
+  - h2-mineurs-reprise 0b1af0b3a ACCEPTÉ final : la condition (annuler 71271e12c) est remplie (C.rel-h2).
+  - faul-hors-ligne e986559c8 ACCEPTÉ final (C.rel-faul).
+  - notif-bout-en-bout, deltas et A10 002802534 : ACCEPTÉS, 1 mineur (C.aud-notif).
+  - lohn-droits c3910b217 **REFUSÉ** (C.aud-lohn) : L-D6-R, une écriture Kraftstoff lohnabzuege null/{} efface une retenue d'un mois clos.
+- Train 24 : les 5 VERDICTS sont rendus et ACCEPTÉS (voir le passage de 04:37Z).
+- Relectures encore en cours : css-mobile (C.rel-css), sante-prod (C.rel-sante), mi-5 3f0a1c56b (C.aud-droits).
+- Fenêtres archivées à 04:44Z : C.rel-h2, C.rel-dt, C.rel-faul.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
