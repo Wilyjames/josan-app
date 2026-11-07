@@ -816,3 +816,9 @@
 - B.dispo Stunden v5 afe4ce8e4 (repose sur a19e46998) ; attend le jeton 79bx de A (L19609/L21221) ; relancé.
 - B.k4 : k4-1 Für dich, Team MA, trous du Plan.
 - 21:07Z B.ma2 RENDU t-3 vocaux 63e2b5dfc (migr 20261108220200) → C.aud-droits + C.rel-dt ; en attente des verdicts.
+
+## 21:12Z (veille horaire)
+- ACCEPTÉ complet : ma-v22-material 027ec284db (zj48) ; ma-chat-plus 9b0b65c98 (mb7j + 98vh). Signalé à A pour le hotfix (prendre 9b0b65c98, pas la tête 63e2b5dfc).
+- B.k4 : attend sa suite vitest depuis 20:45 ; relancé.
+- Triggers : un seul « Bus B 8 min » (21:14Z) + la veille horaire. OK.
+- b.sh en échec (pull --rebase, index sale) : contourné avec bus.mjs direct, sans stash.
