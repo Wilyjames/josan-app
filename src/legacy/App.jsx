@@ -385,7 +385,7 @@ import NotificationBell from "../modules/notifications/components/NotificationBe
 // la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
 // est remplacée par plus fin ; la fonction reste exportée pour ses autres
 // lecteurs et pour son banc.
-import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx";
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; import TeamChat from "../modules/dispoteam/components/TeamChat.jsx";
 // 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
@@ -3033,7 +3033,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onVerlassen={()=>setKundenSperre(null)}/></div>;
   if(!loaded)return<div className="boot"><AppStil css={css}/>
     <div className="boot-c">
-      <LinienLogo farbe="gold" breite={200} animiert="schleife" className="boot-logo"/>
+      <LinienLogo farbe="gold" breite={200} className="boot-logo"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
       <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/>
@@ -3456,7 +3456,7 @@ const NAVG=[
  // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
  // 07.10.2026 · SMART v2, lot B — le groupe ASSISTENT (clause 325) est absorbé par le groupe SMART en tête.
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],["MATERIAL",[["material","Material",I.box],["matverfolgung","Material-QR",I.qr]]],["KRAFTSTOFF",[["fuel","Kraftstoff",I.fuel]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
+ ["KOMMUNIKATION",[["showroom","Team",I.chat],["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
  // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
@@ -3497,7 +3497,7 @@ const NAVG=[
  ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert],["auditmappe","Audit-Mappe",I.check]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
- ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
+ ["TEAM",[["konto","Mein Konto",I.user]]]];
 // Multi-profils par compte (Wortlaut 18.07) : page de CHOIX DU PROFIL, affichée
 // juste après la connexion pour un e-mail qui porte plusieurs rôles. Design
 // premium (navy/or, cartes de profil) cohérent avec l'écran d'accueil.
@@ -6133,10 +6133,10 @@ function Dispo(props){
           ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           droleList={props.droleList} onProfilwahl={props.onProfilwahl} eigeneAkte={props.eigeneAkte||null}/>}
-        {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
+        {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
-          dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
-          showroom={props.showroom} setShowroom={props.setShowroom}/>}
+          dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
+          go={go} data={data}/>}
       <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
@@ -18132,7 +18132,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
 // ans ganze Team (öffentlich) ODER privat an Personen und/oder Funktionen (+CC).
 // Darunter: öffentlicher Team-Feed (angepinnt + Antworten) und privater Posteingang.
 // ================================================================
-function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,showroom,setShowroom}){
+function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,showroom,setShowroom}){   // eslint-disable-line no-unused-vars -- 07.11 team-chat : plus monté (onglet Team) ; retrait avec la DÉCISION #48
   const isAdmin=istAdmin(drole);
   const me=emLow(account?.email);
   const meName=dispoName(account?.email,dispoProfiles,null);

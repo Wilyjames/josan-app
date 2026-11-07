@@ -47,7 +47,7 @@ import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 // 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
-import { planStandStempeln, ohneStand } from "../../lib/planStand.js";
+import { planStandStempeln, ohneStand } from "../../lib/planStand.js"; import { kopieTragen, kopieAus } from "../../lib/planKopie.js";
 import { standNormalisieren } from "../../lib/schichtStand.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
@@ -846,9 +846,9 @@ const wocheAblage = {
     // rien n'est daté : on ne sait pas ce qui a changé.
     const vorher = planBasis(tag);
     const a = verlaufAkteur();
-    const week = planStandStempeln(vorher, roh, {
+    const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
-    }).woche;
+    }).woche);
     // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
     // devinée, avant la première écriture d'un onglet.
     const backend = await planungBackendBereit();
@@ -931,7 +931,7 @@ const _planungRepositoryRoh = {
   //  suppression de ma part. L'appelant DOIT donc reposer `woche` dans son
   //  état dès qu'elle revient. C'est écrit ici, et le banc le mesure.
   // ------------------------------------------------------------
-  async writeWeekZusammengefuehrt(tag, week) { const { ausServer = null } = arguments[2] || {};   // K4-DUPLIKAT 29.10.2026 : 3e argument facultatif `{ ausServer }` — `ausServer(server)` bâtit MA semaine DANS la file, à partir de la semaine relue (base = elle), ou rend null → refus, rien n'est écrit (duplikationFrisch.duplikatAnlegen)
+  async writeWeekZusammengefuehrt(tag, week) { const { ausServer = null, kopie = false } = arguments[2] || {};   // HOTFIX PLAN SENDEN 07.11 : `kopie` = l'écriture de la copie envoyée (planKopie.js), la seule qui en décide   // K4-DUPLIKAT 29.10.2026 : 3e argument facultatif `{ ausServer }` — `ausServer(server)` bâtit MA semaine DANS la file, à partir de la semaine relue (base = elle), ou rend null → refus, rien n'est écrit (duplikationFrisch.duplikatAnlegen)
     // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
     // connaît la colonne LN et la colonne Material, qu'un domaine ne sait pas
     // dire) : une porte qui fusionne ne doit pas être une porte plus large.
@@ -955,12 +955,15 @@ const _planungRepositoryRoh = {
       // que consommer une version et réveiller le CAS du voisin (K1690).
       // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
       // ABW-PLAN-CHAMPS-PERDUS-01 : une lecture NON rapprochée ne prouve rien.
-      const unveraendert = !_kvOffen.has(tag) && gleichwertig(ohneStand(server), ohneStand(meins));
+      const unveraendert = !_kvOffen.has(tag) && (kopie ? gleichwertig(server, meins) : gleichwertig(ohneStand(server), ohneStand(meins)));
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
       const f = planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server));
       let geschrieben;
+      //  HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne se fusionne pas (ohneStand l'ôte) :
+      //  elle vient du SERVEUR relu ici — ou, pour l'envoi lui-même, de la semaine qu'il a rebâtie.
+      f.ergebnis = kopieAus(kopie && ausServer ? meins : server, f.ergebnis);
       try { geschrieben = await wocheSchreiben(tag, f.ergebnis, server); }   // R34 · R1′ : le droit contre la MÊME semaine que la fusion
       catch (e) { basisZurueck(tag, basis); throw e; }
       _konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));   // K07.1 : les conflits du rebasage restent ouverts
