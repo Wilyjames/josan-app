@@ -24,4 +24,10 @@ Décision de l'Inhaber du 07.11 (relayée B37/B38) : dans « Alle Mitarbeiter »
 - Montage : MA (`MaChat`, App.jsx:663 et :21430, sur la même ligne) → jeton demandé à A. Dispo (`TeamChat.jsx`,
   lot team-chat de B.dispo) → question à B.
 
-**EN MAIN** · le jeton App.jsx ; le montage Dispo.
+## Paquet 2 · montage MA (jeton A 704u)
+
+App.jsx:663 et :21430 modifiées sur place (22 520 lignes tenues) : le fil en tête du segment « Schichten » de
+`MaChat`, en Nur-Ansicht sous viewAs. Banc ⑧ (8 cas en tout) : ROUGE sur 4c90148c5, VERT. Montage Dispo : B.dispo
+(arbitrage B, TeamChat.jsx). Voie : hotfix.
+
+**EN MAIN** · le VERDICT de C.aud-droits.

@@ -93,3 +93,16 @@ describe("team-alle-offen · il ne DIFFUSE toujours pas", () => {
     expect(app).toMatch(/const allTopics=allowed\.length===Object\.keys\(TOPICS\)\.length;/);
   });
 });
+
+describe("team-alle-offen · le fil est monté chez le MA (jeton A 704u, App.jsx:663 et :21430)", () => {
+  it("⑧ MaChat porte le fil en tête du segment « Schichten », en Nur-Ansicht si viewAs", () => {
+    const app = lies("../../../legacy/App.jsx").split("\n");
+    expect(app[662]).toContain('const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx"));');
+    expect(app[21429]).toContain('{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}');
+    // La ligne vit DANS MaChat, et pas dans la vue de la Disposition.
+    const debut = app.findIndex((l) => l.startsWith("function MaChat("));
+    expect(debut).toBeGreaterThan(-1);
+    expect(debut).toBeLessThan(21429);
+    expect(app.slice(debut + 1, 21429).some((l) => /^function /.test(l))).toBe(false);
+  });
+});
