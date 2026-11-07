@@ -616,6 +616,7 @@
   "20261107135100",
   "20261107137500",
   "20261107137600",
+  "20261107138000",
   "20261107170000",
   "20261107170100",
   "20261107180000",
@@ -5056,7 +5057,7 @@
    "schicht_chat_archivieren()": "511954367eb1d0029f3fc499ad5a0d99",
    "schicht_konversation_sichern(p_schicht uuid)": "8aae5f49ead4e3ec20f6c79e19b6e561",
    "schicht_pendeln(p_zuweisung_id uuid, p_request_id text)": "3fcd7d2711c369d1f821fd0f0a1520ac",
-   "schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "eea85ba38dbc08cea81b66bb95a6e2fb",
+   "schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)": "32ffe59508e053477ccaa322e2c96c7d",
    "schicht_storno_benachrichtigen()": "4f553da5f76650dbaaec364594118ced",
    "schicht_team_entfernen()": "d14367039129b961030ba7e98a07f4ea",
    "schicht_team_sync()": "19f0138b8f429c9d27c922770cd9f16c",
@@ -11429,5 +11430,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-07T07:51:37.601Z"
+ "gelesen_am": "2026-11-07T07:55:28.286Z"
 }
