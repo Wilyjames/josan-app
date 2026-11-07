@@ -1,0 +1,5 @@
+R1 150400 sans ④bis (paire) : ⑤ doit tomber → TUÉ ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ ['× ⑤ en prod, 150400 porte déjà la paire : la base complète la sème san']
+R2 150400 ④bis standard sans qm : ⑤ doit tomber → TUÉ ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ ['× ⑤ en prod, 150400 porte déjà la paire : la base complète la sème san']
+R3 100100 ajoute une paire en trop (chat) → TUÉ ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯ ['× ① ② la matrice et le standard semés sont ceux du code et de roles.js', '× ⑤ en prod, 150400 porte déjà la paire : la base complète la sème san']
+R4 banc : monde sans semis neutralisé (leer=false) → TUÉ ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ ['× ⑤ en prod, 150400 porte déjà la paire : la base complète la sème san', '× ④ chaque mutant est tué 50292ms']
+R5 banc : semis retiré sans le standard → TUÉ ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ ['× ④ chaque mutant est tué 50022ms']
