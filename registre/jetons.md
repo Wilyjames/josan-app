@@ -45,3 +45,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 07:35Z · A → B.notif : App.jsx L283, L5296, L5360, L5977, L6171 (notif-audit2 G1/G2/S3), remplacements purs ; VOISINES de B.notation L5973/L6167 → se fusionner APRÈS vorschlag-note (rebase), signaler tout conflit.
 - 07.11 08:06Z · A → B.css : App.jsx L3036 + styles.js L94 (hotfix logo statique, ordre Wilfrid), remplacements purs, invariants 22520/21440, base coord/hotfix-accueil.
 - 07.11 08:06Z · A → B.paie : App.jsx L11197-11198 (lohn-mineurs, Lohn au jour civil), remplacements purs, 22520.
+- 07.11 08:16Z · A → B.dispo : App.jsx L19915 (team-chat phase 2 T2-a, UI seule), remplacement pur, 22520.
