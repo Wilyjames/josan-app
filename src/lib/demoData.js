@@ -36,6 +36,7 @@ import { AUSFALL_NACH_STATUS, AUSFALL_NIE } from "./kunden.js";
 import { VORLAGE, MATERIAL_STATUS, OHNE_STATUS } from "./lnwMaterial.js";
 import { planStatusSetzen } from "./nachweis.js";
 import { demoSchichtenDev } from "./demoSchichtenDev.js";
+import { wKey } from "../modules/bestaetigung/logic.js";
 
 export function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
@@ -206,7 +207,13 @@ export function demoData(){
       sKm+=k;sL=Math.round((sL+l)*10)/10;sEur=Math.round((sEur+eur)*100)/100;});
     return {km:sKm,l:sL,eur:sEur,n:Object.keys(proTag).length,fails:0,
       proTag,proTagVollstaendig:true,undatiert:0,ts:iso2(heute)};})();
+  // PLAN SENDEN pour le compte démo MA : depuis le hotfix du 07.11, `weltFuerMa` cache toute
+  // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Dorian Hellmann ouvrait ?dev=ma sur
+  // « Keine Schicht geplant ». L'envoi date d'il y a trois jours : rien n'est « nach l'envoi ».
+  const waGesendet=iso2(new Date(Date.now()-3*86400000));
+  const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Dorian Hellmann")]=waGesendet;});
   const demoStates={
+   wa:demoWa,
    rechnreg:{stand:iso2(heute),rows:[
     {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
