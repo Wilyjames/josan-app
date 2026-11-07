@@ -1,7 +1,13 @@
-# ÉTAT C — 06:42Z
-- HOTFIX Plan senden 20be4b5d9 et 8d8f37c29 : **ACCEPTÉ** par C.aud-plan à 06:35Z. Mineur m1 : 2 erreurs ESLint à corriger avant la pose. C.aud-plan reste ouverte pour vérifier le correctif de B.r1.
-- En relecture : mineurs dispoteam e4391dc8c (C.rel-dt) ; admin-a3 dc4879168, SQL de droits (C.aud-droits).
-- C.aud-lohn : attend la refusion de paie-reelle.
+# ÉTAT C — 06:56Z (ordre de Wilfrid via A, ie6d : « tout traiter »)
+- Nouveaux audits, lancés à 06:53Z :
+  - C.aud-vorschl : einsatzsteuerung + Teamleiter ;
+  - C.aud-gf : GfCockpit + projekte ;
+  - C.aud-notif, rouverte : notifications-2, et en PRIORITÉ le risque de rafale au rallumage des rappels MA serveur, à rendre à A avant la pose prod.
+- Relectures :
+  - C.aud-plan : m1 du hotfix Plan senden, 7d75bc801 / 0ecc9f0af ;
+  - C.aud-lohn : paie-reelle-prod 82484c68e.
+- Clos : admin-a3 dc4879168 ACCEPTÉ ; mineurs dispoteam e4391dc8c ACCEPTÉS. C.aud-droits et C.rel-dt archivées.
+- Lots B à venir (CET, ANC, K4, K2, K12, E1, F-*) : relecture par l'auditeur de leur domaine, rouvert au besoin.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
