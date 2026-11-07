@@ -48,7 +48,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
@@ -148,14 +148,14 @@ async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {})
   const t = String(tag || "").slice(0, 10);
   const monat = monatVon(t);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen;
+  let geschlossen, unlesbar = false;
   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
-  catch { return null; }
-  if (!geschlossen) return null;
+  catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
-  return korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
-    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld });
+  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
+    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld }));
 }
 
 /** Le refus du mois clos, levé — ou rien. Une seule forme pour les sept
@@ -710,14 +710,14 @@ const _roh = {
       return z;
     });
     await logEreignis({ domaene: "zeitbefund",
-      aktion: kontext ? "zeitbefund_korrigiert_nach_abschluss" : "zeitbefund_korrigiert",
+      aktion: kontext ? (kontext.monatUnlesbar ? "zeitbefund_korrigiert_monat_unlesbar" : "zeitbefund_korrigiert_nach_abschluss") : "zeitbefund_korrigiert",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: null, nachher: korrekturKategorieLabel(kategorie),
       grund: clean(text),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: kontext
-        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf,
+        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf, ...(kontext.monatUnlesbar ? { monatUnlesbar: true } : {}),
           hinweis: kontext.hinweis, kategorie: clean(kategorie) }
         : { kategorie: clean(kategorie) } });
     invalidiere();
@@ -830,7 +830,7 @@ const _roh = {
     // existante n'est pas affaiblie — elle parle la première et nomme le
     // profil ou le motif manquant ; celle-ci ferme ce qu'elle laissait.
     if (kontext && kontext.nachMonatsabschluss)
-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
 
     // ------------------------------------------------------------
     //  16.10.2026 · BUGS-947 — DEUX CLICS FAISAIENT DEUX LIGNES DE PAIE.
@@ -950,7 +950,7 @@ const _roh = {
     // La même serrure qu'à l'aller : reprendre un décompte change la paie
     // autant que le poser, et un mois clos ne se corrige plus.
     if (kontext && kontext.nachMonatsabschluss)
-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
 
     let genommen = null;
     await zusatzSchreiben(id, (alt) => {
@@ -1016,7 +1016,7 @@ const _roh = {
     // qui explique l'acte tardif. Puis la question propre à cette porte.
     const kontext = await abschlussKontext({ tag, rolle, grund });
     await abschlussWachePruefen(kontext);
-    if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+    if (kontext && kontext.monatUnlesbar) throw new Error(`${MONAT_UNLESBAR} — ein Nachtrag gilt nur für einen sicher abgeschlossenen Monat.`); if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);   // H3 · tour 2 : illisible n'ouvre pas la porte du Nachtrag
 
     // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme

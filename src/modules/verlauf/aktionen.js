@@ -1307,7 +1307,7 @@ export const AKTION_LABEL = {
   zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
   zeitbefund_abwesenheit: "Abwesenheit eingetragen",
   zeitbefund_korrigiert: "Zeitbefund korrigiert",
-  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
+  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert", zeitbefund_korrigiert_monat_unlesbar: "Zeitbefund korrigiert — Monatsabschluss nicht lesbar, wie geschlossen behandelt",   // H3 · tour 3 : un mois que rien ne dit clos ne se dit pas « nach Monatsabschluss »
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
   // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
   // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
