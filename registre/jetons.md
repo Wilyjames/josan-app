@@ -80,3 +80,6 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 21:56Z · A → B.k4 (7iva) : App.jsx L20005 et L20010 (enveloppe MaPlanV22), plus L505 pour l'import en fin de ligne, sur place, 22520, HOTFIX.
 - 07.11 22:05Z · 7iva LIBÉRÉ (B.k4 le retire : Plan en CSS). Décision A : la maquette v22 de Wilfrid (zip, plus récente) l'emporte sur la mise en page du 03.11 pour le Plan.
 - 07.11 22:20Z · A → MA-2 (session_016ocQJZXK3GZJaTX8pCZXiu) : App.jsx L20045, L21562, L21857 (Ersteinrichtung dans MaProfil → onTutorial existant), sur place, 22520, HOTFIX.
+- 07.11 22:40Z · A → B.k4 (7oz9) : App.jsx L20900, L20903 (mcAuf, Details ouvert pour les Schichten offene) ; MaChat L21424, L21433 déjà à B.k4 (dd18) pour Gesendet ; sur place, 22520.
+- 07.11 22:40Z · A → B.k5 (fyqo) : App.jsx L639 (import faul MaTeamKanaele), L21426 (montage dans MaChat), L21789 (GruppenNachweise dans MaProfil, TRANSFÉRÉ de B.dispo/ghbb à B.k5 ; B.dispo n'y touche plus) ; sur place, 22520.
+- Décision Tausch an mich : 8e type d'Anforderung « tausch » (migration dans la plage B.k4 20261108200000-201999, fenêtre Opus), le collègue accepte, puis la Disposition valide (elle garde le dernier mot sur le Plan).
