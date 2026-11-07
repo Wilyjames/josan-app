@@ -1,16 +1,16 @@
 {
   "tag": "2027-01-07",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2027-01-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json",
   "banc": {
-    "gesamt": 15,
+    "gesamt": 19,
     "spielbar": 1,
-    "ausgeschlossen": 14,
+    "ausgeschlossen": 18,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 5,
+    "spielbar": 9,
     "ausgeschlossen": 0,
     "fehlerhaft": 10,
     "ursachen": {
@@ -22,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 739,
-    "gesten_ms": 545,
-    "gesamt_ms": 1284
+    "aufbau_ms": 592,
+    "gesten_ms": 1494,
+    "gesamt_ms": 2085
   },
   "klassen": {
     "FAIL": 1
@@ -35,11 +35,11 @@
       "tor": "lohnRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « refus affiché avec son motif ; la Freigabe de M01 reste en place » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « refus affiché avec son motif ; la Freigabe de M01 reste en place » (états vus : kraftstoff, vorschuss-genehmigt))"
     }
   ],
   "injouables": {
-    "ausgeschlossen": 14,
+    "ausgeschlossen": 18,
     "beispiele": [
       {
         "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
@@ -76,6 +76,6 @@
     "K": 0,
     "I": 0,
     "M": 0,
-    "OFFEN": 14
+    "OFFEN": 18
   }
 }

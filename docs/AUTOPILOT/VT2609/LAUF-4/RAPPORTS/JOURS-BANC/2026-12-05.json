@@ -1,37 +1,37 @@
 {
   "tag": "2026-12-05",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-05T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
   "banc": {
-    "gesamt": 215,
-    "spielbar": 212,
+    "gesamt": 228,
+    "spielbar": 225,
     "ausgeschlossen": 3,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 206,
+    "spielbar": 213,
     "ausgeschlossen": 2,
-    "fehlerhaft": 7,
+    "fehlerhaft": 13,
     "ursachen": {
-      "essai interdit sans ancre": 6,
-      "aucune recette": 1
+      "essai interdit sans ancre": 13,
+      "basis fautif": 7
     }
   },
-  "gespielt": 212,
+  "gespielt": 225,
   "summe": {
-    "PASS": 147,
-    "FAIL": 34,
+    "PASS": 144,
+    "FAIL": 50,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 381,
-    "gesten_ms": 217230,
-    "gesamt_ms": 217611
+    "aufbau_ms": 303,
+    "gesten_ms": 197805,
+    "gesamt_ms": 198108
   },
   "klassen": {
-    "FAIL": 34,
+    "FAIL": 50,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "457 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "485 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -258,7 +258,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "457 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "485 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten|M08#v3",
@@ -305,9 +305,9 @@
     {
       "id": "2026-12-05|kraftstoff|anfrage-freigeben|nr24#v3",
       "tor": "kraftstoffRepository.annehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Kraftstoff : le geste ne nomme pas la demande par son numéro"
+      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (statut lu « angenommen », attendu « freigegeben »)"
     },
     {
       "id": "2026-12-05|kraftstoff|anfrage-ablehnen|nr30#v3",
@@ -398,7 +398,7 @@
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (473 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht))"
+      "zitat": "relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, anfrage_angenommen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt))"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -415,18 +415,32 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht — die Schicht wird nicht vergütet und der Mitarbeiter wird informiert"
     },
     {
-      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
-    },
-    {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M01#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.direktOeffnen#kontrolle",
+      "tor": "chatRepository.direktOeffnen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : schichtId = <id de la Schicht B06 de M07 en KW 48> ; partnerProfilId = <id de profil de M14>"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.dispoSenden#kontrolle",
@@ -436,11 +450,32 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : konvId = <id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>"
     },
     {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M03#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M04#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
       "tor": "chatRepository.nachrichtBearbeiten",
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M05#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -450,6 +485,20 @@
       "zitat": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
     },
     {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M06#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M07#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
       "tor": "chatRepository.senden",
       "verdict": "NICHT_SPIELBAR",
@@ -457,11 +506,88 @@
       "zitat": "Chat : le geste ne nomme pas la conversation"
     },
     {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M08#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M09#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M10#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
       "tor": "dispoNachrichtenRepository.aufgabeVermerken",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : aufgabeId = <id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M12#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M13#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+      "tor": "dispoNachrichtenRepository.gelesen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « still »"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M14#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M15#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zustellen#kontrolle",
+      "tor": "dispoNachrichtenRepository.zustellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « still »"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (montants vus : 11,00 €, 1,00 €, 554,40 €, 948,00 €, 567,60 €, 1.374,00 €)"
     },
     {
       "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -476,20 +602,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme ist bereits zurückgezogen. · schon_zurueckgezogen"
-    },
-    {
-      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
-    },
-    {
-      "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (montants vus : 11,00 €, 1,00 €, 554,40 €, 948,00 €, 567,60 €, 1.374,00 €)"
     }
   ],
   "injouables": {
@@ -514,12 +626,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 34,
+    "A": 35,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 15,
     "I": 0,
     "M": 16,
-    "OFFEN": 165
+    "OFFEN": 162
   }
 }

@@ -1,6 +1,6 @@
 {
   "tag": "2027-01-04",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2027-01-04T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-31.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 162,
-    "gesten_ms": 2255,
-    "gesamt_ms": 2417
+    "aufbau_ms": 102,
+    "gesten_ms": 1960,
+    "gesamt_ms": 2062
   },
   "klassen": {
     "FAIL": 1,
@@ -42,7 +42,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au registre des Abzüge, aucune ne porte « janvier : Vormonat = NEU de décembre » (états vus : vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même solde » (états vus : erfasst)"
+      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « janvier : Vormonat = NEU de décembre » (états vus : vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même solde » (états vus : erfasst)"
     }
   ],
   "injouables": {

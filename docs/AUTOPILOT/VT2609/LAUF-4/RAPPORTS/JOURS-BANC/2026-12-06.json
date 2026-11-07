@@ -1,40 +1,40 @@
 {
   "tag": "2026-12-06",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-06T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-05.json",
   "banc": {
-    "gesamt": 266,
-    "spielbar": 249,
+    "gesamt": 262,
+    "spielbar": 245,
     "ausgeschlossen": 17,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 236,
+    "spielbar": 238,
     "ausgeschlossen": 4,
-    "fehlerhaft": 26,
+    "fehlerhaft": 20,
     "ursachen": {
-      "aucune recette": 17,
+      "aucune recette": 11,
       "essai interdit sans ancre": 6,
       "basis fautif": 5,
       "WRONG ACTOR sans basis": 5
     }
   },
-  "gespielt": 249,
+  "gespielt": 245,
   "summe": {
-    "PASS": 178,
-    "NICHT_SPIELBAR": 6,
-    "FAIL": 58,
+    "PASS": 169,
+    "NICHT_SPIELBAR": 5,
+    "FAIL": 64,
     "MONDE": 7
   },
   "dauer": {
-    "aufbau_ms": 346,
-    "gesten_ms": 331483,
-    "gesamt_ms": 331828
+    "aufbau_ms": 397,
+    "gesten_ms": 290079,
+    "gesamt_ms": 290476
   },
   "klassen": {
-    "NICHT_SPIELBAR": 6,
-    "FAIL": 58,
+    "NICHT_SPIELBAR": 5,
+    "FAIL": 64,
     "MONDE": 7
   },
   "ecarts": [
@@ -223,9 +223,9 @@
     {
       "id": "2026-12-06|kraftstoff|anfrage-freigeben|nr12#v3",
       "tor": "kraftstoffRepository.annehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Kraftstoff : le geste ne nomme pas la demande par son numéro"
+      "zitat": "relecture en échec : ma-tab:antr › Kraftstoff (statut lu « angenommen », attendu « freigegeben »)"
     },
     {
       "id": "2026-12-06|einsatzleiter|korrektur-ist-november|M01#v3",
@@ -270,13 +270,6 @@
       "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss). », obtenu « Rechnungsnummer fehlt »"
     },
     {
-      "id": "2026-12-06|kraftstoff|anfrage-ablehnen|nr31#v3",
-      "tor": "kraftstoffRepository.ablehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Anfrage nicht gefunden"
-    },
-    {
       "id": "2026-12-06|unterkunft|korrektur-zahlung-november|U02#v3",
       "tor": "unterkunftZahlungRepository.korrigieren",
       "verdict": "FAIL",
@@ -288,7 +281,7 @@
       "tor": "kraftstoffRepository.ablehnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Ablehnungsgrund ist Pflicht », obtenu « Anfrage nicht gefunden »"
+      "zitat": "refus attendu pour « Ablehnungsgrund ist Pflicht », obtenu « Anfrage bereits bearbeitet (Status abgelehnt) »"
     },
     {
       "id": "2026-12-06|master|t8-9-monat-oeffnen|2026-11#v3",
@@ -321,6 +314,13 @@
     {
       "id": "2026-12-06|lohn|t8-8-freigeben|M01#v3",
       "tor": "lohnRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M04#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
@@ -375,25 +375,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Abteilung wählen"
     },
     {
-      "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle",
-      "tor": "dokumentationRepository.archivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hodqcgk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
-    },
-    {
       "id": "2026-12-06|gf|veraltet|dokumentationRepository.archivieren#kontrolle",
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (mon écriture est refusée (Kollision : Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.), mais l'écriture de l'autre onglet n'est plus au serveur : state:fileindex)"
-    },
-    {
-      "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
-      "tor": "dokumentationRepository.erstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hodqcgk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
+      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (après la collision, le serveur ne porte pas les deux écritures : state:fileindex : [\"<id>\",\"dokr-lqocgnm\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\" → [\"<id>\",\"dokr-lqocgnm\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\")"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -403,18 +389,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
     },
     {
-      "id": "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle",
-      "tor": "dokumentationRepository.monatArchivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : []"
-    },
-    {
       "id": "2026-12-06|master|ohne-s3|dokumentationRepository.monatArchivieren#kontrolle",
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -424,11 +417,25 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle",
-      "tor": "dokumentationRepository.senden",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M03#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M06#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.senden#kontrolle",
@@ -438,18 +445,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
     },
     {
-      "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.schliessen",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M07#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
-    },
-    {
-      "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -459,6 +459,20 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M08#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M09#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
@@ -466,46 +480,60 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M10#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits als erledigt gemeldet. · schon_gemeldet »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M12#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Diese Maßnahme ist bereits zurückgezogen. · schon_zurueckgezogen »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M13#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-06|master|ohne-m2|dokumentationRepository.monatArchivieren#kontrolle",
-      "tor": "dokumentationRepository.monatArchivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : []"
-    },
-    {
-      "id": "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M14#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|durchfuehrung|M15#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.schliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     },
     {
       "id": "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -515,6 +543,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
     },
     {
+      "id": "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.schliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen"
+    },
+    {
       "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
       "verdict": "FAIL",
@@ -522,18 +557,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
     },
     {
-      "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.schliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
-    },
-    {
       "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind. · massnahme_offen"
+    },
+    {
+      "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.schliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Dieses Dossier ist bereits geschlossen. », obtenu « Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts. · wirksamkeit_offen »"
     }
   ],
   "injouables": {
@@ -568,12 +603,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 53,
+    "A": 47,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 17,
     "I": 0,
     "M": 7,
-    "OFFEN": 201
+    "OFFEN": 191
   }
 }

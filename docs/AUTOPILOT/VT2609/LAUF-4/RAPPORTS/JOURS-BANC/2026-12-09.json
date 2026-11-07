@@ -1,38 +1,40 @@
 {
   "tag": "2026-12-09",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-09T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-08.json",
   "banc": {
-    "gesamt": 235,
-    "spielbar": 220,
-    "ausgeschlossen": 15,
+    "gesamt": 277,
+    "spielbar": 258,
+    "ausgeschlossen": 19,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 217,
-    "ausgeschlossen": 2,
-    "fehlerhaft": 16,
+    "spielbar": 232,
+    "ausgeschlossen": 9,
+    "fehlerhaft": 36,
     "ursachen": {
-      "basis fautif": 16
+      "basis fautif": 20,
+      "aucune recette": 16,
+      "WRONG ACTOR sans basis": 4
     }
   },
-  "gespielt": 220,
+  "gespielt": 258,
   "summe": {
-    "PASS": 176,
-    "FAIL": 36,
+    "PASS": 203,
+    "FAIL": 48,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 7
+    "MONDE": 6
   },
   "dauer": {
-    "aufbau_ms": 413,
-    "gesten_ms": 330939,
-    "gesamt_ms": 331352
+    "aufbau_ms": 496,
+    "gesten_ms": 308893,
+    "gesamt_ms": 309389
   },
   "klassen": {
-    "FAIL": 36,
+    "FAIL": 48,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 7
+    "MONDE": 6
   },
   "ecarts": [
     {
@@ -183,11 +185,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
     },
     {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M10#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+      "zitat": "17 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
@@ -253,6 +262,76 @@
       "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M04#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M14#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M07#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M09#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M13#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M01#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M03#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M05#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
       "id": "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
       "tor": "dateienRepository.baustelleArchivieren",
       "verdict": "FAIL",
@@ -260,46 +339,46 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M04-signalmittel#v3",
-      "tor": "materialRepository.rueckgabeEinreichen",
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M08#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-09|material|rueckgabe-annehmen|M11-werkzeugkoffer#v3",
-      "tor": "materialRepository.rueckgabeEntscheiden",
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M06#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-09|material|rueckgabe-annehmen|M02-absperrmaterial#v3",
-      "tor": "materialRepository.rueckgabeEntscheiden",
+      "id": "2026-12-09|einsatzleiter|durchfuehrung|M12#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-09|material|rueckgabe-annehmen|M04-signalmittel#v3",
-      "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Rückgabe de « VT2609 Signalmittel » de Oliver Grant au registre (8 en tout)"
-    },
-    {
-      "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
-      "tor": "auditMappeRepository.befundSetzen",
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+      "tor": "auditMappeRepository.umfangSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
-      "tor": "auditMappeRepository.befundSetzen",
+      "id": "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle",
+      "tor": "notificationsRepository.pushProbeAnfordern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : kein_abo"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|ohne-s3|notificationsRepository.pushProbeAnfordern#kontrolle",
+      "tor": "notificationsRepository.pushProbeAnfordern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : kein_abo"
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
@@ -309,13 +388,6 @@
       "zitat": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
     },
     {
-      "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
-      "tor": "auditMappeRepository.gleisSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
-    },
-    {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
       "tor": "auditMappeRepository.gleisSetzen",
       "verdict": "FAIL",
@@ -323,11 +395,11 @@
       "zitat": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
     },
     {
-      "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
-      "tor": "auditMappeRepository.umfangSetzen",
+      "id": "2026-12-09|mitarbeiter|ohne-m2|notificationsRepository.pushProbeAnfordern#kontrolle",
+      "tor": "notificationsRepository.pushProbeAnfordern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : kein_abo"
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
@@ -342,10 +414,17 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|ohne-r2|notificationsRepository.pushProbeAnfordern#kontrolle",
+      "tor": "notificationsRepository.pushProbeAnfordern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : kein_abo"
     }
   ],
   "injouables": {
-    "ausgeschlossen": 15,
+    "ausgeschlossen": 19,
     "beispiele": [
       {
         "id": "2026-12-09|verwaltung|comptes-inviter|M09#v3",
@@ -376,12 +455,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 36,
+    "A": 34,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 14,
     "I": 0,
-    "M": 7,
-    "OFFEN": 192
+    "M": 6,
+    "OFFEN": 223
   }
 }

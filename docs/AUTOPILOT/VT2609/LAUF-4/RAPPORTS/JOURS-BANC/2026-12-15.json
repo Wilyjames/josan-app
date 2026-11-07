@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-15",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-15T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-14.json",
   "banc": {
@@ -20,19 +20,19 @@
   },
   "gespielt": 118,
   "summe": {
-    "MONDE": 35,
-    "FAIL": 34,
+    "MONDE": 36,
+    "FAIL": 33,
     "NICHT_SPIELBAR": 5,
     "PASS": 44
   },
   "dauer": {
-    "aufbau_ms": 610,
-    "gesten_ms": 81918,
-    "gesamt_ms": 82527
+    "aufbau_ms": 443,
+    "gesten_ms": 61651,
+    "gesamt_ms": 62094
   },
   "klassen": {
-    "MONDE": 35,
-    "FAIL": 34,
+    "MONDE": 36,
+    "FAIL": 33,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -41,7 +41,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Mehmet Yıldız » ; 1 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 · Mehmet Yıldız · ab 04.01.2027 · B08 » (états vus : aktiv)"
+      "zitat": "10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Mehmet Yıldız » ; 2 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 · Mehmet Yıldız · ab 04.01.2027 · B08 » (états vus : beendet, aktiv)"
     },
     {
       "id": "2026-12-15|mitarbeiter|fg-lesen|B08-M06#woche3",
@@ -67,23 +67,23 @@
     {
       "id": "2026-12-15|einsatzleiter|glocke-lesen|krank-M02#stoerung",
       "tor": null,
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "relecture en échec : antr (statut lu « genehmigt », attendu « wichtig »)"
+      "zitat": "50 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Emre Kaya » (états vus : genehmigt, beantragt, abgelehnt)"
     },
     {
       "id": "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune demande « Krank » de Emre Kaya au registre des absences (42 en tout)"
+      "zitat": "aucune demande « Krank » de Emre Kaya au registre des absences (40 en tout)"
     },
     {
       "id": "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "51 ligne(s) au écran des Anträge, aucune ne porte « 0 geplante Schicht(en) betroffen » (états vus : genehmigt, beantragt, abgelehnt) ; 51 ligne(s) au écran des Anträge, aucune ne porte « Krank 14.12 – 15.12, genehmigt » (états vus : genehmigt, beantragt, abgelehnt)"
+      "zitat": "50 ligne(s) au écran des Anträge, aucune ne porte « 0 geplante Schicht(en) betroffen » (états vus : genehmigt, beantragt, abgelehnt) ; 50 ligne(s) au écran des Anträge, aucune ne porte « Krank 14.12 – 15.12, genehmigt » (états vus : genehmigt, beantragt, abgelehnt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3",
@@ -118,7 +118,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "32 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 32 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
@@ -132,7 +132,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
+      "zitat": "32 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
     },
     {
       "id": "2026-12-15|master|warnungen|2026-12-15#woche3",
@@ -160,7 +160,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "497 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 497 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "469 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 469 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : antrag_eingereicht, zugriff_verweigert, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert, woche_bestaetigt) ; 121 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -181,7 +181,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 9 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3",
@@ -195,7 +195,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « Aufgaben sichtbar » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 12 ligne(s) au boîte « zu erledigen », aucune ne porte « Stand je Abteilung » (états vus : erledigt, offen, geprueft) ; 12 ligne(s) au boîte « zu erledigen », aucune ne porte « Aufgabe offen » (états vus : erledigt, offen, geprueft)"
+      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « Aufgaben sichtbar » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 14 ligne(s) au boîte « zu erledigen », aucune ne porte « Stand je Abteilung » (états vus : erledigt, offen, geprueft) ; 14 ligne(s) au boîte « zu erledigen », aucune ne porte « Aufgabe offen » (états vus : erledigt, offen, geprueft)"
     },
     {
       "id": "2026-12-15|verwaltung|radar|nicht-planbar#woche3",
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "43 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Emre Kaya » (états vus : genehmigt, beantragt, abgelehnt)"
+      "zitat": "41 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Emre Kaya » (états vus : genehmigt, beantragt, abgelehnt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M07#woche3",
@@ -237,7 +237,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 9 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 9 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3",
@@ -258,7 +258,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "20 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 20 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "18 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 18 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|k10-mitarbeiter-refus-plan-bestaetigungrepository-antwort#deckung",
@@ -286,7 +286,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 7 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 451 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, antrag_eingereicht, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 9 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 473 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, antrag_eingereicht, anschlag_erstellt, sakra_bericht, aufgabe_status_geaendert)"
     },
     {
       "id": "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung",
@@ -307,7 +307,7 @@
       "tor": "lohnKlaerungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich » (états vus : kraftstoff, vorschuss-genehmigt)) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich » (états vus : kraftstoff, vorschuss-genehmigt)) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
@@ -398,7 +398,7 @@
       "tor": "kanalRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (20 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))"
+      "zitat": "relecture en échec : ln (18 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))"
     },
     {
       "id": "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3",
@@ -412,7 +412,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "9 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-15|qm|nk-register|B03#woche3",
@@ -475,14 +475,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
@@ -496,7 +496,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « Refus » (états vus : aktiv)) ; fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « unverändert » (états vus : aktiv))"
+      "zitat": "relecture en échec : fzzuord (12 ligne(s) au registre des affectations, aucune ne porte « Refus » (états vus : aktiv, beendet)) ; fzzuord (12 ligne(s) au registre des affectations, aucune ne porte « unverändert » (états vus : aktiv, beendet))"
     },
     {
       "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",
@@ -510,14 +510,14 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (12 ligne(s) au boîte « zu erledigen », aucune ne porte « zu prüfen » (états vus : erledigt, offen, geprueft))"
+      "zitat": "relecture en échec : todosall (14 ligne(s) au boîte « zu erledigen », aucune ne porte « zu prüfen » (états vus : erledigt, offen, geprueft))"
     },
     {
       "id": "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (12 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, nicht geprüft » (états vus : erledigt, offen, geprueft)) ; todosall (12 ligne(s) au boîte « zu erledigen », aucune ne porte « zu prüfen » (états vus : erledigt, offen, geprueft))"
+      "zitat": "relecture en échec : todos (14 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, nicht geprüft » (états vus : erledigt, offen, geprueft)) ; todosall (14 ligne(s) au boîte « zu erledigen », aucune ne porte « zu prüfen » (états vus : erledigt, offen, geprueft))"
     },
     {
       "id": "2026-12-15|mitarbeiter|aushang-gelesen|B08-M16#woche3",
@@ -567,12 +567,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 34,
+    "A": 33,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 35,
+    "M": 36,
     "OFFEN": 50
   }
 }

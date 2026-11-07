@@ -1,39 +1,40 @@
 {
   "tag": "2026-12-02",
-  "kopf": null,
+  "kopf": "841b87597",
   "gemessenAm": "2026-12-02T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
   "banc": {
-    "gesamt": 206,
-    "spielbar": 194,
+    "gesamt": 354,
+    "spielbar": 342,
     "ausgeschlossen": 12,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 116,
-    "ausgeschlossen": 65,
-    "fehlerhaft": 25,
+    "spielbar": 123,
+    "ausgeschlossen": 213,
+    "fehlerhaft": 18,
     "ursachen": {
-      "aucune recette": 16,
+      "aucune recette": 8,
+      "gabarit sans valeurs": 1,
       "essai interdit sans ancre": 9
     }
   },
-  "gespielt": 194,
+  "gespielt": 342,
   "summe": {
-    "PASS": 99,
-    "FAIL": 55,
-    "NICHT_SPIELBAR": 26,
-    "MONDE": 14
+    "PASS": 233,
+    "FAIL": 56,
+    "NICHT_SPIELBAR": 36,
+    "MONDE": 17
   },
   "dauer": {
-    "aufbau_ms": 66,
-    "gesten_ms": 30181,
-    "gesamt_ms": 30247
+    "aufbau_ms": 67,
+    "gesten_ms": 49888,
+    "gesamt_ms": 49955
   },
   "klassen": {
-    "FAIL": 55,
-    "NICHT_SPIELBAR": 26,
-    "MONDE": 14
+    "FAIL": 56,
+    "NICHT_SPIELBAR": 36,
+    "MONDE": 17
   },
   "ecarts": [
     {
@@ -139,7 +140,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 23 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+      "zitat": "207 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 23 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
@@ -160,7 +168,7 @@
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : material (32 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+      "zitat": "relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
@@ -181,14 +189,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "207 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "27 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, rueckgabe)"
+      "zitat": "31 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, rueckgabe)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
@@ -202,14 +210,14 @@
       "tor": "kraftstoffRepository.ablehnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Anfrage nicht gefunden"
+      "zitat": "relecture en échec : ma-tab:heute (statut lu « offen », attendu « abgelehnt »)"
     },
     {
       "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
@@ -251,7 +259,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : bestätigt) ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : bestätigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -377,7 +385,7 @@
       "tor": "unterkunftRepository.belegungWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund der Wiedereröffnung ist Pflicht."
     },
     {
       "id": "2026-12-02|master|cas-sitzung-a|plan#v3",
@@ -548,27 +556,6 @@
       "zitat": "« stammdaten.mitarbeiterKontaktAendern » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
-      "tor": "kettenRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
-    },
-    {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.freigeben#kontrolle",
-      "tor": "kettenRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
-      "tor": "kettenRepository.schrittAusfuehren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
-    },
-    {
       "id": "2026-12-02|mitarbeiter|startpunkt-zurueck|M12#v3",
       "tor": "stammdaten.mitarbeiterKontaktAendern",
       "verdict": "NICHT_SPIELBAR",
@@ -576,53 +563,53 @@
       "zitat": "« stammdaten.mitarbeiterKontaktAendern » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
-      "tor": "kettenRepository.schrittAusfuehren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt. », obtenu « Diese Kette steht nicht im Register. · kette_unbekannt »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
-      "tor": "kettenRepository.schrittWiederholen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
-    },
-    {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
-      "tor": "kettenRepository.schrittWiederholen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt. », obtenu « Diese Kette steht nicht im Register. · kette_unbekannt »"
-    },
-    {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle",
       "tor": "kettenRepository.starten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
+      "zitat": "relecture en échec : glocke (590 ligne(s) au cloche, aucune ne porte « kette_freigabe_noetig » (états vus : ungelesen, gelesen))"
     },
     {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.starten#kontrolle",
-      "tor": "kettenRepository.starten",
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.bewerten",
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.bewerten",
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
+      "tor": "kettenRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : glocke (590 ligne(s) au cloche, aucune ne porte « kette_freigabe_noetig » (états vus : ungelesen, gelesen))"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
+      "tor": "kettenRepository.schrittAusfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Lage hat sich seit der Zustimmung geändert: die alte Zustimmung reicht für diesen Schritt nicht mehr. · basis_veraendert"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M10-B03-0600#v3",
@@ -632,39 +619,39 @@
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
+      "tor": "kettenRepository.schrittAusfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+      "zitat": "refus attendu pour « Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt. », obtenu « Die Lage hat sich seit der Zustimmung geändert: die alte Zustimmung reicht für diesen Schritt nicht mehr. · basis_veraendert »"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
+      "tor": "kettenRepository.schrittWiederholen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Lage hat sich seit der Zustimmung geändert: die alte Zustimmung reicht für diesen Schritt nicht mehr. · basis_veraendert"
+    },
+    {
+      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
+      "tor": "kettenRepository.schrittWiederholen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt. », obtenu « Die Lage hat sich seit der Zustimmung geändert: die alte Zustimmung reicht für diesen Schritt nicht mehr. · basis_veraendert »"
     },
     {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
       "tor": "kettenRepository.schrittZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
     },
     {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
-      "tor": "kettenRepository.schrittZurueckziehen",
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
-    },
-    {
-      "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
-      "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <id de l'Antrag posé par abwesenheitEintragen>"
-    },
-    {
-      "id": "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
-      "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <id de l'Antrag posé par abwesenheitEintragen>"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -685,7 +672,14 @@
       "tor": "kettenRepository.schrittWiederholen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt"
     },
     {
       "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
@@ -695,11 +689,116 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist schon abgebrochen. · schon_abgebrochen"
     },
     {
-      "id": "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+      "id": "2026-12-02|master|lesung|abschlussRepository.fuerMonat#kontrolle",
+      "tor": "abschlussRepository.fuerMonat",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|chatRepository.schichtKonvId#kontrolle",
+      "tor": "chatRepository.schichtKonvId",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune porte de lecture ne liste les Schichten du chat (l'écran les dérive de data par chat/logic.js maBaustellen) : pas d'id de Schicht au monde, on n'en invente pas"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dispoGruppeRepository.lesen#kontrolle",
+      "tor": "dispoGruppeRepository.lesen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dispoGruppeRepository.senden#kontrolle",
+      "tor": "dispoGruppeRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture ne rend pas de valeur (refus, exception) : Testkonten nehmen nicht am Dispo-Team teil"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dispoGruppeRepository.stumm#kontrolle",
+      "tor": "dispoGruppeRepository.stumm",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt"
+      "zitat": "la porte rangée « L » (lecture) ÉCRIT : demo:dispogruppe — demo:dispogruppe.stumm. : absent → false"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dispoGruppeRepository.vermerken#kontrolle",
+      "tor": "dispoGruppeRepository.vermerken",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « undefined » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dokumentAblage.revision#kontrolle",
+      "tor": "dokumentAblage.revision",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|dokumentregisterRepository.fuerWurzel#kontrolle",
+      "tor": "dokumentregisterRepository.fuerWurzel",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lehrenRepository.holen#kontrolle",
+      "tor": "lehrenRepository.holen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "lehrenRepository.liste ne rend aucun élément dans le monde du 2026-12-02"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lnPostfachRepository.fuerKw#kontrolle",
+      "tor": "lnPostfachRepository.fuerKw",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lohnRepository.dokumentSperre#kontrolle",
+      "tor": "lohnRepository.dokumentSperre",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lohnRepository.freigabeSperre#kontrolle",
+      "tor": "lohnRepository.freigabeSperre",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lohnRepository.klaerungSperre#kontrolle",
+      "tor": "lohnRepository.klaerungSperre",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lohnRepository.ohneSatzSperre#kontrolle",
+      "tor": "lohnRepository.ohneSatzSperre",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture rend « null » : aucun objet lu, rien n'est mesuré"
+    },
+    {
+      "id": "2026-12-02|master|lesung|lohnSammelRepository.sammelZuruecknehmen#kontrolle",
+      "tor": "lohnSammelRepository.sammelZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la lecture ne rend pas de valeur (refus, exception) : Cannot destructure property 'monat' of 'undefined' as it is undefined."
+    },
+    {
+      "id": "2026-12-02|master|lesung|nachfassenRepository.letzterRegard#kontrolle",
+      "tor": "nachfassenRepository.letzterRegard",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "nachfassenRepository.liste ne rend aucun élément où {\"art\":\"antrag\"} dans le monde du 2026-12-02"
     }
   ],
   "injouables": {
@@ -734,12 +833,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 55,
+    "A": 49,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 7,
     "I": 0,
-    "M": 14,
-    "OFFEN": 137
+    "M": 17,
+    "OFFEN": 281
   }
 }
