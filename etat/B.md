@@ -889,3 +889,8 @@
 - Plan 2bbbc4ad4b REJETÉ (C.rel-cets v2sn, M-1 titre de carte) → B.k4 corrige.
 - B.k5 : J1, J2 (vecw) et J3 accordés. B.k8 OUVERTE pour P3 (cartes à faire).
 - 23:05Z P3 cartes à faire DÉJÀ faites par B.k5 (bc7c15687f, J1 à J3 posés) → B.k8 ARCHIVÉE sans travail. B.k5 fait le RENDU P3 ; Rückgabe et Nachweise restent cachés faute de source (Dispo/Material en pause).
+
+## 23:10Z (veille horaire)
+- d-1 Stunden 2c6aef66f4 ACCEPTÉ → PRÊT, signalé à A. vgd3 (L21432) → B.k6. rollen-inventar fusionné par A. Tausch 200000 OK (A).
+- Fenêtres actives : B.ma2 (RSVP), B.ma3 (tête 2), B.dispo (aufgabe_geben), B.k4 (correction du Plan), B.k5 (P1/P2 + RENDU P3), B.k6 (delta vgd3), B.k7 (Tausch). B.k8 archivée.
+- Triggers : un seul « Bus B 8 min » (23:10Z) + la veille.
