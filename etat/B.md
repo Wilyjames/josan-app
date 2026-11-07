@@ -355,3 +355,12 @@
 - ACCEPTÉS : M4 instrument bcaa61e09 ; gf-projekte dfb1b45ba (B.kosten archivée) ; ANC2 f58844754 (B.anc2 archivée) ; T2-a étape 1 c1222845b.
 - À REPRENDRE : css m2 (épingle) ; T2 droits (krank visible par 9 profils) ; T2 serveur (MJ-K1).
 - rueckzahlung-garde 9829b6625 chez C.rel-didem.
+
+## 10:00Z — rejeu en cours
+- REJEU K2 PARTI : 841b87597 (B.k2, départ annoncé à A).
+- ACCEPTÉS : M4 T3 2b2edd0dd (M4 complet pour le rejeu) ; css m2 06863467e (B.css archivée) ; T2 serveur 535dff99f (C.aud-droits, second SQL).
+- REJETÉS :
+  - T2-a étape 2 d173c5cff (MJ-A1, MJ-A2) ;
+  - avis UI MJ-D1, routage divergent. Décision B : une seule table, celle de B.t2droits, importée par T2-a ;
+  - rueckzahlung-garde 9829b6625 (double Rückforderung).
+- Nouveaux RENDU : t25 rouges 60ee9bdd4 ; T2 droits fe5638591.
