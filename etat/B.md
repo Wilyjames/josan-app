@@ -846,3 +846,4 @@
 - 21:44Z B.ma3 : (a) wortlaut OK, (c) recalage qui durcit n302, (b) ANKER ⑬ laissé rouge → A le régénère. B.dispo RENDU d-1 211f890f5 → C.rel-dt ; passe à m-L1.
 - 21:48Z B.ma3 : e5 corrigé (maZiel tank), wortlaut et n302 faits ; K16 OUI (matrice vivante), t26 OUI en inversant l'assertion (NEU en prod), à déclarer à A.
 - 21:50Z B.k4 RENDU k4-2 Team MA d65d40218c → C.rel-k4 (App.jsx : 2 lignes sur place, dd18). Le générateur kontrollen dérive déjà en prod (6 drehbuch), tête séparée plus tard. Passe aux écarts du Plan.
+- 21:51Z B.dispo m-L1 fait (e01336bfb0). aufgabe_geben : GO (a)(b), (c) attend la ligne roles.js demandée à A, (d) NON (Dispo en pause). A et C.aud-droits informés.
