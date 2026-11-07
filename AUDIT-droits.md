@@ -72,6 +72,9 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | exclusion C1.b DOKU_MINEURS (A.t24, train 25, après coup) | d04b54d73 | **CORRECTE** | D-3 (115200) ne fait que restreindre. La MA ne lit rien, avec ou sans. teamleiter et fuhrpark perdent les entrées à montants. chefin et lohn sont inchangés. Ce n'est pas une projection C1.b. Banc : `bancs/r-doku-d3-messung`. |
 | team-alle-offen paquet 1 (B.k2) | 4c90148c5 | **ACCEPTÉ** (condition pour le paquet 2) | Aucune ligne dans App.jsx, roles.js ou le SQL ; la diffusion « 📢 An ALLE » reste fermée ; team_alle_mitglied suffit côté serveur. Nur-Ansicht n'est tenue que par l'écran : le montage doit passer nurLesen (MA : maAnsichtSchreibrecht(viewAs) ; Dispo : viewAsMa), et nurLesen vaut false par défaut. Rejeu : 203/203. |
 | team-alle-offen FINAL (B.k2) | 2911aaf72 | **ACCEPTÉ** | Montage MA : nurLesen suit maAnsichtSchreibrecht(viewAs) jusqu'au fil (App.jsx:19573, 20012, 21430). Un seul montage. 331/331. Le montage Dispo (TeamChat.jsx) passe à B.dispo avec la même condition. |
+| wache-sonden-t26 (B.m4) | 59d8337ca7 | **ACCEPTÉ** | 209950 : diff complet du catalogue dans l'ordre de la prod, 2615 → 2617 ; seuls ajouts, les 2 triggers sondes probe_trg_17_lohndroits_* ; aucune fonction, aucun grant, aucune policy ne change (coord/preuves-t2droits, wache-sonden/). |
+| ma-checkin-ns (B.ckns) | (g) 104c87e70b / (c) d2bccb4961 | **(g) ACCEPTÉ ; (c) À REPRENDRE (mineur)** | (g) Nicht stören : chacun le sien, la lage en service_role seul. (c) La lecture est bornée par schreiben.plan (admin, EL, GF). Mais la ponctualité lue par l'Einsatzleitung se calcule sur un p_start fourni par le client : forgeable, banc rouge (« 0′ »). Correctif : prendre le début de la Schicht dans le plan. |
+| A6 (mesure prod par A) | — | **NON EXPOSÉ** | En prod, aucun profil GF ni Administrator n'est relié à une fiche (requête K3 86ebd6781). Le correctif 135100 est parti avec le train 24. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
@@ -89,7 +92,7 @@ FERMÉS PAR VERDICT (tête ; à porter par un train — pas encore en prod) :
 Consigne de train, valable pour tous : droits-fuites ce17d6730 n'est sûr QU'AVEC 20261106140300 (coord/glocke-zwei-masken) : sans elle, 28 rouges / 183.
 
 OUVERTS :
-- A6, mesure prod (y a-t-il en prod une fiche liée à un profil Dispo de rang GF/Administrator ?) : chez A, tête attendue = la réponse ; gravité MAJEUR conditionnel (le correctif est dans 73993b869).
+- A6 : FERMÉ. A a mesuré la prod : aucun profil GF ni Administrator relié à une fiche, donc non exposé ; le correctif est parti avec le train 24.
 - A3 : FERMÉ (verdict) par admin-a3 dc4879168, à poser par A.
 - A10, A11 : FERMÉS (kv-droits-t24 898afb690, déjà au train). Balayage KV : FERMÉ par kv-droits-a10 08b9ed71f, sauf state:dokumente et state:notifv2 (portes du propriétaire).
 - m-2 : FERMÉ (verdict) par admin-a3 dc4879168, à déployer par A (edge function notify).
