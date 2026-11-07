@@ -106,6 +106,21 @@ ${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--tx-gold) 18%,transp
 .maapp .modal .inp:focus,.maapp .modal textarea:focus,.maapp .modal select:focus{outline:2px solid var(--st-ok);outline-offset:1px}
 .maapp .modal input[type=number].inp{font-size:var(--fs-3xl);font-weight:800}
 .maapp .modal .m-actions{position:sticky;bottom:0;background:var(--flaeche);padding-top:10px}
+.maapp .modal .antrag-an{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
+.maapp .modal .antrag-ziel{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;padding:10px 12px;border-radius:14px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .antrag-ziel b{color:var(--tinte)}
+.maapp .modal .jw:has(+.antrag-art){display:none}
+.maapp .modal .antrag-art{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.maapp .modal .antrag-art-b{min-height:48px;padding:10px;border-radius:14px;border:1px solid var(--linie-weich);background:var(--flaeche-hoch);color:var(--tinte);font-weight:700;text-align:center}
+.maapp .modal .antrag-art-b.an{border:2px solid var(--st-ok);background:color-mix(in srgb,var(--st-ok) 12%,transparent)}
+.maapp .modal .antrag-spanne>div{display:flex;flex-direction:column}
+.maapp .modal .antrag-wt{padding:2px 12px 6px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.maapp .modal .antrag-tage{margin-top:6px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.maapp .modal .antrag-datei{flex-wrap:wrap;min-height:64px;border-style:dashed}
+.maapp .modal .antrag-datei-sub{flex-basis:100%;text-align:center;font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .antrag-betrag{position:relative}
+.maapp .modal .antrag-betrag .inp{padding-right:44px}
+.maapp .modal .antrag-eur{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:var(--fs-xl);font-weight:800;color:var(--tx-muted)}
 ${S} .chat-einreichen-gruppe{margin-top:8px}
 ${S} .chat-vollbild{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;background:var(--flaeche);overflow:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 ${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}
