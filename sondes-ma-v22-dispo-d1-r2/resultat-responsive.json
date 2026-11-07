@@ -1,0 +1,1156 @@
+{
+ "light-320x568": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "93",
+   "93",
+   "93"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-568x320": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "159",
+   "159",
+   "159"
+  ],
+  "seg": [
+   "Woche:COUVERT par rien",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": true,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": [
+   "cibles"
+  ]
+ },
+ "light-360x640": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "107",
+   "107",
+   "107"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-375x667": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "112",
+   "112",
+   "112"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-667x375": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-390x844": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "117",
+   "117",
+   "117"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-844x390": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-414x896": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "125",
+   "125",
+   "125"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-896x414": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-768x1024": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-1024x768": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "147",
+   "147",
+   "147"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-1280x800": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-1440x900": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "light-1920x1080": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-320x568": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "93",
+   "93",
+   "93"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-568x320": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "159",
+   "159",
+   "159"
+  ],
+  "seg": [
+   "Woche:COUVERT par rien",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": true,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": [
+   "cibles"
+  ]
+ },
+ "dark-360x640": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "107",
+   "107",
+   "107"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-375x667": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "112",
+   "112",
+   "112"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-667x375": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-390x844": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "117",
+   "117",
+   "117"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-844x390": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:COUVERT par s5-sec",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": [
+   "cibles"
+  ]
+ },
+ "dark-414x896": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "125",
+   "125",
+   "125"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-896x414": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-768x1024": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "158",
+   "158",
+   "158"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-1024x768": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "147",
+   "147",
+   "147"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-1280x800": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-1440x900": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ },
+ "dark-1920x1080": {
+  "cloche": "partie",
+  "ecran": {
+   "quer": 0,
+   "hors": [],
+   "coupe": []
+  },
+  "tabbar": "visible",
+  "vormonat": "ok",
+  "mois": "Oktober 2026",
+  "kpi": [
+   "171",
+   "171",
+   "171"
+  ],
+  "seg": [
+   "Woche:ok",
+   "Monat:ok",
+   "Tag:ok"
+  ],
+  "zeile": "ok",
+  "quelle": "plan",
+  "blatt": {
+   "dansEcran": true,
+   "depasseBas": 0,
+   "scrollable": false,
+   "centre": "feuille",
+   "zbg": "50",
+   "dessus": [],
+   "texte": "Fr., 30.10.2026BÜ Wiesloch · 325 BÜP×Plan7:30 h22:00 – 06:00Ist-Zeit fehlt. Bis dahin zählt der Plan.Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std",
+   "fermer": "ok",
+   "action": "Zeiten erfassen:ok",
+   "mesure": {
+    "quer": 0,
+    "hors": [],
+    "coupe": []
+   }
+  },
+  "escape": "ferme",
+  "ko": []
+ }
+}

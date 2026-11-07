@@ -1,0 +1,346 @@
+{
+ "dorian-hellmann": {
+  "alt": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 Einsätze · Gesamt seit 10.08.26: 0:00 h",
+    "k": "NETTO-ARBEITSSTUNDEN · November 2026"
+   },
+   "tag": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202630 Tage",
+    "Genommen 202612 Tage",
+    "Resturlaub verfügbar18 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "woche": [
+    "KW 44 · 26.10-01.11.260 Einsätze0:00 h",
+    "KW 45 · 02.11-08.11.260 Einsätze0:00 h",
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202630 Tage",
+    "Genommen 202612 Tage",
+    "Resturlaub verfügbar18 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "monat": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202630 Tage",
+    "Genommen 202612 Tage",
+    "Resturlaub verfügbar18 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202630 Tage",
+    "Genommen 202612 Tage",
+    "Resturlaub verfügbar18 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ]
+  },
+  "neu": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h",
+    "k": "November 2026"
+   },
+   "tag": [],
+   "woche": [
+    "KW 45 · diese WocheKW 45 · 02.11-08.11.260:00",
+    "KW 44KW 44 · 26.10-01.11.260:00"
+   ],
+   "monat": [],
+   "urlaub": [
+    "Urlaubsanspruch 202630 Tage",
+    "Genommen 202612 Tage",
+    "Resturlaub verfügbar18 Tage",
+    "Stundenkonto · 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h",
+    "Vertrag40 h/Woche"
+   ],
+   "kpi": [
+    "Stunden­konto+0:00 hVertrag 40 h/Woche",
+    "Rest­urlaub18 TageStand Urlaubs-Verwaltung",
+    "Ist-Zeit fehlt0alles erfasst"
+   ],
+   "vormonat": {
+    "k": "November 2026",
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h"
+   }
+  }
+ },
+ "timon-neuber": {
+  "alt": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 Einsätze · Gesamt seit 10.08.26: 0:00 h",
+    "k": "NETTO-ARBEITSSTUNDEN · November 2026"
+   },
+   "tag": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202628 Tage",
+    "Genommen 202620 Tage",
+    "Resturlaub verfügbar8 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "woche": [
+    "KW 44 · 26.10-01.11.260 Einsätze0:00 h",
+    "KW 45 · 02.11-08.11.260 Einsätze0:00 h",
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202628 Tage",
+    "Genommen 202620 Tage",
+    "Resturlaub verfügbar8 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "monat": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202628 Tage",
+    "Genommen 202620 Tage",
+    "Resturlaub verfügbar8 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202628 Tage",
+    "Genommen 202620 Tage",
+    "Resturlaub verfügbar8 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ]
+  },
+  "neu": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h",
+    "k": "November 2026"
+   },
+   "tag": [],
+   "woche": [
+    "KW 45 · diese WocheKW 45 · 02.11-08.11.260:00",
+    "KW 44KW 44 · 26.10-01.11.260:00"
+   ],
+   "monat": [],
+   "urlaub": [
+    "Urlaubsanspruch 202628 Tage",
+    "Genommen 202620 Tage",
+    "Resturlaub verfügbar8 Tage",
+    "Stundenkonto · 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h",
+    "Vertrag40 h/Woche"
+   ],
+   "kpi": [
+    "Stunden­konto+0:00 hVertrag 40 h/Woche",
+    "Rest­urlaub8 TageStand Urlaubs-Verwaltung",
+    "Ist-Zeit fehlt0alles erfasst"
+   ],
+   "vormonat": {
+    "k": "November 2026",
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h"
+   }
+  }
+ },
+ "fabian-nack": {
+  "alt": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 Einsätze · Gesamt seit 10.08.26: 0:00 h",
+    "k": "NETTO-ARBEITSSTUNDEN · November 2026"
+   },
+   "tag": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20265 Tage",
+    "Resturlaub verfügbar20 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "woche": [
+    "KW 44 · 26.10-01.11.260 Einsätze0:00 h",
+    "KW 45 · 02.11-08.11.260 Einsätze0:00 h",
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20265 Tage",
+    "Resturlaub verfügbar20 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "monat": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20265 Tage",
+    "Resturlaub verfügbar20 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20265 Tage",
+    "Resturlaub verfügbar20 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ]
+  },
+  "neu": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h",
+    "k": "November 2026"
+   },
+   "tag": [],
+   "woche": [
+    "KW 45 · diese WocheKW 45 · 02.11-08.11.260:00",
+    "KW 44KW 44 · 26.10-01.11.260:00"
+   ],
+   "monat": [],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20265 Tage",
+    "Resturlaub verfügbar20 Tage",
+    "Stundenkonto · 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h",
+    "Vertrag40 h/Woche"
+   ],
+   "kpi": [
+    "Stunden­konto+0:00 hVertrag 40 h/Woche",
+    "Rest­urlaub20 TageStand Urlaubs-Verwaltung",
+    "Ist-Zeit fehlt0alles erfasst"
+   ],
+   "vormonat": {
+    "k": "November 2026",
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h"
+   }
+  }
+ },
+ "milan-alder": {
+  "alt": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 Einsätze · Gesamt seit 10.08.26: 0:00 h",
+    "k": "NETTO-ARBEITSSTUNDEN · November 2026"
+   },
+   "tag": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 202625 Tage",
+    "Resturlaub verfügbar0 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "woche": [
+    "KW 44 · 26.10-01.11.260 Einsätze0:00 h",
+    "KW 45 · 02.11-08.11.260 Einsätze0:00 h",
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 202625 Tage",
+    "Resturlaub verfügbar0 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "monat": [
+    "Netto-Stunden0:00 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 202625 Tage",
+    "Resturlaub verfügbar0 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 202625 Tage",
+    "Resturlaub verfügbar0 Tage",
+    "Stundenkonto — 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h"
+   ]
+  },
+  "neu": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h",
+    "k": "November 2026"
+   },
+   "tag": [],
+   "woche": [
+    "KW 45 · diese WocheKW 45 · 02.11-08.11.260:00",
+    "KW 44KW 44 · 26.10-01.11.260:00"
+   ],
+   "monat": [],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 202625 Tage",
+    "Resturlaub verfügbar0 Tage",
+    "Stundenkonto · 0 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)+0:00 h",
+    "Vertrag40 h/Woche"
+   ],
+   "kpi": [
+    "Stunden­konto+0:00 hVertrag 40 h/Woche",
+    "Rest­urlaub0 TageStand Urlaubs-Verwaltung",
+    "Ist-Zeit fehlt0alles erfasst"
+   ],
+   "vormonat": {
+    "k": "November 2026",
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 0:00 h"
+   }
+  }
+ },
+ "bertil-bornemann": {
+  "alt": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 Einsätze · Gesamt seit 10.08.26: 7:30 h",
+    "k": "NETTO-ARBEITSSTUNDEN · November 2026"
+   },
+   "tag": [
+    "30.10.26BÜ Wiesloch7:30 h",
+    "Netto-Stunden7:30 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20268 Tage",
+    "Resturlaub verfügbar17 Tage",
+    "Stundenkonto — 1 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)−32:30 h"
+   ],
+   "woche": [
+    "KW 44 · 26.10-01.11.261 Einsätze7:30 h",
+    "KW 45 · 02.11-08.11.260 Einsätze0:00 h",
+    "Netto-Stunden7:30 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20268 Tage",
+    "Resturlaub verfügbar17 Tage",
+    "Stundenkonto — 1 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)−32:30 h"
+   ],
+   "monat": [
+    "Oktober 20261 Einsätze7:30 h",
+    "Netto-Stunden7:30 h",
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20268 Tage",
+    "Resturlaub verfügbar17 Tage",
+    "Stundenkonto — 1 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)−32:30 h"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20268 Tage",
+    "Resturlaub verfügbar17 Tage",
+    "Stundenkonto — 1 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)−32:30 h"
+   ]
+  },
+  "neu": {
+   "hero": {
+    "v": "0:00 h",
+    "m": "0 EinsätzeGesamt seit 10.08.26: 7:30 h",
+    "k": "November 2026"
+   },
+   "tag": [],
+   "woche": [
+    "KW 45 · diese WocheKW 45 · 02.11-08.11.260:00",
+    "KW 44KW 44 · 26.10-01.11.267:30"
+   ],
+   "monat": [
+    "Oktober 20261 Einsätze7:30"
+   ],
+   "urlaub": [
+    "Urlaubsanspruch 202625 Tage",
+    "Genommen 20268 Tage",
+    "Resturlaub verfügbar17 Tage",
+    "Stundenkonto · 1 Wochen mit Einsatz × 40 h Ziel · 12 abgeschlossene Wochen (10.08.26–01.11.26)−32:30 h",
+    "Vertrag40 h/Woche"
+   ],
+   "kpi": [
+    "Stunden­konto−32:30 hVertrag 40 h/Woche",
+    "Rest­urlaub17 TageStand Urlaubs-Verwaltung",
+    "Ist-Zeit fehlt1Jetzt nachtragen ›"
+   ],
+   "vormonat": {
+    "k": "Oktober 2026",
+    "v": "7:30 h",
+    "m": "1 EinsätzeGesamt seit 10.08.26: 7:30 h"
+   }
+  }
+ }
+}

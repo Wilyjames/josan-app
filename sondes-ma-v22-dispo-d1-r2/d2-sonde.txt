@@ -1,0 +1,7 @@
+ANCIEN Monat : November 2026 5 / 37:30 | Oktober 2026 22 / 165:00 | September 2026 22 / 165:00 | August 2026 16 / 120:00
+V5     Monat : November 2026 5 / 37:30 | Oktober 2026 22 / 165:00 | September 2026 22 / 165:00 | August 2026 16 / 120:00
+IDENTIQUE : true
+Héros nov. ancien 5 / 37:30 · v5 5 / 37:30
+Navigation : 2026-08, 2026-09, 2026-10, 2026-11 · août héros = {"net":7200,"n":16,"plan":0}
+Ist fehlt (aucun clos) : 21 · avec 2026-10 clos : 14 · hors Zeitraum exclus : 14
+rendu contient Juni/Juli : false

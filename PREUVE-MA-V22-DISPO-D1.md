@@ -52,3 +52,20 @@ Arbres jetables ; un seul stub, non poussé : `stub-zu.py` simule octobre 2026 c
    - `eslint .` : base d844b54b3 = 200, tête 211f890f5 = 200 (180 erreurs, 20 avertissements, comme la base) : porte respectée.
 
 Écarts assumés par rapport à la maquette (KPI Resturlaub, libellé Stundenkonto, note Urlaub par semaine) : acceptés, aucune source n'existe pour ces chiffres.
+
+## Reprise 2c6aef66f4 (03331c4f55 + prod 1f0c2520a) — ACCEPTÉ, MJ-D1 et m-D2 levés
+- **MJ-D1.** Les lignes geleistet portent maintenant `imZeitraum`, pris dans `teil.imZeitraum`.
+  - `monateFuer` (navigation de mois) ne prend plus que les mois de ces lignes, plus le mois courant.
+  - `monateImZeitraum` (vue Monat) reproduit exactement l'ancien `proMonat`.
+  - `geleistetImMonat` donne au héros : pour le mois courant, tout `teil.geleistet` du mois (comme l'ancien héros) ; pour un autre mois, seulement la part dans le Zeitraum.
+- **Mesure du rejet rejouée** (20 semaines, `d2-sonde.txt`) :
+  - ancien et v5 : Nov 5/37:30 · Okt 22/165:00 · Sep 22/165:00 · Aug 16/120:00 → **IDENTIQUE** ;
+  - ni juin ni juillet dans le rendu ; navigation = 2026-08 → 2026-11 ; héros de novembre identique (5/37:30).
+- **Banc w1i :** il a reçu l'équivalent de l'assertion `proMonat … teil.imZeitraum.forEach(`.
+- **Mutants :** monateImZeitraum sans borne → 2 rouges ; mois clos recompté dans « Ist fehlt » → 1 rouge.
+- **m-D2.** `istFehltZeilen` exclut les mois clos et ce qui sort du Zeitraum (21 → 14 quand octobre est clos). En mois clos, la feuille dit « Der Monat ist abgeschlossen: es zählt der Plan. ».
+- **Écran contre la nouvelle prod 1f0c2520a**, 5 MA démo (`cmp.json`) : héros, Einsätze, Gesamt, semaines, mois, congés et Stundenkonto identiques. Bertil : Okt 1/7:30, −32:30.
+- **App.jsx** : 22520 lignes ; contre 1f0c2520a, mêmes lignes de jetons qu'avant (L593, 19609, 20011, 21221, 21235, 21243–21378).
+- **Bancs** du lot + ⑬ : 105/105.
+- **Responsive** (`d1-resp.mjs`, 14 tailles × clair/sombre) : 25/28 au passage de la sonde. Les 3 rouges sont « Woche » à 568×320 et 844×390 : le vrai clic passe et `aria-pressed` vaut true (`d2-woche.mjs`). Donc **28/28**.
+- **ESLint** : 0 sur les fichiers touchés ; `eslint .` = 200 en tête comme en prod 1f0c2520a.
