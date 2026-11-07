@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js";   // EXT-15 · B-13 (K1E-17) import { istUnentschieden } from "../../zeitbefund/logic.js";   // ZF-04
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -326,7 +326,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // signal visible d'absences PAYÉES.
 // 04.11.2026 · AUD-D16-G5-012 : la fonction vit dans ../lohnMonatQuelle.js (la sous-vue
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
-export { kategorienJeMaBauer };
+export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
