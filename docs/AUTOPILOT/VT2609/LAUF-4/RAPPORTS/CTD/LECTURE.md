@@ -20,7 +20,7 @@ nommées, triggers, EXECUTE final par rôle tel que les grant/revoke du fichier 
 | `g_…208000` | posee 1 ; ma_nicht_stoeren_table 1, _rls 1, _policies ≥ 1, _policies_anon_ou_public 0, _anon_droits_table 0 ; rpc_presentes 3/3 ; rpc_secdef_sans_search_path 0 ; rpc_anon_execute 0 ; rpc_public_execute 0 ; rpc_authenticated_execute 2 (lesen, setzen) ; push_nicht_stoeren_lage : service_role 1, authenticated 0 |
 | `c_…208100` | posee 1 ; ma_checkin_status table/rls 1, policies ≥ 1, anon/public 0 ; rpc_presentes 2/2 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (melden, lesen) |
 | `r_…203100` | posee 1 ; team_reaktionen table 1, rls 1, policies 0 et authenticated_droits_table 0 (aucun accès direct : tout passe par les fonctions secdef) ; rpc_presentes 3/3 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (team_reaktion_setzen, team_reaktionen_lesen) ; team_reaktion_nachricht_da : service_role 1, authenticated 0 |
-| `t_…203200` | posee 1 ; table 1, rls 1, policies ≥ 1 (supposé), policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
+| `t_…203200` (ancien attendu supposé, remplacé en v7 — voir plus bas) | posee 1 ; table 1, rls 1, policies ≥ 1 (supposé), policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
 | `w_…209950` | posee 1 ; sonde_trg_17_lohndroits_kraftstoff_konto 1, sonde_trg_17_lohndroits_lohnabzug_monat 1 (probe_<trigger> active sur dokumente_wache_probe, même fonction que le trigger d'app_state) |
 | `f_<migration>` (quand les fichiers existent) | fonctions_conformes = fonctions_attendues ; ecarts_execute_par_role 0 ; table/rls/policy/trigger 1 ; anon 0 |
 
@@ -77,3 +77,20 @@ nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 
   table ma_nicht_stoeren_filter, push_nicht_stoeren_bereit(), nicht_stoeren_filter_aktiv()). La version 20261108208000 est
   déjà au registre : ce fichier ne serait pas rejoué. ctd.json reste sur la version posée ; un nouveau numéro → nouvelles clés f_.
 - veille.sh : la version posée fait foi ; un fichier de branche différent d'une version posée est signalé DIVERGENCE.
+
+## v7 (07.11 18:45Z) — 203200 team_gruppen
+
+Fichier : coord/team-gruppen-t27 08ab7a17f (RENDU B.dispo, étape 5). Clés `t_20261108203200_team_gruppen` (intent réel) et `f_20261108203200_team_gruppen`.
+
+Attendu une fois posé :
+- 4 tables (team_gruppen, _mitglieder, _nachrichten, _bestaetigungen) : table 1, rls 1, policies 0, anon 0, authenticated_droits_table 0
+  (aucun accès direct : tout passe par les fonctions secdef) ; classe_<table> 1 chacune (betrieb).
+- 15 fonctions, toutes definer `search_path=""` : conformes 15/15, ecarts_execute_par_role 0 ; rpc_anon 0, public 0 ;
+  11 pour authenticated (anlegen, umbenennen, bild_setzen, mitglieder_setzen, meine, lesen, kandidaten, senden, zurueckziehen,
+  bestaetigen, meine_nachweise) = 11 ; 4 portes internes (konto, mitglied, darf_verwalten, ich) : service_role 4, authenticated 0.
+- recht_schreiben_chat_gruppen 1 (rechte_katalog, unentziehbar {master}) ; saat_role_permissions_4 = 4 au moment de la pose
+  (semée la première fois seulement : une baisse plus tard = décision de la Verwaltung, pas une faute).
+
+gen_ctd.py : un insert tabellen_klassen à plusieurs lignes est lu en entier (il ne prenait que la première).
+Essai PGlite (stubs rechte_katalog / role_permissions) : conforme ; faussé (EXECUTE de team_gruppe_ich à authenticated,
+SELECT authenticated sur team_gruppen_nachrichten, ligne du catalogue supprimée, RLS coupée sur _bestaetigungen) → les 4 sortent.

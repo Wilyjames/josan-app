@@ -28,7 +28,14 @@ INTENT = [
       fonctions={"ma_status_melden": "authenticated", "ma_status_lesen": "authenticated"}),
  dict(cle="r_20261108203100_team_reaktionen", version="20261108203100", tables=["team_reaktionen"],
       fonctions={"team_reaktion_setzen": "authenticated", "team_reaktionen_lesen": "authenticated", "team_reaktion_nachricht_da": "service_role"}),
- dict(cle="t_20261108203200_team_gruppen", version="20261108203200", tables=["team_gruppen"], fonctions={}),
+ dict(cle="t_20261108203200_team_gruppen", version="20261108203200",
+      tables=["team_gruppen", "team_gruppen_mitglieder", "team_gruppen_nachrichten", "team_gruppen_bestaetigungen"],
+      fonctions={**{k: "authenticated" for k in ["team_gruppe_anlegen", "team_gruppe_umbenennen", "team_gruppe_bild_setzen",
+                  "team_gruppe_mitglieder_setzen", "team_gruppen_meine", "team_gruppe_lesen", "team_gruppe_kandidaten",
+                  "team_gruppe_senden", "team_gruppe_zurueckziehen", "team_gruppe_bestaetigen", "team_gruppen_meine_nachweise"]},
+                 **{k: "service_role" for k in ["team_gruppe_konto", "team_gruppe_mitglied", "team_gruppe_darf_verwalten", "team_gruppe_ich"]}},
+      donnees=[("recht_schreiben_chat_gruppen", "(select count(*) from public.rechte_katalog where recht = 'schreiben.chat_gruppen' and art = 'schreiben' and unentziehbar = array['master']::text[])"),
+               ("saat_role_permissions_4", "(select count(*) from public.role_permissions where permission = 'schreiben.chat_gruppen' and rolle in ('administrator','geschaeftsfuehrung','teamleiter','einsatzleiter'))")]),
  dict(cle="w_20261108209950_wache_sonden", version="20261108209950", tables=[], fonctions={},
       sondes=["trg_17_lohndroits_kraftstoff_konto", "trg_17_lohndroits_lohnabzug_monat"]),
 ]
@@ -41,6 +48,7 @@ for i in INTENT:
         # la sonde probe_<t> sur dokumente_wache_probe, active, branchée sur la même fonction que <t> sur app_state
         cols.append(f"(select count(*) from pg_trigger s join pg_trigger a on a.tgfoid = s.tgfoid and a.tgname = '{t}' and a.tgrelid = to_regclass('public.app_state') "
                     f"where s.tgname = 'probe_{t}' and s.tgrelid = to_regclass('public.dokumente_wache_probe') and not s.tgisinternal and s.tgenabled <> 'D') as sonde_{t}")
+    for k, q in i.get("donnees", []): cols.append(f"{q} as {k}")
     F = i["fonctions"]
     if F:
         names = list(F)
@@ -103,7 +111,8 @@ for path in sorted(files, key=os.path.basename):
     for name, args, roles in re.findall(r"\brevoke\s+(?:execute|all)(?:\s+privileges)?\s+on\s+function\s+(?:public\.)?(\w+)\s*\(([^)]*)\)\s+from\s+([^;]+);", sc, re.I):
         if name.lower() not in created and "anon" in roles.lower():
             tl["frevoke"].append((name, len([a for a in args.split(",") if a.strip()])))
-    tl["klassen"] += re.findall(r"insert\s+into\s+public\.tabellen_klassen\s*\([^)]*\)\s*values\s*\(\s*'(\w+)'\s*,\s*'(\w+)'", sc, re.I)
+    for blk in re.findall(r"insert\s+into\s+public\.tabellen_klassen\s*\([^)]*\)\s*values(.*?)(?:on\s+conflict|;)", sc, re.I | re.S):
+        tl["klassen"] += re.findall(r"\(\s*'(\w+)'\s*,\s*'(\w+)'", blk)
     tl["tables"] += re.findall(r"create\s+table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?(\w+)", sc, re.I)
     tl["rls"] += re.findall(r"alter\s+table\s+(?:only\s+)?(?:public\.)?(\w+)\s+enable\s+row\s+level\s+security", sc, re.I)
     tl["pol"] += [(a.strip('"'), b) for a, b in re.findall(r"create\s+policy\s+(\"[^\"]+\"|\w+)\s+on\s+(?:public\.)?(\w+)", sc, re.I)]
