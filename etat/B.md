@@ -907,3 +907,7 @@
 - À CORRIGER : Tausch UI (M1 double tap, m2 d≥7) → B.k4 ; Stunden v5 W3b rouge (jeton vert sombre) → B.dispo (prioritaire) ; m-T1 contraste → B.ma2 ; mutant rôle + ANKER → B.k7.
 - k5 d48e0813a8 + contre-preuve chez C.rel-css. k6 15058262f6 chez C.rel-k4 (kontrollen hérité).
 - Wilfrid : ordre de prod (chat-plus, Stunden, Plan) + confirmation directe à A de m-L1 (i) + rétention des vocaux.
+
+## 23:44Z
+- t-4 REJETÉ MJ-T2 (défaut prod : barre fixe recouvre la rangée d'envoi à 1280) → B.ma2 corrige dans le lot.
+- Fuite viewAs (afcx) : B.k4 (Heute/Für dich) + B.k6 (Neu in Team) vérifient. aufgabe_geben 513833dcf0 chez C.aud-droits. B.dispo : W3b prioritaire.
