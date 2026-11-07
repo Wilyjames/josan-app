@@ -166,3 +166,10 @@
 ## 06:07Z — canal
 - C.aud-kosten : hotfix verlauf-libelles-prod 995516040 ACCEPTÉ (déjà dans 220b6a87b) ; audit kosten FIN 25/25.
 - B.r1 : 202fbad58 poussé sur coord/hotfix-plansenden-copie (RENDU pas encore). B.admin : 2c48948f9 (RENDU pas encore).
+
+## 06:11Z — veille horaire
+- Bus : rien pour B. A.t24 : ordre des poses train 24, tête 8b38f205d.
+- B.r1 (travaille) : coord/hotfix-plansenden-copie 862eeea86 (reprend 822355e74 dans 6b955c2c8) + variante t24 0272bd288 ; merge-tree vs 220b6a87b encore en conflit (planSenden.js) ; consigne r2 (rebase sur 220b6a87b) envoyée 06:08Z.
+- B.admin (au repos) : 4e8ad1d38 poussé sans RENDU → relancée.
+- B.kvdroits (travaille), B.dispo (230a0fd51 chez C.rel-dt), B.design (travaille, artefact « Team Dispo »).
+- Rappels : un « Bus B 8 min » (06:16Z) + veille horaire.
