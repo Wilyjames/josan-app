@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T17:07:11.272Z",
+ "erzeugtAm": "2026-11-07T17:56:34.664Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -31760,6 +31760,31 @@
   ],
   "showroom": [
    {
+    "anker": "alle-mitarbeiter",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 67
+   },
+   {
+    "anker": "alle-nachricht",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "alle-senden",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "alle-text",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 81
+   },
+   {
+    "anker": "alle-zurueckziehen",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 76
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -32012,7 +32037,7 @@
    {
     "anker": "team.chat.laedt",
     "datei": "src/modules/dispoteam/components/TeamChat.jsx",
-    "zeile": 36
+    "zeile": 41
    },
    {
     "anker": "team.filter.",
