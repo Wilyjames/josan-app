@@ -364,3 +364,11 @@
   - avis UI MJ-D1, routage divergent. Décision B : une seule table, celle de B.t2droits, importée par T2-a ;
   - rueckzahlung-garde 9829b6625 (double Rückforderung).
 - Nouveaux RENDU : t25 rouges 60ee9bdd4 ; T2 droits fe5638591.
+
+## 10:10Z — passe
+- MJ-D1 tranché : la table unique est src/modules/chat/einreichenZiel.js, commit isolé ae770590c de B.dispo. B.t2droits la cherry-picke et fait un ré-export dans teamRechte.js (delta 3). B.dispo fait le delta T2-a (MJ-A1, MJ-A2, E1-E4, import).
+- T2-k/T2-n 535dff99f ACCEPTÉ par C.rel-dt et C.aud-droits. B.t2k est archivé.
+- t25-rouges 60ee9bdd4 ACCEPTÉ par C.rel-t25. B.t25 est archivé ; la pose est faite par A.t24.
+- T2 droits fe5638591 : santé FERMÉE, MJ-D1 à reprendre. B.t2droits est réveillé.
+- Rejeu K2 (841b87597) : toujours en cours, pas encore d'ARRIVÉE.
+- rueckzahlung : B.notation corrige la double Rückforderung.
