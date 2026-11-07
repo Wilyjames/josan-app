@@ -5,11 +5,11 @@
 | B.faul | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
 | B.rouges (ARCHIVÉE 23:50Z ; be445206d ACCEPTÉ) | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
 | B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
-| B.trig | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
+| B.trig (ARCHIVÉE 01:21Z ; be61a3bd9 + semis b07927249 ACCEPTÉS) | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
 | B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
 | B.doku (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : doku-d123-t23 10b4853c2) | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
 | B.stat (DÉSARCHIVÉE 00:54Z : rouge t24 datencenter ; avant : ARCHIVÉE 23:08Z ; stat-kosten d50e2d1fc ACCEPTÉ final) | session_013TyqLEgihTjrijvHhKfTB5 | ST-01..07, K11 (=ST-01), R2, R3 | coord/stat-kosten | C.aud-stat / C.aud-remontee / C.aud-kosten | 117500-119999 |
-| B.notation (ARCHIVÉE 22:58Z ; delta bbe563c72 ACCEPTÉ) | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
+| B.notation (DÉSARCHIVÉE 01:20Z : patch LOT rechte/zurueck t24, coord/notation-brett-t24r ; avant : ARCHIVÉE 22:58Z ; delta bbe563c72 ACCEPTÉ) | session_013TyqLJ64EybHacpQRJfA6K | N-1..N-4, Z-1, Z-2, B-1 (Brett) | coord/notation-brett | C.aud-doku | 132500-134999 |
 | B.admin (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : admin-a5-t23 e4fe69f30) | session_013TyqLEU8v6PGnVFxBw5C4S | A1 (d6da2a335 ACCEPTÉ) ; puis A5, A6 droits sur coord/admin-a5 | coord/admin-a1 / -a5 | C.aud-droits | 135000-137499 |
 | B.r1 (RE-ARCHIVÉE 01:10Z ; t24 zf02 e81dbc5ba ACCEPTÉ ; avant : ARCHIVÉE 23:08Z ; r1 complet ACCEPTÉ (137500+137600, ZF-02, R4+R6)) | session_013TyqLJhib9JiAKnBpWcg7H | R1 = ZF-06 = PS-06 (Zeile löschen) + R5 (dupB) — 2e05df666 ACCEPTÉ C.aud-plan ; ZF-02 (rejeu hors ligne state:ist, attribué 21:57Z) ; puis R4, R6 après le train 23 | coord/r1-reindex | C.aud-remontee + C.aud-zeit + C.aud-plan | 137500-139999 |
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
@@ -29,7 +29,7 @@ Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 | B.css | session_013TyqLFcnMGJwPHLtQh3npm | css-mobile (A 211436Z) : 6 défauts Mitteilungen + tour 360/390/412 | coord/css-mobile | C | aucune |
 | B.h2 (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : h2-mineurs-reprise-t24 0b1af0b3a) | session_013TyqLJVvvcWy5NXMvcsTLR | h2-mineurs-reprise (A 215748Z ①) : 6 rouges H2-ter, S10 d'abord | coord/h2-mineurs-reprise | C | aucune |
 
-PAUSE C (A 220754Z, jusqu'à 01:10Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
+PAUSE C TERMINÉE 01:10Z (A 011059Z) ; les relecteurs C d'origine sont rétablis. Ancienne PAUSE C (A 220754Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
 | B.df (ARCHIVÉE 23:50Z ; 91bd8d7e3 ACCEPTÉ, tête du train 24) | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
 
 Rouges train 24 (A.t24 005313Z, caa4fb306) : 1 WHEN → B.trig ; 2 zf02 → B.r1 ; 3 datencenter → B.stat ; 4 PushEinladung → B.notif ; 5 libellé zahlungsplan_abgeglichen → B.css (coord/unterkunft-f2-t24r).
