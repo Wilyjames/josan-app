@@ -53,4 +53,6 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 
 - 07.11 ~15:40 — VERDICTS : (g) 104c87e70b responsive ACCEPTÉ (C.rel-dt 8b2l) ; (c) ab7469d338 droits ACCEPTÉS (C.aud-droits rue9). (c) envoyé à C.rel-dt (bus 0z3e) : responsive rejoué sur la tête seule, 30 mesures, 0 défaut.
 
-**EN MAIN** · rien : attendre le verdict responsive de C.rel-dt sur (c). (g) est posable (A prévenu par B).
+- 07.11 ~15:45 — **(c) EN PROD** (775ac7f8b, 208100 posée). (g) RETENU par A (fonction Edge non déployée). DEMANDE dx75 (A rxdk) : réponse à A. ① Sans la fonction Edge, le réglage serait trompeur (s'écrit, ne filtre rien) → GARDE-FOU, tête **(g) 5535c26a0d sur 775ac7f8b** (parent 3899c0e6d6 = (g) inchangée) : signe de vie push_nicht_stoeren_bereit à chaque tour, filter_aktiv (< 1 h), réglage caché et ALLUMER refusé sans filtre. Rouge d'abord : 7 rouges sur l'ancienne (g) ; vert 24 / 339 (droits-fuites compris) ; portes 0/0 ; ESLint 0 ; build 0 ; responsive 30 / 0. ② n344 : déployé le 27.08.2026 depuis la session de Wilfrid (commit 8ede0b29d7), CLI supabase « functions deploy push-dispatch » vers la prod, version 1 (n344-fn-push.txt, n344-fn-list.txt). Aucun déploiement lancé.
+
+**EN MAIN** · rien : attendre A (accord Wilfrid pour la fonction Edge) et la relecture de la tête garde-fou.
