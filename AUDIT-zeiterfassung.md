@@ -203,6 +203,13 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
   geste ; la case de l'autre survit ; geprüft protégée (②). Mon ① (« fusion automatique ») ne s'applique
   plus ; leur ① mesure la doctrine. Réserve : le geste « senden » d'une case garée n'a pas été rejoué ici.
 
+### ZF-04 train 24 — coord/zf01-t24r 9e668f057 (B.zf01), 07.11 : ACCEPTÉ
+- Défaut de pose : l'import `istUnentschieden` de LohnBereich.jsx:134 était collé APRÈS un commentaire de fin
+  de ligne → `ReferenceError` au rendu de MonatTab (onglet Lohn-Monat mort).
+- Rejoué : l'import est maintenant avant le `//` (l. 134, 2807 lignes) ; `eslint --rule no-undef:error` sur
+  LohnBereich + zeitbefund + wirkung + lohn.js : 0 ; banc de rendu `zf04-monattab-ist-im-monat` vert ;
+  mes bancs zf01/03/04/05 verts sauf les deux rouges connus et acceptés (ZF-01-r ; ancien témoin du prédicat).
+
 ## ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
 - Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
 - **ZF-03 : ACCEPTÉ** (drapeau `vorschlagGeaendert`, clôture rouverte, cloche `dispo:lohn` depuis `istSetzen`).
