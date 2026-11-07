@@ -236,3 +236,22 @@ Arbre fusionné droits-fuites ce17d6730 + glocke-zwei-masken d772bf88e + glocke-
 > - m-A10 — Mineur. Fenêtre : B.notif. Tête attendue : un commit sur coord/notif-bout-en-bout au-dessus de 5dd1562cf ajoutant au banc a10 le cas « bereit:false, list:[] → rien fermé » (le mutant `!bereit ||` survit ; sans la garde, chaque ouverture fermerait toutes les notifications josan-*). Code juste aujourd'hui.
 > - Point ⑨ audit-schirm-rendu — Mineur (train). Fenêtre : A (train) / B.notif. Attendu : PushErreichbarkeit (notif-bout-en-bout D1) inscrit au manifeste du train ; absent de c97397817 (aucun fichier PushErreichbarkeit en prod).
 > Pas de rappel posé.
+
+# AUDIT-2 (07.11) — rallumage des rappels + notifications assistent / gemeinsam / NotificationCenter
+
+## R — rallumage rappels MA serveur
+
+Banc : `bancs/r1-rallumage-erster-lauf-pglite.test.js` (à placer sous `src/__tests__/audit-rallumage/`, arbre k3/deploy-t24d 8b38f205d) — 5/5 vert (caractérisation).
+
+> RENDU rallumage rappels MA serveur (bestaetigung:erinnerung_server aus→an) — RISQUE DE RAFALE : NON. Condition : 1 comptage prod (ci-dessous) avant le « an ».
+> Relu : 20261106120600 + 150200 (tête k3/deploy-t24d). Banc : coord/audit-notifications bancs/r1-rallumage-erster-lauf-pglite.test.js, 5/5, sur les migrations t24.
+> Pourquoi NON :
+> - Rien ne s'accumule pendant « aus » : le lauf rend {lauf:aus} et n'écrit rien ; pas de file, pas de relances en retard. Pas de second émetteur (zuweisungen 0 ligne, state:erinner 0, aucun rappel client).
+> - 1er passage = le cron ma-fristen-glocken 06:23 UTC (07:23 Berlin) ; garde nuit 07–21 Berlin, même lancé à la main (banc).
+> - UNE cloche par (semaine, personne), palier max 2 ; rejeu le jour même et le lendemain : 0 nouvelle (e6_glocke_setzen n'écrit rien sur une ligne identique). Seules les Schichten pas encore commencées comptent ; Storniert/Ausfall et absences accordées exclues.
+> - La cloche EST le push (pas de doublon push+cloche). ≥3 pour un même compte → un résumé push.
+> Ce qui arrivera (mineurs, pas bloquants) :
+> - m-R1 : tout envoi ≥3 jours sans réponse reçoit d'EMBLÉE « Letzte Erinnerung » sans palier 1 (banc : 4/4). Texte seulement.
+> - m-R2 : une personne reçoit autant de cloches que de semaines envoyées ouvertes (banc : 3) — groupées en un résumé ; mais A11 (résumé qui se défait après 429/5xx) n'est PAS en prod → au pire N pushes.
+> - Tous les comptes au même instant 07:23.
+> Comptage à faire par A en prod (lecture seule, APRÈS pose t24, AVANT « an ») : bancs/r1-rallumage-comptage-prod.sql → cloches, personnes, letzte_direkt, stufe1, max_pro_person. Seuil proposé : max_pro_person ≤ 4 et cloches ≤ nombre de MA actifs × 2 ; au-delà, ne pas allumer et me renvoyer les chiffres.
