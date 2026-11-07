@@ -4,6 +4,9 @@
 //  migrations, les droits du dépôt joués tels quels. DONNÉES INVENTÉES.
 //   ① le Mitarbeiter allume/éteint POUR LUI SEUL (aucun id passé), ne lit
 //     que sa ligne, n'écrit rien en direct ; un compte sans fiche ne peut pas ;
+//   ⓪ GARDE-FOU (A rxdk) : sans signe de vie de la version de push-dispatch
+//     qui filtre, filter_aktiv = false et ALLUMER est refusé (éteindre passe) ;
+//     le signe (push_nicht_stoeren_bereit) est service_role seul ;
 //   ② push_nicht_stoeren_lage : service_role seul ; réglage, « en service
 //     maintenant » par la ligne du plan (schicht_zeilen), Schicht stornée
 //     exclue, jour de la Schicht visée par l'avis (ziel.weekTag + ziel.tag).
@@ -64,15 +67,35 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
+describe("garde-fou A rxdk · pas de réglage sans filtre qui tourne", () => {
+  it("sans signe de vie : filter_aktiv faux, ALLUMER refusé, éteindre permis, rien d'allumé", async () => {
+    expect(await als(MA1, () => wert("select public.nicht_stoeren_lesen()"))).toEqual({ an: false, moeglich: true, filter_aktiv: false });
+    expect(await als(MA1, () => fehler(() => q("select public.nicht_stoeren_setzen(true)")))).toMatch(/Filter nicht aktiv/);
+    expect(await als(MA1, () => wert("select public.nicht_stoeren_setzen(false)"))).toEqual({ an: false, moeglich: true, filter_aktiv: false });
+    expect(await q("select count(*)::int n from public.ma_nicht_stoeren where an")).toEqual([{ n: 0 }]);
+  });
+  it("le signe : un compte connecté ne peut ni le poser ni lire la table ; service_role le pose", async () => {
+    expect(await als(MA1, () => fehler(() => q("select public.push_nicht_stoeren_bereit()")))).toMatch(/permission denied/);
+    expect(await als(MA1, () => q("select * from public.ma_nicht_stoeren_filter"))).toEqual([]);   // RLS sans policy : rien ne se lit
+    await als(null, () => q("select public.push_nicht_stoeren_bereit()"), "service_role");
+    expect(await als(MA1, () => wert("select public.nicht_stoeren_lesen()"))).toMatchObject({ filter_aktiv: true });
+  });
+  it("un signe de plus d'1 h ne compte plus", async () => {
+    await q("update public.ma_nicht_stoeren_filter set gesehen_am = now() - interval '61 minutes'");
+    expect(await als(MA1, () => wert("select public.nicht_stoeren_lesen()"))).toMatchObject({ filter_aktiv: false });
+    await als(null, () => q("select public.push_nicht_stoeren_bereit()"), "service_role");
+  });
+});
+
 describe("ma_nicht_stoeren · le Mitarbeiter pour lui seul", () => {
   it("lire avant tout réglage : éteint, possible pour un MA, impossible sans fiche", async () => {
-    expect(await als(MA1, () => wert("select public.nicht_stoeren_lesen()"))).toEqual({ an: false, moeglich: true });
-    expect(await als(EL, () => wert("select public.nicht_stoeren_lesen()"))).toEqual({ an: false, moeglich: false });
+    expect(await als(MA1, () => wert("select public.nicht_stoeren_lesen()"))).toEqual({ an: false, moeglich: true, filter_aktiv: true });
+    expect(await als(EL, () => wert("select public.nicht_stoeren_lesen()"))).toEqual({ an: false, moeglich: false, filter_aktiv: true });
   });
   it("allumer écrit SA ligne ; l'autre ne la voit pas ; un compte sans fiche est refusé", async () => {
-    expect(await als(MA2, () => wert("select public.nicht_stoeren_setzen(true)"))).toEqual({ an: true, moeglich: true });
+    expect(await als(MA2, () => wert("select public.nicht_stoeren_setzen(true)"))).toEqual({ an: true, moeglich: true, filter_aktiv: true });
     expect(await als(MA2, () => q("select profile_id, an from public.ma_nicht_stoeren"))).toEqual([{ profile_id: MA2, an: true }]);
-    expect(await als(MA1, () => q("select profile_id from public.ma_nicht_stoeren"))).toEqual([]);
+    expect(await als(MA1, () => q("select profile_id from public.ma_nicht_stoeren"))).toEqual([{ profile_id: MA1 }]);   // la sienne (éteinte), jamais celle de MA2
     expect(await als(EL, () => fehler(() => q("select public.nicht_stoeren_setzen(true)")))).toMatch(/nur für Mitarbeiter/);
   });
   it("aucune écriture directe, aucun appel anonyme", async () => {

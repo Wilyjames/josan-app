@@ -19,7 +19,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../push.js";
 import { pushAbdeckungLesen, abdeckungSatz } from "../pushAbdeckung.js";   // 06.11. rappels-push P4
-import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast, NICHT_STOEREN_AUSNAHMEN } from "../nichtStoeren.js";   // 07.11. ma-checkin-ns (g)
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast, nichtStoerenZeigen, NICHT_STOEREN_AUSNAHMEN } from "../nichtStoeren.js";   // 07.11. ma-checkin-ns (g)
 
 const HINWEIS = {
   verweigert: "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.",
@@ -122,7 +122,8 @@ function PushAbdeckungZeile() {
 
 // 07.11.2026 · Lot ma-checkin-ns (g) — « Nicht stören außerhalb meiner
 // Schichten ». Seulement pour un compte rattaché à une fiche Mitarbeiter
-// (le serveur le dit : moeglich) ; rien en démo ni en panne.
+// (le serveur le dit : moeglich) ET seulement si la version de push-dispatch
+// qui filtre tourne (filterAktiv, garde-fou A rxdk) ; rien en démo ni en panne.
 function NichtStoerenZeile({ toast }) {
   const [st, setSt] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -131,7 +132,7 @@ function NichtStoerenZeile({ toast }) {
     nichtStoerenLesen().then((r) => { if (lebt) setSt(r); }, () => {});
     return () => { lebt = false; };
   }, []);
-  if (!st || !st.moeglich) return null;
+  if (!nichtStoerenZeigen(st)) return null;   // garde-fou A rxdk : jamais un réglage sans filtre qui tourne
   const umschalten = async () => {
     setBusy(true);
     const r = await nichtStoerenSetzen(!st.an);
