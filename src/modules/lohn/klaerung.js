@@ -403,7 +403,7 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
     ref: monat, vorher: "offen: 1", nachher: "offen: 0",
     details: { monat, letzterFall: f.id, name: f.name, status: f.status },
   });
-  await melde({ an: "dispo:chefin", typ: "lohn_klaerung", prioritaet: "wichtig",
+  await melde({ an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "wichtig",
     // `view: "lohn"` — l'écran de clôture du mois vit DANS le Lohn (App.jsx,
     // `mode==="monat"`) : c'est l'adresse que les autres cloches du module
     // emploient déjà, et la seule qui ouvre quelque chose.

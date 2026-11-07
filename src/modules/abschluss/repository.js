@@ -76,7 +76,7 @@ const rolleFehler = (rolle, schreibRechte) => (!rolle
   ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
   : null);
 
-export const ABSCHLUSS_KEY = "state:monatsabschluss";
+export const ABSCHLUSS_KEY = "state:monatsabschluss";   export const LOHN_GLOCKE = Object.freeze(["dispo:lohn"]);   // m8 (07.11.2026, Wilfrid) : une cloche de paie va au profil Lohn — le master la voit (passtZuWho / glocke_empfaenger), la chefin plus
 
 // Q15 — « Un mois qui n'a pas encore eu lieu se ferme » (02.09.2026, agents).
 // `abschlussFehler` vérifiait la FORME du mois, jamais sa place dans le
@@ -270,7 +270,7 @@ const kv = {
       && neu.schnappschuss.lohn.mitarbeiter != null)
       ? neu.schnappschuss.lohn.mitarbeiter : null;
     const text = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of LOHN_GLOCKE) {   // m8 (07.11.2026) : Lohn + master, plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "lohn_monat_geschlossen", prioritaet: "wichtig",
@@ -376,7 +376,7 @@ const kv = {
     // verrou qui n'existe plus, pendant que les heures d'un mois déjà payé
     // redevenaient modifiables. MÊME id que l'avis de clôture : il n'est pas
     // doublé, il est REMPLACÉ par son issue, avec le motif.
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of LOHN_GLOCKE) {   // m8 (07.11.2026) : Lohn + master, plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "lohn_monat_wieder_geoeffnet", prioritaet: "wichtig",
