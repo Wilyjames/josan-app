@@ -378,3 +378,13 @@
 - rueckzahlung-garde T2 54d382bcd (une Anfrage = une Rückforderung non stornie) est chez C.rel-didem.
 - Train 25 : rouges acceptés (A).
 - Rejeu K2 : pas encore d'ARRIVÉE.
+
+## 10:31Z — passe
+- rueckzahlung-garde T2 54d382bcd ACCEPTÉ (C.rel-didem). B.notation archivée.
+- T2 droits 90146f583 ACCEPTÉ (C.aud-droits). Dernière étape : rejouer kreuz sur la fusion 90146f583 + 4822a10f2 (B.t2droits réveillé).
+- T2-a 1+2 corrigée 4822a10f2 (MJ-A1/A2/D1 fermés, E1-E4) chez C.rel-dt. A demande une relecture d'ensemble du Team MA pour le déploiement.
+- Décisions Wilfrid (B.design) :
+  - LN seulement pour les Schichten gearbeitet + bestätigt : lot neuf ln-nur-bestaetigt confié à B.dispo, sur coord/ln-nur-bestaetigt depuis a9295e063, relecteur C.rel-dt. Ausfall exclu par défaut, à confirmer.
+  - Korrektur anfragen côté MA : NON.
+  - Bouton Neue Nachricht flottant : étape 3 de T2-a, après le verdict.
+- Rejeu K2 : pas encore d'ARRIVÉE.
