@@ -1825,14 +1825,28 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
             `${e.anker} : ${b.datei} ne dit plus « ${b.erwartet} » — la citation a dérivé`).toBe(true);
         }
       }
-      // ET LA CELLULE RESTE ROUGE : nommer n'est pas repeindre.
+      // ET LA CELLULE SUIT SA PREUVE : nommer n'est pas repeindre.
+      // 07.11.2026 (K12, train 24) — la garde figeait « FAIL » comme une
+      // DONNÉE. La course 10 (a564b526a) a rejoué le geste : la ligne citée
+      // (`BEWEIS-BANC-2026-12-04.jsonl:68`) dit maintenant PASS par le
+      // détecteur corrigé (code D5, deux sorties réelles). Le registre qui
+      // la recopie ne repeint rien ; c'est la garde qui mentait. Ce qui est
+      // gardé reste la loi : la cellule vaut le verdict de SA ligne de
+      // preuve, jamais celui que la déclaration suggérerait — et la
+      // déclaration n'est lue par AUCUNE dérivation (grep de
+      // register-spalten.mjs : une seule occurrence, la sienne).
       const abdeckungPfad = join(RACINE_PROJEKT, "src", "diagnose", "seiten-abdeckung.json");
       const abdeckung = existsSync(abdeckungPfad)
         ? JSON.parse(readFileSync(abdeckungPfad, "utf8")) : { zeilen: [] };
       const z = (abdeckung.zeilen || []).find((x) => x.anker === e.anker);
-      if (z && z.banc) {
+      if (z && z.banc && z.banc.beweis && z.banc.beweis.datei) {
+        const zeilen = beweisZeilen(z.banc.beweis.datei);
+        const roh = zeilen[z.banc.beweis.zeile - 1];
+        expect(roh, `${e.anker} : la preuve citée ${z.banc.beweis.datei}:${z.banc.beweis.zeile} n'existe pas`).toBeTruthy();
+        const zeile = JSON.parse(roh);
+        expect(zeile.id, `${e.anker} : la ligne citée ne porte pas le geste cité`).toBe(z.banc.beweis.geste);
         expect(z.banc.stand,
-          `${e.anker} : le registre a été repeint — un comportement décidé se NOMME, il ne se blanchit pas`).toBe("FAIL");
+          `${e.anker} : le registre ne suit plus sa preuve — un comportement décidé se NOMME, il ne se blanchit pas`).toBe(zeile.verdict);
       }
     }
   });

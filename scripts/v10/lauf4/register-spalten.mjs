@@ -1495,6 +1495,56 @@ function folgeZelle(tore, k, zellen, nurLesend) {
 }
 
 /**
+ * 07.11.2026 (K12, train 24) — « NICHT GESPIELT » SE MOTIVE, IL NE SE TAIT PAS.
+ *
+ * Mesuré sur la tête 39f14f7cc : 199 cellules banc et 468 cellules écran de
+ * la Seitenabdeckung valaient `{ stand: "nicht gespielt" }`, sans un mot. Le
+ * §11 du concept veut un registre « sans trou non motivé » : un « pas joué »
+ * muet ne dit ni s'il attend la phase F, ni si la recette l'a déclaré non
+ * jouable, ni si aucun geste ne le porte. Le motif est DÉRIVÉ des preuves et
+ * du Drehbuch, jamais écrit à la main, et il ne change PAS l'état : la
+ * cellule reste « nicht gespielt », le motif dit seulement pourquoi.
+ *
+ *   kein Geste ........ aucun geste du Drehbuch ne porte la fonction (phase B)
+ *   nicht spielbar .... la recette a écrit le geste NON JOUÉ, avec son motif
+ *   veraltet .......... la seule preuve date d'un geste qui a changé depuis
+ *   wartet ............ aucun jour de ses gestes n'a de fichier de preuve de
+ *                       ce côté : à l'écran, « en attente phase F »
+ *   ohne Zeile ........ ses jours ont un fichier, ses gestes n'y ont aucune
+ *                       ligne (banc : le rejeu ne l'a pas joué ; écran : le
+ *                       joueur ne l'a pas rapporté)
+ */
+export const WARUM_OFFEN = Object.freeze(["kein Geste", "nicht spielbar", "veraltet", "wartet", "ohne Zeile"]);
+
+const tagAusDatei = (n) => { const m = String(n).match(/(\d{4}-\d{2}-\d{2})\.jsonl$/); return m ? m[1] : null; };
+
+export function warumOffen(anker, seite, { zeilenJe, gestenJe, tageGespielt }) {
+  const zeilen = zeilenJe.get(anker) || [];
+  const frisch = zeilen.filter((z) => !z.veraltet);
+  if (frisch.length) {
+    const letzte = [...frisch].sort((a, b) => (spaeter(a, b) ? -1 : spaeter(b, a) ? 1 : 0))[0];
+    return {
+      art: "nicht spielbar",
+      grund: letzte.grund || `la recette a écrit « ${letzte.roh || "?"} » sans motif`,
+      beweis: { geste: letzte.id, datei: letzte.datei, zeile: letzte.zeile, statut: letzte.roh || "" },
+    };
+  }
+  if (zeilen.length) {
+    const z = zeilen[zeilen.length - 1];
+    return { art: "veraltet", beweis: { geste: z.id, datei: z.datei, zeile: z.zeile } };
+  }
+  const gesten = gestenJe.get(anker) || [];
+  if (!gesten.length) return { art: "kein Geste" };
+  const tage = [...new Set(gesten.map((g) => g.tag).filter(Boolean))].sort();
+  const gespielt = tage.filter((t) => tageGespielt.has(t));
+  if (!gespielt.length) {
+    return { art: "wartet", ...(seite === "ecran" ? { phase: "F" } : {}), tage };
+  }
+  const offen = gesten.filter((g) => tageGespielt.has(g.tag)).map((g) => g.id).sort();
+  return { art: "ohne Zeile", gesten: offen.length, beispiele: offen.slice(0, 3), tage: gespielt };
+}
+
+/**
  * La Seitenabdeckung à deux colonnes de plus. `result` reste ce qu'il est
  * (la campagne de septembre et du bloc BE, jusqu'au 08.10) ; `banc` et
  * `ecran` viennent du LAUF 4 seulement ; `tore` nomme les portes de la
@@ -1522,7 +1572,30 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     proSeite[s] = { treffer, verwaist, zellen: tz.zellen, ohneTor: tz.ohneTor };
   }
   const toreJe = toreJeFunktion(anker, beweise);
+  // Ce qu'il faut pour MOTIVER un « nicht gespielt » (warumOffen).
+  const gestenJe = new Map();
+  for (const g of beweise.drehbuch || []) {
+    for (const a of funktionsAnker({ deckt: g.deckt || [], be: [] })) {
+      if (!bekannt.has(a)) continue;
+      if (!gestenJe.has(a)) gestenJe.set(a, []);
+      gestenJe.get(a).push(g);
+    }
+  }
+  const warumKontext = {};
+  for (const s of SEITEN) {
+    const zeilenJe = new Map();
+    for (const z of beweise[s].letzte) {
+      for (const a of funktionsAnker(z)) {
+        if (!bekannt.has(a)) continue;
+        if (!zeilenJe.has(a)) zeilenJe.set(a, []);
+        zeilenJe.get(a).push(z);
+      }
+    }
+    const tageGespielt = new Set((beweise[s].dateien || []).map(tagAusDatei).filter(Boolean));
+    warumKontext[s] = { zeilenJe, gestenJe, tageGespielt };
+  }
   const summe = { banc: leererZaehler(), ecran: leererZaehler(), beideGruen: 0 };
+  const summeWarum = { banc: {}, ecran: {} };
   const unbekannteTore = new Set();
   const neu = zeilen.map((z) => {
     const ztore = [...(toreJe.get(z.anker) || [])].sort();
@@ -1531,7 +1604,15 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     const schreibTore = bekannteTore.filter((t) => schreibt.get(t));
     const nurLesend = bekannteTore.length > 0 && schreibTore.length === 0;
     const row = { ...z };
-    for (const s of SEITEN) { row[s] = zelle(proSeite[s].treffer.get(z.anker) || []); zaehle(summe[s], row[s]); }
+    for (const s of SEITEN) {
+      row[s] = zelle(proSeite[s].treffer.get(z.anker) || []);
+      if (row[s].stand === OFFEN) {
+        row[s] = { ...row[s], warum: warumOffen(z.anker, s, warumKontext[s]) };
+        const art = row[s].warum.art;
+        summeWarum[s][art] = (summeWarum[s][art] || 0) + 1;
+      }
+      zaehle(summe[s], row[s]);
+    }
     if (row.banc.stand === PASS && row.ecran.stand === PASS) summe.beideGruen++;
     row.tore = ztore;
     const folgen = {};
@@ -1547,6 +1628,7 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
   return {
     zeilen: neu,
     summe,
+    summeWarum,
     quellen,
     verwaist: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].verwaist])),
     unbekannteTore: [...unbekannteTore].sort(),
