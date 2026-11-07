@@ -272,8 +272,10 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
     // Stammdaten, avec LE MÊME nom : il ne peut pas y avoir d'écart.
     expect(APP, "la vue empruntée passe le NOM choisi au menu")
       .toContain("<MA {...shared} name={viewAsMa} viewAs");
-    expect(APP, "et la vue MA résout ce nom par maByName, comme la porte")
-      .toContain("const me=maByName(data.stammdaten,name);");
+    // LAUF 4 · ma-erreichbarkeit (tour 2, bloquant 2) : `me` passe par meineFiche — le maId de la
+    // SESSION d'abord, mais JAMAIS sous viewAs : la vue empruntée retombe sur maByName(nom), comme la porte.
+    expect(APP, "et la vue MA résout ce nom par maByName, comme la porte (viewAs : pas de maId de session)")
+      .toContain("const me=meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id);");
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
       .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
