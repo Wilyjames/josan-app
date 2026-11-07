@@ -110,3 +110,6 @@ Tête : coord/ps01-conf2-t23 (base origin/k3/deploy-t23 @ 4c2e0cfca). coord/ps01
   données à A dans le RENDU, à poser quand droits-fuites et 20261107180000 se rencontrent. Bancs-gardes droits-fuites : absents de la base.
 - 07.11 · PS-03 ACCEPTÉ par A.rel-droits (bus 76n2, preuve coord/preuves-ps03-a f9da39461). Train : 120600 + 150200 (mae) avant 180100 ;
   retirer « BASE A » au rebase si mae est dans le train. Cron 06:41 UTC à activer par A (staging puis prod). PS-02/PS-05 : verdict attendu.
+- 07.11 · VERDICT A.rel-droits (0gaz) : PS-01/02/03/05 ACCEPTÉS sur 16744ac64.
+- 07.11 · rouge t24 (caa4fb306) b1 « Bert conf2 » : banc faux (Schicht passée confirmée par le MA, sans snap ; « ok » hors liste).
+  Fixture b1 (2 lignes, données) livrée sur coord/ps01-t24-fixture 7c50294ed ; migration 180000 inchangée ; gardes droits-fuites 184/184.
