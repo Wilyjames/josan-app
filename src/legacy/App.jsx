@@ -21329,14 +21329,14 @@ function MaStunden({data,name,befund,onZuSchicht,onZuUrlaub}){ // 22.10, ordre d
         const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;   // Audit 03-M1 : Urlaub, Krank, Feiertag in einer geleisteten Woche werden gutgeschrieben (1/5 der Vertragswoche je Werktag ohne Schicht)
   const urlaubV5={jahr:yr,anspruch:anz.wert==null?null:total,genommen:usedThis,gebucht:genU.gebucht,verdraengt:genU.verdraengt,verdraengtTitel:genU.tage.map(t=>t.tag+" → "+t.statt).join(" · "),
     uebertrag,rest:restA.unbekannt?null:rest,restUnbekannt:!!restA.unbekannt,saldo,gutschrift:gs.minuten,gutschriftTitel:gs.tage.map(t=>t.tag+" "+tt(t.art)).join(" · "),
-    vertragH:sk.fehlt?ziel:sk.von,kontoLabel:skLbl,hinweis:skFehlt||null,kontoNet};
+    vertragH:sk.fehlt?ziel:sk.von,kontoLabel:skLbl,hinweis:skFehlt||null,kontoNet,
+    // W3b (27.10.2026, sombre à 360 px) : soldes verts = jeton du thème, ambre/rouge par kvFarbe — faits ICI, le module les applique.
+    restStil:{color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"},saldoStil:{color:saldo>=0?"var(--green)":kvFarbe(C.red)},saldoWert:<b style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</b>};
   return(<MaStundenV5 teil={teil} karte={befund} proWoche={proWoche} gesamt={{label:zr.label,net:qNet}} urlaub={urlaubV5}
     onZuSchicht={onZuSchicht} onUrlaub={onZuUrlaub}/>);   // décision A (b, 07.11) : « Urlaub beantragen » = porte de NAVIGATION vers Anträge, aucun set* (n303 ⑳)
   // Lignes libérées par d-1 (App.jsx reste à 22520, condition de A) : l'ancien
   // rendu (geld-hero, seg2, Sec VERLAUF / NETTO-STUNDEN JE WOCHE / URLAUB &
   // STUNDENKONTO) est remplacé par MaStundenV5 ; l'historique git le garde.
-  //
-  //
   //
   //
   //

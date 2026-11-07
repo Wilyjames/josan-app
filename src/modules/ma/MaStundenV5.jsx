@@ -44,7 +44,7 @@ export const STUNDEN_V5_CSS = `
 .std5 .s5-kpi b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .std5 .s5-kpi span{font-size:11.5px;color:var(--tx-muted,#6b7280);line-height:1.3;overflow-wrap:break-word}
 @media (max-width:420px){.std5 .s5-row{gap:8px;padding:10px 12px}.std5 .s5-row+.s5-row:before{left:12px;right:12px}.std5 .s5-mst{font-size:10.5px;padding:2px 7px}.std5 .s5-hh{min-width:38px;font-size:14px}.std5 .s5-kpis{gap:6px}.std5 .s5-kpi{padding:10px 8px}.std5 .s5-kpi small{font-size:10px;letter-spacing:0}.std5 .s5-kpi b{font-size:18px}}
-.std5 .s5-kpi.g b{color:var(--green,#2A6B45)}
+.std5 .s5-kpi.g b{color:var(--green)}
 .std5 .s5-kpi.r b,.std5 .s5-kpi.r span{color:var(--red,#B42318)}
 .std5 .s5-kpi.r span{font-weight:600}
 .std5 .s5-card{background:var(--flaeche,#fff);border:1px solid var(--linie,#e8e4da);border-radius:16px;min-width:0;color:var(--tinte,#1b1f27)}
@@ -69,7 +69,7 @@ export const STUNDEN_V5_CSS = `
 .std5 .s5-tx small{display:block;font-size:12px;color:var(--tx-muted,#6b7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .std5 .s5-hh{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;flex:none}
 .std5 .s5-mst,.s5-sheet .s5-mst{flex:none;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--flaeche-tief,#f2efe8);color:var(--tx-muted,#6b7280)}
-.std5 .s5-mst.g{background:rgba(42,107,69,.12);color:var(--green,#2A6B45)}
+.std5 .s5-mst.g{background:rgba(42,107,69,.12);color:var(--green)}
 .std5 .s5-mst.o{background:var(--rf-ma-gold-fl,#F8EFD8);color:var(--rf-ma-gold-tx,#8A6A1F)}
 .std5 .s5-mst.r{background:rgba(180,35,24,.1);color:var(--red,#B42318)}
 .std5 .s5-none{padding:8px 16px 14px;color:var(--tx-muted,#6b7280);font-size:13px}
@@ -90,7 +90,7 @@ export const STUNDEN_V5_CSS = `
 .std5 .s5-ur{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:14px}
 .std5 .s5-ur span{flex:1;min-width:140px;color:var(--tx-body,#374151)}
 .std5 .s5-ur b{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
-.std5 .s5-ur b.gr{color:var(--green,#2A6B45)}
+.std5 .s5-ur b.gr{color:var(--green)}
 .std5 .s5-ur b.rt{color:var(--red,#B42318)}
 .std5 .s5-ur.sep{border-top:1px solid var(--linie-weich,#efece5);padding-top:10px;margin-top:2px}
 .std5 .s5-ur .s5-mst{font-size:10.5px}
@@ -277,10 +277,10 @@ export default function MaStundenV5({ teil, karte = null, proWoche = [], gesamt 
   const kpis = (
     <div className="s5-kpis">
       <div className={"s5-kpi" + (saldo >= 0 ? " g" : " r")} data-testid="ma-stunden-kpi-konto"><small>{trenn(tt("Stundenkonto"))}</small>
-        <b>{saldo >= 0 ? "+" : "−"}{fmtH(Math.abs(saldo))} h</b>
+        <b style={u.saldoStil || undefined}>{saldo >= 0 ? "+" : "−"}{fmtH(Math.abs(saldo))} h</b>
         <span>{tt("Vertrag")} {u.vertragH || 40} h/{tt("Woche")}{u.gutschrift > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(u.gutschrift)} h` : ""}</span></div>
       <div className="s5-kpi" data-testid="ma-stunden-kpi-urlaub"><small>{trenn(tt("Resturlaub"))}</small>
-        <b>{u.restUnbekannt || u.rest == null ? "—" : `${u.rest} ${tt("Tage")}`}</b>
+        <b style={u.restStil || undefined}>{u.restUnbekannt || u.rest == null ? "—" : `${u.rest} ${tt("Tage")}`}</b>
         <span>{tt("Stand Urlaubs-Verwaltung")}</span></div>
       <button type="button" className={"s5-kpi" + (fehlt ? " r" : "")} onClick={zeigeFehlt} disabled={!fehlt} data-testid="ma-stunden-kpi-fehlt"><small>{tt("Ist-Zeit fehlt")}</small>
         <b>{fehlt}</b><span>{fehlt ? tt("Jetzt nachtragen ›") : tt("alles erfasst")}</span></button>
@@ -325,10 +325,10 @@ export default function MaStundenV5({ teil, karte = null, proWoche = [], gesamt 
         <div className="s5-ur"><span>{tt("Genommen")} {u.jahr}</span><b>{u.genommen ?? 0} {tt("Tage")}
           {u.verdraengt > 0 && <i className="s5-mst" title={u.verdraengtTitel || ""}>{tt("gebucht")} {u.gebucht} · −{u.verdraengt} {tt("verdrängt")}</i>}</b></div>
         <div className="s5-ur"><span>{tt("Resturlaub verfügbar")}</span>
-          <b className={u.restUnbekannt ? "" : "gr"} title={u.restUnbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}>{u.restUnbekannt || u.rest == null ? "—" : `${u.rest} ${tt("Tage")}`}</b></div>
+          <b className={u.restUnbekannt ? "" : "gr"} style={u.restStil || undefined} title={u.restUnbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}>{u.restUnbekannt || u.rest == null ? "—" : `${u.rest} ${tt("Tage")}`}</b></div>
         {u.anspruch > 0 && <div className="s5-ubar" aria-hidden="true"><i style={{ width: `${anteil(u.genommen || 0)}%` }}/></div>}
         <div className="s5-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {u.kontoLabel}</span>
-          <b className={saldo >= 0 ? "gr" : "rt"}>{saldo >= 0 ? "+" : "−"}{fmtH(Math.abs(saldo))} h</b></div>
+          {u.saldoWert || <b className={saldo >= 0 ? "gr" : "rt"}>{saldo >= 0 ? "+" : "−"}{fmtH(Math.abs(saldo))} h</b>}</div>
         {u.gutschrift > 0 && <div className="s5-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift" title={u.gutschriftTitel || ""}>{fmtH(u.gutschrift)} h</b></div>}
         <div className="s5-ur"><span>{tt("Vertrag")}</span><b>{u.vertragH || 40} h/{tt("Woche")}</b></div>
         {u.hinweis}

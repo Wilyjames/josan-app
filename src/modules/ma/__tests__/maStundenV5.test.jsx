@@ -126,6 +126,16 @@ describe("MaStundenV5 · l'écran", () => {
     expect(c).not.toContain("Im Plan öffnen");
   });
 
+  it("⑮ W3b : les couleurs des soldes viennent de MaStunden (jeton du thème, kvFarbe) et sont appliquées", () => {
+    const h = html({ urlaub: { ...urlaub, restStil: { color: "var(--green)" }, saldoStil: { color: "#c00" },
+      saldoWert: <b data-testid="saldo-app" style={{ color: "#c00" }}>−1:00 h</b> } });
+    expect(h).toContain('data-testid="saldo-app"');
+    expect(h.match(/style="color:var\(--green\)"/g)).toHaveLength(2);   // KPI Resturlaub + ligne Resturlaub
+    expect(h).toMatch(/data-testid="ma-stunden-kpi-konto"[\s\S]*?<b style="color:#c00">/);
+    const src = readFileSync(join(process.cwd(), "src/modules/ma/MaStundenV5.jsx"), "utf8");
+    expect(src).not.toMatch(/var\(--green,/);   // aucune valeur claire figée derrière le jeton
+  });
+
   it("⑪ aucun calcul de paie dans le module (le reflet vient de MaStunden)", () => {
     const src = readFileSync(join(process.cwd(), "src/modules/ma/MaStundenV5.jsx"), "utf8") + readFileSync(join(process.cwd(), "src/modules/ma/maStundenV5Logik.js"), "utf8");
     const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
