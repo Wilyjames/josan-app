@@ -991,7 +991,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                   {/* 🗂 Archivieren — REVERSIBLE, donc sans question de danger :
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
-                  <button data-anker="chefin-bericht-archivieren" className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+                  <button data-anker="chefin-bericht-archivieren" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
                   <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
@@ -1028,7 +1028,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 </div>
                 <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
-                  <button data-anker="chefin-bericht-wiederherstellen" className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
+                  <button data-anker="chefin-bericht-wiederherstellen" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
                 </div>
               </div>
             ))}

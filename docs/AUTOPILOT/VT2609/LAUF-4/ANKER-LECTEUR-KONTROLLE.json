@@ -1289,102 +1289,75 @@
    "vocabulaire": "fiche"
   },
   "kraftstoff-wieder-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:392, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "komponente": "LeitstandAnfragen",
-    "von": 392,
-    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:447), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:392, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-wieder-oeffnen"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-freigabe-korrigieren": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:395, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "komponente": "LeitstandAnfragen",
-    "von": 395,
-    "quoi": "le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:395, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-freigabe-korrigieren"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-belegverlust": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329) — src/modules/kraftstoff/components/LeitstandBelege.jsx:321, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 321,
-    "quoi": "le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:357), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329) — src/modules/kraftstoff/components/LeitstandBelege.jsx:321, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-belegverlust"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-aufrechnung": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case « Aufrechnung freigeschaltet », cochee par le Mitarbeiter — src/modules/kraftstoff/components/LeitstandBelege.jsx:510, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 510,
-    "quoi": "la case « Aufrechnung freigeschaltet », cochee par le Mitarbeiter"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:577), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case « Aufrechnung freigeschaltet », cochee par le Mitarbeiter — src/modules/kraftstoff/components/LeitstandBelege.jsx:510, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-aufrechnung"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-lohnabzug-vorschlagen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait) — src/modules/kraftstoff/components/LeitstandBelege.jsx:529, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 529,
-    "quoi": "le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:607), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait) — src/modules/kraftstoff/components/LeitstandBelege.jsx:529, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-lohnabzug-vorschlagen"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-tankbeleg-pruefen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173) — src/modules/kraftstoff/components/LeitstandBelege.jsx:165, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "komponente": "LeitstandBelege",
-    "von": 165,
-    "quoi": "LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:201), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173) — src/modules/kraftstoff/components/LeitstandBelege.jsx:165, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-tankbeleg-pruefen"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-rueckzahlung-anfordern": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Rückzahlung anfordern » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:116, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-    "komponente": "LeitstandRueckzahlungen",
-    "von": 116,
-    "quoi": "le bouton « ↩ Rückzahlung anfordern »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Rückzahlung anfordern » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:116, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-rueckzahlung-anfordern"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-rueckzahlung-erledigen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-    "komponente": "LeitstandRueckzahlungen",
-    "von": 193,
-    "quoi": "les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-rueckzahlung-erledigen"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-nicht-zurueckgezahlt": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:196, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-    "komponente": "LeitstandRueckzahlungen",
-    "von": 196,
-    "quoi": "le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:196, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-nicht-zurueckgezahlt"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-belegverlust-zuruecknehmen": {
@@ -1596,14 +1569,11 @@
    "vocabulaire": "fiche"
   },
   "fg-regeln": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:170. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
-    "komponente": "FgStatistik",
-    "von": 170,
-    "quoi": "le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgStatistik.jsx:182), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:170. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "anker": [
+    "fg-regeln"
+   ],
    "vocabulaire": "fiche"
   },
   "fg-fahrt-loeschen": {
@@ -1967,14 +1937,11 @@
    "vocabulaire": "fiche"
   },
   "statistiker-kostenmodell-aendern": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) — src/modules/statistik/components/StatistikBereich.jsx:834. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
-   "poser": {
-    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "komponente": "StatistikBereich",
-    "von": 834,
-    "quoi": "le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/KostenInventar.jsx:165), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) — src/modules/statistik/components/StatistikBereich.jsx:834. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
+   "anker": [
+    "statistiker-kostenmodell-aendern"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-kostenmodell-standard": {

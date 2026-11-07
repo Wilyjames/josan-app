@@ -620,7 +620,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
             {tt("Notiz (erklärend)")}
             <input className="inp w-text" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tt("z. B. Diesel, besondere Fahrt…")} disabled={busy} />
           </label>
-          <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+          <input ref={tbFile} type="file" accept="image/*,application/pdf" data-anker="kraftstoff-postfach-datei" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
           <button className="btn-dark sm" data-anker="kraftstoff-postfach-hochladen" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
@@ -1322,7 +1322,7 @@ export default function BaustellenPostfach(props) {
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: "var(--st-gefahr)" }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-datei-loeschen" style={{ color: "var(--st-gefahr)" }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
 
           {/* ============================================================
               30.09.2026 · Wortlaut 266 — LE MÊME DOSSIER, VU D'ICI.
@@ -1389,7 +1389,7 @@ export default function BaustellenPostfach(props) {
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
             </div>);})}
           {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-rechnung-manuel-zeitraum-anr" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
