@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T21:08:11.234Z",
+ "erzeugtAm": "2026-11-07T21:35:35.969Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3172,
+  "ancresDansLeCode": 3173,
   "vues": 76,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -21087,27 +21087,27 @@
    {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 85
+    "zeile": 87
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 81
+    "zeile": 83
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 76
+    "zeile": 78
    },
    {
     "anker": "chat.reaktion.chip",
@@ -21152,72 +21152,72 @@
    {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 220
+    "zeile": 221
    },
    {
     "anker": "ma-chat.anhaengen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 692
+    "zeile": 693
    },
    {
     "anker": "ma-chat.anhaengen.dokument",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 696
+    "zeile": 697
    },
    {
     "anker": "ma-chat.anhaengen.galerie",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 697
+    "zeile": 698
    },
    {
     "anker": "ma-chat.anhaengen.kamera",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 694
+    "zeile": 695
    },
    {
     "anker": "ma-chat.antraege",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 544
+    "zeile": 545
    },
    {
     "anker": "ma-chat.fil.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 239
+    "zeile": 240
    },
    {
     "anker": "ma-chat.lesung-zuruecknehmen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 552
+    "zeile": 553
    },
    {
     "anker": "ma-chat.nachricht-bearbeiten.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 621
+    "zeile": 622
    },
    {
     "anker": "ma-chat.nachricht-speichern.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 641
+    "zeile": 642
    },
    {
     "anker": "ma-chat.nachricht-text.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 637
+    "zeile": 638
    },
    {
     "anker": "ma-chat.nachricht-zurueckziehen.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 623
+    "zeile": 624
    },
    {
     "anker": "ma-chat.nachricht.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 605
+    "zeile": 606
    },
    {
     "anker": "ma-chat.vollbild",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 546
+    "zeile": 547
    },
    {
     "anker": "ma-einreichen",
@@ -21252,22 +21252,22 @@
    {
     "anker": "ma-team.neu",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 322
+    "zeile": 323
    },
    {
     "anker": "ma-team.neu.abt.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 339
+    "zeile": 340
    },
    {
     "anker": "ma-team.neu.blatt",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 325
+    "zeile": 326
    },
    {
     "anker": "ma-team.neu.bst.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 329
+    "zeile": 330
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -23171,27 +23171,32 @@
    {
     "anker": "ma-material-scan",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 201
+    "zeile": 202
    },
    {
     "anker": "material-ma-mein-verlauf",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 448
+    "zeile": 450
    },
    {
     "anker": "material-ma-mitnehmen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 595
+    "zeile": 597
+   },
+   {
+    "anker": "material-ma-puce-",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 426
    },
    {
     "anker": "material-ma-rueckgabe-einreichen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 432
+    "zeile": 434
    },
    {
     "anker": "material-ma-uebergabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 308
+    "zeile": 309
    },
    {
     "anker": "material.baustellen-ausgabe",
@@ -23216,12 +23221,12 @@
    {
     "anker": "mitarbeiter-material-uebergabe",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 214
+    "zeile": 215
    },
    {
     "anker": "mitarbeiter-material-zurueck",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 662
+    "zeile": 664
    },
    {
     "anker": "pdf-seiten",
@@ -31825,27 +31830,27 @@
    {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 85
+    "zeile": 87
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 81
+    "zeile": 83
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 76
+    "zeile": 78
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -40056,7 +40061,7 @@
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 67
+      "zeile": 68
      },
      {
       "anker": "chat.reaktion.chip",
@@ -40076,22 +40081,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 220
+      "zeile": 221
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 692
+      "zeile": 693
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 696
+      "zeile": 697
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 697
+      "zeile": 698
      }
     ]
    },
@@ -40144,7 +40149,7 @@
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 67
+      "zeile": 68
      },
      {
       "anker": "chat.reaktion.chip",
@@ -40164,22 +40169,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 220
+      "zeile": 221
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 692
+      "zeile": 693
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 696
+      "zeile": 697
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 697
+      "zeile": 698
      }
     ]
    }
