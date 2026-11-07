@@ -8,7 +8,7 @@
 //  ajoutée après l'envoi.
 //
 //  ① PARITÉ : sur la même matrice, le juge SQL schicht_bestaetigbar_fuer_ma
-//    rend exactement ce que rend le client (`schichtFreigegeben && zelleSichtbar`).
+//    rend exactement ce que rend le client (`schichtFreigegeben && zelleBestaetigbar`).
 //  ② RPC : sans le fichier, elle confirme les Schichten cachées (ROUGE) ;
 //    avec, seulement les visibles.
 //  ③ Rejouable ×2 ; search_path fixé ; aucun EXECUTE client sur le juge ;
@@ -20,7 +20,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
-import { schichtFreigegeben, zelleSichtbar } from "../planSenden.js";
+import { schichtFreigegeben, zelleBestaetigbar } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -84,7 +84,7 @@ const bestaetigtTage = async (db) => (await db.query(`select extract(isodow from
 //  Le client, pour une case : confirmable ssi envoyée ET visible.
 const jsBestaetigbar = (w, d, ws, heute) =>
   schichtFreigegeben({ tag: w.tag, monday: w.monday, name: NAME, waState: ws, heute })
-  && zelleSichtbar({ week: w, block: w.blocks[0], d, zellName: NAME, waState: ws, heute });
+  && zelleBestaetigbar({ week: w, block: w.blocks[0], d, zellName: NAME, waState: ws, heute });
 
 describe("① parité : le juge SQL rend ce que rend le client", () => {
   let db;

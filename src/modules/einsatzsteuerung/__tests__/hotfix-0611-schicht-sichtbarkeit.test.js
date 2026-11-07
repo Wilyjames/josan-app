@@ -24,7 +24,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { weltFuerMa, zelleSichtbar, schichtFreigegeben, planSendenLage } from "../planSenden.js";
+import { weltFuerMa, zelleSichtbar, zelleBestaetigbar, schichtFreigegeben, planSendenLage } from "../planSenden.js";
 import { wKey, faelligeVon, offeneVon } from "../../bestaetigung/logic.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { naechsteAktion } from "../../ma/maPlanLogik.js";
@@ -74,7 +74,7 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
   });
   it("(b) semaine ENTIÈREMENT passée jamais envoyée → visible (lecture seule)", () => {
     const m = weltFuerMa(welt(VERGANGEN), ANNA, {}, HEUTE);
-    expect(m.weeks[0]).toBe(VERGANGEN);
+    expect(m.weeks[0].tag).toBe(VERGANGEN.tag);   // 07.11 : la semaine porte désormais nurLesenIds
     expect(annaZellen(m.weeks[0])[0].gemeldet).toBe(ANNA);
   });
   it("(b) la frontière est le dimanche de la semaine : le dimanche même, elle est encore « en cours »", () => {
@@ -117,7 +117,10 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
     expect(annaZellen(weltFuerMa(welt(importiert), ANNA, {}, HEUTE).weeks[0]).slice(0, 3)).toEqual([{}, {}, {}]);
     expect(planSendenLage({ week: importiert, waState: {}, stammdaten: STAMM }).offen).toContain(ANNA);
   });
-  it("Schicht AJOUTÉE après l'envoi → invisible jusqu'au renvoi ; le bouton la compte (veraltet)", () => {
+  //  07.11.2026 (hotfix intérimaire, Wilfrid) : une Schicht d'une semaine envoyée ne disparaît plus ;
+  //  datée après l'envoi, elle se VOIT mais n'est pas confirmable avant le renvoi. La copie envoyée
+  //  (lot B « Plan senden ») rendra à nouveau invisible la seule modification.
+  it("Schicht AJOUTÉE après l'envoi → visible mais NON confirmable jusqu'au renvoi ; le bouton la compte (veraltet)", () => {
     const envoi = "2026-11-03T18:00:00.000Z";
     //  jeudi (d=3) ajouté le 04.11 à 10:00, APRÈS l'envoi du 03.11
     const w = woche(LAUFEND.tag, LAUFEND.monday, { 3: "2026-11-04T10:00:00.000Z" });
@@ -125,7 +128,8 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
     w.blocks[0].pers[0].perDay[3] = { gemeldet: ANNA, funktion: "SAS" };
     const ws = gesendet(w, envoi);
     const m = weltFuerMa(welt(w), ANNA, ws, HEUTE);
-    expect(annaZellen(m.weeks[0])[3], "la Schicht ajoutée n'existe pas pour lui").toEqual({});
+    expect(annaZellen(m.weeks[0])[3].gemeldet, "visible (hotfix 07.11)").toBe(ANNA);
+    expect(offeneVon(m.weeks[0], ANNA, new Map()).map((e) => e.tag), "mais pas à confirmer").not.toContain(3);
     expect(annaZellen(m.weeks[0])[0].gemeldet, "ce qui a été envoyé reste").toBe(ANNA);
     const lage = planSendenLage({ week: w, waState: ws, stammdaten: STAMM });
     expect(lage.zuSenden, "Plan senden le renverra").toContain(ANNA);
@@ -139,9 +143,10 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
     const ws = gesendet(w, "2026-11-01T18:00:00.000Z");
     expect(annaZellen(weltFuerMa(welt(w), ANNA, ws, HEUTE).weeks[0])[0].gemeldet).toBe(ANNA);
     expect(zelleSichtbar({ week: w, block: w.blocks[0], d: 0, zellName: ANNA, waState: ws, heute: HEUTE })).toBe(true);
-    //  … mais le même changement sur aujourd'hui (d=2) la cache
+    //  … et le même changement sur aujourd'hui (d=2) : visible (07.11), mais plus confirmable
     const w2 = woche(LAUFEND.tag, LAUFEND.monday, { 2: "2026-11-04T10:00:00.000Z" });
-    expect(zelleSichtbar({ week: w2, block: w2.blocks[0], d: 2, zellName: ANNA, waState: ws, heute: HEUTE })).toBe(false);
+    expect(zelleSichtbar({ week: w2, block: w2.blocks[0], d: 2, zellName: ANNA, waState: ws, heute: HEUTE })).toBe(true);
+    expect(zelleBestaetigbar({ week: w2, block: w2.blocks[0], d: 2, zellName: ANNA, waState: ws, heute: HEUTE })).toBe(false);
   });
   it("une Schicht datée AVANT l'envoi reste visible (égalité comprise)", () => {
     const w = woche(LAUFEND.tag, LAUFEND.monday, { 2: "2026-11-01T18:00:00.000Z", 1: "2026-11-01T17:00:00.000Z" });
@@ -171,7 +176,8 @@ describe("B · aucune Bestätigung d'une Schicht non envoyée — passé compris
   });
   it("(b) semaine passée non envoyée : visible, JAMAIS bestätigbar", () => {
     const sicht = weltFuerMa(welt(VERGANGEN), ANNA, {}, HEUTE).weeks[0];
-    expect(offeneVon(sicht, ANNA, new Map()).length, "elle se voit").toBe(3);
+    expect(annaZellen(sicht).filter((z) => z && z.gemeldet === ANNA).length, "elle se voit").toBe(3);
+    expect(offeneVon(sicht, ANNA, new Map()).length, "rien à confirmer (07.11)").toBe(0);
     expect(schichtFreigegeben({ tag: VERGANGEN.tag, monday: VERGANGEN.monday, name: ANNA, waState: {}, heute: HEUTE }),
       "la porte de la semaine reste fermée").toBe(false);
     const l = wochenplanListe(sicht, ANNA, new Map(), { now: AM });

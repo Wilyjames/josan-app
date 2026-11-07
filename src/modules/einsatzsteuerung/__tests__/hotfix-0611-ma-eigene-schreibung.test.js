@@ -5,7 +5,7 @@
 //  Le chemin : le Mitarbeiter change la quantité de son matériel
 //  (MaterialMaBereich.jsx → updateWeek) → `planungRepository.writeWeek`
 //  → `planStandStempeln` réestampe le jour du Kasten (le matériel du jour est
-//  dans `schichtInhalt`) → `stand.am` > l'heure d'envoi → `zelleSichtbar`
+//  dans `schichtInhalt`) → `stand.am` > l'heure d'envoi → `zelleBestaetigbar`
 //  vide SA case (et celle de ses collègues du même jour), et `planSendenLage`
 //  le compte « veraltet ».
 //
@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { planStandStempeln } from "../../../lib/planStand.js";
 import { standNormalisieren, planAm } from "../../../lib/schichtStand.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
-import { zelleSichtbar, weltFuerMa, planSendenLage } from "../planSenden.js";
+import { zelleBestaetigbar, weltFuerMa, planSendenLage } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -43,7 +43,7 @@ const woche = (menge = 2) => ({
   }],
 });
 const wa = (w) => ({ [wKey(w.tag, ANNA)]: GESENDET, [wKey(w.tag, BERND)]: GESENDET });
-const sichtbar = (w, name, d = 4) => zelleSichtbar({ week: w, block: w.blocks[0], d, zellName: name, waState: wa(w), heute: HEUTE });
+const sichtbar = (w, name, d = 4) => zelleBestaetigbar({ week: w, block: w.blocks[0], d, zellName: name, waState: wa(w), heute: HEUTE });
 
 describe("a) écriture du Mitarbeiter après l'envoi", () => {
   const alt = woche(2);
