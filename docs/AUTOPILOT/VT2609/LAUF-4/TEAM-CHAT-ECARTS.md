@@ -354,3 +354,22 @@ Auto-relance, filtres et « Alle Überfälligen erinnern » : T2-k / T2-h.
   - Faut-il changer le destinataire (règle d'accès, donc C.aud-droits), ou Verwaltung reçoit-elle seulement une copie ?
 
 **Découpage** : celui de §6.6, plus T2-l après T2-a (et après T2-k si la Lesebestätigung n'existe pas côté serveur).
+
+### 6.8 v19 (bus 08:38Z) et décision s6g1 — découpage de v18 / v19
+
+**s6g1 (A)** : l'échéance des rappels « Für dich » est portée par le SERVEUR, dans T2-k (Opus). La sous-plage de migrations sera donnée au démarrage de T2-k. Q9 est donc fermée.
+
+**Q12 resserrée (mesure)** : `ENTSCHEID_RECHT` (antraege/logic.js:323) fait déjà décider l'Urlaub par `verwaltung` (avec chefin, teamleiter, master, lohn). Le Krank est décidé par einsatzleiter, chefin, teamleiter et master, **sans** verwaltung. Le routage v16 « Krank → Verwaltung » n'est donc juste que pour la Krankmeldung *reçue* (message). La *décision* d'un Krank par la Verwaltung serait une règle d'accès changée : C.aud-droits, et arrêt avant toute pose.
+
+| Lot | Contenu | Serveur | Jeton App.jsx (à remesurer sur la base du lot) | Relecteurs |
+|---|---|---|---|---|
+| **T2-l « Mitteilungen → Team + Schwarzes Brett »** (v18) | Fils MA (TOPICS) repris par « Disposition » et les chats d'Abteilung ; fil épinglé « Schwarzes Brett » : Aushang, Zielgruppe, Lesebestätigung, « Wer hat nicht gelesen », X von Y, Erinnern ; côté MA « Gelesen & verstanden » | Lesebestätigung : à mesurer dans `anschlaege` ; Auto-Erinnerung par T2-k ; droit de publier inchangé (`roles.js:1340`) | L3459 : retirer `["msgs","Mitteilungen",I.mail]` ; L5824 : la vue `msgs` reste montée pour `pultFaden` (L4466) et `goto("msgs")` (L6357, L6385), ou est redirigée vers Team | C.rel-dt, B.design ; C.aud-droits si un droit bouge |
+| **T2-m « Anträge dans Team »** (v19, **Opus**) | Panneau Anträge : filtres, statut `statusInfo`, détail avec indication du plan, timeline ; Genehmigen / Ablehnen (motif) / In Prüfung / Rückfrage (texte jusqu'au MA) / « Im Plan tauschen » ; Vorschuss en lecture seule sans montant pour qui ne décide pas ; retour au MA (chat d'Abteilung, cloche, « Gesendet ») | Aucune migration si tous les gestes passent par l'existant (`antraegeRepository`, `tauschUmsetzen`, `vorschussAbziehen`, `SonstigeAntraegeBereich`) ; droits = `kannBearbeiten` / `ENTSCHEID_RECHT`, **inchangés** | L3459 : retirer `["antr","Anträge",I.inbox]` ; L5825 sq. : la vue `antr` (Antraege + SonstigeAntraegeBereich) devient le panneau Team, ou reste montée hors barre tant que la DÉCISION n'est pas prise | **C.aud-droits** (droits de décision), droits-fuites, Opus, relecteur antraege |
+
+**Ordre** : T2-a → T2-b + T2-c → T2-k → T2-g → T2-e → **T2-l** → **T2-m** → T2-f → T2-h → T2-j → T2-i.
+- T2-m vient après T2-e : un Antrag envoyé par « Einreichen » doit d'abord exister par le pont.
+- T2-l vient après T2-k : Auto-Erinnerung.
+
+**Un seul jeton L3459 pour T2-l et T2-m** : les deux retraits sont sur la même ligne. Je propose un jeton commun, posé par le dernier des deux lots, pour ne pas faire deux remplacements de la même ligne.
+
+**Finition v19** (MA : heure, pastille, double cadre ; Dispo : avatars de groupe, Anforderung à une personne) → T2-a pour la part MA déjà construite, le reste avec T2-k / T2-g.
