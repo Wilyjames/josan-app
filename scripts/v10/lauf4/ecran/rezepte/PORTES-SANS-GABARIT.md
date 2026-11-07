@@ -1131,3 +1131,37 @@ le lot d'un autre.
 quatre portes comptent comme couvertes, c'est à l'instrument de le dire : les
 deux gabarits de `durchfuehrung` les exécutent. La demande va à qui tient le
 compte des portes, pas au catalogue.
+
+## 07.11.2026 — PAQUET CET, PREMIER PAS (tête `39f14f7cc` + `coord/l4-cet-t24`, train 24 déployé)
+
+Mesuré par `node scripts/v10/lauf4/ecran/pruefen.mjs --rezepte rezepte` :
+- base `39f14f7cc` : 5 337 jouables, 565 à blanc, 1 400 à reprendre ;
+- après ce pas : **5 341 jouables, 541 à blanc, 1 396 à reprendre**, 0 faute de schéma, 0 gabarit refusé.
+
+**Quatre portes reçoivent leur gabarit.** Elles se désignent par leur TITRE, faute d'id écrivable : l'id du geste est de la prose. C'est la forme de `732e86269`.
+- `koordinationRepository.todoLoeschen` : vue `todosall`, la corbeille, le motif obligatoire, `bestaetige`.
+- `koordinationRepository.todoNachricht` : vue `todosall`, « 💬 Kommentare », le champ, Entrée.
+- `koordinationRepository.todoOrganisationAkzeptieren` : vue `ueberwachung`, un seul pas.
+- `koordinationRepository.todoOrganisationZurueckziehen` : vue `ueberwachung`, le motif, « Zurücknehmen », `bestaetige`.
+
+Les quatre exigent `titel`. Tant que la table FAKTEN (`kontrollen.mjs`, lot **K4**) ne le donne pas, leurs gestes sont REFUSÉS, cause `rezept`, clef nommée : cause (ii), à K4. Le titre est déjà écrit dans la prose de l'id, par exemple « Keine kritische Schicht unbestätigt » et « Keine Lohnfreigabe durch Dokumente ».
+
+**Deux gabarits repris de `l4c-cet` sont ALIGNÉS sur la base**, et ils perdent 6 « jouables » qui étaient de faux verts :
+- `koordinationRepository.berichtGelesen` ;
+- `koordinationRepository.berichtAnlageNachreichen`.
+
+Tous deux interpolaient `${eingabe.id}`, et cet id vaut « <id du Bericht « … »> ». C'est le défaut que `732e86269` a corrigé pour `berichtAlsGelesen`. Ils passent par `titel`, avec la même dette vers K4.
+
+**Deux portes reçoivent un MOTIF, sans gabarit :**
+- `koordinationRepository.todoPruefungAufheben` : **les FAKTEN se contredisent.** L'id nomme « LN abgelehnt: VT2609-B04 », le `titel` du même geste dit « Bestätigung von M04 ausstehend ». Un gabarit par titre viserait une autre tâche que la porte. À K4 de dire laquelle est la vraie ; le gabarit s'écrit ensuite en une ligne, sur le modèle de `todoLoeschen` (ancre `koordination.koordination.todo-pruefung-aufheben`, `TeamleiterBereich.jsx:870`).
+- `koordinationRepository.todoOrganisation` : **cause (i), la valeur ne se construit pas.** `organisationDeadline` est un horodatage ISO (« 2026-11-30T00:00:00.000Z »). Le champ `DatumFeld` (`TodoEcke.jsx:639`) attend AAAA-MM-JJ. En plus, l'id est de la prose et les ancres sont clefées par `data-koordination-key={t.id}` (`:639-640`).
+
+**UN CONSTAT POUR LE JUGE, PAS POUR LE CATALOGUE.** `pruefen.mjs` compte JOUABLE un geste dont une clef `braucht` vaut de la prose « <…> ». Le crible du jour sur tout le catalogue trouve **13 gabarits et ≈ 38 gestes** :
+- `dokumentAblage.archivieren` et `zuordnen` ;
+- `koordinationRepository.berichtStatusSetzen` et `todoStatus` ;
+- `lnManagementRepository.alsErhalten` et `boxAkzeptieren` ;
+- `notationRepository.stellungnahmeLoeschen` ;
+- `rechnungRepository.aufheben` et `vorschlagWiederherstellen` ;
+- `unterkunftZuordnungRepository.beenden` et `wiederOeffnen`.
+
+Ce sont de faux verts : à l'écran, le sélecteur ne trouvera jamais « <id … > ». La correction juste est dans le juge : une valeur « <…> » est une absence. Elle n'est pas dans ce fichier, et je la nomme à la coordination.

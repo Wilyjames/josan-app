@@ -1,0 +1,28 @@
+{
+  "familie": "tor-koordinationRepository-todoOrganisationZurueckziehen",
+  "schirm": "ueberwachung",
+  "braucht": [
+    "titel",
+    "grund"
+  ],
+  "toren": [
+    "koordinationRepository.todoOrganisationZurueckziehen"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"teamleiter-aufgabe-organisation-zurueck\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) input[aria-label=\"Begründung\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) button:has-text(\"Zurücknehmen\")"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue ueberwachung › UeberwachungTab › la carte de la tâche › OrganisationRuecknahme (src/modules/koordination/components/TeamleiterBereich.jsx:1739, puis :1435-1474). Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. ① src/modules/koordination/components/TeamleiterBereich.jsx:1442, <button data-anker=\"teamleiter-aufgabe-organisation-zurueck\"> n’écrit rien, il ouvre le motif (setOffen(true)) : clic de navigation. ② le motif : src/modules/koordination/components/TeamleiterBereich.jsx:1450, <input aria-label={tt(\"Begründung\")}> SANS ancre, visé par son aria-label dans la carte (règle 1). ③ « ↺ Zurücknehmen » (:1456-1469), SANS ancre, désactivé tant que le motif est vide, visé par son libellé. ④ la boîte frage (:1458-1464, gefahr, sans champ) : bestaetige. Elle appelle onZurueck → zurueckziehen (:1559-1565) → ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund }) : wer n’est pas dans braucht, l’écran passe akteur. Le geste ohne-grund (grund vide) bute sur le bouton désactivé, et non sur la porte : il ne doit pas compter comme le refus de la porte — à lire au banc. LA LIGNE SE DÉSIGNE PAR SON TITRE : la carte (src/modules/koordination/components/TeamleiterBereich.jsx:1707, <div key={t.id} className={\"kf-item \" + st.farbe}>) ne sérialise pas l’id, et l’id du geste est de la prose (« <id de la tâche « … » …> »), jamais écrivable d’avance — la forme de 732e86269. Titre : src/modules/koordination/components/TeamleiterBereich.jsx:1709 (<b className=\"kf-item-t\">📌 {t.titel}</b>) ; le sélecteur descend par > pour ne pas prendre une carte englobante. BRAUCHT titel : tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4."
+}
