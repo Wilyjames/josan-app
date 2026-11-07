@@ -21559,7 +21559,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,onTutorial=null,nurLesen=false}){
+export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,onTutorial=null,nurLesen=false}){
   // 24.09.2026 : les reglages d'affichage vivent ici. Sans valeur par defaut
   // dans la signature (n303 lit que le drapeau y est le DERNIER parametre) ;
   // un appelant qui oublierait `ui` ne ferait pas tomber le Profil.
