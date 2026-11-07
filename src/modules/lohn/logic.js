@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -333,7 +333,8 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       nachtraege: 0,
     };
   };
-  for (const e of einsaetze) {
+  const gezahlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap) && !konstatOffen(e, karte.istFuer(e), e.date));
+  for (const e of mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net)) {   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;

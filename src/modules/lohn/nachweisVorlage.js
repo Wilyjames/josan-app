@@ -171,9 +171,9 @@ export function nachweisVorlageDaten(n) {
 
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
-  lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
-    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
-    farbe: VORLAGE_FARBEN.grundlohn });
+  const gv = (n.lohnkosten.grundlohn.versionen || []).length > 1 ? n.lohnkosten.grundlohn.versionen : [n.lohnkosten.grundlohn];   // m11 (07.11) : deux taux → deux lignes (esprit décision 39)
+  for (const v of gv) lz.push({ label: "Grundlohn", total: v.stunden,
+    menge: v.satz, summe: v.summe, farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
     lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.zusatz, summe: x.summe });

@@ -3,7 +3,7 @@ import { clean, euro } from "./format.js";
 // calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
-import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
+import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
@@ -497,8 +497,10 @@ export function buildGeld(data,fin,opts){
   const istVon=(O.befund&&typeof O.befund.istFuer==="function")?(e)=>O.befund.istFuer(e):(e)=>istMap[e.id];
   const lohnZaehlt=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
+  // m6 (07.11, coord/lohn-mineurs) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour.
+  const uezV=new Map();mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);});
   all.forEach(e=>{const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
-    const L=lohnVoll(sd,e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
+    const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
