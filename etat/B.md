@@ -667,3 +667,7 @@
 - PROD = 9df7f981e : (g) Nicht stören + Edge push-dispatch déployés (accord Wilfrid). ma-checkin-ns COMPLET ; B.ckns archivée. Garde-fou 5535c26a0d : pas en hotfix (Edge filtrante déployée), laissé sur branche.
 - B.dispo : RENDU T2-a f27c804ad (e3 + v31 + 22041, base 775ac7f8b) → C.rel-dt ; merge-tree 9df7f981e demandé.
 - B.m4 : train26-bancs 16a92ea83 attend C.aud-droits.
+
+## 16:10Z (veille horaire)
+- PROD = 774373f68 : team_reaktionen (203100) déployé. T2-a responsive d3a80746c ACCEPTÉ par C.rel-dt → B.dispo : merge-tree 774373f68 puis tête à A ; ensuite 3-css, AlleMitarbeiterKanal Team, team_gruppen 203200.
+- Rappels : un seul « Bus B 8 min » (16:13Z) + veille horaire. Fenêtres actives : B.dispo, B.m4.
