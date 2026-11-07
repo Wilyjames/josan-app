@@ -89,6 +89,44 @@ ${S} .chat-team-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 ${S} .chat-team-titel{font-size:var(--fs-lg);margin-right:auto}
 ${S} .chat-team-kopf>.btn-prim,${S} .chat-team-kopf>.btn-ghost{min-height:44px;border-radius:999px}
 ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
+/* 07.11.2026 · T2-a étape 3 : bouton flottant « Neue Nachricht » (vert, 56 px, en bas à droite, au-dessus de la barre),
+   icônes de couleur par destinataire, et la mise en forme v31 des formulaires (cartes, focus vert, montant en grand,
+   envoi fixe en bas) — jetons seulement. */
+${S} .chat-fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-xl);box-shadow:0 6px 18px color-mix(in srgb,var(--tinte) 22%,transparent)}
+${S} .chat-fab:active{transform:scale(.96)}
+/* MJ-R1/R2 (C.rel-dt oj0b) : z 45 — sous .modal-bg (z 50, styles.js:878), au-dessus du J (z 35) ; au téléphone (≤ 620 px, où le J .maapp est à droite 12 px, bas = barre + 12 px, 48 px — styles.js:21064) le FAB se pose JUSTE AU-DESSUS du J, sur le même axe, 12 px d'écart. */
+@media (max-width:620px){${S} .chat-fab{right:calc(var(--sp-3) - 4px);bottom:calc(var(--mobbar-raum) + var(--sp-3) + 48px + var(--sp-3) + env(safe-area-inset-bottom))}}
+${S} .chat-neu{margin-top:8px}
+${S} .cak-ic.ton-disposition{background:color-mix(in srgb,var(--st-info) 16%,transparent)}
+${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,transparent)}
+${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparent)}
+${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
+${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
+${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.maapp .modal .lbl{display:block;margin-top:10px;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}
+.maapp .modal .inp:focus,.maapp .modal textarea:focus,.maapp .modal select:focus{outline:2px solid var(--st-ok);outline-offset:1px}
+.maapp .modal input[type=number].inp{font-size:var(--fs-3xl);font-weight:800}
+.maapp .modal .m-actions{position:sticky;bottom:0;background:var(--flaeche);padding-top:10px}
+/* v31 responsive (contrôle 8 tailles, 07.11) : les cartes neuves suivent la colonne des champs (styles.js:1304 / 5553) ; un libellé sans champ collé dessous (Art, Dokument, AU) n'est pas une carte ouverte. */
+.maapp .modal>:is(.antrag-ziel,.antrag-art,.antrag-tage,.antrag-betrag){margin-left:22px;margin-right:22px}
+@media(max-width:560px){.maapp .modal>:is(.antrag-ziel,.antrag-art,.antrag-tage,.antrag-betrag){margin-left:12px;margin-right:12px}}
+.maapp .modal .lbl:not(:has(+.inp,+textarea,+select)),.maapp .modal .lbl:has(+.jw+.antrag-art){background:none;border:0;padding:0 2px;border-radius:0}
+.maapp .modal .antrag-an{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
+.maapp .modal .antrag-ziel{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;margin-bottom:2px;padding:10px 12px;border-radius:14px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .antrag-ziel b{color:var(--tinte)}
+.maapp .modal .jw:has(+.antrag-art){display:none}
+.maapp .modal .antrag-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin-top:6px}
+.maapp .modal .antrag-art-b{min-height:48px;padding:10px;border-radius:14px;border:1px solid var(--linie-weich);background:var(--flaeche-hoch);color:var(--tinte);font-weight:700;text-align:center}
+.maapp .modal .antrag-art-b.an{border:2px solid var(--st-ok);background:color-mix(in srgb,var(--st-ok) 12%,transparent)}
+.maapp .modal .antrag-spanne>div{display:flex;flex-direction:column}
+.maapp .modal .antrag-wt{padding:2px 12px 6px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.maapp .modal .antrag-tage{margin-top:6px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.maapp .modal .antrag-datei{flex-wrap:wrap;min-height:64px;border-style:dashed}
+.maapp .modal .antrag-datei-sub{flex-basis:100%;text-align:center;font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .antrag-betrag{position:relative}
+.maapp .modal .antrag-betrag .inp{padding-right:44px}
+.maapp .modal .antrag-eur{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:var(--fs-xl);font-weight:800;color:var(--tx-muted)}
 ${S} .chat-einreichen-gruppe{margin-top:8px}
 ${S} .chat-vollbild{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;background:var(--flaeche);overflow:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 ${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}
