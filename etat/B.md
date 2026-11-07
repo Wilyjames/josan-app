@@ -727,3 +727,6 @@
 - B.dispo : 3-css RENDU 31d7b2e6f (Team v39 responsive 47→0 sur 14 tailles ; Alle côté Dispo) à C.rel-dt, copie A.t24, en hotfix.
 - team_gruppen en cours (banc pglite vert, styles de l’écran Team). DEMANDE de jetons à A.t24 : roles.js SCHREIB_BEREICHE chat_gruppen (0 ligne ajoutée) et App.jsx MaProfil <GruppenNachweise/> (1 ligne). Droit standard proposé master/chefin/teamleiter/einsatzleiter, sans Wortlaut : à confirmer.
 - Un seul « Bus B 8 min » en attente ; aucun rappel de fenêtre.
+
+## 18:18Z
+- C.rel-dt : team-3css 31d7b2e6f ACCEPTÉ (verdict envoyé à A et à B.dispo) ; A le pose en hotfix. B.dispo continue team_gruppen.
