@@ -4259,7 +4259,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4336,7 +4336,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4437,7 +4437,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4593,7 +4593,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4671,7 +4671,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4773,7 +4773,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4960,7 +4960,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -5046,7 +5046,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -5156,7 +5156,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43132,7 +43132,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43217,7 +43217,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43318,7 +43318,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43397,7 +43397,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43555,7 +43555,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43641,7 +43641,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43743,7 +43743,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -65511,7 +65511,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -65606,7 +65606,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:495 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
