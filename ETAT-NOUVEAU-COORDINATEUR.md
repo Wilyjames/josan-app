@@ -3,11 +3,12 @@
 Dernière mise à jour : 06.11, ~19:10 (Berlin).
 
 ## Prod
-- PROD = coord/hotfix-accueil 98b2f5e33 / index-DiuB-O4v.js (07.11 11:52Z : hotfix ln-nur-bestaetigt, sans SQL, ACCEPTÉ C.rel-dt ; avant : fa50f0de3 Team MA phase 2). curl OK sur les 3 URL.
-- TRAIN 25 : k3/deploy-t25 d04b54d73 VERT (RENDU FINAL A.t24 13:17Z ; exclusion C1.b DOKU_MINEURS confirmée après coup par C.aud-droits). 17 migrations (ordre-t25.txt) posées en STAGING 13:19Z. Pose prod et deploy refusés par le classifieur : on attend le « déploie le train 25 » explicite de Wilfrid.
+- PROD = coord/hotfix-accueil e811a0745 / index-CVL03v5U.js (07.11 ~14:45Z). Déployés aujourd'hui, dans l'ordre : train 25 d04b54d73 (17 migrations, contrôles K3 ct25 20/20) ; hotfix design team-alle-offen 2911aaf72 ; ma-v19 2a/2b/2d d162ffdef. curl OK sur les 3 URL.
+- ORDRES WILFRID 14:40Z : chaque design passe en hotfix dès qu'il est ACCEPTÉ ; tous les designs doivent être responsive (condition d'acceptation). B.design a un compte test en prod (règle levée pour elle seule).
+- TRAIN 26 : A.t24, k3/deploy-t26 bea553e45 (ANC1, kv-droits, kraftstoff-rest, gf-projekte-t26 ; notif-audit2 + 63c2290b6 à ajouter). Suite en cours ; prod e811a0745 à refusionner.
 - TRAIN 26 en file : ANC1 fc740eeb3, kv-droits 656c46b32, notif-audit2 80d30c328 + notif-mineurs 54142669a (120200) ACCEPTÉS ; gf a21aec857 RÉSERVÉ ; R3 koord chez A.rel-droits.
 - Suite du 07.11 : 05:47Z hotfix Schicht visible (220b6a87b) → 07:5xZ TRAIN 24 (k3/deploy-t24d 39f14f7cc, 33 migrations staging puis prod, Notschalter erinnerung_server aus→an, contrôles K3 39/39) → Plan senden copie (0ecc9f0af + 20261107138000) → logo statique (95a8ff9bf) → team-chat phase 1 (1636d2d35).
-- Retours arrière : fa50f0de3 / index-CI1yk5ba.js ; a9295e063 / index-DbE0wg8W.js ; 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
+- Retours arrière : 06dcb1acc / index-D7E7jO6M.js ; 0e3789982 / index-DBt8hdRQ.js ; 98b2f5e33 / index-DiuB-O4v.js ; fa50f0de3 / index-CI1yk5ba.js ; a9295e063 / index-DbE0wg8W.js ; 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
 - Rappels MA serveur RALLUMÉS (décision Wilfrid), premier passage 08.11 07:23 Berlin, 1 cloche estimée.
 - En cours : train 25 (A.t24, k3/deploy-t25) ; vague 1-2 du plan d'origine LAUF 4 (B) ; team-chat phase 2 (T2-a lancé ; 4 questions chez Wilfrid).
 
