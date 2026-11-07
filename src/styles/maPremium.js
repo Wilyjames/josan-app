@@ -89,6 +89,23 @@ ${S} .chat-team-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 ${S} .chat-team-titel{font-size:var(--fs-lg);margin-right:auto}
 ${S} .chat-team-kopf>.btn-prim,${S} .chat-team-kopf>.btn-ghost{min-height:44px;border-radius:999px}
 ${S} .chat-anh-menu{display:inline-flex;gap:4px;flex-wrap:wrap}
+/* 07.11.2026 · T2-a étape 3 : bouton flottant « Neue Nachricht » (vert, 56 px, en bas à droite, au-dessus de la barre),
+   icônes de couleur par destinataire, et la mise en forme v31 des formulaires (cartes, focus vert, montant en grand,
+   envoi fixe en bas) — jetons seulement. */
+${S} .chat-fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-xl);box-shadow:0 6px 18px color-mix(in srgb,var(--tinte) 22%,transparent)}
+${S} .chat-fab:active{transform:scale(.96)}
+${S} .chat-neu{margin-top:8px}
+${S} .cak-ic.ton-disposition{background:color-mix(in srgb,var(--st-info) 16%,transparent)}
+${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,transparent)}
+${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparent)}
+${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
+${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
+${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--tx-gold) 18%,transparent)}
+.maapp .modal .lbl{display:block;margin:10px 0 0;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
+.maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}
+.maapp .modal .inp:focus,.maapp .modal textarea:focus,.maapp .modal select:focus{outline:2px solid var(--st-ok);outline-offset:1px}
+.maapp .modal input[type=number].inp{font-size:var(--fs-3xl);font-weight:800}
+.maapp .modal .m-actions{position:sticky;bottom:0;background:var(--flaeche);padding-top:10px}
 ${S} .chat-einreichen-gruppe{margin-top:8px}
 ${S} .chat-vollbild{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;background:var(--flaeche);overflow:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 ${S} .chat-abt-karte{min-height:60px;padding:10px 14px;gap:12px;border-radius:16px;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);transition:border-color .15s ease,background-color .15s ease}

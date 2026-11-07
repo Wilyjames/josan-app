@@ -73,3 +73,30 @@ export function einreichenNachAbteilung() {
 
 export const einreichenHaeufig = () =>
   EINREICHEN_HAEUFIG.map((id) => EINREICHEN.find((e) => e.id === id)).filter(Boolean);
+
+// ------------------------------------------------------------
+//  07.11.2026 · T2-a étape 3 (Wilfrid v29/v30, B 7z9i b) — la feuille
+//  « Anträge & Belege » se lit en DEUX groupes : « Schicht & Baustelle » et
+//  « Weitere Anträge ». Ouverte depuis un chat d'Abteilung, elle commence
+//  par « Hier im Chat · <Abteilung> » : les entrées que CETTE Abteilung
+//  reçoit (lues dans EINREICHEN_ZIEL, la table unique). Le destinataire de
+//  chaque ligne se lit par einreichenAbteilungLabel — rien n'est écrit ici.
+// ------------------------------------------------------------
+export const EINREICHEN_GRUPPEN = Object.freeze([
+  { id: "schicht", label: "Schicht & Baustelle", ids: ["problem", "schicht_tausch", "ln", "tankbeleg", "material"] },
+  { id: "weitere", label: "Weitere Anträge", ids: ["urlaub", "krank", "gespraech", "sonstiges", "vorschuss"] },
+]);
+
+/** Les groupes de la feuille ; `hierAbteilungId` (fil d'Abteilung ouvert) met
+ *  en tête « Hier im Chat » avec les entrées que cette Abteilung reçoit. */
+export function einreichenGruppen(hierAbteilungId = null) {
+  const von = (ids) => ids.map((id) => EINREICHEN.find((e) => e.id === id)).filter(Boolean);
+  const out = [];
+  if (hierAbteilungId) {
+    const hier = EINREICHEN.filter((e) => EINREICHEN_ZIEL[e.id] === hierAbteilungId);
+    const z = hierAbteilungId === TEAM_DISPOSITION ? DISPOSITION_ZIEL : CHAT_ABTEILUNGEN.find((a) => a.id === hierAbteilungId);
+    if (hier.length && z) out.push({ id: "hier", label: "Hier im Chat · " + z.label, eintraege: hier });
+  }
+  for (const g of EINREICHEN_GRUPPEN) out.push({ id: g.id, label: g.label, eintraege: von(g.ids) });
+  return out;
+}

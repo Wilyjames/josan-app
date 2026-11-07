@@ -18,7 +18,7 @@ import { partnerAus, neuerSendeSchluessel, sendeGelungen,
   // 13.09.2026 — ce qui reste du brouillon quand l envoi aboutit (l.366).
   brouillonNachSenden, abteilungKonvId } from "../logic.js";
 // 07.11.2026 · T2-a : « Einreichen » ouvre le fil d'Abteilung existant (einreichen.js).
-import MaEinreichen from "./MaEinreichen.jsx";
+import MaEinreichen, { EinreichenBlatt } from "./MaEinreichen.jsx";
 import { einreichenZiel } from "../einreichen.js";
 import { TEAM_DISPOSITION } from "../einreichenZiel.js";
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -135,6 +135,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   //  devient un mensonge.
   // ============================================================
   const [oeffnenFehler, setOeffnenFehler] = useState("");
+  const [neuOffen, setNeuOffen] = useState(false);   // étape 3 : la feuille du bouton flottant « Neue Nachricht »
   // 07.11.2026 · T2-a — « Einreichen » : aucun chemin neuf, le fil
   // d'Abteilung de l'homme (toujours ouvert, 12.09) avec un début de message.
   const oeffneEinreichen = useCallback((eintrag) => {
@@ -200,6 +201,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
         nurLesen={nurLesen}
         onZurueck={() => setAktiv(null)}
         onDirekt={oeffneDirekt}
+        onEinreichen={oeffneEinreichen}
       />
     );
   }
@@ -219,50 +221,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
       <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
-      {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
-          qu'un homme cherche quand sa question ne regarde pas son chantier. */}
-      <div className="chat-abt">
-        <div className="chat-abt-h">
-          <b>{tt("An eine Abteilung schreiben")}</b>
-          <span className="fns">{tt("Deine Frage geht direkt an die zuständigen Kolleg:innen im Büro.")}</span>
-        </div>
-        <div className="chat-abt-gitter">
-          {abtAktiv.map((f) => (
-            <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
-              onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
-              <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
-              <span className="cak-txt">
-                <b>{tt(f.abteilung.label)}</b>
-                {/* Lot H3 (hoch474-ma-chat) : l aperçu s ellipse au téléphone ; son title le dit en entier. */}
-                <small title={f.anzahl ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei")) : tt("Noch keine Nachricht")}>{f.anzahl
-                  ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei"))
-                  : tt("Noch keine Nachricht")}</small>
-              </span>
-              {f.ungelesen > 0 && <span className="csk-badge">{f.ungelesen}</span>}
-            </button>
-          ))}
-        </div>
-        {abtOffen.length === 0 &&
-          <div className="fns" style={{ marginTop: 6 }}>{tt("Schreib einfach los — du musst nichts eröffnen.")}</div>}
-        {abtArchiv.length > 0 && (
-          <details className="chat-abt-archiv">
-            <summary>🗃 {tt("Frühere Unterhaltungen")} <span className="fns">{abtArchiv.length}</span></summary>
-            <div className="chat-abt-gitter">
-              {abtArchiv.map((f) => (
-                <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className="chat-abt-karte archiv"
-                  onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
-                  <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
-                  <span className="cak-txt">
-                    <b>{tt(f.abteilung.label)}</b>
-                    <small title={f.letzterText || tt("Datei")}>{f.letzterText || tt("Datei")}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
-            <div className="fns">{tt("Schreibst du wieder, öffnet sich die Unterhaltung von selbst.")}</div>
-          </details>
-        )}
-      </div>
+      {/* 07.11 · T2-a étape 3 (Wilfrid v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
       {schichten.length === 0 ? (
         <div className="hint" style={{ marginTop: 12 }}>
           {tt("Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.")}
@@ -313,6 +272,78 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
           </div>
         </>
       )}
+      {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
+          qu'un homme cherche quand sa question ne regarde pas son chantier. */}
+      <div className="chat-abt">
+        <div className="chat-abt-h">
+          <b>{tt("An eine Abteilung schreiben")}</b>
+          <span className="fns">{tt("Deine Frage geht direkt an die zuständigen Kolleg:innen im Büro.")}</span>
+        </div>
+        <div className="chat-abt-gitter">
+          {abtAktiv.map((f) => (
+            <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
+              onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+              <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+              <span className="cak-txt">
+                <b>{tt(f.abteilung.label)}</b>
+                {/* Lot H3 (hoch474-ma-chat) : l aperçu s ellipse au téléphone ; son title le dit en entier. */}
+                <small title={f.anzahl ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei")) : tt("Noch keine Nachricht")}>{f.anzahl
+                  ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei"))
+                  : tt("Noch keine Nachricht")}</small>
+              </span>
+              {f.ungelesen > 0 && <span className="csk-badge">{f.ungelesen}</span>}
+            </button>
+          ))}
+        </div>
+        {abtOffen.length === 0 &&
+          <div className="fns" style={{ marginTop: 6 }}>{tt("Schreib einfach los — du musst nichts eröffnen.")}</div>}
+        {abtArchiv.length > 0 && (
+          <details className="chat-abt-archiv">
+            <summary>🗃 {tt("Frühere Unterhaltungen")} <span className="fns">{abtArchiv.length}</span></summary>
+            <div className="chat-abt-gitter">
+              {abtArchiv.map((f) => (
+                <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className="chat-abt-karte archiv"
+                  onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+                  <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+                  <span className="cak-txt">
+                    <b>{tt(f.abteilung.label)}</b>
+                    <small title={f.letzterText || tt("Datei")}>{f.letzterText || tt("Datei")}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="fns">{tt("Schreibst du wieder, öffnet sich die Unterhaltung von selbst.")}</div>
+          </details>
+        )}
+      </div>
+      {/* 07.11 · T2-a étape 3 (Team v28, MA-App v10) : « Neue Nachricht » est un bouton flottant vert, 56 px,
+          en bas à droite au-dessus de la barre. Il ouvre le choix : Meine Baustellen d'abord, puis les Abteilungen. */}
+      {!nurLesen && <button type="button" className="chat-fab" data-anker="ma-team.neu" aria-label={tt("Neue Nachricht")}
+        aria-expanded={neuOffen} onClick={() => setNeuOffen((o) => !o)}>✎</button>}
+      {neuOffen && (
+        <div className="chat-abt chat-neu" role="dialog" aria-label={tt("Neue Nachricht")} data-anker="ma-team.neu.blatt">
+          <div className="chat-abt-h"><b>{tt("Meine Baustellen")}</b></div>
+          <div className="chat-abt-gitter">
+            {schichten.filter((x) => !x.archiviert).map((x) => (
+              <button key={x.id} type="button" className="chat-abt-karte" data-anker={"ma-team.neu.bst." + x.id}
+                onClick={() => { setNeuOffen(false); oeffneGruppe(x); }}>
+                <span className="cak-ic" aria-hidden="true">🏗</span>
+                <span className="cak-txt"><b>{x.baustelle}</b><small>{x.zeitraumLabel}</small></span>
+              </button>
+            ))}
+          </div>
+          <div className="chat-abt-h"><b>{tt("Abteilungen")}</b></div>
+          <div className="chat-abt-gitter">
+            {abtAktiv.map((f) => (
+              <button key={f.konvId} type="button" className="chat-abt-karte" data-anker={"ma-team.neu.abt." + f.abteilung.id}
+                onClick={() => { setNeuOffen(false); setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false }); }}>
+                <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+                <span className="cak-txt"><b>{tt(f.abteilung.label)}</b></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -320,13 +351,15 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
-export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
+export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
   const [vollbild, setVollbild] = useState(false);
+  // étape 3 (B 7z9i b) : depuis un fil d'Abteilung, la feuille « Anträge & Belege » commence par « Hier im Chat ».
+  const [blatt, setBlatt] = useState(false);
   const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
@@ -505,6 +538,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
             waMsg={tt("Hallo, kurze Frage zur Schicht:")} className="cfh-contact" />
         )}
         {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+        {art === "abteilung" && onEinreichen && !nurLesen &&
+          <button className="linkbtn no-print" data-anker="ma-chat.antraege" aria-expanded={blatt}
+            title={tt("Anträge & Belege")} onClick={() => setBlatt((b) => !b)}>＋</button>}
         <button className="linkbtn no-print" data-anker="ma-chat.vollbild" aria-pressed={vollbild}
           title={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} onClick={() => setVollbild((v) => !v)}>{vollbild ? "⤡" : "⤢"}</button>
         {/* 04.09.2026 — R6 (audit l.266) : l'ouverture du fil signe TOUS les
@@ -542,6 +578,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
         </div>
       )}
 
+      {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
+        onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
       <div className="bubbles">
         {konv.list.length ? konv.list.map((m) => {
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
@@ -649,9 +687,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
             {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
             <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} aria-expanded={anhMenu} onClick={() => setAnhMenu((o) => !o)}>📎 <span className="chat-anh-txt">{tt("Anhängen")}</span></button>
+            {/* étape 3 (B 7z9i c) : 📷 ouvre directement l'appareil photo (capture="environment") ; la galerie reste dans 📎. */}
+            <button type="button" className="btn-ghost sm" data-anker="ma-chat.anhaengen.kamera" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhWaehlen("kamera")}>📷</button>
             {anhMenu && <span className="chat-anh-menu" role="menu">
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.dokument" onClick={() => anhWaehlen("dokument")}>📄 {tt("Dokument")}</button>
-              <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.kamera" onClick={() => anhWaehlen("kamera")}>📷 {tt("Kamera")}</button>
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.galerie" onClick={() => anhWaehlen("galerie")}>🖼 {tt("Galerie")}</button>
             </span>}
             <span className="grow" />
