@@ -21421,7 +21421,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
   return(<div className="chatwrap">
     <div className="seg2 wide">
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
-      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button><button className={seg==="fd"?"on":""} onClick={()=>setSeg("fd")}>{tt("Für dich")}</button></div>
+      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button><button className={seg==="fd"?"on":""} onClick={()=>setSeg("fd")}>{tt("Für dich")}</button><button className={seg==="gs"?"on":""} onClick={()=>setSeg("gs")}>{tt("Gesendet")}</button></div>
     {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
     {/* n°303 : le « gelesen & verstanden ✓ » est DÉJÀ désarmé ici — le n°302
         ne monte pas le bouton quand `quittiert` est faux, et `quittiert` est
@@ -21430,7 +21430,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>{seg==="team"&&<AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast}/>}
     {seg==="team"?(
       <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
-    ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
+    ):seg==="fd"?(<MaChatSchichten fuerDich data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):seg==="gs"?(<MaChatSchichten gesendet data={data} name={name} me={me} msgs={msgs} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={einreichen}/>):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";
           const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
