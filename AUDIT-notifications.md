@@ -255,3 +255,11 @@ Banc : `bancs/r1-rallumage-erster-lauf-pglite.test.js` (à placer sous `src/__te
 > - m-R2 : une personne reçoit autant de cloches que de semaines envoyées ouvertes (banc : 3) — groupées en un résumé ; mais A11 (résumé qui se défait après 429/5xx) n'est PAS en prod → au pire N pushes.
 > - Tous les comptes au même instant 07:23.
 > Comptage à faire par A en prod (lecture seule, APRÈS pose t24, AVANT « an ») : bancs/r1-rallumage-comptage-prod.sql → cloches, personnes, letzte_direkt, stufe1, max_pro_person. Seuil proposé : max_pro_person ≤ 4 et cloches ≤ nombre de MA actifs × 2 ; au-delà, ne pas allumer et me renvoyer les chiffres.
+
+## AUDIT-2 — notifications assistent / gemeinsam / NotificationCenter (prod origin/coord/hotfix-accueil 9af5ce11f)
+
+### N1 — mineur — une Info NON LUE de plus de 30 jours : comptée par le badge, rangée dans l'Archiv replié
+- `src/modules/notifications/alter.js` (`istArchivreif` / `gruppiereMitArchiv`) + `NotificationCenter.jsx` (archiv replié par défaut) ; badge = `logic.js:452 zaehleUngelesen`.
+- Scénario : une Info « Neue Unterweisung verfügbar » arrive pendant 6 semaines d'absence. Au retour, la cloche affiche « 1 », le panneau n'en montre aucune ligne, seulement « Archiv 1 zeigen ». C'est le défaut Q32 (« le badge compte ce que son propre panneau cache »), revenu par l'archive E3 : `ergaenzeOffene` remet bien l'avis dans la liste, puis `gruppiereMitArchiv` le range sous l'archive.
+- Banc : `bancs/n1-archiv-ungelesen.test.jsx` (sous `src/__tests__/audit-notif-2/`) — ROUGE 1/2 sur 9af5ce11f.
+- Correctif attendu : n'archiver que les Infos LUES (`istArchivreif` exige `gelesen_am`).
