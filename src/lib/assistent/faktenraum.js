@@ -610,6 +610,9 @@ function frageGeste(person, a) {
     titel: "Verfügbarkeit angefragt",
     text: "Die Disposition fragt, ob du an diesem Tag arbeiten kannst. Bitte trage deine Verfügbarkeit ein.",
     stuecke: { datum: a.datum, von: a.von, bis: a.bis, funktion: a.funktion, ort: a.ort || null },
+    //  AUDIT-2 S7 (07.11) : le clic n'ouvrait rien. La disponibilité se saisit
+    //  dans « Profil » (MaProfil, App.jsx) : la cloche y mène.
+    ziel: { tab: "profil" },
   } };
 }
 

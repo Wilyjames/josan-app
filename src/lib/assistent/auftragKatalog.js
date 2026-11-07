@@ -128,7 +128,7 @@ const ORDNUNG = [
     stufe: STUFE.AUSFUEHREN,
     titel: "Erinnern",
     schritte: (l) => [
-      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh, titel: "Erinnerung", text: l.roh },   // AUDIT-2 S3 : une cloche a un titre
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh },
         "Die Erinnerung an die zuständige Person senden"),
     ],
   },
@@ -138,7 +138,7 @@ const ORDNUNG = [
     stufe: STUFE.AUSFUEHREN,
     titel: "Nachricht senden",
     schritte: (l) => [
-      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh, titel: "Nachricht", text: l.roh },   // AUDIT-2 S3 : une cloche a un titre
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh },
         "Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als »"),
     ],
   },

@@ -157,6 +157,11 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
       }
       args = { ...args, an: txt(adresse), anName: txt(args.an) || null };
     }
+    //  AUDIT-2 S3 : une cloche sans titre ne dit rien ; l'ordre n'a que son
+    //  `betreff` (la phrase d'origine), qui devient titre et texte.
+    if (s.porte === "sende" && !txt(args.titel) && txt(args.betreff)) {
+      args = { ...args, titel: txt(args.betreff), text: txt(args.text) || txt(args.betreff) };
+    }
     try {
       const ergebnis = await tuer({ ...args, von: name });
       const nein2 = tuerAntwortRefus(ergebnis);

@@ -66,6 +66,11 @@ export function glockeAlterTage(n, now = new Date()) {
 /** E3 ① — eine Info, die dreißig Tage hinter sich hat. */
 export function istArchivreif(n, now = new Date()) {
   if (!n || prioNorm(n.prioritaet) !== "info") return false;
+  //  AUDIT-2 N1 (07.11) : une Info NON LUE de plus de 30 jours comptait au
+  //  badge (`zaehleUngelesen`) et se rangeait sous l'Archiv REPLIÉ : « 1 » sur
+  //  la cloche, aucune ligne dans le panneau (défaut Q32 revenu par E3).
+  //  N'archive que ce qui a été lu.
+  if (!n.gelesen_am) return false;
   const tage = glockeAlterTage(n, now);
   return tage != null && tage >= INFO_ARCHIV_TAGE;
 }

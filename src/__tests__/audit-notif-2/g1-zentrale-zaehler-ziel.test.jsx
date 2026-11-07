@@ -2,7 +2,7 @@
 // mais le clic mène au seul écran de tête : « Kommunikation 7 » ouvre msgs, qui ne
 // connaît pas les 7 Schichten non confirmées (unbest). DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
-import { menueZentrale } from "../../modules/gemeinsam/zentralen.js";
+import { menueZentrale, zentraleZiel } from "../../modules/gemeinsam/zentralen.js";
 import { gruppenZaehler, menueZaehler } from "../../lib/menue.js";
 
 const e = (id) => [id, id, ""];
@@ -15,10 +15,18 @@ describe("G1 · le clic sur la pastille d'une Zentrale", () => {
     expect(m.kopf).toBe(true);
     expect(gruppenZaehler(m.glieder, file, {}).zahl).toBe(7);
   });
+  // B.notif 07.11 : correctif retenu = option 1 de l'audit (« le clic d'une tête
+  // comptée ouvre le PREMIER écran qui porte un compte »). Le clic ne vise plus
+  // `glieder[0]` mais `zentraleZiel(...)` ; l'assertion « ziel === msgs » décrivait
+  // l'ancien chemin et tombe avec lui.
   it("ROUGE aujourd'hui : l'écran ouvert par le clic porte au moins un des faits comptés", () => {
     const m = menueZentrale("msgs", NAV);
-    const ziel = m.glieder[0];
-    expect(ziel).toBe("msgs");
+    const ziel = zentraleZiel(m.glieder, (v) => menueZaehler(v, file, {}), "msgs");
+    expect(ziel).toBe("unbest");
     expect(menueZaehler(ziel, file, {}).zahl || 0).toBeGreaterThan(0);
+  });
+  it("témoin : sans aucun compte, le clic ouvre la tête comme avant", () => {
+    const m = menueZentrale("msgs", NAV);
+    expect(zentraleZiel(m.glieder, (v) => menueZaehler(v, {}, {}), "msgs")).toBe("msgs");
   });
 });

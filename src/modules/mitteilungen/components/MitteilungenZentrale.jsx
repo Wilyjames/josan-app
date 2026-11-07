@@ -209,7 +209,7 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
       <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
         kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? "wartet" : "warten" }} />
       <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
-        zahlen={{ anfragen: zahlen.gesamt, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />
+        zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />
 
       {bereich === "anfragen" && (offen ? (
         <div className="mz-faden" data-anker="mitteilungen.faden">
