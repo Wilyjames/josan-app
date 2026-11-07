@@ -802,3 +802,4 @@
 - La fenêtre MA de A : L1 ACCEPTÉ, L2 REJETÉ (clé du check-in non gardée).
 - Maquette qui fait foi = le zip de Wilfrid sur coord/uebergabe (A vuk6).
 - B.dispo : la branche des 6 rouges n existe pas encore ; je l ai recadré pour qu il les fasse avant Stunden.
+- 20:51Z B.ma2 : t-2 Umfragen + t-1b, tête 9b0b65c98, vers C. Décision Wilfrid : 🤒 Krank RETIRÉ. B.ma2 passe à t-3 (vocaux).
