@@ -50,7 +50,7 @@ VAGUE 1 LANCÉE 07:54Z (feu A lz2x « train 24 en prod » ; base 39f14f7cc ; bri
 | B.k2 (Opus ; 634514f37 rendu, attend le signal de rejeu de A) | session_013TyqLG2KTDGYYNhn91KEJQ | K2 banc (ACCEPTÉ 634514f37) | coord/l4-k2-t24 | C.rel-k2 | 20261108208000-208999 |
 Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124. B.r1 : refonte-reste (coord/refonte-reste, C.rel-css) + avis a20833299.
 | B.cets1 (ARCHIVÉE 08:37Z : c8e0313f2 ACCEPTÉ ; motifs à intégrer au catalogue par CET) | session_013TyqLJJrvh8HoMd4dHW49e | CET-S1 paquet LOTS.md 28d9faa14 | coord/l4-cets1-t24 | C.rel-cet | 20261108204500-204999 |
-| B.cets2 (Sonnet, vague 2, 08:05Z) | session_013TyqLHWEkp2Pfmvg8Wo4Nx | CET-S2 | coord/l4-cets2-t24 | C.rel-cet | 20261108205000-205499 |
+| B.cets2 (ARCHIVÉE 08:48Z : 2346c6fb6 ACCEPTÉ, 77/77) | session_013TyqLHWEkp2Pfmvg8Wo4Nx | CET-S2 | coord/l4-cets2-t24 | C.rel-cet | 20261108205000-205499 |
 | B.cets3 (Sonnet, vague 2, 08:05Z) | session_013TyqLJUbKQ8XEFXZtVvSpi | CET-S3 | coord/l4-cets3-t24 | C.rel-cet | 20261108205500-205999 |
 Sous-plage doku (A sfqn) : 20261108209900-209999. L-2 de B.doku = 20261108209900. CET garde 204000-204499.
 B.kvdroits ARCHIVÉE 08:06Z (kv-droits-a10 08b9ed71f ACCEPTÉ par C.aud-droits). PROD = coord/hotfix-accueil 50fb3c38f (A oxmy). Relecteurs vague 1 (C pzw2) : C.rel-k4 session_01XpNVG3QTkEoTT14Eh2hyBq, C.rel-k12 session_01XpNVG3H7yQAexdMomKvfNG, C.rel-cet session_01XpNVG6B7ei7wpigL5RSeUw, C.rel-anc1 session_01XpNVG6Awy85mCyProV8186, C.rel-k2 session_01XpNVG32FFxJ5h3z32HmNqU. Logo → C.rel-css.
