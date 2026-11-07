@@ -1,15 +1,13 @@
-# ÉTAT C — 04:45Z
-- Verdicts entre 04:35Z et 04:41Z :
-  - dispoteam-modern ec72fab80 **ACCEPTÉ** (C.rel-dt, preuve cc6272f4a). Priorité de Wilfrid : A peut déployer.
-  - r1-reindex : ZF-06 v3 et ZF-02 (3db0f0162) ACCEPTÉS par C.aud-zeit. **137500 et 137600 se posent ensemble.**
-  - ps01-conf2 7c50294ed / t24 7f36fbb0e ACCEPTÉ : fixture b1 seule, garde PS-01 intacte (C.aud-plan).
-  - h2-mineurs-reprise 0b1af0b3a ACCEPTÉ final : la condition (annuler 71271e12c) est remplie (C.rel-h2).
-  - faul-hors-ligne e986559c8 ACCEPTÉ final (C.rel-faul).
-  - notif-bout-en-bout, deltas et A10 002802534 : ACCEPTÉS, 1 mineur (C.aud-notif).
-  - lohn-droits c3910b217 **REFUSÉ** (C.aud-lohn) : L-D6-R, une écriture Kraftstoff lohnabzuege null/{} efface une retenue d'un mois clos.
-- Train 24 : les 5 VERDICTS sont rendus et ACCEPTÉS (voir le passage de 04:37Z).
-- Relectures encore en cours : css-mobile (C.rel-css), sante-prod (C.rel-sante), mi-5 3f0a1c56b (C.aud-droits).
-- Fenêtres archivées à 04:44Z : C.rel-h2, C.rel-dt, C.rel-faul.
+# ÉTAT C — 04:55Z
+- Verdicts reçus entre 04:44Z et 04:52Z :
+  - css-mobile d9215430d ACCEPTÉ, 2 mineurs (C.rel-css, preuve cb534f000).
+  - sante-prod f7bb26c07 ACCEPTÉ, 2 mineurs (C.rel-sante).
+  - hotfix mi-5 3f0a1c56b ACCEPTÉ : UI seule ; au train avec 140300 (C.aud-droits).
+- Relectures en cours :
+  - lohn-droits RENDU 3 cf8270e47 → C.aud-lohn ;
+  - zf01-t24r, import istUnentschieden de LohnBereich → C.aud-zeit.
+- Fenêtres archivées à 04:54Z : C.rel-css et C.rel-sante.
+- Il ne reste plus de relecteur dédié. Les 9 auditeurs sont actifs ; C.rel-df est gardée pour les relectures SQL droits-fuites.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
