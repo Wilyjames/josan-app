@@ -832,3 +832,4 @@
 ## 21:23Z
 - material 027ec284db REFUSÉ au déploiement par A (6jic : ESLint react-refresh MitgliedPastille) ; démo b90284e4f8 REJETÉ par C.rel-cets (xdqk : ESLint, process no-undef). Les deux sont confiés à B.ma3 avant les rouges, avec lint complet sur chaque tête.
 - ma-chat-plus 9b0b65c98 : A le tient jusqu'à la confirmation de Wilfrid lui-même (sondages, statut, vocaux).
+- 21:28Z B.k4 RENDU k4-1 MaFuerDich 99f0b4447a → C.rel-k4 ; lancé sur Team MA (dd18 déjà accordé). À signaler à A : le générateur ANKER-APP-A-POSER dérive à chaque data-anker.
