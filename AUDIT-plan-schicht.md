@@ -134,3 +134,6 @@ Rien d'ouvert ne m'attend comme relecteur → archivable. Après pose du train 2
 ## Relecture HOTFIX « Plan senden » (07.11)
 
 - **20be4b5d9 (r2) et 8d8f37c29 (t24) : ACCEPTÉS**, avec m1 obligatoire : 2 erreurs ESLint à corriger avant la pose. m2 : l'index 17 montre les entrées des collègues (famille E1). Points vérifiés : SQL identique à 150600 + bloc ③ ; mutants M1 et M2 tués, M3 équivalent (`bancs/hp-kopie-nicht-geerbt.test.js`) ; t24 718/718, r2 111/111, build OK.
+
+- **m1 (lint) : correctif ACCEPTÉ sur r2 7d75bc801 et t24 0ecc9f0af.** Delta identique sur les deux têtes (patch-id 529de13e…). Il retire exactement les 2 erreurs ESLint et n'en ajoute aucune. Bancs du lot : 18/18 sur chaque tête.
+- **Avis ps03 → C.aud-notif (rallumage de erinnerung_server).** La rafale est bornée : au plus 1 cloche par (semaine, MA), aucun arriéré, rien la nuit. Point Mineur : le niveau se calcule depuis le premier envoi, donc un MA envoyé depuis 3 jours ou plus reçoit directement « Letzte Erinnerung », niveau définitif jusqu'à sa réponse.
