@@ -429,3 +429,11 @@ export function teamFiltern(gruppen, filter, gInfo = null) {
   }
   return { gruppen, mitGruppe: !!gInfo };
 }
+
+//  07.11.2026 · Team, règle de Wilfrid : le bandeau « activer les notifications »
+//  n'est visible QUE tant qu'elles sont désactivées sur cet appareil ; une fois
+//  actives, plus aucun rappel. Aucun « Später » enregistré (aucune clé écrite :
+//  la clé de l'accueil MA n'est jamais touchée — question M1 close).
+//  « inaktiv » : on peut activer ici ; « verweigert » : le navigateur bloque, on dit où.
+//  Tout le reste (aktiv, pas de support, pas de service worker, chaîne pas prête) : rien.
+export const teamPushHinweisSichtbar = (status) => status === "inaktiv" || status === "verweigert";

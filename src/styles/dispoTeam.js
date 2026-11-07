@@ -355,4 +355,11 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 @media (max-width:760px){.dt-panel.dt-tab{height:calc(100dvh - 120px);min-height:0;border-radius:12px}.dt-tab .dt-panel-b{grid-template-columns:minmax(0,1fr)}}
 [data-theme=dark] .dt-tab .dt-mein .dt-blase{background:color-mix(in srgb,var(--st-ok) 22%,var(--flaeche-hoch));border-color:color-mix(in srgb,var(--st-ok) 36%,transparent)}
 [data-theme=dark] .dt-tab .dt-faden{background:var(--flaeche-tief)}
+.dt-tab-rahmen{display:flex;flex-direction:column;gap:12px}
+.dt-push-hinweis{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--akzent) 30%,transparent);color:var(--tinte)}
+.dt-push-hinweis-ic{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:var(--flaeche);color:var(--akzent)}
+.dt-push-hinweis-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);line-height:1.4}
+.dt-push-hinweis-ja{align-self:flex-start;padding:0;border:none;background:none;color:var(--akzent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.dt-push-hinweis-x{flex:0 0 auto;width:32px;height:32px;border:none;border-radius:50%;background:none;color:var(--tx-muted);font-size:var(--fs-lg);cursor:pointer}
+.dt-push-hinweis-x:focus-visible,.dt-push-hinweis-ja:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 `;

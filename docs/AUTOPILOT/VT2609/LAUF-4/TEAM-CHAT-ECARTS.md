@@ -1,6 +1,8 @@
 # TEAM-CHAT — écarts prototype ↔ dépôt, phase 1 livrée, phase 2 proposée
 
 Lot `team-chat` · B.dispo · 07.11.2026 · branche `coord/team-chat` (depuis `coord/hotfix-accueil` d813a7632).
+**Phase 1 = HOTFIX** (décision de Wilfrid, bus 07:02Z) : front seul, aucune migration, aucune règle d'accès changée ; le déploiement est décidé par A.
+Prototype : v6, puis v7 (canal « Alle Mitarbeiter », §1 ligne 49 et §1bis).
 Source : prototype B.design v6 validé par Wilfrid (artefact privé, données d'exemple MA-1 … MA-12, BS-0xx).
 Base mesurée : la messagerie Dispo-Team en prod (lot dispoteam-modern ec72fab80 + migrations 20261106140000 … 150400).
 
@@ -58,11 +60,25 @@ Légende de la colonne **Où** :
 | 41 | Recherche dans un chat | UI | Sur les messages chargés. |
 | 42 | Nouveau chat | EXISTE | La liste de l'équipe. |
 | 43 | Fond du fil au choix | UI | CET appareil. |
-| 44 | Cloche : tous les messages reçus | EXISTE | DM : `notificationsRepository.sende` ; groupe : `notification_upsert` côté serveur. |
+| 44 | Cloche : tous les messages reçus | EXISTE (mesuré) · SERVEUR (sourdine) | DM : chaque message, toutes les sortes, part à la cloche de chaque destinataire (`nachrichtenRepository.js:49-55` → `dmGlocke`, `logic.js` ; seule exclusion : un compte de test). Groupe : chaque message, pour chaque membre sauf l'auteur (`20261106150100` l.187-193, `notification_upsert`) — **sauf un membre qui a mis le groupe en sourdine** : il n'a alors ni push NI ligne de cloche. Pour que la cloche reçoive tout même en sourdine, il faut changer `dispo_gruppe_senden` (SQL → hors hotfix, P2-11). |
 | 45 | Cloche : filtres Alle / Ungelesen / Aufgaben | UI (module notifications) | Hors `dispoteam` : lot à part sur la cloche. « Erwähnungen » → P2-7. |
-| 46 | Bandeau « activer les notifications » seulement s'il est désactivé | DÉCISION | Le banc `push-einladung-team-m1` interdit toute invite push dans un écran Dispo (retrait de Wilfrid, arbitrage C 20261107T054201Z). Le prototype la remet dans Team → A/C et Wilfrid doivent trancher ; **rien monté en P1**. |
+| 46 | Bandeau « activer les notifications » seulement s'il est désactivé | FAIT (P1) — à confirmer par C | `TeamPushHinweis.jsx` (pas PushEinladung) : visible si `getPushStatus()` = « inaktiv » (bouton Aktivieren, `subscribeToPush`) ou « verweigert » (où l'autoriser) ; caché dès « aktiv », et quand l'appareil ne peut pas (pas de support, pas de service worker, chaîne pas prête). Pas de « Später » enregistré : « × » cache pour la séance ; **aucune clé écrite** → la clé de l'accueil MA reste intouchée (le risque M1 que garde `push-einladung-team-m1`). Le banc M1 (sur le train) ne compte que `<PushEinladung`, il reste vert ; mais l'esprit « aucun écran Dispo ne monte l'invite » est rouvert par Wilfrid lui-même → C confirme. |
 | 47 | Appels audio / vidéo | — | Retirés du prototype : rien à faire. |
+| 49 | Canal « Alle Mitarbeiter » (v7 : tous les MA, Dispo ET Baustelle, épinglé au-dessus de « Ganzes Team », « N Dispo · M Baustelle · alle sehen alles ») | ABSENT — DROITS (phase 2) | Mesuré (§1bis) : aujourd'hui un MA Baustelle n'a AUCUN accès à Dispo-Team. Le back-end existant ne le permet pas sans changer de droit → **pas montré dans le hotfix**. |
 | 48 | Ancien fil Showroom (`state:showroom`) | DÉCISION | Une fois l'onglet remplacé, les anciens posts ne sont plus affichés (données gardées). Options : lecture seule en archive, ou import dans « Ganzes Team » (serveur). |
+
+## 1bis. Mesure des droits — « Alle Mitarbeiter » (v7)
+
+Question : les MA Baustelle ont-ils accès à Dispo-Team aujourd'hui ? **Non**, à aucune couche :
+
+| Couche | Constat (d813a7632) |
+|---|---|
+| Fil de groupe (serveur) | `dispo_gruppe_mitglied` exige `p.role = 'disposition' and aktiv` (`supabase/migrations/20261106150100_dispoteam_gruppe.sql:61-73`) ; `dispo_gruppe_lesen` / `_senden` / `_vermerken` passent par lui. Un MA (role Mitarbeiter) n'est pas membre : il ne lit ni n'écrit. |
+| Messages directs (serveur) | La garde `state:dispomsgs` ne laisse lire/écrire que `p.role = 'disposition' and aktiv` (`20261106150400_dispoteam_dispomsgs_garde.sql:77` et `:148`) ; la lecture MA est fermée (banc dispoteam-dispomsgs-garde-pglite ⑤). |
+| Écran | `DispoTeamKopf` (présence, distribution, fil de groupe) n'est monté que dans `function Dispo(props)` (`src/legacy/App.jsx:3983`, montage `:5577`) ; l'app MA ne le monte pas. |
+| Liste des vues | La vue `showroom` (future « Team ») n'est que dans les listes des profils Dispo (`src/lib/roles.js:222-339`). |
+
+Conclusion : « Alle Mitarbeiter » demande d'ÉLARGIR les destinataires et les règles d'accès (un canal lisible et écrivable par les comptes MA, le montage côté app MA, la liste des vues MA) → **hors hotfix**, phase 2 avec SQL de droits (Opus, relecture C.aud-droits, règle droits-fuites étendue) : P2-12. Ce qui touche déjà tous les MA aujourd'hui, c'est le Schwarzes Brett (Aushänge) — un affichage, pas un fil de discussion ; il peut servir d'appui à la conception P2-12, pas de substitut.
 
 ## 2. Phase 1 livrée (interface seule)
 
@@ -70,7 +86,8 @@ Légende de la colonne **Où** :
 - `src/modules/dispoteam/components/TeamChat.jsx` : l'onglet ; charge la messagerie en différé (lazy), lit présence/groupe/distribution tenus par `DispoTeamKopf`.
 - `src/modules/dispoteam/modern.js` : `textTeile`, `TEAM_FILTER`, `teamFiltern`.
 - `src/styles/dispoTeam.js` : `.dt-tab`, `.dt-chips`, `.dt-erwaehnung` (jetons seuls).
-- Banc `src/modules/dispoteam/__tests__/team-chat-tab.test.jsx` (10 cas) : ROUGE sur d813a7632, VERT sur la branche.
+- `src/modules/dispoteam/components/TeamPushHinweis.jsx` : le bandeau des notifications (ligne 46) ; `DtIcon` gagne `glocke`.
+- Banc `src/modules/dispoteam/__tests__/team-chat-tab.test.jsx` (12 cas) : ROUGE sur d813a7632, VERT sur la branche.
 - Aucune migration, aucune ligne d'App.jsx / roles.js / styles.js, aucune règle d'accès, aucun nouvel appel serveur.
 - Le retrait du montage PushEinladung de la fenêtre Team (patch de 1a788214b, déjà accepté) est repris en tête de branche, sinon l'onglet monterait l'invite.
 
@@ -89,11 +106,13 @@ Même modèle que 20261106150100 : tables en RLS fermée, accès par RPC `securi
 | P2-7 | Mentions | Jeton `@[kontoId]` dans le texte ; le serveur crée la cloche « Erwähnung » pour le compte mentionné s'il est membre. | P2-1 |
 | P2-8 | Contact, transfert | Champs `kontakt` (kontoId d'un membre) et `weitergeleitet` dans la liste blanche du contenu. | — |
 | P2-9 | Sourdine DM | `dispo_dm_stumm` (par personne et interlocuteur) ; le push la respecte. | chaîne rappels-push |
+| P2-11 | Cloche en sourdine | `dispo_gruppe_senden` : la ligne de cloche part aussi aux membres en sourdine, seul le push est retenu (la sourdine ne coupe que le son). | — |
+| P2-12 | « Alle Mitarbeiter » | Un canal `alle` dont les membres sont TOUS les comptes actifs (Dispo + MA Baustelle) : RPC dédiées, lecture/écriture par appartenance, aucun accès aux fils Dispo ; montage côté app MA ; vue MA ; en-tête « N Dispo · M Baustelle ». **SQL de droits** : Opus, C.aud-droits, droits-fuites. Questions à trancher : qui écrit (tous ou Dispo seule), modération, données personnelles. | P2-1, DÉCISION |
 | P2-10 | Showroom | Archive lecture seule de `state:showroom` dans l'onglet, ou import vers « Ganzes Team ». | DÉCISION #48 |
 
 ## 4. DEMANDE de jeton App.jsx (pour A — PAS appliquée)
 
-But : l'onglet « Team » en tête de KOMMUNIKATION, à la place du Showroom. **L'id de vue reste `showroom`** : `roles.js` ne change pas (les profils qui avaient le Showroom ont Team ; mêmes droits que Dispo-Team, vérifiés par le serveur). `DispoTeamKopf` reste monté (présence, distribution, fil de groupe). 4 lignes changées, compte de lignes inchangé (22520).
+But : l'onglet « Team » en tête de KOMMUNIKATION, à la place du Showroom. **L'id de vue reste `showroom`** : `roles.js` ne change pas (les profils qui avaient le Showroom ont Team ; mêmes droits que Dispo-Team, vérifiés par le serveur). `DispoTeamKopf` reste monté (présence, distribution, fil de groupe). 5 lignes changées, compte de lignes inchangé (22520).
 
 1. `src/legacy/App.jsx:388` — ajouter en fin de ligne :
    - avant : `… import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; …` (ligne existante, inchangée)
@@ -117,6 +136,12 @@ But : l'onglet « Team » en tête de KOMMUNIKATION, à la place du Showroom. **
              dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
              go={go} data={data}/>}
    ```
+
+5. `src/legacy/App.jsx:18135` — sans cela ESLint casse (`'ShowroomView' is defined but never used`) : ajouter en fin de ligne, sans en créer une :
+   - avant : `function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,showroom,setShowroom}){`
+   - après : la même ligne + `   // eslint-disable-line no-unused-vars -- 07.11 team-chat : plus monté (onglet Team) ; retrait avec la DÉCISION #48`
+
+Essai à blanc (arbre jetable, ces 5 changements sur ee2a8f33e, RIEN commité) : App.jsx 22520 lignes ; ESLint App.jsx EXIT=0 ; `npm run build` EXIT=0 ; bancs qui citent le menu / « Showroom » / KOMMUNIKATION (12 fichiers, dont lauf4/ecran-schirmnamen, ecran-schritte, leser-anker, agenten-responsive-kommunikation) : EXIT=0, 217/217. Plus large (dispoteam, lauf4/ecran-*, leser-anker, antraege, rechte : 109 fichiers) : 1174 passed, 1 rouge = `rechte/rollen-inventar-wache` ①, **identique sur d813a7632 sans le jeton** (7 entrées déjà rouges en prod, dont `dispoteam/logic.js:55-56 AUFGABE_GEBER` et `_dispo_dispomsgs_master_weg`) — pas causé par le branchement.
 
 À vérifier par A avant le jeton : le menu ne contient pas un banc qui fige l'ordre de KOMMUNIKATION ou la présence de « Showroom » (libellé, ancre `showroom`) ; `ShowroomView` (App.jsx:18135) devient du code mort — à retirer dans un lot séparé, avec la DÉCISION #48. Un écran Dispo sans `DispoTeamKopf` n'aurait ni présence ni fil de groupe à jour.
 

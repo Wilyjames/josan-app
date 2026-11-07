@@ -18,6 +18,7 @@ import { dispoGruppeRepository } from "../gruppe.js";
 import * as Modern from "../modern.js";
 import DispoTeamPanel, { TeamListe, TextMitFormat } from "../components/DispoTeamPanel.jsx";
 import TeamChat from "../components/TeamChat.jsx";
+import TeamPushHinweis from "../components/TeamPushHinweis.jsx";
 
 const mal = (el) => renderToStaticMarkup(<QueryClientProvider client={queryClient}>{el}</QueryClientProvider>);
 const L = (h, m) => new Date(2026, 10, 6, h, m).toISOString();
@@ -91,6 +92,24 @@ describe("Team · l'onglet (modus tab)", () => {
     expect(html).toMatch(/data-anker="team\.chat(\.laedt)?"/);
     expect(html).not.toContain(P.eva.email);
     expect(readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamChat.jsx"), "utf8")).toMatch(/lazy\(\(\) => import\("\.\/DispoTeamPanel\.jsx"\)\)/);
+  });
+});
+
+describe("Team · le bandeau des notifications (règle de Wilfrid, 07.11)", () => {
+  it("visible SEULEMENT tant qu'elles sont désactivées ; une fois actives, plus rien", () => {
+    const sicht = Object.fromEntries(["inaktiv", "verweigert", "aktiv", "nicht_unterstuetzt", "kein_sw", "nicht_bereit", null].map((s) => [String(s), Modern.teamPushHinweisSichtbar(s)]));
+    expect(sicht).toEqual({ inaktiv: true, verweigert: true, aktiv: false, nicht_unterstuetzt: false, kein_sw: false, nicht_bereit: false, null: false });
+    expect(renderToStaticMarkup(<TeamPushHinweis statusVorgabe="aktiv" />)).toBe("");
+    const aus = renderToStaticMarkup(<TeamPushHinweis statusVorgabe="inaktiv" />);
+    expect(aus).toContain('data-anker="team.push"');
+    expect(aus).toContain('data-anker="team.push.ja"');
+    const blockiert = renderToStaticMarkup(<TeamPushHinweis statusVorgabe="verweigert" />);
+    expect(blockiert).toContain("Browser-Einstellungen");
+    expect(blockiert).not.toContain("team.push.ja");
+  });
+  it("ce n'est pas PushEinladung et il n'écrit AUCUNE clé (la clé de l'accueil MA reste intouchée)", () => {
+    const src = readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamPushHinweis.jsx"), "utf8");
+    expect(src).not.toMatch(/localStorage|sessionStorage|PushEinladung\b(?!\s*:)|einladungRhythmus|EINLADUNG_RUHE_KEY/);
   });
 });
 
