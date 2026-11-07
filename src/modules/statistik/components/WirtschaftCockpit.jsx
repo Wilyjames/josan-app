@@ -146,8 +146,8 @@ export default function WirtschaftCockpit({ ctx }) {
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
-    [geld.all, ctx.periode, ctx.anker]);
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker, netBy: geld.netBy }),
+    [geld.all, geld.netBy, ctx.periode, ctx.anker]);   // mineur C.aud-stat : les heures du Lohn (Ist), pas du plan
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
 

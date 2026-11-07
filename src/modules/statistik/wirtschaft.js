@@ -1455,7 +1455,10 @@ export function startBaustelle(zeilen = [], gemerkt = "") {
 //  confirmées d'autres mois. Les deux se lisent désormais sur la période
 //  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
 // ============================================================
-export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date() } = {}) {
+//  LAUF 4 · mineur C.aud-stat (07.11) : avec `netBy` (geld.netBy, l'Ist lu
+//  comme la PAIE — Zeitbefund, porte zaehltMit), les heures sont celles que le
+//  Lohn a payées ; sans lui, les minutes du plan (`e.net`), comme avant.
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), netBy = null } = {}) {
   const stunden = Object.create(null);
   const unbestaetigt = Object.create(null);
   for (const e of einsaetze || []) {
@@ -1463,7 +1466,8 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
     if (e.unbestaetigt) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;
-    if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
+    const net = netBy ? +(netBy[e.id] || 0) : +e.net;
+    if (e.wirk && e.wirk.zaehlt && net > 0) stunden[k] = (stunden[k] || 0) + net / 60;
   }
   return { stunden, unbestaetigt };
 }
