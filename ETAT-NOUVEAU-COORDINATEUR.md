@@ -171,3 +171,11 @@ TESTS
   - B.ma2 : chat-plus (Wilfrid a dit OUI) ;
   - B.ma3 : rouges T2.
 - Décisions de Wilfrid encore attendues : m-L1 (Ausfall), conservation des vocaux, S5/S6.
+
+## 07.11 23:50Z
+- Prod : 52cdafb160 / index-D91yuhcq.js.
+- PRÊTS, en attente d'un ordre explicite de Wilfrid (le classifieur refuse sinon) :
+  - chat-plus 3f75cbe94 : ses 4 migrations sont posées en staging ;
+  - Plan 1f32b8dd49 + Gesendet 51a77dea8 : fusionnés en local dans wt-hf (8cf07495e6), verts, pas encore poussés.
+- Stunden v5 renvoyé : rouge W3b (le vert en thème sombre).
+- Chez C : ma-cablage-2 346fb3a922, B.k5 d48e0813a8, B.k6, Termin t-4, aufgabe_geben 513833dcf0. Tausch UI à corriger.
