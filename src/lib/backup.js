@@ -351,7 +351,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   // se range ici. Hors de la photo, une restauration rendrait les tranches de
   // la sauvegarde avec le compteur de la maison écrasée, et la borne se
   // croirait déjà atteinte sur une fenêtre désormais vide.
-  "state:eventlog_stand",
+  "state:eventlog_stand", "state:wa_ohne",   // 06.11.2026 · LAUF 4 ma-erreichbarkeit tour 10 (MJ4) : state:wa_ohne, la liste des orphelines à l'envoi, compagne de state:wa (planSenden.js, 20261106150500) — hors de la photo, une restauration rendrait les heures d'envoi SANS leurs listes (l'orpheline devenue livrable passerait pour reçue) ; sauvegarde seule, pas STATE_KEYS : la sortie d'usine remet state:wa à zéro, une liste sans clé d'envoi ne dit plus rien
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */

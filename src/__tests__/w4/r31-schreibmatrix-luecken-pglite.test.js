@@ -46,6 +46,7 @@ export const REST_LESBAR = [
   "state:eventlog_stand", "state:fahrgemeinschaften", "state:fileindex",
   "state:hinweise", "state:kaskade_journal", "state:sentinelle",
   "state:wa",
+  "state:wa_ohne", // 06.11.2026 LAUF 4 · ma-erreichbarkeit tour 9 : la liste des orphelines de state:wa, même droit (Ergänzung S1, 20261106150500)
   "state:dispomsgs", // 03.11.2026 Dispo-Team : écrit sans porte, comme le Showroom — aucun droit nouveau (Inhaber)
 ];
 /** Lacunes passées dans la matrice, avec leurs domaines (R33 : 20261029120200). */

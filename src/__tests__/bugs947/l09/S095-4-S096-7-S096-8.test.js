@@ -81,7 +81,7 @@ describe("S096-7 · le memo du hook dépend du temps", () => {
   it("DÉFAUT · un battement d'une minute existe et entre dans les deps", () => {
     expect(src).toContain("function useMinutenTakt()");
     expect(src).toMatch(/setInterval\(\(\) => setMinute\(Math\.floor\(Date\.now\(\) \/ 60000\)\), 60000\)/);
-    expect(src).toMatch(/\}, \[tag, statusMap, q\.isLoading, name, minute\]\);/);
+    expect(src).toMatch(/\}, \[tag, statusMap, q\.isLoading, name, maId, minute\]\);/);   // LAUF 4 · M3 : le maId de session choisit les Schichten
   });
 
   it("DÉFAUT · le battement est nettoyé (pas d'intervalle qui survit)", () => {

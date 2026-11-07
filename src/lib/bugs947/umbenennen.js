@@ -80,6 +80,39 @@ export function karteUmhaengen(karte, alt, neu) {
   return zahl ? { karte: { ...karte, ...neuEintraege }, zahl } : { karte, zahl: 0 };
 }
 
+/** LAUF 4 · ma-erreichbarkeit tour 10 (MJ1) — state:wa_ohne : { <tag>_<nom>: « pos@maId,… » },
+ *  la liste des cellules orphelines au moment de l'envoi de la clef. Recopier la liste ENTIÈRE
+ *  sous le nom neuf, en laissant l'ancienne, se trompe deux fois : l'ancienne liste pointe des
+ *  cellules qui ne portent plus l'ancien nom (périmée → renvoi à celui qui garde l'ancien nom),
+ *  et la neuve liste des cellules d'un autre (périmée → renvoi). La règle suit donc les
+ *  CELLULES, comme `wocheUmbenennen` : une entrée sans maId, ou avec la maId renommée, part
+ *  sous la clef neuve et QUITTE l'ancienne ; une entrée d'une autre maId reste. Une clef neuve
+ *  déjà là reçoit l'union (une entrée de plus = un renvoi, jamais un faux reçu). Rejouée : rien.
+ *  Même règle en SQL : wa_ohne_umbenennen_karte (20261106150700). */
+export function waOhneKarteUmhaengen(karte, alt, neu, id) {
+  if (!karte || typeof karte !== "object") return { karte, zahl: 0 };
+  const a = namensSchluessel(alt), b = namensSchluessel(neu);
+  if (!a || !b || a === b) return { karte, zahl: 0 };
+  const mid = clean(id);
+  const eigen = (x) => { const i = x.indexOf("@"); const m = i < 0 ? "" : clean(x.slice(i + 1)); return !m || m === mid; };
+  const teile = (v) => String(v).split(",").filter(Boolean);
+  const aus = {};
+  let zahl = 0;
+  for (const k of Object.keys(karte)) {
+    const i = k.lastIndexOf("_");
+    if (i < 0 || k.slice(i + 1) !== a || typeof karte[k] !== "string") continue;
+    const ziel = k.slice(0, i + 1) + b;
+    if (karte[ziel] !== undefined && typeof karte[ziel] !== "string") continue;
+    const liste = teile(karte[k]);
+    const mit = liste.filter(eigen), bleibt = liste.filter((x) => !eigen(x));
+    if (karte[ziel] !== undefined && !mit.length) continue;
+    aus[ziel] = [...new Set([...(karte[ziel] !== undefined ? teile(karte[ziel]) : []), ...mit])].join(",");
+    if (mit.length) aus[k] = bleibt.join(",");
+    zahl++;
+  }
+  return zahl ? { karte: { ...karte, ...aus }, zahl } : { karte, zahl: 0 };
+}
+
 /** Les demandes de cette personne portent le nom neuf. */
 export function antraegeUmbenennen(antraege, alt, neu) {
   if (!Array.isArray(antraege)) return { antraege, zahl: 0 };
@@ -123,7 +156,11 @@ export function wocheUmbenennen(woche, alt, neu, id) {
 
 /** TOUT le calcul d'un changement de nom, sans aucune ecriture.
  *  Rend ce qu'il faut ecrire, ce qui a ete refuse, et de quoi le dire. */
-export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, antraege, id, alt, neu } = {}) {
+//  LAUF 4 · ma-erreichbarkeit tour 10 (MJ1) — `waOhne` : state:wa_ohne, la liste des cellules
+//  orphelines à l'envoi, clefée comme state:wa (<tag>_<nom>). Elle suit le renommage avec la
+//  clef d'envoi, sinon la clef neuve porte l'heure SANS sa liste et l'orpheline devenue
+//  livrable passe pour reçue. Absente (appelant d'avant), elle n'est pas touchée.
+export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, waOhne, durchfuehrung, antraege, id, alt, neu } = {}) {
   const a = namensSchluessel(alt), b = namensSchluessel(neu);
   // Une casse qui change, un espace en trop : aucune clef ne bouge.
   if (!a || !b || a === b) return { nichts: true };
@@ -134,6 +171,7 @@ export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, an
 
   const c = geteilt ? { karte: conf, zahl: 0 } : karteUmhaengen(conf, alt, neu);
   const w = geteilt ? { karte: wa, zahl: 0 } : karteUmhaengen(wa, alt, neu);
+  const wo = geteilt ? { karte: waOhne, zahl: 0 } : waOhneKarteUmhaengen(waOhne, alt, neu, id);
   const d = geteilt ? { karte: durchfuehrung, zahl: 0 } : karteUmhaengen(durchfuehrung, alt, neu);
   const an = antraegeUmbenennen(antraege, alt, neu);
 
@@ -150,12 +188,12 @@ export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, an
   const zahlen = {
     plan: wochen.reduce((s, x) => s + x.zahl, 0),
     wochen: wochen.length,
-    conf: c.zahl, wa: w.zahl, durchfuehrung: d.zahl, antraege: an.zahl,
+    conf: c.zahl, wa: w.zahl, ...(waOhne !== undefined ? { waOhne: wo.zahl } : {}), durchfuehrung: d.zahl, antraege: an.zahl,
   };
   return {
-    nichts: !(zahlen.plan || zahlen.conf || zahlen.wa || zahlen.durchfuehrung || zahlen.antraege) && !geteilt,
+    nichts: !(zahlen.plan || zahlen.conf || zahlen.wa || zahlen.waOhne || zahlen.durchfuehrung || zahlen.antraege) && !geteilt,
     geteilt,
-    conf: c.karte, wa: w.karte, durchfuehrung: d.karte, antraege: an.antraege,
+    conf: c.karte, wa: w.karte, ...(waOhne !== undefined ? { waOhne: wo.karte } : {}), durchfuehrung: d.karte, antraege: an.antraege,
     wochen, zahlen,
   };
 }
