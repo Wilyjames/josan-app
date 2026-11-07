@@ -3,12 +3,12 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 47,
-  "admin_fest": 14,
-  "empfaenger": 61,
+  "tor": 49,
+  "admin_fest": 16,
+  "empfaenger": 62,
   "kein_recht": 24,
   "standardliste": 29,
-  "zuordnung": 19
+  "zuordnung": 20
  },
  "stellen": [
   {
@@ -2253,6 +2253,77 @@
    "einordnung": "tor",
    "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
    "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — darfAufgabeZuweisen : prüft NUR_VORSCHLAG_ROLLEN (siehe dort)"
+  },
+  {
+   "sig": "src/lib/baustelleCascade.js#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "bestehend: serveur 20261106150400 MJ-C (_dispo_dispomsgs_master_weg, la garde de state:dispomsgs)",
+   "notiz": "MJ-C (C.aud-droits, lot dispoteam 06.11.2026) : seule la voie du master (Wiederherstellung, Reset, Tür D9) réécrit state:dispomsgs ; la cascade de suppression d'un chantier n'y touche donc que pour le master, sinon le serveur refuserait toute l'écriture (42501). Miroir de la garde serveur, pas un droit à part : rechtOderStandard ne l'ouvrirait pas, la garde serveur juge par drole master. Pas de Wortlaut (décision d'audit MJ-C)."
+  },
+  {
+   "sig": "src/modules/chat/teamRechte.js#konstante#BAULEITUNG_DROLES = [\"chefin\", \"einsatzleiter\", \"master\", \"material\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "chefin",
+    "einsatzleiter",
+    "master",
+    "material",
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: schreiben.chat (dispoChatRollen() aux droits standard) + la Teamleitung (ordre du 04.09) — miroir de public.team_bauleitung_rollen, banc t2b",
+   "notiz": "T2-b (07.11.2026) : la « Bauleitung » d'un fil de Baustelle = les profils qui écrivent au fil de chantier plus la Teamleitung (dispoChatRollen() aux droits standard). Sert à NOMMER qui reçoit / répond dans le fil (destinataires affichés), ne donne ni ne retire aucun droit : l'écriture du fil reste jugée par app_state_schreibbar. Miroir de la table serveur team_bauleitung_rollen."
+  },
+  {
+   "sig": "src/modules/dispoteam/logic.js#konstante#AUFGABE_GEBER = [\"chefin\", \"teamleiter\", \"master\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+  },
+  {
+   "sig": "src/modules/todo/teamAufgabe.js#konstante#TEAM_ABTEILUNGEN = [\"einsatzleiter\", \"lohn\", \"kraftstoff\", \"material\", \"fuhrpark\", \"verwaltung\", \"lnb\", \"unterkunft\"]#1",
+   "art": "konstante",
+   "rollen": [
+    "einsatzleiter",
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "verwaltung",
+    "lnb",
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "Les Abteilungen proposées par « Zuweisen » dans le Team-Chat (v23, CHAT_ABTEILUNGEN) : des CIBLES d'une Aufgabe (à quelle Abteilung elle va), pas une autorisation. Qui peut zuweisen reste darfTeamAufgabeAnlegen (vue todosall, DISPO_ALLOW/role_permissions) et todoFehler (KOORD_ROLLEN)."
+  },
+  {
+   "sig": "src/modules/dispoteam/logic.js#verwendung#AUFGABE_GEBER.includes(String(drole == null ? \"\" : drole)#1",
+   "art": "verwendung",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+  },
+  {
+   "sig": "sql:funktion:_dispo_dispomsgs_master_weg#and (p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))#1",
+   "art": "sql",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "bestehend: 20261106150400 MJ-C — la garde serveur de state:dispomsgs",
+   "notiz": "MJ-C (C.aud-droits, 06.11.2026) : le Master-Weg — l'administrateur actif (drole ou droles master, pas de Testkonto) est le seul à réécrire state:dispomsgs pour la restauration, le reset et la porte D9. Rôle fixe de maintenance, non délégable par role_permissions. Pas de Wortlaut (décision d'audit MJ-C)."
   }
  ],
  "nachtraege": [
@@ -2285,6 +2356,12 @@
    "basis": "k3/deploy-t26 5e5721e8a (train 26, A.t24 jliz)",
    "stellen": 2,
    "grund": "GF-03 logic.js : NUR_VORSCHLAG_ROLLEN = [qm] — darfAufgabeZuweisen ; Wortlaut 287 fixe la limite du QM (il propose, n’ordonne pas) : rôle fixe voulu par le Wortlaut, entrée exacte (b), tor"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "coord/hotfix-accueil @ 52b8e99e5 (prod, train 26 + team-3css)",
+   "stellen": 6,
+   "grund": "B → B.dispo (ef2u, C.aud-gf) : 6 Stellen der Team-Chat-Lose, je Einordnung mit Wortlaut-Motiv oder Audit-Entscheid ; keine Grenze geöffnet, nichts gelockert"
   }
  ]
 }
