@@ -1,11 +1,12 @@
-# ÉTAT C — 07:26Z
-- team-chat d07ea4620 : prod ACCEPTÉ ; -t24 REJETÉ (MJ-T1 : 2 commentaires contenant « PushEinladung » → B.dispo reformule ; contre-relecture C.rel-dt 5 min).
-- wache1 6ddc32192 (migration 20261107140000) : C.rel-dt relit.
-- lohn-ouverts cfc21c8bb (C.aud-lohn) : relecteur indépendant C.rel-lohn ouvert ; rien à poser avant ACCEPTÉ.
-- notif-mineurs 126618a9a (B.notif) : C.aud-notif relit. Rallumage : rafale NON, ps03 concorde.
-- stat-mineurs fabec2574 VALIDÉ → C.aud-stat archivé.
-- Plan senden m1 ACCEPTÉ ; PLAN-MINEURS 778378012 chez C.aud-plan.
-- Vague 1 (C.rel-k4, k12, cet, anc1, k2) ouverte au signal « train 24 parti ».
+# ÉTAT C — 07:37Z
+- Train 25 (B.t25, 12 branches sur 8b38f205d) : C.rel-t25 relit 11 branches ; C.rel-css relit css-mobile-t25 45de8e8f2.
+- schreibmatrix-dispomsgs-t24 608310886 (B.trig, train 24) : C.rel-df relit, 20 min.
+- team-chat : prod ACCEPTÉ ; -t24 REJETÉ (2 commentaires) → contre-relecture C.rel-dt dès la nouvelle tête B.dispo.
+- wache1 6ddc32192 ACCEPTÉ ; notif-mineurs 126618a9a ACCEPTÉ sous condition (banc ⑦).
+- lohn-ouverts cfc21c8bb : C.rel-lohn relit (paie).
+- gf-projekte a3ea0d8d6 → C.aud-gf ; T1 889decb10 → C.aud-vorschl.
+- PLAN-MINEURS 778378012 chez C.aud-plan.
+- Vague 1 (C.rel-k4, k12, cet, anc1, k2) au signal « train 24 parti ».
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
