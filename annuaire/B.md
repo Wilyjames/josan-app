@@ -47,7 +47,7 @@ VAGUE 1 LANCÉE 07:54Z (feu A lz2x « train 24 en prod » ; base 39f14f7cc ; bri
 | B.k12 (ARCHIVÉE 08:58Z : K12 fini, 2351187d4 ACCEPTÉ) | session_013TyqLEvpmrnHhoWj6u6bcX | K12 registres | coord/l4-k12-t24 | C.rel-k12 | 20261108202000-203999 |
 | B.cet (Opus ; REPRISE 08:20Z depuis 4d3b5c904, ancienne …LEXtPxETWSYheiTTFB archivée RECYCLE) | session_013TyqLH1UsyHLEQNJmQhYKE | CET catalogue (+S1..S3 vague 2) | coord/l4-cet-t24 | C.rel-cet | 20261108204000-205999 | — ARCHIVÉE 11:31Z (CET 13 0a8e54366 accepté)
 | B.anc1 (ARCHIVÉE 12:10Z : ANC1 t25 fc740eeb3 ACCEPTÉ ; ARCHIVÉE 09:27Z : ANC1 fini, tête cdf4a9fcd ; delta 1-2 ACCEPTÉS, delta 3-4 (0d2ee5bbe, cdf4a9fcd) chez C.rel-anc1, désarchivée| session_013TyqLG6ro9JjTgqEmNs5cN | ANC1 ancres (+ANC2/3 vague 2) | coord/l4-anc1-t24 | C.rel-anc1 | 20261108206000-207999 |
-| B.k2 (Opus ; 13:32Z lot team-alle-offen) | session_013TyqLG2KTDGYYNhn91KEJQ | K2 ACCEPTÉ → team-alle-offen | coord/team-alle-offen-t27 | C.aud-droits | 20261108208000-208999 |
+| B.k2 (ARCHIVÉE 14:01Z : team-alle-offen 2911aaf72 ACCEPTÉ ; RECYCLE 093e4fc0a → B.ckns) | session_013TyqLG2KTDGYYNhn91KEJQ | K2 ACCEPTÉ → team-alle-offen ACCEPTÉ | coord/team-alle-offen-t27 | C.aud-droits | 20261108208000-208999 |
 Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124. B.r1 : refonte-reste (coord/refonte-reste, C.rel-css) + avis a20833299.
 | B.cets1 (ARCHIVÉE 08:37Z : c8e0313f2 ACCEPTÉ ; motifs à intégrer au catalogue par CET) | session_013TyqLJJrvh8HoMd4dHW49e | CET-S1 paquet LOTS.md 28d9faa14 | coord/l4-cets1-t24 | C.rel-cet | 20261108204500-204999 |
 | B.cets2 (ARCHIVÉE 08:48Z : 2346c6fb6 ACCEPTÉ, 77/77) | session_013TyqLHWEkp2Pfmvg8Wo4Nx | CET-S2 | coord/l4-cets2-t24 | C.rel-cet | 20261108205000-205499 |
@@ -66,3 +66,4 @@ rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lan
 - Lot ln-nur-bestaetigt : B.dispo (session_013TyqLJXnYzqUWADdz2UZMz), branche coord/ln-nur-bestaetigt depuis a9295e063, relecteur C.rel-dt, pas de migration.
 - Sous-plage proposée team-reaktionen : 20261108203100 (dans la sous-plage t2k 203000-203999), à confirmer par A.
 | B.krest (ARCHIVÉE 12:47Z : kraftstoff-rest b8285f9b4 ACCEPTÉ C.rel-cet ; avant : kraftstoff-rest, décision Inhaber Rest = Σ ausgezahlt − Tankbeleg ; coord/kraftstoff-rest depuis 98b2f5e33 ; Opus) | session_013TyqLEggiNeY6T5G1C47uZ | relecteur : C |
+| B.ckns (Opus, 14:01Z, reprise du RECYCLE de B.k2) | session_013TyqLFjLFB2zmmvGR2Uz9e | ma-checkin-ns : check-in avec statut + Nicht stören, voie hotfix | coord/ma-checkin-ns-t27 | C.aud-droits | 20261108208000-208999 |
