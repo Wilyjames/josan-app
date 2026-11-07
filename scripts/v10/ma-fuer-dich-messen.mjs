@@ -76,19 +76,27 @@ for (const [w, h] of GROESSEN) {
   await p.goto(URL_MA, { waitUntil: "load" });
   await p.waitForSelector(".maapp", { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(2500);
-  const heute = p.locator(".maapp .tabbar button").filter({ hasText: /^\s*[^\w]*Heute\s*\d*\s*$/ }).first();
-  if (await heute.count()) await heute.click({ timeout: 3000 }).catch(() => {});
-  await p.waitForSelector('[data-anker="heute.fuer-dich"]', { timeout: 8000 }).catch(() => {});
-  const res = { w, h, ...(await p.evaluate(messen, { vw: w, vh: h })) };
-  // Die Checkliste : aufklappen, einen Punkt haken, senden.
-  if (res.da) {
-    await p.locator("[data-typ=checkliste]").click({ timeout: 4000 }).catch(() => {});
-    await p.locator(".fd-punkt input").first().check({ timeout: 4000 }).catch(() => {});
-    await p.locator(".fd-senden").click({ timeout: 4000 }).catch(() => {});
-    await p.waitForTimeout(400);
-    res.gesendet = await p.evaluate(() => (window.__calls || [])[0] || null);
-  }
-  out.push(res); console.log(JSON.stringify(res));
+  const tab = async (name) => { const t = p.locator(".maapp .tabbar button").filter({ hasText: new RegExp("^\\s*[^\\w]*" + name + "\\s*\\d*\\s*$") }).first(); if (await t.count()) await t.dispatchEvent("click"); };
+  const messe = async (ort) => {
+    await p.waitForSelector('[data-anker="heute.fuer-dich"]', { timeout: 8000 }).catch(() => {});
+    const res = { w, h, ort, ...(await p.evaluate(messen, { vw: w, vh: h })) };
+    if (res.da) {
+      await p.evaluate(() => { window.__calls = []; });
+      await p.locator("[data-typ=checkliste]").click({ timeout: 4000 }).catch(() => {});
+      await p.locator(".fd-punkt input").first().check({ timeout: 4000 }).catch(() => {});
+      await p.locator(".fd-senden").click({ timeout: 4000 }).catch(() => {});
+      await p.waitForTimeout(400);
+      res.gesendet = await p.evaluate(() => (window.__calls || [])[0] || null);
+    }
+    out.push(res); console.log(JSON.stringify(res));
+  };
+  await tab("Heute");
+  await messe("heute");
+  // Team MA : das Segment « Für dich » (MaChat), vom Mitarbeiter angetippt.
+  await tab("Team");
+  await p.waitForTimeout(800);
+  await p.locator(".maapp .seg2 button").filter({ hasText: "Für dich" }).first().dispatchEvent("click");   // dispatchEvent : la notification transitoire peut couvrir le segment
+  await messe("team");
   await p.close();
 }
 await b.close(); vite.kill();
