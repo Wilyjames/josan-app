@@ -279,3 +279,42 @@ fabriqué n'est commité.
   M 216 · I 719**, toujours 0 sans case.
 - **Mineur 2** (`liens`, 7 873 contre 7 869) : il reste au poseur. La table se
   régénère à la pose, rien n'est à faire dans cette branche.
+
+## a9rw — LES 5 MONDE DE `rueckzahlungAnfordern`, RANGÉS NOMMÉMENT (M, K3)
+
+B.k2 (dy5b) corrige son ARRIVÉE. Les « 3 écarts » des 05.12 et 15.12 ne sont
+pas a9rw : ce sont deux `verlauf-lesen` et un `akte-lesen`. a9rw, ce sont
+**5 gestes MONDE**, hors des 1 359 FAIL et FEHLER :
+
+| jour | geste |
+|---|---|
+| 28.11 | `…\|qm\|falscher-akteur\|kraftstoffRepository.rueckzahlungAnfordern#kontrolle` |
+| 28.11 | `…\|gf\|veraltet\|…rueckzahlungAnfordern#kontrolle` |
+| 28.11 | `…\|kraftstoff\|ohne-r2\|…rueckzahlungAnfordern#kontrolle` |
+| 03.12 | `…\|kraftstoff\|recht-entzogen\|…rueckzahlungAnfordern#kontrolle` |
+| 03.12 | `…\|kraftstoff\|monat-zu\|…rueckzahlungAnfordern#kontrolle` |
+
+**Case M, au monde (K3).** Mesuré dans les BEWEIS et les instantanés :
+
+- **La cause immédiate : le seul candidat est déjà consommé.**
+  - Le monde ne porte qu'UNE Anfrage approuvée de M09, `64b7b7ee` (« nr 5 »,
+    « angenommen »).
+  - À 18:56 le 28.11, l'essai `passage` (PASS) crée sa Rückzahlung :
+    `0e4840f4`, 400 €.
+  - Les 5 essais qui suivent ne trouvent plus de demande sans Rückzahlung non
+    stornée. Le résolveur l'exclut à bon droit : c'est la règle de l'écran,
+    `rueckzahlungsFaelle`.
+- **Le trou de fond, a9rw : la demande n'a pas de `schichtId`.** L'écran ne
+  l'offrirait donc pas du tout (`kraftstoff/logic.js:1801`,
+  `if (!a || !a.schichtId …) continue`).
+  - Le résolveur ne reprend pas cette condition : la porte ne l'exige pas
+    (choix motivé de l'instrument T2, accepté).
+  - C'est pour cela que le `passage` passe au banc alors que l'écran ne
+    l'offrirait pas.
+
+**Remède (K3) :**
+- une Anfrage approuvée par essai ;
+- un `schichtId` sur chacune, pour que le geste soit aussi celui de l'écran.
+
+Aucun défaut d'app, aucun instrument : la porte et le résolveur font ce que la
+maison dit. Cela ne bloque pas la pose.
