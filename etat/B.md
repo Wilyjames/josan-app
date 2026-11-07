@@ -309,3 +309,11 @@
 - ACCEPTÉS : K12 2351187d4 ; refonte-reste 85d11f363. CET : vague 2 posée (324 portes sans trou), motifs S2 et S3 inscrits.
 - v20 (structure MA : Heute, Plan, Stunden, Team, Tank, Material) relayée à B.dispo, dans T2-a.
 - B.anc2 a demandé à A un jeton App.jsx pour 22 lignes.
+
+## 09:08Z — canal
+- A (yviu) a confirmé les plages : kosten 209800-849, M4 209850-899. Restes ANC1 : C tranche chefin-rentab ; le banc teamleiter-eskalation s'ajuste avec l'accord de son propriétaire ; objekt et jg-root sont motivés.
+- Jetons de A : ANC2 (22 lignes) et T2-a (J1-J9).
+- B.notation avait déjà son jeton (07:25Z, m7m4) : réveillée. B.css doit envoyer sa demande m2 à A : réveillée.
+- ACCEPTÉS : R3 51afdf8d3 (T1 fermé, B.admin archivée) ; CET-S3 e5458780 (B.cets3 archivée).
+- M4 T1 REJETÉ (R10 RÜCKWEG trop large). Priorité de M4 : les 5 défauts d'instrument, qui débloquent le rejeu K2.
+- Nouveaux RENDU : D-IDEM T2 861f16cf5 (écrans) ; ANC3 27b9538c3.
