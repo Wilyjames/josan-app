@@ -109,10 +109,10 @@ describe("LNS-005 · la porte du régime VMA — ③ la trace, ④ la cloche", (
       gueltigAb: "2026-10-01", lohnart: VMA_LOHNART });
   });
 
-  it("DEUX cloches — chefin et Lohnbuchhaltung — qui disent l'avant et l'après", async () => {
+  it("UNE cloche — Lohnbuchhaltung (+ master ; m8 07.11.2026 : plus la chefin) — qui dit l'avant et l'après", async () => {
     await setzen({ modus: "auszahlung" });
     const an = globalThis.__glockenVma.map((g) => g.an).sort();
-    expect(an).toEqual(["dispo:chefin", "dispo:lohn"]);
+    expect(an).toEqual(["dispo:lohn"]);
     for (const g of globalThis.__glockenVma) {
       expect(g.text, "l'ancien régime").toMatch(/Hinweis/);
       expect(g.text, "…et le nouveau").toMatch(/Lohnart 1005/);
@@ -132,7 +132,7 @@ describe("LNS-005 · la porte du régime VMA — ③ la trace, ④ la cloche", (
     const retour = v.find((x) => /Hinweis/.test(x.nachher));
     expect(retour, "le geste inverse laisse lui aussi son témoin").toBeTruthy();
     expect(retour.vorher).toMatch(/Lohnart 1005/);
-    expect(globalThis.__glockenVma).toHaveLength(2);
+    expect(globalThis.__glockenVma).toHaveLength(1);   // m8 : une cloche par geste (Lohn)
   });
 });
 
@@ -166,7 +166,7 @@ describe("LNS-005 · la porte du régime VMA — la forme déposée", () => {
     // La trace et les cloches, elles, sont parties : ce sont des faits, pas
     // des effets de bord de l'écriture.
     expect(await spuren()).toHaveLength(1);
-    expect(globalThis.__glockenVma).toHaveLength(2);
+    expect(globalThis.__glockenVma).toHaveLength(1);   // m8 : une cloche par geste (Lohn)
   });
 
   it("la phrase du régime est UNE — la trace et la cloche ne divergent pas", () => {

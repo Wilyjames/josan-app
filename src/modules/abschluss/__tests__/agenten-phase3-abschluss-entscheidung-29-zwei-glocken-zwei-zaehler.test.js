@@ -125,11 +125,10 @@ describe("Décision 29 · deux clôtures, deux cloches, deux comptes", () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Uwe Pfaff",
       rolle: "lohn", schnappschuss: FOTO });
     const ids = gesendet.map((n) => n.id);
-    expect(new Set(ids).size, "deux avis se sont donné le même identifiant").toBe(4);
-    expect(ids).toEqual([
+    expect(new Set(ids).size, "deux avis se sont donné le même identifiant").toBe(3);
+    expect(ids).toEqual([   // m8 (07.11.2026) : la cloche du chantier ne va plus chez la chefin ; celle du bureau (buero.js, hors volet) encore
       `buero-monat-geschlossen:${MONAT}:dispo:chefin`,
       `buero-monat-geschlossen:${MONAT}:dispo:lohn`,
-      `lohn-monat-geschlossen:${MONAT}:dispo:chefin`,
       `lohn-monat-geschlossen:${MONAT}:dispo:lohn`,
     ]);
     // Et un REJEU du même geste rend le MÊME identifiant : l'avis se remplace,

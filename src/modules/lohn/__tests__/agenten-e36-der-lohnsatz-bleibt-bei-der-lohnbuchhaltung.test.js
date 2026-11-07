@@ -116,7 +116,7 @@ describe("DÉCISION 36 ③ · la porte du régime VMA suit le MÊME droit", () =
       regel: { modus: "auszahlung" }, akteur: "Irina", drole: "lohn" });
     expect(neu.modus).toBe("auszahlung");
     expect(globalThis.__glockenE36.map((g) => g.an).sort(),
-      "chefin ET Lohnbuchhaltung — jamais la Verwaltung")
-      .toEqual(["dispo:chefin", "dispo:lohn"]);
+      "la Lohnbuchhaltung (+ master) — jamais la Verwaltung ; m8 07.11.2026 : plus la chefin")
+      .toEqual(["dispo:lohn"]);
   });
 });

@@ -775,7 +775,7 @@ const _lohnRepositoryRoh = {
     // JOSAN-P1-015 rejoué : le bouton « Öffnen » ouvrait un écran BLANC. Les
     // portes voisines qui visent le même écran écrivent toutes `view` (Lohn du
     // Monatsabschluss, du Kraftstoff, du Büro).
-    for (const wer of ["chefin", "lohn"]) {
+    for (const wer of ["lohn"]) {   // m8 (07.11.2026) : cloche de paie = Lohn + master (qui voit dispo:lohn), plus la chefin
       await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_regel", prioritaet: "wichtig",
         id: `vma-regel:${wer}:${neu.gueltigAb || "sofort"}:${neu.modus}`,
         titel: tt("VMA-Regel geändert"),
@@ -893,7 +893,7 @@ const _lohnRepositoryRoh = {
           details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
             funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
-      for (const wer of ["chefin", "lohn"]) {
+      for (const wer of ["lohn"]) {   // m8 (07.11.2026) : cloche de paie = Lohn + master (qui voit dispo:lohn), plus la chefin
         await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
           id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
           titel: tt("Kondition geändert"),
@@ -935,7 +935,7 @@ const _lohnRepositoryRoh = {
         details: { mitarbeiterId: alt.mitarbeiterId, art: alt.art,
           funktion: alt.schluessel || null, wert: alt.wert, gueltigAb: alt.gueltigAb } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
-    for (const an of ["chefin", "lohn"]) {
+    for (const an of ["lohn"]) {   // m8 (07.11.2026) : Lohn + master, plus la chefin
       await freigabeMelde({ an: "dispo:" + an, typ: "lohn_kondition", prioritaet: "wichtig",
         id: `lohn-kondition-zurueck:${an}:${clean(id)}`,
         titel: tt("Kondition zurückgenommen"),
