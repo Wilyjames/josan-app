@@ -1,0 +1,23 @@
+{
+  "familie": "tor-kraftstoffRepository-lohnabzugBestaetigen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "id"
+  ],
+  "toren": [
+    "kraftstoffRepository.lohnabzugBestaetigen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"chefin-lohn-abzuege\"][data-id=\"${eingabe.id}\"] button:has-text(\"Abzug bestätigen\")"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/lohn/components/LohnabzuegeTab.jsx:127 rangée de la dette, clef data-id ; modules/lohn/components/LohnabzuegeTab.jsx:139 bouton « Abzug bestätigen » (sans ancre, libellé allemand tt()) ; modules/lohn/components/LohnabzuegeTab.jsx:81 ok : frage() SANS champ (un plain confirm) → bestaetige seul, puis bestaetigen({id}). Vue lohnauto, onglet « Abzüge » (même nav que tor-sonstigeAntraegeRepository-abzugStornieren). Dette : une ancre data-anker sur « Abzug bestätigen » dispenserait du libellé. RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; gabarit correct dans sa forme, il attend que K4 pose l'id réel."
+}
