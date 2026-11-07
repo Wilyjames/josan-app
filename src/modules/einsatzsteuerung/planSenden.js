@@ -30,7 +30,8 @@ import { tt } from "../../i18n.js";
 import { uid, namensSchluessel } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
-import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
+import { weekEinsaetze, geplanteSchicht, bestaetigungsTorLesen } from "../../lib/woche.js";
+import { personInhalt, kopieVon, hatKopieInWoche, inhaltGleich, kopieStempeln, tagAusKopie, zeileAusKopie } from "../../lib/planKopie.js";
 import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlinTagPlus } from "../../lib/dates.js";   //  06.11 hotfix : la Schicht ajoutée après l'envoi (weltFuerMa)
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
@@ -155,36 +156,87 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 //  La règle stricte vaut à partir de la semaine EN COURS.
 //  Plan, cases, Bestätigung, .ics, chat et cloche du portail lisent ce monde-ci
 //  (App.jsx, `MA`) : vider la case ferme tout d'un geste.
-export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
+//  07.11.2026 · HOTFIX « PLAN SENDEN » (ordre de Wilfrid) — LE JUGE EST PAR
+//  PERSONNE, ET CE QUI A ÉTÉ ENVOYÉ RESTE VALIDE.
+//  « la modification ne doit pas effacer ce qui avait deja ete envoyer
+//  anterieurement... tant que la modification n es pas envoyer... ce qui a ete
+//  envoyer anterieurement reste valide » ; « un änderung sans plan senden
+//  n enleve pas la visibilite de ce qui etait deja la au prealable. ce n est
+//  que le änderung qui ne sera dans ce cas pas encore visible ».
+//  Le tampon `stand` est posé par Kasten-JOUR : retirer un collègue datait la
+//  journée de tous. Le juge lit désormais LA COPIE ENVOYÉE (lib/planKopie.js) :
+//    'aktuell'    — il voit la case telle qu'elle est (rien de ce qu'il voit
+//                   n'a changé depuis son envoi, ou jour passé) ;
+//    'kopie'      — ce qu'il voit a changé : il voit CE QU'IL A REÇU ;
+//    'unsichtbar' — jamais envoyée à lui, ou ajoutée après son envoi.
+//  TRANSITION (envois d'avant ce hotfix, sans copie) : on ne sait pas ce qui
+//  est parti. Rien ne disparaît (le hotfix provisoire 822355e74) : la case est
+//  montrée telle qu'elle est ; datée après l'envoi, elle est en LECTURE SEULE
+//  (zelleBestaetigbar, nurLesenIds) et son homme est « veraltet » — sauf s'il
+//  l'a confirmée et que sa confirmation vaut encore (rien à lui renvoyer).
+//  Le prochain Plan senden pose la copie et sort de la transition.
+export function zellUrteil({ week, block, d, zellName, waState, heute, bi = null, pi = null, status = null }) {
   const h = heute || heuteIso();
   const montag = berlinTag(week && week.monday);
   const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
-  if (!gesendet) return !!montag && berlinTagPlus(montag, 6) < h;   //  (b) semaine passée : lecture seule
-  //  07.11.2026, hotfix (Wilfrid) : « la modification ne doit pas effacer ce
-  //  qui avait déjà été envoyé ». Une Schicht d'une semaine ENVOYÉE ne
-  //  disparaît plus : la date d'un Kasten-jour bouge dès qu'une AUTRE ligne
-  //  change (planStand), elle cachait la Schicht de tout le Kasten. Ce qui a
-  //  bougé depuis l'envoi reste NON confirmable (zelleBestaetigbar) jusqu'au
-  //  prochain Plan senden.
-  void block; void d;
-  return true;
-}
-/** 07.11.2026 — la porte du 06.11, gardée pour la BESTÄTIGUNG seule : semaine
- *  envoyée à lui, et Schicht non datée après l'envoi (jour à venir). Même juge
- *  que la RPC woche_bestaetigen côté serveur. */
-export function zelleBestaetigbar({ week, block, d, zellName, waState, heute }) {
-  const h = heute || heuteIso();
-  const montag = berlinTag(week && week.monday);
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
-  if (!gesendet) return false;
-  const D = ((block && block.days) || [])[d];
-  //  hotfix Schicht a) : la date du PLANIFICATEUR — une écriture du
-  //  Mitarbeiter (`stand.ma`) ne cache jamais une Schicht.
-  const am = D && planAm(D.stand);
-  if (!am) return true;
+  if (!gesendet) return montag && berlinTagPlus(montag, 6) < h ? "aktuell" : "unsichtbar";   //  (b) semaine passée : lecture seule
   const tagIso = montag ? berlinTagPlus(montag, d) : "";
-  if (tagIso && tagIso < h) return true;   //  jour passé d'une semaine envoyée
-  return !(amVergleich(am, gesendet) > 0);
+  if (tagIso && tagIso < h) return "aktuell";   //  jour passé d'une semaine envoyée
+  const D = ((block && block.days) || [])[d];
+  const k = namensSchluessel(zellName);
+  if (hatKopieInWoche(week, k)) {
+    const kopie = kopieVon(D, k);
+    if (!kopie) return "unsichtbar";   //  ajoutée après l'envoi
+    return inhaltGleich(kopie.i, personInhalt(block, d, k)) ? "aktuell" : "kopie";
+  }
+  //  Transition : visible ; la lecture seule se décide dans zelleBestaetigbar.
+  void bi; void pi; void status;
+  return "aktuell";
+}
+//  Transition : l'homme a-t-il CONFIRMÉ cette case, et sa confirmation
+//  vaut-elle encore (wochenStatus : « bestaetigt », pas « geaendert ») ?
+function uebergangBestaetigt({ week, bi, d, pi, k, status }) {
+  const m = status || statusAusTor(week);
+  if (!m || typeof m.get !== "function" || bi == null || bi < 0) return false;
+  const b = (week.blocks || [])[bi];
+  const pis = pi != null ? [pi] : ((b && b.pers) || []).map((_, i) => i);
+  return pis.some((i) => {
+    const z = (((b && b.pers) || [])[i] || {}).perDay;
+    const c = z && z[d];
+    if (!c || ![c.gemeldet, c.abgerechnet].some((n) => n && namensSchluessel(n) === k)) return false;
+    return ((m.get(`${week.tag}_${bi}_${d}_${i}`) || {}).st) === "bestaetigt";
+  });
+}
+const _torStatus = new WeakMap();
+function statusAusTor(week) {
+  const t = bestaetigungsTorLesen();
+  if (!t || !week) return null;
+  const c = _torStatus.get(week);
+  if (c && c.conf === t.conf && c.conf2 === t.conf2) return c.m;
+  let m = null;
+  try { m = wochenStatus(week, t.conf || {}, t.conf2 || {}); } catch { m = null; }
+  _torStatus.set(week, { conf: t.conf, conf2: t.conf2, m });
+  return m;
+}
+export function zelleSichtbar(arg) {
+  return zellUrteil(arg) !== "unsichtbar";
+}
+/** Train 24 (822355e74, hotfix provisoire du 07.11) : visible ne veut pas dire
+ *  confirmable. Même juge que le serveur (schicht_sicht_fuer_ma, 20261107138000) :
+ *  sous le régime de la copie, une case visible est confirmable (elle porte ce
+ *  qui a été envoyé) ; en transition, seulement si elle n'est pas datée après
+ *  l'envoi (jour passé excepté) — la case gardée visible par sa confirmation
+ *  reste en lecture seule (elle est déjà confirmée). */
+export function zelleBestaetigbar(arg) {
+  const { week, block, d, zellName, waState, heute } = arg;
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  if (!gesendet || zellUrteil(arg) === "unsichtbar") return false;
+  if (hatKopieInWoche(week, namensSchluessel(zellName))) return true;
+  const montag = berlinTag(week && week.monday);
+  const tagIso = montag ? berlinTagPlus(montag, d) : "";
+  if (tagIso && tagIso < (heute || heuteIso())) return true;
+  const am = planAm((((block && block.days) || [])[d] || {}).stand);
+  return !am || !(amVergleich(am, gesendet) > 0);
 }
 export function weltFuerMa(data, name, waState, heute) {
   if (!data || !Array.isArray(data.weeks) || !name) return data;
@@ -199,6 +251,7 @@ export function weltFuerMa(data, name, waState, heute) {
     const blocks = w.blocks.map((b, bi) => {
       if (!b || !Array.isArray(b.pers)) return b;
       let bGeaendert = false;
+      const kopieTage = new Map();   //  d → la copie à montrer pour ce jour
       const pers = b.pers.map((p, pi) => {
         if (!p || !Array.isArray(p.perDay)) return p;
         let pGeaendert = false;
@@ -206,13 +259,15 @@ export function weltFuerMa(data, name, waState, heute) {
           if (!z) return z;
           const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
           if (!zellName) return z;
-          if (zelleSichtbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) {
-            //  07.11 : visible ne veut pas dire confirmable.
-            if (!zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
-            return z;
-          }
+          const u = zellUrteil({ week: w, block: b, d, zellName, waState: ws, heute: h, bi, pi });
+          //  07.11 (train 24) : visible ne veut pas dire confirmable.
+          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+          if (u === "aktuell") return z;
           pGeaendert = true;
-          return {};   //  sa case n'existe pas (encore) pour lui
+          if (u === "unsichtbar") return {};   //  sa case n'existe pas (encore) pour lui
+          const kopie = kopieVon((b.days || [])[d], k);
+          kopieTage.set(d, kopie.i);
+          return zeileAusKopie(z, kopie.i);   //  SA ligne telle qu'il l'a reçue
         });
         if (!pGeaendert) return p;
         bGeaendert = true;
@@ -220,7 +275,12 @@ export function weltFuerMa(data, name, waState, heute) {
       });
       if (!bGeaendert) return b;
       wGeaendert = true;
-      return { ...b, pers };
+      if (!kopieTage.size) return { ...b, pers };
+      //  La case du jour telle qu'il l'a reçue (heure, Kunde, titre, Treffpunkt…).
+      const days = (b.days || []).map((D, d) => (kopieTage.has(d) ? tagAusKopie(D, kopieTage.get(d)) : D));
+      const titles = (b.titles || []).map((t, d) => (kopieTage.has(d) ? (kopieTage.get(d).t || "") : t));
+      const i0 = kopieTage.values().next().value;
+      return { ...b, pers, days, titles, addr: i0.a || b.addr, rechnr: i0.rn || b.rechnr };
     });
     if (!wGeaendert && !nurLesen.length) return w;
     geaendert = true;
@@ -246,7 +306,7 @@ export function weltFuerMa(data, name, waState, heute) {
  *  (l'horloge des Bestätigungen, 07.10) — l'envoi in-app ET le lien wa.me
  *  la posent tous deux, une seule autorité.
  */
-export function planSendenLage({ week, waState, stammdaten, eins = null }) {
+export function planSendenLage({ week, waState, stammdaten, eins = null, heute = null, statusMap = null }) {
   const einsaetze = eins || planSendenEinsaetze(week);
   const alle = planEmpfaenger(einsaetze);
   const mitFiche = alle.filter((n) => maByName(stammdaten, n));
@@ -262,26 +322,31 @@ export function planSendenLage({ week, waState, stammdaten, eins = null }) {
   //  APRÈS son envoi : il a reçu un plan qui n'est plus le vrai. Lui seul
   //  repasse dans le compteur — pas ceux dont rien n'a changé.
   // ------------------------------------------------------------
-  const neuester = new Map();   //  clé de nom → le plus récent stand.am de ses Schichten
-  for (const b of (week && week.blocks) || []) {
-    if (!b || !Array.isArray(b.days)) continue;
-    b.days.forEach((D, d) => {
-      const am = D && planAm(D.stand);   //  hotfix a) : pas la saisie du MA
-      if (!am) return;
-      for (const p of b.pers || []) {
-        const z = (p.perDay || [])[d];
-        for (const nm of [z && z.gemeldet, z && z.abgerechnet]) {
-          if (!nm) continue;
-          const k = namensSchluessel(nm);
-          if (!neuester.has(k) || neuester.get(k) < am) neuester.set(k, am);
-        }
-      }
-    });
-  }
+  //  07.11.2026 · HOTFIX PLAN SENDEN — VERALTET SE JUGE PAR PERSONNE, sur la
+  //  COPIE ENVOYÉE : est veraltet l'homme dont une case d'aujourd'hui ou plus
+  //  tard montre autre chose que ce qu'il a reçu (case changée, case ajoutée,
+  //  case quittée). La ligne d'un collègue n'y entre jamais. Le périmètre des
+  //  jours reste celui d'avant (toute la semaine).
+  //  Transition (envoi sans copie) : la règle d'avant, case par case, sauf
+  //  une case qu'il a confirmée et dont sa confirmation vaut encore.
+  void heute;
   const veraltet = mitFiche.filter((n) => {
     const gesendet = ws[wKey(week && week.tag, n)];
-    const stand = neuester.get(namensSchluessel(n));
-    return !!gesendet && !!stand && stand > gesendet;
+    if (!gesendet) return false;
+    const k = namensSchluessel(n);
+    const kopieRegime = hatKopieInWoche(week, k);
+    return ((week && week.blocks) || []).some((b, bi) => b && Array.isArray(b.days) && b.days.some((D, d) => {
+      const jetzt = personInhalt(b, d, k);
+      if (kopieRegime) {
+        const kopie = kopieVon(D, k);
+        if (!jetzt) return !!kopie;   //  case quittée depuis l'envoi
+        return !kopie || !inhaltGleich(kopie.i, jetzt);
+      }
+      if (!jetzt) return false;
+      const am = D && planAm(D.stand);   //  hotfix a) : pas la saisie du MA
+      if (!am || !(am > gesendet)) return false;
+      return !uebergangBestaetigt({ week, bi, d, pi: null, k, status: statusMap });
+    }));
   });
   return { einsaetze, alle, mitFiche, offen, veraltet, zuSenden: [...offen, ...veraltet] };
 }
@@ -317,7 +382,11 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  04.11.2026 · AUD-D05-G2-008 (suite) — les REFUS : une Schicht que l'homme a
   //  refusée (conf2 « abgelehnt », motif donné) ne lui est pas renvoyée comme
   //  « à confirmer ». `statusMap` (Map id → { st }) injectable ; sinon relu.
-  statusMap = undefined }) {
+  statusMap = undefined,
+  //  07.11.2026 · HOTFIX PLAN SENDEN — LA COPIE DE CE QUI PART. Chaque homme
+  //  servi garde, case par case, ce qu'il vient de recevoir (lib/planKopie.js),
+  //  écrit dans la semaine relue du serveur. Injectable pour le banc.
+  kopieSchreiben = kopieInWocheSchreiben }) {
   //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
   //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
   const sperre = String((week && week.tag) || "");
@@ -346,6 +415,10 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   const r = await rueckmeldung(setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+  //  La copie suit l'heure d'envoi : un échec ne défait pas l'envoi (la Mitteilung
+  //  est partie) ; il se DIT, et l'homme reste « veraltet » jusqu'au prochain envoi.
+  try { await kopieSchreiben(week.tag, add.map((a) => a.name), now); }
+  catch (e) { console.warn("[plan] kopie", e); toast(`${tt("Plan gesendet, aber die Sendekopie wurde nicht gespeichert")}: ${(e && e.message) || e}`, "err"); }
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
   toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
@@ -390,6 +463,16 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
     } catch { m = null; }
   }
   return (e) => !!(m && e && typeof m.get === "function" && (m.get(e.id) || {}).st === "abgelehnt");
+}
+/** 07.11.2026 · hotfix Plan senden : la copie s'écrit DANS la file de la
+ *  semaine, sur la semaine relue du serveur (`ausServer`) — jamais sur
+ *  l'écran, qui peut être en retard. */
+export async function kopieInWocheSchreiben(tag, namen, am) {
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const r = await planungRepository.writeWeekZusammengefuehrt(tag, null,
+    { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am) : null) });
+  //  Pas de semaine relue (semaine absente du magasin) : rien à copier.
+  return r;
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();
