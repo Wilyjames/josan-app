@@ -87,3 +87,19 @@ mes bancs, ceux de B, d4 : 28 fichiers, 279/280 verts (le seul rouge est le mêm
   - d2 : la QM reprend un fait de SA file, puis le réattribue (même id, besitzerRolle → einsatzleiter). Le client ne juge pas, `quelle` étant omise. Le trigger saute l'entrée parce que l'ancienne était déjà `zugewiesen`.
   Bancs : `bancs/relecture-gf03-delta-d1-d2.test.js` (client, 2 ROUGES) et `bancs/gf03-pj02-server-pglite.mit-d1-d2.test.js` (serveur, 2 ROUGES / 9 verts).
   Recette : pour une session qm, refuser toute tâche NOUVELLE ou dont `besitzerRolle` CHANGE quand le `besitzerRolle` qui en résulte ≠ qm, quelle que soit `quelle`. Laisser passer l'édition sans changement de besitzerRolle et les tâches de la QM elle-même.
+
+## VERDICT D'ENSEMBLE `coord/gf-projekte` @ dfb1b45ba (07.11, ~09:45Z) — ACCEPTÉ
+
+Arbre fusionné en local (prod 9af5ce11f + dfb1b45ba), sans conflit. Rejoué : koordination/__tests__ et projekte/__tests__
+(tous les bancs), gf-projekte (serveur PGlite, d1/d2 compris), droits-fuites, audit-droits, cockpit-statistik, r33, k1-erloes,
+plus mes bancs r1/r2/d1/d2 : **120 fichiers, 1413/1413 verts**.
+
+| ID | État |
+|----|------|
+| GF-01, GF-02, GF-04 | FERMÉS |
+| GF-03 | FERMÉ : écran, plus porte client par profil de session (r1, r2, d1, d2 verts), plus trigger 20261108209800 (nouvelle tâche, réattribuée, ou qui devient zugewiesen hors qm ⇒ 42501) |
+| PJ-01 | FERMÉ : écran projekte/nachtrag séparés, porte torWache `nachtrag`, plus trigger 20261108209810 |
+| PJ-02 | FERMÉ (réserve mineure maintenue : ref ancienne au rang ⇒ peut masquer le candidat de qui occupe aujourd'hui ce rang ; ne touche que les Nachträge saisis avant le correctif) |
+| PJ-03, PJ-04 | OUVERTS (mineurs, non pris) |
+
+Migrations 20261108209800 et 20261108209810 : relues, acceptées, à poser par A (staging avant prod).
