@@ -107,7 +107,7 @@ describe("Sprachnachrichten MA · écran", () => {
     const ma = lies("../components/MaChatSchichten.jsx");
     expect(ma).toContain("<SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />");
     expect(ma).toContain("<SpracheBlase sprache={m.sprache} tt={tt} />");
-    expect(ma).toContain("&& !m.umfrageId && !m.sprache;");
+    expect(ma).toContain("&& !m.umfrageId && !m.sprache");
     expect(ma).toContain("spracheRepository.archivieren(nachricht.sprache.id)");
     expect(ma).toContain('sendeSchluessel: "sprache:" + id');
     const diff = execSync("git diff --name-only 09734a96e -- src/modules/dispoteam src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim();

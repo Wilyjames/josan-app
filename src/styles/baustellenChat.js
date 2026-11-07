@@ -190,4 +190,24 @@ export const BAUSTELLEN_CHAT_CSS = `
 .spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .spr-welle{flex:1 1 80px}
 .spr-nv{flex:1 1 100%}
+/* — 07.11.2026 · B.ma2 t-4 · Termin (ChatTermin.jsx), maquette Team partie MA : la carte au calendrier dans la bulle,
+   « Zusagen / Zugesagt ✓ » ; le formulaire reprend celui des Umfragen. Jetons seulement ; cibles ≥ 40 px. — */
+.ter-karte{display:flex;flex-direction:column;gap:8px;min-width:min(240px,100%);max-width:100%}
+.ter-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ter-blatt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-height:48px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);overflow:hidden}
+.ter-blatt b{display:block;width:100%;padding:2px 0;text-align:center;font-size:var(--fs-3xs);font-weight:800;letter-spacing:0;white-space:nowrap;hyphens:none;color:var(--flaeche);background:var(--st-gefahr)}
+.ter-blatt span{font-size:var(--fs-lg);font-weight:800;line-height:1.3;color:var(--tinte);font-variant-numeric:tabular-nums}
+.ter-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ter-titel{font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
+.ter-text small{font-size:var(--fs-xxs);color:var(--tx-body);overflow-wrap:anywhere}
+.ter-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ter-zusagen{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--st-ok);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.ter-zusagen.an{background:color-mix(in srgb,var(--st-ok) 16%,var(--flaeche))}
+.ter-zusagen:disabled{cursor:default;opacity:.7}
+.ter-zusagen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ter-absagen{min-height:32px}
+.ter-abgesagt{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:var(--fs-xxs);font-weight:700;color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.ter-karte.ist-abgesagt .ter-titel{text-decoration:line-through}
+.ter-form-zeit{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.ter-form-zeit .cst-label{flex:1 1 130px}
 `;
