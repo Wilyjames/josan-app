@@ -69,9 +69,18 @@ export const veilleVon = (tag) => plusTage(tag, -1);
  *  geste : un |monat-zu| éprouve le MOIS CLOS (« Monat … ist geschlossen »),
  *  et le refus du mois clos est le bon refus ; tout autre essai garde la règle
  *  du 05.11 (le refus parle du motif). */
+//  07.11.2026 (verdict C.rel-m4, instrument T1) — LE MOIS ET SA CLÔTURE, SANS
+//  NÉGATION. « geschlossen » seul acceptait « Ohne Grund wird nichts
+//  geschlossen » (le motif, refusé AVANT le verrou), « Monat ist nicht
+//  geschlossen » (l'inverse) et « Vorgang bereits abgeschlossen » (l'objet, pas
+//  le mois) : un verrou de mois absent passait pour juste. Il faut le MOT du
+//  mois (Monat, Lohnmonat) lié à sa clôture dans la même proposition.
+const MOIS_CLOS = /\b(?:lohn)?monat\b[^—:;]{0,40}?\b(?:ab)?geschlossen\b|\babgeschlossene[nrs]?\s+(?:lohn)?monat|\blohnmonate?\s+abgeschlossen\b/i;
+const MOIS_PAS_CLOS = /\bnicht\s+(?:mehr\s+)?(?:ab)?geschlossen\b/i;
+export const refusDuMoisClos = (motif) => { const m = String(motif || ""); return MOIS_CLOS.test(m) && !MOIS_PAS_CLOS.test(m); };
 export function refusSansPhrasePasst(gesteId, motif) {
   const m = String(motif || "");
-  if (/\|monat-zu\|/.test(String(gesteId || ""))) return /geschlossen|abgeschlossen|Monatsabschluss/i.test(m);
+  if (/\|monat-zu\|/.test(String(gesteId || ""))) return refusDuMoisClos(m);
   return /grund|begründ|begruend|motif|reason|warum/i.test(m);
 }
 export const beweisDatei = (aus, tag) => join(aus, `BEWEIS-BANC-${tag}.jsonl`);

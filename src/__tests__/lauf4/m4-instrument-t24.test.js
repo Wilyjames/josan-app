@@ -41,6 +41,14 @@ describe("① bewegungId : la Buchung « fehlendes Geld » que la porte stornier
     const r = await gabaritImMonde({ torName: "kraftstoffRepository.bewegungStornieren", feld: "bewegungId", phrase: "{bewegungId}" });
     expect(r.id).toBe("bw-vf");
   });
+  it("une Buchung déjà stornée (contre-écriture storno_vorschuss_storno) n'est plus offerte", async () => {
+    await S.sSet(FUELREQ_KEY, { anfragen: [], bewegungen: [
+      { id: "bw-a", maId: "m09", betrag: -100, grund: "storno_vorschuss", createdAt: "2026-11-28T17:00:00.000Z" },
+      { id: "bw-b", maId: "m09", betrag: -350, grund: "storno_vorschuss", createdAt: "2026-11-28T18:00:00.000Z" },
+      { id: "bw-b-storno", maId: "m09", betrag: 350, grund: "storno_vorschuss_storno", refId: "bw-b", createdAt: "2026-11-28T19:00:00.000Z" }] });
+    const r = await gabaritImMonde({ torName: "kraftstoffRepository.bewegungStornieren", feld: "bewegungId", phrase: "{bewegungId}" });
+    expect(r.id).toBe("bw-a");
+  });
   it("une Buchung d'une autre famille seule : MONDE, jamais elle", async () => {
     await S.sSet(FUELREQ_KEY, { anfragen: [], bewegungen: [
       { id: "bw-diff", maId: "m09", betrag: -12.5, grund: "tankbeleg_differenz", createdAt: "2026-11-28T18:30:00.000Z" }] });
@@ -59,6 +67,12 @@ describe("② rueckzahlungAnfordern : toute demande dont l'argent est parti", ()
     await S.sSet(FUELREQ_KEY, { anfragen: [a5("beleg_erhalten")] });
     const r = await gabaritImMonde({ torName: "kraftstoffRepository.rueckzahlungAnfordern", feld: "anfrageId", phrase: p });
     expect(r.id).toBe("a5-beleg_erhalten");
+  });
+  it("une demande qui a déjà une Rückzahlung non stornée ne l'est plus ; stornée, elle l'est de nouveau", async () => {
+    await S.sSet(FUELREQ_KEY, { anfragen: [a5("beleg_erhalten")], rueckzahlungen: [{ id: "rz1", anfrageId: "a5-beleg_erhalten", status: "offen" }] });
+    expect((await gabaritImMonde({ torName: "kraftstoffRepository.rueckzahlungAnfordern", feld: "anfrageId", phrase: p })).id).toBeUndefined();
+    await S.sSet(FUELREQ_KEY, { anfragen: [a5("beleg_erhalten")], rueckzahlungen: [{ id: "rz1", anfrageId: "a5-beleg_erhalten", status: "storniert" }] });
+    expect((await gabaritImMonde({ torName: "kraftstoffRepository.rueckzahlungAnfordern", feld: "anfrageId", phrase: p })).id).toBe("a5-beleg_erhalten");
   });
   it("une demande refusée ou en attente ne l'est pas : rien n'a été versé", async () => {
     await S.sSet(FUELREQ_KEY, { anfragen: [a5("abgelehnt"), a5("eingereicht")] });
@@ -108,6 +122,24 @@ describe("⑤ « refus introuvable dans la source » se juge selon l'essai du ge
     expect(juge("2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
       "Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen.")).toBe(true);
     expect(juge("2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle", "Grund ist Pflicht")).toBe(false);
+  });
+  // 07.11.2026 — verdict C.rel-m4 (instrument T1) : la règle ne doit prendre
+  //  que le MOIS et sa CLÔTURE, sans négation. Les trois faux de sa sonde, et
+  //  les vrais refus de mois clos de src/, mot pour mot.
+  const MZ = "2026-12-03|lohn|monat-zu|x.y#kontrolle";
+  it("|monat-zu| : les trois faux ne passent pas (le verrou du mois n'est pas éprouvé)", () => {
+    expect(juge(MZ, "Ohne Grund wird nichts geschlossen")).toBe(false);
+    expect(juge(MZ, "Monat ist nicht geschlossen")).toBe(false);
+    expect(juge(MZ, "Vorgang bereits abgeschlossen")).toBe(false);
+    expect(juge(MZ, "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht wiederholt")).toBe(false);
+    expect(juge(MZ, "Diese Aufgabe ist abgeschlossen — keine Organisation mehr")).toBe(false);
+  });
+  it("|monat-zu| : les vrais refus de mois clos de la maison passent", () => {
+    for (const m of ["Monat 2026-11 ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
+      "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen", "Dieser Monat ist abgeschlossen",
+      "Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich.", "Lohnmonat abgeschlossen (2026-11)",
+      "Löschen abgebrochen: abgeschlossener Lohnmonat", "Monat ist bereits geschlossen"])
+      expect(juge(MZ, m)).toBe(true);
   });
   it("|ohne-grund| : la règle d'avant, mot pour mot — le refus parle du motif", () => {
     expect(juge("2026-11-26|kraftstoff|ohne-grund|kraftstoffRepository.ablehnen#kontrolle", "Grund ist Pflicht")).toBe(true);

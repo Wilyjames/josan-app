@@ -245,7 +245,13 @@ const KRAFTSTOFF = {
       //  « Rückzahlung anfordern » dès que l'argent est parti (`istGenehmigt`,
       //  kraftstoff/logic.js rueckzahlungsFaelle), pas au seul « angenommen » :
       //  l'Anfrage nr 5 de M09 est « beleg_erhalten » au 28.11.
-      rueckzahlungAnfordern: [(a) => istGenehmigt(a.status), "src/modules/kraftstoff/logic.js (rueckzahlungsFaelle : istGenehmigt)"],
+      //  Et, comme `rueckzahlungsFaelle` (`schon`), pas une demande qui porte déjà
+      //  une Rückzahlung non stornée — la porte la refuserait (« bereits
+      //  angefordert »). La condition `schichtId` + motif du plan de l'écran
+      //  n'est PAS reprise : la porte ne l'exige pas, et le monde du banc n'a de
+      //  schichtId sur aucune Anfrage (un défaut du monde, nommé à part).
+      rueckzahlungAnfordern: [(a, W) => istGenehmigt(a.status) && !((W && W.rueckzahlungen) || []).some((r) => r.anfrageId === a.id && r.status !== "storniert"),
+        "src/modules/kraftstoff/logic.js (rueckzahlungsFaelle : istGenehmigt, sans Rückzahlung non stornée)"],
     },
   },
   transaktionId: {
@@ -273,7 +279,11 @@ const KRAFTSTOFF = {
     //  « storno_vorschuss » (bewegungStornieren, « Nur eine Buchung „fehlendes
     //  Geld“ ») et c'est ce que vorschussFehlend écrit ; « vorschuss_fehlend »
     //  n'est écrit nulle part : la garde ne trouvait jamais de candidat.
-    zustand: { bewegungStornieren: [(b) => !b.storniert && !b.storniertAm && b.grund === "storno_vorschuss", `${KS} (bewegungStornieren : « Nur eine Buchung „fehlendes Geld“ »)`] },
+    //  Une Buchung déjà stornée porte sa contre-écriture (« storno_vorschuss_storno »,
+    //  `refId`), que la porte refuse : « bereits storniert ». Elle n'est plus offerte.
+    zustand: { bewegungStornieren: [(b, W) => !b.storniert && !b.storniertAm && b.grund === "storno_vorschuss"
+      && !((W && W.bewegungen) || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id),
+      `${KS} (bewegungStornieren : « Nur eine Buchung „fehlendes Geld“ », « bereits storniert »)`] },
   },
   verlustId: {
     sammlung: "belegverluste", was: "Belegverlust", lesen: "lesenUeberTx",
@@ -342,7 +352,7 @@ async function kraftstoffAufloesen(methode, feld, form) {
   };
   const alle = W[def.sammlung] || [];
   const z = def.zustand[methode];
-  let kand = z ? alle.filter(z[0]) : alle;
+  let kand = z ? alle.filter((x) => z[0](x, W)) : alle;
   const k = { ...form.kriterien };
   if (form.art === "tankbeleg fehlt") k.belegStatus = "fehlt";
   if (k.belegStatus) kand = kand.filter((b) => b.status === k.belegStatus);
