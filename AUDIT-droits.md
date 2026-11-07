@@ -71,6 +71,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | kv-droits-a10-t25 (B.kvdroits, train 25) | 656c46b32 | **ACCEPTÉ** | Données de banc seules : lot-c/eigen-lesen-schnell reçoit les six clés, chacune avec une entrée secrète. 32/32. Le banc de garde des six clés reste kv-droits-balayage. |
 | exclusion C1.b DOKU_MINEURS (A.t24, train 25, après coup) | d04b54d73 | **CORRECTE** | D-3 (115200) ne fait que restreindre. La MA ne lit rien, avec ou sans. teamleiter et fuhrpark perdent les entrées à montants. chefin et lohn sont inchangés. Ce n'est pas une projection C1.b. Banc : `bancs/r-doku-d3-messung`. |
 | team-alle-offen paquet 1 (B.k2) | 4c90148c5 | **ACCEPTÉ** (condition pour le paquet 2) | Aucune ligne dans App.jsx, roles.js ou le SQL ; la diffusion « 📢 An ALLE » reste fermée ; team_alle_mitglied suffit côté serveur. Nur-Ansicht n'est tenue que par l'écran : le montage doit passer nurLesen (MA : maAnsichtSchreibrecht(viewAs) ; Dispo : viewAsMa), et nurLesen vaut false par défaut. Rejeu : 203/203. |
+| team-alle-offen FINAL (B.k2) | 2911aaf72 | **ACCEPTÉ** | Montage MA : nurLesen suit maAnsichtSchreibrecht(viewAs) jusqu'au fil (App.jsx:19573, 20012, 21430). Un seul montage. 331/331. Le montage Dispo (TeamChat.jsx) passe à B.dispo avec la même condition. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
