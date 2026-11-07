@@ -4,7 +4,7 @@
 | B | session_013TyqLHg7pupmaGcFQaNCwD | coordination des lots | — | — | — |
 | B.faul (ARCHIVÉE 04:41Z ; e986559c8 ACCEPTÉ final) | session_013TyqLJnxMjiZXhq1gxp47H | faul-hors-ligne (023358e58 ACCEPTÉ) ; mineurs m-1 à m-3 | coord/faul-hors-ligne(-m) | C.rel-faul | — |
 | B.rouges (ARCHIVÉE 23:50Z ; be445206d ACCEPTÉ) | session_013TyqLG9ts4Yybkt8RMasnN | rouges-toleres | coord/rouges-toleres | C.rel-rouges | 130000-132499 |
-| B.notif | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
+| B.notif (ARCHIVÉE 04:42Z ; tout ACCEPTÉ : 7f4bc8eb6, f7e3ecf64, bb4b4e1e1, deltas, A10) | session_013TyqLEcibT1La4K6dmJpAb | notif-bout-en-bout : P3, P6 (=A4), P7 (=A2), E2', A5, A7, A10, A11, A12, abonnement push, cron dokumente-ablauf ; A3 sur coord/notif-a3 (après mae) | coord/notif-bout-en-bout | C.aud-notif | 120000-129999 |
 | B.trig (ARCHIVÉE 01:21Z ; be61a3bd9 + semis b07927249 ACCEPTÉS) | session_013TyqLHxDhRdkgKtfviJAhF | srv-app-state-declencheurs (WHEN) | coord/srv-app-state-declencheurs | C.rel-trig | 100000-109999 |
 | B.doktet (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : dokumente-tetes-t23 90f606336) | session_013TyqLGJ9Te2LM3bvqR5DaP | dokumente-tetes | coord/dokumente-tetes | C.rel-doktet | 110000-114999 |
 | B.doku (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : doku-d123-t23 10b4853c2) | session_013TyqLE9JqT1m1NrHHvvCzc | D-1, D-2, D-3, D-4 | coord/doku-d123 | C.aud-doku | 115000-117499 |
