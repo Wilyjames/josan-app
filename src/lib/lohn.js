@@ -831,7 +831,7 @@ export function istTagVersatz(planVon,planBis,istVon,istBis){
   const deckung=(t)=>Math.max(0,Math.min(p[1],i[1]+t*1440)-Math.max(p[0],i[0]+t*1440));
   const d0=deckung(0),dp=deckung(1),dm=deckung(-1);
   if(dp>d0&&dp>dm)return 1;if(dm>d0&&dm>dp)return -1;return 0;}
-const mitVersatz=(e,v)=>{if(!v){if(e&&e.istTagVersatz!=null){const{istTagVersatz:_x,...r}=e;return r;}return e;}return{...e,istTagVersatz:v};};
+const mitVersatz=(e,v)=>{if(!v){if(e&&e.istTagVersatz!=null){const r={...e};delete r.istTagVersatz;return r;}return e;}return{...e,istTagVersatz:v};};
 const tagPlus=(datum,v)=>{if(!v||!datum)return datum;const d=revDate(datum);return d?isoDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()+v)):datum;};
 export function istEinsatz(e,istRec,datum){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
