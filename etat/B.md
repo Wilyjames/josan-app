@@ -330,3 +330,10 @@
 - ACCEPTÉS : ANC3 27b9538c3 ; D-IDEM T2 ; team-chat-ha bbce2589b ; kosten 209810.
 - REFUSÉS : kosten 209800 et GF-03 (d1, d2).
 - Jetons : B.css 5587 ; T2-a J4/J6/J7.
+
+## 09:30Z — canal
+- ACCEPTÉS : vorschlag-note 15d7b1bf7 ; M4 T2 c556ba498 ; ANC1 delta 2 ; ANC3 8633c4361.
+- REJETÉ : M4 instrument d8090f6c9 (spieler.mjs:74), en correction. Le rejeu K2 attend.
+- Lot rueckzahlung-garde (décision de A, e4rr) confié à B.notation.
+- B.anc1, B.anc3 et B.didem archivées (finies).
+- B.t25 réveillée pour les 5 rouges sichtbar_ab.
