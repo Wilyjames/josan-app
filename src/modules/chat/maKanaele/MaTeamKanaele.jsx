@@ -20,6 +20,8 @@ import { tt as ttStd } from "../../../i18n.js";
 import { SAKRA_KANAL_TEXT, zeigtSakraKanal } from "./kanaele.js";
 import TeamGruppen from "../components/TeamGruppen.jsx";
 import SakraKanal from "../../ln/components/SakraKanal.jsx";
+import { gruppenServer as hausServer } from "../gruppen.js";
+import { DEMO } from "../../../lib/storage.js";
 
 const STIL_ID = "ma-team-kanaele-stil";
 const CSS = `
@@ -34,6 +36,17 @@ const CSS = `
 .mtk-fenster{max-width:min(640px,100%);width:100%}
 /* B.k5 delta (verdict B) : les cibles du SakraKanal monté côté MA, à toutes les largeurs (≥ 44 px) */
 .mtk-fenster .kanal-head .linkbtn,.mtk-fenster .btn-mini{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px}
+/* B.k5 delta 3 · B1 (C.rel-css 20gr) : SakraKanal fait scrollIntoView({block:"end"}), qui
+   défilait AUSSI .sec (overflow:hidden reste défilable par le code) : la tête « Sakras & BÜPs ·
+   Mitglieder & Kontakt » remontait sous l'en-tête de la fenêtre, hors d'atteinte du doigt.
+   Ici : .sec ne défile plus (clip), .sec-b non plus ; seule la liste .kanal-msgs défile.
+   Le titre et l'intro de section redisent l'en-tête et le cadenas : masqués dans la fenêtre. */
+.mtk-fenster .sec{overflow:clip;margin-bottom:0}
+.mtk-fenster .sec-b{max-height:none;overflow:visible;overflow-x:clip}
+.mtk-fenster .sec-h,.mtk-fenster .sec-sub{display:none}
+.mtk-fenster .kanal-msgs{max-height:min(40vh,420px)}
+/* m2 : « + Neue Gruppe » et « Gruppe verwalten » à 44 px côté MA (styles.js et SakraKanal.jsx intacts). */
+.mtk .tg-neu,.mtk .tg-knopf{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .mtk-hinweis{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--t-klein,13px);overflow-wrap:anywhere}
 `;
 
@@ -45,11 +58,20 @@ function stilEinsetzen() {
   document.head.appendChild(st);
 }
 
+/* m1 (C.rel-css 20gr) : dans la DÉMO, le magasin partagé dit darf_anlegen:true (il sert aussi la
+   démo Dispo, gruppen.js n'est pas à moi). Côté MA, la démo ne doit pas offrir « Neue Gruppe ».
+   Hors démo, le serveur décide seul (schreiben.chat_gruppen) : rien n'est réécrit. */
+const MA_GRUPPEN_SERVER = new Proxy({}, {
+  get: (_t, k) => (k === "meine" && DEMO
+    ? () => hausServer.meine().then((r) => (r ? { ...r, darf_anlegen: false } : r))
+    : hausServer[k]),
+});
+
 export default function MaTeamKanaele({ data, name, me, toast, nurLesen = false, tt = ttStd, gruppenServer = undefined }) {
   const [sakraOffen, setSakraOffen] = useState(false);
   stilEinsetzen();
   const sakra = zeigtSakraKanal({ data, name, nurLesen });
-  const gp = gruppenServer ? { server: gruppenServer } : {};
+  const gp = { server: gruppenServer || MA_GRUPPEN_SERVER };
   return (
     <div className="mtk" data-anker="team.ma.kanaele">
       {sakra && (
