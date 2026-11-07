@@ -122,7 +122,26 @@ export function defautDe(c, o) {
       if (lrr && lrr.verdict === 'FAIL') return 'D-TORBEREICH';
       return 'D-DREHBUCH-RECHT-ENTZOGEN';
     }
+    // 07.11.2026 (M4, course 10) — LE MÊME CAS, CHEZ UNE PORTE À REFUS SILENCIEUX.
+    //  Cinq gestes |recht-entzogen| attendent « Keine Berechtigung … nicht
+    //  schreiben » et obtiennent `still` : le geste joue AVEC le droit (seul son
+    //  contrôle le retire), et ces portes refusent EN SE TAISANT, ce que
+    //  LIVE RIGHT REMOVED juge et passe (« refus silencieux, sa doctrine
+    //  écrite »). L'attente est doublement intenable : `erwartet.ergebnis` doit
+    //  être « ok », comme pour `refus->ok`.
+    if (c.fam === 'refus->still' && /nicht schreiben/.test(me)) {
+      const lrr = (o.kontrollen || []).find((k) => k.kontrolle === 'LIVE RIGHT REMOVED');
+      if (lrr && lrr.verdict === 'FAIL') return 'D-TORBEREICH';
+      return 'D-DREHBUCH-RECHT-ENTZOGEN';
+    }
   }
+  // 07.11.2026 (M4) — « refus introuvable dans la source » est le libellé de K4
+  //  quand la fiche ne cite pas la phrase. Le joueur (`spieler.mjs:342-345`) le
+  //  lit TOUJOURS comme un essai de motif manquant ; sur un geste |monat-zu|, la
+  //  porte refuse pour le mois clos, et elle a raison. C'est la lecture du
+  //  joueur qui est fausse.
+  if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant/.test(m)
+    && /\|monat-zu\|/.test(a(o.id)) && /geschlossen/i.test(m)) return 'D-MOTIF-FANTOME-MOIS-CLOS';
   // Les LECTURES d'écran. L'ordre compte : le motif dit POURQUOI la lecture a
   // échoué, et le balisage n'est regardé qu'en dernier.
   if (c.typ === 'LESEN') {
@@ -267,6 +286,23 @@ export function defautDe(c, o) {
     if (c.fam === 'MISSING REASON' && /l'écriture passe/.test(m))
       return rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOTIF-NON-EXIGE';
     if (c.fam === 'RÜCKWEG' && /ne remet pas l'état d'avant/.test(m)) return 'D-RUECKWEG-INCOMPLET';
+    // 07.11.2026 (M4, course 10) — LES QUATRE RETOURS QUI RESTAIENT, chacun à sa source.
+    //  ① le lecteur `ln` relit la coquille `{}` que `phaseZuruecknehmen` garde
+    //    par dessein (ln/dossierRepository.js:148-152) ; l'app la lit « pas de
+    //    rec » (`lnRecMitInhalt`, ln/dossier.js:332, ln/management.js:131), le
+    //    lecteur du banc non (`leser.mjs:1023-1024`).
+    if (c.fam === 'RÜCKWEG' && (c.mesure || {}).tor === 'lnDossierRepository.phaseZuruecknehmen'
+      && /ne remet pas ce que l'écran relit : ln /.test(m)) return 'D-LECTEUR-COQUILLE-LN';
+    //  ② la recette d'inverse vise un AUTRE objet que celui de l'aller (l'aller
+    //    a bougé l'objet, `mesure.details` le montre ; l'inverse ne le trouve pas).
+    if (c.fam === 'RÜCKWEG' && / refuse : .*nicht gefunden/.test(m) && ((c.mesure || {}).details || []).length) return 'D-RUECKWEG-AUTRE-OBJET';
+    //  ③ la recette ne nomme pas l'acteur de l'inverse (`kontrollParameter.
+    //    RÜCKWEG.akteur`, lu par `pruefer.mjs:1149`) : elle se joue sous
+    //    l'acteur de l'aller, qui n'a pas le droit de l'inverse.
+    if (c.fam === 'RÜCKWEG' && / refuse : Kein Schreibrecht/.test(m)) return 'D-RUECKWEG-SANS-AKTEUR';
+    //  ④ l'inverse est la MÊME porte, et son contrat refuse une seconde décision ;
+    //    le geste lui-même l'attend (« Bereits entschieden »).
+    if (c.fam === 'RÜCKWEG' && / refuse : Bereits entschieden/.test(m) && (c.mesure || {}).tor === c.tor) return 'D-RUECKWEG-DECISION-DEFINITIVE';
   }
   return null; // pas encore rangé : M4 doit l'instruire
 }
@@ -314,6 +350,11 @@ export const DEFAUTS = {
   'D-JOURNAL-MUET':       { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'la porte a accepté et n a rien écrit au journal, ou son motif n y est pas' },
   'D-VALEUR-ABSENTE':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la valeur que le geste annonce ne se retrouve pas sur les lignes qui existent' },
   'D-REGISTRE-N0':        { classe: 'C',  chez: 'K4 · le registre',          quoi: 'le registre affirme N0 (aucun avis) et des avis partent : c est le registre qui se trompe' },
+  'D-MOTIF-FANTOME-MOIS-CLOS': { classe: 'C', chez: 'K2 · spieler.mjs:342-345', quoi: 'le joueur lit « refus introuvable dans la source » comme un essai de motif manquant, même sur un geste |monat-zu| que la porte refuse à bon droit pour le mois clos. K4 peut aussi écrire la phrase de la source' },
+  'D-LECTEUR-COQUILLE-LN': { classe: 'C', chez: 'K2 · leser.mjs:1023-1024', quoi: 'le lecteur ln relit la coquille {} que phaseZuruecknehmen garde par dessein ; l app la lit pas de rec (lnRecMitInhalt, ln/dossier.js:332)' },
+  'D-RUECKWEG-AUTRE-OBJET': { classe: 'DB', chez: 'K4 · kontrollParameter.RÜCKWEG', quoi: 'la recette d inverse nomme un autre objet que celui de l aller (antragBearbeiten : vt2609-av-m12-vorschuss au lieu de l objet rendu par l aller)' },
+  'D-RUECKWEG-SANS-AKTEUR': { classe: 'DB', chez: 'K4 · kontrollParameter.RÜCKWEG', quoi: 'la recette d inverse ne nomme pas son acteur (pruefer.mjs:1149 lit p.akteur) : l inverse se joue sous l acteur de l aller, qui n en a pas le droit' },
+  'D-RUECKWEG-DECISION-DEFINITIVE': { classe: 'DB', chez: 'K4 · kontrollParameter.RÜCKWEG', quoi: 'l inverse est la même porte, dont le contrat refuse une seconde décision (« Bereits entschieden ») — le geste l attend lui-même ; la cellule est sans inverse' },
   'D-RUECKWEG-INCOMPLET': { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'le geste inverse ne remet pas l état d avant' },
   'D-CONTROLE-INJOUABLE': { classe: 'RIEN', chez: 'personne',               quoi: 'un contrôle NICHT_SPIELBAR : l exécuteur dit lui-même qu il n a rien pu éprouver. RIEN À CORRIGER — compté pour ne pas le perdre, jamais mêlé à un défaut' },
   'D-PORTE-CASSE-A-VIDE': { classe: 'A',  chez: 'par domaine (robustesse)', quoi: 'appelée sans ses arguments, la porte LÈVE une TypeError au lieu de refuser — 9 portes. NON prouvé en production : l écran passe toujours un objet. Trou de robustesse d une ligne' },
