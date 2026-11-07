@@ -7568,9 +7568,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#koordinationRepository.uebersicht, src/modules/koordination/repository.js:1992)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#koordinationRepository.uebersicht, src/modules/koordination/repository.js:1975)",
    "tor": "koordinationRepository.uebersicht",
-   "torOrt": "src/modules/koordination/repository.js:1992",
+   "torOrt": "src/modules/koordination/repository.js:1975",
    "lesung": true,
    "eingabe": {
     "lesung": [
