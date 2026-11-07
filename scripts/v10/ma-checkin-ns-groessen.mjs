@@ -29,7 +29,10 @@ const messen = ({ vw, vh, wurzel }) => {
   const ck = W.querySelector('[data-anker="mitarbeiter-checkin-status"] .checkin-btn');
   let zeilen = null;
   if (ck) { const rg = document.createRange(); rg.selectNodeContents(ck); const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top))); zeilen = tops.size; }
-  return { ueber: de.scrollWidth - de.clientWidth, raus: raus.length, beispiel: raus.slice(0, 2).map((e) => String(e.className || e.tagName).slice(0, 40)),
+  // z-index effectif des boutons de ce lot (check-in, Nicht stören) : chaque ancêtre positionné compte ; < 50 (sous les modales)
+  const zMax = Math.max(0, ...[...W.querySelectorAll('[data-anker="mitarbeiter-checkin-status"] button, [data-anker="push.nicht-stoeren"] input')].map((e) => {
+    let z = 0; for (let x = e; x && x !== document.body; x = x.parentElement) { const v = parseInt(getComputedStyle(x).zIndex, 10); if (Number.isFinite(v)) z = Math.max(z, v); } return z; }));
+  return { zMax, ueber: de.scrollWidth - de.clientWidth, raus: raus.length, beispiel: raus.slice(0, 2).map((e) => String(e.className || e.tagName).slice(0, 40)),
     knoepfe: knoepfe.length, unerreichbar: unerreichbar.length, tabbarUnten: tr ? Math.round(tr.bottom - vh) : null, tabbarSichtbar: !!tr && tr.top < vh && tr.height > 0,
     checkinZeilen: zeilen, checkinBreite: ck ? Math.round(ck.getBoundingClientRect().width) : null };
 };
@@ -60,7 +63,7 @@ for (const [w, h] of GROESSEN) {
 }
 await b.close(); vite.kill();
 const schlecht = out.filter((r) => r.ueber > 0 || r.raus > 0 || r.unerreichbar > 0 || (r.tabbarUnten !== null && r.tabbarUnten > 1) || !r.tabbarSichtbar
-  || (r.schirm === "Check-in" && (r.checkinZeilen !== 1 || !r.sondeMontee)));
+  || r.zMax >= 50 || (r.schirm === "Check-in" && (r.checkinZeilen !== 1 || !r.sondeMontee)));
 console.log(JSON.stringify({ gemessen: out.length, schlecht: schlecht.length }));
 for (const r of out) console.log(JSON.stringify(r));
 process.exit(schlecht.length ? 1 : 0);

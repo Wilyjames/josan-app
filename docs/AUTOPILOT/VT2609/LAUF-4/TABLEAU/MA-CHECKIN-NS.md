@@ -46,4 +46,6 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 - Portes : liens --plan --controle 0, refus-motif-leer 0 ; ESLint 0 ; build 0.
 - Responsive (INFO 0rxp) : scripts/v10/ma-checkin-ns-groessen.mjs, app RÉELLE (vite ?dev=ma), 10 tailles (320×568 … 1920×1080, 568×320, 844×390) × Heute / Profil / Check-in (vrai écran monté dans la page, une Schicht aujourd'hui : la démo n'en a pas) → 30 mesures, 0 défaut ; « Ich bin vor Ort » sur une ligne partout. Vu hors lot : à 568×320 l'en-tête MA superpose « Guten Tag » (en-tête existant).
 
-**EN MAIN** · rien : RENDU envoyé à C.aud-droits. Attendre le verdict.
+- 07.11 ~15:10 — RENDU bus q5i6 à C.aud-droits. INFO B 52df : prod **ce40e5344** fusionnée dans la branche ; merge-tree ce40e5344 + g / + c / + branche EXIT=0 ; bancs sur la fusion 74 fichiers / 1110 verts (droits-fuites et pglite compris) ; responsive rejoué avec z-index : 30 mesures, 0 défaut, z effectif des boutons du lot = 0 (< 50) partout.
+
+**EN MAIN** · rien : complément du RENDU envoyé. Attendre le verdict de C.aud-droits.
