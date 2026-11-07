@@ -1257,7 +1257,7 @@ Lignes lues sur `39f14f7cc` (`src/modules/fuhrpark/components/FuhrparkBereich.js
 **Écrit :** `fuhrparkRepository.versicherungSpeichern` — vue `fzversicherung`, « ＋ Versicherung » (`:2048`), chaque champ borné par l'ANCRE du formulaire `fuhrpark-versicherung-anlegen` (`:2052`) et visé par son libellé, jamais par un rang. La question de plausibilité ne s'ouvre qu'au-delà de 5 000 € (`logic.js:270`) : les gestes portent 120 et 100, pas de `bestaetige`.
 
 **Motifs (ii), l'écran porte l'id RÉEL, le geste n'a qu'une prose.** Interpoler la prose dans `[data-id]` ferait un faux vert (leçon du 16.10). Il suffit que la table FAKTEN donne l'id réel (K4) ; le sélecteur est alors d'une ligne :
-- `zuordnungPeriodeBearbeiten` : `.fp-hist-z[data-anker="fuhrpark-periode-bearbeiten"][data-id]` (`:919`), puis Von/Bis.
+- `zuordnungPeriodeBearbeiten` : `.fp-hist-z[data-anker="fuhrpark-periode-bearbeiten"][data-id]` (`:920`), puis Von/Bis.
 - `zuordnungPeriodeLoeschen` : même ligne, `fuhrpark-periode-loeschen` (`:937`), puis le motif.
 - `fahrzeugAnfrageErledigen` : `[data-anfrage-id]` et `fuhrpark-anfrage-beantworten` `data-id={a.id}` (`:1303, :1312`).
 - `fahrzeugDokumentLoeschen` : `fuhrpark-postfach-loeschen` `data-id={d.id}` (`:1191`).
@@ -1269,3 +1269,16 @@ Lignes lues sur `39f14f7cc` (`src/modules/fuhrpark/components/FuhrparkBereich.js
 **Motifs (vi), un geste que l'exécuteur ne sait pas jouer :**
 - `fahrzeugDokumentAnlegen` : le bouton `fuhrpark-postfach-hochladen` (`:1163`) ouvre un `<input type="file">` caché (`:1165`). Un fichier à charger.
 - `protokollAnlegen` : la signature se fait au téléphone (`:1322`, `fp.protokoll-unterschrift`) ; le geste porte un `unterschriftId` que l'écran ne saisit pas.
+
+## 07.11.2026 — distanz (paquet CET) : UN GABARIT, TROIS MOTIFS
+
+Lignes lues sur `39f14f7cc`. Juge après ce pas : 5 360 jouables (+6 : 4 « ok », 2 « refus »), 0 devenu fautif.
+
+**Écrit :** `distanzRepository.setzen` — vue `plan` › Entfernungs-Matrix › `DistanzKorrektur.jsx` : `distanz.korrektur-auf` (`:105`), recherche par l'adresse d'arrivée (`distanz.suche`, `:111`), la ligne par son texte normalisé « von → nach » (`:115-116`), `distanz.strecke-korrigieren` (`:141`), `distanz.km`, `distanz.grund` (obligatoire), `distanz.speichern` (`:134`). Aucune boîte. Vaut pour le bureau : au téléphone, la matrice est sous un `<details data-falte="matrix">` fermé (`DispoFalten.jsx:29`).
+- Les deux gestes « refus » gagnés (`falscher-akteur` statistiker, `recht-entzogen`) : sans `darfSchreiben("plan")`, le composant ne se monte pas (`:59`). Le joueur sépare l'ancre non offerte du refus de la porte (`spielen.mjs:627`, `uiUrteil … { anker: angebot }`) et rejoue l'essai à la base quand le geste porte une `basis` (`:631`). Ce n'est pas un faux vert.
+- Réserve : la ligne n'existe que si la paire est déjà dans la matrice. Sinon le joueur ne la trouve pas et le dit.
+
+**Motifs :**
+- `distanzRepository.setzenViele` — **(iv), effet automatique.** Seul appelant d'écran : `GeoLauf.jsx:213`, le calcul des trajets par le service de routes ; les `paare` du geste sont le RÉSULTAT de ce calcul, pas une saisie. L'autre appelant est le semis (`saat.js:332`).
+- `distanzRepository.adresseGeaendert` — **(iii), effet de bord.** Appelée par la saisie d'adresse d'un chantier (`src/legacy/App.jsx:8779, :18536`, `kasten-adresse`) : le geste d'écran est celui de la porte qui écrit l'adresse, et ces lignes sont sous jeton.
+- `distanzRepository.entfernenWo` — **(v).** Seul chemin d'écran : le panneau SAAT (`?saat=1`, `SaatPanel.jsx`, via `saat.js:360`), un outil de purge des données d'essai ; le `pruefer` du geste est une FONCTION décrite en prose, que l'écran ne saisit pas.
