@@ -108,3 +108,12 @@
 | B.hotfix | au repos | sante f7bb26c07 chez C.rel-sante ; mi-5 3f0a1c56b chez C.aud-droits |
 | B.dispo | au repos | ec72fab80 ACCEPTÉ ; A déploie hors train ; archiver après le déploiement |
 - Archivées depuis 04:30Z : B.notation, B.ps01, B.faul, B.notif. r1 ZF-06 v3 + ZF-02 ACCEPTÉS (137500+137600 ensemble).
+
+## 04:59Z
+- ACCEPTÉS :
+  - zf01-t24r (import LohnBereich) ;
+  - lohn-droits cf8270e47 (L-D6-R fermé) ;
+  - sante-prod f7bb26c07 ;
+  - hotfix mi-5 3f0a1c56b (UI seule ; train : 140300).
+- Archivées : B.zf01, B.lohndroits, B.hotfix.
+- ACTIVES : B.css (m1 hyphens ; unterkunft-f2 db3da5497 chez C.aud-kosten), B.stat (Kosten 40b00d81a chez C.aud-kosten), B.dispo (attend le déploiement de A).
