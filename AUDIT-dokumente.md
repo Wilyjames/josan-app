@@ -80,3 +80,4 @@ Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C d
 
 ## État des correctifs (22:1xZ)
 Tous les constats Bloquants et Majeurs de l'audit ont un correctif ACCEPTÉ : doku-d123 (D-1, D-2, D-4), notation-brett (N-1..N-4, Z-1, Z-2, B-1), ln-l123 (L-1..L-3). Reste ouvert : D-3 (mineur). Migrations à poser par A : 20261107115000, 115100, 132500, 132600, 192500, 192600. Hors domaine, transféré : droits-fuites + prod = 28 rouges médicaux.
+- **Train 24 · notation-brett-t24r @ 9623e2cf5 — ACCEPTÉ (07.11 04:4xZ)** : aucun SQL ; 132500/132600 identiques à dbe607a4f ; le retour 27.10 garde la part MA du Brett (restriction) ; state:notation après retour = plus étroit que S27, sauf erstelltVon (N-4). droits-fuites dans la base ; 406/407, le rouge b1 « Bert confirme » préexiste sur caa4fb306. Réserve : borne NACH_STICHTAG_ENGER affaiblie (notiz au lieu de spec).
