@@ -28,7 +28,8 @@
 import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
-import { setBestaetigungsTor } from "../lib/woche.js";
+import { setBestaetigungsTor, weekEinsaetze } from "../lib/woche.js";
+import { lnGrund } from "../modules/ln/logic.js";
 import { radiographie, vergleiche, bauWoche, rechte, MONTAG, SD,
   statusWirkung, kategorienFuer } from "./_radiographie.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -73,7 +74,12 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
       bestaetigung: { bestaetigbar: 1, status: ["offen", "offen", "offen"] },
       // ⑧ la prestation est LIVRÉE : le projet et la facture la comptent
       projekte: { schichten: 3, ausfaelle: 0 },
-      ln: { relevant: [true, true, true], gedeckteTage: [0] },
+      // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026) : « un Leistungsnachweis seulement pour une Schicht
+      // gearbeitet ET bestätigt » — décision de Wilfrid, commit da9eb8459d (ln-nur-bestaetigt, dans la prod
+      // a19e46998), `lnGrund` → « nicht_bestaetigt ». Ici rien n'est confirmé : aucun LN n'est dû (avant :
+      // [true,true,true], l'ancienne règle « seul Storniert sort du circuit »). Le même cas, une fois confirmé,
+      // redevient dû : contre-preuve juste après ce `prufe` (S001 · confirmée).
+      ln: { relevant: [false, false, false], gedeckteTage: [0] },
       rechnung: { baustellen: 1 },
       // ② le terrain reste constatable
       durchfuehrung: { faellig: 3 },
@@ -84,6 +90,14 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
       // le mois n'est pas clôturable : rien n'est confirmé
       abschluss: { bereit: false },
     }, { torAn: true });
+    // la RAISON du refus est celle de la décision (pas « zaehlt_nicht » par ricochet) :
+    expect(weekEinsaetze(w).map((e) => lnGrund(e))).toEqual(["nicht_bestaetigt", "nicht_bestaetigt", "nicht_bestaetigt"]);
+    // CONTRE-PREUVE (recalage da9eb8459d) : les MÊMES Schichten, une fois bestätigt, donnent un LN dû.
+    // Si la règle « confirmée ⇒ LN » se perdait, ou si « non confirmée ⇒ pas de LN » se perdait, ce banc rougit.
+    const conf2 = Object.fromEntries(["Anna", "Bertil", "Carlos"].map((n, i) =>
+      [wKey("KW33", n), { schichten: { [`b0:t0:p${i}`]: { st: "bestaetigt",
+        ts: "2026-08-09T10:00:00Z", v: null, snap: null } } }]));
+    await prufe("S001 · confirmée", w, { ln: { relevant: [true, true, true] } }, { torAn: true, conf2 });
   });
 
   it("SOLL : confirmée, la MÊME Schicht devient payable — et rien d'autre ne bouge", async () => {
