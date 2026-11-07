@@ -1,0 +1,144 @@
+diff --git a/src/__tests__/aud-d20-g5-003-eigen-vorab.test.js b/src/__tests__/aud-d20-g5-003-eigen-vorab.test.js
+index e6a4a94b3..c3ce43629 100644
+--- a/src/__tests__/aud-d20-g5-003-eigen-vorab.test.js
++++ b/src/__tests__/aud-d20-g5-003-eigen-vorab.test.js
+@@ -78,7 +78,7 @@ beforeEach(async () => {
+   S.setDemo(false);
+   DB.rows.set(FUEL, { value: JSON.stringify({ voll: FUEL }), version: 3, updated_at: "2026-11-04T08:00:00.000Z" });
+   DB.rows.set(MSGS, { value: JSON.stringify({ voll: MSGS }), version: 5, updated_at: "2026-11-04T08:00:00.000Z" });
+-  DB.rows.set("state:hinweise", { value: JSON.stringify({ c: 1 }), version: 1, updated_at: "2026-11-04T08:00:00.000Z" });
++  DB.rows.set("state:abschluss", { value: JSON.stringify({ c: 1 }), version: 1, updated_at: "2026-11-04T08:00:00.000Z" });
+ });
+ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+ 
+@@ -86,7 +86,7 @@ describe("AUD-D20-G5-003 — la part du Mitarbeiter part avec la ligne", () => {
+   it("① Mitarbeiter : la part part AVANT la réponse des lignes, une seule fois, même résultat", async () => {
+     DB.ma = true; ls.set("josan:letzteRolle", "mitarbeiter");
+     let los; DB.halt = new Promise((r) => { los = r; });
+-    const p = S.sGetViele([FUEL, MSGS, "state:hinweise"], null);
++    const p = S.sGetViele([FUEL, MSGS, "state:abschluss"], null);
+     for (let i = 0; i < 20 && !DB.log.includes("teil:start"); i++) await new Promise((r) => setTimeout(r, 0));
+     expect(DB.log).toContain("zeilen:start");
+     expect(DB.log).not.toContain("zeilen:ende");
+@@ -95,7 +95,7 @@ describe("AUD-D20-G5-003 — la part du Mitarbeiter part avec la ligne", () => {
+     const o = await p;
+     expect(o[FUEL]).toEqual({ teil: FUEL });
+     expect(o[MSGS]).toEqual({ teil: MSGS });
+-    expect(o["state:hinweise"]).toEqual({ c: 1 });
++    expect(o["state:abschluss"]).toEqual({ c: 1 });
+     expect(ohneTuer().filter(([n]) => n.startsWith("app_state_eigen"))).toEqual([["app_state_eigen_viele_lesen", [FUEL, MSGS]]]);
+   });
+ 
+diff --git a/src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js b/src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js
+index 0d0edb102..33bc84619 100644
+--- a/src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js
++++ b/src/__tests__/droits-fuites/b1-ma-eigene-zeilen-pglite.test.js
+@@ -25,7 +25,7 @@ const ROT = process.env.DF_ROT === "1";
+ 
+ const z = (fn, name, id) => [fn, name, "", "", id];
+ const leer = () => ["", "", "", "", ""];
+-const WOCHE = { tag: "KW45", monday: "2026-11-02T00:00:00.000Z", blocks: [
++const WOCHE = { tag: "KW45", monday: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + 8 - (new Date().getUTCDay() || 7))).toISOString(), blocks: [
+   { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [],
+     p: [[leer(), z("SAKRA", "Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()],
+         [leer(), z("100", "Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] },
+@@ -152,7 +152,7 @@ describe("B1 · ④⑤ l'écran MA écrit, sans écraser les autres", () => {
+     expect(v.KW45_1_1_0).toEqual(WERTE["state:ist"].KW45_1_1_0);
+   });
+   it("Bert confirme sa Schicht (conf2) et sa semaine (conf) : les autres intacts", async () => {
+-    ok(await aendern(db, "bert", "state:conf2", (c) => ({ ...c, "KW45_bert brandt": { ts: 2, schichten: { "b0:t1:p1": { st: "ok", am: "x" } } } }), {}));
++    ok(await aendern(db, "bert", "state:conf2", (c) => ({ ...c, "KW45_bert brandt": { ts: 2, schichten: { "b0:t1:p1": { st: "bestaetigt", am: "x" } } } }), {}));
+     ok(await aendern(db, "bert", "state:conf", (c) => ({ ...c, "KW45_bert brandt": "2026-11-06T08:00:00Z" }), {}));
+     const c2 = (await lesen(db, "state:conf2")).value;
+     expect(c2["KW45_bert brandt"].ts).toBe(2);
+diff --git a/src/__tests__/lot-c/eigen-lesen-schnell-pglite.test.js b/src/__tests__/lot-c/eigen-lesen-schnell-pglite.test.js
+index 604ca22d7..57722bb2e 100644
+--- a/src/__tests__/lot-c/eigen-lesen-schnell-pglite.test.js
++++ b/src/__tests__/lot-c/eigen-lesen-schnell-pglite.test.js
+@@ -42,6 +42,9 @@ WERTE["state:dispoprofiles"]["einsatzleiter@lotc.test"] = { name: "EL", tel: "0"
+ WERTE["state:hinweise"] = { "0_0": "Tor A", "0_1": GEHEIM_M2 };
+ WERTE["state:unterkunft"] = { unterkuenfte: [{ id: "uk1", name: "Haus Nord", adresse: "Nordweg 1", kontakt: "0", kostenMonat: 900, belegungen: [
+   { id: "b1", maId: MA_ID, name: MA_NAME, von: "2026-11-01", bis: "2026-11-30" }, { id: "b2", maId: MA2_ID, name: MA2_NAME, notiz: GEHEIM_M2 }] }] };
++// NOTATION-BRETT (07.11.2026, 20261107132600) : state:anschlaege et state:anschlag_lesungen ont une part « ma » — la Welt les porte.
++WERTE["state:anschlaege"] = { items: [{ id: "a1", titel: "Alle", zielgruppe: "alle" }, { id: "a2", titel: GEHEIM_M2, zielgruppe: ["dispo"] }] };
++WERTE["state:anschlag_lesungen"] = { a1: { [MA_ID]: "2026-11-02T08:00:00Z", [MA2_ID]: "2026-11-02T09:00:00Z" }, a2: { [MA2_ID]: "2026-11-02T09:00:00Z" } };
+ // DROITS-FUITES B1 (06.11.2026, 20261106120000) : sept clés ont désormais une part « ma » — la Welt les porte.
+ {
+   const k = (n) => `KW45_${String(n).toLowerCase()}`;
+diff --git a/src/__tests__/w4/r35-feld-waechter.test.js b/src/__tests__/w4/r35-feld-waechter.test.js
+index 84c335a2d..e63dfbe6a 100644
+--- a/src/__tests__/w4/r35-feld-waechter.test.js
++++ b/src/__tests__/w4/r35-feld-waechter.test.js
+@@ -35,7 +35,7 @@ const KLASSIFIZIERT = {
+     kosten: ["kostenPositionen", "kostenPapierkorb"],
+   },
+   "state:fuhrpark": {
+-    sichtbar: ["dokumente", "einstellungen", "fahrzeuge", "fuehrerscheine", "protokolle", "zuordnungen"],
++    sichtbar: ["dokumente", "einstellungen", "fahrzeuge", "fahrzeugeArchiv", "fuehrerscheine", "protokolle", "zuordnungen"],   // fuhrpark-f1 F1-2 (06.11.2026) : la fiche d'un véhicule retiré, comme fahrzeuge (+ date, auteur, motif)
+     ausgenommen: ["fahrzeugAnfragen"],
+     kosten: ["kfzKosten", "versicherungen", "ereignisse"],
+   },
+diff --git a/src/__tests__/w4/r355-eigen-viele-client.test.js b/src/__tests__/w4/r355-eigen-viele-client.test.js
+index b041b5cdf..b0abaed42 100644
+--- a/src/__tests__/w4/r355-eigen-viele-client.test.js
++++ b/src/__tests__/w4/r355-eigen-viele-client.test.js
+@@ -24,11 +24,11 @@ describe("R3.5.5 · H4 : eigenVieleLesen", () => {
+   it("① ein Aufruf für N Parts, ≤ 64 je Aufruf, Fremde fragen nicht", async () => {
+     const c = client((name, { p_keys }) => ({ data: Object.fromEntries(p_keys.map((k) => [k, { value: "[]", version: 3 }])), error: null }));
+     const keys = Array.from({ length: 70 }, (_, i) => "plan:week:w" + i);
+-    const r = await eigenVieleLesen(c, [...keys, "state:hinweise"]);
++    const r = await eigenVieleLesen(c, [...keys, "state:abschluss"]);
+     expect(c.rpc).toHaveBeenCalledTimes(2);
+     expect(c.rpc.mock.calls.map(([n, a]) => [n, a.p_keys.length])).toEqual([["app_state_eigen_viele_lesen", 64], ["app_state_eigen_viele_lesen", 6]]);
+     expect(Object.keys(r)).toHaveLength(70);
+-    expect(r["state:hinweise"]).toBeUndefined();
++    expect(r["state:abschluss"]).toBeUndefined();
+   });
+ 
+   it("② Form wie eigenLesen ; null bleibt null ; quelle_fehlt meldet", async () => {
+diff --git a/src/__tests__/w4/r355-eigen-viele-pglite.test.js b/src/__tests__/w4/r355-eigen-viele-pglite.test.js
+index df81c3a68..7cfd77666 100644
+--- a/src/__tests__/w4/r355-eigen-viele-pglite.test.js
++++ b/src/__tests__/w4/r355-eigen-viele-pglite.test.js
+@@ -5,7 +5,7 @@
+ //  16 Konten, 25 plan:week-Schlüssel, die Startwelle in Demo-Form).
+ //   ① für JEDE der 16 Rollen : je Schlüssel der Batch-Antwort ::text gleich
+ //     app_state_eigen_lesen(key)::text (null ↔ JSON null) — alle Part-Schlüssel,
+-//     alle Wochen, ein fremder (state:hinweise), ein unbekannter ;
++//     alle Wochen, ein fremder (state:abschluss), ein unbekannter ;
+ //   ② ein fremder / unbekannter Schlüssel : null, wie einzeln ; Duplikate
+ //     und NULL fallen weg ; leere / NULL-Liste : {} ;
+ //   ③ > 64 Schlüssel : 22023, nichts gelesen ;
+@@ -28,7 +28,7 @@ async function als(sub, fn) {
+ beforeAll(async () => { ({ db, tags } = await weltBauen()); }, 300000);
+ afterAll(async () => { if (db) await db.close(); });
+ 
+-const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:hinweise", "gibt:es:nicht"];
++const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:abschluss", "gibt:es:nicht"];
+ 
+ describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lesen", () => {
+   it("die Welt trägt Wochen und Parts", () => {
+@@ -57,8 +57,8 @@ describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lese
+ 
+   it("② fremd/unbekannt = null ; Duplikate und NULL weg ; leer = {}", async () => {
+     const ma = KONTEN.find((k) => k.drole === "mitarbeiter");
+-    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:hinweise", "gibt:es:nicht", "state:hinweise", null]])))[0].r;
+-    expect(r).toEqual({ "state:hinweise": null, "gibt:es:nicht": null });
++    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:abschluss", "gibt:es:nicht", "state:abschluss", null]])))[0].r;
++    expect(r).toEqual({ "state:abschluss": null, "gibt:es:nicht": null });
+     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen('{}'::text[]) r")))[0].r).toEqual({});
+     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen(null) r")))[0].r).toEqual({});
+   });
+diff --git a/src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js b/src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js
+index e9b3d5fa2..1517d46e1 100644
+--- a/src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js
++++ b/src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js
+@@ -381,7 +381,7 @@ describe("garde-fous généraux", () => {
+ 
+ describe("ROUGE sans la migration", () => {
+   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
+-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
++    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261107132500_notation_ma_vorschlag_server_barem.sql", "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
+     try {
+       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
+       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);

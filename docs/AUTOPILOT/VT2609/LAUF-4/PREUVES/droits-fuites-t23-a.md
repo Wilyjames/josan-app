@@ -61,3 +61,15 @@ Les deux fusions se font sans conflit. Trois rouges :
 Patch : train24-ln-probe-w4.patch (sur l'arbre fusionné). Avec le patch : droits-fuites + anrufen + kv-droits + w4-adapter + s1 +
 lot-c + rechte/zurueck + r35 + w4-reihenfolge + lot-b + audit-ln + h2 = 79 fichiers, 775/775, EXIT=0.
 Décision t24 de B.kvdroits (rechte/zurueck garde aussi la part LN_L123) : retenue, même règle que B1 et KV-DROITS.
+
+## Train 24, k3/deploy-t24d caa4fb306 : les 10 rouges NEUFS « droits » (DEMANDE A.t24 ldl1)
+Avec les deux patchs, ces 10 bancs + droits-fuites + w4-reihenfolge = 21 fichiers, 298/298, EXIT=0.
+| n° | banc | cause | à qui |
+|---|---|---|---|
+| 1 | rechte/zurueck-auf-27-10 (×3) | notation-brett 132600 pose 2 parts MA après le Stichtag (anschlaege, anschlag_lesungen) ; 132500 resserre state:notation | LOT : script NOTATION_BRETT (comme LN_L123) + banc (t24d-lot-rechte-zurueck.patch) |
+| 2 | lot-c/eigen-lesen-schnell | la Welt ne porte pas les 2 clés de 132600 | HARNAIS |
+| 3 | aud-d20-g5-003 | exemple « clé sans part » = state:hinweise, devenue part (kv-droits) → state:abschluss | HARNAIS |
+| 4 | w4/r355-eigen-viele (pglite, client) | idem | HARNAIS |
+| 5 | w4/r35-feld-waechter | champ neuf fahrzeugeArchiv (fuhrpark-f1 F1-2) : classé « sichtbar », comme fahrzeuge (même fiche, + date, auteur, motif) | HARNAIS (décision de classement A.rel-droits) |
+| 6 | droits-fuites/b1-ma-eigene-zeilen | fixture b1 × hotfix 150600 : le correctif de données ps01 n'est pas passé au train | HARNAIS (partie b1 de ps01-train-fixtures-b1-s1.patch) |
+| 7 | w4/rls-schreiben-eigene-eintraege | son monde « sans 20261027035900 » (qui crée app_state_ma_schreibregel) rejoue 132500 | HARNAIS (132500 dans ohne) |
