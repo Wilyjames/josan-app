@@ -671,3 +671,8 @@
 ## 16:10Z (veille horaire)
 - PROD = 774373f68 : team_reaktionen (203100) déployé. T2-a responsive d3a80746c ACCEPTÉ par C.rel-dt → B.dispo : merge-tree 774373f68 puis tête à A ; ensuite 3-css, AlleMitarbeiterKanal Team, team_gruppen 203200.
 - Rappels : un seul « Bus B 8 min » (16:13Z) + veille horaire. Fenêtres actives : B.dispo, B.m4.
+
+## 16:15Z
+- train26-bancs 16a92ea83 ACCEPTÉ (C.aud-droits) → A.t24 ; B.m4 archivée.
+- A d70j : 208000 remis à l identique de la version posée sur coord/ma-checkin-ns-t27 (dc37e155c, fait par B, sans force-push).
+- Active : B.dispo seule (T2-a f27c804ad → merge-tree 774373f68 → A ; puis 3-css, Alle Team, team_gruppen 203200).
