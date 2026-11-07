@@ -1,0 +1,198 @@
+{
+ "320x568": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "ok",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": [
+    "team.push.ja«Auf diesem Gerät a» → mobbar-lage"
+   ]
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [
+    "BUTTON.dt-reakt-k«😮» → SPAN",
+    "BUTTON.dt-reakt-k«😢» → SPAN"
+   ],
+   "saisie": "ok"
+  }
+ },
+ "375x667": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "ok",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": []
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [
+    "BUTTON.dt-reakt-k«😢» → SPAN",
+    "BUTTON.dt-reakt-k«🙏» → dispoteam.tag"
+   ],
+   "saisie": "ok"
+  }
+ },
+ "414x896": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "ok",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": []
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [
+    "BUTTON.dt-reakt-k«😢» → SPAN",
+    "BUTTON.dt-reakt-k«🙏» → SPAN",
+    "dispoteam.art.nachricht hors fenêtre après défilement"
+   ],
+   "saisie": "ok"
+  }
+ },
+ "568x320": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "pas de mobbar",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": [
+    "dispoteam.status.mein hors fenêtre après défilement",
+    "dispoteam.suche hors fenêtre après défilement",
+    "team.filter.alle hors fenêtre après défilement",
+    "team.filter.ungelesen hors fenêtre après défilement",
+    "dispoteam.kollege.leo.fuel@josan.app hors fenêtre après défilement",
+    "dispoteam.kollege.leo.ln@josan.app hors fenêtre après défilement"
+   ]
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [
+    "BUTTON.dt-reakt-k«» → SPAN"
+   ],
+   "saisie": "ok"
+  }
+ },
+ "768x1024": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "pas de mobbar",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": []
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [],
+   "saisie": "ok"
+  }
+ },
+ "844x390": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "pas de mobbar",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": [
+    "dispoteam.status.mein hors fenêtre après défilement",
+    "dispoteam.suche hors fenêtre après défilement",
+    "team.filter.alle hors fenêtre après défilement"
+   ]
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [],
+   "saisie": "ok"
+  }
+ },
+ "1024x768": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "pas de mobbar",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": []
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [
+    "BUTTON.dt-reakt-k«😢» → SPAN",
+    "BUTTON.dt-reakt-k«🙏» → SPAN"
+   ],
+   "saisie": "ok"
+  }
+ },
+ "1440x900": {
+  "alle": "absent (démo : team_alle_lesen null)",
+  "mobbar": "pas de mobbar",
+  "liste": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 17,
+   "inatteignable": []
+  },
+  "faden": {
+   "quer": [],
+   "hors": [],
+   "coupe": [],
+   "ellipsis": [],
+   "n": 36,
+   "inatteignable": [],
+   "saisie": "ok"
+  }
+ }
+}
