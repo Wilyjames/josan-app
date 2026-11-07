@@ -147,3 +147,6 @@
 - B.css : banc libellés 930974dfc rendu (C.aud-kosten) ; k1676 ② rouge EN PROD (mêmes 3 libellés) → B.css : candidat hotfix coord/verlauf-libelles-prod.
 - B.r1 : HOTFIX Plan senden en cours (rien de poussé encore).
 - A.t24 informé (nouveau message, ne pas prendre cee88d648 tel quel).
+
+## 05:46Z — nouvelle fenêtre
+- B.design ouverte (Sonnet), demande de Wilfrid : design d'un artefact. A et C informés.
