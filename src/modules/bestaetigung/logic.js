@@ -270,11 +270,14 @@ export function legacyProjektion(week, name, statusMap) {
 /** Einsätze du MA encore à répondre (offen/pendeln) — « Ganze Woche
  *  bestätigen » ne prend QUE ceux-là (aligné sur la RPC woche_bestaetigen :
  *  un Schicht geändert se re-confirme individuellement, en connaissance). */
-export const offeneVon = (week, name, statusMap) =>
-  zaehlende(week, name).filter((e) => ["offen", "pendeln"].includes((statusMap.get(e.id) || { st: "offen" }).st));
+//  07.11.2026 (hotfix Wilfrid) : une Schicht visible en lecture seule (semaine
+//  passée non envoyée, ou datée depuis l'envoi) n'entre dans aucune liste du geste.
+const nurLesen = (week) => new Set((week && week.nurLesenIds) || []);
+export const offeneVon = (week, name, statusMap) => { const nl = nurLesen(week);
+  return zaehlende(week, name).filter((e) => !nl.has(e.id) && ["offen", "pendeln"].includes((statusMap.get(e.id) || { st: "offen" }).st)); };
 
-export const geaenderteVon = (week, name, statusMap) =>
-  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "geaendert");
+export const geaenderteVon = (week, name, statusMap) => { const nl = nurLesen(week);
+  return zaehlende(week, name).filter((e) => !nl.has(e.id) && (statusMap.get(e.id) || {}).st === "geaendert"); };
 
 export const abgelehnteVon = (week, name, statusMap) =>
   zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "abgelehnt");

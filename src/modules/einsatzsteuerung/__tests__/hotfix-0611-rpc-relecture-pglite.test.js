@@ -18,7 +18,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
-import { schichtFreigegeben, zelleSichtbar } from "../planSenden.js";
+import { schichtFreigegeben, zelleBestaetigbar } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
 
@@ -202,7 +202,7 @@ describe("R-m3 · espaces Unicode : parité avec le client", () => {
       const js = [], sql = [];
       for (let d = 0; d < 7; d++) {
         js.push(schichtFreigegeben({ tag: TAG, monday: MONTAG, name, waState: gesendet, heute: HEUTE })
-          && zelleSichtbar({ week: W, block: W.blocks[0], d, zellName: name, waState: gesendet, heute: HEUTE }));
+          && zelleBestaetigbar({ week: W, block: W.blocks[0], d, zellName: name, waState: gesendet, heute: HEUTE }));
         sql.push(await urteil(db, d));
       }
       expect(js[0]).toBe(true);
@@ -230,7 +230,7 @@ describe("a) parité · le tampon d'un Mitarbeiter (planAm)", () => {
     expect(W.blocks[0].days[4].stand.ma).toBe(true);
     const js = [], sql = [];
     for (let d = 0; d < 7; d++) {
-      js.push(zelleSichtbar({ week: W, block: W.blocks[0], d, zellName: "Anna Muster", waState: gesendet, heute: HEUTE }));
+      js.push(zelleBestaetigbar({ week: W, block: W.blocks[0], d, zellName: "Anna Muster", waState: gesendet, heute: HEUTE }));
       sql.push(await urteil(db, d));
     }
     expect(js).toEqual([true, false, true, true, true, false, true]);

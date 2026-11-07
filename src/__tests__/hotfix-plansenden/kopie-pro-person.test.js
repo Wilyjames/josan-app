@@ -17,7 +17,8 @@
 //
 //  ROUGE sur coord/hotfix-accueil c97397817 : ①②③(×2)⑥(×2)⑦⑧ — la copie
 //  n'existe pas, le juge lit le tampon du Kasten-jour. Témoins verts des deux
-//  côtés : ④ (case ajoutée invisible), ⑤ (nurNeue), ⑦ témoin.
+//  côtés : ④ (case ajoutée invisible), ⑤ (nurNeue). ⑦ : transition alignée
+//  sur le hotfix provisoire 822355e74 (rien ne disparaît, lecture seule).
 //  DONNÉES INVENTÉES (MA-1, Kollege, MA-2) — aucune donnée de prod.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -221,9 +222,12 @@ describe("⑦ transition : envoi d'avant le hotfix (sans copie)", () => {
   //  re-daté à 16:36:09 par le retrait du collègue.
   const prod = () => ablegen(unpackWeek(packWeek(woche())), ohneKollege(unpackWeek(packWeek(woche()))), T_AENDERUNG);
   const ws = { [wKey(TAG, MA1)]: T_SENDEN, [wKey(TAG, KOLL)]: T_SENDEN };
-  it("témoin : sans confirmation, la règle d'avant tient (case datée après l'envoi = invisible)", () => {
-    const welt = weltFuerMa({ stammdaten: STAMM, weeks: [prod()] }, MA1, ws, HEUTE);
-    expect(meineZellen(welt, MA1)).toEqual([]);
+  it("sans confirmation : rien ne disparaît (822355e74), mais la case datée après l'envoi est en lecture seule et MA-1 est à renvoyer", () => {
+    const w = prod();
+    const welt = weltFuerMa({ stammdaten: STAMM, weeks: [w] }, MA1, ws, HEUTE);
+    expect(meineZellen(welt, MA1).map((x) => x.d)).toEqual([0, 1, 2, 3]);
+    expect(welt.weeks[0].nurLesenIds).toEqual([0, 1, 2, 3].map((d) => `${TAG}_0_${d}_0`));
+    expect(planSendenLage({ week: w, waState: ws, stammdaten: STAMM, statusMap: new Map() }).veraltet).toEqual([MA1]);
   });
   it("cases CONFIRMÉES et dont la confirmation vaut encore : visibles, et MA-1 n'est pas veraltet", () => {
     const w0 = unpackWeek(packWeek(woche()));
@@ -235,7 +239,7 @@ describe("⑦ transition : envoi d'avant le hotfix (sans copie)", () => {
     const w = prod();
     const welt = weltFuerMa({ stammdaten: STAMM, weeks: [w] }, MA1, ws, HEUTE);
     expect(meineZellen(welt, MA1).map((x) => x.d)).toEqual([0, 1, 2, 3]);
-    expect(planSendenLage({ week: w, waState: ws, stammdaten: STAMM }).veraltet).toEqual([]);
+    expect(planSendenLage({ week: w, waState: ws, stammdaten: STAMM }).veraltet, "confirmées et valides : rien à lui renvoyer").toEqual([]);
   });
 });
 

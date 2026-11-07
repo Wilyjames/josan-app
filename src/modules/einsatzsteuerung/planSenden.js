@@ -169,10 +169,12 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 //                   n'a changé depuis son envoi, ou jour passé) ;
 //    'kopie'      — ce qu'il voit a changé : il voit CE QU'IL A REÇU ;
 //    'unsichtbar' — jamais envoyée à lui, ou ajoutée après son envoi.
-//  TRANSITION (envois d'avant ce hotfix, sans copie) : la règle du 06.11
-//  (`stand.am` ≤ envoi) — SAUF qu'une case qu'il a CONFIRMÉE et dont son
-//  empreinte (date, Baustelle, Treffpunkt, fonction) vaut encore reste
-//  visible : il l'a vue, et rien de ce qu'il a confirmé n'a bougé.
+//  TRANSITION (envois d'avant ce hotfix, sans copie) : on ne sait pas ce qui
+//  est parti. Rien ne disparaît (le hotfix provisoire 822355e74) : la case est
+//  montrée telle qu'elle est ; datée après l'envoi, elle est en LECTURE SEULE
+//  (zelleBestaetigbar, nurLesenIds) et son homme est « veraltet » — sauf s'il
+//  l'a confirmée et que sa confirmation vaut encore (rien à lui renvoyer).
+//  Le prochain Plan senden pose la copie et sort de la transition.
 export function zellUrteil({ week, block, d, zellName, waState, heute, bi = null, pi = null, status = null }) {
   const h = heute || heuteIso();
   const montag = berlinTag(week && week.monday);
@@ -187,12 +189,9 @@ export function zellUrteil({ week, block, d, zellName, waState, heute, bi = null
     if (!kopie) return "unsichtbar";   //  ajoutée après l'envoi
     return inhaltGleich(kopie.i, personInhalt(block, d, k)) ? "aktuell" : "kopie";
   }
-  //  hotfix Schicht a) : la date du PLANIFICATEUR — une écriture du
-  //  Mitarbeiter (`stand.ma`) ne cache jamais une Schicht.
-  const am = D && planAm(D.stand);
-  if (!am || !(amVergleich(am, gesendet) > 0)) return "aktuell";
-  return uebergangBestaetigt({ week, bi: bi == null ? (week.blocks || []).indexOf(block) : bi, d, pi, k, status })
-    ? "aktuell" : "unsichtbar";
+  //  Transition : visible ; la lecture seule se décide dans zelleBestaetigbar.
+  void bi; void pi; void status;
+  return "aktuell";
 }
 //  Transition : l'homme a-t-il CONFIRMÉ cette case, et sa confirmation
 //  vaut-elle encore (wochenStatus : « bestaetigt », pas « geaendert ») ?
@@ -222,6 +221,23 @@ function statusAusTor(week) {
 export function zelleSichtbar(arg) {
   return zellUrteil(arg) !== "unsichtbar";
 }
+/** Train 24 (822355e74, hotfix provisoire du 07.11) : visible ne veut pas dire
+ *  confirmable. Même juge que le serveur (schicht_sicht_fuer_ma, 20261107138000) :
+ *  sous le régime de la copie, une case visible est confirmable (elle porte ce
+ *  qui a été envoyé) ; en transition, seulement si elle n'est pas datée après
+ *  l'envoi (jour passé excepté) — la case gardée visible par sa confirmation
+ *  reste en lecture seule (elle est déjà confirmée). */
+export function zelleBestaetigbar(arg) {
+  const { week, block, d, zellName, waState, heute } = arg;
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  if (!gesendet || zellUrteil(arg) === "unsichtbar") return false;
+  if (hatKopieInWoche(week, namensSchluessel(zellName))) return true;
+  const montag = berlinTag(week && week.monday);
+  const tagIso = montag ? berlinTagPlus(montag, d) : "";
+  if (tagIso && tagIso < (heute || heuteIso())) return true;
+  const am = planAm((((block && block.days) || [])[d] || {}).stand);
+  return !am || !(amVergleich(am, gesendet) > 0);
+}
 export function weltFuerMa(data, name, waState, heute) {
   if (!data || !Array.isArray(data.weeks) || !name) return data;
   const k = namensSchluessel(name);
@@ -231,6 +247,7 @@ export function weltFuerMa(data, name, waState, heute) {
   const weeks = data.weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
     let wGeaendert = false;
+    const nurLesen = [];
     const blocks = w.blocks.map((b, bi) => {
       if (!b || !Array.isArray(b.pers)) return b;
       let bGeaendert = false;
@@ -243,6 +260,8 @@ export function weltFuerMa(data, name, waState, heute) {
           const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
           if (!zellName) return z;
           const u = zellUrteil({ week: w, block: b, d, zellName, waState: ws, heute: h, bi, pi });
+          //  07.11 (train 24) : visible ne veut pas dire confirmable.
+          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
           if (u === "aktuell") return z;
           pGeaendert = true;
           if (u === "unsichtbar") return {};   //  sa case n'existe pas (encore) pour lui
@@ -263,9 +282,11 @@ export function weltFuerMa(data, name, waState, heute) {
       const i0 = kopieTage.values().next().value;
       return { ...b, pers, days, titles, addr: i0.a || b.addr, rechnr: i0.rn || b.rechnr };
     });
-    if (!wGeaendert) return w;
+    if (!wGeaendert && !nurLesen.length) return w;
     geaendert = true;
-    return { ...w, blocks };
+    const neu = wGeaendert ? { ...w, blocks } : { ...w };
+    if (nurLesen.length) neu.nurLesenIds = nurLesen;
+    return neu;
   });
   return geaendert ? { ...data, weeks } : data;
 }
