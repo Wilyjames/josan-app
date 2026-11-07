@@ -21,6 +21,8 @@ import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import TeamPushHinweis from "./TeamPushHinweis.jsx";
+//  07.11.2026 · étape 5 : les groupes (team_gruppen, 20261108203200) — la bande au-dessus de la messagerie ; le serveur juge.
+const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx"));
 //  Comme dans DispoTeamKopf : la messagerie se charge à l'ouverture de l'onglet, pas avec App.jsx.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
@@ -33,6 +35,7 @@ export default function TeamChat({ account, drole, dispoProfiles, dispoMsgs, onL
   return (
     <div className="dt-tab-rahmen">
     <TeamPushHinweis toast={toast} />
+    <Suspense fallback={null}><TeamGruppen tt={tt} toast={toast} nurLesen={false} /></Suspense>
     <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
       onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
