@@ -24,7 +24,7 @@ import {
   gruppenFiltern, anzeigeArt, antwortOffen, geplant, composerArten, verweisAufloesen, verweisKandidaten, verweisOeffnen,
   FRAGE_STANDARD, ANTWORTEN_MAX, DATEI_ARTEN, VERWEIS_DAZU,
 } from "../logic.js";
-import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade } from "../modern.js";
+import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade, textTeile, TEAM_FILTER, teamFiltern } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
 import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
@@ -94,14 +94,15 @@ function Gruppe({ name, titel, zahl, live, children }) {
 // nicht anschreibbar. Keine neue Abfrage : Register, Präsenz, Nachrichten
 // sind schon geladen (logic.js teamGruppen).
 /** 06.11 · Die Gruppe « Dispo » : oben angeheftet, mit Pastille (auch stumm). */
-function GruppeZeile({ an, onWahl, info }) {
+function GruppeZeile({ an, onWahl, info, tab = false }) {
   const v = info.letzte;
   return (
     <button type="button" className={"dt-zeile dt-gruppe-zeile" + (an ? " an" : "")} onClick={() => onWahl(GRUPPE_ID)} aria-current={an ? "true" : undefined} data-anker="dispoteam.gruppe.zeile">
       <span className="dt-gruppe-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
       <span className="dt-zeile-text">
-        <b className="dt-zeile-name">{tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
-        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || "") : tt("Die ganze Disposition")}</span>
+        {/* 07.11 · Team : le même fil (gruppe:dispo, mêmes membres, mêmes droits), sous le nom voulu par Wilfrid. */}
+        <b className="dt-zeile-name">{tab ? tt("Ganzes Team") : tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
+        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
       </span>
       <span className="dt-zeile-rechts">
         {info.ungelesen > 0 && <span className="dt-zahl" aria-label={info.ungelesen + " " + tt("ungelesen")}>{info.ungelesen > 99 ? "99+" : info.ungelesen}</span>}
@@ -112,7 +113,10 @@ function GruppeZeile({ an, onWahl, info }) {
   );
 }
 
-export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt, reaktionen = {}, gruppeInfo: gInfo = null }) {
+export function TeamListe({ gruppen: alleGruppen, gewaehlt, onWahl, suche = "", onSuche = () => {}, kontenGrund = null, dispoProfiles = null, jetzt, reaktionen = {}, gruppeInfo: gInfo = null, tab = false }) {
+  const [filter, setFilter] = useState("alle");
+  const { gruppen, mitGruppe } = tab ? teamFiltern(alleGruppen, filter, gInfo) : { gruppen: alleGruppen, mitGruppe: !!gInfo };
+  const gefiltert = tab && filter !== "alle";
   const zeile = (k) => <KollegeZeile key={k.email || k.kennung} k={k} an={!!gewaehlt && gewaehlt === k.email} onWahl={onWahl}
     status={dispoProfiles ? statusVon(dispoProfiles, { email: k.email, id: k.id }, jetzt) : null}
     reaktion={reaktionen[(k.id || "").toLowerCase()] || reaktionen[(k.email || "").toLowerCase()] || null} />;
@@ -125,11 +129,14 @@ export function TeamListe({ gruppen, gewaehlt, onWahl, suche = "", onSuche = () 
           data-anker="dispoteam.suche" onChange={(e) => onSuche(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape" && suche) { e.preventDefault(); e.stopPropagation(); onSuche(""); } }} />
       </div>
+      {tab && <div className="dt-chips" role="group" aria-label={tt("Chats filtern")}>{TEAM_FILTER.map(([k, l]) => (
+        <button key={k} type="button" className="dt-chip" aria-pressed={filter === k} data-anker={"team.filter." + k} onClick={() => setFilter(k)}>{tt(l)}</button>))}</div>}
       <div className="dt-zahl-mobil">{gruppen.zahlOnline} {tt("online")} · {gruppen.zahlTeam} {tt("im Team")}</div>
-      {gInfo && !suche.trim() && <GruppeZeile an={gewaehlt === GRUPPE_ID} onWahl={onWahl} info={gInfo} />}
+      {mitGruppe && !suche.trim() && <GruppeZeile an={gewaehlt === GRUPPE_ID} onWahl={onWahl} info={gInfo} tab={tab} />}
       {sucht && gruppen.treffer === 0 && <p className="dt-keine">{tt("Niemand gefunden")}</p>}
+      {gefiltert && !sucht && gruppen.treffer === 0 && <p className="dt-keine" data-anker="team.filter.leer">{filter === "ungelesen" ? tt("Alles gelesen.") : tt("Keine Gruppe.")}</p>}
       {gruppen.gespraeche.length > 0 && <Gruppe name="gespraeche" titel={tt("Gespräche")} zahl={gruppen.gespraeche.length}>{gruppen.gespraeche.map(zeile)}</Gruppe>}
-      {(gruppen.online.length > 0 || !sucht) && <Gruppe name="online" titel={tt("Online")} zahl={gruppen.online.length} live={gruppen.zahlOnline > 0}>
+      {(gruppen.online.length > 0 || (!sucht && !gefiltert)) && <Gruppe name="online" titel={tt("Online")} zahl={gruppen.online.length} live={gruppen.zahlOnline > 0}>
         {gruppen.online.length === 0 && <p className="dt-keine">{gruppen.zahlOnline > 0 ? tt("Alle, die online sind, stehen unter « Gespräche ».") : tt("Gerade ist niemand sonst online.")}</p>}
         {gruppen.online.map(zeile)}
       </Gruppe>}
@@ -187,6 +194,17 @@ function Zuruecknehmen({ m, onZuruecknehmen, busy }) {
   );
 }
 
+/** 07.11 · Team : *gras* _italique_ ~barré~ `code` et @mentions — des nœuds React, jamais de HTML. */
+const FORMAT_TAG = { fett: "b", kursiv: "i", durch: "s", code: "code" };
+export function TextMitFormat({ text }) {
+  return textTeile(text).map((x, i) => {
+    if (!x.art) return x.t;
+    if (x.art === "erwaehnung") return <span key={i} className="dt-erwaehnung">{x.t}</span>;
+    const Tag = FORMAT_TAG[x.art];
+    return <Tag key={i}>{x.t}</Tag>;
+  });
+}
+
 export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null }) {
   const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
@@ -221,7 +239,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
         {art === "aufgabe" && <div className="dt-aufgabe-karte"><b className="dt-empf-t">{m.titel}</b>
           {m.faellig && <span className="dt-faellig">{tt("fällig")} {datumZeit(m.faellig)}</span>}</div>}
         {art === "audio" && <div className="dt-audio"><AudioBlase audio={m.audio} tt={tt} /></div>}
-        {m.text && art !== "audio" && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{m.text}</div>}
+        {m.text && art !== "audio" && !(art === "aufgabe" && m.text === m.titel) && !(m.verweis && m.text === "Verweis: " + m.verweis.label) && <div className={"dt-text" + (gross ? " dt-text-gross" : "")}>{gross ? m.text : <TextMitFormat text={m.text} />}</div>}
         {art === "frage" && <div className="dt-frage" role="group" aria-label={tt("Antworten")}>
           {mein
             ? (m.antwort ? <span className="dt-antwort-ok"><DtIcon name="haken" groesse={14} />{m.antwort.wert} · {uhrzeit(Date.parse(m.antwort.am))}</span>
@@ -614,7 +632,7 @@ function MeinStatus({ ich, dispoProfiles, setDispoProfiles, toast }) {
   );
 }
 
-export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined, setDispoProfiles = null }) {
+export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs, praesenz, start = "", onListe = nichts, onClose = nichts, toast, bezug, go, data = null, konten: kontenVorgabe = undefined, setDispoProfiles = null, modus = "fenster" }) {
   // Nur die Tranchen, die ein Verweis liest — kein Memo auf `data` im Ganzen (Koordination 06.11).
   const weeks = data && data.weeks, mitarbeiter = data && data.stammdaten && data.stammdaten.mitarbeiter;
   const quellen = useMemo(() => ({ data: weeks || mitarbeiter ? { weeks, stammdaten: { mitarbeiter } } : null,
@@ -641,10 +659,11 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
   const [startAlt, setStartAlt] = useState(start);   // M3 : état dérivé pendant le rendu, pas d'effet
   if (start !== startAlt) { setStartAlt(start); if (start) setGewaehlt(em(start)); }
   useEffect(() => {
+    if (modus === "tab") return undefined;   // 07.11 · Team : un onglet ne se ferme pas
     const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
-  }, [onClose]);
+  }, [onClose, modus]);
   // 06.11 · Gruppe « Dispo »
   const jetzt = useMinute();   // mineur P4 : statut expiré, sans attendre
   const gruppe = useDispoGruppe();
@@ -652,19 +671,12 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
     letzte: gruppe.nachrichten[gruppe.nachrichten.length - 1] || null, stumm: gruppe.stumm } : null), [gruppe, ich.email, ich.kontoId]);
   const inGruppe = gewaehlt === GRUPPE_ID && !!gInfo;
   const kollege = gewaehlt && !inGruppe ? [...alle.gespraeche, ...alle.online, ...alle.team, ...alle.ehemalige].find((k) => k.email === gewaehlt) || null : null;
-  return (
-    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={"modal dt-panel" + (kollege || inGruppe ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
-        <div className="modal-h dt-panel-h">
-          <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
-          <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
-          <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")} data-anker="dispoteam.zahl">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{alle.zahlOnline} {tt("online")} · {alle.zahlTeam} {tt("im Team")}</span>
-          <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
-        </div>
+  const tab = modus === "tab";
+  const koerper = (
         <div className="dt-panel-b">
           <aside className="dt-seite">
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
-            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} /></aside>
+            <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} tab={tab} /></aside>
           {inGruppe
             ? <DispoGruppe ich={ich} gruppe={gruppe} dispoProfiles={dispoProfiles} toast={toast} Blase={Blase} audioAn={AUDIO_AN} VerweisWahl={VerweisWahl} quellen={quellen} onVerweis={onVerweis} onZurueck={() => setGewaehlt("")} />
             : kollege
@@ -681,6 +693,27 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
                   </button>))}</div>}
               </div>}
         </div>
+  );
+  if (tab) return (
+    <section className={"dt-panel dt-tab" + (kollege || inGruppe ? " dt-mit-faden" : "")} aria-label={tt("Team")} data-anker="team.chat">
+      <div className="dt-panel-h dt-tab-h">
+        <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
+        <div className="dt-panel-titel"><span className="dt-ueber">{tt("Kommunikation")}</span><b>{tt("Team")}</b></div>
+        <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")}>{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{alle.zahlOnline} {tt("online")} · {alle.zahlTeam} {tt("im Team")}</span>
+      </div>
+      {koerper}
+    </section>
+  );
+  return (
+    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={"modal dt-panel" + (kollege || inGruppe ? " dt-mit-faden" : "")} role="dialog" aria-modal="true" aria-label={tt("Dispo-Team")} data-anker="dispoteam.fenster">
+        <div className="modal-h dt-panel-h">
+          <span className="dt-panel-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
+          <div className="dt-panel-titel"><span className="dt-ueber">{tt("Disposition")}</span><b>{tt("Team & Nachrichten")}</b></div>
+          <span className={"dt-panel-zahl" + (team.online.length ? "" : " dt-still")} data-anker="dispoteam.zahl">{team.online.length > 0 && <span className="dt-live" aria-hidden="true" />}{alle.zahlOnline} {tt("online")} · {alle.zahlTeam} {tt("im Team")}</span>
+          <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
+        </div>
+        {koerper}
       </div>
     </div>
   );
