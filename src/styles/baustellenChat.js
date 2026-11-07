@@ -122,7 +122,8 @@ export const BAUSTELLEN_CHAT_CSS = `
 .cst-kopf>.fns{min-width:0;overflow-wrap:anywhere}
 .cst-aendern{margin-left:auto}
 .cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere}
-.bub-n .cst-puce{margin-left:2px}
+.bub-n:has(.cst-puce){flex-wrap:wrap;row-gap:2px}
+.bub-n .cst-puce{margin-left:2px;flex:0 1 auto}
 .cst-puce.cst-gross{font-size:var(--fs-xs);padding:2px 10px}
 .cst-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .cst-vorschlaege,.cst-emojis{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
@@ -135,4 +136,29 @@ export const BAUSTELLEN_CHAT_CSS = `
 .cst-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .cst-chip:focus-visible,.cst-emoji:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:360px){.cst-karte{padding:var(--sp-2) var(--sp-3)}.cst-emoji{min-width:36px;min-height:36px}}
+/* — 07.11.2026 · B.ma2 t-2 · Umfragen (ChatUmfrage.jsx) : la carte dans la bulle (une ligne par réponse, barre de part
+   derrière le texte), le formulaire sous le fil. Jetons seulement, clair ET sombre ; cibles ≥ 40 px ; rien de flottant. — */
+.umf-karte{display:flex;flex-direction:column;gap:6px;min-width:min(240px,100%);max-width:100%}
+.umf-kopf{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-sm);line-height:1.4;min-width:0}
+.umf-frage{min-width:0;overflow-wrap:anywhere}
+.umf-hinweis{font-size:var(--fs-xxs)}
+.umf-liste{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+.umf-option{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer;overflow:hidden;box-sizing:border-box}
+.umf-option.an{border-color:var(--st-ok)}
+.umf-option:disabled{cursor:default}
+.umf-balken{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--st-ok) 16%,transparent);pointer-events:none}
+.umf-marke,.umf-text,.umf-zahl{position:relative}
+.umf-marke{flex:0 0 auto;color:var(--tx-muted)}
+.umf-option.an .umf-marke{color:var(--st-ok)}
+.umf-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.umf-zahl{flex:0 0 auto;font-size:var(--fs-xxs);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-body)}
+.umf-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:var(--fs-xxs)}
+.umf-beenden{min-height:32px}
+.umf-option:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.umf-form{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-2);padding:var(--sp-3);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);min-width:0}
+.umf-form-kopf{font-size:var(--fs-sm)}
+.umf-form-zeile{display:flex;align-items:center;gap:6px;min-width:0}
+.umf-form-zeile .inp{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box}
+.umf-weg{flex:0 0 auto;min-width:40px;min-height:40px}
+.umf-plus{align-self:flex-start;min-height:40px}
 `;

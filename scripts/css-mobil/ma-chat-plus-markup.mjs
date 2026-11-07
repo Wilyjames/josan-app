@@ -3,6 +3,7 @@
 // Usage : npx vite-node scripts/css-mobil/ma-chat-plus-markup.mjs > ma-chat-plus.json
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement as h, Fragment } from "react";
+import { existsSync } from "node:fs"; import { fileURLToPath } from "node:url";
 const tt = (s) => s;
 const { default: MeinStatus, StatusPuce } = await import("../../src/modules/chat/components/ChatStatus.jsx");
 const LANG = "Anna-Lena Beispielname-Langhausen";
@@ -13,7 +14,10 @@ const kopf = renderToStaticMarkup(h(Fragment, null,
 const blase = (inhalt) => `<div class="bub"><div class="bub-n"><span aria-hidden="true" class="csk-ini" style="width:20px;height:20px;font-size:8px">AB</span>${LANG}${renderToStaticMarkup(h(StatusPuce, { status: S, tt }))}</div><div class="bub-t">${inhalt}</div><div class="bub-m">Sa., 09:12</div></div>`;
 const blasen = [blase("Morgen 6 Uhr am Tor 3?")];
 const extra = [];
-for (const f of ["./ma-chat-plus-markup-umfrage.mjs", "./ma-chat-plus-markup-sprache.mjs"]) {
-  try { const m = await import(f); extra.push(...(await m.default({ h, renderToStaticMarkup, tt, blase }))); } catch (e) { if (e && e.code !== "ERR_MODULE_NOT_FOUND" && !/Cannot find module|Failed to load/.test(String(e.message))) throw e; }
+// chaque tête ajoute son morceau ; un morceau présent qui casse fait échouer la sonde (jamais un vert à vide).
+for (const f of ["ma-chat-plus-markup-umfrage.mjs", "ma-chat-plus-markup-sprache.mjs"]) {
+  const u = new URL("./" + f, import.meta.url);
+  if (!existsSync(fileURLToPath(u))) continue;
+  const m = await import(u.href); extra.push(...(await m.default({ h, renderToStaticMarkup, tt, blase })));
 }
 console.log(JSON.stringify({ kopf, blasen: blasen.concat(extra).join("") }));

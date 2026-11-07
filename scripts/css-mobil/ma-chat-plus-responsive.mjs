@@ -40,7 +40,8 @@ for (const [w, h] of G) {
       if (r.height < 32) R.push({ art: "cible", wo: String(e.className || e.tagName) + " " + (e.textContent || "").slice(0, 12), was: Math.round(r.height) });
     }
     return R; }, M);
-  if (BILDER && (w === 320 || w === 1280)) { await p.evaluate(() => { const k = document.querySelector("[data-sonde=kopf]"); k && k.scrollIntoView({ block: "start" }); }); await p.screenshot({ path: `${BILDER}/ma-chat-plus-${w}x${h}.png`, fullPage: false }); }
+  if (BILDER && (w === 320 || w === 1280)) { await p.evaluate(() => { const k = document.querySelector("[data-sonde=kopf]"); k && k.scrollIntoView({ block: "start" }); }); await p.screenshot({ path: `${BILDER}/ma-chat-plus-${w}x${h}.png`, fullPage: false });
+    await p.evaluate(() => { const z = document.querySelector("[data-sonde=blasen]"); const e = z && z.children[1]; e && e.scrollIntoView({ block: "start" }); }); await p.screenshot({ path: `${BILDER}/ma-chat-plus-blasen-${w}x${h}.png`, fullPage: false }); }
   out.push({ w, h, R }); rot += R.length; await ctx.close();
 }
 await b.close(); writeFileSync(AUS, JSON.stringify({ basis: BASIS, rot, out }, null, 1));

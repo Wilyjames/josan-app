@@ -31,6 +31,8 @@ import ChatAnhang from "./ChatAnhang.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 // 07.11.2026 · B.ma2 t-1 : le statut personnel (ma_chat_status) — « Mein Status » en tête, la puce à côté du nom.
 import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStatus } from "../useFadenStatus.js";
+// 07.11.2026 · B.ma2 t-2 : les Umfragen (ma_chat_umfragen) — la carte dans la bulle, le formulaire sous le fil.
+import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -360,6 +362,12 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
+  // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
+  const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name,
+    onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
+  const [umfrageNeu, setUmfrageNeu] = useState(false);
+  const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
@@ -509,6 +517,20 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     setBusy(false);
   };
 
+  // B.ma2 t-2 : poser l'Umfrage au serveur, puis la bulle qui la porte dans le fil (même clé d'envoi au rejeu).
+  const umfrageSenden = async (wert) => {
+    if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
+    if (!umfrageIdRef.current) umfrageIdRef.current = neueUmfrageId();
+    const id = umfrageIdRef.current;
+    await um.anlegen(id, wert);
+    const r = await konv.senden({ text: umfrageText(wert.frage), umfrageId: id,
+      baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
+      sendeSchluessel: "umfrage:" + id }, { nurLesen });
+    const verdikt = sendeGelungen(r);
+    if (!verdikt.gesendet) { sageRefus(verdikt.grund); return; }
+    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText("");
+  };
+
   const titel = art === "abteilung"
     ? `${(abteilung && abteilung.ikone) || "✉"} ${tt((abteilung && abteilung.label) || "Abteilung")}`
     : art === "direkt"
@@ -604,7 +626,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
           // pour que l'écran et le réseau refusent la même chose (Q30/A1).
           const korrigierbar = darfBearbeiten(m,
-            { michId, archiviert, nurLesen }).ok;
+            { michId, archiviert, nurLesen }).ok && !m.umfrageId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
@@ -615,7 +637,11 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
                     homme se souviendrait d'une consigne que plus personne ne
                     retrouve, et le doute retomberait sur lui. */}
-                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
+                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em>
+                  : m.umfrageId && um.von(m.umfrageId)
+                    ? <UmfrageKarte um={um.von(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
+                        onWaehlen={um.waehlen} onSchliessen={um.schliessen} />
+                    : m.text}
               </div>
               <div className="bub-m">
                 {fmtZeit(m.ts)}
@@ -676,6 +702,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
               : tt(MA_ANSICHT_SPERRWORT)}
           </div>}
+          {umfrageNeu && <UmfrageErstellen tt={tt} onErstellen={umfrageSenden} onAbbrechen={() => { setUmfrageNeu(false); umfrageIdRef.current = null; }} />}
+          {umfrageFehlerText && <div className="chat-note" role="alert">{umfrageFehlerText}</div>}
           <textarea className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
               ? tt("Privatnachricht schreiben …")
@@ -699,6 +727,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             {anhMenu && <span className="chat-anh-menu" role="menu">
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.dokument" onClick={() => anhWaehlen("dokument")}>📄 {tt("Dokument")}</button>
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.galerie" onClick={() => anhWaehlen("galerie")}>🖼 {tt("Galerie")}</button>
+              <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.umfrage" onClick={() => { setAnhMenu(false); setUmfrageNeu(true); }}>📊 {tt("Umfrage")}</button>
             </span>}
             <span className="grow" />
             <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button></div>

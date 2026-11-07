@@ -748,7 +748,7 @@ export function abteilungEmpfaenger(konvId, vonRolle = null) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId } = {}) {
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
@@ -770,6 +770,8 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     dateiId: dateiId || null,
     gepinnt: !!gepinnt,
     gelesenVon: [],
+    // 07.11.2026 · B.ma2 t-2 : l'Umfrage (ma_chat_umfragen) que la bulle porte ; seulement si elle existe.
+    ...(clean(umfrageId) ? { umfrageId: clean(umfrageId) } : {}),
   };
 }
 
