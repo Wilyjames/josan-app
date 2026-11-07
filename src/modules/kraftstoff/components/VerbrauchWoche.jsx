@@ -64,9 +64,13 @@ export function Schaetzung({ s }) {
   );
 }
 
+// Decision Inhaber (lot kraftstoff-rest) : Rest = somme (ausgezahlt - Tankbeleg)
+// des Anfragen payees ; une payee sans Beleg se dit « Tankbeleg fehlt », hors somme.
 export function Rest({ z }) {
-  if (z.rest == null) return <span className="kfv-leer">—</span>;
-  return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
+  const ohne = (z.restOhneBeleg || []).length;
+  const fehlt = ohne ? <span className="kfv-offen" data-anker="kfv-rest-beleg-fehlt">{`${ohne} × ${tt("Tankbeleg fehlt")}`}</span> : null;
+  if (z.rest == null) return <span><span className="kfv-leer">—</span>{fehlt}</span>;
+  return <span><b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>{fehlt}</span>;
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL

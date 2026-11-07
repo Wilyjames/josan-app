@@ -261,6 +261,39 @@ export function wochenTage(week) {
 }
 
 // ------------------------------------------------------------
+//  LE RESTE (decision Inhaber, lot kraftstoff-rest, 07.11.2026).
+//  « le reste c est l argent qu il a recu - l argent qu il a reellement
+//  depense pour la transaction dont il a fait l Anfrage » (Wilfrid).
+//  Pour chaque Anfrage PAYEE (une transaction existe, montant non nul) :
+//   . avec Tankbeleg (statut autre que « fehlt », belegBetrag lisible) :
+//     ausgezahlt - belegBetrag entre dans la somme ; negatif si le plein a
+//     coute plus que l argent recu, et on l affiche tel quel ;
+//   . sans Tankbeleg : hors de la somme, listee dans `ohneBeleg`
+//     (« Tankbeleg fehlt »). Un reste ne se devine pas.
+//  Une Anfrage non payee n entre nulle part. `rest` vaut `null` quand
+//  aucune Anfrage avec Beleg ne le porte (semaine vide, ou tout manque).
+//  ausgezahlt = transaktion.betrag, sinon betragFreigegeben (le meme juge
+//  que `auszahlungOhneBeleg`).
+// ------------------------------------------------------------
+export function restDerAnfragen(anfragen = []) {
+  let restCt = 0, mitBeleg = 0;
+  const ohneBeleg = [];
+  for (const a of anfragen || []) {
+    if (!a || !a.transaktion) continue;
+    const t = a.transaktion.betrag != null ? +a.transaktion.betrag
+      : a.betragFreigegeben != null ? +a.betragFreigegeben : NaN;
+    if (!Number.isFinite(t)) continue;
+    const b = a.beleg;
+    const belegDa = b && b.status && b.status !== "fehlt" && b.belegBetrag != null
+      && Number.isFinite(+b.belegBetrag);
+    if (belegDa) { restCt += Math.round(t * 100) - Math.round(+b.belegBetrag * 100); mitBeleg++; continue; }
+    if (t === 0) continue;   // 0,00 EUR verse : rien a justifier (n 108)
+    ohneBeleg.push({ id: a.id || null, ausgezahlt: Math.round(t * 100) / 100 });
+  }
+  return { rest: mitBeleg ? restCt / 100 : null, mitBeleg, ohneBeleg };
+}
+
+// ------------------------------------------------------------
 //  LA LIGNE DE LA SEMAINE, par Mitarbeiter.
 // ------------------------------------------------------------
 /**
@@ -272,8 +305,10 @@ export function wochenTage(week) {
  *     ohneAuto (Tankgeld d une Schicht du plan sans la case « Auto », a part),
  *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
  *     fahrten: [...] }
- *  `rest` et `abweichungPz` sont `null` quand l estimation n est pas
- *  complete : un reste calcule sur une moitie de semaine mentirait.
+ *  `abweichungPz` est `null` quand l estimation n est pas complete.
+ *  `rest` (decision Inhaber, lot kraftstoff-rest) = somme, sur les Anfragen
+ *  payees de la semaine, de (ausgezahlt - Tankbeleg) ; `restOhneBeleg` liste
+ *  les payees sans Beleg, hors de la somme. Voir `restDerAnfragen`.
  */
 export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, matrix = {},
   fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD,
@@ -346,12 +381,18 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
     const ausgezahlt = ausgezahltCt / 100;
     const ohneAuto = ohneAutoCt / 100;
     const vergleichbar = schaetzung.vollstaendig && fahrten.length > 0;
-    const rest = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
+    // Decision Inhaber (lot kraftstoff-rest) : le reste n est plus
+    // « Schaetzung - Ausgezahlt », c est l argent recu moins l argent
+    // reellement depense, Anfrage par Anfrage (voir `restDerAnfragen`).
+    const restStand = restDerAnfragen(z.anfragen);
+    const rest = restStand.rest;
     const abweichungPz = vergleichbar && schaetzung.eur > 0
       ? Math.round(((ausgezahlt - schaetzung.eur) / schaetzung.eur) * 1000) / 10 : null;
     return {
       maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
       ausgezahlt, rest, abweichungPz,
+      // Les Anfragen payees sans Tankbeleg : hors du reste, affichees « Tankbeleg fehlt ».
+      restOhneBeleg: restStand.ohneBeleg,
       // Tankgeld d une Schicht du plan SANS la case « Auto » : a part, sous
       // son propre nom, ni sur l estimation ni parmi les motifs hors plan.
       ohneAuto,
