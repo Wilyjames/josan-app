@@ -1,8 +1,8 @@
-# ÉTAT C — 09:50Z
-- ACCEPTÉS : gf-projekte dfb1b45ba D'ENSEMBLE (audit GfCockpit fini ; PJ-03/04 mineurs ouverts ; 209800/209810 à poser) → C.aud-gf archivé ; team-chat T2-a ét.1 c1222845b ; M4 instrument T2 bcaa61e09 ; ANC2 f58844754.
-- REJETÉS / À REPRENDRE : B.t2k f896bf21a (MJ-K1 zurückziehen retire les cloches d'une autre Anforderung) ; B.t2droits e71e1a4da (T2-f montre « krank » à 9 profils Dispo sans droit santé) ; css-mobile m2 eec7b1f00 (épingle 45de8e8f2 manquante).
-- En relecture : T2-a ét.2 d173c5cff (prioritaire A) ; M4 T3 2b2edd0dd ; rueckzahlung-garde 9829b6625 (C.rel-didem) ; CET 11/12 ; train 25.
-- Attentes B : B.t2k, B.t2droits, B.css, lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 10:00Z
+- ACCEPTÉS : css-mobile m2 06863467e ; M4 T3 2b2edd0dd (M4 complet → rejeu K2) ; B.t2k 535dff99f côté SQL (C.aud-droits, 449/449).
+- REJETÉS : T2-a ét.2 d173c5cff (MJ-A1 relevé MA profile ②, MJ-A2 Anträge/Stellungnahme sans entrée) ; rueckzahlung-garde 9829b6625 (double Rückforderung) ; avis UI MJ-D1 sur B.t2droits (routage v16 divergent avec T2-a).
+- En relecture : B.t2droits fe5638591 (C.aud-droits) ; B.t2k 535dff99f principal (C.rel-dt) ; t25-rouges 60ee9bdd4 + 11 branches (C.rel-t25) ; CET 11/12.
+- Attentes B : B.dispo (T2-a), B.notation (rueckzahlung), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
