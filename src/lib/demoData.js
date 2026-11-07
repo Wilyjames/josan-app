@@ -88,6 +88,7 @@ export function demoData(){
   // le Kasten le dit au lieu d'en supposer un. C'est un état que l'écran sait
   // montrer, et la démo doit le montrer aussi.
   const nwMA=planStatusSetzen({kunde:"DB Netz"},"Absperrbake",jw1(1),MATERIAL_STATUS.AUFBAU_UND_ABBAU);
+  const demoDev=demoSchichtenDev(monday,new Date());   // instants absolus : une Schicht peut tomber dans la semaine voisine (minuit)
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
       0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
@@ -148,7 +149,7 @@ export function demoData(){
       6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim"),
     // Démo dev : les trois états d'une Schicht (à venir / en cours / finie) pour
     // le compte démo MA, calés sur l'heure de Berlin — EN DERNIER, aucun index bouge.
-    ...demoSchichtenDev(monday,new Date()).map(x=>B(x.name,x.acts,x.addr))]};
+    ...demoDev.filter(x=>x.woche===0).map(x=>B(x.name,x.acts,x.addr))]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
@@ -167,6 +168,8 @@ export function demoData(){
     B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertil Bornemann",1]]},
       5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Timon Neuber"],["100 SI","Timon Neuber"]]}},"Bahnübergang Wiesloch")]};
   w0.blocks[0].rechnr="26001";
+  demoDev.filter(x=>x.woche===-1).forEach(x=>w0.blocks.push(B(x.name,x.acts,x.addr)));
+  demoDev.filter(x=>x.woche===1).forEach(x=>w2.blocks.push(B(x.name,x.acts,x.addr)));
   const doNext=new Date(nm);doNext.setDate(nm.getDate()+3);
   const iso2=(d)=>d.toISOString();
   const heute=new Date();

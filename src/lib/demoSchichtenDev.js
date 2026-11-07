@@ -1,44 +1,50 @@
 // ============================================================
-//  DÉMO LOCALE (dev) — trois Schichten pour le compte démo MA (Dorian Hellmann) :
+//  DÉMO (dev) — trois Schichten pour le compte démo MA (Dorian Hellmann) :
 //  UNE À VENIR (vor), UNE EN COURS (während), UNE FINIE (nach).
 //
-//  Il n'y aura pas de compte de test en staging ni en prod : ces trois lignes
-//  vivent dans les données de démo LOCALES. Elles sont calées sur l'heure de
-//  BERLIN au chargement (la démo se recale déjà sur aujourd'hui, jamais de date
-//  en dur). Noms fictifs, aucune donnée réelle ni personnelle.
+//  Elles sont calées sur l'INSTANT courant, jamais sur une date en dur, et
+//  calculées en instants ABSOLUS : le début fixe le jour Berlin où la Schicht
+//  est posée (jour −1 ou +1 = semaine voisine, `woche` −1 / 0 / +1), la plage
+//  « HH:MM-HH:MM » est lue en heure de Berlin (la fin peut passer minuit :
+//  Nachtschicht). Marge : 30 minutes de chaque côté de « maintenant ».
 //
-//  Limite assumée : « fini » et « à venir » tiennent sur le MÊME jour civil.
-//  Entre 00:00 et ~01:00 Berlin la Schicht « finie » est rognée à 00:00–00:xx
-//  et entre ~22:00 et 24:00 la « à venir » passe la minuit (Nachtschicht).
+//  ⚠ OÙ ÇA VIT. Ces lignes sont dans `demoData()`. En dev (?dev=ma, ?demo=ma) la
+//  démo reste locale (rien n'est écrit côté serveur). Mais le bouton « Demo laden »
+//  de l'écran de connexion en PRODUCTION (App.jsx, useDemo → persistAll) écrit
+//  `demoData()` sur le Mandant courant : ces trois Schichten y sont donc aussi,
+//  comme tout le reste de la démo. Noms et contacts fictifs, aucune donnée réelle.
 // ============================================================
 export const DEMO_SCHICHT_ZUSTAND = Object.freeze({ VOR: "vor", WAEHREND: "waehrend", NACH: "nach" });
 
-const ZWEI = (n) => String(n).padStart(2, "0");
-const hhmm = (m) => { const x = ((m % 1440) + 1440) % 1440; return `${ZWEI(Math.floor(x / 60))}:${ZWEI(x % 60)}`; };
-const gerundet = (m) => Math.round(m / 15) * 15;
+const MIN = 60000, STD = 3600000, VIERTEL = 15 * MIN;
 
-function berlinMinuten(jetzt) {
-  const p = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(jetzt);
-  return +p.find((x) => x.type === "hour").value * 60 + +p.find((x) => x.type === "minute").value;
+function berlinTeile(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { tag: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` };
 }
+const tageZwischen = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
+const isoLokal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export function demoSchichtenDev(monday, jetzt = new Date()) {
-  const idx = (jetzt.getDay() + 6) % 7;
-  const n = berlinMinuten(jetzt);
+  const now = jetzt.getTime();
+  const mo = isoLokal(monday);
   const pers = [["100 SI", "Dorian Hellmann", 1], ["150 SA", "Fabian Nack"]];
-  // Fenster in Minuten ab 00:00 Berlin. Startzeiten auf 15 Minuten gerundet,
-  // aber immer sicher auf der richtigen Seite von « jetzt » (mind. 30 Minuten Rand).
-  const nachEnde = Math.max(30, gerundet(n - 45) > n - 30 ? gerundet(n - 45) - 15 : gerundet(n - 45));
-  const nachStart = Math.max(0, nachEnde - 480);
-  const waehrendStart = gerundet(n - 120) > n - 30 ? gerundet(n - 120) - 15 : gerundet(n - 120);
-  const waehrendEnde = waehrendStart + 480;
-  const vorStart = gerundet(n + 60) < n + 30 ? gerundet(n + 60) + 15 : gerundet(n + 60);
-  const vorEnde = vorStart + 480;
-  const mk = (name, addr, z, s, e, ap) => ({ name, addr, zustand: z,
-    acts: { [idx]: { u: `${hhmm(s)}-${hhmm(e)}`, k: "InfraGo", a: "A-9001", tp: "Treffpunkt Parkplatz (Demo)", ap, p: pers.map((r) => r.slice()) } } });
+  const aufViertel = (ms, richtung) => (richtung < 0 ? Math.floor(ms / VIERTEL) : Math.ceil(ms / VIERTEL)) * VIERTEL;
+  // Début arrondi AU QUART D'HEURE du bon côté : la marge de 30 minutes tient toujours.
+  const nachBis = aufViertel(now - 30 * MIN, -1), nachVon = nachBis - 8 * STD;
+  const waehrendVon = aufViertel(now - 2 * STD, -1), waehrendBis = waehrendVon + 8 * STD;
+  const vorVon = aufViertel(now + 30 * MIN + STD / 2, +1), vorBis = vorVon + 8 * STD;
+  const mk = (name, addr, zustand, von, bis, ap) => {
+    const a = berlinTeile(von), e = berlinTeile(bis);
+    const diff = tageZwischen(mo, a.tag);
+    const woche = Math.floor(diff / 7), tag = diff - woche * 7;
+    return { name, addr, zustand, woche, von: new Date(von).toISOString(), bis: new Date(bis).toISOString(),
+      acts: { [tag]: { u: `${a.hm}-${e.hm}`, k: "InfraGo", a: "A-9001", tp: "Treffpunkt Parkplatz (Demo)", ap, p: pers.map((r) => r.slice()) } } };
+  };
   return [
-    mk("Demo · Pirmasens Bf (kommt noch)", "Demo-Bahnhof Pirmasens", DEMO_SCHICHT_ZUSTAND.VOR, vorStart, vorEnde, "Hr. Beispiel · 0170 0000000 · beispiel@infrago.de"),
-    mk("Demo · Zweibrücken Hbf (läuft)", "Demo-Bahnhof Zweibrücken", DEMO_SCHICHT_ZUSTAND.WAEHREND, waehrendStart, waehrendEnde, "Fr. Muster · 0170 0000001 · muster@infrago.de"),
-    mk("Demo · Kusel Bf (fertig)", "Demo-Bahnhof Kusel", DEMO_SCHICHT_ZUSTAND.NACH, nachStart, nachEnde, "Hr. Probe · 0170 0000002 · probe@infrago.de"),
+    mk("Demo · Pirmasens Bf (kommt noch)", "Demo-Bahnhof Pirmasens", DEMO_SCHICHT_ZUSTAND.VOR, vorVon, vorBis, "Hr. Beispiel · 0170 0000000 · beispiel@infrago.de"),
+    mk("Demo · Zweibrücken Hbf (läuft)", "Demo-Bahnhof Zweibrücken", DEMO_SCHICHT_ZUSTAND.WAEHREND, waehrendVon, waehrendBis, "Fr. Muster · 0170 0000001 · muster@infrago.de"),
+    mk("Demo · Kusel Bf (fertig)", "Demo-Bahnhof Kusel", DEMO_SCHICHT_ZUSTAND.NACH, nachVon, nachBis, "Hr. Probe · 0170 0000002 · probe@infrago.de"),
   ];
 }
