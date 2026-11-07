@@ -256,6 +256,14 @@ Deno.serve(async (req) => {
     return json({ error: "VAPID ungültig" }, 500);
   }
 
+  // (g) GARDE-FOU (A rxdk) : cette version FILTRE « Nicht stören » ; elle le
+  // signe à chaque tour, sonde comprise. Sans ce signe (ancienne version
+  // déployée), l'app ne montre pas le réglage (nicht_stoeren_lesen.filter_aktiv).
+  {
+    const bereit = await admin.rpc("push_nicht_stoeren_bereit");
+    if (bereit.error) console.error("push-dispatch: nicht_stoeren_bereit", bereit.error.message);
+  }
+
   const body = await req.json().catch(() => ({}));
   if (body && body.probe === true) {
     // Sonde : la porte, les cles et la base repondent. Rien a envoyer.

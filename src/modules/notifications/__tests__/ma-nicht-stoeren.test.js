@@ -76,3 +76,22 @@ describe("push-dispatch · Nicht stören", () => {
     expect(DISPATCH).toMatch(/lageR\.error \? \[\] :/);
   });
 });
+
+describe("garde-fou A rxdk · le réglage ne se montre que si le filtre tourne", () => {
+  it("nichtStoerenZeigen : moeglich ET filterAktiv", async () => {
+    const { nichtStoerenZeigen } = await import("../nichtStoeren.js");
+    expect(nichtStoerenZeigen(null)).toBe(false);
+    expect(nichtStoerenZeigen({ moeglich: true, filterAktiv: false, an: true })).toBe(false);
+    expect(nichtStoerenZeigen({ moeglich: false, filterAktiv: true })).toBe(false);
+    expect(nichtStoerenZeigen({ moeglich: true, filterAktiv: true })).toBe(true);
+    const opt = fs.readFileSync("src/modules/notifications/components/PushOptIn.jsx", "utf8");
+    expect(opt).toMatch(/if \(!nichtStoerenZeigen\(st\)\) return null;/);
+  });
+  it("push-dispatch signe chaque tour AVANT la sonde (qui rend sans rien envoyer)", () => {
+    const signe = DISPATCH.indexOf('admin.rpc("push_nicht_stoeren_bereit")');
+    const sonde = DISPATCH.indexOf("body.probe === true");
+    const tor = DISPATCH.indexOf('admin.rpc("push_dispatch_tor"');
+    expect(signe).toBeGreaterThan(tor);
+    expect(sonde).toBeGreaterThan(signe);
+  });
+});

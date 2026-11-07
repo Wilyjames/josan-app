@@ -24,12 +24,24 @@
 --    ziel.tag → plan_wochen.monday + tag). La décision est dans push-dispatch
 --    (bloc <nichtstoeren>, banc ma-nicht-stoeren).
 --
+--  ④ GARDE-FOU (A rxdk, 07.11) : la fonction Edge push-dispatch se déploie À
+--    PART de l'app et de la base. Sans elle, le réglage s'écrirait et ne
+--    filtrerait rien : une promesse fausse. La version qui filtre signe donc
+--    chaque tour (sonde comprise, au moins tous les quarts d'heure quand
+--    l'horloge tourne) par push_nicht_stoeren_bereit() → ma_nicht_stoeren_filter.
+--    nicht_stoeren_lesen rend `filter_aktiv` (signe de moins d'1 h) ; le client
+--    ne montre le réglage que si le filtre est actif, et nicht_stoeren_setzen
+--    refuse d'ALLUMER tant qu'il ne l'est pas (éteindre reste toujours permis).
+--
 -- NON TOUCHÉ : push_faellige_beanspruchen, push_ergebnis_melden (il accepte
 --  déjà un `p_ergebnis` libre de 40 signes : « nicht_stoeren »), notifications,
 --  aucune policy existante, aucun droit existant. Rien n'est effacé : un avis
 --  retenu reste à la cloche.
 --
 -- ROLLBACK :
+--   drop function if exists public.push_nicht_stoeren_bereit();
+--   delete from public.tabellen_klassen where tabelle = 'ma_nicht_stoeren_filter';
+--   drop table if exists public.ma_nicht_stoeren_filter;
 --   drop function if exists public.push_nicht_stoeren_lage(uuid[]);
 --   drop function if exists public.nicht_stoeren_lesen();
 --   drop function if exists public.nicht_stoeren_setzen(boolean);
@@ -60,6 +72,46 @@ values ('ma_nicht_stoeren', 'betrieb',
   'Une préférence de la personne : elle se garde et se sauvegarde avec les comptes.')
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
 
+-- ④ le signe de vie du filtre (une ligne)
+create table if not exists public.ma_nicht_stoeren_filter (
+  id          int primary key default 1 check (id = 1),
+  gesehen_am  timestamptz
+);
+alter table public.ma_nicht_stoeren_filter enable row level security;
+revoke all on public.ma_nicht_stoeren_filter from public, anon, authenticated;
+comment on table public.ma_nicht_stoeren_filter is
+  'Lot ma-checkin-ns (g), garde-fou A rxdk : dernier tour de la version de push-dispatch qui FILTRE « Nicht stören ». '
+  'Écrit par push_nicht_stoeren_bereit (service_role), lu par nicht_stoeren_lesen/setzen (definer). Aucun accès client.';
+insert into public.ma_nicht_stoeren_filter (id, gesehen_am) values (1, null) on conflict (id) do nothing;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values ('ma_nicht_stoeren_filter', 'system',
+  'Lot ma-checkin-ns (g), 07.11.2026 : l''heure du dernier tour de push-dispatch qui filtre « Nicht stören » (une ligne). '
+  'Un pouls technique : il ne se sauvegarde pas, le premier tour suivant le réécrit.')
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
+
+create or replace function public.push_nicht_stoeren_bereit()
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.ma_nicht_stoeren_filter set gesehen_am = now() where id = 1
+$$;
+revoke execute on function public.push_nicht_stoeren_bereit() from public, anon, authenticated;
+grant execute on function public.push_nicht_stoeren_bereit() to service_role;
+
+create or replace function public.nicht_stoeren_filter_aktiv()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select f.gesehen_am > now() - interval '1 hour' from public.ma_nicht_stoeren_filter f where f.id = 1), false)
+$$;
+revoke execute on function public.nicht_stoeren_filter_aktiv() from public, anon, authenticated;
+
 -- ② écrire pour soi seul
 create or replace function public.nicht_stoeren_setzen(p_an boolean)
 returns jsonb
@@ -77,10 +129,14 @@ begin
   if not exists (select 1 from public.profiles p where p.id = v_uid and p.mitarbeiter_uuid is not null) then
     raise exception 'nur für Mitarbeiter' using errcode = '42501';
   end if;
+  -- garde-fou : ALLUMER exige que le filtre tourne (éteindre, toujours)
+  if coalesce(p_an, false) and not public.nicht_stoeren_filter_aktiv() then
+    raise exception 'Filter nicht aktiv' using errcode = '55000';
+  end if;
   insert into public.ma_nicht_stoeren as t (profile_id, an, updated_at)
   values (v_uid, coalesce(p_an, false), now())
   on conflict (profile_id) do update set an = excluded.an, updated_at = now();
-  return jsonb_build_object('an', coalesce(p_an, false), 'moeglich', true);
+  return jsonb_build_object('an', coalesce(p_an, false), 'moeglich', true, 'filter_aktiv', public.nicht_stoeren_filter_aktiv());
 end $$;
 revoke execute on function public.nicht_stoeren_setzen(boolean) from public, anon, authenticated;
 grant execute on function public.nicht_stoeren_setzen(boolean) to authenticated;
@@ -94,7 +150,8 @@ set search_path = ''
 as $$
   select jsonb_build_object(
     'an', coalesce((select t.an from public.ma_nicht_stoeren t where t.profile_id = auth.uid()), false),
-    'moeglich', exists (select 1 from public.profiles p where p.id = auth.uid() and p.mitarbeiter_uuid is not null))
+    'moeglich', exists (select 1 from public.profiles p where p.id = auth.uid() and p.mitarbeiter_uuid is not null),
+    'filter_aktiv', public.nicht_stoeren_filter_aktiv())
 $$;
 revoke execute on function public.nicht_stoeren_lesen() from public, anon, authenticated;
 grant execute on function public.nicht_stoeren_lesen() to authenticated;
