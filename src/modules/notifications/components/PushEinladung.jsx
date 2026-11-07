@@ -20,11 +20,12 @@ import { iosOhneInstallation, installHinweisZeigen } from "../iosInstallation.js
 export const EINLADUNG_RUHE_KEY = "josan.push.einladung.spaeter";
 export const EINLADUNG_RUHE_TAGE = 14;
 
-/** true, wenn « Später » auf diesem Gerät noch gilt. Nie ein Fehler (privates Fenster). */
-export function einladungRuht(jetzt = Date.now()) {
+/** true, wenn « Später » auf diesem Gerät noch gilt. Nie ein Fehler (privates Fenster).
+ *  06.11.2026 · Dispo-Team : eigene Ruhe (Schlüssel, Tage) — derselbe Weg. */
+export function einladungRuht(jetzt = Date.now(), ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE) {
   try {
-    const t = Number(window.localStorage.getItem(EINLADUNG_RUHE_KEY) || 0);
-    return t > 0 && jetzt - t < EINLADUNG_RUHE_TAGE * 864e5;
+    const t = Number(window.localStorage.getItem(ruheKey) || 0);
+    return t > 0 && jetzt - t < ruheTage * 864e5;
   } catch { return false; }
 }
 
@@ -32,11 +33,16 @@ export function einladungRuht(jetzt = Date.now()) {
 export const einladungZeigen = (status, ruht) => !ruht && status === "inaktiv";
 
 
-export default function PushEinladung({ toast = null }) {
+// 06.11.2026 · Dispo-Team (Koordination) : dieselbe Einladung im Fenster
+// « Team & Nachrichten », mit eigener Ruhe (7 Tage), eigenem Anker und
+// eigenem Satz. Ohne diese Props bleibt alles wie auf der Startseite.
+export default function PushEinladung({ toast = null, ruheKey = EINLADUNG_RUHE_KEY, ruheTage = EINLADUNG_RUHE_TAGE,
+  anker = "start.push-einladung", titel = "Nichts mehr verpassen",
+  satz = "Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.", klasse = "" }) {
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
   const [hinweis, setHinweis] = useState("");
-  const [weg, setWeg] = useState(() => einladungRuht());
+  const [weg, setWeg] = useState(() => einladungRuht(Date.now(), ruheKey, ruheTage));
 
   useEffect(() => {
     if (weg) return undefined;
@@ -55,7 +61,7 @@ export default function PushEinladung({ toast = null }) {
       <div className="push-einladung-knoepfe">
         <a className="push-einladung-ja" href="/download/" data-anker="start.push-installieren.ja">{tt("So geht’s")}</a>
         <button type="button" className="push-einladung-spaeter" onClick={() => {
-          try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster */ }
+          try { window.localStorage.setItem(ruheKey, String(Date.now())); } catch { /* privates Fenster */ }
           setWeg(true); }}>{tt("Später")}</button>
       </div>
     </aside>
@@ -63,7 +69,7 @@ export default function PushEinladung({ toast = null }) {
   if (!einladungZeigen(status, weg)) return null;
 
   const spaeter = () => {
-    try { window.localStorage.setItem(EINLADUNG_RUHE_KEY, String(Date.now())); } catch { /* privates Fenster : nur für jetzt */ }
+    try { window.localStorage.setItem(ruheKey, String(Date.now())); } catch { /* privates Fenster : nur für jetzt */ }
     setWeg(true);
   };
   const aktivieren = async () => {
@@ -82,15 +88,15 @@ export default function PushEinladung({ toast = null }) {
   };
 
   return (
-    <aside className="push-einladung" data-anker="start.push-einladung" aria-label={tt("Benachrichtigungen")}>
+    <aside className={"push-einladung" + (klasse ? " " + klasse : "")} data-anker={anker} aria-label={tt("Benachrichtigungen")}>
       <span className="push-einladung-zeichen" aria-hidden="true">🔔</span>
       <div className="push-einladung-text">
-        <b>{tt("Nichts mehr verpassen")}</b>
-        <span>{tt("Neue Schichten, Änderungen und Aufgaben direkt aufs Handy — auch wenn die App geschlossen ist.")}</span>
+        <b>{tt(titel)}</b>
+        {satz ? <span>{tt(satz)}</span> : null}
         {hinweis ? <span className="push-einladung-hinweis" role="status">{hinweis}</span> : null}
       </div>
       <div className="push-einladung-knoepfe">
-        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker="start.push-einladung.ja">
+        <button type="button" className="push-einladung-ja" onClick={aktivieren} disabled={busy} data-anker={anker + ".ja"}>
           {busy ? "…" : tt("Benachrichtigungen aktivieren")}</button>
         <button type="button" className="push-einladung-spaeter" onClick={spaeter} disabled={busy}>{tt("Später")}</button>
       </div>

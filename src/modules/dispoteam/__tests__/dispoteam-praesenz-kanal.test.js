@@ -11,11 +11,13 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-const r = vi.hoisted(() => ({ effekte: [], aufraeumen: [] }));
+const r = vi.hoisted(() => ({ effekte: [], aufraeumen: [], deps: [], zustand: null }));
 vi.mock("react", async (orig) => {
   const echt = await orig();
-  return { ...echt, useEffect: (f) => { r.effekte.push(f); }, useRef: (v) => ({ current: v }),
-    useSyncExternalStore: (_sub, get) => get() };
+  return { ...echt, useEffect: (f, d) => { r.effekte.push(f); r.deps.push({ f, d }); }, useRef: (v) => ({ current: v }),
+    useSyncExternalStore: (_sub, get) => get(),
+    // 06.11 · Teil 4.2 : der Kanal trägt jetzt den Zustand « aktiv / abwesend » (useAktivitaet).
+    useState: (v) => { const w = typeof v === "function" ? v() : v; return [w && typeof w === "object" && "zustand" in w && r.zustand ? r.zustand : w, () => {}]; } };
 });
 const k = vi.hoisted(() => ({ kanaele: [], entfernt: [] }));
 vi.mock("../../../supabase.js", () => ({
@@ -131,5 +133,17 @@ describe("Dispo-Team · Präsenz über Realtime Presence", () => {
     spiele();
     await warte();
     expect(k.kanaele).toHaveLength(0);
+  });
+  it("mutant M9 (relecture P4) : l'effet qui re-track suit `zustand` — aktiv → abwesend change ses dépendances", () => {
+    const trackDeps = () => r.deps.filter((x) => String(x.f).includes("k.kanal.track(nutzlastRef")).map((x) => x.d);
+    r.deps = []; r.zustand = null;
+    useDispoPraesenzKanal(ich, { ansicht: "plan" });
+    const vor = trackDeps();
+    r.deps = []; r.zustand = { zustand: "abwesend", abwesendSeit: "2026-11-06T09:00:00.000Z" };
+    useDispoPraesenzKanal(ich, { ansicht: "plan" });
+    const nach = trackDeps();
+    r.zustand = null; r.effekte = [];
+    expect(vor).toHaveLength(1);
+    expect(nach[0], "les dépendances changent : React rejoue le track").not.toEqual(vor[0]);
   });
 });

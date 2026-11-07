@@ -12,6 +12,24 @@ const PFADE = {
   zurueck: <path d="M14.5 6 8.5 12l6 6" />,
   weiter: <path d="m9.5 6 6 6-6 6" />,
   schloss: <><rect x="5.5" y="10.5" width="13" height="9" rx="2.25" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
+  // 06.11.2026 · die sechs Arten und die Verweise
+  frage: <><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.1-2.45 3.5" /><path d="M12 16.75v.01" /></>,
+  aufgabe: <><rect x="4.5" y="4.5" width="15" height="15" rx="3" /><path d="m8.5 12.25 2.5 2.5 4.75-5" /></>,
+  verweis: <><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1" /><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1" /></>,
+  uhr: <><circle cx="12" cy="12" r="8.25" /><path d="M12 7.5V12l3 2" /></>,
+  "v-baustelle": <><path d="M4 19.5h16" /><path d="m6 19.5 4.5-13h3l4.5 13" /><path d="M8 14h8" /></>,
+  "v-schicht": <><rect x="4.5" y="5.5" width="15" height="14" rx="2" /><path d="M4.5 9.5h15" /><path d="M8.5 3.5v4M15.5 3.5v4" /></>,
+  "v-mitarbeiter": <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 19.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,
+  "v-fahrzeug": <><path d="M4 15.5V12l2-4.5h12l2 4.5v3.5H4Z" /><circle cx="7.5" cy="16.5" r="1.75" /><circle cx="16.5" cy="16.5" r="1.75" /></>,
+  "v-dokument": <><path d="M7 3.5h6.5L18 8v11.25a1.25 1.25 0 0 1-1.25 1.25H7.25A1.25 1.25 0 0 1 6 19.25V4.75" /><path d="M9 13h6M9 16.5h4" /></>,
+  suche: <><circle cx="10.75" cy="10.75" r="5.75" /><path d="m15 15 4.5 4.5" /></>,
+  // 06.11.2026 · Teil 4 : Haken, Smiley, Antworten, Mikro, Warnung
+  haken2: <><path d="m2.5 12.5 4 4 9-9" /><path d="m11 16.5 9-9" /></>,
+  smiley: <><circle cx="12" cy="12" r="8.25" /><path d="M8.75 14.25a4 4 0 0 0 6.5 0" /><path d="M9.25 9.75v.01M14.75 9.75v.01" /></>,
+  antworten: <><path d="M9.5 7 4.5 12l5 5" /><path d="M4.5 12h9a6 6 0 0 1 6 6v.5" /></>,
+  mikro: <><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.75 11.5a6.25 6.25 0 0 0 12.5 0" /><path d="M12 17.75v2.75" /></>,
+  warn: <><circle cx="12" cy="12" r="8.25" /><path d="M12 7.75v5" /><path d="M12 16.25v.01" /></>,
+  runter: <><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></>,
   datei: <><path d="M7 3.5h6.5L18 8v11.25a1.25 1.25 0 0 1-1.25 1.25H7.25A1.25 1.25 0 0 1 6 19.25V4.75" /><path d="M13.5 3.5V8H18" /></>,
 };
 

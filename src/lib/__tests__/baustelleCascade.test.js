@@ -182,6 +182,31 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
 });
 
 // ============================================================
+//  MJ-C (dispoteam-modern, reprise 3) — state:dispomsgs est gardée par
+//  150400 : seule la voie master écrit la ligne entière. La cascade d'un
+//  autre rôle ne la touche donc plus (sinon refus serveur et cascade
+//  partielle) ; celle du master la purge toujours.
+// ============================================================
+describe("cascade — state:dispomsgs suit la garde 150400 (MJ-C)", () => {
+  beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k)=>delete MEM[k]); });
+  const msgs = [{ id:"d1", baustelle:"Mainz", text:"Material Mainz" }, { id:"d2", text:"Tor 3" }];
+  const lauf = async (drole) => {
+    const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Mainz")] }];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Mainz"});
+    await sSet("state:dispomsgs", msgs);
+    await sSet("state:msgs",[{ id:"m2", baustelle:"Mainz" }]);
+    await baustelleSidecarsLoeschen(plan,{ wer:"Test", drole });
+    return { dispo: (await sGet("state:dispomsgs",[])).map((x)=>x.id), msgs: (await sGet("state:msgs",[])).map((x)=>x.id) };
+  };
+  it("le master purge les messages Dispo du chantier", async () => {
+    expect(await lauf("master")).toEqual({ dispo:["d2"], msgs:[] });
+  });
+  it("un autre rôle (chefin) : la cascade passe, state:dispomsgs n'est pas écrite", async () => {
+    expect(await lauf("chefin")).toEqual({ dispo:["d1","d2"], msgs:[] });
+  });
+});
+
+// ============================================================
 //  04.08 (question de Wilfrid : « si on loeschen manuellement un baustelle
 //  ques ce qui se passe? tout doit etre exclu ») — deux magasins nés APRÈS
 //  la cascade y échappaient : Klärungen (glissement d'index !) et

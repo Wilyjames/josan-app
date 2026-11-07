@@ -180,6 +180,15 @@ export function zielErreichbar(n, who) {
  *     ciblage explicite d'UNE personne, donc toujours livré. La fenêtre de
  *     livraison ne peut pas être ce qui fait taire un avis qu'on a pris la
  *     peine d'adresser à quelqu'un en propre. */
+/** 06.11.2026 · Dispo-Team, Erinnerung : eine Glocke mit `sichtbarAb` in der
+ *  Zukunft bleibt aus der Glocke, bis ihre Zeit kommt (Spalte sichtbar_ab,
+ *  Migration 20261106140000 ; im Magasin und in `daten` heißt sie sichtbarAb). */
+export function nochGeplant(n, jetzt = Date.now()) {
+  const roh = n && (n.sichtbarAb || n.sichtbar_ab || (n.daten && n.daten.sichtbarAb));
+  const t = roh ? Date.parse(roh) : NaN;
+  return Number.isFinite(t) && t > jetzt;
+}
+
 export function wirdGeliefert(n, who) {
   if (!passtZuWho(n, who)) return false;
   // Q21 (03.09) : ciblage par compte = livraison garantie, comme dispo:<drole>.

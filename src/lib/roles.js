@@ -97,22 +97,22 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   // données (9). Aucun segment ne promet un pouvoir : « il ne donne pas
   // d'ordre il vorschlagen ».
   qm:"QM-Übersicht · Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
-// Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
+// 06.11.2026 · Inhaber : « qu'on ne voie plus les e-mails » (+ relecture coord. 06.11 : B1, M5, m3). nameSauber : un « nom » qui contient @ est VIDE. nameAusEmail : « anna.meier » → « Anna Meier », « p.nom » → « P. Nom », « o'brien » → « O'Brien », coupé au +, NFC.
+export const FUNKTIONS_ADRESSEN=Object.freeze(["dispo","admin","master","info","office","kontakt","buero","service","test","chef","team","zentrale","disposition"]); export function nameSauber(x){if(typeof x!=="string")return "";const s=x.normalize("NFC").trim();return s.includes("@")?"":s;}
+const grossAnfang=(x)=>{const g=x[0].toUpperCase();return (g.length===1?g:x[0])+x.slice(1).toLowerCase();}; export function nameAusEmail(email){if(typeof email!=="string")return "";const e=email.normalize("NFC").trim();if(!e)return "";return e.split("@")[0].split("+")[0].split(/[._\s]+/).map(t=>t.replace(/[^\p{L}'’-]/gu,"").replace(/^['’-]+|['’-]+$/g,"")).filter(Boolean).map(t=>t.length===1?(t.toUpperCase().length===1?t.toUpperCase()+".":t):t.split("-").filter(Boolean).map(x=>x.split(/(['’])/).map(y=>!y||/^['’]$/.test(y)?y:grossAnfang(y)).join("")).join("-")).join(" ");}
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
-export function dispoName(email,dispoProfiles,konten){
-  const p=(dispoProfiles||{})[emLow(email)];
-  if(p&&p.name)return p.name;
-  const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
-  return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
-// Prénom de l'utilisateur connecté (Dispo) pour les SALUTATIONS — Wortlaut 19.07 :
-// « Guten Morgen <Prénom> », JAMAIS le libellé de rôle. Retourne "" si aucun nom
-// n'est renseigné (→ la salutation s'affiche alors sans nom, jamais avec le rôle).
+const istFunktionsWort=(w)=>{const f=(x)=>String(x||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();const v=f(w);return !!v&&(FUNKTIONS_ADRESSEN.includes(v)||Object.keys(DROLE_LABEL).some(k=>f(k)===v)||Object.values(DROLE_LABEL).some(l=>f(l)===v));};
+export function dispoName(email,dispoProfiles,konten){void konten;return personName(email,dispoProfiles);} // 06.11 (relecture P2C, B1) : passe par LA fonction des noms ; plus jamais un libellé de rôle comme nom
+const istFunktionsAdresse=(a)=>istFunktionsWort(a)||istFunktionsWort(String(a||"").split(" ")[0]); export const GEMEINSAMES_KONTO="Gemeinsames Konto";
+// 06.11.2026 (relecture P2C, B1) — LA fonction des noms (cloche, push, Verlauf, Dispo-Team, chat) : nom du profil (ou `name` donné) → nom tiré de l'e-mail → « Kollege ». Une adresse de fonction (FUNKTIONS_ADRESSEN, rôle) n'est JAMAIS la source d'un nom : « Gemeinsames Konto ». Jamais l'e-mail.
+export function personName(email,dispoProfiles,name){const p=(dispoProfiles||{})[emLow(email)];const n=nameSauber(typeof name==="string"?name:"")||nameSauber(p&&p.name);if(n)return n;const a=nameAusEmail(typeof email==="string"?email:"")||nameAusEmail(typeof name==="string"?name:"");if(!a)return "Kollege";return istFunktionsAdresse(a)?GEMEINSAMES_KONTO:a;}
+// Prénom de l'utilisateur connecté (Dispo) pour les SALUTATIONS — Wortlaut 19.07 : « Guten Morgen <Prénom> », JAMAIS le libellé de rôle ; "" si aucun nom.
+// 06.11.2026 (relecture coord., B1) : le prénom tiré de l'e-mail est refusé s'il est une initiale, un rôle (clé ou libellé de DROLE_LABEL) ou une adresse de fonction (FUNKTIONS_ADRESSEN).
 export function dispoVorname(email,dispoProfiles){
-  const p=(dispoProfiles||{})[emLow(email)];
-  const n=(p&&p.name||"").trim();
-  return n?n.split(/\s+/)[0]:"";}
-// 30.09.2026 . Wortlaut 260 : le NOM COMPLET de qui signe dans la Dispo (le profil, sinon son e-mail) ; jamais un libelle de role, jamais un tiret : une signature nomme une personne ou rien.
-export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];return String((p&&p.name)||email||"").trim();}
+  const p=(dispoProfiles||{})[emLow(email)], n=nameSauber(p&&p.name), v=n?"":(nameAusEmail(email).split(" ")[0]||"");
+  return n?n.split(/\s+/)[0]:(v.endsWith(".")||istFunktionsWort(v)?"":v);}
+// 30.09.2026 · Wortlaut 260 : « le nom complet de qui signe, sinon son e-mail » — REMPLACÉ le 06.11.2026 (Wilfrid, via la coordination) : « nom tiré de l'e-mail ». name → nameAusEmail → "" ; jamais l'e-mail, jamais un rôle, jamais un tiret.
+export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];const a=nameAusEmail(email);return nameSauber(p&&p.name)||(istFunktionsWort(a)?"":a);}
 // Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
 export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
 // ============================================================

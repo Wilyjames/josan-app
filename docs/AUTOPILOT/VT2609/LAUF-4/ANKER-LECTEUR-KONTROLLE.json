@@ -2466,10 +2466,10 @@
    "anker": [
     "dispoteam.zuruecknehmen.dm-lauf4-01"
    ],
-   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"dispoteam.zuruecknehmen.\" + m.id}` (src/modules/dispoteam/components/DispoTeamPanel.jsx:71), le bouton « Zurücknehmen » pose le 05.11.2026 sous chaque bulle de l'ABSENDER (porte dispoNachrichtenRepository.zuruecknehmen, decision du proprietaire). LA PREUVE EST LA VARIABLE, LUE : `m.id`, l'id du message, pose par l'ecran a l'envoi (neueId) — le geste du Drehbuch envoie `dm-lauf4-01` puis le retire, donc l'app rend exactement `dispoteam.zuruecknehmen.dm-lauf4-01`. Pas une regle de prefixe : le nom est lu sur la ligne qui le construit.",
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"dispoteam.zuruecknehmen.\" + m.id}` (src/modules/dispoteam/components/DispoTeamPanel.jsx:180), le bouton « Zurücknehmen » pose le 05.11.2026 sous chaque bulle de l'ABSENDER (porte dispoNachrichtenRepository.zuruecknehmen, decision du proprietaire). LA PREUVE EST LA VARIABLE, LUE : `m.id`, l'id du message, pose par l'ecran a l'envoi (neueId) — le geste du Drehbuch envoie `dm-lauf4-01` puis le retire, donc l'app rend exactement `dispoteam.zuruecknehmen.dm-lauf4-01`. Pas une regle de prefixe : le nom est lu sur la ligne qui le construit.",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:71",
+    "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:180",
     "praefix": "dispoteam.zuruecknehmen."
    }
   },

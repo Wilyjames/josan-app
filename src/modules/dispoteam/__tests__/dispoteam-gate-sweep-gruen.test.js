@@ -12,8 +12,8 @@
 //   · le retour : `zuruecknehmen` — l'absendeur seul, avec motif, la bulle
 //     reste vidée, la cloche du destinataire part.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
@@ -91,10 +91,32 @@ describe("RÜCKWEG — zuruecknehmen", () => {
     expect((await R.zuruecknehmen("dm-4", ANNIE, { grund: "nochmal" })).gesetzt).toBe(false);
     expect((await zeilen()).filter((x) => x.aktion === "dispo_nachricht_zurueckgenommen").length).toBe(1);
   });
+  it("m-c : une note vocale retirée n'est plus récupérable — audio, citation, renvoi, réactions partent, art n'est plus audio", async () => {
+    await R.senden(nachricht("dm-6"));
+    const [m0] = await sGet(NACHRICHTEN_KEY, []);
+    await sSet(NACHRICHTEN_KEY, [{ ...m0, art: "audio", audio: { dateiId: "a-1", dauer: 3 }, zitat: { id: "x", text: "alt" }, verweis: { art: "baustelle", id: "b1" }, reaktionen: { "👍": ["x@y.test"] } }]);
+    expect((await R.zuruecknehmen("dm-6", ANNIE, { grund: "falsch" })).gesetzt).toBe(true);
+    const m = (await sGet(NACHRICHTEN_KEY, []))[0];
+    expect([m.audio || null, m.zitat || null, m.verweis || null, Object.keys(m.reaktionen || {}).length, m.art]).toEqual([null, null, null, 0, "nachricht"]);
+  });
   it("sans motif, ou par un autre que l'absender : refus nommé, rien n'est écrit", async () => {
     await R.senden(nachricht("dm-5"));
     expect(await R.zuruecknehmen("dm-5", ANNIE, { grund: "  " })).toEqual({ verboten: "grund" });
     expect(await R.zuruecknehmen("dm-5", THIERRY, { grund: "nicht meins" })).toEqual({ verboten: "nicht_absender" });
     expect((await sGet(NACHRICHTEN_KEY, []))[0].text).toBe(GEHEIM);
+  });
+});
+
+describe("A9 (audit notifications) — un échec de cloche ne saute pas les destinataires suivants", () => {
+  it("à deux comptes : la 1re cloche échoue, la 2e part quand même ; le message reste", async () => {
+    const orig = notificationsRepository.sende;
+    let n = 0;
+    const spy = vi.spyOn(notificationsRepository, "sende").mockImplementation(async (x) => { n += 1; if (n === 1) throw new Error("netz"); return orig.call(notificationsRepository, x); });
+    try {
+      const r = await R.senden(nachricht("dm-a9", { an: [{ email: THIERRY.email, id: THIERRY.kontoId }, { email: "theo@josan.app", id: "k-theo" }] }));
+      expect(spy).toHaveBeenCalledTimes(2);
+      expect(r.glocke).toBe(true);
+      expect((await sGet(NACHRICHTEN_KEY, [])).map((m) => m.id)).toEqual(["dm-a9"]);
+    } finally { spy.mockRestore(); }
   });
 });

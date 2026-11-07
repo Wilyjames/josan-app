@@ -67,7 +67,7 @@ import { wochenFaeden, darfDispoChatSchreiben,
   // (`dispoSenden`) le consultait deja ; cet ecran, non.
   darfAbteilungChat,
   // 05.09.2026 — S61 : le canal de cloche de CE profil Dispo.
-  dispoKanal } from "../logic.js";
+  dispoKanal, vonNameAnzeige } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import ChatAnhang from "./ChatAnhang.jsx";
@@ -419,7 +419,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
                 const mine = !!michId && m.vonId === michId;
                 return (
                   <div key={m.id} className={"bub" + (mine ? " me" : "")}>
-                    {!mine && <div className="bub-n">{m.vonName}</div>}
+                    {!mine && <div className="bub-n">{vonNameAnzeige(m.vonName)}</div>}
                     <div className="bub-t">
                       {/* R33 : la pièce s'OUVRE, comme côté Mitarbeiter (ChatAnhang). */}
                       {m.dateiId

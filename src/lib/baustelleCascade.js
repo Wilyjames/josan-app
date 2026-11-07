@@ -1917,7 +1917,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // state:lohn : corrections manuelles de paie — celles qui NOMMENT le chantier
   // supprimé partent avec lui (le reste, indexé par MA, ne bouge pas).
-  for (const key of ["state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege", "state:showroom", "state:lohn"]) {
+  for (const key of ["state:eventlog", "state:planungsfaelle", ...(!drole || drole === "master" ? ["state:dispomsgs"] : []), "state:msgs", "state:antraege", "state:showroom", "state:lohn"]) {   // MJ-C : state:dispomsgs gardée (150400) — seule la voie master écrit la ligne entière
     await schreibe(key, filterListe(lese(key, []), plan, removed));
   }
 

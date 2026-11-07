@@ -1347,7 +1347,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // 10.09.2026 · VT10F-G1-003/004 : `drole` est le CODE que les portes jugent
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
     if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(maByName(data?.stammdaten,session.name)||{}).id||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
-    else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
+    else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null),
       rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});
   },[session,account,dispoProfiles,data?.stammdaten]);
   // ============================================================
@@ -5574,7 +5574,7 @@ function Dispo(props){
               (aucune organisation, aucun statut) escalade en `kritisch` chez
               son poseur ET chez la Geschaeftsfuehrung. Ids deterministes :
               une seule cloche par tache, quel que soit le nombre de passages. */}
-          <KoordinationWaechter/><DispoTeamKopf account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
+          <KoordinationWaechter/><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten}
@@ -17780,7 +17780,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   // 04.09.2026, règle (1) — A1-37. Le visage de quelqu'un partait d'un clic,
   // sans corbeille (le bon modèle existe : BaustellenPostfach delFoto).
   const delFoto=async()=>{
-    if(!await frage({titel:tt("Profilfoto entfernen?"),text:pName||account?.email||"",
+    if(!await frage({titel:tt("Profilfoto entfernen?"),text:pName||dispoName(account?.email,dispoProfiles,null),
       details:tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."),
       gefahr:true,okLabel:tt("Ja, entfernen")}))return;
     await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
@@ -17861,7 +17861,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         geste de compte apparaissait 2× au Verlauf.
         Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
-      if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");
+      if(!an)meldeZugangEntzug(p.id,dispoName(p.email,{[String(p.email||"").toLowerCase()]:{name:p.name}},null),verlaufAkteur()?.name||"","deaktiviert");
       await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
@@ -17871,7 +17871,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
         La trace client doublait celle du serveur (2× au Verlauf). */
       toast&&toast(tt("Zugang gelöscht"));
-      meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
+      meldeZugangEntzug(p.id,dispoName(p.email,{[String(p.email||"").toLowerCase()]:{name:p.name}},null),verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
@@ -18177,7 +18177,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     <Avatar id={dpAvatarId(p.from)} name={p.fromName} size={36}/>
     <div style={{flex:1,minWidth:0}}>
       <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
-        <b style={{fontSize:"var(--fs-md)"}}>{p.fromName||p.from}</b>
+        <b style={{fontSize:"var(--fs-md)"}}>{(p.fromName&&!String(p.fromName).includes("@")?p.fromName:nameOf(p.from))}</b>
         {p.drole&&<span style={{fontSize:"var(--fs-xxs)",color:kvFarbe(C.slate)}}>{DROLE_IC[p.drole]||""} {tt(DROLE_LABEL[p.drole]||"")}</span>}
         <span style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginLeft:"auto"}}>{tsLabel(p.ts)}{p.pinned?" · 📌":""}</span></div>
       <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-lg)",lineHeight:1.5,marginTop:3}}>{p.text}</div>
@@ -18188,7 +18188,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       {(p.replies||[]).length>0&&<div style={{marginTop:8,paddingLeft:12,borderLeft:"2px solid rgba(120,132,150,.25)",display:"flex",flexDirection:"column",gap:8}}>
         {p.replies.map(r=>(<div key={r.id} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
           <Avatar id={dpAvatarId(r.from)} name={r.fromName} size={26}/>
-          <div style={{flex:1,minWidth:0}}><div style={{display:"flex",gap:6,alignItems:"baseline",flexWrap:"wrap"}}><b style={{fontSize:"var(--fs-sm)"}}>{r.fromName||r.from}</b><span style={{fontSize:"var(--fs-xxs)",color:kvFarbe(C.slate)}}>{tsLabel(r.ts)}</span></div>
+          <div style={{flex:1,minWidth:0}}><div style={{display:"flex",gap:6,alignItems:"baseline",flexWrap:"wrap"}}><b style={{fontSize:"var(--fs-sm)"}}>{(r.fromName&&!String(r.fromName).includes("@")?r.fromName:nameOf(r.from))}</b><span style={{fontSize:"var(--fs-xxs)",color:kvFarbe(C.slate)}}>{tsLabel(r.ts)}</span></div>
             <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-md)",lineHeight:1.45}}>{r.text}</div></div></div>))}</div>}
       {replyOpen===p.id&&<div className="chat-send-row" style={{marginTop:8}}>
         <input className="inp" placeholder={tt("Antwort schreiben …")} value={replyTxt} onChange={e=>setReplyTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addReply(p.id)}/>
@@ -18251,7 +18251,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
               <Avatar id={dpAvatarId(m.from)} name={m.fromName} size={32}/>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{display:"flex",gap:8,alignItems:"baseline",flexWrap:"wrap"}}>
-                  <b style={{fontSize:"var(--fs-md)"}}>{mine?tt("Du"):(m.fromName||m.from)}</b>
+                  <b style={{fontSize:"var(--fs-md)"}}>{mine?tt("Du"):(m.fromName&&!String(m.fromName).includes("@")?m.fromName:nameOf(m.from))}</b>
                   <span style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginLeft:"auto"}}>{tsLabel(m.ts)}</span>
                   {unread&&<span className="tab-badge" style={{position:"static"}}>{tt("neu")}</span>}</div>
                 <div style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>

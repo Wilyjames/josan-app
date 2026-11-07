@@ -11,14 +11,19 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
-import { teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
+import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js";
 import DtIcon from "./DtIcon.jsx";
+import { dispoNachrichtenRepository } from "../repository.js";
+import { zuzustellen, zustellerBauen } from "../modern.js";
+import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
+import { gruppeUngelesen } from "../gruppe.js";
+import { istTestkonto } from "../logic.js";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
-export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go }) {
+export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go, data = null, setDispoProfiles = null }) {
   const email = em(account && account.email);
-  const ichName = (dispoIch(email, dispoProfiles) || {}).name || email;
+  const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // 06.11 : nie die Adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
@@ -29,10 +34,42 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     window.addEventListener(OEFFNEN_EREIGNIS, f);
     return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
   }, []);
-  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
+  // 06.11 (relecture P2C, mn6) : eine Erinnerung, die fällig wird, zählt AB IHRER Zeit — eine Uhr
+  // auf die nächste geplante Zeit (keine Minutenuhr), dann wird neu gezählt.
+  const [uhr, setUhr] = useState(0);
+  useEffect(() => {
+    const jetzt = Date.now();
+    const naechste = (Array.isArray(dispoMsgs) ? dispoMsgs : []).map((m) => Date.parse((m && m.sichtbarAb) || "")).filter((t) => Number.isFinite(t) && t > jetzt).sort((x, y) => x - y)[0];
+    if (!naechste) return undefined;
+    const t = setTimeout(() => setUhr((x) => x + 1), Math.min(naechste - jetzt + 500, 2147483000));
+    return () => clearTimeout(t);
+  }, [dispoMsgs, uhr]);
+  const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich, uhr]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // 06.11 · Teil 4.1 : « zugestellt » — dieses Gerät hat sie bekommen (Laden oder Echtzeit).
+  // EINE gebündelte Schreibung je Ankunft, nie eine je Nachricht ; nichts Neues → nichts.
+  // M14 (relecture P4) : une écriture à la fois ; une arrivée pendant le vol est relancée après, jamais sautée.
+  const [zusteller] = useState(() => zustellerBauen(({ ich: wer, onListe: fertig }) => dispoNachrichtenRepository.zustellen(wer)
+    .then((r) => { if (r && r.gesetzt && r.liste && fertig) fertig(r.liste); })
+    .catch((e) => console.warn("[dispoteam] zugestellt", e))));
+  const zuZustellen = useMemo(() => (email ? zuzustellen(dispoMsgs, { email, id: ich.kontoId }).join(",") : ""), [dispoMsgs, email, ich.kontoId]);
+  useEffect(() => {
+    if (!zuZustellen) return;
+    zusteller.anstossen({ ich: { email, id: ich.kontoId }, onListe });
+  }, [zuZustellen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: email, ungelesen }), [dispoProfiles, praesenz, email, ungelesen]);
-  const summe = Object.values(ungelesen).reduce((a, b) => a + b, 0);
+  // 06.11 (Relecture m5) : die Pastille zählt nur, was das Fenster auch zeigt (Kollegen des Verzeichnisses).
   const zu = useCallback(() => setOffen(null), []);
+  // 06.11 · Gruppe « Dispo » : gelesen beim Aufbau, wenn der Tab zurückkommt, und bei jedem Signal im Kanal.
+  const gruppe = useDispoGruppe();
+  useEffect(() => {
+    if (!email || istTestkonto(email)) return undefined;
+    gruppeLaden({ email, id: ich.kontoId, name: ichName }, dispoProfiles);
+    const sicht = () => { if (document.visibilityState === "visible") gruppeLaden(); };
+    document.addEventListener("visibilitychange", sicht);
+    return () => { document.removeEventListener("visibilitychange", sicht); gruppeLeeren(); };
+  }, [email, ich.kontoId]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gruppeNeu = gruppe.bereit ? gruppeUngelesen(gruppe.nachrichten, { email, id: ich.kontoId }) : 0;
+  const summe = [...team.online, ...team.offline].reduce((a, k) => a + (k.ungelesen || 0), 0) + gruppeNeu;   // die Gruppe zählt mit, auch stumm
   if (!email) return null;
   // 03.11 : la pastille verte dit COMBIEN sont là (Inhaber : « je ne vois pas les personnes en ligne »).
   const titel = team.online.length
@@ -52,7 +89,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
           pour les non-lus. Les visages restent dans la fenêtre. */}
       {/* Das Fenster geht an <body> : in der Kopfleiste (backdrop-filter) wäre .modal-bg an die Leiste gebunden statt an den Bildschirm. */}
       {offen !== null && typeof document !== "undefined" && createPortal(<Suspense fallback={null}><DispoTeamPanel ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={offen}
-        onListe={onListe} onClose={zu} toast={toast} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
+        onListe={onListe} onClose={zu} toast={toast} data={data} setDispoProfiles={setDispoProfiles} bezug={view ? { view, titel: viewTitel || view } : null} go={go} /></Suspense>, document.body)}
     </>
   );
 }

@@ -29,7 +29,7 @@ import { maByName } from "../../lib/lohn.js";
 // 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, dispoName, personName } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
@@ -446,7 +446,9 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 //
 //  LE NOM N'EST JAMAIS UN LIBELLÉ DE RÔLE (Wortlaut 19.07, roles.js l.72-75 :
 //  « JAMAIS le libellé de rôle »). `dispoName` retomberait dessus quand le
-//  profil est vide ; ici on retombe sur l'E-MAIL, qui désigne une personne.
+//  profil est vide ; ici on retombait sur l'E-MAIL — 06.11.2026 (Inhaber :
+//  « qu'on ne voie plus les e-mails ») : sur le nom tiré de l'e-mail
+//  (nameAusEmail, « anna.meier » → « Anna Meier »), sinon « Kollege ».
 //  L'ID, lui, est celui de l'accès (`dpAvatarId`) : il ne peut pas entrer en
 //  collision avec un id de Mitarbeiter (préfixe `d:`), et il n'atteint jamais
 //  `empfaengerMaIds` — il ne sert qu'à SE reconnaître (bulle, quittance de
@@ -457,9 +459,18 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 export function dispoIch(email, dispoProfiles) {
   const e = clean(email);
   if (!e) return null;
-  const p = (dispoProfiles || {})[e.toLowerCase()];
-  const name = clean(p && p.name);
-  return { id: dpAvatarId(e), name: name || e };
+  // 06.11 (relecture P2C, B1) : LA fonction des noms — jamais l'e-mail, jamais une adresse de fonction (« Gemeinsames Konto »).
+  return { id: dpAvatarId(e), name: personName(e, dispoProfiles) };
+}
+
+/** 06.11.2026 (relecture M2) : le nom d'un message ancien. Depuis S61 (05.09),
+ *  un accès Dispo sans nom signait de son E-MAIL (`vonName`). Il se lit
+ *  désormais par le registre, l'e-mail pour clé, puis par la chaîne
+ *  d'affichage — jamais l'adresse. Un nom sans @ reste tel quel. */
+export function vonNameAnzeige(vonName, dispoProfiles = null) {
+  const roh = typeof vonName === "string" ? vonName.trim() : "";
+  if (!roh.includes("@")) return roh;
+  return dispoName(roh, dispoProfiles || {});
 }
 
 /** Le canal de cloche d'un profil Dispo. `chatNachrichtNotifs` adresse l'avis
