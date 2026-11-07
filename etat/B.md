@@ -569,3 +569,7 @@
 - B.k4 : 2a-bis 92a74c6f0 en relecture ; K4 T3 5f3518183 ACCEPTÉ ; RENDU 4 K4 025135734 en relecture.
 - B.notif : banc S4 livré (mutant tué), RENDU à A.t24 et C.aud-notif.
 - Prochain passage : 14:06Z.
+
+## 14:01Z
+- B.k2 RECYCLE (contexte à 248k) : ma-checkin-ns, lecture préalable consignée en 093e4fc0a, rien n est écrit dans le code.
+- B.k2 ARCHIVÉE. Nouvelle fenêtre B.ckns (Opus, session_013TyqLFjLFB2zmmvGR2Uz9e) : reprise sur coord/ma-checkin-ns-t27.
