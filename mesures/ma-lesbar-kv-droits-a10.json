@@ -1,0 +1,13 @@
+{
+ "monde": "prod",
+ "total": 258,
+ "entier": [
+  "app:demoglobal",
+  "app:ui",
+  "state:abschluss",
+  "state:dokumente",
+  "state:notifv2"
+ ],
+ "teil": [],
+ "lohn_liest": 240
+}

@@ -60,6 +60,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | hotfix-schicht mi-5 (B.hotfix) | 3f0a1c56b (delta depuis t23 54402da5c) | **ACCEPTÉ** | Delta UI seul (7 fichiers, 0 SQL). droits-fuites : 28 rouges sans 140300, 183/183 avec (consigne train inchangée). Voisins : 6280/6283. Les 3 rouges sont antérieurs au delta : assertion d4 « 6 migrations droits_fuites » périmée (il y en a 7) ; banc w4-reihenfolge pris dans la collision 140200/120500, qui doit poser 140300 juste après 120500 ; lot-d4-kosten à 339 ms au lieu de 300 sous charge, vert quand il est rejoué seul. |
 
 | admin-a3 (B.admin) — A3 + m-2 | dc4879168 | **ACCEPTÉ** | Arbre = tête du lot (porte ce17d6730, 140300, a5). a3 3/3, rouge sans 135200. Nouveau banc `bancs/a3b` : sur 348 tables, la GF supprimée ne voit aucune ligne de plus qu'un inconnu. m2 4/4. Rejeu : 25 fichiers, 282/282. Pour A : poser 135200 après 20261103120000, puis vérifier que `pg_get_functiondef(aktuelle_rollen)` contient `konto_geloescht` (la greffe est silencieuse si l'expression manque). |
+| kv-droits-a10 (B.kvdroits) — A10/A11/m-3 + fin du balayage | 08b9ed71f | **ACCEPTÉ** | Arbre = lot + les 5 migrations de la prod 9af5ce11f. a10 et a11 verts. a2 : la MA lit entières 5 clés au lieu de 11. Nouveau banc `bancs/r-kv-a10-faelschung` (forgeries, par la part et par REST) : 7/7. Rejeu : 133 fichiers, 1581/1581. Pour A : après la pose, vérifier que les 3 greffes sont en place (requête dans le verdict). Restent : homonymes NK (saisies au nom, sans maId) ; state:dokumente et state:notifv2 derrière les portes du propriétaire. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
@@ -79,9 +80,9 @@ Consigne de train, valable pour tous : droits-fuites ce17d6730 n'est sûr QU'AVE
 OUVERTS :
 - A6, mesure prod (y a-t-il en prod une fiche liée à un profil Dispo de rang GF/Administrator ?) : chez A, tête attendue = la réponse ; gravité MAJEUR conditionnel (le correctif est dans 73993b869).
 - A3 : FERMÉ (verdict) par admin-a3 dc4879168, à poser par A.
-- A10 + A11 mineurs (smart-bilanz, dokumentation_regeln W197, sentinelle écrits par les 15 profils Dispo) et le reste du balayage KV (BALAYAGE-REGLES-KV.md, 30/40 règles) : fenêtre B.kvdroits, aucune tête reçue ; bancs a10, a11 rouges.
+- A10, A11 : FERMÉS (kv-droits-t24 898afb690, déjà au train). Balayage KV : FERMÉ par kv-droits-a10 08b9ed71f, sauf state:dokumente et state:notifv2 (portes du propriétaire).
 - m-2 : FERMÉ (verdict) par admin-a3 dc4879168, à déployer par A (edge function notify).
-- m-3 mineur latent (l'MA ajoute librement à l'eventlog KV) : B, aucune tête.
+- m-3 : FERMÉ (20261108100100 ④, train 24).
 - Bancs voisins à recaler (hors droits, signalés dans le VERDICT hotfix) : d4-bestaetigung-erinnerung:107-108 (6 → 7 migrations droits_fuites), w4-reihenfolge-31-32 (poser 140300 juste après 120500).
 
 RELECTURE : rien ne m'attend dans ma boîte. Les ouverts n'ont aucune tête livrée. Quand B livrera A3, A10/A11 ou m-2, n'importe quel relecteur peut juger avec la recette de l'audit : bancs/ (a3, a10, a11) + bancs droits-fuites sur l'arbre FUSIONNÉ ce17d6730 + lot + 140300. Tu peux m'archiver.
