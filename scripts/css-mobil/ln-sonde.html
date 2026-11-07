@@ -1,0 +1,21 @@
+<!-- 07.11.2026 · ln-grund-angleich (B.dispo) : page de sonde (dev seulement, `npx vite`) — le vrai SakraLnBereich, les vrais styles (styles.js css), données ERFUNDEN, démo locale. Lue par ln-nicht-moeglich-responsive.mjs. -->
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LN-Sonde</title></head>
+<body><div id="r"></div><script type="module">
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "/src/data/queryClient.js";
+import { setDemo } from "/src/lib/storage.js";
+import { css } from "/src/styles.js";
+import SakraLnBereich from "/src/modules/ln/components/SakraLnBereich.jsx";
+setDemo(true);
+const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+const tag = (x = {}) => ({ uhrzeit: "07:00-15:30", kunde: "Muster Bahn GmbH Niederlassung Süd", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", ...x });
+const heute = new Date(); const mo = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() - ((heute.getDay() + 6) % 7));
+const woche = (m) => ({ tag: m.toLocaleDateString("de-DE"), monday: m.toISOString(),
+  blocks: [{ titles: Array(7).fill("Streckensanierung Musterstadt Hauptbahnhof Gleis 4–7"), days: Array(7).fill(0).map((_, i) => i < 5 ? tag(i === 1 ? { status: "Ausfallschicht bezahlt" } : {}) : {}),
+    pers: [{ perDay: Array(7).fill(0).map((_, i) => i < 5 ? { gemeldet: "Berta Muster", funktion: "150 SA" } : {}) }] }] });
+const data = { weeks: [-1, 0, 1, 2].map((k) => woche(new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + 7 * k))), stammdaten: { mitarbeiter: [{ id: "berta", name: "Berta Muster" }] } };
+createRoot(document.getElementById("r")).render(h(QueryClientProvider, { client: queryClient },
+  h("div", { className: "maapp" }, h(SakraLnBereich, { data, name: "Berta Muster", me: { id: "berta", name: "Berta Muster" }, toast: () => {}, onSync: () => {}, nurLesen: false, antraege: [] }))));
+</script></body></html>

@@ -61,7 +61,8 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
     expect(app).toContain("onSync={lnSync} nurLesen={nurLesen} antraege={antraege}");
     const hooks = readFileSync("src/modules/ln/hooks.js", "utf8");
     expect(hooks).toMatch(/useMaLnOffen[\s\S]*lnOffenFuerMa\(/);
-    expect(hooks).toContain("lnEintraege(data, name, lnState, { antraege })");
+    // Recalage nommé (lot ln-grund-angleich, m-L2 C.rel-dt u468) : la même source, désormais avec l'instant vivant `heute: jetzt`.
+    expect(hooks).toContain("lnEintraege(data, name, lnState, { antraege, heute: jetzt })");
     expect(readFileSync("src/modules/ln/components/SakraLnBereich.jsx", "utf8")).toContain("useSakraLn(data, name, { onSync, antraege })");
   });
 });

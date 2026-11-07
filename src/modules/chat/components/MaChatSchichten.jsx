@@ -28,6 +28,8 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
+import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
+import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 
 import { activeLocale } from "../../../i18n.js";
@@ -54,7 +56,7 @@ function Initialen({ name, size = 24 }) {
 //  « Disposition », la cloche et le Schwarzes Brett. Ici la lecture était
 //  signée par des yeux étrangers, un fil par clic. Même règle, même remède.
 //  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
-export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false, einreichen = null }) {
+function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false, einreichen = null }) {
   const schichten = useMaBaustellen(data, name);
   // ============================================================
   //  04.09.2026 — ronde ABC · `useMaSchichten` AVAIT UNE PORTE ET AUCUN
@@ -603,7 +605,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             { michId, archiviert, nurLesen }).ok;
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
-              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
+              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}</div>}
               <div className="bub-t">
                 {m.dateiId
                   ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
@@ -718,4 +720,15 @@ function fmtZeit(ts) {
   try {
     return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
   } catch { return ""; }
+}
+
+// ma-v22-k4 k4-2 — le segment « Für dich » de Team MA. App.jsx (MaChat) ne gagne ni import ni ligne :
+// il appelle cette même porte avec `fuerDich`. Les crochets de l'écran des Schichten ne sont jamais
+// montés pour ce segment (un wrapper, pas un `if` dans le composant : l'ordre des hooks ne bouge pas).
+export default function MaChatSchichten(props) {
+  if (props.fuerDich) {
+    const { einreichen, toast, nurLesen } = props;
+    return <MaFuerDich onZiel={(z) => einreichen && einreichen({ tab: z })} toast={toast} nurLesen={nurLesen} />;
+  }
+  return <MaChatSchichtenInhalt {...props} />;
 }
