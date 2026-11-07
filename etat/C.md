@@ -1,9 +1,8 @@
-# ÉTAT C — 11:18Z
-- RATÉS DU FACTEUR corrigés (relance B 93zh) : zf-mineurs ed58004a4 (C.aud-zeit rouvert), lohn-mineurs 14af4c53c (C.rel-lohn réveillé) ; plan-mineurs 778378012 et CET 11/12 relancés. Désormais : contrôle des boîtes des fenêtres ARCHIVÉES à chaque passage.
-- M4 tri du rejeu K2 7b82f8917 → C.rel-m4.
-- gf-projekte-t25 1855e97b5 ACCEPTÉ (C.aud-gf archivé).
-- En cours : relecture d'ensemble Team MA (C.rel-dt, urgent A).
-- Attentes B : audit-2 notif (B.notif).
+# ÉTAT C — 11:28Z
+- ACCEPTÉS (retards résorbés) : lohn-mineurs 14af4c53c (migration 20261107155100 à poser par A) ; zf-mineurs ed58004a4 ; PLAN-MINEURS 778378012 (o1–o3 mineures) → C.rel-lohn, C.aud-zeit, C.aud-plan archivés.
+- REJETÉS : CET 12 dfcf626bb (38 faux verts S3 en placeholder ; CET-S3 e5458780 corrigé en REJETÉ) — delta CET 13 0a8e54366 en contre-relecture ; M4 tri rejeu K2 7b82f8917 (PLAN-NON-ENVOYE ignore la semaine finie).
+- En cours : relecture d'ensemble Team MA (C.rel-dt) puis ln-nur-bestaetigt 98b2f5e33.
+- Attentes B : M4 tri (B.m4), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
