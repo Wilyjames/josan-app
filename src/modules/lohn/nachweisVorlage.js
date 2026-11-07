@@ -226,7 +226,7 @@ export function nachweisVorlageDaten(n) {
   //  UN MOIS SANS RELAIS NE BOUGE PAS D'UN POUCE : une seule version (ou
   //  aucune heure majorée) rend exactement la ligne d'hier, au même rang.
   // ============================================================
-  for (const k of ["uez", "nz", "sz", "fz"]) {
+  for (const k of ["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])]) {   // L-M3 : « SONST » = les règles sans colonne, comptées au total
     const x = n.lohnkosten.zuschlaege[k];
     const kurz = k === "uez" ? "ÜZ" : k.toUpperCase();
     const versionen = x.versionen || [];
