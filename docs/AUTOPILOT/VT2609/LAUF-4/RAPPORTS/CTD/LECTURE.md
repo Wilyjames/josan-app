@@ -43,3 +43,13 @@ Hypothèses de nom prises à l'annonce (à corriger par les fichiers) : tables `
 
 K3 relève coord/ma-checkin-ns*, coord/team-chat*, coord/wache-sonden* toutes les 15-20 min (`veille.sh`) ; à chaque fichier
 nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 5 sont posées.
+
+## v3 (07.11 15:10Z) — fichiers lus
+
+- 20261108208000_ma_nicht_stoeren.sql et 20261108208100_ma_checkin_status.sql : coord/ma-checkin-ns-t27 9084e818e9 →
+  clés f_ (5 fonctions secdef `search_path=""`, policies `*_eigene_lesen`, EXECUTE : authenticated sur lesen/setzen/melden/lesen,
+  service_role seul sur push_nicht_stoeren_lage). Essai PGlite sur les vrais fichiers : tout conforme, écarts 0 ; faussé
+  (EXECUTE lage à authenticated, RLS coupée, policy retirée) → détecté.
+- 20261108209950_wache_sonden_lohndroits_angleichen.sql : coord/wache-sonden-t26 59d8337ca7 — n'appelle que
+  dokumente_probe_wachen_angleichen() ; aucun objet propre → contrôlé par la clé w_ (sondes).
+- 203100 / 203200 : pas encore de fichier.
