@@ -60,4 +60,27 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | hotfix-schicht mi-5 (B.hotfix) | 3f0a1c56b (delta depuis t23 54402da5c) | **ACCEPTÉ** | Delta UI seul (7 fichiers, 0 SQL). droits-fuites : 28 rouges sans 140300, 183/183 avec (consigne train inchangée). Voisins : 6280/6283. Les 3 rouges sont antérieurs au delta : assertion d4 « 6 migrations droits_fuites » périmée (il y en a 7) ; banc w4-reihenfolge pris dans la collision 140200/120500, qui doit poser 140300 juste après 120500 ; lot-d4-kosten à 339 ms au lieu de 300 sous charge, vert quand il est rejoué seul. |
 
 ## État
-Domaine lu en entier sur a1f95e4a4. Reste : le rejeu de `bancs/` sur le sha du train 23 (C le donnera), la relecture des correctifs A5, A6 et A10 (RENDU de B par le bus), et, pour la piste « garde client plus stricte que la base » : 6 des 26 clés larges sont testées (A11) ; les 20 autres sont des préférences d'écran, des caches, du chat ou des index (`app:modulnav:*`, `geo:*`, `chat:konv:*`…), jugées sans enjeu de droit.
+**FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
+
+FIN audit droits (LAUF 4, domaine Rôles / droits / Verwaltung / Stammdaten). Audit : coord/audit-droits 6572a0952 (AUDIT-droits.md, bancs/, mesures/).
+
+CONTRÔLE SUR LA NOUVELLE PROD c97397817 : AUCUN des correctifs acceptés n'en est ancêtre (ni ce17d6730 droits-fuites, ni d6da2a335, 73993b869, d1ee9cf33, 2de44f552, dbe607a4f, 3f0a1c56b). supabase/functions/admin-accounts est inchangé depuis a1f95e4a4 : **A1 BLOQUANT reste ouvert EN PROD** jusqu'au train qui porte d6da2a335. Nouvelles migrations de c97397817 (dispoteam, hygiène, rappels, 150600) : tout SECURITY DEFINER a un search_path, aucun grant à anon/public (lecture rapide, pas de banc).
+
+FERMÉS PAR VERDICT (tête ; à porter par un train — pas encore en prod) :
+- A1 BLOQUANT (GF agit sur le compte Administrator) : d6da2a335 ACCEPTÉ.
+- A5 MAJEUR (2e compte sur une fiche occupée) + A6 (désactivation via fiche, garde) : 73993b869 ACCEPTÉ (208d30380 refusé : il rouvrait droits-fuites).
+- KV, lecture MA (unterkunft, hinweise) : kv-droits d1ee9cf33 ACCEPTÉ.
+- LN (sakrakanal, lnklaerung, lnanfragen) : ln-l123 2de44f552 ACCEPTÉ.
+- m-1 (accusés de lecture des collègues) : notation-brett dbe607a4f (+ t24r 9623e2cf5, fusion propre, 26/26).
+- hotfix-schicht mi-5 3f0a1c56b : ACCEPTÉ (UI seule).
+Consigne de train, valable pour tous : droits-fuites ce17d6730 n'est sûr QU'AVEC 20261106140300 (coord/glocke-zwei-masken) : sans elle, 28 rouges / 183.
+
+OUVERTS :
+- A6, mesure prod (y a-t-il en prod une fiche liée à un profil Dispo de rang GF/Administrator ?) : chez A, tête attendue = la réponse ; gravité MAJEUR conditionnel (le correctif est dans 73993b869).
+- A3 mineur (compte supprimé garde ses droits par le claim JWT jusqu'à l'expiration) : fenêtre B.admin, aucune tête ; banc a3 rouge.
+- A10 + A11 mineurs (smart-bilanz, dokumentation_regeln W197, sentinelle écrits par les 15 profils Dispo) et le reste du balayage KV (BALAYAGE-REGLES-KV.md, 30/40 règles) : fenêtre B.kvdroits, aucune tête reçue ; bancs a10, a11 rouges.
+- m-2 mineur (critère de notify zurueckziehen = role au lieu de app_state_ma_sitzung) : B, aucune tête.
+- m-3 mineur latent (l'MA ajoute librement à l'eventlog KV) : B, aucune tête.
+- Bancs voisins à recaler (hors droits, signalés dans le VERDICT hotfix) : d4-bestaetigung-erinnerung:107-108 (6 → 7 migrations droits_fuites), w4-reihenfolge-31-32 (poser 140300 juste après 120500).
+
+RELECTURE : rien ne m'attend dans ma boîte. Les ouverts n'ont aucune tête livrée. Quand B livrera A3, A10/A11 ou m-2, n'importe quel relecteur peut juger avec la recette de l'audit : bancs/ (a3, a10, a11) + bancs droits-fuites sur l'arbre FUSIONNÉ ce17d6730 + lot + 140300. Tu peux m'archiver.
