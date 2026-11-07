@@ -2287,8 +2287,8 @@
     "master"
    ],
    "einordnung": "tor",
-   "recht": "bestehend: Wortlaut 82/149 + Inhaber 06.11.2026 (« seuls la Geschäftsführung, le Teamleiter et l'Admin peuvent DONNER une Aufgabe »)",
-   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Inhaber 06.11.2026 précise : GF, Teamleiter et Admin, pas d'autre profil. Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
   },
   {
    "sig": "src/modules/todo/teamAufgabe.js#konstante#TEAM_ABTEILUNGEN = [\"einsatzleiter\", \"lohn\", \"kraftstoff\", \"material\", \"fuhrpark\", \"verwaltung\", \"lnb\", \"unterkunft\"]#1",
@@ -2312,8 +2312,8 @@
    "art": "verwendung",
    "rollen": [],
    "einordnung": "tor",
-   "recht": "bestehend: Wortlaut 82/149 + Inhaber 06.11.2026 (« seuls la Geschäftsführung, le Teamleiter et l'Admin peuvent DONNER une Aufgabe »)",
-   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Inhaber 06.11.2026 précise : GF, Teamleiter et Admin, pas d'autre profil. Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+   "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
   },
   {
    "sig": "sql:funktion:_dispo_dispomsgs_master_weg#and (p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))#1",
