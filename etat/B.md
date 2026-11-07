@@ -295,3 +295,10 @@
 - Nouveaux RENDU : D-IDEM ecce39426 (4 fiches K4) ; CET 5 et 6 ; paie 14af4c53c (ESLint 0) ; t25 delta bd4bb0f55 et b978a16a3 ; K2 delta 4137a62ef ; refonte-reste 85d11f363. Avis a20833299 « ne pas garder », transmis à A.
 - Relecteurs : C.rel-m4 et C.rel-didem.
 - B.design : v17 (ne jamais redemander les notifications), v18 (Team remplace aussi Mitteilungen), Kraftstoff-Anfrage et Material-QR hors Team. Relayé à B.dispo, qui doit dire si v18 entre dans T2-a ou devient un T2-l.
+
+## 08:48Z — vague 2 ANC lancée
+- ACCEPTÉS : CET 9 (paquet fini) ; CET 5 à 8 ; CET-S2 ; K4 T3 ; D-IDEM T1 ; ANC1 ceb832f98 ; team-chat-hotfix-t24 (déployable).
+- B.anc2 (App.jsx, jeton) et B.anc3 (modules) lancées.
+- B.dispo : v19 (Team remplace aussi les Anträge) et décision de A (T2-k côté serveur).
+- Plage kosten 209800-849 ratifiée ; M4 passe à 209850-899.
+- Rejeu K2 : il ne manque que CET-S3 et la décision de A sur l'instrument M4.
