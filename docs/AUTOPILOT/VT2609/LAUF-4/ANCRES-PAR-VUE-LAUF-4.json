@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T21:35:35.969Z",
+ "erzeugtAm": "2026-11-07T22:43:56.579Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3173,
+  "ancresDansLeCode": 3175,
   "vues": 76,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -2951,7 +2951,7 @@
    {
     "anker": "ma-stunden-kopf",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 259
+    "zeile": 261
    },
    {
     "anker": "ma-tab-",
@@ -3211,17 +3211,17 @@
    {
     "anker": "mitarbeiter-stunden",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 340
+    "zeile": 341
    },
    {
     "anker": "mitarbeiter-stunden-urlaub",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "mitarbeiter-stunden-verlauf",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 308
+    "zeile": 309
    },
    {
     "anker": "mobbar",
@@ -5553,7 +5553,7 @@
    {
     "anker": "ma-stunden-kopf",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 259
+    "zeile": 261
    },
    {
     "anker": "ma-tab-",
@@ -5793,17 +5793,17 @@
    {
     "anker": "mitarbeiter-stunden",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 340
+    "zeile": 341
    },
    {
     "anker": "mitarbeiter-stunden-urlaub",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "mitarbeiter-stunden-verlauf",
     "datei": "src/modules/ma/MaStundenV5.jsx",
-    "zeile": 308
+    "zeile": 309
    },
    {
     "anker": "mitarbeiter-tausch",
@@ -21145,6 +21145,16 @@
     "zeile": 116
    },
    {
+    "anker": "fuer-dich-karte",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "heute.fuer-dich",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 79
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -21152,72 +21162,72 @@
    {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 221
+    "zeile": 222
    },
    {
     "anker": "ma-chat.anhaengen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 693
+    "zeile": 694
    },
    {
     "anker": "ma-chat.anhaengen.dokument",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 697
+    "zeile": 698
    },
    {
     "anker": "ma-chat.anhaengen.galerie",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 698
+    "zeile": 699
    },
    {
     "anker": "ma-chat.anhaengen.kamera",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 695
+    "zeile": 696
    },
    {
     "anker": "ma-chat.antraege",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 545
+    "zeile": 546
    },
    {
     "anker": "ma-chat.fil.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 240
+    "zeile": 241
    },
    {
     "anker": "ma-chat.lesung-zuruecknehmen",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 553
+    "zeile": 554
    },
    {
     "anker": "ma-chat.nachricht-bearbeiten.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 622
+    "zeile": 623
    },
    {
     "anker": "ma-chat.nachricht-speichern.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 642
+    "zeile": 643
    },
    {
     "anker": "ma-chat.nachricht-text.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "ma-chat.nachricht-zurueckziehen.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 624
+    "zeile": 625
    },
    {
     "anker": "ma-chat.nachricht.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 606
+    "zeile": 607
    },
    {
     "anker": "ma-chat.vollbild",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 547
+    "zeile": 548
    },
    {
     "anker": "ma-einreichen",
@@ -21252,22 +21262,22 @@
    {
     "anker": "ma-team.neu",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 323
+    "zeile": 324
    },
    {
     "anker": "ma-team.neu.abt.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 340
+    "zeile": 341
    },
    {
     "anker": "ma-team.neu.blatt",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 326
+    "zeile": 327
    },
    {
     "anker": "ma-team.neu.bst.",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -40056,7 +40066,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 41,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40081,22 +40091,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 221
+      "zeile": 222
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 693
+      "zeile": 694
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 697
+      "zeile": 698
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 698
+      "zeile": 699
      }
     ]
    },
@@ -40144,7 +40154,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 41,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -40169,22 +40179,22 @@
      {
       "anker": "ma-chat-oeffnen-fehler",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 221
+      "zeile": 222
      },
      {
       "anker": "ma-chat.anhaengen",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 693
+      "zeile": 694
      },
      {
       "anker": "ma-chat.anhaengen.dokument",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 697
+      "zeile": 698
      },
      {
       "anker": "ma-chat.anhaengen.galerie",
       "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 698
+      "zeile": 699
      }
     ]
    }
