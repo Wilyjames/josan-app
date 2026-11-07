@@ -1,0 +1,16 @@
+M1-url-param : tué (1 failed)
+M2-zahl-7 : tué (1 failed)
+M3-demo : tué (1 failed)
+M4-plafond : tué (1 failed)
+M5-empreinte-brute : tué (1 failed)
+M6-stack : tué (1 failed)
+M7-sperre-0 : tué (2 failed)
+M8-sans-troncature : tué (1 failed)
+Q1-rajeunit : tué (1 failed)
+Q2-cle-uuid : tué (2 failed)
+Q3-autre-destinataire : tué (1 failed)
+Q4-retour-benachrichtige : tué (2 failed)
+Q5-EL-nomme-le-type : tué (2 failed)  FAIL  |baenke| src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > Ma-2 · la cloche serveur J−30 : l'Einsatzleiter lit notifications
+ FAIL  |baenke| src/__tests__/droits-fuites/b5-t4-pglite.test.js > DROITS-FUITES T4 · Ma-4 (type sans catégorie) et Ma-6 (texte EL unique)
+Q6-sans-repere-Ma2 : tué (8 failed)  FAIL  |baenke| src/__tests__/droits-fuites/b4-nach-t3-pglite.test.js > Ma-2 ③ · la garde de waechter_uhr > avec le correctif : l'horloge
+ FAIL  |baenke| src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js > S1 (a) · waechter_uhr_ticken() sur le schéma t23, int
