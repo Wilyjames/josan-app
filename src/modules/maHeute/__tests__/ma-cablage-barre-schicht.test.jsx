@@ -53,3 +53,11 @@ describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L209
     expect(app).toContain("<MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen}");
   });
 });
+
+describe("Heute · « Für dich » (MaFuerDich de B.k4)", () => {
+  it("l'emplacement monte MaFuerDich et LageMitarbeiter le place sous la liste à faire", () => {
+    expect(lies("../components/FuerDichPlatz.jsx")).toContain('import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";');
+    const l = lies("../../smart/components/LageMitarbeiter.jsx");
+    expect(l).toContain("<FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} />");
+  });
+});
