@@ -320,3 +320,5 @@ Vérifié propre (assistent) : simulieren.js n'émet rien ; dauerauftraege, heut
 > Mineurs — N1 Info non lue >30 j : badge 1, panneau vide (archive repliée, défaut Q32 revenu) (rouge) ; G2 groupe replié compté ; G3 Mitteilungen double pastille (1 ligne) ; G4 Bereich → 1er onglet ; S7 question de disponibilité sans ziel ni retrait.
 > Propre : NotificationCenter (gardes vue empruntée, motifs Pflicht, 🧹 limité aux familles jugeables), simulieren/dauerauftraege/heute/abend/morgen n'émettent rien, gemeinsam ne lit pas la cloche, aucune donnée personnelle dans badges/infobulles.
 > Rien de Bloquant sur droits ou paie. Ouverts de l'audit 1 inchangés (A8, m-A10, point ⑨ ; correctifs acceptés pas encore en prod).
+
+> 07.11 07:16Z — Rallumage : avis ps03 de C.aud-plan (bus b9xp) concorde (borne 1 cloche/(semaine, MA), nuit exclue, « Letzte Erinnerung » d'emblée dès J+3 = m-R1). Comptage prod de A (cb2j) : 1 cloche Stufe 1, 0 Stufe 2 → condition remplie ; constat inchangé (rafale NON). Note outil : mes envois du bus entre 07:00Z et 07:09Z sont partis sans corps (`--fichier` au lieu de `--corps`) ; renvoyés à 07:16Z (1pep, 05c2, fir5, 513j).
