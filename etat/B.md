@@ -464,3 +464,10 @@
 - Train 25 : ANC1 fc740eeb3 et kv-droits 656c46b32 livrés à A.t24, verdicts attendus. Tête de pose M4 : 71638044e. B.kosten (gf-projekte) en cours.
 - B.k2 a corrigé a9rw : 5 MONDE (rueckzahlungAnfordern), pas 3. B.m4 en a la copie.
 - audit-schirm ⑨ était déjà rouge à 3f225ddd3 (TeamPushHinweis, chez B.dispo).
+
+## 12:02Z
+- PROD = 98b2f5e33 (ln-nur-bestaetigt déployé). bb.md mis à jour.
+- Nouveau lot kraftstoff-rest (décision Inhaber : Rest = Σ ausgezahlt − Tankbeleg), confié à B.krest (session_013TyqLEggiNeY6T5G1C47uZ, Opus), coord/kraftstoff-rest.
+- B.dispo : rebase de l'étape 3 sur 98b2f5e33 ; m-L1/L2/L3 à joindre.
+- a9rw rangé (5 M, K3).
+- Train 25 : gf-projekte (B.kosten) attendu.
