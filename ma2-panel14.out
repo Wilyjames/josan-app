@@ -1,0 +1,22 @@
+{"w":320,"h":568,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":320,"h":568,"k":"kontakte","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":320,"h":568,"k":"dokumente","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":1,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":320,"h":568,"k":"dokumente","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":1,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":320,"h":568,"k":"tank","frisen":3,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"]}
+{"w":360,"h":740,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":360,"h":740,"k":"kontakte","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":360,"h":740,"k":"tank","frisen":3,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"]}
+{"w":375,"h":667,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":667,"k":"kontakte","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":667,"k":"material","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":1,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":667,"k":"material","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":1,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":667,"k":"tank","frisen":3,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"]}
+{"w":375,"h":812,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":812,"k":"kontakte","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":375,"h":812,"k":"tank","frisen":3,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"]}
+{"w":390,"h":844,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":390,"h":844,"k":"kontakte","weg":"grund","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"w":390,"h":844,"k":"tank","frisen":3,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"]}
+{"w":414,"h":896,"k":"kontakte","weg":"esc","offen":true,"imFenster":true,"hoeheOk":true,"scrollbar":"pas-besoin","schliessenOk":true,"blockiert":0,"n":2,"ueber":0,"raus":1,"rausBsp":["jd-knopf no-print jd-knopf-stumm jd-knop"],"zu":true}
+{"messungen":238,"schlecht":36,"fehler":0,"panels":210,"zeilenArten":["kontakte","hinweise","massnahme","dokumente","material"],"frisen":3,"frei":{"w":320,"h":568,"k":"frei","frei":1,"freiText":"HEUTE\nHeute frei\n\nErhol dich gut.\n\nKeine Schicht geplant","tunTitel":"FÜR DICH","ueber":0,"raus":0,"rausBsp":[]}}
+rc=1

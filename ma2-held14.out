@@ -1,0 +1,16 @@
+{"w":320,"h":568,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":360,"h":740,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":375,"h":667,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":375,"h":812,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":390,"h":844,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":414,"h":896,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":430,"h":932,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":568,"h":320,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":844,"h":390,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":768,"h":1024,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":1024,"h":768,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":1280,"h":800,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":1440,"h":900,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"w":1920,"h":1080,"tab":"Heute","zeit":"T0+9h30","ueber":0,"raus":0,"rausBsp":[],"blockiert":0,"blockBsp":[],"tbOk":false,"phase":null,"held":null,"checkin":[],"fd":false}
+{"gemessen":98,"schlecht":14,"phasen":{"T0:laeuft":14,"T0+9h30:null":14},"checkin":["heute.checkin"],"fd":0}
+rc=1
