@@ -21,9 +21,9 @@ deux courses. Elles ne sont lues que dans les `BEWEIS-BANC-*.jsonl` (les
 | case | gestes | ce que c'est |
 |---|---|---|
 | **A** l'app | **22** | la porte ne fait pas ce que la maison dit |
-| **K** l'instrument | **401** | le banc, le lecteur, le joueur ou le registre se trompent |
+| **K** l'instrument | **402** | le banc, le lecteur, le joueur ou le registre se trompent |
 | **M** le monde | **216** | l'objet ou l'état que le geste suppose n'est pas au monde |
-| **I** l'incohérence | **720** | le Drehbuch attend autre chose que le contrat de l'app |
+| **I** l'incohérence | **719** | le Drehbuch attend autre chose que le contrat de l'app |
 
 - **La traduction** (classe de la file vers la case) : A → A ; C et TROU → K ;
   DB → I ; M → M. CONS (une lecture qui ne trouve rien parce que la porte a
@@ -127,7 +127,7 @@ au geste sa case.
   **Ces 22 ne sont pas encore re-prouvés au rejeu.** Leurs règles datent de la
   file du 15.10. Chaque lot doit rejouer son geste et le confirmer avant de
   corriger.
-- **K2 · l'instrument : 401 gestes.**
+- **K2 · l'instrument : 402 gestes.** (Dont 1 D-GABARIT-SANS-REGLE : le résolveur n'a pas de règle pour `materialRepository.uebergabeBestaetigen`.)
   1. `banc/schirme.mjs:110-115` : l'écran « plan » de l'Einsatzleitung doit
      rendre le Wochenplan ou se dire non rendu, jamais `SchichtBestaetigung`.
      Lève 77 gestes.
@@ -189,7 +189,7 @@ au geste sa case.
   motif devient maintenant une cause.
 - **Douze règles nouvelles**, chacune avec sa preuve relue à la source à
   chaque course. Sans la preuve, la cause retombe à la règle d'avant.
-  - Banc `m4-tri-rejeu.test.js` : 17 tests verts.
+  - Banc `m4-tri-rejeu.test.js` : 22 tests verts.
   - Sept mutants (envoi, composant, phase, même porte, injouable, mois, FEHLER)
     font tous tomber un test.
   - `D-REGISTRE-LECTURE-QUI-ECRIT` passe avant toute règle de famille :
@@ -246,3 +246,36 @@ Les deux EXIT 1 :
 
 Les `BEFUNDE-M4-*.jsonl` que la file régénère sont restaurés : aucun artefact
 fabriqué n'est commité.
+
+## T2 — VERDICT C.rel-m4 DU 07.11 (REJETÉ, 1 Majeur) : CORRIGÉ
+
+- **Majeur.** La règle D-MONDE-PLAN-NON-ENVOYE ne lisait qu'une branche de
+  `glockeFuerMaGesendet`. Sans envoi, la cloche part aussi quand la semaine
+  de la Schicht est finie (`planSenden.js:102-103`). Correction :
+  - la règle ne range en M que si le dimanche de la semaine est atteint ou
+    pas encore passé au jour joué. La semaine se lit dans
+    `aufruf.objekt.woche`, sinon dans `eingabeRoh.datum` (`finDeSemaine`) ;
+  - si la semaine est finie ou illisible, la cause n'est **pas rangée**
+    (null), jamais au monde ;
+  - les DEUX branches de la garde sont relues au texte.
+
+  Les tests :
+  - le cas rouge **G1** (semaine du 23.11 au 29.11, constat le 02.12, aucun
+    envoi) donne null ;
+  - la règle d'avant fait tomber 2 tests ;
+  - deux mutants tombent aussi : semaine ignorée, branche non relue. Ce
+    dernier est mordu grâce à `quellen.texte`.
+
+  Les 161 restent M : toutes les semaines sont en cours, ce que C.rel-m4 a
+  mesuré lui aussi.
+- **Mineur 1.** « nicht gefunden » ne range l'essai en I que sur preuve :
+  - un id littéral absent de l'instantané de la veille donne I (cas `tausch`,
+    `vt2609-av-m09-tausch` est absent des instantanés du 25 au 27.11) ;
+  - un gabarit « {…} » sans règle au résolveur donne
+    **D-GABARIT-SANS-REGLE** (K2), le cas de `uebergabeBestaetigen` ;
+  - sinon, null.
+
+  Mutants N1 et N2 tués. Effet : un geste passe de I à K, d'où **A 22 · K 402 ·
+  M 216 · I 719**, toujours 0 sans case.
+- **Mineur 2** (`liens`, 7 873 contre 7 869) : il reste au poseur. La table se
+  régénère à la pose, rien n'est à faire dans cette branche.

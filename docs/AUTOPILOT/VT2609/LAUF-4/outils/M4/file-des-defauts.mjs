@@ -108,13 +108,30 @@ function recetteRueckweg(id) {
 // ---- LES PREUVES LUES À LA SOURCE (07.11.2026, rejeu K2) ----------------
 //  Chaque règle nouvelle ne range que sur une preuve relue à chaque course ;
 //  `quellen.<nom>` la remplace dans les bancs.
+const lireSource = (rel) => { try { return fs.readFileSync(path.join(RACINE, rel), 'utf8'); } catch { return ''; } };
 const lire = (rel) => { try { return fs.readFileSync(path.join(RACINE, rel), 'utf8'); } catch { return ''; } };
 // La porte dont l'avis est gardé par l'envoi du plan : sa garde est relue.
 const AVIS_APRES_ENVOI = Object.freeze({ 'durchfuehrungRepository.setzen': 'src/modules/durchfuehrung/repository.js' });
 function avisGardeParEnvoi(tor, quellen) {
   if ('avisGardeParEnvoi' in quellen) return !!quellen.avisGardeParEnvoi;
+  // `quellen.texte` : le texte d'un fichier de source, donné par le banc.
+  const lire = (rel) => (quellen.texte && rel in quellen.texte ? quellen.texte[rel] : lireSource(rel));
   const f = AVIS_APRES_ENVOI[tor];
-  return !!f && /glockeFuerMaGesendet\(\{[^}]*waState: await sGet\("state:wa"/.test(lire(f));
+  return !!f && /glockeFuerMaGesendet\(\{[^}]*waState: await sGet\("state:wa"/.test(lire(f))
+    // … et la garde elle-même, ses DEUX branches relues (verdict C.rel-m4) :
+    && /if \(\(waState \|\| \{\}\)\[wKey\(tag, name\)\]\) return true;/.test(lire('src/modules/einsatzsteuerung/planSenden.js'))
+    && /return berlinTagPlus\(isoDay\(mo\), 6\) < \(heute \|\| heuteIso\(\)\);/.test(lire('src/modules/einsatzsteuerung/planSenden.js'));
+}
+// Le dimanche de la semaine de la Schicht (AAAA-MM-JJ) : `aufruf.objekt.woche`
+// (« 23.11-29.11.26 »), sinon la date de l'entrée ; null si illisible.
+export function finDeSemaine(o) {
+  const w = a(((o.aufruf || {}).objekt || {}).woche).match(/^\d{2}\.\d{2}-(\d{2})\.(\d{2})\.(\d{2})$/);
+  if (w) return `20${w[3]}-${w[2]}-${w[1]}`;
+  const d = a((((o.gespielt || {}).eingabeRoh) || {}).datum).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!d) return null;
+  const t = new Date(Date.UTC(+d[1], +d[2] - 1, +d[3]));
+  t.setUTCDate(t.getUTCDate() + ((7 - t.getUTCDay()) % 7));
+  return t.toISOString().slice(0, 10);
 }
 // L'envoi du plan au monde du jour : `demo:state:wa` de l'instantané.
 const WA = new Map();
@@ -130,6 +147,20 @@ function planGesendet(tag, quellen) {
     WA.set(tag, v);
   }
   return WA.get(tag);
+}
+// Le résolveur a-t-il une règle pour la porte (`<methode>:` dans gabarit-aufloesen.mjs) ?
+function gabaritSansRegle(tor, quellen) {
+  if ('gabaritSansRegle' in quellen) return !!quellen.gabaritSansRegle;
+  const meth = a(tor).split('.')[1];
+  return !!meth && !new RegExp('\\b' + meth + ':').test(lire('scripts/v10/lauf4/gabarit-aufloesen.mjs'));
+}
+// L'id manque-t-il à l'instantané de la veille (le dernier avant le jour joué) ?
+function objetAbsentDeLaVeille(id, tag, quellen) {
+  if ('objetAbsent' in quellen) return !!quellen.objetAbsent;
+  const veille = fs.readdirSync(LAUF4).filter((f) => /^SCHNAPPSCHUSS-BANC-\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .map((f) => f.slice(19, 29)).filter((d) => d < a(tag)).sort().pop();
+  if (!veille) return false;
+  return !lire(`docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-${veille}.json`).includes(JSON.stringify(id).slice(1, -1));
 }
 // Les fichiers de l'app qui portent `data-anker="<anker>"`.
 let ANKER = null;
@@ -243,7 +274,18 @@ export function defautDe(c, o, quellen = {}) {
   //  n'est pas dans l'état où la porte demande le motif. Le refus est juste ;
   //  c'est l'essai qu'il faut poser sur le bon objet. (Le cas du mois clos
   //  |monat-zu| est rangé juste après, sous son nom.)
-  if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « .*(nicht gefunden|bereits zurück|bereits zurückgenommen|ist nicht geschlossen)/.test(m)
+  //  (verdict C.rel-m4, mineur 1) « nicht gefunden » n'est un essai mal posé
+  //  que sur PREUVE que l'objet manque au monde : un id littéral absent de
+  //  l'instantané de la veille. Un gabarit « {…} » que le résolveur ne sait
+  //  pas lire (aucune règle pour la porte) arrive tel quel à la porte : c'est
+  //  l'instrument. Sinon, l'app a peut-être perdu l'objet : NON RANGÉ.
+  if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « .*nicht gefunden/.test(m)
+    && !/\|monat-zu\|/.test(a(o.id))) {
+    const id = a((((o.gespielt || {}).eingabeRoh) || {}).id);
+    if (/^\{.*\}$/.test(id)) return gabaritSansRegle(c.tor, quellen) ? 'D-GABARIT-SANS-REGLE' : null;
+    return id && objetAbsentDeLaVeille(id, o.tag, quellen) ? 'D-ESSAI-MOTIF-ETAT-PREALABLE' : null;
+  }
+  if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « .*(bereits zurück|bereits zurückgenommen|ist nicht geschlossen)/.test(m)
     && !/\|monat-zu\|/.test(a(o.id))) return 'D-ESSAI-MOTIF-ETAT-PREALABLE';
   if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant/.test(m)
     && /\|monat-zu\|/.test(a(o.id)) && /geschlossen/i.test(m)) return 'D-MOTIF-FANTOME-MOIS-CLOS';
@@ -383,8 +425,16 @@ export function defautDe(c, o, quellen = {}) {
     //  contrat : l'objet qui manque est l'envoi, au monde. Preuve lue, pas
     //  supposée : la garde est relue dans la source, l'envoi dans l'instantané
     //  du jour. Si l'une des deux manque, la cause retombe à la règle d'avant.
+    //  (verdict C.rel-m4, Majeur) LA GARDE A DEUX BRANCHES : sans envoi, la
+    //  cloche part AUSSI quand la semaine de la Schicht est finie au jour joué
+    //  (`planSenden.js:102-103`, `berlinTagPlus(isoDay(mo), 6) < heute`). M
+    //  seulement si la semaine n'est PAS finie ; finie, ou illisible, la cloche
+    //  aurait dû partir : NON RANGÉ (null), jamais au monde.
     if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m)
-      && avisGardeParEnvoi(c.tor, quellen) && !planGesendet(o.tag, quellen)) return 'D-MONDE-PLAN-NON-ENVOYE';
+      && avisGardeParEnvoi(c.tor, quellen) && !planGesendet(o.tag, quellen)) {
+      const fin = finDeSemaine(o);
+      return fin && a(o.tag) && !(fin < a(o.tag)) ? 'D-MONDE-PLAN-NON-ENVOYE' : null;
+    }
     if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m))
       return (AVIS.get(c.tor) || {}).defaut || 'D-AVIS-QUI-NE-PART-PAS';
     if (c.fam === 'NOTIFICATION' && /affirmé, mais .* avis partent/.test(m)) return 'D-REGISTRE-N0';
@@ -561,6 +611,7 @@ export const DEFAUTS = {
   //      appuyée sur une preuve relue à la source à chaque course.
   'D-CONTROLE-MOIS-DU-JOUR': { classe: 'C', chez: 'K2 · pruefer.mjs (CLOSED MONTH) · gabarit-aufloesen.mjs', quoi: 'le contrôle CLOSED MONTH date l écriture du jour joué, pas de la ligne écrite : « 2026-12 clos » pour une ligne Büro du 30.10 ; et le gabarit « ligne datée du 27.11 » a été résolu sur une ligne d octobre. Aucune écriture dans un mois clos n est prouvée' },
   'D-ESSAI-MOTIF-ETAT-PREALABLE': { classe: 'DB', chez: 'K4 · kontrollParameter.MISSING REASON', quoi: 'l essai « sans motif » se joue sur un objet que la porte refuse AVANT de juger le motif (introuvable, déjà repris, mois pas clos) : le refus est juste, la garde du motif n est pas atteinte ; poser l essai sur un objet dans le bon état' },
+  'D-GABARIT-SANS-REGLE': { classe: 'C', chez: 'K2 · gabarit-aufloesen.mjs', quoi: 'l entrée du geste est un gabarit « {…} » et le résolveur n a AUCUNE règle pour sa porte : le texte arrive tel quel, et le « nicht gefunden » est fabriqué par le banc (ex. materialRepository.uebergabeBestaetigen)' },
   'D-MONDE-PLAN-NON-ENVOYE': { classe: 'M', chez: 'K3 · le monde (et K4 : le geste « Plan senden »)', quoi: 'la cloche « Schicht erfasst » ne part que si le plan a été ENVOYÉ (hotfix 06.11, 06629459c : glockeFuerMaGesendet, durchfuehrung/repository.js:463, planSenden.js:99). demo:state:wa est null dans les 29 instantanés et aucun geste ne joue « Plan senden » : la porte se tait par contrat' },
   'D-BANC-MAUVAIS-COMPOSANT': { classe: 'C', chez: 'K2 · banc/schirme.mjs:110-115', quoi: 'le banc rend pour l écran « plan » la pièce du Mitarbeiter (SchichtBestaetigung) ; l ancre demandée vit dans un AUTRE composant de l app (wochenplan.besetzung, App.jsx:6721). Le statut lu est juste ; seul le balisage juge le mauvais écran' },
   'D-LECTEUR-PHASE-KRAFTSTOFF': { classe: 'C', chez: 'K2 · banc/leser.mjs:538 (LESER.fuel)', quoi: 'l écran range une Anfrage « angenommen » sous la phase « freigegeben » (kraftstoff/logic.js:783-784, transaktionsPhase, LeitstandBelege.jsx:416) ; le lecteur ne rend que le code du magasin. Le mot du Drehbuch est celui de l écran' },

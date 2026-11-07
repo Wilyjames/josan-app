@@ -12,7 +12,8 @@ const { defautDe, causesDe } = await import("../../../docs/AUTOPILOT/VT2609/LAUF
 const { caseDuGeste } = await import("../../../docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/tri-rejeu.mjs");
 
 const notif = { typ: "KONTROLLE", fam: "NOTIFICATION", verdict: "FAIL", accepte: true, motif: "aucun avis n'est parti", tor: "durchfuehrungRepository.setzen" };
-const geste = { id: "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M04#v3", tag: "2026-11-26", ergebnis: { erwartet: "ok", erhalten: "ok" } };
+const geste = { id: "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M04#v3", tag: "2026-11-26", ergebnis: { erwartet: "ok", erhalten: "ok" },
+  aufruf: { objekt: { woche: "23.11-29.11.26" } } };
 
 describe("① D-MONDE-PLAN-NON-ENVOYE : la cloche suit l'envoi du plan", () => {
   it("garde relue + aucun envoi au monde : M (le monde n'a pas « Plan senden »)", () => {
@@ -23,6 +24,26 @@ describe("① D-MONDE-PLAN-NON-ENVOYE : la cloche suit l'envoi du plan", () => {
   });
   it("la porte n'a pas la garde d'envoi : la règle d'avant", () => {
     expect(defautDe(notif, geste, { avisGardeParEnvoi: false, planGesendet: false })).toBe("D-AVIS-QUI-NE-PART-PAS");
+  });
+  // Verdict C.rel-m4 (Majeur, sonde G1) : sans envoi, la cloche part AUSSI
+  //  quand la semaine de la Schicht est finie (planSenden.js:102-103).
+  it("G1 — semaine du 23.11 au 29.11, constat le 02.12, jamais envoyée, aucun avis : NON RANGÉ, jamais M", () => {
+    const g1 = { ...geste, id: "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04#v3", tag: "2026-12-02" };
+    expect(defautDe(notif, g1, { avisGardeParEnvoi: true, planGesendet: false })).toBe(null);
+    expect(defautDe(notif, g1)).toBe(null);
+  });
+  it("la garde relue n'a plus sa branche « semaine finie » : la règle ne range plus (retour à la règle d'avant)", async () => {
+    const fs = await import("node:fs");
+    const ps = fs.readFileSync("src/modules/einsatzsteuerung/planSenden.js", "utf8");
+    const sans = ps.replace("return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());", "return false;");
+    expect(sans).not.toBe(ps);
+    expect(defautDe(notif, geste, { planGesendet: false, texte: { "src/modules/einsatzsteuerung/planSenden.js": sans } })).toBe("D-AVIS-QUI-NE-PART-PAS");
+    expect(defautDe(notif, geste, { planGesendet: false, texte: { "src/modules/einsatzsteuerung/planSenden.js": ps } })).toBe("D-MONDE-PLAN-NON-ENVOYE");
+  });
+  it("le dimanche de la semaine est encore à venir ou est le jour joué : M ; semaine illisible : NON RANGÉ", () => {
+    expect(defautDe(notif, { ...geste, tag: "2026-11-29" }, { avisGardeParEnvoi: true, planGesendet: false })).toBe("D-MONDE-PLAN-NON-ENVOYE");
+    expect(defautDe(notif, { ...geste, aufruf: null, gespielt: { eingabeRoh: { datum: "2026-11-26" } } }, { avisGardeParEnvoi: true, planGesendet: false })).toBe("D-MONDE-PLAN-NON-ENVOYE");
+    expect(defautDe(notif, { ...geste, aufruf: null }, { avisGardeParEnvoi: true, planGesendet: false })).toBe(null);
   });
   it("lu à la source : la garde de setzen et l'instantané du 26.11 sans envoi", () => {
     expect(defautDe(notif, geste)).toBe("D-MONDE-PLAN-NON-ENVOYE");
@@ -103,9 +124,25 @@ describe("⑤ un rouge n'est jamais « rangé » par ses seuls contrôles injoua
     expect(caseDuGeste(["D-CONTROLE-INJOUABLE"])).toBe(null);
   });
   it("l'essai sans motif joué sur un objet que la porte refuse avant : I", () => {
-    const c = { typ: "AUTRE", fam: "-", accepte: false,
+    const c = { typ: "AUTRE", fam: "-", accepte: false, tor: "x.y",
+      motif: "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Diese Korrektur ist bereits zurückgenommen »" };
+    expect(defautDe(c, { id: "2026-11-26|gf|veraltet|x.y#kontrolle" })).toBe("D-ESSAI-MOTIF-ETAT-PREALABLE");
+  });
+  // Verdict C.rel-m4, mineur 1 : « nicht gefunden » se range sur PREUVE que l'objet manque.
+  it("« nicht gefunden » : id absent du monde de la veille → I ; présent → NON RANGÉ (l'app l'a peut-être perdu)", () => {
+    const c = { typ: "AUTRE", fam: "-", accepte: false, tor: "sonstigeAntraegeRepository.tauschKollegeAntwort",
+      motif: "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Antrag nicht gefunden »" };
+    const o = { id: "2026-11-27|mitarbeiter|ohne-grund|t#kontrolle", tag: "2026-11-27", gespielt: { eingabeRoh: { id: "vt2609-av-m09-tausch" } } };
+    expect(defautDe(c, o, { objetAbsent: true })).toBe("D-ESSAI-MOTIF-ETAT-PREALABLE");
+    expect(defautDe(c, o, { objetAbsent: false })).toBe(null);
+    expect(defautDe(c, o)).toBe("D-ESSAI-MOTIF-ETAT-PREALABLE");
+  });
+  it("« nicht gefunden » sur un gabarit : sans règle au résolveur → K ; avec règle → NON RANGÉ", () => {
+    const c = { typ: "AUTRE", fam: "-", accepte: false, tor: "materialRepository.uebergabeBestaetigen",
       motif: "refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « Übergabe nicht gefunden »" };
-    expect(defautDe(c, { id: "2026-11-28|mitarbeiter|ohne-grund|m.u#kontrolle" })).toBe("D-ESSAI-MOTIF-ETAT-PREALABLE");
+    const o = { id: "2026-11-28|mitarbeiter|ohne-grund|u#kontrolle", tag: "2026-11-28", gespielt: { eingabeRoh: { id: "{id de l'Ausgabe a19}" } } };
+    expect(defautDe(c, o)).toBe("D-GABARIT-SANS-REGLE");
+    expect(defautDe(c, o, { gabaritSansRegle: false })).toBe(null);
   });
   it("le contrôle CLOSED MONTH qui date l'écriture du jour et non de la ligne : K", () => {
     const c = { typ: "KONTROLLE", fam: "CLOSED MONTH", verdict: "FAIL", accepte: true, tor: "bueroRepository.pruefen",
