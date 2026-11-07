@@ -35,6 +35,7 @@ import { AUSFALL_NACH_STATUS, AUSFALL_NIE } from "./kunden.js";
 // fichier de données reste importable partout, y compris au banc.
 import { VORLAGE, MATERIAL_STATUS, OHNE_STATUS } from "./lnwMaterial.js";
 import { planStatusSetzen } from "./nachweis.js";
+import { demoSchichtenDev } from "./demoSchichtenDev.js";
 
 export function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
@@ -143,7 +144,10 @@ export function demoData(){
     // avec une fonction pourvue et trois qui attendent un nom.
     B("Germersheim Bf",{
       5:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",tp:"Empfangsgebäude, Bahnsteig 1",ap:"Hr. Beispiel · 0170 0000000 · beispiel@infrago.de",p:[["100 SI","Fabian Nack",1],["150 SA",""],["200 ARB",""]]},
-      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim")]};
+      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim"),
+    // Démo dev : les trois états d'une Schicht (à venir / en cours / finie) pour
+    // le compte démo MA, calés sur l'heure de Berlin — EN DERNIER, aucun index bouge.
+    ...demoSchichtenDev(monday,new Date()).map(x=>B(x.name,x.acts,x.addr))]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
