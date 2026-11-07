@@ -48,3 +48,16 @@
 - B.trig archivée.
 - Les corps de 3 messages de A sont VIDES : signalé à A.
 - 01:22Z : B.lohn archivée. Mineur pour le lot suivant (réserve 2 de C, moitié) : les contrats changés avant le correctif n'ont pas de vertragVerlauf ; piste : le reconstituer depuis le journal « vertragsart_geaendert ». À ouvrir après le train 24.
+
+## 02:09Z — veille horaire
+- Le bus est calme depuis 01:51Z. Les 10 fenêtres actives sont au repos et chacune attend le verdict de C :
+  - B.dispo : ec72fab80 (PRIORITÉ) ;
+  - B.lohndroits : c3910b217 ;
+  - B.stat : b83aa20cf et de4eb5fc8 ;
+  - B.notation : 9623e2cf5 ;
+  - B.notif : 22a74b87b et 7f4bc8eb6 ;
+  - B.ps01 : patch-id d0c166d5, fixture b1 ;
+  - B.css : d9215430d et db3da5497 ;
+  - B.hotfix : f7bb26c07 et 3f0a1c56b ;
+  - B.faul : e986559c8.
+- Aucune fenêtre n'a de message en attente : rien à réveiller.
