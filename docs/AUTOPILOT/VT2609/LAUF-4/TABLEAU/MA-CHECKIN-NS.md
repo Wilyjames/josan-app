@@ -39,4 +39,6 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 - Décisions (dans l'esprit, Wortlaut muet) : en service = ligne du plan à son nom (schicht_zeilen ; zuweisungen vide en prod) de von − 60′ à bis + 60′ ; « Dringend » = kritisch ; un avis retenu n'est pas renvoyé à la prise de service (la cloche le garde) ; aucune cloche à l'Einsatzleitung par statut (elle lit la liste) — pas de bruit.
 - Voisins : 55 fichiers / 838 verts ; ESLint 0. `audit-schirm-rendu` ⑨ rouge AUSSI sur la base 98b2f5e33 (TeamPushHinweis, pas de ce lot).
 
-**EN MAIN** · attendre le JETON de A, puis : deux têtes (g) et (c) sur 98b2f5e33, merge-tree contre d04b54d73, portes, RENDU à C.aud-droits.
+- 07.11 14:40 — INFO B xdki : base = nouvelle prod **06dcb1acc** (fusionnée dans la branche). INFO B nlcm (v22) : « 📍 Ich bin vor Ort » sur UNE ligne (flex 1 1 150px, nowrap), unterwegs / feierabend passent dessous. Mesuré (Playwright, CSS réelle de styles.js) : 320×568 bouton 229 px seul, les deux autres dessous ; 360×740 bouton 156 px + unterwegs, feierabend dessous ; 568×320 les trois sur une ligne ; scrollWidth = clientWidth partout, page sans défilement horizontal.
+
+**EN MAIN** · attendre le JETON de A, puis : deux têtes (g) et (c) sur 06dcb1acc, merge-tree contre 06dcb1acc, portes, RENDU à C.aud-droits.

@@ -82,25 +82,32 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
-            {done
-              ? <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>
-              : <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
-                  title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
-                  onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
-            {!nurLesen && !tagFehler && (() => {
+            {done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>}
+            {(() => {
+              // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
+              // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »
+              // tient sur UNE ligne (flex 1 1 150px, nowrap) ; les autres passent
+              // en dessous quand la place manque (320×568, 360×740, 568×320).
               const z = status[s.ref];
               const akt = aktuellerStatus(z) || (done ? "vorort" : null);
               const minuten = z && z.minuten != null ? z.minuten : (ci ? ci.minuten : null);
+              const zeigeStatus = !nurLesen && !tagFehler;
+              const neben = CHECKIN_STATUS.filter((st) => done || st.key !== "vorort");
               return (
-                <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref} style={{ marginTop: "var(--sp-2)" }}>
-                  <div className="drow" role="group" aria-label={tt("Dein Status")} style={{ gap: "var(--sp-2)", flexWrap: "wrap" }}>
-                    {CHECKIN_STATUS.map((st) => (
+                <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref}>
+                  <div role="group" aria-label={tt("Dein Status")}
+                    style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "stretch" }}>
+                    {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
+                      style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
+                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+                    {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
-                        aria-pressed={akt === st.key} style={{ width: "auto" }}
+                        aria-pressed={akt === st.key} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
                         onClick={() => statusGeste(s, st.key)}>{tt(st.label)}</button>
                     ))}
                   </div>
-                  {akt && minuten != null && (akt === "vorort" || akt === "feierabend")
+                  {zeigeStatus && akt && minuten != null && (akt === "vorort" || akt === "feierabend")
                     && <div className="hint">{tt("Check-in")}: {tt(checkinStatusStufe(minuten).label)}</div>}
                 </div>
               );
