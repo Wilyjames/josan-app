@@ -259,3 +259,42 @@ Découpage mis à jour (remplace §6.4 là où il diffère) :
 | T2-j « Rendez-vous, sondage, épingler » | P2-4, P2-5, M12 | P2-4, P2-5 | — | C.rel-dt |
 
 Ordre conseillé : T2-a (visible, sans serveur) → T2-b + T2-c → T2-k puis T2-g → T2-e (après Q1/Q8) → T2-f → T2-h → T2-d → T2-j → T2-i (droits, en dernier, avec C.aud-droits).
+
+### 6.6 v13, v14, v15 (bus 08:06Z, 08:09Z) — Anforderungen, Einreichen par Abteilung, Status 24 h supprimé
+
+Rien codé. Tout en allemand.
+
+| # | Décision (Wilfrid) | Effet sur la phase 2 | Existe / manque · dépendance |
+|---|---|---|---|
+| V13-1 | Dispo : le ＋ du chat propose « **Anforderung an Mitarbeiter** », 7 types : Schicht bestätigen lassen, Leistungsnachweis anfordern, Tankbeleg anfordern, Verfügbarkeit abfragen, Aushang mit Lesebestätigung, Baustellen-Checkliste (un point par ligne), Wochenplan senden ; champs Details + **Frist obligatoire** ; destinataires = MA de Baustelle du chat (ou la personne en 1:1) | Un objet nouveau, côté Dispo ET côté MA (« Für dich », trié par Frist) | **SERVEUR** : objet `Anforderung` (type, Frist, destinataires, réponse par destinataire, nombre de relances) relié aux flux existants — Bestätigungen (`bestaetigung`), LN (`ln`), Kraftstoff (`kraftstoff`), Aushänge (`anschlaege` : aujourd'hui en KV `ANSCHLAEGE_KEY`, `anschlaege/repository.js:69`), Verfügbarkeit (à localiser : `abwesenheit/logic.js`, `bestaetigung/absenz.js`) · **T2-k** |
+| V13-2 | Carte de suivi dans le chat Dispo : Frist en couleur, « X von Y erledigt », pastille par MA (erledigt / offen / überfällig), bouton « **Erinnern** » → push aux MA sans réponse + « Die Disposition hat erinnert » | Lecture de l'état par destinataire ; relance = cloche + push | État par destinataire = T2-k ; relance : `notificationsRepository.sende` (cloche, existe) + chaîne push (rappels-push) ; compteur de relances côté serveur · T2-k + T2-h |
+| V13-3 | Panneau Dispo « **Anforderungen** » : toutes les demandes triées par Frist, badge rouge en retard | Vue de l'objet Anforderung | Lecture serveur T2-k ; droit : qui voit les demandes de qui (toute la Disposition ?) → **Q11** |
+| V13-4 | MA : le ＋ du bas s'appelle « **Einreichen** » ; dans un chat, l'icône devient un trombone « **Anhängen** » | Libellés (remplace « Senden & beantragen ») | UI seule · T2-a |
+| V13-5 | Sur un vrai téléphone : plein écran, sans cadre (le cadre n'est que la maquette) | Aucun cadre dans l'app | UI seule · T2-a |
+| V13-6 | Inter partout (Dispo comprise), « via Google Fonts » | Même police MA et Dispo | **Pas via Google Fonts** : CSP `font-src 'self' data:` (`public/_headers:57`), banc `lauf4/ecran-netz.test.js:46` ; police AUTO-HÉBERGÉE (OFL) — et elle change le rendu de tout le module Dispo-Team, jusqu'ici sur la police de la maison (Q10 tranchée par Wilfrid : partout) · T2-a |
+| V14-1 | « Einreichen » classé PAR ABTEILUNG (même avatar et nom que les chats) : Disposition (Problem melden, Schicht tauschen) · LN-Management (Leistungsnachweis) · Kraftstoff (Tankbeleg) · Lohnbuchhaltung (Vorschuss) · Personal (Urlaub & Freistellung, Krank melden, Gespräch) · Lager (Material, info seule) · Büro (Sonstiges) | Table fixe « envoi → Abteilung » | Abteilungen : `CHAT_ABTEILUNGEN` (LN-Management `lnb`, Kraftstoff `kraftstoff`, Lohnbuchhaltung `lohn`, Lager ≈ Materialwirtschaft `material`) ; manquent Disposition, Personal, Büro (Q4) ; ponts §6.1 · T2-b + T2-e |
+| V14-2 | « Gesendet » de « Für dich » classé par Abteilung de la même façon | Groupement de la vue | UI sur l'état renvoyé par les ponts · T2-g |
+| V15-1 | **Status 24 h SUPPRIMÉS** (plus d'onglet Status) ; le statut TEXTE reste (« Info » du profil, ex. « Auf BS-014 », « Verfügbar ») | **T2-d ANNULÉ (v15)** ; P2-6 sans objet ; M7 retiré | Statut texte : EXISTE côté Dispo (`MeinStatus`, `statusSetzen`, `STATUS_SCHNELL`) ; côté MA : à porter dans l'écran Team MA (UI) · T2-a |
+
+Question nouvelle :
+11. **V13-3** : le panneau « Anforderungen » montre-t-il TOUTES les demandes de la Disposition, ou seulement celles que j'ai envoyées / de mes Baustellen ? (droit de lecture de l'objet Anforderung ; et un MA ne voit que les siennes).
+
+Questions 1-10 : inchangées, sauf Q10 (Inter) : Wilfrid dit « partout » (v13) — reste la manière (auto-hébergée, pas Google).
+
+**Découpage mis à jour** (remplace §6.4 et le tableau de §6.5) :
+
+| Lot | Contenu (v8 → v15) | Serveur / migrations (numéros par A) | Jeton | Relecteur |
+|---|---|---|---|---|
+| T2-a « Team MA, écran » | V11-1/2/4, V12-1, V12-5, V13-4/5/6 (Inter auto-hébergée partout), carte Dringend, statut texte MA (V15-1), bandeau (Q6) — sur le module `chat` | aucune | App.jsx L19915 + montage | C.rel-dt + B.design |
+| T2-b « Abteilungen » | V11-3, V14-1 (table envoi → Abteilung), M2, M3 | garde c15-e19 étendue si serveur | — | C.aud-droits, Opus |
+| T2-c « Archive stricte » | M4 | garde du stockage | — | C.aud-droits |
+| ~~T2-d « Statut 24 h »~~ | **ANNULÉ v15** | ~~P2-6~~ | — | — |
+| T2-e « Einreichen » | V11-5/6, V12-2a (Q1/Q8), V12-2b (PDF seul, refus au pont), V14-1 | aucune pour l'aller ; retour d'état par flux | — | relecteurs ln, kraftstoff, abwesenheit, antraege |
+| T2-f « Eingänge » (Dispo) | V11-7, M10 | droit dédié selon Q3 | — | C.aud-droits |
+| T2-g « Für dich » (client) | V12-3, V12-4 (groupes, étiquettes), V14-2, et les Anforderungen reçues (V13-1 côté MA) | aucune (lit T2-k) | peut-être (accueil MA) | C.rel-dt |
+| **T2-k « Anforderungen & échéances »** (Opus) | V13-1/2/3 + V12-4 : objet `Anforderung` (type, Frist, destinataires, réponse par destinataire, relances) relié à Bestätigungen, LN, Kraftstoff, Aushänge, Verfügbarkeit ; échéance par rappel et recalcul dans le temps ; « Erinnern » | **migration à demander à A** (table(s) + RPC + droits de lecture Q11) | — | C.rel-dt + **C.aud-droits** (lecture/écriture par rôle) + relecteur de chaque flux relié |
+| T2-h « Cloches » | M13, P2-11, la relance « Erinnern » (push) | client si possible | — | C.rel-dt |
+| T2-i « Alle Mitarbeiter » | M8 = P2-12 | **SQL de droits** | App MA | C.aud-droits, Opus, droits-fuites |
+| T2-j « Rendez-vous, sondage, épingler » | P2-4, P2-5, M12 | P2-4, P2-5 | — | C.rel-dt |
+
+Ordre conseillé : T2-a → T2-b + T2-c → **T2-k** → T2-g → T2-e (après Q1/Q8) → T2-f → T2-h → T2-j → T2-i (droits, en dernier).
