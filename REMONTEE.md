@@ -148,3 +148,9 @@ reconciliation-prod.json : 15 requêtes, banc r0 16/16 vert ; toutes lues en pro
 OUVERT : aucun constat sans correctif accepté. Restent à POSER par A (train) : r1-reindex e81dbc5ba (+ 2 migrations) et stat-kosten 00dbfb4fe (+ patch App.jsx).
 JSON : reconciliation-prod.json (15 requêtes, select seuls, agrégats), envoyé à A le 06.11 ; toutes lues en prod SAUF **R5-12** (exposition dupB au milieu) — redemandée.
 Observations mineures gardées : garde « déplacement pur » (couverte par v3) ; `zeitAtom` vaut pour tout objet von/bis (A.rel-paie) ; pas de rejeu réseau de la renumérotation (détection R1-02).
+
+**Complément FIN (07.11, 06:0xZ) — R5-12 prod : 1 duplication « au milieu » en octobre** (même geste dans les deux journaux).
+Conclusion : exposition R5 RÉELLE mais ponctuelle (1 semaine d'octobre). L'ordre de pose ne change pas (e81dbc5ba +
+137500/137600 au train 24 : le correctif protège l'avenir). Pour le passé : requête **R5-15** (ajoutée, PGlite 17/17) —
+nomme la semaine (tag) et compte les pointages Ist des Kästen ≥ cible ; si ist_ab_ziel > 0, le Lohn-Manager revoit ces
+pointages de cette semaine (Nachtrag si octobre est clos). Aucune correction de données par l'audit.

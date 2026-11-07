@@ -95,7 +95,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("R0 · reconciliation-prod.json — forme", () => {
   it("chaque entrée a id, but, sql (SELECT/WITH seul, une instruction), attendu", () => {
-    expect(QUERIES.length).toBeGreaterThanOrEqual(15);
+    expect(QUERIES.length).toBeGreaterThanOrEqual(16);
     for (const Q of QUERIES) {
       expect(Object.keys(Q).sort(), Q.id).toEqual(["attendu", "but", "id", "sql"]);
       expect(Q.sql, Q.id).toMatch(/^(select|with) /i);
@@ -144,6 +144,7 @@ describe("R0 · données saines → 0 écart", () => {
     expect(await lauf("R5-12-kasten-dupliziert-mitte-je-monat")).toEqual([]);
     expect(await lauf("R6-13-offline-fusionen-ist-je-monat")).toEqual([]);
     expect(await lauf("R6-14-fusionen-ist-verdaechtig")).toEqual([]);
+    expect(await lauf("R5-15-dupliziert-mitte-ist-exposition")).toEqual([]);
   });
 });
 
@@ -198,6 +199,12 @@ describe("R0 · fautes injectées → l'écart se voit", () => {
     expect(Number(r[0].verdaechtig)).toBe(1);
     expect(r[0].wochen).toEqual(["KW41-2026"]);
     expect(Number(r[0].mit_konflikt)).toBeGreaterThanOrEqual(2);
+  });
+  it("R5-15 : la duplication au milieu (table) nomme sa semaine et compte les Ist des Kästen ≥ cible", async () => {
+    await setze("state:ist", { [`${TAG}_0_0_0`]: { von: "07:00", bis: "15:00", st: "ok" }, [`${TAG}_1_0_0`]: { von: "06:00", bis: "16:00", st: "ok" }, [`${TAG}_2_0_0`]: { von: "06:00", bis: "16:00", st: "ok" } });
+    await q(`insert into public.event_log (am, typ, aktion, domaene, ref_text, payload) values ('2026-10-10T10:00:00Z', 'kv', 'kasten_dupliziert', 'plan', $1, $2)`, [TAG, JSON.stringify({ details: { woche: TAG, quelleBlock: 0, zielBlock: 1, ansEnde: false } })]);
+    const r = (await lauf("R5-15-dupliziert-mitte-ist-exposition")).map((z) => ({ ...z, ziel_kasten: Number(z.ziel_kasten), ist_ab_ziel: Number(z.ist_ab_ziel), davon_leere_zelle: Number(z.davon_leere_zelle) }));
+    expect(r).toEqual([{ monat: "2026-10", woche: TAG, ziel_kasten: 1, ist_ab_ziel: 2, davon_leere_zelle: 2 }]);
   });
   it("plan:index avec un tag en double → R4-11 doublons = 1", async () => {
     await setze("plan:index", ["KW36-2026", TAG, TAG]);
