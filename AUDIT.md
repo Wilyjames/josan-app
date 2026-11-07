@@ -44,3 +44,13 @@ Placer les bancs : `bancs/v1-v2-*.test.js` → `src/lib/__tests__/` ; `bancs/t1-
   todoOrganisation notifie le donneur (`organisationVorgeschlagenNotif(zugewiesenVon)`) — conforme §147.
 - Teamleiter a `plan.write` en prod (baseline) mais pas la section « plan » dans `roles.js:269` : pas tranché comme faute
   (Wortlaut §104 « teamleiter pas einsatzleiter » ; droit accordable par l'Admin) — noté, sans constat.
+
+## Relecture T1 — lot koord-garde-t1 889decb10 (B.admin) : RENVOI
+
+Arbre 889decb10 (base t24 8b38f205d). Bancs du lot verts (t1-koord-pruefung 2/2, témoins 6/6) ; aucune migration
+ultérieure (prod, t24, droits-fuites) ne redéfinit `c15_e18_garde`. Mais deux trous restent — `bancs/t1r-luecken-pglite.test.js` :
+- **R1** : un profil tiers (kraftstoff) passe la tâche du Teamleiter à `storniert` (état final « abandonné », AUFGABE_ENDZUSTAENDE) → accepté.
+  La garde ne juge que geprueft/unzureichend/verworfen/erledigt. Équivaut à la suppression qu'elle refuse.
+- **R2** : kraftstoff rouvre une tâche `geprueft` (→ offen) et défait la Prüfung du Teamleiter → accepté. Client : sortir d'un
+  état final = darfAufgabeWiederoeffnen (sur-droit) / darfPruefungAufheben (geprueftVon, teamleiter, sonder.pruefung_aufheben).
+Témoin : le donneur storniert sa propre tâche → passe.
