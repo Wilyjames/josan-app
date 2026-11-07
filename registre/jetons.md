@@ -43,3 +43,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 07:15Z · A → B.paie : App.jsx L290, L16143, L16597 (lohn-mineurs m6), remplacements purs, 22520 lignes, base tête train 24.
 - 07.11 07:25Z · A → B.notation : App.jsx L3993, L5973, L6167, L7872 (vorschlag-note V1, base 922923864), remplacements purs, 22520 lignes.
 - 07.11 07:35Z · A → B.notif : App.jsx L283, L5296, L5360, L5977, L6171 (notif-audit2 G1/G2/S3), remplacements purs ; VOISINES de B.notation L5973/L6167 → se fusionner APRÈS vorschlag-note (rebase), signaler tout conflit.
+- 07.11 08:06Z · A → B.css : App.jsx L3036 + styles.js L94 (hotfix logo statique, ordre Wilfrid), remplacements purs, invariants 22520/21440, base coord/hotfix-accueil.
+- 07.11 08:06Z · A → B.paie : App.jsx L11197-11198 (lohn-mineurs, Lohn au jour civil), remplacements purs, 22520.
