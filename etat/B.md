@@ -837,3 +837,9 @@
 ## 21:31Z
 - t-3 vocaux : droits ACCEPTÉ (nvdc), UI REJETÉ (chfb MJ-S1 📎 sur 🎤) → B.ma2 corrige. Conservation de la voix → question à Wilfrid.
 - material 18af3e1a74 → A directement ; démo 22bccdd696 → C.rel-cets.
+
+## 21:43Z
+- PROD = d844b54b3 (material déployé, index-BM7uZnDh.js).
+- ACCEPTÉ : k4-1 99f0b4447a (qkha), démo 22bccdd696 (arst), kv-paritaet f28260fb7 (C.rel-trig) → signalé à A. B.trig ARCHIVÉE.
+- 9gga (e5, K16, t26 et tout src/__tests__ sur d844b54b3) → B.ma3.
+- ESLint : eslint . = 200 problèmes sur la prod seule ; demandé à A et C (stpq).
