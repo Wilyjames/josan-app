@@ -770,3 +770,6 @@
 - ORDRES Wilfrid via A : Team DISPO EN PAUSE (bqk3) ; la MA-App doit coller à la maquette v22 en HOTFIX, TRÈS URGENT (gv62, cqis).
 - Plan envoyé à A (ko32) : B.k4 désarchivée → comparaison k4-0 ~20:25Z puis Für dich ~21:30Z ; B.dispo → Stunden v5, Material Bitte abholen, photos membres. Réf : artefact MA VNp9sCLpKHYnKtQVa2apk3.
 - Verdicts : 70182f6a3 ACCEPTÉ (C.rel-dt) ; fc2301e32 ACCEPTÉ (C.aud-gf).
+
+## 20:00Z DÉCISIONS WILFRID (QCM)
+- Ausfall (i) ; AUFGABE_GEBER : droit serveur OUI ; historique complet pour un nouveau membre (déjà en prod) ; Frist dans Für dich OUI ; sondages, vocaux et statut OUI maintenant. Envoyé à A (migrations demandées).
