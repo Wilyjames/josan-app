@@ -1,0 +1,432 @@
+{
+ "basis": "http://localhost:5203",
+ "groessen": [
+  [
+   320,
+   568
+  ],
+  [
+   568,
+   320
+  ],
+  [
+   360,
+   640
+  ],
+  [
+   375,
+   667
+  ],
+  [
+   667,
+   375
+  ],
+  [
+   390,
+   844
+  ],
+  [
+   844,
+   390
+  ],
+  [
+   414,
+   896
+  ],
+  [
+   896,
+   414
+  ],
+  [
+   768,
+   1024
+  ],
+  [
+   1024,
+   768
+  ],
+  [
+   1280,
+   800
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   1920,
+   1080
+  ]
+ ],
+ "rot": 47,
+ "erg": [
+  {
+   "w": 320,
+   "h": 568,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    }
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "liste"
+    },
+    {
+     "art": "kopf",
+     "was": "72 px",
+     "sicht": "faden"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 360,
+   "h": 640,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    }
+   ]
+  },
+  {
+   "w": 375,
+   "h": 667,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    }
+   ]
+  },
+  {
+   "w": 667,
+   "h": 375,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "liste"
+    },
+    {
+     "art": "kopf",
+     "was": "72 px",
+     "sicht": "faden"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    },
+    {
+     "art": "kopf",
+     "was": "81 px",
+     "sicht": "faden"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    }
+   ]
+  },
+  {
+   "w": 896,
+   "h": 414,
+   "einspaltig": true,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    },
+    {
+     "art": "kopf",
+     "was": "81 px",
+     "sicht": "faden"
+    },
+    {
+     "art": "hinweis",
+     "was": "bandeau visible",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "einspaltig": false,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "einspaltig": false,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "einspaltig": false,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "einspaltig": false,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Empfehlung: Freitag doppelt besetzen",
+     "sicht": "faden"
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "einspaltig": false,
+   "R": [
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "liste"
+    },
+    {
+     "art": "coupe",
+     "wo": "span.dt-zeile-profil.dt-vorschau",
+     "was": "Kannst du den Wochenplan für KW28 gegenp",
+     "sicht": "faden"
+    }
+   ]
+  }
+ ]
+}
