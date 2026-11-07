@@ -257,3 +257,14 @@
 - Team-chat : découpage phase 2 T2-a…T2-j, plus v13 et v14, envoyé à A pour accord.
 - Train 25 : 11/11 acceptés ; B.t25 rebase mae/mi5. lohn-mineurs REJETÉ, B.paie corrige.
 - B.kvdroits ARCHIVÉE (ACCEPTÉ).
+
+## 08:10Z — veille horaire
+- A a donné deux jetons : le logo à B.css (réveillée) et L11197-11198 à B.paie.
+- v15 de B.design : les Status 24 h sont supprimés, donc T2-d est annulé. Relayé à B.dispo, avec la DEMANDE de A (tête team-chat sur 50fb3c38f).
+- Fenêtres réveillées :
+  - B.admin : RENVOI T1, à corriger ;
+  - B.kosten : GF-03 ;
+  - B.k4 : continue sa file.
+- Au travail : B.k12, B.cet, B.anc1, B.cets1, B.cets2, B.cets3, B.t25, B.r1, B.paie, B.dispo.
+- Au repos : B.k2 (attend le signal de rejeu), B.zf01 (attend le verdict de C), B.notation (attend le jeton).
+- B.design est BLOQUÉE : elle attend les réponses de Wilfrid aux 6 questions de B.dispo.
