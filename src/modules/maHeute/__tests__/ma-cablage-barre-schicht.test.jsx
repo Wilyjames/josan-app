@@ -42,7 +42,7 @@ describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L209
   const app = lies("../../../legacy/App.jsx");
   it("un seul import, rien de plus ; 22520 lignes", () => {
     expect(app.split("\n").length - 1).toBe(22520);
-    expect((app.match(/import \* as MaCab from "\.\.\/modules\/maHeute\/index\.js";/g) || []).length).toBe(1);
+    expect((app.match(/import \* as MaCab from "\.\.\/modules\/maHeute\/cablage\.js";/g) || []).length).toBe(1);
   });
   it("barre : maison pour Heute, pastilles Plan / Team / Tank ; en-tête ; FG dans la Schicht", () => {
     expect(app).toContain('[["heute",tt("Heute"),<Ic key="haus"');
