@@ -5690,14 +5690,11 @@
    "vocabulaire": "fiche"
   },
   "verwaltung-stamm-nouveau-mitarbeiter": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'entree d'un nouvel homme aux Stammdaten — le tableau « Name / Startpunkt / … » (l.19201) et sa ligne de creation — src/legacy/App.jsx:19201.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Stammdaten",
-    "von": 19201,
-    "quoi": "l'entree d'un nouvel homme aux Stammdaten — le tableau « Name / Startpunkt / … » (l.19201) et sa ligne de creation"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-07, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:19303), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'entree d'un nouvel homme aux Stammdaten — le tableau « Name / Startpunkt / … » (l.19201) et sa ligne de creation — src/legacy/App.jsx:19201.",
+   "anker": [
+    "verwaltung-stamm-nouveau-mitarbeiter"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-stellungnahme-banner": {

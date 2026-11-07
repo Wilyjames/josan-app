@@ -1,7 +1,7 @@
 // ============================================================
 //  LAUF 4 · ANC2 · GARDE DE L'IDENTITÉ K16 DANS App.jsx (07.11.2026)
 //
-//  Le paquet ANC2 (découpage d'ANC1, ceb832f98) pose 15 noms sur 21
+//  Le paquet ANC2 (découpage d'ANC1, ceb832f98) pose 16 noms sur 22
 //  éléments de src/legacy/App.jsx. Une ancre K16 garde un nom stable et
 //  porte l'identité À CÔTÉ (`data-id`, `data-wert`). `leser-anker --pruefen`
 //  ne voit que le nom : retirer l'identité ou la déplacer ne rougit rien,
@@ -32,6 +32,7 @@ const POSES = [
    "data-anker=\"material-bedarf-historie\" data-wert=\"einzeln\" data-id={bi}",
    "data-anker=\"material-artikel-anlegen\"",
    "data-anker=\"material-artikel-supprimer\" data-id={a.id}",
+   "data-anker=\"verwaltung-stamm-nouveau-mitarbeiter\" onClick={add}>{tt(\"+ Mitarbeiter\")}",
    "data-anker=\"statistiker-finanzen-rechnung\" data-id={r.wi+\"_\"+r.bi}",
    "data-anker=\"master-einladen\" data-id={m.id}",
    "data-anker=\"mitarbeiter-unterkunft\" data-id={u.id}",
