@@ -14,7 +14,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const { default: MaTeamKanaele, zeigtSakraKanal, SAKRA_KANAL_TEXT } = await import("../maKanaele/MaTeamKanaele.jsx");
+const { default: MaTeamKanaele } = await import("../maKanaele/MaTeamKanaele.jsx");
+const { zeigtSakraKanal, SAKRA_KANAL_TEXT } = await import("../maKanaele/kanaele.js");
 const { _gruppenDemo, _demoZuruecksetzen, bestaetigungZustand } = await import("../gruppen.js");
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");

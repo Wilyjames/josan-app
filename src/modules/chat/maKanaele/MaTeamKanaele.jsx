@@ -17,7 +17,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt as ttStd } from "../../../i18n.js";
-import { istSakra } from "../../ln/logic.js";
+import { SAKRA_KANAL_TEXT, zeigtSakraKanal } from "./kanaele.js";
 import TeamGruppen from "../components/TeamGruppen.jsx";
 import SakraKanal from "../../ln/components/SakraKanal.jsx";
 
@@ -42,16 +42,6 @@ function stilEinsetzen() {
   st.textContent = CSS;
   document.head.appendChild(st);
 }
-
-/** Wortlaut de la maquette (team.html#ma, l. 2596-2597). */
-export const SAKRA_KANAL_TEXT = Object.freeze({
-  titel: "Sakra-Kanal",
-  unter: "LN-Management und alle Sakras",
-  hinweis: "Sakra-Kanal: LN-Management schreibt hier allen Sakras. Du bist Sakra und für den Leistungsnachweis der Schicht verantwortlich.",
-});
-
-/** Qui voit l'entrée Sakra-Kanal : un Sakra, hors Nur-Ansicht. */
-export const zeigtSakraKanal = ({ data, name, nurLesen }) => !nurLesen && !!istSakra(data, name);
 
 export default function MaTeamKanaele({ data, name, me, toast, nurLesen = false, tt = ttStd, gruppenServer = undefined }) {
   const [sakraOffen, setSakraOffen] = useState(false);
