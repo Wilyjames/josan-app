@@ -9635,7 +9635,8 @@
      "zeile": "src/modules/einsatzsteuerung/repository.js:190",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "la même réponse (même main, même texte, même jour, même domaine) envoyée deux fois n'est qu'une : le second envoi rend le fil tel qu'il est (schon), sans écriture ni seconde ligne fall_beantwortet ; une réponse retirée, redite, est une réponse neuve",
+     "quelle": "src/modules/einsatzsteuerung/repository.js:190"
     },
     {
      "porte": "faelleRepository.antworten",

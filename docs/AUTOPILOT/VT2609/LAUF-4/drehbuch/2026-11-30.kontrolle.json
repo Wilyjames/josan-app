@@ -8014,7 +8014,8 @@
      "zeile": "src/modules/material/repository.js:1141",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "la même décision sur le même Vorschlag, reposée, rend sa réponse sans rien écrire : aucune seconde sortie de stock, aucune seconde ligne vorschlag_entschieden, aucune seconde cloche",
+     "quelle": "src/modules/material/repository.js:1085"
     },
     {
      "porte": "materialRepository.vorschlagEntscheiden",
