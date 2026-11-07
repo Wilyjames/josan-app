@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T14:44:56.272Z",
+ "erzeugtAm": "2026-11-07T15:46:13.251Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3120,
+  "ancresDansLeCode": 3122,
   "vues": 77,
   "ancresIntrouvables": 218,
   "avecCandidate": 52,
@@ -5628,7 +5628,12 @@
    {
     "anker": "mitarbeiter-checkin",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 57
+    "zeile": 82
+   },
+   {
+    "anker": "mitarbeiter-checkin-status",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 97
    },
    {
     "anker": "mitarbeiter-connexion",
@@ -5678,12 +5683,12 @@
    {
     "anker": "mitarbeiter-tausch-antwort",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 408
+    "zeile": 458
    },
    {
     "anker": "mitarbeiter-vorschuss",
     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 258
+    "zeile": 308
    },
    {
     "anker": "pdf-seiten",
@@ -7404,22 +7409,22 @@
    {
     "anker": "antrag.",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 168
+    "zeile": 169
    },
    {
     "anker": "antrag.kollege-antwort-grund",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 287
+    "zeile": 288
    },
    {
     "anker": "antrag.kollege-antwort-zuruecknehmen",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 289
+    "zeile": 290
    },
    {
     "anker": "chefin-vorschuss",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-    "zeile": 199
+    "zeile": 200
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -7450,6 +7455,11 @@
     "anker": "einsatzleiter-antr-urlaub-voir",
     "datei": "src/legacy/App.jsx",
     "zeile": 13599
+   },
+   {
+    "anker": "einsatzleitung-checkin-status",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 457
    },
    {
     "anker": "lade.wache",
@@ -40465,12 +40475,12 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 19,
+    "ancresDeLaVue": 20,
     "candidates": [
      {
       "anker": "chefin-vorschuss",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-      "zeile": 199
+      "zeile": 200
      }
     ]
    },
