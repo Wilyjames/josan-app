@@ -3,10 +3,11 @@
 Dernière mise à jour : 06.11, ~19:10 (Berlin).
 
 ## Prod
-- PROD = coord/hotfix-accueil 220b6a87b / index-C6ZscgFX.js (07.11 05:47Z), curl OK sur staging, josan-cockpit.de, www. Retour arrière : c97397817 / index-xWhH2Ysg.js.
-- Contenu 07.11 : hotfix zwilling (f05ae3cac), cascade garde state:wa (73a9fa44e), dispoteam fusionné (ec72fab80, 5 migrations posées staging puis prod), hotfix Schicht envoyée toujours visible + nurLesenIds (822355e74), bancs carte/56 déclencheurs (400fc6dd0), libellés Verlauf (995516040).
-- Réparation données 07.11 : KW45 state:wa restauré (scripts/v10/reparatur/20261107-kw45-wa-wiederherstellen.sql), staging puis prod, 0 notification.
-- En cours : correction racine Plan senden (B.r1, coord/hotfix-plansenden-copie) ; train 24 (A.t24, RENDU 4 ; porte A1 BLOQUANT droits) ; mesure prod A6 audit-droits à faire.
+- PROD = coord/hotfix-accueil a9295e063 / index-DbE0wg8W.js (07.11 08:48Z), curl OK sur staging, josan-cockpit.de, www.
+- Suite du 07.11 : 05:47Z hotfix Schicht visible (220b6a87b) → 07:5xZ TRAIN 24 (k3/deploy-t24d 39f14f7cc, 33 migrations staging puis prod, Notschalter erinnerung_server aus→an, contrôles K3 39/39) → Plan senden copie (0ecc9f0af + 20261107138000) → logo statique (95a8ff9bf) → team-chat phase 1 (1636d2d35).
+- Retours arrière : 95a8ff9bf / index-Dk2sNwJg.js ; 50fb3c38f / index-CspYiJu0.js ; 39f14f7cc / index-4u6smYoC.js ; 220b6a87b / index-C6ZscgFX.js.
+- Rappels MA serveur RALLUMÉS (décision Wilfrid), premier passage 08.11 07:23 Berlin, 1 cloche estimée.
+- En cours : train 25 (A.t24, k3/deploy-t25) ; vague 1-2 du plan d'origine LAUF 4 (B) ; team-chat phase 2 (T2-a lancé ; 4 questions chez Wilfrid).
 
 ## Données de prod écrites (nouveau coordinateur)
 | Outil | Heure (UTC) | Photo | Résultat |
