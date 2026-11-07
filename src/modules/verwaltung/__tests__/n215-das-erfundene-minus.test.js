@@ -147,9 +147,13 @@ describe("n215 · KETTE — la ligne s'additionne, sur les deux écrans", () => 
   it("l'écran du MITARBEITER suit la même règle — c'est lui que ça concerne", () => {
     const src = ohneKommentare("src/legacy/App.jsx");
     expect(src, "importe la regle, ne la recopie pas").toMatch(/urlaubRestAnzeige/);
-    const i = src.indexOf("Resturlaub verfügbar");
+    // d-1 (07.11.2026) : le rendu est passé à MaStundenV5 ; MaStunden lui passe
+    // le « inconnu » tel quel, et le module affiche « — » au lieu d'un nombre.
+    expect(src, "le inconnu est transmis, pas converti en 0").toMatch(/rest:restA\.unbekannt\?null:rest,restUnbekannt:!!restA\.unbekannt/);
+    const mod = ohneKommentare("src/modules/ma/MaStundenV5.jsx");
+    const i = mod.indexOf("Resturlaub verfügbar");
     expect(i, "la ligne doit exister").toBeGreaterThan(0);
-    const bloc = src.slice(i - 60, i + 320);
-    expect(bloc, "un solde inconnu ne s affiche pas en nombre").toMatch(/restA\.unbekannt\s*\?\s*"—"/);
+    const bloc = mod.slice(i - 60, i + 320);
+    expect(bloc, "un solde inconnu ne s affiche pas en nombre").toMatch(/u\.restUnbekannt \|\| u\.rest == null \? "—"/);
   });
 });

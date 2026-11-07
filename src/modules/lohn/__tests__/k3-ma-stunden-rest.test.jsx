@@ -18,6 +18,7 @@ import { maStundenTeilen } from "../../zeitbefund/maStundenZeitraum.js";
 import SchichtBestaetigung from "../../bestaetigung/components/SchichtBestaetigung.jsx";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const V5 = readFileSync(new URL("../../ma/MaStundenV5.jsx", import.meta.url), "utf8") + readFileSync(new URL("../../ma/maStundenV5Logik.js", import.meta.url), "utf8");   // d-1 (07.11) : le rendu de MaStunden vit dans le module
 const RIO = "Rio Rechenprobe";
 const MA = { id: "ma-k3-konto", name: RIO };
 const SD = { mitarbeiter: [MA] };
@@ -80,7 +81,8 @@ describe("03-M1 · Stundenkonto mit Gutschrift für Urlaub, Krank, Feiertag", ()
   it("der Schirm rechnet die Gutschrift in den Saldo und sagt es", () => {
     expect(APP).toContain("const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,");
     expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");
-    expect(APP).toContain('data-testid="stundenkonto-gutschrift"');
+    expect(APP).toContain("gutschrift:gs.minuten");   // d-1 : affiché par MaStundenV5
+    expect(V5).toContain('data-testid="stundenkonto-gutschrift"');
   });
 });
 
@@ -103,8 +105,10 @@ describe("03-K3 · die Tageszeile führt in den Plan", () => {
   it("MaStunden bekommt die Tür und jede Tageszeile trägt ihr Ziel", () => {
     expect(APP).toContain("<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>");
     expect(APP).toContain('const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};');
-    expect(APP).toContain("ziel:{wi:e.wi,block:e.block,tag:e.tag}");
-    expect(APP).toContain('data-testid="ma-stunden-tag-zeile"');
-    expect(APP).toContain("onClick={onZuSchicht?()=>onZuSchicht(r.ziel):undefined}");
+    // d-1 (07.11.2026) : la ligne ouvre la feuille du jour, dont les boutons mènent au Plan.
+    expect(APP).toContain("onZuSchicht={onZuSchicht}");
+    expect(V5).toContain("ziel: { wi: e.wi, block: e.block, tag: e.tag }");
+    expect(V5).toContain('data-testid="ma-stunden-tag-zeile"');
+    expect(V5).toContain("const oeffnen = onZuSchicht ? () => { onClose(); onZuSchicht(r.ziel); } : null;");
   });
 });

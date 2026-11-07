@@ -1,0 +1,109 @@
+// d-1 · MA v22 « Stunden v5 » (07.11.2026, B.dispo) — banc de la logique et de l'écran.
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import process from "node:process";
+
+vi.mock("../../abschluss/repository.js", () => ({
+  abschlussRepository: { istGeschlossen: vi.fn(async (m) => m === "2026-10") },
+}));
+
+const L = await import("../maStundenV5Logik.js");
+const { default: MaStundenV5, TagBlatt } = await import("../MaStundenV5.jsx");
+
+
+const JETZT = new Date(2026, 10, 7, 12, 0);   // Sa 07.11.2026 12:00
+const ein = (tag, extra = {}) => ({
+  wi: 0, block: 0, tag: 0, baustelle: "BS-021", funktion: "200", von: "07:00", bis: "15:30", net: 480,
+  date: new Date(2026, 10, tag), sp: { echt: 480, istZeit: false, abrechnung: null, gemessen: true, von: "07:00", bis: "15:30" }, ...extra,
+});
+
+describe("maStundenV5Logik · la source de chaque ligne, dans l'ordre de la paie", () => {
+  it("① abgerechnet passe avant Ist, Ist avant relevé à prüfen, relevé avant plan", () => {
+    expect(L.quelleVon({ sp: { abrechnung: { minuten: 1 }, istZeit: true, gemessen: true } }, null, false, false)).toBe("korr");
+    expect(L.quelleVon({ sp: { istZeit: true, gemessen: true } }, { von: "7", bis: "8", abgleich: "offen" }, false, false)).toBe("ist");
+    expect(L.quelleVon({ sp: { istZeit: false, gemessen: true } }, { von: "07:05", bis: "16:00", abgleich: "offen" }, false, false)).toBe("pruef");
+    expect(L.quelleVon({ sp: { istZeit: false, gemessen: true } }, null, false, false)).toBe("plan");
+  });
+  it("② un Befund pas encore lu ne fabrique pas « Ist fehlt »", () => {
+    expect(L.quelleVon({ sp: { gemessen: false } }, null, false, false)).toBe("offen");
+    expect(L.istFehltZahl({ geleistet: [{ quelle: "offen" }, { quelle: "plan" }] })).toBe(1);
+  });
+  it("③ le futur est « geplant », aujourd'hui « läuft heute »", () => {
+    expect(L.quelleVon({ sp: {} }, null, true, false)).toBe("geplant");
+    expect(L.quelleVon({ sp: {} }, null, true, true)).toBe("heute");
+  });
+  it("④ la marque se lit comme lib/lohn.js : st, sinon abgleich", () => {
+    expect(L.releveMarke({ st: "ok", abgleich: "offen" })).toBe("ok");
+    expect(L.releveMarke({ abgleich: " ok " })).toBe("ok");
+    expect(L.releveMarke(null)).toBe("");
+  });
+  it("⑤ zeileVon : la plage, la nuit, la correction du Lohn-Manager", () => {
+    const r = L.zeileVon(ein(5, { von: "22:00", bis: "06:00", sp: { echt: 540, istZeit: true, gemessen: true, von: "22:00", bis: "06:00", abrechnung: { minuten: 540, label: "Lohnbuchhaltung", text: "Ende laut LN" } } }), { jetzt: JETZT });
+    expect(r.quelle).toBe("korr");
+    expect(r.nacht).toBe(true);
+    expect(r.korr).toEqual({ net: 540, grund: "Ende laut LN", von: "Lohnbuchhaltung" });
+    expect(r.wt).toBe("Do");
+    expect(r.tm).toBe("05.11.");
+  });
+  it("⑥ mois, sommes, semaines ISO", () => {
+    const z = L.stundenZeilen({ geleistet: [ein(2), ein(3)], geplant: [ein(10)] }, { jetzt: JETZT });
+    expect(z.geleistet.map((r) => r.tm)).toEqual(["03.11.", "02.11."]);
+    expect(L.monatSumme(z, "2026-11")).toEqual({ net: 960, n: 2, plan: 480 });
+    expect(L.monateFuer(z, JETZT)).toEqual(["2026-11"]);
+    expect(L.kwVon("2026-11-02")).toBe(45);
+    expect(L.kwVon("2026-01-05")).toBe(2);
+    const ws = L.wochenBalken([{ monday: "2026-11-02", net: 600, plan: 300 }], JETZT);
+    expect(ws[0]).toMatchObject({ kw: 45, v: 600, plan: 300, cur: true });
+  });
+  it("⑦ la géométrie reste dans le cadre, même au-delà de 48 h", () => {
+    const g = L.balkenGeometrie([{ v: 70 * 60, plan: 0 }, { v: 0, plan: 10 * 60 }]);
+    for (const b of g.balken) { expect(b.yp).toBeGreaterThanOrEqual(16); expect(b.x + b.w).toBeLessThanOrEqual(320); }
+  });
+});
+
+describe("MaStundenV5 · l'écran", () => {
+  const teil = { geleistet: [ein(2), ein(3, { sp: { echt: 480, istZeit: true, gemessen: true, von: "07:00", bis: "15:30", abrechnung: null } })], geplant: [ein(10)] };
+  const urlaub = { jahr: 2026, anspruch: 24, genommen: 13, gebucht: 14, verdraengt: 1, uebertrag: 0, rest: 11, saldo: 210, gutschrift: 960, vertragH: 40, kontoLabel: "8 abgeschlossene Wochen" };
+  const html = (p) => renderToStaticMarkup(<MaStundenV5 teil={teil} urlaub={urlaub} jetzt={JETZT} {...p}/>);
+
+  it("⑧ héros, compteurs, Verlauf, Urlaub — dans l'ordre de la maquette", () => {
+    const h = html({ proWoche: [{ monday: "2026-11-02", net: 960, plan: 0 }], gesamt: { label: "seit 14.09.", net: 960 } });
+    expect(h).toMatch(/<h2>16:00 <small>h<\/small><\/h2>/);
+    expect(h).toContain("+3:30 h");
+    expect(h).toMatch(/seit 14\.09\.: 16:00 h/);
+    const ordre = ["s5-hero", "s5-kpis", "ma-stunden-graph", "mitarbeiter-stunden-verlauf", "mitarbeiter-stunden-urlaub"].map((k) => h.indexOf(k));
+    expect(ordre.every((x, i) => x > 0 && (i === 0 || x > ordre[i - 1]))).toBe(true);
+    expect([...h.matchAll(/data-quelle="([a-z]+)"/g)].map((m) => m[1])).toEqual(["geplant", "ist", "plan"]);
+    expect(h).toMatch(/data-testid="ma-stunden-kpi-fehlt"[^>]*>.*?<b>1<\/b>/);
+    expect(h).toContain(L.QUELLE.plan[0]);
+  });
+
+  it("⑨ Nur-Ansicht (onUrlaub null) : pas de « Urlaub beantragen » ; sinon le bouton est là", () => {
+    expect(html({})).not.toContain("ma-stunden-urlaub-beantragen");
+    expect(html({ onUrlaub: () => {} })).toContain("ma-stunden-urlaub-beantragen");
+  });
+
+  it("⑩ feuille du jour : Ist fehlt → « Zeiten erfassen » ; mois clos → aucune correction ; corrigé → abgerechnet en dernier", () => {
+    const z = L.stundenZeilen(teil, { jetzt: JETZT });
+    const fehlt = z.geleistet.find((r) => r.quelle === "plan");
+    const a = renderToStaticMarkup(<TagBlatt r={fehlt} zu={false} onClose={() => {}} onZuSchicht={() => {}}/>);
+    expect(a).toContain("Ist-Zeit fehlt. Bis dahin zählt der Plan.");
+    expect(a).toContain("ma-stunden-erfassen");
+    const b = renderToStaticMarkup(<TagBlatt r={fehlt} zu onClose={() => {}} onZuSchicht={() => {}}/>);
+    expect(b).toContain("ma-stunden-monat-zu");
+    expect(b).not.toContain("ma-stunden-erfassen");
+    const korr = L.zeileVon(ein(4, { sp: { echt: 540, istZeit: true, gemessen: true, von: "07:00", bis: "17:10", abrechnung: { minuten: 540, label: "Lohnbuchhaltung", text: "Ende laut LN 16:45" } } }), { jetzt: JETZT });
+    const c = renderToStaticMarkup(<TagBlatt r={korr} zu={false} onClose={() => {}} onZuSchicht={() => {}}/>);
+    expect(c).toMatch(/<div class="on"><small>Abgerechnet<\/small><b>9:00 h<\/b>/);
+    expect(c).not.toContain("Im Plan öffnen");
+  });
+
+  it("⑪ aucun calcul de paie dans le module (le reflet vient de MaStunden)", () => {
+    const src = readFileSync(join(process.cwd(), "src/modules/ma/MaStundenV5.jsx"), "utf8") + readFileSync(join(process.cwd(), "src/modules/ma/maStundenV5Logik.js"), "utf8");
+    const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(code).not.toMatch(/\b(istEinsatz|spiegelFuer|netMinutes|lohnVoll|urlaubRest)\b/);
+    expect(src).not.toMatch(/z-index/);
+  });
+});

@@ -18,6 +18,7 @@ import { schichtEnde, istGeleistet, maStundenZeitraum, maStundenTeilen,
   wocheImZeitraum, MA_STUNDEN_WOCHEN } from "../maStundenZeitraum.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const V5 = readFileSync(new URL("../../ma/MaStundenV5.jsx", import.meta.url), "utf8") + readFileSync(new URL("../../ma/maStundenV5Logik.js", import.meta.url), "utf8");   // d-1 (07.11) : le rendu de MaStunden vit dans le module
 const PIA = "Pia Prüfstand";
 
 /** Eine Woche mit Pia an den Tagen `tage`, 07:00–15:00. */
@@ -120,18 +121,23 @@ describe("das Schirm liest die Teilung", () => {
   it("Kopf, Gesamt, Wochen, Monate, Tag-Liste und Konto gehen durch maStundenTeilen", () => {
     expect(APP).toContain("const teil=useMemo(()=>maStundenTeilen(all,new Date(jetztMin*60000)),[all,jetztMin]);");
     expect(APP).toContain("const qNet=teil.imZeitraum.reduce((s,e)=>s+e.sp.echt,0);");
-    expect(APP).toContain("const monat=teil.geleistet.filter(e=>monthKey(e.date)===mkNow);");
-    expect(APP).toContain("const proTag=useMemo(()=>{const m={};teil.geleistet.forEach(");
+    // d-1 (07.11.2026) : Kopf (mois), Tag-Liste et Monate sont rangés par MaStundenV5 depuis LE MÊME `teil`.
+    expect(APP).toContain("return(<MaStundenV5 teil={teil} karte={befund} proWoche={proWoche} gesamt={{label:zr.label,net:qNet}}");
+    expect(V5).toContain("stundenZeilen(teil, { karte, jetzt: nun })");
+    expect(V5).toContain("const geleistet = (t.geleistet || []).map(");
+    expect(V5).toContain("const sum = monatSumme(zeilen, mk);");
     expect(APP).toContain(".filter(r=>wocheImZeitraum(r.monday,teil.zeitraum));},[data,teil]);");
-    expect(APP).toContain("const proMonat=useMemo(()=>{const m={};teil.imZeitraum.forEach(");
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");
     expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");
   });
   it("der Zeitraum steht am Schirm, die Zukunft heißt „geplant“", () => {
-    expect(APP).toContain('{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h');
-    expect(APP).toContain('data-testid="ma-stunden-geplant"');
-    expect(APP).toContain('data-testid="ma-stunden-tag-geplant"');
+    expect(APP).toContain("gesamt={{label:zr.label,net:qNet}}");
+    expect(V5).toContain('{tt("Gesamt")} {gesamt.label}: {fmtH(gesamt.net)} h');
+    expect(V5).toContain('data-testid="ma-stunden-geplant"');
+    expect(V5).toContain('geplant: ["geplant", "p"]');
+    expect(V5).toContain('if (geplant) return heute ? "heute" : "geplant";');
     expect(APP).toContain('+" · "+zr.kontoLabel;');
     expect(APP).not.toContain('{tt("Gesamt")} {fmtH(qNet)} h</div>');
+    expect(V5).not.toContain('{tt("Gesamt")} {fmtH(gesamt.net)} h</div>');
   });
 });

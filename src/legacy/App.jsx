@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; const MaStundenV5=faul(()=>import("../modules/ma/MaStundenV5.jsx"));   // d-1 Stunden v5 (A, gt6m, 07.11) : MaStundenV5 = le rendu de MaStunden, chiffres faits ici
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -21232,7 +21232,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
     sGet("state:antraege",[]).then(l=>{if(ok)setAntraegeU(Array.isArray(l)?l:[]);}).catch(()=>{});
     sGet("state:buero",[]).then(l=>{if(ok)setBueroU(Array.isArray(l)?l:[]);}).catch(()=>{});
     return()=>{ok=false;};},[vwMa.urlaubKonto]);
-  const[seg,setSeg]=useState("woche");
+  // d-1 (07.11) : le segment Tag/Woche/Monat vit dans MaStundenV5.
   // n°320 — ses HEURES. 22.10, ordre de Wilfrid (volet 3) : chaque Einsatz
   // porte son REFLET (`sp` : minutes que la paie retient, badge Ist/korrigiert)
   // — `spiegelFuer` tranche par le MÊME arbitre que la paie (istEinsatz).
@@ -21240,50 +21240,31 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt)
     .map(e=>({...e,sp:spiegelFuer(e,befund)})),[data,name,befund]);
   const jetztMin=Math.floor(Date.now()/60000);const teil=useMemo(()=>maStundenTeilen(all,new Date(jetztMin*60000)),[all,jetztMin]);const zr=teil.zeitraum;const qNet=teil.imZeitraum.reduce((s,e)=>s+e.sp.echt,0);   // W1-i (Audit 03-H1/03-M4) : geleistet = Schicht beendet, Zukunft = « geplant » ; Gesamt, Wochen, Monate und Stundenkonto über einen FESTEN, genannten Zeitraum
-  const mkNow=monthKey(new Date());
-  const monat=teil.geleistet.filter(e=>monthKey(e.date)===mkNow);
-  const mNet=monat.reduce((s,e)=>s+e.sp.echt,0);const mPlan=teil.geplant.filter(e=>monthKey(e.date)===mkNow).reduce((s,e)=>s+e.sp.echt,0);
+  // d-1 (07.11) : le héros du mois (Netto, Einsätze, geplant +) est rangé par MaStundenV5
+  // depuis `teil` — mêmes Einsätze reflétés (`sp.echt`), même règle « geleistet = Schicht
+  // beendet », avec une navigation de mois (maquette v22).
   // n°321 (perMA indexé par NOM : une espace finale et le Verlauf tombait à
   // 0:00 sous un en-tête à 15:00) puis 22.10, ordre de Wilfrid (volet 3) : le
   // Verlauf se regroupe depuis `all` — la MÊME liste refletée que l'en-tête.
   const proWoche=useMemo(()=>{const je={},pl={};teil.imZeitraum.forEach(e=>{const o=je[e.wi]=je[e.wi]||{n:0,net:0};o.n++;o.net+=e.sp.echt;});teil.geplant.forEach(e=>{pl[e.wi]=(pl[e.wi]||0)+e.sp.echt;});
     return data.weeks.map((w,i)=>({tag:w.tag,label:weekLabel(w),monday:w.monday,n:je[i]?je[i].n:0,net:je[i]?je[i].net:0,plan:pl[i]||0})).filter(r=>wocheImZeitraum(r.monday,teil.zeitraum));},[data,teil]);
-  const proPlan=useMemo(()=>{const m={};teil.geplant.forEach(e=>{const k=isoDay(e.date);const o=m[k]=m[k]||{date:e.date,net:0,bst:new Set()};o.net+=e.sp.echt;o.bst.add(e.baustelle);});return Object.values(m).sort((a,b)=>a.date-b.date).slice(0,7);},[teil]);const proTag=useMemo(()=>{const m={};teil.geleistet.forEach(e=>{const k=isoDay(e.date);
-    const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set(),ist:0,abr:0,ziel:{wi:e.wi,block:e.block,tag:e.tag}};o.net+=e.sp.echt;o.n++;o.bst.add(e.baustelle);if(e.sp.abrechnung)o.abr++;else if(e.sp.istZeit)o.ist++;});
-    return Object.values(m).sort((a,b)=>b.date-a.date).slice(0,21);},[teil]);
-  const proMonat=useMemo(()=>{const m={};teil.imZeitraum.forEach(e=>{const k=monthKey(e.date);
-    const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.sp.echt;o.n++;});
-    return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[teil]);
-  return(<div data-anker="mitarbeiter-stunden">
-    <div className="geld-hero">
-      <div className="gh-l" data-anker="ma-stunden-kopf">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
-      <div className="gh-v">{fmtH(mNet)} h</div>
-      <div className="gh-m">{monat.length} {tt("Einsätze")}{mPlan>0&&<span data-testid="ma-stunden-geplant"> · {tt("geplant")} {fmtH(mPlan)} h</span>} · <span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
-    </div>
-    <div className="seg2 wide">
-      {[["tag",tt("Tag")],["woche",tt("Woche")],["monat",tt("Monat")]].map(([id,l])=>(
-        <button key={id} className={seg===id?"on":""} onClick={()=>setSeg(id)}>{l}</button>))}
-    </div>
-    <Sec n="⏱" t="VERLAUF" sub={`Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Gezählt wird erst, wenn die Schicht vorbei ist; künftige Schichten stehen als „geplant“. Woche und Monat: ${zr.label}. Storniert & unbezahlte Ausfälle zählen nicht.`}>
-      {seg==="tag"&&<>{proPlan.map(r=>(<div key={"p"+isoDay(r.date)} className="drow dim" data-testid="ma-stunden-tag-geplant"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span><span className="grow fns">{[...r.bst].join(" · ")}<span className="wchip">{tt("geplant")}</span></span><span className="mono">{fmtH(r.net)} h</span></div>))}{proTag.length?proTag.map(r=>(
-        <div key={isoDay(r.date)} className="drow" role={onZuSchicht?"button":undefined} tabIndex={onZuSchicht?0:undefined} data-testid="ma-stunden-tag-zeile" title={onZuSchicht?tt("Im Plan öffnen, um die Zeiten zu korrigieren"):undefined} style={onZuSchicht?{cursor:"pointer"}:undefined} onClick={onZuSchicht?()=>onZuSchicht(r.ziel):undefined} onKeyDown={onZuSchicht?(ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onZuSchicht(r.ziel);}}):undefined}><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
-          <span className="grow fns">{[...r.bst].join(" · ")}{r.abr?<span className="wchip amber" title={tt("Stunden vom Lohn-Manager abgerechnet")}>{tt("korrigiert")}</span>:r.ist?<span className="wchip green">{tt("Ist")}</span>:null}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>}</>}
-      {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
-        <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
-          <span className="fns">{r.n} {tt("Einsätze")}{r.plan>0&&<span className="wchip">+{fmtH(r.plan)} h {tt("geplant")}</span>}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>)}
-      {seg==="monat"&&(proMonat.length?proMonat.map(r=>(
-        <div key={r.mk} className="drow"><span className="grow b">{monthLabel(r.mk)}</span>
-          <span className="fns">{r.n} {tt("Einsätze")}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
-    </Sec>
-    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
-      <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
-      <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
-      <div className="spark-legend"><span>{proWoche[0]?.tag||""}</span><span>{proWoche[proWoche.length-1]?.tag||""}</span></div></Sec>
-    <Sec n="U" t="URLAUB & STUNDENKONTO">
-      {(()=>{const ma=maByName(sd,name);
+  // d-1 (07.11) : Verlauf Tag (geplant puis geleistet) et Monat sont rangés par
+  // MaStundenV5 (maStundenV5Logik.js · stundenZeilen, monatSumme) depuis `teil` ; la
+  // source de chaque ligne y est nommée dans l ordre de la paie : abgerechnet, Ist,
+  // wird geprüft (relevé pas « ok », la paie garde le plan), Ist fehlt, geplant.
+  // `proWoche` ci-dessus reste ici : c est la même liste qu avant, pour le graphe
+  // « Netto je Woche » et le Verlauf Woche.
+  // ============================================================
+  //  07.11.2026 · d-1 « Stunden v5 » (MA v22, jetons gt6m + xh7c de A) —
+  //  L'ÉCRAN PASSE À `modules/ma/MaStundenV5.jsx`, LES CHIFFRES RESTENT ICI.
+  //  Le bloc Urlaub & Stundenkonto ci-dessous est celui qui vivait dans le
+  //  JSX (JOSAN-P1-040, n°73, n°215, n°235, AUD-D20-G5-008), déplacé tel
+  //  quel hors du rendu : mêmes lectures, mêmes fonctions, aucun recalcul.
+  //  Le module ne reçoit que des nombres faits et le reflet `sp` de chaque
+  //  Einsatz ; il range les lignes (Ist · abgerechnet · wird geprüft ·
+  //  Ist fehlt · geplant) dans l'ordre de la paie.
+  // ============================================================
+      const ma=maByName(sd,name);
         // AUDIT 06.08 (JOSAN-P1-040) — ce bloc REFAISAIT tout le calcul des
         // congés, et se trompait sur les quatre paramètres :
         //  · le droit venait de `ma.urlaubTage || sd.urlaubTage || 25`, un
@@ -21346,36 +21327,55 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
         const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,feiertage:feiertageZeitraum(sd,isoDay(zr.von),isoDay(zr.kontoBis))}),zr.kontoBis,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`)+" · "+zr.kontoLabel;/* 04.11.2026 · AUD-D20-G5-008 : le Soll compte les semaines SERVIES (stundenkontoSoll) — le dire */const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
         const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;   // Audit 03-M1 : Urlaub, Krank, Feiertag in einer geleisteten Woche werden gutgeschrieben (1/5 der Vertragswoche je Werktag ohne Schicht)
-        return(<>
-          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
-          <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
-            {genU.verdraengt>0&&<span className="wchip" style={{marginLeft:6}}
-              title={genU.tage.map(t=>t.tag+" → "+t.statt).join(" · ")}>
-              {tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</span>}</span></div>
-          {/* ============================================================
-              14.08 · DÉFAUT n°132 — DEUX DATES POUR LE MÊME DROIT, SUR LE
-              MÊME ÉCRAN.
-              Cette ligne annonçait « verfällt 31.03 » ; la note quatre lignes
-              plus bas dit « verfällt am 30.03 ». La logique, elle, ne connaît
-              qu'une date :
-                  uebertragGueltig → now < `${jahr}-03-30T00:00:00`
-              Le report expire donc le 30 mars AU MATIN. Un Mitarbeiter qui lit
-              « 31.03 » sur SON écran peut poser un jour le 30 en croyant son
-              report encore valable, et découvrir qu'il a été décompté de son
-              droit courant. Sur un solde de congés, un jour d'écart est un
-              litige, pas une coquille.
-              Le code le savait — le commentaire du §7165 note déjà : « le
-              Verfall tombait au 31.03, le Cahier dit le 30.03 ». La logique a
-              été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
-              ============================================================ */}
-          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("gilt bis")} 31.03.{yr})</span></span><span className="mono" style={{color:kvFarbe(C.amber)}}>+{uebertrag} {tt("Tage")}</span></div>}
-          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?kvFarbe(C.amber):"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
-          <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
-            <span className="grow b" data-testid="stundenkonto-label">{tt("Stundenkonto —")} {skLbl}</span>{gs.minuten>0&&<span className="wchip" data-testid="stundenkonto-gutschrift" title={gs.tage.map(t=>t.tag+" "+tt(t.art)).join(" · ")}>{tt("inkl. Gutschrift")} {fmtH(gs.minuten)} h ({gs.tage.length} {tt("Tage")} {tt("Urlaub/Krank/Feiertag")})</span>}
-            <span className="b" style={{color:saldo>=0?"var(--green)":kvFarbe(C.red)}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>{skFehlt}
-          <div className="hint">{tt("Resturlaub aus dem Vorjahr gilt bis 31.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
-        </>);})()}</Sec>
-  </div>);
+  const urlaubV5={jahr:yr,anspruch:anz.wert==null?null:total,genommen:usedThis,gebucht:genU.gebucht,verdraengt:genU.verdraengt,verdraengtTitel:genU.tage.map(t=>t.tag+" → "+t.statt).join(" · "),
+    uebertrag,rest:restA.unbekannt?null:rest,restUnbekannt:!!restA.unbekannt,saldo,gutschrift:gs.minuten,gutschriftTitel:gs.tage.map(t=>t.tag+" "+tt(t.art)).join(" · "),
+    vertragH:sk.fehlt?ziel:sk.von,kontoLabel:skLbl,hinweis:skFehlt||null,kontoNet};
+  return(<MaStundenV5 teil={teil} karte={befund} proWoche={proWoche} gesamt={{label:zr.label,net:qNet}} urlaub={urlaubV5}
+    onZuSchicht={onZuSchicht}/>);   // pas d onUrlaub : onglet en LECTURE (n303 ⑳), voir RENDU d-1
+  // Lignes libérées par d-1 (App.jsx reste à 22520, condition de A) : l'ancien
+  // rendu (geld-hero, seg2, Sec VERLAUF / NETTO-STUNDEN JE WOCHE / URLAUB &
+  // STUNDENKONTO) est remplacé par MaStundenV5 ; l'historique git le garde.
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
 }
 
 // ---------- MA · CHAT (Schicht-Team + Disposition) ----------

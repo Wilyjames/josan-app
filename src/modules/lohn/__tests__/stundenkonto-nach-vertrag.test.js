@@ -12,6 +12,7 @@ import { vertragsWochenstunden, stundenkontoSoll, wochenstundenSetzen, wochenstu
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const APP = lies("../../../legacy/App.jsx");
+const V5 = readFileSync(new URL("../../ma/MaStundenV5.jsx", import.meta.url), "utf8") + readFileSync(new URL("../../ma/maStundenV5Logik.js", import.meta.url), "utf8");   // d-1 (07.11) : le rendu de MaStunden vit dans le module
 const ED = lies("../components/VertragsWochenstunden.jsx");
 
 const ANNA = { id: "m1", name: "Anna", vertrag: "vollzeit_168" };
@@ -76,9 +77,11 @@ describe("les écrans", () => {
     expect(APP).toContain('`${tt("Vertrag")} ${String(sk.von).replace(".",",")}');
     expect(APP).toContain('${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`');   // AUD-D20-G5-008 (04.11.2026)
     expect(APP).toContain('${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel}');
-    expect(APP).toContain('{tt("Stundenkonto —")} {skLbl}</span>');
+    expect(APP).toContain("kontoLabel:skLbl");   // d-1 : le libellé fait ici, affiché par MaStundenV5
+    expect(V5).toContain('{tt("Stundenkonto")} · {u.kontoLabel}</span>');
     expect(APP).toContain('const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen');
-    expect(APP).toContain("{skFehlt}");
+    expect(APP).toContain("hinweis:skFehlt||null");
+    expect(V5).toContain("{u.hinweis}");
   });
   it("Stundenlöhne : l'éditeur suit la garde d'écriture de la paie (lohnSperre), marqué pour W4", () => {
     expect(APP).toContain("<VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal}");

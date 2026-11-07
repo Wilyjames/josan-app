@@ -397,6 +397,11 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const corps = APP.slice(APP.indexOf("function MaStunden"), APP.indexOf("function MaChat"));
     expect(corps).toMatch(/spiegelFuer\(e,befund\)/);
     expect(corps).not.toMatch(/Repository\.|sSet\(/);
+    // d-1 (07.11.2026) : le rendu passe à MaStundenV5 — même règle : il LIT
+    // (befund.istFuer, abschlussRepository.istGeschlossen) et n'écrit jamais.
+    expect(corps).toMatch(/<MaStundenV5 teil=\{teil\} karte=\{befund\}/);
+    const V5 = readFileSync(new URL("../../modules/ma/MaStundenV5.jsx", import.meta.url), "utf8") + readFileSync(new URL("../../modules/ma/maStundenV5Logik.js", import.meta.url), "utf8");
+    expect(V5).not.toMatch(/sSet\(|Repository\.(?!istGeschlossen)|mutiere|schreib[A-Z(]/);
   });
 });
 
