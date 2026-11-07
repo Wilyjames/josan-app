@@ -140,7 +140,7 @@ export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
   return [
     { k: "kontakte", ic: "👥", t: "Kontakte", s: kontakte.map((k) => k.name || k.rolle).filter(Boolean).slice(0, 3).join(" · ") || "—", n: kontakte.length, ziel: "sakra-mappe-kontakt" },
     { k: "hinweise", ic: "ℹ️", t: "Hinweise", s: hinweise.map((h) => h.text || h.titel).filter(Boolean).slice(0, 2).join(" · ") || "—", n: hinweise.length, ziel: "sakra-mappe-hinweis" },
-    { k: "massnahme", ic: "🏗", t: "Maßnahme & Sicherung", s: [e.kunde, e.anr ? "A-Nr. " + e.anr : "", e.funktion].filter(Boolean).join(" · ") || "—", n: 0, ziel: "sakra-mappe-fakten" },
+    { k: "massnahme", ic: "🏗", t: "Arbeit & Sicherung", s: [e.kunde, e.anr ? "A-Nr. " + e.anr : "", e.funktion].filter(Boolean).join(" · ") || "—", n: 0, ziel: "sakra-mappe-fakten" },
     { k: "dokumente", ic: "📄", t: "Dokumente", s: doks.map((d) => d.wort || d.titel).filter(Boolean).slice(0, 4).join(", ") || "—", n: zuUnterschreiben || doks.length, dringend: zuUnterschreiben > 0, ziel: "sakra-mappe-dokument" },
     { k: "material", ic: "📦", t: "Material", s: erwartet ? `${erwartet} Positionen` : "—", n: erwartet, ziel: "sakra-mappe-material-erwartet" },
     { k: "chat", ic: "💬", t: "Schicht-Chat " + (e.baustelle || ""), s: "in Team", n: chatUngelesen, dringend: chatUngelesen > 0, ziel: null },

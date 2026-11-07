@@ -36,3 +36,21 @@ describe("Heute · héros après la Schicht", () => {
     expect(held).toContain('onUnterschrift={zeige(\'[data-anker="sakra-mappe-zur-unterschrift"]\')}');
   });
 });
+
+describe("Alles zur Schicht · libellé de la maquette v22", () => {
+  it("le panneau s'appelle « Arbeit & Sicherung » (maquette info())", async () => {
+    const { alleszurSchichtZeilen } = await import("../logic.js");
+    const z = alleszurSchichtZeilen({ einsatz: { baustelle: "BS-014", kunde: "K" } });
+    expect(z.find((x) => x.k === "massnahme").t).toBe("Arbeit & Sicherung");
+  });
+});
+
+describe("Profil · « Ersteinrichtung ansehen » ouvre le tutoriel de l'en-tête", () => {
+  const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+  it("MaProfil reçoit onTutorial, le bouton l'appelle ; aucun nouvel écran ; 22520 lignes", () => {
+    expect(app).toMatch(/<MaProfil [^\n]*onTutorial=\{onTutorial\?\(\)=>onTutorial\("profil"\):null\}/);
+    expect(app).toMatch(/function MaProfil\(\{[^\n]*onProfilwahl=null,onTutorial=null/);
+    expect(app).toMatch(/data-anker="ma-profil-tutorial" onClick=\{onTutorial\}>🎓 \{tt\("Ersteinrichtung ansehen"\)\}/);
+    expect(app.split("\n").length - 1).toBe(22520);
+  });
+});

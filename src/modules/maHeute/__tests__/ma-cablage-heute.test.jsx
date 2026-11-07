@@ -116,7 +116,7 @@ describe("Heute · écrans", () => {
     expect(alleszurSchichtZeilen(ms).map((z) => z.k)).toEqual(["kontakte", "hinweise", "massnahme", "dokumente", "material", "chat"]);
     const html = renderToStaticMarkup(<AllesZurSchicht ms={ms} onChat={() => {}} />);
     expect((html.match(/heute\.alles-zur-schicht\.zeile/g) || []).length).toBe(6);
-    expect(html).toContain("Maßnahme &amp; Sicherung");
+    expect(html).toContain("Arbeit &amp; Sicherung");
   });
   it("⑥ une ligne ouvre son PANNEAU (maquette v22) : contacts, Maßnahme, documents", () => {
     const ms = { einsatz: { baustelle: "BS-014", kunde: "DB", anr: "A-2291", funktion: "150", treffpunkt: "Ladestraße" },
