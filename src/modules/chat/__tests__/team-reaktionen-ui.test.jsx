@@ -93,6 +93,10 @@ describe("réactions · écran", () => {
     const { BAUSTELLEN_CHAT_CSS } = await import("../../../styles/baustellenChat.js");
     expect(BAUSTELLEN_CHAT_CSS).toMatch(/\.rk-leiste\{position:fixed;[^}]*bottom:calc\(84px \+ env\(safe-area-inset-bottom,0px\)\);[^}]*max-width:calc\(100vw - 24px\)/);
     expect(BAUSTELLEN_CHAT_CSS).toContain("@media(max-width:340px){.rk-wahl{min-width:34px}}");
+    // rmqa : rien de flottant au-dessus de .modal-bg (z 50, styles.js:878) ; au-dessus du FAB Team (45).
+    const z = Number(/\.rk-leiste\{position:fixed;z-index:(\d+)/.exec(BAUSTELLEN_CHAT_CSS)[1]);
+    expect(z).toBeGreaterThan(45);
+    expect(z).toBeLessThan(50);
     const hook = lies("../useReaktionen.js");
     expect(hook).toContain('document.addEventListener("pointerdown", weg, true);');
     expect(hook).toContain('if (e.key === "Escape") setOffen(null);');
