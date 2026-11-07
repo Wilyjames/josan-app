@@ -1,0 +1,32 @@
+{
+  "familie": "tor-kraftstoffRepository-anfrageWiederOeffnen",
+  "schirm": "fuel",
+  "braucht": [
+    "anfrageId",
+    "grund"
+  ],
+  "toren": [
+    "kraftstoffRepository.anfrageWiederOeffnen"
+  ],
+  "schritte": [
+    {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+    },
+    {
+      "klick": "kraftstoff.reiter-anfragen",
+      "nav": true
+    },
+    {
+      "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] button:has-text(\"Entscheidung zurücknehmen\")"
+    },
+    {
+      "fuelle": "[data-anfrage=\"${eingabe.anfrageId}\"] .kf-lt-form textarea",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] .kf-lt-form .bst-ok"
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/kraftstoff/components/LeitstandAnfragen.jsx:284 clef de rangée ; modules/kraftstoff/components/LeitstandAnfragen.jsx:446 bouton « ↩ Entscheidung zurücknehmen » (sans ancre ; libellé tt() allemand) ; modules/kraftstoff/components/LeitstandAnfragen.jsx:447 ouvre le formulaire revision ; modules/kraftstoff/components/LeitstandAnfragen.jsx:234 tuWiederOeffnen : pas de frage(), l'écriture part au clic. Le bouton n'a pas d'ancre : sélecteur par libellé allemand, dans la rangée (clef data-anfrage). Dette : demander à l'app une ancre data-anker sur ce bouton. RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; le gabarit est correct dans sa forme, il attend que K4 pose l'id réel (même règle que les gabarits CET-S3 du 15.10)."
+}

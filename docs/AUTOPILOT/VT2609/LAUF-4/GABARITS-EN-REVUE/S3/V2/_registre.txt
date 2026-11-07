@@ -1,0 +1,9 @@
+{
+  "kraftstoffRepository.belegverlustZuruecknehmen": { "etat": "ecrit" },
+  "kraftstoffRepository.bewegungStornieren": { "etat": "ecrit" },
+  "kraftstoffRepository.pruefungWiederOeffnen": { "etat": "ecrit" },
+  "kraftstoffRepository.tankbelegWiederherstellen": { "etat": "ecrit" },
+  "kraftstoffRepository.rueckzahlungWiederOeffnen": { "etat": "ecrit" },
+  "kraftstoffRepository.ablehnen": { "etat": "ecrit" },
+  "kraftstoffRepository.anfrageWiederOeffnen": { "etat": "ecrit" }
+}
