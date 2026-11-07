@@ -607,6 +607,7 @@
   "20261107100000",
   "20261107100100",
   "20261107100200",
+  "20261107100300",
   "20261107115000",
   "20261107115100",
   "20261107115200",
@@ -4750,7 +4751,7 @@
    "kv_lese_paritaet(p_domaene text, p_anwenden boolean)": "3cfc5a97b74d1b31e0bb6863b573ac42",
    "kv_madok_id(p text)": "a6da41cefa1a093153ab99c7c4551690",
    "kv_mitarbeiter_id(p_quelle text)": "20565f8c43c0538f137fe0572f693abe",
-   "kv_paritaet_lesen()": "9a105f49c6f522db87a207b1f2da0c1f",
+   "kv_paritaet_lesen()": "b971d7107c9db3c26153672fefc7aa45",
    "kv_spiegel_an(p_domaene text)": "c40afab57eda545aad60414835a39193",
    "kv_spiegel_angleichen(p_domaene text, p_anwenden boolean)": "9147a14df7395d24c20cffffffcb47b6",
    "kv_spiegel_ausloeser_bauen()": "e0243c4d6582a6340b57bdbdd3c60630",
@@ -11829,5 +11830,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-07T19:25:34.661Z"
+ "gelesen_am": "2026-11-07T22:05:18.351Z"
 }
