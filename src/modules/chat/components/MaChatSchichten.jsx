@@ -28,6 +28,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
+import { useTabbarHoehe } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
@@ -417,6 +418,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     el.click();
   };
   const endRef = useRef(null);
+  const eingabeRef = useTabbarHoehe();   // MJ-T2 : la saisie colle au-dessus de la barre fixe
   const anzahl = konv.list.length;
 
   // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
@@ -753,7 +755,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       ) : nurLesen ? (
         <div className="chat-note">{tt(MA_ANSICHT_SPERRWORT)}</div>
       ) : (
-        <div className="chat-input big">
+        <div className="chat-input big ma-chat-eingabe" ref={eingabeRef}>
           {/* 03.09.2026 — R16 ② : un envoi refusé se DIT, et le brouillon reste.
               Les deux mots existent déjà à l'écran (l.243, l.247) : aucun texte
               neuf n'entre ici, donc aucune phrase allemande sans ses cinq
