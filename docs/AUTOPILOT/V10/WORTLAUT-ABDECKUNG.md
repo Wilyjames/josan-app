@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-07 04:10.
+Compile le 2026-11-07 08:59.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 529 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 130 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 529, 129 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -48,7 +48,6 @@ n'a pas d'autre preuve possible — mais ce n'est pas une preuve qu'on peut
 aller lire, et le compte ne doit pas monter en silence.
 
 11 · PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO
-12 · PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé
 14 · BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box :
 16 · RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et
 21 · IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX
@@ -187,7 +186,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | code | — | 1 | — |
 | 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | code | — | 1 | — |
 | 11 | PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO | Revier seul | R12 | 0 | — |
-| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | Revier seul | R24 | 0 | — |
+| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | code | R24 | 2 | — |
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | Revier seul | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
@@ -237,7 +236,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 61 | LN : PAS DE VORSCHLAG SANS UPLOAD — ZEITRAUM PAR LE SAKRA — | code | R2 | 3 | — |
 | 62 | LA WOCHEN-ÜBERSICHT OFFRE LE FUTUR SANS FIN. | code+dossier | R8 | 1 | R08 |
 | 63 | LES STATUTS REMONTENT AUSSI DANS LES LOHNS. | Revier seul | R1 | 0 | — |
-| 64 | KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT. | code | R4 | 3 | — |
+| 64 | KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT. | code | R4 | 4 | — |
 | 65 | LE NOUVEAU TEMPLATE DE LOHN REMPLACE COMPLÈTEMENT L'ANCIEN. | code | R1 | 3 | — |
 | 66 | UN BLOC DÉDIÉ AUX TEMPLATES/PDF — APRÈS LE MODULE LOHN. | Revier seul | R1 | 0 | — |
 | 67 | ENCHAÎNER TOUS LES BLOCS SANS S'ARRÊTER. | Revier seul | METHODE-v10 | 0 | — |
@@ -333,7 +332,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 164 | DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE- | code | R11 | 7 | — |
 | 165 | LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À | code+dossier | R7 | 2 | R07 |
 | 166 | UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR. | code | R11 | 6 | — |
-| 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | code | R17 | 3 | — |
+| 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | code | R17 | 8 | — |
 | 168 | LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE | code+dossier | R13 | 4 | R13 |
 | 169 | « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME. | code+dossier | R22 | 26 | R13 |
 | 170 | PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE | code+dossier | R12 | 12 | R12 R14 |
@@ -435,7 +434,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 20 | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 51 | — |
 | 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 25 | — |
-| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 26 | — |
+| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 27 | — |
 | 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | code | — | 6 | — |
 | 272 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La | code | LOHN (Fahrtzeit ist keine Arbeitszeit; Regel der Paie, Beweis im Lohn-Revier) | 1 | — |
 | 273 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON | code | — | 17 | — |
@@ -571,7 +570,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 23 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | code | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | code | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 1 | — |
-| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 27 | — |
+| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 28 | — |
 | 411 | LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 5 | — |
 | 412 | LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE E | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 413 | DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND | code | — | 6 | — |
@@ -598,7 +597,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | Revier seul | FENSTER-Import (w440-import: die Mappe aus Downloads) | 0 | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | code | — | 10 | — |
 | 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | code | — | 11 | — |
-| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | code | — | 7 | — |
+| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | code | — | 8 | — |
 | 438 | TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN | Revier seul | FENSTER-Koordination (alles Verbleibende auf einmal, durch parallele Agenten) | 0 | — |
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | Revier seul | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | code | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
