@@ -5646,7 +5646,7 @@
    "motif": "LA PREUVE EST LA VARIABLE, LUE : `t.art` est l'art d'un maillon du fil d'Ariane ; NavFaden.jsx:16 nomme les arts « gruppe » et « schirm » (wort(t) traduit leur texte), et la ligne 35 rend data-anker={\"nav.faden-\" + t.art} sur chaque maillon qui n'est pas la page courante. « nav.faden-schirm » est donc le maillon de l'écran. Remap relu le 05.11.2026 de faden-r2."
   }
  },
- "erzeugtAm": "2026-11-07T23:15:29.796Z",
+ "erzeugtAm": "2026-11-07T23:33:36.436Z",
  "gesten": 7873,
  "releve": 3698,
  "noms": 125,
