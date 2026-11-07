@@ -1,13 +1,27 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { gesendetAnsicht, schritt } from "../gesendetAnsicht.js";
+import { gesendetAnsicht, gesendetKarte, schritt } from "../gesendetAnsicht.js";
 
 describe("MA v22 · Gesendet", () => {
   it("3 étapes ; « In Bearbeitung » seulement si le serveur a un statut intermédiaire", () => {
-    expect(schritt("eingereicht")).toEqual({ st: 0, res: null });
-    expect(schritt("rueckfrage")).toEqual({ st: 1, res: null });
-    expect(schritt("genehmigt")).toEqual({ st: 2, res: "Genehmigt" });
+    expect(schritt("eingereicht").st).toBe(0);
+    expect(schritt("rueckfrage")).toEqual({ st: 1, res: null, mitte: "Rückfrage" });
+    expect(schritt("genehmigt")).toEqual({ st: 2, res: "Genehmigt", mitte: null });
     expect(schritt("abgelehnt").res).toBe("Abgelehnt");
+  });
+  it("les 9 statuts canoniques : étape et mot du serveur (abgezogen/entfallen ne sont plus « Eingereicht »)", () => {
+    const erwartet = {
+      beantragt: [0, null, null], kollege: [1, "Wartet auf Kollegen", null], pruefung: [1, "In Bearbeitung", null],
+      rueckfrage: [1, "Rückfrage", null], genehmigt: [2, null, "Genehmigt"], abgelehnt: [2, null, "Abgelehnt"],
+      abgezogen: [2, null, "Umgesetzt"], umgesetzt: [2, null, "Im Plan getauscht"], entfallen: [2, null, "Entfallen"],
+    };
+    for (const [status, [st, mitte, res]] of Object.entries(erwartet)) {
+      const k = gesendetKarte({ id: status, typ: "urlaub", status });
+      expect(k.st, status).toBe(st);
+      if (mitte) expect(k.schritte[1], status).toBe(mitte);
+      if (res) expect(k.schritte[2], status).toBe(res);
+    }
+    expect(gesendetKarte({ id: "x", status: "abgelehnt" }).abgelehnt).toBe(true);
   });
   it("liste : les miens, le plus récent d'abord, sans supprimés", () => {
     const l = [

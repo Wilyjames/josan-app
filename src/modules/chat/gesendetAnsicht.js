@@ -2,30 +2,39 @@
 // (Eingereicht → In Bearbeitung → Ergebnis). Modèle pur : aucune horloge, aucune écriture.
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
-const BEARBEITUNG = ["in_pruefung", "pruefung", "rueckfrage", "kollege"];
-const ERGEBNIS = { genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", erledigt: "Erledigt", storniert: "Storniert", uebernommen: "Übernommen" };
+import { ANTRAG_TIMELINE_WORT } from "../antraege/timeline.js";
+
+// Les 9 statuts canoniques (ANTRAG_TIMELINE_WORT) + les deux mots hérités (eingereicht, in_pruefung).
+// Étape 0 = Eingereicht ; étape 1 = encore entre des mains (le mot du serveur, ou « In Bearbeitung »
+// pour pruefung) ; étape 2 = le résultat, avec le mot du serveur — rien n'est inventé côté client.
+const ZWISCHEN = { pruefung: "In Bearbeitung", in_pruefung: "In Bearbeitung", kollege: ANTRAG_TIMELINE_WORT.kollege, rueckfrage: ANTRAG_TIMELINE_WORT.rueckfrage };
+const ERGEBNIS = {
+  genehmigt: ANTRAG_TIMELINE_WORT.genehmigt, abgelehnt: ANTRAG_TIMELINE_WORT.abgelehnt,
+  abgezogen: ANTRAG_TIMELINE_WORT.abgezogen, umgesetzt: ANTRAG_TIMELINE_WORT.umgesetzt, entfallen: ANTRAG_TIMELINE_WORT.entfallen,
+  erledigt: "Erledigt", storniert: "Storniert", uebernommen: "Übernommen",
+};
 const TITEL = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage" };
 
 const norm = (s) => String(s || "").trim().toLowerCase();
 export const schritt = (status) => {
   const s = norm(status);
-  if (ERGEBNIS[s]) return { st: 2, res: ERGEBNIS[s] };
-  if (BEARBEITUNG.includes(s)) return { st: 1, res: null };
-  return { st: 0, res: null };
+  if (ERGEBNIS[s]) return { st: 2, res: ERGEBNIS[s], mitte: null };
+  if (ZWISCHEN[s]) return { st: 1, res: null, mitte: ZWISCHEN[s] };
+  return { st: 0, res: null, mitte: null };
 };
 const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 export function gesendetKarte(a) {
-  const { st, res } = schritt(a.status);
+  const { st, res, mitte } = schritt(a.status);
   const von = datum(a.von), bis = datum(a.bis);
   const zeitraum = von && bis && von !== bis ? `${von} – ${bis}` : von || "";
   return {
     id: a.id,
     titel: TITEL[norm(a.typ)] || (a.typ ? String(a.typ) : "Antrag"),
     zeile: zeitraum,
-    schritte: ["Eingereicht", "In Bearbeitung", res || "Erledigt"],
+    schritte: ["Eingereicht", mitte || "In Bearbeitung", res || "Erledigt"],
     st,
-    abgelehnt: res === "Abgelehnt",
+    abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,
     am: datum(a.erstellt || a.ts),
   };
 }

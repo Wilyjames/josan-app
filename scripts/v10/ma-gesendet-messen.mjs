@@ -19,8 +19,8 @@ const messen = ({ vw }) => {
   const bl = document.querySelector('[data-anker="team.gesendet"]');
   if (!bl) return { da: false };
   if (!bl.querySelector("[data-anker='gesendet-karte']")) {
-    bl.innerHTML = [["Urlaubsantrag", "Do 19.11. – Fr 20.11. · gesendet 02.11.", 0, ""], ["Korrektur Fr 06.11. Pause laut Leistungsnachweis Nordring", "gesendet 07.11.", 1, ""], ["Urlaubsantrag", "Mo 23.11. – Fr 27.11. · gesendet 05.11.", 2, "no"]]
-      .map(([t, s, st, no]) => `<div class="mages-k" data-anker="gesendet-karte"><b>${t}</b><small>${s}</small><div class="mages-s">${["Eingereicht", "In Bearbeitung", no ? "Abgelehnt" : "Erledigt"].map((l, i) => `<span class="${i <= st ? "on" : ""} ${i === 2 && no ? "no" : ""}"><i></i>${l}</span>`).join("")}</div></div>`).join("");
+    const W = { beantragt: ["Eingereicht", 0], kollege: ["Wartet auf Kollegen", 1], pruefung: ["In Bearbeitung", 1], rueckfrage: ["Rückfrage", 1], genehmigt: ["Genehmigt", 2], abgelehnt: ["Abgelehnt", 2], abgezogen: ["Umgesetzt", 2], umgesetzt: ["Im Plan getauscht", 2], entfallen: ["Entfallen", 2] };   // les 9 statuts canoniques
+    bl.innerHTML = Object.entries(W).map(([k, [wort, st]]) => `<div class="mages-k" data-anker="gesendet-karte"><b>Urlaubsantrag Mo 23.11. – Fr 27.11. Nordring</b><small>gesendet 05.11. · ${k}</small><div class="mages-s">${["Eingereicht", st === 1 ? wort : "In Bearbeitung", st === 2 ? wort : "Erledigt"].map((l, i) => `<span class="${i <= st ? "on" : ""} ${i === 2 && wort === "Abgelehnt" ? "no" : ""}"><i></i>${l}</span>`).join("")}</div></div>`).join("");
   }
   const de = document.documentElement, r = bl.getBoundingClientRect();
   let rechts = 0;
@@ -40,6 +40,6 @@ for (const [w, h] of GROESSEN) {
   await p.close();
 }
 await b.close(); vite.kill();
-const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.block || r.rechts > 0 || r.karten !== 3);
+const schlecht = out.filter((r) => !r.da || r.ueber > 0 || r.block || r.rechts > 0 || r.karten !== 9);
 console.log(JSON.stringify({ groessen: GROESSEN.length, schlecht: schlecht.length }));
 process.exit(schlecht.length ? 1 : 0);
