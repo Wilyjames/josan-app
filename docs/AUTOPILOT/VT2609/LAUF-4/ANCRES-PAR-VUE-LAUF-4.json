@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T05:03:41.651Z",
+ "erzeugtAm": "2026-11-07T06:00:59.552Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3016,
+  "ancresDansLeCode": 3051,
   "vues": 77,
-  "ancresIntrouvables": 223,
-  "avecCandidate": 55,
+  "ancresIntrouvables": 224,
+  "avecCandidate": 56,
   "sansCandidate": 168,
-  "lecturesConcernees": 539,
-  "lecturesTotales": 13790
+  "lecturesConcernees": 543,
+  "lecturesTotales": 13848
  },
  "parVue": {
   "*dispo": [
@@ -799,39 +799,219 @@
     "zeile": 32
    },
    {
+    "anker": "dispoteam.anwesenheit",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 518
+   },
+   {
+    "anker": "dispoteam.art.",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 128
+   },
+   {
+    "anker": "dispoteam.arten",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "dispoteam.dringend",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 558
+   },
+   {
+    "anker": "dispoteam.emoji",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "dispoteam.emojis",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 59
+   },
+   {
     "anker": "dispoteam.fenster",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 258
+    "zeile": 657
+   },
+   {
+    "anker": "dispoteam.frage.antworten",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 543
+   },
+   {
+    "anker": "dispoteam.gruppe",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "dispoteam.gruppe.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "dispoteam.gruppe.autor",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 215
+   },
+   {
+    "anker": "dispoteam.gruppe.ehemalige",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "dispoteam.gruppe.senden",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "dispoteam.gruppe.status",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "dispoteam.gruppe.stumm",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "dispoteam.gruppe.zeile",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 100
    },
    {
     "anker": "dispoteam.kollege.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 29
+    "zeile": 60
+   },
+   {
+    "anker": "dispoteam.konten.ungeprueft",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 147
    },
    {
     "anker": "dispoteam.kopf",
     "datei": "src/modules/dispoteam/components/DispoTeamKopf.jsx",
-    "zeile": 43
+    "zeile": 80
    },
    {
     "anker": "dispoteam.nachricht.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 86
+    "zeile": 203
+   },
+   {
+    "anker": "dispoteam.neu-unten",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 533
+   },
+   {
+    "anker": "dispoteam.nur-lesen",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 534
+   },
+   {
+    "anker": "dispoteam.offline",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 561
+   },
+   {
+    "anker": "dispoteam.reagieren",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "dispoteam.reagieren.emojis",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "dispoteam.reaktion.vorschau",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "dispoteam.reaktionen.",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "dispoteam.schreibt",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 109
    },
    {
     "anker": "dispoteam.senden",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 233
+    "zeile": 572
+   },
+   {
+    "anker": "dispoteam.status",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "dispoteam.status.emojis",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "dispoteam.status.mein",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 609
+   },
+   {
+    "anker": "dispoteam.status.wahl",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "dispoteam.suche",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "dispoteam.tag",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 288
+   },
+   {
+    "anker": "dispoteam.verweis.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "dispoteam.verweis.wahl",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 265
+   },
+   {
+    "anker": "dispoteam.zahl",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 661
+   },
+   {
+    "anker": "dispoteam.zitat.",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "dispoteam.zitat.band",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "dispoteam.zurueckgezogen",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 205
    },
    {
     "anker": "dispoteam.zuruecknehmen.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 71
+    "zeile": 179
    },
    {
     "anker": "dispoteam.zuruecknehmen.grund.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 75
+    "zeile": 183
    },
    {
     "anker": "dokument.abgelehnt",
@@ -3621,32 +3801,27 @@
    {
     "anker": "start.push-blockiert",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 88
+    "zeile": 97
    },
    {
     "anker": "start.push-blockiert.ok",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 95
+    "zeile": 104
    },
    {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 162
-   },
-   {
-    "anker": "start.push-einladung.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 170
+    "zeile": 114
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 131
+    "zeile": 150
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 138
+    "zeile": 157
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -5783,32 +5958,27 @@
    {
     "anker": "start.push-blockiert",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 88
+    "zeile": 97
    },
    {
     "anker": "start.push-blockiert.ok",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 95
+    "zeile": 104
    },
    {
     "anker": "start.push-einladung",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 162
-   },
-   {
-    "anker": "start.push-einladung.ja",
-    "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 170
+    "zeile": 114
    },
    {
     "anker": "start.push-installieren",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 131
+    "zeile": 150
    },
    {
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
-    "zeile": 138
+    "zeile": 157
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -37220,6 +37390,59 @@
     ],
     "ancresDeLaVue": 0,
     "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   }
+  },
+  "einsatzleiter-plan-kasten-dupliquer": {
+   "plan": {
+    "gestes": [
+     "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+     "2026-11-28|mitarbeiter|falscher-akteur|chatRepository.bloeckeVerschieben#kontrolle",
+     "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
+     "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
+    ],
+    "ancresDeLaVue": 595,
+    "candidates": [
+     {
+      "anker": "einsatzleiter-plan-kasten-poser",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 11141
+     },
+     {
+      "anker": "assistent.plan-satz",
+      "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+      "zeile": 743
+     },
+     {
+      "anker": "assistent.plan-satz-oeffnen",
+      "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+      "zeile": 744
+     },
+     {
+      "anker": "einsatzleiter-plan-material-auto",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 10574
+     },
+     {
+      "anker": "einsatzleiter-plan-schicht-supprimer",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 6712
+     },
+     {
+      "anker": "einsatzleiter-plan-semaine-naviguer",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 3409
+     },
+     {
+      "anker": "einsatzleiter-plan-stellungnahme-banner",
+      "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+      "zeile": 27
+     },
+     {
+      "anker": "planung.kasten-anlegen",
+      "datei": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
+      "zeile": 353
+     }
+    ]
    }
   },
   "fuhrpark-protokoll-widerrufen": {

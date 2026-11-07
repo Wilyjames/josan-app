@@ -6026,6 +6026,142 @@
    "text": "Le Master appelle la porte de lecture « datencenterRepository.quellen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.lesen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.lesen, src/modules/dispoteam/gruppe.js:198)",
+   "tor": "dispoGruppeRepository.lesen",
+   "torOrt": "src/modules/dispoteam/gruppe.js:198",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.lesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.senden#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.senden, src/modules/dispoteam/gruppe.js:202)",
+   "tor": "dispoGruppeRepository.senden",
+   "torOrt": "src/modules/dispoteam/gruppe.js:202",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.senden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.senden » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.stumm#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.stumm, src/modules/dispoteam/gruppe.js:227)",
+   "tor": "dispoGruppeRepository.stumm",
+   "torOrt": "src/modules/dispoteam/gruppe.js:227",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.stumm"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.stumm » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.vermerken#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.vermerken, src/modules/dispoteam/gruppe.js:207)",
+   "tor": "dispoGruppeRepository.vermerken",
+   "torOrt": "src/modules/dispoteam/gruppe.js:207",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.vermerken"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.vermerken » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|distanzRepository.lesen#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -8815,9 +8951,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2035)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2039)",
    "tor": "notificationsRepository.hatPushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2035",
+   "torOrt": "src/modules/notifications/repository.js:2039",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8851,9 +8987,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2037)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2041)",
    "tor": "notificationsRepository.istPushKetteBereit",
-   "torOrt": "src/modules/notifications/repository.js:2037",
+   "torOrt": "src/modules/notifications/repository.js:2041",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8885,9 +9021,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1876)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1880)",
    "tor": "notificationsRepository.list",
-   "torOrt": "src/modules/notifications/repository.js:1876",
+   "torOrt": "src/modules/notifications/repository.js:1880",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8924,9 +9060,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:1965)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:1969)",
    "tor": "notificationsRepository.meldungenVomTyp",
-   "torOrt": "src/modules/notifications/repository.js:1965",
+   "torOrt": "src/modules/notifications/repository.js:1969",
    "lesung": true,
    "eingabe": {
     "lesung": [
