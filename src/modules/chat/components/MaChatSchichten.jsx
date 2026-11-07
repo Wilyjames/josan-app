@@ -29,6 +29,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
+import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 
 import { activeLocale } from "../../../i18n.js";
@@ -604,7 +605,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             { michId, archiviert, nurLesen }).ok;
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
-              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
+              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}</div>}
               <div className="bub-t">
                 {m.dateiId
                   ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
