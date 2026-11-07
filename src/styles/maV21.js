@@ -11,8 +11,9 @@
 //  PORTÉE : `.maapp` seulement (l'app du Mitarbeiter). Les écrans de la
 //  Disposition et de la Team (`dispoTeam.js`, 10 « … » de plus) ne sont PAS
 //  touchés : ils relèvent de B.dispo.
-//  Ce fichier est posé EN DERNIER de la cascade (styles/qualitaet.js) et ne
-//  modifie aucune règle de styles.js.
+//  La feuille est posée par src/lib/maLangeTexte.js (<style> ajouté en dernier
+//  dans <head>, une fois) : elle ne touche NI styles.js NI styles/qualitaet.js
+//  (le train 25 modifie déjà cette dernière ; un conflit de pose serait garanti).
 //
 //  Les couleurs sont celles du fond (masque d'opacité), jamais une couleur en
 //  dur : le dégradé suit le thème clair et le thème sombre.

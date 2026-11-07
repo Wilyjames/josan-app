@@ -2,8 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { MA_V21_CSS } from "../styles/maV21.js";
-import { MA_LANGE_TEXTE_SEL, kante, markiere } from "../lib/maLangeTexte.js";
-import { QUALITAET_CSS } from "../styles/qualitaet.js";
+import { MA_LANGE_TEXTE_SEL, kante, markiere, stilEinsetzen } from "../lib/maLangeTexte.js";
 
 const liste = (extra = {}) => { const s = new Set(); return { add: (c) => s.add(c), toggle: (c, on) => (on ? s.add(c) : s.delete(c)), contains: (c) => s.has(c), has: (c) => s.has(c), ...extra }; };
 const el = (o) => { const cl = liste(); return { classList: cl, scrollLeft: 0, ...o }; };
@@ -24,9 +23,20 @@ describe("MA v21 · lange Texte", () => {
     expect(MA_V21_CSS).toContain("hyphens:auto");
     expect(MA_V21_CSS).not.toMatch(/text-overflow:\s*ellipsis/);
   });
-  it("posé en dernier de la cascade, et <html lang=de> existe", () => {
-    expect(QUALITAET_CSS.trimEnd().endsWith(MA_V21_CSS.trimEnd())).toBe(true);
+  it("la feuille est posée une fois, en dernier dans <head>, et <html lang=de> existe", () => {
+    const kinder = [];
+    const doc = { head: { appendChild: (n) => kinder.push(n) }, getElementById: (i) => kinder.find((n) => n.id === i) || null,
+      createElement: () => ({ id: "", textContent: "" }) };
+    expect(stilEinsetzen(doc)).toBe(true);
+    expect(stilEinsetzen(doc)).toBe(false);
+    expect(kinder).toHaveLength(1);
+    expect(kinder[0].id).toBe("ma-v21-lange-texte");
+    expect(kinder[0].textContent).toBe(MA_V21_CSS);
     expect(readFileSync(new URL("../../index.html", import.meta.url), "utf8")).toMatch(/<html[^>]*lang="de"/);
+  });
+  it("la cascade partagée n'est pas touchée (styles.js, styles/qualitaet.js)", () => {
+    expect(readFileSync(new URL("../styles/qualitaet.js", import.meta.url), "utf8")).not.toContain("MA_V21_CSS");
+    expect(readFileSync(new URL("../styles.js", import.meta.url), "utf8")).not.toContain("MA_V21_CSS");
   });
   it("kante : mid au milieu, end au bout, rien au début", () => {
     const e = el({ scrollWidth: 300, clientWidth: 100, scrollLeft: 0 });

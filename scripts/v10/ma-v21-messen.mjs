@@ -6,14 +6,17 @@
 // monté avec de vraies données reste à mesurer au navigateur.
 // Usage : node scripts/v10/ma-v21-messen.mjs   (code 0 = 0 débordement)
 import { chromium } from "playwright";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const H = join(tmpdir(), "ma-v21-messen.html");
-const { QUALITAET_CSS } = await import(ROOT + "src/styles/qualitaet.js");
+const { QUALITAET_CSS } = await import(ROOT + "src/styles/qualitaet.js"); const { MA_V21_CSS } = await import(ROOT + "src/styles/maV21.js");
 const { MA_LANGE_TEXTE_SEL } = await import(ROOT + "src/lib/maLangeTexte.js");
+// Le module réel, sans ses import/export : la page de mesure est un fichier local.
+const QUELLE = `const MA_V21_CSS = ${JSON.stringify(MA_V21_CSS)};\n` + readFileSync(ROOT + "src/lib/maLangeTexte.js", "utf8")
+  .replace(/^import .*$/m, "").replace(/^export /gm, "");
 const lang = "Hauptstraße Nordring Gleis 3 Abschnitt Süd Weiche 12 Lärmschutzwand Bauabschnitt Donnerstagnachmittag";
 const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${QUALITAET_CSS}</style></head><body>
 <div class="maapp" style="width:100%"><div class="macontent">
@@ -30,7 +33,7 @@ const b = await chromium.launch(); const out = [];
 for (const w of [430, 360]) {
   const p = await b.newPage({ viewport: { width: w, height: 800 } });
   await p.goto(pathToFileURL(H).href);
-  await p.addScriptTag({ path: ROOT + "src/lib/maLangeTexte.js", type: "module" });
+  await p.addScriptTag({ content: QUELLE });
   await p.waitForTimeout(400);
   const r = await p.evaluate((sel) => {
     const de = document.documentElement;

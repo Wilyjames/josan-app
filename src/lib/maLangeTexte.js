@@ -10,6 +10,8 @@
 //  glisse pas.
 // ============================================================
 
+import { MA_V21_CSS } from "../styles/maV21.js";
+
 export const MA_LANGE_TEXTE_SEL = [
   ".maapp .warn-zeile-t", ".maapp .jd-zeile-text", ".maapp .ma-blick-ort",
   ".maapp .next-card .next-kick", ".maapp .macontent .mcard .mc-r .mc-k",
@@ -39,12 +41,24 @@ export function markiere(wurzel) {
   return liste.length;
 }
 
+/** Pose la feuille v21 UNE fois, en dernier dans <head> : elle passe donc après
+ *  toutes les feuilles de l'app sans toucher la cascade partagée
+ *  (styles/qualitaet.js, que d'autres trains modifient aussi). */
+export function stilEinsetzen(doc) {
+  if (!doc || !doc.head || doc.getElementById("ma-v21-lange-texte")) return false;
+  const st = doc.createElement("style");
+  st.id = "ma-v21-lange-texte";
+  st.textContent = MA_V21_CSS;
+  doc.head.appendChild(st);
+  return true;
+}
+
 /** Branche le marquage une fois ; sans `document` (serveur, tests), rien. */
 export function installiereLangeTexte(doc = typeof document !== "undefined" ? document : null, win = typeof window !== "undefined" ? window : null) {
   if (!doc || !win || doc.__maLangeTexte) return false;
   doc.__maLangeTexte = true;
   let t = 0;
-  const lauf = (ms) => { win.clearTimeout(t); t = win.setTimeout(() => markiere(doc), ms); };
+  const lauf = (ms) => { win.clearTimeout(t); t = win.setTimeout(() => { stilEinsetzen(doc); markiere(doc); }, ms); };
   if (typeof win.MutationObserver === "function") {
     new win.MutationObserver(() => lauf(30)).observe(doc.body, { childList: true, subtree: true });
   }
