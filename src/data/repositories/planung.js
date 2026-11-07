@@ -846,12 +846,9 @@ const wocheAblage = {
     // rien n'est daté : on ne sait pas ce qui a changé.
     const vorher = planBasis(tag);
     const a = verlaufAkteur();
-    const gestempelt = planStandStempeln(vorher, roh, {
+    const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
-    }).woche;
-    // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran —
-    // un jour qui ne la porte pas la reprend de la base (planKopie.js).
-    const week = kopieTragen(vorher, gestempelt);
+    }).woche);
     // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
     // devinée, avant la première écriture d'un onglet.
     const backend = await planungBackendBereit();
