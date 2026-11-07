@@ -16,37 +16,9 @@
 //     dispoChatRollen() aux droits standard (logic.js:506). Aucun rôle neuf.
 //     Miroir de public.team_bauleitung_rollen — banc t2b.
 // ============================================================
-import { CHAT_ABTEILUNGEN } from "./logic.js";
-
-export const TEAM_DISPOSITION = "disposition";
-
-export const EINREICHEN_ZIEL = Object.freeze({
-  urlaub: "verwaltung",
-  krank: "verwaltung",
-  gespraech: "verwaltung",
-  sonstiges: "verwaltung",
-  vorschuss: "lohn",
-  material: "material",
-  problem: TEAM_DISPOSITION,
-  schicht_tausch: TEAM_DISPOSITION,
-  ln: "ln",
-  tankbeleg: "kraftstoff",
-});
-
-/** L'Abteilung qui reçoit une demande « Einreichen », ou null (art inconnue). */
-export function einreichenAbteilung(art) {
-  const a = String(art || "").trim();
-  return Object.prototype.hasOwnProperty.call(EINREICHEN_ZIEL, a) ? EINREICHEN_ZIEL[a] : null;
-}
-
-/** Libellé de l'Abteilung cible (celui des chats, même nom que CHAT_ABTEILUNGEN). */
-export function einreichenAbteilungLabel(art) {
-  const id = einreichenAbteilung(art);
-  if (!id) return "";
-  if (id === TEAM_DISPOSITION) return "Disposition";
-  const a = CHAT_ABTEILUNGEN.find((x) => x.id === id);
-  return a ? a.label : "";
-}
+// ① vit dans einreichenZiel.js (fichier PUR, sans appel serveur, importé aussi par l'écran
+// T2-a — MJ-D1, décision B) : UNE seule table, ré-exportée ici sans changer une valeur.
+export { TEAM_DISPOSITION, EINREICHEN_ZIEL, einreichenAbteilung, einreichenAbteilungLabel } from "./einreichenZiel.js";
 
 // T2-f — le libellé d'un Eingang. « abwesend » : ce que le serveur rend à un profil Dispo
 // qui ne lit pas la santé (VERDICT C.aud-droits q3e2) ; jamais le motif.
