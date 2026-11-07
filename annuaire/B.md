@@ -54,7 +54,7 @@ Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124. B.r1 : refonte-reste 
 | B.cets3 (ARCHIVÉE 09:08Z : e5458780 ACCEPTÉ, 73 portes) | session_013TyqLJUbKQ8XEFXZtVvSpi | CET-S3 | coord/l4-cets3-t24 | C.rel-cet | 20261108205500-205999 |
 Sous-plage doku (A sfqn) : 20261108209900-209999. L-2 de B.doku = 20261108209900. CET garde 204000-204499.
 B.kvdroits ARCHIVÉE 08:06Z (kv-droits-a10 08b9ed71f ACCEPTÉ par C.aud-droits). PROD = coord/hotfix-accueil 50fb3c38f (A oxmy). Relecteurs vague 1 (C pzw2) : C.rel-k4 session_01XpNVG3QTkEoTT14Eh2hyBq, C.rel-k12 session_01XpNVG3H7yQAexdMomKvfNG, C.rel-cet session_01XpNVG6B7ei7wpigL5RSeUw, C.rel-anc1 session_01XpNVG6Awy85mCyProV8186, C.rel-k2 session_01XpNVG32FFxJ5h3z32HmNqU. Logo → C.rel-css.
-| B.m4 (RÉACTIVÉE 16:50Z ; jliz rollen-inventar gf03) | session_013TyqLGLGhFpS4oarutRmHn | M4 juge et tri (d'abord kraftstoff 69 cellules K4) | coord/l4-m4-t24 | C.rel-m4 | 20261108209850-209899 |
+| B.m4 (ARCHIVÉE 17:25Z (jliz 2cc05e0e7 ACCEPTÉ, train 26 déployé)
 | B.didem (ARCHIVÉE 09:20Z : D-IDEM fini, T1 ecce39426 + T2 861f16cf5 ACCEPTÉS ; App.jsx déjà muni de clientRequestId, aucun jeton) | session_013TyqLJqtivrBc5vZyik9Hz | D-IDEM forme (a) : 12 portes + Büro + 4 fiches K4 | coord/l4-didem-t24 | C.rel-didem | 20261108209000-209699 |
 B.dispo : T2-a ACCORDÉ (jeton L19915), coord/team-chat-t2a depuis 50fb3c38f, C.rel-dt.
 | B.anc2 (ARCHIVÉE 09:50Z : f58844754 ACCEPTÉ) | session_013TyqLGr4adVUWmfcHERbot | ANC2 : App.jsx seul (jeton A) | coord/l4-anc2-t24 | C.rel-anc1 | 20261108206700-207299 |
