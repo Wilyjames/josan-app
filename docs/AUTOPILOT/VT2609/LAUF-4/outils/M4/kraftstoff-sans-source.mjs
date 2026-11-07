@@ -68,6 +68,15 @@ const rzPorteGardeStatut = rzPorteDebut >= 0 && rzPorteFin > rzPorteDebut
     .some((x) => /\b(?!r\.)\w+\.status\b|istGenehmigt|GENEHMIGT_STATUS/.test(x.replace(/\/\/.*$/, "").replace(/\br\.status === "offen"/g, "").replace(/\bneu\.status\b/g, "")));
 const rzFaux = !!(gardeRzResolveur && gardeRzEcran && rzPorteDebut >= 0 && !rzPorteGardeStatut);
 
+// ── ②ter L'INSTRUMENT POSÉ (07.11.2026, rejeu K2 cdb7f09f5) ─────
+//  Les trois corrections du lot instrument (bcaa61e09, ACCEPTÉ) sont relues
+//  au texte. Corrigées, elles ne sont plus des écarts : la ligne INSTRUMENT
+//  devient CORRIGÉE, et c'est le banc du rejeu qui la confirme
+//  (rueckzahlungErledigen 3 PASS, rueckzahlungWiederOeffnen 2, bewegungStornieren 2).
+const bewegungCorrige = !!(zeileVon(GA, 'b.grund === "storno_vorschuss"') && gardePorte && ecritPorte);
+const rzCorrige = !!(zeileVon(GA, "rueckzahlungAnfordern: [(a, W) => istGenehmigt(a.status)") && gardeRzEcran && rzPorteDebut >= 0 && !rzPorteGardeStatut);
+const dateiCorrige = !!zeileVon(AU, 'const form0 = k === "dateiId" ? gabaritLesen(phrase) : null;');
+
 // ── ③ LA PRODUCTRICE DES versuchId ─────────────────────────────
 const instantanes = readdirSync(L4).filter((f) => /^SCHNAPPSCHUSS-BANC-.*\.json$/.test(f));
 let versucheVus = 0; let rueckzahlungenVues = 0;
@@ -185,9 +194,9 @@ const parCase = (l, f) => l.reduce((o, x) => { for (const c of f(x)) o[c || "NON
 const nonRanges = [...registre.filter((x) => x.cases.some((c) => !c)), ...drehbuch.filter((x) => !x.case)];
 const ecarts = [];
 if (!registre.length) ecarts.push("aucune cellule SANS-SOURCE kraftstoff au registre : la mesure ne porte sur rien");
-if (!rzFaux) ecarts.push("la garde de rueckzahlungAnfordern a changé (résolveur, écran ou porte) : la ligne INSTRUMENT rueckzahlung* est à relire");
-if (!bewegungFaux) ecarts.push("la garde de bewegungId a changé (résolveur ou porte) : la ligne INSTRUMENT bewegungStornieren est à relire");
-if (rueckzahlungenVues) ecarts.push("une Rückzahlung existe au monde du banc : la ligne INSTRUMENT rueckzahlung* est à relire");
+if (!rzFaux && !rzCorrige) ecarts.push("la garde de rueckzahlungAnfordern a changé (résolveur, écran ou porte) : la ligne INSTRUMENT rueckzahlung* est à relire");
+if (!bewegungFaux && !bewegungCorrige) ecarts.push("la garde de bewegungId a changé (résolveur ou porte) : la ligne INSTRUMENT bewegungStornieren est à relire");
+if (rueckzahlungenVues && !rzCorrige) ecarts.push("une Rückzahlung existe au monde du banc : la ligne INSTRUMENT rueckzahlung* est à relire");
 if (versucheVus || producteurDoppel.length) ecarts.push("une productrice de doppelVersuche existe désormais : la ligne DREHBUCH versuchId est à relire");
 if (drehbuch.some((x) => x.ressort === "HORS-RESSORT" && x.case !== "INSTRUMENT")) ecarts.push("une cellule HORS-RESSORT est rangée ailleurs qu'en INSTRUMENT");
 if (nonRanges.length) ecarts.push(`${nonRanges.length} cellules non rangées`);
@@ -202,6 +211,7 @@ console.log(JSON.stringify({
   preuves: { rueckzahlungAnfordern: { resolveur: gardeRzResolveur, ecran: gardeRzEcran, porte: rzPorteDebut >= 0 ? `${KS}:${rzPorteDebut + 1}` : null, porteGardeUnStatut: rzPorteGardeStatut, contradiction: rzFaux },
     bewegungId: { resolveur: gardeResolveur, porte: gardePorte, ecrit: ecritPorte, contradiction: bewegungFaux },
     rueckzahlungen: { instantanes: instantanes.length, vues: rueckzahlungenVues },
+    instrumentPose: { bewegungId: bewegungCorrige, rueckzahlungAnfordern: rzCorrige, dateiId: dateiCorrige },
     versuchId: { instantanes: instantanes.length, doppelVersucheVus: versucheVus, gestesQuiAttendentDOPPELBELEG: producteurDoppel.map((g) => g.id) } },
   table: TABLE,
   nonRanges: nonRanges.slice(0, 20),

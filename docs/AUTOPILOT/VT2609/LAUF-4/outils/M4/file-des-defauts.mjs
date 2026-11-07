@@ -46,6 +46,8 @@ export function causesDe(o) {
   const erg = o.ergebnis || {};
   const accepte = erg.erhalten === 'ok';
   const tor = o.tor || '(sans porte)';
+  // Un geste FEHLER n'a qu'une cause : l'exécuteur n'a pas pu le jouer (07.11).
+  if (o.verdict === 'FEHLER') return [{ typ: 'FEHLER', fam: '-', accepte, motif: o.motif, tor }];
   const cs = [];
   // IL Y A TROIS VERDICTS DE CONTRÔLE, PAS DEUX. Mesuré sur les 2 579 gestes
   // FAIL : 1 226 `FAIL`, 2 874 `NICHT_SPIELBAR`, 3 351 `PASS`. `NICHT_SPIELBAR`
@@ -65,7 +67,13 @@ export function causesDe(o) {
     cs.push({ typ: 'LESEN', fam: (x.schirm || '?') + '#' + (x.anker || '?'), accepte, motif: x.motif || (x.balisage || {}).motif, balisage: x.balisage, soll: x.soll, tor });
   for (const x of (o.werte || [])) if (x.ok === false)
     cs.push({ typ: 'WERTE', fam: String(x.was), accepte, motif: x.motif, tor });
-  if (!cs.length) cs.push({ typ: 'AUTRE', fam: '-', accepte, motif: o.motif, modus: (o.aufruf || {}).modus, tor });
+  // 07.11.2026 (rejeu K2) — UN CONTRÔLE INJOUABLE N'EXPLIQUE PAS UN ROUGE.
+  //  Mesuré : 50 gestes FAIL ne portaient QUE des contrôles NICHT_SPIELBAR, et
+  //  la file les disait « rangés » (D-CONTROLE-INJOUABLE, classe RIEN) alors
+  //  que la raison du rouge — le motif du geste, « refus attendu pour X,
+  //  obtenu Y » — n'était rangée nulle part. Le motif devient alors une cause.
+  if (!cs.some((c) => !(c.typ === 'KONTROLLE' && c.verdict !== 'FAIL')))
+    cs.push({ typ: 'AUTRE', fam: '-', accepte, motif: o.motif, modus: (o.aufruf || {}).modus, tor });
   return cs;
 }
 
@@ -97,9 +105,78 @@ function recetteRueckweg(id) {
   }
   return RECETTES.get(id) || null;
 }
+// ---- LES PREUVES LUES À LA SOURCE (07.11.2026, rejeu K2) ----------------
+//  Chaque règle nouvelle ne range que sur une preuve relue à chaque course ;
+//  `quellen.<nom>` la remplace dans les bancs.
+const lire = (rel) => { try { return fs.readFileSync(path.join(RACINE, rel), 'utf8'); } catch { return ''; } };
+// La porte dont l'avis est gardé par l'envoi du plan : sa garde est relue.
+const AVIS_APRES_ENVOI = Object.freeze({ 'durchfuehrungRepository.setzen': 'src/modules/durchfuehrung/repository.js' });
+function avisGardeParEnvoi(tor, quellen) {
+  if ('avisGardeParEnvoi' in quellen) return !!quellen.avisGardeParEnvoi;
+  const f = AVIS_APRES_ENVOI[tor];
+  return !!f && /glockeFuerMaGesendet\(\{[^}]*waState: await sGet\("state:wa"/.test(lire(f));
+}
+// L'envoi du plan au monde du jour : `demo:state:wa` de l'instantané.
+const WA = new Map();
+function planGesendet(tag, quellen) {
+  if ('planGesendet' in quellen) return !!quellen.planGesendet;
+  if (!WA.has(tag)) {
+    let v = null;
+    try {
+      const j = JSON.parse(fs.readFileSync(path.join(LAUF4, `SCHNAPPSCHUSS-BANC-${tag}.json`), 'utf8'));
+      const wa = ((j.zustand || {}).mem || {})['demo:state:wa'];
+      v = !!wa && typeof wa === 'object' && Object.keys(wa).length > 0;
+    } catch { v = true; }   // sans instantané, rien ne prouve l'absence : la règle ne range pas
+    WA.set(tag, v);
+  }
+  return WA.get(tag);
+}
+// Les fichiers de l'app qui portent `data-anker="<anker>"`.
+let ANKER = null;
+function ankerOrte(anker, quellen) {
+  if ('ankerOrte' in quellen) return quellen.ankerOrte;
+  if (!anker) return [];
+  if (!ANKER) {
+    ANKER = new Map();
+    const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== '__tests__' && e.name !== 'diagnose') walk(p); }
+      else if (/\.(jsx?|mjs)$/.test(e.name)) for (const x of fs.readFileSync(p, 'utf8').matchAll(/data-anker="([^"]+)"/g)) {
+        const rel = path.relative(RACINE, p); const l = ANKER.get(x[1]) || []; if (!l.includes(rel)) l.push(rel); ANKER.set(x[1], l);
+      } } };
+    walk(path.join(RACINE, 'src'));
+  }
+  return ANKER.get(anker) || [];
+}
+// La phase « freigegeben » d'une Anfrage « angenommen » (kraftstoff/logic.js).
+function phaseKraftstoffFreigegeben(quellen) {
+  if ('phaseKraftstoff' in quellen) return !!quellen.phaseKraftstoff;
+  return /case "angenommen":\s*\n\s*case "ausgezahlt":\s*return "freigegeben";/.test(lire('src/modules/kraftstoff/logic.js'));
+}
+// Une porte que le Gate Sweep ne connaît pas : vit-elle au SERVEUR (fonction
+// Supabase), ou NULLE PART dans l'app (hors des relevés de diagnostic) ?
+function porteAilleurs(tor, quellen) {
+  if ('porteAilleurs' in quellen) return quellen.porteAilleurs;
+  const [mod, meth] = a(tor).split('.');
+  if (!mod || !meth) return null;
+  if (fs.existsSync(path.join(RACINE, 'supabase/functions', mod))) return 'serveur';
+  let trouve = false;
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (trouve) return; const p = path.join(d, e.name);
+    if (e.isDirectory()) { if (e.name !== '__tests__' && e.name !== 'diagnose') walk(p); }
+    else if (/\.(jsx?|mjs)$/.test(e.name) && fs.readFileSync(p, 'utf8').includes(meth)) trouve = true; } };
+  walk(path.join(RACINE, 'src'));
+  return trouve ? null : 'nulle-part';
+}
 /** `quellen.recette` : la recette d'inverse du geste, donnée par l'appelant (banc) ; sinon lue au Drehbuch. */
 export function defautDe(c, o, quellen = {}) {
   const m = a(c.motif), me = a(c.motifErwartet);
+  // 07.11.2026 (rejeu K2) — LE REGISTRE RANGE LA PORTE EN LECTURE (« L ») ET
+  //  LE BANC LA VOIT ÉCRIRE : les ONZE contrôles du geste le disent d'une même
+  //  voix (dispoGruppeRepository.stumm). C'est le rang du registre qui est
+  //  faux, pas la porte. Avant toute règle de famille : IDEMPOTENCE, GOOD
+  //  ACTOR ou WRONG ACTOR prendraient sinon ce motif pour le leur.
+  if (c.typ === 'KONTROLLE' && /^la porte rangée « L » \(lecture\) ÉCRIT : /.test(m)) return 'D-REGISTRE-LECTURE-QUI-ECRIT';
   // Les contrôles joués sur un geste que la porte a REFUSÉ : rien n'a été
   // écrit, donc le contrôle juge le vide. Deux exceptions nommées, qui ne
   // sont pas du vide et se rangent ailleurs.
@@ -160,6 +237,14 @@ export function defautDe(c, o, quellen = {}) {
   //  lit TOUJOURS comme un essai de motif manquant ; sur un geste |monat-zu|, la
   //  porte refuse pour le mois clos, et elle a raison. C'est la lecture du
   //  joueur qui est fausse.
+  // 07.11.2026 (rejeu K2) — LA GARDE DU MOTIF N'EST PAS ATTEINTE. La porte
+  //  refuse sur une garde d'ÉTAT qui la précède (objet introuvable, déjà
+  //  repris, mois pas clos) : l'essai « sans motif » se joue sur un objet qui
+  //  n'est pas dans l'état où la porte demande le motif. Le refus est juste ;
+  //  c'est l'essai qu'il faut poser sur le bon objet. (Le cas du mois clos
+  //  |monat-zu| est rangé juste après, sous son nom.)
+  if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant, obtenu un refus qui n'en parle pas : « .*(nicht gefunden|bereits zurück|bereits zurückgenommen|ist nicht geschlossen)/.test(m)
+    && !/\|monat-zu\|/.test(a(o.id))) return 'D-ESSAI-MOTIF-ETAT-PREALABLE';
   if (c.typ === 'AUTRE' && /^refus attendu sur le motif manquant/.test(m)
     && /\|monat-zu\|/.test(a(o.id)) && /geschlossen/i.test(m)) return 'D-MOTIF-FANTOME-MOIS-CLOS';
   // Les LECTURES d'écran. L'ordre compte : le motif dit POURQUOI la lecture a
@@ -173,8 +258,34 @@ export function defautDe(c, o, quellen = {}) {
     // lecture ne trouve rien PARCE QUE le geste n'a pas eu lieu. Conséquence,
     // pas défaut : elle se corrige avec l'issue du même geste.
     if (!c.accepte && (o.ergebnis || {}).erwartet !== (o.ergebnis || {}).erhalten) return 'D-LECTURE-SUITE-DU-REFUS';
+    // 07.11.2026 (rejeu K2) — sur la journée du Mitarbeiter, l'ancre de SA demande de Kraftstoff
+    //  est relue sur la SCHICHT : la valeur lue est l'horaire (« 13:00-19:00 »)
+    //  et le statut celui de la Bestätigung. Le lecteur lit un autre objet.
+    if (/kraftstoff/.test(a(c.fam).split('#')[1] || '') && /^statut lu « offen », attendu « freigegeben »$/.test(m)) return 'D-LECTEUR-HEUTE-SCHICHT';
     if (/^statut lu « offen », attendu « (bestätigt|durchgeführt|freigegeben) »$/.test(m)) return 'D-SEMAINE-DU-MONDE';
-    if (/« .* » absente de /.test(m)) return 'D-ANCRE-ABSENTE';
+    // 07.11.2026 (rejeu K2) — « absente du composant » n'est un défaut d'app
+    //  que si l'ancre n'est NULLE PART dans l'app. Mesuré : `wochenplan.besetzung`
+    //  vit à `App.jsx:6721` (le Wochenplan de l'Einsatzleitung) et le banc rend
+    //  pour l'écran « plan » la pièce du Mitarbeiter, `SchichtBestaetigung`
+    //  (`banc/schirme.mjs:110-115`). L'ancre manque au composant rendu, pas à
+    //  l'app : c'est le banc qui rend le mauvais écran.
+    if (/« .* » absente de /.test(m)) {
+      const anker = a(c.fam).split('#').slice(1).join('#');
+      const orte = ankerOrte(anker, quellen);
+      const komp = a((c.balisage || {}).komponente);
+      if (orte.length && !orte.some((x) => x.includes('/' + komp + '.'))) return 'D-BANC-MAUVAIS-COMPOSANT';
+      return 'D-ANCRE-ABSENTE';
+    }
+    // 07.11.2026 (rejeu K2) — LE LEITSTAND MONTRE LA PHASE, LE LECTEUR LIT LE
+    //  CODE. L'écran range une Anfrage « angenommen » sous la phase
+    //  « freigegeben » (`kraftstoff/logic.js:783-784`, `transaktionsPhase`,
+    //  lue par `LeitstandBelege.jsx:416`) ; `LESER.fuel` ne rend que le code
+    //  du magasin (`banc/leser.mjs:538`). Le mot du Drehbuch est celui de
+    //  l'écran : c'est le lecteur qui ne connaît pas la phase. Preuve relue
+    //  dans la source à chaque course (`phaseKraftstoffFreigegeben`).
+    if (phaseKraftstoffFreigegeben(quellen)
+      && (/aucune ne porte « freigegeben » \(états vus : [^)]*\bangenommen\b/.test(m)
+        || /^statut lu « angenommen », attendu « freigegeben »$/.test(m))) return 'D-LECTEUR-PHASE-KRAFTSTOFF';
     if (/^(aucune ligne au|0 ligne\(s\) au)|n'existe pas au plan|^aucune Schicht de /.test(m)) return 'D-MONDE-SANS-LA-LIGNE';
     if (/aucun maId dans le geste|ne peut pas etre interroge|désigné par le geste|aucun Mitarbeiter « | de undefined /.test(m)) return 'D-GESTE-SANS-CLEF';
     if (/\(états vus : /.test(m)) return 'D-MOT-D-ETAT';
@@ -262,6 +373,18 @@ export function defautDe(c, o, quellen = {}) {
     //     Vérifier une pièce au même montant ne sonne pas, par décision.
     //     (Que ces trois pièces soient à montant inchangé est la mesure de D1,
     //     relayée par COORD le 15.10 ; je ne l'ai pas refaite.)
+    // 07.11.2026 (M4, rejeu K2 cdb7f09f5) — LA CLOCHE SUIT L'ENVOI DU PLAN.
+    //  Depuis le hotfix du 06.11 (06629459c, ordre de Wilfrid : « aucune
+    //  exception »), `setzen` ne sonne « Schicht erfasst » que si
+    //  `glockeFuerMaGesendet` trouve l'envoi au `state:wa`
+    //  (`durchfuehrung/repository.js:463`, `planSenden.js:99`). Le monde du
+    //  banc n'a AUCUN envoi : `demo:state:wa` est null dans les 29 instantanés,
+    //  et aucun geste du Drehbuch ne joue « Plan senden ». La porte se tait par
+    //  contrat : l'objet qui manque est l'envoi, au monde. Preuve lue, pas
+    //  supposée : la garde est relue dans la source, l'envoi dans l'instantané
+    //  du jour. Si l'une des deux manque, la cause retombe à la règle d'avant.
+    if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m)
+      && avisGardeParEnvoi(c.tor, quellen) && !planGesendet(o.tag, quellen)) return 'D-MONDE-PLAN-NON-ENVOYE';
     if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m))
       return (AVIS.get(c.tor) || {}).defaut || 'D-AVIS-QUI-NE-PART-PAS';
     if (c.fam === 'NOTIFICATION' && /affirmé, mais .* avis partent/.test(m)) return 'D-REGISTRE-N0';
@@ -289,6 +412,17 @@ export function defautDe(c, o, quellen = {}) {
     // les contrôles qui jugent le vide, mais une écriture MESURÉE peut être
     // parfaitement AUTORISÉE — « ce qui passe, est-il autorisé à passer ? »
     // est la seconde question, et elle ne se déduit pas d'un champ.
+    // 07.11.2026 (rejeu K2) — LE MOIS QUE LE CONTRÔLE NOMME N'EST PAS CELUI DE
+    //  LA LIGNE ÉCRITE. Mesuré sur les quatre `|monat-zu|` de bueroRepository du
+    //  03.12 : le contrôle dit « 2026-12 clos » et la ligne rendue est datée du
+    //  30.10 (`ergebnis.rueckgabe.datum`). Le gabarit « datée du 27.11 » a été
+    //  résolu sur une autre ligne, et le contrôle date l'écriture du JOUR joué,
+    //  pas de la ligne : aucune écriture d'un mois clos n'est prouvée.
+    if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m)) {
+      const mc = (m.match(/^(\d{4}-\d{2}) clos/) || [])[1];
+      const datum = a(((o.ergebnis || {}).rueckgabe || {}).datum);
+      if (mc && /^\d{4}-\d{2}-\d{2}$/.test(datum) && !datum.startsWith(mc)) return 'D-CONTROLE-MOIS-DU-JOUR';
+    }
     if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m))
       return PORTES_DU_NACHTRAG.has(c.tor) ? 'D-PORTE-DU-NACHTRAG'
         : rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOIS-CLOS-SANS-GARDE';
@@ -335,6 +469,26 @@ export function defautDe(c, o, quellen = {}) {
     //  ④ l'inverse est la MÊME porte, et son contrat refuse une seconde décision ;
     //    le geste lui-même l'attend (« Bereits entschieden »).
     if (c.fam === 'RÜCKWEG' && / refuse : Bereits entschieden/.test(m) && (c.mesure || {}).tor === c.tor) return 'D-RUECKWEG-DECISION-DEFINITIVE';
+    //  ⑤ (07.11, rejeu K2) la recette d'inverse nomme la MÊME porte que l'aller,
+    //    en gabarit : le résolveur cherche l'objet dans l'état où l'écran offre
+    //    l'ALLER, et l'aller vient de l'en sortir. Preuve : `recette.tor` lu au
+    //    Drehbuch égale la porte du geste. L'inverse de la maison existe
+    //    ailleurs (ex. `rueckzahlungWiederOeffnen`, gabarit-aufloesen.mjs:309).
+    if (c.fam === 'RÜCKWEG' && /^l'objet à défaire est introuvable : /.test(m)) {
+      const rec = 'recette' in quellen ? quellen.recette : recetteRueckweg(o.id);
+      if (rec && rec.tor && rec.tor === c.tor) return 'D-RUECKWEG-RECETTE-MEME-PORTE';
+    }
+  }
+  // LES FEHLER (07.11, rejeu K2) : l'exécuteur n'a pas pu jouer le geste. Ce
+  //  n'est pas un rouge de l'app tant que la source ne le dit pas.
+  if (c.typ === 'FEHLER') {
+    if (/ n'exporte pas /.test(m)) return 'D-PORTE-DANS-UN-HOOK';
+    if (/^le banc ne sait pas relire : aucun lecteur au banc/.test(m)) return 'D-LECTEUR-MANQUANT';
+    if (/porte inconnue du Gate Sweep, et introuvable/.test(m)) {
+      const ort = porteAilleurs(c.tor, quellen);
+      return ort === 'serveur' ? 'D-PORTE-SERVEUR-HORS-BANC' : ort === 'nulle-part' ? 'D-DREHBUCH-PORTE-INEXISTANTE' : null;
+    }
+    return null;
   }
   return null; // pas encore rangé : M4 doit l'instruire
 }
@@ -403,6 +557,20 @@ export const DEFAUTS = {
   'D-REGISTRE-AVIS-REFUSE': { classe: 'C', chez: 'K4 · le registre',         quoi: 'le registre promet un avis que la MAISON A REFUSÉ, mot pour mot : « confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (durchfuehrung/repository.js:433-436). alleDurchgefuehrt ne contient aucun melde()' },
   'D-REGISTRE-AVIS-CONDITIONNEL': { classe: 'C', chez: 'K4 · le registre',   quoi: 'le registre promet un avis que la porte n envoie QUE SOUS UNE CONDITION DE LA MAISON, et le geste ne la remplit pas. Trois conditions, trois sources : l avis va AU CONDUCTEUR et seulement quand ce n est pas lui qui confirme (fahrgemeinschaft/repository.js:1161 — 19 gestes sur 19 : le confirmeur EST le conducteur) ; « un fil privé ne sonne pas au bureau » (chat/repository.js:737) ; il ne part QUE sur correction, if (delta !== 0) (kraftstoff/repository.js:1575). Table : outils/M4/avis-conditions.json' },
   'D-REGISTRE-AVIS-SANS-PORTE': { classe: 'C', chez: 'K4 · le registre',     quoi: 'le registre promet un avis sur une porte QUI NE SONNE PAS : aucun envoi dans son corps (4 portes), ou seulement un RETRAIT de cloche — zurueckziehen — qui n est pas un envoi (2 portes). Table : outils/M4/avis-conditions.json' },
+  // ---- INSTRUITS LE 07.11.2026 SUR LE REJEU K2 (cdb7f09f5), chaque règle
+  //      appuyée sur une preuve relue à la source à chaque course.
+  'D-CONTROLE-MOIS-DU-JOUR': { classe: 'C', chez: 'K2 · pruefer.mjs (CLOSED MONTH) · gabarit-aufloesen.mjs', quoi: 'le contrôle CLOSED MONTH date l écriture du jour joué, pas de la ligne écrite : « 2026-12 clos » pour une ligne Büro du 30.10 ; et le gabarit « ligne datée du 27.11 » a été résolu sur une ligne d octobre. Aucune écriture dans un mois clos n est prouvée' },
+  'D-ESSAI-MOTIF-ETAT-PREALABLE': { classe: 'DB', chez: 'K4 · kontrollParameter.MISSING REASON', quoi: 'l essai « sans motif » se joue sur un objet que la porte refuse AVANT de juger le motif (introuvable, déjà repris, mois pas clos) : le refus est juste, la garde du motif n est pas atteinte ; poser l essai sur un objet dans le bon état' },
+  'D-MONDE-PLAN-NON-ENVOYE': { classe: 'M', chez: 'K3 · le monde (et K4 : le geste « Plan senden »)', quoi: 'la cloche « Schicht erfasst » ne part que si le plan a été ENVOYÉ (hotfix 06.11, 06629459c : glockeFuerMaGesendet, durchfuehrung/repository.js:463, planSenden.js:99). demo:state:wa est null dans les 29 instantanés et aucun geste ne joue « Plan senden » : la porte se tait par contrat' },
+  'D-BANC-MAUVAIS-COMPOSANT': { classe: 'C', chez: 'K2 · banc/schirme.mjs:110-115', quoi: 'le banc rend pour l écran « plan » la pièce du Mitarbeiter (SchichtBestaetigung) ; l ancre demandée vit dans un AUTRE composant de l app (wochenplan.besetzung, App.jsx:6721). Le statut lu est juste ; seul le balisage juge le mauvais écran' },
+  'D-LECTEUR-PHASE-KRAFTSTOFF': { classe: 'C', chez: 'K2 · banc/leser.mjs:538 (LESER.fuel)', quoi: 'l écran range une Anfrage « angenommen » sous la phase « freigegeben » (kraftstoff/logic.js:783-784, transaktionsPhase, LeitstandBelege.jsx:416) ; le lecteur ne rend que le code du magasin. Le mot du Drehbuch est celui de l écran' },
+  'D-LECTEUR-HEUTE-SCHICHT': { classe: 'C', chez: 'K2 · banc/leser.mjs (LESER.heute)', quoi: 'l ancre de la demande de Kraftstoff sur la journée du Mitarbeiter est relue sur la SCHICHT : valeur lue = l horaire, statut = celui de la Bestätigung' },
+  'D-RUECKWEG-RECETTE-MEME-PORTE': { classe: 'DB', chez: 'K4 · kontrollParameter.RÜCKWEG', quoi: 'la recette d inverse nomme la MÊME porte que l aller, en gabarit : le résolveur cherche l objet là où l écran offre l aller, que l aller vient de quitter. L inverse de la maison est une autre porte (rueckzahlungErledigen → rueckzahlungWiederOeffnen)' },
+  'D-REGISTRE-LECTURE-QUI-ECRIT': { classe: 'C', chez: 'K4 · le registre', quoi: 'le registre range la porte en lecture (« L ») et elle écrit (dispoGruppeRepository.stumm → demo:dispogruppe.stumm) : tous les contrôles d écriture le disent' },
+  'D-PORTE-DANS-UN-HOOK': { classe: 'C', chez: 'K2 · tore.mjs (phase écran : K9)', quoi: 'la porte est une fermeture d un hook React (ln/hooks.js:856, sakraAnschreiben dans useLnManagement), pas un export : le banc ne peut pas l appeler ; elle se joue à l écran' },
+  'D-LECTEUR-MANQUANT': { classe: 'C', chez: 'K2 · banc/leser.mjs', quoi: 'aucun lecteur au banc pour l écran que le geste relit (dokumentation, ma-abweichung, chargement de la Verwaltung)' },
+  'D-PORTE-SERVEUR-HORS-BANC': { classe: 'C', chez: 'K2 · le banc (NICHT_SPIELBAR)', quoi: 'la porte est une fonction du serveur (supabase/functions/<module>) : le banc en mémoire ne la joue pas ; elle doit être dite NICHT_SPIELBAR, pas FEHLER' },
+  'D-DREHBUCH-PORTE-INEXISTANTE': { classe: 'DB', chez: 'K4 · Drehbuch et registre', quoi: 'le geste nomme une porte qu AUCUN fichier de l app ne porte (hors des relevés de diagnostic) : le nom est à reprendre à la source' },
   'D-GESTE-SANS-LA-CONDITION-DE-L-AVIS': { classe: 'DB', chez: 'écrivain du jour', quoi: 'la porte sonne, mais le geste ne porte pas le champ dont l avis dépend — `quelle: "zugewiesen"` pour une tâche assignée (koordination/repository.js:366, défaut `selbst`), `maId` pour le refus d un Leistungsnachweis (ln/managementRepository.js:487). L écran les porte toujours' },
 };
 
@@ -462,7 +630,10 @@ export const PORTES_IDEM = new Set([
 /** Les portes DONT LE MÉTIER EST d'écrire après la clôture — elles EXIGENT le
  *  mois clos et refusent quand il est ouvert. Un contrôle CLOSED MONTH posé
  *  dessus juge l'inverse du contrat. */
-const PORTES_DU_NACHTRAG = new Set(['zeitbefundRepository.abrechnungNachtragen']);
+// 07.11.2026 (rejeu K2) : `bueroRepository.monatOeffnen` EXIGE aussi le mois
+// clos — `if (!monatGeschlossen(vorher)) throw … ist nicht geschlossen.`
+// (`lohn/buero.js:843`). Rouvrir un mois clos est son métier.
+const PORTES_DU_NACHTRAG = new Set(['zeitbefundRepository.abrechnungNachtragen', 'bueroRepository.monatOeffnen']);
 
 /** LE CONTRÔLE A-T-IL VU UNE ÉCRITURE ? `mesure.geschrieben` est le champ du
  *  contrôle lui-même : la liste des clefs qu'il a vues changer. Vide, il n'a
@@ -558,12 +729,12 @@ export function porteOrt(tor, defaut) {
 function main() {
   const files = fs.readdirSync(LAUF4).filter((f) => /^BEWEIS-BANC-.*\.jsonl$/.test(f)).sort();
   const lignes = []; const parDefaut = new Map(); const reste = new Map();
-  let nFail = 0, nRange = 0;
+  let nFail = 0, nRange = 0, nFehler = 0;
   for (const f of files) for (const l of fs.readFileSync(path.join(LAUF4, f), 'utf8').split('\n')) {
     if (!l.trim()) continue;
     let o; try { o = JSON.parse(l); } catch { continue; }
-    if (o.verdict !== 'FAIL') continue;
-    nFail++;
+    if (o.verdict !== 'FAIL' && o.verdict !== 'FEHLER') continue;
+    nFail++; if (o.verdict === 'FEHLER') nFehler++;
     const cs = causesDe(o);
     const rang = cs.map((c) => ({ typ: c.typ, fam: c.fam, defaut: defautDe(c, o), motif: a(c.motif).slice(0, 180) }));
     const manque = rang.filter((x) => !x.defaut);
@@ -580,14 +751,15 @@ function main() {
     // dégonfle. Les deux sont écrits, chacun sous son nom.
     const causes = {};
     for (const x of rang) if (x.defaut) causes[x.defaut] = (causes[x.defaut] || 0) + 1;
-    lignes.push({ id: o.id, tag: o.tag, tor: o.tor || null, accepte: (o.ergebnis || {}).erhalten === 'ok',
+    lignes.push({ id: o.id, tag: o.tag, tor: o.tor || null, verdict: o.verdict, accepte: (o.ergebnis || {}).erhalten === 'ok',
       defauts: [...new Set(rang.map((x) => x.defaut).filter(Boolean))].sort(), causes,
       nonRange: manque.map((x) => ({ typ: x.typ, fam: x.fam, motif: x.motif })) });
   }
   fs.writeFileSync(path.join(LAUF4, 'BEFUNDE-M4-FILE-DES-DEFAUTS.jsonl'),
     lignes.map((x) => JSON.stringify(x)).join('\n') + '\n');
-  console.log('gestes FAIL lus          = ' + nFail);
-  console.log('gestes entièrement rangés = ' + nRange);
+  console.log('gestes FAIL lus          = ' + (nFail - nFehler));
+  console.log('gestes FEHLER lus        = ' + nFehler);
+  console.log('gestes (FAIL+FEHLER) entièrement rangés = ' + nRange);
   console.log('gestes NON rangés         = ' + (nFail - nRange));
   console.log('--- causes par défaut ---');
   for (const [k, v] of [...parDefaut.entries()].sort((x, y) => y[1] - x[1])) console.log(String(v).padStart(6) + '  ' + k);

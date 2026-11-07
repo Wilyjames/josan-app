@@ -75,7 +75,8 @@ export const veilleVon = (tag) => plusTage(tag, -1);
 //  geschlossen » (l'inverse) et « Vorgang bereits abgeschlossen » (l'objet, pas
 //  le mois) : un verrou de mois absent passait pour juste. Il faut le MOT du
 //  mois (Monat, Lohnmonat) lié à sa clôture dans la même proposition.
-const MOIS_CLOS = /\b(?:lohn)?monat\b[^—:;]{0,40}?\b(?:ab)?geschlossen\b|\babgeschlossene[nrs]?\s+(?:lohn)?monat|\blohnmonate?\s+abgeschlossen\b/i;
+// 07.11.2026 (mineur P4, C.rel-m4) : la fenêtre s'arrête aussi à la fin de phrase (. ! ?).
+const MOIS_CLOS = /\b(?:lohn)?monat\b[^—:;.!?]{0,40}?\b(?:ab)?geschlossen\b|\babgeschlossene[nrs]?\s+(?:lohn)?monat|\blohnmonate?\s+abgeschlossen\b/i;
 const MOIS_PAS_CLOS = /\bnicht\s+(?:mehr\s+)?(?:ab)?geschlossen\b/i;
 export const refusDuMoisClos = (motif) => { const m = String(motif || ""); return MOIS_CLOS.test(m) && !MOIS_PAS_CLOS.test(m); };
 export function refusSansPhrasePasst(gesteId, motif) {
