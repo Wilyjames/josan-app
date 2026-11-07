@@ -81,3 +81,18 @@ Audit du domaine terminé sur a1f95e4a4. À rejouer sur le train 23 dès que C d
 ## État des correctifs (22:1xZ)
 Tous les constats Bloquants et Majeurs de l'audit ont un correctif ACCEPTÉ : doku-d123 (D-1, D-2, D-4), notation-brett (N-1..N-4, Z-1, Z-2, B-1), ln-l123 (L-1..L-3). Reste ouvert : D-3 (mineur). Migrations à poser par A : 20261107115000, 115100, 132500, 132600, 192500, 192600. Hors domaine, transféré : droits-fuites + prod = 28 rouges médicaux.
 - **Train 24 · notation-brett-t24r @ 9623e2cf5 — ACCEPTÉ (07.11 04:4xZ)** : aucun SQL ; 132500/132600 identiques à dbe607a4f ; le retour 27.10 garde la part MA du Brett (restriction) ; state:notation après retour = plus étroit que S27, sauf erstelltVon (N-4). droits-fuites dans la base ; 406/407, le rouge b1 « Bert confirme » préexiste sur caa4fb306. Réserve : borne NACH_STICHTAG_ENGER affaiblie (notiz au lieu de spec).
+
+## FIN (07.11 05:5xZ)
+ÉTAT EN PROD c97397817 : AUCUN correctif n'y est. Les 6 migrations manquent, la garde D-1 d'App.jsx aussi. Le train 23 (dcccbfb32, inclus dans la prod) ne les porte pas. Ils sont tous dans la base du train 24, caa4fb306 (k3/deploy-t24d) : 6/6 migrations, App.jsx avec lnFreigabeDateien. Mes bancs sur c97397817 : 43 rouges attendus (79 tests), ils passeront au vert quand le train 24 sera posé.
+
+FERMÉS PAR VERDICT (correctif accepté ; en prod au train 24) :
+- D-1 B perte de pièce LN : doku-d123 @ 290fb2b83 (jeton App.jsx e61ff108a) — ACCEPTÉ
+- D-2 B paie (PDF Chronik/Unternehmensbuch) : doku-d123 @ 290fb2b83, migr. 20261107115000 — ACCEPTÉ
+- D-4 B pièce d'autrui réécrite/vidée : doku-d123 @ 290fb2b83, migr. 20261107115100 — ACCEPTÉ (après un refus sur efcf193c3)
+- L-1 B, L-2 B, L-3 M : ln-l123 @ 2de44f552, migr. 192500/192600 — ACCEPTÉ (union kvEigen au train)
+- N-1 B, N-2 B, N-3 M, N-4 M, Z-1 B, Z-2 m, B-1 M : notation-brett @ dbe607a4f, migr. 132500/132600 — ACCEPTÉ ; t24 : notation-brett-t24r @ 9623e2cf5 — ACCEPTÉ
+OUVERTS :
+- D-3 mineur (métadonnées de state:dokumentationen lisibles hors paie : titre, nom, dateiId ; le PDF lui-même est protégé). Fenêtre : B.doku. Non traité, tenu en it.fails dans doku-d123. Aucune tête attendue.
+- Réserves non bloquantes : partage d'un binaire LN avec une pièce non-LN (D-1) ; vue sakrakanal par nom, cas des homonymes (L-2) ; borne NACH_STICHTAG_ENGER affaiblie (t24r).
+- Transféré, hors domaine : droits-fuites + prod a1f95e4a4 = 28 rouges médicaux. droits-fuites est depuis dans la base t24 ; je ne l'ai pas re-mesuré ici.
+RELECTEUR : rien d'ouvert ne m'attend. Tu peux m'archiver. Si D-3 est pris, ses bancs sont dans bancs/a3.
