@@ -190,3 +190,16 @@ export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, na
       wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
   return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
 }
+
+/** « Heute frei » : combien de choses ont leur Frist AUJOURD'HUI (ou sont déjà en retard).
+ *  Mêmes sources que la liste à faire et que Für dich, aucune règle d'échéance recopiée :
+ *   · liste à faire : groupe Dringend (g 0 : überfällig, in der App, vor Beginn…) ou `heute` posé par la source ;
+ *   · Für dich (cartes de fuerDichAnsicht, échéance du serveur) : überfällig, dringend (< 6 h) ou étiquette « heute HH:MM ».
+ *  `fuerDich === null` = Für dich illisible (démo, hors ligne) : sans rien de daté côté liste, on rend null
+ *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». */
+export function fristHeuteZahl({ aufgaben = [], fuerDich = [] } = {}) {
+  const a = (Array.isArray(aufgaben) ? aufgaben : []).filter((z) => z && (z.g === 0 || z.heute === true)).length;
+  if (fuerDich === null) return a > 0 ? a : null;
+  const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig || k.dringend || /^heute\b/i.test(String(k.etikett || "")))).length;
+  return a + f;
+}

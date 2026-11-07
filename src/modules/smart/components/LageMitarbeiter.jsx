@@ -44,7 +44,8 @@ import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
 import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
-import { HeuteWoche, AllesZurSchicht, HeuteFrei } from "../../maHeute/components/HeuteKarten.jsx";
+import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
+import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
 import { heuteSchichten, heuteHauptSchicht, wocheMoSo } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
@@ -157,6 +158,9 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
   const s0 = heuteHauptSchicht(heute, zeit);
   const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
+  // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
+  const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
+    jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge } : null;
   const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
   const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
@@ -198,12 +202,11 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
               onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
               zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
           : q && !heute.length && !(n && n.heute)
-            ? <HeuteFrei naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} />
+            ? <HeuteFreiQuellen naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} quellen={quellen} />
           : typeof onPlan === "function"
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
             : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
-          {q ? <HeuteAufgabenQuellen basis={tun} titel={tunTitel} leerText={tunLeer} me={q.me} name={name} verf={q.verf} psaq={q.psaq} anwesen={q.anwesen}
-              heute={heute} mappe={q.mappe} istSakra={q.istSakra} jetzt={zeit} onTab={q.onTab} onSchicht={q.onSchicht} onProfil={q.onProfil} onAushaenge={q.onAushaenge} />
+          {q ? <HeuteAufgabenQuellen titel={tunTitel} leerText={tunLeer} {...quellen} />
             : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}

@@ -89,7 +89,7 @@ describe("Heute · écrans", () => {
     expect(n).toContain("Neu in Team"); expect(n).toContain("3 ungelesen"); expect(n).toContain("Team öffnen");
   });
   it("① Heute frei : le mot de la maquette et la porte vers la prochaine Schicht", () => {
-    const html = renderToStaticMarkup(<HeuteFrei naechste={{ wochentag: "Mo", von: "07:00", baustelle: "BS-014" }} onPlan={() => {}} />);
+    const html = renderToStaticMarkup(<HeuteFrei naechste={{ wochentag: "Mo", von: "07:00", baustelle: "BS-014" }} onPlan={() => {}} fristHeute={0} />);
     expect(html).toContain("Heute frei"); expect(html).toContain("Erhol dich gut. Nichts mit Frist heute.");
     expect(html).toContain('data-anker="start.ma.naechste"'); expect(html).toContain("Mo · 07:00 · BS-014");
     expect(renderToStaticMarkup(<HeuteFrei />)).toContain("Keine Schicht geplant");
@@ -141,8 +141,8 @@ describe("Heute · écrans", () => {
     expect(MA_CABLAGE_CSS).toContain("@media (max-width:360px)");
     expect(MA_CABLAGE_CSS).not.toMatch(/[;{]min-width:\s*(3[3-9]\d|[4-9]\d\d)px/);
   });
-  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach)", () => {
-    const q = readFileSync(new URL("../components/HeuteAufgaben.jsx", import.meta.url), "utf8");
+  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach ; calcul dans aufgabenQuellen.js depuis le 08.11)", () => {
+    const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
     expect(q).toContain('if (schichtPhase(s, zeit).phase === "nach") continue;');
   });
   it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {

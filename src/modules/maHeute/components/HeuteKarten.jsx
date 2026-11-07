@@ -134,15 +134,19 @@ export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat, onDokument, sta
   );
 }
 
-/** « Heute frei » (maquette v22) : pas de Schicht aujourd'hui ; la porte vers la prochaine. */
-export function HeuteFrei({ naechste = null, onPlan = null }) {
+/** « Heute frei » (maquette v22) : pas de Schicht aujourd'hui ; la porte vers la prochaine.
+ *  `fristHeute` (fristHeuteZahl) : 0 → « Nichts mit Frist heute » ; n → « n mit Frist heute » ;
+ *  null (on ne sait pas) → seulement « Erhol dich gut. ». Jamais une phrase en dur sans donnée. */
+export function HeuteFrei({ naechste = null, onPlan = null, fristHeute = null }) {
   useEffect(() => { stilEinsetzen(); }, []);
   const text = naechste ? [naechste.wochentag, naechste.von, naechste.baustelle].filter(Boolean).join(" · ") : "";
   return (
     <section className="mc-held" data-anker="heute.frei">
       <div className="mc-k">{tt("Heute")}</div>
       <h2>{tt("Heute frei")}</h2>
-      <p className="mc-hp">{tt("Erhol dich gut. Nichts mit Frist heute.")}</p>
+      {fristHeute === 0 ? <p className="mc-hp" data-anker="heute.frei.frist" data-n="0">{tt("Erhol dich gut. Nichts mit Frist heute.")}</p>
+        : <p className="mc-hp">{tt("Erhol dich gut.")}{fristHeute > 0
+          ? <> <b className="mc-frist" data-anker="heute.frei.frist" data-n={fristHeute}>{fristHeute} {tt("mit Frist heute")}</b></> : null}</p>}
       {naechste ? <div className="mc-acts">
         {onPlan ? <button type="button" className="mc-btn" data-anker="start.ma.naechste" onClick={onPlan}>📅 {tt("Nächste Schicht")}: {text}</button>
           : <span className="mc-btn" data-anker="start.ma.naechste">📅 {tt("Nächste Schicht")}: {text}</span>}
