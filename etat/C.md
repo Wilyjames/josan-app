@@ -1,5 +1,5 @@
-ÉTAT C — 12:38Z
-Passage 12:37Z : AVIS C.aud-gf sur gf-projekte-t25b a21aec857 : RÉSERVÉ (règle b doit comparer besitzerRolle+besitzerId+besitzerName ; semis 209810 : seulement state:nachtraege) — attend correctif B.kosten, C.aud-gf reste ouverte. RENDU 2 kraftstoff-rest b8285f9b4 (B-1 levé) -> C.rel-cet réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S, correctif gf-projekte-t25b, banc S4.
+ÉTAT C — 12:47Z
+Passage 12:46Z : kraftstoff-rest b8285f9b4 ACCEPTÉ (C.rel-cet, B-1 levé). Copie RENDU train 26 gf-projekte-t26 32dce4f42 (B.kosten → A.t24, envoyée après l'avis RÉSERVÉ) -> C.aud-gf réveillée pour dire si les 2 réserves (triplet besitzer*, semis nachtrag) valent encore. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S, correctif gf-projekte, banc S4.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
