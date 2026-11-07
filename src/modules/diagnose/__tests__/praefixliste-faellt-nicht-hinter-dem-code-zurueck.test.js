@@ -241,6 +241,12 @@ const DYNAMISCHE_STELLEN = [
   //  lsSchreiben du même fichier) passent GESENDET_BASIS ou AUSSTAND_BASIS,
   //  tous deux sous « material:rueckgaben: », admis (sammler.js) — lu, sain.
   "modules/material/rueckgabeTuer.js  kontoSchluessel(basis",
+  // 07.11.2026 (dispoteam-modern ec72fab80, fenêtre Team) : `ruheKey` est une prop de
+  //  PushEinladung ; défaut EINLADUNG_RUHE_KEY (« josan.push.einladung. », admis), seul autre
+  //  appelant DispoTeamPanel.jsx:666 avec la constante « josan.push.dispoteam.spaeter »
+  //  (préfixe « josan.push.dispoteam. » inscrit le même jour dans ERLAUBTE_PREFIXE).
+  //  Valeur : un horodatage, aucune donnée de personne — lu, sain.
+  "modules/notifications/components/PushEinladung.jsx  ruheKey",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
