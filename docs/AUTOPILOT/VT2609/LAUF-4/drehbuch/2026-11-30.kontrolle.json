@@ -8326,7 +8326,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la marque ne se pose que si g est vide (l.620) : rejouée, rien n'est écrit",
-     "quelle": "src/modules/notifications/repository.js:662"
+     "quelle": "src/modules/notifications/repository.js:682"
     },
     {
      "porte": "notificationsRepository.markGelesen",
@@ -8386,7 +8386,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -8466,7 +8466,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -8532,7 +8532,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -8545,13 +8545,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markGelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markGelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15381,7 +15381,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, ni b ni g ne bougent, le motif n'est pas réécrit (l.689) et rien n'est tracé (l.693)",
-     "quelle": "src/modules/notifications/repository.js:662"
+     "quelle": "src/modules/notifications/repository.js:682"
     },
     {
      "porte": "notificationsRepository.ablehnen",
@@ -15391,7 +15391,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:735"
+     "quelle": "src/modules/notifications/repository.js:755"
     },
     {
      "porte": "notificationsRepository.ablehnen",
@@ -15452,7 +15452,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15533,7 +15533,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15600,7 +15600,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -15613,13 +15613,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.ablehnen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.ablehnen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15703,7 +15703,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, rien n'est posé et rien n'est tracé (`if (neu)`, l.671)",
-     "quelle": "src/modules/notifications/repository.js:662"
+     "quelle": "src/modules/notifications/repository.js:682"
     },
     {
      "porte": "notificationsRepository.bestaetigen",
@@ -15713,7 +15713,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_bestaetigt",
-     "quelle": "src/modules/notifications/repository.js:713"
+     "quelle": "src/modules/notifications/repository.js:733"
     },
     {
      "porte": "notificationsRepository.bestaetigen",
@@ -15764,7 +15764,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15844,7 +15844,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15910,7 +15910,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -15923,13 +15923,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.bestaetigen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.bestaetigen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15969,7 +15969,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:600"
+    "quelle": "src/modules/notifications/repository.js:620"
    },
    "lesen": [
     {
@@ -15991,7 +15991,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:600"
+     "quelle": "src/modules/notifications/repository.js:620"
     }
    ],
    "deckt": [
@@ -16010,7 +16010,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16092,7 +16092,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ungelesen",
-     "quelle": "src/modules/notifications/repository.js:622"
+     "quelle": "src/modules/notifications/repository.js:642"
     },
     {
      "porte": "notificationsRepository.markUngelesen",
@@ -16142,7 +16142,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16226,7 +16226,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16293,7 +16293,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -16306,13 +16306,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markUngelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.markUngelesen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -33162,7 +33162,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:749"
+    "quelle": "src/modules/notifications/repository.js:769"
    },
    "lesen": [
     {
@@ -33184,7 +33184,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:749"
+     "quelle": "src/modules/notifications/repository.js:769"
     }
    ],
    "deckt": [
@@ -33203,7 +33203,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -33296,7 +33296,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même phrase réécrite laisse ag inchangé mais ajoute une seconde ligne de Verlauf ; seule une cloche non refusée est repoussée",
-     "quelle": "src/modules/notifications/repository.js:753"
+     "quelle": "src/modules/notifications/repository.js:773"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -33306,7 +33306,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ablehnung_grund_korrigiert",
-     "quelle": "src/modules/notifications/repository.js:746"
+     "quelle": "src/modules/notifications/repository.js:766"
     },
     {
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
@@ -33348,7 +33348,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnen#kontrolle",
@@ -33384,7 +33384,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Meldung wurde nicht abgelehnt",
-    "quelle": "src/modules/notifications/repository.js:752"
+    "quelle": "src/modules/notifications/repository.js:772"
    },
    "lesen": [
     {
@@ -33406,7 +33406,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Diese Meldung wurde nicht abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:752",
+     "quelle": "src/modules/notifications/repository.js:772",
      "sieht": false,
      "garde": "eigen"
     }
@@ -33427,7 +33427,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -33529,7 +33529,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -38659,7 +38659,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:600"
+    "quelle": "src/modules/notifications/repository.js:620"
    },
    "lesen": [
     {
@@ -38681,7 +38681,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:600"
+     "quelle": "src/modules/notifications/repository.js:620"
     }
    ],
    "deckt": [
@@ -38700,7 +38700,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -38783,7 +38783,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_quittung_zurueckgenommen",
-     "quelle": "src/modules/notifications/repository.js:633"
+     "quelle": "src/modules/notifications/repository.js:653"
     },
     {
      "porte": "notificationsRepository.quittungZuruecknehmen",
@@ -38843,7 +38843,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -38933,7 +38933,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -39000,7 +39000,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas"
+     "erwartung": "S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas"
     }
    ],
    "deckt": [
@@ -39013,13 +39013,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de notificationsRepository.quittungZuruecknehmen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:475-434, l.615-616) ; deux onglets ne s'écrasent pas",
+   "text": "STALE VERSION/CAS (S3) de notificationsRepository.quittungZuruecknehmen : S3 : la marque passe par la file sSeriell(KV_STATUS_KEY), qui relit le sidecar frais avant d'écrire (src/modules/notifications/repository.js:495-434, l.615-616) ; deux onglets ne s'écrasent pas",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -40193,7 +40193,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -41010,7 +41010,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -41250,7 +41250,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
