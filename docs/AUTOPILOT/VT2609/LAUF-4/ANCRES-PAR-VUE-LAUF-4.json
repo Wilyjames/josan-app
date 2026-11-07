@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T11:12:42.714Z",
+ "erzeugtAm": "2026-11-07T12:04:03.089Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3073,
+  "ancresDansLeCode": 3108,
   "vues": 77,
-  "ancresIntrouvables": 224,
-  "avecCandidate": 56,
-  "sansCandidate": 168,
-  "lecturesConcernees": 543,
-  "lecturesTotales": 13848
+  "ancresIntrouvables": 218,
+  "avecCandidate": 52,
+  "sansCandidate": 166,
+  "lecturesConcernees": 521,
+  "lecturesTotales": 13860
  },
  "parVue": {
   "*dispo": [
@@ -1654,6 +1654,11 @@
     "zeile": 90
    },
    {
+    "anker": "glocke.push-erreichbarkeit",
+    "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
+    "zeile": 21
+   },
+   {
     "anker": "import-vorschau",
     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
     "zeile": 164
@@ -2207,6 +2212,21 @@
     "anker": "kraftstoff-tankbeleg-papierkorb",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 506
+   },
+   {
+    "anker": "kraftstoff-zuordnung-aufheben",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 161
+   },
+   {
+    "anker": "kraftstoff-zuordnung-auto",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 152
+   },
+   {
+    "anker": "kraftstoff-zuordnung-manuell",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 112
    },
    {
     "anker": "kraftstoff.anfrage",
@@ -3651,22 +3671,22 @@
    {
     "anker": "schale-glocke",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 235
+    "zeile": 262
    },
    {
     "anker": "schale-glocke-knopf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 246
+    "zeile": 273
    },
    {
     "anker": "schale-glocke-panel",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 287
+    "zeile": 314
    },
    {
     "anker": "schale-glocke-ruf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 257
+    "zeile": 284
    },
    {
     "anker": "schale-schirm-titel",
@@ -4669,6 +4689,11 @@
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 90
+   },
+   {
+    "anker": "glocke.push-erreichbarkeit",
+    "datei": "src/modules/notifications/components/PushErreichbarkeit.jsx",
+    "zeile": 21
    },
    {
     "anker": "import-vorschau",
@@ -6063,22 +6088,22 @@
    {
     "anker": "schale-glocke",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 235
+    "zeile": 262
    },
    {
     "anker": "schale-glocke-knopf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 246
+    "zeile": 273
    },
    {
     "anker": "schale-glocke-panel",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 287
+    "zeile": 314
    },
    {
     "anker": "schale-glocke-ruf",
     "datei": "src/modules/notifications/components/NotificationBell.jsx",
-    "zeile": 257
+    "zeile": 284
    },
    {
     "anker": "schale-schirm-titel",
@@ -9162,6 +9187,11 @@
     "anker": "einsatzleiter-cockpit-accueil",
     "datei": "src/legacy/App.jsx",
     "zeile": 6362
+   },
+   {
+    "anker": "einsatzleiter-cockpit-ist-zeiten",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 6436
    }
   ],
   "datencenter": [
@@ -11815,6 +11845,31 @@
     "zeile": 286
    },
    {
+    "anker": "fg-aussteigen",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "zeile": 413
+   },
+   {
+    "anker": "fg-einsteigen",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "zeile": 375
+   },
+   {
+    "anker": "fg-fahrt-anlegen",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "zeile": 344
+   },
+   {
+    "anker": "fg-fahrt-loeschen",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "zeile": 425
+   },
+   {
+    "anker": "fg-fahrt-wiederherstellen",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "zeile": 527
+   },
+   {
     "anker": "fg-nicht-optimiert",
     "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
     "zeile": 36
@@ -11965,6 +12020,11 @@
     "anker": "finanzen",
     "datei": "src/legacy/App.jsx",
     "zeile": 17267
+   },
+   {
+    "anker": "statistiker-finanzen-rechnung",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 17445
    }
   ],
   "fuel": [
@@ -12009,6 +12069,11 @@
     "zeile": 25
    },
    {
+    "anker": "kraftstoff-auswertung-berechnen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15291
+   },
+   {
     "anker": "kraftstoff-belegverlust-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 326
@@ -12017,6 +12082,11 @@
     "anker": "kraftstoff-buchung-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 343
+   },
+   {
+    "anker": "kraftstoff-parametres",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15314
    },
    {
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
@@ -12032,6 +12102,26 @@
     "anker": "kraftstoff-tankbeleg-papierkorb",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 506
+   },
+   {
+    "anker": "kraftstoff-whatsapp-bericht",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15292
+   },
+   {
+    "anker": "kraftstoff-zuordnung-aufheben",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 161
+   },
+   {
+    "anker": "kraftstoff-zuordnung-auto",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 152
+   },
+   {
+    "anker": "kraftstoff-zuordnung-manuell",
+    "datei": "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+    "zeile": 112
    },
    {
     "anker": "kraftstoff.anfrage",
@@ -22759,6 +22849,26 @@
     "zeile": 201
    },
    {
+    "anker": "material-ma-mein-verlauf",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 448
+   },
+   {
+    "anker": "material-ma-mitnehmen",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 595
+   },
+   {
+    "anker": "material-ma-rueckgabe-einreichen",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 432
+   },
+   {
+    "anker": "material-ma-uebergabe-bestaetigen",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 308
+   },
+   {
     "anker": "material.baustellen-ausgabe",
     "datei": "src/modules/material/components/BaustellenQr.jsx",
     "zeile": 135
@@ -23533,6 +23643,11 @@
     "zeile": 21827
    },
    {
+    "anker": "mitarbeiter-unterkunft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20162
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -23862,9 +23977,19 @@
     "zeile": 19
    },
    {
+    "anker": "material-artikel-anlegen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15863
+   },
+   {
     "anker": "material-artikel-ausgeben",
     "datei": "src/modules/material/components/MaterialBaustellen.jsx",
     "zeile": 221
+   },
+   {
+    "anker": "material-artikel-supprimer",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15898
    },
    {
     "anker": "material-artikel-zurueck",
@@ -23907,6 +24032,11 @@
     "zeile": 279
    },
    {
+    "anker": "material-bedarf-historie",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15701
+   },
+   {
     "anker": "material-engpass-avant-einsatz",
     "datei": "src/legacy/App.jsx",
     "zeile": 15640
@@ -23922,6 +24052,11 @@
     "zeile": 242
    },
    {
+    "anker": "material-kaskade-storno",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15635
+   },
+   {
     "anker": "material-kpi-",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 842
@@ -23935,6 +24070,11 @@
     "anker": "material-lage-reutilisation",
     "datei": "src/modules/material/components/MaterialLage.jsx",
     "zeile": 114
+   },
+   {
+    "anker": "material-message-equipe-jour",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15380
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -24020,6 +24160,11 @@
     "anker": "material-vorschlaege-radar",
     "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
     "zeile": 214
+   },
+   {
+    "anker": "material-woche-position-editer",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15690
    },
    {
     "anker": "material.ausgabe-buchen",
@@ -25533,6 +25678,11 @@
     "anker": "teamleiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
     "zeile": 377
+   },
+   {
+    "anker": "unterkunft-msgs",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 13817
    }
   ],
   "notation": [
@@ -28142,6 +28292,11 @@
     "anker": "sd-nachweis",
     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
     "zeile": 668
+   },
+   {
+    "anker": "statistiker-socle-lecture",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 11164
    },
    {
     "anker": "verbunden-gehzu",
@@ -31824,6 +31979,11 @@
     "zeile": 37
    },
    {
+    "anker": "master-einladen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19350
+   },
+   {
     "anker": "module.",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 78
@@ -32137,6 +32297,11 @@
     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
     "datei": "src/legacy/App.jsx",
     "zeile": 19369
+   },
+   {
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19303
    },
    {
     "anker": "verwaltung.dokumentregel.",
@@ -34738,6 +34903,11 @@
     "zeile": 1454
    },
    {
+    "anker": "unterkunft-faelligkeit-loeschen",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 354
+   },
+   {
     "anker": "unterkunft-parameter-editor",
     "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
     "zeile": 152
@@ -34776,6 +34946,31 @@
     "anker": "unterkunft-parameter-editor.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
     "zeile": 161
+   },
+   {
+    "anker": "unterkunft-regeln",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 436
+   },
+   {
+    "anker": "unterkunft-vertrag-anlegen",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 415
+   },
+   {
+    "anker": "unterkunft-vertrag-beenden",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 366
+   },
+   {
+    "anker": "unterkunft-vertrag-wieder-oeffnen",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 375
+   },
+   {
+    "anker": "unterkunft-zahlung-korrigieren",
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "zeile": 349
    },
    {
     "anker": "unterkunft-zuordnung-anlegen",
@@ -37240,7 +37435,7 @@
      "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
      "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3"
     ],
-    "ancresDeLaVue": 21,
+    "ancresDeLaVue": 22,
     "candidates": [
      {
       "anker": "postfach.fil-archivieren.",
@@ -37556,7 +37751,7 @@
      "2026-12-14|verwaltung|unterweisung|M16#woche3",
      "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3"
     ],
-    "ancresDeLaVue": 23
+    "ancresDeLaVue": 24
    }
   },
   "dg-sicherung": {
@@ -37616,31 +37811,6 @@
       "anker": "verwaltung.dokument-neu",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1320
-     }
-    ]
-   }
-  },
-  "einsatzleiter-cockpit-ist-zeiten": {
-   "cockpit": {
-    "gestes": [
-     "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3"
-    ],
-    "ancresDeLaVue": 3,
-    "candidates": [
-     {
-      "anker": "cockpit.ist-quelle",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6430
-     },
-     {
-      "anker": "einsatzleiter-cockpit-accueil",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6362
-     },
-     {
-      "anker": "cockpit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 6341
      }
     ]
    }
@@ -37730,7 +37900,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 595,
+    "ancresDeLaVue": 596,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -38086,7 +38256,7 @@
      "2026-12-08|fahrgemeinschaft|erfahrung-dunkel|fahrgemeinschaft#v3",
      "2026-12-08|fahrgemeinschaft|erfahrung-140|fahrgemeinschaft#v3"
     ],
-    "ancresDeLaVue": 32,
+    "ancresDeLaVue": 37,
     "candidates": [
      {
       "anker": "fahrgemeinschaft",
@@ -38693,7 +38863,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 199,
+    "ancresDeLaVue": 205,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -38812,7 +38982,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 595,
+    "ancresDeLaVue": 596,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -39265,17 +39435,6 @@
     ]
    }
   },
-  "master-einladen": {
-   "konto": {
-    "gestes": [
-     "2026-12-09|verwaltung|comptes-list|liste#v3",
-     "2026-12-09|verwaltung|comptes-inviter|M09#v3",
-     "2026-12-09|verwaltung|comptes-reinviter|M09#v3",
-     "2026-12-09|verwaltung|comptes-setrole-refus|M09#v3"
-    ],
-    "ancresDeLaVue": 7
-   }
-  },
   "meine-berichte": {
    "todos": {
     "gestes": [
@@ -39402,7 +39561,7 @@
      "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
      "2026-12-10|lohn|chat-antwort|M06#woche3"
     ],
-    "ancresDeLaVue": 21
+    "ancresDeLaVue": 22
    }
   },
   "mitarbeiter-chat-schicht": {
@@ -39560,69 +39719,6 @@
     ]
    }
   },
-  "mitarbeiter-unterkunft": {
-   "ma-tab:profil": {
-    "gestes": [
-     "2026-11-26|unterkunft|funktion|uh-r4#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-einquartieren#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-belegung-datum#v3",
-     "2026-11-28|unterkunft|funktion|unterkunft-auszieht-heute#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "ma:profil": {
-    "gestes": [
-     "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
-     "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle"
-    ],
-    "ancresDeLaVue": 23,
-    "candidates": [
-     {
-      "anker": "ma-unterkunft-kommend",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 43
-     },
-     {
-      "anker": "ma-unterkunft-kommend.eintrag",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 46
-     },
-     {
-      "anker": "ma-unterkunft-problem",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20149
-     },
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     },
-     {
-      "anker": "mitarbeiter-lohnabrechnung",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21679
-     },
-     {
-      "anker": "mitarbeiter-meine-daten",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21684
-     },
-     {
-      "anker": "mitarbeiter-nachweise",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21769
-     },
-     {
-      "anker": "mitarbeiter-sprache-notfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21827
-     }
-    ]
-   }
-  },
   "mitarbeiter-urlaub": {
    "antr (KOMMUNIKATION › Anträge)": {
     "gestes": [
@@ -39750,24 +39846,6 @@
     ]
    }
   },
-  "statistiker-finanzen-rechnung": {
-   "finanzen": {
-    "gestes": [
-     "2026-11-28|master|ansicht-oeffnen|finanzen#v3",
-     "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
-     "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
-     "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
-    ],
-    "ancresDeLaVue": 1,
-    "candidates": [
-     {
-      "anker": "finanzen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 17267
-     }
-    ]
-   }
-  },
   "statistiker-kostenmodell-aendern": {
    "statkosten": {
     "gestes": [
@@ -39870,21 +39948,6 @@
       "zeile": 2126
      }
     ]
-   }
-  },
-  "statistiker-socle-lecture": {
-   "ma-tab:plan": {
-    "gestes": [
-     "2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "postfach": {
-    "gestes": [
-     "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3"
-    ],
-    "ancresDeLaVue": 121
    }
   },
   "teamleiter-eskalation-aufgabe-fallige": {
@@ -40292,58 +40355,6 @@
       "anker": "verwaltung.dokument-geprueft",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1397
-     }
-    ]
-   }
-  },
-  "verwaltung-stamm-nouveau-mitarbeiter": {
-   "stamm": {
-    "gestes": [
-     "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
-     "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
-     "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
-    ],
-    "ancresDeLaVue": 118,
-    "candidates": [
-     {
-      "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19369
-     },
-     {
-      "anker": "stammdaten.mitarbeiter",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19280
-     },
-     {
-      "anker": "stammdaten.mitarbeiter-suche",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19301
-     },
-     {
-      "anker": "stamm.kraftstoff-parameter-lesend",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 18970
-     },
-     {
-      "anker": "stamm.ma-eintritt",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19331
-     },
-     {
-      "anker": "stammdaten.alle_rechte",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19279
-     },
-     {
-      "anker": "stammdaten.fiche-luecken",
-      "datei": "src/modules/stammdaten/FicheLueckenHinweis.jsx",
-      "zeile": 17
-     },
-     {
-      "anker": "stammdaten.funktionen",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 19425
      }
     ]
    }

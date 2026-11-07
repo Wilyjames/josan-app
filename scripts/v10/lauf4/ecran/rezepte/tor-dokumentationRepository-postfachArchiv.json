@@ -1,15 +1,32 @@
 {
   "familie": "tor-dokumentationRepository-postfachArchiv",
   "schirm": "plan",
-  "braucht": ["titel"],
-  "toren": ["dokumentationRepository.postfachArchiv"],
-  "schritte": [
-    { "warte": "wochenplan.raster" },
-    { "fuelle": ".fsearch input", "wert": "$eingabe.titel" },
-    { "klick": "wochenplan.zeile" },
-    { "warte": "k2-detail" },
-    { "klick": "#k2-detail button:has-text(\"🗂\")" },
-    { "klick": "button:has-text(\"Postfach herunterladen\")" }
+  "braucht": [
+    "titel"
   ],
-  "anmerkung": "src/modules/dokumentation/components/DokumentationBereich.jsx:445-470 (PostfachDownload, bouton sans ancre, texte \"Postfach herunterladen\", disabled si !anzahl de stuecke) → dokumentationRepository.postfachArchiv({art,titel,stuecke,akteur,drole}). src/modules/dateien/components/BaustellenPostfach.jsx:1088 : <PostfachDownload art=\"baustelle\" titel={kasten.title} .../> — titel EST le nom du Kasten/Baustelle, exactement eingabe.titel (\"VT2609-B01 Frankfurt\" dans l'exemple), pas une valeur de remplacement. Chemin : écran plan, App.jsx:11665 (.fsearch input) filtré par $eingabe.titel, App.jsx:6742 (wochenplan.zeile) ouvre le Kasten, App.jsx:11832 (id=k2-detail), App.jsx:9751 (bouton 🗂, sans ancre, title=\"Baustellen-Postfach — komplettes Dossier\") ouvre le tiroir BaustellenPostfach où le bouton de téléchargement rend stuecke/titel du Kasten déjà ouvert — pas d'obstacle de clef opaque ici puisque la cible se trouve par le NOM, pas par baustelleKey. braucht ne porte pas 'stuecke' : aucun pas ne le lit, c'est l'écran qui le fournit."
+  "toren": [
+    "dokumentationRepository.postfachArchiv"
+  ],
+  "schritte": [
+    {
+      "warte": "wochenplan.raster"
+    },
+    {
+      "fuelle": ".fsearch input",
+      "wert": "$eingabe.titel"
+    },
+    {
+      "klick": "wochenplan.zeile"
+    },
+    {
+      "warte": "#k2-detail"
+    },
+    {
+      "klick": "#k2-detail button:has-text(\"🗂\")"
+    },
+    {
+      "klick": "button:has-text(\"Postfach herunterladen\")"
+    }
+  ],
+  "anmerkung": "src/modules/dokumentation/components/DokumentationBereich.jsx:445-470 (PostfachDownload, bouton sans ancre, texte \"Postfach herunterladen\", disabled si !anzahl de stuecke) → dokumentationRepository.postfachArchiv({art,titel,stuecke,akteur,drole}). src/modules/dateien/components/BaustellenPostfach.jsx:1088 : <PostfachDownload art=\"baustelle\" titel={kasten.title} .../> — titel EST le nom du Kasten/Baustelle, exactement eingabe.titel (\"VT2609-B01 Frankfurt\" dans l'exemple), pas une valeur de remplacement. Chemin : écran plan, App.jsx:11665 (.fsearch input) filtré par $eingabe.titel, App.jsx:6742 (wochenplan.zeile) ouvre le Kasten, App.jsx:11832 (id=k2-detail), App.jsx:9751 (bouton 🗂, sans ancre, title=\"Baustellen-Postfach — komplettes Dossier\") ouvre le tiroir BaustellenPostfach où le bouton de téléchargement rend stuecke/titel du Kasten déjà ouvert — pas d'obstacle de clef opaque ici puisque la cible se trouve par le NOM, pas par baustelleKey. braucht ne porte pas 'stuecke' : aucun pas ne le lit, c'est l'écran qui le fournit.\n\n———— CORRECTION DU 16.10.2026 — UNE ANCRE QUE JE CITAIS N'EN EST PAS UNE. Audit de TOUTES les ancres du catalogue contre le relevé du code (2 689 ancres, `scripts/v10/lauf4/code-anker.mjs`), demandé par la coordination après que K7 a mesuré un `ankerVorschlag` qui ne résout pas : **141 noms cités, 126 résolus, 7 interpolés, et 3 FAUX, dont celui-ci.** `k2-detail` n'est pas un `data-anker` : c'est un `id` (et une classe du même nom) (`src/legacy/App.jsx:12067`). Cité en NOM NU, `ankerSelektor` (`ecran/seite.mjs:64-68`) en faisait `[data-anker=\"k2-detail\"]`, **qui ne désigne rien**. Ce n'était pas un faux vert — le pas aurait échoué en nommant le champ absent — mais c'était un pas mort, et un lecteur envoyé chercher un nom qui n'existe pas. Le pas vise désormais `#k2-detail`. **MÊME FORME QUE L'AUTRE** : le pas suivant écrit déjà `#k2-detail button:has-text(\"🗂\")`. Le compte complet de l'audit, avec les trois faux positifs de mon propre instrument et leurs causes, est dans `rezepte/NOTES-PERIMEES-DU-DREHBUCH.md`."
 }

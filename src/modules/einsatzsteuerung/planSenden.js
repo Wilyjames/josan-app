@@ -273,6 +273,30 @@ export function weltFuerMa(data, name, waState, heute) {
         bGeaendert = true;
         return { ...p, perDay };
       });
+      //  07.11 · plan-mineurs (limite du hotfix) : l'homme RETIRÉ d'une case
+      //  après l'envoi garde ce qu'il a reçu jusqu'au renvoi — « ce qui a été
+      //  envoyé antérieurement reste valide ». Sa ligne est reconstituée depuis
+      //  la copie, à la fin du Kasten (aucune position existante ne bouge), en
+      //  LECTURE SEULE : il n'y a plus rien à confirmer.
+      const verlassen = (ws[wKey(w.tag, name)] ? (b.days || []) : []).map((D, d) => d).filter((d) => {
+        const kopie = kopieVon((b.days || [])[d], k);
+        if (!kopie || kopieTage.has(d)) return false;
+        const montag = berlinTag(w.monday);
+        if (montag && berlinTagPlus(montag, d) < h) return false;   //  jour passé : il se lit tel qu'il est
+        return !pers.some((p) => { const z = p && p.perDay && p.perDay[d]; return z && [z.gemeldet, z.abgerechnet].some((n) => n && namensSchluessel(n) === k); });
+      });
+      if (verlassen.length) {
+        const pi = pers.length;
+        const perDay = Array(7).fill(null).map((_, d) => {
+          if (!verlassen.includes(d)) return { funktion: "", gemeldet: "", abgerechnet: "", auto: "" };
+          const i = kopieVon(b.days[d], k).i;
+          kopieTage.set(d, i);
+          nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+          return zeileAusKopie({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" }, i);
+        });
+        pers.push({ perDay, ausKopie: true });
+        bGeaendert = true;
+      }
       if (!bGeaendert) return b;
       wGeaendert = true;
       if (!kopieTage.size) return { ...b, pers };
@@ -431,12 +455,22 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  homme planifié — celui qui avait déjà son plan était redérangé.
   const empfangen = new Set(add.map((a) => a.maId));
   const avise = zuweisungAvise(einsaetze.filter((e) => e && empfangen.has(e.maId)), { wi });
+  //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
+  //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
+  //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
+  //  dans l'app manque, et la Dispo sait qui prévenir autrement.
+  const verloren = [];
   if (melde) {
     for (const avis of avise) {
-      try { await melde(avis); } catch (e) { console.warn("[plan] zuweisung", e); }
+      try { await melde(avis); } catch (e) { verloren.push(avis); console.warn("[plan] zuweisung", e); }
     }
   } else if (avise.length) {
-    try { await meldeAlle(avise); } catch (e) { console.warn("[plan] zuweisung", e); }
+    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }
+  }
+  if (verloren.length) {
+    const an = new Set(verloren.map((v) => String((v && v.an) || "")));
+    const wer = add.filter((a) => an.has("ma:" + a.maId)).map((a) => a.name);
+    toast(`${tt("Benachrichtigung in der App nicht zugestellt")}: ${verloren.length} ${tt("von")} ${avise.length}${wer.length ? ` (${wer.join(", ")})` : ""} — ${tt("die Mitteilung ist gesendet; kommt die Benachrichtigung nicht nach, bitte die Betroffenen direkt informieren")}`, "err");
   }
   return true;
   } finally { LAUFEND.delete(sperre); }

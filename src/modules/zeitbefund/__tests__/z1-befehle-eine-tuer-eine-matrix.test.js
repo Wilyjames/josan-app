@@ -414,11 +414,11 @@ describe("Z1 · le miroir vers les anciennes clés, et la liste qui le décide",
 //  LES CODES D'ACTION — K-1676, ET LES SIX LANGUES.
 // ============================================================
 describe("Z1 · chaque acte a son nom au journal", () => {
-  it("les huit codes du Zeitbefund ont leur libellé allemand", () => {
+  it("les neuf codes du Zeitbefund ont leur libellé allemand", () => {   // H3 (06.11.2026) : + zeitbefund_korrigiert_monat_unlesbar
     for (const c of ["zeitbefund_gemeldet", "zeitbefund_qualifiziert",
       "zeitbefund_ist_gesetzt", "zeitbefund_abwesenheit", "zeitbefund_korrigiert",
       "zeitbefund_korrigiert_nach_abschluss", "zeitbefund_korrektur_gesehen",
-      "zeitbefund_nach_plan"]) {
+      "zeitbefund_nach_plan", "zeitbefund_korrigiert_monat_unlesbar"]) {
       expect(AKTION_LABEL[c], `« ${c} » sans libellé`).toBeTruthy();
       expect(AKTION_LABEL[c], `« ${c} » : libellé paresseux`).not.toBe(c.replace(/_/g, " "));
       expect(AKTION_LABEL[c]).not.toMatch(/_/);

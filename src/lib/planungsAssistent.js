@@ -377,7 +377,9 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // multipliait zero pour tout le monde, et la nouvelle dimension est
   // ETEINTE sous le seuil. La bascule ne change donc aucun classement
   // aujourd hui — elle change ce qui se passera quand les donnees arriveront.
-  const zuv = ctx.zuverlaessigkeit || null;
+  // V1 (07.11.2026, Wortlaut 157 « bonne note DANS LA FONCTION ») : la dimension de la
+  // fonction demandée quand le contexte la fournit (assistCtx.js), sinon celle du groupe.
+  const zuv = zuverlaessigkeitFuer(ctx, funktion);
   const notenPunkte = (zuv && zuv.aktiv && m)
     ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : 0;
@@ -722,7 +724,15 @@ export function qualisMitDokumenten(qualis, maDokumente, dokumentTypen) {
 // ------------------------------------------------------------
 export const NAEHE_KM = Object.freeze({ nah: 15, mittel: 50 });
 
-function naeheStufe(ctx, start, adresse) {
+/** V1 (07.11.2026) : la note de la fonction si le contexte la sait (`zuverlaessigkeitFuer`), sinon
+ *  la dimension du groupe (`zuverlaessigkeit`), sinon rien. Lue par le score ET par la Begründung. */
+export function zuverlaessigkeitFuer(ctx, funktion) {
+  const fuer = ctx && typeof ctx.zuverlaessigkeitFuer === "function" && funktion ? ctx.zuverlaessigkeitFuer(funktion) : null;
+  return fuer || (ctx && ctx.zuverlaessigkeit) || null;
+}
+
+/** V2 (07.11.2026) : exportée — la Begründung (einsatzsteuerung scoreBeitraege) lit la MÊME proximité. */
+export function naeheStufe(ctx, start, adresse) {
   const matrix = ctx && ctx.tuerKontext && ctx.tuerKontext.distanzMatrix;
   if (matrix && start) {
     const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adresse });

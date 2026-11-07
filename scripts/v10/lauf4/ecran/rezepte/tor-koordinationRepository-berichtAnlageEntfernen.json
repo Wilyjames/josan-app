@@ -1,0 +1,16 @@
+{
+  "familie": "tor-koordinationRepository-berichtAnlageEntfernen",
+  "schirm": "todos",
+  "braucht": [
+    "anlageId"
+  ],
+  "toren": [
+    "koordinationRepository.berichtAnlageEntfernen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-testid=\"meine-berichte\"] [data-anker=\"bericht-anlage-entfernen\"][data-id=\"${eingabe.anlageId}\"]"
+    }
+  ],
+  "anmerkung": "Vue todos (Meine Aufgaben) › section BERICHT AN DIE LEITUNG, src/modules/todo/components/TodoEcke.jsx:153 (data-anker=\"einsatzleiter-todos-ziele-bericht\"). Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La liste « Meine Berichte » : TodoEcke.jsx:165, <div className=\"kf-liste\" data-testid=\"meine-berichte\"> ; la carte :167 porte data-id={b.id}, mais l’id du Bericht est en prose dans le geste, donc on ne le vise PAS. La pièce : src/modules/koordination/components/BerichtEingang.jsx:139, <button data-anker=\"bericht-anlage-entfernen\" data-id={a.id} disabled={!!entfernenRefus} onClick=… onEntfernen(a)> ; l’appel : TodoEcke.jsx:173, ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole }). eingabe.anlageId est un id RÉEL (« file-vt2609-tankbelege-kw48 ») : c’est lui qui désigne la pièce, aucune clef demandée à K4. AUCUNE boîte sur ce chemin (onEntfernen appelle la porte directement), donc ni fuelle ni bestaetige. Refus : un profil hors du service ne voit pas le Bericht (filtre :149, b.abteilung === drole ou b.autor === akteur) — l’ancre est absente, le refus joué est celui de l’écran ; un retrait refusé se grise (disabled + title, :140-141). Le même geste existe aussi chez la GF et le Teamleiter (GfCockpit.jsx:907, TeamleiterBereich.jsx:279) : les gestes du Drehbuch nomment la vue todos, c’est elle qui est écrite."
+}

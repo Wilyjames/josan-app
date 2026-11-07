@@ -761,3 +761,22 @@ coûte un nom au lieu de trois.**
 **ÉTAT, inchangé :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, `17 17`, décalage nul ·
 `eslint` 0 · **JETON RENDU**, 62 poses sur 24 endroits en attente. Rien d'autre n'est de ma
 main.
+
+## REPRISE 07.11.2026 — vague 2, branche `coord/l4-anc2-t24`, base `39f14f7cc`
+
+Périmètre : `src/legacy/App.jsx` seul (découpage d'ANC1, `ceb832f98`). 17 noms au découpage :
+**16 à poser sur 22 éléments**, 1 motivé (`mitarbeiter-neue-version` : l'annonce de version
+n'est plus rendue dans App.jsx, il n'en reste que le commentaire S88 ; elle vit dans
+`src/modules/pwa/updateHinweis.js` et `src/main.jsx`, hors périmètre).
+
+**ÉTAT : JETON DEMANDÉ à A** (bus `20261107T085225Z-B_anc2-A-2r2u`, 22 lignes, texte avant et
+après). Banc `src/__tests__/lauf4/anc2-k16-identite.test.js` posé ROUGE sur la source
+(22/22 rouges) ; vert sur la copie posée hors arbre. App.jsx : aucune ligne touchée.
+
+**07.11.2026 — POSE FAITE, RENDU à C.rel-anc1 (copie A et B). JETON RENDU avec le RENDU.**
+- 16 noms posés sur 22 éléments de `App.jsx` (jetons A `kjkr` + échange `kthu` : 19374 rendu, 19303 pris), attributs seulement, 22520 lignes tenues.
+- `unterkunft-msgs` posé SANS condition : avec `data-anker={drole==="unterkunft"?…}`, le littéral `"unterkunft"` était relevé comme ancre et « résolvait » la racine `unterkunft` (décision A) — une fausse résolution, mesurée par `leser-anker --lots kontrolle`.
+- `verwaltung-stamm-nouveau-mitarbeiter` sur 19303 (même geste « + Mitarbeiter », barre de recherche) : 19374 est épinglé octet par octet par trois bancs (beiseite-verweigert-ui-angebot:83, agenten-konf2-S21:253, agenten-szenario-s21:141).
+- Non posé, motivé : `mitarbeiter-neue-version` (l'annonce n'est plus rendue dans App.jsx ; `src/modules/pwa/`).
+- Fusion de `coord/hotfix-accueil` `a9295e063` (consigne de A) par MERGE, pas rebase : branche déjà poussée, force-push interdit. Sans conflit.
+- Tables re-signées par `leser-anker --resigner` : K7 3, kontrolle 3, v3 15 décisions, rien d'autre (comparaison JSON).

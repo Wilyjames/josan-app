@@ -91,7 +91,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
       const dateien = [];
       for (const f of files) {
         const pf = await prepFile(f, 1600);
-        const fileId = await saveFile(uid(), pf, { einmal: true });   // perf-0311 : le même PDF renvoyé n'entre pas deux fois au magasin
+        const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 (doku-mineurs D-1 : seulement un binaire déjà LN) : le même PDF renvoyé n'entre pas deux fois au magasin
         dateien.push({ fileId, fname: pf.name });
       }
       const res = await lnRepository.einreichen({
@@ -789,7 +789,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
       const key = `${week.tag}|${box.bi}|${d0}`; await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
-      const fileId = await saveFile(uid(), pf, { einmal: true });   // perf-0311 : même contenu, même clé
+      const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       let r;

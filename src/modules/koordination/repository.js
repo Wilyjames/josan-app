@@ -108,7 +108,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -386,7 +386,17 @@ const kv = {
     // reçoit la notification (organiser + tenir la Frist).
     if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon }));
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));
+    // 06.11.2026 · notif-bout-en-bout A7 (audit C.aud-notif, Wortlaut 12) : une
+    // tâche RÉATTRIBUÉE à une autre Abteilung la prévient (elle doit
+    // s'organiser et tenir la Frist), et l'ancienne perd la cloche qui ne la
+    // vise plus. Une tâche déjà close ne réclame plus d'organisation.
+    if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen"
+        && !["erledigt", "geprueft"].includes(neu.status)) {
+      await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));
+      await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle));
+    }
     return neu;
   },
 

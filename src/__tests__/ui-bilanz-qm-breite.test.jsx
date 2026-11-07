@@ -16,6 +16,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { BREITE_FEIN_CSS, BREITE_SCHIRME } from "../styles/breiteFein.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";
 import { REFONTE_CSS } from "../styles/refonte/index.js";
+import { MOBIL_FEIN_CSS } from "../styles/mobilFein.js";
 import { kontoBand, KONTO_ABSCHNITTE } from "../modules/gemeinsam/zentralen.js";
 import ZentraleBand from "../modules/gemeinsam/ZentraleBand.jsx";
 
@@ -31,7 +32,10 @@ describe("Lot UI · la feuille arrive, et en dernier", () => {
   it("BREITE_FEIN_CSS est la dernière pièce de QUALITAET_CSS", () => {
     // 05.11.2026 · refonte (K3, go de Wilfrid) : la feuille de la refonte se branche en
     // DERNIER (point d'accroche 8a8b22ce2) ; BREITE_FEIN_CSS reste la dernière pièce AVANT elle.
-    expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS)).toBe(true);
+    // 07.11.2026 · B.t25 (refusion train 25) : le lot css-mobile (accepté C.rel-css,
+    // 7ddbdf0a9) branche MOBIL_FEIN_CSS après la refonte (« le téléphone, en dernier »).
+    // L'ordre BREITE_FEIN_CSS → REFONTE_CSS reste exigé, collé, juste avant lui.
+    expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS + MOBIL_FEIN_CSS)).toBe(true);
   });
   it("les fichiers comptés à la ligne ne bougent pas", () => {
     expect(APP.split("\n").length - 1).toBe(22520);

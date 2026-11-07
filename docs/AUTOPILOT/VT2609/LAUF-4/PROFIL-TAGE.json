@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-11-07T11:12:43.054Z",
- "source": "7869 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-11-07T12:04:03.390Z",
+ "source": "7873 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -42,7 +42,7 @@
   "2026-12-31": 1,
   "2027-01-04": 2,
   "2027-01-06": 3,
-  "2027-01-07": 15
+  "2027-01-07": 19
  },
  "profils": {
   "master": {
@@ -157,7 +157,7 @@
     },
     "2027-01-07": {
      "akteur": 5,
-     "lecteur": 20
+     "lecteur": 23
     }
    }
   },
@@ -272,8 +272,8 @@
      "lecteur": 1
     },
     "2027-01-07": {
-     "akteur": 2,
-     "lecteur": 9
+     "akteur": 3,
+     "lecteur": 12
     }
    }
   },
@@ -968,8 +968,8 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 0
+     "akteur": 1,
+     "lecteur": 2
     }
    }
   },
@@ -1200,8 +1200,8 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 1
+     "akteur": 1,
+     "lecteur": 3
     }
    }
   },
@@ -1664,8 +1664,8 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 0,
-     "lecteur": 0
+     "akteur": 1,
+     "lecteur": 2
     }
    }
   },
@@ -2301,7 +2301,7 @@
   {
    "profil": "teamleiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "einsatzleiter",
@@ -2396,7 +2396,7 @@
   {
    "profil": "material",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fuhrpark",
@@ -2427,11 +2427,6 @@
    "profil": "fuhrpark",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "fuhrpark",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "kraftstoff",
@@ -2466,7 +2461,7 @@
   {
    "profil": "kraftstoff",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "unterkunft",
@@ -2497,11 +2492,6 @@
    "profil": "unterkunft",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "unterkunft",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fahrgemeinschaft",
@@ -2536,7 +2526,7 @@
   {
    "profil": "fahrgemeinschaft",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "statistiker",
@@ -2571,7 +2561,7 @@
   {
    "profil": "statistiker",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "lnb",
@@ -2606,7 +2596,7 @@
   {
    "profil": "lnb",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "projektmanager",
@@ -2637,11 +2627,6 @@
    "profil": "projektmanager",
    "tag": "2027-01-06",
    "motif": "aucun geste acteur ce jour, alors que 3 gestes d'autres profils y sont posés"
-  },
-  {
-   "profil": "projektmanager",
-   "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "qm",
@@ -2676,7 +2661,7 @@
   {
    "profil": "qm",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   },
   {
    "profil": "mitarbeiter",
@@ -2706,7 +2691,7 @@
   {
    "profil": "mitarbeiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 19 gestes d'autres profils y sont posés"
   }
  ],
  "droitsDeLecture": "inconnu : PROFILE-LAUF-4.json (menue et droits de lecture par profil, lot K10) n'est pas encore pousse ; un profil jamais lecteur d'un module qu'il a le droit de lire ne peut pas encore se dire"

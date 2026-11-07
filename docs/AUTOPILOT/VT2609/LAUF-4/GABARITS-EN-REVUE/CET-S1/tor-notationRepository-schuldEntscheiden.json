@@ -1,0 +1,25 @@
+{
+  "familie": "tor-notationRepository-schuldEntscheiden",
+  "schirm": "notation",
+  "braucht": [
+    "id",
+    "entscheidung",
+    "begruendung"
+  ],
+  "toren": [
+    "notationRepository.schuldEntscheiden"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"chefin-schuldfrage\"]"
+    },
+    {
+      "fuelle": "[data-notation-key=\"${eingabe.id}\"] input[aria-label=\"Begründung\"]",
+      "wert": "$eingabe.begruendung"
+    },
+    {
+      "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"notation.notation.schuld-entscheiden\"][data-wert=\"${eingabe.entscheidung}\"]"
+    }
+  ],
+  "anmerkung": "[RELU 07.11.2026 sur 39f14f7cc : les numéros de ligne cités plus bas datent du 15.10 et ont glissé ; lignes COURANTES : StellungnahmeBereich.jsx : rangée data-notation-key={s.id} l.807 ; bouton chefin-schuldfrage l.355 ; champ Begründung aria-label l.381 ; boutons notation.notation.schuld-entscheiden l.391 et l.393 ; entscheiden() l.697-704] StellungnahmeBereich.jsx:771 <div data-notation-key={s.id}> (clef RÉELLE, ex. \"st-vt2609-b05-2026-11-28\", vérifiée dans 6 gestes avant d'écrire) -> :345 bouton data-anker=\"chefin-schuldfrage\" ouvre le formulaire (setOffenForm(true)) -> :381/383 les deux issues partagent LE MÊME nom d'ancre (notation.notation.schuld-entscheiden), discriminées par data-wert (\"verschuldet\"/\"kein_verschulden\"), qui interpole directement eingabe.entscheidung (mêmes codes, pas de traduction). Champ Begründung (:371-373) sans data-anker, visé par aria-label (plus stable qu'un sélecteur de classe) ; le bouton \"verschuldet\" est disabled sans lui (:379, clean(grund)). entscheiden() (:672-675) -> no.schuldEntscheiden({id,mitarbeiterId,entscheidung,begruendung,entschiedenVon:akteur}) : mitarbeiterId/entschiedenVon viennent de la fermeture (maId du .map, akteur de session), pas de l'eingabe de ce pas -- braucht ne les porte pas. DOUTE NOMMÉ : SchuldZeile (ligne par verursacher) n'a AUCUN discriminant propre pour mitarbeiterId -- si une Stellungnahme named plusieurs verursacher \"offen\" à la fois, ce sélecteur matche tous les boutons de même data-wert, pas seulement celui de m01. Les 6 gestes mesurés du Drehbuch n'ont qu'UN verursacher par Stellungnahme (st-vt2609-b05-2026-11-28 -> m01 seul) ; une variante à verursacher multiples casserait ce gabarit, pas celui des autres portes. Catalogue vérifié sans doublon."
+}

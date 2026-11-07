@@ -23,8 +23,8 @@ export async function prepFile(file,max=1600){
 // `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
 // qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
 // simplement absent (jamais une empreinte de repli déguisée).
-export async function saveFile(id,f,{einmal=false}={}){
-  if(einmal)return dateiAblegen(id,f);   // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
+export async function saveFile(id,f,{einmal=false,nurIn=null}={}){
+  if(einmal)return dateiAblegen(id,f,{nurIn});   // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
@@ -59,33 +59,42 @@ export async function saveFile(id,f,{einmal=false}={}){
 //    empreinte que l'utilisateur LIT (app_state_datei_meta, SECURITY INVOKER :
 //    la RLS de app_state décide, aucune clé illisible n'en sort) → son id ;
 //  ③ sinon `saveFile(id, f)`, comme avant.
+//  `nurIn` (doku-mineurs, réserve D-1, 07.11.2026) : la clé dont la valeur doit
+//    DÉJÀ désigner l'id reprise (« state:ln ») — le LN ne partage son binaire
+//    qu'avec un LN ; la garde de « Speicher freigeben » (ln/speicherFreigabe.js)
+//    ne voit que state:ln. ① et ② la respectent ; sans elle, rien ne change.
 //  Le partage d'un binaire entre deux fiches est déjà la règle du LN (S67 :
 //  « le MÊME REC, même fichier »). `saveFile` ne change pas : un appelant qui
 //  ne lit pas l'id rendue garde exactement l'ancien chemin. Rien n'est effacé.
 // ------------------------------------------------------------
 export const DEPOT_FRIST_MS=15*60*1000, DEPOT_SUCHE_MAX=200;
 const depotNachSha=new Map();   // `${sha}|${name}|${type}` → { id, at, lauf }
-const depotSchluessel=(sha,f)=>sha+"|"+String(f.name||"")+"|"+String(f.type||"");
-async function vorhandeneMitSha(sha,f){
+const depotSchluessel=(sha,f,nurIn)=>sha+"|"+String(f.name||"")+"|"+String(f.type||"")+"|"+String(nurIn||"");
+async function vorhandeneMitSha(sha,f,nurIn=null){
   let ids;
   try{ids=fileindexIds(await sGet(FILEINDEX_KEY,[])||[]);}catch{return null;}
   if(!Array.isArray(ids)||!ids.length)return null;
-  const keys=ids.slice(-DEPOT_SUCHE_MAX).map((x)=>"file:"+x);
+  let keys=ids.slice(-DEPOT_SUCHE_MAX).map((x)=>"file:"+x);
+  if(nurIn){   // réserve D-1 : seulement une id que la clé `nurIn` désigne déjà
+    let text;try{const w=await sGet(nurIn,null);text=w==null?"":JSON.stringify(w);}catch{return null;}
+    keys=keys.filter((k)=>text.includes(JSON.stringify(k.slice(5))));
+    if(!keys.length)return null;
+  }
   const meta=await sDateiMeta(keys);
   if(!meta)return null;   // hôte sans métadonnées, démo, lecture tombée : pas de recherche, on dépose
   for(let i=keys.length-1;i>=0;i--){const m=meta[keys[i]];
     if(m&&m.sha256===sha&&(m.name??"")===String(f.name||"")&&(m.typ??"")===String(f.type||""))return keys[i].slice(5);}
   return null;
 }
-export async function dateiAblegen(id,f,{suchen=true}={}){
+export async function dateiAblegen(id,f,{suchen=true,nurIn=null}={}){
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const sha=await sha256VonDatenUrl(f.data);
   if(!sha)return saveFile(id,f).then(()=>id);   // sans empreinte, aucun rapprochement n'est sûr
-  const sk=depotSchluessel(sha,f),jetzt=Date.now(),alt=depotNachSha.get(sk);
+  const sk=depotSchluessel(sha,f,nurIn),jetzt=Date.now(),alt=depotNachSha.get(sk);
   if(alt&&jetzt-alt.at<DEPOT_FRIST_MS)return alt.lauf;
   const eintrag={id,at:jetzt,lauf:null};
   eintrag.lauf=(async()=>{
-    const da=suchen?await vorhandeneMitSha(sha,f):null;
+    const da=suchen?await vorhandeneMitSha(sha,f,nurIn):null;
     if(da){eintrag.id=da;return da;}
     await saveFile(id,f);return id;
   })();

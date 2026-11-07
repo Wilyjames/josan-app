@@ -497,10 +497,10 @@
    "text": "Rita Falk legt den Vertrag VT2609-U04 Nürnberg ab 2026-11-01 an : le bail que les essais d'annulation et de mois clos visent",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -547,10 +547,10 @@
    "text": "Rita Falk legt den Vertrag VT2609-U04 Nürnberg ab 2026-12-15 an : le bail que les essais d'annulation et de mois clos visent",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -597,10 +597,10 @@
    "text": "Rita Falk legt den Vertrag VT2609-U04 Nürnberg ab 2026-12-16 an : le bail que les essais d'annulation et de mois clos visent",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -647,10 +647,10 @@
    "text": "Rita Falk legt den Vertrag VT2609-U04 Nürnberg ab 2026-12-17 an : le bail que les essais d'annulation et de mois clos visent",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -1233,6 +1233,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -1240,6 +1243,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -1650,6 +1656,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -2347,6 +2356,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -2354,6 +2366,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -5410,6 +5425,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "nachweis_erzeugt"
@@ -6458,10 +6476,10 @@
    "text": "Tim Reuter : une fiche d'article d'inventaire (création ou modification complète du formulaire) dans state:material.inventar (materialRepository.inventarSpeichern), passage du geste",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -6541,10 +6559,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -6648,10 +6666,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -6716,6 +6734,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_akzeptiert"
@@ -7155,6 +7176,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_abgelehnt"
@@ -7595,6 +7619,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -7987,7 +8014,8 @@
      "zeile": "src/modules/material/repository.js:1141",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "la même décision sur le même Vorschlag, reposée, rend sa réponse sans rien écrire : aucune seconde sortie de stock, aucune seconde ligne vorschlag_entschieden, aucune seconde cloche",
+     "quelle": "src/modules/material/repository.js:1085"
     },
     {
      "porte": "materialRepository.vorschlagEntscheiden",
@@ -8253,9 +8281,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1891)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1891",
+   "torOrt": "src/modules/notifications/repository.js:1921",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8314,7 +8342,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8322,7 +8350,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2265",
+     "zeile": "src/modules/notifications/repository.js:2336",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la marque ne se pose que si g est vide (l.620) : rejouée, rien n'est écrit",
@@ -8386,7 +8414,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -8401,9 +8429,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1891)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1891",
+   "torOrt": "src/modules/notifications/repository.js:1921",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8440,7 +8468,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -8466,7 +8494,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -8492,9 +8520,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1891)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1891",
+   "torOrt": "src/modules/notifications/repository.js:1921",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8551,7 +8579,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -8569,9 +8597,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:1995)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:1995",
+   "torOrt": "src/modules/notifications/repository.js:2025",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -8620,7 +8648,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8628,7 +8656,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1999",
+     "zeile": "src/modules/notifications/repository.js:2029",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8711,9 +8739,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:1995)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:1995",
+   "torOrt": "src/modules/notifications/repository.js:2025",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -8745,7 +8773,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -11521,10 +11549,10 @@
    "text": "Rita Falk : les seuils réglables du module (bedarfAbStufe, warnAuslastung, vertragWarnTage) dans state:unterkunft_regeln (unterkunftRegelnRepository.setzen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln » ; ancre non trouvée dans le code : « unterkunft-regeln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -11599,10 +11627,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftRegelnRepository.setzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln » ; ancre non trouvée dans le code : « unterkunft-regeln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -11702,10 +11730,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftRegelnRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln » ; ancre non trouvée dans le code : « unterkunft-regeln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -12164,10 +12192,10 @@
    "text": "Rita Falk : un contrat de location (partenaire, période, loyer, charges, caution) dans state:unterkunft_vertraege (unterkunftVertragRepository.anlegen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -12250,10 +12278,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftVertragRepository.anlegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -12360,10 +12388,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftVertragRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -12428,10 +12456,10 @@
    "text": "MISSING REASON (G0) de unterkunftVertragRepository.beenden : G0 : la porte écrit sans motif (grund || null, l. 1312) ; seul l'écran exige un motif Pflicht (bouton mort sans texte), la porte écrit quand même",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden » ; ancre non trouvée dans le code : « unterkunft-vertrag-beenden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:366 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -12581,10 +12609,10 @@
    "text": "Rita Falk : un contrat clos (status Beendet, bis posé) ; le terme d'avant est gardé dans beendetVorherBis ; le loyer dû s'arrête au terme (unterkunftVertragRepository.beenden), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden » ; ancre non trouvée dans le code : « unterkunft-vertrag-beenden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:366 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -12663,10 +12691,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftVertragRepository.beenden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden » ; ancre non trouvée dans le code : « unterkunft-vertrag-beenden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:366 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -12766,10 +12794,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftVertragRepository.beenden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden » ; ancre non trouvée dans le code : « unterkunft-vertrag-beenden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:366 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -15021,6 +15049,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15028,6 +15059,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15313,9 +15347,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1906)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1906",
+   "torOrt": "src/modules/notifications/repository.js:1936",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15369,7 +15403,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15377,7 +15411,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:262",
+     "zeile": "src/modules/notifications/repository.js:282",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, ni b ni g ne bougent, le motif n'est pas réécrit (l.689) et rien n'est tracé (l.693)",
@@ -15387,7 +15421,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:736",
+     "zeile": "src/modules/notifications/repository.js:756",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_abgelehnt",
@@ -15452,7 +15486,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15467,9 +15501,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1906)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1906",
+   "torOrt": "src/modules/notifications/repository.js:1936",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15507,7 +15541,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -15533,7 +15567,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15559,9 +15593,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1906)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1906",
+   "torOrt": "src/modules/notifications/repository.js:1936",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15619,7 +15653,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15637,9 +15671,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1905)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1905",
+   "torOrt": "src/modules/notifications/repository.js:1935",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15691,7 +15725,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15699,7 +15733,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:255",
+     "zeile": "src/modules/notifications/repository.js:275",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, rien n'est posé et rien n'est tracé (`if (neu)`, l.671)",
@@ -15709,7 +15743,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:714",
+     "zeile": "src/modules/notifications/repository.js:734",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_bestaetigt",
@@ -15764,7 +15798,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15779,9 +15813,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1905)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1905",
+   "torOrt": "src/modules/notifications/repository.js:1935",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15818,7 +15852,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -15844,7 +15878,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15870,9 +15904,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1905)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1905",
+   "torOrt": "src/modules/notifications/repository.js:1935",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15929,7 +15963,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -15947,9 +15981,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1929",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15969,7 +16003,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:600"
+    "quelle": "src/modules/notifications/repository.js:620"
    },
    "lesen": [
     {
@@ -15987,11 +16021,11 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1437",
+     "zeile": "src/modules/notifications/repository.js:1457",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:600"
+     "quelle": "src/modules/notifications/repository.js:620"
     }
    ],
    "deckt": [
@@ -16010,7 +16044,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16025,9 +16059,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1929",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16080,7 +16114,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -16088,7 +16122,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1449",
+     "zeile": "src/modules/notifications/repository.js:1469",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ungelesen",
@@ -16142,7 +16176,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16160,9 +16194,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1929",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16200,7 +16234,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -16226,7 +16260,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -16252,9 +16286,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1929",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16312,7 +16346,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -19344,10 +19378,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftRepository.anlegen : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
+    "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen » ; ancre non trouvée dans le code : « fg-fahrt-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -19430,10 +19464,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftRepository.aussteigen : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
+    "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) » ; ancre non trouvée dans le code : « fg-aussteigen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -19520,10 +19554,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftRepository.einsteigen : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
+    "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen » ; ancre non trouvée dans le code : « fg-einsteigen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -19754,10 +19788,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftRepository.loeschen : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
+    "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen » ; ancre non trouvée dans le code : « fg-fahrt-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -19833,10 +19867,10 @@
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftRepository.wiederherstellen : refus",
    "rezept": {
     "schirm": "fahrgemeinschaft",
-    "ankerVorschlag": [
+    "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen » ; ancre non trouvée dans le code : « fg-fahrt-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -27917,10 +27951,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarLoeschen : refus",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -28008,10 +28042,10 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarSpeichern : refus",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel » ; ancre non trouvée dans le code : « material-artikel-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15863 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarSpeichern : ansicht « material », chemin « Material › Bestand & Radar › + Artikel »"
    },
    "funktion": [
     "BE|material|material-artikel-anlegen",
@@ -29650,6 +29684,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -31035,7 +31072,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|fuhrpark|passage-ecran-final|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
    },
    "text": "Dennis Baum : une période de l'historique de Zuordnung (la preuve de qui a conduit la voiture pendant ce temps) ; si elle était ouverte, le véhicule perd son conducteur courant (fuhrparkRepository.zuordnungPeriodeLoeschen), passage du geste",
    "rezept": {
@@ -32774,10 +32812,10 @@
    "text": "Tim Reuter tente materialRepository.inventarLoeschen sans motif : refus (une fiche d'article supprimée avec ses Bewegungen et ses Rückgaben, plus une pierre tombale (geloeschteStammdaten) si c'est un article de Stammdaten)",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -32938,10 +32976,10 @@
    "text": "Tim Reuter : une fiche d'article supprimée avec ses Bewegungen et ses Rückgaben, plus une pierre tombale (geloeschteStammdaten) si c'est un article de Stammdaten (materialRepository.inventarLoeschen), passage du geste",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -33024,10 +33062,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -33126,10 +33164,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
+    "anker": [
      "material-artikel-supprimer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen » ; ancre non trouvée dans le code : « material-artikel-supprimer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:15898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarLoeschen : ansicht « material », chemin « Material › Bestand & Radar › 🗑 Artikel entfernen »"
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
@@ -33147,9 +33185,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1969",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33162,7 +33200,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:749"
+    "quelle": "src/modules/notifications/repository.js:769"
    },
    "lesen": [
     {
@@ -33180,11 +33218,11 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:242",
+     "zeile": "src/modules/notifications/repository.js:262",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:749"
+     "quelle": "src/modules/notifications/repository.js:769"
     }
    ],
    "deckt": [
@@ -33203,7 +33241,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -33215,9 +33253,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1969",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33274,7 +33312,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33282,7 +33320,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:753",
+     "zeile": "src/modules/notifications/repository.js:773",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33292,7 +33330,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:244",
+     "zeile": "src/modules/notifications/repository.js:264",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même phrase réécrite laisse ag inchangé mais ajoute une seconde ligne de Verlauf ; seule une cloche non refusée est repoussée",
@@ -33302,7 +33340,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:247",
+     "zeile": "src/modules/notifications/repository.js:267",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ablehnung_grund_korrigiert",
@@ -33348,7 +33386,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnen#kontrolle",
@@ -33369,9 +33407,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1969",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33384,7 +33422,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Meldung wurde nicht abgelehnt",
-    "quelle": "src/modules/notifications/repository.js:752"
+    "quelle": "src/modules/notifications/repository.js:772"
    },
    "lesen": [
     {
@@ -33402,11 +33440,11 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Diese Meldung wurde nicht abgelehnt",
-     "quelle": "src/modules/notifications/repository.js:752",
+     "quelle": "src/modules/notifications/repository.js:772",
      "sieht": false,
      "garde": "eigen"
     }
@@ -33427,7 +33465,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -33449,9 +33487,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1969",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33501,7 +33539,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1514",
+     "zeile": "src/modules/notifications/repository.js:1534",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -33529,7 +33567,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -35597,10 +35635,10 @@
    "text": "Rita Falk tente unterkunftVertragRepository.wiederOeffnen sans motif : refus (un contrat Beendet rouvert (Aktiv, bis d'avant retrouvé), motif obligatoire ; le loyer redevient dû)",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -35770,10 +35808,10 @@
    "text": "Rita Falk : un contrat Beendet rouvert (Aktiv, bis d'avant retrouvé), motif obligatoire ; le loyer redevient dû (unterkunftVertragRepository.wiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -35856,10 +35894,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftVertragRepository.wiederOeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -35958,10 +35996,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftVertragRepository.wiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -36040,10 +36078,10 @@
    "text": "Rita Falk tente unterkunftZahlungRepository.korrigieren sans motif : refus (le montant versé (betragIst), la date ou le mois d'une échéance corrigés, motif obligatoire ; le Soll ne bouge pas)",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -36194,10 +36232,10 @@
    "text": "Rita Falk : le montant versé (betragIst), la date ou le mois d'une échéance corrigés, motif obligatoire ; le Soll ne bouge pas (unterkunftZahlungRepository.korrigieren), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -36283,10 +36321,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftZahlungRepository.korrigieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -36387,10 +36425,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftZahlungRepository.korrigieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -36465,10 +36503,10 @@
    "text": "Rita Falk tente unterkunftZahlungRepository.loeschen sans motif : refus (une échéance du plan retirée, motif obligatoire ; le Verlauf garde Soll et Ist)",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -36621,15 +36659,16 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|unterkunft|passage-ecran-final|unterkunftZahlungRepository.loeschen#kontrolle"
    },
    "text": "Rita Falk : une échéance du plan retirée, motif obligatoire ; le Verlauf garde Soll et Ist (unterkunftZahlungRepository.loeschen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -36711,10 +36750,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftZahlungRepository.loeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -36812,10 +36851,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftZahlungRepository.loeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -37198,6 +37237,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "urlaub_storniert",
@@ -38637,9 +38679,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1930",
+   "torOrt": "src/modules/notifications/repository.js:1960",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38659,7 +38701,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Korrektur möglich",
-    "quelle": "src/modules/notifications/repository.js:600"
+    "quelle": "src/modules/notifications/repository.js:620"
    },
    "lesen": [
     {
@@ -38677,11 +38719,11 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1437",
+     "zeile": "src/modules/notifications/repository.js:1457",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
-     "quelle": "src/modules/notifications/repository.js:600"
+     "quelle": "src/modules/notifications/repository.js:620"
     }
    ],
    "deckt": [
@@ -38700,7 +38742,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -38715,9 +38757,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1930",
+   "torOrt": "src/modules/notifications/repository.js:1960",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38771,7 +38813,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38779,7 +38821,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1449",
+     "zeile": "src/modules/notifications/repository.js:1469",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_quittung_zurueckgenommen",
@@ -38843,7 +38885,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -38867,9 +38909,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1930",
+   "torOrt": "src/modules/notifications/repository.js:1960",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38907,7 +38949,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2142",
+     "zeile": "src/modules/notifications/repository.js:2172",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -38933,7 +38975,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -38959,9 +39001,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1930",
+   "torOrt": "src/modules/notifications/repository.js:1960",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -39019,7 +39061,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -40134,9 +40176,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1891)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1891",
+   "torOrt": "src/modules/notifications/repository.js:1921",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -40193,7 +40235,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -40216,9 +40258,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:1995)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:1995",
+   "torOrt": "src/modules/notifications/repository.js:2025",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -40518,10 +40560,10 @@
    "text": "RÜCKWEG (R2) de unterkunftRegelnRepository.setzen : R2 : poser warnAuslastung 0.75, reposer l'ancien seuil 0.5 par la même porte, relire 50 % dans le panneau Regeln",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln » ; ancre non trouvée dans le code : « unterkunft-regeln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -40951,9 +40993,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1905)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1905",
+   "torOrt": "src/modules/notifications/repository.js:1935",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -41010,7 +41052,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -41190,9 +41232,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1929",
+   "torOrt": "src/modules/notifications/repository.js:1959",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -41250,7 +41292,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -41396,10 +41438,10 @@
    "text": "Rita Falk défait unterkunftVertragRepository.anlegen par unterkunftVertragRepository.beenden : l'état d'avant revient",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"

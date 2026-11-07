@@ -172,6 +172,7 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
 
   it("⑦ l ecran Verwaltung lance la migration a son montage (le declencheur existe)", () => {
     const JSX = readFileSync(new URL("../../verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {});");
+    // H3 (06.11.2026) : le déclencheur reste ; son résultat est lu (un abandon pour lecture pas sûre se dit, montageMeldung.js).
+    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
   });
 });

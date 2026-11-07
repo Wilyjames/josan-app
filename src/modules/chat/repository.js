@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
@@ -1466,7 +1466,7 @@ const _chatRepositoryRoh = {
    *  collision. Best-effort (les fils antérieurs à state:chatindex restent). */
   async bloeckeVerschieben(weekTag, abBi) {
     const slugTag = slug(weekTag);
-    const idx = await sGet("state:chatindex", []);
+    const idx = await sGet("state:chatindex", []); if (!frischGelesen("state:chatindex") || leseFehlerFuer("state:chatindex")) throw h3VerschiebenAbgebrochen(["state:chatindex"], weekTag, abBi);   // H3 · tour 3 : l'index lu en échec n'est JAMAIS réécrit (il effacerait les fils des autres)
     if (!Array.isArray(idx) || !idx.length) return 0;
     const parse = (id) => {
       const d = String(id || "").match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_(.+)$/);
@@ -1484,10 +1484,10 @@ const _chatRepositoryRoh = {
     });
     if (!moves.length) return 0;
     moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
-    for (const m of moves) {
-      const store = await sGet(CHAT_KONV_KEY(m.von), null);
-      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
-      await sSet(CHAT_KONV_KEY(m.von), null);
+    const gelesen = await h3FaedenSicherLesen(moves).catch((e) => { throw h3VerschiebenAbgebrochen(e.chatUnsicher || [], weekTag, abBi, e); });   // H3 · audit prod 06.11.2026 (fin du fichier) : TOUT est lu d'abord ; un fil lu en échec arrête tout AVANT la première écriture
+    for (const g of gelesen) {
+      if (g.store == null) continue;   // H3 : une source que le serveur dit ABSENTE n'écrit rien (ni cible ni null)
+      await sSet(CHAT_KONV_KEY(g.nach), g.store); await sSet(CHAT_KONV_KEY(g.von), null);   // H3 : la cible d'abord, la source ensuite seulement
     }
     await sSet("state:chatindex", indexNeu);
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
@@ -1710,3 +1710,57 @@ export async function chatUngelesenTables(konvIds) {
   }
   return aus;
 }
+
+// ============================================================
+//  H3 · AUDIT PROD (06.11.2026), lot « écritures automatiques des modules »
+//  — `bloeckeVerschieben` : « ABSENT » N'EST PAS « LECTURE TOMBÉE ».
+//  En fin de fichier : les lignes au-dessus sont citées par numéro.
+//  Dupliquer un Kasten qui n'est pas le dernier décale les fils de chat
+//  (App.jsx, sans confirmation). `sGet` ne jette jamais : une lecture tombée
+//  rendait le repli `null`, rien n'était copié, puis la source était VIDÉE et
+//  l'index réécrit comme si le fil avait suivi (le même défaut que les ~60
+//  chat:konv vidés au staging). Même motif que H1.3 du hotfix des cascades :
+//  la certitude se lit à la porte du magasin — `frischGelesen` (le serveur a
+//  répondu, présent ou absent) et `leseFehlerFuer` (la lecture est tombée).
+//  UN fil incertain arrête tout le déplacement avant sa première écriture :
+//  aucun fil touché, index intact, et le refus est nommé (l'appelant le
+//  rapporte). Puis, fil par fil, dans l'ordre descendant : la cible d'abord ;
+//  une cible qui ne prend pas jette avant que sa source soit vidée.
+// ============================================================
+export const CHAT_VERSCHIEBEN_UNSICHER = "Verschieben abgebrochen: Chat-Verläufe konnten nicht sicher gelesen werden";
+async function h3FaedenSicherLesen(moves) {
+  const gelesen = [];
+  for (const m of moves) {
+    const k = CHAT_KONV_KEY(m.von);
+    const store = await sGet(k, null);
+    gelesen.push({ ...m, store, sicher: frischGelesen(k) && !leseFehlerFuer(k) });
+  }
+  const unsicher = gelesen.filter((g) => !g.sicher).map((g) => g.von);
+  if (unsicher.length) {
+    const e = new Error(`${CHAT_VERSCHIEBEN_UNSICHER} (${unsicher.length}). Es wurde nichts verschoben.`);
+    e.verweigert = true; e.chatUnsicher = unsicher;
+    throw e;
+  }
+  return gelesen;
+}
+
+// ============================================================
+//  H3 · tour 3 de la relecture (06.11.2026) — L'INDEX AUSSI, ET LE REFUS SE DIT.
+//  ① `state:chatindex` était lu par un `sGet` nu puis RÉÉCRIT : une lecture
+//  tombée (repli, copie ancienne de l'onglet) effaçait de l'index les fils
+//  ouverts depuis par un collègue — et `sammleBackup` ne ramasse que les fils
+//  de l'index : ils sortaient des sauvegardes. L'index pas sûr arrête tout,
+//  avant la première écriture, comme un fil pas sûr.
+//  ② Le refus était avalé par l'appelant (App.jsx:8556, `.catch(console.warn)`,
+//  intouchable ici). Le dépôt l'ANNONCE lui-même (verschiebenAnkuendigen.js), par la boîte que l'app monte
+//  déjà à sa racine (FrageHost, lib/frage.js) : ce qui n'est pas parti, et
+//  « Erneut versuchen », qui relance le même déplacement. L'erreur porte la
+//  marque `angekuendigt` : un appelant qui l'afficherait un jour (train 22,
+//  App.jsx:8556) ne doit pas la dire une seconde fois.
+// ============================================================
+export { CHAT_VERSCHIEBEN_TITEL, CHAT_VERSCHIEBEN_TEXT } from "./verschiebenAnkuendigen.js";
+function h3VerschiebenAbgebrochen(unsicher, weekTag, abBi, ursache = null) {
+  const e = ursache || Object.assign(new Error(`${CHAT_VERSCHIEBEN_UNSICHER} (Index). Es wurde nichts verschoben.`), { verweigert: true, chatUnsicher: unsicher });
+  return verschiebenAnkuendigen(e, () => chatRepository.bloeckeVerschieben(weekTag, abBi));
+}
+

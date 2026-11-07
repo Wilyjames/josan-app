@@ -1,0 +1,440 @@
+{
+ "unterkunftZahlungRepository.klaerung": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge (UnterkunftVertraege.jsx), échéance « uz:<vertrag>:<monat> ».",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftElMarkeRepository.setzen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] la case « Unterkunft » est UNE case par (personne, chantier) dans la colonne Unterkunft du plan (App.jsx:10850, effektiveZelle/maByName) ; elMarke.js:77 reçoit {maId,name,baustelle,gesetzt}. La case n'a ni data-anker ni clef de personne/chantier, la semaine du plan est l'état global WeekPicker (App.jsx:3402) que l'eingabe ne règle pas, et cocher/décocher bascule (état de départ non garanti).",
+  "recette": "Régler la semaine, viser la ligne de plan de ${eingabe.name} sur ${eingabe.baustelle}, `lies` zustand unchecked puis cocher la case Unterkunft."
+ },
+ "unterkunftVertragRepository.beenden": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, fin de bail.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.nachfassBestaetigen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] belegungId = « <id d'une Belegung fällig dans vt2609-uk-01> » (remplacement) ET, repris du 15.10 non relu : le bouton unterkunft.uebersicht.nachfassen.geste est FIXE dans un .map(z) sans id (UnterkunftUebersicht.jsx:773-776).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste. Côté app : data-id={z.id} sur le bouton."
+ },
+ "unterkunftZuordnungRepository.aendern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Zuordnung B02 de vt2609-uk-01> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Zuordnungen (UnterkunftZuordnungen.jsx), correction du réel (patch.tatsaechlich).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.loeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, échéance doublon.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.erfassen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, versement sur échéance.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftVertragRepository.stornieren": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, annulation du bail créé le même jour.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftVertragRepository.aendern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, modification du bail (patch.betrag).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.zahlungErfassen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id = « vt2609-uk-03 » EST un id réel, mais la carte Haus n'en porte aucun : <div key={u.id} className=\"uk-karte\" data-anker=\"unterkunft.haeuser.karte\"> (UnterkunftHaeuser.jsx:438) sans data-id ; le nom du Haus n'est pas dans l'eingabe. Le reste du chemin est ancré (karte.zahlung l.667, zahlung.speichern l.821) mais le formulaire (mois, montant, ZahlFeld l.816) n'a pas d'ancre de champ.",
+  "recette": "[data-anker=\"unterkunft.haeuser.karte\"][data-id=\"${eingabe.id}\"] [data-anker=\"unterkunft.haeuser.karte.zahlung\"] ; fuelle le montant ${eingabe.zahlung.betrag} ; choisir le mois ${eingabe.zahlung.monat} ; [data-anker=\"unterkunft.haeuser.zahlung.speichern\"]. Côté app : data-id={u.id} sur .uk-karte l.438."
+ },
+ "unterkunftRepository.tagSetzen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe {maId:null, name, datum, unterkunftId} : le choix manuel du logement se fait dans la cellule jour × personne du plan (App.jsx:10850-10930, JosanWahl du menu « setzen manuel ») ; ni la cellule ni la ligne ne portent d'ancre jour/personne, la semaine est l'état global WeekPicker (App.jsx:3402) ; maId est null.",
+  "recette": "Régler la semaine, viser la cellule de ${eingabe.name} au ${eingabe.datum}, waehle le logement ${eingabe.unterkunftId}."
+ },
+ "unterkunftRepository.freigeben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Belegung de m11 dans vt2609-uk-02> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser (UnterkunftHaeuser.jsx), libération d'une Belegung (belegungId de remplacement ; la carte Haus n'a de plus aucune clef, voir zahlungErfassen).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.belegungAendern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Belegung de m09 dans vt2609-uk-01> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser, période d'une Belegung (belegungId de remplacement).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.belegen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] trois chemins pour la même porte : le formulaire « einquartieren » de la carte Haus (UnterkunftHaeuser.jsx:657, speichern l.783, carte sans clef l.438), SaatPanel.jsx:174 (belegen(haus.id, saatBelegung…)) et befehle.metier.js:176 ; les hints du dossier citent aussi ma/profil et fahrgemeinschaft. Aucun ne se déduit de l'eingabe sans choisir.",
+  "recette": "Écran unterkunft › Häuser, carte ${eingabe.id}, karte.einquartieren, champs belegung.{name,von,bis,bett}, belegen.speichern (l.783)."
+ },
+ "unterkunftRepository.aendern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] le patch change de forme selon la variante (kostenMonat 720, kontakt « Hausverwaltung… », notiz « VT2609-CAS-A », kostenMonat 777) : chaque champ est un autre input du formulaire (UnterkunftHaeuser.jsx:135 kostenMonat…) et la carte Haus n'a pas de clef (l.438). De plus un bail vivant verrouille kostenMonat (hausAenderungPatch vertragGesperrt, l.353 ; ancre unterkunft.haeuser.aendern.vertrag-gesperrt l.140) : le geste « kostenMonat 720 » sur vt2609-uk-03 se joue peut-être comme « Nichts geändert » — défaut possible du Drehbuch à vérifier à l'écran.",
+  "recette": "Une recette PAR CHAMP du patch (kostenMonat, kontakt, notiz) sur [data-anker=\"unterkunft.haeuser.karte\"][data-id=\"${eingabe.id}\"] [data-anker=\"unterkunft.haeuser.karte.aendern\"] puis unterkunft.haeuser.aendern.speichern (l.750)."
+ },
+ "unterkunftEntscheidungRepository.schrittSetzen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Entscheidung, bouton fall.schritt.weiter (UnterkunftEntscheidung.jsx:941) ; la fiche d'Entscheidung n'a pas de clef (article.uke-fall l.285 sans data-id).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftEntscheidungRepository.rueckblickSetzen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Entscheidung, rueckblick.speichern (UnterkunftEntscheidung.jsx:894) ; fiche sans clef (l.285).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "aufenthaltRepository.aufenthaltEntfernen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser, unterkunft.haeuser.karte.aufenthalt-entfernen (UnterkunftHaeuser.jsx:582) ; belegungId de remplacement.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.planen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, planification (daten.vertragId).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.planErzeugen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, génération du plan (vertragId).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.planAbgleichen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, rapprochement du plan (v.id).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftZahlungRepository.korrigieren": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, correction d'échéance.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftVertragRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du contrat de vt2609-uk-03 clos par beenden> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Verträge, réouverture du bail clos.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.zahlungLoeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Zahlung de 350 € posée par zahlungErfassen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser, suppression d'un paiement (zahlungId de remplacement).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.loeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la fiche VT2609-U05 créée par anlegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser, bouton unterkunft.haeuser.karte.loeschen (UnterkunftHaeuser.jsx:705) ; la fiche à supprimer est créée par le geste précédent (anlegen) et son id n'existe pas avant.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftRepository.belegungWiederOeffnen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Belegung de m11 close par freigeben> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Häuser, réouverture d'une Belegung close (belegungId de remplacement).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftEntscheidungRepository.kandidatEntfernen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du candidat posé par kandidatHinzufuegen> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Entscheidung, « Kandidat entfernen » (UnterkunftEntscheidung.jsx:919) ; fiche sans clef (l.285).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "unterkunftEntscheidungRepository.entscheidungFesthalten": {
+  "etat": "non",
+  "cause": "i",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] reprise de la raison MESURÉE de CET (PAQUET-II-III-I.md:246) : « clef absente d'une variante ok : daten, akteur manque à 2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3 » ; en outre la porte écrit von/bis depuis la fiche affichée (d.tageInFolge, UnterkunftEntscheidung.jsx) et la fiche (article.uke-fall l.285) n'a pas de clef.",
+  "recette": "[…uke-fall:has(.uke-fall-wer:text-is(\"${eingabe.daten.mitarbeiterName}\")):has(.uke-fall-wo:text-is(\"${eingabe.daten.baustelle}\"))] wahl.${eingabe.daten.wahl} (l.927), champs angebot.* (l.679-749), fall.festhalten (l.936) ; exige que la variante 12-11 porte aussi daten."
+ },
+ "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la décision posée par entscheidungFesthalten> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran unterkunft › Entscheidung, fall.zuruecknehmen (UnterkunftEntscheidung.jsx:963) ; fiche sans clef (l.285).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.statusSetzen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft (FahrgemeinschaftBereich.jsx).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.fahrerAusgefallen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seul durchfuehrung/repository.js:102 (fahrerAusfall) et :108 (fahrerWiederDa), en cascade du constat « nicht durchgeführt » (best-effort, l.90-109). Le geste d'écran est le constat de la Durchführung, déjà joué par rezepte/durchfuehrung-setzen-nicht-durchgefuehrt.json ; un second gabarit sur la porte de cascade rejouerait le même clic.",
+  "recette": "Aucune propre ; vérifier par lecture que le constat « nicht durchgeführt » écrit bien la porte (lecteur)."
+ },
+ "fahrgemeinschaftRepository.fahrerAusgefallen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seul durchfuehrung/repository.js:102 (fahrerAusfall) et :108 (fahrerWiederDa), en cascade du constat « nicht durchgeführt » (best-effort, l.90-109). Le geste d'écran est le constat de la Durchführung, déjà joué par rezepte/durchfuehrung-setzen-nicht-durchgefuehrt.json ; un second gabarit sur la porte de cascade rejouerait le même clic.",
+  "recette": "Aucune propre ; vérifier par lecture que le constat « nicht durchgeführt » écrit bien la porte (lecteur)."
+ },
+ "fahrgemeinschaftenRepository.fahrerWechseln": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, changement de conducteur.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.durchgefuehrtSetzen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, FgVorschlaege.jsx:484 / :573 (durchgefuehrtSetzen(f.id, …)).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.aendern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, édition du trajet.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftRepository.einsteigen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, ajout d'un passager à la Fahrt manuelle créée par anlegen.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftRepository.aendern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, édition de la Fahrt manuelle créée par anlegen.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.fahrerZurueck": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seul durchfuehrung/repository.js:102 (fahrerAusfall) et :108 (fahrerWiederDa), en cascade du constat « nicht durchgeführt » (best-effort, l.90-109). Le geste d'écran est le constat de la Durchführung, déjà joué par rezepte/durchfuehrung-setzen-nicht-durchgefuehrt.json ; un second gabarit sur la porte de cascade rejouerait le même clic.",
+  "recette": "Aucune propre ; vérifier par lecture que le constat « nicht durchgeführt » écrit bien la porte (lecteur)."
+ },
+ "fahrgemeinschaftRepository.loeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, suppression de la Fahrt manuelle créée par anlegen.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftRepository.fahrerZurueck": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seul durchfuehrung/repository.js:102 (fahrerAusfall) et :108 (fahrerWiederDa), en cascade du constat « nicht durchgeführt » (best-effort, l.90-109). Le geste d'écran est le constat de la Durchführung, déjà joué par rezepte/durchfuehrung-setzen-nicht-durchgefuehrt.json ; un second gabarit sur la porte de cascade rejouerait le même clic.",
+  "recette": "Aucune propre ; vérifier par lecture que le constat « nicht durchgeführt » écrit bien la porte (lecteur)."
+ },
+ "fahrgemeinschaftenRepository.bestaetigungAufheben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, annulation d'une confirmation.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftenRepository.ablehnungAufheben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, annulation d'un refus.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftRepository.wiederherstellen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, restauration depuis la corbeille.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "fahrgemeinschaftRepository.aussteigen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran fahrgemeinschaft, retrait d'un passager.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "notationRepository.stellungnahmeAntworten": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] le formulaire de réponse est ancré (notation.notation.stellungnahme-antworten, StellungnahmeBereich.jsx:419 ; textarea aria-label « Antwort des Mitarbeiters » l.411) mais la ligne de PERSONNE (SchuldZeile, l.322) ne porte ni clef ni data-ma ; seul son nom la distingue, or eingabe.name manque à 2 variantes ok (veraltet, ohne-m2 : eingabeKeys id,mitarbeiterId,text,sprache,wer…).",
+  "recette": "[data-notation-key=\"${eingabe.id}\"] .st-schuld[data-ma=\"${eingabe.mitarbeiterId}\"] button « Antwort erfassen » ; fuelle textarea[aria-label=\"Antwort des Mitarbeiters\"] ${eingabe.text} ; [data-anker=\"notation.notation.stellungnahme-antworten\"]. Côté app : data-ma={maId} sur la SchuldZeile."
+ },
+ "notationRepository.regelnSpeichern": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] le panneau « Bewertungsregeln » (RegelnPanel, StellungnahmeBereich.jsx:174) a ses champs numériques sans ancre, identifiés par le seul libellé de la source (tt(quelleLabel(q)), l.209-211) ; eingabe.deltas est une table {quelle: valeur} (ici {ln_verspaetung:-4}) : la clef n'est pas un libellé et la table peut contenir n'importe quelle source.",
+  "recette": "⚙ Bewertungsregeln ; pour chaque delta, fuelle le champ de la source (il faudrait data-wert={q} sur l.211) ; button.btn-prim « Speichern » (l.243). Côté app : data-anker=\"notation.notation.regel-delta\" data-wert={q}."
+ },
+ "notationRepository.bewertungHinzufuegen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] les trois boutons de la rangée de personne partagent la même ancre notation.notation.bewertung-hinzufuegen (StellungnahmeBereich.jsx:951) sans data-wert=quelle ; leur libellé/title est quelleLabel(quelle) (« LN verspätet abgegeben ») et leur delta (-3, -2, -2) ne distingue pas tankbeleg_fehlt de dokument_verspaetung (logic.js:94). eingabe.quelle (ln_verspaetung / tankbeleg_fehlt) ne peut donc pas viser le bon bouton.",
+  "recette": "[data-notation-key=\"${eingabe.mitarbeiterId}\"] [data-anker=\"notation.notation.bewertung-hinzufuegen\"][data-wert=\"${eingabe.quelle}\"]. Côté app : data-wert={a.quelle} l.951."
+ },
+ "notationRepository.stellungnahmeStatus": {
+  "etat": "ecrit",
+  "note": "Posé le 07.11. 5 gestes gagnés dont 2 REFUS (teamleiter falscher-akteur, einsatzleiter recht-entzogen) : le bouton est dans {darf && …} (StellungnahmeBereich.jsx:823) donc ABSENT pour un profil sans droit d'écriture — le refus que le joueur verra est celui de l'écran (ancre absente, jugée par verbot/portaeUrteil, spielen.mjs:629-634), pas celui de torwache.js:80. Ce n'est pas un faux vert (le joueur sépare les deux arts) mais le motif du Drehbuch (« l'action est visible et refusée ») est inexact pour ces profils."
+ },
+ "notationRepository.stellungnahmeSpeichern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] le formulaire (Formular, StellungnahmeBereich.jsx:68) demande Baustelle, Betreff, Beschreibung puis les personnes une à une dans une JosanWahl ; eingabe.verursacher est un tableau de longueur variable (2 pour m01+m02, 1 pour m06 ou m13) que le DSL ne sait pas parcourir, et les choix sont des ids (m01) quand la liste affiche des noms.",
+  "recette": "＋ Erfassen (.koo-sec-btn) ; fuelle .st-formular input[list=st-baustellen] ${eingabe.baustelle} ; Betreff ${eingabe.betreff} ; Beschreibung ${eingabe.text} ; waehle .st-verursacher .jw-knopf wert ${eingabe.verursacher.0} puis .1 (variante à 2 personnes seulement) ; button.btn-prim « Speichern ». Demande côté DSL : une boucle sur un tableau."
+ },
+ "notationRepository.puenktlichkeitBuchen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seulement antraege/repository.js:1619 et :1716 (effet d'une décision sur une Abwesenheit/ un check-in), jamais un clic sur l'écran notation.",
+  "recette": "Aucune : la porte est un effet de bord ; le geste d'écran est la décision d'antrag qui la déclenche."
+ },
+ "notationRepository.bewertungZuruecknehmen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] aucun appelant d'écran : seul durchfuehrung/repository.js:118 (nimmNoteZurueck, appelé en cascade quand un constat négatif est retiré, best-effort, l.114-121).",
+  "recette": "Aucune : le geste d'écran est le retrait du constat de la Durchführung (déjà couvert par rezepte/durchfuehrung-*)."
+ },
+ "notationRepository.schuldEntscheiden": {
+  "etat": "ecrit",
+  "note": "Repris du 15.10 (push 15), lignes rafraîchies le 07.11 sur 39f14f7cc ; remesuré : +2 jouables, 0 fautif. Doute : la rangée vise la clef d'affaire (data-notation-key=s.id), la personne vient de la fermeture."
+ },
+ "notationRepository.ereignisEntscheiden": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de la proposition rendue par puenktlichkeitBuchen} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran notation, boutons notation.notation.ereignis-entscheiden[data-wert] (StellungnahmeBereich.jsx:586-589) ; la proposition naît de puenktlichkeitBuchen, id fabriqué au geste précédent.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "notationRepository.bewertungLoeschen": {
+  "etat": "ecrit",
+  "note": "Repris du 15.10 (push 15), lignes rafraîchies le 07.11 ; remesuré : +1 jouable, 0 fautif. DOUTE NOMMÉ : le toggle « ✎ Bearbeiten » (StellungnahmeBereich.jsx:461) n'a ni data-anker ni clef d'employé : le sélecteur texte vise le seul bouton présent ; un monde avec plusieurs employés aux points ouverts le casserait."
+ },
+ "dossierRepository.weitergeben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm (data-geste=\"weitergeben\", repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.loesungBestaetigen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm (data-geste=\"loesung\", repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.ketteVermerken": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm (data-geste=\"kette\", repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.anlegen": {
+  "etat": "ecrit",
+  "note": "Repris du 15.10 (push 14), remesuré le 07.11 : +4 jouables, 0 fautif. Chemin : lage › josan-warum › josan-dossier (appel direct de smartDossiers.anlegen, sans confirmation)."
+ },
+ "dossierRepository.abgleichen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <le monde mesuré de la file (menueWelt de la Lage) au 29.11> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage ; eingabe.welt est « le monde mesuré de la file (menueWelt de la Lage) » : un objet calculé, pas une saisie.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.entscheiden": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm (data-geste=\"entscheiden\", repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.aufschieben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm (repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dossierRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id du dossier du fait beleg_fehlt:VT2609-B04> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran lage, DossierSchirm :208 data-geste=\"wieder\" (repris du 15.10).",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "todoRepository.vorschlagUebernehmen": {
+  "etat": "ecrit",
+  "note": "Posé le 07.11. 3 gestes gagnés, tous ok. Doute nommé : la rangée est visée par son TITRE (draft.titel), parce que vorschlagKey n'est pas rendu (TodoEcke.jsx:901) ; remède app : data-id={d.vorschlagKey}."
+ },
+ "todoRepository.todoStatus": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Selbst-Aufgabe « LAUF 4 · KW49-Plan gegenlesen » (Einsatzleitung), posée par todoRepository.todoSpeichern le 2 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran todos (TodoEcke.jsx), la Selbst-Aufgabe née de todoSpeichern.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "todoRepository.todoSpeichern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] le formulaire de Selbst-Aufgabe (TodoEcke.jsx:681-720 ; priorité JosanWahl l.698, DatumFeld l.702, titre l.704) est atteignable, mais eingabe.deadline est un instant ISO complet (« 2026-12-02T00:00:00.000Z ») que le champ de date ne reçoit pas tel quel (le DSL n'a pas de transformation) ; clientRequestId/quelle/besitzerRolle viennent de selbstTodo (l.806).",
+  "recette": "＋ Aufgabe (TodoEcke.jsx:833) ; waehle priorité ${eingabe.prioritaet} ; DatumFeld ← ${eingabe.deadline} (transformation ISO→jj.mm.aaaa manquante) ; fuelle titre ${eingabe.titel} ; speichern."
+ },
+ "todoRepository.todoOrganisation": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran todos, todo.koordination.todo-organisation-frist (TodoEcke.jsx:639) avec data-koordination-key={t.id} ; la tâche « Keine kritische Schicht unbestätigt » est désignée en prose.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "todoRepository.todoNachricht": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran todos, todo.koordination.todo-nachricht + data-koordination-key={t.id} (TodoEcke.jsx:415) ; la tâche est désignée en prose.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "todoRepository.aufgabeErinnerungenSenden": {
+  "etat": "ecrit",
+  "note": "Posé le 07.11. 6 gestes gagnés dont 3 REFUS (mitarbeiter, gf, teamleiter recht-entzogen) : ErinnerungenSenden rend null sans droit koordination (ErinnerungenSenden.jsx:29) → ancre absente, refus d'écran et non de la porte (même remarque que stellungnahmeStatus). La fiche FAKTEN du Drehbuch (« aucun écran n'appelle la porte ») est périmée. Doute : `now` d'eingabe n'est pas injecté, l'horloge de l'écran doit valoir le jour du geste."
+ },
+ "todoRepository.todoLoeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Selbst-Aufgabe « LAUF 4 · KW49-Plan gegenlesen » (Einsatzleitung), posée par todoRepository.todoSpeichern le 2 » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran todos, suppression de la Selbst-Aufgabe née de todoSpeichern.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "todoRepository.aufgabeErinnerungenZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « {id de l'Aufgabe du Lohn échue le 07.12.} » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Aucun écran n'a été trouvé qui appelle cette porte (grep `aufgabeErinnerungenZuruecknehmen(` hors tests : à relire) ; aufgabeId est de remplacement.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "dokumentationRepository.archivieren": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "[15.10 repris, 07.11 non reverifié ; eingabe relue : spanne{art:woche,schluessel:2026-W49}, abteilungId « einsatzleitung » sur 9 gestes] K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue) ; la période et l'Abteilung de l'écran ont un défaut qu'il faut régler sur le geste (règle 5 quater) et ne se règlent par aucune ancre relue ici.",
+  "recette": "Écran dokumentation : régler abteilung ${eingabe.abteilungId} et période ${eingabe.spanne.art}/${eingabe.spanne.schluessel}, puis le bouton d'archivage."
+ },
+ "dokumentationRepository.archivMitBelegen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[15.10 repris, 07.11 non reverifié] gabarit de S2 retiré après renvoi, à bon droit : la période de l'écran (art « tag » par défaut) doit être réglée sur celle du geste ; l'eingabe cite des pièces (anlagen dateiId file-mat-001…) sans valeur d'écran.",
+  "recette": "Écran material › dokumentation, régler la période avant d'archiver."
+ },
+ "nachfassenRepository.nachfassen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] eingabe.id/…Id = valeur de remplacement « <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)> » : pas un id que l'écran rende ; règle 4 du brief, rien n'est écrit. Écran qmcockpit ; refId = « id de la Kraftstoff-Anfrage nr 1 de M03 » de remplacement.",
+  "recette": "Une fois que le Drehbuch relit l'id fabriqué au geste précédent (décision ⑤ de LANCEMENT-CLOUD-LAUF-4.md §1 : « le RÜCKWEG vise l'id que l'écran a fabriqué, relu après le geste »), viser la rangée par ${eingabe.id}, puis son ancre de geste."
+ },
+ "rueckRepository.erfassen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] chemin ancré et complet : .ub-row (UnbestaetigtBoard.jsx:601) › einsatzleiter-unbest-rueckmeldung-erfassen (l.690) › waehle quelle (l.710) › textarea aria-label Grund (l.721) › button « Ganze Woche bestätigt » (l.736) ; les 7 gestes réels portent TOUS umfang=woche, antwort=bestaetigt, quelle=whatsapp (mesuré). Mais la semaine affichée est l'état global WeekPicker (App.jsx:3402, `week` passé au Board l.72) ; l'eingabe porte rueck.tag « 30.11-06.12.26 » (la semaine SUIVANT le 29.11) et rien ne règle la semaine : le geste pourrait écrire pour une autre semaine ou ne pas trouver la personne (règle 5 quater). Le bouton dépend en outre de (umfang, antwort), non interpolables (texte « Ganze Woche bestätigt »).",
+  "recette": "Régler la semaine sur ${eingabe.rueck.tag} ; .ub-row:has(.ub-name b:text-is(\"${eingabe.rueck.name}\")) [data-anker=\"einsatzleiter-unbest-rueckmeldung-erfassen\"] ; waehle .ub-erf-q .jw-knopf wert ${eingabe.rueck.quelle} ; fuelle textarea[aria-label=\"Grund\"] ${eingabe.rueck.grund} ; button.bst-ok « Ganze Woche bestätigt ». Côté app : data-wert=umfang|antwort sur les 4 boutons."
+ },
+ "aktenRepository.punktGeprueft": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "[07.11 vérifié sur l'eingabe du Drehbuch de 39f14f7cc] la case est ancrée par point (checkliste.ok.${nr}, Checkliste.jsx:282) mais le panneau Checkliste s'ouvre depuis une Baustelle (ziel) et une A-Nummer (PhaseCSchirme.jsx:917 phasec.anr-waehlen) ; l'eingabe n'a que akteNr « AKTE-2026-0001 », jamais la Baustelle ni l'A-Nummer qui y mènent ; la case bascule (aria-pressed, état de départ à garantir).",
+  "recette": "Ouvrir la Checkliste de la Baustelle qui porte ${eingabe.akteNr} (non dérivable), choisir son A-Nummer, lies zustand unpressed, cliquer [data-anker=\"checkliste.ok.${eingabe.punkt}\"]."
+ }
+}

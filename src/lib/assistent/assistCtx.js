@@ -32,7 +32,8 @@ import { baustellenPersonal } from "../einsatzbereich.js";
 import { maByName } from "../lohn.js";
 import { vorwocheVon } from "../wochenplanZeilen.js";
 import { schulungsSperren } from "../../modules/verwaltung/logic.js";
-import { planungsKontext } from "../../modules/einsatzsteuerung/logic.js";
+import { planungsKontext, zuverlaessigkeitsDimension } from "../../modules/einsatzsteuerung/logic.js";
+import { funktionsCode } from "../funktionen.js";
 
 /** Les heures NETTES du mois de la semaine, par nom (clé `namensSchluessel`) :
  *  la même boucle que PlanEdit (`monthH`), mémorisée par version de `data`. */
@@ -57,13 +58,64 @@ export const verfAmTagVon = (stammdaten, verf) => (n, dd) => {
   return dd && m ? (((verf || {})[m.id] || {})[isoDay(dd)] || "") : "";
 };
 
+// ------------------------------------------------------------
+//  V1 · 07.11.2026 (audit C.aud-vorschl, Wortlaut 157) — « LE VORSCHLAG … DES
+//  PERSONNES QUI ONT UNE BONNE NOTE DANS LA FONCTION ».
+//
+//  Ce qui manquait : aucun appelant ne fournissait `ctx.zuverlaessigkeit`, donc
+//  `kandidatScore` posait `notenPunkte = 0` pour tous — la Leistungsnote ne
+//  pesait jamais. La dimension se construit ici, UNE fois par contexte, sur le
+//  groupe que l'assistant compare (`namen`), à partir des événements de la note
+//  (notation.bewertungEreignisse) — jamais de l'ancienne étoile, sortie du score
+//  par D1/U2.4.
+//  · `zuverlaessigkeit` : tous les événements de chacun ;
+//  · `zuverlaessigkeitFuer(funktion)` : pour une fonction, un événement qui
+//    NOMME une fonction ne compte que pour elle ; un événement sans fonction
+//    compte partout (on ne devine pas). Mémorisée par code de fonction.
+//  La règle de couverture (U2.3) reste celle de `zuverlaessigkeitsDimension` :
+//  sous la moitié du groupe avec des événements, la dimension est éteinte.
+// ------------------------------------------------------------
+const ereignisMa = (x) => (x && (x.maId || x.mitarbeiterId)) || null;
+const ereignisFn = (x) => (x && (x.funktion || x.fn)) || "";
+
+/** La dimension de la note sous la forme que lisent le score et la Begründung :
+ *  `werte` = { maId: note 0–100 } pour qui a des événements, `median` pour les autres. */
+export function zuverlaessigkeitImKontext(stammdaten, namen, ereignisse, funktion = null) {
+  const code = funktion ? funktionsCode(funktion) || String(funktion) : null;
+  const alle = Array.isArray(ereignisse) ? ereignisse : [];
+  const gesehen = new Set();
+  const kandidaten = [];
+  for (const n of namen || []) {
+    const m = maByName(stammdaten, n);
+    if (!m || !m.id || gesehen.has(m.id)) continue;
+    gesehen.add(m.id);
+    kandidaten.push({ maId: m.id, ereignisse: alle.filter((x) => ereignisMa(x) === m.id
+      && (!code || !ereignisFn(x) || (funktionsCode(ereignisFn(x)) || ereignisFn(x)) === code)) });
+  }
+  const dim = zuverlaessigkeitsDimension(kandidaten);
+  const werte = {};
+  const bekannt = [];
+  for (const [id, w] of dim.werte) if (w && !w.unbekannt && w.wert != null) { werte[id] = w.wert; bekannt.push(w.wert); }
+  const s = [...bekannt].sort((a, b) => a - b);
+  const median = s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null;
+  return { ...dim, werte, median, funktion: code };
+}
+
 /**
  *  L'assemblage. `e` : { stammdaten, noten, monatsMinuten, wochenMinuten,
  *  qualis, arbzg, namen, abwesenheiten, vorwoche, verfAmTag, schulungen,
- *  tuerKontext }. `verfuegbar(n)` lit la disponibilité AU JOUR `dd`.
+ *  tuerKontext, bewertungEreignisse }. `verfuegbar(n)` lit la disponibilité AU JOUR `dd`.
  */
 export function assistentCtx(e, dd) {
+  const ereignisse = Array.isArray(e.bewertungEreignisse) ? e.bewertungEreignisse : [];
+  const proFunktion = new Map();
   return {
+    zuverlaessigkeit: zuverlaessigkeitImKontext(e.stammdaten, e.namen, ereignisse),
+    zuverlaessigkeitFuer: (funktion) => {
+      const k = funktionsCode(funktion) || String(funktion || "");
+      if (!proFunktion.has(k)) proFunktion.set(k, zuverlaessigkeitImKontext(e.stammdaten, e.namen, ereignisse, funktion));
+      return proFunktion.get(k);
+    },
     stammdaten: e.stammdaten, sd: e.stammdaten, noten: e.noten,
     monatsMinuten: e.monatsMinuten, wochenMinuten: e.wochenMinuten, qualis: e.qualis, arbzg: e.arbzg,
     namen: e.namen, abwesenheiten: e.abwesenheiten, vorwoche: e.vorwoche,
@@ -91,7 +143,7 @@ function gelesen(q) {
 /**
  *  Le `ctxFuer` de l'écran « assistent » : une fonction `(dd) => ctx`, ou
  *  `null` tant qu'une source n'est pas lue.
- *  @param q { data, antraege, verf, qualis, vw, unterkuenfte, distanzMatrix }
+ *  @param q { data, antraege, verf, qualis, vw, unterkuenfte, distanzMatrix, bewertungEreignisse }
  */
 export function assistentCtxFuer(q) {
   if (!gelesen(q)) return null;
@@ -130,6 +182,7 @@ export function assistentCtxFuer(q) {
       stammdaten, noten: stammdaten.noten || {}, monatsMinuten: w.monatsMinuten, wochenMinuten: w.wochenMinuten,
       qualis: qualisPlan, arbzg: w.arbzg, namen, abwesenheiten: abs, vorwoche: w.vorwoche, verfAmTag,
       schulungen: schulungsSperren(vw.schulungen || []), tuerKontext: w.tuerKontext,
+      bewertungEreignisse: q.bewertungEreignisse,   // V1 07.11 : la note de la fonction (absente = dimension éteinte, comme avant)
     }, dd);
   };
 }

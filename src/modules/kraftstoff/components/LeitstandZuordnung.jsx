@@ -109,7 +109,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-lt-akt">
         {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du `hint`
             qui remplace déjà le sélecteur quand aucune Baustelle n'est là. */}
-        <button className="bst-ok" disabled={busy || !kaesten.length}
+        <button className="bst-ok" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="zuordnen" disabled={busy || !kaesten.length}
           title={kaesten.length ? "" : tt("Keine Baustelle in den geladenen Wochen.")}
           onClick={() => zuordnen(t)}>
           ✓ {tt("Zuordnen")}
@@ -149,16 +149,16 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
         </div>
         <div className="kf-lt-akt no-print">
           {t.status === "auto" &&
-            <button className="bst-ok" disabled={busy} onClick={() => autoUebernehmen(t)}>
+            <button className="bst-ok" data-anker="kraftstoff-zuordnung-auto" data-id={t.belegId} disabled={busy} onClick={() => autoUebernehmen(t)}>
               ✓ {tt("Vorschlag übernehmen")}
             </button>}
-          <button className="btn-ghost sm" disabled={busy} onClick={() => start(t)}>
+          <button className="btn-ghost sm" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="waehlen" disabled={busy} onClick={() => start(t)}>
             {t.status === "manuell" ? "✎ " + tt("Zuordnung ändern")
               : t.status === "pauschal" ? "🛠 " + tt("Doch einer Baustelle zuordnen")
               : "🛠 " + tt("Andere Baustelle wählen")}
           </button>
           {t.status === "manuell" &&
-            <button className="linkbtn del" disabled={busy} onClick={() => aufheben(t)}>
+            <button className="linkbtn del" data-anker="kraftstoff-zuordnung-aufheben" data-id={t.belegId} disabled={busy} onClick={() => aufheben(t)}>
               ✕ {tt("Zuordnung aufheben")}
             </button>}
         </div>
@@ -197,7 +197,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
 
     {gruppen.auto.length > 0 && (
       <div className="kf-lt-akt no-print" style={{ marginBottom: 10 }}>
-        <button className="btn-prim" disabled={busy} onClick={alleAutoUebernehmen}>
+        <button className="btn-prim" data-anker="kraftstoff-zuordnung-auto" data-wert="alle" disabled={busy} onClick={alleAutoUebernehmen}>
           🔗 {tt("Alle automatischen Vorschläge übernehmen")} ({gruppen.auto.length})
         </button>
         <span className="hint" style={{ margin: 0 }}>

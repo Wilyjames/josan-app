@@ -43,7 +43,7 @@ export const ECHTZEIT_KARTE = {
   "state:buerokonfig": [["chat-unread"],["erloeszuordnung"],["kraftstoff"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "state:chatindex": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["durchfuehrung"]],
   "state:conf": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
-  "state:conf2": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
+  "state:conf2": [["abschluss"],["akten"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:dateien_archiv": [["anschlaege"],["dateien"],["datencenter"]],
   "state:dateien_status": [["anschlaege"],["dateien"],["datencenter"]],
   "state:datencenter": [["dateien"],["datencenter"]],
