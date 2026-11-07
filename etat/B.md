@@ -85,3 +85,15 @@
   - ps01 df9d19278, PS-01/02/05 + PS-03 (banc ps03-v2).
 - Fixture b1 de B.ps01 : B.ps01 vérifie si le harnais de A.t24 la couvre déjà.
 - Signalé par C.aud-notif à A : 16 rouges anciens dans rappels-push (union à 3, et migrations sichtbar_ab hors train), à tolérer ou retirer par A.
+
+## 04:41Z
+- ACCEPTÉS :
+  - dispoteam ec72fab80 (A déploie hors train) ;
+  - ps01 7c50294ed ;
+  - faul e986559c8 ;
+  - notif (deltas, A10, a12) ;
+  - h2.
+- REFUSÉ : lohn-droits c3910b217 (L-D6-R 152900 l.39) → B.lohndroits corrige.
+- NOUVEAU t24 q5p2 : LohnBereich.jsx:134, import avalé (68e10f891) → B.zf01, désarchivée.
+- Archivées : B.faul, B.ps01.
+- Prod f05ae3cac : hotfix Zwilling déployé (A).
