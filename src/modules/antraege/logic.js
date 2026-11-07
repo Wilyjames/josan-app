@@ -966,3 +966,14 @@ export const ANTRAG_SENDEN = Object.freeze({
   urlaub: "Urlaub beantragen", krank: "Krankmeldung senden", gespraech: "Gespräch anfragen",
   sonstige: "Antrag senden", vorschuss: "Vorschuss beantragen", tausch: "Tausch anfragen",
 });
+
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA (relecture C.rel-k4) — LA CLÉ DU CHECK-IN, UNE FOIS.
+//  `<KW>:<block>:<tag>:<maId>` : l'onglet Anträge (MaSonstigeAntraege) et le
+//  héros de Heute (maHeute) l'appellent tous deux ; elle ne se construit plus
+//  en double, et un banc garde son ordre.
+// ============================================================
+export function checkinRef(week, e, maId) {
+  return `${week && week.tag}:${e && e.block}:${e && e.tag}:${maId}`;
+}
+
