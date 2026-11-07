@@ -10,7 +10,7 @@ import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
-import { standNormalisieren } from "./schichtStand.js";
+import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
 import { sollNormalisieren } from "./sollBesetzung.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
@@ -71,6 +71,8 @@ export const BESTAETIGUNG_PFLICHT_AB="2026-08-04";
 let TOR=null; // null = porte débranchée (le test unitaire choisit son monde)
 /** Branche la porte : {conf, conf2, ab}. Fusionne avec l'état connu (on peut
  *  ne rafraîchir que conf OU conf2) ; `null` débranche. */
+/** Hotfix Plan senden (07.11) : la porte telle qu'elle est branchée (lecture seule). */
+export const bestaetigungsTorLesen=()=>TOR;
 export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWeltGeaendert("tor",!!TOR);einsatzWeltGeaendert("tor:conf",TOR&&TOR.conf);einsatzWeltGeaendert("tor:conf2",TOR&&TOR.conf2);einsatzWeltGeaendert("tor:ab",TOR&&TOR.ab);}
 // §3.4 : l'empreinte porte la FONCTION. Elle est nommée dans la phrase du
 // concept (« date/heure/Baustelle/fonction/durée/départ ») et elle manquait :
@@ -460,10 +462,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       // seulement quand il existe ; les index 13 à 15 sont alors complétés à
       // vide, et une semaine ancienne garde exactement son volume.
       const st=standNormalisieren(D?.stand);
-      if(D?.sid||z||mk||st)a.push(D?.sid||"");
-      if(z||mk||st)a.push(z||"");
-      if(mk||st)a.push(mk||"");
-      if(st)a.push(st);return a;}),
+      // 07.11.2026 (hotfix Plan senden) : index 17 = `gesendet`, la copie de
+      // ce que chaque homme a reçu pour CETTE Schicht (lib/planKopieForm.js).
+      // Posée seulement quand il en reste une pour ce sid ; 13 à 16 sont alors
+      // complétés (16 à `null` : aucune date inventée).
+      const gs=kopieNormalisieren(D?.gesendet,D?.sid||"");
+      if(D?.sid||z||mk||st||gs)a.push(D?.sid||"");
+      if(z||mk||st||gs)a.push(z||"");
+      if(mk||st||gs)a.push(mk||"");
+      if(st||gs)a.push(st||null);
+      if(gs)a.push(gs);return a;}),
     // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
     // seulement quand ils existent — une semaine sans identifiant garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
@@ -580,6 +588,10 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // si elle a été enregistrée. Une Schicht ancienne n'en a pas : inconnue.
       const st=standNormalisieren(a[16]);
       if(st)T.stand=st;
+      // Hotfix Plan senden (07.11) : la copie envoyée, restituée seulement si
+      // elle a été enregistrée pour CE sid.
+      const gs=kopieNormalisieren(a[17],T.sid);
+      if(gs)T.gesendet=gs;
       return T;}),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage
