@@ -761,3 +761,14 @@ coûte un nom au lieu de trois.**
 **ÉTAT, inchangé :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, `17 17`, décalage nul ·
 `eslint` 0 · **JETON RENDU**, 62 poses sur 24 endroits en attente. Rien d'autre n'est de ma
 main.
+
+## REPRISE 07.11.2026 — vague 2, branche `coord/l4-anc2-t24`, base `39f14f7cc`
+
+Périmètre : `src/legacy/App.jsx` seul (découpage d'ANC1, `ceb832f98`). 17 noms au découpage :
+**16 à poser sur 22 éléments**, 1 motivé (`mitarbeiter-neue-version` : l'annonce de version
+n'est plus rendue dans App.jsx, il n'en reste que le commentaire S88 ; elle vit dans
+`src/modules/pwa/updateHinweis.js` et `src/main.jsx`, hors périmètre).
+
+**ÉTAT : JETON DEMANDÉ à A** (bus `20261107T085225Z-B_anc2-A-2r2u`, 22 lignes, texte avant et
+après). Banc `src/__tests__/lauf4/anc2-k16-identite.test.js` posé ROUGE sur la source
+(22/22 rouges) ; vert sur la copie posée hors arbre. App.jsx : aucune ligne touchée.
