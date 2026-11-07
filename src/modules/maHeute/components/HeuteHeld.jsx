@@ -1,0 +1,69 @@
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA — LE HÉROS DE HEUTE (maquette v22).
+//
+//  La Schicht du jour : horaire, Baustelle, Treffpunkt, équipe, Sakra, la
+//  barre « läuft », puis les gestes : « 📍 Ich bin vor Ort » (ou « Vor Ort
+//  seit … · pünktlich »), Route, Fahrgemeinschaft, Schicht-Chat.
+//  LE CHECK-IN N'EST PAS RÉÉCRIT : même porte que MaSonstigeAntraege
+//  (`checkinBuchen` puis `statusMelden(…, "vorort")`), même clé, mêmes
+//  gardes (seulement le jour de la Schicht ; rien en lecture seule).
+// ============================================================
+import { useEffect } from "react";
+import { tt } from "../../../i18n.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { treffpunktTeile, treffpunktRoute } from "../../../lib/treffpunkt.js";
+import { useSonstigeAntraege } from "../../antraege/hooks.js";
+import { puenktlichkeitInfo, checkinTagFehler } from "../../antraege/logic.js";
+import { statusMelden } from "../../antraege/checkinStatus.js";
+import { schichtPhase } from "../logic.js";
+import { stilEinsetzen } from "../stil.js";
+
+const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
+
+export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
+  const sa = useSonstigeAntraege();
+  const ci = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
+  const tagFehler = checkinTagFehler(schicht.dd);
+  if (ci) {
+    const p = puenktlichkeitInfo(ci.stufe);
+    return <span className="mc-btn here" data-anker="heute.checkin.ok" role="status">✓ {tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
+  }
+  const check = async () => {
+    if (nurLesen || tagFehler || !me) return;
+    try {
+      await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, startIso: schicht.startIso, baustelle: schicht.baustelle });
+      toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
+    } catch (e) { toast && toast(tt(e.message), "err"); return; }
+    try { await statusMelden({ ref: schicht.ref, status: "vorort", startIso: schicht.startIso, baustelle: schicht.baustelle }); } catch { /* le check-in est posé ; le statut suit */ }
+  };
+  return <button type="button" className="mc-btn gold" data-anker="heute.checkin" disabled={nurLesen || !!tagFehler || sa.laedt}
+    title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
+}
+
+export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true }) {
+  useEffect(() => { stilEinsetzen(); }, []);
+  if (!schicht) return null;
+  const ph = schichtPhase(schicht, jetzt || new Date());
+  const kick = ph.phase === "vor" ? tt("Heute im Einsatz") : ph.phase === "laeuft" ? tt("Läuft") : tt("Schicht beendet");
+  const tp = schicht.tp ? treffpunktTeile(schicht.tp) : null;
+  const route = schicht.tp ? (tp && tp.url) || treffpunktRoute(schicht.tp) : null;
+  return (
+    <section className="mc-held" data-anker="heute.held" data-phase={ph.phase}>
+      <div className="mc-k">{kick}</div>
+      <h2>{schicht.von || "—"}{schicht.bis ? ` – ${schicht.bis}` : ""}</h2>
+      <div className="mc-site">{schicht.baustelle || tt("Baustelle offen")}</div>
+      <div className="mc-meta">
+        {tp && tp.text && <span>📍 {tt("Treffpunkt")}: {tp.text}</span>}
+        {schicht.team && schicht.team.length > 0 && <span>👥 {tt("mit")} {schicht.team.map((t) => t.name + (t.funktion ? ` (${t.funktion})` : "")).join(", ")}</span>}
+        {schicht.binSakra ? <span>⭐ {tt("Du bist Sakra dieser Schicht")}</span> : schicht.sakra ? <span>⭐ {tt("Sakra")}: {schicht.sakra}</span> : null}
+      </div>
+      {ph.prozent > 0 && <div className="mc-bar" aria-hidden="true"><i style={{ width: ph.prozent + "%" }} /></div>}
+      <div className="mc-acts">
+        {mitCheckin && ph.phase !== "nach" && <HeuteCheckin me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} />}
+        {route && ph.phase !== "nach" && <a className="mc-btn" data-anker="heute.route" href={route} target="_blank" rel="noreferrer">🗺 {tt("Route")}</a>}
+        {onFahrgemeinschaft && <button type="button" className="mc-btn" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>🚗 {tt("Fahrgemeinschaft")}</button>}
+        {onChat && <button type="button" className="mc-btn" data-anker="heute.schicht-chat" aria-label={tt("Schicht-Chat")} onClick={() => onChat(schicht)}>💬 {tt("Schicht-Chat")}</button>}
+      </div>
+    </section>
+  );
+}

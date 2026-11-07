@@ -1,0 +1,107 @@
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA — Heute d'après la maquette v22.
+//  ① Schicht du jour : équipe, Sakra, clé du check-in (celle de MaSonstigeAntraege) ;
+//  ② phase et barre « läuft » ; ③ semaine Mo–So ; ④ groupes Dringend / Heute &
+//  morgen / Später et anneau x/n ; ⑤ Verfügbarkeit, FG « Ich komme? », Neu in Team ;
+//  ⑥ « Alles zur Schicht » en lignes compactes ; ⑦ la feuille : jetons seulement,
+//  rien de plus large que 320 px ; ⑧ l'hôte passe les portes (App.jsx L19962).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { heuteSchichten, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
+import { AufgabenListe } from "../components/HeuteAufgaben.jsx";
+import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../components/HeuteKarten.jsx";
+import { alleszurSchichtZeilen } from "../logic.js";
+import { MA_CABLAGE_CSS } from "../stil.js";
+
+const MO = "2026-11-09";
+const zelle = (name, funktion) => ({ perDay: [{ gemeldet: name, funktion }, {}, {}, {}, {}, {}, {}] });
+const DATA = { stammdaten: { mitarbeiter: [] }, weeks: [{ tag: "KW46", monday: MO, blocks: [{
+  titles: ["BS-014", "", "", "", "", "", ""], days: [{ uhrzeit: "07:00-16:00", tp: "Parkplatz Ladestraße" }, {}, {}, {}, {}, {}, {}],
+  pers: [zelle("Erika Muster", "150"), zelle("Max Probe", "100"), zelle("Sakra Eins", "SAKRA")] }] }] };
+const JETZT = new Date("2026-11-09T11:30:00");
+
+describe("Heute · logique", () => {
+  it("① la Schicht du jour, l'équipe et la clé du check-in", () => {
+    const [s] = heuteSchichten(DATA, "Erika Muster", "ma-1", JETZT);
+    expect(s).toMatchObject({ baustelle: "BS-014", von: "07:00", bis: "16:00", ref: "KW46:0:0:ma-1" });
+    expect(s.team.map((t) => t.name)).toEqual(["Max Probe", "Sakra Eins"]);
+    expect(heuteSchichten(DATA, "Erika Muster", "ma-1", new Date("2026-11-10T08:00:00"))).toEqual([]);
+  });
+  it("② phase : vor, läuft (avec %), nach", () => {
+    const [s] = heuteSchichten(DATA, "Erika Muster", "ma-1", JETZT);
+    expect(schichtPhase(s, new Date("2026-11-09T06:00:00")).phase).toBe("vor");
+    expect(schichtPhase(s, JETZT)).toMatchObject({ phase: "laeuft", prozent: 50 });
+    expect(schichtPhase(s, new Date("2026-11-09T17:00:00")).phase).toBe("nach");
+  });
+  it("③ la semaine va du lundi au dimanche, même un jeudi", () => {
+    const w = wocheMoSo(DATA, "Erika Muster", new Date("2026-11-12T09:00:00"));
+    expect(w.map((t) => t.kurz)).toEqual(["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]);
+    expect(w[0]).toMatchObject({ tag: MO, heute: false });
+    expect(w[0].schichten[0].baustelle).toBe("BS-014");
+    expect(w[3].heute).toBe(true);
+  });
+  it("④ groupes et anneau", () => {
+    const g = aufgabenGruppieren([{ id: "a", g: 2 }, { id: "b", g: 0 }, { id: "c" }]);
+    expect(g.map((x) => x.wort)).toEqual(["Dringend", "Heute & morgen", "Später"]);
+    expect(aufgabenRing(3, 1)).toEqual({ erledigt: 1, gesamt: 4, prozent: 25 });
+    expect(aufgabenRing(0, 0).prozent).toBe(100);
+  });
+  it("⑤ Verfügbarkeit, FG, Neu in Team, Team-Summe, KW", () => {
+    expect(verfuegbarkeitOffen({}, "ma-1", JETZT)).toBe(true);
+    expect(verfuegbarkeitOffen({ "ma-1": { "2026-11-20": "nein" } }, "ma-1", JETZT)).toBe(false);
+    const fg = [{ id: "f1", status: "Bestätigt", datum: "2026-11-10", fahrer: { maId: "ma-2" }, mitfahrer: [{ maId: "ma-1" }] },
+      { id: "f2", status: "Bestätigt", datum: "2026-11-11", fahrer: { maId: "ma-1" }, empfangen: { "ma-1": true } },
+      { id: "f3", status: "Bestätigt", datum: "2026-11-01", fahrer: { maId: "ma-1" } }];
+    expect(fgOffen(fg, { maId: "ma-1", heuteIso: "2026-11-09" }).map((f) => f.id)).toEqual(["f1"]);
+    const msgs = [{ id: 1, maId: "ma-1", from: "dispo", ts: "2026-11-08T10:00" }, { id: 2, maId: "ma-1", from: "ma", ts: "2026-11-09" },
+      { id: 3, maId: "ma-1", from: "dispo", ts: "2026-11-09T06:00" }, { id: 4, maId: "ma-9", from: "dispo", ts: "2026-11-09" }];
+    expect(neuInTeam(msgs, "ma-1").map((m) => m.id)).toEqual([3, 1]);
+    expect(teamUngelesenSumme({ dispo: 1, schichten: { a: 2, b: 0 }, abteilungen: [{ ungelesen: 3 }] })).toBe(6);
+    expect(kopfDatum(JETZT)).toMatch(/09\.11\.2026 · KW 46$/);
+  });
+});
+
+describe("Heute · écrans", () => {
+  it("④ la liste groupée rend les groupes, l'anneau et chaque porte", () => {
+    const html = renderToStaticMarkup(<AufgabenListe titel="Vor deiner Schicht" erledigt={1}
+      liste={[{ id: "psa-1", g: 0, ic: "psa", verb: "PSA & Kleidung bestätigen", due: "vor Beginn", tuer: () => {} },
+        { id: "fg", g: 1, ic: "auto", verb: "Fahrgemeinschaft: Ich komme?" }, { id: "verfuegbarkeit", g: 2, ic: "inbox", verb: "Verfügbarkeit pflegen" }]} />);
+    expect(html).toContain("Dringend"); expect(html).toContain("Heute &amp; morgen"); expect(html).toContain("Später");
+    expect(html).toContain("1/4");
+    expect(html).toContain('data-id="psa-1"');
+    expect(html).toContain("1 heute erledigt");
+    expect(renderToStaticMarkup(<AufgabenListe liste={[]} leerText="Alles erledigt" />)).toContain('data-anker="start.ma.alles"');
+  });
+  it("③ ⑤ semaine et Neu in Team", () => {
+    const w = renderToStaticMarkup(<HeuteWoche tage={wocheMoSo(DATA, "Erika Muster", JETZT)} onPlan={() => {}} />);
+    expect((w.match(/data-anker="start\.ma\.tag"/g) || []).length).toBe(7);
+    expect(w).toContain("Diese Woche"); expect(w).toContain("Zum Plan");
+    const n = renderToStaticMarkup(<NeuInTeam nachrichten={[{ id: 1, text: "Bitte Verfügbarkeit angeben", ts: "2026-11-01T10:00" }]} ungelesen={3} onTeam={() => {}} />);
+    expect(n).toContain("Neu in Team"); expect(n).toContain("3 ungelesen"); expect(n).toContain("Team öffnen");
+  });
+  it("⑥ Alles zur Schicht : six lignes compactes", () => {
+    const ms = { einsatz: { baustelle: "BS-014", kunde: "DB", anr: "A-2291", funktion: "150" }, kontakte: { liste: [{ name: "MA-2" }] },
+      hinweise: { liste: [{ text: "Gleis 4 bleibt befahren" }] }, dokumente: { liste: [{ wort: "Betra", fuerMich: [1], offen: 1 }] }, material: { erwartet: ["Kiste"] } };
+    expect(alleszurSchichtZeilen(ms).map((z) => z.k)).toEqual(["kontakte", "hinweise", "massnahme", "dokumente", "material", "chat"]);
+    const html = renderToStaticMarkup(<AllesZurSchicht ms={ms} onChat={() => {}} />);
+    expect((html.match(/heute\.alles-zur-schicht\.zeile/g) || []).length).toBe(6);
+    expect(html).toContain("Maßnahme &amp; Sicherung");
+  });
+  it("⑦ la feuille : jetons seulement, grilles qui tiennent à 320 px", () => {
+    expect(MA_CABLAGE_CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+    // la charte : un jeton de texte ne peint que du texte (charte4b)
+    for (const d of MA_CABLAGE_CSS.match(/[a-z-]+:[^;{}]*var\(--tx-(body|muted|gold)\)/g) || []) expect(d.split(":")[0]).toBe("color");
+    expect(MA_CABLAGE_CSS).toContain("repeat(7,minmax(0,1fr))");
+    expect(MA_CABLAGE_CSS).toContain("repeat(3,minmax(0,1fr))");
+    expect(MA_CABLAGE_CSS).toContain("@media (max-width:360px)");
+    expect(MA_CABLAGE_CSS).not.toMatch(/[;{]min-width:\s*(3[3-9]\d|[4-9]\d\d)px/);
+  });
+  it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app.split("\n").length - 1).toBe(22520);
+    expect(app).toContain("heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe");
+    expect(app).toContain('<LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")}');
+  });
+});
