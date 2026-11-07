@@ -17,7 +17,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustelle
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef,
 } from "../logic.js";
 import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 
@@ -34,7 +34,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
-          ref: `${week.tag}:${e.block}:${e.tag}:${me.id}`,
+          ref: checkinRef(week, e, me.id),
           tag: e.tag, baustelle: e.baustelle, uhrzeit: e.von,
           dd, startIso: schichtStartIso(dd, e.von),
         };

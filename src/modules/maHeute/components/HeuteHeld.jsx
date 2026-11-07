@@ -14,7 +14,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { treffpunktTeile, treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { useSonstigeAntraege } from "../../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../../antraege/logic.js";
-import { statusMelden } from "../../antraege/checkinStatus.js";
+import { checkinAusfuehren } from "../checkin.js";
 import { schichtPhase } from "../logic.js";
 import { stilEinsetzen } from "../stil.js";
 
@@ -28,14 +28,7 @@ export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mc-btn here" data-anker="heute.checkin.ok" role="status">✓ {tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
   }
-  const check = async () => {
-    if (nurLesen || tagFehler || !me) return;
-    try {
-      await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, startIso: schicht.startIso, baustelle: schicht.baustelle });
-      toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-    } catch (e) { toast && toast(tt(e.message), "err"); return; }
-    try { await statusMelden({ ref: schicht.ref, status: "vorort", startIso: schicht.startIso, baustelle: schicht.baustelle }); } catch { /* le check-in est posé ; le statut suit */ }
-  };
+  const check = () => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast });
   return <button type="button" className="mc-btn gold" data-anker="heute.checkin" disabled={nurLesen || !!tagFehler || sa.laedt}
     title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
 }

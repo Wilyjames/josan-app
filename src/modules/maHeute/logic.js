@@ -4,7 +4,7 @@
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js";
-import { schichtFindetStatt, schichtStartIso } from "../antraege/logic.js";
+import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
 
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
 export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
@@ -39,7 +39,7 @@ export function heuteSchichten(data, name, maId = "", jetzt = new Date()) {
       return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "",
         uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
         sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
-        ref: `${week.tag}:${e.block}:${e.tag}:${maId}`, dd, startIso: schichtStartIso(dd, e.von) };
+        ref: checkinRef(week, e, maId), dd, startIso: schichtStartIso(dd, e.von) };
     })
     .sort((a, b) => String(a.von).localeCompare(String(b.von)));
 }
