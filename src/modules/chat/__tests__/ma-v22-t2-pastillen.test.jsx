@@ -3,7 +3,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import MitgliedPastille, { pastilleFarbe, pastilleInitialen } from "../components/MitgliedPastille.jsx";
+import MitgliedPastille from "../components/MitgliedPastille.jsx";
+import { pastilleFarbe, pastilleInitialen } from "../components/mitgliedPastille.js";
 
 const lies = (f) => readFileSync(new URL("../components/" + f, import.meta.url), "utf8");
 
