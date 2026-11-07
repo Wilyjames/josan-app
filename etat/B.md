@@ -603,3 +603,7 @@
 - ma-v19 : 2a corrigé + 2b d162ffdef ACCEPTÉS (Majeur des pauses fermé) ; 2d ACCEPTÉ. Prêts pour le hotfix après le train 25. B.k4 continue avec 2e (responsive).
 - B.notif re-archivée (S4 accepté).
 - Prochain passage : 14:31Z.
+
+## 14:27Z
+- Arbitrage 2e (B.k4) : les seuils du code font foi (620/621 et les matchMedia d App.jsx). On ajoute seulement le cas téléphone couché, dans un fichier neuf, sans toucher aux seuils de styles.js.
+- « Ich bin vor Ort » passe à B.ckns. 320×568 : sans écart.
