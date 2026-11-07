@@ -69,3 +69,11 @@ nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 
 - Pose : 20261108208100 en prod (coord/hotfix-accueil 775ac7f8b, = 421aae015 → v4/v5 valables) ; 208000 posable, pas encore posé.
 - Essai PGlite (stubs des 4 fonctions team_* ouvertes) : avant 0, après conforme, faussé (anon sur team_frist_text,
   SELECT authenticated sur la table, EXECUTE authenticated sur nachricht_da) → les 3 sortent.
+
+## v6 (07.11 16:10Z) — rien ne change dans ctd.json
+
+- Posées (coord/hotfix-accueil 774373f68) : 208000, 208100, 203100 — chacune identique au fichier dont ctd.json est tiré.
+- DIVERGENCE : coord/ma-checkin-ns-t27 8b6f884c1 réécrit 20261108208000_ma_nicht_stoeren.sql (garde-fou A rxdk :
+  table ma_nicht_stoeren_filter, push_nicht_stoeren_bereit(), nicht_stoeren_filter_aktiv()). La version 20261108208000 est
+  déjà au registre : ce fichier ne serait pas rejoué. ctd.json reste sur la version posée ; un nouveau numéro → nouvelles clés f_.
+- veille.sh : la version posée fait foi ; un fichier de branche différent d'une version posée est signalé DIVERGENCE.
