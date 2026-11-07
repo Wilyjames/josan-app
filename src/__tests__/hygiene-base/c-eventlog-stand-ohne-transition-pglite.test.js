@@ -100,10 +100,10 @@ describe("C · même compteur, sans table de transition", () => {
     expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
   });
 
-  it("⑤ structure : 0 table de transition, 53 déclencheurs ; une autre clé ne pose aucune marque", async () => {
+  it("⑤ structure : 0 table de transition, 56 déclencheurs (dont 3 garde dispomsgs, 20261106150400) ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
-    expect(t).toEqual({ n: 53, tr: 0, instr: 1 });
+    expect(t).toEqual({ n: 56, tr: 0, instr: 1 });   // 53 + 3 garde dispomsgs (ligne, sans transition)
     const ta = (await alt.query(`select count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr
       from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
     expect(ta.tr).toBe(3);   // l'ancien monde, pour que ⑤ prouve quelque chose

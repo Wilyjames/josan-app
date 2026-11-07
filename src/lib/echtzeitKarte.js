@@ -160,6 +160,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "app:ui",
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
+  "demo:dispogruppe",
   "demo:push",
   "lohn:sammelruecknahme",
   "state:dokumentkatalog",
