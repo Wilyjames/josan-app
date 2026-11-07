@@ -200,6 +200,19 @@
     "20261107192700": [
       "trigger:dokumente_wache_probe.probe_trg_15w_app_state_ln_ma_inhalt"
     ],
+    "20261108100300": [
+      "funktion:app_state_ma_kvd_dok_sicht(p_art text, p_praefix text, p_wert jsonb)",
+      "funktion:app_state_ma_kvd_index_sicht(p_art text, p_praefix text, p_wert jsonb)",
+      "funktion:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
+      "funktion:app_state_ma_kvd_notif_sicht(p_art text, p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)",
+      "koerper:app_state_ma_kvd_dok_sicht(p_art text, p_praefix text, p_wert jsonb)",
+      "koerper:app_state_ma_kvd_index_sicht(p_art text, p_praefix text, p_wert jsonb)",
+      "koerper:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_kvd_notif_sicht(p_art text, p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_ma_verborgen(p_key text)"
+    ],
     "20261108120000": [
       "koerper:dokumente_ablauf_pruefen()"
     ],

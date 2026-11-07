@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T12:04:03.089Z",
+ "erzeugtAm": "2026-11-07T13:51:12.324Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,12 +13,12 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3108,
+  "ancresDansLeCode": 3125,
   "vues": 77,
-  "ancresIntrouvables": 218,
-  "avecCandidate": 52,
+  "ancresIntrouvables": 216,
+  "avecCandidate": 50,
   "sansCandidate": 166,
-  "lecturesConcernees": 521,
+  "lecturesConcernees": 509,
   "lecturesTotales": 13860
  },
  "parVue": {
@@ -2079,6 +2079,11 @@
     "zeile": 77
    },
    {
+    "anker": "kfv-rest-beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 78
+   },
+   {
     "anker": "kontrolle.aktionen",
     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx",
     "zeile": 498
@@ -2189,6 +2194,16 @@
     "zeile": 25
    },
    {
+    "anker": "kraftstoff-aufrechnung",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 577
+   },
+   {
+    "anker": "kraftstoff-belegverlust",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 357
+   },
+   {
     "anker": "kraftstoff-belegverlust-zuruecknehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 326
@@ -2199,9 +2214,34 @@
     "zeile": 343
    },
    {
+    "anker": "kraftstoff-freigabe-korrigieren",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 450
+   },
+   {
+    "anker": "kraftstoff-lohnabzug-vorschlagen",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 607
+   },
+   {
+    "anker": "kraftstoff-nicht-zurueckgezahlt",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 250
+   },
+   {
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 392
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-anfordern",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-erledigen",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 242
    },
    {
     "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
@@ -2212,6 +2252,16 @@
     "anker": "kraftstoff-tankbeleg-papierkorb",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 506
+   },
+   {
+    "anker": "kraftstoff-tankbeleg-pruefen",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "kraftstoff-wieder-oeffnen",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 447
    },
    {
     "anker": "kraftstoff-zuordnung-aufheben",
@@ -2441,12 +2491,12 @@
    {
     "anker": "kraftstoff.verbrauch",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 140
+    "zeile": 151
    },
    {
     "anker": "kraftstoff.verbrauch-alarm",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 242
+    "zeile": 255
    },
    {
     "anker": "kraftstoff.verbrauch-quelle",
@@ -2456,27 +2506,27 @@
    {
     "anker": "kraftstoff.verbrauch-schwelle",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 90
+    "zeile": 101
    },
    {
     "anker": "kraftstoff.verbrauch-tabelle",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 160
+    "zeile": 171
    },
    {
     "anker": "kraftstoff.verbrauch-ueber",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 189
+    "zeile": 202
    },
    {
     "anker": "kraftstoff.verbrauch-woche-wahl",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 145
+    "zeile": 156
    },
    {
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 176
+    "zeile": 188
    },
    {
     "anker": "kundenmodus",
@@ -4929,6 +4979,11 @@
     "anker": "kfv-mein-zahlen",
     "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
     "zeile": 93
+   },
+   {
+    "anker": "kfv-rest-beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 78
    },
    {
     "anker": "kraftstoff.besonderheit-ziel",
@@ -9653,6 +9708,11 @@
     "zeile": 734
    },
    {
+    "anker": "statistiker-kostenmodell-aendern",
+    "datei": "src/modules/statistik/components/KostenInventar.jsx",
+    "zeile": 165
+   },
+   {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
     "zeile": 181
@@ -11885,6 +11945,11 @@
     "zeile": 106
    },
    {
+    "anker": "fg-regeln",
+    "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+    "zeile": 182
+   },
+   {
     "anker": "fg.analyse",
     "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
     "zeile": 251
@@ -12059,6 +12124,11 @@
     "zeile": 15039
    },
    {
+    "anker": "kfv-rest-beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 78
+   },
+   {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
     "zeile": 102
@@ -12069,9 +12139,19 @@
     "zeile": 25
    },
    {
+    "anker": "kraftstoff-aufrechnung",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 577
+   },
+   {
     "anker": "kraftstoff-auswertung-berechnen",
     "datei": "src/legacy/App.jsx",
     "zeile": 15291
+   },
+   {
+    "anker": "kraftstoff-belegverlust",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 357
    },
    {
     "anker": "kraftstoff-belegverlust-zuruecknehmen",
@@ -12084,6 +12164,21 @@
     "zeile": 343
    },
    {
+    "anker": "kraftstoff-freigabe-korrigieren",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 450
+   },
+   {
+    "anker": "kraftstoff-lohnabzug-vorschlagen",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 607
+   },
+   {
+    "anker": "kraftstoff-nicht-zurueckgezahlt",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 250
+   },
+   {
     "anker": "kraftstoff-parametres",
     "datei": "src/legacy/App.jsx",
     "zeile": 15314
@@ -12092,6 +12187,16 @@
     "anker": "kraftstoff-pruefung-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 392
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-anfordern",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-erledigen",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "zeile": 242
    },
    {
     "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
@@ -12104,9 +12209,19 @@
     "zeile": 506
    },
    {
+    "anker": "kraftstoff-tankbeleg-pruefen",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 201
+   },
+   {
     "anker": "kraftstoff-whatsapp-bericht",
     "datei": "src/legacy/App.jsx",
     "zeile": 15292
+   },
+   {
+    "anker": "kraftstoff-wieder-oeffnen",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 447
    },
    {
     "anker": "kraftstoff-zuordnung-aufheben",
@@ -12341,12 +12456,12 @@
    {
     "anker": "kraftstoff.verbrauch",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 140
+    "zeile": 151
    },
    {
     "anker": "kraftstoff.verbrauch-alarm",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 242
+    "zeile": 255
    },
    {
     "anker": "kraftstoff.verbrauch-quelle",
@@ -12356,27 +12471,27 @@
    {
     "anker": "kraftstoff.verbrauch-schwelle",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 90
+    "zeile": 101
    },
    {
     "anker": "kraftstoff.verbrauch-tabelle",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 160
+    "zeile": 171
    },
    {
     "anker": "kraftstoff.verbrauch-ueber",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 189
+    "zeile": 202
    },
    {
     "anker": "kraftstoff.verbrauch-woche-wahl",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 145
+    "zeile": 156
    },
    {
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 176
+    "zeile": 188
    },
    {
     "anker": "lade.wache",
@@ -16547,6 +16662,11 @@
     "zeile": 757
    },
    {
+    "anker": "chefin-ziel-pruefen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1271
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16615,6 +16735,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "teamleiter-aufgabe-kommentare",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 881
    },
    {
     "anker": "teamleiter-aufgabe-loeschen",
@@ -19931,7 +20056,7 @@
    {
     "anker": "lohn-abzuege-kraftstoff-decide",
     "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-    "zeile": 621
+    "zeile": 139
    },
    {
     "anker": "lohn-abzuege-kraftstoff-storno",
@@ -24147,6 +24272,11 @@
     "zeile": 1579
    },
    {
+    "anker": "material-storno-position",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 1497
+   },
+   {
     "anker": "material-transferieren",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1084
@@ -24812,6 +24942,11 @@
     "anker": "material-schaden-melden",
     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
     "zeile": 1579
+   },
+   {
+    "anker": "material-storno-position",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "zeile": 1497
    },
    {
     "anker": "material-transferieren",
@@ -27384,6 +27519,16 @@
     "zeile": 948
    },
    {
+    "anker": "lnb-datei-loeschen",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "zeile": 1325
+   },
+   {
+    "anker": "lnb-rechnung-manuel-zeitraum-anr",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "zeile": 1392
+   },
+   {
     "anker": "ma-profil.meine-unterschriften",
     "datei": "src/modules/ma/MeineUnterschriften.jsx",
     "zeile": 18
@@ -29301,6 +29446,16 @@
     "zeile": 948
    },
    {
+    "anker": "lnb-datei-loeschen",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "zeile": 1325
+   },
+   {
+    "anker": "lnb-rechnung-manuel-zeitraum-anr",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "zeile": 1392
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -30439,6 +30594,11 @@
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 734
+   },
+   {
+    "anker": "statistiker-kostenmodell-aendern",
+    "datei": "src/modules/statistik/components/KostenInventar.jsx",
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
@@ -32416,6 +32576,11 @@
     "zeile": 734
    },
    {
+    "anker": "statistiker-kostenmodell-aendern",
+    "datei": "src/modules/statistik/components/KostenInventar.jsx",
+    "zeile": 165
+   },
+   {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
     "zeile": 181
@@ -32966,6 +33131,11 @@
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 734
+   },
+   {
+    "anker": "statistiker-kostenmodell-aendern",
+    "datei": "src/modules/statistik/components/KostenInventar.jsx",
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
@@ -33817,6 +33987,11 @@
     "zeile": 757
    },
    {
+    "anker": "chefin-ziel-pruefen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1271
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -33885,6 +34060,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "teamleiter-aufgabe-kommentare",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 881
    },
    {
     "anker": "teamleiter-aufgabe-loeschen",
@@ -34129,6 +34309,11 @@
     "zeile": 757
    },
    {
+    "anker": "chefin-ziel-pruefen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1271
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -34197,6 +34382,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "teamleiter-aufgabe-kommentare",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 881
    },
    {
     "anker": "teamleiter-aufgabe-loeschen",
@@ -36151,6 +36341,11 @@
     "zeile": 757
    },
    {
+    "anker": "chefin-ziel-pruefen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 1271
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -36219,6 +36414,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "teamleiter-aufgabe-kommentare",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 881
    },
    {
     "anker": "teamleiter-aufgabe-loeschen",
@@ -37677,7 +37877,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3"
     ],
-    "ancresDeLaVue": 110,
+    "ancresDeLaVue": 111,
     "candidates": [
      {
       "anker": "pm-rentabilitaet",
@@ -37703,44 +37903,6 @@
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
       "zeile": 1246
-     }
-    ]
-   }
-  },
-  "chefin-ziel-pruefen": {
-   "ziele": {
-    "gestes": [
-     "2026-11-26|gf|ziele-setzen|20#v3",
-     "2026-11-26|gf|cockpit-lesen|ziele#v3",
-     "2026-11-27|teamleiter|funktion|teamleiter-ziel-anlegen#v3",
-     "2026-11-27|teamleiter|funktion|teamleiter-ziel-pruefung#v3"
-    ],
-    "ancresDeLaVue": 62,
-    "candidates": [
-     {
-      "anker": "chefin-aufgabe-pruefen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 757
-     },
-     {
-      "anker": "teamleiter-ziel-anlegen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1381
-     },
-     {
-      "anker": "teamleiter-ziel-loeschen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1289
-     },
-     {
-      "anker": "teamleiter-ziel-pruefung",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1277
-     },
-     {
-      "anker": "ziele",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1370
      }
     ]
    }
@@ -37900,7 +38062,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 596,
+    "ancresDeLaVue": 598,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -38256,7 +38418,7 @@
      "2026-12-08|fahrgemeinschaft|erfahrung-dunkel|fahrgemeinschaft#v3",
      "2026-12-08|fahrgemeinschaft|erfahrung-140|fahrgemeinschaft#v3"
     ],
-    "ancresDeLaVue": 37,
+    "ancresDeLaVue": 38,
     "candidates": [
      {
       "anker": "fahrgemeinschaft",
@@ -38367,7 +38529,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
      {
       "anker": "koord",
@@ -38621,7 +38783,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
     ],
-    "ancresDeLaVue": 110,
+    "ancresDeLaVue": 111,
     "candidates": [
      {
       "anker": "pm-rentabilitaet",
@@ -38741,7 +38903,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 110,
+    "ancresDeLaVue": 111,
     "candidates": [
      {
       "anker": "statzuord",
@@ -38781,7 +38943,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -38940,8 +39102,13 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
+     {
+      "anker": "chefin-ziel-pruefen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 1271
+     },
      {
       "anker": "teamleiter-ziel-anlegen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -38982,7 +39149,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 596,
+    "ancresDeLaVue": 598,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -39087,7 +39254,7 @@
      {
       "anker": "lohn-abzuege-kraftstoff-decide",
       "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-      "zeile": 621
+      "zeile": 139
      },
      {
       "anker": "lohn-abzuege-kraftstoff-storno",
@@ -39816,7 +39983,7 @@
      "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
      "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle"
     ],
-    "ancresDeLaVue": 110,
+    "ancresDeLaVue": 111,
     "candidates": [
      {
       "anker": "pm-rentabilitaet",
@@ -39846,117 +40013,18 @@
     ]
    }
   },
-  "statistiker-kostenmodell-aendern": {
-   "statkosten": {
-    "gestes": [
-     "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-     "2026-11-30|statistiker|funktion|statistiker-periode#v3",
-     "2026-12-03|statistiker|umlage-aufteilen|kostenmodell#v3",
-     "2026-12-07|statistiker|kostenmodell-aendern|modell#v3"
-    ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "statistiker-eigene-kosten-erfassen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1717
-     },
-     {
-      "anker": "statistiker-eigene-kosten-loeschen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1778
-     },
-     {
-      "anker": "statistiker-eigene-kosten-wiederherstellen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1815
-     },
-     {
-      "anker": "statistiker-kostenmodell-standard",
-      "datei": "src/modules/statistik/components/KostenInventar.jsx",
-      "zeile": 181
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-aendern",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 462
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1415
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft-",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 983
-     },
-     {
-      "anker": "statistik.wirtschaft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2126
-     }
-    ]
-   },
-   "statzuord": {
-    "gestes": [
-     "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle",
-     "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellSetzen#kontrolle",
-     "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
-     "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle"
-    ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "statistiker-eigene-kosten-erfassen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1717
-     },
-     {
-      "anker": "statistiker-eigene-kosten-loeschen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1778
-     },
-     {
-      "anker": "statistiker-eigene-kosten-wiederherstellen",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1815
-     },
-     {
-      "anker": "statistiker-kostenmodell-standard",
-      "datei": "src/modules/statistik/components/KostenInventar.jsx",
-      "zeile": 181
-     },
-     {
-      "anker": "statistiker-wirtschaftsregeln-aendern",
-      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-      "zeile": 462
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1415
-     },
-     {
-      "anker": "statistik.rentabilitaet.herkunft-",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 983
-     },
-     {
-      "anker": "statistik.wirtschaft",
-      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2126
-     }
-    ]
-   }
-  },
   "teamleiter-eskalation-aufgabe-fallige": {
    "koord": {
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-kommentare",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 881
+     },
      {
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -39991,11 +40059,6 @@
       "anker": "bericht-leser-aufgabe",
       "datei": "src/modules/koordination/components/BerichtLeser.jsx",
       "zeile": 521
-     },
-     {
-      "anker": "bericht-leser-aufgabe-neu",
-      "datei": "src/modules/koordination/components/BerichtLeser.jsx",
-      "zeile": 538
      }
     ]
    }
@@ -40008,7 +40071,7 @@
      "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
      {
       "anker": "koord",
@@ -40036,6 +40099,11 @@
       "zeile": 870
      },
      {
+      "anker": "teamleiter-aufgabe-kommentare",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 881
+     },
+     {
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 900
@@ -40044,11 +40112,6 @@
       "anker": "teamleiter-aufgabe-organisation",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 1731
-     },
-     {
-      "anker": "teamleiter-aufgabe-organisation-zurueck",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1442
      }
     ]
    }
@@ -40106,8 +40169,13 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-kommentare",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 881
+     },
      {
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -40142,11 +40210,6 @@
       "anker": "teamleiter-berichte-archiv",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 343
-     },
-     {
-      "anker": "teamleiter-ziel-anlegen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1381
      }
     ]
    }
@@ -40156,8 +40219,13 @@
     "gestes": [
      "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-kommentare",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 881
+     },
      {
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -40192,11 +40260,6 @@
       "anker": "teamleiter-berichte-archiv",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 343
-     },
-     {
-      "anker": "teamleiter-ziel-anlegen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1381
      }
     ]
    },
@@ -40207,8 +40270,13 @@
      "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3"
     ],
-    "ancresDeLaVue": 62,
+    "ancresDeLaVue": 64,
     "candidates": [
+     {
+      "anker": "teamleiter-aufgabe-kommentare",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 881
+     },
      {
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
@@ -40243,11 +40311,6 @@
       "anker": "teamleiter-berichte-archiv",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 343
-     },
-     {
-      "anker": "teamleiter-ziel-anlegen",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1381
      }
     ]
    }
@@ -40270,7 +40333,7 @@
      "2026-11-29|k10-teamleiter-ueberwachung#deckung",
      "2026-12-04|k10-gf-ueberwachung#deckung"
     ],
-    "ancresDeLaVue": 62
+    "ancresDeLaVue": 64
    }
   },
   "unbest": {
