@@ -15,6 +15,8 @@ afterAll(async () => db && db.close());
 
 it("① T2-f : « krank » n'est montré qu'aux profils qui lisent ce fait aujourd'hui", async () => {
   await als(db, "ma", () => db.query("select public.team_eingang_melden($1, $2, $3)", ["e-r-krank-1", "krank", "abw:anna-a:2026-11-09"]));
+  const roh = (await db.query("select e.ts, public.dispo_anzeige_vorname(p.name, p.email) wer from public.team_eingaenge e join public.profiles p on p.id = e.von where e.id = 'e-r-krank-1'")).rows[0];
+  const WER = roh.wer, TS = new Date(roh.ts).toISOString();
   const fuite = [], gesehen = [];
   for (const [name, k] of Object.entries(KONTEN)) {
     if (k.role !== "disposition" || k.email || k.aus) continue;
@@ -22,13 +24,15 @@ it("① T2-f : « krank » n'est montré qu'aux profils qui lisent ce fait aujou
       darf: (await db.query("select public.hat_recht('personal.gesundheit_lesen') or public.hat_recht('lohn.betraege_lesen') as d")).rows[0].d,
       liste: (await db.query("select public.team_eingaenge_lesen() as l")).rows[0].l,
     }));
-    const e = (r.liste || []).find((x) => x.id === "e-r-krank-1");
-    if (!e) continue;
+    // l'id peut être masquée (e:<md5>) : on cherche l'entrée d'Anna par son nom et son heure, pas par l'id
+    const e = (r.liste || []).find((x) => x.wer === WER && new Date(x.ts).toISOString() === TS);
+    if (!e) { fuite.push(`${name}:absent`); continue; }
+    e.ts = new Date(e.ts).toISOString();
     gesehen.push(name);
     if (!r.darf && (e.art === "krank" || /krank/i.test(JSON.stringify(e)))) fuite.push(`${name}:${e.art}`);
   }
   process.stdout.write(`\n[r-t2] Dispo qui voient l'entrée : ${gesehen.length} ; « krank » sans droit : ${JSON.stringify(fuite)}\n`);
-  expect(gesehen.length).toBeGreaterThan(3);
+  expect(gesehen.length).toBe(15);
   expect(fuite).toEqual([]);
 });
 
