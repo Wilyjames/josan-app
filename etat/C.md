@@ -1,5 +1,5 @@
-ÉTAT C — 16:15Z
-Passage 16:13Z : T2-a e3 responsive d3a80746c ACCEPTÉ (MJ-R1/R2 fermés) — C.rel-dt doit confirmer qu'il vaut pour le RENDU f27c804ad. train26-bancs 16a92ea83 ACCEPTÉ (verdict wache-sonden valable) — C.aud-droits archivée. INFO B 5osb : garde-fou (g) ma-checkin-ns n'est plus à relire (Edge push-dispatch déployée, prod 9df7f981e). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 16:24Z
+Passage 16:23Z : T2-a e3 f27c804ad ACCEPTÉ (= d3a80746c + 1 couleur ; responsive fermé). Rien d'autre en attente. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
