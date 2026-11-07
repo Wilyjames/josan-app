@@ -25,7 +25,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
 
 const DIR = "supabase/migrations";
-const NEU = fs.readdirSync(DIR).find((f) => /_wache_sonden_t26_probe_angleichen\.sql$/.test(f));
+const NEU = fs.readdirSync(DIR).find((f) => /_wache_sonden_lohndroits_angleichen\.sql$/.test(f));
 const SONDE_ALT = "20261107192700_ln_l123_probe_lotb_angleichen.sql";
 const GARDES = ["20261107152700_lohndroits_d3_kraftstoff_konto.sql", "20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql"];
 const ZWEI = ["trg_17_lohndroits_kraftstoff_konto", "trg_17_lohndroits_lohnabzug_monat"];
@@ -43,12 +43,13 @@ const sonden = async (db) => (await db.query(
 const gardeFn = async (db) => (await db.query(
   "select t.tgname, md5(pg_get_functiondef(t.tgfoid)) f from pg_trigger t where t.tgrelid = 'public.app_state'::regclass and t.tgname like 'trg_17_lohndroits%' order by 1")).rows;
 
-// L'ordre de la PROD : tout dans l'ordre numérique, sauf 192700 avancé juste avant 152700.
+// L'ordre de la PROD : tout dans l'ordre numérique, sauf les DEUX gardes 152700 et 152900,
+// posées APRÈS 192700 (manifest-abweichungen.json, train 25). Seules elles arrivent en retard :
+// les autres gardes d'entre-deux (192500 trg_15w…) sont bien sondées en prod.
 async function reiheProd({ mitNeu }) {
-  const alle = (await migrationsReihenfolge(DIR)).filter((f) => f !== NEU);
-  const ohne = alle.filter((f) => f !== SONDE_ALT);
-  const i = ohne.indexOf(GARDES[0]);
-  const prod = [...ohne.slice(0, i), SONDE_ALT, ...ohne.slice(i)];
+  const alle = (await migrationsReihenfolge(DIR)).filter((f) => f !== NEU && !GARDES.includes(f));
+  const i = alle.indexOf(SONDE_ALT);
+  const prod = [...alle.slice(0, i + 1), ...GARDES, ...alle.slice(i + 1)];
   return mitNeu ? [...prod, NEU] : prod;
 }
 

@@ -17,9 +17,7 @@
     "spalte:audit_g6_nz_sicherung_20261104.gemeldet_mitarbeiter_id": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
     "spalte:audit_g6_nz_sicherung_20261104.gesichert_am": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
     "spalte:audit_g6_nz_sicherung_20261104.id": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
-    "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé.",
-    "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_kraftstoff_konto": "Artefact d'ordre (train 25, 07.11) : la sonde de 20261107192700 (ln_l123_probe_lotb_angleichen) a été posée en prod AVANT 152700/152900. La reconstruction rejoue dans l'ordre numérique et crée la sonde, la prod ne l'a pas. Table de sonde wache seulement, aucun droit en jeu. Réalignement par migration de sonde à prévoir au train 26 (B), puis retirer cette entrée.",
-    "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_lohnabzug_monat": "Artefact d'ordre (train 25, 07.11) : la sonde de 20261107192700 (ln_l123_probe_lotb_angleichen) a été posée en prod AVANT 152700/152900. La reconstruction rejoue dans l'ordre numérique et crée la sonde, la prod ne l'a pas. Table de sonde wache seulement, aucun droit en jeu. Réalignement par migration de sonde à prévoir au train 26 (B), puis retirer cette entrée."
+    "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
@@ -27,6 +25,10 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261108209950": [
+      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_kraftstoff_konto",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_lohnabzug_monat"
     ]
   }
 }
