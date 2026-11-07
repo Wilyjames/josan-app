@@ -148,3 +148,71 @@ Essai à blanc (arbre jetable, ces 5 changements sur ee2a8f33e, RIEN commité) :
 ## 5. Ce que ce lot ne touche pas
 
 Droits d'accès (aucune politique, aucune RPC, aucune liste de vues) ; `droits-fuites` inchangé ; aucune donnée réelle (bancs en `example.test`) ; ni nom ni logo de messagerie tierce dans le code ou les textes.
+
+---
+
+## 6. PHASE 2 — côté Mitarbeiter (prototypes v8, v9, v10) — PROPOSITION, rien codé
+
+Ajouté le 07.11.2026 (bus 07:13Z et 07:34Z). **Aucun code de phase 2 avant l'accord de A.** Base mesurée : tête -t24 (9954be8f7). Tout reste en allemand (Wilfrid : pas de traduction, pas de bouton « Übersetzen » ; `ttFor` existe mais n'est pas appelé dans ces écrans).
+
+### 6.1 Ce qui existe déjà côté MA — mesuré
+
+Le dépôt a DÉJÀ une messagerie MA ↔ bureau, distincte de Dispo-Team : le module `src/modules/chat`.
+
+| Demande | Existe ? | Où |
+|---|---|---|
+| Un fil par Baustelle/Schicht où le MA est PLANIFIÉ, avec les planifiés | OUI | `chat/logic.js:256 maBaustellen(data, name, heute)` et `:351 wochenFaeden(week)` — même id de fil des deux côtés (`baustelleKonvId`) ; écran MA `chat/components/MaChatSchichten.jsx`, écran bureau `chat/components/DispoChatFaeden.jsx`. |
+| Archivage automatique à la fin | OUI (par les dates du planning) | `chat/logic.js:255` : un fil est « archiviert » si TOUTES ses journées sont passées ; l'écran MA sépare `abtAktiv` / `abtArchiv` (`MaChatSchichten.jsx:193-194`). À vérifier en lot : l'écriture est-elle refusée dans un fil archivé (lecture seule stricte), côté MA ET côté bureau. |
+| Écrire à une Abteilung | OUI (8 services) | `chat/logic.js:555 CHAT_ABTEILUNGEN` : Einsatzleitung, Lohnbuchhaltung, Kraftstoff, Materialwirtschaft, Fuhrpark, Verwaltung, LN-Management, Unterkunft — chaque service = une liste de `drole` (`rollen`). Garde de droits : banc `rechte/c15/c15-e19-chat-abteilungen-pglite`. |
+| Abteilungen de v9/v10 absentes de la liste | NON | Disposition, Bauleitung, Personal, Büro (et « Lager » ≈ Materialwirtschaft). Il faut leur `drole` (Disposition = quels profils ? Bauleitung = `teamleiter` ?) → DÉCISION de rôles. |
+| Le fil MA ↔ Disposition historique | OUI | `state:msgs` (Mitteilungen), gardé intact par `chat/repository.js:7`. |
+| Statut 24 h | PARTIEL | Dispo-Team : `STATUS_DAUER` = 1 Stunde / heute / « bis ich es ändere » (`dispoteam/modern.js:128`), côté Dispo seulement ; pas d'expiration serveur, pas côté MA. |
+| Cloche « tous les messages » côté MA | À MESURER | Les fils `chat:konv:*` ; Sakra-Kanal et décisions Urlaub/Krank : sans cloche aujourd'hui (constat B.design v10). |
+| Bandeau notifications « seulement si désactivé » côté MA | NON | L'accueil MA a `PushEinladung` (rythme D5) — règle différente ; à aligner (DÉCISION, banc team-m1 et épingle D5 en jeu). |
+| Ponts « Senden & beantragen » | OUI, chacun dans son module | LN : `ln/repository.js:71 / :295 einreichen({key, fileId, fname, wer, quelle, dateien, zeitraum, baustelle})` ; Tankbeleg : `belegEinreichen` (`kraftstoff/components/KraftstoffAnfrage.jsx`, `MeineAnfragen.jsx`) — exige une Kraftstoff-Anfrage et une transaction ; Abwesenheit : `abwesenheit/repository.js:119 abwesenheitTor.erfassen({ neu, schreibe, akteur })` ; Sonstige-Anträge : `antraege/repository.js sonstigeAntraegeRepository`, `antraege/aktionen.js:27 sonstigeAktionen`. |
+| Onglet chat de l'app MA | OUI (à remplacer) | `src/legacy/App.jsx:19915` (onglets MA : heute, plan, stunden, **chat**, material, antr, …) → JETON App.jsx. |
+
+### 6.2 Demandes v8 / v9 / v10 → manque et dépendance
+
+| # | Demande (Wilfrid) | Ce qui manque | Dépendance |
+|---|---|---|---|
+| M1 | Écran Team MA (v8/v9) qui REMPLACE l'onglet chat MA | L'écran (UI) sur le module `chat` existant, gros boutons, tout en allemand | JETON App.jsx (L19915 + montage) |
+| M2 | Une ligne par Abteilung : Disposition, Bauleitung, Einsatzleitung, Lager, Fuhrpark, Personal, Büro (+ LN-Management, Kraftstoff, Lohnbuchhaltung en v10) | 4 services sans rôle défini (Disposition, Bauleitung, Personal, Büro) | DÉCISION des rôles par Abteilung ; puis `CHAT_ABTEILUNGEN` + garde c15-e19 étendue (droits) |
+| M3 | Chat par Baustelle planifiée = planifiés + Bauleitung, visible côté Dispo | La Bauleitung n'est pas dans le fil (seulement les planifiés) | Lien planning (existe) + rôle Bauleitung (M2) + droit de lecture/écriture du fil pour ce rôle |
+| M4 | Archive automatique en lecture seule à la fin de la Baustelle, des deux côtés | Lecture seule STRICTE (refus d'écrire) à prouver/serrer ; « fin » = dernière journée planifiée (pas une date de fin de Baustelle) | Lien planning ; si refus serveur : garde côté stockage (droits) |
+| M5 | Frage Ja/Nein/Ich übernehme, Aufgabe « Erledigt melden », Erinnerung « Gesehen », Rendez-vous « Zusagen », réponses rapides, carte « Dringend » | Types structurés dans les fils `chat:konv:*` (aujourd'hui texte/pièce) ; Rendez-vous = nouveau | Format du message (liste blanche) + bancs ; Rendez-vous → P2-5 |
+| M6 | Vocal, photo | Pièce jointe : existe (`ChatAnhang`) ; vocal MA : à brancher sur `dispoteam/audio` | Stockage audio côté MA (bucket, droits) |
+| M7 | Statut 24 h (« vor X Std. · noch Y Std. sichtbar ») | Expiration + purge serveur ; côté MA | P2-6 (table, `ablauf`, purge planifiée) |
+| M8 | « Alle Mitarbeiter » (v7/v8) | Canal pour TOUS les comptes | P2-12 (SQL de droits, C.aud-droits, droits-fuites) |
+| M9 | v10 : TOUT passe par Team, « Senden & beantragen » ; traitement sur l'écran HABITUEL | Formulaires dans Team qui APPELLENT les ponts existants (§6.1) ; la réponse de l'écran de traitement revient dans le fil + cloche + « Meine Anträge & Belege » | Ponts : `lnRepository.einreichen`, `belegEinreichen`, `abwesenheitTor.erfassen`, `sonstigeAntraegeRepository` ; le RETOUR (statut → fil) demande un événement par flux |
+| M10 | v10 côté Dispo : fil « Eingänge von Mitarbeitern », lecture seule, « Empfang automatisch bestätigt », lien vers l'écran habituel | Le fil (nouveau) et l'accusé automatique | Droit du fil (QUESTION) ; source = les dépôts des ponts, pas une copie du contenu |
+| M11 | v10 côté MA : « Zu erledigen » en tête de l'accueil (Schicht bestätigen, LN fehlt, Tankbeleg fehlt, Aushang, Wochenplan gesehen, Verfügbarkeit KW, Material-Rückgabe, Checkliste « 3 von 5 ») | Un agrégateur de tâches sur l'accueil MA | Chaque signal existe-t-il ? (Schicht = bestaetigung ; LN fehlt = ln ; Aushang = anschlaege ; Material-Rückgabe = material) — à mesurer ; accueil MA = `smart/components/LageMitarbeiter.jsx` |
+| M12 | v10 : Sakra-Kanal (Funktion 150), message épinglé, messages ciblés Baustelle/Schicht | Épinglage, ciblage | P2-4 (épingler) ; QUESTION cloche Sakra |
+| M13 | Cloche pour tout (Sakra, décisions Urlaub/Krank) | Les cloches manquantes | `notificationsRepository.sende` aux points de décision (abwesenheit, antraege) ; sans SQL si client, sinon migration |
+
+### 6.3 Questions ouvertes (à trancher avant le code)
+
+1. **Kraftstoff** : un Tankbeleg exige aujourd'hui une Kraftstoff-Anfrage et une transaction préalables (`belegEinreichen`). Garder cette contrainte (le formulaire Team choisit l'Anfrage) ou permettre un Beleg « libre » (alors : règle Kraftstoff à changer, relecteur Kraftstoff) ?
+2. **Cloche** Sakra-Kanal et décisions Urlaub/Krank : qui reçoit quoi, avec quelle priorité ? (Wilfrid : « tout va à la cloche ».)
+3. **Droit du fil « Eingänge »** côté Dispo : qui le voit (toute la Disposition, ou seulement l'Abteilung qui traite) ? Un droit dédié (`role_permissions`) ou les droits des écrans de traitement ?
+4. **Rôles d'Abteilung** : Disposition, Bauleitung, Personal, Büro → quels `drole` ? (Bauleitung est-elle `teamleiter` ?)
+5. **Fin de Baustelle** : la dernière journée planifiée (ce que fait le code) ou une date de fin portée par la Baustelle ?
+6. **Bandeau notifications côté MA** : remplace-t-il le rythme D5 de l'accueil MA (PushEinladung, épinglé par les bancs rappels-push), ou s'ajoute-t-il à l'écran Team seulement ?
+7. **« Alle Mitarbeiter »** : qui écrit (tous, ou la Disposition seule) ? modération ?
+
+### 6.4 Découpage proposé en lots (ordre, fenêtres, migrations à demander à A, relecteurs)
+
+| Lot | Contenu | Serveur / migrations (numéros par A) | Jeton | Relecteur |
+|---|---|---|---|---|
+| T2-a « Team MA, écran » | M1 + M5 (sans Rendez-vous) + M6 photo + carte Dringend + bandeau (selon Q6) — UI sur le module `chat` existant, en allemand | aucune (si M5 tient dans la liste blanche actuelle ; sinon une petite migration de format) | App.jsx L19915 + montage | C.rel-dt + B.design (Wilfrid) |
+| T2-b « Abteilungen » | M2 + M3 (Bauleitung dans le fil) | extension de la garde c15-e19 si les droits sont serveur | — | **C.aud-droits** (droits), Opus |
+| T2-c « Archive stricte » | M4 : écriture refusée dans un fil archivé, des deux côtés | garde serveur si le stockage le permet | — | C.aud-droits |
+| T2-d « Statut 24 h » | M7 (Dispo et MA) | P2-6 : `dispo_status_beitrag` + purge planifiée | — | C.rel-dt |
+| T2-e « Senden & beantragen » | M9 : formulaires LN, Tankbeleg (Q1), Urlaub/Krank, Vorschuss, Schicht-Tausch, Sonstiges → ponts existants ; retour de statut dans le fil | aucune pour l'aller (les ponts existent) ; le retour : événement par flux (peut-être migration) | — | relecteur de chaque module touché (ln, kraftstoff, abwesenheit, antraege) |
+| T2-f « Eingänge » (Dispo) | M10 + accusé automatique | selon Q3 : droit dédié (SQL de droits) | — | C.aud-droits |
+| T2-g « Zu erledigen » | M11 sur l'accueil MA | aucune si chaque signal existe (à mesurer en tête de lot) | peut-être (accueil MA) | C.rel-dt |
+| T2-h « Cloches » | M13 (+ P2-11 sourdine) | client si possible ; sinon migration | — | C.rel-dt |
+| T2-i « Alle Mitarbeiter » | M8 = P2-12 | **SQL de droits** (canal pour tous les comptes) | App MA (montage) | **C.aud-droits**, Opus, droits-fuites étendu |
+| T2-j « Rendez-vous, sondage, épingler » | M5 Rendez-vous, M12, P2-4/P2-5 | P2-4, P2-5 | — | C.rel-dt |
+
+Fenêtres : T2-a seul d'abord (visible, sans serveur) ; T2-b/T2-c ensemble (même garde) ; T2-e après réponse à Q1 ; T2-f et T2-i jamais sans C.aud-droits. Chaque lot : branche `coord/team-<lot>` depuis la tête de prod du jour, RENDU avec ROUGE→VERT, droits-fuites, patch-id.
