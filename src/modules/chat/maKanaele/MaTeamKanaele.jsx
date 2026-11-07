@@ -32,6 +32,8 @@ const CSS = `
 .mtk-t small{color:var(--tx-muted);font-size:var(--t-klein,13px)}
 .mtk-pfeil{flex:0 0 auto;color:var(--tx-muted)}
 .mtk-fenster{max-width:min(640px,100%);width:100%}
+/* B.k5 delta (verdict B) : les cibles du SakraKanal monté côté MA, à toutes les largeurs (≥ 44 px) */
+.mtk-fenster .kanal-head .linkbtn,.mtk-fenster .btn-mini{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px}
 .mtk-hinweis{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--t-klein,13px);overflow-wrap:anywhere}
 `;
 

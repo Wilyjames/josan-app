@@ -74,4 +74,13 @@ describe("MA v22 k5 · Team-Kanäle", () => {
     expect(src).toMatch(/import TeamGruppen from "\.\.\/components\/TeamGruppen\.jsx"/);
     expect(src).toMatch(/import SakraKanal from "\.\.\/\.\.\/ln\/components\/SakraKanal\.jsx"/);
   });
+
+  it("⑥ les cibles du SakraKanal monté côté MA font au moins 44 px, à toutes les largeurs (mesuré au navigateur, 14 tailles)", () => {
+    const src = lies("../maKanaele/MaTeamKanaele.jsx");
+    const regel = src.match(/\.mtk-fenster \.kanal-head \.linkbtn,\.mtk-fenster \.btn-mini\{([^}]*)\}/);
+    expect(regel, "la règle existe hors de toute @media").toBeTruthy();
+    expect(regel[1]).toContain("min-height:44px");
+    const vorRegel = src.slice(0, src.indexOf(regel[0]));
+    expect(vorRegel.lastIndexOf("@media")).toBe(-1);
+  });
 });
