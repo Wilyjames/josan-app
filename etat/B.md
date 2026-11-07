@@ -634,3 +634,6 @@
 - T2-a e3 2d93e2d27 : REJETÉ au responsive (MJ-R1 FAB sur J à 320-414 ; MJ-R2 FAB z55 > modal-bg z50). B.dispo corrige sur ce40e5344.
 - ma-checkin-ns : RENDU g 104c87e70b / c d2bccb4961 → C.aud-droits ; merge-tree contre ce40e5344 demandé.
 - wache-sonden-t26 59d8337ca7 : attend le verdict de C.aud-droits.
+
+## 15:04Z
+- B.k4 : contrôle responsive rétroactif 105 mesures, 0 écart ; aucun hotfix ; c59b25ffd laissé sur branche (pas jugé). B.k4 archivée.
