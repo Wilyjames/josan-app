@@ -815,3 +815,4 @@
 - B.trig RENDU 4c9183886b → attend C.rel-trig.
 - B.dispo Stunden v5 afe4ce8e4 (repose sur a19e46998) ; attend le jeton 79bx de A (L19609/L21221) ; relancé.
 - B.k4 : k4-1 Für dich, Team MA, trous du Plan.
+- 21:07Z B.ma2 RENDU t-3 vocaux 63e2b5dfc (migr 20261108220200) → C.aud-droits + C.rel-dt ; en attente des verdicts.
