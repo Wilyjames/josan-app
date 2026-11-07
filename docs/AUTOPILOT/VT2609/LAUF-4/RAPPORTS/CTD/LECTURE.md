@@ -53,3 +53,7 @@ nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 
 - 20261108209950_wache_sonden_lohndroits_angleichen.sql : coord/wache-sonden-t26 59d8337ca7 — n'appelle que
   dokumente_probe_wachen_angleichen() ; aucun objet propre → contrôlé par la clé w_ (sondes).
 - 203100 / 203200 : pas encore de fichier.
+
+## v4 (07.11 15:28Z)
+
+- 208100 retouché (coord/ma-checkin-ns-t27 421aae015, relecture km7h : Schicht et début tirés du plan) : seul le md5 de ma_status_melden change ; droits, policies, RLS identiques. Essai PGlite : conforme 2/2, écarts 0.
