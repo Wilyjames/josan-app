@@ -428,3 +428,11 @@
   - annehmen 27 : K (LESER.fuel) ;
   - einreichen 21 et kfzKosten 12 : I.
 - Le mineur P4 est corrigé. En attente du verdict de C.rel-m4.
+
+## 11:21Z — passe
+- JETON A : les 11 lignes d'AntragModal sont accordées à B.dispo pour l'étape 3 de T2-a. Wilfrid veut un déploiement dès l'ACCEPTÉ. J1-J9 sont libérés.
+- ln-nur-bestaetigt 98b2f5e33, sur fa50f0de3 : RENDU chez C.rel-dt.
+- lohn-mineurs 14af4c53c ACCEPTÉ par C.rel-lohn. B.paie archivée.
+- CET 11+12 dfcf626bb REJETÉ : 38 faux verts S3 (placeholder {anfrageId}). B.cet est réveillé pour le sas des 11 gabarits et le compte 5409/1328. Le verdict CET-S3 a été corrigé par C ; rien à faire sur la branche S3.
+- M4, tri 7b82f8917 REJETÉ pour 1 Majeur : la règle PLAN-NON-ENVOYE ignore la semaine finie. B.m4 est réveillé. Les chiffres du tri restent valables pour les lots.
+- C reconnaît 2 verdicts ratés (zf, lohn) et a tout relancé à 11:16Z.
