@@ -108,12 +108,30 @@ describe("perf-0311 · ① marques incrémentales = reconstruction complète", (
 describe("perf-0311 · ② les gardes qui ne jugent pas le journal", () => {
   const SIEBEN = ["app_state_override_trg", "app_state_schreibrechte_garde_trg", "trg_10_dokumentregel_wache", "trg_15_app_state_ma_tausch",
     "trg_15z_app_state_ist_pruefung", "trg_17_app_state_vorschuss", "trg_18_app_state_material_code"];
-  it("portent le WHEN du journal, gardent leur fonction et leurs événements", async () => {
+  // 07.11.2026 (train 24, SRV-APP-STATE-DECLENCHEURS 20261107100000) : six de ces WHEN sont
+  // resserrées sur la clé que la garde juge (la 1re sortie de son corps). Le banc juge donc le
+  // SENS de chaque WHEN, plus son texte : le journal ne la déclenche jamais, SA clé (et sa
+  // jumelle demo:) toujours. Aucune garde n'est retirée.
+  const STAMM = ["app:stammdaten", "demo:app:stammdaten"];
+  const EIGEN = {
+    app_state_override_trg: STAMM, app_state_schreibrechte_garde_trg: STAMM, trg_10_dokumentregel_wache: ["app:stammdaten"],
+    trg_15_app_state_ma_tausch: ["state:sonstige_antraege", "demo:state:sonstige_antraege"],
+    trg_17_app_state_vorschuss: ["state:sonstige_antraege", "demo:state:sonstige_antraege"],
+    trg_15z_app_state_ist_pruefung: ["state:ist", "demo:state:ist"], trg_18_app_state_material_code: ["state:material", "demo:state:material"],
+  };
+  const JOURNAL = ["state:eventlog", "state:eventlog_archiv_tag_2026-10-30__09", "demo:state:eventlog_tag_2026-11-01", "state:eventlog_tag_2026-11-01"];
+  const wenn = async (d, key) => {
+    const cond = d.match(/WHEN \((.*)\) EXECUTE/)[1].replace(/new\.key/g, "$1::text");
+    return (await q(`select (${cond}) as r`, [key]))[0].r;
+  };
+  it("portent un WHEN qui écarte le journal, gardent leur fonction et leurs événements", async () => {
     const rows = await q(`select tgname, pg_get_triggerdef(oid) d from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = any($1)`, [SIEBEN]);
     expect(rows.map((r) => r.tgname).sort()).toEqual([...SIEBEN].sort());
     for (const r of rows) {
-      expect(r.d).toMatch(/WHEN \(\(\(new\.key !~~ 'state:eventlog%'::text\) AND \(new\.key !~~ 'demo:state:eventlog%'::text\)\)\)/);
+      expect(r.d).toMatch(/ WHEN \(/);
       expect(r.d).toMatch(/(BEFORE|AFTER) INSERT OR UPDATE ON public\.app_state FOR EACH ROW/);
+      for (const k of JOURNAL) expect([r.tgname, k, await wenn(r.d, k)]).toEqual([r.tgname, k, false]);
+      for (const k of EIGEN[r.tgname]) expect([r.tgname, k, await wenn(r.d, k)]).toEqual([r.tgname, k, true]);
     }
   });
   it("les gardes qui jugent le journal (Mitarbeiter, registres) restent sans WHEN", async () => {
@@ -125,13 +143,17 @@ describe("perf-0311 · ② les gardes qui ne jugent pas le journal", () => {
   it("la garde reste entière pour SA clé : le WHEN laisse passer state:material", async () => {
     const d = (await q(`select pg_get_triggerdef(oid) d from pg_trigger where tgname = 'trg_18_app_state_material_code'`))[0].d;
     const cond = d.match(/WHEN \((.*)\) EXECUTE/)[1].replace(/new\.key/g, "$1");
-    for (const [k, soll] of [["state:material", true], ["demo:state:material", true], ["app:stammdaten", true], ["state:ist", true],
+    // app:stammdaten et state:ist ne passent plus depuis 20261107100000 : la fonction en sortait
+    // à sa 1re ligne (clé ≠ state:material), c'est la même garde sans l'appel inutile.
+    for (const [k, soll] of [["state:material", true], ["demo:state:material", true],
       ["state:eventlog", false], ["state:eventlog_archiv_tag_2026-10-30__09", false], ["demo:state:eventlog_tag_2026-11-01", false]])
       expect((await q(`select (${cond}) as r`, [k]))[0].r).toBe(soll);
   });
   it("rejouable : la seconde passe ne change rien", async () => {
     const vorher = await q(`select tgname, pg_get_triggerdef(oid) d from pg_trigger where tgrelid = 'public.app_state'::regclass order by 1`);
     await spielen(db, MIG);
+    // la chaîne qui suit et affine ces mêmes déclencheurs (20261107100000) est rejouée avec elle
+    for (const f of migrationsListe().filter((x) => x === "20261107100000_srv_app_state_ausloeser_nur_wenn_noetig.sql")) await spielen(db, f);
     expect(await q(`select tgname, pg_get_triggerdef(oid) d from pg_trigger where tgrelid = 'public.app_state'::regclass order by 1`)).toEqual(vorher);
   });
 });
