@@ -471,3 +471,12 @@
 - B.dispo : rebase de l'étape 3 sur 98b2f5e33 ; m-L1/L2/L3 à joindre.
 - a9rw rangé (5 M, K3).
 - Train 25 : gf-projekte (B.kosten) attendu.
+
+## 12:10Z (veille horaire)
+- Train 25 :
+  - ANC1 fc740eeb3 ACCEPTÉ (C.rel-anc1), B.anc1 archivée ;
+  - kv-droits 656c46b32 ACCEPTÉ (C.aud-droits), B.kvdroits archivée ;
+  - reste gf-projekte (B.kosten).
+- B.krest : RENDU kraftstoff-rest 69a44f9a5 chez C.
+- B.notif : RENDU AUDIT-2 80d30c328 + notif-mineurs 54142669a chez C.aud-notif.
+- Un seul « Bus B 8 min » en attente (12:10Z) ; aucun rappel de fenêtre.
