@@ -332,7 +332,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
               <div className="kf-lt-akt no-print">
                 <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }} data-anker="koordination.koordination.bericht-als-gelesen">📖 {tt("Lesen")}</button>
                 <BerichtStatusAktionen b={b} aktuell={berichtStatus(b)} onStatus={setzeStatus} />
-                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="koordination.koordination.bericht-status-setzen">🗂 {tt("Archivieren")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="koordination.koordination.bericht-status-setzen" data-testid="teamleiter-berichte-archiv">🗂 {tt("Archivieren")}</button>
               </div>
             </div>
           ))}
@@ -754,7 +754,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     tt(prioInfo(t.prioritaet).label),
   ].filter(Boolean).join(" · ");
   return (
-    <div data-anker="chefin-aufgabe-pruefen" className={"taa-zeile kf-item " + st.farbe}>
+    <div data-anker="chefin-aufgabe-pruefen" data-id={t.id} className={"taa-zeile kf-item " + st.farbe}>
       <div className="drow taa-row">
         <span className="w150 dchip"><span className={"wchip " + wf}>{tt(st.label)}</span></span>
         <span className="grow">
@@ -867,7 +867,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
               value={pruefGrund} onChange={(e) => setPruefGrund(e.target.value)} />
             <button className="btn-ghost sm" disabled={!pruefGrund.trim()}
-              onClick={() => pruefungAufheben()} data-anker="koordination.koordination.todo-pruefung-aufheben">↺ {tt("Prüfung")}</button>
+              onClick={() => pruefungAufheben()} data-anker="koordination.koordination.todo-pruefung-aufheben" data-koordination-key={t.id}>↺ {tt("Prüfung")}</button>
             <button className="linkbtn" onClick={() => setPruefungOffen(false)}>{tt("Abbrechen")}</button>
           </>
           : <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>
@@ -878,7 +878,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
             unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
         {/* Bloc 26 : commentaires — le fil nachrichten existant, ouvert ici. */}
-        <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)}>
+        <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)} data-anker="teamleiter-aufgabe-kommentare" data-id={t.id}>
           💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
         {/* Bloc 26 : une pièce jointe s'ajoute aussi sur une tâche existante. */}
         <label className="btn-ghost sm taa-anhang">📎 {tt("Anhang")}
@@ -899,7 +899,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             remonter nue. */}
         <button data-anker="teamleiter-aufgabe-loeschen" className="linkbtn" onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
-          catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
+          catch (err) { toast && toast(tt(err.message), "err"); } }} data-anker="teamleiter-aufgabe-loeschen" data-id={t.id}>🗑</button>
       </div>
       {msgOpen &&
         <div className="td-thread">
@@ -1031,7 +1031,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               const an = kpiAktiv(k);
               return (
                 <div key={k.id} className={"kpi taa-kpi klickbar" + (an ? " taa-kpi-an" : "")}
-                  aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
+                  data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined} aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
                   <div className={"ka " + k.farbe} />
                   <div className="kl">{tt(k.label)}</div>
                   <div className="kv">{tz[k.id]}</div>
@@ -1244,7 +1244,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
             // propre fiche le dit) : elle reste offerte telle quelle.
             const darfUrteilen = darfZielPruefen(z, akteur);
             return (
-              <div key={z.id} className={"kf-item " + si.farbe}>
+              <div key={z.id} className={"kf-item " + si.farbe} data-id={z.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{si.ic} {z.titel}</b>
                   <span className="grow" />
@@ -1268,25 +1268,25 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                     statut change ensuite, ce qui est la preuve demandée. */}
                 <div className="kf-item-z"><span>📅 {tagLbl(z.datum)}</span>
                   {z.erreichtAm && <span className="fns">✓ {tt("erreicht am")} {tagLbl(z.erreichtAm)}</span>}</div>
-                <div className="kf-lt-akt no-print">
+                <div className="kf-lt-akt no-print" data-anker="chefin-ziel-pruefen" data-id={z.id}>
                   {/* LA PRÜFUNG — deux gestes, et ils ne s'affichent que là où
                       ils veulent dire quelque chose : quand le service a rendu
                       compte. Abschließen clôt ; Unzureichend rend l'objectif
                       AVEC ce qui manque, et la boucle recommence. */}
                   {darfUrteilen && z.status === "gemeldet" && <>
-                    <button data-anker="teamleiter-ziel-pruefung" className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
+                    <button data-anker="teamleiter-ziel-pruefung" data-id={z.id} className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
                     <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
                   </>}
-                  {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
-                  {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
-                  {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
+                  {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")} data-wert="erreicht">✓ {tt("erreicht")}</button>}
+                  {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")} data-wert="verfehlt">✗ {tt("verfehlt")}</button>}
+                  {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")} data-wert="offen">↺ {tt("offen")}</button>}
                   {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
                       tout »). Un Ziel est l'objectif du jour ou de la semaine
                       d'un service : il disparaît définitivement, et avec lui la
                       trace de ce qui avait été visé. Le patron est celui du 🗑
                       des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
                       fichier l.510 — même geste, même question. */}
-                  <button data-anker="teamleiter-ziel-loeschen" className="linkbtn" title={tt("Löschen")}
+                  <button data-anker="teamleiter-ziel-loeschen" data-id={z.id} className="linkbtn" title={tt("Löschen")}
                     onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>🗑</button>
                 </div>
               </div>
@@ -1728,7 +1728,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">
-                    <button data-anker="teamleiter-aufgabe-organisation" className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
+                    <button data-anker="teamleiter-aufgabe-organisation" data-id={t.id} className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
                   </div>}
                 {/* 04.09.2026 — R6 · LA SECONDE MOITIÉ DE LA DOCTRINE Q34.
                     (audit l.168/l.288 : `koordination/repository.js:225` lève
