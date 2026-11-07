@@ -248,3 +248,12 @@
 - B.trig ARCHIVÉE (608310886 en prod).
 - B.doku a rendu 8d964243f ; numéro L-2 192610 demandé à A (1j83).
 - B.kvdroits : delta rendu, en attente de C.aud-droits.
+
+## 08:06Z — vague 2 lancée
+- PROD = coord/hotfix-accueil 50fb3c38f (train 24 + Plan senden). La nouvelle base est transmise à B.css, B.dispo et B.t25.
+- VAGUE 2 : B.cets1, B.cets2, B.cets3 (Sonnet) sur les paquets CET 28d9faa14.
+- K2 a rendu 634514f37 (tout est déjà posé) ; il attend le signal de rejeu de A, question posée. K4 : premier RENDU 129ffb4a9.
+- L-2 de B.doku : renumérotée 20261108209900 (A sfqn).
+- Team-chat : découpage phase 2 T2-a…T2-j, plus v13 et v14, envoyé à A pour accord.
+- Train 25 : 11/11 acceptés ; B.t25 rebase mae/mi5. lohn-mineurs REJETÉ, B.paie corrige.
+- B.kvdroits ARCHIVÉE (ACCEPTÉ).
