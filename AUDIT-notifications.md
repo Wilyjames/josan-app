@@ -280,3 +280,33 @@ Banc : `bancs/r1-rallumage-erster-lauf-pglite.test.js` (à placer sous `src/__te
 - `gemeinsam/ModulBereiche.jsx:25,31` (`ersterReiterIn`). Kraftstoff : 2 Rückzahlungen ouvertes → « Belege & Geld 2 offen » ouvre `belege`, vide. Pas de banc rouge direct (il faut d'abord un compte par onglet).
 
 Vérifié propre (gemeinsam) : aucun fichier ne lit la cloche ; « Mein Konto » cohérent ; pas de donnée personnelle dans les infobulles ; pas de requête par module.
+
+### Assistent — banc commun `bancs/s-assistent-glocken.test.js` (sous `src/__tests__/audit-notif-2/`) : ROUGE 4/4 (S1, S2, S3, S5) sur 9af5ce11f
+
+### S1 — Majeur — l'assistant contourne la planification silencieuse (ordre du 24.10)
+- `src/lib/assistent/planTuer.js:287-293` envoie `schichtZuweisungNotif` dès l'écriture ; câblé en prod (`App.jsx:5989`, `6173`). `planStille.js:42 PLANUNG_IST_STILL = true` : les gestes manuels se taisent jusqu'à « Plan senden ».
+- Scénario : « plane Kowalski Montag Hanau » → oui. Kowalski reçoit « Neue Schicht zugewiesen — bitte bestätigen » sur un plan brouillon, non envoyé ; au « Plan senden », si son premier Einsatz est une autre case, une 2e cloche (id différent).
+- Rouge : `zaehler.sende` longueur 1 au lieu de 0. Le banc existant `smart-plan-tuer.test.js:121-133` fige l'ancien comportement : à mettre à jour avec le correctif.
+
+### S2 — Majeur — la réponse d'un relais (Staffelstab) part chez le Master, pas chez le demandeur
+- `src/lib/assistent/auftragLauf.js:135` (`tuer({ ...s.args, von: name })`) écrase `von` (le profil, `staffelstab.js:169`) par le NOM ; `staffelstab.js:187-193` bâtit alors `an: "dispo:Anna Schmidt"`. Serveur `glocke_empfaenger` (20261029180800:85-86) : `dispo:<x>` inconnu → tout profil `drole='master'`. La cloche dit « Antwort gesendet ✓ » (NotificationBell.jsx:193-198) ; Anna ne la reçoit jamais, l'Administrator la reçoit.
+- Rouge : `'dispo:Anna Schmidt'` au lieu de `'dispo:einsatzleiter'`.
+
+### S3 — Majeur — « Erinnere / Schick / Frag … » : cloche adressée à un NOM, donc à personne, et l'étape dit « erledigt »
+- `auftragKatalog.js:126,136,147` (`an: l.person || l.ort || null`) ; `auftragLauf.js:128-143` ; `repository.js:1693` (`pruefeEmpfaenger` = warn). Pas de titel/text (seul `betreff`).
+- Rouge : `an = "Jan Kowalski"`, `lauf.ok = true`. Contraste : `faktenraum.js:599-605` refuse déjà ce cas.
+
+### S4 — Majeur — le retour arrière d'un ordre de plan envoie « Aus Schicht entfernt » kritisch, sans id, même à qui n'a jamais répondu
+- `planZurueck.js:99-106` ; le geste manuel (`App.jsx:9525-9530`) le réserve à qui avait confirmé et le dédoublonne. Push kritisch, non retirable, non retiré à la replanification. Recette : `planZuruecknehmenTuer` sur un `ergebnis` de `planSchreiben` sans confirmation → `sende` ne doit pas recevoir `typ:"schicht_entfernt"` (rouge) ; et `id` présent (rouge). Banc non écrit (recette).
+
+### S5 — Majeur — une veille posée par l'assistant ne sonne jamais, et deux veilles se confondent
+- `veille.js:212-303` (`glockenFuerWachen`, `wachenPruefen`, `wachenGemeldet`) : aucun appelant en prod (App.jsx n'importe que `wacheNeu`/`wacheMerken`), alors que l'ordre promet « meldet, sobald es eintrifft » (`auftragKatalog.js:117`) et rend ok. `veille.js:123` remplace un `ziel` chaîne par `{}` → id `ln|` pour Hanau ET Köln.
+- Rouge : `wacheNeu({art:"ln",ziel:"Hanau"}).id === …Köln`.
+
+### S6 — Majeur (conditionnel, mode tables) — après un retour arrière, une replanification identique est avalée par le mémo d'envoi
+- `repository.js:2056-2058` (`schonGesendet`) ; le mémo ne s'efface que par `vergiss` (via `zurueckziehenAlle`). Recette (montage de `perf-wp1-eigene-id-und-geteilte-lesung.test.js`) : sende X → retrait ailleurs → `schichtGlockenErledigen` ne trouve rien → sende X de nouveau : 1 seul `rpc("glocke_senden")` au lieu de 2. Non joué (recette).
+
+### S7 — mineur — la question de disponibilité de l'assistant n'a ni `ziel` ni retrait
+- `faktenraum.js:607-613` (envoyée par `geste.js:74`) : id stable, mais aucun code ne la retire quand la personne saisit sa disponibilité ; le clic n'ouvre rien.
+
+Vérifié propre (assistent) : simulieren.js n'émet rien ; dauerauftraege, heute, abend, morgen, anomalien, rueckmeldung, auftraege, planungsAssistent, AssistentPanel n'émettent rien ; double clic bloqué (`laeuft`) ; id de relais stable ; « Antworten » fermé en vue empruntée ; PlanungsPanel refuse le relais en lecture seule.
