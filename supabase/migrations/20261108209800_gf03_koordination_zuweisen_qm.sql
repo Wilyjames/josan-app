@@ -14,10 +14,9 @@
 --   clés state:koordination / demo:state:koordination). Compare `todos` PAR ID.
 --   Une session dont app_state_drole() = 'qm' (NUR_VORSCHLAG_ROLLEN,
 --   koordination/logic.js) est refusée (42501) pour une Aufgabe dont le
---   besitzerRolle qui en résulte est un AUTRE service (ni 'qm' ni vide : une
---   tâche sans porteur n'est posée chez personne — train 25, W4 smoke ⑦) et qui
---     a) NAÎT, quelle que soit `quelle` (relecture d1 : « selbst » chez l'EL),
---     b) CHANGE de besitzerRolle (relecture d2 : un fait de sa file réattribué),
+--   porteur qui en résulte n'est pas la QM (besitzerRolle ≠ 'qm') et qui
+--     a/b) NAÎT avec un porteur ou en CHANGE, le porteur étant le triplet
+--        besitzerRolle / besitzerId / besitzerName (relectures d1, d2, p1, p2),
 --     c) DEVIENT quelle = 'zugewiesen'.
 --   Passent : les tâches de la QM elle-même (r2) et l'édition d'une tâche
 --   d'un autre service sans changement de besitzerRolle.
@@ -66,17 +65,26 @@ begin
   if jsonb_typeof(v_alt) <> 'array' then v_alt := '[]'::jsonb; end if;
 
   for v_n in select e from jsonb_array_elements(v_neu) e where jsonb_typeof(e) = 'object' loop
-    -- la QM chez elle (r2). Une tâche SANS porteur n'est posée chez aucun service (W4 smoke ⑦ :
-    -- tous les profils, QM compris, écrivent state:koordination ; T1 : « aucune » Abteilung) :
-    -- elle passe d'elle-même, son porteur ne change pas (null → null) et elle ne devient pas zugewiesen.
+    -- la QM chez elle (r2). Une tâche SANS porteur (rôle, id ET nom vides) n'est posée chez aucun
+    -- service (W4 smoke ⑦ : tous les profils, QM compris, écrivent state:koordination ; T1 :
+    -- « aucune » Abteilung) : elle passe d'elle-même, son triplet ne change pas et elle ne devient
+    -- pas zugewiesen. Lui donner un rôle, un id ou un nom est un changement de porteur (p2).
     if coalesce(v_n ->> 'besitzerRolle', '') = 'qm' then continue; end if;
     v_a := null;
     if v_n ? 'id' then
       select e into v_a from jsonb_array_elements(v_alt) e
        where jsonb_typeof(e) = 'object' and e ->> 'id' = v_n ->> 'id' limit 1;
     end if;
-    -- a) NOUVELLE (v_a null : son porteur « change » de rien) ou b) RÉATTRIBUÉE (d1, d2)
-    if (v_n -> 'besitzerRolle') is distinct from (v_a -> 'besitzerRolle')
+    -- a) NOUVELLE (v_a null : son porteur « change » de rien) ou b) RÉATTRIBUÉE (d1, d2).
+    -- Le porteur est le TRIPLET besitzerRolle / besitzerId / besitzerName (relecture vh7e :
+    -- todoFehler admet une tâche confiée à une seule personne, p1/p2) ; vide = absent.
+    if (nullif(btrim(coalesce(v_n ->> 'besitzerRolle', '')), ''),
+        nullif(btrim(coalesce(v_n ->> 'besitzerId', '')), ''),
+        nullif(btrim(coalesce(v_n ->> 'besitzerName', '')), ''))
+       is distinct from
+       (nullif(btrim(coalesce(v_a ->> 'besitzerRolle', '')), ''),
+        nullif(btrim(coalesce(v_a ->> 'besitzerId', '')), ''),
+        nullif(btrim(coalesce(v_a ->> 'besitzerName', '')), ''))
        or (coalesce(v_n ->> 'quelle', '') = 'zugewiesen'
            and coalesce(v_a ->> 'quelle', '') <> 'zugewiesen') then          -- c) DEVIENT zugewiesen
       raise exception 'gf03_zuweisen_verweigert: Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu (%)',

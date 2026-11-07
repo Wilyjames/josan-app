@@ -1,3 +1,4 @@
+// RELECTURE t25b (a21aec857) — banc serveur de B + bloc p1/p2 (tâche confiée à une PERSONNE, besitzerId). 2 ROUGES / 13 verts.
 // RELECTURE delta GF-03 : le banc serveur de B (src/__tests__/gf-projekte/) + le bloc « RELECTURE C.aud-gf » (d1, d2) — 2 ROUGES, 9 verts.
 // ============================================================
 //  GF-PROJEKTE · 07.11.2026 (B.kosten) — les deux gardes serveur sous un vrai
@@ -114,6 +115,19 @@ describe("RELECTURE C.aud-gf (delta a5248df63) — deux chemins que 209800 ne ju
     expect(r, "le serveur a laissé le qm donner un porteur").not.toBeNull();
     expect(r.code, r.message).toBe("42501");
     expect((await lesen(db, KK)).value.todos[0].besitzerRolle).toBeUndefined();
+  });
+});
+
+describe("RELECTURE C.aud-gf t25b — la tâche confiée à une PERSONNE (besitzerId, todoFehler l'admet)", () => {
+  it("p1 · qm pose une tâche NEUVE à une personne d'un autre service (besitzerId, sans rôle) → refusé", async () => {
+    await setzen(db, KK, S([]));
+    const r = await fehler(patchAls("qm", KK, S([todo("p1", { quelle: "selbst", besitzerId: "ma-el-1", besitzerName: "Erik EL (erfunden)" })])));
+    expect(r, "le serveur a laissé le qm confier une tâche à une personne").not.toBeNull();
+  });
+  it("p2 · qm confie ensuite à une personne une tâche sans porteur → refusé", async () => {
+    await setzen(db, KK, S([todo("p2", { quelle: "selbst" })]));
+    const r = await fehler(patchAls("qm", KK, S([todo("p2", { quelle: "selbst", besitzerId: "ma-el-1", besitzerName: "Erik EL (erfunden)" })])));
+    expect(r, "le serveur a laissé le qm confier une tâche à une personne").not.toBeNull();
   });
 });
 

@@ -259,9 +259,16 @@ const kv = {
     const _sitzungGf03 = verlaufAkteur();
     const _droleGf03 = _sitzungGf03 && _sitzungGf03.drole ? String(_sitzungGf03.drole).trim() : "";
     if (_droleGf03 && !darfAufgabeZuweisen(_droleGf03)) {
-      const besitzerNachher = t.besitzerRolle;   // todoFehler l exige toujours
+      // Le porteur est le TRIPLET besitzerRolle / besitzerId / besitzerName (relecture vh7e,
+      // p1/p2 : todoFehler admet une tâche confiée à une seule personne). Ce que l'appelant ne
+      // nomme pas est conservé (règle `uebernehmen` plus bas) ; vide = absent.
+      const leer = (v) => (v == null || String(v).trim() === "" ? null : String(v).trim());
+      const PORTEUR = ["besitzerRolle", "besitzerId", "besitzerName"];
+      const vorher = PORTEUR.map((f) => (bisher ? leer(bisher[f]) : null));
+      const nachher = PORTEUR.map((f, i) => (t[f] !== undefined ? leer(t[f]) : vorher[i]));
+      const besitzerNachher = nachher[0];
       const quelleNachher = t.quelle !== undefined ? t.quelle : (bisher ? bisher.quelle : undefined);
-      const neuOderUmgehaengt = !bisher || besitzerNachher !== bisher.besitzerRolle;
+      const neuOderUmgehaengt = nachher.some((v, i) => v !== vorher[i]);
       const wirdZugewiesen = quelleNachher === "zugewiesen" && (!bisher || bisher.quelle !== "zugewiesen");
       if (besitzerNachher !== _droleGf03 && (neuOderUmgehaengt || wirdZugewiesen))
         throw new Error("Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu");

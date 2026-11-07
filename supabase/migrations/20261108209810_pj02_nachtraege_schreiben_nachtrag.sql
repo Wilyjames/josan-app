@@ -82,17 +82,15 @@ create trigger trg_18_pj02_nachtrag_schreiben
   when (new.key in ('state:nachtraege', 'demo:state:nachtraege'))
   execute function public.app_state_pj02_nachtrag_schreiben();
 
--- TRAIN 25 (07.11.2026, A.t24 f77i) — LA MATRICE SUIT LE CODE (PJ-01). Les gestes Nachtrag du
--- repository projekte passent sous torWache("nachtrag") ; ils écrivent ces cinq clés. La matrice
--- dérivée du code (bugs947 l15 josan-v2-001 ⑥) les porte sous 'nachtrag', le semis les ajoute.
--- Aucun élargissement par défaut : le standard de 'nachtrag' (master, chefin, projektmanager,
--- roles.js) est inclus dans celui de 'projekte', déjà semé sur ces clés.
+-- TRAIN 25/26 (07.11.2026, A.t24 f77i ; relecture C.aud-gf vh7e) — LA MATRICE SUIT LE CODE (PJ-01).
+-- Les gestes Nachtrag du repository projekte (je nachtragErfassen/nachtragStatus, et
+-- nachtragAendern sous torWache("nachtrag")) n'écrivent QUE state:nachtraege : la matrice dérivée
+-- du code (bugs947 l15 josan-v2-001 ⑥, porte par méthode) porte (state:nachtraege, nachtrag), et
+-- elle seule. app_state_matrix_urteil juge en OU sur les domaines d'une clé (20261028030000) :
+-- semer 'nachtrag' sur projekte/akten/dokumentationen/kundenkataloge ouvrirait ces clés à tout
+-- porteur de schreiben.nachtrag sans schreiben.projekte — contraire à PJ-01. Non semé.
 insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
-  ('state:akten', 'nachtrag'),
-  ('state:dokumentationen', 'nachtrag'),
-  ('state:kundenkataloge', 'nachtrag'),
-  ('state:nachtraege', 'nachtrag'),
-  ('state:projekte', 'nachtrag')
+  ('state:nachtraege', 'nachtrag')
 on conflict (grundschluessel, bereich) do nothing;
 
 do $do$
