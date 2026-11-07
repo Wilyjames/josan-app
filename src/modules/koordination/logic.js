@@ -1777,7 +1777,9 @@ export function abteilungsKacheln(d = {}) {
   const st = d.statistiker || {};
   K.push({
     rolle: "statistiker", ic: abteilungIc("statistiker"), titel: "Statistiker",
-    haupt: euro(num(st.gewinn)),
+    // GF-02 (07.11.2026) : sans le Lohn, le Gewinn n'est pas mesuré (R3.3, `ohneLohnKeinGewinn`) —
+    // `gewinn: null` se dit, il ne se chiffre pas à zéro.
+    haupt: st.gewinn == null ? "nicht gemessen" : euro(num(st.gewinn)),
     metriken: [
       { label: "Baustellen +", wert: num(st.plus) },
       { label: "Baustellen −", wert: num(st.minus), alarm: num(st.minus) > 0 },
@@ -1786,7 +1788,7 @@ export function abteilungsKacheln(d = {}) {
       ...(num(st.ohneErloes) > 0
         ? [{ label: "ohne Erlös (Rechnung fehlt)", wert: num(st.ohneErloes) }] : []),
     ],
-    farbe: st.gewinn < 0 ? "rot" : "gruen",
+    farbe: st.gewinn == null ? "" : st.gewinn < 0 ? "rot" : "gruen",
   });
 
   // 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-14 : « une carte par Abteilung
@@ -2274,3 +2276,15 @@ export function zielAnAllePlan(ziele, felder, { clientRequestId = null, neueId, 
   }
   return { gruppe, alle, angelegt, ziele: angelegt.length ? [...liste, ...angelegt] : liste };
 }
+
+// ============================================================
+//  07.11.2026 · AUDIT GF-03 — QUI DONNE UNE AUFGABE. Wortlaut 287 : « le
+//  Qualitätsmanager n'est pas un Teamleiter, il ne donne pas d'ordre, il
+//  PROPOSE ». Wortlaut 82/149 : la Geschäftsführung et le Teamleiter
+//  assignent. Le Zahlen-Cockpit est ouvert au qm (en lecture, roles.js) : sa
+//  ZuweisenBox et la porte `todoSpeichern` (quelle « zugewiesen ») lisent CE
+//  prédicat, pour que l'écran et le magasin ne puissent pas diverger.
+// ============================================================
+export const NUR_VORSCHLAG_ROLLEN = Object.freeze(["qm"]);
+export const darfAufgabeZuweisen = (rolle) => !NUR_VORSCHLAG_ROLLEN.includes(String(rolle || ""));
+

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T17:42:23.285Z",
+ "erzeugtAm": "2026-11-07T17:06:44.224Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13860,
-  "ancresIntrouvables": 218
+  "ancresIntrouvables": 216
  },
  "parJour": {
   "2026-11-26": {
@@ -131913,14 +131913,6 @@
    "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
    "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
   ],
-  "chefin-ziel-pruefen": [
-   "2026-11-26|gf|cockpit-lesen|ziele#v3",
-   "2026-11-26|gf|ziele-setzen|20#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-anlegen#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-pruefung#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3"
-  ],
   "data-uw-stand": [
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
    "2026-12-14|verwaltung|unterweisung|M16#woche3"
@@ -132335,14 +132327,6 @@
    "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
-  ],
-  "statistiker-kostenmodell-aendern": [
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-   "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|statistiker|ohne-d2|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle"
   ],
   "teamleiter-eskalation-aufgabe-fallige": [
    "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"

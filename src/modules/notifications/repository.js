@@ -2262,7 +2262,7 @@ export async function schichtenGlockenErledigen(paare) {
   const gueltig = (Array.isArray(paare) ? paare : [])
     .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
     .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
-  if (!gueltig.length) return 0;
+  if (!gueltig.length) return 0; { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     const direkt = new Set(gueltig.flatMap(({ id, z }) =>

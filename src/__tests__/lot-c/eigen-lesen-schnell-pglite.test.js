@@ -48,6 +48,14 @@ WERTE["state:dokumentationen"] = { eintraege: [{ id: "DOK-FP-1", abteilungId: "f
 // NOTATION-BRETT (07.11.2026, 20261107132600) : state:anschlaege et state:anschlag_lesungen ont une part « ma » — la Welt les porte.
 WERTE["state:anschlaege"] = { items: [{ id: "a1", titel: "Alle", zielgruppe: "alle" }, { id: "a2", titel: GEHEIM_M2, zielgruppe: ["dispo"] }] };
 WERTE["state:anschlag_lesungen"] = { a1: { [MA_ID]: "2026-11-02T08:00:00Z", [MA2_ID]: "2026-11-02T09:00:00Z" }, a2: { [MA2_ID]: "2026-11-02T09:00:00Z" } };
+// KV-DROITS A10 (07.11.2026, 20261108100300) : six clés ont désormais une part « ma » — la Welt les porte (une entrée de MA2, secrète).
+WERTE["state:chatindex"] = ["d_x_lotc__fremd", { id: "d_y_lotc__geheim", name: GEHEIM_M2 }];
+WERTE["state:fileindex"] = ["f-lotc-1", { id: "f-lotc-2", name: GEHEIM_M2 }];
+WERTE["state:notifstatus"] = { [`ma:${MA_ID}`]: { n1: { g: "2026-11-02T08:00:00Z" } }, [`ma:${MA2_ID}`]: { n2: { g: GEHEIM_M2 } }, "dispo:chefin": { n3: { g: "t" } } };
+WERTE["state:nichtkonformitaeten"] = [{ id: "NK-1", erfasstVon: MA_NAME, erfasstRolle: "mitarbeiter", beschreibung: "Leiter fehlt" },
+  { id: "NK-2", erfasstVon: "QM", beschreibung: "Sperrung", erklaerungen: [{ id: "NK-2-E01", maId: MA2_ID, name: MA2_NAME, frage: GEHEIM_M2 }] }];
+WERTE["state:dokumentregister"] = [{ wurzel: "w-lotc", titel: GEHEIM_M2, versionen: [{ dateien: [{ dateiId: "file:f-lotc-2" }] }] }];
+WERTE["state:dokumentregister_zeiger"] = [{ id: "z-lotc", wurzel: "w-lotc", ziel: "akte" }];
 // DROITS-FUITES B1 (06.11.2026, 20261106120000) : sept clés ont désormais une part « ma » — la Welt les porte.
 {
   const k = (n) => `KW45_${String(n).toLowerCase()}`;

@@ -263,6 +263,36 @@ export function zentraleBand(view, nav) {
  *  Zentrale im Menü (`kopf`), die anderen werden im Menü eingeklappt — sie
  *  bleiben im DOM, mit ihren Ankern, und die Bande der Zentrale führt hin.
  *  Kein Recht ändert sich : die Sicht ist das gefilterte NAV. */
+/** AUDIT-2 G1 (07.11) : LE CHIFFRE MÈNE À CE QU'IL COMPTE.
+ *  La pastille d'une tête de Zentrale additionne TOUS ses écrans
+ *  (`gruppenZaehler`), mais le clic ouvrait la tête seule : « Kommunikation 7 »
+ *  ouvrait `msgs`, qui ne connaît pas les 7 Schichten non confirmées, et
+ *  disait « Alles beantwortet ». Le clic ouvre le PREMIER écran (dans l'ordre
+ *  du menu) qui porte un compte ; sans compte, la tête, comme avant.
+ *  `zaehlen(view)` rend `{ zahl }` (lib/menue.js `menueZaehler`). */
+export function zentraleZiel(glieder, zaehlen, kopf = null) {
+  const liste = Array.isArray(glieder) ? glieder : [];
+  const z = typeof zaehlen === "function" ? zaehlen : () => null;
+  const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0; });
+  return mitZahl || kopf || liste[0] || null;
+}
+
+/** AUDIT-2 G2 (07.11) : CE QU'UN EN-TÊTE DE GROUPE COMPTE, IL LE MONTRE.
+ *  Un écran replié sous la tête d'une Zentrale (styles/menueZentralen.js :
+ *  `button[data-zentrale]:not([data-zentrale-kopf])` caché) comptait dans la
+ *  pastille de SON groupe : « GESCHÄFTSFÜHRUNG 1 » sur un groupe qui, ouvert,
+ *  ne montre aucune ligne. Le groupe compte ce que ses lignes visibles
+ *  comptent : une entrée hors Zentrale pour elle-même, une tête pour ses
+ *  écrans ; une entrée repliée, rien (sa tête la compte déjà). */
+export function gruppeSichtbareAnsichten(ids, nav) {
+  const aus = [];
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const m = menueZentrale(id, nav);
+    for (const v of !m ? [id] : (m.kopf ? m.glieder : [])) if (!aus.includes(v)) aus.push(v);
+  }
+  return aus;
+}
+
 export function menueZentrale(id, nav) { return kopie(gemerkt("menue", id, nav, () => menueZentraleRoh(id, nav))); }
 function menueZentraleRoh(id, nav) {
   // Inhaber 03.11 : le nom du Ressort s'affiche même quand le profil n'en voit qu'UN écran.

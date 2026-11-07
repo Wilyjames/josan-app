@@ -16,8 +16,9 @@ vi.mock("react", async (orig) => {
   return { ...R, useEffect, default: { ...R.default, useEffect } };
 });
 let LISTE = [];
+let BEREIT = true;   //  m-A10 (C.aud-notif) : la garde `bereit` de la cloche a son banc
 vi.mock("../../modules/notifications/hooks.js", () => ({
-  useNotifications: () => ({ list: LISTE, laedt: false, bereit: true, markGelesen: () => {},
+  useNotifications: () => ({ list: LISTE, laedt: !BEREIT, bereit: BEREIT, markGelesen: () => {},
     markAlleGelesen: () => {}, bestaetigen: () => {}, ablehnen: () => {}, erinnern: () => {}, refresh: () => {},
     markUngelesen: () => {}, quittungZuruecknehmen: () => {}, letzteLesemarkierungZuruecknehmen: () => {},
     ablehnungGrundKorrigieren: () => {}, lesemarkierungOffen: false }),
@@ -59,9 +60,9 @@ describe("A10 · la cloche range la barre du téléphone à l'ouverture", () => 
     vi.stubGlobal("document", { title: "Josan", addEventListener: () => {}, removeEventListener: () => {} });
     vi.stubGlobal("navigator", { serviceWorker: { ready: Promise.resolve({ getNotifications: async () => notifs }) } });
   });
-  afterEach(() => { vi.unstubAllGlobals(); queryClient.clear(); });
-  const rendere = async (props = {}) => {
-    LISTE = [m("a")];
+  afterEach(() => { vi.unstubAllGlobals(); queryClient.clear(); BEREIT = true; });
+  const rendere = async (props = {}, liste = [m("a")]) => {
+    LISTE = liste;
     renderToStaticMarkup(createElement(QueryClientProvider, { client: queryClient },
       createElement(NotificationBell, { who: { art: "ma", id: "x" }, toast: () => {}, onOpen: () => {}, ...props })));
     for (let i = 0; i < 5; i++) await Promise.resolve();
@@ -69,6 +70,17 @@ describe("A10 · la cloche range la barre du téléphone à l'ouverture", () => 
   it("la notification d'un avis retiré est fermée, celle d'un avis ouvert reste", async () => {
     await rendere();
     expect(fermees).toEqual(["josan-weg"]);
+  });
+  it("m-A10 · liste pas encore chargée (bereit:false, list:[]) : on ne ferme RIEN, pas même le résumé", async () => {
+    //  Avant le chargement, hooks.js rend list = [] : sans la garde `bereit`, chaque
+    //  ouverture de l'app fermerait toutes les notifications josan-* et le résumé.
+    notifs.push({ tag: "josan-sammel", close: () => fermees.push("josan-sammel") });
+    BEREIT = false;
+    await rendere({}, []);
+    expect(fermees).toEqual([]);
+    BEREIT = true;
+    await rendere({}, [m("a")]);
+    expect(fermees, "une fois chargée, la cloche range comme avant").toEqual(["josan-weg"]);
   });
   it("vue empruntée : on ne touche pas au téléphone", async () => {
     await rendere({ quittiert: false });

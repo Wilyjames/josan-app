@@ -151,7 +151,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const akteur = akteurPerson(akteurName) || akteurPerson(verlaufAkteur()) || null;
   // §14.2 — deux droits distincts, tous deux dans la matrice : faire
   // avancer un dossier, et TRANCHER (§9.3 : seule la Geschaeftsfuehrung).
-  const darfSchreiben = rechteDienst.darf("nachtrag", drole);
+  const darfSchreiben = rechteDienst.darf("nachtrag", drole);   // le CIRCUIT Nachtrag (erfassen → Prüfung → eingereicht)
+  // 07.11.2026 · AUDIT PJ-01 — DEUX DROITS DE LA MATRICE, DEUX PORTES. Le projet, son budget, son Soll,
+  // le catalogue et la Zuordnung des chantiers relèvent de « Projekte & Kataloge » (`projekte` : + statistiker),
+  // pas de « Nachträge einreichen ». L'écran ouvrait tout sur `nachtrag` ; le repository gardait tout sur
+  // `projekte` (repository.js, fin : les Nachträge passent désormais sous `nachtrag`).
+  const darfProjekt = rechteDienst.darf("projekte", drole);
   // §9.3 : « nur die Geschäftsführung entscheidet über einen Nachtrag ».
   // Le Projektmanager prépare et soumet ; il n'accepte pas à la place du client.
   const darfEntscheiden = rechteDienst.darf("nachtrag_entscheiden", drole);
@@ -431,7 +436,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
               ne faisait que redire, moins bien, ce que la feuille sait. */}
-          {darfSchreiben && <div className="sec-act no-print">
+          {darfProjekt && <div className="sec-act no-print">
             <button className="btn-ghost sm"
               onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button></div>}
         </div>
@@ -557,7 +562,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               son refus est pire qu'un bouton absent (décision du 09.08). Les
               Vorschläge du même Kunde, plus bas (l.744), se cachaient déjà
               ainsi : la même porte prend la même forme. */}
-          {darfSchreiben && vorschlaege.length > 0 && <>
+          {darfProjekt && vorschlaege.length > 0 && <>
             <div className="hint pj-abstand" data-pj-teil="register">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
             {/* `.kf-lt-akt` EST la rangée de boutons de la maison — même
                 gouttière, même retour à la ligne, et la loi du pouce (44 px)
@@ -645,7 +650,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                    ============================================================ */}
                 <tbody><tr>{CODES.map((c) => (
                   <td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><TarifFeld className="inp cell w-betrag"
-                    defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
+                    defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfProjekt}
                     onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></td>))}
                 </tr></tbody></table>
@@ -684,7 +689,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
-          {darfSchreiben && (
+          {darfProjekt && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}
@@ -789,18 +794,18 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="uk-fakten">
             {projekt.pnr && <span>📋 {projekt.pnr}</span>}
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
-              {darfSchreiben && <button className="edp-del no-print pj-weg"
+              {darfProjekt && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("A-Nr", a,
                   (p) => ({ anrs: (p.anrs || []).filter((x) => x !== a) }))}>{tt("×")}</button>}</span>)}
             {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
-              {darfSchreiben && <button className="edp-del no-print pj-weg"
+              {darfProjekt && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("Baustelle", n,
                   (p) => ({ baustellen: (p.baustellen || []).filter((x) => x !== n) }))}>{tt("×")}</button>}</span>)}
             {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&
               <span className="fns">{tt("Noch nichts zugeordnet — unten übernehmen oder von Hand eintragen.")}</span>}
           </div>
           {/* Les VORSCHLÄGE : les grappes du même Kunde qui n'appartiennent pas encore. */}
-          {darfSchreiben && bstVorschlaege.length > 0 && <>
+          {darfProjekt && bstVorschlaege.length > 0 && <>
             <div className="hint">💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
             <div className="kf-lt-akt pj-abstand">
               {/* 14.10.2026, ANC3 — `pm-baustellen-uebernehmen` (1 cit.) : le geste
@@ -813,7 +818,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
-          {darfSchreiben && <div className="fgrid no-print pj-abstand">
+          {darfProjekt && <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Baustelle von Hand zuordnen (Name)")}
               <input className="inp" list="pj-alle-baustellen" value={bstNeu}
                 onChange={(e) => setBstNeu(e.target.value)} /></label>
@@ -835,13 +840,13 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfSchreiben}
+              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt}
                 onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
-              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfSchreiben}
+              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt}
                 onBlur={(e) => sollSetzen({ sollPersonal: e.target.value })} /></label>
             <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
-              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfSchreiben}
+              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt}
                 onBlur={(e) => sollSetzen({ anforderungen: e.target.value })} /></label>
             {/* ============================================================
                 12.08 · n°92 (suite) — LA PÉRIODE NE SE SAISISSAIT QU'À LA
@@ -858,10 +863,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 juste, et inutilisable.
                ============================================================ */}
             <label>{tt("Zeitraum von")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfProjekt}
                 onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
             <label>{tt("bis")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt}
                 onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
@@ -873,11 +878,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     `w-betrag` pour un montant, en `ch` : le champ suit la
                     taille du texte, il ne la contredit plus. */}
                 <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><TarifFeld className="inp cell w-menge" disabled={!darfSchreiben}
+                  <td key={c} className="r"><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
                     defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></td>))}</tr>
                 <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><TarifFeld className="inp cell w-betrag" disabled={!darfSchreiben}
+                  <td key={c} className="r"><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
                     defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : "—"}
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></td>))}</tr>
                 {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
@@ -894,7 +899,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td key={c} className="r"><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "")
                       + (korr != null && korr !== "" ? " korr" : "")}
-                    disabled={!darfSchreiben}
+                    disabled={!darfProjekt}
                     defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : "·"}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></td>);
@@ -903,7 +908,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
-              <input className="inp" disabled={!darfSchreiben}
+              <input className="inp" disabled={!darfProjekt}
                 defaultValue={(projekt.sollMaterial || []).map((m) => `${m.name}: ${m.menge}`).join(", ")}
                 onBlur={(e) => sollSetzen({ sollMaterial: e.target.value.split(",").map((x) => {
                   const [name, menge] = x.split(":"); return { name: (name || "").trim(), menge: +(menge || 0) };

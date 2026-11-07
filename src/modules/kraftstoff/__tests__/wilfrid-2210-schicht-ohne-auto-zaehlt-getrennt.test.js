@@ -67,7 +67,8 @@ describe("Wilfrid 22.10 · une Schicht sans « Auto » compte a part, jamais sur
     expect(bert.schaetzung.eur).toBe(8);
     expect(bert.ausgezahlt).toBe(6);
     expect(bert.ohneAuto).toBe(9);
-    expect(bert.rest).toBe(2);
+    // Verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd (B-1) : la defalque 416/419 s appelle restSchaetzung ; `rest` = Geld - Beleg (decision Inhaber, bus yjad).
+    expect(bert.restSchaetzung).toBe(2);
     expect(bert.abweichungPz).toBe(-25);
     expect(bert.ueberSchwelle).toBe(false);
     // Ce n est pas un motif hors planning : les quatre motifs restent vides.

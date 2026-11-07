@@ -380,8 +380,10 @@ describe("E3 das Alter einer Glocke", () => {
   });
 
   it("㉘ ① nur Infos wandern ins Archiv, und erst nach dreißig Tagen", () => {
-    expect(ALT.istArchivreif(mk({ prioritaet: "info", created_at: tag(31) }))).toBe(true);
-    expect(ALT.istArchivreif(mk({ prioritaet: "info", created_at: tag(29) }))).toBe(false);
+    expect(ALT.istArchivreif(mk({ prioritaet: "info", created_at: tag(31), gelesen_am: tag(30) }))).toBe(true);
+    expect(ALT.istArchivreif(mk({ prioritaet: "info", created_at: tag(29), gelesen_am: tag(28) }))).toBe(false);
+    // AUDIT-2 N1 : une Info NON LUE reste visible (le badge la compte)
+    expect(ALT.istArchivreif(mk({ prioritaet: "info", created_at: tag(31) }))).toBe(false);
     expect(ALT.istArchivreif(mk({ prioritaet: "wichtig", created_at: tag(90) }))).toBe(false);
     expect(ALT.istArchivreif(mk({ prioritaet: "kritisch", created_at: tag(90) }))).toBe(false);
   });
@@ -405,7 +407,7 @@ describe("E3 das Alter einer Glocke", () => {
 
   it("㉛ das Archiv ist ein dritter Abschnitt — und nichts geht dabei verloren", () => {
     const liste = [
-      mk({ id: "altinfo", prioritaet: "info", created_at: tag(40) }),
+      mk({ id: "altinfo", prioritaet: "info", created_at: tag(40), gelesen_am: tag(39) }),
       mk({ id: "neueinfo", prioritaet: "info", created_at: tag(2) }),
       mk({ id: "altkrit", prioritaet: "kritisch", created_at: tag(20) }),
       mk({ id: "neukrit", prioritaet: "kritisch", created_at: tag(1), deadline: tag(-1) }),
@@ -432,7 +434,7 @@ describe("E3 das Alter einer Glocke", () => {
   });
 
   it("㉝ der Speicher-Eintrag wird NICHT angefasst — kein Feld, keine Kopie", () => {
-    const alt = mk({ id: "altinfo", prioritaet: "info", created_at: tag(40) });
+    const alt = mk({ id: "altinfo", prioritaet: "info", created_at: tag(40), gelesen_am: tag(39) });
     const frisch = mk({ id: "neu", prioritaet: "info", created_at: tag(1) });
     const { infos, archiv } = ALT.gruppiereMitArchiv([alt, frisch]);
     expect(archiv[0]).toBe(alt);                 // dasselbe Objekt, keine Kopie

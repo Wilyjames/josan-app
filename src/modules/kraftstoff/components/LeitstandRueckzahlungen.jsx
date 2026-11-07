@@ -161,7 +161,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
                   <span>📅 {f.anfrage.createdAt ? dateLabel(new Date(f.anfrage.createdAt)) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-prim fp-einst-btn" disabled={!!busy}
+                  <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
                     onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
                 </div>
               </div>
@@ -239,15 +239,15 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip grau">📅 {dateLabel(new Date(r.createdAt))}</span>
                 </div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" disabled={!!busy}
+                  <button className="btn-ghost sm" data-anker="kraftstoff-rueckzahlung-erledigen" data-wert="zurueckgezahlt" data-id={r.id} disabled={!!busy}
                     onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
-                  <button className="btn-ghost sm" disabled={!!busy}
+                  <button className="btn-ghost sm" data-anker="kraftstoff-rueckzahlung-erledigen" data-wert="aufgerechnet" data-id={r.id} disabled={!!busy}
                     onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"), true)}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
                   {/* BUGS-947 S147-5 : le MEME predicat que la porte du depot —
                       l ecran ne montre pas un bouton qui refusera, et ne cache
                       pas une porte que la maison a ouverte par surcharge. */}
                   {darfFehlendesGeldBuchen(drole, schreibRechte) &&
-                    <button className="btn-ghost sm" disabled={!!busy}
+                    <button className="btn-ghost sm" data-anker="kraftstoff-nicht-zurueckgezahlt" data-id={r.id} disabled={!!busy}
                       title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
                       onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
                 </div>

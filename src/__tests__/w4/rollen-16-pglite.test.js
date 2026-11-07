@@ -179,7 +179,8 @@ const ERWARTET = {
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
   // S1 (03.11.2026, 20261103180290 EIN) : clé hors liste blanche du MA (aucun écran MA ne la lit).
   "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM ––·",
-  "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
+  // KV-DROITS A10 (07.11.2026, 20261108100300) : le MA lit ses saisies et SES questions (projection « e »), plus la liste entière.
+  "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM es·",
   "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   // S1 (03.11.2026, 20261103180290 EIN) : statistik_* fermé au MA (lesematrix S1).
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M ––·",
