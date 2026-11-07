@@ -15,7 +15,7 @@
 | B.dispo | session_013TyqLJXnYzqUWADdz2UZMz | dispoteam-modern R3 (MJ-C..F) + A9 | branche du lot (d4ed6f18b) | C.rel-dt | lot + 140000-149999 |
 | B.paie (ARCHIVÉE 23:38Z ; paie-reelle-t23 2c2507697 ACCEPTÉ) | session_013TyqLHGbDdoe4MAxvei7pk | paie-reelle (rapport A) + CALCUL/EXPORT : L-B3, L-M3..M8, L-M12, mineurs | coord/paie-reelle | C.aud-lohn | 150000-152499 |
 | B.lohndroits | session_013TyqLJWKz69VYWZnCV5dSR | L-D1..L-D6, L-D8, L-D9 | coord/lohn-droits | C.aud-lohn | 152500-154999 |
-| B.lohn | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, L-M10, L-M11, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
+| B.lohn (ARCHIVÉE 01:22Z ; lohn-buero 9fc7764da ACCEPTÉ, hors t24) | session_013TyqLGxWY6Rog4jm1B1jDK | L-B1, L-B2 (Wartezeit), L-B4, L-B5, L-M1, L-M2, L-M9, L-M10, L-M11, m11 | coord/lohn-buero | C.aud-lohn | 155000-157499 |
 | B.zf01 (ARCHIVÉE 22:55Z ; zf01-t23 2bb1654fb ACCEPTÉ) | session_013TyqLJeUdZ39TkvoU3CXeY | ZF-01 (PRIO 0) ; puis ZF-03, ZF-04, ZF-05 | coord/zf01(-suite) | C.aud-zeit | 157500-159999 |
 | B.hotfix | session_013TyqLGH6CkUnt6vSrb1gft | (hotfix clos, ACCEPTÉ sans suite) → sante-prod : S2 erreurs client + S1(a) banc waechter_uhr (A.sante 61ns) | coord/sante-prod | C (à nommer) | 20261108120000-124999 |
 | B.glocke (ARCHIVÉE 22:46Z ; delta t23 ACCEPTÉ par A.rel-droits : glocke-droits 099629ea8) | session_013TyqLGsHFuNxZoXxCNLZR7 | glocke_senden (décision A) ; A6 zurueckziehen si droits-fuites ne le couvre pas | coord/glocke-droits | C.aud-notif | 170000-179999 |
