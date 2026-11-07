@@ -1162,8 +1162,8 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
           {/* 07.11.2026 · ZF-m3 (Wortlaut, réponse 24) — la pause réellement prise, en minutes. Vide : le LNW
               propose la règle, marquée « prévue » ; saisie et Ist libéré : elle fait foi sur le LNW signé. */}
           <input className="inp ze-inp ze-pause" type="number" min="0" step="5" inputMode="numeric" value={pause}
-            aria-label={tt("Pause (Min.)")} placeholder={tt("Pause")} data-anker="ze-ist-pause"
-            disabled={!!sperrIst || laeuft} title={sperrIst || tt("Tatsächliche Pause in Minuten — leer: Pausenregel")}
+            aria-label={tt("Tatsächliche Pause in Minuten — leer: Pausenregel")} placeholder={tt("Pause")} data-anker="ze-ist-pause"
+            disabled={!!sperrIst || laeuft} title={sperrIst}
             onChange={(e) => setPause(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
             disabled={!!sperrIst || laeuft || (von === ((z.ist && z.ist.von) || "")

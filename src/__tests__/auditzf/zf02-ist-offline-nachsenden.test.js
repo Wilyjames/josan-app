@@ -125,19 +125,22 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
 describe("ZF-02 · réserve : le geste « senden » d'une case garée", () => {
   const senden = async (S2) => {
     const w = S2.ausstehendeSchreibungen().filter((x) => x.key === KEY);
+    // le geste de l'écran, tel quel (OfflineLeiste.jsx `bestaetigen`) : décider la ligne, puis ausstandSenden()
     const ok = S2.ausstandBestaetigen(KEY);
-    const r = await S2.ausstandBeimStart().catch((e) => ({ fehler: String(e) }));
+    const r = await S2.ausstandSenden().catch((e) => ({ fehler: String(e) }));
     await ruhe();
     return { w, ok, r, rest: S2.ausstehendeSchreibungen().filter((x) => x.key === KEY) };
   };
-  it("③ case d'un autre écrite pendant la coupure : « senden » pose la case du MA ET garde celle de l'autre", async () => {
-    await serverSetzen({});
-    const { S2 } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
+  it("③ la case du MA corrigée par l'Einsatzleitung pendant la coupure : le rejeu est GARÉ ; « senden » pose la saisie du MA sans toucher la case d'un autre", async () => {
+    await serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T09:00:00Z" } });
+    const { S2 } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T09:00:00Z" },
+      [K_MA]: { von: "07:00", bis: "15:00", st: "offen", ts: "2026-11-03T16:00:00Z" } }));
     const s = await senden(S2);
     const wert = await serverWert();
-    console.info("ZF02-3", JSON.stringify({ gar: s.w.map((x) => x.geparkt && x.geparkt.ursache), ok: s.ok, rest: s.rest.length }));
-    expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");
-    expect(wert[K_MA] && wert[K_MA].von).toBe("06:00");
+    expect(s.w.some((x) => x.wartetAufBestaetigung), "la case était bien GARÉE avant le geste").toBe(true);
+    expect(s.ok, "le geste « senden » est accepté").toBe(true);
+    expect(wert[K_ANDERER] && wert[K_ANDERER].von, "la case de l'autre survit").toBe("07:00");
+    expect(wert[K_MA] && wert[K_MA].von, "la saisie du MA, confirmée par son geste, est posée").toBe("06:00");
     expect(S2.papierkorbListen()[KEY] || []).toEqual([]);
   }, 180000);
   it("④ case geprüft pendant la coupure : « senden » n'écrase PAS la case geprüft", async () => {
@@ -146,7 +149,7 @@ describe("ZF-02 · réserve : le geste « senden » d'une case garée", () => {
     const { S2 } = await maOffline(() => serverSetzen({ [K_MA]: gep }));
     const s = await senden(S2);
     const wert = await serverWert();
-    console.info("ZF02-4", JSON.stringify({ gar: s.w.map((x) => x.geparkt && x.geparkt.ursache), ok: s.ok, rest: s.rest.map((x) => x.grund) }));
+    expect(s.w.some((x) => x.wartetAufBestaetigung), "la case était bien GARÉE avant le geste").toBe(true);
     expect(wert[K_MA].bis).toBe("13:00");
     expect(wert[K_MA].geprueft).toBeTruthy();
   }, 180000);

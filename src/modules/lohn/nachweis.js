@@ -1171,12 +1171,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
-  }; const urlaubTage = new Set(); for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
-  // 07.11.2026 · ZF-m2 (audit Zeiterfassung, §0 : Entgeltausfallprinzip, § 4 EFZG) — un Krank sur un samedi
-  // ou un dimanche PLANIFIÉ (fréquent sur la voie) se paie comme le jour qu'il fait perdre ; sans Schicht
-  // planifiée ce jour-là, le week-end reste non compté. Planifié = un Einsatz de la personne qui n'est ni
-  // storniert ni « Ausfall unbezahlt » (wirk.zaehlt, ou décision Ausfall en attente).
-  const geplantWE = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, ma && ma.name) || (e.wirk && !e.wirk.zaehlt && !e.wirk.pending)) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (d && !isNaN(d) && (d.getDay() === 0 || d.getDay() === 6)) geplantWE.add(isoDay(d)); }
+  }; const urlaubTage = new Set(); const geplantWE = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, ma && ma.name) || (e.wirk && !e.wirk.zaehlt && !e.wirk.pending)) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (d && !isNaN(d) && (d.getDay() === 0 || d.getDay() === 6)) geplantWE.add(isoDay(d)); } for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2) · 07.11.2026 ZF-m2 (§0, Entgeltausfallprinzip § 4 EFZG) : `geplantWE` — un Krank sur un samedi/dimanche PLANIFIÉ (Einsatz ni storniert ni « Ausfall unbezahlt ») se paie ; sans Schicht, le week-end reste non compté
   for (const a of antraege) {
     if (!abwesenheitInKraft(a) || !gleicherName(a.name, ma && ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" && !urlaubUnbezahlt(a) ? "Urlaub" : null;   // 27.10.2026 (R3.2) : « Unbezahlt frei » ne se paie pas
