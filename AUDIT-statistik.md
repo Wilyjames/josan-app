@@ -121,3 +121,10 @@ Module audit (QM) : pas de chiffres de gestion, non lu ligne à ligne. Audit du 
 - Code (statistik/logic.js) : `defizitPosten(kategorie, kategorieFrei)` range « frei · Kfz-Reparatur » au poste Kfz ; seul lecteur `bucheKostenPosition` (passe `kp.kategorieFrei`) ; `_katCt` sépare « frei » réparation / « frei » ordinaire. Kosten, Ergebnis, marge inchangés : seul kfz ↔ sonstigeRest bouge.
 - Oracle VT2609 : diff limité à kfz/sonstigeRest (B06 +2200, B07 +250, Σ kfz +2450 = −2450 sonstigeRest) + `erzeugt`. Re-dérivé par moi (`ORAKEL_ABLEITEN=orakel`) sur 7e6b1daaf : aucun diff → reproductible.
 - Bancs : statistik/__tests__ + vt2609/welt + vt10f : 156 fichiers, 1381 tests verts (1 fichier sauté = l'outil de dérivation hors mode). Mes 7 bancs d'audit ST-01..07 : verts.
+
+## FIN d'audit — 07.11 (prod c97397817)
+
+- Prod `c97397817` (coord/hotfix-accueil, train 23 = dcccbfb32) : mes 7 bancs ST-01..07 **ROUGES** (10/11) — les correctifs coord/stat-kosten n'y sont pas (bdddd65d4, 35f448e78, 40b00d81a non ancêtres).
+- Prod + coord/stat-kosten 40b00d81a + coord/fuhrpark-f1 (fusion locale, 1 conflit doc seulement : WORTLAUT-ABDECKUNG.md) : statistik/__tests__ + vt2609/welt + vt10f 1381/1381 verts, bancs ST-01..07 verts.
+- Constats FERMÉS dans le code (B.stat, coord/stat-kosten 40b00d81a, VALIDÉS) mais **pas encore en prod** : ST-01..07 (Majeurs).
+- Constat OUVERT : 1 Mineur (ratio Kosten/Erlös je Mitarbeiterstunde, WirtschaftCockpit.jsx:536 / wirtschaft.js:1467 — minutes du plan vs Lohn sur minutes pointées), jamais transmis à B, aucune fenêtre B.
