@@ -1,5 +1,5 @@
-ÉTAT C — 13:26Z
-Passage 13:25Z : DEMANDE A xixo (relecture après coup, non bloquante : DOKU_MINEURS ["state:dokumentationen"] exclu de C1.b, train 25) -> confiée à C.aud-droits (m6ob), désarchivée et réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
+ÉTAT C — 13:36Z
+Passage 13:35Z : VERDICT après coup C.aud-droits -> A + A.t24 : exclusion C1.b DOKU_MINEURS correcte — D-3 (20261107115200) restreint seulement, aucune extension (banc 1ff8156e0 sur coord/audit-droits). C.aud-droits archivée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S, banc S4 (notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
