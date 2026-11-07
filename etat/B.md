@@ -505,3 +505,8 @@
 - kraftstoff-rest b8285f9b4 ACCEPTÉ par C.rel-cet (verdict à A). B.krest archivée. À poser par A, au prochain train ou en hotfix.
 - gf-projekte : B.kosten lève l'avis RÉSERVÉ de C.aud-gf (triplet porteur + semis nachtrag seul).
 - B.dispo : étape 3 en cours.
+
+## 12:56Z
+- gf-projekte t26 4ab339372 ACCEPTÉ par C.aud-gf (réserves levées). B.kosten archivée.
+- Tous les lots B du train 26 sont ACCEPTÉS : ANC1, kv-droits, notif-audit2 + notif-mineurs, kraftstoff-rest, gf-projekte. La pose revient à A.
+- Reste actif : B.dispo (étape 3 T2-a), B.m4 (disponible), B.k2 et B.k4 au repos, B.design (Wilfrid).
