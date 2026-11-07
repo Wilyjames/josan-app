@@ -493,3 +493,10 @@
   - À faire : remettre restSchaetzung, la défalque 416/419, sous un libellé distinct ; repointer les bancs w416 et wilfrid-2210 dessus avec les mêmes valeurs.
   - B.krest relancé.
   - m-1 demandé à A : inscrire la parole au Wortlaut.
+
+## 12:38Z
+- gf-projekte : RÉSERVÉ par C.aud-gf, sur deux points de droits.
+  - Comparer le triplet du porteur (besitzerRolle, besitzerId, besitzerName).
+  - Semer nachtrag seulement sur state:nachtraege.
+  - B.kosten corrige depuis la tête t26 32dce4f42.
+- kraftstoff-rest : RENDU 2 b8285f9b4 chez C.rel-cet. m-1 accordé par A (inscription au Wortlaut).
