@@ -51,4 +51,6 @@ Plage de migrations : 20261108208000-208999 ; annoncer chaque numéro à A avant
 - 07.11 ~15:30 — VERDICT C.aud-droits km7h : (g) 104c87e70b ACCEPTÉ ; (c) À REPRENDRE (début de Schicht fourni par le client). Repris : tête **(c) ab7469d338 sur ce40e5344** — Schicht, début (datum + von, Berlin) et Baustelle pris du PLAN, p_start/p_baustelle ignorés, référence sans Schicht au plan pour ce MA refusée, stornée/Ausfall refusée. Banc ma-checkin-status-pglite 10 verts (dont le scénario de C avec la Schicht au plan : ~120′ lues). Le banc de C TEL QU'ÉCRIT (aucune Schicht au plan) lève « Schicht nicht im Plan » : c'est le refus demandé par le même verdict ; décision : le refus prime, scénario rejoué avec la Schicht posée.
 - Portes 0/0, ESLint 0, build 0, bancs 66 / 1005 (droits-fuites compris), responsive 30 / 0 défaut, z = 0.
 
-**EN MAIN** · rien : RENDU (c) repris envoyé à C.aud-droits. Attendre le verdict.
+- 07.11 ~15:40 — VERDICTS : (g) 104c87e70b responsive ACCEPTÉ (C.rel-dt 8b2l) ; (c) ab7469d338 droits ACCEPTÉS (C.aud-droits rue9). (c) envoyé à C.rel-dt (bus 0z3e) : responsive rejoué sur la tête seule, 30 mesures, 0 défaut.
+
+**EN MAIN** · rien : attendre le verdict responsive de C.rel-dt sur (c). (g) est posable (A prévenu par B).
