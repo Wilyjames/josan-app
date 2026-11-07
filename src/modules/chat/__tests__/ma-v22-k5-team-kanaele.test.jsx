@@ -83,4 +83,12 @@ describe("MA v22 k5 · Team-Kanäle", () => {
     const vorRegel = src.slice(0, src.indexOf(regel[0]));
     expect(vorRegel.lastIndexOf("@media")).toBe(-1);
   });
+
+  it("⑦ Nur-Ansicht (viewAs) : ni groupes ni Nachweise — les RPC lisent le compte connecté", () => {
+    const src = lies("../maKanaele/MaTeamKanaele.jsx");
+    expect(src).toContain("{!nurLesen && <TeamGruppen");
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app).toContain("{!viewAs&&<MaGruppenNachweise tt={tt}/>}");
+    expect(app.split("<MaGruppenNachweise").length - 1).toBe(1);
+  });
 });

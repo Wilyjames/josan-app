@@ -21786,7 +21786,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             {z.stand==="laeuft_ab"&&<span className="wchip amber">{tt("noch")} {z.tage} {tt("Tage")}</span>}
             {z.notiz&&<span className="fns">{z.notiz}</span>}
           </div>))}
-    <MaGruppenNachweise tt={tt}/></Sec>{/* ma-v22-k5 J3 (jeton fyqo) : les Lesebestätigungen du Team-Chat comme Nachweis */}
+    {!viewAs&&<MaGruppenNachweise tt={tt}/>}</Sec>{/* ma-v22-k5 J3 (jeton fyqo) : les Lesebestätigungen du Team-Chat comme Nachweis ; jamais sous viewAs : la RPC lit le compte connecté */}
     {/* ============================================================
         24.09.2026, ordre de Wilfrid : « la barre d en haut doit etre enlevee,
         ou on einstellen la police etc., et tous ces Einstellungen doivent

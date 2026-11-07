@@ -59,7 +59,9 @@ export default function MaTeamKanaele({ data, name, me, toast, nurLesen = false,
           <span className="mtk-pfeil" aria-hidden="true">›</span>
         </button>
       )}
-      <TeamGruppen tt={tt} toast={toast} nurLesen={!!nurLesen} {...gp} />
+      {/* Nur-Ansicht (= viewAs) : les RPC team_gruppen_* lisent auth.uid(), donc les groupes
+          de CELUI QUI REGARDE, pas du Mitarbeiter regardé — on ne les montre pas. */}
+      {!nurLesen && <TeamGruppen tt={tt} toast={toast} nurLesen={false} {...gp} />}
       {sakra && sakraOffen && (
         <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setSakraOffen(false)}>
           <div className="modal mtk-fenster" role="dialog" aria-modal="true" aria-label={tt(SAKRA_KANAL_TEXT.titel)} data-anker="team.ma.sakra-kanal.fenster">

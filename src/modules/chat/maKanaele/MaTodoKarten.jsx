@@ -8,7 +8,7 @@
 //  - Erklärungen : nichtkonformitaetenRepository.liste + erklaerungenFuer
 //    (lecture ; la réponse se donne dans MaNkErklaerungen, onglet Anträge).
 //  Sans lecture (démo, hors ligne, refus) : rien n'est montré, rien inventé.
-//  nurLesen : les cartes se lisent, aucun bouton ne répond.
+//  nurLesen (= viewAs) : aucune carte — les lectures sont celles du compte connecté.
 //  onVorlage : met un début de message dans le champ du fil (« Bitte abholen ») ;
 //  l'envoi reste celui du fil, avec ses gardes (nurLesen, archiviert).
 // ============================================================
@@ -53,6 +53,7 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
 
   useEffect(() => {
     stilEinsetzen();
+    if (nurLesen) return undefined;   // rien à lire au nom d'un autre
     let tot = false;
     const a = Promise.resolve().then(() => repo.fuerDich())
       .then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
@@ -60,10 +61,12 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
       .then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
     Promise.all([a, n]).then(([x, y]) => { if (!tot) setKarten([...x, ...y].filter(Boolean)); });
     return () => { tot = true; };
-  }, [repo, nkRepo, meId, meName, nachlauf]);
+  }, [repo, nkRepo, meId, meName, nachlauf, nurLesen]);
 
   const hier = kartenFuerFaden(karten, { konvId, abteilung });
-  if (!hier.length) return null;
+  // Nur-Ansicht (= viewAs) : team_fuer_dich_lesen lit le compte CONNECTÉ, pas le
+  // Mitarbeiter regardé — ses cartes ne sont pas celles de ce Mitarbeiter.
+  if (nurLesen || !hier.length) return null;
 
   const antworten = async (k, a) => {
     if (nurLesen || laeuft) return;

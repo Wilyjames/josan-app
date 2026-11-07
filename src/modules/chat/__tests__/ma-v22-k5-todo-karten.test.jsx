@@ -4,7 +4,8 @@
 //  ② la Checkliste dit ce qui part (« Senden (n von m erledigt) » / « abschließen ») ;
 //  ③ Bestätigen / Ablehnen répondent par { ja } à la porte existante ;
 //  ④ une carte va dans le fil qu'elle nomme, sinon dans son Abteilung ;
-//  ⑤ le rendu : la carte, ses boutons, et RIEN sous Nur-Ansicht ;
+//  ⑤ le rendu : la carte, ses boutons ; sous Nur-Ansicht (viewAs), AUCUNE carte
+//     (les RPC lisent le compte connecté, pas le Mitarbeiter regardé) ;
 //  ⑥ aucune porte neuve : ni supabase, ni storage, ni roles ;
 //  ⑦ « Bitte abholen » (décision B, option a) : le texte va dans le CHAMP du
 //     fil, et part par le même envoi que tout message — désarmé sous Nur-Ansicht
@@ -63,9 +64,9 @@ describe("MA v22 k5 · cartes à faire", () => {
     expect(html).toContain("Schicht bestätigen");
     expect(html).toContain("Bestätigen");
     expect(html).toContain("Ablehnen");
-    const nur = renderToStaticMarkup(<MaTodoKarten anfang={karten} abteilung="einsatzleitung" nurLesen />);
-    expect(nur).toContain("Schicht bestätigen");
-    expect(nur).not.toContain("team.ma.todo.knopf");
+    // Nur-Ansicht (= viewAs) : les lectures sont celles du compte CONNECTÉ (auth.uid()),
+    // pas du Mitarbeiter regardé — aucune carte n'est montrée (garde de B.dispo, hbq8).
+    expect(renderToStaticMarkup(<MaTodoKarten anfang={karten} abteilung="einsatzleitung" nurLesen />)).toBe("");
     expect(renderToStaticMarkup(<MaTodoKarten anfang={karten} abteilung="lohn" />)).toBe("");
   });
 
