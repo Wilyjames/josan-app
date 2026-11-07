@@ -2009,7 +2009,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:531 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -2080,7 +2080,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:531 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -2156,7 +2156,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:531 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
