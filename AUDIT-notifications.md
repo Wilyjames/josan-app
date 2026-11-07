@@ -263,3 +263,20 @@ Banc : `bancs/r1-rallumage-erster-lauf-pglite.test.js` (à placer sous `src/__te
 - Scénario : une Info « Neue Unterweisung verfügbar » arrive pendant 6 semaines d'absence. Au retour, la cloche affiche « 1 », le panneau n'en montre aucune ligne, seulement « Archiv 1 zeigen ». C'est le défaut Q32 (« le badge compte ce que son propre panneau cache »), revenu par l'archive E3 : `ergaenzeOffene` remet bien l'avis dans la liste, puis `gruppiereMitArchiv` le range sous l'archive.
 - Banc : `bancs/n1-archiv-ungelesen.test.jsx` (sous `src/__tests__/audit-notif-2/`) — ROUGE 1/2 sur 9af5ce11f.
 - Correctif attendu : n'archiver que les Infos LUES (`istArchivreif` exige `gelesen_am`).
+
+### G1 — Majeur — la pastille d'une Zentrale compte ses 6 écrans, le clic n'en ouvre qu'un, qui ne montre pas le compte
+- `src/legacy/App.jsx:5356` (`gruppenZaehler(zk.glieder, …)` sur la tête) + `src/modules/gemeinsam/zentralen.js:266` (`menueZentrale`, tête = `glieder[0]`) ; `ZentraleBand.jsx:47-55` (cartes sans pastille).
+- Scénario (einsatzleiter) : 7 Schichten non confirmées, aucun message. Le menu dit « Kommunikation 7 » ; le clic ouvre `msgs`, dont la file ne connaît pas `unbest` (`mitteilungen/warteschlange.js:39` ARTEN) et écrit « Alles beantwortet — niemand wartet. » (`MitteilungenZentrale.jsx:107`) ; la carte « Bestätigungen » de la bande n'a pas de pastille. Les 7 sont introuvables depuis le chiffre qui les annonce. Même chose pour un « Kritischer Bericht » → « Koordination 1 » → `koord`.
+- Banc : `bancs/g1-zentrale-zaehler-ziel.test.jsx` (sous `src/__tests__/audit-notif-2/`) — ROUGE 1/2.
+- Correctif attendu (au choix de B) : le clic d'une tête comptée ouvre le PREMIER écran qui porte un compte ; ou la bande montre la pastille de chaque carte.
+
+### G2 — mineur — un même fait compté dans un groupe replié qui ne le montre pas
+- `App.jsx:5296` (`gz = gruppenZaehler(items…)` compte aussi les entrées repliées par `menueZentralen.js:12`). Chefin, 1 Bericht critique : « Koordination 1 » ET l'en-tête replié « GESCHÄFTSFÜHRUNG 1 » ; ouvert, ce groupe ne montre aucune ligne. Recette : `gruppenZaehler(["gfcockpit","berichte"], {berichte:1}, {}).zahl` doit valoir 0 quand aucune des deux n'est visible (vaut 1).
+
+### G3 — mineur — Mitteilungen : une ligne « nachricht » remplit deux pastilles
+- `MitteilungenZentrale.jsx:211-212` passe `anfragen: zahlen.gesamt` alors que `warteschlange.js:341` calcule déjà `anfragen` SANS les lignes `nachricht`. 3 messages non lus de Jan : « Anfragen 1 » + « Nachrichten 3 ». Correctif d'une ligne : `anfragen: zahlen.anfragen`. Recette : `warteschlangeZahlen(zeilen)` avec 1 ligne nachricht (ungelesen 3) → la pastille Anfragen doit dire 0.
+
+### G4 — mineur (conception) — ModulBereiche : la pastille d'un Bereich ouvre son premier onglet, pas celui qui porte le compte
+- `gemeinsam/ModulBereiche.jsx:25,31` (`ersterReiterIn`). Kraftstoff : 2 Rückzahlungen ouvertes → « Belege & Geld 2 offen » ouvre `belege`, vide. Pas de banc rouge direct (il faut d'abord un compte par onglet).
+
+Vérifié propre (gemeinsam) : aucun fichier ne lit la cloche ; « Mein Konto » cohérent ; pas de donnée personnelle dans les infobulles ; pas de requête par module.
