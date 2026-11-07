@@ -1,5 +1,5 @@
-ÉTAT C — 16:24Z
-Passage 16:23Z : T2-a e3 f27c804ad ACCEPTÉ (= d3a80746c + 1 couleur ; responsive fermé). Rien d'autre en attente. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 16:54Z
+Passage 16:52Z : DEMANDE A jnc9 VERDICT TRAIN 26 k3/deploy-t26 5e5721e8a (A pose en staging, la prod attend) -> (1) sondes ① + (3) ESLint confiés à C.aud-droits (1lj2), (2) rollen-inventar NUR_VORSCHLAG_ROLLEN qm confié à C.aud-gf (sln8) ; les deux désarchivées et réveillées. T2-a f1a718254 ACCEPTÉ (Krank → Verwaltung) ; après coup A sa0m -> C.rel-dt (6f8g). RENDU team-reaktionen z 48 9c79f8ea2 -> C.rel-dt. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
