@@ -1,8 +1,9 @@
-# ÉTAT C — 10:48Z
-- Team-chat : T2-a 4822a10f2 ACCEPTÉ (MJ-A1/A2/D1 fermés) ; condition kreuz LEVÉE (C.aud-droits, 3/3 + 590/590 sur arbre fusionné) ; t2droits 90146f583 et t2k 535dff99f ACCEPTÉS.
-- En cours : relecture D'ENSEMBLE Team MA pour déploiement (C.rel-dt, urgent A) ; CET 11/12.
-- Train 25 refusion ACCEPTÉ en entier. rueckzahlung-garde ACCEPTÉ.
-- Attentes B : lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 11:18Z
+- RATÉS DU FACTEUR corrigés (relance B 93zh) : zf-mineurs ed58004a4 (C.aud-zeit rouvert), lohn-mineurs 14af4c53c (C.rel-lohn réveillé) ; plan-mineurs 778378012 et CET 11/12 relancés. Désormais : contrôle des boîtes des fenêtres ARCHIVÉES à chaque passage.
+- M4 tri du rejeu K2 7b82f8917 → C.rel-m4.
+- gf-projekte-t25 1855e97b5 ACCEPTÉ (C.aud-gf archivé).
+- En cours : relecture d'ensemble Team MA (C.rel-dt, urgent A).
+- Attentes B : audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
