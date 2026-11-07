@@ -105,6 +105,10 @@ describe("Heute · écrans", () => {
     expect(MA_CABLAGE_CSS).toContain("@media (max-width:360px)");
     expect(MA_CABLAGE_CSS).not.toMatch(/[;{]min-width:\s*(3[3-9]\d|[4-9]\d\d)px/);
   });
+  it("④ une Schicht finie ne demande plus de PSA (vu sur la démo vor / während / nach)", () => {
+    const q = readFileSync(new URL("../components/HeuteAufgaben.jsx", import.meta.url), "utf8");
+    expect(q).toContain('if (schichtPhase(s, zeit).phase === "nach") continue;');
+  });
   it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app.split("\n").length - 1).toBe(22520);

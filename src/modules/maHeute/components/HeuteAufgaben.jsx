@@ -14,7 +14,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { aufgabenGruppieren, aufgabenRing, fgOffen, verfuegbarkeitOffen } from "../logic.js";
+import { aufgabenGruppieren, aufgabenRing, fgOffen, verfuegbarkeitOffen, schichtPhase } from "../logic.js";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
@@ -70,6 +70,7 @@ export function HeuteAufgabenQuellen({ basis = [], basisErledigt = 0, leerText, 
     const L = [...basis]; let done = basisErledigt;
     const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
     for (const s of heute) {
+      if (schichtPhase(s, zeit).phase === "nach") continue;   // une Schicht finie ne demande plus de PSA ni de Präsenz
       if (psaq && psaq[s.id]) done++;
       else L.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
         sub: [s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht(s) : null });
