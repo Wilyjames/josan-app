@@ -843,3 +843,4 @@
 - ACCEPTÉ : k4-1 99f0b4447a (qkha), démo 22bccdd696 (arst), kv-paritaet f28260fb7 (C.rel-trig) → signalé à A. B.trig ARCHIVÉE.
 - 9gga (e5, K16, t26 et tout src/__tests__ sur d844b54b3) → B.ma3.
 - ESLint : eslint . = 200 problèmes sur la prod seule ; demandé à A et C (stpq).
+- 21:44Z B.ma3 : (a) wortlaut OK, (c) recalage qui durcit n302, (b) ANKER ⑬ laissé rouge → A le régénère. B.dispo RENDU d-1 211f890f5 → C.rel-dt ; passe à m-L1.
