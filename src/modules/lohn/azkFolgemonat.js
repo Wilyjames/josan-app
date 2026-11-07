@@ -85,3 +85,22 @@ export function azkFolgemonatGeld(azk, grundlohn) {
     nichtEinbehaltenGrund: R2(azk && azk.nichtEinbehalten) ? "Einbehalt gedeckelt am Brutto des Monats (Brutto nie < 0) — diese Stunden sind mit dem Einsatzlohn des Monats bezahlt" : null,
     betrag: geldLinie(abbauEuro + vormonatEuro - aufbauEuro) };
 }
+
+/** 06.11.2026 · AUDIT L-M17 (réserve de C.aud-lohn sur lohn-buero ; Wortlaut muet, tranché par l'esprit :
+ *  « une heure travaillée se paie ») — LE SOLDE DU COMPTE SE PAIE À LA SORTIE (Schlussauszahlung).
+ *  Le mois de l'Austritt, tout ce qui reste BEZAHLBAR (retenu et pas encore versé : Aufbau du mois,
+ *  Aufbau gardé par un Monatsentscheid, Startsaldo ou correction posés à la main) sort du compte comme
+ *  un Abbau payé au Grundlohn — mêmes lignes de paie, de DATEV et de Nachweis qu'un Abbau. Les heures
+ *  « schon bezahlt » (avant le Stichtag, ou non retenues au plafond ③) ne se paient pas une 2e fois.
+ *  Mute `azk` (heures) et rend `{ stunden }` ou null. Rien le mois suivant : le compte est à 0. */
+export function azkSchlussauszahlung(azk) {
+  const h = R2(Math.max(0, Math.min(+(azk && azk.bezahlbar) || 0, +(azk && azk.neu) || 0)));
+  if (!azk || !h) return null;
+  azk.abbau = R2((+azk.abbau || 0) + h);
+  azk.abbauBezahlt = R2((+azk.abbauBezahlt || 0) + h);
+  azk.neu = R2((+azk.neu || 0) - h);
+  azk.bezahlbar = 0;
+  azk.schlussauszahlung = { stunden: h, grund: "Austritt im Monat — der bezahlbare AZK-Saldo wird mit dem letzten Lohn ausgezahlt" };
+  return azk.schlussauszahlung;
+}
+
