@@ -163,4 +163,28 @@ export const BAUSTELLEN_CHAT_CSS = `
 .umf-form-zeile .inp{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box}
 .umf-weg{flex:0 0 auto;min-width:40px;min-height:40px}
 .umf-plus{align-self:flex-start;min-height:40px}
+/* — 07.11.2026 · B.ma2 t-3 · Sprachnachrichten (ChatSprache.jsx) : 🎤 dans la rangée d'envoi, la barre de prise qui la
+   remplace, le lecteur dans la bulle (▶, forme d'onde qui avance, durée). Jetons seulement ; cibles ≥ 40 px. — */
+.spr-mikro{min-width:40px;min-height:40px}
+.spr-leiste{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.spr-block{display:flex;flex:1 1 100%;flex-direction:column;gap:6px;min-width:0}
+.spr-knopf{min-width:40px;min-height:40px}
+.spr-senden{min-width:44px;min-height:44px}
+.spr-punkt{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--st-gefahr)}
+@media (prefers-reduced-motion:no-preference){.spr-punkt{animation:spr-blink 1s steps(2,start) infinite}}
+@keyframes spr-blink{to{opacity:.35}}
+.spr-zeit,.spr-dauer{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.spr-pegel,.spr-welle{display:inline-flex;align-items:center;gap:1px;min-width:0;overflow:hidden;height:24px}
+.spr-pegel{flex:1 1 60px}
+.spr-pegel i,.spr-welle i{display:block;flex:1 1 0;min-width:1px;max-width:3px;border-radius:2px;background:var(--tx-muted)}
+.spr-welle i.an{background:var(--st-ok)}
+.spr-max,.spr-status{font-size:var(--fs-xxs);min-width:0}
+.spr-vorhoeren{flex:1 1 160px;min-width:0;max-width:100%;height:40px}
+.spr-fehler{flex:1 1 100%}
+.spr-blase{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:min(200px,100%);max-width:100%}
+.spr-play{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--st-ok);color:var(--flaeche);font-size:var(--fs-md);line-height:1;cursor:pointer}
+.spr-play:disabled{opacity:.6;cursor:default}
+.spr-play:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.spr-welle{flex:1 1 80px}
+.spr-nv{flex:1 1 100%}
 `;

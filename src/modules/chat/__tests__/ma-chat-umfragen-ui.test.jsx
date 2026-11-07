@@ -77,7 +77,7 @@ describe("Umfragen MA · écran", () => {
     const ma = lies("../components/MaChatSchichten.jsx");
     expect(ma).toContain("<UmfrageKarte um={um.von(m.umfrageId)}");
     expect(ma).toContain("<UmfrageErstellen tt={tt} onErstellen={umfrageSenden}");
-    expect(ma).toContain("&& !m.umfrageId;");
+    expect(ma).toContain("&& !m.umfrageId");
     expect(ma).toContain('sendeSchluessel: "umfrage:" + id');
     for (const p of ["../components/DispoChatFaeden.jsx", "../../dispoteam/components/TeamChat.jsx"]) expect(lies(p)).not.toContain("Umfrage");
   });
