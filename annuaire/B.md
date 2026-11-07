@@ -65,3 +65,4 @@ Sous-plage kosten (GF-03, à confirmer par A) : 20261108209800-209849. ANC1 : 20
 rueckzahlung-garde (B.notation) → relecteur C.rel-didem (C 2iuk). REJEU K2 lancé 09:50Z sur coord/l4-k2-rejeu (39f14f7cc + lots acceptés). — ARCHIVÉE 10:31Z (rueckzahlung 54d382bcd accepté)
 - Lot ln-nur-bestaetigt : B.dispo (session_013TyqLJXnYzqUWADdz2UZMz), branche coord/ln-nur-bestaetigt depuis a9295e063, relecteur C.rel-dt, pas de migration.
 - Sous-plage proposée team-reaktionen : 20261108203100 (dans la sous-plage t2k 203000-203999), à confirmer par A.
+| B.krest (ACTIVE 12:02Z : kraftstoff-rest, décision Inhaber Rest = Σ ausgezahlt − Tankbeleg ; coord/kraftstoff-rest depuis 98b2f5e33 ; Opus) | session_013TyqLEggiNeY6T5G1C47uZ | relecteur : C |
