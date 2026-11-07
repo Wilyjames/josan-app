@@ -182,7 +182,8 @@ describe("r35 A4/A8 · viewAsMa zeigt genau, was die MA-Sitzung zeigt", () => {
   });
 
   it("die sieben Reiter sind die des Schirms, und jede Adresse öffnet wirklich ihren Reiter", async () => {
-    expect([...MA_ADRESS_TABS]).toEqual(["heute", "plan", "stunden", "chat", "material", "antr", "profil"]);
+    // 07.11 T2-a v20 (recalage nommé) : « tank » s'ajoute ; antr et profil gardent leur adresse hors barre.
+    expect([...MA_ADRESS_TABS]).toEqual(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);
     const html = [];   // nacheinander : der Schirm liest die Adresse beim ersten Rendern
     for (const r of MA_ADRESS_TABS) html.push(await schirm(DISPO, r));
     expect(new Set(html).size).toBe(MA_ADRESS_TABS.length);
@@ -205,7 +206,8 @@ describe("r35 A4/A8 · viewAsMa zeigt genau, was die MA-Sitzung zeigt", () => {
     expect(plan).not.toContain("Carla Clever");
     // Reiter Chat : die ungelesene Nachricht der Dispo (x4) zählt im Reiter, der Kollege steht im Schicht-Chat.
     const chat = (await schirm(EIGEN, "chat")).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-    expect(chat).toMatch(/Chat 1 Material/);
+    // 07.11 T2-a v20 (recalage nommé) : le Reiter s'appelle « Team », suivi de « Tank ».
+    expect(chat).toMatch(/Team 1 Tank Material/);
     expect(chat).toContain("Bert");
   });
 

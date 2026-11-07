@@ -41,9 +41,11 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
   }
 
   it("le cas mesuré : l'ancienne règle de Heute disait 1, Anträge 2 — désormais 2 et 2", () => {
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : à 12:00 le 04 n'est pas fini (07:00-15:30) :
+    // les deux écrans disent 1, ensemble — la règle E5 (un seul compte) tient.
     expect(lnFehltFuerMa({ weeks: [week], name: NAME, heute: HEUTE, antraege: KRANK }).length).toBe(1);
-    expect(heute({ weeks: [week] }, {}, KRANK)).toBe(2);
-    expect(antraegeSchirm({ weeks: [week] }, {}, KRANK)).toBe(2);
+    expect(heute({ weeks: [week] }, {}, KRANK)).toBe(1);
+    expect(antraegeSchirm({ weeks: [week] }, {}, KRANK)).toBe(1);
   });
 
   it("la forme garde ce que la bannière et lnZiel lisent", () => {

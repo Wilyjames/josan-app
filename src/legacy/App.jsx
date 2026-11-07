@@ -19793,7 +19793,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         <div>{(()=>{const h=new Date().getHours();
           return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
           <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
-      <div className="mahead-r">
+      <div className="mahead-r">{/* 07.11 T2-a v20 : le Profil passe sur l avatar de l en-tête (jeton A J2) */}<button type="button" className="iconbtn ma-avatar no-print" data-anker="ma-avatar" title={tt("Profil")} aria-label={tt("Profil")} aria-pressed={tab==="profil"} onClick={()=>setTab("profil")}>{String(name||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}</button>
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
         {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CET
@@ -19912,7 +19912,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
         libellé, qui change avec la langue. */}
     <nav className="tabbar" data-anker="ma-tabbar">
-      {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
@@ -20002,14 +20002,14 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
-      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -20020,7 +20020,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           besoin ; mais crée plutôt une documentation des Mitarbeiter chez les
           trois profils. » Elle existe : c'est la Mitarbeiter-Chronik de l'écran
           Dokumentation, où l'on choisit l'homme et la période. */}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen}
+      {(tab==="antr"||tab==="tank")&&<MaAntraege key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */
         zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
@@ -21382,7 +21382,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
+function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas de message de chat en son nom, pas de
   // “gelesen & verstanden” ». Les fils, eux, restent LUS de bout en bout :
   // le n°302 avait déjà retiré la quittance, il restait la plume.
@@ -21429,7 +21429,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
         la bonne, et la redoubler ferait deux règles pour un seul fait. */}
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>
     {seg==="team"?(
-      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen}/>
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen} einreichen={(z)=>{if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>
     ):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";
@@ -21464,14 +21464,14 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,nurLesen=false}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,nur=null,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
   // deviennent inertes. Kraftstoff et LN gardent leur entrée : elles montrent
   // aussi son solde, ses Belege et ses réclamations — ② l'affichage reste.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
-  const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
+  const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b); // null | "kraftstoff" | "ln" — monte le module v2 ; 07.11 T2-a v20 (jeton A J9) : l onglet Tank (nur="kraftstoff") ne retombe jamais sur la liste des Anträge
   // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
   // Stammdaten, deux saisies libres. Même clé que `buildAbsences`.
   const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc

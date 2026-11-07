@@ -244,7 +244,8 @@ describe("KONF2 · S37 ⑤ — ce que la vue empruntee confirme, et ce qu'elle n
     // Il vit dans la meme grille que ses sept voisins — donc il se rend
     // partout ou `MaAntraege` se rend, vue empruntee comprise.
     expect(APP).toMatch(/<div className="antr-btns four antr-separated">/);
-    expect(APP).toMatch(/tab==="antr"&&<MaAntraege antraege=\{antraege\}[\s\S]{0,220}?nurLesen=\{nurLesen\}/);
+    // 07.11 T2-a v20 (recalage nommé) : le même montage sert l'onglet Tank (nur="kraftstoff").
+    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
   });
 
   it("…mais l'ECRITURE y est fermee : la moitie « depot » de S37 ne peut pas s'y mesurer", () => {

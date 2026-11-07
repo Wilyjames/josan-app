@@ -21,7 +21,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey, lnOffenFuerMa } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey, lnOffenFuerMa, lnNichtMoeglich, LN_GRUND } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
@@ -70,6 +70,12 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, name, q.data, antraege]
   );
+  // 07.11 « ln-nur-bestaetigt » : les Schichten où un LN n'est pas (encore) possible, avec leur raison.
+  const nichtMoeglich = useMemo(
+    () => lnNichtMoeglich(data, name, lnState),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, name, q.data]
+  );
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["ln", "state"] });
@@ -78,6 +84,9 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
      *  'hochgeladen'. Wortlaut 57 : `file` peut être UN fichier OU une LISTE —
      *  un Leistungsnachweis peut porter plusieurs PDF/photos. */
     const einreichen = async (eintrag, file, zeitraum = null) => {
+      // 07.11 « ln-nur-bestaetigt » : une Schicht refusée (future, non confirmée, pas finie, Ausfall) ne reçoit pas
+      // de PREMIER dépôt ; une pièce déjà là se corrige toujours.
+      if (eintrag && eintrag.grund && !eintrag.rec) throw new Error(LN_GRUND[eintrag.grund] || "Leistungsnachweis nicht möglich");
       const files = Array.isArray(file) ? file.filter(Boolean) : [file]; await nurPdfPruefen(files); /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
       const dateien = [];
       for (const f of files) {
@@ -111,13 +120,14 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
     return {
       laedt: q.isLoading,
       eintraege,
+      nichtMoeglich,
       bilanz: lnBilanz(eintraege),
       // Wortlaut 24.07 : accès dès qu'on répond d'AU MOINS UN LN — une équipe
       // SANS Sakra n'avait sinon personne pour le déposer (istSakra seul).
       eligible: istLnPflichtig(data, name),
       einreichen, entfernen, refresh,
     };
-  }, [q.isLoading, eintraege, data, name]);
+  }, [q.isLoading, eintraege, nichtMoeglich, data, name]);
 }
 
 // ============================================================

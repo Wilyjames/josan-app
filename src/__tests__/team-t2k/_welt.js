@@ -1,0 +1,54 @@
+// ============================================================
+//  07.11.2026 · TEAM-CHAT PHASE 2, SERVEUR (T2-k, T2-n) — le décor commun :
+//  toutes les migrations du dépôt (moins `ohne`), le seed, les droits de
+//  table de Supabase, puis des comptes INVENTÉS : quatre comptes Dispo
+//  (dont un désactivé et un Testkonto), trois Mitarbeiter (dont un désactivé).
+//  Aucune donnée réelle.
+// ============================================================
+import fs from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+
+export const T2K = "20261108203000_team_anforderungen.sql";
+
+const uid = (i) => `00000000-0000-4000-8000-0000071107${String(i).padStart(2, "0")}`;
+export const KONTEN = Object.freeze({
+  tom:   { sub: uid(1), email: "tom.leiter@t2k.test",  role: "disposition", drole: "teamleiter",    name: "Tom Leiter",  aktiv: true },
+  eva:   { sub: uid(2), email: "eva.einsatz@t2k.test", role: "disposition", drole: "einsatzleiter", name: "Eva Einsatz", aktiv: true },
+  alt:   { sub: uid(3), email: "alt.weg@t2k.test",     role: "disposition", drole: "verwaltung",    name: "Alt Weg",     aktiv: false },
+  probe: { sub: uid(4), email: "p-rolle-x@josan-test.invalid", role: "disposition", drole: "lohn",  name: "Probe",       aktiv: true },
+  anna:  { sub: uid(5), email: "anna.arndt@t2k.test",  role: "mitarbeiter", maId: "anna-a", name: "Anna Arndt", aktiv: true },
+  ben:   { sub: uid(6), email: "ben.bauer@t2k.test",   role: "mitarbeiter", maId: "ben-b",  name: "Ben Bauer",  aktiv: true },
+  cem:   { sub: uid(7), email: "cem.cakir@t2k.test",   role: "mitarbeiter", maId: "cem-c",  name: "Cem Cakir",  aktiv: false },
+});
+
+export async function weltAufbauen({ ohne = [] } = {}) {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) if (!ohne.includes(f)) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  for (const k of Object.values(KONTEN)) {
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
+      [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
+  }
+  return db;
+}
+
+/** fn dans la session REST de `name` (rôle authenticated, RLS active) ; `null` = anon. */
+export async function als(db, name, fn) {
+  const claims = name ? { sub: KONTEN[name].sub, role: "authenticated" } : { role: "anon" };
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
+  await db.exec(name ? "set role authenticated" : "set role anon");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+
+/** Le code SQLSTATE d'un appel, ou "ok". */
+export async function code(p) { try { await p; return "ok"; } catch (e) { return e.code || String(e.message || e); } }
+
+export const eins = async (db, sql, p) => (await db.query(sql, p)).rows[0];

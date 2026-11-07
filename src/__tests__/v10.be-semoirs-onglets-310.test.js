@@ -51,7 +51,11 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
   });
 
   it("MA_TAB_IDS est l ordre exact de la barre (le rang ne sert que de repli)", () => {
-    expect(MA_TAB_IDS).toEqual(ids);
+    // 07.11 T2-a v20 (recalage nommé) : la barre, puis les deux onglets sortis de la barre qui
+    // gardent leur écran et leur adresse (antr, profil) — ouverts par l'adresse, pas par un rang.
+    expect(MA_TAB_IDS).toEqual([...ids, "antr", "profil"]);
+    expect(ids).not.toContain("antr");
+    expect(ids).not.toContain("profil");
   });
 
   it("les constantes partagees designent les bons onglets", () => {
@@ -59,8 +63,10 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
     expect(MA_TAB_IDS[MA_TAB.antr]).toBe("antr");
     expect(MA_TAB_IDS[MA_TAB.plan]).toBe("plan");
     expect(MA_TAB_IDS[MA_TAB.chat]).toBe("chat");
-    expect(maTabZiel(MA_TAB_PROFIL)).toEqual({ id: "profil", idx: ids.indexOf("profil") });
-    expect(maTabZiel(MA_TAB.antr)).toEqual({ id: "antr", idx: ids.indexOf("antr") });
+    // 07.11 T2-a v20 (recalage nommé) : antr/profil n'ont plus de bouton ; leur rang suit MA_TAB_IDS.
+    expect(maTabZiel(MA_TAB_PROFIL)).toEqual({ id: "profil", idx: MA_TAB_IDS.indexOf("profil") });
+    expect(maTabZiel(MA_TAB.antr)).toEqual({ id: "antr", idx: MA_TAB_IDS.indexOf("antr") });
+    expect(ids[MA_TAB_IDS.indexOf("profil")]).toBeUndefined();
   });
 
   it("aucun lot BE ne vise plus un onglet du Mitarbeiter par un rang ecrit en dur, hors l onglet d arrivee", () => {

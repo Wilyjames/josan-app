@@ -122,6 +122,9 @@ export const REF_TABELLEN = Object.freeze({
   stellungnahmen: Object.freeze({ label: "Stellungnahme", ziel: "notation", anker: null, traegtDateien: false }),
   // La file unique de D1. Son écran n'a pas encore d'ancre au registre.
   entscheidungen: Object.freeze({ label: "Entscheidung", ziel: "todosall", anker: null, traegtDateien: false }),
+  // 07.11.2026 · T2-n (v22) : l'Aufgabe attribuée dans Team. `refId` = l'id du
+  // message ; « im Chat zeigen » ouvre l'onglet Team. Pas d'ancre au registre.
+  team_nachrichten: Object.freeze({ label: "Team-Nachricht", ziel: "showroom", anker: null, traegtDateien: false }),
 });
 
 /** Ce que la maison sait de cette table — ou `null`. JAMAIS un objet vide :

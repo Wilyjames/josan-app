@@ -214,7 +214,7 @@ export function akteObjekt(weeks, baustelleKey) {
 //  retour du téléphone, le premier écran du Mitarbeiter, revienne à
 //  l'onglet d'avant au lieu de fermer l'app.
 // ============================================================
-export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "material", "antr", "profil"]);
+export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);   // 07.11 T2-a v20 : « tank » s ajoute ; « antr » et « profil » restent des adresses (hors barre : notifications, tutoriel, avatar)
 // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : der Mitarbeiter landet
 // nach dem Login und beim Öffnen auf seinem PLAN. lib/maStartPlan.js (r363.2)
 // stellt dafür die Adresse auf /ma/plan, aber nur über AuthGate ; ohne diese

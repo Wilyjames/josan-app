@@ -29,7 +29,12 @@ export async function maTab(page, idx) {
   const ok = await page.evaluate(({ id, idx }) => {
     const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
       || document.querySelectorAll("nav.tabbar button")[idx];
-    if (!b) return false;
+    if (!b) {
+      // T2-a v20 : un onglet hors barre (antr, profil) s'ouvre par son adresse /ma/<id>.
+      if (!id || !document.querySelector("nav.tabbar")) return false;
+      history.pushState({}, "", "/ma/" + id);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); return true;
+    }
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, maTabZiel(idx));
   await warten(900);
