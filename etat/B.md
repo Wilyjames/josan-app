@@ -911,3 +911,8 @@
 ## 23:44Z
 - t-4 REJETÉ MJ-T2 (défaut prod : barre fixe recouvre la rangée d'envoi à 1280) → B.ma2 corrige dans le lot.
 - Fuite viewAs (afcx) : B.k4 (Heute/Für dich) + B.k6 (Neu in Team) vérifient. aufgabe_geben 513833dcf0 chez C.aud-droits. B.dispo : W3b prioritaire.
+
+## 23:53Z
+- ⚠ chat-plus + t-4 REJETÉS pour fuite viewAs (MJ-V1..V3) → B.ma2 ; A prié de bloquer la prod de chat-plus.
+- aufgabe_geben ACCEPTÉ (C.aud-droits 5m8i). k5 À REPRENDRE (B1 tête Sakra au téléphone, m1, m2) → B.k5. k7 delta 0e46c2e942 chez C.aud-droits. k6 viewAs corrigé.
+- B.ma3 : tête 2 (+ 52cdafb16) à rendre, puis tête 3 (6 rouges UI) ; diagnostic aud-d08-418. Rouges schirm-rendu et maHeute demandés à A (2z7s).
