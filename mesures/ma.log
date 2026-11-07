@@ -1,0 +1,11 @@
+messungen=268 mit_fil=268 stufen3=152 FAIL=24
+   colle sous l'en-tête: .wis-kopf top=0 < 93
+   colle sous l'en-tête: .schirm-kopf.aufg-kopf top=0 < 93
+   recouvert: nav-faden-teil par .schirm-kopf aufg-kopf
+   recouvert: nav-faden-stern par .aufg-suche
+   recouvert: nav-faden-link par .aufg-suche
+   recouvert: tut-anstoss no-print tut-anstoss-neu par .schirm-kopf aufg-kopf
+   recouvert: mbt dt-kopf dt-kopf-leer par .schirm-kopf aufg-kopf
+   recouvert: nbell has par .inp
+   recouvert: mbt par .inp
+   recouvert: mbt m-dup par .inp

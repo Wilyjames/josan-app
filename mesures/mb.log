@@ -1,0 +1,5 @@
+messungen=268 mit_fil=268 stufen3=152 FAIL=18
+   colle sous l'en-tête: .wis-kopf top=0 < 93
+   colle sous l'en-tête: .r top=0 < 93
+   date vide amp paddingLeft: 12px ≠ 8px
+   date vide amp fontSize: 13px ≠ 12px
