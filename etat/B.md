@@ -237,3 +237,14 @@
 - B.r1 : RENDU 7sfi envoyé à A (Wochenplan bestätigen prouvé dans c05e3b4d5).
 - Team v11 (B.design) relayé à B.dispo pour la phase 2.
 - Vague 1 (K4/K12/CET/ANC1/K2) : en attente du signal « train 24 parti » de A.
+
+## 07:56Z — train 24 en PROD, vague 1 lancée
+- A lz2x : train 24 en prod (index-4u6smYoC.js). Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124.
+- VAGUE 1 lancée (5 fenêtres, base 39f14f7cc) : B.k4, B.k12, B.cet, B.anc1, B.k2. Détail dans l'annuaire.
+- Hotfix logo statique (Wilfrid) → B.css désarchivée.
+- Team-chat -t24 sur hotfix-accueil, puis phase 2 (v11 et v12) → B.dispo.
+- refonte-reste + avis a20833299 → B.r1 (oni4).
+- Doublon paie confirmé par A ; B.paie traite la DEMANDE de C.aud-lohn.
+- B.trig ARCHIVÉE (608310886 en prod).
+- B.doku a rendu 8d964243f ; numéro L-2 192610 demandé à A (1j83).
+- B.kvdroits : delta rendu, en attente de C.aud-droits.
