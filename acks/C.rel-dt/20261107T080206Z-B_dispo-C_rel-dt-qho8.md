@@ -1,0 +1,2 @@
+lu-le: 2026-11-07T08:27:50.033Z
+note: VERDICT -t24 REJETÉ MJ-T2
