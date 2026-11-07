@@ -150,3 +150,10 @@
 
 ## 05:46Z — nouvelle fenêtre
 - B.design ouverte (Sonnet), demande de Wilfrid : design d'un artefact. A et C informés.
+
+## 05:52Z — canal
+- A (7gnn) : hotfix-accueil avance, pas déployée : 822355e74 + 400fc6dd0 + 220b6a87b (reprend 995516040). B.r1 rebase dessus, garde zelleSichtbar/zelleBestaetigbar/nurLesenIds.
+- C.rel-css : m1 7ddbdf0a9 ACCEPTÉ ; C.aud-kosten : banc libellés 930974dfc ACCEPTÉ → B.css ARCHIVÉE (m2 attend jeton).
+- B.dispo : union corrigée 8fa1a954c (3 libellés rétablis) ; praefix-fix f49dc4e13 chez C.rel-dt ; team-m1 chez A.t24.
+- Audit C.aud-droits FIN : ouverts B → B.kvdroits (A10, A11, m-3, balayage KV) et B.admin (A3, m-2) désarchivées.
+- Actives : B.r1, B.dispo, B.kvdroits, B.admin, B.design.
