@@ -23,12 +23,21 @@
 --  ZUSTÄNDE : vorgeschlagen → angenommen | abgelehnt | zurueckgezogen ;
 --             angenommen → genehmigt | verworfen | zurueckgezogen ;
 --             vorgeschlagen/angenommen → hinfaellig (die Schicht gehört der
---             Vorschlagenden nicht mehr, oder ein Konto ist nicht mehr aktiv).
+--             Vorschlagenden nicht mehr — umbesetzt oder aus dem Plan
+--             verschwunden —, sie liegt nicht mehr in der Zukunft, oder ein
+--             Konto ist nicht mehr aktiv). Geprüft bei jeder Geste (antworten
+--             ja, entscheiden genehmigt, neuer Vorschlag auf derselben Zelle).
+--             Eigener Zustand statt « verworfen » : verworfen heißt « die
+--             Dispo hat nein gesagt », hinfaellig « die Grundlage ist weg ».
+--  NACH « genehmigt » : der Server schreibt den Plan NICHT. Die Disposition
+--  trägt den Tausch von Hand im Plan ein (ihr Editor ; die Dispo-Oberfläche
+--  ist in Pause). Der MA liest « Genehmigt – wird im Plan übernommen ».
 --  « Offen » = vorgeschlagen oder angenommen.
 --
 --  GARDEN :
 --    · nur die Inhaberin der Schicht schlägt vor (aktives MA-Konto, kein
---      Testkonto, keine belegte Akte) ;
+--      Testkonto, keine belegte Akte), und nur eine KÜNFTIGE Schicht (nach
+--      heute, Berlin ; die von heute und vergangene nicht : 22023) ;
 --    · der Kollege : aktives MA-Konto, kein Testkonto, nicht man selbst,
 --      seine Fiche in app:stammdaten, Baustelle (nicht Büro), nicht
 --      ausgetreten. EIN Refus für alle Gründe (« Kollege nicht wählbar »,
@@ -140,7 +149,10 @@ revoke execute on function public.team_tausch_dispo_konto(uuid) from public, ano
 grant execute on function public.team_tausch_dispo_konto(uuid) to service_role;
 
 -- Trägt (p_ma, p_name) die Zelle woche_bi_d_pi ? Die Regel B1 (eigen), nichts anderes.
-create or replace function public.team_tausch_inhaber(p_woche text, p_bi int, p_d int, p_pi int, p_ma text, p_name text)
+-- p_nur_zukunft (Standard) : nur eine Schicht NACH heute (Berlin) ; der Tag = montag der Woche + d.
+-- Eine Woche ohne lesbaren montag zählt nie als Zukunft (fail-closed).
+create or replace function public.team_tausch_inhaber(p_woche text, p_bi int, p_d int, p_pi int, p_ma text, p_name text,
+                                                      p_nur_zukunft boolean default true)
 returns boolean
 language sql
 stable
@@ -149,10 +161,12 @@ set search_path = public, pg_temp
 as $$
   select (p_ma is not null or p_name is not null) and exists (
     select 1 from public.app_state_ma_wochen_zellen('', array[p_woche], p_ma, p_name) z
-     where z.bi = p_bi and z.d = p_d and z.pi = p_pi and z.eigen);
+     where z.bi = p_bi and z.d = p_d and z.pi = p_pi and z.eigen
+       and (not coalesce(p_nur_zukunft, true)
+            or (z.montag is not null and z.montag + z.d > (now() at time zone 'Europe/Berlin')::date)));
 $$;
-revoke execute on function public.team_tausch_inhaber(text, int, int, int, text, text) from public, anon, authenticated;
-grant execute on function public.team_tausch_inhaber(text, int, int, int, text, text) to service_role;
+revoke execute on function public.team_tausch_inhaber(text, int, int, int, text, text, boolean) from public, anon, authenticated;
+grant execute on function public.team_tausch_inhaber(text, int, int, int, text, text, boolean) to service_role;
 
 -- Der wählbare Kollege zur Fiche-Id p_ma, oder null. EIN Ergebnis für jeden Grund (kein Orakel).
 create or replace function public.team_tausch_kollege(p_ma text)
@@ -266,8 +280,11 @@ begin
   end if;
   if v_grund is not null and char_length(v_grund) > 500 then raise exception 'Grund zu lang' using errcode = '22023'; end if;
   select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
-  if not public.team_tausch_inhaber(p_woche, p_bi, p_d, p_pi, v_akte.ma_id, v_akte.ma_name) then
+  if not public.team_tausch_inhaber(p_woche, p_bi, p_d, p_pi, v_akte.ma_id, v_akte.ma_name, false) then
     raise exception 'Nicht deine Schicht' using errcode = '42501';
+  end if;
+  if not public.team_tausch_inhaber(p_woche, p_bi, p_d, p_pi, v_akte.ma_id, v_akte.ma_name) then
+    raise exception 'Nur eine künftige Schicht (ab morgen)' using errcode = '22023';
   end if;
   v_an := public.team_tausch_kollege(p_an_ma);
   if v_an is null or v_an = ich or btrim(coalesce(p_an_ma, '')) = coalesce(v_akte.ma_id, '') then
@@ -399,7 +416,8 @@ revoke execute on function public.team_tausch_entscheiden(text, boolean, text) f
 grant execute on function public.team_tausch_entscheiden(text, boolean, text) to authenticated, service_role;
 
 -- ------------------------------------------------------------
---  LESEN : der Mitarbeiter seine Tausche (von ihm, an ihn) ; die Disposition alle.
+--  LESEN : der Mitarbeiter seine Tausche (von ihm, an ihn) ; die Disposition alle — nur
+--  aktives Dispo-Konto MIT sonder.antrag_tausch (dieselbe Tür wie entscheiden).
 --  « fuer_dich » = an mich, vorgeschlagen (Bitte antworten).
 -- ------------------------------------------------------------
 create or replace function public.team_tausch_lesen()

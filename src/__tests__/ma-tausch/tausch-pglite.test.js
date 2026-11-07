@@ -20,14 +20,21 @@ const MEHR = {
   emil:  { sub: uid(2), email: "p-emil@josan-test.invalid",      maId: "emil-e",  name: "Emil Ernst" },    // Testkonto
   fritz: { sub: uid(3), email: "fritz.frey@tausch.test",         maId: "fritz-f", name: "Fritz Frey" },    // ohne Fiche
   gina:  { sub: uid(4), email: "gina.gross@tausch.test",         maId: "gina-g",  name: "Gina Gross" },    // ausgetreten
+  vera:  { sub: uid(5), email: "vera.verwaltung@tausch.test", role: "disposition", drole: "verwaltung", name: "Vera Verwaltung" }, // Dispo OHNE sonder.antrag_tausch
 };
 
 const z = (fn, name, id) => [fn, name, "", "", id];
 const leer = () => ["", "", "", "", ""];
-const WOCHE = { tag: "KW45", monday: "2026-11-02T00:00:00.000Z", blocks: [
+// Die Tage zählen nach der Uhr der Datenbank (now(), Berlin) : die Wochen werden zur Laufzeit datiert.
+const tagIso = (plus) => { const t = new Date(); t.setUTCHours(12, 0, 0, 0); t.setUTCDate(t.getUTCDate() + plus); return t.toISOString().slice(0, 10) + "T00:00:00.000Z"; };
+const nachHeute = (() => { const w = new Date().getUTCDay() || 7; return 8 - w; })();     // der nächste Montag : 1 bis 7 Tage
+const annaWoche = (tag, monday) => ({ tag, monday, blocks: [
   { a: "Baustelle A", p: [
     [0, 1, 2, 3, 4, 5, 6].map(() => z("100", "Anna Arndt", "anna-a")),
-    [leer(), z("100", "Ben Bauer", "ben-b"), leer(), leer(), leer(), leer(), leer()]] }] };
+    [leer(), z("100", "Ben Bauer", "ben-b"), leer(), leer(), leer(), leer(), leer()]] }] });
+const WOCHE = annaWoche("KW45", tagIso(nachHeute + 7));       // ganz in der Zukunft (auch um Mitternacht)
+const VORBEI = annaWoche("KW44", tagIso(nachHeute - 14));     // ganz vorbei
+const HEUTE = annaWoche("HEUTE", tagIso(0));                  // d0 = heute
 
 let db;
 const setzen = (key, value) => db.query(`insert into public.app_state (key, value, version) values ($1, $2, 1)
@@ -53,14 +60,16 @@ beforeAll(async () => {
   db = await weltAufbauen();
   for (const k of Object.values(MEHR)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
-    await db.query("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', $3, $4, true)",
-      [k.sub, k.email, k.maId, k.name]);
+    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)",
+      [k.sub, k.email, k.role || "mitarbeiter", k.drole || null, k.maId || null, k.name]);
   }
   await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt" }, { id: "ben-b", name: "Ben Bauer" }, { id: "cem-c", name: "Cem Cakir" },
     { id: "dora-d", name: "Dora Dahl", einsatzbereich: "buero" }, { id: "emil-e", name: "Emil Ernst" },
     { id: "gina-g", name: "Gina Gross", austritt: "2020-01-31" }] });
   await setzen("plan:week:KW45", WOCHE);
+  await setzen("plan:week:KW44", VORBEI);
+  await setzen("plan:week:HEUTE", HEUTE);
 }, 600_000);
 afterAll(async () => { await db?.close(); });
 
@@ -86,6 +95,13 @@ describe("Tausch · vorschlagen", () => {
     expect(new Set(r)).toEqual(new Set(["42501:Kollege nicht wählbar"]));
   });
 
+  it("REFUS : eine vergangene Schicht, und die von heute, wird nicht vorgeschlagen", async () => {
+    const in_ = (woche, id, d) => eins(db, "select public.team_tausch_vorschlagen($1, $2, 0, $3, 0, 'ben-b', null) as r", [id, woche, d]);
+    expect(await wer("anna", () => fehler(in_("KW44", "t-vorbei", 3)))).toBe("22023:Nur eine künftige Schicht (ab morgen)");
+    expect(await wer("anna", () => fehler(in_("HEUTE", "t-heute", 0)))).toBe("22023:Nur eine künftige Schicht (ab morgen)");
+    expect(await wer("ben", () => fehler(in_("KW44", "t-vorbei-ben", 3)))).toBe("42501:Nicht deine Schicht");   // nie fremd, auch nicht vorbei
+  });
+
   it("REFUS : kein zweiter offener Tausch auf derselben Schicht", async () => {
     expect(await wer("anna", () => fehler(vorschlagen("t-doppel", 1, "ben-b")))).toBe("23505:Für diese Schicht läuft schon ein Tausch");
   });
@@ -105,7 +121,7 @@ describe("Tausch · vorschlagen", () => {
     }
     expect(await wer("anna", () => db.query("update public.team_tausch set status = 'genehmigt'").then((r) => r.affectedRows))).toBe(0);
     for (const f of ["team_tausch_ma_konto(uuid)", "team_tausch_dispo_konto(uuid)", "team_tausch_kollege(text)", "team_tausch_pruefen_hinfaellig(text)",
-      "team_tausch_inhaber(text, int, int, int, text, text)"]) {
+      "team_tausch_inhaber(text, int, int, int, text, text, boolean)"]) {
       expect(await eins(db, "select has_function_privilege('authenticated', $1, 'execute') as a, has_function_privilege('anon', $1, 'execute') as n", [`public.${f}`]))
         .toEqual({ a: false, n: false });
     }
@@ -130,7 +146,7 @@ describe("Tausch · antworten, entscheiden", () => {
     const vorher = await planText();
     expect(await wer("ben", () => antworten("t-1", true))).toMatchObject({ status: "angenommen", neu: true });
     expect(await planText()).toBe(vorher);
-    for (const w of ["anna", "ben", "alt", "probe"]) expect((await wer(w, () => fehler(entscheiden("t-1", true)))).split(":")[0]).toBe("42501");
+    for (const w of ["anna", "ben", "alt", "probe", "vera"]) expect((await wer(w, () => fehler(entscheiden("t-1", true)))).split(":")[0]).toBe("42501");
     const r = await als(db, "tom", () => entscheiden("t-1", true, "passt"));
     expect(r).toMatchObject({ status: "genehmigt", entscheid_grund: "passt", neu: true });
     expect(await als(db, "eva", () => entscheiden("t-1", true))).toMatchObject({ status: "genehmigt", neu: false });
@@ -155,6 +171,17 @@ describe("Tausch · antworten, entscheiden", () => {
     await setzen("plan:week:KW45", w);
     expect(await wer("ben", () => antworten("t-4", true))).toMatchObject({ status: "hinfaellig" });
     await setzen("plan:week:KW45", WOCHE);
+    // angenommen, dann verschwindet die Schicht aus dem Plan : die Genehmigung macht ihn hinfällig, der Plan bleibt
+    await wer("anna", () => vorschlagen("t-6", 6, "ben-b"));
+    expect(await wer("ben", () => antworten("t-6", true))).toMatchObject({ status: "angenommen" });
+    const w2 = structuredClone(WOCHE); w2.blocks[0].p[0][6] = leer();
+    await setzen("plan:week:KW45", w2);
+    const vorher = await planText();
+    expect(await als(db, "tom", () => entscheiden("t-6", true))).toMatchObject({ status: "hinfaellig", neu: false });
+    expect(await planText()).toBe(vorher);
+    expect((await db.query("select aktion from public.team_tausch_verlauf where tausch_id = 't-6' order by id")).rows.map((x) => x.aktion))
+      .toEqual(["vorgeschlagen", "angenommen", "hinfaellig"]);
+    await setzen("plan:week:KW45", WOCHE);
   });
 
   it("LESEN : der MA seine Tausche, mit « fuer_dich » ; die Dispo alle ; sonst niemand", async () => {
@@ -169,7 +196,7 @@ describe("Tausch · antworten, entscheiden", () => {
     const e = await als(db, "eva", () => lesen());
     expect(e.sicht).toBe("dispo");
     expect(e.eintraege.map((x) => x.id)).toEqual(expect.arrayContaining(["t-1", "t-2", "t-3", "t-4", "t-5", "t-ben2"]));
-    for (const w of ["cem", "alt", "probe", "emil"]) expect((await wer(w, () => fehler(lesen()))).split(":")[0]).toBe("42501");
+    for (const w of ["cem", "alt", "probe", "emil", "vera"]) expect((await wer(w, () => fehler(lesen()))).split(":")[0]).toBe("42501");
     expect(await als(db, null, () => code(lesen()))).toBe("42501");
   });
 
@@ -203,7 +230,7 @@ async function mutant(fn, alt, neu, geste, extraSql = null) {
 
 describe("Tausch · Mutanten (jeder getötet)", () => {
   it("M1 ohne Inhaber-Garde : Ben schlägt Annas Schicht vor", async () => {
-    expect(await mutant("team_tausch_vorschlagen", "if not public.team_tausch_inhaber(", "if false and public.team_tausch_inhaber(",
+    expect(await mutant("team_tausch_inhaber", "z.pi = p_pi and z.eigen", "z.pi = p_pi",
       () => wer("ben", () => fehler(vorschlagen("m1", 0, "anna-a"))))).toBe("ok");
   });
   it("M2 ohne Büro-Garde : Dora (Büro) wird wählbar", async () => {
@@ -222,6 +249,14 @@ describe("Tausch · Mutanten (jeder getötet)", () => {
   it("M5 Dispo ohne Annahme des Kollegen : die Dispo genehmigt einen nur vorgeschlagenen Tausch", async () => {
     expect(await mutant("team_tausch_entscheiden", "if t.status <> 'angenommen' then", "if t.status not in ('angenommen', 'vorgeschlagen') then",
       () => als(db, "tom", () => fehler(entscheiden("t-5", true))))).toBe("ok");
+  });
+  it("M7 Dispo-Lesen ohne das Recht : Vera (Verwaltung) liest alle Tausche", async () => {
+    expect(await mutant("team_tausch_dispo_konto", "and public.authorize('sonder.antrag_tausch')", "",
+      () => wer("vera", () => fehler(lesen())))).toBe("ok");
+  });
+  it("M8 ohne Zukunfts-Garde : eine vergangene Schicht wird vorgeschlagen", async () => {
+    expect(await mutant("team_tausch_vorschlagen", "raise exception 'Nur eine künftige Schicht (ab morgen)'", "raise notice 'vorbei'",
+      () => wer("ben", () => fehler(eins(db, "select public.team_tausch_vorschlagen('m8', 'KW44', 0, 1, 1, 'anna-a', null)"))))).toBe("ok");
   });
   it("M6 ohne Empfänger-Garde : Dora antwortet auf Bens Tausch", async () => {
     expect(await mutant("team_tausch_antworten", "if not found or t.an <> ich then", "if not found then",

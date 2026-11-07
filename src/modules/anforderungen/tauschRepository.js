@@ -17,7 +17,8 @@ export const TAUSCH_STATUS = Object.freeze({
   angenommen:     Object.freeze({ offen: true,  ma: "Angenommen · wartet auf die Disposition" }),
   abgelehnt:      Object.freeze({ offen: false, ma: "Vom Kollegen abgelehnt" }),
   zurueckgezogen: Object.freeze({ offen: false, ma: "Zurückgezogen" }),
-  genehmigt:      Object.freeze({ offen: false, ma: "Von der Disposition genehmigt" }),
+  // Le serveur n'écrit PAS le Plan : la Disposition reporte l'échange à la main (UI Dispo en pause).
+  genehmigt:      Object.freeze({ offen: false, ma: "Genehmigt – wird im Plan übernommen", planVonHand: true }),
   verworfen:      Object.freeze({ offen: false, ma: "Von der Disposition abgelehnt" }),
   hinfaellig:     Object.freeze({ offen: false, ma: "Hinfällig · die Schicht hat sich geändert" }),
 });
