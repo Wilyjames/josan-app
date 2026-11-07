@@ -29,3 +29,5 @@ Ordre : B 07.11 07:00Z (A x577, « traite tout »). Base : k3/deploy-t24d @ 8b38
 - Numéro : 20261108209900, sous-plage doku 20261108209900-209999 donnée par A (bus sfqn). Le premier numéro, 20261107192610, est refusé : 192600 et 192700 sont posées en prod, une pose entre les deux serait hors ordre. Le nouveau passe bien après 192600.
 - Reste nommé : une cible sans id et de même nom reste servie aux deux homonymes.
 - Banc : `src/__tests__/doku-mineurs/l2-homonym-kanal-pglite.test.js` — 2 rouges avant, 3/3 verts après. Mutants 4/4 tués. `audit-ln/` (31) reste vert.
+- 07.11.2026 (3) — Renumérotation L-2 en 20261108209900. Rejoué : 28 fichiers (voisins sakrakanal / lnanfragen / app_state_ma_ich / app_state_ma_projektion, audit-ln/, doku-mineurs/, registres) : 637 verts, 1 rouge. Le rouge, `w4/w4-reihenfolge-31-32` (« même catalogue »), était vert sur la base 8b38f205d : ce banc pose `NACH_32` (dont 20261107192*) en dernier, donc 192600 écrasait 209900. Comme en prod, la sous-plage `202611082099` rejoint `NACH_32` ; il est ensuite vert (6/6 avec l2).
+
