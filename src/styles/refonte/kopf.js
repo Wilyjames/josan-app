@@ -104,11 +104,31 @@ export const REFONTE_KOPF_CSS = `
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-stern{grid-column:2;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-link{grid-column:3;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{grid-column:1/-1;grid-row:2;padding-left:24px;top:36px}
- /* ce qui colle SOUS l'en-tête suit ses 36 px de plus : la file du LN-Dossier (styles.js:13418, collée à 56 px)
-    et la barre des jours du Wochenplan (--wm-kopf-oben = hauteur de la seule barre, App.jsx:6512) */
- .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .lnd-file{top:calc(var(--tap) + var(--sp-3) + 36px);max-height:calc(100vh - 8rem - 36px)}
- .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-tage-leiste{top:calc(var(--wm-kopf-oben,0px) + 36px)}
- .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px)}
+ /* 06.11 (cfb9bb5b4) puis 07.11 (refonte-reste, points 1 de a3 f136d7c01) : CE QUI COLLE DANS LA PAGE SE POSE
+    SOUS CET EN-TÊTE. Il colle et finit à 57 px (deux niveaux : une ligne de 56 px et le filet) ou à 93 px (trois
+    niveaux : 36 + 57). --rf-kopf-unten en est le bas, compté comme la maison comptait la barre (var(--tap) +
+    var(--sp-3), .lnd-file) plus le filet. cfb9bb5b4 ne décalait, au fil à 3 niveaux, que la barre et la ligne
+    des jours du Wochenplan (--wm-kopf-oben = la seule hauteur de .mainbar, App.jsx) et la file du LN-Dossier
+    (36 px, sans le filet). Restaient : l'aperçu du Postfach (8 px) sous tout l'en-tête, et l'en-tête d'écran
+    (.schirm-kopf, z 20, collé à 0 : LN-Dossier, Zeiterfassung, Funktionsliste, Berichtleser) qui recouvrait
+    le fil, la cloche et la loupe : il colle sous l'en-tête et passe sous lui (z 14 contre 15 et 20). Dans le
+    LN-Dossier, son en-tête et ses filtres ne collent plus (collés à 0, les filtres restaient cachés sous
+    lui) : sa file colle seule, sous la barre. La barre démo (52 px, épinglée ici) s'ajoute au-dessus de
+    tout, fil compris. */
+ .shell .main:has(>.mainbar+.nav-faden){--rf-kopf-unten:calc(var(--tap) + var(--sp-3) + 1px + var(--rf-demo-h,0px))}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)){--rf-kopf-unten:calc(var(--tap) + var(--sp-3) + 37px + var(--rf-demo-h,0px))}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-tage-leiste{top:calc(var(--wm-kopf-oben,0px) + 36px + var(--rf-demo-h,0px))}
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px + var(--rf-demo-h,0px))}
+ .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter){top:var(--rf-kopf-unten)}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .schirm-kopf{z-index:14}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .lnd>:is(.lnd-kopf,.lnd-filter){position:relative;top:auto}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .lnd-file{top:var(--rf-kopf-unten);max-height:calc(100vh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten))}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .lnp-vorschau{top:calc(var(--rf-kopf-unten) + var(--sp-2))}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .modal .lnp-vorschau{top:var(--sp-2)}
+ .demoact:has(>.demo-bar){--rf-demo-h:52px}
+ .demoact:has(>.demo-bar)>.demo-bar{height:var(--rf-demo-h)}
+ .demoact:has(>.demo-bar) .shell .main>.mainbar:has(+.nav-faden),.demoact:has(>.demo-bar) .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){top:var(--rf-demo-h)}
+ .demoact:has(>.demo-bar) .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.mainbar{top:calc(36px + var(--rf-demo-h))}
  .shell .main>.mainbar+.nav-faden :is(.nav-faden-teil,.nav-faden-stern,.nav-faden-link):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 }
 @media screen and (min-width:1500px){.shell .main>.mainbar+.nav-faden>.nav-faden-liste{padding-left:30px}.shell .main>.mainbar+.nav-faden>.nav-faden-link{padding-right:30px}}
