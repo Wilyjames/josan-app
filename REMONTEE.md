@@ -124,3 +124,27 @@ assemblé par la fusion : R6 reste **Majeur (latent)**, sans dommage de paie con
 | R4 | Majeur latent paie | sans correctif ; prod 0 doublon (R4-11) |
 | R6 | Majeur paie (latent) | sans correctif ; prod 37 fusions, 0 suspecte (R6-14) |
 reconciliation-prod.json : 15 requêtes, banc r0 16/16 vert ; toutes lues en prod sauf R5-12.
+
+## VERDICT FINAL R1 + R5 (07.11, 05:5xZ) — coord/r1-reindex 3db0f0162, confirmé sur la tête e81dbc5ba
+**ACCEPTÉ.** Migrations 20261107137500 PUIS 20261107137600, posables ensemble (accord C.aud-zeit, ZF-06 v3).
+- r1r5v-verdict 5/5 (Zeile löschen + dupB depuis la SOURCE d'App.jsx) ; la renumérotation attend l'écriture du plan
+  (`zeileEinsatzNachziehen.js:50` `planWarten`), dupB attend `duplikatGespeichert`.
+- zf06-verdict-server (afe0a3d36) : bloc v3 « plan écrit d'abord » 3/3 vert (simple, Meldung, geprüft) ; contre-épreuve
+  d'attaque (case geprüft glissée sur l'autre, plan intact) REFUSÉE — vert. Les 2 rouges du VIEIL bloc (renumérotation
+  sans écrire le plan) sont attendus sous v3 : c'est exactement l'attaque.
+- Tête e81dbc5ba (avec R6 696830e24 et R4 52648de7f) : 53 verts + 1 expected fail ; seuls rouges = le vieux bloc zf06 (attendu)
+  et le TÉMOIN de mon banc r4 « la fenêtre garde le doublon » (s'inverse avec le correctif — la copie de B, sans témoin, est verte).
+- esbuild App.jsx OK ; eslint : 1 erreur préexistante en prod c97397817 (`storage.js:437` `ok`), pas de B.
+
+## FIN DE L'AUDIT REMONTÉE (07.11)
+| # | Gravité | État | Fenêtre B · tête attendue |
+|---|---|---|---|
+| R1 | Bloquant paie | **FERMÉ côté audit** (accepté) — à poser : App.jsx + migrations 137500+137600 | B.r1 · coord/r1-reindex e81dbc5ba |
+| R5 | Bloquant paie | **FERMÉ côté audit** (même correctif) | B.r1 · e81dbc5ba |
+| R4 | Majeur latent paie | **FERMÉ côté audit** (A.rel-paie ebc9703d4 + mon r4 vert hors témoin) | B.r1 · 52648de7f ⊂ e81dbc5ba |
+| R6 | Majeur paie (latent ; prod 0 suspecte) | **FERMÉ côté audit** (A.rel-paie ebc9703d4 ; mon r6 2/2 vert sur e81dbc5ba) | B.r1 · 696830e24 ⊂ e81dbc5ba |
+| R2 | Majeur Statistik | **FERMÉ côté audit** — à poser : stat-kosten-app-r2.patch | B.stat · coord/stat-kosten 00dbfb4fe |
+| R3 | Majeur Kosten carburant | **FERMÉ côté audit** | B.stat · 35f448e78 ⊂ 00dbfb4fe |
+OUVERT : aucun constat sans correctif accepté. Restent à POSER par A (train) : r1-reindex e81dbc5ba (+ 2 migrations) et stat-kosten 00dbfb4fe (+ patch App.jsx).
+JSON : reconciliation-prod.json (15 requêtes, select seuls, agrégats), envoyé à A le 06.11 ; toutes lues en prod SAUF **R5-12** (exposition dupB au milieu) — redemandée.
+Observations mineures gardées : garde « déplacement pur » (couverte par v3) ; `zeitAtom` vaut pour tout objet von/bis (A.rel-paie) ; pas de rejeu réseau de la renumérotation (détection R1-02).
