@@ -29,6 +29,8 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
+// 07.11.2026 · B.ma2 t-1 : le statut personnel (ma_chat_status) — « Mein Status » en tête, la puce à côté du nom.
+import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStatus } from "../useFadenStatus.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -220,6 +222,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
         <div className="warnrow" data-anker="ma-chat-oeffnen-fehler" title={oeffnenFehler}>
           ⚠ {tt("Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.")}</div>}
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
+      <MeinStatus tt={tt} nurLesen={nurLesen} />
       <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
       {/* 07.11 · T2-a étape 3 (Wilfrid v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
@@ -356,6 +359,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
+  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
@@ -603,7 +607,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             { michId, archiviert, nurLesen }).ok;
           return (
             <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
-              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
+              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
               <div className="bub-t">
                 {m.dateiId
                   ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />

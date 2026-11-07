@@ -115,4 +115,24 @@ export const BAUSTELLEN_CHAT_CSS = `
 .tg-neu:focus-visible,.tg-knopf:focus-visible,.tg-chip:focus-visible,.tg-typ:focus-visible,.tg-bestaetigen:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 @media (max-width:560px){.tg-aktionen,.tg-faden,.tg-eingabe{padding-left:12px;padding-right:12px}.tg-typen,.tg-leute,.tg-bild-zeile{margin-left:12px;margin-right:12px}}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){.modal.tg-fenster{max-height:calc(100dvh - 16px)}.tg-band{padding:8px 12px}}
+/* — 07.11.2026 · B.ma2 t-1 · « Mein Status » (ChatStatus.jsx) : une carte sobre en tête du chat MA, la puce à côté du nom
+   dans la bulle. Jetons seulement, clair ET sombre ; rien de flottant ; tout se replie à 320 px. — */
+.cst-karte{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);min-width:0}
+.cst-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;font-size:var(--fs-sm)}
+.cst-kopf>.fns{min-width:0;overflow-wrap:anywhere}
+.cst-aendern{margin-left:auto}
+.cst-puce{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:1px 8px;border-radius:999px;border:1px solid var(--linie-weich);background:color-mix(in srgb,var(--tinte) 5%,var(--flaeche));font-size:var(--fs-xxs);font-weight:600;line-height:1.5;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere}
+.bub-n .cst-puce{margin-left:2px}
+.cst-puce.cst-gross{font-size:var(--fs-xs);padding:2px 10px}
+.cst-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.cst-vorschlaege,.cst-emojis{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.cst-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche-tief);color:var(--tinte);font:inherit;font-size:var(--fs-xs);cursor:pointer}
+.cst-emoji{min-width:40px;min-height:40px;padding:0;border-radius:999px;border:1px solid transparent;background:transparent;font-size:var(--fs-lg);line-height:1;cursor:pointer}
+.cst-emoji.an{border-color:var(--st-ok);background:color-mix(in srgb,var(--st-ok) 14%,transparent)}
+.cst-label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xs);color:var(--tx-body);min-width:0}
+.cst-label .inp{width:100%;box-sizing:border-box;min-width:0}
+.cst-heute{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm)}
+.cst-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.cst-chip:focus-visible,.cst-emoji:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+@media (max-width:360px){.cst-karte{padding:var(--sp-2) var(--sp-3)}.cst-emoji{min-width:36px;min-height:36px}}
 `;
