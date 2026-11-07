@@ -77,7 +77,11 @@ export function pushFehler({ typ = "fehler", kategorie = "manuell", message = ""
   if (_buffer.length > DIAG_MAX) _buffer.length = DIAG_MAX;
   persist();
   sageEs();
-  anServer(eintrag);
+  //  B.t25 (train 25, k4-lesen ⑤) : seules les ERREURS partent au serveur. Une
+  //  « warnung » de diagnostic (p. ex. planFolger « Rechte nicht rechtzeitig
+  //  geladen ») reste au journal local : un onglet qui ne fait que lire
+  //  n'écrit jamais (state:eventlog compris).
+  if (eintrag.typ === "fehler") anServer(eintrag);
   return eintrag;
 }
 
