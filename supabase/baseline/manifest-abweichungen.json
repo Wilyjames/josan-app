@@ -21,9 +21,6 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261107192700": [
-      "trigger:dokumente_wache_probe.probe_trg_15w_app_state_ln_ma_inhalt"
-    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -142,6 +139,60 @@
     ],
     "20261106120520": [
       "trigger:dokumente_wache_probe.probe_trg_13_notifv2_ohne_stueck"
+    ],
+    "20261107120000": [
+      "koerper:push_faellige_beanspruchen(p_limit integer)"
+    ],
+    "20261107120100": [
+      "funktion:push_erreichbarkeit()",
+      "koerper:push_erreichbarkeit()"
+    ],
+    "20261107135200": [
+      "constraint:konto_geloescht.konto_geloescht_pkey",
+      "funktion:konto_geloescht_trg()",
+      "index:konto_geloescht_pkey",
+      "koerper:aktuelle_rollen()",
+      "koerper:konto_geloescht_trg()",
+      "recht:konto_geloescht anon",
+      "recht:konto_geloescht authenticated",
+      "recht:konto_geloescht service_role",
+      "spalte:konto_geloescht.am",
+      "spalte:konto_geloescht.uid",
+      "tabelle:konto_geloescht",
+      "trigger:profiles.trg_97_konto_geloescht"
+    ],
+    "20261107152600": [
+      "funktion:monatsabschluesse_ohne_personen_trg()",
+      "funktion:monatsabschluss_ohne_personen(p jsonb)",
+      "koerper:monatsabschluesse_ohne_personen_trg()",
+      "koerper:monatsabschluss_ohne_personen(p jsonb)",
+      "trigger:monatsabschluesse.trg_05_monatsabschluesse_ohne_personen"
+    ],
+    "20261107152700": [
+      "funktion:lohndroits_kraftstoff_konto_garde()",
+      "koerper:lohndroits_kraftstoff_konto_garde()",
+      "trigger:app_state.trg_17_lohndroits_kraftstoff_konto",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_kraftstoff_konto"
+    ],
+    "20261107152800": [
+      "koerper:app_state_vorschuss_garde()"
+    ],
+    "20261107152900": [
+      "funktion:lohndroits_lohnabzug_monat_garde()",
+      "funktion:lohnmonat_geschlossen(p_monat text, p_vor text)",
+      "koerper:lohndroits_lohnabzug_monat_garde()",
+      "koerper:lohnmonat_geschlossen(p_monat text, p_vor text)",
+      "trigger:app_state.trg_17_lohndroits_lohnabzug_monat",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohndroits_lohnabzug_monat"
+    ],
+    "20261107153100": [
+      "koerper:app_state_datei_urteil(p_key text)"
+    ],
+    "20261107192700": [
+      "trigger:dokumente_wache_probe.probe_trg_15w_app_state_ln_ma_inhalt"
+    ],
+    "20261108120000": [
+      "koerper:dokumente_ablauf_pruefen()"
     ]
   }
 }
