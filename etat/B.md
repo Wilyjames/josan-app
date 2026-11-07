@@ -217,3 +217,9 @@
 - B.r1 : plan-mineurs 778378012 rendu (C.aud-plan) ; migr 138100/138200 (dans sa plage).
 - Relancés (au repos sans RENDU) : B.t25 (aucune -t25 poussée), B.zf01 (zf-mineurs 0c36c52dd poussé).
 - Travaillent : B.dispo (wache1), B.paie, B.doku, B.kvdroits, B.notif, B.design ; démarrent : B.admin, B.notation, B.kosten. Attendent verdict : B.stat, B.r1.
+
+## 07:23Z — canal
+- URGENT A.t24 r8ui + A i12i : train 24 bloqué UNIQUEMENT par schreibmatrix-dispomsgs ④ (150400 sème la paire, mutants de 100100 survivent) → B.trig DÉSARCHIVÉE, priorité absolue, RENDU direct A.t24.
+- Verdicts : C.aud-plan m1 lint Plan senden ACCEPTÉ (7d75bc801 / 0ecc9f0af) ; C.aud-stat stat-mineurs fabec2574 VALIDÉ → B.stat ARCHIVÉE.
+- RENDU : B.dispo wache1 (migr neuve 20261107140000), B.notif notif-mineurs 126618a9a.
+- Jetons A : B.notif 73/14400/14603, B.paie 290/16143/16597. B.notation demande jeton App.jsx 3993/5973/6167/7872.
