@@ -22892,7 +22892,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Lohn ist bereits freigegeben",
-      "quelle": "src/modules/lohn/repository.js:594"
+      "quelle": "src/modules/lohn/repository.js:602"
      },
      "gelesen": "une seule ligne de Freigabe (clé 2026-11|m01), une seule ligne lohn_freigegeben au Verlauf et une seule cloche chez m01"
     },
@@ -22904,7 +22904,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même homme et le même mois, la porte relit la ligne, la voit déjà freigegeben et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/repository.js:594"
+     "quelle": "src/modules/lohn/repository.js:602"
     },
     {
      "porte": "lohnRepository.freigeben",
@@ -22914,7 +22914,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigegeben",
-     "quelle": "src/modules/lohn/repository.js:594"
+     "quelle": "src/modules/lohn/repository.js:602"
     },
     {
      "porte": "lohnRepository.freigeben",
@@ -23080,7 +23080,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Lohn ist bereits freigegeben",
-    "quelle": "src/modules/lohn/repository.js:594",
+    "quelle": "src/modules/lohn/repository.js:602",
     "werte": [
      {
       "was": "collision du magasin",
@@ -23120,7 +23120,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Lohn ist bereits freigegeben",
-     "quelle": "src/modules/lohn/repository.js:594",
+     "quelle": "src/modules/lohn/repository.js:602",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -24776,7 +24776,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Doppelter Scan erkannt — diese Buchung wurde eben schon erfasst",
-      "quelle": "src/modules/material/repository.js:983"
+      "quelle": "src/modules/material/repository.js:992"
      },
      "gelesen": "une seule Ausgabe : une ligne ausgabe_gebucht, un seul avis au destinataire, une seule baisse du stock disponible"
     },
@@ -26326,7 +26326,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Auf dieser Baustelle liegt nicht so viel",
-      "quelle": "src/modules/material/repository.js:2478"
+      "quelle": "src/modules/material/repository.js:2487"
      },
      "gelesen": "un seul Verlust (une ligne material_verlust, le Bestand abaissé une seule fois) quand la quantité perdue est tout ce qui est dehors sur la Baustelle : le second appel ne trouve plus rien à solder"
     },
@@ -43491,7 +43491,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "zurueckgezogen",
-      "quelle": "src/modules/chat/logic.js:925"
+      "quelle": "src/modules/chat/logic.js:977"
      },
      "gelesen": "une seule ligne nachricht_zurueckgenommen et une bulle vidée une seule fois ; le second appel rend { verboten: zurueckgezogen }"
     },
@@ -51479,7 +51479,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:636"
+    "quelle": "src/modules/lohn/repository.js:645"
    },
    "lesen": [
     {
@@ -51501,7 +51501,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:636"
+     "quelle": "src/modules/lohn/repository.js:645"
     }
    ],
    "deckt": [
@@ -51616,7 +51616,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Lohn ist nicht freigegeben",
-      "quelle": "src/modules/lohn/repository.js:640"
+      "quelle": "src/modules/lohn/repository.js:649"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_freigabe_zurueckgenommen et une seule cloche chez m01"
     },
@@ -51628,7 +51628,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà reprise, la porte relit son statut (« zurückgenommen ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/repository.js:640"
+     "quelle": "src/modules/lohn/repository.js:649"
     },
     {
      "porte": "lohnRepository.freigabeZuruecknehmen",
@@ -51822,7 +51822,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Lohn ist nicht freigegeben",
-    "quelle": "src/modules/lohn/repository.js:640",
+    "quelle": "src/modules/lohn/repository.js:649",
     "werte": [
      {
       "was": "collision du magasin",
@@ -51862,7 +51862,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Lohn ist nicht freigegeben",
-     "quelle": "src/modules/lohn/repository.js:640",
+     "quelle": "src/modules/lohn/repository.js:649",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -52492,7 +52492,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Zurücksetzen ist Pflicht",
-    "quelle": "src/modules/material/repository.js:1190"
+    "quelle": "src/modules/material/repository.js:1199"
    },
    "lesen": [
     {
@@ -52514,7 +52514,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Zurücksetzen ist Pflicht",
-     "quelle": "src/modules/material/repository.js:1190"
+     "quelle": "src/modules/material/repository.js:1199"
     }
    ],
    "deckt": [
@@ -52910,7 +52910,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/material/repository.js:1168"
+    "quelle": "src/modules/material/repository.js:1177"
    },
    "lesen": [
     {
@@ -52932,7 +52932,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/material/repository.js:1168"
+     "quelle": "src/modules/material/repository.js:1177"
     }
    ],
    "deckt": [
@@ -53776,7 +53776,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund der Aufhebung ist Pflicht",
-    "quelle": "src/modules/material/repository.js:1506"
+    "quelle": "src/modules/material/repository.js:1515"
    },
    "lesen": [
     {
@@ -53798,7 +53798,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Aufhebung ist Pflicht",
-     "quelle": "src/modules/material/repository.js:1506"
+     "quelle": "src/modules/material/repository.js:1515"
     }
    ],
    "deckt": [

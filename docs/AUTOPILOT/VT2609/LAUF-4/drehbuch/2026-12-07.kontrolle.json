@@ -159,7 +159,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "„Nicht wieder“ braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:1998"
+    "quelle": "src/modules/unterkunft/repository.js:2056"
    },
    "lesen": [
     {
@@ -181,7 +181,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "„Nicht wieder“ braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:1998",
+     "quelle": "src/modules/unterkunft/repository.js:2056",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus"
     }
    ],

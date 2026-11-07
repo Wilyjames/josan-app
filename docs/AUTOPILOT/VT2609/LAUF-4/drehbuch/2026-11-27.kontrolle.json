@@ -10474,7 +10474,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2370"
+    "quelle": "src/modules/unterkunft/repository.js:2428"
    },
    "lesen": [
     {
@@ -10496,7 +10496,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2370",
+     "quelle": "src/modules/unterkunft/repository.js:2428",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -21340,7 +21340,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1327"
+    "quelle": "src/modules/zeitbefund/repository.js:1356"
    },
    "lesen": [
     {
@@ -21362,7 +21362,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1327"
+     "quelle": "src/modules/zeitbefund/repository.js:1356"
     }
    ],
    "deckt": [

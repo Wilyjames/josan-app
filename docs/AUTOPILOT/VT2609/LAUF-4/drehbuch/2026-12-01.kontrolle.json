@@ -934,7 +934,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:1931"
+      "quelle": "src/modules/unterkunft/repository.js:1989"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -2939,7 +2939,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:1967"
+    "quelle": "src/modules/unterkunft/repository.js:2025"
    },
    "lesen": [
     {
@@ -2961,7 +2961,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:1967"
+     "quelle": "src/modules/unterkunft/repository.js:2025"
     }
    ],
    "deckt": [
@@ -3069,7 +3069,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:1974"
+      "quelle": "src/modules/unterkunft/repository.js:2032"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -3257,7 +3257,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:1974",
+    "quelle": "src/modules/unterkunft/repository.js:2032",
     "werte": [
      {
       "was": "collision du magasin",
@@ -3297,7 +3297,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:1974",
+     "quelle": "src/modules/unterkunft/repository.js:2032",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -3406,7 +3406,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-      "quelle": "src/modules/zeitbefund/repository.js:1328"
+      "quelle": "src/modules/zeitbefund/repository.js:1357"
      },
      "gelesen": "une seule reprise effective : le premier appel retire l'Antrag de state:antraege ; le second ne le retrouve plus (filter sur l'id) et est refusé avant toute écriture"
     },

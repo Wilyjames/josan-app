@@ -3835,7 +3835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1327"
+    "quelle": "src/modules/zeitbefund/repository.js:1356"
    },
    "lesen": [
     {
@@ -3857,7 +3857,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1327"
+     "quelle": "src/modules/zeitbefund/repository.js:1356"
     }
    ],
    "deckt": [
@@ -3993,7 +3993,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-    "quelle": "src/modules/zeitbefund/repository.js:1328",
+    "quelle": "src/modules/zeitbefund/repository.js:1357",
     "werte": [
      {
       "was": "collision du magasin",
@@ -4033,7 +4033,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-     "quelle": "src/modules/zeitbefund/repository.js:1328",
+     "quelle": "src/modules/zeitbefund/repository.js:1357",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

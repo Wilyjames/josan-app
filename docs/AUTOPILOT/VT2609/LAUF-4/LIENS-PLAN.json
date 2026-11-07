@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T23:49:07.066Z",
+ "erzeugtAm": "2026-11-07T01:14:55.309Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7820
+   "gestes": 7825
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 4851,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7820,
-  "gestesPorteurs": 5800,
+  "gestes": 7825,
+  "gestesPorteurs": 5805,
   "liensOuverts": 4851,
   "liensFermes": 913,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 573,
   "chaines": 17,
   "portesCiteesInconnues": 52,
-  "lectures": 13785,
+  "lectures": 13790,
   "ancresIntrouvables": 223
  },
  "parJour": {
@@ -69830,6 +69830,14 @@
      ]
     },
     {
+     "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.versicherungLoeschen#kontrolle",
+     "tor": "fuhrparkRepository.versicherungLoeschen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark"
+     ]
+    },
+    {
      "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkRepository.versicherungSpeichern#kontrolle",
      "tor": "fuhrparkRepository.versicherungSpeichern",
      "akteur": "fuhrpark",
@@ -70999,6 +71007,68 @@
       "lien:lnManagementRepository.neuZuordnen>tabelle:papierkorb",
       "lien:lnManagementRepository.neuZuordnen>tabelle:rechte_katalog",
       "lien:lnManagementRepository.neuZuordnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.tankbelegAufheben#kontrolle",
+     "tor": "lnManagementRepository.tankbelegAufheben",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnManagementRepository.tankbelegAufheben>kv:state:eventlog",
+      "lien:lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
+      "lien:lnManagementRepository.tankbelegAufheben>lokal:verlauf:offen",
+      "lien:lnManagementRepository.tankbelegAufheben>tabelle:app_state",
+      "lien:lnManagementRepository.tankbelegAufheben>tabelle:kv_dateien_stand",
+      "lien:lnManagementRepository.tankbelegAufheben>tabelle:papierkorb",
+      "lien:lnManagementRepository.tankbelegAufheben>tabelle:rechte_katalog",
+      "lien:lnManagementRepository.tankbelegAufheben>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.tankbelegMehrfachZuordnen#kontrolle",
+     "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:eventlog",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>lokal:verlauf:offen",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:rechte_katalog",
+      "lien:lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.tankbelegZuordnen#kontrolle",
+     "tor": "lnManagementRepository.tankbelegZuordnen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnManagementRepository.tankbelegZuordnen>kv:state:eventlog",
+      "lien:lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
+      "lien:lnManagementRepository.tankbelegZuordnen>lokal:verlauf:offen",
+      "lien:lnManagementRepository.tankbelegZuordnen>tabelle:app_state",
+      "lien:lnManagementRepository.tankbelegZuordnen>tabelle:kv_dateien_stand",
+      "lien:lnManagementRepository.tankbelegZuordnen>tabelle:papierkorb",
+      "lien:lnManagementRepository.tankbelegZuordnen>tabelle:rechte_katalog",
+      "lien:lnManagementRepository.tankbelegZuordnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+     "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:eventlog",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:notifv2",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:tankbelegzuordnung",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>lokal:verlauf:offen",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:app_state",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:kv_dateien_stand",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:notifications",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:papierkorb",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:rechte_katalog",
+      "lien:lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:role_permissions"
      ]
     },
     {
@@ -76596,6 +76666,7 @@
     "fuhrparkRepository.protokollWiderrufen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollWiderrufen>kv:state:notifv2",
     "fuhrparkRepository.protokollWiderrufen>tabelle:notifications",
+    "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
     "kanalRepository.alsGelesen>kv:state:sakrakanal",
     "kettenRepository.abbrechen>kv:state:eventlog",
@@ -77074,6 +77145,40 @@
     "lnManagementRepository.neuZuordnen>tabelle:papierkorb",
     "lnManagementRepository.neuZuordnen>tabelle:rechte_katalog",
     "lnManagementRepository.neuZuordnen>tabelle:role_permissions",
+    "lnManagementRepository.tankbelegAufheben>kv:state:eventlog",
+    "lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegAufheben>lokal:verlauf:offen",
+    "lnManagementRepository.tankbelegAufheben>tabelle:app_state",
+    "lnManagementRepository.tankbelegAufheben>tabelle:kv_dateien_stand",
+    "lnManagementRepository.tankbelegAufheben>tabelle:papierkorb",
+    "lnManagementRepository.tankbelegAufheben>tabelle:rechte_katalog",
+    "lnManagementRepository.tankbelegAufheben>tabelle:role_permissions",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:eventlog",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>lokal:verlauf:offen",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:rechte_katalog",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:role_permissions",
+    "lnManagementRepository.tankbelegZuordnen>kv:state:eventlog",
+    "lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnen>lokal:verlauf:offen",
+    "lnManagementRepository.tankbelegZuordnen>tabelle:app_state",
+    "lnManagementRepository.tankbelegZuordnen>tabelle:kv_dateien_stand",
+    "lnManagementRepository.tankbelegZuordnen>tabelle:papierkorb",
+    "lnManagementRepository.tankbelegZuordnen>tabelle:rechte_katalog",
+    "lnManagementRepository.tankbelegZuordnen>tabelle:role_permissions",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:eventlog",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:notifv2",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>lokal:verlauf:offen",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:app_state",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:kv_dateien_stand",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:notifications",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:papierkorb",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:rechte_katalog",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>tabelle:role_permissions",
     "lnManagementRepository.zeitraumAlleZuordnen>kv:state:eventlog",
     "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
     "lnManagementRepository.zeitraumAlleZuordnen>lokal:verlauf:offen",

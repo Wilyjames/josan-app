@@ -30580,7 +30580,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-    "quelle": "src/modules/zeitbefund/repository.js:1326"
+    "quelle": "src/modules/zeitbefund/repository.js:1355"
    },
    "lesen": [
     {
@@ -30602,7 +30602,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-     "quelle": "src/modules/zeitbefund/repository.js:1326"
+     "quelle": "src/modules/zeitbefund/repository.js:1355"
     }
    ],
    "deckt": [
@@ -33253,7 +33253,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1327"
+    "quelle": "src/modules/zeitbefund/repository.js:1356"
    },
    "lesen": [
     {
@@ -33275,7 +33275,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1327"
+     "quelle": "src/modules/zeitbefund/repository.js:1356"
     }
    ],
    "deckt": [
@@ -33388,7 +33388,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-      "quelle": "src/modules/zeitbefund/repository.js:1322"
+      "quelle": "src/modules/zeitbefund/repository.js:1351"
      },
      "gelesen": "une seule reprise effective : le premier appel marque l'entrée zurueckgenommen ; le second ne retrouve plus de cible non reprise (le filtre exclut !k.zurueckgenommen) et échoue avant toute écriture"
     },
@@ -33587,7 +33587,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-    "quelle": "src/modules/zeitbefund/repository.js:1322",
+    "quelle": "src/modules/zeitbefund/repository.js:1351",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33627,7 +33627,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-     "quelle": "src/modules/zeitbefund/repository.js:1322",
+     "quelle": "src/modules/zeitbefund/repository.js:1351",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

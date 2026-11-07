@@ -9656,7 +9656,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für den zweiten Beleg fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3375"
+    "quelle": "src/modules/kraftstoff/repository.js:3426"
    },
    "lesen": [
     {
@@ -9678,7 +9678,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für den zweiten Beleg fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3375"
+     "quelle": "src/modules/kraftstoff/repository.js:3426"
     }
    ],
    "deckt": [
@@ -9781,7 +9781,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3366"
+      "quelle": "src/modules/kraftstoff/repository.js:3417"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule libération, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_freigegeben"
     },
@@ -9946,7 +9946,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3366",
+    "quelle": "src/modules/kraftstoff/repository.js:3417",
     "werte": [
      {
       "was": "collision du magasin",
@@ -9986,7 +9986,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3366",
+     "quelle": "src/modules/kraftstoff/repository.js:3417",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -16072,7 +16072,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückgabemenge ist höher als die noch zugeordnete Menge",
-      "quelle": "src/modules/material/repository.js:1821"
+      "quelle": "src/modules/material/repository.js:1830"
      },
      "gelesen": "une seule Rückgabe en Prüfung et un seul avis à la Materialverwaltung : la première réserve toute la quantité portée (offeneRueckgabeMenge), la seconde dépasse ce qui reste attribué et est refusée"
     },
@@ -32728,7 +32728,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:559"
+    "quelle": "src/modules/bestaetigung/repository.js:563"
    },
    "lesen": [
     {
@@ -32750,7 +32750,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:559"
+     "quelle": "src/modules/bestaetigung/repository.js:563"
     }
    ],
    "deckt": [
@@ -32977,7 +32977,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/bestaetigung/repository.js:429"
+    "quelle": "src/modules/bestaetigung/repository.js:433"
    },
    "lesen": [
     {
@@ -32999,7 +32999,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/bestaetigung/repository.js:429"
+     "quelle": "src/modules/bestaetigung/repository.js:433"
     }
    ],
    "deckt": [
@@ -34945,7 +34945,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1132"
+    "quelle": "src/modules/fuhrpark/repository.js:1159"
    },
    "lesen": [
     {
@@ -34967,7 +34967,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1132"
+     "quelle": "src/modules/fuhrpark/repository.js:1159"
     }
    ],
    "deckt": [
@@ -35364,7 +35364,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund des Widerrufs ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1357"
+    "quelle": "src/modules/fuhrpark/repository.js:1384"
    },
    "lesen": [
     {
@@ -35387,7 +35387,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund des Widerrufs ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1357"
+     "quelle": "src/modules/fuhrpark/repository.js:1384"
     }
    ],
    "deckt": [
@@ -38931,7 +38931,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Verwerfen fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3404"
+    "quelle": "src/modules/kraftstoff/repository.js:3455"
    },
    "lesen": [
     {
@@ -38953,7 +38953,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Verwerfen fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3404"
+     "quelle": "src/modules/kraftstoff/repository.js:3455"
     }
    ],
    "deckt": [
@@ -39057,7 +39057,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3403"
+      "quelle": "src/modules/kraftstoff/repository.js:3454"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_verworfen"
     },
@@ -39248,7 +39248,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3403",
+    "quelle": "src/modules/kraftstoff/repository.js:3454",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39288,7 +39288,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3403",
+     "quelle": "src/modules/kraftstoff/repository.js:3454",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -39624,7 +39624,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein geprüfter Tankbeleg wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:2061"
+      "quelle": "src/modules/kraftstoff/repository.js:2064"
      },
      "gelesen": "une seule réouverture : une seule ligne de revisionen, une seule cloche au Mitarbeiter, une seule ligne pruefung_wieder_geoeffnet ; le second appel lit le statut eingereicht"
     },
@@ -39805,7 +39805,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur ein geprüfter Tankbeleg wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2061",
+    "quelle": "src/modules/kraftstoff/repository.js:2064",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39845,7 +39845,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur ein geprüfter Tankbeleg wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2061",
+     "quelle": "src/modules/kraftstoff/repository.js:2064",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -39968,7 +39968,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:2219"
+      "quelle": "src/modules/kraftstoff/repository.js:2222"
      },
      "gelesen": "une seule réouverture : une seule ligne de revisionen, une seule cloche kritisch au Mitarbeiter, une seule ligne rueckzahlung_wieder_geoeffnet ; le second appel lit le statut offen"
     },
@@ -40489,7 +40489,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:489"
+    "quelle": "src/modules/ln/managementRepository.js:493"
    },
    "lesen": [
     {
@@ -40511,7 +40511,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:489"
+     "quelle": "src/modules/ln/managementRepository.js:493"
     }
    ],
    "deckt": [
@@ -40952,7 +40952,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:372"
+    "quelle": "src/modules/ln/managementRepository.js:376"
    },
    "lesen": [
     {
@@ -40974,7 +40974,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:372"
+     "quelle": "src/modules/ln/managementRepository.js:376"
     }
    ],
    "deckt": [
@@ -47586,7 +47586,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1327"
+    "quelle": "src/modules/zeitbefund/repository.js:1356"
    },
    "lesen": [
     {
@@ -47608,7 +47608,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1327"
+     "quelle": "src/modules/zeitbefund/repository.js:1356"
     }
    ],
    "deckt": [
@@ -48190,7 +48190,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund der Korrektur ist Pflicht",
-    "quelle": "src/modules/material/repository.js:2234"
+    "quelle": "src/modules/material/repository.js:2243"
    },
    "lesen": [
     {
@@ -48212,7 +48212,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Korrektur ist Pflicht",
-     "quelle": "src/modules/material/repository.js:2234"
+     "quelle": "src/modules/material/repository.js:2243"
     }
    ],
    "deckt": [

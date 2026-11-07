@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 13 | 45 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 81 | 735 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 81 | 739 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 159 | 725 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),

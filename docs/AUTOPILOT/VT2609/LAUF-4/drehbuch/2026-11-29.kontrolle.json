@@ -29872,7 +29872,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:778"
+    "quelle": "src/modules/fuhrpark/repository.js:788"
    },
    "lesen": [
     {
@@ -29894,7 +29894,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:778"
+     "quelle": "src/modules/fuhrpark/repository.js:788"
     }
    ],
    "deckt": [
@@ -30463,7 +30463,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1018"
+    "quelle": "src/modules/fuhrpark/repository.js:1042"
    },
    "lesen": [
     {
@@ -30485,7 +30485,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1018"
+     "quelle": "src/modules/fuhrpark/repository.js:1042"
     }
    ],
    "deckt": [
@@ -31578,7 +31578,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1995"
+      "quelle": "src/modules/kraftstoff/repository.js:1998"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -31835,7 +31835,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2219",
+    "quelle": "src/modules/kraftstoff/repository.js:2222",
     "werte": [
      {
       "was": "collision du magasin",
@@ -31875,7 +31875,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2219",
+     "quelle": "src/modules/kraftstoff/repository.js:2222",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -32755,7 +32755,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:766"
+    "quelle": "src/modules/ln/managementRepository.js:772"
    },
    "lesen": [
     {
@@ -32777,7 +32777,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:766"
+     "quelle": "src/modules/ln/managementRepository.js:772"
     }
    ],
    "deckt": [
@@ -32893,7 +32893,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-      "quelle": "src/modules/ln/managementRepository.js:771"
+      "quelle": "src/modules/ln/managementRepository.js:777"
      },
      "gelesen": "une seule reprise : une seule trace zuordnungZurueck et une seule ligne ln_zeitraum_aufgehoben ; le second appel relit la box (bestaetigt false) et refuse"
     },
@@ -33087,7 +33087,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-    "quelle": "src/modules/ln/managementRepository.js:771",
+    "quelle": "src/modules/ln/managementRepository.js:777",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33127,7 +33127,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-     "quelle": "src/modules/ln/managementRepository.js:771",
+     "quelle": "src/modules/ln/managementRepository.js:777",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -33351,7 +33351,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1243"
+    "quelle": "src/modules/ln/managementRepository.js:1252"
    },
    "lesen": [
     {
@@ -33373,7 +33373,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1243"
+     "quelle": "src/modules/ln/managementRepository.js:1252"
     }
    ],
    "deckt": [
@@ -33758,7 +33758,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1057"
+    "quelle": "src/modules/ln/managementRepository.js:1063"
    },
    "lesen": [
     {
@@ -33780,7 +33780,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1057"
+     "quelle": "src/modules/ln/managementRepository.js:1063"
     }
    ],
    "deckt": [
@@ -34016,7 +34016,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1149"
+    "quelle": "src/modules/ln/managementRepository.js:1156"
    },
    "lesen": [
     {
@@ -34038,7 +34038,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1149"
+     "quelle": "src/modules/ln/managementRepository.js:1156"
     }
    ],
    "deckt": [
@@ -36497,7 +36497,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:649"
+    "quelle": "src/modules/unterkunft/repository.js:655"
    },
    "lesen": [
     {
@@ -36519,7 +36519,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:649"
+     "quelle": "src/modules/unterkunft/repository.js:655"
     }
    ],
    "deckt": [
