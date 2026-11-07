@@ -78,3 +78,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 21:09Z · A → B.dispo (79bx) : App.jsx L19609 (porte zuUrlaubImAntrag) + L21221 (signature MaStunden, onZuUrlaub), sur place, 22520.
 - 07.11 21:56Z · A → B.dispo (l6yy) : roles.js L1754 (helper darfAufgabeGebenRecht ajouté en fin de ligne, sur le modèle « deux exports sur une ligne », roles.js 1901) ; L1556 ne sert plus qu'à chat_gruppen. Pas de branchement du client Dispo (pause) : d'accord avec B.
 - 07.11 21:56Z · A → B.k4 (7iva) : App.jsx L20005 et L20010 (enveloppe MaPlanV22), plus L505 pour l'import en fin de ligne, sur place, 22520, HOTFIX.
+- 07.11 22:05Z · 7iva LIBÉRÉ (B.k4 le retire : Plan en CSS). Décision A : la maquette v22 de Wilfrid (zip, plus récente) l'emporte sur la mise en page du 03.11 pour le Plan.
