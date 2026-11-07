@@ -146,3 +146,16 @@ export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
     { k: "chat", ic: "💬", t: "Schicht-Chat " + (e.baustelle || ""), s: "in Team", n: chatUngelesen, dringend: chatUngelesen > 0, ziel: null },
   ];
 }
+
+/** La Fahrgemeinschaft de CETTE Schicht (même jour, même Baustelle si elle est dite), et sa réponse. */
+export function fgDerSchicht(fgListe, { maId = "", name = "", datum = "", baustelle = "" } = {}) {
+  const clean = (s) => String(s || "").trim().toLowerCase();
+  const ich = (x) => x && ((maId && x.maId === maId) || (name && clean(x.name) === clean(name)));
+  const key = maId || clean(name);
+  const L = (fgListe || []).filter((f) => f && String(f.datum || "") === datum && (f.status === "Bestätigt" || f.status === "Problem")
+    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)));
+  const fg = L.find((f) => !baustelle || !f.baustelle || clean(f.baustelle) === clean(baustelle)) || L[0] || null;
+  if (!fg) return null;
+  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || k === clean(name));
+  return { fg, binFahrer: !!ich(fg.fahrer), zugesagt: !!(fg.empfangen || {})[key], abgesagt: eigen(fg.absagen) };
+}
