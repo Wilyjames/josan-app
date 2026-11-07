@@ -755,3 +755,8 @@
 - 19:18Z A→C URGENT : verdict droits sur 53803f0b2 demandé en priorité (demande Wilfrid) ; C l annonce vers 19:25Z.
 - 19:20Z team_gruppen 53803f0b2 ACCEPTÉ par C.aud-droits ET C.rel-dt → prêt pour le hotfix A (jetons ghbb toujours chez A). À confirmer (non bloquant) : semis schreiben.chat_gruppen et lecture de l historique par un nouveau membre.
 - 19:20Z BLOQUÉ mqxc m-L1 (Ausfallschicht : lnGrund exclut, Wortlaut 55/42 facture) → DÉCISION WILFRID i/ii/iii (B.dispo recommande i). m-L2/m-L3 en cours sur coord/ln-grund-angleich.
+
+## 19:27Z
+- PROD = coord/hotfix-accueil 6683a75aa : team_gruppen DÉPLOYÉ (migration 203200), tous les designs en prod. Semis chat_gruppen confirmé par A.
+- rollen-inventar ① c57ba7b0f : ACCEPTÉ par C.aud-gf (2 réserves non bloquantes) ; C.aud-droits attendu.
+- m-L1 : C.rel-dt retire sa pente « aligner », (i) compatible ; décision Wilfrid toujours attendue.
