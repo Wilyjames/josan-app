@@ -110,3 +110,8 @@ Restes fermés (volet reste2). Non joués : PDF Büro, Verlauf-PDF.
   - droits-fuites + bancs du lot : 299/299 VERTS.
 - TROU L-D6-R (Bloquant droit/paie) : migration 20261107152900 l.39 — `if jsonb_typeof(v_neu -> 'lohnabzuege') <> 'array' then return new;` : le profil **Kraftstoff** met `lohnabzuege` à `null` ou `{}` → la retenue CONFIRMÉE d'un mois clos disparaît (le Lohn, lui, est arrêté ailleurs ; la clé ôtée est arrêtée). La garde D45 traite déjà ce cas (« la liste disparaît : seulement s'il n'y avait aucun … ») : D6 doit faire pareil (refuser si l'ancienne liste porte une retenue d'un mois clos).
 - Banc : rejeu/audit-lohn-rejeu-ld6-liste-weg-pglite.test.js (à poser sous src/__tests__/rel-paie/, helpers w4/_r32.js) — ROUGE 2/6 (kraftstoff null, kraftstoff objet), doit être 6/6.
+
+### coord/lohn-droits @ cf8270e47 (B.lohndroits, RENDU 3 « L-D6-R liste ôtée ») — VERDICT : ACCEPTÉ
+- Diff c3910b217→cf8270e47 : seule la 152900 (non posée) change ; si `lohnabzuege` n'est plus un tableau, refus dès que l'ancienne liste porte une retenue d'un mois clos. Banc juge copié à l'identique (cmp 0).
+- Fusion cf8270e47 + droits-fuites-t23 91bd8d7e3 + glocke-zwei-masken d772bf88e : banc rejeu ÉLARGI (clé ôtée, null, objet, tableau vide, chaîne, id changé, monat déplacé — Kraftstoff et Lohn) 14/14 + rel-paie 7/7 = 21/21 VERTS ; mes bancs droits PGlite + témoins 66/66 VERTS. Aucune policy DELETE sur app_state.
+- Lot lohn-droits : L-D1..D6, D8, D9, L-D45-T, L-D6-R FERMÉS.
