@@ -1,0 +1,2 @@
+lu-le: 2026-11-07T08:39:01.493Z
+note: VERDICT ACCEPTÉ réserve R-T2
