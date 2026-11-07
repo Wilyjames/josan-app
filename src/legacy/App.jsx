@@ -6433,7 +6433,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
               Le refus part avec sa raison ; l'acceptation nomme la personne et
               les heures qu'elle fait payer. */}
-          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} onClick={async()=>{if(!(r.von&&r.bis))return;const dB=e?dayDate(e.monday,e.tag):null;const mkB=dB?monthKey(dB):null;/* AUD-D07-G2-001 : `e.date` n'existe pas sur allEinsaetze */if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
+          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} data-anker="einsatzleiter-cockpit-ist-zeiten" data-id={id} onClick={async()=>{if(!(r.von&&r.bis))return;const dB=e?dayDate(e.monday,e.tag):null;const mkB=dB?monthKey(dB):null;/* AUD-D07-G2-001 : `e.date` n'existe pas sur allEinsaetze */if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
             if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
@@ -11161,7 +11161,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </>),
     hinweis:(<>
     <ZeitumstellungHinweis montag={week.monday}/>{/* SIM5 ABW-X18-DST-01 (Wilfrid, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
-    {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
+    {nurLesen&&<div className="hint no-print" data-anker="statistiker-socle-lecture" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
     dispo:(<DispoFalten telefon={telefon}>
@@ -13814,7 +13814,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
           const dk=dayKey(m.ts);const showDay=dk!==lastDay;lastDay=dk;
           return(<React.Fragment key={m.id}>
           {showDay&&<div className="day-sep"><span>{dk}</span></div>}
-          <div className={"bub"+(mine?" me":"")}>
+          <div className={"bub"+(mine?" me":"")} data-anker="unterkunft-msgs" data-id={m.id} data-wert={msgTopic(m)}>
           <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
@@ -15288,8 +15288,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
-          <td className="r"><button className="linkbtn" onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
     <Sec n="M" t="MONATS-BERICHT AN DIE CHEFIN"
@@ -15297,8 +15297,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       <div className="fin-form">
         <JosanWahl className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
           {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</JosanWahl>
-        <button className="btn-wa" onClick={()=>sendWA(moBericht(selM))}>{I.send}<span>{tt("WhatsApp Monats-Bericht")}</span></button>
-        <button className="btn-ghost sm" onClick={()=>{const b=moBericht(selM);b?copy(b):toast(tt("Erst Wochen berechnen"),"warn");}}>{tt("Kopieren")}</button>
+        <button className="btn-wa" data-anker="kraftstoff-whatsapp-bericht" data-wert="monat" data-id={selM} onClick={()=>sendWA(moBericht(selM))}>{I.send}<span>{tt("WhatsApp Monats-Bericht")}</span></button>
+        <button className="btn-ghost sm" data-anker="kraftstoff-whatsapp-bericht" data-wert="kopieren" data-id={selM} onClick={()=>{const b=moBericht(selM);b?copy(b):toast(tt("Erst Wochen berechnen"),"warn");}}>{tt("Kopieren")}</button>
       </div>
       {(()=>{const s=monthSum(selM);
         // 03.09.2026 — WILFRID TRANCHE (Q23) : un total encore rangé à
@@ -15311,7 +15311,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
         </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
       {canParam&&<div className="fin-form" style={{marginTop:10}}>
-        <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<input className="inp" type="number" style={{width:110}} value={sd.fuelBudget||""}
+        <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<input className="inp" type="number" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
           placeholder={tt("0 = aus")} onChange={e=>setStammdaten({...sd,fuelBudget:e.target.value===""?0:+e.target.value})}/></label>
       </div>}
     </Sec></>}
@@ -15377,7 +15377,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
       if(glocken.length)notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[material] notification",e));}
     toast(`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`);};
   if(!days.length)return null;
-  return(<div className="mat-msg no-print">
+  return(<div className="mat-msg no-print" data-anker="material-message-equipe-jour" data-id={bi}>
     <JosanWahl className="inp tsel" value={md} onChange={e=>setMd(+e.target.value)}>
       {days.map(d=>{const dd=dayDate(week.monday,d);return<option key={d} value={d}>{tt(DAYS_S[d])}{dd?" "+dateLabel(dd):""}</option>;})}</JosanWahl>
     <input className="inp" placeholder={teamPh} ref={teamFeld} title={teamTitel}
@@ -15632,7 +15632,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
         chercher l'onglet Bestand. */}
-    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} role="alert">
+    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" data-anker="material-kaskade-storno" data-wert="woche" style={{marginBottom:12}} role="alert">
       <LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
@@ -15687,7 +15687,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
-            <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
+            <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} data-anker="material-woche-position-editer" data-id={bi+":"+mi} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
@@ -15698,7 +15698,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>{const dk="mat:"+(week&&week.tag)+":"+bi;if(!doppelklick.frei(dk))return;mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});},0);doppelklick.halten(dk,wocheFertig&&week&&wocheFertig(week.tag));}}>{tt("+ Material")}</button>}
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
-          <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
+          <button className="btn-ghost sm" data-anker="material-bedarf-historie" data-wert="vorschlag" data-id={bi} onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
             📋 {tt("Bedarf aus der Historie")}</button>
         </div>
         {bedarfBi===bi&&(()=>{const vs=mitBestand(bedarfVorschlag(b,title),inventar);/* EXT-02b M2 : le stock du Lager, ligne par ligne */
@@ -15710,7 +15710,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               {/* La proposition se LIT sans droit ; la reprendre écrit dans le
                   plan, donc elle passe par la même porte que « + Material ».
                   Une porte à moitié fermée ne garde rien. */}
-              {kannMaterial&&neu.some(v=>!v.keinBestand)&&<button className="btn-ghost sm" onClick={()=>{
+              {kannMaterial&&neu.some(v=>!v.keinBestand)&&<button className="btn-ghost sm" data-anker="material-bedarf-historie" data-wert="alle" data-id={bi} onClick={()=>{
                 mut(w=>{neu.filter(v=>!v.keinBestand).forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
                   name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
@@ -15722,7 +15722,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                 <span><b>{`${v.menge}×`}</b> {v.name}</span>{(()=>{const a=(mat.inventar||[]).find(x=>x.id===v.artikelId)||(mat.inventar||[]).find(x=>normName(x.name)===normName(v.name));return a?<LagerWarnung lager={artikelStand(a,mat.bewegungen).imLager} menge={v.menge} anker="mat.vorschlag.lager"/>:null;})()}
                 <span className="fns">{tt(v.quelle)}</span>{v.keinBestand&&<span className="wchip red">{tt("kein Bestand")}</span>}
                 <span className="grow" />
-                {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
+                {kannMaterial&&<button className="linkbtn no-print" data-anker="material-bedarf-historie" data-wert="einzeln" data-id={bi} onClick={()=>mut(w=>{
                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
                     menge:String(v.menge),status:"",standort:""});},0)}>+ {tt("übernehmen")}</button>}
               </div>))}
@@ -15860,7 +15860,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim fp-einst-btn" onClick={invSpeichern}>{tt("Speichern")}</button>
+          <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
@@ -15895,7 +15895,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
-          <td className="no-print">{kannMaterial&&<><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
+          <td className="no-print">{kannMaterial&&<><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
@@ -15926,7 +15926,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
           kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
-        return(<div className="warn-gross mat-storno-warn" role="alert">
+        return(<div className="warn-gross mat-storno-warn" data-anker="material-kaskade-storno" data-wert="bestand" role="alert">
         <div className="mat-storno-warn-kopf"><LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
         {k.kostenHinweis&&<div className="warn-gross-sub">
           {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
@@ -17442,7 +17442,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   {/* n°6 : Lohn, Kraftstoff, Pauschalen et +/− se lisent dans la Statistik */}
                   </tr>);})}
               </tbody></table></div>
-            <div className="bst-r">
+            <div className="bst-r" data-anker="statistiker-finanzen-rechnung" data-id={r.wi+"_"+r.bi}>
               <span className="fns b">{tt("1 · Automatisch:")}</span>
               <span className="fns">{tt("Rechnungs-Nr. (Kasten)")}</span>
               <input className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
@@ -19300,7 +19300,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
+            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
@@ -19347,7 +19347,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             if(stand.st==="einladbar")
               return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf}
                 title={busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):stand.titel}
-                onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
+                data-anker="master-einladen" data-id={m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
             // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
             // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
             // courriel perdu il fallait détruire l'accès. Le renvoi est ici,
@@ -20159,7 +20159,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
       ?<div className="skel-karte" aria-hidden="true">
         <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
       :uh?(()=>{const u=uh.unterkunft,b=uh.belegung||{};
-      return(<div className="kf-item blau">
+      return(<div className="kf-item blau" data-anker="mitarbeiter-unterkunft" data-id={u.id}>
         <div className="kf-item-h"><b className="kf-item-t">🏠 {u.name}</b>
           <span className="grow"/><span className="kf-chip blau">{tt("aktuell")}</span></div>
         <div className="uk-fakten" style={{marginTop:6}}>
@@ -20170,7 +20170,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>);})()
-      :<div>
+      :<div data-anker="mitarbeiter-unterkunft" data-wert="keine">
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>}
