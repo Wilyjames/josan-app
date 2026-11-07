@@ -649,3 +649,9 @@
 
 ## 15:37Z
 - ma-checkin-ns (g) 104c87e70b : droits + responsive ACCEPTÉS → posable (INFO A). (c) ab7469d338 : droits ACCEPTÉ ; contrôle responsive demandé à C.rel-dt via B.ckns.
+
+## 15:47Z
+- PROD = 775ac7f8b (ma-checkin-ns (c) déployé, 208100). (g) RETENU par A (fonction Edge push-dispatch) → questions à B.ckns (dx75) ; A demande l accord de Wilfrid pour l Edge.
+- T2-a e3 + 1960cdf8d REJETÉ 2e fois (MJ-R1/R2) → B.dispo priorité absolue, base 775ac7f8b. Jeton 22041 demandé par B.dispo à A.
+- team-reaktionen 4eaf776e9 → C.aud-droits (base e811a0745 ; refusion demandée).
+- A.t24 km66 (train 26 : banc wache-sonden ① + ESLint gf03) → B.m4 réactivée, coord/train26-bancs depuis 84b1975a2.
