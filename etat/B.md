@@ -76,3 +76,12 @@
 ## 04:27Z
 - C a REPRIS à 04:24Z. Relecteurs désignés : stat 40b00d81a (C.aud-kosten et C.aud-stat), rappels-p2 bb4b4e1e1 (C.aud-notif), unterkunft-f2 db3da5497 (C.aud-kosten), notation 9623e2cf5 (C.aud-doku), dispo ec72fab80 (C.rel-dt).
 - Envoyé à C (nqfm) : 8 RENDU sans relecteur (ps01 b1, lohn-droits, notif-a12, deltas notif, css, sante, mi-5, faul).
+
+## 04:31Z — verdicts de C
+- ACCEPTÉS :
+  - notation-brett-t24r 9623e2cf5 (fenêtre archivée) ;
+  - rappels-p2-t24r bb4b4e1e1 ;
+  - stat 40b00d81a côté Statistik (Kosten en attente, C.aud-kosten) ;
+  - ps01 df9d19278, PS-01/02/05 + PS-03 (banc ps03-v2).
+- Fixture b1 de B.ps01 : B.ps01 vérifie si le harnais de A.t24 la couvre déjà.
+- Signalé par C.aud-notif à A : 16 rouges anciens dans rappels-push (union à 3, et migrations sichtbar_ab hors train), à tolérer ou retirer par A.
