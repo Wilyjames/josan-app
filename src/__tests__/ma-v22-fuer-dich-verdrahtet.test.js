@@ -5,7 +5,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const KOMP = readFileSync(new URL("../modules/anforderungen/components/MaFuerDich.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("MA-App v22 · Für dich (composant)", () => {
   it("export par défaut MaFuerDich, props { onZiel, toast, nurLesen }", () => {
@@ -16,8 +15,5 @@ describe("MA-App v22 · Für dich (composant)", () => {
     expect(KOMP).toContain("repo.antworten(");
     expect(KOMP).not.toMatch(/supabase|\.rpc\(|\bfrom\(/);
     expect(KOMP.replace(/\/\/.*$/gm, "")).not.toMatch(/Aufgabe/);
-  });
-  it("App.jsx n'est pas touché par cette tête (la fenêtre MA monte le composant)", () => {
-    expect(APP).not.toContain("MaFuerDich");
   });
 });

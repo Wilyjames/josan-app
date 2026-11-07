@@ -8,6 +8,7 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const PORT = 5197;
@@ -18,6 +19,25 @@ const LES = { jetzt: "2026-11-09T06:00:00Z", offen: [
   { id: "a2", typ: "checkliste", fluss: "checkliste", titel: "Baustellen-Checkliste", details: { punkte: ["Warnkleidung Klasse 3 angelegt", "Betra und SiPla mit dem Team besprochen", "Sperrpause vom Fahrdienstleiter bestätigt"] }, frist: "2026-11-09T12:00:00Z", faelligkeit: { gruppe: "heute_morgen", ueberfaellig: false, etikett: "heute 13:00" }, von_name: "Disposition", antwort: null, erinnert_zahl: 0 },
   { id: "a3", typ: "verfuegbarkeit_abfragen", fluss: "verfuegbarkeit", titel: "Verfügbarkeit abfragen", details: { text: "KW 48 — bitte bis morgen 12:00 angeben, damit der Wochenplan stehen kann" }, frist: "2026-11-12T12:00:00Z", faelligkeit: { gruppe: "spaeter", ueberfaellig: false, etikett: "12.11." }, von_name: "Disposition mit sehr langem Namen", antwort: null, erinnert_zahl: 0 }],
   erledigt: [], ueberfaellig: 0 };
+
+// App.jsx ne monte PAS ce composant dans cette tête (la fenêtre MA le fait). Pour mesurer dans la
+// vraie app, le banc pose le montage le temps de la mesure — import + une ligne avant SakraMappe —
+// et RESTAURE le fichier octet pour octet à la sortie. Si le montage existe déjà : rien n'est touché.
+const APP = ROOT + "src/legacy/App.jsx";
+const ORIGINAL = readFileSync(APP, "utf8");
+const IMPORT = 'import MaFuerDich from "../modules/anforderungen/components/MaFuerDich.jsx";\n';
+const MONTAGE = '      {tab==="heute"&&!maDokId&&<MaFuerDich onZiel={(z)=>setTab(z)} toast={toast} nurLesen={nurLesen}/>}\n';
+const restaurieren = () => { try { if (readFileSync(APP, "utf8") !== ORIGINAL) writeFileSync(APP, ORIGINAL); } catch { /* rien */ } };
+process.on("exit", restaurieren); process.on("SIGINT", () => process.exit(130)); process.on("SIGTERM", () => process.exit(143));
+if (!ORIGINAL.includes("<MaFuerDich ")) {
+  const lines = ORIGINAL.split("\n");
+  const k = lines.findIndex((l) => l.includes("<SakraMappe name={name}") && l.includes('tab==="heute"'));
+  if (k < 0) { console.error("Montage introuvable : SakraMappe n'est plus dans Heute"); process.exit(2); }
+  const i = lines.findIndex((l) => l.startsWith("import ") && l.includes("zeitbefund/maIstHinweis.js"));
+  lines.splice(k, 0, MONTAGE.trimEnd());
+  lines.splice(i < 0 ? 0 : i + 1, 0, IMPORT.trimEnd());
+  writeFileSync(APP, lines.join("\n"));
+}
 
 const env = { ...process.env, VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "dummy" };
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore", env });
