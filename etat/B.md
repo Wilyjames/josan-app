@@ -447,3 +447,15 @@
 - B.dispo :
   - étape 3 en cours (E2-E7) ; jeton App.jsx:593 pour E1 demandé à A ;
   - plan des réactions accepté ; numéro de migration demandé à A (proposé 20261108203100, sous-plage t2k) ; C.aud-droits relira.
+
+## 11:44Z
+- Train 25 (délai 12:30Z, tête 3f225ddd3) : 3 fenêtres réveillées en urgent, RENDU à A.t24.
+  - B.anc1 : data-anker en double TeamleiterBereich.jsx:900/902 (7hqd).
+  - B.kvdroits : state:chatindex manque au monde de lot-c/eigen-lesen-schnell (w54q).
+  - B.kosten : 4 bancs gf-projekte en plus (f77i + 3m69).
+- B.dispo :
+  - jeton A L593 + migration 20261108203100 relayé (tfbh) ;
+  - TeamPushHinweis (audit-schirm rouge en prod) et revoke anon m-E1 à joindre au lot team.
+  - Étape 3, puis étape 4.
+- M4 T2 ACCEPTÉ. B.m4 fait la branche propre coord/l4-m4-tri-pose-t24 (p5d4). B.k2 doit envoyer à B.m4 les 3 ids de a9rw (rj33).
+- Attente des verdicts C.rel-dt sur ln-nur-bestaetigt 98b2f5e33.
