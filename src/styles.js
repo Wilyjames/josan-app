@@ -91,7 +91,7 @@ export const css=`
 .boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
 .boot-logo{background:none;padding:0;border-radius:0;   /* 06.11 design : le trait or (LinienLogo), plus la pastille blanche */
   filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));
-  animation:bootfloat 2.8s ease-in-out infinite}
+  animation:none}
 .boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 .boot-mark b{color:var(--nacht-creme);font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
 .boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:var(--fs-xs);letter-spacing:9px}
