@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T07:39:39.716Z",
+ "erzeugtAm": "2026-11-07T08:41:40.170Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3051,
+  "ancresDansLeCode": 3058,
   "vues": 77,
   "ancresIntrouvables": 224,
   "avecCandidate": 56,
@@ -801,7 +801,7 @@
    {
     "anker": "dispoteam.anwesenheit",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 518
+    "zeile": 536
    },
    {
     "anker": "dispoteam.art.",
@@ -816,7 +816,7 @@
    {
     "anker": "dispoteam.dringend",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 558
+    "zeile": 576
    },
    {
     "anker": "dispoteam.emoji",
@@ -831,12 +831,12 @@
    {
     "anker": "dispoteam.fenster",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 657
+    "zeile": 709
    },
    {
     "anker": "dispoteam.frage.antworten",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 543
+    "zeile": 561
    },
    {
     "anker": "dispoteam.gruppe",
@@ -851,12 +851,12 @@
    {
     "anker": "dispoteam.gruppe.autor",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 215
+    "zeile": 233
    },
    {
     "anker": "dispoteam.gruppe.ehemalige",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 143
+    "zeile": 150
    },
    {
     "anker": "dispoteam.gruppe.senden",
@@ -886,7 +886,7 @@
    {
     "anker": "dispoteam.konten.ungeprueft",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 147
+    "zeile": 154
    },
    {
     "anker": "dispoteam.kopf",
@@ -896,22 +896,22 @@
    {
     "anker": "dispoteam.nachricht.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 203
+    "zeile": 221
    },
    {
     "anker": "dispoteam.neu-unten",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 533
+    "zeile": 551
    },
    {
     "anker": "dispoteam.nur-lesen",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 534
+    "zeile": 552
    },
    {
     "anker": "dispoteam.offline",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 561
+    "zeile": 579
    },
    {
     "anker": "dispoteam.reagieren",
@@ -921,7 +921,7 @@
    {
     "anker": "dispoteam.reagieren.emojis",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 212
+    "zeile": 230
    },
    {
     "anker": "dispoteam.reaktion.vorschau",
@@ -941,7 +941,7 @@
    {
     "anker": "dispoteam.senden",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 572
+    "zeile": 590
    },
    {
     "anker": "dispoteam.status",
@@ -956,7 +956,7 @@
    {
     "anker": "dispoteam.status.mein",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 609
+    "zeile": 627
    },
    {
     "anker": "dispoteam.status.wahl",
@@ -966,27 +966,27 @@
    {
     "anker": "dispoteam.suche",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 125
+    "zeile": 129
    },
    {
     "anker": "dispoteam.tag",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 288
+    "zeile": 306
    },
    {
     "anker": "dispoteam.verweis.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 163
+    "zeile": 170
    },
    {
     "anker": "dispoteam.verweis.wahl",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 265
+    "zeile": 283
    },
    {
     "anker": "dispoteam.zahl",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 661
+    "zeile": 713
    },
    {
     "anker": "dispoteam.zitat.",
@@ -1001,17 +1001,17 @@
    {
     "anker": "dispoteam.zurueckgezogen",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 205
+    "zeile": 223
    },
    {
     "anker": "dispoteam.zuruecknehmen.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 179
+    "zeile": 186
    },
    {
     "anker": "dispoteam.zuruecknehmen.grund.",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 183
+    "zeile": 190
    },
    {
     "anker": "dokument.abgelehnt",
@@ -3822,6 +3822,21 @@
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
     "zeile": 157
+   },
+   {
+    "anker": "team.chat",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 698
+   },
+   {
+    "anker": "team.filter.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 133
+   },
+   {
+    "anker": "team.filter.leer",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 137
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -31210,9 +31225,284 @@
   ],
   "showroom": [
    {
-    "anker": "showroom",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 18213
+    "anker": "datei-vorschau-ersatz",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "datei-vorschau-laden",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "datei-vorschau-neuer-tab",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "datei-vorschau-teilen",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "dispoteam.anwesenheit",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 536
+   },
+   {
+    "anker": "dispoteam.art.",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 128
+   },
+   {
+    "anker": "dispoteam.arten",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "dispoteam.dringend",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 576
+   },
+   {
+    "anker": "dispoteam.emoji",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "dispoteam.emojis",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "dispoteam.fenster",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 709
+   },
+   {
+    "anker": "dispoteam.frage.antworten",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 561
+   },
+   {
+    "anker": "dispoteam.gruppe",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "dispoteam.gruppe.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "dispoteam.gruppe.autor",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 233
+   },
+   {
+    "anker": "dispoteam.gruppe.ehemalige",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 150
+   },
+   {
+    "anker": "dispoteam.gruppe.senden",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "dispoteam.gruppe.status",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "dispoteam.gruppe.stumm",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "dispoteam.gruppe.zeile",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 100
+   },
+   {
+    "anker": "dispoteam.kollege.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "dispoteam.konten.ungeprueft",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 154
+   },
+   {
+    "anker": "dispoteam.nachricht.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 221
+   },
+   {
+    "anker": "dispoteam.neu-unten",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 551
+   },
+   {
+    "anker": "dispoteam.nur-lesen",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 552
+   },
+   {
+    "anker": "dispoteam.offline",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 579
+   },
+   {
+    "anker": "dispoteam.reagieren",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "dispoteam.reagieren.emojis",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 230
+   },
+   {
+    "anker": "dispoteam.reaktion.vorschau",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "dispoteam.reaktionen.",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "dispoteam.schreibt",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 109
+   },
+   {
+    "anker": "dispoteam.senden",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 590
+   },
+   {
+    "anker": "dispoteam.status",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "dispoteam.status.emojis",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "dispoteam.status.mein",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 627
+   },
+   {
+    "anker": "dispoteam.status.wahl",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "dispoteam.suche",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "dispoteam.tag",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 306
+   },
+   {
+    "anker": "dispoteam.verweis.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 170
+   },
+   {
+    "anker": "dispoteam.verweis.wahl",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "dispoteam.zahl",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 713
+   },
+   {
+    "anker": "dispoteam.zitat.",
+    "datei": "src/modules/dispoteam/components/Moderne.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "dispoteam.zitat.band",
+    "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "dispoteam.zurueckgezogen",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 223
+   },
+   {
+    "anker": "dispoteam.zuruecknehmen.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 186
+   },
+   {
+    "anker": "dispoteam.zuruecknehmen.grund.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 190
+   },
+   {
+    "anker": "pdf-seiten",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "pdf-seiten-fehler",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "pdf-seiten-laedt",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.chat",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 698
+   },
+   {
+    "anker": "team.chat.laedt",
+    "datei": "src/modules/dispoteam/components/TeamChat.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "team.filter.",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 133
+   },
+   {
+    "anker": "team.filter.leer",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 137
+   },
+   {
+    "anker": "team.push",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "team.push.ja",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.push.zu",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 48
    }
   ],
   "speicher": [
