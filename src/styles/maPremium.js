@@ -102,7 +102,7 @@ ${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,trans
 ${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparent)}
 ${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
 ${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
-${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--tx-gold) 18%,transparent)}
+${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .maapp .modal .lbl{display:block;margin-top:10px;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
 .maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}
 .maapp .modal .inp:focus,.maapp .modal textarea:focus,.maapp .modal select:focus{outline:2px solid var(--st-ok);outline-offset:1px}
