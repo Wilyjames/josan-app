@@ -16,7 +16,6 @@ import { dispoRpc } from "../nachrichtenRepository.js";
 import { DEMO } from "../../../lib/storage.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
-import PushEinladung from "../../notifications/components/PushEinladung.jsx";
 import { queryClient } from "../../../data/queryClient.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import {
@@ -663,8 +662,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
           <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button>
         </div>
         <div className="dt-panel-b">
-          <aside className="dt-seite"><PushEinladung toast={toast} ruheKey="josan.push.dispoteam.spaeter" ruheTage={7} anker="dispoteam.push" klasse="dt-push"
-            titel="Benachrichtigungen auf diesem Gerät aktivieren" satz="" />
+          <aside className="dt-seite">
             {typeof setDispoProfiles === "function" && ich.email && <MeinStatus ich={ich} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} />}
             <TeamListe gruppen={gruppen} gewaehlt={gewaehlt} onWahl={setGewaehlt} suche={suche} onSuche={setSuche} kontenGrund={kontenStand.grund} dispoProfiles={dispoProfiles} reaktionen={reaktionen} gruppeInfo={gInfo} jetzt={jetzt} /></aside>
           {inGruppe
