@@ -500,3 +500,8 @@
   - Semer nachtrag seulement sur state:nachtraege.
   - B.kosten corrige depuis la tête t26 32dce4f42.
 - kraftstoff-rest : RENDU 2 b8285f9b4 chez C.rel-cet. m-1 accordé par A (inscription au Wortlaut).
+
+## 12:47Z
+- kraftstoff-rest b8285f9b4 ACCEPTÉ par C.rel-cet (verdict à A). B.krest archivée. À poser par A, au prochain train ou en hotfix.
+- gf-projekte : B.kosten lève l'avis RÉSERVÉ de C.aud-gf (triplet porteur + semis nachtrag seul).
+- B.dispo : étape 3 en cours.
