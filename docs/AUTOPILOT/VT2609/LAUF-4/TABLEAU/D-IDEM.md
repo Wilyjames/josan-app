@@ -1232,3 +1232,32 @@ npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
 npx vitest run src/modules/fuhrpark src/modules/verwaltung src/__tests__/lauf4/didem-
 → 149 fichiers, 1 682 essais, code de sortie nu 0 · npm run build → 0
 ```
+
+## 07.11.2026 · B.didem (LAUF 4, coordinateur B) · branche `coord/l4-didem-t24`, base `39f14f7cc`
+
+**État** : les 12 + 1 portes de 14.10 étaient DÉJÀ vertes sur la base (23 bancs,
+141 essais, EXIT 0) — repris, pas refaits. Les 4 fiches confiées par A (venues
+de K4) ont leur banc :
+
+| Banc | Porte | Mesure sur 39f14f7cc | Correctif | Mutant |
+|---|---|---|---|---|
+| ㉔ | `durchfuehrungRepository.setzen` | VERT — constat d'état, le second envoi rend « unveraendert » (l.285-289) | aucun | garde retirée → 3 clauses rouges |
+| ㉕ | `faelleRepository.antworten` | ROUGE ④⑤ — une réponse RETIRÉE puis redite était prise pour un double envoi : 0 écrite, `ok: true` rendu | `einsatzsteuerung/repository.js:189` : le garde ne compare que les réponses vivantes (ligne modifiée en place, aucune ligne citée ne bouge) | garde d'avant → ④⑤ rouges |
+| ㉖ | `materialRepository.vorschlagEntscheiden` | VERT — clef du Vorschlag (l.1085) + fait `gebucht` (l.1112) | aucun | l.1085 retirée → ③ rouge |
+| ㉗ | `todoRepository.aufgabeErinnerungenSenden` | VERT — registre par tâche et par jour (l.146) + file (l.228-234) | aucun | registre ignoré → ②③ rouges |
+
+**Décision (dans l'esprit de la forme (a))** : là où l'identité de l'envoi est
+déjà portée par l'état (statut, clef du Vorschlag, tâche+jour, main+texte+jour),
+le second envoi est DÉJÀ ignoré ; ajouter un `clientRequestId` sans émetteur
+(App.jsx sous jeton) serait du code mort. On ne corrige pas une porte qui tient ;
+on corrige la seule qui refusait à tort (㉕).
+
+**Vu, hors lot** : `materialRepository.bewegungBuchen` refuse deux sorties
+identiques (article, Baustelle, quantité) dans la même minute (« Doppelter Scan
+erkannt ») — une fenêtre de temps (forme b) qui peut refuser deux propositions
+distinctes ; signalé, pas touché.
+
+Bancs : `didem-*` 27 fichiers, 160 essais, EXIT 0 ; voisins (faelle) 4 fichiers
+185 essais EXIT 0 ; liens `--plan --controle` EXIT 0 ; refus-motif-leer EXIT 0 ;
+ESLint fichiers touchés EXIT 0 ; build EXIT 0. Aucune migration, aucun objet
+droits-fuites.
