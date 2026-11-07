@@ -373,3 +373,49 @@ Auto-relance, filtres et « Alle Überfälligen erinnern » : T2-k / T2-h.
 **Un seul jeton L3459 pour T2-l et T2-m** : les deux retraits sont sur la même ligne. Je propose un jeton commun, posé par le dernier des deux lots, pour ne pas faire deux remplacements de la même ligne.
 
 **Finition v19** (MA : heure, pastille, double cadre ; Dispo : avatars de groupe, Anforderung à une personne) → T2-a pour la part MA déjà construite, le reste avec T2-k / T2-g.
+
+### 6.9 Les 10 décisions de la phase 2 (A uu0k, 07.11 ~09:15Z) — v22, v23, partage du travail
+
+| # | Décision | Source | Lot |
+|---|---|---|---|
+| D1 | Tankbeleg seulement rattaché à une Kraftstoff-Anfrage existante (`belegEinreichen` inchangé) | y8nb Q1/Q8 | T2-e |
+| D2 | Cloches : oui | y8nb Q2 | T2-h |
+| D3 | Abteilungen existantes seulement, aucun rôle nouveau | y8nb Q4 | T2-b |
+| D4 | Fin de Baustelle = dernière journée planifiée | y8nb Q5 | T2-c |
+| D5 | Même règle de bandeau notifications côté MA et Dispo (v17 : jamais quand c'est déjà activé) | y8nb Q6 | T2-a |
+| D6 | « Alle Mitarbeiter » : tout le monde écrit | y8nb Q7 | T2-i |
+| D7 | Fil « Eingänge von Mitarbeitern » : visible par TOUTE la Disposition, comme aujourd'hui | uu0k a (Q3) | T2-f |
+| D8 | Échéance d'une demande à un MA : fixée par la Dispo qui envoie, OBLIGATOIRE ; portée par le serveur (s6g1) | uu0k b + s6g1 (Q9) | T2-k |
+| D9 | Panneau « Anforderungen » : TOUTES les demandes de la Disposition, filtre « Meine Baustellen » | uu0k c (Q11) | T2-k / T2-g |
+| D10 | Urlaub et Krank par le chat : REÇUS par Verwaltung (fil d'Abteilung) ; la DÉCISION reste celle d'aujourd'hui | uu0k d (Q12) | T2-e |
+
+**D10 mesuré, rien ne change.** « Comme aujourd'hui », c'est `ENTSCHEID_RECHT` (antraege/logic.js:323) tel quel :
+- Urlaub : chefin, teamleiter, master, lohn, verwaltung ;
+- Krank : einsatzleiter, chefin, teamleiter, master.
+
+Aucune règle d'accès n'est touchée. T2-a l'applique déjà : « Einreichen » ouvre les formulaires actuels, et le fil Verwaltung ne reçoit qu'un message.
+
+Toutes les questions de §6.3, §6.5 et §6.6 sont fermées. Q10 (Inter) : partout, auto-hébergée.
+
+**v22 / v23 — Aufgaben depuis Team** :
+- Une Aufgabe attribuée dans Team devient une Aufgabe du module (`todoFehler` / `zielSendung`). Une seule source de statut.
+- Elle peut être attribuée à une Abteilung de la Dispo (`besitzerRolle`), avec « Für meine Abteilung übernehmen ».
+- Panneau Aufgaben côté Dispo : Für mich · Von mir vergeben · An Abteilungen · Alle.
+- Seuls les rôles `todosall` créent une Aufgabe du module.
+- Côté Mitarbeiter, le mot « Aufgabe » ne paraît JAMAIS : « Bitte erledigen », « Von <Absender> · <Chat> ».
+- Nouveau lot **T2-n** : serveur et `REF_TABELLEN` (todo/aufgabe.js:104) gagne une source `team_nachrichten`. L'UI MA (« Bitte erledigen » dans « Für dich ») vient avec T2-g.
+- **v21 Gruppenbild** : côté Dispo, avec le droit Dispo seule et un message système → serveur + droit, chez B.t2droits / B.t2k. Je n'y touche pas.
+
+**Partage du travail** (B, 07.11 ~09:18Z), tous depuis a9295e063 :
+
+| Fenêtre | Lots | Branche |
+|---|---|---|
+| B.dispo (UI) | T2-a, T2-e, T2-g, T2-h, T2-j (+ T2-l, T2-m côté écran) | coord/team-chat-t2a, puis une branche par lot |
+| B.t2droits (Opus) | T2-b, T2-f, T2-i | coord/team-chat-t2-droits |
+| B.t2k (Opus) | T2-k, T2-n | coord/team-chat-t2-serveur |
+
+L'UI ne touche ni au SQL ni au serveur des deux autres fenêtres. Leurs RENDU nomment les appels dont l'écran a besoin.
+
+**Ligne proposée pour le Wortlaut** (docs/ANFORDERUNGEN-WORTLAUT.md, n° suivant 560, à poser par A) :
+« ok tes propositions pour les 4 questions » (07.11.2026, ~09:15 UTC, Inhaber, via A).
+[→ (560) TEAM-CHAT PHASE 2 — DIX DÉCISIONS. ① Eingänge visibles par toute la Disposition. ② L'échéance d'une demande à un Mitarbeiter est fixée par la Dispo, obligatoire, portée par le serveur. ③ Anforderungen : toutes les demandes de la Disposition, filtre « Meine Baustellen ». ④ Urlaub et Krank envoyés par le chat arrivent à la Verwaltung ; la décision reste celle d'`ENTSCHEID_RECHT` (aucun droit changé). ⑤ Tankbeleg seulement à une Kraftstoff-Anfrage existante. ⑥ Cloches : oui. ⑦ Abteilungen existantes seulement. ⑧ Fin de Baustelle = dernière journée planifiée. ⑨ Même bandeau de notifications MA et Dispo, jamais quand elles sont déjà activées. ⑩ « Alle Mitarbeiter » : tout le monde écrit. Le mot « Aufgabe » n'est jamais montré au Mitarbeiter (« Bitte erledigen », v23). Détail : `docs/AUTOPILOT/VT2609/LAUF-4/TEAM-CHAT-ECARTS.md` §6.9.]
