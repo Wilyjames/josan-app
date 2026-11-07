@@ -157,7 +157,7 @@ export default function MaAbweichungMelden({
         <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
       </div>
       <p className="mam-s">
-        {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden.")}
+        {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}
       </p>
 
       {!offen
