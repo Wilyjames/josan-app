@@ -19,7 +19,7 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const zelle = (name, id) => ["Monteur", name, "", "", id, ""];
 const leer = () => ["", "", "", ""];
 const WOCHE = {
-  tag: "KW43", monday: "2026-10-19T00:00:00.000Z",
+  tag: "KW43", monday: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + 8 - (new Date().getUTCDay() || 7))).toISOString() /* PS-01 (07.11.2026) : une semaine À VENIR — la garde lit la fin de la Schicht au plan */,
   blocks: [
     { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [[1, "Kabel", 5, "", ""]],
       p: [[leer(), zelle("Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()],
@@ -162,8 +162,15 @@ describe("écran MA historique", () => {
   it("state:conf / conf2 : sa clé de semaine ; le rattrapage des clés au démarrage passe", async () => {
     await setzen(db, "state:conf", { "KW43_bert brandt": "2026-10-20", "KW42_Anna  Arndt": "2026-10-13" });
     ok(await aendern(db, "anna", "state:conf", (c) => ({ "KW43_bert brandt": c["KW43_bert brandt"], "KW42_anna arndt": "2026-10-13" })));
+    // PS-01 (07.11.2026) : la v1 « semaine entière » suit conf2 — admise quand toutes ses Schichten sont vertes.
+    nein(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
+    await setzen(db, "state:conf2", { ...((await lesen(db, "state:conf2")) || {}).value, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "bestaetigt" } } } });
     ok(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
-    nein(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
+    // DROITS-FUITES B1 (06.11.2026) : la clé d'un autre n'est plus dans sa vue (part « ma ») — la retirer
+    // ne change rien ; l'écrire avec une autre valeur est refusé (trg_15).
+    ok(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
+    expect((await lesen(db, "state:conf")).value["KW43_bert brandt"]).toBe("2026-10-20");
+    nein(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_bert brandt": "2026-01-01" })));
     nein(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_bert brandt": { schichten: {} } }), {}));
     ok(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "ok" } } } }), {}));
   });
@@ -183,7 +190,10 @@ describe("écran MA historique", () => {
   it("state:qualis, state:verf : les siennes", async () => {
     await setzen(db, "state:qualis", [{ id: "q1", maId: "bert-b", name: "Schweißer" }]);
     ok(await aendern(db, "anna", "state:qualis", (l) => [...l, { id: "q2", maId: "anna-a", name: "Kran" }]));
-    nein(await aendern(db, "anna", "state:qualis", (l) => l.filter((x) => x.id !== "q1")));
+    // DROITS-FUITES B1 : la qualification d'un autre n'est plus dans sa vue — la retirer ne change rien.
+    ok(await aendern(db, "anna", "state:qualis", (l) => l.filter((x) => x.id !== "q1")));
+    expect((await lesen(db, "state:qualis")).value.find((x) => x.id === "q1")).toEqual({ id: "q1", maId: "bert-b", name: "Schweißer" });
+    nein(await aendern(db, "anna", "state:qualis", (l) => [...l, { id: "q1", maId: "bert-b", name: "gefälscht" }]));
     ok(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "anna-a": { "2026-10-22": "nein" } }), {}));
     nein(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "bert-b": { "2026-10-22": "nein" } }), {}));
   });
@@ -305,7 +315,7 @@ describe("modules MA", () => {
   it("state:material : sa sortie ; l'inventaire non", async () => {
     const K = "state:material";
     await setzen(db, K, { inventar: [{ id: "i1", bestand: 10 }], bewegungen: [], audit: [] });
-    ok(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ x: 1 }] })));
+    ok(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ id: "au1", aktion: "material_nicht_erhalten_gemeldet", wer: "Anna Arndt" }] })));   // KV-DROITS (20261108100100) : une ligne de journal porte son auteur
     nein(await aendern(db, "anna", K, (m) => ({ ...m, inventar: [{ id: "i1", bestand: 999 }] })));
     nein(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [...m.bewegungen, { id: "b2", typ: "ausgabe", empfaengerId: "bert-b", wer: "Bert Brandt" }] })));
   });
@@ -344,14 +354,17 @@ describe("garde-fous généraux", () => {
     ok(await schreiben(db, "dispo", "state:hinweise", { x: 1 }));
   });
   it("la version ne saute pas (CAS de tous les postes)", async () => {
-    const vor = await lesen(db, "state:verf");
+    // DROITS-FUITES B1 (06.11.2026) : state:verf est cachée au MA (part « ma ») ; la garde se prouve
+    // sur une clé qu'il lit et écrit encore.
+    if (!(await lesen(db, "state:notifstatus"))) await setzen(db, "state:notifstatus", {});
+    const vor = await lesen(db, "state:notifstatus");
     let fehler = null;
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: U.anna, role: "authenticated" })]);
     await db.exec("set role authenticated");
-    try { await db.query("update public.app_state set version = 999999 where key = 'state:verf'"); } catch (e) { fehler = e; }
+    try { await db.query("update public.app_state set version = 999999 where key = 'state:notifstatus'"); } catch (e) { fehler = e; }
     finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
     expect(fehler && fehler.code).toBe("42501");
-    expect((await lesen(db, "state:verf")).version).toBe(vor.version);
+    expect((await lesen(db, "state:notifstatus")).version).toBe(vor.version);
   });
   it("leviers : la règle éteinte, puis la garde entière", async () => {
     await q("update public.app_state_ma_schreibregel set scharf = false where muster = 'state:qualis'");
@@ -368,7 +381,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261107132500_notation_ma_vorschlag_server_barem.sql", "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION, "20261101566100_r3638_dokumente_ma_beteiligt.sql", "20261103160000_kraftstoff_lesematrix_luecken.sql"] });   // 03.11.2026 : + 160000 (cache la ligne au MA : sans elle, le rouge d'avant reste mesurable). 02.11.2026 : + 566100 (r363.8, ruft app_state_ma_namensschluessel der Phase 1 auf — gleiche Lage wie EXT-20). 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);

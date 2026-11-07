@@ -89,7 +89,11 @@ vi.mock("@supabase/supabase-js", () => ({
     from: () => abfrage(),
     auth: {
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: null } }),
+      // h2-mineurs-reprise (06.11.2026) : une SESSION ouverte. Depuis H2-ter §13.8 · 2, `kontoId() → null`
+      // veut dire « personne de connu » et la saisie est garée `konto_unbekannt` (banc h2ter-file-comptes ②).
+      // Ce banc mesure autre chose ; il ne mesurait pas un monde sans compte : il écrit au serveur, comme
+      // un compte connecté. Données inventées.
+      getSession: async () => ({ data: { session: { user: { id: "u-sim5-t6s" } } } }),
       refreshSession: async () => ({ data: { session: null }, error: null }),
       signOut: async () => ({}),
     },

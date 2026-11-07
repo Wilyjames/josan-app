@@ -78,9 +78,12 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     expect(inv, "l'inventaire est joint à la trace").toBeTruthy();
     expect(inv.kennzeichen).toBe("HH-JO-123");
     expect(inv.fahrzeuge).toBe(1);
-    expect(inv.ereignisse, "l'événement emporté est compté").toBe(1);
-    expect(inv.kfzKosten, "le coût emporté est compté").toBe(1);
-    expect(inv.versicherungen, "l'assurance emportée est comptée").toBe(1);
+    // F1-2 (fuhrpark-f1, 06.11.2026, audit-kosten ; train 24) : l'ARGENT reste — l'Ereignis chiffré
+    //  (120 €), la Kfz-Kosten et la police ne partent plus avec le véhicule, la fiche est archivée.
+    //  La cascade n'en emporte donc AUCUN, et l'inventaire le dit à zéro.
+    expect(inv.ereignisse, "l'événement chiffré n'est pas emporté (F1-2)").toBe(0);
+    expect(inv.kfzKosten, "le coût n'est pas emporté (F1-2)").toBe(0);
+    expect(inv.versicherungen, "l'assurance n'est pas emportée (F1-2)").toBe(0);
     expect(inv.dokumente, "le document emporté est compté").toBe(1);
     // les sept collections de la cascade sont toutes nommées, même à zéro
     for (const k of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen",
@@ -90,9 +93,11 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     // …et le magasin a bel et bien été vidé de tout cela.
     const S = await sGet("state:fuhrpark", {});
     expect((S.fahrzeuge || []).some((f) => f.id === fz.id)).toBe(false);
-    expect((S.ereignisse || []).some((e) => e.fahrzeugId === fz.id)).toBe(false);
-    expect((S.kfzKosten || []).some((k) => k.fahrzeugId === fz.id)).toBe(false);
-    expect((S.versicherungen || []).some((v) => v.fahrzeugId === fz.id)).toBe(false);
+    // F1-2 : l'argent reste au magasin, et le véhicule se relit dans fahrzeugeArchiv.
+    expect((S.ereignisse || []).some((e) => e.fahrzeugId === fz.id), "l'Ereignis chiffré reste").toBe(true);
+    expect((S.kfzKosten || []).some((k) => k.fahrzeugId === fz.id), "la Kfz-Kosten reste").toBe(true);
+    expect((S.versicherungen || []).some((v) => v.fahrzeugId === fz.id), "la police reste").toBe(true);
+    expect((S.fahrzeugeArchiv || []).some((f) => f.id === fz.id), "la fiche est archivée").toBe(true);
     expect((S.dokumente || []).some((d) => d.fahrzeugId === fz.id)).toBe(false);
   });
 

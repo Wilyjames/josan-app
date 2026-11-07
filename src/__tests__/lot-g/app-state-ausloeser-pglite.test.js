@@ -90,7 +90,8 @@ const mit = (k, f) => { const v = structuredClone(W[k]); f(v); return J(v); };
 /** Je Schlüssel : Varianten einer Änderung (erlaubte und verbotene). */
 const VARIANTEN = {
   "state:conf2": {
-    eigen: mit("state:conf2", (v) => { v["2026-11-02_Anna Muster"].schichten["b0:t0:p0"].st = "abgelehnt"; }),
+    // PS-01 (07.11.2026) : la semaine 2026-11-02 est passée — le MA n'y change plus une Schicht ; il réécrit sa clé (ts).
+    eigen: mit("state:conf2", (v) => { v["2026-11-02_Anna Muster"].ts = "2026-11-06T06:00:00.000Z"; }),
     fremd: mit("state:conf2", (v) => { v["2026-11-02_Mann3 Probe"].schichten["b0:t0:p0"].st = "abgelehnt"; }),
     weg: mit("state:conf2", (v) => { delete v["2026-10-05_Mann4 Probe"]; }),
   },

@@ -38,7 +38,10 @@ const lauf = (opt = {}) => fitBereinigen({ sql, welt: "production", weltKurz: "p
 //  Die Kopie : eingefroren, mit einer Glocke, die die Tabelle schon nicht mehr kennt.
 const KOPIE = [
   { id: "alt-kv:1", an: "dispo:verwaltung", typ: "dokument_ablauf", titel: "FIT läuft ab", text: "Hamza Kaddouri: FIT läuft ab" },
-  { id: "bleibt:1", an: "dispo:verwaltung", typ: "dokument_ablauf", titel: "FIT läuft ab", text: "Peter Bleibt: FIT läuft ab" },
+  //  bleibt:1 ist absichtlich KEINE Glocke eines Dokuments (typ « nachricht ») : droits-fuites M-2
+  //  (trg_13_notifv2_ohne_stueck, 20261106120500) entfernt jede Glocke eines Stücks aus state:notifv2,
+  //  gewollt. Der Banc prüft weiter, dass eine Glocke, die nicht zu bereinigen ist, in der Kopie bleibt.
+  { id: "bleibt:1", an: "dispo:verwaltung", typ: "nachricht", titel: "FIT läuft ab", text: "Peter Bleibt: FIT läuft ab" },
 ];
 //  Die Tabelle : [quelle_id, an, text, Empfänger]
 const ZEILEN = [

@@ -124,6 +124,24 @@ export function krankImUrlaubWirkung(a, { antraege = [], sage = stumm } = {}) {
   return { tage, au };
 }
 
+/** 06.11.2026 · ZF-05 (audit Zeiterfassung) — UN KRANK SAISI AU BUREAU NE SONNAIT PAS CHEZ L'EINSATZLEITUNG.
+ *  Le MA qui se déclare lui-même sonne `dispo:einsatzleiter` en « kritisch » (App.jsx, `antrag:<id>`) ;
+ *  le même Krank pris au téléphone et accordé sur-le-champ ne sonnait nulle part, alors qu'il faut
+ *  remplacer l'homme (Wortlaut, grand scénario n°3). Un Krank accordé qui touche des Schichten
+ *  planifiées sonne donc l'Einsatzleitung, sous le MÊME identifiant que la Krankmeldung du MA :
+ *  une Krankmeldung déjà sonnée est remplacée, jamais doublée (une cloche par affaire). */
+export function krankGeplantWirkung(a, { data = null, sage = stumm } = {}) {
+  const bis = a.bis || a.von;
+  const betroffen = data && a.name ? einsaetzeImZeitraum(data, a.name, a.von, bis) : [];
+  if (!betroffen.length) return { schichten: 0 };
+  notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "antrag_neu", prioritaet: "kritisch",
+    id: "antrag:" + a.id, titel: "Neu: Krankmeldung",
+    text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
+    ziel: { view: "antr" } }).catch(() => {});
+  sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) betroffen")}`, "warn");
+  return { schichten: betroffen.length };
+}
+
 /** Un Urlaub qui SORT de « genehmigt » (storniert, abgelehnt, wieder offen,
  *  repris par la Zeiterfassung) : les jours reviennent au compte, la
  *  libération en attente devient « hinfällig ». Rend la phrase à dire —
@@ -208,8 +226,10 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
   if (!a) return out;
   if (ue === "an" && a.typ === "urlaub")
     out.urlaub = await urlaubGenehmigtWirkung(a, { data, akteur, sage });
-  if (ue === "an" && a.typ === "krank")
+  if (ue === "an" && a.typ === "krank") {
     out.krank = krankImUrlaubWirkung(a, { antraege, sage });
+    out.krankSchichten = krankGeplantWirkung(a, { data, sage });
+  }
   if (ue === "ab" && a.typ === "urlaub") {
     out.storno = await urlaubStornoWirkung(a, { data, akteur, grund, korrektur });
     if (!out.storno.ok) sage(out.storno.fehler

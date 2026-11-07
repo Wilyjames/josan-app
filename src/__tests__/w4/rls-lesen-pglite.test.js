@@ -153,7 +153,9 @@ describe("W4 · lecture des clés personnelles", () => {
     // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
     const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
     for (const d of DISPO) for (const k of SCHLUESSEL) {
-      const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"] : [RECHT[k], "schreiben.abschluss"];
+      // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
+      const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"]
+        : k === "state:verwaltung" ? ["dokumente.medizinisch.select"] : [RECHT[k], "schreiben.abschluss"];
       const soll = k === "state:fuelreq" ? LEITSTAND.includes(d)
         : (await q("select 1 from public.role_permissions where rolle::text = public.rolle_v2($1) and permission = any($2)", [d, rechte])).length > 0;
       expect(await liest(DU[d], k), `${d} ${k}`).toBe(soll);
@@ -190,7 +192,8 @@ describe("W4 · lecture des clés personnelles", () => {
     expect(n.stellungnahmen.map((s) => s.id)).toEqual(["s1", "s3"]);
     expect(n.stellungnahmen[0]).toEqual({ id: "s1", betreff: "Verspätung", baustelle: "B-1", createdAt: "2026-10-10",
       status: "offen", verursacher: ["ma-1"], antworten: {} });
-    expect(n.regeln).toEqual({ puenktlich: 1 });
+    // notation-brett 07.11.2026 (20261107132500, N-3 Wortlaut 32) : le barème ne descend plus au MA.
+    expect(n.regeln).toBeUndefined();
 
     const fp = (await eigen(MA1, "state:fuhrpark")).value;
     expect(fp.fahrzeuge.map((x) => x.id)).toEqual(["f1", "f2"]);
@@ -248,8 +251,7 @@ describe("W4 · lecture des clés personnelles", () => {
     const neu = { ...p.value, bewertungEreignisse: [],
       stellungnahmen: p.value.stellungnahmen.map((s) => (s.id === "s1"
         ? { ...s, text: "gefälscht", status: "erledigt", antworten: { ...s.antworten, "ma-1": { text: "Stau." }, "ma-2": { text: "überschrieben" } } }
-        : s)),
-      notenVorschlaege: [{ id: "n9", mitarbeiterId: "ma-1", quelle: "puenktlichkeit", status: "vorgeschlagen", delta: 1 }] };
+        : s)) };
     await schreibt(MA1, "state:notation", neu, p.version);
     const s = await voll("state:notation");
     const s1 = s.stellungnahmen.find((x) => x.id === "s1");
@@ -258,9 +260,14 @@ describe("W4 · lecture des clés personnelles", () => {
     expect(s1.antworten).toEqual({ "ma-2": { text: "Ich war da." }, "ma-1": { text: "Stau." } });
     expect(s1.status).toBe("erledigt");
     expect(s.bewertungEreignisse).toHaveLength(2);
-    expect(s.notenVorschlaege.map((x) => x.id)).toEqual(["n2", "n9"]);
+    expect(s.notenVorschlaege.map((x) => x.id)).toEqual(["n2"]);
 
     const p2 = await eigen(MA1, "state:notation");
+    // notation-brett 07.11.2026 (20261107132500, N-2) : une proposition sans check-in à lui ne se dépose plus
+    // (le chemin du check-in : src/__tests__/notation-brett/notation-ma-vorschlag-legitim-pglite.test.js).
+    const ohneCheckin = await fehler(schreibt(MA1, "state:notation", { ...p2.value,
+      notenVorschlaege: [...p2.value.notenVorschlaege, { id: "n9", mitarbeiterId: "ma-1", quelle: "puenktlichkeit", status: "vorgeschlagen", delta: 1 }] }, p2.version));
+    expect(ohneCheckin && ohneCheckin.code).toBe("42501");
     const zuGut = await fehler(schreibt(MA1, "state:notation", { ...p2.value,
       notenVorschlaege: [...p2.value.notenVorschlaege, { id: "n10", mitarbeiterId: "ma-1", quelle: "manuell", status: "angenommen", delta: 9 }] }, p2.version));
     expect(zuGut && zuGut.code).toBe("42501");
@@ -368,7 +375,9 @@ describe("W4 · lecture des clés personnelles", () => {
     await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'notation.daten_lesen'");
     try {
       expect(await liest(DU.qm, "state:notation")).toBe(false);
-      expect(await liest(DU.qm, "state:verwaltung")).toBe(true);
+      // DROITS-FUITES B2 : state:verwaltung entière seulement avec dokumente.medizinisch.select — le qm lit sa part
+      expect(await liest(DU.qm, "state:verwaltung")).toBe(false);
+      expect(await eigen(DU.qm, "state:verwaltung")).not.toBeNull();
     } finally {
       await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'notation.daten_lesen')");
     }

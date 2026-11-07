@@ -38,7 +38,10 @@ function teamWelt({ mitKopf = true, mitViele = true } = {}) {
   let kollisionen = { key: null, rest: 0 };
   const zeile = (k) => lager.get(k) || null;
   const st = {
-    kontoId() { return null; },
+    // h2-mineurs-reprise (06.11.2026) : un compte CONNECTÉ. Depuis H2-ter §13.8 · 2, un hôte qui connaît
+    // les comptes et répond null dit « personne de connu » : la saisie est garée `konto_unbekannt`
+    // (banc h2ter-file-comptes ②). Ce banc mesure un magasin d'équipe ordinaire, pas une session morte.
+    kontoId() { return "u-w2-p05"; },
     async get(k) { n.get.push(k); const z = zeile(k); return z ? { value: z.value, version: z.version, da: true } : null; },
     async set(k, v) {
       n.set.push(k);

@@ -370,7 +370,7 @@ export default function Zeiterfassung({
   const istSetzen = (z, von, bis) => mitLauf(async () => {
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
-      abgleich: abgleichBeimSpeichern(z.ist, von, bis),
+      abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal });
     sage(tt("Gespeichert."));

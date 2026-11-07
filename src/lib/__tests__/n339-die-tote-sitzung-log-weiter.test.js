@@ -413,8 +413,14 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // 04.11.2026, AUD-X-003 : `rohBuendel` (lectures groupées) porte l'appel
     // seul `einzeln:(k)=>…window.storage.get(k,…)` — il n'attrape rien : son
     // erreur remonte au `try` de `sGet`, qui lit le fait comme avant.
-    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(8);
+    // 06.11.2026, H2-ter · 4 (h2-mineurs-reprise) : `teilFusion` (fin du fichier) relit la clé
+    // avant la fusion à trois voies d'une part. Il n'attrape rien : il n'est appelé QUE dans le
+    // `try` du rejeu (TEIL_FUSION), dont le `catch(e)` lit `istSitzungTot(e)` avant tout autre motif.
+    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(9);
     expect(ST).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k)");
+    expect(ST, "teilFusion relit sans rien attraper").toContain('const e=ausstandLesen()[key];if(!e)return"offen";\n  const g=await window.storage.get(key);');
+    expect([...ST.matchAll(/await teilFusion\(/g)].length, "teilFusion n'a qu'un appelant : le try du rejeu").toBe(1);
+    expect(ST, "…celui du rejeu").toContain('if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}');
     // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
     // attrapeur, et il lit le fait comme les trois autres avant de retomber
     // sur `sGet` clef par clef.

@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-06 23:04.
+Compile le 2026-11-07 04:10.
 
 ## Le compte
 
@@ -191,7 +191,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | Revier seul | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
-| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 43 | R06 |
+| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 44 | R06 |
 | 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | code | R19 | 36 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
@@ -205,7 +205,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 29 | LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN. | Revier seul | R15 | 0 | — |
 | 30 | LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE. | Revier seul | R8 | 0 | — |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | code | R21 | 2 | — |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | code+dossier | R20 | 18 | R20 |
+| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | code+dossier | R20 | 21 | R20 |
 | 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | code+dossier | R8 | 8 | R08 |
 | 34 | AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME. | code | R19 | 9 | — |
 | 35 | AUCUNE FONCTION SANS CODE, NULLE PART. | code | R1 | 2 | — |
@@ -388,7 +388,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 114 | — |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 14 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
-| 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 17 | — |
+| 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 19 | — |
 | 223 | LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE | code | — | 24 | — |
 | 224 | SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut | code | — | 17 | — |
 | 225 | LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE | code | — | 1 | — |
@@ -551,7 +551,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 387 | CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT | code | FENSTER-Koordination (diese Fenster koordiniert die anderen) | 9 | — |
 | 388 | WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le | code | — | 1 | — |
 | 389 | LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE EST | code | — | 1 | — |
-| 390 | LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES | code | — | 3 | — |
+| 390 | LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES | code | — | 4 | — |
 | 391 | L'INVITATION EST BLOQUÉE APRÈS UN ENVOI GROUPÉ : ELLE DOIT REDEVENIR | code | — | 3 | — |
 | 392 | LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET | code | — | 2 | — |
 | 393 | LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA | code | — | 7 | — |
@@ -620,7 +620,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 27 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 29 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 2 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
@@ -708,10 +708,10 @@ aller lire, et le compte ne doit pas monter en silence.
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG ES | code | — | 3 | — |
 | 551 | LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOU | code | — | 1 | — |
 | 552 | LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE S | code | — | 27 | — |
-| 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 20 | — |
+| 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 21 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |
 | 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 9 | — |
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |
-| 558 | RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS U | code | — | 3 | — |
+| 558 | RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS U | code | — | 5 | — |
 | 559 | OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de tr | aucune | — | 0 | — |

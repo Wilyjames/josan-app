@@ -878,7 +878,7 @@ const kv = {
         prioritaet: "info",
         ...ohneAnrufFelder(n),   // 06.11.2026 · anrufen-glocke (B) : jamais dans state:notifv2
       };
-      const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      if (/^dokument_(ablauf|geloescht|unklar|ungueltig|wiederhergestellt)$/.test(String(neu.typ || "")) || /^(dok-ablauf-ma|dok-ablauf|dok-pruefung|dokument-geloescht):|^dokument-zurueck-/.test(String(neu.id || ""))) return neu; const alt = await sGet(KV_NOTIF_V2_KEY, []);   // DROITS-FUITES tour 3 (M-2) : la cloche d'une pièce ne part jamais dans la copie KV (lue en entier) — table seule ; le serveur la retire aussi (trg_13_notifv2_ohne_stueck)
       let vorhandenGeaendert = false;
       let vorhanden = null;
       if (n && n.id) {

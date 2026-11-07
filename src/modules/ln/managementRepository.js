@@ -278,8 +278,12 @@ export async function lnAblehnungEskalieren({
   if (!key) return null;
   const ort = [sauber(baustelle), sauber(datum)].filter(Boolean).join(" · ") || "Baustelle";
   const titel = `LN abgelehnt: ${ort}`;
+  // LAUF 4 ln-l123 L-3 — LE TOUR DANS LE TEXTE : un second refus au même motif
+  // écrivait la même cloche à l'identique, qui gardait son « lu » ; l'Einsatzleitung
+  // n'était pas réalertée. Le premier refus garde son texte d'avant.
   const text = `${titel}${sauber(motiv) ? " · Grund: " + sauber(motiv) : ""}`
-    + `${sauber(wer) ? " · " + sauber(wer) : ""}`;
+    + `${sauber(wer) ? " · " + sauber(wer) : ""}`
+    + `${+anzahl > 1 ? ` · ${+anzahl}×` : ""}`;
   // ① les deux cloches ciblées — elles disent LE FAIT, pas une consigne.
   for (const drole of LN_ABLEHNUNG_EMPFAENGER) {
     try {
@@ -577,7 +581,9 @@ const _lnManagementRepositoryRoh = {
           id: `ln-abgelehnt:${key}`,
           titel: ttFor(L, "Leistungsnachweis abgelehnt"),
           text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${baustelle || ""}`
-            + `${motiv ? " — " + motiv : ""}`,
+            + `${motiv ? " — " + motiv : ""}`
+            // LAUF 4 ln-l123 L-3 — le tour : le second refus au même motif réveille le Sakra.
+            + `${+anzahl > 1 ? ` (${+anzahl}×)` : ""}`,
           ziel: { tab: "antr", bereich: "ln" },
         });
       // Escalade : au-delà du seuil, ce n'est plus une affaire entre deux
@@ -1109,6 +1115,7 @@ const _lnManagementRepositoryRoh = {
     const alt = (z || {})[belegId];
     if (!alt) throw new Error("Zuordnung nicht gefunden");
     if (!alt.automatisch || alt.status === "freigegeben") return alt;   // déjà humaine
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : libérer rend la proposition COMPTABLE — un mois clos n'en reçoit plus
     // 16.10.2026 · BUGS-947 S159-7 — LA NOTE DU RATTACHEMENT N'EST PAS UN
     // STATUT. `note: "Freigegeben"` écrasait le texte que la Zuordnung
     // automatique avait écrit pour EXPLIQUER son choix (§94 : « plusieurs
@@ -1167,6 +1174,7 @@ const _lnManagementRepositoryRoh = {
     const altZu = (z || {})[belegId];
     if (altZu && altZu.baustelleKey === baustelleKey
       && String(altZu.note || "") === String(note || "")) return { zuordnung: z, rec: altZu };
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     // Un geste humain EST la décision : il vaut tout de suite, sans libération.
     const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
       von: akteur || "LN-Management", ts: new Date().toISOString() };
@@ -1220,6 +1228,7 @@ const _lnManagementRepositoryRoh = {
       && altMehr.ziele.every((x, i) => x.baustelleKey === ziele[i].baustelleKey)
       && String(altMehr.note || "") === String(note || "");
     if (gleicheZiele) return { zuordnung: z, rec: altMehr };
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     const rec = {
       ziele: ziele.map((x) => ({ baustelleKey: x.baustelleKey, baustelle: x.baustelle || "" })),
       note: note || "", modus: modus === "anr" ? "anr" : "zeitraum", anr: anr || null,
@@ -1245,6 +1254,7 @@ const _lnManagementRepositoryRoh = {
     // 17.09.2026 (Gate Sweep ⑦) — rien à défaire deux fois : si l'attribution
     // n'existe plus, le second clic repart sans écrire ni tracer.
     if (!(z || {})[belegId]) return { zuordnung: z || {} };
+    await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     const { zuordnung: neu } = await zuordnungAendern(belegId, (frisch) => (frisch ? null : undefined)); // 27.10.2026 (audit, défaut 8) : retirée dans la file de la clé, sur l'état relu
     // (les autres attributions sont celles qu'on vient de relire :
     //  une pose simultanée du Kraftstoff n'est plus effacée)

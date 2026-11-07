@@ -125,7 +125,9 @@ const zaehle = (wert) => {
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || !NACH_R35.some((m) => f === m)) await spielen(db, f);
+  // droits-fuites B2 (20261106120500) se greffe sur app_state_eigen_schreiben de r35 et LÈVE si le motif manque
+  // (tour 3, M-3) : le monde sans r35 la laisse de côté, comme r35.
+  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql" || f === "20261106120520_droits_fuites_probe_lotb_angleichen.sql" || f === "20261106140300_glocke_meldungen_zwei_masken.sql")) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -281,8 +283,9 @@ describe("r35 · MA nur eigene Zeilen — Schreiben über die Projektion verlier
   });
 
   it("ln : der eigene Kasten ; die anderen Kästen bleiben", async () => {
-    await schreibt("state:ln", (w) => ({ ...w, "KW44|0|0": { ...w["KW44|0|0"], st: "neu" } }));
-    expect(await A.voll("state:ln")).toEqual({ ...WERTE["state:ln"], "KW44|0|0": { ...WERTE["state:ln"]["KW44|0|0"], st: "neu" } });
+    // LAUF 4 ln-l123 L-1 (20261107192500) : le MA ne pose que « hochgeladen » (garde de contenu state:ln).
+    await schreibt("state:ln", (w) => ({ ...w, "KW44|0|0": { ...w["KW44|0|0"], st: "hochgeladen" } }));
+    expect(await A.voll("state:ln")).toEqual({ ...WERTE["state:ln"], "KW44|0|0": { ...WERTE["state:ln"]["KW44|0|0"], st: "hochgeladen" } });
   });
 
   it("material : die eigene Rückgabe ; fremde Bewegungen behalten Person, Notiz ; Rückgaben, Journal, Entscheidungen bleiben", async () => {

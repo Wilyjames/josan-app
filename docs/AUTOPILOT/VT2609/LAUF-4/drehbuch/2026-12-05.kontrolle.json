@@ -1374,7 +1374,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "kasten.duplizieren",
+     "anker": "einsatzleiter-plan-kasten-dupliquer",
      "ort": "Wochenplan › Kasten dupliquer"
     }
    ],
@@ -1408,10 +1408,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
    "rezept": {
     "schirm": "plan",
-    "anker": [
-     "kasten.duplizieren"
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-dupliquer"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
@@ -1608,7 +1608,7 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1251",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b5",
+    "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
     "basis": {
      "art": "rest",
@@ -1692,7 +1692,7 @@
    "tor": "chatRepository.nachrichtBearbeiten",
    "torOrt": "src/modules/chat/repository.js:1243",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b5",
+    "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
     "michId": "m07",
@@ -1778,7 +1778,7 @@
    "tor": "chatRepository.nachrichtZuruecknehmen",
    "torOrt": "src/modules/chat/repository.js:1247",
    "eingabe": {
-    "konvId": "b_23-11-29-11-26_b5",
+    "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
     "grund": "LAUF 4, essai : message posté dans le mauvais fil",
@@ -2024,7 +2024,7 @@
    }
   },
   {
-   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.antworten#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:22",
    "akteur": {
@@ -2032,9 +2032,249 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:98)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.antworten (src/modules/dispoteam/nachrichtenRepository.js:191)",
+   "tor": "dispoNachrichtenRepository.antworten",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:191",
+   "eingabe": {
+    "id": "dm-frage-lauf4-01",
+    "wert": "Ja",
+    "wer": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Frage reçue › Ja / Nein / la réponse"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.antworten",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.antworten|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.antworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.antworten : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.antworten : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Frage reçue › Ja / Nein / la réponse »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:23",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeAbgelehnt (src/modules/dispoteam/nachrichtenRepository.js:230)",
+   "tor": "dispoNachrichtenRepository.aufgabeAbgelehnt",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:230",
+   "eingabe": {
+    "id": "dm-aufg-lauf4-03",
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Aufgabe d'un expéditeur sans droit › « Nicht übernommen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeAbgelehnt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeAbgelehnt|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeAbgelehnt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeAbgelehnt : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeAbgelehnt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe d'un expéditeur sans droit › « Nicht übernommen » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeErledigt (src/modules/dispoteam/nachrichtenRepository.js:204)",
+   "tor": "dispoNachrichtenRepository.aufgabeErledigt",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:204",
+   "eingabe": {
+    "id": "dm-aufg-lauf4-01",
+    "wer": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Aufgabe › « Erledigt »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.aufgabeErledigt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.aufgabeErledigt|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.aufgabeErledigt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeErledigt : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeErledigt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe › « Erledigt » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:25",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.aufgabeVermerken (src/modules/dispoteam/nachrichtenRepository.js:232)",
    "tor": "dispoNachrichtenRepository.aufgabeVermerken",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:98",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:232",
    "eingabe": {
     "id": "dm-empf-lauf4-01",
     "aufgabeId": "<id rendu par koordinationRepository.todoSpeichern pour dm-empf-dm-empf-lauf4-01>",
@@ -2068,7 +2308,7 @@
      "porte": "dispoNachrichtenRepository.aufgabeVermerken",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:138",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2103,17 +2343,98 @@
    }
   },
   {
-   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:23",
+   "uhr": "2026-12-05T18:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.erinnerungAbsagen (src/modules/dispoteam/nachrichtenRepository.js:216)",
+   "tor": "dispoNachrichtenRepository.erinnerungAbsagen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:216",
+   "eingabe": {
+    "id": "dm-erin-lauf4-01",
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › une Erinnerung planifiée › « Absagen »"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.erinnerungAbsagen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.erinnerungAbsagen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.erinnerungAbsagen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.erinnerungAbsagen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.erinnerungAbsagen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Erinnerung planifiée › « Absagen » »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:27",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.gelesen (src/modules/dispoteam/nachrichtenRepository.js:115)",
    "tor": "dispoNachrichtenRepository.gelesen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:79",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:115",
    "eingabe": {
     "ich": "marek.wolf@josan.app",
     "ids": [
@@ -2149,7 +2470,7 @@
      "porte": "dispoNachrichtenRepository.gelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:138",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2183,17 +2504,99 @@
    }
   },
   {
-   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.reagieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:24",
+   "uhr": "2026-12-05T18:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:57)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.reagieren (src/modules/dispoteam/nachrichtenRepository.js:162)",
+   "tor": "dispoNachrichtenRepository.reagieren",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:162",
+   "eingabe": {
+    "id": "dm-lauf4-01",
+    "emoji": "👍",
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › un message › appui long › 👍"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.reagieren",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.reagieren|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.reagieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.reagieren : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.reagieren : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › un message › appui long › 👍 »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:29",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.senden (src/modules/dispoteam/nachrichtenRepository.js:85)",
    "tor": "dispoNachrichtenRepository.senden",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:57",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:85",
    "eingabe": {
     "id": "dm-lauf4-01",
     "von": "marek.wolf@josan.app",
@@ -2233,7 +2636,7 @@
      "porte": "dispoNachrichtenRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:138",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2258,7 +2661,7 @@
     "anker": [
      "dispoteam.senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:233 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/dispoteam/components/DispoTeamPanel.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.senden : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ➤ »"
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
@@ -2272,15 +2675,15 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:25",
+   "uhr": "2026-12-05T18:30",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:88)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.uebernehmen (src/modules/dispoteam/nachrichtenRepository.js:124)",
    "tor": "dispoNachrichtenRepository.uebernehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:88",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:124",
    "eingabe": {
     "alt": [],
     "neu": [
@@ -2328,7 +2731,7 @@
      "porte": "dispoNachrichtenRepository.uebernehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:138",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2364,25 +2767,26 @@
   {
    "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:26",
+   "uhr": "2026-12-05T18:31",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.zuruecknehmen (src/modules/dispoteam/nachrichtenRepository.js:111)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.zuruecknehmen (src/modules/dispoteam/nachrichtenRepository.js:136)",
    "tor": "dispoNachrichtenRepository.zuruecknehmen",
-   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:111",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:136",
    "eingabe": {
     "id": "dm-lauf4-01",
-    "ich": "marek.wolf@josan.app",
-    "opt": {
-     "grund": "LAUF 4, essai : falscher Empfänger"
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
     },
+    "grund": "LAUF 4, essai : au mauvais collègue",
     "basis": {
-     "art": "rest",
+     "art": "rpc",
      "tabelle": "app_state",
-     "methode": "PATCH",
+     "methode": "POST",
      "filter": {
       "key": "eq.state:dispomsgs"
      }
@@ -2397,8 +2801,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
-     "anker": "dispoteam.zuruecknehmen.dm-lauf4-01",
-     "ort": "Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen"
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team › un collègue › mon message › « Zurücknehmen » (motif Pflicht)"
     }
    ],
    "kontrollen": [
@@ -2409,7 +2813,7 @@
      "porte": "dispoNachrichtenRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:138",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2431,10 +2835,87 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zuruecknehmen : refus",
    "rezept": {
     "schirm": "msgs",
-    "ankerVorschlag": [
-     "dispoteam.zuruecknehmen.dm-lauf4-01"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zuruecknehmen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › Gespräch › ma bulle › Zurücknehmen » ; ancre non trouvée dans le code : « dispoteam.zuruecknehmen.dm-lauf4-01 » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zuruecknehmen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › mon message › « Zurücknehmen » (motif Pflicht) »"
+   },
+   "nach": [
+    "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zustellen#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:32",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoNachrichtenRepository.zustellen (src/modules/dispoteam/nachrichtenRepository.js:154)",
+   "tor": "dispoNachrichtenRepository.zustellen",
+   "torOrt": "src/modules/dispoteam/nachrichtenRepository.js:154",
+   "eingabe": {
+    "ich": {
+     "email": "marek.wolf@josan.app",
+     "name": "Marek Wolf"
+    },
+    "basis": {
+     "art": "rpc",
+     "tabelle": "app_state",
+     "methode": "POST",
+     "filter": {
+      "key": "eq.state:dispomsgs"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Kopfleiste › Dispo-Team (la réception se pose seule, à l'ouverture ou au signal)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "dispoNachrichtenRepository.zustellen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/dispoteam/nachrichtenRepository.js:256",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "nachrichten"
+    }
+   ],
+   "deckt": [
+    "kontrolle:dispoNachrichtenRepository.zustellen|LIVE RIGHT REMOVED",
+    "tor:dispoNachrichtenRepository.zustellen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zustellen : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zustellen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team (la réception se pose seule, à l'ouverture ou au signal) »"
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|einsatzleiter#kontrolle"
@@ -2448,7 +2929,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|einsatzleiter#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:27",
+   "uhr": "2026-12-05T18:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2506,17 +2987,23 @@
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.reaktivieren#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|chatRepository.senden#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.antworten#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.gelesen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.reagieren#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.senden#kontrolle",
     "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.uebernehmen#kontrolle",
-    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle"
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+    "2026-12-05|einsatzleiter|recht-entzogen|dispoNachrichtenRepository.zustellen#kontrolle"
    ]
   },
   {
    "id": "2026-12-05|master|rechte-entzug|nichtkonformitaet_massnahme|qm#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2566,7 +3053,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:35",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2652,7 +3139,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2741,7 +3228,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2827,7 +3314,7 @@
   {
    "id": "2026-12-05|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
+   "uhr": "2026-12-05T18:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2912,7 +3399,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nichtkonformitaet_massnahme|qm#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -2968,7 +3455,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:34",
+   "uhr": "2026-12-05T18:40",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3036,7 +3523,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:35",
+   "uhr": "2026-12-05T18:41",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3106,7 +3593,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:36",
+   "uhr": "2026-12-05T18:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3182,7 +3669,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:37",
+   "uhr": "2026-12-05T18:43",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3248,7 +3735,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:38",
+   "uhr": "2026-12-05T18:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3321,7 +3808,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:39",
+   "uhr": "2026-12-05T18:45",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -3490,7 +3977,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:40",
+   "uhr": "2026-12-05T18:46",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -3573,7 +4060,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:41",
+   "uhr": "2026-12-05T18:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3661,7 +4148,7 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:42",
+   "uhr": "2026-12-05T18:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -3737,7 +4224,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:43",
+   "uhr": "2026-12-05T18:49",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -3825,7 +4312,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:44",
+   "uhr": "2026-12-05T18:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3924,7 +4411,7 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:45",
+   "uhr": "2026-12-05T18:51",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

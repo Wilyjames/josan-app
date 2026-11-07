@@ -54,7 +54,7 @@ describe("n°6 — eine Rentabilität, die der Statistik", () => {
 
   it("der Cockpit-Trend liest die Statistik, Woche für Woche", () => {
     expect(APP).not.toContain("return G.valid.filter(e=>e.wi===i).reduce((s,e)=>s+(G.erloes[e.id]||0)-(G.lohnBy[e.id]||0)-(G.fuelBy[e.id]||0),0);});}");
-    expect(APP).toContain("const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden});");
+    expect(APP).toContain("const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden,befund});");   // LAUF 4 · R2 : le Zeitbefund suit
     expect(APP).toContain("Details in der Statistik (Rentabilität je Baustelle).");
   });
 });

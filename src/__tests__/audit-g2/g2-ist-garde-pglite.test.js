@@ -11,6 +11,7 @@ import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { verborgenFuer, teilAendern } from "../droits-fuites/_teil-schreiben.js";
 
 const MIGRATION = "20261104080000_audit_g2_ist_garde_und_person.sql";
 const EMRE = "00000000-0000-4000-8000-0000000a0201", EL = "00000000-0000-4000-8000-0000000a0202";
@@ -23,7 +24,9 @@ const WOCHE = { tag: "KW45", monday: "2026-11-02T00:00:00.000Z", blocks: [
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== MIGRATION) await spielen(db, f);
+  // 06.11.2026 · R1/ZF-06 (B.r1) : 20261107137500 redéfinit la MÊME garde (déplacement pur) et
+  // rapporte donc aussi la règle G2-005 ; le monde « sans la migration » la saute aussi.
+  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && !String(f).includes("20261107137500_r1_ist_garde_reine_verschiebung"))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -41,6 +44,9 @@ async function bauen(mitFix) {
     try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
   };
   const ist = async (sub, k, wert) => {
+    // DROITS-FUITES B1 (06.11.2026) : la ligne cachée au Mitarbeiter, le client écrit sur SA part.
+    if (await verborgenFuer(db, (fn) => als(sub, fn), "state:ist"))
+      return teilAendern(db, (fn) => als(sub, fn), "state:ist", (t) => ({ ...(t || {}), [k]: wert }));
     const [z] = await q("select value, version from public.app_state where key = 'state:ist'");
     const neu = { ...JSON.parse(z.value), [k]: wert };
     try {

@@ -32,7 +32,7 @@
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
@@ -147,13 +147,17 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(await W.psr()).toEqual(W.SH.psr);
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
-    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
+    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
+    // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
+    // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
+    const NACH_STICHTAG_ENGER = ["state:notation"];
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
+    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain("de ses propositions");
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
     expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"])).sort())
-      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung"]);   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)
+      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)
     expect(sch["C1.d.2"]).toEqual(W.S27.schalter["C1.d.2"]);
     expect(sch["C1.d.5"]).toEqual(W.S27.schalter["C1.d.5"]);
   });

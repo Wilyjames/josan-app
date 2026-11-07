@@ -6,7 +6,7 @@
   "tor": 45,
   "admin_fest": 14,
   "empfaenger": 61,
-  "kein_recht": 21,
+  "kein_recht": 24,
   "standardliste": 29,
   "zuordnung": 19
  },
@@ -2203,6 +2203,36 @@
    ],
    "einordnung": "kein_recht",
    "notiz": "AUD-BACK-G6-002 suite (20261104120000) : « material » est ici une FAMILLE de colonnes du plan (plan_spalten_rechte), pas un rôle ; le droit vient de plan_spalten_rechte / trg_00_spalten_check"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#konstante#GEMEINSAME_ROLLEN = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/reparatur/r8Testkonten.js:21",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(p.drole)#1",
+   "art": "verwendung",
+   "ort": "src/lib/reparatur/r8Testkonten.js:29",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+  },
+  {
+   "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/lib/reparatur/r8Testkonten.js:29",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
   }
  ],
  "nachtraege": [
@@ -2223,6 +2253,12 @@
    "basis": "audit/integration-20261104 (train 8)",
    "stellen": 1,
    "grund": "AUD-BACK-G6-002 : famille de colonnes « material » dans audit_b_plan_woche_familie_fehlt — pas une Berechtigung (kein_recht)"
+  },
+  {
+   "am": "2026-11-07",
+   "basis": "k3/deploy-t24d (train 24, coordinateur A.t24)",
+   "stellen": 3,
+   "grund": "R8 r8Testkonten.js : GEMEINSAME_ROLLEN (master, chefin) exclut les comptes communs de l’archivage des comptes test — kein_recht"
   }
  ]
 }

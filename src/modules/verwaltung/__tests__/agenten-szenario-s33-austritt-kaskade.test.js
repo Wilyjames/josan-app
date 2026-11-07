@@ -144,8 +144,11 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   it("④ Unterkunft : une fin ne précède JAMAIS le début (la garde de `freigeben`)", async () => {
     await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-07-01", "Banc: Austritt");
     const [u] = await unterkunftRepository.liste();
-    expect(u.belegungen.find((x) => x.id === "b-s33-1").bis,
-      "une occupation qui n'a jamais eu lieu fausse les nuits, donc les euros").toBe("2026-08-01");
+    // AUDIT-KOSTEN K14 (06.11.2026, lot unterkunft-f2) : borné à son début, le séjour futur gardait UNE nuit
+    // fantôme (08-01→08-01) — celle même que ce banc interdit. Il se retire, tracé ; aucune fin avant un début.
+    expect(u.belegungen.find((x) => x.id === "b-s33-1"),
+      "une occupation qui n'a jamais eu lieu fausse les nuits, donc les euros").toBeUndefined();
+    expect(u.belegungen.every((x) => !x.bis || x.bis >= x.von)).toBe(true);
   });
 
   it("⑤ Material : RIEN ne se rend tout seul — le stock ne bouge pas d'un gramme", async () => {

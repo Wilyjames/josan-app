@@ -9,6 +9,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { ZEIGER_ROLLEN } from "../../../lib/dokument/register.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 
 export default function ZielWahl({ stueck, kandidaten = [], onPlan, onSchliessen }) {
   const [zielKey, setZielKey] = useState("");
@@ -28,22 +29,22 @@ export default function ZielWahl({ stueck, kandidaten = [], onPlan, onSchliessen
         ? <div className="empty vw-leer">{tt("Nicht gemessen: das Datencenter kennt noch keine Ziele (Personal, Fuhrpark, Plan nicht gelesen).")}</div>
         : <>
           <label className="field"><span>{tt("Ziel")}</span>
-            <select className="inp" value={zielKey} onChange={(e) => setZielKey(e.target.value)} data-anker="datencenter.zielwahl.ziel">
+            {/* Wortlaut 459 : la liste de la maison. Elle ne prend pas d'<optgroup> (JosanWahl.jsx, en-tête) :
+                la nature de la cible (Personal, Fahrzeug, Baustelle) précède donc chaque nom, dans le même ordre. */}
+            <JosanWahl className="inp" aria-label={tt("Ziel")} value={zielKey} onChange={(e) => setZielKey(e.target.value)} data-anker="datencenter.zielwahl.ziel">
               <option value="">{tt("— bitte wählen —")}</option>
-              {gruppen.map(([art, liste]) => (
-                <optgroup key={art} label={tt(ZIEL_ART_LABEL[art] || art)}>
-                  {liste.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}
-                </optgroup>
-              ))}
-            </select></label>
+              {gruppen.flatMap(([art, liste]) => liste.map((k) => (
+                <option key={k.key} value={k.key}>{tt(ZIEL_ART_LABEL[art] || art) + " · " + k.label}</option>
+              )))}
+            </JosanWahl></label>
           <label className="field"><span>{tt("Bedeutung")}</span>
-            <select className="inp" value={rolle} onChange={(e) => setRolle(e.target.value)} data-anker="datencenter.zielwahl.rolle">
+            <JosanWahl className="inp" aria-label={tt("Bedeutung")} value={rolle} onChange={(e) => setRolle(e.target.value)} data-anker="datencenter.zielwahl.rolle">
               <option value="">{tt("— bitte wählen —")}</option>
               {ZEIGER_ROLLEN.map((r) => <option key={r} value={r}>{tt(ZEIGER_ROLLE_LABEL[r] || r)}</option>)}
-            </select></label>
+            </JosanWahl></label>
           <div className="dc-akt">
             <button type="button" className="btn-prim sm dc-tap" data-anker="datencenter.zielwahl.plan"
-              disabled={!zielKey || !rolle} onClick={() => onPlan && onPlan({ zielKey, rolle })}>{tt("Plan ansehen")}</button>
+              disabled={!zielKey || !rolle} title={!zielKey || !rolle ? tt("Erst Ziel und Bedeutung wählen.") : ""} onClick={() => onPlan && onPlan({ zielKey, rolle })}>{tt("Plan ansehen")}</button>
           </div>
         </>}
     </section>

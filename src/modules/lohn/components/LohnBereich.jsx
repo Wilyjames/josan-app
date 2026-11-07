@@ -58,7 +58,7 @@ import { verwaltungRepository } from "../../verwaltung/repository.js";
 // 11.09.2026 — l'ecran et la porte lisent LA MEME regle du mois travaille
 // (voir le bloc de `lohnSperren`). `nichtPlanbar` n'a plus de lecteur ici : il
 // jugeait l'homme AUJOURD'HUI, la paie juge le mois qui a ete fait.
-import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
+import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
 // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) : la table des
 // Stundensätze (STUNDENSÄTZE JE MITARBEITER & FUNKTION) rendait les mêmes
 // treize colonnes pour tout le monde, et la cellule du nom ne disait jamais
@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js";   // EXT-15 · B-13 (K1E-17)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -326,7 +326,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // signal visible d'absences PAYÉES.
 // 04.11.2026 · AUD-D16-G5-012 : la fonction vit dans ../lohnMonatQuelle.js (la sous-vue
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
-export { kategorienJeMaBauer };
+export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
@@ -460,11 +460,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // point « Ist-Zeiten entschieden » affichait donc toujours ✓ — un feu
   // vert qui ne regardait rien. Une Ist-Zeit non tranchée porte `st:"offen"` ;
   // on ne compte que celles du mois affiché.
-  const offeneIstZeiten = useMemo(() => {
-    const imMonat = new Set(einsaetze
-      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => e.id));
+  const offeneIstZeiten = useMemo(() => {   // 06.11.2026 · ZF-04 : UNE règle pour les deux clôtures, `istUnentschieden` (zeitbefund/logic.js) — « offen », ou des heures sans « ok » ≠ plan (Präsenz-Kontrolle, anciennes cases) ; `st === "offen"` seul les laissait hors du point
+    const imMonat = new Map(einsaetze
+      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => [e.id, e]));
     return Object.entries(ist || {})
-      .filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;
+      .filter(([id, r]) => r && imMonat.has(id) && istUnentschieden({ ist: r, plan: { von: imMonat.get(id).von, bis: imMonat.get(id).bis } })).length;
   }, [ist, einsaetze, mk]);
   // CORRECTION 08.08 (S001) : `lnState` n'était PAS transmis. Il valait donc
   // `{}` et aucun Leistungsnachweis n'était jamais retrouvé : le point
@@ -673,7 +673,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  porte). Le filtre « seulement ceux qui ont une ligne ce mois » reste :
   //  c'est `imMonat` qui le porte, et il n'a pas bougé.
   // ============================================================
-  const lohnSperren = useMemo(() => {
+  const medTakt = medizinStand(); const lohnSperren = useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait la carte
     const vw = vwQ.data;
     if (!vw) return new Map();
     // Les identités qui portent une ligne de paie dans le mois affiché — la
@@ -687,13 +687,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       if (!m || !imMonat.has(m.id)) continue;
       const docs = (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
       const p = maPlanbarFuerEinsaetze(docs, vw.dokumentTypen,
-        gearbeiteteFunktionen(res, m.id, m.name), sd, jetzt);
+        gearbeiteteFunktionen(res, m.id, m.name), sd, jetzt, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
       if (p.planbar) continue;
       eintraege.push([m.id, { name: m.name, gruende: p.gruende,
         gesperrteFunktionen: p.gesperrteFunktionen, alleFunktionen: p.alleFunktionen }]);
     }
     return new Map(eintraege);
-  }, [vwQ.data, sd, res]);
+  }, [vwQ.data, sd, res, medTakt]);
 
   // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le
   // bloc Monatsabschluss plus bas — un seul enregistrement lu, une seule
@@ -837,7 +837,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  l'Excel la posent depuis 16 h (décision 27), et chacun refait sa ligne
   //  « Summe » sur les seules lignes qu'il emporte.
   // ============================================================
-  const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
+  const istFreiFuerExport = (name, A = null) => istFreigegeben(freigaben, mk, maIdVon(name), A);   // L-M8 : une Freigabe périmée (Brutto changé) ne sort pas « freigegeben »
 
   // ============================================================
   //  16.10.2026 · BUGS-947 (S165-6) — LES TROIS PORTES CSV PORTENT LE MÊME
@@ -1226,7 +1226,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
                       sd={sd} konstatOffen={konstatJeName[namensSchluessel(A.name)] || 0} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
                       austritt={austrittsDatum(sd, A.name)}
-                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
+                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name), A)}
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)}

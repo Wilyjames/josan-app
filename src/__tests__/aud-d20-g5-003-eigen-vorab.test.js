@@ -78,7 +78,7 @@ beforeEach(async () => {
   S.setDemo(false);
   DB.rows.set(FUEL, { value: JSON.stringify({ voll: FUEL }), version: 3, updated_at: "2026-11-04T08:00:00.000Z" });
   DB.rows.set(MSGS, { value: JSON.stringify({ voll: MSGS }), version: 5, updated_at: "2026-11-04T08:00:00.000Z" });
-  DB.rows.set("state:conf", { value: JSON.stringify({ c: 1 }), version: 1, updated_at: "2026-11-04T08:00:00.000Z" });
+  DB.rows.set("state:abschluss", { value: JSON.stringify({ c: 1 }), version: 1, updated_at: "2026-11-04T08:00:00.000Z" });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
@@ -86,7 +86,7 @@ describe("AUD-D20-G5-003 — la part du Mitarbeiter part avec la ligne", () => {
   it("① Mitarbeiter : la part part AVANT la réponse des lignes, une seule fois, même résultat", async () => {
     DB.ma = true; ls.set("josan:letzteRolle", "mitarbeiter");
     let los; DB.halt = new Promise((r) => { los = r; });
-    const p = S.sGetViele([FUEL, MSGS, "state:conf"], null);
+    const p = S.sGetViele([FUEL, MSGS, "state:abschluss"], null);
     for (let i = 0; i < 20 && !DB.log.includes("teil:start"); i++) await new Promise((r) => setTimeout(r, 0));
     expect(DB.log).toContain("zeilen:start");
     expect(DB.log).not.toContain("zeilen:ende");
@@ -95,7 +95,7 @@ describe("AUD-D20-G5-003 — la part du Mitarbeiter part avec la ligne", () => {
     const o = await p;
     expect(o[FUEL]).toEqual({ teil: FUEL });
     expect(o[MSGS]).toEqual({ teil: MSGS });
-    expect(o["state:conf"]).toEqual({ c: 1 });
+    expect(o["state:abschluss"]).toEqual({ c: 1 });
     expect(ohneTuer().filter(([n]) => n.startsWith("app_state_eigen"))).toEqual([["app_state_eigen_viele_lesen", [FUEL, MSGS]]]);
   });
 

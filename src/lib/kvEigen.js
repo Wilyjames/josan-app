@@ -26,6 +26,8 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
+  // notation-brett 07.11.2026 — Schwarzes Brett : sa Zielgruppe, sa signature (20261107132600)
+  "state:anschlaege", "state:anschlag_lesungen",
   // 27.10.2026 — Anträge (MA : les siens, l'absence des autres), dispoprofiles (20261027040770)
   "state:antraege", "state:sonstige_antraege", "state:dispoprofiles",
   // 27.10.2026 — Personalakte pour personal.akte_lesen : sans santé ni € (20261027040820)
@@ -35,7 +37,13 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
   "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
   // Hotfix 03.11.2026 — Tankbeleg-Zuordnung : die Dispo liest die Zeile, der MA nur seine Belege (20261103160000)
-  "state:tankbelegzuordnung"]);
+  "state:tankbelegzuordnung",
+  // LAUF 4 ln-l123 L-2 — Kanal SAKRA, LN-Klärung, LN-Anfragen : le MA lit ce qui le regarde (20261107192600)
+  "state:sakrakanal", "state:lnklaerung", "state:lnanfragen",
+  // KV-DROITS 06.11.2026 — Unterkunft (ses séjours) et Hinweise (ses Kästen) : la décision de 20261103180000 (20261108100000)
+  "state:unterkunft", "state:hinweise",
+  // DROITS-FUITES B1 06.11.2026 — le Mitarbeiter ne lit que ses lignes (20261106120000)
+  "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);

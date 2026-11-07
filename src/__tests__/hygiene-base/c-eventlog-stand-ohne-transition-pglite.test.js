@@ -9,7 +9,7 @@
 //   ③ suppression d'une tranche, recomptée ;
 //   ④ le chemin incrémental (josan.eventlog_stand_inkrementell = txid) : aucun
 //     recomptage, et rien ne traîne jusqu'à l'instruction suivante ;
-//   ⑤ structure : aucune table de transition sur app_state, 53 déclencheurs ;
+//   ⑤ structure : aucune table de transition sur app_state, 59 déclencheurs (53 + 6 du train 24) ;
 //     écrire une autre clé ne pose aucune marque ; la marque d'une tranche est
 //     consommée dans la même instruction.
 //   c8 un UPDATE qui renomme une clé en tranche est compté ; c9 un recomptage en panne
@@ -100,10 +100,15 @@ describe("C · même compteur, sans table de transition", () => {
     expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
   });
 
-  it("⑤ structure : 0 table de transition, 56 déclencheurs (dont 3 garde dispomsgs, 20261106150400) ; une autre clé ne pose aucune marque", async () => {
+  it("⑤ structure : 0 table de transition, 62 déclencheurs ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
-    expect(t).toEqual({ n: 56, tr: 0, instr: 1 });   // 53 + 3 garde dispomsgs (ligne, sans transition)
+    // Train 24 · 07.11.2026 : 53 → 62. Trois viennent de la prod (dispoteam 20261106150400, garde dispomsgs, ligne sans transition) :
+    // trg_00_dispomsgs_garde, trg_00_dispomsgs_garde_neu, trg_00_dispomsgs_garde_weg ; et six déclencheurs posés par des lots acceptés, chacun nommé :
+    // trg_13_notifv2_ohne_stueck (droits-fuites 20261106120500), trg_16_d4_datei_autor et
+    // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
+    // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
+    expect(t).toEqual({ n: 62, tr: 0, instr: 1 });
     const ta = (await alt.query(`select count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr
       from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
     expect(ta.tr).toBe(3);   // l'ancien monde, pour que ⑤ prouve quelque chose

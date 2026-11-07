@@ -142,7 +142,7 @@ beforeEach(async () => {
   S = await import("../storage.js");
   S.setDemo(false);
   DB.rows.set(FUEL, { value: JSON.stringify(VOLL), version: 3, updated_at: "2026-10-27T08:00:00.000Z" });
-  DB.rows.set("state:qualis", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
+  DB.rows.set("state:abschluss", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
@@ -181,16 +181,16 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     DB.ma = true; DB.ohneRpc = true;
     expect(await S.sGet(FUEL, { leer: true })).toEqual({ leer: true });
     DB.ohneRpc = false; DB.rpc.length = 0;
-    DB.rows.delete("state:qualis");
-    expect(await S.sGet("state:qualis", null)).toBeNull();
+    DB.rows.delete("state:abschluss");
+    expect(await S.sGet("state:abschluss", null)).toBeNull();
     expect(DB.rpc).toEqual([]);
   });
 
   it("⑤ la lecture groupée demande la part des clés partagées", async () => {
     DB.ma = true;
-    const o = await S.sGetViele([FUEL, "state:qualis"], null);   // r35 : state:material a désormais une part
+    const o = await S.sGetViele([FUEL, "state:abschluss"], null);   // r35 : state:material a désormais une part   // t24 : ni qualis (B1) ni hinweise (KV-DROITS) — state:abschluss, sans part
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
-    expect(o["state:qualis"]).toEqual({ inventar: [] });
+    expect(o["state:abschluss"]).toEqual({ inventar: [] });
     // 28.10.2026 · R3.5.5 EXT-27 H4 — Zusicherung angepasst : die gruppierte Lesung fragt die Part weiter GENAU
     // EINMAL, jetzt über die Bündel-Tür (je Schlüssel die Antwort von app_state_eigen_lesen) ; Ergebnis oben unverändert.
     expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_keys || a.p_key])).toEqual([["app_state_eigen_viele_lesen", [FUEL]]]);   // train-r35 28.10.2026 : r35-perf (la porte groupée, hors compte) × lohn-perf (state:qualis), les deux gardés
@@ -224,17 +224,18 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
   });
 
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
-    // 27.10.2026 — quatre migrations sèment la liste (+ 20261031138200, QCM C3 b : buerokonfig, bueroabschluss ; + 20261103160000 : tankbelegzuordnung) (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
+    // 27.10.2026 — quatre migrations sèment la liste (+ 20261031138200, QCM C3 b : buerokonfig, bueroabschluss ; + 20261103160000 : tankbelegzuordnung ; + 20261106120000 DROITS-FUITES B1 : ist, conf, conf2, verf, wa, qualis, durchfuehrung ; + 20261108100000 KV-DROITS : unterkunft, hinweise) (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
-      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180600", "20261029180700", "20261031138200", "20261103160000"].some((v) => f.startsWith(v)))
+      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180600", "20261029180700", "20261031138200", "20261103160000", "20261106120000", "20261107192600", "20261108100000"].some((v) => f.startsWith(v)))
       .flatMap((mig) => {
         const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
-        return [...teil.matchAll(/^\s*\('((?:state|app|plan):[a-z_:]+\*?)', '\{/gm)].map((m) => m[1]);
+        return [...teil.matchAll(/^\s*\('((?:state|app|plan):[a-z0-9_:]+\*?)', '\{/gm)].map((m) => m[1]);
       });
+    keys.push("state:anschlaege", "state:anschlag_lesungen");   // notation-brett 07.11 : 20261107132600 (eigen_spec par projektor, hors liste ci-dessus)
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
-    expect(eigenSchluessel("state:qualis")).toBe(false);
+    expect(eigenSchluessel("state:abschluss")).toBe(false);   // neutre : ni qualis (droits-fuites B1), ni hinweise (KV-DROITS), ni lnklaerung (ln-l123) — une clé sans part
     expect(eigenSchluessel("plan:week:KW44")).toBe(true);   // r35 : « plan:week:* », la famille
   });
 });

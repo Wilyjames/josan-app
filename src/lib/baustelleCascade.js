@@ -9,7 +9,7 @@ import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
-import { DUPLIKATION_SCHICHT_SPEICHER } from "./schichtSpeicher.js";
+import { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER } from "./schichtSpeicher.js";
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
 import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
@@ -606,7 +606,7 @@ export const DUPLIKATION_HINWEIS_SPEICHER = ["state:hinweise"];
 //  `b<bi>:t<d>[:p<pi>]`. 08.10.2026 (Wortlaut 456 ③) : la liste vit dans lib/schichtSpeicher.js,
 //  module léger sans import, pour que le repository des Bestätigungen la lise
 //  sans tirer toute la cascade. Une seule définition, réexportée ici.
-export { DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "./schichtSpeicher.js";
+export { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER, nachZeilenLoeschungReindexieren } from "./schichtSpeicher.js";
 
 /** Le décalage d'une insertion en `bi+1` : ce qui est avant ou à `bi` ne bouge
  *  pas, ce qui est après avance d'un rang. Écrit une seule fois. */
@@ -671,6 +671,20 @@ export function nachDuplikationReindexieren(plan, bi) {
       const neu = {};
       for (const [k, v] of Object.entries(wert || {}))
         neu[pipeKeyVerschieben(k, weekTag, index)] = refRecordVerschieben(v, weekTag, index);
+      out[name] = neu;
+      continue;
+    }
+    // ZF-06 bis (audit, 06.11.2026) — LES MAGASINS DE TERRAIN `<tag>_<bi>_<d>_<pi>`
+    // (state:ist / anwesen / psaq) n'étaient pas décalés : les Kästen après
+    // `bi` perdaient leurs heures réelles, et la COPIE lisait celles du Kasten
+    // qu'elle venait de pousser. Même décalage que les autres familles.
+    if (ZEILE_EINSATZ_SPEICHER.includes(name)) {
+      const neu = {};
+      for (const [k, v] of Object.entries(wert || {})) {
+        const ks = String(k);
+        const m = ks.startsWith(weekTag + "_") ? ks.slice(weekTag.length + 1).match(/^(\d+)(_\d+_\d+)$/) : null;
+        neu[m ? `${weekTag}_${nachDuplikation(m[1], index)}${m[2]}` : k] = v;
+      }
       out[name] = neu;
       continue;
     }

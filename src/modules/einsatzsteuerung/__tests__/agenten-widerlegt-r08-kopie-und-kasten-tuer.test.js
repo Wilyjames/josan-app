@@ -53,6 +53,10 @@ import { emptyBlock, weekEinsaetze, blockMitNeuenSids, wocheMitNeuenSids,
 // plus executer. Aucune assertion n'est affaiblie ; le monde grandit.
 import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
   DUPLIKATION_SCHICHT_SPEICHER } from "../../../lib/baustelleCascade.js";
+// 06.11.2026 · R1 / ZF-06 bis (B.r1) — `dupB` décale aussi state:ist/anwesen/psaq
+// (`ZEILE_EINSATZ_SPEICHER`) et rafraîchit l'écran par `setIst`/`setAnwesen`/`setPsaq`
+// (props de PlanEdit). Le monde grandit ; aucune assertion n'est affaiblie.
+import { ZEILE_EINSATZ_SPEICHER } from "../../../lib/schichtSpeicher.js";
 // 28.10.2026 · EXT-26 (3.5.4, Listen-Wache) — `dupB` ecrit la reindexation
 // par `duplikationSchreiben` (les cles de state:ln que le decalage retire
 // s'annoncent ; sinon trg_19_app_state_listen_wache refuse). C'est une
@@ -383,6 +387,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // du reindex ne se faisaient pas. Mesure : la sonde a compte 7 appels
       // une fois le nom injecte — la ligne est bien atteinte.
       setHinweise: () => {},
+      ZEILE_EINSATZ_SPEICHER, setIst: () => {}, setAnwesen: () => {}, setPsaq: () => {},   // R1 / ZF-06 bis
       // 16.10.2026 · BUGS-947 (train 2) — LE REINDEX PORTE DESORMAIS L'INDEX
       // DE LA SEMAINE, et son absence ne CRIAIT pas : la source levait
       // « wi is not defined » DANS le try du reindex, que la production

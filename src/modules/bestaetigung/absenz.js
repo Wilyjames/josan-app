@@ -16,7 +16,16 @@ import { sKey, schnappschuss } from "./logic.js";
  *  statusMap = wochenStatus(week, conf, conf2).
  *  istAbwesend(name, maId, isoTag) → raison (string) si absent, sinon falsy.
  *  maId(name) → id du Mitarbeiter (clé de state:verf). */
-export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId) {
+//  07.11.2026 · PS-05 (audit plan-schicht) — `grenze` = { geschlossen } :
+//  l'écrivain AUTOMATIQUE (abwesenheitAbgleichen, lancé à la lecture du
+//  Wochenplan) ne touche pas une Schicht d'un mois CLOS (`geschlossen(monat)`
+//  → true ; le repository la rend fail-closed) : une AU saisie après coup ne
+//  défait pas la paie d'un mois payé ; la corriger est un geste humain
+//  (réouverture du mois, Einsatzleitung). Une Schicht passée d'un mois OUVERT
+//  bascule toujours (Wortlaut A2, « une promesse ne survit pas à une
+//  absence » ; S053 : l'Einsatzleitung tranche après coup) — la paie de ce
+//  mois n'est pas encore faite. Sans `grenze` : détection pure, inchangée.
+export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, grenze = null) {
   if (!week || !statusMap || typeof istAbwesend !== "function") return [];
   const out = [];
   for (const e of weekEinsaetze(week)) {
@@ -24,6 +33,10 @@ export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId) {
     if ((statusMap.get(e.id) || {}).st !== "bestaetigt") continue; // seul le vert bascule
     const dd = week.monday ? dayDate(week.monday, e.tag) : null;
     const tagIso = dd ? isoDay(dd) : null;
+    if (grenze) {
+      if (!tagIso) continue;                                    // jour illisible : on ne touche pas
+      if (typeof grenze.geschlossen !== "function" || grenze.geschlossen(tagIso.slice(0, 7))) continue; // mois clos (fail-closed)
+    }
     const id = maId ? maId(e.name) : null;
     const grund = istAbwesend(e.name, id, tagIso);
     if (!grund) continue;

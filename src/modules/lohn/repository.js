@@ -56,7 +56,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
-import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
+import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js"; import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";   /* DROITS-FUITES B2 : le oui / non du serveur */ import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
@@ -163,10 +163,17 @@ export const freigabeSchluessel = (monat, mitarbeiterId) =>
 
 /** Lecture PURE (l'écran l'utilise sur la liste qu'il a déjà) : cet homme
  *  est-il libéré sur ce mois ? */
-export const istFreigegeben = (liste, monat, mitarbeiterId) => {
+export const istFreigegeben = (liste, monat, mitarbeiterId, zeile = null) => {
   const f = (liste || {})[freigabeSchluessel(monat, mitarbeiterId)];
-  return !!(f && f.status === FREIGEGEBEN);
+  return !!(f && f.status === FREIGEGEBEN) && !freigabeVeraltet(f, zeile);
 };
+// 06.11.2026 · AUDIT L-M8 (ECR-3) : UNE FREIGABE LIBÈRE UN MONTANT. Elle garde le Brutto qu'elle a libéré
+// (`brutto`, au centime) ; quand la ligne recalculée du mois (`zeile`, celle de berechneLohnMonat) dit un autre
+// Brutto, la Freigabe est PÉRIMÉE : la ligne ne sort plus comme « freigegeben » et une nouvelle Freigabe est
+// possible. Une Freigabe d'avant cette règle (sans `brutto`) ou une lecture sans ligne : rien ne change.
+const centime = (x) => Math.round(Number(((+x || 0) * 100).toPrecision(15)));
+export const freigabeVeraltet = (f, zeile) => !!(f && f.status === FREIGEGEBEN && f.brutto != null && zeile && zeile.brutto != null
+  && centime(zeile.brutto) !== centime(f.brutto));
 
 // ============================================================
 //  05.09.2026 · S24 — « UNE FREIGABE ACCORDÉE AVEC LE CADENAS AFFICHÉ »
@@ -519,10 +526,10 @@ const _lohnRepositoryRoh = {
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
     const typen = (vw && vw.dokumentTypen) || [];
-    const p = lohnRes
+    const urteil = () => (lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
-        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
-      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd);
+        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date(), { maId: ma.id })
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
@@ -591,13 +598,15 @@ const _lohnRepositoryRoh = {
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
-    if (alt && alt.status === FREIGEGEBEN) throw new Error(tt("Der Lohn ist bereits freigegeben"));
+    const zeileJetzt = ((lohnRes && lohnRes.rows) || []).find((A) => A && (A.maId === clean(mitarbeiterId) || (name && gleicherName(A.name, name)))) || null;   // L-M8
+    if (alt && alt.status === FREIGEGEBEN && !freigabeVeraltet(alt, zeileJetzt)) throw new Error(tt("Der Lohn ist bereits freigegeben"));
     const rec = {
       monat: clean(monat), mitarbeiterId: clean(mitarbeiterId),
       name: clean(name) || (alt && alt.name) || "",
       status: FREIGEGEBEN,
       freigegebenVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeTs: new Date().toISOString(),
+      ...(zeileJetzt && zeileJetzt.brutto != null ? { brutto: centime(zeileJetzt.brutto) / 100 } : {}),   // L-M8 : le montant libéré
       // Une reprise PASSÉE reste au dossier : la ligne raconte son histoire.
       freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,

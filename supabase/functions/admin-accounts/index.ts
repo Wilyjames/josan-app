@@ -310,6 +310,39 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Die Rolle Administrator vergibt und entzieht nur der Administrator.", grund: "nur_administrator" }, 403);
     }
 
+    // ============================================================
+    //  AUDIT-DROITS A1 (06.11.2026) — LA MÊME DÉCISION, POUR LE COMPTE LUI-MÊME.
+    //  Sans cette garde, la Geschäftsführung (sans rechte.write) posait un mot
+    //  de passe de son choix sur le compte Administrator, se connectait avec,
+    //  et portait rechte.write ; ou elle le désactivait / le supprimait. Quand
+    //  la CIBLE porte master, resetPassword, setActive et delete exigent
+    //  rechte.write. resetPassword par e-mail seul : le compte est résolu par
+    //  l'e-mail (normalisé, comparé à tous les profils) AVANT le test.
+    // ============================================================
+    if (action === "resetPassword" || action === "setActive" || action === "delete") {
+      let ziele: any[] = [];
+      if (body.userId) {
+        const { data: z } = await admin.from("profiles").select("id,drole,droles").eq("id", body.userId).maybeSingle();
+        if (z) ziele = [z];
+      } else if (action === "resetPassword" && normalizeEmail(body.email)) {
+        const gesucht = normalizeEmail(body.email);
+        const { data: alle } = await admin.from("profiles").select("id,email,drole,droles");
+        ziele = (Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht);
+      }
+      // Verdict A1, remarque (1) : la cible est aussi jugée par le serveur
+      // (hat_recht_fuer(<cible>, 'rechte.write')), pas seulement par drole/droles
+      // — une ligne ancienne rolle=administrator sans drole=master n'échappe
+      // plus. Une erreur de cette question compte comme « master » (refus).
+      let zielMaster = ziele.some((z: any) => [z?.drole, ...(Array.isArray(z?.droles) ? z.droles : [])].includes("master"));
+      for (const z of ziele) {
+        if (zielMaster || !z?.id) break;
+        const antwort = await admin.rpc("hat_recht_fuer", { p_uid: z.id, p_recht: "rechte.write" });
+        if (antwort?.error || antwort?.data === true) zielMaster = true;
+      }
+      if (zielMaster && !(await rechtFuer("rechte.write", meineRollen.includes("master"))))
+        return json({ error: "Das Konto des Administrators verwaltet nur der Administrator.", grund: "nur_administrator" }, 403);
+    }
+
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).
     // 06.08 (n°108) : + "projektmanager" — son absence faisait échouer
@@ -418,6 +451,42 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Ein Dispositions-Konto muss ein Profil tragen.", grund: "kein_drole" }, 400);
       if (role === "disposition" && !ALLOWED.includes(drole))
         return json({ error: "Unbekannte Rolle" }, 400);
+
+      // ============================================================
+      //  AUDIT-DROITS A5 ① (06.11.2026) — PAS DE SECOND COMPTE SUR UNE FICHE
+      //  DÉJÀ OUVERTE. La porte étroite de la Verwaltung (« inviter les
+      //  Mitarbeiter ») acceptait n'importe quel mitarbeiter_id, même celui
+      //  d'une fiche dont le compte est CONFIRMÉ : le second compte, une
+      //  adresse au choix de l'invitant, devenait le salarié. Même règle que
+      //  kontoUmhaengen (409 « akte_hat_konto ») : la fiche est cherchée par
+      //  son id KV et par son uuid v2 (ma_von_source). Restent permis : la
+      //  même adresse (réinvitation) et les comptes JAMAIS ouverts, que le
+      //  remplacement plus bas (`ersetzt`) retire déjà. Décision : un compte
+      //  ouvert puis DÉSACTIVÉ bloque aussi (on le réactive par setActive ;
+      //  sinon la réactivation referait le doublon).
+      // ============================================================
+      if (role === "mitarbeiter" && mitarbeiter_id) {
+        const akte = String(mitarbeiter_id).trim();
+        const { data: perId, error: idFehler } = await admin.from("profiles").select("id,email").eq("mitarbeiter_id", akte);
+        if (idFehler) return json({ error: idFehler.message }, 400);
+        let perUuid: { id: string; email?: string }[] = [];
+        const { data: akteUuid } = await admin.rpc("ma_von_source", { p_key: akte });
+        if (typeof akteUuid === "string" && akteUuid) {
+          const { data: d, error: uFehler } = await admin.from("profiles").select("id,email").eq("mitarbeiter_uuid", akteUuid);
+          if (uFehler) return json({ error: uFehler.message }, 400);
+          perUuid = d || [];
+        }
+        const gesehen = new Set<string>();
+        for (const alt of [...(perId || []), ...perUuid]) {
+          if (!alt?.id || gesehen.has(alt.id)) continue;
+          gesehen.add(alt.id);
+          if (normalizeEmail(alt.email) === email) continue;
+          const { data: au } = await admin.auth.admin.getUserById(alt.id);
+          if (au?.user && !au.user.email_confirmed_at && !au.user.last_sign_in_at) continue;
+          return json({ error: "Diese Personalakte hat bereits ein Konto — erst jenes Konto lösen oder löschen.",
+            grund: "akte_hat_konto" }, 409);
+        }
+      }
 
       // 01.10.2026 · Wortlaut 310 et 334, décision Q-310 — L'INVITATION DE TEST
       // NE FAIT SORTIR AUCUN COURRIEL, ET SEULEMENT SUR LE STAGING.

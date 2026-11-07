@@ -5,7 +5,7 @@
 //  16 Konten, 25 plan:week-Schlüssel, die Startwelle in Demo-Form).
 //   ① für JEDE der 16 Rollen : je Schlüssel der Batch-Antwort ::text gleich
 //     app_state_eigen_lesen(key)::text (null ↔ JSON null) — alle Part-Schlüssel,
-//     alle Wochen, ein fremder (state:conf), ein unbekannter ;
+//     alle Wochen, ein fremder (state:abschluss), ein unbekannter ;
 //   ② ein fremder / unbekannter Schlüssel : null, wie einzeln ; Duplikate
 //     und NULL fallen weg ; leere / NULL-Liste : {} ;
 //   ③ > 64 Schlüssel : 22023, nichts gelesen ;
@@ -28,7 +28,7 @@ async function als(sub, fn) {
 beforeAll(async () => { ({ db, tags } = await weltBauen()); }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:conf", "gibt:es:nicht"];
+const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:abschluss", "gibt:es:nicht"];
 
 describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lesen", () => {
   it("die Welt trägt Wochen und Parts", () => {
@@ -57,8 +57,8 @@ describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lese
 
   it("② fremd/unbekannt = null ; Duplikate und NULL weg ; leer = {}", async () => {
     const ma = KONTEN.find((k) => k.drole === "mitarbeiter");
-    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:conf", "gibt:es:nicht", "state:conf", null]])))[0].r;
-    expect(r).toEqual({ "state:conf": null, "gibt:es:nicht": null });
+    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:abschluss", "gibt:es:nicht", "state:abschluss", null]])))[0].r;
+    expect(r).toEqual({ "state:abschluss": null, "gibt:es:nicht": null });
     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen('{}'::text[]) r")))[0].r).toEqual({});
     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen(null) r")))[0].r).toEqual({});
   });
