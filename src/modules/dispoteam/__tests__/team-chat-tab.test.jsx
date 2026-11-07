@@ -86,9 +86,11 @@ describe("Team · l'onglet (modus tab)", () => {
     const html = renderToStaticMarkup(<TeamListe gruppen={g} gewaehlt="" onWahl={() => {}} tab />);
     expect(html).toContain("team.filter.ungelesen");
   });
-  it("TeamChat monte l'onglet avec le compte (jamais l'adresse comme nom)", () => {
+  it("TeamChat : la messagerie se charge à l'ouverture (lazy, comme DispoTeamKopf) ; d'abord une place vide de même forme", () => {
     const html = mal(<TeamChat account={{ email: P.eva.email, id: "k-eva" }} drole="einsatzleiter" dispoProfiles={P} dispoMsgs={[]} toast={() => {}} />);
-    expect(html).toContain('data-anker="team.chat"');
+    expect(html).toMatch(/data-anker="team\.chat(\.laedt)?"/);
+    expect(html).not.toContain(P.eva.email);
+    expect(readFileSync(join(process.cwd(), "src/modules/dispoteam/components/TeamChat.jsx"), "utf8")).toMatch(/lazy\(\(\) => import\("\.\/DispoTeamPanel\.jsx"\)\)/);
   });
 });
 

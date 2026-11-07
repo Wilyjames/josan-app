@@ -13,11 +13,13 @@
 //  par DispoTeamKopf, monté pour toute la Disposition : cet onglet les LIT.
 //  Pas d'invite push ici (retrait de Wilfrid, banc push-einladung-team-m1).
 // ============================================================
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
+import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
-import DispoTeamPanel from "./DispoTeamPanel.jsx";
+//  Comme dans DispoTeamKopf : la messagerie se charge à l'ouverture de l'onglet, pas avec App.jsx.
+const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
 
 export default function TeamChat({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, go, data = null, setDispoProfiles = null, start = "" }) {
   const email = em(account && account.email);
@@ -26,7 +28,9 @@ export default function TeamChat({ account, drole, dispoProfiles, dispoMsgs, onL
     [email, ichName, drole, account]);
   const praesenz = useDispoPraesenz();
   return (
+    <Suspense fallback={<section className="dt-panel dt-tab" aria-label={tt("Team")} aria-busy="true" data-anker="team.chat.laedt" />}>
     <DispoTeamPanel modus="tab" ich={ich} dispoProfiles={dispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} start={start}
       onListe={onListe} toast={toast} go={go} data={data} setDispoProfiles={setDispoProfiles} />
+    </Suspense>
   );
 }
