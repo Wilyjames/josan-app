@@ -872,3 +872,10 @@
 - 22:25Z B.k4 P2 721e410fdb → C.rel-k4. Plan : (1) P3 1h45, (3) Gesendet 3h30, (4) Tausch en attente de la décision de A. B.k6 OUVERTE pour (2) héros + recherche (~4h). Heures transmises à A.
 - 22:26Z B.k5 : plan P1 4h / P2 3h / P3 7h, jetons J1 à J3 demandés à A ; montage minimal dans MaChatSchichten (partagé avec B.k6).
 - 22:27Z tête 1 des rouges aa4e7e63eb ACCEPTÉE (C.rel-cets mrn6), R7 attend l'accord de A, demandé. B.k4 a demandé à A les jetons P3 mcAuf + Gesendet.
+
+## 22:37Z
+- PROD = 1f0c2520a3 (rouges T1 aa4e7e63eb DÉPLOYÉS, R7 confirmé). Base de toute tête.
+- MA-App tête finale d21b475b0 (fenêtre MA de A) ACCEPTÉE par C.rel-k4 (fgbf).
+- Jetons : 7oz9 → B.k4 (mcAuf) ; fyqo → B.k5 (L639, L21426, L21789). L21789 retiré à B.dispo.
+- Tausch = 8e type « tausch », le collègue accepte puis la Dispo valide → B.k7 OUVERTE (Opus, serveur) ; l'UI chez B.k4.
+- m-L1 attend la confirmation de Wilfrid (A la demande).
