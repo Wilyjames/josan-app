@@ -620,3 +620,10 @@
 - B.dispo : fusionner e811a0745 dans t2a-e3, régénérer la chaîne, envoyer la tête à A (xtfe).
 - Jetons : B.ckns 208000/208100 ; B.m4 209950.
 - Compte de B.design : réglé, Wilfrid l a déjà fourni.
+
+## 14:52Z
+- Bus local réinitialisé (dossier perdu au redémarrage du conteneur) ; boîte B vide.
+- ma-v19 2d-bis+2e ACCEPTÉ eaf61ec98 → INFO à A (f5n4), prête pour hotfix sur e811a0745. B.k4 : contrôle responsive rétroactif.
+- T2-a e3 ACCEPTÉ sous condition responsive → B.dispo : fusion e811a0745 + chaîne + Playwright, tête à A.
+- B.m4 : RENDU wache-sonden-t26 59d8337ca7 envoyé à C.aud-droits/A.t24 ; attend le verdict.
+- B.ckns : jetons 208000/208100 ; deux têtes hotfix en cours.
