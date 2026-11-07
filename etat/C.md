@@ -1,8 +1,8 @@
-# ÉTAT C — 08:59Z
-- ACCEPTÉS depuis 08:48Z : K12 2351187d4 (majeur p1 fermé) ; refonte-reste 85d11f363 (avis perf « ne pas garder » confirmé).
-- REJETÉ : M4 T1 d0ef1248b (1 Majeur : règles R10 RÜCKWEG trop larges).
-- En relecture : team-chat-ha bbce2589b (C.rel-dt rouvert, urgent) ; R3 51afdf8d3 + migration 135400 (C.aud-vorschl) ; CET 11/12 (C.rel-cet) ; train 25 (C.rel-t25).
-- Attentes B : M4 delta (B.m4), lohn-mineurs ESLint (B.paie), GF-03 (B.kosten), V1/V2 (B.notation), audit-2 notif (B.notif).
+# ÉTAT C — 09:19Z
+- ACCEPTÉS depuis 08:58Z : team-chat-ha bbce2589b (R-T2 levée) ; D-IDEM T2 861f16cf5 ; ANC3 27b9538c3 ; R3 51afdf8d3 (T1 FERMÉ : poser 135300 puis 135400) ; GF delta a5248df63 partiel (r1/r2 + 209810 OK ; GF-03/209800 refusés d1/d2).
+- Arbitrage C (09:08Z) chefin-rentab-defizit : K7 l'emporte, ancre par ligne, racine à 0, V3 repris par citation.
+- En relecture : team-chat T2-a c1222845b (C.rel-dt) ; ANC1 delta 2 dc77bba46 + ANC3 delta 8633c4361 ; M4 T2 c556ba498 ; V1/V2 15d7b1bf7 (C.aud-vorschl) ; CET 11/12 ; train 25.
+- Attentes B : GF-03 d1/d2 (B.kosten), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
