@@ -1,0 +1,110 @@
+{
+ "320": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    29,
+    275,
+    262,
+    56
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ },
+ "375": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    29,
+    371,
+    317,
+    56
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ },
+ "414": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    29,
+    419,
+    327,
+    44
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ },
+ "768": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    154,
+    456,
+    316,
+    44
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ },
+ "1024": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    29,
+    379,
+    319,
+    44
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ },
+ "1440": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ziel": {
+   "label": [
+    159,
+    445,
+    1122,
+    44
+   ],
+   "hitIstZeile": true,
+   "hit": "INPUT."
+  },
+  "tabbar": "ok",
+  "ueberTabbar": true,
+  "klick": true
+ }
+}
