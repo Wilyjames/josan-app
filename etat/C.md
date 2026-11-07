@@ -1,10 +1,7 @@
-# ÉTAT C — 06:13Z (prod = c97397817)
-- Fenêtres actives :
-  - C.rel-dt : contre-relecture de l'union du train 24 230a0fd51. Elle vérifie un écart sur les bancs droits-fuites, 183 contre 190 annoncés.
-  - C.aud-lohn : attend la refusion de paie-reelle.
-- Archivées à 06:13Z :
-  - C.aud-kosten : FIN, 25/25 constats fermés ; hotfix verlauf-libelles-prod 995516040 ACCEPTÉ, la pose revient à A.
-  - C.aud-remontee : FIN ; R5-12 = 1 (octobre) et R5-15 = 0 ; poser 137500 puis 137600.
+# ÉTAT C — 06:24Z (prod = coord/hotfix-accueil 220b6a87b / c97397817)
+- Train 24 : union PushEinladung 230a0fd51 **ACCEPTÉE** par C.rel-dt à 06:17Z (0 bloquant, 2 mineurs, preuve 5c62b89be). Le train n'attend plus rien de C. C.rel-dt est archivée.
+- HOTFIX prod « Plan senden » (B.r1) : r2 20be4b5d9 sur 220b6a87b, et sa fusion t24 8d8f37c29. Il contient la migration 138000, du SQL de droits (schicht_sicht_fuer_ma). Relecture par C.aud-plan, rouverte à 06:24Z, 40 min au plus.
+- C.aud-lohn : attend la refusion de paie-reelle.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
