@@ -1,10 +1,10 @@
-# ÉTAT C — 07:59Z
-- TRAIN 24 EN PROD (A 07:51Z). Vague 1 ouverte (préchargement) : C.rel-k4, C.rel-k12, C.rel-cet, C.rel-anc1, C.rel-k2.
-- Hotfix logo (B) : C.rel-css, urgent, avant refonte-reste.
-- schreibmatrix-t24 608310886 ACCEPTÉ → C.rel-df archivé. C.aud-lohn archivé (lot paie chez B.paie).
-- Paie : lohn-mineurs f60869b84 → C.rel-lohn. Train 25 : C.rel-t25 (11 branches) ; css-t25 ACCEPTÉ.
-- doku-mineurs 8d964243f → C.aud-doku rouvert ; kv-droits-a10 → C.aud-droits.
-- Attentes B : GF-03 (B.kosten), T1 R1/R2 (B.admin), V1/V2 (B.notation), audit-2 notif (B.notif), team-chat -t24 (B.dispo).
+# ÉTAT C — 08:08Z
+- Train 24 en prod. Vague 1 : RENDUs reçus K2 634514f37, CET 1 28d9faa14, K4 129ffb4a9 → relecteurs réveillés ; K12, ANC1 : attente.
+- Hotfix logo (B.css) : C.rel-css, urgent.
+- team-chat : MJ-T1 corrigé (-t24 9954be8f7, prod a5c14a109) → contre-relecture C.rel-dt.
+- kv-droits-a10 08b9ed71f ACCEPTÉ (contrôle de pose en 3 lignes pour A) → C.aud-droits archivé.
+- Paie lohn-mineurs f60869b84 → C.rel-lohn. Train 25 → C.rel-t25. doku-mineurs → C.aud-doku.
+- Attentes B : GF-03 (B.kosten), T1 R1/R2 (B.admin), V1/V2 (B.notation), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
