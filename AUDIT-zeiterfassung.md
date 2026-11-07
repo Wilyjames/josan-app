@@ -268,3 +268,14 @@ migrations 137500/137600 absentes). Seule la doctrine H2 (rejeu garé, ZF-02) y 
 
 Ouvert côté pose : A (train suivant). Ouvert côté correction : les Mineurs (B, non attribués) et la réserve
 « geste senden d'une case garée » (ZF-02) non rejouée. Rien n'attend ma relecture.
+
+## Mineurs — coord/zf-mineurs ed58004a4 (B.zf01), 07.11 : ACCEPTÉS
+- Mon banc `zf-mineurs` 2 rouges → vert ; zf03/zf05/zf04-gegenprobe verts sur la branche (18/18).
+- m1 : personne = maId des deux côtés, sinon `gleicherName` — fermé.
+- m2 : Krank un samedi/dimanche PLANIFIÉ payé (§0 Entgeltausfallprinzip), jamais sans Schicht ni storniert — fermé.
+- m3 : champ Pause (min) dans la Zeiterfassung ; le LNW n'imprime la pause déclarée que si l'Ist est « ok » et la
+  pause < durée brute, sinon la règle marquée « prévue », divergence signalée ; paie inchangée — fermé.
+- m4 : migration 20261107157500 retire les politiques MA d'écriture directe de `ist_zeiten` — fermé
+  (reste signalé par B : `ist_zeiten_leitung` écrit aussi en direct ; hors constat, la lecture retombe sur le KV).
+- m5 : reprise d'un Krank sur Schichten planifiées → `dispo:einsatzleiter` « wichtig » — fermé.
+- Réserve ZF-02 (geste « senden » d'une case garée) : rejouée par B (6/6), levée.
