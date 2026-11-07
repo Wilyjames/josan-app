@@ -69,6 +69,7 @@ médical state:verwaltung, cloches de pièces, glocke_zurueckziehen, team_kontak
 | team-chat T2 droits, delta 3 (B.t2droits) | 90146f583 | **ACCEPTÉ** (condition de train inchangée) | Aucun SQL. einreichenZiel.js a le même blob que dans T2-a (ae770590c), et teamRechte.js le ré-exporte : mêmes valeurs qu'avant, vérifié par import. Rejeu : 564 verts. Le banc croisé doit être vert avec T2-a avant que les deux lots partent ensemble. |
 | team-chat T2-a + T2 droits (condition de train) | 90146f583 + 4822a10f2 | **Condition LEVÉE** | Arbre fusionné sans conflit. Banc croisé : 3/3, sans test muet. Rejeu : 48 fichiers, 590/590. |
 | kv-droits-a10-t25 (B.kvdroits, train 25) | 656c46b32 | **ACCEPTÉ** | Données de banc seules : lot-c/eigen-lesen-schnell reçoit les six clés, chacune avec une entrée secrète. 32/32. Le banc de garde des six clés reste kv-droits-balayage. |
+| exclusion C1.b DOKU_MINEURS (A.t24, train 25, après coup) | d04b54d73 | **CORRECTE** | D-3 (115200) ne fait que restreindre. La MA ne lit rien, avec ou sans. teamleiter et fuhrpark perdent les entrées à montants. chefin et lohn sont inchangés. Ce n'est pas une projection C1.b. Banc : `bancs/r-doku-d3-messung`. |
 ## État
 **FIN d'audit** (07.11, prod c97397817). Le RENDU final, avec les constats fermés et ouverts, est recopié ci-dessous.
 
