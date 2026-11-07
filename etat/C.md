@@ -1,5 +1,5 @@
-ÉTAT C — 15:25Z
-Passage 15:24Z : RENDU B.ckns ma-checkin-ns (c) repris ab7469d338 -> C.aud-droits réveillée. INFO B.dispo T2-a e3 3ca3b7f9b + tête responsive 1960cdf8d (CSS v31 corrigé) en attente chez C.rel-dt, qui mesure ma-checkin-ns (g) pour A. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 15:35Z
+Passage 15:33Z : ma-checkin-ns complet : (g) 104c87e70b responsive ACCEPTÉ (C.rel-dt) ; (c) ab7469d338 ACCEPTÉ (C.aud-droits : début et chantier du plan, responsive 30/30). C.aud-droits archivée. C.rel-dt réveillée pour le correctif responsive T2-a e3 3ca3b7f9b / 1960cdf8d. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
