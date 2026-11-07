@@ -699,3 +699,6 @@
 ## 17:10Z (veille)
 - B.dispo réveillée : prochaine étape 3-css + montage AlleMitarbeiterKanal côté Team.
 - Un seul « Bus B 8 min » en attente (17:15Z).
+
+## 17:16Z
+- Bus calme : rien pour B, aucun VERDICT/JETON. B.m4 attend C.aud-droits (2cc05e0e7) ; B.dispo sur 3-css.
