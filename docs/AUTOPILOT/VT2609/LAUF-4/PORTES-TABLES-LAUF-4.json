@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-07T10:14:58.052Z",
+ "erzeugtAm": "2026-11-07T11:12:39.109Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1139,
+   "fonctions": 1163,
    "triggers": 452
   },
   "regles": [
@@ -81592,7 +81592,7 @@
   "ln.sakraAnschreiben": {
    "modul": "ln",
    "datei": "src/modules/ln/hooks.js",
-   "zeile": 856,
+   "zeile": 866,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -81659,7 +81659,7 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -81667,7 +81667,7 @@
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -81675,7 +81675,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -81683,7 +81683,7 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
@@ -81692,7 +81692,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
@@ -81701,7 +81701,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81711,7 +81711,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81721,7 +81721,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81731,7 +81731,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81741,7 +81741,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81751,7 +81751,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81761,7 +81761,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81771,7 +81771,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81781,7 +81781,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81791,7 +81791,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81801,7 +81801,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81811,7 +81811,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81821,7 +81821,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81831,7 +81831,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81841,7 +81841,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81851,7 +81851,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81861,7 +81861,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81871,7 +81871,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81881,7 +81881,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81891,7 +81891,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -81901,7 +81901,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:866",
+      "src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/hooks.js:876",
       "src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:70",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
