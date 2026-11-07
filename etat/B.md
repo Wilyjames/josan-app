@@ -521,3 +521,8 @@
 - Décisions ouvertes chez Wilfrid : (a) Ausfallschichten dans le choix du LN ; (b) qui écrit dans « Alle Mitarbeiter ».
 - B.dispo relancée : finir la suite e3, puis RENDU étape 3.
 - Prochain passage : 13:22Z.
+
+## 13:22Z
+- Boîte vide. Demande de migration team_gruppen (rt0c) en attente chez A.
+- B.dispo a lu le relais (13:16Z). Suite complète en cours, RENDU vers C.rel-dt ensuite.
+- Prochain passage : 13:30Z.
