@@ -160,6 +160,23 @@ export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
   const montag = berlinTag(week && week.monday);
   const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
   if (!gesendet) return !!montag && berlinTagPlus(montag, 6) < h;   //  (b) semaine passée : lecture seule
+  //  07.11.2026, hotfix (Wilfrid) : « la modification ne doit pas effacer ce
+  //  qui avait déjà été envoyé ». Une Schicht d'une semaine ENVOYÉE ne
+  //  disparaît plus : la date d'un Kasten-jour bouge dès qu'une AUTRE ligne
+  //  change (planStand), elle cachait la Schicht de tout le Kasten. Ce qui a
+  //  bougé depuis l'envoi reste NON confirmable (zelleBestaetigbar) jusqu'au
+  //  prochain Plan senden.
+  void block; void d;
+  return true;
+}
+/** 07.11.2026 — la porte du 06.11, gardée pour la BESTÄTIGUNG seule : semaine
+ *  envoyée à lui, et Schicht non datée après l'envoi (jour à venir). Même juge
+ *  que la RPC woche_bestaetigen côté serveur. */
+export function zelleBestaetigbar({ week, block, d, zellName, waState, heute }) {
+  const h = heute || heuteIso();
+  const montag = berlinTag(week && week.monday);
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  if (!gesendet) return false;
   const D = ((block && block.days) || [])[d];
   //  hotfix Schicht a) : la date du PLANIFICATEUR — une écriture du
   //  Mitarbeiter (`stand.ma`) ne cache jamais une Schicht.
@@ -178,17 +195,22 @@ export function weltFuerMa(data, name, waState, heute) {
   const weeks = data.weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
     let wGeaendert = false;
-    const blocks = w.blocks.map((b) => {
+    const nurLesen = [];
+    const blocks = w.blocks.map((b, bi) => {
       if (!b || !Array.isArray(b.pers)) return b;
       let bGeaendert = false;
-      const pers = b.pers.map((p) => {
+      const pers = b.pers.map((p, pi) => {
         if (!p || !Array.isArray(p.perDay)) return p;
         let pGeaendert = false;
         const perDay = p.perDay.map((z, d) => {
           if (!z) return z;
           const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
           if (!zellName) return z;
-          if (zelleSichtbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) return z;
+          if (zelleSichtbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) {
+            //  07.11 : visible ne veut pas dire confirmable.
+            if (!zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+            return z;
+          }
           pGeaendert = true;
           return {};   //  sa case n'existe pas (encore) pour lui
         });
@@ -200,9 +222,11 @@ export function weltFuerMa(data, name, waState, heute) {
       wGeaendert = true;
       return { ...b, pers };
     });
-    if (!wGeaendert) return w;
+    if (!wGeaendert && !nurLesen.length) return w;
     geaendert = true;
-    return { ...w, blocks };
+    const neu = wGeaendert ? { ...w, blocks } : { ...w };
+    if (nurLesen.length) neu.nurLesenIds = nurLesen;
+    return neu;
   });
   return geaendert ? { ...data, weeks } : data;
 }
