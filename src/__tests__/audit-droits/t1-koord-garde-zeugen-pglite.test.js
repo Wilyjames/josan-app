@@ -67,3 +67,15 @@ it("renvoi R2 : rouvrir une tâche storniert → la GF oui, la Verwaltung (porte
   expect(await versuch("verwaltung")).toBe("42501");
   expect(await versuch("chefin")).toBe("ok");
 });
+it("renvoi R2 : lever une Prüfung — un tiers (kraftstoff) non ; celui qui a prüft (einsatzleiter, sans sonder.pruefung_aufheben) oui", async () => {
+  const g = basis(); g.todos[0].zugewiesenVon = "einsatzleiter"; g.todos[0].status = "geprueft"; g.todos[0].geprueftVon = "einsatzleiter";
+  const auf = JSON.parse(JSON.stringify(g)); auf.todos[0].status = "unzureichend";
+  const versuch = async (wer) => {
+    await db.exec("set session_replication_role = replica");
+    await db.query("update public.app_state set value = $1 where key = 'state:koordination'", [JSON.stringify(g)]);
+    await db.exec("set session_replication_role = origin");
+    return als(db, wer, async () => { try { await db.query("update public.app_state set value = $1 where key = 'state:koordination'", [JSON.stringify(auf)]); return "ok"; } catch (e) { return e.code; } });
+  };
+  expect(await versuch("kraftstoff")).toBe("42501");
+  expect(await versuch("einsatzleiter")).toBe("ok");
+});
