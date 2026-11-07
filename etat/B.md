@@ -730,3 +730,6 @@
 
 ## 18:18Z
 - C.rel-dt : team-3css 31d7b2e6f ACCEPTÉ (verdict envoyé à A et à B.dispo) ; A le pose en hotfix. B.dispo continue team_gruppen.
+
+## 18:27Z
+- Bus calme. B.dispo sur team_gruppen (RENDU vers 22:30Z).
