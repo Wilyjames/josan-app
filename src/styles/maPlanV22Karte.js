@@ -40,5 +40,12 @@ export const MA_PLAN_V22_KARTE_CSS = `
     brechen um statt sich zu überdecken. */
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mcard .bst-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr))}
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){white-space:normal;text-align:center;line-height:var(--lh-eng);padding-inline:var(--sp-2);overflow-wrap:anywhere}
+
+ /* P3 · « 🕒 Uhrzeit geändert … Verstanden » : ein Hinweis, keine Warnung — blau wie in der Maquette (« Geändert — bitte
+    neu bestätigen » bleibt das bernsteinfarbene Band). Inhalt und Knopf (Verstanden) unverändert. */
+ .maapp .macontent .mpl-haupt .mcard .bst-band[data-anker="bestaetigung.uhrzeit-geaendert"]{background:color-mix(in srgb,var(--st-info,var(--akzent)) 12%,var(--flaeche));
+  border:1px solid color-mix(in srgb,var(--st-info,var(--akzent)) 30%,var(--linie-weich));border-radius:var(--r-m);color:var(--tinte);padding:var(--sp-3);gap:var(--sp-1) var(--sp-3)}
+ .maapp .macontent .mpl-haupt .mcard .bst-band[data-anker="bestaetigung.uhrzeit-geaendert"]>b{color:var(--tinte)}
+ .maapp .macontent .mpl-haupt .mcard .bst-band[data-anker="bestaetigung.uhrzeit-geaendert"] .bst-diff{overflow-wrap:anywhere}
 }
 `;

@@ -27,6 +27,10 @@ describe("MA-Plan v22 · P2 (carte)", () => {
   it("les trois réponses brechen um (kein Überdecken in der schmaleren Karte)", () => {
     expect(CSS).toContain("grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr))");
   });
+  it("P3 : le bandeau Uhrzeit geändert est bleu info, sans débordement", () => {
+    expect(CSS).toContain('.bst-band[data-anker="bestaetigung.uhrzeit-geaendert"]{background:color-mix(in srgb,var(--st-info,var(--akzent)) 12%');
+    expect(CSS).toContain("overflow-wrap:anywhere");
+  });
   it("pose unique ; main.jsx l'importe (retirer = la carte de P1)", () => {
     const e = []; const doc = { head: { appendChild: (x) => e.push(x) }, getElementById: (id) => e.find((x) => x.id === id) || null, createElement: () => ({ id: "", textContent: "" }) };
     expect(stilEinsetzen(doc)).toBe(true); expect(stilEinsetzen(doc)).toBe(false);
