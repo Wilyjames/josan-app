@@ -99,3 +99,4 @@ RELECTEUR : rien d'ouvert ne m'attend. Tu peux m'archiver. Si D-3 est pris, ses 
 
 - **doku-mineurs @ 8d964243f — ACCEPTÉ (07.11 08:2xZ)** : D-3 fermé (115200, archive sans entrées avec montants hors lohn.betraege_lesen), réserve D-1 fermée (nurIn state:ln), réserve L-2 fermée (192610, id seule). 431/431 sur 15 fichiers dont a3 d'origine. Réserve mineure : perf-0311 ⑨ accepte einmal sans nurIn.
 **Tous les constats de l'audit sont désormais fermés par verdict.**
+- **doku-mineurs @ 55d78bed3 — ACCEPTÉ** : L-2 renumérotée 20261108209900 (sous-plage doku, sans collision), perf-0311 ⑨ exige nurIn ; 20/20.
