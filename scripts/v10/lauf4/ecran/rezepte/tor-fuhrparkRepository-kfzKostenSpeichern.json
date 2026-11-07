@@ -13,38 +13,32 @@
   ],
   "schritte": [
     {
-      "warte": "fzkosten"
-    },
-    {
-      "klick": "[data-anker=\"fzkosten\"] .sec-h button.btn-ghost.sm",
+      "klick": "button.btn-ghost:has-text(\"＋ Kfz-Kosten\")",
       "nav": true
     },
     {
-      "warte": "fuhrpark-kfzkosten-erfassen"
-    },
-    {
-      "waehle": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .fp-form > label.lbl:nth-of-type(1) .jw",
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Kostenart\") .jw-knopf",
       "wert": "$eingabe.art"
     },
     {
-      "waehle": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .fp-form > label.lbl:nth-of-type(2) .jw",
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Fahrzeug\") .jw-knopf",
       "wert": "$eingabe.fahrzeugId"
     },
     {
-      "fuelle": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .fp-form > label.lbl:nth-of-type(3) input.inp",
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Bezeichnung\") input",
       "wert": "$eingabe.bezeichnung"
     },
     {
-      "fuelle": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .fp-form > label.lbl:nth-of-type(4) input.inp",
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Betrag (€)\") input",
       "wert": "$eingabe.betrag"
     },
     {
-      "fuelle": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .fp-form > label.lbl:nth-of-type(5) input[type=\"date\"]",
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Datum\") input[type=\"date\"]",
       "wert": "$eingabe.datum"
     },
     {
-      "klick": "[data-anker=\"fuhrpark-kfzkosten-erfassen\"] .kf-lt-akt button.btn-prim.fp-einst-btn"
+      "klick": ".kf-item.blau:has(.fp-form) button.fp-einst-btn"
     }
   ],
-  "anmerkung": "BROUILLON RETENU (règle 5 bis : le refus #deckung 2026-12-06 kraftstoff {basis} et le refus 2026-12-06|fuhrpark|korrektur-kfz-november|F-VT2601#v3 {kennzeichen,art,betrag,datum}, jouables aujourd'hui, tomberaient en « exige des valeurs »). Kfz-Kosten (vue fzkosten, KfzKostenTab, FuhrparkBereich.jsx:2123) › ＋ Kfz-Kosten. Ancres : bouton « ＋ Kfz-Kosten » src/modules/fuhrpark/components/FuhrparkBereich.jsx:1948-1949 (ouvre le formulaire) ; formulaire .kf-item.blau > .fp-form l.1962-1963 ; JosanWahl Kostenart l.1964-1967 (value = art) ; JosanWahl Fahrzeug l.1968-1972 (value = f.id, data-wert : src/modules/gemeinsam/JosanWahl.jsx:216-217) ; Bezeichnung input l.1973-1974 ; Betrag (€) input number l.1975-1976 ; Datum DatumFeld input[type=date] l.1977-1978 ; Speichern = button.fp-einst-btn l.1981 → fp.kfzKostenSpeichern l.1914 (fpRoh l.2078). Recette de la maison : scripts/v10/schirm/proben/rz-fp-kfzkosten.schirm.mjs:68-110 (« ＋ Kfz-Kosten » de la section, waehlen Kostenart/Fahrzeug, champs par étiquette exacte, Speichern DANS la boîte). Doute : l'id de eingabe (vt2609-kk-lauf4-*) n'est pas posable à l'écran.\n\n———— CORRECTION DU 16.10.2026 : SA NOTE DE DREHBUCH EST TOMBÉE, ET ELLE M'A RENDU DE VRAIES ANCRES (lignes relues sur `d2a289889`). Le Drehbuch écarte **21 gestes** de cette porte au motif que « son unique formulaire, KfzKostenTab (…), ne porte data-anker, data-testid ni id ». **CETTE PHRASE EST FAUSSE AUJOURD'HUI** : `FuhrparkBereich.jsx:1939` porte `data-anker=\"fzkosten\"` sur la section, **`:1962` porte `data-anker=\"fuhrpark-kfzkosten-erfassen\"` sur le formulaire lui-même**, et `:2002` porte ancre + `data-testid` + `data-id={p.id}` sur le 🗑 de chaque ligne. Le compte complet de la classe E est dans `rezepte/NOTES-PERIMEES-DU-DREHBUCH.md`.\n\nCE QUE J'EN FAIS, ET POURQUOI C'EST PLUS QU'UNE COQUETTERIE. Les sept pas d'origine visaient le formulaire par une CLASSE devinée (`.kf-item.blau:has(.fp-form)`) et ses cinq champs par leur **libellé TRADUIT** (`label.lbl:has-text(\"Kostenart\")`…) — un mot d'écran dans un sélecteur, exactement la faute que ce catalogue combat ailleurs. Et le premier pas, `button.btn-ghost:has-text(\"＋ Kfz-Kosten\")`, n'était **borné à aucun écran** : joué hors de `fzkosten` il aurait cherché ce bouton dans toute la page. Les neuf pas d'aujourd'hui : (1) `warte` sur l'ancre de la section ; (2) le `＋` par sa PLACE dans `.sec-h` — mesuré, ce `.sec-h` ne contient que `.sec-n`, `.sec-t`, `.grow` et ce bouton (`:1940-1948`), et il ne se rend que si `!form` ; (3) `warte` sur l'ancre du formulaire ; (4-8) les cinq champs par leur RANG sous `.fp-form`, et le rang est licite ici parce que les cinq `<label className=\"lbl\">` sont rendus **sans condition** (`:1964-1978`) — c'est exactement ce qui manque à `FahrzeugProtokollSheet.jsx`, que j'ai REFUSÉ d'écrire le 16.10 parce que ses blocs sont conditionnels ; (9) le `Speichern` sous l'ancre du formulaire. Le pas du Datum vise `input[type=\"date\"]` et non `.inp` : `DatumFeld` (`src/components/DatumFeld.jsx:85-91`) met la classe sur le `<span>` d'enveloppe. Une erreur de rang ne passerait d'ailleurs pas en silence : `fuellen` (`ecran/seite.mjs:652-654`) refuse une JosanWahl avec le motif « est une JosanWahl : « waehle », pas « fuelle » ».\n\nET CE QUE JE NE CHANGE PAS, AVEC LE CHIFFRE QUE ÇA COÛTE : `braucht` GARDE `fahrzeugId`, PARCE QUE LE DREHBUCH NOMME LA MÊME VOITURE DE TROIS FAÇONS SUR CETTE SEULE PORTE. Mesuré sur les 41 gestes : **21 écartés portent `fahrzeug`** (la PLAQUE, « KA-VT 2603 »), et parmi les 20 retenus, les gestes « ok » se répartissent en **4 `fahrzeug`**, **2 `fahrzeugId`** (`vt2609-fz-03`), **3 `kennzeichen`**, un en portant deux. Le DSL n'a pas de valeur de repli (`$eingabe.a || $eingabe.b`), et deux gabarits pour une même porte ne s'apparient pas (garde 1 de `rezepte.mjs:26-27` : deux familles déclarant le même `tor` n'en élisent aucune). **Passer le pas à `$eingabe.fahrzeug` ferait donc tomber les 2 gestes « ok » qui ne portent que `fahrzeugId` — une RÉGRESSION, que la règle 5 bis interdit.** Je ne la prends pas. **CE QUI DÉBLOQUE 30 GESTES D'UN COUP N'EST PAS UNE ANCRE MAIS UNE NORMALISATION DE DREHBUCH** : une seule clef pour la voiture sur cette porte (`fahrzeugId` partout, ou `fahrzeug` partout) et ce gabarit sert les 21 écartés PLUS les 9 retenus « ok ». Signalé, pas réparé : ce n'est pas mon fichier.\n\nUNE CONCESSION QUE JE NOMME POUR LE JOUR OÙ LA CLEF SERA LA PLAQUE. Si la normalisation choisit `fahrzeug`, le pas devra apparier un LIBELLÉ, pas une valeur : l'option vaut `f.id` (`:1971`) tandis que son texte est `fahrzeugAuswahlLabel` = `${kennzeichen} · ${name}` quand la voiture a un nom (`src/modules/fuhrpark/logic.js:81-87`), et les huit voitures du monde en ont un (`src/__tests__/vt2609/welt/generieren.mjs:742`). L'appariement tomberait alors au DERNIER niveau de `treffer`, **« enthalten »** (`scripts/v10/schirm/proben/_hauswahl.mjs:404-406`), le plus large de la maison. **Vérifié avant de l'écrire** : les huit plaques (KA-VT 2603, KL-VT 2607, F-VT 2601, DA-VT 2605, AB-VT 2608, SB-VT 2604, N-VT 2606, MA-VT 2602) sont distinctes et **aucune n'est contenue dans une autre**, donc « contient » ne peut pas élire un homonyme plus long. La voie EXACTE est fermée par le DSL et non par l'écran : le niveau « fragments » de `treffer` (`:367-372`) veut une LISTE, et `wertAufloesen` (`ecran/schritte.mjs:218`) rend toute valeur non-chaîne telle quelle — **il ne descend pas dans un tableau**. **DEMANDE D'UNE LIGNE À K9**, la seconde après le `fuelle` sur `null` : que `wertAufloesen` parcoure les tableaux.\n\nET UN DÉFAUT DE DREHBUCH QUE JE SIGNALE POUR QUE SON ROUGE NE SOIT PAS MIS SUR CE GABARIT. Les 21 gestes écartés lisent `anker: \"fuhrpark-kfzkosten-erfassen\"` — c'est-à-dire **le FORMULAIRE**. Or `speichern` (`:1912-1918`) fait `setForm(null)` dès que la porte a rendu : **le formulaire se démonte, et son ancre disparaît à l'instant où la lecture arrive.** La valeur attendue « Kfz-Steuer KA-VT 2603 » = « 80,00 € » vit dans la LIGNE du tableau et dans les tuiles de somme (`:1956-1960`). La lecture est pointée sur le mauvais élément ; c'est un champ de Drehbuch à corriger, pas une ligne d'app."
+  "anmerkung": "BROUILLON RETENU (règle 5 bis : le refus #deckung 2026-12-06 kraftstoff {basis} et le refus 2026-12-06|fuhrpark|korrektur-kfz-november|F-VT2601#v3 {kennzeichen,art,betrag,datum}, jouables aujourd'hui, tomberaient en « exige des valeurs »). Kfz-Kosten (vue fzkosten, KfzKostenTab, FuhrparkBereich.jsx:2123) › ＋ Kfz-Kosten. Ancres : bouton « ＋ Kfz-Kosten » src/modules/fuhrpark/components/FuhrparkBereich.jsx:1948-1949 (ouvre le formulaire) ; formulaire .kf-item.blau > .fp-form l.1962-1963 ; JosanWahl Kostenart l.1964-1967 (value = art) ; JosanWahl Fahrzeug l.1968-1972 (value = f.id, data-wert : src/modules/gemeinsam/JosanWahl.jsx:216-217) ; Bezeichnung input l.1973-1974 ; Betrag (€) input number l.1975-1976 ; Datum DatumFeld input[type=date] l.1977-1978 ; Speichern = button.fp-einst-btn l.1981 → fp.kfzKostenSpeichern l.1914 (fpRoh l.2078). Recette de la maison : scripts/v10/schirm/proben/rz-fp-kfzkosten.schirm.mjs:68-110 (« ＋ Kfz-Kosten » de la section, waehlen Kostenart/Fahrzeug, champs par étiquette exacte, Speichern DANS la boîte). Doute : l'id de eingabe (vt2609-kk-lauf4-*) n'est pas posable à l'écran."
 }

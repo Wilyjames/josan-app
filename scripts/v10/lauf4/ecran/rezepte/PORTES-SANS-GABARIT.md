@@ -1205,3 +1205,34 @@ Le juge, après ce pas : 5 348 jouables, 526 à blanc, 1 389 à reprendre, 0 gab
 - `zielRueckmelden` et `berichtAnlageEntfernen` : vue `todos`, Meine Aufgaben.
 - `berichtArchivieren` côté Teamleiter : rien à faire, la carte de contrôle nomme la GF.
 - Les trois `entscheidung*`, aux ids RÉELS : le tiroir Dossier vit dans `src/legacy/App.jsx:5652` (`dossier.tor`), sous jeton.
+
+## 07.11.2026 — CE QUE LA REPRISE DE `l4c-cet` A TOUCHÉ AU CATALOGUE (réponse au VERDICT CET 1 de C.rel-cet, M-1 et M-2)
+
+**M-2, ma faute, et je la corrige.** Le RENDU 1 disait « aucun gabarit touché ». Faux : les cherry-picks ont modifié **19 gabarits** et en ont ajouté 4 (sans compter les 11 neufs écrits depuis).
+
+Le tableau ci-dessous compte, pour chaque porte, les gestes en faute au juge. Il compare la base `39f14f7cc` et la tête, après la correction M-1.
+
+| Gabarit | Ce que la reprise change | Gestes en faute, base → tête |
+|---|---|---|
+| `tor-fuhrparkRepository-kfzKostenSpeichern` | **REMIS À LA BASE (M-1)** | 0 → 0 |
+| `tor-dokumentationRepository-postfachArchiv` | `k2-detail` → `#k2-detail` : même cible, l'ancre nue se résout aussi en `#id` (`seite.mjs:5-6`) | 1 → 1 |
+| `tor-planungRepository-praesenzSetzen` | idem | 0 → 0 |
+| `tor-fuhrparkRepository-fahrzeugAnfrageStellen` | `ma-anfrage-grund` → `#ma-anfrage-grund` (`App.jsx:20476`) | 0 → 0 |
+| `tor-notationRepository-stellungnahmeLoeschen` | motif par `.frage-box .frage-blk:not(:has(b)) .frage-voll` (règle 5) | 0 → 0 |
+| `tor-projekteRepository-loeschen` | idem | 1 → 1 |
+| 14 autres | la note seule (`anmerkung`), aucun pas | inchangé |
+| `tor-fuhrparkRepository-zuordnungPeriodeSpeichern` (neuf, `l4c-cet`) | gabarit | **4 → 0** |
+| `tor-koordinationRepository-berichtGelesen`, `-berichtAnlageNachreichen` (neufs, `l4c-cet`) | alignés sur le titre (`titel` à K4) | 4 → 4, 3 → 3 |
+| `tor-anwesenheit-fahrtStatusMelden` (neuf, `l4c-cet`) | **INERTE** | 0 → 0 |
+
+Les 10 gestes guéris au RENDU 1 étaient ceux de `zuordnungPeriodeSpeichern` (4), `berichtGelesen` (3) et `berichtAnlageNachreichen` (3). Les 6 derniers étaient de faux verts, retirés au RENDU 2.
+
+**M-1, le défaut et sa correction.** `12b6d7ffd` visait les champs par `label:nth-of-type(1..5)` et jugeait ses libellés « sans condition ». C'est faux : `FuhrparkBereich.jsx:2155-2156` (AUD-D10-308) insère le label « Gehört zu Ereignis » quand le véhicule porte un Ereignis coûteux. C'est le cas du Drehbuch : panne N-VT 2606 le 01.12, Reparatur le 04.12. Betrag et Datum rataient alors leur cible.
+- Le juge ne le voit pas (mutant de C : rang → 9, 5 347 inchangé).
+- Je remets le gabarit de la base, qui vise par libellé. Il reste juste tant que l'app ne pose pas d'ancres de champ.
+- La forme durable : des ancres de champ, à demander au lot ANC.
+- **Leçon pour la reprise : un pas qui s'écarte de la base se rejoue contre le composant, jamais contre le juge seul.**
+
+**m-1.** `tor-anwesenheit-fahrtStatusMelden` déclare une porte qu'aucun geste ne porte sous ce nom : 0 écart au juge, et les 256 gestes de cette lecture sont écartés par le Drehbuch. Il est inerte, et sa note est périmée. Je ne le retire pas sans K9, à qui la note revient.
+
+**m-2.** C'est un constat pour K9, déjà nommé au §07.11 (premier pas) : une recette sans clic qui agit reste « jouable pour de bon ».
