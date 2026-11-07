@@ -30,7 +30,6 @@ const KOLL = "Kollege Test";
 const BAU = "00000000-0000-4000-8000-00000000c0b1";
 const TAG = "09.11-15.11.26";
 const MONTAG = "2026-11-08T23:00:00.000Z";
-const DATUM = (d) => `2026-11-${String(9 + d).padStart(2, "0")}`;
 const ENVOI = "2026-11-06T16:30:00.000Z";
 const NACH = "2026-11-06T16:36:09.000Z";
 const HEUTE = "2026-11-07";

@@ -213,7 +213,7 @@ function statusAusTor(week) {
   if (!t || !week) return null;
   const c = _torStatus.get(week);
   if (c && c.conf === t.conf && c.conf2 === t.conf2) return c.m;
-  let m = null;
+  let m;
   try { m = wochenStatus(week, t.conf || {}, t.conf2 || {}); } catch { m = null; }
   _torStatus.set(week, { conf: t.conf, conf2: t.conf2, m });
   return m;
