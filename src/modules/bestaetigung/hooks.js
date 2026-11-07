@@ -127,9 +127,10 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
             // 477 : l'identifiant effectif voyage, pour solder les cloches.
             .map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })),
           beiProjektion: (gruen, zelle) => onLegacyRef.current && onLegacyRef.current(gruen, zelle) }),
+        // 06.11 (hotfix Schicht) : SEULEMENT l'update — chaque Schicht « geändert »
+        // encore répondable passe par la porte de la carte, sous le nom de SA cellule.
         einzeln: async (e) => {
           const { auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null });
-          // Tour 3 (R6) : la projection v1 sous le nom de la CELLULE répondue.
           const projektion = antwortProjektion(auswirkungen, e);
           if (onLegacyRef.current && projektion) onLegacyRef.current(...projektion);
         } });

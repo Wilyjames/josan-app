@@ -33,6 +33,7 @@ import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { wKey, wochenStatus } from "../bestaetigung/logic.js";
 import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlinTagPlus } from "../../lib/dates.js";   //  06.11 hotfix : la Schicht ajoutée après l'envoi (weltFuerMa)
+import { istMeineSchicht, meineFiche } from "../../lib/meineSchicht.js";   //  06.11 hotfix × mae (mi-5) : la propriété par maId, comme le portail
 //  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
@@ -102,9 +103,26 @@ export function glockeFuerMaGesendet({ tag, name, waState, heute }) {
   return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());
 }
 
-export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
+//
+//  06.11.2026 · HOTFIX × ma-erreichbarkeit (mi-5) — PAR CELLULE, PAS PAR NOM.
+//  Quand l'appelant donne la semaine (`week`, `stammdaten`, et le `maId` de la
+//  session), la semaine est « freigegeben » pour lui dès qu'UNE de SES cellules
+//  (istMeineSchicht : maId d'abord, nom sinon) a reçu le plan selon
+//  `waZelleGesendet` (graphie de la cellule, orphelines de state:wa_ohne).
+//  Sans semaine : l'ancien juge par nom (cloche, board de la Dispo).
+export function schichtFreigegeben({ tag, monday, name, waState, heute, week = null, maId = null, stammdaten = null }) {
   void monday; void heute;
+  if (week && Array.isArray(week.blocks)) {
+    const eigene = eigeneEinsaetze(week, name, maId, stammdaten);
+    if (eigene.eins.length) return eigene.eins.some((e) => !!waZelleGesendet(waState, week, e, stammdaten, eigene.alle));
+  }
   return !!(waState || {})[wKey(tag, name)];
+}
+/** Les Einsätze canonisés de la semaine (`alle`) et ceux de la session (`eins`). */
+function eigeneEinsaetze(week, name, maId, stammdaten) {
+  const alle = personenKanon(weekEinsaetze(week), stammdaten).eins;
+  const me = meineFiche(stammdaten, name, maId);
+  return { alle, eins: alle.filter((e) => istMeineSchicht(e, me, name)) };
 }
 
 /**
@@ -155,10 +173,11 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 //  La règle stricte vaut à partir de la semaine EN COURS.
 //  Plan, cases, Bestätigung, .ics, chat et cloche du portail lisent ce monde-ci
 //  (App.jsx, `MA`) : vider la case ferme tout d'un geste.
-export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
+export function zelleSichtbar({ week, block, d, zellName, waState, heute, gesendet: gegeben = undefined }) {
   const h = heute || heuteIso();
   const montag = berlinTag(week && week.monday);
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  //  mi-5 : l'appelant qui a jugé la CELLULE (waZelleGesendet) passe son heure d'envoi.
+  const gesendet = gegeben !== undefined ? gegeben : (waState || {})[wKey(week && week.tag, zellName)];
   if (!gesendet) return !!montag && berlinTagPlus(montag, 6) < h;   //  (b) semaine passée : lecture seule
   //  07.11.2026, hotfix (Wilfrid) : « la modification ne doit pas effacer ce
   //  qui avait déjà été envoyé ». Une Schicht d'une semaine ENVOYÉE ne
@@ -172,10 +191,11 @@ export function zelleSichtbar({ week, block, d, zellName, waState, heute }) {
 /** 07.11.2026 — la porte du 06.11, gardée pour la BESTÄTIGUNG seule : semaine
  *  envoyée à lui, et Schicht non datée après l'envoi (jour à venir). Même juge
  *  que la RPC woche_bestaetigen côté serveur. */
-export function zelleBestaetigbar({ week, block, d, zellName, waState, heute }) {
+export function zelleBestaetigbar({ week, block, d, zellName, waState, heute, gesendet: gegeben = undefined }) {
   const h = heute || heuteIso();
   const montag = berlinTag(week && week.monday);
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  //  mi-5 × 07.11 (B.t25) : comme zelleSichtbar, l'heure d'envoi de la CELLULE si l'appelant l'a jugée.
+  const gesendet = gegeben !== undefined ? gegeben : (waState || {})[wKey(week && week.tag, zellName)];
   if (!gesendet) return false;
   const D = ((block && block.days) || [])[d];
   //  hotfix Schicht a) : la date du PLANIFICATEUR — une écriture du
@@ -186,45 +206,32 @@ export function zelleBestaetigbar({ week, block, d, zellName, waState, heute }) 
   if (tagIso && tagIso < h) return true;   //  jour passé d'une semaine envoyée
   return !(amVergleich(am, gesendet) > 0);
 }
-export function weltFuerMa(data, name, waState, heute) {
+//  mi-5 (06.11, hotfix × ma-erreichbarkeit) : SES cases sont celles que le portail
+//  retient (istMeineSchicht — le maId de la session d'abord, le nom sinon), et
+//  chacune se juge par SON envoi (waZelleGesendet : graphie de la cellule,
+//  orphelines de state:wa_ohne). `maId` = profiles.mitarbeiter_id de la session.
+export function weltFuerMa(data, name, waState, heute, maId = null) {
   if (!data || !Array.isArray(data.weeks) || !name) return data;
-  const k = namensSchluessel(name);
   const h = heute || heuteIso();
-  const ws = waState || {};
+  const sd = data.stammdaten || null;
   let geaendert = false;
   const weeks = data.weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
-    let wGeaendert = false;
+    const { alle, eins } = eigeneEinsaetze(w, name, maId, sd);
+    const weg = new Set();
     const nurLesen = [];
-    const blocks = w.blocks.map((b, bi) => {
-      if (!b || !Array.isArray(b.pers)) return b;
-      let bGeaendert = false;
-      const pers = b.pers.map((p, pi) => {
-        if (!p || !Array.isArray(p.perDay)) return p;
-        let pGeaendert = false;
-        const perDay = p.perDay.map((z, d) => {
-          if (!z) return z;
-          const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
-          if (!zellName) return z;
-          if (zelleSichtbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) {
-            //  07.11 : visible ne veut pas dire confirmable.
-            if (!zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
-            return z;
-          }
-          pGeaendert = true;
-          return {};   //  sa case n'existe pas (encore) pour lui
-        });
-        if (!pGeaendert) return p;
-        bGeaendert = true;
-        return { ...p, perDay };
-      });
-      if (!bGeaendert) return b;
-      wGeaendert = true;
-      return { ...b, pers };
-    });
-    if (!wGeaendert && !nurLesen.length) return w;
+    for (const e of eins) {
+      const gesendet = waZelleGesendet(waState, w, e, sd, alle) || null;
+      const block = w.blocks[e.block];
+      if (!zelleSichtbar({ week: w, block, d: e.tag, waState, heute: h, gesendet })) { weg.add(`${e.block}|${e.pi}|${e.tag}`); continue; }
+      //  07.11 (hotfix 822355e74) : visible ne veut pas dire confirmable — B.t25 : jugé par SON envoi (mi-5).
+      if (!zelleBestaetigbar({ week: w, block, d: e.tag, waState, heute: h, gesendet })) nurLesen.push(e.id);
+    }
+    if (!weg.size && !nurLesen.length) return w;
     geaendert = true;
-    const neu = wGeaendert ? { ...w, blocks } : { ...w };
+    const neu = !weg.size ? { ...w } : { ...w, blocks: w.blocks.map((b, bi) => (!b || !Array.isArray(b.pers) ? b : { ...b,
+      pers: b.pers.map((p, pi) => (!p || !Array.isArray(p.perDay) ? p : { ...p,
+        perDay: p.perDay.map((z, d) => (weg.has(`${bi}|${pi}|${d}`) ? {} : z)) })) })) };
     if (nurLesen.length) neu.nurLesenIds = nurLesen;
     return neu;
   });

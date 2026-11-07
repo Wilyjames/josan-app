@@ -148,8 +148,13 @@ describe("M3 · deux homonymes : chacun ne confirme que SES cellules (par maId)"
 describe("M3 · le branchement : le hook et l'écran passent par ce chemin", () => {
   it("hooks.js : la sélection par `wer` (maId de session) et l'écriture par wocheNachZellenBestaetigen", () => {
     expect(HOOK).toMatch(/const wer = name && maId \? \{ name, maId \} : name;/);
-    expect(HOOK).toMatch(/wocheNachZellenBestaetigen\(\{ week, maId,\s+eigene: faelligOhne\(faelligeVon\(week, wer, statusMap\)\)\s+(\/\/[^\n]*\s+)?\.map\(\(e\) => \(\{ name: e\.name, schichtKey: sKey\(e\)/);
-    expect(HOOK).toMatch(/faellige: name \? faelligOhne\(faelligeVon\(week, wer, statusMap\)\) : \[\]/);
+    //  06.11 · fusion avec le hotfix Schicht (« Wochenplan bestätigen ») : la sélection passe par
+    //  wochenplanListe(week, wer, …) — `faellige` = faelligOhne(faelligeVon(week, wer, …)) via `ausser` —
+    //  et l'écriture des faellige reste wocheNachZellenBestaetigen, une par nom de cellule.
+    //  06.11 · refusion mi-5 × hotfix-schicht-rpc (b) R7') : `conf2` voyage, `faellige` = le juge du clic.
+    expect(HOOK).toMatch(/const liste = wochenplanListe\(week, wer, statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\);/);
+    expect(HOOK).toMatch(/woche: \(faellige\) => wocheNachZellenBestaetigen\(\{ week, maId,\s+eigene: faellige\s+(\/\/[^\n]*\s+)?\.map\(\(e\) => \(\{ name: e\.name, schichtKey: sKey\(e\)/);
+    expect(HOOK).toMatch(/faellige: name \? wochenplanListe\(week, wer, statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\)\.faellige : \[\]/);
   });
   it("MaPlan passe le maId de la fiche de session ; la projection v1 (state:conf) se pose sous le nom de la CELLULE", () => {
     expect(APP).toContain("useBestaetigung(week,name,{ausser:abwesendAm,maId:me&&me.id||null,onLegacy:(alleGruen,zelle)=>{");

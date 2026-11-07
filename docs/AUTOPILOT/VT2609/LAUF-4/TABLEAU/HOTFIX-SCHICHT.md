@@ -45,3 +45,33 @@ direct). Banc `hotfix-0611-rpc-relecture-pglite` (14 cas). Client a)–e) fusion
 `union-hooks.diff` régénéré (fusion réelle 3d9565d99 × ma-erreichbarkeit 410ca576f, ESLint 0) : plus
 de `faelligOhne`/`faelligeVon` ; `faellige: wochenplanListe(week, wer, statusMap, { ausser }).faellige`.
 Sur hotfix-schicht-rpc (R7'), les deux appels prennent aussi `conf2: daten.conf2`.
+
+**06.11 · mi-5 REFUSIONNÉ (coord/hotfix-schicht-mi5, fe2e3affe + hotfix-schicht-rpc 6afe3fdfb, B.hotfix)** ·
+3 conflits : `planSenden.js` (imports `planAm` + `meineSchicht` ; `glockeFuerMaGesendet` de c) gardée
+au-dessus du `schichtFreigegeben` par cellule de mi-5), `hooks.js` (recette `union-hooks.diff` + R7' :
+`wochenplanListe(week, wer, statusMap, { ausser, conf2: daten.conf2 })`, au clic et pour `faellige` ;
+`wer` partout ailleurs), banc D (hotfix-0611-schicht-sichtbarkeit). Assertions de source suivies à la
+forme fusionnée (précédent 369a4ab3f) : hotfix-0611-nur-das-update:61 (`name|wer`) et
+m3-zellname-schluessel:154/156 (`conf2`, `.faellige`) ; mutant `wer→name` tué par M3.
+Bancs : 7 hotfix-0611 (dont mi5-maid, rpc-relecture, rpc-woche) 112/112 ; voisins 28 fichiers 522/522
+après suivi M3. Build 0. Porte 2 : 0. Porte 1 : 1, IDENTIQUE sur fe2e3affe (portesCiteesInconnues
+210180/210229, héritée de ma-erreichbarkeit ; table refabriquée à la pose), 0 sur 6afe3fdfb. ESLint :
+seule `process` m3-zellname:14, héritée. App.jsx 22520, intouché. Base nommée a1f95e4a4 : absente
+d'origin à 06.11 ; rebase sur la prod du train 23 au sha de A.
+
+**06.11 · ronde relecture RPC (C.rel-rpc : RPC 6afe3fdfb et mi-5 9780c8c1d ACCEPTÉS avec mineurs, B.hotfix)** ·
+RPC `cb6f608ac` : K1 carte temps réel régénérée (w2-datenschicht P04) ; m-1 banc « clé KV présente mais
+vide » (150600:114), mutant M8 rouge. Bancs RPC 12 fichiers 141/141. mi-5 refusionné (conflit sur la carte
+fabriquée : régénérée sur l'arbre fusionné). m-3 (parité client par cellule/maId ↔ 150600 par nom de fiche) :
+LATENT, serveur plus strict, pas de fuite → reporté à une prochaine migration (169999 max, non posée), par
+analogie avec la règle « aucune exception » (le refus est le côté sûr). m-2 : juste, aucun geste.
+
+**06.11 · mi-5 REBASÉ sur la prod du train 23 (coord/hotfix-schicht-mi5-t23, base dcccbfb32, B.hotfix)** ·
+Écarté du train 24 (conflits planSenden.js / PushEinladung.jsx). Fusion de e4fd7ea27 sur dcccbfb32,
+branche neuve, aucune force. Conflits : planSenden.js (setMsgs = msgsOhneGleicheWiederholung de t23
++ verdict state:wa/state:wa_ohne par cellule de mi-5 ; les deux blocs de fin gardés), lohn/repository.js
+(imports droits-fuites B2 gardés, darfLohnsaetze retiré : t23 ne l'emploie plus), echtzeitKarte.js
+régénérée. PushEinladung.jsx : aucun conflit sur cette base. state:wa_ohne dans BACKUP_KEYS : ligne de
+ma-erreichbarkeit 077e2e1c5 (MJ4) à l'identique. merge-tree 0 avec notif-bout-en-bout 5dd1562cf et avec
+ma-erreichbarkeit 077e2e1c5. Bancs : 7 hotfix-0611 + 79 voisins + hygiene-base : 1164/1165 puis
+backup-portee vert. Build 0, porte 2 : 0, porte 1 : 1 (table périmée, 0 sur dcccbfb32 ; refabriquée à la pose).
