@@ -695,3 +695,7 @@
 - B.m4 : 2cc05e0e7 (motif verdict C.aud-gf) → RENDU x1v8/1cth/qvqq ; attend C.aud-droits.
 - B.dispo : 9c79f8ea2 ACCEPTÉ (C.rel-dt) ; attend la pose par A.
 - train26-bancs 16a92ea83 : (1)(3) non bloquants (C.aud-droits).
+
+## 17:10Z (veille)
+- B.dispo réveillée : prochaine étape 3-css + montage AlleMitarbeiterKanal côté Team.
+- Un seul « Bus B 8 min » en attente (17:15Z).
