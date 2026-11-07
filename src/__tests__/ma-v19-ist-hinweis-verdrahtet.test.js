@@ -32,3 +32,19 @@ describe("MA-App v19 · 2a corrigé : la phrase des pauses suit le jour de la Sc
     expect(SRC).not.toContain("maIstHinweise(data.stammdaten)");
   });
 });
+
+describe("MA-App v19 · 2b : Aushänge dans Heute", () => {
+  const heute = SRC.split("\n").find((l) => l.includes('data-anker="heute.abweichung.tor"'));
+  it("MaAnschlaege est monté dans l'onglet Heute, avec la garde de la vue empruntée", () => {
+    expect(heute).toContain('{tab==="heute"&&!maDokId&&<MaAnschlaege me={me}');
+    expect(heute).toContain("quittiert={maAnsichtLesequittung(viewAs).quittiert}");
+  });
+  it("le montage de l'onglet Chat reste (Team/chat n'est pas de ce lot)", () => {
+    expect(SRC.split("<MaAnschlaege ").length - 1).toBe(2);
+  });
+  it("le retrait de la confirmation de lecture existe (porte déjà fichée), motif obligatoire", () => {
+    const mod = readFileSync(new URL("../modules/anschlaege/components/MaAnschlaege.jsx", import.meta.url), "utf8");
+    expect(mod).toContain("lesungZuruecknehmen(a.id, null, r.text)");
+    expect(mod).toContain("pflicht: true");
+  });
+});
