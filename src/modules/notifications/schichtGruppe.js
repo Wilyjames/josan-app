@@ -8,10 +8,9 @@
 //  Ici : l'hôte est appelé pour CHAQUE Schicht de l'avis ; l'avis n'est
 //  accusé que si TOUTES ont réussi. En « Bestätigen », un refus de l'hôte
 //  (Schicht passée, plus au plan) n'arrête pas les autres. En « Ablehnen »,
-//  TOUT refus arrête le geste — la boîte du motif fermée comme un refus de
-//  l'hôte : l'hôte (App.jsx) rend `false` dans les deux cas et ne les
-//  distingue pas (verdict A.rel-dispo m1). La boîte du motif s'ouvre une
-//  fois par Schicht (m2, à regrouper plus tard côté hôte).
+//  la règle dépend de l'hôte (voir PROTOCOLE 2 plus bas, mineurs m1/m2) :
+//  hôte du protocole 2, seul l'abandon de la boîte arrête, et le motif est
+//  saisi une fois ; hôte d'avant, tout `false` arrête (il ne distingue pas).
 // ============================================================
 
 /** Les ziels d'une Schicht que porte l'avis : un par Schicht de `ziel.schichten`, sinon le sien. */
@@ -22,14 +21,29 @@ export function schichtZiele(n) {
   return liste.map((s) => ({ ...z, block: s.block, tag: s.tag, pi: s.pi }));
 }
 
-/** Appelle `onEntscheidung(avisPourUneSchicht, kind)` pour chaque Schicht ; vrai si toutes ont réussi. */
+//  07.11.2026 · mineurs du verdict A12 (m1, m2), PROTOCOLE 2 de l'hôte.
+//  `onEntscheidung(n, kind, opt)` reçoit un objet `opt` PARTAGÉ par toutes les
+//  Schichten d'un même geste. Un hôte qui parle le protocole 2 met
+//  `opt.protokoll = 2` et :
+//   - rend ABGEBROCHEN quand la boîte du motif est fermée ; un refus de l'hôte
+//     (Schicht passée, plus au plan) reste `false` → m1 : seul l'abandon arrête ;
+//   - remplit `opt.grund` après la 1re boîte, puis le reprend sans rouvrir la
+//     boîte → m2 : un seul motif pour tout l'avis.
+//  Un hôte qui ne le parle pas (App.jsx avant son jeton) ne pose pas
+//  `opt.protokoll` : la règle d'avant reste (en « Ablehnen », tout `false`
+//  arrête), car l'abandon et le refus ne s'y distinguent pas.
+export const ABGEBROCHEN = "abgebrochen";
+
+/** Appelle `onEntscheidung(avisPourUneSchicht, kind, opt)` pour chaque Schicht ; vrai si toutes ont réussi. */
 export async function gruppeEntscheiden(n, kind, onEntscheidung) {
   const ziele = schichtZiele(n);
-  if (ziele.length === 1) return !!(await onEntscheidung(n, kind));
+  const opt = {};
+  if (ziele.length === 1) { const r = await onEntscheidung(n, kind, opt); return r !== ABGEBROCHEN && !!r; }
   let alle = true;
   for (const ziel of ziele) {
-    const ok = !!(await onEntscheidung({ ...n, ziel }, kind));
-    if (!ok) { alle = false; if (kind === "ablehnen") break; }
+    const r = await onEntscheidung({ ...n, ziel }, kind, opt);
+    if (r === ABGEBROCHEN) return false;
+    if (!r) { alle = false; if (kind === "ablehnen" && opt.protokoll !== 2) break; }
   }
   return alle;
 }
