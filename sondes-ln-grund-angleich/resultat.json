@@ -1,0 +1,125 @@
+{
+ "320x568": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "375x812": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "414x896": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "568x320": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "768x1024": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "844x390": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "1024x768": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ },
+ "1440x900": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "ellipsis": [],
+  "petits": [
+   "button.linkbtn«Mitglieder & Kontakt ▾» 121x15",
+   "button.btn-mini«Senden» 63x29"
+  ],
+  "nichtMoeglich": 8,
+  "gruende": [
+   "ausfall",
+   "zukunft"
+  ],
+  "inatteignable": [],
+  "boutons": 12,
+  "fehler": []
+ }
+}
