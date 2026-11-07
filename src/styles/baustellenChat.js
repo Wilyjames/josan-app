@@ -166,6 +166,9 @@ export const BAUSTELLEN_CHAT_CSS = `
 /* — 07.11.2026 · B.ma2 t-3 · Sprachnachrichten (ChatSprache.jsx) : 🎤 dans la rangée d'envoi, la barre de prise qui la
    remplace, le lecteur dans la bulle (▶, forme d'onde qui avance, durée). Jetons seulement ; cibles ≥ 40 px. — */
 .spr-mikro{min-width:40px;min-height:40px}
+/* MJ-S1 (C.rel-dt, t-3) : le libellé « Anhängen » (77 px) débordait du rond de 42 px du 📎 et recouvrait le 🎤 voisin.
+   Dans la rangée, le 📎 garde son seul pictogramme ; le nom reste lu par aria-label et title. */
+.chat-send-row .chat-anh-txt{display:none}
 .spr-leiste{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
 .spr-block{display:flex;flex:1 1 100%;flex-direction:column;gap:6px;min-width:0}
 .spr-knopf{min-width:40px;min-height:40px}
