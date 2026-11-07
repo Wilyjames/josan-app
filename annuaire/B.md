@@ -52,8 +52,11 @@ Nouvelle base des hotfix : coord/hotfix-accueil 18be5e124. B.r1 : refonte-reste 
 | B.cets1 (ARCHIVÉE 08:37Z : c8e0313f2 ACCEPTÉ ; motifs à intégrer au catalogue par CET) | session_013TyqLJJrvh8HoMd4dHW49e | CET-S1 paquet LOTS.md 28d9faa14 | coord/l4-cets1-t24 | C.rel-cet | 20261108204500-204999 |
 | B.cets2 (Sonnet, vague 2, 08:05Z) | session_013TyqLHWEkp2Pfmvg8Wo4Nx | CET-S2 | coord/l4-cets2-t24 | C.rel-cet | 20261108205000-205499 |
 | B.cets3 (Sonnet, vague 2, 08:05Z) | session_013TyqLJUbKQ8XEFXZtVvSpi | CET-S3 | coord/l4-cets3-t24 | C.rel-cet | 20261108205500-205999 |
-Sous-plage doku (A sfqn) : 20261108209900-209999. Sous-plage gf-projekte (A rbdv, B.kosten 07.11) : 20261108209800-209849, retranchée de la fin de K2 (aucune migration sur coord/l4-k2-t24) ; 209800 GF-03 koordination, 209810 PJ-02 nachtraege, non posées. L-2 de B.doku = 20261108209900. CET garde 204000-204499.
+Sous-plage doku (A sfqn) : 20261108209900-209999. L-2 de B.doku = 20261108209900. CET garde 204000-204499.
 B.kvdroits ARCHIVÉE 08:06Z (kv-droits-a10 08b9ed71f ACCEPTÉ par C.aud-droits). PROD = coord/hotfix-accueil 50fb3c38f (A oxmy). Relecteurs vague 1 (C pzw2) : C.rel-k4 session_01XpNVG3QTkEoTT14Eh2hyBq, C.rel-k12 session_01XpNVG3H7yQAexdMomKvfNG, C.rel-cet session_01XpNVG6B7ei7wpigL5RSeUw, C.rel-anc1 session_01XpNVG6Awy85mCyProV8186, C.rel-k2 session_01XpNVG32FFxJ5h3z32HmNqU. Logo → C.rel-css.
-| B.m4 (Opus, 08:24Z, décision A yiai) | session_013TyqLGLGhFpS4oarutRmHn | M4 juge et tri (d'abord kraftstoff 69 cellules K4) | coord/l4-m4-t24 | C.rel-m4 | 20261108209800-209899 |
+| B.m4 (Opus, 08:24Z, décision A yiai) | session_013TyqLGLGhFpS4oarutRmHn | M4 juge et tri (d'abord kraftstoff 69 cellules K4) | coord/l4-m4-t24 | C.rel-m4 | 20261108209850-209899 |
 | B.didem (Opus, 08:24Z, décision A yiai) | session_013TyqLJqtivrBc5vZyik9Hz | D-IDEM forme (a) : 12 portes + Büro + 4 fiches K4 | coord/l4-didem-t24 | C.rel-didem | 20261108209000-209699 |
 B.dispo : T2-a ACCORDÉ (jeton L19915), coord/team-chat-t2a depuis 50fb3c38f, C.rel-dt.
+| B.anc2 (Opus, vague 2, 08:46Z) | session_013TyqLGr4adVUWmfcHERbot | ANC2 : App.jsx seul (jeton A) | coord/l4-anc2-t24 | C.rel-anc1 | 20261108206700-207299 |
+| B.anc3 (Opus, vague 2, 08:46Z) | session_013TyqLGKR7225jGaWg7x58K | ANC3 : modules (Fahrgemeinschaft…Abwesenheiten) | coord/l4-anc3-t24 | C.rel-anc1 | 20261108207300-207999 |
+Sous-plage kosten (GF-03, à confirmer par A) : 20261108209800-209849. ANC1 : 206000-206699. CET-S1..S3 → relecteur C.rel-cets (C lbsn).
