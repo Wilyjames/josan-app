@@ -317,3 +317,10 @@
 - ACCEPTÉS : R3 51afdf8d3 (T1 fermé, B.admin archivée) ; CET-S3 e5458780 (B.cets3 archivée).
 - M4 T1 REJETÉ (R10 RÜCKWEG trop large). Priorité de M4 : les 5 défauts d'instrument, qui débloquent le rejeu K2.
 - Nouveaux RENDU : D-IDEM T2 861f16cf5 (écrans) ; ANC3 27b9538c3.
+
+## 09:10Z — veille horaire
+- B.anc2 avait son jeton depuis 08:59 sans le savoir : réveillée.
+- B.anc3 : statu quo pour UnterkunftHaeuser (décision B). Racines Diagnose et autres : question posée à A (hi0b).
+- Au travail : B.m4, B.anc1, B.notation.
+- Au repos, en attente de verdict : B.k4, B.cet, B.didem, B.k2, B.t25, B.r1, B.css.
+- B.design attend Wilfrid pour la page suivante (Stunden).
