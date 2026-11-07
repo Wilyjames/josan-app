@@ -31,3 +31,14 @@ describe("m6 · ÜZ au-delà de 8 h nettes PAR JOUR", () => {
     expect(spaet.uezVorlaufMin).toBe(360);
   });
 });
+
+describe("m6 · les écrans d'App.jsx passent par le même Vorlauf (jeton A 20261107T071426Z, L290/16143/16597)", () => {
+  it("le bulletin PDF et la liste par personne (Verlauf, détail du mois) appellent mitUezTagesVorlauf", async () => {
+    const { readFileSync } = await import("node:fs");
+    const roh = readFileSync(new URL("../../../../legacy/App.jsx", import.meta.url), "utf8"), src = roh.split("\n");
+    expect((roh.match(/\n/g) || []).length).toBe(22520);
+    expect(src[289]).toMatch(/mitUezTagesVorlauf, istEinsatz \} from "\.\.\/lib\/lohn\.js"/);
+    expect(src[16142]).toMatch(/^  const all=mitUezTagesVorlauf\(allEinsaetze\(data\)/);
+    expect(src[16596]).toMatch(/^  const maAll=useMemo\(\(\)=>mitUezTagesVorlauf\(/);
+  });
+});

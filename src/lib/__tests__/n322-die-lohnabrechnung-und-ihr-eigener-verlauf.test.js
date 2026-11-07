@@ -200,7 +200,7 @@ describe("n°322 · UNIT ② — la règle EXISTAIT, dans le module, à côté",
 describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même question", () => {
   it("`maAll` demande `gleicherName`, et la forme brute a disparu de cette ligne", () => {
     expect(APP, "la ligne 6977 corrigée")
-      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre
+      .toMatch(/const maAll=(useMemo\(\(\)=>)?(mitUezTagesVorlauf\()?all\.filter\(e=>gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre · m6 (07.11, lohn-mineurs) : enveloppé par le Vorlauf ÜZ du jour, le filtre est le même
     expect(APP, "…et son ancienne forme n'existe plus nulle part")
       .not.toMatch(/all\.filter\(e=>e\.name===selMa\)/);
   });
