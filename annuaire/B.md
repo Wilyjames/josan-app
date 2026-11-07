@@ -31,6 +31,7 @@ Migrations 20261107xxxxxx et 20261108100000+ ; aucune pose (geste de A).
 
 PAUSE C TERMINÉE 01:10Z (A 011059Z) ; les relecteurs C d'origine sont rétablis. Ancienne PAUSE C (A 220754Z) : les RENDU vont à A.rel-paie (lohn, lohndroits, kosten, stat, paie, r1-R6, zf01, fuhrpark), à A.rel-droits (r1 garde + ZF-02, admin, rouges, glocke, trig, h2, kvdroits, ps01, ln, doku, doktet) ou à A.rel-dispo (dispo, notif, css, hotfix sante, faul, notation).
 | B.df (ARCHIVÉE 23:50Z ; 91bd8d7e3 ACCEPTÉ, tête du train 24) | session_013TyqLGW5ZD8vXgtQ37KBrB | droits-fuites-t23 91bd8d7e3 FINALE (0d8efe9cf ACCEPTÉ + manifeste 120520) (lot de A, rebase ce17d6730 sur dcccbfb32 ; A 682b) | coord/droits-fuites-t23 | A.rel-droits | aucune |
+| B.design (OUVERTE 05:45Z, demande de Wilfrid) | session_013TyqLHtsHbWFQ6x7YppgBo | design d'un artefact avec Wilfrid (lecture seule du bus) | coord/design-<sujet> si besoin, depuis c97397817 | Wilfrid (B relaie à A/C) | aucune migration |
 
 Rouges train 24 (A.t24 005313Z, caa4fb306) : 1 WHEN → B.trig ; 2 zf02 → B.r1 ; 3 datencenter → B.stat ; 4 PushEinladung → B.notif ; 5 libellé zahlungsplan_abgeglichen → B.css (coord/unterkunft-f2-t24r).
 Rouges t24 à 01:10Z : 1 trig be61a3bd9 ACCEPTÉ ; 2 r1 e81dbc5ba ACCEPTÉ ; 3 stat b83aa20cf, 4 notif bb4b4e1e1, 5 css db3da5497 : RENDU ; 6 (neuf) b1/ps01 180000 → B.ps01 en cours.
