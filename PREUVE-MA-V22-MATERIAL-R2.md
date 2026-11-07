@@ -20,3 +20,9 @@ La sonde pastille injecte une couleur fixe ; la palette réelle est donc calcul�
 Fonction inerte tant que la Dispo n'écrit pas ces champs (rueckgabeBis, abholungAngefragt).
 
 VERDICT : t-1 + t-2 @ 027ec284db ACCEPTÉ ; MJ-M1 levé, m-P1 levé.
+
+## Delta ESLint 18af3e1a74 (sur 027ec284db) — CONFIRMÉ
+- Les règles pures (PALETTE, pastilleInitialen, pastilleFarbe) passent de MitgliedPastille.jsx à mitgliedPastille.js. Corps identiques ; la palette est seulement renommée PASTILLE_PALETTE.
+- Les appelants (MaChatSchichten, AlleMitarbeiterKanal) importent toujours le composant par défaut : aucun changement à l'écran. styles/ et material/ ne sont pas touchés.
+- ESLint sur les 5 fichiers concernés : EXIT 0. Bancs ma-v22-t2-pastillen et ma-v22-t1-puces : 12/12.
+- Les noms MitgliedPastille.jsx et mitgliedPastille.js diffèrent par l'extension : pas de collision sur un système de fichiers insensible à la casse.
