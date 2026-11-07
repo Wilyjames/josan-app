@@ -1,5 +1,5 @@
-ÉTAT C — 17:23Z
-Passage 17:22Z : bdbn rollen-inventar GF-03 2cc05e0e7 ACCEPTÉ (C.aud-gf ; ① rouge sur 6 Stellen hors gf-projekte : baustelleCascade:1934, chat/teamRechte:33, dispoteam/logic:55-56, todo/teamAufgabe:31, sql _dispo_dispomsgs_master_weg — à classer par leurs propriétaires). C.aud-gf archivée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 19:27Z
+Passage 19:27Z : team-gruppen 53803f0b2 ACCEPTÉ (responsive C.rel-dt + droits C.aud-droits ; à confirmer A/Wilfrid, non bloquant : grant par défaut schreiben.chat_gruppen). rollen-inventar ① c57ba7b0f ACCEPTÉ (C.aud-gf, banc ① 13/13 ; r1 motif AUFGABE_GEBER à fonder sur Wortlaut 82/149+135 + registre ; r2 bouton « Zuweisen » à masquer pour qm, lot Team-Chat). C.aud-droits et C.aud-gf archivées. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu : décision Wilfrid ln-grund m-L1 (INFO 1324), rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
