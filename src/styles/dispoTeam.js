@@ -85,7 +85,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-hinweis{text-wrap:pretty;display:flex;align-items:flex-start;gap:8px;margin:auto 0 0;padding:16px 12px 4px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
 .dt-hinweis .dt-ic{margin-top:2px;color:var(--tx-gold)}
 /* — 06.11.2026 · die ganze Disposition : Suche, drei Gruppen, Vorschau, grauer Punkt — */
-.dt-punkt.dt-punkt-grau{background:color-mix(in srgb,var(--tx-muted) 55%,var(--flaeche))}
+.dt-punkt.dt-punkt-grau{background:color-mix(in srgb,var(--st-neutral) 70%,var(--flaeche))}
 .dt-suche{display:flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;margin:0 4px 12px;padding:0 12px;border-radius:12px;background:var(--flaeche);border:1px solid color-mix(in srgb,var(--tinte) 12%,transparent);color:var(--tx-muted)}
 .dt-suche:focus-within{border-color:color-mix(in srgb,var(--akzent) 60%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 14%,transparent)}
 .dt-suche-feld{flex:1 1 auto;min-width:0;height:38px;padding:0;font:inherit;font-size:var(--fs-sm);color:var(--tinte);background:transparent;border:none;outline:none}
@@ -96,7 +96,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-keine{margin:0;padding:4px 12px 8px;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
 .dt-zeile:disabled{cursor:default;opacity:.75}
 .dt-offline{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
-.dt-punkt-aus{flex:0 0 auto;width:8px;height:8px;margin-top:calc((1.45em - 8px) / 2);border-radius:50%;background:color-mix(in srgb,var(--tx-muted) 55%,var(--flaeche))}
+.dt-punkt-aus{flex:0 0 auto;width:8px;height:8px;margin-top:calc((1.45em - 8px) / 2);border-radius:50%;background:color-mix(in srgb,var(--st-neutral) 70%,var(--flaeche))}
 /* — 06.11.2026 · sechs Arten : Leiste rollt waagrecht (nie umbrechen), Frage, Aufgabe, Verweis, Erinnerung, Dringend — */
 .dt-composer .dt-arten{display:flex;align-self:stretch;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;border-radius:16px}
 .dt-composer .dt-arten::-webkit-scrollbar{display:none}

@@ -49,31 +49,50 @@ const gardeFn = async (db) => (await db.query(
 // migrations du dépôt PAS ENCORE posées (les `ausstehend` de manifest-abweichungen.json, dont
 // 209800 gf03 qui réaligne lui-même la sonde) ne sont pas la prod et n'y entrent pas.
 const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion.json", "utf8")).migrationen);
-async function reiheProd({ mitNeu }) {
+// RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, à contester par A) — 20261108209800 (gf03) et
+// 20261108209810 (pj02) réalignent LA SONDE EUX-MÊMES (`dokumente_probe_wachen_angleichen()`) et ont été posés en prod : le manifeste de la prod le porte (commit bfc4d101cb). La prod
+// d'AUJOURD'HUI n'a donc plus l'écart que ① décrit. Ce banc garde ce scénario comme MODÈLE de l'état d'avant (`ohneGf03` :
+// la prod du train 25, sans gf03, pj02 ni NEU) et ajoute ①bis, la vérité d'aujourd'hui (prod avec gf03, sans NEU : parité entière).
+const GF03 = "20261108209800_gf03_koordination_zuweisen_qm.sql";
+const PJ02 = "20261108209810_pj02_nachtraege_schreiben_nachtrag.sql";   // réaligne lui aussi la sonde, posé en prod
+async function reiheProd({ mitNeu, ohneGf03 = false }) {
   const alle = (await migrationsReihenfolge(DIR))
-    .filter((f) => PROD_VERSIONEN.has(f.split("_")[0]) && f !== NEU && !GARDES.includes(f));
+    .filter((f) => PROD_VERSIONEN.has(f.split("_")[0]) && f !== NEU && !GARDES.includes(f) && !(ohneGf03 && (f === GF03 || f === PJ02)));
   const i = alle.indexOf(SONDE_ALT);
   const prod = [...alle.slice(0, i + 1), ...GARDES, ...alle.slice(i + 1)];
   return mitNeu ? [...prod, NEU] : prod;
 }
 
 describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () => {
-  let prodOhne, prodMit, numerisch;
+  let prodOhne, prodMit, numerisch, prodHeute;
   beforeAll(async () => {
     expect(NEU, "la migration du train 26 existe").toBeTruthy();
     // Le modèle « prod » porte bien ce que la prod a : les gardes et la sonde du train 25, pas 209950.
     for (const f of [SONDE_ALT, ...GARDES]) expect(PROD_VERSIONEN.has(f.split("_")[0]), f).toBe(true);
-    expect(PROD_VERSIONEN.has(NEU.split("_")[0])).toBe(false);
-    prodOhne = await aufbauen(await reiheProd({ mitNeu: false }));
+    // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, à contester par A) — cette ligne affirmait « la
+    // migration du train 26 n'est PAS encore en prod » (`toBe(false)`). Elle y est : le manifeste de la prod l'a reçue
+    // au commit bfc4d101cb (« manifeste prod : train 26 (5 migrations posées staging puis prod) »). L'assertion est
+    // INVERSÉE, pas retirée : elle dit la vérité actuelle (NEU est déployée et figure dans manifest-produktion.json).
+    // Le scénario « prod SANS NEU » ci-dessous (`reiheProd({ mitNeu: false })`) reste un modèle de l'état d'AVANT la pose :
+    // il exclut NEU explicitement (`f !== NEU`) et ne dépend pas de cette prémisse.
+    expect(PROD_VERSIONEN.has(NEU.split("_")[0])).toBe(true);
+    prodOhne = await aufbauen(await reiheProd({ mitNeu: false, ohneGf03: true }));
+    prodHeute = await aufbauen(await reiheProd({ mitNeu: false }));
     prodMit = await aufbauen(await reiheProd({ mitNeu: true }));
     numerisch = await aufbauen(await migrationsReihenfolge(DIR));
   }, 900_000);
-  afterAll(async () => { for (const db of [prodOhne, prodMit, numerisch]) await db?.close(); });
+  afterAll(async () => { for (const db of [prodOhne, prodMit, numerisch, prodHeute]) await db?.close(); });
 
-  it("① ordre de la prod, sans la migration : les deux sondes manquent (c'est l'écart de la prod)", async () => {
+  it("① ordre de la prod d'AVANT gf03, sans la migration : les deux sondes manquent (l'écart d'alors)", async () => {
     expect(await sonden(prodOhne)).toEqual([]);
     const p = await paritaet(prodOhne);
     expect([...p.fehlt].sort()).toEqual(ZWEI);
+    expect(p.zuviel).toEqual([]);
+  });
+  it("①bis la prod d'AUJOURD'HUI (avec gf03, sans la migration du train 26) a déjà la parité entière", async () => {
+    expect(await sonden(prodHeute)).toEqual(ZWEI.map((n) => "probe_" + n));
+    const p = await paritaet(prodHeute);
+    expect(p.fehlt).toEqual([]);
     expect(p.zuviel).toEqual([]);
   });
   it("② ordre de la prod, avec la migration : la parité est entière", async () => {
