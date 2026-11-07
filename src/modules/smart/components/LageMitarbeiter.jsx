@@ -44,7 +44,7 @@ import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
 import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
-import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
+import { HeuteWoche, NeuInTeam, AllesZurSchicht, HeuteFrei } from "../../maHeute/components/HeuteKarten.jsx";
 import { heuteSchichten, heuteHauptSchicht, wocheMoSo, neuInTeam } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 
@@ -195,6 +195,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
         <div className="sx-raster sx-raster-ma">
           {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
               onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} />
+          : q && !heute.length && !(n && n.heute)
+            ? <HeuteFrei naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} />
           : typeof onPlan === "function"
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
             : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}

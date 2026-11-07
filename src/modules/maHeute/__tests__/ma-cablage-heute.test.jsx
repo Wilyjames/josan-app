@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
 import { AufgabenListe } from "../components/HeuteAufgaben.jsx";
-import { HeuteWoche, NeuInTeam, AllesZurSchicht } from "../components/HeuteKarten.jsx";
+import { HeuteWoche, NeuInTeam, AllesZurSchicht, HeuteFrei } from "../components/HeuteKarten.jsx";
 import { alleszurSchichtZeilen } from "../logic.js";
 import { MA_CABLAGE_CSS } from "../stil.js";
 
@@ -87,6 +87,12 @@ describe("Heute · écrans", () => {
     expect(w).toContain("Diese Woche"); expect(w).toContain("Zum Plan");
     const n = renderToStaticMarkup(<NeuInTeam nachrichten={[{ id: 1, text: "Bitte Verfügbarkeit angeben", ts: "2026-11-01T10:00" }]} ungelesen={3} onTeam={() => {}} />);
     expect(n).toContain("Neu in Team"); expect(n).toContain("3 ungelesen"); expect(n).toContain("Team öffnen");
+  });
+  it("① Heute frei : le mot de la maquette et la porte vers la prochaine Schicht", () => {
+    const html = renderToStaticMarkup(<HeuteFrei naechste={{ wochentag: "Mo", von: "07:00", baustelle: "BS-014" }} onPlan={() => {}} />);
+    expect(html).toContain("Heute frei"); expect(html).toContain("Erhol dich gut. Nichts mit Frist heute.");
+    expect(html).toContain('data-anker="start.ma.naechste"'); expect(html).toContain("Mo · 07:00 · BS-014");
+    expect(renderToStaticMarkup(<HeuteFrei />)).toContain("Keine Schicht geplant");
   });
   it("⑥ Alles zur Schicht : six lignes compactes", () => {
     const ms = { einsatz: { baustelle: "BS-014", kunde: "DB", anr: "A-2291", funktion: "150" }, kontakte: { liste: [{ name: "MA-2" }] },

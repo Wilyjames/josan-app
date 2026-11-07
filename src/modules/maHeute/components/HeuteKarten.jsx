@@ -79,3 +79,20 @@ export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat }) {
     </section>
   );
 }
+
+/** « Heute frei » (maquette v22) : pas de Schicht aujourd'hui ; la porte vers la prochaine. */
+export function HeuteFrei({ naechste = null, onPlan = null }) {
+  useEffect(() => { stilEinsetzen(); }, []);
+  const text = naechste ? [naechste.wochentag, naechste.von, naechste.baustelle].filter(Boolean).join(" · ") : "";
+  return (
+    <section className="mc-held" data-anker="heute.frei">
+      <div className="mc-k">{tt("Heute")}</div>
+      <h2>{tt("Heute frei")}</h2>
+      <p className="mc-hp">{tt("Erhol dich gut. Nichts mit Frist heute.")}</p>
+      {naechste ? <div className="mc-acts">
+        {onPlan ? <button type="button" className="mc-btn" data-anker="start.ma.naechste" onClick={onPlan}>📅 {tt("Nächste Schicht")}: {text}</button>
+          : <span className="mc-btn" data-anker="start.ma.naechste">📅 {tt("Nächste Schicht")}: {text}</span>}
+      </div> : <p className="mc-lead">{tt("Keine Schicht geplant")}</p>}
+    </section>
+  );
+}
