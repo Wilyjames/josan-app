@@ -1,10 +1,5 @@
-ÉTAT C — 17:04Z
-Passage 17:02Z : VERDICT TRAIN 26 5e5721e8a complet, rien de bloquant :
-- (1) et (3) non bloquants : prendre 16a92ea83 (déjà ACCEPTÉ) dans k3/deploy-t26 rend ① et ESLint verts (C.aud-droits) ;
-- (2) NUR_VORSCHLAG_ROLLEN qm est l'extension légitime de GF-03, une liste de refus (Wortlaut 287), à inscrire 'tor' (C.aud-gf).
-C.aud-droits et C.aud-gf archivées.
-Autres verdicts : team-reaktionen 9c79f8ea2 responsive ACCEPTÉ ; L22041 Krank → Verwaltung = routage réel (C.rel-dt).
-Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 17:14Z
+Passage 17:12Z : RENDU B.m4 bdbn GF-03 (b) 2cc05e0e7 (coord/train26-bancs ; 2 entrées « tor » dans rollen-inventar-bestand.json selon la recette de C.aud-gf) -> C.aud-gf désarchivée, relectrice unique ; copies de C.aud-droits (nax1, x1v8) accusées par C. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
