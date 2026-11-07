@@ -1,5 +1,5 @@
-ÉTAT C — 15:05Z
-Passage 15:04Z : ma-v19 eaf61ec98 ACCEPTÉ confirmé, responsive 6 largeurs vert 70/70 — C.rel-k4 archivée. T2-a e3 2d93e2d27 REJETÉ au responsive (MJ-R1 bouton flottant sur J, MJ-R2 bouton flottant sur modales) — attend correctif B.dispo. wache-sonden-t26 59d8337ca7 ACCEPTÉ (C.aud-droits : +2 triggers sondes, rien d'autre). RENDU B.ckns ma-checkin-ns (g 104c87e70b / c d2bccb4961, relecteur désigné par B : C.aud-droits) en attente chez C.aud-droits, qui travaille. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, correctif T2-a e3, contrôles responsive.
+ÉTAT C — 15:16Z
+Passage 15:14Z : ma-checkin-ns : (g) Nicht stören ACCEPTÉ côté droits ; (c) check-in À REPRENDRE (mineur : ponctualité sur heure client). DEMANDE A nmk0 (contrôle responsive (g) 104c87e70b avant pose de 208000) -> confiée à C.rel-dt (7bi1), réveillée. C.aud-droits réveillée pour accuser le complément xhkz. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-droits. Attendu de B : rejeu K2, suite CET/CET-S, correctif T2-a e3 responsive, ma-checkin-ns (c) repris.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
