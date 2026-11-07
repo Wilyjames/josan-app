@@ -19,7 +19,8 @@ nommées, triggers, EXECUTE final par rôle tel que les grant/revoke du fichier 
 | `01_registre` | posees 5, pas_encore 0 (au fil des hotfix : posees = nombre posé) |
 | `g_…208000` | posee 1 ; ma_nicht_stoeren_table 1, _rls 1, _policies ≥ 1, _policies_anon_ou_public 0, _anon_droits_table 0 ; rpc_presentes 3/3 ; rpc_secdef_sans_search_path 0 ; rpc_anon_execute 0 ; rpc_public_execute 0 ; rpc_authenticated_execute 2 (lesen, setzen) ; push_nicht_stoeren_lage : service_role 1, authenticated 0 |
 | `c_…208100` | posee 1 ; ma_checkin_status table/rls 1, policies ≥ 1, anon/public 0 ; rpc_presentes 2/2 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (melden, lesen) |
-| `r_…203100`, `t_…203200` | posee 1 ; table 1, rls 1, policies ≥ 1, policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
+| `r_…203100` | posee 1 ; team_reaktionen table 1, rls 1, policies 0 et authenticated_droits_table 0 (aucun accès direct : tout passe par les fonctions secdef) ; rpc_presentes 3/3 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (team_reaktion_setzen, team_reaktionen_lesen) ; team_reaktion_nachricht_da : service_role 1, authenticated 0 |
+| `t_…203200` | posee 1 ; table 1, rls 1, policies ≥ 1 (supposé), policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
 | `w_…209950` | posee 1 ; sonde_trg_17_lohndroits_kraftstoff_konto 1, sonde_trg_17_lohndroits_lohnabzug_monat 1 (probe_<trigger> active sur dokumente_wache_probe, même fonction que le trigger d'app_state) |
 | `f_<migration>` (quand les fichiers existent) | fonctions_conformes = fonctions_attendues ; ecarts_execute_par_role 0 ; table/rls/policy/trigger 1 ; anon 0 |
 
@@ -57,3 +58,14 @@ nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 
 ## v4 (07.11 15:28Z)
 
 - 208100 retouché (coord/ma-checkin-ns-t27 421aae015, relecture km7h : Schicht et début tirés du plan) : seul le md5 de ma_status_melden change ; droits, policies, RLS identiques. Essai PGlite : conforme 2/2, écarts 0.
+
+## v5 (07.11 15:50Z)
+
+- 20261108203100_team_reaktionen.sql (coord/team-reaktionen 4eaf776e9 — branche hors du motif team-chat*, veille élargie à coord/team-*) :
+  clé f_ + r_ corrigée (RPC réelles ; pas de policy, aucun droit direct d'authenticated sur la table).
+- gen_ctd.py dérive en plus de chaque fichier : `<table>_authenticated_droits_table` contre les grants du fichier
+  (`…_attendus`), les fonctions EXISTANTES que le fichier ferme à anon (ici team_anforderung_titel/fluss, team_frist_text,
+  team_faelligkeit : attendu presentes 4, anon_ou_public_execute 0), la ligne tabellen_klassen (`classe_<table>` 1).
+- Pose : 20261108208100 en prod (coord/hotfix-accueil 775ac7f8b, = 421aae015 → v4/v5 valables) ; 208000 posable, pas encore posé.
+- Essai PGlite (stubs des 4 fonctions team_* ouvertes) : avant 0, après conforme, faussé (anon sur team_frist_text,
+  SELECT authenticated sur la table, EXECUTE authenticated sur nachricht_da) → les 3 sortent.
