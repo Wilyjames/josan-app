@@ -614,3 +614,9 @@
 - B.design : compte de campagne fictif, lecture seule, déjà présent (p-rolle-master). Compte test ynl7 annulé auprès de A.
 - Train 26 : réalignement des sondes wache confié à B.m4 (ygb4).
 - Prochain passage : 14:40Z.
+
+## 14:42Z — PROD = e811a0745 (train 25, team-alle-offen, ma-v19 2a/2b/2d)
+- Ordre Wilfrid : le responsive est une condition d acceptation. Contrôle Playwright à 6+ largeurs dans chaque RENDU design. Contrôle rétroactif sur ce qui est déjà en prod (B.k4 côté MA, B.dispo côté Team).
+- B.dispo : fusionner e811a0745 dans t2a-e3, régénérer la chaîne, envoyer la tête à A (xtfe).
+- Jetons : B.ckns 208000/208100 ; B.m4 209950.
+- Compte de B.design : réglé, Wilfrid l a déjà fourni.
