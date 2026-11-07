@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-07T09:28:05.800Z",
+ "erzeugtAm": "2026-11-07T09:47:34.175Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1150,
+   "fonctions": 1151,
    "triggers": 456
   },
   "regles": [
@@ -27171,7 +27171,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
@@ -28120,7 +28120,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
@@ -28436,7 +28436,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
@@ -30527,7 +30527,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:169",
+     "ecrit": "src/lib/files.js:178",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
@@ -30558,7 +30558,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:181",
+     "ecrit": "src/lib/files.js:190",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
@@ -30873,7 +30873,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
@@ -31499,7 +31499,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
@@ -31854,7 +31854,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:134",
+     "ecrit": "src/lib/files.js:143",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
@@ -152550,7 +152550,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:169",
+     "ecrit": "src/lib/files.js:178",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:998"
      ]
@@ -152581,7 +152581,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:181",
+     "ecrit": "src/lib/files.js:190",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:998"
      ]
@@ -166235,7 +166235,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:169",
+     "ecrit": "src/lib/files.js:178",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:2496"
      ]
@@ -166266,7 +166266,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:181",
+     "ecrit": "src/lib/files.js:190",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:2496"
      ]

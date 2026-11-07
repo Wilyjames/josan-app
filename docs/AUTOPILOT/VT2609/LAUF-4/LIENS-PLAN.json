@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-07T09:27:40.927Z",
+ "erzeugtAm": "2026-11-07T09:47:08.256Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7869
+   "gestes": 7873
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 5082,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7869,
-  "gestesPorteurs": 5839,
+  "gestes": 7873,
+  "gestesPorteurs": 5843,
   "liensOuverts": 5082,
   "liensFermes": 918,
   "liensSansGeste": 0,
@@ -36,8 +36,8 @@
   "portesEcriture": 580,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13848,
-  "ancresIntrouvables": 224
+  "lectures": 13860,
+  "ancresIntrouvables": 222
  },
  "parJour": {
   "2026-11-26": {
@@ -117799,6 +117799,14 @@
      ]
     },
     {
+     "id": "2027-01-07|fuhrpark|passage-ecran-final|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
+     "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark"
+     ]
+    },
+    {
      "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
      "tor": "materialRepository.bewegungenLeeren",
      "akteur": "gf",
@@ -117826,6 +117834,24 @@
       "lien:notationRepository.regelnZuruecksetzen>tabelle:papierkorb",
       "lien:notationRepository.regelnZuruecksetzen>tabelle:rechte_katalog",
       "lien:notationRepository.regelnZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2027-01-07|gf|passage-ecran-final|notationRepository.stellungnahmeLoeschen#kontrolle",
+     "tor": "notationRepository.stellungnahmeLoeschen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:notationRepository.stellungnahmeLoeschen>kv:state:eventlog",
+      "lien:notationRepository.stellungnahmeLoeschen>kv:state:notation",
+      "lien:notationRepository.stellungnahmeLoeschen>kv:state:notifv2",
+      "lien:notationRepository.stellungnahmeLoeschen>lokal:josan.glocke.warteschlange",
+      "lien:notationRepository.stellungnahmeLoeschen>lokal:verlauf:offen",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:app_state",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:kv_dateien_stand",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:notifications",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:papierkorb",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:rechte_katalog",
+      "lien:notationRepository.stellungnahmeLoeschen>tabelle:role_permissions"
      ]
     },
     {
@@ -117984,6 +118010,37 @@
      ]
     },
     {
+     "id": "2027-01-07|projektmanager|passage-ecran-final|anschlaegeRepository.loeschen#kontrolle",
+     "tor": "anschlaegeRepository.loeschen",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:anschlaegeRepository.loeschen>kv:state:anschlaege",
+      "lien:anschlaegeRepository.loeschen>kv:state:dateien_status",
+      "lien:anschlaegeRepository.loeschen>kv:state:eventlog",
+      "lien:anschlaegeRepository.loeschen>lokal:verlauf:offen",
+      "lien:anschlaegeRepository.loeschen>tabelle:app_state",
+      "lien:anschlaegeRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:anschlaegeRepository.loeschen>tabelle:papierkorb",
+      "lien:anschlaegeRepository.loeschen>tabelle:rechte_katalog",
+      "lien:anschlaegeRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2027-01-07|unterkunft|passage-ecran-final|unterkunftZahlungRepository.loeschen#kontrolle",
+     "tor": "unterkunftZahlungRepository.loeschen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.loeschen>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
+      "lien:unterkunftZahlungRepository.loeschen>lokal:verlauf:offen",
+      "lien:unterkunftZahlungRepository.loeschen>tabelle:app_state",
+      "lien:unterkunftZahlungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:unterkunftZahlungRepository.loeschen>tabelle:papierkorb",
+      "lien:unterkunftZahlungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:unterkunftZahlungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
      "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
@@ -118104,6 +118161,15 @@
     }
    ],
    "liens": [
+    "anschlaegeRepository.loeschen>kv:state:anschlaege",
+    "anschlaegeRepository.loeschen>kv:state:dateien_status",
+    "anschlaegeRepository.loeschen>kv:state:eventlog",
+    "anschlaegeRepository.loeschen>lokal:verlauf:offen",
+    "anschlaegeRepository.loeschen>tabelle:app_state",
+    "anschlaegeRepository.loeschen>tabelle:kv_dateien_stand",
+    "anschlaegeRepository.loeschen>tabelle:papierkorb",
+    "anschlaegeRepository.loeschen>tabelle:rechte_katalog",
+    "anschlaegeRepository.loeschen>tabelle:role_permissions",
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -118253,6 +118319,7 @@
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:role_permissions",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
     "lohnRepository.freigabeZuruecknehmen>kv:state:eventlog",
     "lohnRepository.freigabeZuruecknehmen>kv:state:lohnfreigabe",
     "lohnRepository.freigabeZuruecknehmen>kv:state:notifv2",
@@ -118290,6 +118357,17 @@
     "notationRepository.regelnZuruecksetzen>tabelle:papierkorb",
     "notationRepository.regelnZuruecksetzen>tabelle:rechte_katalog",
     "notationRepository.regelnZuruecksetzen>tabelle:role_permissions",
+    "notationRepository.stellungnahmeLoeschen>kv:state:eventlog",
+    "notationRepository.stellungnahmeLoeschen>kv:state:notation",
+    "notationRepository.stellungnahmeLoeschen>kv:state:notifv2",
+    "notationRepository.stellungnahmeLoeschen>lokal:josan.glocke.warteschlange",
+    "notationRepository.stellungnahmeLoeschen>lokal:verlauf:offen",
+    "notationRepository.stellungnahmeLoeschen>tabelle:app_state",
+    "notationRepository.stellungnahmeLoeschen>tabelle:kv_dateien_stand",
+    "notationRepository.stellungnahmeLoeschen>tabelle:notifications",
+    "notationRepository.stellungnahmeLoeschen>tabelle:papierkorb",
+    "notationRepository.stellungnahmeLoeschen>tabelle:rechte_katalog",
+    "notationRepository.stellungnahmeLoeschen>tabelle:role_permissions",
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:notifv2",
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:unterkunft",
@@ -118301,6 +118379,14 @@
     "unterkunftRepository.mitarbeiterEntfernt>tabelle:papierkorb",
     "unterkunftRepository.mitarbeiterEntfernt>tabelle:rechte_katalog",
     "unterkunftRepository.mitarbeiterEntfernt>tabelle:role_permissions",
+    "unterkunftZahlungRepository.loeschen>kv:state:eventlog",
+    "unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.loeschen>lokal:verlauf:offen",
+    "unterkunftZahlungRepository.loeschen>tabelle:app_state",
+    "unterkunftZahlungRepository.loeschen>tabelle:kv_dateien_stand",
+    "unterkunftZahlungRepository.loeschen>tabelle:papierkorb",
+    "unterkunftZahlungRepository.loeschen>tabelle:rechte_katalog",
+    "unterkunftZahlungRepository.loeschen>tabelle:role_permissions",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
@@ -131827,14 +131913,6 @@
    "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
    "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
   ],
-  "chefin-ziel-pruefen": [
-   "2026-11-26|gf|cockpit-lesen|ziele#v3",
-   "2026-11-26|gf|ziele-setzen|20#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-anlegen#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-pruefung#v3",
-   "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3"
-  ],
   "data-uw-stand": [
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
    "2026-12-14|verwaltung|unterweisung|M16#woche3"
@@ -132276,14 +132354,6 @@
    "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
    "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9003-N1#v3",
    "2026-12-08|lnb|t1-14-leistungszeitraum|RE-VT2609-9007#v3"
-  ],
-  "statistiker-kostenmodell-aendern": [
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-   "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|statistiker|ohne-d2|statistikRepository.kostenmodellSetzen#kontrolle",
-   "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle"
   ],
   "statistiker-socle-lecture": [
    "2026-11-28|statistiker|funktion|statistiker-socle-lecture#v3",

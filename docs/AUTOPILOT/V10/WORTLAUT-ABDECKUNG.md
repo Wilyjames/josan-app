@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-07 08:59.
+Compile le 2026-11-07 10:37.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 529 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 129 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 529, 128 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -112,7 +112,6 @@ aller lire, et le compte ne doit pas monter en silence.
 140 · LE DÉFAUT DE CE TRAVAIL-CI, TROUVÉ AU NAVIGATEUR.
 141 · BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS.
 142 · UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD.
-157 · BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre.
 158 · LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
 175 · LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
 179 · URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA
@@ -322,7 +321,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
 | 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 14 | R19 |
 | 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | code | R5 | 1 | — |
-| 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | Revier seul | R1 | 0 | — |
+| 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | code | R1 | 4 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | Revier seul | R1 | 0 | — |
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | code+dossier | R1 | 9 | R01 |
 | 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | code+dossier | R11 | 12 | R11 |

@@ -161,6 +161,9 @@
       "tabelle:konto_geloescht",
       "trigger:profiles.trg_97_konto_geloescht"
     ],
+    "20261107135400": [
+      "koerper:c15_e18_garde()"
+    ],
     "20261107152600": [
       "funktion:monatsabschluesse_ohne_personen_trg()",
       "funktion:monatsabschluss_ohne_personen(p jsonb)",
@@ -206,6 +209,12 @@
     ],
     "20261108120000": [
       "koerper:dokumente_ablauf_pruefen()"
+    ],
+    "20261108209900": [
+      "funktion:app_state_ma_ich_streng(p_e jsonb, p_idfelder text[], p_namefelder text[], p_id text, p_name text)",
+      "koerper:app_state_ma_ich_streng(p_e jsonb, p_idfelder text[], p_namefelder text[], p_id text, p_name text)",
+      "koerper:app_state_ma_lnanfragen_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_sakrakanal_sicht(p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }
