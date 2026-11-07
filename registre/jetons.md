@@ -50,3 +50,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 09:00Z · A → B.dispo : App.jsx T2-a v20 L19915, L19796, L20005, L20012, L20023, L21385, L21432, L21467, L21474, remplacements purs, 22520.
 - Libérés (déployés) : team-chat phase 1 (388, 3459, 3500, 6136-6139, 18135) ; logo (3036 + styles 94).
 - 07.11 09:13Z · A → B.css : App.jsx L5587 (css-mobile m2, data-anker schale-abmelden), attribut seul, 22520.
+- 07.11 09:25Z · A → B.anc2 : échange L19374 → L19303 (même geste), attribut seul.
+- Libéré : B.notation 3993/5973/6167/7872 (vorschlag-note 15d7b1bf7 ACCEPTÉ, train 25).
