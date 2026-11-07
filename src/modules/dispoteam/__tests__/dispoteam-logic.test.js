@@ -11,7 +11,6 @@ import { todoFehler } from "../../koordination/logic.js";
 
 const T0 = Date.parse("2026-11-03T09:00:00Z");
 const annie = { email: "Annie@Josan.app", name: "Annie Kunz", drole: "chefin", kontoId: "k-annie" };
-const thierry = { email: "thierry@josan.app", name: "Thierry", drole: "einsatzleiter", kontoId: "k-thierry" };
 const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie Kunz" },
   "thierry@josan.app": { email: "thierry@josan.app", drole: "einsatzleiter", name: "Thierry" },
   "medard@josan.app": { email: "medard@josan.app", drole: "lohn", name: "Medard" },
@@ -160,15 +159,15 @@ describe("Empfehlung → Aufgabe, Glocke", () => {
   });
   it("die Glocke geht nur an konto:<id>, ohne den Text ; ohne Konto keine Glocke", () => {
     const g = dmGlocke(e, "k-thierry");
-    expect(g).toMatchObject({ an: "konto:k-thierry", titel: "Neue Empfehlung von Annie", ziel: { dispoTeam: "annie@josan.app" } });
+    expect(g).toMatchObject({ an: "konto:k-thierry", titel: "Neue Empfehlung von Annie Kunz", ziel: { dispoTeam: "annie@josan.app" } });   // 06.11 (P2C MJ1) : der volle Name
     expect(JSON.stringify(g)).not.toContain("Lücken");
     expect(dmGlocke(e, "")).toBe(null);
-    expect(dmGlocke({ ...e, art: undefined }, "k").titel).toBe("Neue Nachricht von Annie");
+    expect(dmGlocke({ ...e, art: undefined }, "k").titel).toBe("Neue Nachricht von Annie Kunz");
   });
   it("Initialen, Vorname, Zeit", () => {
     expect(initialen("Annie Kunz")).toBe("AK");
     expect(initialen("", "leo.ln@josan.app")).toBe("LL");
-    expect(vorname("", "medard@josan.app")).toBe("medard");
+    expect(vorname("", "medard@example.test")).toBe("Medard");   // 06.11.2026 : nameAusEmail, jamais la partie brute de l'e-mail
     expect(zeitLabel(T0 - 5 * 60000, T0)).toBe("vor 5 Min.");
     expect(zeitLabel(T0 - 10000, T0)).toBe("gerade eben");
   });

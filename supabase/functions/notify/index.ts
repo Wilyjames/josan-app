@@ -374,9 +374,14 @@ const behandeln = async (req: Request): Promise<Response> => {
       return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
     }
 
+    // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
+    const sichtbarRoh = absender.role === "disposition" ? clean(b?.sichtbarAb) : "";
+    const sichtbarAb = sichtbarRoh && Number.isFinite(Date.parse(sichtbarRoh)) ? new Date(sichtbarRoh).toISOString() : null;
     let n = 0;
     for (const p of empfaenger || []) {
-      const { error } = await admin.rpc("notification_upsert", {
+      // 06.11.2026 · Dispo-Team, Erinnerung (Migration 20261106140000) : mit
+      // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
+      const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
         p_empfaenger: p.id,
         p_typ: typNorm(b?.typ),
         p_prioritaet: PRIOS.includes(prioNorm(clean(b?.prioritaet)))
@@ -396,6 +401,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         // CODE ECRIT, JAMAIS DEPLOYE.
         p_quelle_id: clean(b?.id).slice(0, 160) || null,
         p_absender: absender.id,
+        ...(sichtbarAb ? { p_sichtbar_ab: sichtbarAb } : {}),
       });
       if (!error) n++;
     }

@@ -133,6 +133,7 @@ export const AKTION_LABEL = {
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
+  aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
   // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
   // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
@@ -248,8 +249,6 @@ export const AKTION_LABEL = {
   // K3 : les propositions de rattachement, une ligne par passage avec son
   // compte (même règle que le semis).
   dokumentregister_vorschlaege: "Zuordnungsvorschläge erzeugt",
-  datencenter_zurueckgestellt: "Auffälligkeit zurückgestellt (für alle Geräte)",
-  datencenter_zurueckgeholt: "Zurückgestellte Auffälligkeit zurückgeholt",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
   // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la
@@ -297,9 +296,6 @@ export const AKTION_LABEL = {
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
-  // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
-  // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
-  kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
@@ -365,10 +361,14 @@ export const AKTION_LABEL = {
   distanzen_entfernt: "Entfernungen entfernt",
   distanzen_gesetzt: "Entfernungen gesetzt",
   distanzen_veraltet: "Entfernungen veraltet",
+  dispo_aufgabe_erledigt: "Dispo-Aufgabe erledigt",
   dispo_empfehlung_als_aufgabe: "Dispo-Empfehlung als Aufgabe übernommen",
+  dispo_erinnerung_abgesagt: "Dispo-Erinnerung abgesagt",
+  dispo_frage_beantwortet: "Dispo-Frage beantwortet",
   dispo_nachricht_gesendet: "Dispo-Nachricht gesendet",
   dispo_nachricht_zurueckgenommen: "Dispo-Nachricht zurückgenommen",
   dispo_nachrichten_uebernommen: "Dispo-Nachrichten abgeglichen",
+  dispo_reaktion: "Dispo-Reaktion",
   dokument_archiviert: "Dokument archiviert",
   // 05.09.2026, K-1676 ② (le libelle vit sur sa propre ligne : le balayage de
   // i18n.logik lit `^  code: "…",$` et ne verrait pas un commentaire de fin).

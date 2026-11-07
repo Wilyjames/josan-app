@@ -1,3 +1,4 @@
+import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
@@ -11,9 +12,10 @@ export async function compressImage(file,max=1600,q=0.82){const url=await readDa
   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",q);}
+export { DATEI_DATA_URL_MAX };   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
 export async function prepFile(file,max=1600){
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
-  if(data.length>3400000)throw new Error("Datei zu groß (max. ~2,5 MB)");
+  if(data.length>DATEI_DATA_URL_MAX)throw new Error("Datei zu groß (max. ~2,5 MB)");
   return{name:file.name,type:file.type||"application/octet-stream",data};}
 // 30.09.2026 · K0 du concept Datencenter (clause 267, constat C6) — L'EMPREINTE
 // NAÎT AVEC LE DÉPÔT. Le SHA-256 des octets est posé dans l'objet fichier au

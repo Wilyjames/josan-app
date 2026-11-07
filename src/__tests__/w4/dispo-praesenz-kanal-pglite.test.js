@@ -113,7 +113,10 @@ describe("Dispo-Team · privater Präsenz-Kanal nur für die Disposition", () =>
     expect(await darfLesen(DISPO, "user:" + DISPO, "broadcast"), "ext04 : das eigene user:-Topic").toBe(true);
     expect(await darfLesen(DISPO, "user:" + MA, "broadcast"), "fremdes user:-Topic").toBe(false);
     expect(await darfLesen(DISPO, "anderes-thema"), "ein anderes Presence-Topic").toBe(false);
-    expect(await darfLesen(DISPO, TOPIC, "broadcast"), "Broadcast auf dispo-praesenz").toBe(false);
+    // 06.11 (relecture finale MJ-B, 20261106150100) : Broadcast sur dispo-praesenz OUVERT et BORNÉ
+    // (Dispo actif, jamais test ni MA) — tenu par src/__tests__/dispoteam-praesenz-broadcast-pglite.test.js.
+    expect(await darfLesen(DISPO, TOPIC, "broadcast"), "Broadcast auf dispo-praesenz (borné, MJ-B)").toBe(true);
+    expect(await darfLesen(MA, TOPIC, "broadcast"), "Broadcast : jamais un Mitarbeiter").toBe(false);
     expect(await darfSenden(DISPO, "user:" + DISPO, "broadcast"), "INSERT bleibt anderswo zu").toBe(false);
     expect(await darfSenden(DISPO, "anderes-thema"), "INSERT auf ein anderes Presence-Topic").toBe(false);
   });
@@ -122,7 +125,8 @@ describe("Dispo-Team · privater Präsenz-Kanal nur für die Disposition", () =>
     const f = migrationsListe().find((x) => String(x).includes("20261103140000_dispo_praesenz_kanal"));
     expect(f, "die Migration fehlt in der Liste").toBeTruthy();
     await spielen(db, f);
-    expect(await policies()).toEqual(["dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen"]);
+    // 06.11 (MJ-B) : + les deux policies Broadcast bornées de 20261106150100.
+    expect(await policies()).toEqual(["dispo_praesenz_broadcast_lesen", "dispo_praesenz_broadcast_senden", "dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen"]);
     expect(await darfLesen(DISPO)).toBe(true);
     expect(await darfLesen(MA)).toBe(false);
   });

@@ -41,6 +41,8 @@ export function notifyKoerper(n) {
     an: clean(x.an), typ: x.typ, prioritaet: x.prioritaet,
     titel, text: x.text,
     ziel: x.ziel || null, id: x.id || null,
+    // 06.11.2026 · Dispo-Team, Erinnerung : erst ab dann in Glocke und Push (Migration 20261106140000).
+    ...(x.sichtbarAb && Number.isFinite(Date.parse(x.sichtbarAb)) ? { sichtbarAb: new Date(x.sichtbarAb).toISOString() } : {}),
   };
 }
 

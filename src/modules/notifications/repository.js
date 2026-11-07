@@ -31,7 +31,7 @@ import { clean } from "../../lib/format.js"; import { zielFehler } from "./absen
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
-import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";   // 06.11.2026 · anrufen-glocke (B)
 
@@ -196,7 +196,7 @@ const demo = {
   // A5 : livraison stricte (wirdGeliefert) — le tronc commun an:'dispo' n'atteint
   // que les profils qui peuvent ouvrir sa cible ; les notifs de domaine restent
   // ciblées. Aucune notif ne mène donc à un clic mort.
-  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who)); },
+  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)); },
   async markGelesen(who, id) {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
@@ -453,7 +453,7 @@ const kv = {
     // Routage strict (Wortlaut 17.07) + A5 : chaque notification v2 porte son
     // destinataire ('ma:<id>' ou 'dispo:<drole>') ; wirdGeliefert écarte en plus
     // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
-    const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who)), status);
+    const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n)), status);
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.
@@ -1146,7 +1146,9 @@ const fehltLesestand = (error) => !!error && String(error.code || "") !== "42501
   && (/^(PGRST200|PGRST202|42883|42P01)$/.test(String(error.code || ""))
     || /could not find (the function|a relationship)|schema cache/i.test(String(error.message || "")));
 /** Nur für Tests : den Rückfall wieder zurücksetzen. */
-export function _lesestandZuruecksetzen() { lesestandJeProfil = true; }
+export function _lesestandZuruecksetzen() { lesestandJeProfil = true; mitSichtbarAb = true; }
+// 06.11 (relecture finale m1) : la lecture COMPLÈTE demande aussi sichtbar_ab (20261106140000) ; un serveur sans la colonne (42703) → une fois sans elle, comme le Lesestand.
+let mitSichtbarAb = true;
 function zeilenGeteilt(uid, lesen) {
   const k = uid + "|" + tabellenStand;
   const laufend = laufendeLesungen.get(k);
@@ -1199,6 +1201,8 @@ export function zeileAlsMeldung(z, profil = null) {
     created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
+    // 06.11 (relecture P2C, mn4) : die Spalte zählt, auch wenn `daten` leer ist (Weg notify).
+    ...(z.sichtbar_ab ? { sichtbarAb: z.sichtbar_ab } : {}),
   };
 }
 
@@ -1223,7 +1227,7 @@ const tables = {
     if (!uid) return [];
     const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd, lesestandJeProfil), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
     const profil = who ? nsVon(who) : null;
-    const eigene = zeilen.map((z) => zeileAlsMeldung(z, profil)).filter((n) => wirdGeliefert(n, who));
+    const eigene = zeilen.map((z) => zeileAlsMeldung(z, profil)).filter((n) => wirdGeliefert(n, who) && !nochGeplant(n));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
     if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
@@ -1239,12 +1243,12 @@ const tables = {
     // borne fixe (300 le premier jour) cachait les plus anciens, non lus et
     // échéances compris, sans le dire. Une page d'erreur arrête tout et JETTE.
     // EXT-32 P14 (28.10.2026) : la 1re page demande aussi le COMPTE exact ; les pages restantes partent ENSEMBLE, à la taille effective de la 1re (plafond serveur tenu), et la lecture s'arrête au compte — plus de page vide au bout ni de file d'allers-retours. Sans compte, ou pages en deçà du compte : comme avant, jusqu'à une page VIDE.
-    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
+    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitSichtbarAb ? ",sichtbar_ab" : "") + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
       .eq("empfaenger_id", uid).is("zurueckgezogen_am", null).neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
       .order("created_at", { ascending: false }).order("id", { ascending: true }).range(von, bis);
     const OHNE_STAND = Symbol("ohneStand");
     // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht — einmal ohne sie von vorn, mit dem gelesen_am der Zeile. 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire », et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
-    const pruefen = (a, mitStand) => { if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
+    const pruefen = (a, mitStand) => { if (a.error && mitSichtbarAb && String(a.error.code || "") === "42703" && /sichtbar_ab/.test(String(a.error.message || ""))) { mitSichtbarAb = false; return OHNE_STAND; } if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
     for (;;) {
       const mitStand = lesestandJeProfil, erste = await seite(0, LISTE_SEITE - 1, mitStand, true), data = pruefen(erste, mitStand);
       if (data === OHNE_STAND) continue;

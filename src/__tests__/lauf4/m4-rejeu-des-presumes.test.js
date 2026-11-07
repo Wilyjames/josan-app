@@ -122,6 +122,15 @@ const VERBRAUCHSART_28_11 = ["material|ohne-grund", "material|passage", "qm|fals
   .map((x) => `2026-11-28|${x}|materialRepository.verbrauchsartSetzen#kontrolle`);
 const DOKUMENTSETZEN_28_11 = ["master|passage", "statistiker|falscher-akteur"]
   .map((x) => `2026-11-28|${x}|datencenterRepository.dokumentSetzen#kontrolle`);
+/** 07.11.2026 · dispoteam-modern (reprise 3) : 539 → 556. Les portes du Dispo-Team
+ *  posées par les FAKTEN du lot (e84b53a18, fiches recalées en reprise 3) entrent
+ *  le 28.11 (jour 533 → 560 gestes, Dispo 19 → 42) : 17 de leurs gestes se jouent
+ *  avant ketteVermerken. Aucun geste retiré, verdict et écart inchangés (PASS, vide) ;
+ *  sans ces gestes au Drehbuch (la prod dcccbfb32), la remesure ne s'applique pas. */
+const DISPOTEAM_28_11 = ["dispoGruppeRepository.reagieren", "dispoNachrichtenRepository.antworten",
+  "dispoNachrichtenRepository.aufgabeAbgelehnt", "dispoNachrichtenRepository.aufgabeErledigt",
+  "dispoNachrichtenRepository.reagieren", "dispoNachrichtenRepository.zustellen",
+  "dispoNachrichtenRepository.erinnerungAbsagen"].map((t) => `2026-11-28|einsatzleiter|passage|${t}#kontrolle`);
 /** Le juge rejoue-t-il la référence du DOUBLE CLICK sous la même graine
  *  (18e08856d) ? Sans elle, deux dépôts tirent deux ids et l'écart
  *  `file:<ids>` reste, réparation ou non. Mesuré dans pruefer.mjs. */
@@ -148,8 +157,12 @@ const REMESURE_05_11 = [
     avant: { chaine: 420 }, apres: { chaine: 432 }, siGestes: VORAB_26_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
+    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
+    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 },
 ];
 /** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
  *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`

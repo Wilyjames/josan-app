@@ -94,6 +94,7 @@ describe("Nachrichten-Magazin", () => {
   // d'accès ») ; jetzt « Poser torWache(nachrichten) ». Wem die Geschäftsführung
   // den Bereich « nachrichten » nimmt, der schreibt hier nicht mehr — und es
   // wird nichts geschrieben. Wer ihn hat (Standard : alle Profile), schreibt.
+  // (h2-bis 33038a83b, porté sur la structure dispoteam-modern le 06.11.)
   it("ohne das Recht « nachrichten » : abgelehnt, nichts geschrieben ; mit dem Recht : geschrieben", async () => {
     const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
     setSchreibRechteAktuell({ nachrichten: ["lohn"] });
