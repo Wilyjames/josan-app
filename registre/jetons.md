@@ -72,3 +72,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 20:08Z · A → fenêtre MA : App.jsx L718 (import MaCab ajouté sur place en fin de ligne), 22520, HOTFIX.
 - 07.11 20:36Z · A → B.k4 (dd18) : App.jsx L21424, L21433 (MaChat, segment Für dich), modifications sur place, 22520, HOTFIX.
 - 07.11 20:36Z · A → B.dispo (gt6m) : App.jsx L21252-L21383 (return de MaStunden → <MaStundenV5/>), remplacement SUR PLACE à nombre de lignes constant (App.jsx reste 22520 : les lignes libérées deviennent un commentaire d'explication, aucune ligne supprimée, car des jetons parallèles portent sur des lignes plus bas) + import paresseux sur L593 (déjà à B.dispo), HOTFIX.
+- 07.11 20:39Z · A → B.dispo (xh7c) : App.jsx L20011 (montage MaStunden, ajout onUrlaub), modification sur place, 22520, HOTFIX.
