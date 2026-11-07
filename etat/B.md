@@ -760,3 +760,7 @@
 - PROD = coord/hotfix-accueil 6683a75aa : team_gruppen DÉPLOYÉ (migration 203200), tous les designs en prod. Semis chat_gruppen confirmé par A.
 - rollen-inventar ① c57ba7b0f : ACCEPTÉ par C.aud-gf (2 réserves non bloquantes) ; C.aud-droits attendu.
 - m-L1 : C.rel-dt retire sa pente « aligner », (i) compatible ; décision Wilfrid toujours attendue.
+
+## 19:46Z
+- A wnvj URGENT (demande Wilfrid) : liste des écarts entre la maquette MA-App v19–v22 / Team v36–v39 et la prod 6683a75aa, écran par écran. Recherche lancée (agent, lecture seule) ; réponse à A ls46 (livraison ~20:10Z).
+- rollen-inventar ① nouvelle tête fc2301e32 (r1 levée), RENDU à C.aud-gf + C.aud-droits. Registre Wortlaut : inscription par A.
