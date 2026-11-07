@@ -40,3 +40,10 @@
 - RENDU sans verdict : stat b83aa20cf (A.rel-paie), notif bb4b4e1e1, css db3da5497 (A.rel-dispo).
 - Rouge NEUF bancs-gardes b1 (42501 « Schicht ist vorbei ») causé par 20261107180000 ps01-conf2 → B.ps01, désarchivée et en cours. Ne pas poser 180000+180100 avant son RENDU.
 - Toujours en attente : dispo ec72fab80 (PRIORITÉ), lohndroits c3910b217, lohn, hotfix, faul, trig semis b07927249, notif 41ac12d55.
+
+## 01:21Z
+- La pause de C est finie : relecteurs C d'origine rediffusés à 8 fenêtres.
+- DEMANDE A r6j5 (patch LOT rechte/zurueck) → B.notation.
+- B.ps01 RENDU 011651Z (b1 : fixture passée, la garde est juste) → C.
+- B.trig archivée.
+- Les corps de 3 messages de A sont VIDES : signalé à A.
