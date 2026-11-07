@@ -7,6 +7,7 @@ Lot B.notation (compte B, coordinateur B), relecteur C.aud-doku. Branche `coord/
 |---|---|---|
 | 07.11.2026 | RENDU | N-1, N-2, N-3, N-4, Z-1, Z-2, B-1 corrigés. Bancs de l'audit copiés sous `src/__tests__/notation-brett/` : 10 rouges sur a1f95e4a4, 15/15 verts ici ; deux bancs du chemin légitime ajoutés (12/12). Voisins : 108 fichiers / 1517 tests verts (anschlaege, notation, kvEigen, w4, s1, realtime). Mutants : 6 tués sur 6 (plus 1 équivalent, noté). Migrations 20261107132500, 20261107132600 (jamais posées). App.jsx 22520, roles 1901, styles 21440. |
 | 07.11.2026 | RENDU (complément) | Ajout de B (balayage KV C.aud-droits 29baf9425, point « offen » brett/anschlaege/brettack/anschlag_lesungen) : même correctif, plus state:brett / state:brettack fermés au MA (« zu »). Banc P7 (rouge sans la ligne, mutant tué). notation-brett 28/28, bancs legacy brett 15 fichiers / 139 verts, s1 + realtime verts. |
+| 07.11.2026 | RENDU (t24 rechte/zurueck) | Branche `coord/notation-brett-t24r` sur `caa4fb306` (k3/deploy-t24d) : patch LOT de A.rel-droits (c8cf1dda0) appliqué — NOTATION_BRETT dans scripts/rechte/zurueck-auf-27-10.mjs, NACH_STICHTAG_ENGER state:notation dans le banc entscheide ; commentaire doublé remis en ordre, code inchangé. rechte/ 22 fichiers / 196 verts (8 rouges sur la base) ; merge-tree 0 ; bancs-gardes + voisins + harnais t24d : 54 / 566 EXIT 0. |
 
 ## Décisions prises (règle Wilfrid 06.11 : trancher, noter, continuer)
 

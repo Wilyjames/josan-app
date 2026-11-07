@@ -208,6 +208,8 @@ const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest
 export const KV_DROITS = Object.freeze(["state:unterkunft", "state:hinweise"]);
 // ln-l123 L-2 (20261107192600) : Kanal SAKRA, LN-Klärung, LN-Anfragen — une part MA posée après le Stichtag, pas une projection C1.b.
 export const LN_L123 = Object.freeze(["state:sakrakanal", "state:lnklaerung", "state:lnanfragen"]);
+// notation-brett (20261107132600) : Schwarzes Brett, Anschläge et leurs lectures — une part MA posée après le Stichtag, pas une projection C1.b.
+export const NOTATION_BRETT = Object.freeze(["state:anschlaege", "state:anschlag_lesungen"]);
 export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
@@ -219,6 +221,7 @@ export function specOhneMa(k, v) {
   // une lecture entière des séjours et des Hinweise d'autrui — pas une projection 20261029180600/180700.
   if (KV_DROITS.includes(k)) return v;
   if (LN_L123.includes(k)) return v;   // t24 : idem pour ln-l123 (sinon C1.b compte 16 > 13)
+  if (NOTATION_BRETT.includes(k)) return v;   // t24 : idem pour notation-brett (sinon C1.b compte 15 > 13)
   // 06.11.2026 (DROITS-FUITES B1, 20261106120000, décision du propriétaire) : la part MA de ces sept clés
   // ferme une fuite mesurée en prod (le MA lisait les blobs entiers de ses collègues) — pas une projection
   // 20261029180600/180700 : C1.b ne la reprend pas.
