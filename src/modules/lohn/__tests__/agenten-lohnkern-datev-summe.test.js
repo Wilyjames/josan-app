@@ -182,7 +182,9 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
   // ------------------------------------------------------------
   it("SAIN · `ma.vertrag` ne peut porter qu'un ID du catalogue — le libellé n'a aucun écrivain", () => {
     // (a) L'UNIQUE ÉCRIVAIN, dans la source : le `<select>` des Stammdaten.
-    const bloc = fenster(SRC_APP, "setMa(m.id,{vertrag:e.target.value", 400);
+    // 06.11.2026 · lot lohn-buero (L-B4, jeton A 20261106T215237Z) : l'écrivain passe par `vertragWechsel` (lib/vertrag.js), qui écrit
+    // `vertrag` = la valeur du <select> (un ID du catalogue) et la date du changement (`vertragVerlauf`) — la règle de ce banc tient.
+    const bloc = fenster(SRC_APP, "setMa(m.id,vertragWechsel(m,e.target.value", 400);
     expect(bloc, "l'écrivain de ma.vertrag est introuvable").toBeTruthy();
     expect(bloc).toContain("VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>");
     // (b) L'IMPORTATEUR de Mitarbeiter ne connaît pas le champ.
