@@ -63,3 +63,4 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 14:02Z · A → B.k4 : App.jsx L19991 (ma-v19 2b, Aushänge dans Heute), modification sur place, 22520, HOTFIX.
 - 07.11 14:42Z · A → B.ckns : migrations 20261108208000_ma_nicht_stoeren et 20261108208100_ma_checkin_status (ma-checkin-ns, HOTFIX design), relecteur C.aud-droits ; pose par A, staging puis prod, après ACCEPTÉ. Base : prod e811a0745.
 - 07.11 14:42Z · A → B.m4 : migration 20261108209950_wache_sonden_lohndroits_angleichen (sonde seule, après 209900 en prod), relecteur C.aud-droits ; train 26 ou hotfix une fois ACCEPTÉE.
+- 07.11 15:47Z · A → B.dispo : App.jsx L22041 (Krank : « an die Disposition » → « an die Verwaltung »), remplacement pur, 22520, hotfix T2-a e3.
