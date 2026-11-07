@@ -18,7 +18,8 @@
 --  20261106120000–120520) ; kv_droits_schreibregeln (t24) ne couvre pas cette clé.
 -- ROLLBACK : rejouer le create or replace function public.c15_e18_garde() de
 --  20261031160200_c15_e18_schreibmatrix_luecken.sql.
--- Bank : src/__tests__/audit-droits/t1-koord-pruefung-serverseitig-pglite.test.js
+-- RENVOI C.aud-vorschl (20261107T073734Z) : R1 storniert, R2 sortie d'un état final.
+-- Bank : src/__tests__/audit-droits/t1-koord-pruefung-serverseitig-pglite.test.js, t1r-luecken-pglite.test.js
 -- =============================================================================
 
 create or replace function public.c15_e18_garde()
@@ -46,11 +47,14 @@ begin
   --  DE state:koordination A SA GARDE SERVEUR, schalter ou non.
   --  Mêmes juges que le client (koordination/logic.js darfAufgabePruefen,
   --  darfAufgabeMelden, aufgabePoseur ; repository.js:603, :863) :
-  --   · statut posé à geprueft / unzureichend / verworfen : le DONNEUR
+  --   · statut posé à geprueft / unzureichend / verworfen / storniert : le DONNEUR
   --     (gesetztVon, sinon zugewiesenVon, sinon « teamleiter » pour une
   --     tâche donnée) ou sonder.koordination_ueber ;
   --   · statut posé à erledigt : l'Abteilung porteuse (besitzerRolle, ou
   --     aucune), le donneur ou sonder.koordination_ueber ;
+  --   · sortie d'un état final (geprueft / storniert / verworfen) :
+  --     sonder.koordination_ueber ; sauf geprueft → erledigt / unzureichend
+  --     (Prüfung aufheben) : aussi geprueftVon ou sonder.pruefung_aufheben ;
   --   · donneur / porteur / origine d'une tâche existante changés : le
   --     donneur d'avant ou sonder.koordination_ueber ;
   --   · tâche RETIRÉE : son donneur, son porteur, ou sonder.koordination_ueber
@@ -85,8 +89,20 @@ begin
              and v_pos is distinct from v_drole then
             raise exception 'T1 : Geber, Träger und Herkunft einer Aufgabe ändert nur, wer sie gegeben hat.' using errcode = '42501';
           end if;
-          if (v_t ->> 'status') is distinct from (v_o ->> 'status') then
-            if v_t ->> 'status' in ('geprueft', 'unzureichend', 'verworfen') and v_pos is distinct from v_drole then
+          if v_o is not null and (v_t ->> 'status') is distinct from (v_o ->> 'status')
+             and v_o ->> 'status' in ('geprueft', 'storniert', 'verworfen') then
+            -- RENVOI R2 : sortir d'un état final. geprueft → erledigt / unzureichend
+            -- = « Prüfung aufheben » (darfPruefungAufheben) : geprueftVon,
+            -- sonder.pruefung_aufheben ; toute autre sortie = Wiederöffnen
+            -- (darfAufgabeWiederoeffnen) : sonder.koordination_ueber seul.
+            if not (v_o ->> 'status' = 'geprueft' and v_t ->> 'status' in ('erledigt', 'unzureichend')
+                    and ((v_o ->> 'geprueftVon') is not distinct from v_drole
+                         or public.authorize('sonder.pruefung_aufheben'))) then
+              raise exception 'T1 : Eine abgeschlossene Aufgabe öffnet nur die Geschäftsführung oder der Administrator wieder.' using errcode = '42501';
+            end if;
+          elsif (v_t ->> 'status') is distinct from (v_o ->> 'status') then
+            -- RENVOI R1 : storniert est un abandon, comme la suppression : le donneur.
+            if v_t ->> 'status' in ('geprueft', 'unzureichend', 'verworfen', 'storniert') and v_pos is distinct from v_drole then
               raise exception 'T1 : Nur wer die Aufgabe gegeben hat, kann sie prüfen.' using errcode = '42501';
             end if;
             if v_t ->> 'status' = 'erledigt' and v_pos is distinct from v_drole
