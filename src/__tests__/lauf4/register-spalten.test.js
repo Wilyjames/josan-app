@@ -178,8 +178,15 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
     try {
       const g = spaltenFuerTore(TORE, beweiseLaden({ dir: leer, gesten: DREHBUCH }));
       for (const t of g.tore) for (const k of KONTROLLEN) {
-        expect(t.kontrollen[k].banc).toEqual({ stand: OFFEN });
-        expect(t.kontrollen[k].ecran).toEqual({ stand: OFFEN });
+        // 07.11.2026 (K12) : la cellule non jouée DIT pourquoi. Sans un seul
+        // fichier de preuve, il n'y a que deux raisons possibles : aucun geste
+        // ne la vise, ou ses jours n'ont pas été joués. Rien d'autre.
+        for (const s of ["banc", "ecran"]) {
+          const c = t.kontrollen[k][s];
+          expect(c.stand).toBe(OFFEN);
+          expect(Object.keys(c).sort()).toEqual(["stand", "warum"]);
+          expect(["kein Geste", "wartet"]).toContain(c.warum.art);
+        }
       }
       // Les QUATRE états comptent, et leur somme est la surface entière : un
       // bloqué rangé parmi les non joués ferait croire la campagne en retard,
