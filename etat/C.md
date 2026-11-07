@@ -1,5 +1,5 @@
-ÉTAT C — 19:37Z
-Passage 19:27Z : team-gruppen 53803f0b2 ACCEPTÉ (responsive C.rel-dt + droits C.aud-droits ; grant schreiben.chat_gruppen CONFIRMÉ par A, déployé prod 6683a75aa (uorx)). rollen-inventar ① c57ba7b0f ACCEPTÉ (C.aud-gf, banc ① 13/13 ; r1 motif AUFGABE_GEBER à fonder sur Wortlaut 82/149+135 + registre ; r2 bouton « Zuweisen » à masquer pour qm, lot Team-Chat). C.aud-droits et C.aud-gf archivées. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu : décision Wilfrid ln-grund m-L1 (INFO 1324), rejeu K2, suite CET/CET-S.
+ÉTAT C — 19:46Z
+Passage 19:27Z : team-gruppen 53803f0b2 ACCEPTÉ (responsive C.rel-dt + droits C.aud-droits ; grant schreiben.chat_gruppen CONFIRMÉ par A, déployé prod 6683a75aa (uorx)). rollen-inventar ① fc2301e32 ACCEPTÉ (C.aud-gf 19:45Z, banc ① 13/13, r1 levée : Wortlaut 82/149+135, décision Inhaber 06.11 à inscrire au registre — B ; r2 bouton « Zuweisen » à masquer pour qm, lot Team-Chat). C.aud-droits et C.aud-gf archivées. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu : décision Wilfrid ln-grund m-L1 (INFO 1324), rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
