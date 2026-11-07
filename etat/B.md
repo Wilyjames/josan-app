@@ -61,3 +61,11 @@
   - B.hotfix : f7bb26c07 et 3f0a1c56b ;
   - B.faul : e986559c8.
 - Aucune fenêtre n'a de message en attente : rien à réveiller.
+
+## 03:09Z — veille horaire
+- A (02:35Z) : C ne s'est pas relancé, et la question est posée à Wilfrid (relancer C, ou A reprend les relectures). Consigne : fenêtres au repos, pas de RENDU de plus.
+- Train 24 : vt2609-welt (A.t24 o1ig) → B.stat, RENDU 40b00d81a (03:00Z), oracle VT2609 dérivé :
+  - B06 kfz +2200 ;
+  - B07 kfz +250 : écart en plus, À FAIRE VÉRIFIER par le relecteur ;
+  - totaux inchangés.
+- Toutes les fenêtres B sont au repos, en attente de verdict. Aucune n'a de message en attente.
