@@ -211,3 +211,9 @@
 - B.dispo : team-chat phase 1 RENDU d07ea4620 (C.rel-dt) + DEMANDE jeton App.jsx à A (5 lignes) ; wache1 dispo_gruppe_* à corriger ; v8/v9 Wilfrid → découpage phase 2.
 - B.stat : stat-mineurs fabec2574 chez C.aud-stat.
 - Actives (13) : B.r1, B.t25, B.paie, B.dispo, B.kvdroits, B.zf01, B.doku, B.stat, B.notif, B.admin, B.notation, B.kosten, B.design.
+
+## 07:14Z — veille horaire + canal
+- A (qzy8) : PLAN LAUF 4 ACCORDÉ ; feu « train 24 parti » vers 08:00Z ; réserve 20261108200000-209999 découpée (K4/K12/CET/ANC/K2). Vague 1 prête, pas lancée.
+- B.r1 : plan-mineurs 778378012 rendu (C.aud-plan) ; migr 138100/138200 (dans sa plage).
+- Relancés (au repos sans RENDU) : B.t25 (aucune -t25 poussée), B.zf01 (zf-mineurs 0c36c52dd poussé).
+- Travaillent : B.dispo (wache1), B.paie, B.doku, B.kvdroits, B.notif, B.design ; démarrent : B.admin, B.notation, B.kosten. Attendent verdict : B.stat, B.r1.
