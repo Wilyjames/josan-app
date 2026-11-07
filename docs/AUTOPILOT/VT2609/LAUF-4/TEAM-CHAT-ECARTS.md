@@ -216,3 +216,46 @@ Le dépôt a DÉJÀ une messagerie MA ↔ bureau, distincte de Dispo-Team : le m
 | T2-j « Rendez-vous, sondage, épingler » | M5 Rendez-vous, M12, P2-4/P2-5 | P2-4, P2-5 | — | C.rel-dt |
 
 Fenêtres : T2-a seul d'abord (visible, sans serveur) ; T2-b/T2-c ensemble (même garde) ; T2-e après réponse à Q1 ; T2-f et T2-i jamais sans C.aud-droits. Chaque lot : branche `coord/team-<lot>` depuis la tête de prod du jour, RENDU avec ROUGE→VERT, droits-fuites, patch-id.
+
+### 6.5 v11 et v12 (bus 07:43Z, 07:55Z) — ce qui change dans la phase 2
+
+v11 = écran MA épuré ; v12 = pièces jointes par chat, « Für dich », tri par échéance, finition. Tout reste en allemand. Rien codé.
+
+| # | Décision (Wilfrid) | Effet sur la phase 2 | Existe / manque · dépendance |
+|---|---|---|---|
+| V11-1 | Accueil MA = carte « Heute » (Baustelle du jour) + chats ACTIFS seulement ; « Archiviert » en haut de la liste | Remplace M11 « Zu erledigen » sur l'accueil : les tâches vont dans « Für dich » (V12-3) | Baustelle du jour : `maBaustellen` (existe) ; archive : existe (§6.1) · UI seule (T2-a) |
+| V11-2 | Barre du bas : Chats · Für dich · ＋ (Senden & beantragen) · Mitteilungen | Navigation de l'écran Team MA | UI seule (T2-a) ; remplace l'onglet chat MA → JETON App.jsx L19915 |
+| V11-3 | Écrire à une Abteilung = « Neue Nachricht » ; l'Abteilung n'apparaît dans les chats qu'une fois la conversation commencée | Liste des chats = fils existants seulement | `CHAT_ABTEILUNGEN` (existe) ; manquent Disposition, Bauleitung, Personal, Büro (Q4) · T2-b |
+| V11-4 | Plus de réponses rapides dans les chats ; les boutons DANS les messages restent (Ja/Nein, Bestätigen…) | M5 réduit : seulement les boutons de type | Types structurés dans `chat:konv:*` · T2-a (si liste blanche suffit) |
+| V11-5 | ＋ de la barre : LN, Tankbeleg (CONFIRMÉ ici), Urlaub, Krank, Vorschuss, Schicht-Tausch, Gespräch, Problem melden, Sonstiges | M9 confirmé, liste fixée | Ponts existants (§6.1) · T2-e |
+| V11-6 | « Material anfordern » = INFORMATION seule pour le Lager ; la vraie demande de matériel et la Kraftstoff-Anfrage ne passent PAS par Team | Pas de pont vers `material` ni vers `KraftstoffAnfrage` ; un message d'information au service Materialwirtschaft | Message ordinaire au fil d'Abteilung (existe) · T2-e |
+| V11-7 | Côté MA : « Empfangsbestätigung » ; côté Dispo : fil « Eingänges von Mitarbeitern » lecture seule, inchangé | Libellé de l'accusé | T2-f (droit du fil, Q3) |
+| V12-1 | ＋ DANS un chat = pièces jointes (Dokument, Kamera, Galerie), jamais d'Anträge | Deux ＋ distincts : celui du chat (fichiers) et celui de la barre (Anträge) | Pièces jointes : `ChatAnhang` (existe) ; Kamera : `<input capture>` · T2-a |
+| V12-2a | Chat Kraftstoff → pièce « Tankbeleg », tout type de fichier | Le fichier part comme Tankbeleg | `belegEinreichen` exige une Anfrage + transaction (Q1, toujours ouverte, et V11-6 sort l'Anfrage de Team) → **conflit à trancher** : un Tankbeleg sans Anfrage = règle Kraftstoff changée (relecteur Kraftstoff) · T2-e |
+| V12-2b | Chats LN-Management et Sakra-Kanal → pièce « Leistungsnachweis », **PDF seulement**, refus avec message pour tout autre fichier | Contrôle du type à l'envoi | Existe dans le module LN : `src/lib/dokument/nurPdf.js:54 PDF_ACCEPT` (utilisé par `LnPostfach.jsx:931`, `SakraLnBereich.jsx:253`) — le refus doit aussi être côté pont (`lnRepository.einreichen`), pas seulement `accept=` · T2-e |
+| V12-3 | « Aufgaben » → « **Für dich** », vues **Offen** / **Gesendet** (suivi Gesendet → Empfangen → Antwort) | « Offen » = rappels à traiter ; « Gesendet » = mes envois et leur état | Offen : agrégateur des signaux (Schicht, LN fehlt, Tankbeleg fehlt, Checkliste, Aushang, Verfügbarkeit, Rückgabe) ; Gesendet : état renvoyé par chaque pont · T2-g + T2-e |
+| V12-4 | Tri par ÉCHÉANCE, 3 groupes : Dringend (en retard ou < 6 h), Heute & morgen, Später ; étiquette Überfällig / in X Std. / heute HH:MM / morgen / date ; la carte « Heute » compte les retards | Calcul côté client à partir d'une échéance par point | **SERVEUR** : une échéance par rappel, recalculée dans le temps (lot Opus, migration à demander à A) — sans elle, le client ne peut que deviner · **T2-k (nouveau)** |
+| V12-5 | Finition : police **Inter**, avatars d'Abteilung en couleurs douces, boutons en pastilles | Thème de l'écran Team (MA et Dispo) | **Inter doit être AUTO-HÉBERGÉE** : la CSP n'admet que `font-src 'self' data:` (`public/_headers:57`) et le banc `lauf4/ecran-netz.test.js:46` bloque `fonts.googleapis.com` (et le chargement depuis Google pose un problème de protection des données). Fichier de police dans `public/`, licence OFL · T2-a ; couleurs en jetons (`--…`), règle de `dispoTeam.js` |
+
+Questions nouvelles :
+8. **V12-2a contre V11-6** : un Tankbeleg envoyé depuis Team sans Kraftstoff-Anfrage — la règle Kraftstoff change-t-elle (Beleg « libre » rattaché après coup), ou le chat Kraftstoff choisit-il une Anfrage existante ?
+9. **V12-4** : qui porte l'échéance de chaque rappel (chaque module source, ou une table commune `rappel_faellig_am`) ? et le recalcul : à la lecture (client) ou par une tâche planifiée (serveur) ?
+10. **V12-5** : Inter pour tout l'écran Team (MA et Dispo), ou seulement l'app MA ? (La maison a sa propre échelle `--fs-*` ; une deuxième police change le rendu de tout le module.)
+
+Découpage mis à jour (remplace §6.4 là où il diffère) :
+
+| Lot | Contenu (v8 → v12) | Serveur / migrations (numéros par A) | Jeton | Relecteur |
+|---|---|---|---|---|
+| T2-a « Team MA, écran » | V11-1, V11-2, V11-4, V12-1, V12-5 (Inter auto-hébergée), carte Dringend, bandeau (Q6) — sur le module `chat` | aucune | App.jsx L19915 + montage | C.rel-dt + B.design (Wilfrid) |
+| T2-b « Abteilungen » | V11-3, M2, M3 (Bauleitung dans le fil Baustelle) | garde c15-e19 étendue si serveur | — | C.aud-droits, Opus |
+| T2-c « Archive stricte » | M4 | garde du stockage | — | C.aud-droits |
+| T2-d « Statut 24 h » | M7 | P2-6 | — | C.rel-dt |
+| T2-e « Senden & beantragen » | V11-5, V11-6 (Material = info), V12-2a (après Q1/Q8), V12-2b (PDF seul, refus au pont), « Gesendet » | aucune pour l'aller ; retour d'état par flux | — | relecteurs ln, kraftstoff, abwesenheit, antraege |
+| T2-f « Eingänge » (Dispo) | V11-7, M10 | selon Q3 : droit dédié | — | C.aud-droits |
+| T2-g « Für dich » (client) | V12-3 « Offen » et « Gesendet », V12-4 affichage (groupes, étiquettes) À PARTIR des échéances de T2-k | aucune | peut-être (accueil MA) | C.rel-dt |
+| **T2-k « Échéances »** (nouveau, Opus) | V12-4 : une échéance par rappel, recalcul dans le temps | **migration à demander à A** (échéances + recalcul) | — | C.rel-dt + relecteur de chaque module source |
+| T2-h « Cloches » | M13, P2-11 | client si possible | — | C.rel-dt |
+| T2-i « Alle Mitarbeiter » | M8 = P2-12 | **SQL de droits** | App MA | C.aud-droits, Opus, droits-fuites |
+| T2-j « Rendez-vous, sondage, épingler » | P2-4, P2-5, M12 | P2-4, P2-5 | — | C.rel-dt |
+
+Ordre conseillé : T2-a (visible, sans serveur) → T2-b + T2-c → T2-k puis T2-g → T2-e (après Q1/Q8) → T2-f → T2-h → T2-d → T2-j → T2-i (droits, en dernier, avec C.aud-droits).
