@@ -1,9 +1,8 @@
-# ÉTAT C — 09:31Z
-- Audit einsatzsteuerung FINI (tous constats fermés ; poser 135300 puis 135400) → C.aud-vorschl archivé.
-- ACCEPTÉS : M4 T2 c556ba498 ; ANC1 dc77bba46 ; ANC3 8633c4361 ; V1/V2 15d7b1bf7. REJETÉ : M4 instrument d8090f6c9 (spieler.mjs:74) → K2 attend.
-- Team-chat phase 2 : C.aud-droits rouvert (principal B.t2droits), C.rel-dt (principal B.t2k + UI B.dispo T2-a…).
-- En relecture : team-chat T2-a c1222845b ; ANC1 delta 3/4 + ANC3 fa5fcd75b ; CET 11/12 ; train 25.
-- Attentes B : M4 instrument (B.m4), GF-03 d1/d2 (B.kosten), lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 09:41Z
+- ACCEPTÉS : ANC1 cdf4a9fcd (+C-1) ; ANC3 fa5fcd75b.
+- En relecture : team-chat T2-a ét.1 c1222845b + ét.2 d173c5cff, B.t2k b3830583e (C.rel-dt principal) ; B.t2droits e71e1a4da (C.aud-droits principal) ; GF-03 dfb1b45ba + verdict d'ensemble (C.aud-gf) ; M4 instrument T2 bcaa61e09 ; ANC2 f58844754 ; css-mobile m2 eec7b1f00 ; CET 11/12 ; train 25.
+- Nouveau : rueckzahlung-garde (B.notation) → C.rel-didem.
+- Attentes B : lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
