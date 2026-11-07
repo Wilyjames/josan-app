@@ -933,6 +933,7 @@ export const AKTION_LABEL = {
   zahlung_geplant: "Zahlung geplant",
   zahlung_in_klaerung: "Zahlung in Klärung",
   zahlung_klaerung_aufgehoben: "Klärung der Zahlung aufgehoben",
+  zahlungsplan_abgeglichen: "Zahlungsplan abgeglichen",   // 07.11 · train 24 : unterkunft-f2 (repository.js, Vertrag geändert → Zahlungsplan an den Vertrag angepasst)
   ziel_angelegt: "Ziel angelegt",
   ziel_geaendert: "Ziel geändert",
   ziel_geloescht: "Ziel gelöscht",
