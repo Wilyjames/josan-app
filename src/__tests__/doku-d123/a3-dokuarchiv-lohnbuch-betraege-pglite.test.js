@@ -120,9 +120,9 @@ describe("A3 · le Lohnbuch archivé AVEC montants ne sort pas vers un profil sa
       // l'archive est D-3 (mineur, optionnel, non traité dans ce lot) : banc séparé ci-dessous.
       expect({ pdfObjekt: r.pdfObjekt, pdfKv: r.pdfKv }).toEqual({ pdfObjekt: 0, pdfKv: 0 });
     });
-    // D-3, reste nommé : state:dokumentationen est rendue entière (archiv.js:166-175 ne filtre
-    // qu'à l'écran). it.fails tient le constat ROUGE ; il passera au rouge quand D-3 sera corrigé.
-    it.fails(`${d} : D-3 (reste) — son dateiId n'est plus dans l'archive lue`, async () => {
+    // D-3 corrigé par doku-mineurs (20261107115200) : la ligne entière ne se lit plus hors
+    // lohn.betraege_lesen ; la part (app_state_eigen_lesen) ne porte plus l'entrée avec montants.
+    it(`${d} : D-3 — son dateiId n'est plus dans l'archive lue`, async () => {
       if (!KONTO[d]) throw new Error("profil absent");
       const archivRoh = await probe(() => als(KONTO[d], async () => (await q("select value from public.app_state where key='state:dokumentationen'"))[0]?.value || null));
       expect(typeof archivRoh === "string" && archivRoh.includes("doku-aud-lohnbuch") ? 1 : 0).toBe(0);

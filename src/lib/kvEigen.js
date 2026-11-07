@@ -43,7 +43,9 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // KV-DROITS 06.11.2026 — Unterkunft (ses séjours) et Hinweise (ses Kästen) : la décision de 20261103180000 (20261108100000)
   "state:unterkunft", "state:hinweise",
   // DROITS-FUITES B1 06.11.2026 — le Mitarbeiter ne lit que ses lignes (20261106120000)
-  "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
+  "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung",
+  // doku-mineurs D-3 07.11.2026 — l'archive de la Dokumentation sans les entrées avec montants (20261107115200)
+  "state:dokumentationen"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);
