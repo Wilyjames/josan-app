@@ -119,7 +119,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    }
   },
   {
@@ -1687,7 +1687,7 @@
     "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:200 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -1856,7 +1856,7 @@
     "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:200 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -1939,7 +1939,7 @@
     "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:200 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -2047,7 +2047,7 @@
     "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:200 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -2122,7 +2122,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2293,7 +2293,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2381,7 +2381,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2490,7 +2490,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2639,7 +2639,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2718,7 +2718,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2820,7 +2820,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -4262,7 +4262,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4339,7 +4339,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4440,7 +4440,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4596,7 +4596,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4674,7 +4674,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4776,7 +4776,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -4963,7 +4963,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -5049,7 +5049,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -5159,7 +5159,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -27062,7 +27062,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -27155,7 +27155,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -27237,7 +27237,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -37878,7 +37878,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -43227,7 +43227,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43312,7 +43312,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43413,7 +43413,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43492,7 +43492,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43650,7 +43650,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43736,7 +43736,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -43838,7 +43838,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -65517,7 +65517,7 @@
     "anker": [
      "chefin-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/SonstigeAntraegeBereich.jsx:200 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragBearbeiten : ansicht « antr », chemin « Anträge › Vorschuss › Genehmigen / Ablehnen »"
    },
    "funktion": [
     "BE|gf|chefin-vorschuss",
@@ -65661,7 +65661,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -65756,7 +65756,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:530 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"

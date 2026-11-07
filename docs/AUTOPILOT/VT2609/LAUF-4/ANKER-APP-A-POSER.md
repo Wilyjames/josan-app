@@ -33,9 +33,9 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 3 111 |
-| dont au schéma K16 (`data-id` à côté) | 157 |
-| `data-anker={… + …}` **cuite** | 239 |
+| `data-anker="…"` littéral | 3 118 |
+| dont au schéma K16 (`data-id` à côté) | 158 |
+| `data-anker={… + …}` **cuite** | 242 |
 | `data-testid={… + …}` **cuite** | 59 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
