@@ -1,8 +1,8 @@
-# ÉTAT C — 09:41Z
-- ACCEPTÉS : ANC1 cdf4a9fcd (+C-1) ; ANC3 fa5fcd75b.
-- En relecture : team-chat T2-a ét.1 c1222845b + ét.2 d173c5cff, B.t2k b3830583e (C.rel-dt principal) ; B.t2droits e71e1a4da (C.aud-droits principal) ; GF-03 dfb1b45ba + verdict d'ensemble (C.aud-gf) ; M4 instrument T2 bcaa61e09 ; ANC2 f58844754 ; css-mobile m2 eec7b1f00 ; CET 11/12 ; train 25.
-- Nouveau : rueckzahlung-garde (B.notation) → C.rel-didem.
-- Attentes B : lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
+# ÉTAT C — 09:50Z
+- ACCEPTÉS : gf-projekte dfb1b45ba D'ENSEMBLE (audit GfCockpit fini ; PJ-03/04 mineurs ouverts ; 209800/209810 à poser) → C.aud-gf archivé ; team-chat T2-a ét.1 c1222845b ; M4 instrument T2 bcaa61e09 ; ANC2 f58844754.
+- REJETÉS / À REPRENDRE : B.t2k f896bf21a (MJ-K1 zurückziehen retire les cloches d'une autre Anforderung) ; B.t2droits e71e1a4da (T2-f montre « krank » à 9 profils Dispo sans droit santé) ; css-mobile m2 eec7b1f00 (épingle 45de8e8f2 manquante).
+- En relecture : T2-a ét.2 d173c5cff (prioritaire A) ; M4 T3 2b2edd0dd ; rueckzahlung-garde 9829b6625 (C.rel-didem) ; CET 11/12 ; train 25.
+- Attentes B : B.t2k, B.t2droits, B.css, lohn-mineurs ESLint (B.paie), audit-2 notif (B.notif).
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
