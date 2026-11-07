@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-06T21:59:35.144Z",
+ "erzeugtAm": "2026-11-07T05:18:45.122Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 4837,
+  "liens": 4831,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7820,
   "gestesPorteurs": 5800,
-  "liensOuverts": 4837,
-  "liensFermes": 908,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 572,
+  "liensOuverts": 4818,
+  "liensFermes": 913,
+  "liensSansGeste": 13,
+  "portesSansGeste": 6,
+  "portesEcriture": 579,
   "chaines": 17,
   "portesCiteesInconnues": 52,
   "lectures": 13783,
@@ -1583,6 +1583,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "gf",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -5341,6 +5342,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "master",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -5400,6 +5402,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "master",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -5457,6 +5460,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "master",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -12429,6 +12433,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "master",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -14581,6 +14586,7 @@
     "funktionenRepository.funktionenBestaetigen>tabelle:papierkorb",
     "funktionenRepository.funktionenBestaetigen>tabelle:rechte_katalog",
     "funktionenRepository.funktionenBestaetigen>tabelle:role_permissions",
+    "global.globalDemoAktivieren>kv:demo:*",
     "global.globalDemoAktivieren>kv:state:eventlog",
     "global.globalDemoAktivieren>lokal:verlauf:offen",
     "global.globalDemoAktivieren>tabelle:app_state",
@@ -24522,15 +24528,8 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -24633,14 +24632,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -24656,14 +24648,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -24781,14 +24766,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -24806,6 +24784,7 @@
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
       "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
       "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -24821,14 +24800,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -24837,15 +24809,8 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -26305,14 +26270,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "gf",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -26330,6 +26288,7 @@
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
       "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
       "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -26345,14 +26304,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "gf",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -26361,15 +26313,8 @@
      "akteur": "gf",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -29854,14 +29799,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -29879,6 +29817,7 @@
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
       "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
       "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -29894,14 +29833,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -29910,15 +29842,8 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -35515,16 +35440,10 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:rechte_katalog",
     "datencenterRepository.einstellungenSpeichern>tabelle:role_permissions",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:eventlog",
+    "dispoNachrichtenRepository.senden>kv:state:koordination",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
     "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -35534,23 +35453,9 @@
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -63375,6 +63280,7 @@
       "lien:dateienRepository.fotoLoeschen>kv:state:baustellenfotos",
       "lien:dateienRepository.fotoVerschieben>kv:state:baustellenfotos",
       "lien:dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dokumentAblage.akzeptieren>kv:state:dokumente",
       "lien:dokumentAblage.anManagerZurueck>kv:state:dokumente",
       "lien:dokumentAblage.archivieren>kv:state:dokumente",
@@ -64041,6 +63947,7 @@
      "relit": [
       "lien:backup.dashboardsZuruecksetzen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dossierRepository.aufschieben>kv:state:koordination",
       "lien:dossierRepository.entscheiden>kv:state:koordination",
       "lien:dossierRepository.wiederOeffnen>kv:state:koordination",
@@ -64775,6 +64682,10 @@
       "lien:dateienRepository.fotoVerschieben>kv:state:notifv2",
       "lien:dateienRepository.fotoWiederherstellen>kv:state:notifv2",
       "lien:datencenterRepository.unterlageAnfordern>kv:state:notifv2",
+      "lien:dispoGruppeRepository.reagieren>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.antworten>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.erinnerungAbsagen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.reagieren>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:dokumentAblage.anManagerZurueck>kv:state:notifv2",
@@ -65077,6 +64988,10 @@
       "lien:dateienRepository.fotoVerschieben>kv:state:notifv2",
       "lien:dateienRepository.fotoWiederherstellen>kv:state:notifv2",
       "lien:datencenterRepository.unterlageAnfordern>kv:state:notifv2",
+      "lien:dispoGruppeRepository.reagieren>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.antworten>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.erinnerungAbsagen>kv:state:notifv2",
+      "lien:dispoNachrichtenRepository.reagieren>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:dokumentAblage.anManagerZurueck>kv:state:notifv2",
@@ -68018,6 +67933,11 @@
     "datencenterRepository.bearbStatusSetzen>kv:state:dateien_status",
     "datencenterRepository.einstellungenSpeichern>kv:state:datencenter",
     "datencenterRepository.unterlageAnfordern>kv:state:notifv2",
+    "dispoGruppeRepository.reagieren>kv:state:notifv2",
+    "dispoNachrichtenRepository.antworten>kv:state:notifv2",
+    "dispoNachrichtenRepository.erinnerungAbsagen>kv:state:notifv2",
+    "dispoNachrichtenRepository.reagieren>kv:state:notifv2",
+    "dispoNachrichtenRepository.senden>kv:state:koordination",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
@@ -78562,14 +78482,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -78587,6 +78500,7 @@
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
       "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
       "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -78602,14 +78516,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -78618,15 +78525,8 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -82531,6 +82431,7 @@
      "tor": "global.globalDemoAktivieren",
      "akteur": "master",
      "deckt": [
+      "lien:global.globalDemoAktivieren>kv:demo:*",
       "lien:global.globalDemoAktivieren>kv:state:eventlog",
       "lien:global.globalDemoAktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoAktivieren>tabelle:app_state",
@@ -86623,16 +86524,10 @@
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:eventlog",
+    "dispoNachrichtenRepository.senden>kv:state:koordination",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
     "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -86642,23 +86537,9 @@
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
     "distanzRepository.adresseGeaendert>kv:state:eventlog",
     "distanzRepository.adresseGeaendert>lokal:verlauf:offen",
@@ -87213,6 +87094,7 @@
     "funktionenRepository.funktionenZuruecknehmen>tabelle:papierkorb",
     "funktionenRepository.funktionenZuruecknehmen>tabelle:rechte_katalog",
     "funktionenRepository.funktionenZuruecknehmen>tabelle:role_permissions",
+    "global.globalDemoAktivieren>kv:demo:*",
     "global.globalDemoAktivieren>kv:state:eventlog",
     "global.globalDemoAktivieren>lokal:verlauf:offen",
     "global.globalDemoAktivieren>tabelle:app_state",
@@ -89602,14 +89484,7 @@
      "tor": "dispoNachrichtenRepository.aufgabeVermerken",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs"
      ]
     },
     {
@@ -89627,6 +89502,7 @@
      "deckt": [
       "lien:dispoNachrichtenRepository.senden>kv:state:dispomsgs",
       "lien:dispoNachrichtenRepository.senden>kv:state:eventlog",
+      "lien:dispoNachrichtenRepository.senden>kv:state:koordination",
       "lien:dispoNachrichtenRepository.senden>kv:state:notifv2",
       "lien:dispoNachrichtenRepository.senden>lokal:verlauf:offen",
       "lien:dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -89642,14 +89518,7 @@
      "tor": "dispoNachrichtenRepository.uebernehmen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-      "lien:dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs"
      ]
     },
     {
@@ -89658,15 +89527,8 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions"
+      "lien:dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -91922,16 +91784,10 @@
     "dateienRepository.baustelleArchivieren>tabelle:rechte_katalog",
     "dateienRepository.baustelleArchivieren>tabelle:role_permissions",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.aufgabeVermerken>kv:state:eventlog",
-    "dispoNachrichtenRepository.aufgabeVermerken>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:eventlog",
+    "dispoNachrichtenRepository.senden>kv:state:koordination",
     "dispoNachrichtenRepository.senden>kv:state:notifv2",
     "dispoNachrichtenRepository.senden>lokal:verlauf:offen",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
@@ -91941,23 +91797,9 @@
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.uebernehmen>kv:state:eventlog",
-    "dispoNachrichtenRepository.uebernehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
-    "dispoNachrichtenRepository.zuruecknehmen>kv:state:eventlog",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:notifv2",
-    "dispoNachrichtenRepository.zuruecknehmen>lokal:verlauf:offen",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
     "durchfuehrungRepository.setzen>kv:state:eventlog",
     "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
@@ -115575,7 +115417,166 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "dispoGruppeRepository.reagieren",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/gruppe.js",
+   "zeile": 210,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoGruppe.jsx",
+     "zeile": 93,
+     "ecran": "DispoGruppe",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.art.",
+      "dispoteam.arten",
+      "dispoteam.emoji",
+      "dispoteam.gruppe",
+      "dispoteam.gruppe.senden",
+      "dispoteam.gruppe.status"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoGruppeRepository.reagieren>kv:state:notifv2",
+    "dispoGruppeRepository.reagieren>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.antworten",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 191,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 470,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.anwesenheit",
+      "dispoteam.art.",
+      "dispoteam.arten",
+      "dispoteam.dringend",
+      "dispoteam.emoji",
+      "dispoteam.frage.antworten"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.antworten>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.antworten>kv:state:notifv2",
+    "dispoNachrichtenRepository.antworten>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.aufgabeErledigt",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 204,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 473,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.anwesenheit",
+      "dispoteam.art.",
+      "dispoteam.arten",
+      "dispoteam.dringend",
+      "dispoteam.emoji",
+      "dispoteam.frage.antworten"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.aufgabeErledigt>kv:state:dispomsgs"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.erinnerungAbsagen",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 216,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 475,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.anwesenheit",
+      "dispoteam.art.",
+      "dispoteam.arten",
+      "dispoteam.dringend",
+      "dispoteam.emoji",
+      "dispoteam.frage.antworten"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.erinnerungAbsagen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.erinnerungAbsagen>kv:state:notifv2",
+    "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.reagieren",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 162,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+     "zeile": 478,
+     "ecran": "Gespraech",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.anwesenheit",
+      "dispoteam.art.",
+      "dispoteam.arten",
+      "dispoteam.dringend",
+      "dispoteam.emoji",
+      "dispoteam.frage.antworten"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.reagieren>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.reagieren>kv:state:notifv2",
+    "dispoNachrichtenRepository.reagieren>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "dispoNachrichtenRepository.zustellen",
+   "modul": "dispoteam",
+   "datei": "src/modules/dispoteam/nachrichtenRepository.js",
+   "zeile": 154,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/dispoteam/components/DispoTeamKopf.jsx",
+     "zeile": 51,
+     "ecran": "DispoTeamKopf",
+     "ansichten": [],
+     "ancres": [
+      "dispoteam.kopf"
+     ]
+    }
+   ],
+   "liens": [
+    "dispoNachrichtenRepository.zustellen>kv:state:dispomsgs"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -115918,11 +115919,17 @@
     "dateienRepository.statusEntfernen>kv:state:dateien_status",
     "dateienRepository.statusSetzen>kv:state:dateien_status",
     "datencenterRepository.bearbStatusSetzen>kv:state:dateien_status",
+    "dispoNachrichtenRepository.antworten>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.aufgabeErledigt>kv:state:dispomsgs",
     "dispoNachrichtenRepository.aufgabeVermerken>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.erinnerungAbsagen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.gelesen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.reagieren>kv:state:dispomsgs",
     "dispoNachrichtenRepository.senden>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.senden>kv:state:koordination",
     "dispoNachrichtenRepository.uebernehmen>kv:state:dispomsgs",
     "dispoNachrichtenRepository.zuruecknehmen>kv:state:dispomsgs",
+    "dispoNachrichtenRepository.zustellen>kv:state:dispomsgs",
     "dokumentAblage.anManagerZurueck>kv:state:fileindex",
     "dokumentAblage.exportieren>kv:state:fileindex",
     "dokumentAblage.freigeben>kv:state:fileindex",
@@ -116610,26 +116617,11 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
     "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:papierkorb",
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>tabelle:app_state",
     "distanzRepository.adresseGeaendert>tabelle:kv_dateien_stand",
     "distanzRepository.adresseGeaendert>tabelle:papierkorb",
@@ -119220,8 +119212,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:297",
-    "src/modules/notifications/repository.js:1618",
-    "src/modules/notifications/repository.js:2034"
+    "src/modules/notifications/repository.js:1622",
+    "src/modules/notifications/repository.js:2038"
    ],
    "appelleRpc": [
     "push_geraet_austragen"
@@ -119599,26 +119591,11 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
     "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:papierkorb",
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>tabelle:app_state",
     "distanzRepository.adresseGeaendert>tabelle:kv_dateien_stand",
     "distanzRepository.adresseGeaendert>tabelle:papierkorb",
@@ -121797,8 +121774,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:301",
-    "src/modules/notifications/repository.js:1600",
-    "src/modules/notifications/repository.js:2036"
+    "src/modules/notifications/repository.js:1604",
+    "src/modules/notifications/repository.js:2040"
    ],
    "appelleRpc": [
     "push_geraet_eintragen"
@@ -122175,26 +122152,11 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
     "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:papierkorb",
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>tabelle:app_state",
     "distanzRepository.adresseGeaendert>tabelle:kv_dateien_stand",
     "distanzRepository.adresseGeaendert>tabelle:papierkorb",
@@ -124336,8 +124298,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:308",
-    "src/modules/notifications/repository.js:1646",
-    "src/modules/notifications/repository.js:2038"
+    "src/modules/notifications/repository.js:1650",
+    "src/modules/notifications/repository.js:2042"
    ],
    "appelleRpc": [
     "push_probe_anfordern"
@@ -124380,6 +124342,10 @@
     "dateienRepository.fotoVerschieben>tabelle:notifications",
     "dateienRepository.fotoWiederherstellen>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
+    "dispoGruppeRepository.reagieren>tabelle:notifications",
+    "dispoNachrichtenRepository.antworten>tabelle:notifications",
+    "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
+    "dispoNachrichtenRepository.reagieren>tabelle:notifications",
     "dispoNachrichtenRepository.senden>tabelle:notifications",
     "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
     "dokumentAblage.anManagerZurueck>tabelle:notifications",
@@ -124666,7 +124632,7 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/notifications/repository.js:1991"
+    "src/modules/notifications/repository.js:1995"
    ],
    "parCeQuElleAppelle": [
     "hinfaelligeMeldungIds"
@@ -124687,8 +124653,8 @@
    "gestesCompte": 9,
    "definiEn": [
     "src/modules/notifications/repository.js:294",
-    "src/modules/notifications/repository.js:1610",
-    "src/modules/notifications/repository.js:2033"
+    "src/modules/notifications/repository.js:1614",
+    "src/modules/notifications/repository.js:2037"
    ],
    "appelleRpc": [
     "glocke_lesestand"
@@ -124700,10 +124666,10 @@
     "fehltLesestand",
     "glockeZeilen.lesen",
     "hinweiseZuNotifications",
+    "nochGeplant",
     "nsVon",
     "pushBackend",
-    "pushDienst",
-    "queryClient.invalidateQueries"
+    "pushDienst"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:notifications",
@@ -124739,6 +124705,10 @@
     "dateienRepository.fotoVerschieben>tabelle:notifications",
     "dateienRepository.fotoWiederherstellen>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
+    "dispoGruppeRepository.reagieren>tabelle:notifications",
+    "dispoNachrichtenRepository.antworten>tabelle:notifications",
+    "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
+    "dispoNachrichtenRepository.reagieren>tabelle:notifications",
     "dispoNachrichtenRepository.senden>tabelle:notifications",
     "dispoNachrichtenRepository.zuruecknehmen>tabelle:notifications",
     "dokumentAblage.anManagerZurueck>tabelle:notifications",
@@ -125719,26 +125689,11 @@
     "datencenterRepository.unterlageAnfordern>tabelle:papierkorb",
     "datencenterRepository.unterlageAnfordern>tabelle:rechte_katalog",
     "datencenterRepository.unterlageAnfordern>tabelle:role_permissions",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:app_state",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:papierkorb",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.aufgabeVermerken>tabelle:role_permissions",
     "dispoNachrichtenRepository.senden>tabelle:app_state",
     "dispoNachrichtenRepository.senden>tabelle:kv_dateien_stand",
     "dispoNachrichtenRepository.senden>tabelle:papierkorb",
     "dispoNachrichtenRepository.senden>tabelle:rechte_katalog",
     "dispoNachrichtenRepository.senden>tabelle:role_permissions",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.uebernehmen>tabelle:role_permissions",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:app_state",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:papierkorb",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "dispoNachrichtenRepository.zuruecknehmen>tabelle:role_permissions",
     "distanzRepository.adresseGeaendert>tabelle:app_state",
     "distanzRepository.adresseGeaendert>tabelle:kv_dateien_stand",
     "distanzRepository.adresseGeaendert>tabelle:papierkorb",
