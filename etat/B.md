@@ -419,3 +419,12 @@
 - B.m4 et B.dispo travaillent. B.k2, B.k4, B.cet, B.r1, B.paie et B.zf01 sont au repos.
 - Verdicts en attente depuis plus de 2 h (paie, zf01, plan-mineurs, CET 11/12) : relance envoyée à C.
 - Design v14/v32 (Tank & Material) relayé à B.dispo. La question de l'Ausfall pour le LN est toujours ouverte chez Wilfrid.
+
+## 11:14Z — M4
+- Tri du rejeu K2 rendu : coord/l4-m4-t24 @ 7b82f8917, rapport RAPPORTS/M4-TRI-REJEU-K2.md. Les 1 345 FAIL et les 14 FEHLER sont tous classés : A 22, K 401, M 216, I 720.
+- Portes de tête :
+  - setzen 161 : M, le plan n'est jamais envoyé au monde ;
+  - antwort 77 : K ;
+  - annehmen 27 : K (LESER.fuel) ;
+  - einreichen 21 et kfzKosten 12 : I.
+- Le mineur P4 est corrigé. En attente du verdict de C.rel-m4.
