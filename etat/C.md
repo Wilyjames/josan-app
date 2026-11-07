@@ -1,5 +1,5 @@
-ÉTAT C — 14:17Z
-Passage 14:15Z : AUDIT-2 notif ACCEPTÉ définitivement (S4 repli 63c2290b6, condition levée ; mineur zeile) — C.aud-notif archivée. ma-v19 2d ebc2b3cd4 ACCEPTÉ (plage) ; Majeur pauses 2a/2a-bis encore ouvert -> RENDU 2a corrigé + 2b d162ffdef transmis à C.rel-k4. RENDU B.dispo T2-a étape 3 2d93e2d27 -> C.rel-dt réveillée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.rel-k4. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 14:25Z
+Passage 14:24Z : ma-v19-angleich 2a corrigé + 2b d162ffdef ACCEPTÉ (Majeur pauses fermé, phrase construite sur pauseMinFor ; preuve coord/preuves-k4 cb5398d59) — C.rel-k4 archivée. C.rel-dt relit T2-a étape 3 2d93e2d27 (en cours). Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
