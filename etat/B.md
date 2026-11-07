@@ -822,3 +822,4 @@
 - B.k4 : attend sa suite vitest depuis 20:45 ; relancé.
 - Triggers : un seul « Bus B 8 min » (21:14Z) + la veille horaire. OK.
 - b.sh en échec (pull --rebase, index sale) : contourné avec bus.mjs direct, sans stash.
+- 21:13Z B.ma3 rouges : 5 sur 6 corrigés en local. sollist.familie01 S001 : SOLL recalé sur da9eb8459 (en prod), OUI donné par B avec contre-preuve bestätigt→true, recalage nommé, validation explicite de C.rel-dt et copie à A. B.ma2 tête b2523b0dc (fusion de a19e46998).
