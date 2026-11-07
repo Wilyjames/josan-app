@@ -676,3 +676,7 @@
 - train26-bancs 16a92ea83 ACCEPTÉ (C.aud-droits) → A.t24 ; B.m4 archivée.
 - A d70j : 208000 remis à l identique de la version posée sur coord/ma-checkin-ns-t27 (dc37e155c, fait par B, sans force-push).
 - Active : B.dispo seule (T2-a f27c804ad → merge-tree 774373f68 → A ; puis 3-css, Alle Team, team_gruppen 203200).
+
+## 16:41Z
+- B.dispo : T2-a à poser f1a718254 sur 774373f68 (merge-tree 0 ; écart de patch-id = seulement la ligne 22041 sous jeton + banc) → A.
+- Régression prod relevée par B.dispo : la barre des réactions est à z 80, au-dessus de .modal-bg. Correctif 1677edbf5 (z 48) → RENDU à C.rel-dt.
