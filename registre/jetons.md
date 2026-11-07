@@ -39,3 +39,5 @@ Dernier : 559. Seul A ajoute une clause, sur l'ordre de Wilfrid.
 - 07.11 01:31Z · A → B.notif : App.jsx L19838, L19874, L19879 (notif-bout-en-bout A12 m1/m2). Remplacements purs.
 - 07.11 06:49Z · A → B.t25 : App.jsx L608 et L14126 (lohn-buero-t25, base 8b38f205d), remplacements purs, 22520 lignes. Reprise du jeton 20261106T215237Z.
 - 07.11 07:10Z · A → B.dispo : App.jsx L388, L3459, L3500, L6136-6139, L18135 (hotfix team-chat, d07ea4620, TEAM-CHAT-ECARTS.md §4), remplacements purs, 22520 lignes ; valable aussi pour la fusion -t24.
+- 07.11 07:15Z · A → B.notif : App.jsx L73, L14400, L14603 (notif-mineurs, hygiène state:msgs), remplacements purs, 22520 lignes, base tête train 24.
+- 07.11 07:15Z · A → B.paie : App.jsx L290, L16143, L16597 (lohn-mineurs m6), remplacements purs, 22520 lignes, base tête train 24.
