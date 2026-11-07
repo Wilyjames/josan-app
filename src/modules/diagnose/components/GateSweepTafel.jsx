@@ -131,7 +131,26 @@ function gespieltText(c) {
     return [fremdText(b.statut), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
+  // 07.11.2026 (K12) — et le registre dit POURQUOI il n'est pas joué
+  // (`warum`, dérivé des preuves) : l'écran le montre, sans changer l'état.
+  if (r.z === "offen" && !r.unbekannt && c && c.warum) return warumText(c.warum);
   return zustandZusatz(r);
+}
+
+/** Le motif d'un « nicht gespielt », en une ligne (register-spalten.mjs, warumOffen). */
+function warumText(w) {
+  const tage = Array.isArray(w.tage) && w.tage.length ? ` (${w.tage.join(", ")})` : "";
+  if (w.art === "nicht spielbar") {
+    return [`${tt("nicht spielbar")}: ${fremdText(w.grund)}`, fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  }
+  if (w.art === "veraltet") return [tt("Beweis veraltet: die Geste hat sich seither geändert"), fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  if (w.art === "kein Geste") return tt("keine Geste des Drehbuchs trägt sie");
+  if (w.art === "wartet") return (w.phase === "F" ? tt("wartet auf Phase F") : tt("Tag noch nicht gespielt")) + tage;
+  if (w.art === "ohne Zeile") {
+    const bsp = Array.isArray(w.beispiele) && w.beispiele.length ? ` · ${w.beispiele.map((x) => fremdText(x)).join(", ")}` : "";
+    return `${w.gesten} ${tt("Gesten ohne Beweiszeile")}${tage}${bsp}`;
+  }
+  return tt("Stand unbekannt");
 }
 
 function Sec({ n, t, sub, children, kopf, anker }) {
