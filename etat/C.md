@@ -1,5 +1,5 @@
-ÉTAT C — 17:14Z
-Passage 17:12Z : RENDU B.m4 bdbn GF-03 (b) 2cc05e0e7 (coord/train26-bancs ; 2 entrées « tor » dans rollen-inventar-bestand.json selon la recette de C.aud-gf) -> C.aud-gf désarchivée, relectrice unique ; copies de C.aud-droits (nax1, x1v8) accusées par C. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2, C.aud-gf. Attendu de B : rejeu K2, suite CET/CET-S.
+ÉTAT C — 17:23Z
+Passage 17:22Z : bdbn rollen-inventar GF-03 2cc05e0e7 ACCEPTÉ (C.aud-gf ; ① rouge sur 6 Stellen hors gf-projekte : baustelleCascade:1934, chat/teamRechte:33, dispoteam/logic:55-56, todo/teamAufgabe:31, sql _dispo_dispomsgs_master_weg — à classer par leurs propriétaires). C.aud-gf archivée. Ouvertes : C.rel-dt, C.rel-cet, C.rel-cets, C.rel-k2. Attendu de B : rejeu K2, suite CET/CET-S.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
