@@ -690,3 +690,8 @@
 - PROD = f2a838958 : T2-a étape 3 déployé (e3 + v31 + Krank → Verwaltung ; C.rel-dt confirme après coup que c est le routage réel).
 - Réactions z 48 9c79f8ea2 : responsive ACCEPTÉ → pose par A.
 - jliz : C.aud-gf → extension légitime de GF-03 ; B.m4 inscrit les 2 entrées (tor, Wortlaut 287) dans rollen-inventar-bestand.json.
+
+## 17:07Z
+- B.m4 : 2cc05e0e7 (motif verdict C.aud-gf) → RENDU x1v8/1cth/qvqq ; attend C.aud-droits.
+- B.dispo : 9c79f8ea2 ACCEPTÉ (C.rel-dt) ; attend la pose par A.
+- train26-bancs 16a92ea83 : (1)(3) non bloquants (C.aud-droits).
