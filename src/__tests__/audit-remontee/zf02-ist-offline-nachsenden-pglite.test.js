@@ -102,12 +102,24 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
     const wert = await serverWert();
     expect(S2x.papierkorbListen()[KEY] || []).toEqual([]);   // avant le train 23 : la saisie du MA partait au Papierkorb, « keine Berechtigung »
     expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");
-    // H2 : la saisie du MA n'est PAS perdue — elle attend en file, garée pour une décision explicite.
+    // DEUX CHEMINS, chacun mesuré strictement — B.r1, 07.11.2026 (train 24, k3/deploy-t24d caa4fb306) :
+    //  · droits-fuites B1 (d304cf10e, « sept clés en part MA ») : state:ist est une PART du MA ; son rejeu
+    //    écrit SA case par la porte `app_state_eigen_schreiben` (relue après la collision) — la case du MA
+    //    arrive, celle de l'EL reste, rien en file, rien à la corbeille : l'issue que ZF-02 demandait ;
+    //  · sans cette porte (prod train 23) : H2 gare la clé positionnelle (« positionell ») pour une décision
+    //    explicite, et rien n'est fusionné automatiquement.
     const file = S2x.ausstehendeSchreibungen().filter((x) => x.key === KEY);
-    expect(file).toHaveLength(1);
-    expect(file[0].geparkt && file[0].geparkt.ursache).toBe("positionell");
-    expect(file[0].wartetAufBestaetigung).toBe(true);
-    expect(wert[K_MA], "aucune fusion automatique d'une clé positionnelle").toBeUndefined();
+    const parEigen = (G.protokoll || []).some((x) => x.rpc === "app_state_eigen_schreiben" && x.key === KEY && x.status === 200);
+    if (parEigen) {
+      expect(file, "part du MA : plus rien en file").toHaveLength(0);
+      expect(wert[K_MA] && wert[K_MA].von, "la case du MA est arrivée, par SA porte").toBe("06:00");
+      expect(wert[K_MA].meldung && wert[K_MA].meldung.wer).toBe("Anna Muster");
+    } else {
+      expect(file).toHaveLength(1);
+      expect(file[0].geparkt && file[0].geparkt.ursache).toBe("positionell");
+      expect(file[0].wartetAufBestaetigung).toBe(true);
+      expect(wert[K_MA], "aucune fusion automatique d'une clé positionnelle").toBeUndefined();
+    }
   }, 180000);
 
   it("② une case geprüft pendant la coupure n'est pas écrasée par le rejeu du MA", async () => {
