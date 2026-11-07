@@ -2242,8 +2242,8 @@
     "qm"
    ],
    "einordnung": "tor",
-   "recht": "neu: koordination.aufgabe_zuweisen (Wortlaut 287 : für qm fest gesperrt, kein Schalter)",
-   "notiz": "GF-03 : der Qualitätsmanager ordnet nicht an, er schlägt vor (Wortlaut 287 ; 82/149 : GF und Teamleiter weisen zu) — Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar ; ZuweisenBox und todoSpeichern lesen denselben Prädikat"
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — GF-03 : der Qualitätsmanager ordnet nicht an, er schlägt vor (Wortlaut 287 ; 82/149 : GF und Teamleiter weisen zu) — Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar ; ZuweisenBox und todoSpeichern lesen denselben Prädikat"
   },
   {
    "sig": "src/modules/koordination/logic.js#verwendung#NUR_VORSCHLAG_ROLLEN.includes(String(rolle || \"\")#1",
@@ -2251,8 +2251,8 @@
    "ort": "src/modules/koordination/logic.js:2289",
    "rollen": [],
    "einordnung": "tor",
-   "recht": "neu: koordination.aufgabe_zuweisen (Wortlaut 287 : für qm fest gesperrt, kein Schalter)",
-   "notiz": "darfAufgabeZuweisen : prüft NUR_VORSCHLAG_ROLLEN (siehe dort)"
+   "recht": "bestehend: Wortlaut 287 : refus au qm, non un droit accordé (serveur : migration 209800 gf03)",
+   "notiz": "Wortlaut 287 : refus au qm, non un droit accordé — darfAufgabeZuweisen : prüft NUR_VORSCHLAG_ROLLEN (siehe dort)"
   }
  ],
  "nachtraege": [
