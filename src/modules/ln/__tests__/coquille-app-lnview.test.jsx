@@ -91,7 +91,7 @@ const props = (extra = {}) => {
   const week = unpackWeek(WOCHE);
   week.blocks[0].days[2].ln = "X";
   return { data: { weeks: [week], stammdaten: normSd(STAMM) }, week, updateWeek: noop, lnState: LN, setLnState: noop,
-    msgs: [], setMsgs: (m) => { msgs.splice(0, msgs.length, ...m); }, toast: noop, drole: "master", nurLesen: false, ...extra };
+    msgs: [], setMsgs: (m) => { const v = typeof m === "function" ? m(msgs.slice()) : m; msgs.splice(0, msgs.length, ...v); }, /* comme frischerWert : valeur ou fonction (hygiène state:msgs) */ toast: noop, drole: "master", nurLesen: false, ...extra };
 };
 const zeilen = (baum) => {
   const tb = alle(baum, (n) => n.type === "tbody")[0];

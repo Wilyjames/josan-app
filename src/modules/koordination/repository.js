@@ -410,17 +410,7 @@ const kv = {
     // reçoit la notification (organiser + tenir la Frist).
     if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));
-    // 06.11.2026 · notif-bout-en-bout A7 (audit C.aud-notif, Wortlaut 12) : une
-    // tâche RÉATTRIBUÉE à une autre Abteilung la prévient (elle doit
-    // s'organiser et tenir la Frist), et l'ancienne perd la cloche qui ne la
-    // vise plus. Une tâche déjà close ne réclame plus d'organisation.
-    if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen"
-        && !["erledigt", "geprueft"].includes(neu.status)) {
-      await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));
-      await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle));
-    }
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id })); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
     return neu;
   },
 

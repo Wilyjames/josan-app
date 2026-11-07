@@ -27343,7 +27343,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotent : chaque appel repousse de nouveau la Frist (maintenant + stunden), remet g à null et ajoute une ligne de Verlauf ; la cloche reste unique et b est conservé",
-     "quelle": "src/modules/notifications/repository.js:787"
+     "quelle": "src/modules/notifications/repository.js:807"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27353,7 +27353,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_erinnerung",
-     "quelle": "src/modules/notifications/repository.js:787"
+     "quelle": "src/modules/notifications/repository.js:807"
     },
     {
      "porte": "notificationsRepository.erinnern",
@@ -27689,7 +27689,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, plus aucune cloche non lue : offen.length vaut 0, retour sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:507"
+     "quelle": "src/modules/notifications/repository.js:527"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -27699,7 +27699,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_alle_gelesen",
-     "quelle": "src/modules/notifications/repository.js:525"
+     "quelle": "src/modules/notifications/repository.js:545"
     },
     {
      "porte": "notificationsRepository.markAlleGelesen",
@@ -28017,7 +28017,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "réémission à l'identique : aucune écriture, la cloche garde son âge réel (created_at d'origine) ; un contenu changé la remplace, efface l'accusé de l'ancienne (statusVergessen) et écrit notification_geaendert",
-     "quelle": "src/modules/notifications/repository.js:887"
+     "quelle": "src/modules/notifications/repository.js:907"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -28027,7 +28027,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_gesendet",
-     "quelle": "src/modules/notifications/repository.js:929"
+     "quelle": "src/modules/notifications/repository.js:949"
     },
     {
      "porte": "notificationsRepository.sende",
@@ -28384,7 +28384,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "lot rejoué à l'identique : aucune écriture (geaendert reste faux), les cloches gardent leur âge réel, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:966"
+     "quelle": "src/modules/notifications/repository.js:986"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -28394,7 +28394,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_gesendet",
-     "quelle": "src/modules/notifications/repository.js:981"
+     "quelle": "src/modules/notifications/repository.js:1001"
     },
     {
      "porte": "notificationsRepository.sendeAlle",
@@ -55438,7 +55438,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le lot est déjà rendu : la porte refuse (bereits zurückgenommen), aucune seconde écriture ni seconde ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:562"
+     "quelle": "src/modules/notifications/repository.js:582"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55448,7 +55448,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_lesemarkierung_zurueckgenommen",
-     "quelle": "src/modules/notifications/repository.js:565"
+     "quelle": "src/modules/notifications/repository.js:585"
     },
     {
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
@@ -55798,7 +55798,7 @@
      "grund": "P3",
      "bedeutung": "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
      "ergebnis": "ok",
-     "erwartung": "P3 : la trace notifications_zurueckgezogen est posée par zurueckziehenAlle (src/modules/notifications/repository.js:1035), chemin kv"
+     "erwartung": "P3 : la trace notifications_zurueckgezogen est posée par zurueckziehenAlle (src/modules/notifications/repository.js:1055), chemin kv"
     },
     {
      "porte": "notificationsRepository.mitarbeiterEntfernt",
@@ -55931,7 +55931,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la cloche n'est plus dans state:notifv2 : { entfernt: 0 }, aucune écriture, aucune ligne de Verlauf",
-     "quelle": "src/modules/notifications/repository.js:808"
+     "quelle": "src/modules/notifications/repository.js:828"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -55941,7 +55941,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:857"
+     "quelle": "src/modules/notifications/repository.js:877"
     },
     {
      "porte": "notificationsRepository.zurueckziehen",
@@ -56232,7 +56232,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notifications_zurueckgezogen",
-     "quelle": "src/modules/notifications/repository.js:1035"
+     "quelle": "src/modules/notifications/repository.js:1055"
     },
     {
      "porte": "notificationsRepository.zurueckziehenAlle",
