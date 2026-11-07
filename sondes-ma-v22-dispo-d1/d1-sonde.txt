@@ -1,0 +1,5 @@
+Zeitraum: seit 10.08.26 (von 2026-08-09)
+ANCIEN Monat : November 2026 5 Einsätze 37:30 h | Oktober 2026 22 Einsätze 165:00 h | September 2026 22 Einsätze 165:00 h | August 2026 16 Einsätze 120:00 h
+V5     Monat : November 2026 5 Einsätze 37:30 h | Oktober 2026 22 Einsätze 165:00 h | September 2026 22 Einsätze 165:00 h | August 2026 21 Einsätze 157:30 h | Juli 2026 23 Einsätze 172:30 h | Juni 2026 12 Einsätze 90:00 h
+v5 rendu contient Juni 2026 : false
+SOURCES : abgerechnet + Ist→korr | Ist bestätigt→ist | relevé pas ok→pruef | rien, Befund lu→plan | rien, Befund PAS lu→offen | futur→geplant | aujourd'hui pas fini→heute

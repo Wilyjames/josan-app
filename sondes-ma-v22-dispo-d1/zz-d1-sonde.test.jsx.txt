@@ -1,0 +1,3 @@
+(banc jetable exécuté dans l'arbre 211f890f5, non poussé — reproduit ici pour preuve)
+20 semaines de Schichten lun.–ven. 7:30 h du 15.06 au 06.11.2026, jetzt = 07.11.2026 12:00 ;
+ancien rendu = proMonat sur teil.imZeitraum (d844b54b3) ; v5 = monatSumme sur stundenZeilen(teil).geleistet.
