@@ -1282,3 +1282,17 @@ Lignes lues sur `39f14f7cc`. Juge après ce pas : 5 360 jouables (+6 : 4 « ok �
 - `distanzRepository.setzenViele` — **(iv), effet automatique.** Seul appelant d'écran : `GeoLauf.jsx:213`, le calcul des trajets par le service de routes ; les `paare` du geste sont le RÉSULTAT de ce calcul, pas une saisie. L'autre appelant est le semis (`saat.js:332`).
 - `distanzRepository.adresseGeaendert` — **(iii), effet de bord.** Appelée par la saisie d'adresse d'un chantier (`src/legacy/App.jsx:8779, :18536`, `kasten-adresse`) : le geste d'écran est celui de la porte qui écrit l'adresse, et ces lignes sont sous jeton.
 - `distanzRepository.entfernenWo` — **(v).** Seul chemin d'écran : le panneau SAAT (`?saat=1`, `SaatPanel.jsx`, via `saat.js:360`), un outil de purge des données d'essai ; le `pruefer` du geste est une FONCTION décrite en prose, que l'écran ne saisit pas.
+
+## 07.11.2026 — planung et statistik (paquet CET) : UN GABARIT, NEUF MOTIFS
+
+Lignes lues sur `39f14f7cc`. Juge après ce pas : 5 362 jouables (+2, tous « ok », 0 devenu fautif).
+
+**planung — les quatre motifs du registre tiennent, relus à la source du jour.** Seules les lignes ont glissé : « Woche kopieren → +7 Tage » est à `src/legacy/App.jsx:11144` (le registre disait 10873) ; `vormerken` est à `:2381`, et le dernier souffle (`pagehide`, `visibilitychange`) à `:2389-2400`. `writeWeek` (iii), `writeWeekZusammengefuehrt` (iii+iv), `writeIndex` (iii, gabarit écarté) et `vormerkenWeek` (v) restent motifs, pour les raisons écrites plus haut.
+
+**statistik — écrit :** `statistikRepository.kostenmodellZuruecksetzen` — vue `statzuord` › KostenInventar, la ligne de catégorie par son libellé (`KostenInventar.jsx:138`, `KAT_LABEL` : « leasing » → « Leasing & Miete »), `statistiker-kostenmodell-standard` (`:181`), motif obligatoire, `bestaetige`. Vaut quand la clef est contenue dans un seul libellé (vrai pour leasing, faux pour « kfz »).
+
+**statistik — motifs :**
+- `kostenmodellSetzen` — **(iv), un gabarit écrit puis RETIRÉ.** Mesuré par essai-pose : il gagnait 9 gestes, dont `2026-12-03|statistiker|monat-zu`. Ce geste porte la catégorie « Lohn/Gehalt », qu'aucune ligne n'affiche, et se joue le 03.12, quand l'inventaire montre décembre (`KostenInventar.jsx:228-229`). Le refus viendrait du sélecteur manqué, pas du mois clos : un FAUX VERT. Remède : `data-kategorie` sur la ligne et un pas de période (ANC), puis le gabarit (sélecteur « Wirkung » `.ki-wahl-z .jw-knopf`, boîte sans champ).
+- `zuordnungSetzen` — **(iv).** La carte d'une Kostenposition (`StatistikBereich.jsx:673`) ne sérialise pas `kp.id` ; le `kostenId` du geste est réel (`kp-kfz-steuer-fz01`) mais rien ne le porte au DOM. Et le chemin dépend du statut visé (« Vorschlag annehmen » `:704`, « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen »).
+- `zuordnungenEntscheiden` — **(iv).** « Alle ablehnen → pauschal » (`statistiker-masse-ablehnen`, `:599`) agit sur TOUTES les positions ouvertes, pas sur les `kostenIds` du geste ; la sélection passe par des cases sans id (`:679`).
+- `eigeneKostenLoeschen` et `eigeneKostenWiederherstellen` — **(ii), l'écran fabrique l'id.** Les lignes (`:1778`, papierkorb `:1801`) ne sérialisent pas `k.id`, et l'id du geste (`st-eigen-fremdleistung-2611-01`) n'est saisi nulle part par `eigeneKostenSpeichern`. Remède : `data-id` sur la ligne (ANC) et l'id lu après la saisie (K4).
