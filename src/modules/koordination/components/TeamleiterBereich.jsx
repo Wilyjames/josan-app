@@ -1031,7 +1031,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               const an = kpiAktiv(k);
               return (
                 <div key={k.id} className={"kpi taa-kpi klickbar" + (an ? " taa-kpi-an" : "")}
-                  aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
+                  data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined} aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
                   <div className={"ka " + k.farbe} />
                   <div className="kl">{tt(k.label)}</div>
                   <div className="kv">{tz[k.id]}</div>

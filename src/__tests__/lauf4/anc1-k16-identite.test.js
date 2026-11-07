@@ -61,6 +61,9 @@ const POSES = {
     'data-anker="teamleiter-aufgabe-organisation" data-id={t.id}',
     'data-anker="teamleiter-ziel-loeschen" data-id={z.id}',
     'data-anker="teamleiter-ziel-pruefung" data-id={z.id}',
+    // 07.11.2026 (tranché par A) : l'escalade « Aufgabe überfällig » mène à la tuile
+    // qui pose le filtre überfällig, pas au jeton nu de la ligne.
+    'data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined}',
   ],
 };
 
