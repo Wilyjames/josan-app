@@ -1,0 +1,8 @@
+stdout | src/__tests__/team-t2k/zz-sonde-rel.test.js > S1 préfixe : retirer « x » retire-t-il les cloches de « x:neu » (autre auteur) ?
+S1 cloches d'Eva retirées par Tom : 2
+   × S1 préfixe : retirer « x » retire-t-il les cloches de « x:neu » (autre auteur) ? 7833ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/team-t2k/zz-sonde-rel.test.js > S1 préfixe : retirer « x » retire-t-il les cloches de « x:neu » (autre auteur) ?
+AssertionError: expected 2 to be +0 // Object.is equality
+     12|   console.log("S1 cloches d'Eva retirées par Tom :", r.n);
+      Tests  1 failed | 2 passed (3)
