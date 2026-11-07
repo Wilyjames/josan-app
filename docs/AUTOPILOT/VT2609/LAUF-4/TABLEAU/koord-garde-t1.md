@@ -5,4 +5,7 @@
 - Décision : la garde joue AVANT le schalter e18 (resté AUS par défaut), sessions Dispo seulement.
 - Bancs : T1 rouge 2/2 → vert ; témoins 6/6 ; mutants 6/6 ; voisins koordination/c15/w4-reihenfolge 440 ; droits-fuites (arbre ce17d6730 + lot + 140300) 221/222 sous charge (b1-kosten-perf 100,28 ms > 100), seul 2×EXIT=0 ; sans le lot EXIT=0.
 
-État 2026-11-07 : RENDU chez C.aud-vorschl (copie A).
+- RENVOI C.aud-vorschl (20261107T073734Z) traité sur coord/koord-garde-t1b, base prod 50fb3c38f : R1 storniert réservé au donneur ; R2 sortie d un état final = sonder.koordination_ueber, sauf geprueft → erledigt/unzureichend (geprueftVon ou sonder.pruefung_aufheben). t1r rouge 2/3 sur 889decb10 → vert ; T1 14/14 ; mutants renvoi 4/4 ; voisins 445 ; droits-fuites 228/228.
+- Non traité (mineur, non bloquant) : titre, deadline et description de la tâche d autrui.
+
+État 2026-11-07 : RENDU delta chez C.aud-vorschl (copie A, B).
