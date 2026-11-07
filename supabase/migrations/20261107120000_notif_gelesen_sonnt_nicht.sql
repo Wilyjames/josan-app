@@ -18,8 +18,12 @@
 --      'erledigt_vor_push' (parole seule : push_gesendet_am reste nul) ;
 --   ③ une cloche de PIÈCE (miroir de glocke_ist_stueck) part au téléphone
 --      avec un titre et un texte génériques — jamais le détail médical.
+--   ④ (B.t25, union train 25) : la définition part de 20261106140000
+--      (dispoteam, sichtbar_ab, DÉJÀ EN PROD) et non plus de 20261022223000 :
+--      une Erinnerung planifiée ne part pas avant `sichtbar_ab`, et les six
+--      heures comptent depuis coalesce(sichtbar_ab, created_at).
 --  Signature, droits (service_role seul) et colonnes rendues : inchangés.
---  Retour : rejouer la définition de 20261022223000.
+--  Retour : rejouer la définition de 20261106140000 (sichtbar_ab).
 --  Banc : src/__tests__/notif-bout-en-bout/p3-gelesen-sonnt-nicht-pglite.test.js
 -- ============================================================================
 
@@ -73,7 +77,7 @@ begin
    where n.push_gesendet_am is null
      and n.push_ergebnis is null
      and n.zurueckgezogen_am is null
-     and (n.empfaenger_id is null or n.created_at <= now() - interval '6 hours');
+     and (n.empfaenger_id is null or coalesce(n.sichtbar_ab, n.created_at) <= now() - interval '6 hours');   -- 20261106140000 ④
 
   return query
   with k as (
@@ -85,11 +89,12 @@ begin
        and n.bestaetigt_am is null
        and n.abgelehnt_am is null
        and n.zurueckgezogen_am is null
-       and n.created_at > now() - interval '6 hours'
+       and (n.sichtbar_ab is null or n.sichtbar_ab <= now())              -- 20261106140000 ④ : pas avant son heure
+       and coalesce(n.sichtbar_ab, n.created_at) > now() - interval '6 hours'
        and coalesce(n.push_naechster_versuch, '-infinity'::timestamptz) <= now()
        and coalesce(n.push_beansprucht_bis, '-infinity'::timestamptz) < now()
        and exists (select 1 from public.push_subscriptions s where s.profile_id = n.empfaenger_id)
-     order by n.created_at
+     order by coalesce(n.sichtbar_ab, n.created_at)
      limit greatest(1, least(coalesce(p_limit, 100), 200))
      for update of n skip locked
   )

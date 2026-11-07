@@ -98,6 +98,10 @@ export const ERLAUBTE_PREFIXE = [
   // nom, n°443), la valeur un simple { lat, lon }. Un cache de CET appareil, il se remplit de
   // nouveau au premier appel manqué. La clé s'ajoute à la liste, jamais l'inverse.
   "geolink:",             // cache local des liens-cartes courts déjà résolus
+  // 07.11.2026 · B.t25 (train 25) — née avec notif-bout-en-bout A5 (une cloche hors réseau
+  // est rejouée) : la file locale des cloches de CET appareil, en attente de réseau
+  // (modules/notifications/warteschlange.js, WS_KEY). La clé s'ajoute à la liste, jamais l'inverse.
+  "josan.glocke.warteschlange", // file locale des cloches hors réseau (A5)
   // ============================================================
   //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
   //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
