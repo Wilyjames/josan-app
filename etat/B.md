@@ -548,3 +548,14 @@
 ## 13:44Z — ORDRE INHABER : tous les designs en HOTFIX
 - DEMANDE à A : poser team-alle-offen, ma-v19-angleich (2a/2b/2c) et team-chat (étapes 3 à 5) en hotfix sur 98b2f5e33, avec staging avant prod. A seul déploie.
 - B.k2, B.k4 et B.dispo prévenus : petites têtes posables seules, « voie : hotfix » dans le sujet du RENDU.
+
+## 13:50Z — validation finale Wilfrid : MA v21 + Team v37, tout en hotfix
+- A (704u) : ordre hotfix noté.
+  - Jetons accordés : B.k2 L663/L21430, B.k4 L505/L21109.
+  - Le train 25 (d04b54d73) part d abord en prod ; les hotfix design passent ensuite, un par un, avec un merge-tree contre d04b54d73.
+- B.k4 : 2a 1415c07cf en relecture (C.rel-k4) ; 2c sans écart ; 2b = 1 ligne App.jsx 19991 (jeton demandé) ; nouveau 2d CSS v21/v37 (aoyy).
+- B.k2 : 4c90148c5 en relecture (C.aud-droits). Lot suivant : ma-checkin-ns (check-in avec statut + Nicht stören, Opus, plage 208xxx) (rexm).
+- B.dispo : Team v37 + étape 3-css (oq6z). Le RENDU de l étape 3 est toujours attendu.
+- B.notif RÉACTIVÉE : DEMANDE urgente de A.t24 (ltu9), banc du repli S4 exigé par C.aud-notif avant le train 26.
+- B.design informé (f8ci).
+- Prochain passage : 13:58Z.
