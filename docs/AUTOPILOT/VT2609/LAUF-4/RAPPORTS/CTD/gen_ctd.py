@@ -27,12 +27,18 @@ INTENT = [
       fonctions={"ma_status_melden": "authenticated", "ma_status_lesen": "authenticated"}),
  dict(cle="r_20261108203100_team_reaktionen", version="20261108203100", tables=["team_reaktionen"], fonctions={}),
  dict(cle="t_20261108203200_team_gruppen", version="20261108203200", tables=["team_gruppen"], fonctions={}),
+ dict(cle="w_20261108209950_wache_sonden", version="20261108209950", tables=[], fonctions={},
+      sondes=["trg_17_lohndroits_kraftstoff_konto", "trg_17_lohndroits_lohnabzug_monat"]),
 ]
 Q["01_registre"] = ("select count(*) filter (where s.version is not null) as posees, count(*) filter (where s.version is null) as pas_encore, count(*) as annoncees from (values "
   + ",".join(f"('{i['version']}')" for i in INTENT) + ") w(v) left join supabase_migrations.schema_migrations s on s.version = w.v")
 for i in INTENT:
     cols = [f"(select count(*) from supabase_migrations.schema_migrations where version = '{i['version']}') as posee"]
     for t in i["tables"]: cols += table_cols(t, t)
+    for t in i.get("sondes", []):
+        # la sonde probe_<t> sur dokumente_wache_probe, active, branchée sur la même fonction que <t> sur app_state
+        cols.append(f"(select count(*) from pg_trigger s join pg_trigger a on a.tgfoid = s.tgfoid and a.tgname = '{t}' and a.tgrelid = to_regclass('public.app_state') "
+                    f"where s.tgname = 'probe_{t}' and s.tgrelid = to_regclass('public.dokumente_wache_probe') and not s.tgisinternal and s.tgenabled <> 'D') as sonde_{t}")
     F = i["fonctions"]
     if F:
         names = list(F)

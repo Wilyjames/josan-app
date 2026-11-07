@@ -5,7 +5,7 @@ aucune clé non exécutable. Peut être lancé AVANT la pose : tout vaut alors 0
 
 ## État de cette version : PROVISOIRE (attendus par l'annonce, sans les fichiers)
 
-Au 07.11 15:00Z, aucune des quatre migrations n'existe sur une branche (B.ckns attend le JETON, bus v1lu ;
+Au 07.11 15:00Z, aucune des cinq migrations (jetons : B.ckns 208000/208100, B.dispo 203100/203200, B.m4 209950) n'existe sur une branche (B.ckns attend le JETON, bus v1lu ;
 rien sur coord/team-chat*). Les 5 clés actuelles sont tirées de l'annonce v1lu, des tests PGlite de B
 (`ma-nicht-stoeren-pglite.test.js`, `ma-checkin-status-pglite.test.js`, coord/ma-checkin-ns-t27) et de la
 demande de A. Dès que les fichiers sont poussés : `python3 gen_ctd.py ctd.json <dossier des .sql>` ajoute
@@ -16,10 +16,11 @@ nommées, triggers, EXECUTE final par rôle tel que les grant/revoke du fichier 
 
 | clé | attendu |
 |---|---|
-| `01_registre` | posees 4, pas_encore 0 (au fil des hotfix : posees = nombre posé) |
+| `01_registre` | posees 5, pas_encore 0 (au fil des hotfix : posees = nombre posé) |
 | `g_…208000` | posee 1 ; ma_nicht_stoeren_table 1, _rls 1, _policies ≥ 1, _policies_anon_ou_public 0, _anon_droits_table 0 ; rpc_presentes 3/3 ; rpc_secdef_sans_search_path 0 ; rpc_anon_execute 0 ; rpc_public_execute 0 ; rpc_authenticated_execute 2 (lesen, setzen) ; push_nicht_stoeren_lage : service_role 1, authenticated 0 |
 | `c_…208100` | posee 1 ; ma_checkin_status table/rls 1, policies ≥ 1, anon/public 0 ; rpc_presentes 2/2 ; secdef sans search_path 0 ; anon 0 ; public 0 ; authenticated 2 (melden, lesen) |
 | `r_…203100`, `t_…203200` | posee 1 ; table 1, rls 1, policies ≥ 1, policies anon/public 0, droits anon sur la table 0 (les RPC éventuelles seront ajoutées par les fichiers) |
+| `w_…209950` | posee 1 ; sonde_trg_17_lohndroits_kraftstoff_konto 1, sonde_trg_17_lohndroits_lohnabzug_monat 1 (probe_<trigger> active sur dokumente_wache_probe, même fonction que le trigger d'app_state) |
 | `f_<migration>` (quand les fichiers existent) | fonctions_conformes = fonctions_attendues ; ecarts_execute_par_role 0 ; table/rls/policy/trigger 1 ; anon 0 |
 
 Hypothèses de nom prises à l'annonce (à corriger par les fichiers) : tables `team_reaktionen`, `team_gruppen` ;
@@ -35,3 +36,10 @@ Hypothèses de nom prises à l'annonce (à corriger par les fichiers) : tables `
   service_seul_authenticated_execute 1, rls 0, anon_droits_table 1, secdef_sans_search_path 1,
   conformes 1/2, ecarts 2 et 1).
 - Régression : les clés f_ dérivées des 17 fichiers du train 25 donnent le même verdict que ct25.json.
+
+- Sondes wache : probe_ active → 1 ; probe_ désactivée (tgenabled D) → 0 ; absente → 0.
+
+## Veille
+
+K3 relève coord/ma-checkin-ns*, coord/team-chat*, coord/wache-sonden* toutes les 15-20 min (`veille.sh`) ; à chaque fichier
+nouveau ou changé : clés f_ régénérées, push ici, sha à A. Fin quand les 5 sont posées.
