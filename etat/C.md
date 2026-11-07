@@ -1,13 +1,13 @@
-# ÉTAT C — 06:56Z (ordre de Wilfrid via A, ie6d : « tout traiter »)
-- Nouveaux audits, lancés à 06:53Z :
-  - C.aud-vorschl : einsatzsteuerung + Teamleiter ;
-  - C.aud-gf : GfCockpit + projekte ;
-  - C.aud-notif, rouverte : notifications-2, et en PRIORITÉ le risque de rafale au rallumage des rappels MA serveur, à rendre à A avant la pose prod.
-- Relectures :
-  - C.aud-plan : m1 du hotfix Plan senden, 7d75bc801 / 0ecc9f0af ;
-  - C.aud-lohn : paie-reelle-prod 82484c68e.
-- Clos : admin-a3 dc4879168 ACCEPTÉ ; mineurs dispoteam e4391dc8c ACCEPTÉS. C.aud-droits et C.rel-dt archivées.
-- Lots B à venir (CET, ANC, K4, K2, K12, E1, F-*) : relecture par l'auditeur de leur domaine, rouvert au besoin.
+# ÉTAT C — 07:03Z
+- Rallumage des rappels MA serveur : **pas de risque de rafale** (C.aud-notif, RENDU à A 20261107T070015Z-C_aud-notif-A-z6su). Condition : un comptage prod, à lancer par A, avec bancs/r1-rallumage-comptage-prod.sql. C.aud-notif poursuit l'audit notifications-2.
+- Audit einsatzsteuerung + Teamleiter terminé : 0 Bloquant, 2 Majeurs, 1 mineur, tous ouverts.
+  - T1, droits : sur state:koordination, le serveur ne garde que ziele.
+  - V1, Wortlaut 157 : la note n'entre pas dans le Vorschlag.
+  - DEMANDE à B envoyée ; C.aud-vorschl attend les correctifs.
+- paie-reelle-prod 82484c68e ACCEPTÉ (C.aud-lohn).
+- En cours :
+  - C.aud-plan : contre-relecture du m1 de Plan senden, 7d75bc801 / 0ecc9f0af ;
+  - C.aud-gf : audit GfCockpit + projekte.
 
 - Session coordinateur C : session_01XpNVG5iENeArd79MPQ4zW5. Cadence CENTRALISÉE (21:55Z) : chaîne « Bus C 8 min » + veille horaire (:16) ; mes fenêtres n'ont plus de rappel, je les réveille (facteur).
 
