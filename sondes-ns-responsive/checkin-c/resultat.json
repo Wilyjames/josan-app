@@ -1,0 +1,90 @@
+{
+ "320x568": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "44px/228w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "360x740": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "44px/268w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "375x667": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "46px/159w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "414x896": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "46px/198w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "568x320": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "46px/181w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "768x1024": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "44px/183w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "1024x768": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "44px/689w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ },
+ "1440x900": {
+  "quer": [],
+  "hors": [],
+  "coupe": [],
+  "inatteignable": [],
+  "lignesVorOrt": [
+   "46px/859w"
+  ],
+  "n": 1,
+  "tabbar": "ok"
+ }
+}
