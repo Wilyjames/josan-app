@@ -1104,7 +1104,7 @@
     "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
@@ -1189,7 +1189,7 @@
     "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
@@ -1302,7 +1302,7 @@
     "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
@@ -51083,7 +51083,7 @@
     "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"

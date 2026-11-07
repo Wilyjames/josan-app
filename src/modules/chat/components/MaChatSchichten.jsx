@@ -28,6 +28,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import ChatAnhang from "./ChatAnhang.jsx";
+import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -323,6 +324,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
+  const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name });   // étape 4
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
@@ -562,7 +564,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
           const korrigierbar = darfBearbeiten(m,
             { michId, archiviert, nurLesen }).ok;
           return (
-            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")}>
+            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
               <div className="bub-t">
                 {m.dateiId
@@ -602,6 +604,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
                   <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
                 </div>
               )}
+              <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />
             </div>
           );
         }) : (
