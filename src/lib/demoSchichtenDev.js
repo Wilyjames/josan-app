@@ -8,11 +8,12 @@
 //  « HH:MM-HH:MM » est lue en heure de Berlin (la fin peut passer minuit :
 //  Nachtschicht). Marge : 30 minutes de chaque côté de « maintenant ».
 //
-//  ⚠ OÙ ÇA VIT. Ces lignes sont dans `demoData()`. En dev (?dev=ma, ?demo=ma) la
-//  démo reste locale (rien n'est écrit côté serveur). Mais le bouton « Demo laden »
-//  de l'écran de connexion en PRODUCTION (App.jsx, useDemo → persistAll) écrit
-//  `demoData()` sur le Mandant courant : ces trois Schichten y sont donc aussi,
-//  comme tout le reste de la démo. Noms et contacts fictifs, aucune donnée réelle.
+//  OÙ ÇA VIT. Ces lignes sont dans `demoData()`. En dev (?dev=ma, ?demo=ma) la démo
+//  reste locale : rien n'est écrit côté serveur. En PRODUCTION, le bouton « Demo laden »
+//  de l'écran de connexion (App.jsx, `useDemo` → `persistAll`) est un chemin MORT : une
+//  session authentifiée entre directement dans son monde (App.jsx l.1217 et l.1240,
+//  `setScreen("dispo")` / `setScreen("ma")`), l'écran `landing` n'est donc pas atteint
+//  (verdict C.rel-cets xdqk). Noms et contacts fictifs, aucune donnée réelle.
 // ============================================================
 export const DEMO_SCHICHT_ZUSTAND = Object.freeze({ VOR: "vor", WAEHREND: "waehrend", NACH: "nach" });
 

@@ -1,5 +1,6 @@
 // Même bornes, mais avec une horloge système HORS fuseau Berlin : la démo se lit en heure de Berlin,
 // jamais en heure locale (getDay / getHours) — sinon l'état annoncé serait faux pour qui n'est pas à Berlin.
+import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { demoSchichtenDev } from "../demoSchichtenDev.js";
 
