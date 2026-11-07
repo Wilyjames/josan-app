@@ -423,7 +423,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
-                        {kartenPuces(m).map((c) => <span key={c.art} data-anker={"material-ma-puce-" + c.art} style={{ color: c.ton === "amber" ? "#8A5119" : "#3C6598" }}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
+                        {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
                       {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}

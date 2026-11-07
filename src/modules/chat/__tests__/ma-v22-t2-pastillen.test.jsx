@@ -14,7 +14,7 @@ describe("MitgliedPastille", () => {
   });
   it("couleur stable pour un même nom, tirée de la palette de la maquette", () => {
     expect(pastilleFarbe("Anna Berg")).toBe(pastilleFarbe("Anna Berg"));
-    expect(["#5b6bd6", "#00897b", "#c87fd5", "#3d7a9c", "#8d6e63", "#1B324E", "#7b5cd6", "#a36a1f"]).toContain(pastilleFarbe("Anna Berg"));
+    expect(["#5b6bd6", "#00897b", "#9c4fb0", "#3d7a9c", "#8d6e63", "#1B324E", "#7b5cd6", "#a36a1f"]).toContain(pastilleFarbe("Anna Berg"));
   });
   it("rendu : aria-hidden, classe csk-ini, fond coloré, texte blanc", () => {
     const h = renderToStaticMarkup(<MitgliedPastille name="Anna Berg" size={24} />);
