@@ -183,7 +183,27 @@ dans la planification ») et grand scénario n°3 (« Krank → Einsatzleitung =
   (`kvs_ist_person(cible)`) — donc le plan doit être écrit avant la renumérotation ; sinon contrôles normaux.
 - **Tête finale 0ad5b46ab** (extension App.jsx, garde inchangée) : rejouée — même contre-épreuve ROUGE. REFUS MAINTENU.
 
-### ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
+#### ZF-06 v3 + ZF-02 — coord/r1-reindex 3db0f0162 (migrations 20261107137500 + 20261107137600), 07.11
+- Banc `bancs/zf06-verdict-server.test.js` mis au niveau de la prod : miroir `kv_spiegel.ist = an` (relevé
+  audit-prod-0611 : « miroir serveur an »), et scénario « **effacement avec le plan écrit d'abord** ».
+- **ZF-06-g (attaque) : REFUSÉE par la garde v3 — vert.** Plan intact, case geprüft de la rangée 1 posée sur
+  la rangée 0 → refus.
+- **Effacement, plan écrit d'abord : case simple, case avec Meldung, case geprüft — 3/3 verts** (la case
+  remonte, la source disparaît, aucune chute).
+- Sans écriture préalable du plan, Meldung/geprüft sont refusées (mes deux anciens cas, rouges désormais
+  À DESSEIN : c'est la v3) ; le client attend `planGeschriebenAbwarten` (10 s) avant de renuméroter.
+- Logique pure (zf06) verte ; seul rouge : mon témoin « state:ist intact » (inversion attendue).
+- **VERDICT ZF-06 : ACCEPTÉ. 137500 + 137600 peuvent être posées ENSEMBLE (137600 juste après 137500,
+  jamais 137500 seule).** Risques résiduels notés : (a) une case sans ligne `ist_zeiten` (miroir en
+  échec, `kv_spiegel_fehler`) retombe sur les contrôles normaux → refus nommé (sûr, mais la rangée est déjà
+  effacée : glissement possible sur ce cas) ; (b) plan non écrit en 10 s → même retombée.
+- **ZF-02 : ACCEPTÉ sous la doctrine H2** (décision §0 : ne jamais fusionner automatiquement une clé
+  positionnelle — c'est précisément le risque de ZF-06). Le rejeu du MA ne va plus au Papierkorb : il est
+  GARÉ (`geparkt.ursache = "positionell"`, `wartetAufBestaetigung`), visible dans l'OfflineLeiste avec son
+  geste ; la case de l'autre survit ; geprüft protégée (②). Mon ① (« fusion automatique ») ne s'applique
+  plus ; leur ① mesure la doctrine. Réserve : le geste « senden » d'une case garée n'a pas été rejoué ici.
+
+## ZF-03 / ZF-04 / ZF-05 — coord/zf01-suite ec38d1cfd (B.zf01)
 - Mes bancs : zf03 2/2, zf04 4/4, zf05 2/2 **verts**.
 - **ZF-03 : ACCEPTÉ** (drapeau `vorschlagGeaendert`, clôture rouverte, cloche `dispo:lohn` depuis `istSetzen`).
 - **ZF-05 : ACCEPTÉ** (`krankGeplantWirkung` → `dispo:einsatzleiter` kritisch, id `antrag:<id>` = celui de la

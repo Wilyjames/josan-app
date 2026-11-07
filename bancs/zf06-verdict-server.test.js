@@ -55,6 +55,8 @@ beforeAll(async () => {
     [JSON.stringify({ mitarbeiter: [{ id: "m-1", name: "Anna Muster" }, { id: "m-2", name: "Bert Beispiel" }] })]);
   await roh("insert into public.app_state (key, value, version) values ($1, $2, 1)", ["plan:week:" + WT, JSON.stringify(WOCHE)]);
   await roh("insert into public.app_state (key, value, version) values ($1, '{}', 1)", [KEY]);
+  // comme la prod (audit-prod-0611 : « miroir serveur an ») : ist_zeiten porte l'homme de chaque case
+  await roh(`insert into public.app_config (key, value) values ('kv_spiegel', '{"ist":"an"}'::jsonb) on conflict (key) do update set value = excluded.value`);
   G.sub = MA1;
   vi.stubGlobal("localStorage", {
     getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
@@ -107,5 +109,34 @@ describe("ZF-06 v2 contre-épreuve · la garde « déplacement pur » sans effac
     expect(fehler).not.toBe(null);
     expect(wert[K_MA].geprueft).toBeUndefined();
   }, 180000);
+});
+
+// v3 (137600) : la garde exige que le plan porte DÉJÀ la personne à la cible.
+const planSetzen = async (woche) => { await ruhe(); await G.db.exec("reset role; select set_config('request.jwt.claims', '', false);");
+  await roh("update public.app_state set value = $2, version = version + 1 where key = $1", ["plan:week:" + WT, JSON.stringify(woche)]); };
+const NUR_BERT = { blocks: [{ p: [ [null, ["100", "Bert Beispiel", "", "", "m-2"]] ] }] };
+describe("ZF-06 v3 · effacement avec le plan écrit d'abord", () => {
+  for (const [nom, extra] of [["case simple", {}],
+    ["case avec Meldung du Sakra", { meldung: { von: "07:00", bis: "13:00", wer: "Sakra Beispiel", ts: "t" } }],
+    ["case geprüft", { geprueft: { von: "Lohn", rolle: "lohn", am: "t" } }]]) {
+    it(nom, async () => {
+      await planSetzen(WOCHE);
+      await serverSetzen({ [K_MA]: { von: "07:00", bis: "19:00", st: "ok", ts: "t" }, [K_ANDERER]: { von: "07:00", bis: "13:00", st: "ok", ts: "t", ...extra } });
+      await planSetzen(NUR_BERT);   // Anna (rangée 0) effacée du plan, Bert remonte
+      ls.clear(); online(true);
+      await tab();
+      const { zeileEinsatzSpeicherNachziehen } = await import("../../lib/zeileEinsatzNachziehen.js");
+      const St = await import("../../lib/storage.js");
+      let err = null;
+      const r = await zeileEinsatzSpeicherNachziehen(WT, 0, 0, { planWarten: async () => "ok",
+        sSet: (k, v) => St.sSet(k, v).catch((e) => { err = String(e && e.message || e); throw e; }) });
+      const wert = await serverWert();
+      expect(err).toBe(null);
+      expect(r.gefallen).toEqual([]);
+      expect(wert[K_MA] && wert[K_MA].bis).toBe("13:00");
+      expect(wert[K_ANDERER]).toBeUndefined();
+      await planSetzen(WOCHE);
+    }, 180000);
+  }
 });
 
