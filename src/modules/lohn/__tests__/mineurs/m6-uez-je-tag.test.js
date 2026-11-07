@@ -45,7 +45,7 @@ describe("m6 · les écrans d'App.jsx passent par le même Vorlauf (jeton A 2026
     const roh = readFileSync(new URL("../../../../legacy/App.jsx", import.meta.url), "utf8"), src = roh.split("\n");
     expect((roh.match(/\n/g) || []).length).toBe(22520);
     expect(src[289]).toMatch(/mitUezTagesVorlauf, istEinsatz \} from "\.\.\/lib\/lohn\.js"/);
-    expect(src[16142]).toMatch(/^  const all=mitUezTagesVorlauf\(allEinsaetze\(data\)/);
-    expect(src[16596]).toMatch(/^  const maAll=useMemo\(\(\)=>mitUezTagesVorlauf\(/);
+    expect(src[16142]).toMatch(/^ {2}const all=mitUezTagesVorlauf\(allEinsaetze\(data\)/);
+    expect(src[16596]).toMatch(/^ {2}const maAll=useMemo\(\(\)=>mitUezTagesVorlauf\(/);
   });
 });

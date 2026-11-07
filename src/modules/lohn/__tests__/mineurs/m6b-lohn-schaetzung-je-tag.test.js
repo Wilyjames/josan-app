@@ -20,7 +20,7 @@ describe("m6b · « Lohn ≈ » : l'ÜZ au jour civil, comme la paie", () => {
     const { readFileSync } = await import("node:fs");
     const roh = readFileSync(new URL("../../../../legacy/App.jsx", import.meta.url), "utf8"), src = roh.split("\n");
     expect((roh.match(/\n/g) || []).length).toBe(22520);
-    expect(src[11196]).toMatch(/^      const lohnS=mitUezTagesVorlauf\(EV\.map\(x=>\(\{\.\.\.x,date:dayDate\(week\.monday,x\.tag\)\}\)\),\(x\)=>istEinsatz\(x,befundKarteHier\.istFuer\(x\),x\.date\)\.e\.net\)\.reduce\(/);
-    expect(src[11197]).toMatch(/^        \{\.\.\.x,wirk:statusWirkung\(x\.status\)\},x\.date,befundKarteHier\.istFuer\(x\),\{schaetzung:true\}\)\.total,0\);/);
+    expect(src[11196]).toMatch(/^ {6}const lohnS=mitUezTagesVorlauf\(EV\.map\(x=>\(\{\.\.\.x,date:dayDate\(week\.monday,x\.tag\)\}\)\),\(x\)=>istEinsatz\(x,befundKarteHier\.istFuer\(x\),x\.date\)\.e\.net\)\.reduce\(/);
+    expect(src[11197]).toMatch(/^ {8}\{\.\.\.x,wirk:statusWirkung\(x\.status\)\},x\.date,befundKarteHier\.istFuer\(x\),\{schaetzung:true\}\)\.total,0\);/);
   });
 });
