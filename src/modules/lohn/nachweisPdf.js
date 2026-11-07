@@ -411,7 +411,7 @@ export function verlaufSeiten(ns) {
   }).filter(Boolean);
 }
 
-export async function nachweisVerlaufPdfErzeugen(ns, { dateiname } = {}) {
+export async function nachweisVerlaufPdfErzeugen(ns, { dateiname, bytes = false } = {}) {   // `bytes` (07.11, lohn-mineurs) : les octets, pour le banc qui relit la série par pdfjs-dist
   const daten = verlaufSeiten(ns);
   if (!daten.length) throw new Error("Kein Nachweis berechnet");
   const { doc, autoTable } = await neuesDok();
@@ -420,6 +420,6 @@ export async function nachweisVerlaufPdfErzeugen(ns, { dateiname } = {}) {
   const spanne = daten.length === 1 ? erster.monat : `${erster.monat}_bis_${letzter.monat}`;
   const name = dateiname
     || `Nachweis_${String(erster.mitarbeiter).replace(/\s+/g, "_")}_${spanne}.pdf`;
-  doc.save(name);
+  if (bytes) return new Uint8Array(doc.output("arraybuffer")); doc.save(name);
   return name;
 }
