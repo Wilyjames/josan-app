@@ -794,3 +794,11 @@
 - A.sante oeuy : B.trig désarchivée (cas bestaetigungen dans kv_paritaet_lesen).
 - Démo Schichten : invisibles dans ?dev=ma (constaté par B.k4), renvoyées à B.ma3.
 - B.k4 k4-2 : Sperrpause = contenu de démo (clos). Jetons dd18 (B.k4) et gt6m (B.dispo) accordés par A.
+
+## 20:50Z
+- PROD = a19e46998 (Tank L1 de la fenêtre MA déployé).
+- B.ma2 t-1 statut 64177f48e ACCEPTÉ par C.rel-dt et C.aud-droits.
+- Démo Schichten b6473047c3 REJETÉE par C.rel-cets (M-1 bornes autour de minuit ; M-2 invisible, levé par le jeton waState ligne 1454) : renvoyée à B.ma3.
+- La fenêtre MA de A : L1 ACCEPTÉ, L2 REJETÉ (clé du check-in non gardée).
+- Maquette qui fait foi = le zip de Wilfrid sur coord/uebergabe (A vuk6).
+- B.dispo : la branche des 6 rouges n existe pas encore ; je l ai recadré pour qu il les fasse avant Stunden.
